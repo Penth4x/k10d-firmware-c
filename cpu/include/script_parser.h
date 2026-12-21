@@ -4,12 +4,13 @@
 #include "frv_intrinsics.h"
 #include "structs.h"
 #include "script_display_helper.h"
+#include "script_shutter_ctrl.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
 typedef struct ScriptParser {
-    void *shutter_ctrl;           /* +0x00 (singleton 0x104b743a) */
+    ScriptShutterCtrl *shutter_ctrl; /* +0x00 */
     ScriptDisplayHelper *display; /* +0x04 */
     char *script_buf;             /* +0x08 */
     uint32_t script_len;          /* +0x0c */

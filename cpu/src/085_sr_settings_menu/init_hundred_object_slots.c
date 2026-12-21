@@ -200,7 +200,7 @@ void init_hundred_object_slots(cls_10597b5c *param_1,uint32_t param_2,void *para
   (((vtbl_entry*)(*(int *)((int)pvVar7 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar7 + 0xc) + 8) + (int)pvVar7,0);
   pvVar8 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1910008,(void *)0x20,(void *)0x18);
-  gui_text_label_widget_set_h_layout(pvVar8,0x240,1);
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)(pvVar8),0x240,1);
   pvVar9 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x1910009,(void *)0x20,(void *)0x90);
   (((vtbl_entry*)(*(int *)((int)pvVar9 + 0xc)))[1].fn)
             ((int)*(short *)(*(int *)((int)pvVar9 + 0xc) + 8) + (int)pvVar9,0);

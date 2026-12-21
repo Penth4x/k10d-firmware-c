@@ -93,7 +93,7 @@ void build_object_tree_from_ids_103a4394(cls_10564c80 *param_1,uint32_t param_2,
   pvVar25 = (void *)gui_factory_create_component(pvVar3,(void *)0x2080016,0,0);
   pvVar26 = (void *)gui_factory_create_component(pvVar3,(void *)0x2080017,0,0);
   pvVar27 = (void *)gui_factory_create_component(pvVar3,(void *)0x2080018,(void *)0x20,(void *)0xa8);
-  gui_text_label_widget_set_h_layout(pvVar27,0x240,1);
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)(pvVar27),0x240,1);
   pvVar28 = (void *)gui_factory_create_component(pvVar3,(void *)0x2080019,0,0);
   pvVar29 = (void *)0x0;
   pvVar30 = (void *)0x0;

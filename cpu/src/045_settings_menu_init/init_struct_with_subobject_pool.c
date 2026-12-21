@@ -126,10 +126,10 @@ void init_struct_with_subobject_pool(cls_10565040 *param_1,uint32_t param_2,void
   param_1->field_0xbc = (uintptr_t)uVar5;
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050015,(void *)0x50,(void *)0x120);
   param_1->field_0xc0 = (uintptr_t)uVar5;
-  gui_text_label_widget_set_h_layout((uint32_t *)(uVar5),(uint16_t)(0x1e0),(uint16_t)(1));
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)((uint32_t *)(uVar5)),(uint16_t)(0x1e0),(uint16_t)(1));
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x2050018,(void *)0x50,(void *)0x150);
   param_1->field_0xc4 = (uintptr_t)uVar5;
-  gui_text_label_widget_set_h_layout((uint32_t *)(uVar5),(uint16_t)(0x1e0),(uint16_t)(1));
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)((uint32_t *)(uVar5)),(uint16_t)(0x1e0),(uint16_t)(1));
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x205002a,0,0);
   param_1->field_0xc8 = (uintptr_t)uVar5;
   uVar5 = gui_factory_create_component(pvVar1,(void *)0x205002b,0,0);

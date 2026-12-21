@@ -292,7 +292,7 @@ void script_parser_set_status_reg(ScriptParser *self,int param_2)
     self->regs[16] = 1;
     self->regs[18] = 1;
   }
-  script_shutter_ctrl_set_word(((uint32_t)(uintptr_t)self->shutter_ctrl),param_2 != 0,0);
+  script_shutter_ctrl_set_word(self->shutter_ctrl,param_2 != 0,0);
   return;
 }
 
@@ -1309,10 +1309,8 @@ bool script_parser_exec_cmd(ScriptParser *self,char *param_2,uint32_t param_3,vo
   uint uVar3;
   int iVar4;
   int iVar5;
-  uint32_t uVar6;
-  
   script_parser_wait_busy_bit16(self);
-  script_shutter_ctrl_clear_words(((uint32_t)(uintptr_t)self->shutter_ctrl));
+  script_shutter_ctrl_clear_words(self->shutter_ctrl);
   uVar1 = script_parser_eval_expr(self,0,param_2,r7_in);
   uVar2 = script_parser_eval_expr(self,0,param_2,r7_in);
   if (*param_2 == '\0') {
@@ -1322,14 +1320,13 @@ bool script_parser_exec_cmd(ScriptParser *self,char *param_2,uint32_t param_3,vo
     uVar3 = script_parser_eval_expr(self,0,param_2,r7_in);
     self->regs[17] = uVar3;
   }
-  script_shutter_ctrl_set_arg_count(((uint32_t)(uintptr_t)self->shutter_ctrl),self->regs[17]);
+  script_shutter_ctrl_set_arg_count(self->shutter_ctrl,self->regs[17]);
   iVar4 = self->regs[17];
   iVar5 = 0;
   if ((*param_2 != '\0') && (0 < iVar4)) {
     do {
-      uVar6 = ((uint32_t)(uintptr_t)self->shutter_ctrl);
       uVar3 = script_parser_eval_expr(self,0,param_2,r7_in);
-      script_shutter_ctrl_set_word(uVar6,uVar3,iVar5);
+      script_shutter_ctrl_set_word(self->shutter_ctrl,uVar3,iVar5);
       iVar5 = iVar5 + 1;
       if (*param_2 == '\0') break;
     } while (iVar5 < iVar4);
@@ -1356,9 +1353,9 @@ bool script_parser_exec_cmd(ScriptParser *self,char *param_2,uint32_t param_3,vo
 void script_parser_init_shutter(ScriptParser *self)
 
 {
-  script_shutter_ctrl_set_arg_count(((uint32_t)(uintptr_t)self->shutter_ctrl),2);
-  script_shutter_ctrl_set_word(((uint32_t)(uintptr_t)self->shutter_ctrl),0x97,0);
-  script_shutter_ctrl_set_word(((uint32_t)(uintptr_t)self->shutter_ctrl),0,1);
+  script_shutter_ctrl_set_arg_count(self->shutter_ctrl,2);
+  script_shutter_ctrl_set_word(self->shutter_ctrl,0x97,0);
+  script_shutter_ctrl_set_word(self->shutter_ctrl,0,1);
   script_parser_dispatch_cmd(self,0x20,8);
   return;
 }
@@ -1379,8 +1376,8 @@ void script_parser_init_shutter(ScriptParser *self)
 void script_parser_teardown_shutter(ScriptParser *self)
 
 {
-  script_shutter_ctrl_set_arg_count(((uint32_t)(uintptr_t)self->shutter_ctrl),1);
-  script_shutter_ctrl_set_word(((uint32_t)(uintptr_t)self->shutter_ctrl),1,0);
+  script_shutter_ctrl_set_arg_count(self->shutter_ctrl,1);
+  script_shutter_ctrl_set_word(self->shutter_ctrl,1,0);
   script_parser_dispatch_cmd(self,0,9);
   return;
 }
@@ -1678,7 +1675,7 @@ uint script_parser_parse_reg_id(ScriptParser *self,byte *param_2,uint32_t r6_in,
       uVar4 = 0x11;
     }
     else {
-      uVar3 = script_shutter_ctrl_get_word(((uint32_t)(uintptr_t)self->shutter_ctrl),iVar2 - 1);
+      uVar3 = script_shutter_ctrl_get_word(self->shutter_ctrl,iVar2 - 1);
       self->regs[18] = uVar3;
       uVar4 = 0x12;
     }
@@ -1706,7 +1703,7 @@ uint script_parser_parse_reg_id(ScriptParser *self,byte *param_2,uint32_t r6_in,
 void script_parser_apply_shutter_arg(ScriptParser *self)
 
 {
-  script_shutter_ctrl_set_word(((uint32_t)(uintptr_t)self->shutter_ctrl),self->regs[18],self->cur_cmd_arg);
+  script_shutter_ctrl_set_word(self->shutter_ctrl,self->regs[18],self->cur_cmd_arg);
   return;
 }
 
@@ -1921,7 +1918,7 @@ uint32_t script_parser_wait_busy_bit16(ScriptParser *self)
   
   do {
     script_parser_dispatch_cmd(self,0,1);
-    uVar1 = script_shutter_ctrl_get_word(((uint32_t)(uintptr_t)self->shutter_ctrl),0x2);
+    uVar1 = script_shutter_ctrl_get_word(self->shutter_ctrl,0x2);
   } while ((uVar1 >> 0x10 & 1) != 0);
   return 1;
 }
@@ -1937,7 +1934,7 @@ uint32_t script_parser_wait_busy_bit1(ScriptParser *self)
   
   do {
     script_parser_dispatch_cmd(self,0,1);
-    uVar1 = script_shutter_ctrl_get_word(((uint32_t)(uintptr_t)self->shutter_ctrl),0x2);
+    uVar1 = script_shutter_ctrl_get_word(self->shutter_ctrl,0x2);
   } while ((uVar1 >> 1 & 1) != 0);
   return 1;
 }
@@ -1964,7 +1961,7 @@ uint32_t script_parser_wait_busy_mask(ScriptParser *self,int param_2,int param_3
     script_parser_dispatch_cmd(self,0,1);
     uVar1 = 0;
     if ((param_2 == 0x10) && (param_3 == 5)) {
-      uVar1 = script_shutter_ctrl_get_word(((uint32_t)(uintptr_t)self->shutter_ctrl),0x3);
+      uVar1 = script_shutter_ctrl_get_word(self->shutter_ctrl,0x3);
       uVar1 = uVar1 >> 0xb & 1;
     }
   } while (uVar1 != 0);
@@ -1994,10 +1991,10 @@ bool script_parser_dispatch_cmd(ScriptParser *self,uint32_t param_2,uint32_t par
   uint32_t uVar1;
   int iVar3;
   
-  bVar2 = script_shutter_ctrl_dispatch(((uint32_t)(uintptr_t)self->shutter_ctrl),param_2,param_3);
+  bVar2 = script_shutter_ctrl_dispatch(self->shutter_ctrl,param_2,param_3);
   if (bVar2) {
     iVar3 = (int)(uintptr_t)self->display;
-    uVar1 = script_shutter_ctrl_get_last_status(((uint32_t)(uintptr_t)self->shutter_ctrl));
+    uVar1 = script_shutter_ctrl_get_last_status(self->shutter_ctrl);
     script_display_helper_report_error((ScriptDisplayHelper *)(uintptr_t)((uint32_t *)(iVar3)),(uint32_t)(uVar1));
   }
   else {
@@ -2058,7 +2055,7 @@ void script_parser_handle_cmd_arg(ScriptParser *self,int param_2)
   uint uVar3;
   
   if (param_2 == 1) {
-    puVar2 = (uint *)script_shutter_ctrl_data_ptr(((uint32_t)(uintptr_t)self->shutter_ctrl));
+    puVar2 = (uint *)script_shutter_ctrl_data_ptr(self->shutter_ctrl);
     uVar1 = *puVar2;
     uVar3 = puVar2[1];
     *puVar2 = uVar1 & 0xf;
@@ -2084,11 +2081,10 @@ ScriptParser *script_parser_new(ScriptParser *self)
 {
   int iVar1;
   int iVar2;
-  uint32_t uVar3;
 
   if ((self != (ScriptParser *)0x0) ||
      (self = (ScriptParser *)heap_alloc((void *)0x21c), self != (ScriptParser *)0x0)) {
-    self->shutter_ctrl = (void *)0x0;
+    self->shutter_ctrl = (ScriptShutterCtrl *)0x0;
     self->display = (ScriptDisplayHelper *)0x0;
     self->script_buf = (char *)0x0;
     self->script_len = 0;
@@ -2111,8 +2107,7 @@ ScriptParser *script_parser_new(ScriptParser *self)
     self->cond_result = 0;
     self->else_flag = 0;
     self->cur_cmd_arg = 0;
-    uVar3 = script_shutter_ctrl_get_instance();
-    self->shutter_ctrl = (void *)(uintptr_t)uVar3;
+    self->shutter_ctrl = script_shutter_ctrl_get_instance();
     self->display = script_display_helper_get_instance();
     iVar2 = 0xc;
     iVar1 = 0;

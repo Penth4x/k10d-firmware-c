@@ -978,7 +978,7 @@ int gui_factory_wrap_overlay_leaf(GuiComponentFactory *self, uint32_t drawable_p
 {
   int overlay_obj;
 
-  overlay_obj = (uintptr_t)(gui_slider_bar_widget_new((cls_105b8bc4 *)0x0));
+  overlay_obj = (uintptr_t)(gui_slider_bar_widget_new((GuiSliderBarWidget *)(uintptr_t)((cls_105b8bc4 *)0x0)));
   gui_comp_vcall2((GuiComponent *)(void *)overlay_obj, 16, (int)drawable_ptr, 0);
   return overlay_obj;
 }
@@ -1010,7 +1010,7 @@ int gui_factory_wrap_sprite_leaf(GuiComponentFactory *self, uint32_t drawable_pt
 {
   int sprite_obj;
 
-  sprite_obj = (int)gui_text_label_widget_new((cls_105b8a9c *)0x0);
+  sprite_obj = (int)gui_text_label_widget_new((GuiTextLabelWidget *)(uintptr_t)((cls_105b8a9c *)0x0));
   gui_comp_vcall2((GuiComponent *)(void *)sprite_obj, 16, (int)drawable_ptr, 0);
   return sprite_obj;
 }

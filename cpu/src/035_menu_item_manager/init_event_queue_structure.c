@@ -68,14 +68,14 @@ void init_event_queue_structure(cls_1055a164 *queue_obj, uint32_t unused_param_2
   evt_0x0b_ptr = (uintptr_t)gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000b, (void *)0x50, (void *)0x120);
 
   evt_0x0d = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000d, (void *)0, (void *)0);
-  gui_text_label_widget_set_h_layout((uint32_t *)evt_0x0b_ptr, (uint16_t)0x1e0, (uint16_t)1);
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)((uint32_t *)evt_0x0b_ptr), (uint16_t)0x1e0, (uint16_t)1);
 
   evt_0x0f_ptr = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000f, (void *)0x50, (void *)0x120);
   evt_0x11_ptr = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150011, (void *)0x50, (void *)0x120);
   evt_0x0c_ptr = (uintptr_t)gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000c, (void *)0x50, (void *)0x150);
 
   evt_0x0e = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x315000e, (void *)0, (void *)0);
-  gui_text_label_widget_set_h_layout((uint32_t *)evt_0x0c_ptr, (uint16_t)0x1e0, (uint16_t)1);
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)((uint32_t *)evt_0x0c_ptr), (uint16_t)0x1e0, (uint16_t)1);
 
   evt_0x10_ptr = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150010, (void *)0x50, (void *)0x150);
   evt_0x12_ptr = gui_factory_create_component((GuiComponentFactory *)queue_obj->field_0x24, (void *)0x3150012,

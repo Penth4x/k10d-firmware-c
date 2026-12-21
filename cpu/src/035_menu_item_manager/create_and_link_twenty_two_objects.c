@@ -79,9 +79,9 @@ void create_and_link_twenty_two_objects(cls_10559e7c *menu_mgr, uint32_t unused_
   link_target = (void *)0x78;
   obj_0x3130016 = gui_factory_create_component((GuiComponentFactory *)menu_mgr->field_0x24, (void *)0x3130016, (void *)0x20, (void *)0x78);
 
-  gui_text_label_widget_set_h_layout(obj_0x3130016, 0x240, 1);
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)(obj_0x3130016), 0x240, 1);
   link_flag = (void *)0x1;
-  gui_text_label_widget_set_v_layout(obj_0x3130016, 0x90, 1);
+  gui_text_label_widget_set_v_layout((GuiTextLabelWidget *)(uintptr_t)(obj_0x3130016), 0x90, 1);
 
   gui_container_add_child(obj_0x3130000, obj_0x3130001, link_flag, link_target);
   gui_container_add_child(obj_0x3130000, obj_0x3130002, link_flag, link_target);

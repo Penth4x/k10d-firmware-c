@@ -3,22 +3,40 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include "settings_snapshot.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
-uint32_t script_shutter_ctrl_get_instance(void);
-void script_shutter_ctrl_clear_words(int param_1);
-void script_shutter_ctrl_set_word(int param_1,uint32_t param_2,int param_3);
-uint32_t script_shutter_ctrl_get_word(int param_1,int r5_in);
-uint32_t script_shutter_ctrl_data_ptr(int param_1);
-bool script_shutter_ctrl_dispatch(int param_1,uint32_t param_2,uint32_t param_3);
-void script_shutter_ctrl_set_arg_count(int param_1,uint32_t param_2);
-uint32_t script_shutter_ctrl_get_last_status(int param_1);
-uint32_t script_shutter_ctrl_on_event(cls_105b8a04 *param_1,int param_2,uint32_t param_3);
-uint32_t script_shutter_ctrl_flag_to_code(uint32_t param_1,uint32_t param_2);
-uint32_t script_shutter_ctrl_code_to_flag(uint32_t param_1,int param_2);
-uint32_t * script_shutter_ctrl_new(cls_105b8a04 *param_1);
-void script_shutter_ctrl_delete(cls_105b8a04 *param_1,uint param_2);
+typedef struct ScriptShutterCtrl {
+    uint32_t vtable;              /* +0x000 (DAT_105b8a04) */
+    cls_105a2af8 evt_flag;        /* +0x004..+0x00b */
+    void *disp_client;            /* +0x00c (settings_disp_mgr + 4) */
+    SettingsSnapshot snap;        /* +0x010..+0x86b (slot_id@+0x868, flags@+0x869) */
+    uint32_t last_status;         /* +0x86c */
+    uint32_t arg_count;           /* +0x870 */
+} ScriptShutterCtrl;
+
+_Static_assert(sizeof(ScriptShutterCtrl) == 0x874, "ScriptShutterCtrl size");
+_Static_assert(offsetof(ScriptShutterCtrl, vtable) == 0x000, "ScriptShutterCtrl.vtable");
+_Static_assert(offsetof(ScriptShutterCtrl, evt_flag) == 0x004, "ScriptShutterCtrl.evt_flag");
+_Static_assert(offsetof(ScriptShutterCtrl, disp_client) == 0x00c, "ScriptShutterCtrl.disp_client");
+_Static_assert(offsetof(ScriptShutterCtrl, snap) == 0x010, "ScriptShutterCtrl.snap");
+_Static_assert(offsetof(ScriptShutterCtrl, last_status) == 0x86c, "ScriptShutterCtrl.last_status");
+_Static_assert(offsetof(ScriptShutterCtrl, arg_count) == 0x870, "ScriptShutterCtrl.arg_count");
+
+ScriptShutterCtrl *script_shutter_ctrl_get_instance(void);
+void script_shutter_ctrl_clear_words(ScriptShutterCtrl *self);
+void script_shutter_ctrl_set_word(ScriptShutterCtrl *self, uint32_t val, int idx);
+uint32_t script_shutter_ctrl_get_word(ScriptShutterCtrl *self, int idx);
+uint32_t *script_shutter_ctrl_data_ptr(ScriptShutterCtrl *self);
+bool script_shutter_ctrl_dispatch(ScriptShutterCtrl *self, uint32_t slot_id, uint32_t flags);
+void script_shutter_ctrl_set_arg_count(ScriptShutterCtrl *self, uint32_t count);
+uint32_t script_shutter_ctrl_get_last_status(ScriptShutterCtrl *self);
+uint32_t script_shutter_ctrl_on_event(ScriptShutterCtrl *self, int ev_id, uint32_t code);
+uint32_t script_shutter_ctrl_flag_to_code(ScriptShutterCtrl *self, uint32_t flag_bits);
+uint32_t script_shutter_ctrl_code_to_flag(ScriptShutterCtrl *self, int code);
+ScriptShutterCtrl *script_shutter_ctrl_new(ScriptShutterCtrl *self);
+void script_shutter_ctrl_delete(ScriptShutterCtrl *self, uint param_2);
 
 #endif /* K10D_SCRIPT_SHUTTER_CTRL_H */

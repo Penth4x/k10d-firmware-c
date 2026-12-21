@@ -16,15 +16,14 @@
  *   0x80010778. Returns the pointer 0x800495c0. The role of the constructed object and the
  *   second callee is not determinable from the provided information.
  * @end */
-uint32_t script_shutter_ctrl_get_instance(void)
-
+ScriptShutterCtrl *script_shutter_ctrl_get_instance(void)
 {
   if (iRam80049e34 == 0) {
     iRam80049e34 = 1;
-    script_shutter_ctrl_new((cls_105b8a04 *)0x800495c0/*SDRAM*/);
+    script_shutter_ctrl_new((ScriptShutterCtrl *)0x800495c0/*SDRAM*/);
     prepend_to_singly_linked_list((uint32_t *)(0x80010778/*SDRAM*/));
   }
-  return 0x800495c0/*SDRAM*/;
+  return (ScriptShutterCtrl *)0x800495c0/*SDRAM*/;
 }
 
 /* @k10d call_subroutine_with_offset_104b746c @ 0x104b746c
@@ -38,10 +37,9 @@ uint32_t script_shutter_ctrl_get_instance(void)
  *   thunk that adjusts the pointer or value before delegating to the callee. No other
  *   operations or side effects are visible in this function itself.
  * @end */
-void script_shutter_ctrl_clear_words(int param_1)
-
+void script_shutter_ctrl_clear_words(ScriptShutterCtrl *self)
 {
-  settings_snap_clear_words((SettingsSnapshot *)(uintptr_t)(param_1 + 0x10));
+  settings_snap_clear_words(&self->snap);
   return;
 }
 
@@ -58,10 +56,9 @@ void script_shutter_ctrl_clear_words(int param_1)
  * @end */
 /* FIRES THE SHUTTER (interval engine core). */
 
-void script_shutter_ctrl_set_word(int param_1,uint32_t param_2,int param_3)
-
+void script_shutter_ctrl_set_word(ScriptShutterCtrl *self, uint32_t val, int idx)
 {
-  settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_1 + 0x10), param_2, param_3);
+  settings_snap_set_word(&self->snap, val, idx);
   return;
 }
 
@@ -69,12 +66,11 @@ void script_shutter_ctrl_set_word(int param_1,uint32_t param_2,int param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 220_shutter_trigger (unit names are model-proposed)
  * @end */
-uint32_t script_shutter_ctrl_get_word(int param_1,int r5_in)
-
+uint32_t script_shutter_ctrl_get_word(ScriptShutterCtrl *self, int idx)
 {
   uint32_t uVar1;
-  
-  uVar1 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_1 + 0x10), r5_in);
+
+  uVar1 = settings_snap_get_word(&self->snap, idx);
   return uVar1;
 }
 
@@ -88,13 +84,9 @@ uint32_t script_shutter_ctrl_get_word(int param_1,int r5_in)
  *   settings_snap_data_ptr. Returns the value produced by that callee. The callee's role is
  *   unknown, so the specific data being accessed cannot be determined.
  * @end */
-uint32_t script_shutter_ctrl_data_ptr(int param_1)
-
+uint32_t *script_shutter_ctrl_data_ptr(ScriptShutterCtrl *self)
 {
-  uint32_t uVar1;
-  
-  uVar1 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_1 + 0x10));
-  return uVar1;
+  return settings_snap_data_ptr(&self->snap);
 }
 
 /* @k10d invoke_object_callback_and_store_result @ 0x104b74bc
@@ -111,28 +103,26 @@ uint32_t script_shutter_ctrl_data_ptr(int param_1)
  * @end */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool script_shutter_ctrl_dispatch(int param_1,uint32_t param_2,uint32_t param_3)
-
+bool script_shutter_ctrl_dispatch(ScriptShutterCtrl *self, uint32_t slot_id, uint32_t flags)
 {
   int iVar1;
   int iVar2;
   uint32_t uStack_c;
-  
-  iVar1 = param_1 + 0x10;
-  settings_snap_clear_headers((SettingsSnapshot *)(uintptr_t)((void*)(iVar1)));
-  *(uint8_t *)(param_1 + 0x868) = (uint8_t)param_2;
-  *(uint8_t *)(param_1 + 0x869) = (uint8_t)param_3;
-  settings_snap_set_header_a((SettingsSnapshot *)(uintptr_t)((void*)(iVar1)), *(uint32_t *)(param_1 + 0x870));
-  iVar2 = **(int **)(param_1 + 0xc);
-  iVar1 = (((vtbl_entry*)(iVar2))[5].fn)
-                    ((int)*(int **)(param_1 + 0xc) + (int)((vtbl_entry*)(iVar2))[5].adj,param_1,iVar1);
+
+  settings_snap_clear_headers(&self->snap);
+  self->snap.slot_id = (uint8_t)slot_id;
+  self->snap.flags = (uint8_t)flags;
+  settings_snap_set_header_a(&self->snap, self->arg_count);
+  iVar2 = *(int *)self->disp_client;
+  iVar1 = (((vtbl_entry *)(iVar2))[5].fn)
+                    ((int)self->disp_client + (int)((vtbl_entry *)(iVar2))[5].adj, self, &self->snap);
   if (iVar1 == 1) {
     uStack_c = 0;
-    eventflag_wai_flg((uint32_t *)(param_1 + 4),0x3f,&uStack_c,_DAT_105a2af0/*ROM*/);
-    eventflag_clr_flg((uint32_t *)(param_1 + 4),uStack_c);
-    iVar1 = script_shutter_ctrl_flag_to_code(param_1,uStack_c);
+    eventflag_wai_flg((uint32_t *)&self->evt_flag, 0x3f, &uStack_c, _DAT_105a2af0/*ROM*/);
+    eventflag_clr_flg((uint32_t *)&self->evt_flag, uStack_c);
+    iVar1 = script_shutter_ctrl_flag_to_code(self, uStack_c);
   }
-  *(int *)(param_1 + 0x86c) = iVar1;
+  self->last_status = iVar1;
   return iVar1 != 0;
 }
 
@@ -140,10 +130,9 @@ bool script_shutter_ctrl_dispatch(int param_1,uint32_t param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 220_shutter_trigger (unit names are model-proposed)
  * @end */
-void script_shutter_ctrl_set_arg_count(int param_1,uint32_t param_2)
-
+void script_shutter_ctrl_set_arg_count(ScriptShutterCtrl *self, uint32_t count)
 {
-  *(uint32_t *)(param_1 + 0x870) = param_2;
+  self->arg_count = count;
   return;
 }
 
@@ -151,23 +140,21 @@ void script_shutter_ctrl_set_arg_count(int param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 220_shutter_trigger (unit names are model-proposed)
  * @end */
-uint32_t script_shutter_ctrl_get_last_status(int param_1)
-
+uint32_t script_shutter_ctrl_get_last_status(ScriptShutterCtrl *self)
 {
-  return *(uint32_t *)(param_1 + 0x86c);
+  return self->last_status;
 }
 
 /* @k10d set_flag_if_check_passes_104b756a @ 0x104b756a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 220_shutter_trigger (unit names are model-proposed)
  * @end */
-uint32_t script_shutter_ctrl_on_event(cls_105b8a04 *param_1,int param_2,uint32_t param_3)
-
+uint32_t script_shutter_ctrl_on_event(ScriptShutterCtrl *self, int ev_id, uint32_t code)
 {
   int iVar1;
-  
-  if ((param_2 == 0x1000000) && (iVar1 = script_shutter_ctrl_code_to_flag((int)param_1,param_3), iVar1 != 0)) {
-    set_flg_obj((void *)&param_1->field_0x4, iVar1);
+
+  if ((ev_id == 0x1000000) && (iVar1 = script_shutter_ctrl_code_to_flag(self, code), iVar1 != 0)) {
+    set_flg_obj((void *)&self->evt_flag, iVar1);
   }
   return 0;
 }
@@ -176,12 +163,12 @@ uint32_t script_shutter_ctrl_on_event(cls_105b8a04 *param_1,int param_2,uint32_t
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 220_shutter_trigger (unit names are model-proposed)
  * @end */
-uint32_t script_shutter_ctrl_flag_to_code(uint32_t param_1,uint32_t param_2)
-
+uint32_t script_shutter_ctrl_flag_to_code(ScriptShutterCtrl *self, uint32_t flag_bits)
 {
   uint32_t uVar1;
-  
-  switch(param_2) {
+
+  (void)self;
+  switch(flag_bits) {
   case 1:
     uVar1 = 0;
     break;
@@ -210,32 +197,32 @@ uint32_t script_shutter_ctrl_flag_to_code(uint32_t param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 220_shutter_trigger (unit names are model-proposed)
  * @end */
-uint32_t script_shutter_ctrl_code_to_flag(uint32_t param_1,int param_2)
-
+uint32_t script_shutter_ctrl_code_to_flag(ScriptShutterCtrl *self, int code)
 {
   uint32_t uVar1;
-  
-  if (param_2 == 0x81) {
+
+  (void)self;
+  if (code == 0x81) {
     uVar1 = 4;
   }
-  else if (param_2 < 0x82) {
-    if (param_2 == 0) {
+  else if (code < 0x82) {
+    if (code == 0) {
       uVar1 = 1;
     }
-    else if (param_2 == 1) {
+    else if (code == 1) {
       uVar1 = 0;
     }
-else {
+    else {
       uVar1 = 2;
     }
   }
-  else if (param_2 == 0x82) {
+  else if (code == 0x82) {
     uVar1 = 8;
   }
-  else if (param_2 == 0x83) {
+  else if (code == 0x83) {
     uVar1 = 0x10;
   }
-  else if (param_2 == 0x84) {
+  else if (code == 0x84) {
     uVar1 = 0x20;
   }
   else {
@@ -253,26 +240,24 @@ else {
  * summary:
  *   VERIFIED: heap_alloc(0x874) when NULL; stores vtable 0x105b8a04; returns param_1
  * @end */
-uint32_t * script_shutter_ctrl_new(cls_105b8a04 *_self_p1)
-
+ScriptShutterCtrl *script_shutter_ctrl_new(ScriptShutterCtrl *self)
 {
-  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
   int iVar1;
-  
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x874), param_1 != (uint32_t *)0x0)) {
-    cls_1059e478_new(param_1);
-    *param_1 = 0x105b8a04/*ROM*/;
-    cls_105a2af8_new((cls_105a2af8 *)((param_1 + 1)));
-    param_1[3] = 0;
-    settings_snap_new((SettingsSnapshot *)(uintptr_t)(param_1 + 4));
-    param_1[0x21b] = 0;
-    param_1[0x21c] = 0;
+
+  if ((self != (ScriptShutterCtrl *)0x0) ||
+     (self = (ScriptShutterCtrl *)heap_alloc((void *)0x874), self != (ScriptShutterCtrl *)0x0)) {
+    cls_1059e478_new((uint32_t *)self);
+    self->vtable = 0x105b8a04/*ROM*/;
+    cls_105a2af8_new(&self->evt_flag);
+    self->disp_client = (void *)0x0;
+    settings_snap_new(&self->snap);
+    self->last_status = 0;
+    self->arg_count = 0;
     iVar1 = (uint32_t)(uintptr_t)settings_disp_mgr_get_instance();
-    param_1[3] = *(uint32_t *)(iVar1 + 4);
-    wait_flg_obj(param_1 + 1,0);
+    self->disp_client = *(void **)(iVar1 + 4);
+    wait_flg_obj((uint32_t *)&self->evt_flag, 0);
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_105b8a04_delete @ 0x104b7698
@@ -284,16 +269,15 @@ uint32_t * script_shutter_ctrl_new(cls_105b8a04 *_self_p1)
  * summary:
  *   VERIFIED: stores vtable 0x105b8a04 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void script_shutter_ctrl_delete(cls_105b8a04 *param_1,uint param_2)
-
+void script_shutter_ctrl_delete(ScriptShutterCtrl *self, uint param_2)
 {
-  if (param_1 != (cls_105b8a04 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105b8a04/*ROM*/);
-    settings_snap_delete((SettingsSnapshot *)(uintptr_t)(&param_1->field_0x10), 2);
-    cls_105a2af8_delete(&param_1->field_0x4,2);
-    reset_vtable_and_free_if_flagged_10428182(&param_1->base_1059e478,0);
+  if (self != (ScriptShutterCtrl *)0x0) {
+    self->vtable = (uintptr_t)((void *)0x105b8a04/*ROM*/);
+    settings_snap_delete(&self->snap, 2);
+    cls_105a2af8_delete((uint32_t *)&self->evt_flag, 2);
+    reset_vtable_and_free_if_flagged_10428182((cls_1059e478 *)self, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

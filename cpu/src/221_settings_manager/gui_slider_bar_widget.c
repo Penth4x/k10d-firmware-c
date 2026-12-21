@@ -9,11 +9,10 @@
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 221_settings_manager (unit names are model-proposed)
  * @end */
-void gui_slider_bar_widget_set_range(int *param_1,uint16_t param_2,uint16_t param_3)
-
+void gui_slider_bar_widget_set_range(GuiSliderBarWidget *self, uint16_t lo, uint16_t hi)
 {
-  gui_slider_bar_set_range((GuiSliderBar *)(uintptr_t)(*param_1),param_2,param_3);
-  *(uint8_t *)((int)param_1 + 9) = 1;
+  gui_slider_bar_set_range((GuiSliderBar *)self->base.drawable, lo, hi);
+  self->base.dirty = 1;
   return;
 }
 
@@ -26,15 +25,14 @@ void gui_slider_bar_widget_set_range(int *param_1,uint16_t param_2,uint16_t para
  * summary:
  *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105b8bc4; returns param_1
  * @end */
-cls_105b49ec * gui_slider_bar_widget_new(cls_105b8bc4 *param_1)
-
+GuiSliderBarWidget *gui_slider_bar_widget_new(GuiSliderBarWidget *self)
 {
-  if ((param_1 != (cls_105b8bc4 *)0x0) ||
-     (param_1 = (cls_105b8bc4 *)heap_alloc((void *)0x10), (cls_105b49ec *)param_1 != (cls_105b49ec *)0x0)) {
-    gui_leaf_new((GuiLeaf *)(void *)(param_1));
-    ((cls_105b49ec *)param_1)->field_0xc = (uint32_t)&DAT_105b8bc4/*ROM*/;
+  if ((self != (GuiSliderBarWidget *)0x0) ||
+     (self = (GuiSliderBarWidget *)heap_alloc((void *)0x10), self != (GuiSliderBarWidget *)0x0)) {
+    gui_leaf_new(&self->base);
+    self->base.vtable = (const vtbl_entry *)&DAT_105b8bc4/*ROM*/;
   }
-  return (cls_105b49ec *)param_1;
+  return self;
 }
 
 /* @k10d cls_105b8bc4_delete @ 0x104b7822
@@ -46,14 +44,13 @@ cls_105b49ec * gui_slider_bar_widget_new(cls_105b8bc4 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105b8bc4 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-void gui_slider_bar_widget_delete(cls_105b8bc4 *param_1,uint param_2)
-
+void gui_slider_bar_widget_delete(GuiSliderBarWidget *self, uint param_2)
 {
-  if (param_1 != (cls_105b8bc4 *)0x0) {
-    param_1->field_0xc = (uint)(uintptr_t)&DAT_105b8bc4/*ROM*/;
-    gui_leaf_delete((GuiLeaf *)(void *)(param_1),0);
+  if (self != (GuiSliderBarWidget *)0x0) {
+    self->base.vtable = (const vtbl_entry *)&DAT_105b8bc4/*ROM*/;
+    gui_leaf_delete(&self->base, 0);
     if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+      heap_free((void *)self);
     }
   }
   return;

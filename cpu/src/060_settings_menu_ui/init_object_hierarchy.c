@@ -116,7 +116,7 @@ void init_object_hierarchy(cls_10595818 *param_1,uint32_t param_2,void *param_3,
   iVar17 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x104002b,(void *)0x248,(void *)0x150);
   gui_item_add_sub_item((GuiItem *)pvVar27, iVar17);
   pvVar28 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x104002a,(void *)0x170,(void *)0x150);
-  gui_text_label_widget_set_h_layout(pvVar28,0xd8,2);
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)(pvVar28),0xd8,2);
   pvVar30 = (void *)0x0;
   pvVar31 = (void *)0x0;
   pvVar29 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x4),(void *)0x104002c,0x0,0x0);

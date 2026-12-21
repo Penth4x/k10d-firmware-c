@@ -51,7 +51,7 @@ void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *par
   gui_factory_register_info_table((GuiComponentFactory *)(param_1) ->field_0x24,(uint *)0x10560a1c/*ROM*/,param_3,param_4);
   pvVar1 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170000,(void *)(0),(void *)(0));
   pvVar2 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170001,(void *)0x20,(void *)0x30);
-  gui_text_label_widget_set_h_layout(pvVar2,0x240,1);
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)(pvVar2),0x240,1);
   pvVar3 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170002,(void *)0x20,(void *)0x18);
   pvVar4 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170003,(void *)0xe0,(void *)0x90);
   pvVar5 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170004,(void *)0xe0,(void *)0xd8);
@@ -73,9 +73,9 @@ void init_twenty_one_subobjects(cls_1055a234 *param_1,uint32_t param_2,void *par
   pvVar21 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170014,(void *)0x200,(void *)0x168);
   puVar24 = (uint8_t *)0x78;
   pvVar22 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3170015,(void *)0x20,(void *)(0x78));
-  gui_text_label_widget_set_h_layout(pvVar22,0x240,1);
+  gui_text_label_widget_set_h_layout((GuiTextLabelWidget *)(uintptr_t)(pvVar22),0x240,1);
   pvVar23 = (void *)0x1;
-  gui_text_label_widget_set_v_layout(pvVar22,0x90,0x1);
+  gui_text_label_widget_set_v_layout((GuiTextLabelWidget *)(uintptr_t)(pvVar22),0x90,0x1);
   gui_container_add_child(pvVar1,pvVar2,pvVar23,puVar24);
   gui_container_add_child(pvVar1,pvVar3,pvVar23,puVar24);
   gui_container_add_child(pvVar1,pvVar4,pvVar23,puVar24);

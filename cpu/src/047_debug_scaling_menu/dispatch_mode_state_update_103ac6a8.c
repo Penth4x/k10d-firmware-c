@@ -87,7 +87,7 @@ void dispatch_mode_state_update_103ac6a8(void *param_1)
     iVar1 = menu_item_register(iVar5,uVar3);
     (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),1);
     uVar2 = menu_item_register(iVar5,uVar3);
-    gui_text_label_widget_set_v_layout((uint32_t *)(uVar2),(uint16_t)(0x90),(uint16_t)(1));
+    gui_text_label_widget_set_v_layout((GuiTextLabelWidget *)(uintptr_t)((uint32_t *)(uVar2)),(uint16_t)(0x90),(uint16_t)(1));
   }
   uVar3 = check_object_property_43(*(int *)((int)param_1 + 0x28));
   if (uVar3 != 0) {
