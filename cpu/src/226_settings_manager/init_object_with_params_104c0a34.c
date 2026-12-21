@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 
 void init_object_with_params_104c0a34(int param_1,void *param_2,uint16_t param_3,uint32_t param_4)
 

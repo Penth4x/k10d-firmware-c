@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 
 void set_object_flags_and_call_helper(int param_1)
 

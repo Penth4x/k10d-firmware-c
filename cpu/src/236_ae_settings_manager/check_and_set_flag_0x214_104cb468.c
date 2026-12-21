@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 
 void check_and_set_flag_0x214_104cb468(int param_1)
 

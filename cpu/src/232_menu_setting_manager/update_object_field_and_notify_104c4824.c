@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 
 void update_object_field_and_notify_104c4824(int param_1,int param_2)
 

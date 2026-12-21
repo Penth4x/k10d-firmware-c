@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 
 uint32_t propagate_state_to_three_objects(int param_1,void *param_2,void *param_3,int param_4)
 

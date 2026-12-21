@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 #include "media_root_mgr.h"
 #include "fat_dirent_pos.h"
 

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */

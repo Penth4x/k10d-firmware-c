@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
 
 void process_sensor_readout_event_104cd384(int param_1)

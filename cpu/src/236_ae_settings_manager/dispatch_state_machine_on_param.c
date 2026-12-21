@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 
 /* WARNING: Instruction at (ram,0x104cbaf6) overlaps instruction at (ram,0x104cbaf4)
     */

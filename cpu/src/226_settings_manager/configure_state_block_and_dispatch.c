@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 
 uint32_t configure_state_block_and_dispatch(int param_1,void *param_2,int param_3,int param_4)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_image_catalog.h"
 
 uint32_t
 init_object_with_params_and_dispatch(int param_1,int param_2,uint16_t param_3,uint8_t param_4,uint8_t param_5,
