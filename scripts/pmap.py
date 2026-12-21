@@ -29,11 +29,14 @@ def load_map(path):
     return syms
 
 def orig_va(name):
-    for f in glob.glob(os.path.join(ROOT, "cpu", "src", "*", "*.c")):
-        h = open(f, encoding="latin-1").readline()
-        m = re.search(r'@k10d\s+' + re.escape(name) + r'\s+@\s+(0x[0-9a-f]+)', h)
-        if m:
-            return int(m.group(1), 16)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
+    for fn in k10d_headers.all_c_functions():
+        if fn.c_name == name or fn.orig_name == name:
+            return fn.orig_va
+    for n, va, _ in k10d_headers.all_entries(c=False, asm=True):
+        if n == name:
+            return va
     return None
 
 def main(argv):

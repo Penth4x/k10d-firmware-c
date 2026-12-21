@@ -303,9 +303,9 @@ def main():
             if "997_ram_flasher" in root:
                 fl_files.append(p)
             else:
-                head = open(p, encoding="utf-8", errors="replace").read(400)
-                m = re.search(r"@k10d \S+ @ 0x([0-9a-fA-F]+)", head)
-                va = int(m.group(1), 16) if m else 0xFFFFFF
+                import k10d_headers
+                ents = k10d_headers.entries(p)
+                va = min(v for _, v in ents) if ents else 0xFFFFFF
                 c_files.append((va, p))
     c_files.sort()
     fl_files.sort()

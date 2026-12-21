@@ -48,9 +48,14 @@ def resolve_names(script, bios, mp):
     addr = {}
     if stock:
         import k10d_headers
-        for p in glob.glob(os.path.join(ROOT, 'cpu', 'src', '*', '*.c')) + glob.glob(os.path.join(ROOT, 'cpu', 'gen', '*.asm')):
-            for n, va in k10d_headers.entries(p):
-                if n in names: addr.setdefault(n, va)
+        for fn in k10d_headers.all_c_functions():
+            if fn.c_name in names:
+                addr.setdefault(fn.c_name, fn.orig_va)
+            if fn.orig_name in names:
+                addr.setdefault(fn.orig_name, fn.orig_va)
+        for n, va, _ in k10d_headers.all_entries(c=False, asm=True):
+            if n in names:
+                addr.setdefault(n, va)
     else:
         txt = open(mp, encoding='latin-1').read()
         for n in names:

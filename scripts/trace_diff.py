@@ -32,40 +32,33 @@ def packed_syms():
     return syms
 
 def orig_syms():
-    """{original_VA: current_C_name} parsed from EVERY @k10d block in every source file.
-    Post-consolidation a class-per-file holds 20+ functions, each with its own @k10d comment
-    carrying its CURRENT (better) name — so read the WHOLE file, not just line 1 (the old code
-    read one readline() and so saw at most one function per file, silently dropping all the
-    consolidated siblings: a stock PC landing in one of them resolved to None and the call
-    vanished from the stock sequence, manufacturing phantom STRUCT divergences).
-
-    NOTE (why name-aligned diffing is still fragile across the packed boundary): even with this
-    fix, the candidate is labelled from firmware.map (its CURRENT symbol) while stock is labelled
-    from @k10d here (also the CURRENT name) — so a plain rename no longer diverges. But a function
-    that was CONSOLIDATED/renamed such that firmware.map's symbol differs from the @k10d name will
-    still mis-align. For divergence hunting across the boundary prefer the VALUE/ADDRESS write-trace
-    (scripts/wtrace.sh / wdiff.sh), which is position- and name-independent."""
+    """{original_VA: current_C_name} parsed via canonical k10d_headers.all_c_functions().
+    Resolves EVERY @k10d function in consolidated multi-function class .c files to its
+    ACTUAL current C definition name (matching firmware.map symbols even after rename +
+    consolidation), plus asm entries."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
     syms = {}
-    for f in glob.glob(os.path.join(ROOT, "cpu", "src", "*", "*.c")):
-        t = open(f, encoding="latin-1").read()
-        for m in re.finditer(r'@k10d\s+(\w+)\s+@\s+(0x[0-9a-f]+)', t):
-            syms[int(m.group(2), 16)] = m.group(1)
+    for fn in k10d_headers.all_c_functions():
+        syms[fn.orig_va] = fn.c_name
+    for n, va, _ in k10d_headers.all_entries(c=False, asm=True):
+        syms.setdefault(va, n)
     return syms
 
 def param_counts():
-    """name -> declared parameter count, parsed from each function's C signature. Used to decide
-    whether r5 (register for param2) is a real ARGUMENT (>=2 params) or a leftover register (noise)."""
+    """name -> declared parameter count, parsed from each function's C signature via
+    k10d_headers.all_c_functions() (multi-function & rename aware)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import k10d_headers
     pc = {}
-    for f in glob.glob(os.path.join(ROOT, "cpu", "src", "*", "*.c")):
-        t = open(f, encoding="latin-1").read()
-        m = re.search(r'@k10d\s+(\w+)\s+@', t[:200])
-        if not m: continue
-        name = m.group(1)
-        # find the function definition: <ret> name( ... ) {  (allowing a newline before {)
-        d = re.search(r'\b' + re.escape(name) + r'\s*\(([^;{]*?)\)\s*\n*\{', t)
-        if not d: continue
+    for fn in k10d_headers.all_c_functions():
+        d = re.search(r'\b' + re.escape(fn.c_name) + r'\s*\(([^;{]*?)\)\s*\n*\{', fn.text)
+        if not d:
+            continue
         args = d.group(1).strip()
-        pc[name] = 0 if args in ('', 'void') else args.count(',') + 1
+        cnt = 0 if args in ('', 'void') else args.count(',') + 1
+        pc[fn.c_name] = cnt
+        pc.setdefault(fn.orig_name, cnt)
     return pc
 
 LINE = re.compile(r'PC=0x([0-9a-f]+) r4=([0-9a-f]+) r5=([0-9a-f]+)')
