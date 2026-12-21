@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_csd_reg.h"
 #include "sd_cid_reg.h"
 
 #include "sd_activity_led_driver.h"
@@ -24,7 +25,7 @@ void cls_105a1a84_delete(cls_105a1a84 *param_1,uint param_2)
     free_heap_if_flagged_10447356((int)(&param_1->field_0x1b4),(uint)(2));
     free_heap_if_flagged_10447066((int)(&param_1->field_0x1a4),(uint)(2));
     free_heap_if_flagged_10446f50((int)(&param_1->field_0x194),(uint)(2));
-    free_heap_if_flagged_1044bac8((int)(&param_1->field_0x17d),(uint)(2));
+    sd_csd_delete(&param_1->field_0x17d,(uint)(2));
     sd_scr_delete(&param_1->field_0x175, 2);
     sd_cid_delete(&param_1->field_0x165,(uint)(2));
     sd_ocr_delete(&param_1->field_0x161,2);

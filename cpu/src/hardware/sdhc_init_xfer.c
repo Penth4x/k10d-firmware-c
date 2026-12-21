@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_csd_reg.h"
 #include "sd_cid_reg.h"
 #include "sdhc_regs.h"
 #include "sdhc_core_io.h"
@@ -372,7 +373,7 @@ uint32_t sdhc_supports_cmd_class(void *param_1,int32_t param_2)
   uVar2 = 0;
   if (param_2 == 8) {
     if (*(int *)((int)param_1 + 0x3c4) == 0) {
-      iVar1 = FUN_1044bd30((int)param_1 + 0x17d);
+      iVar1 = sd_csd_is_write_protected((int)param_1 + 0x17d);
       if (iVar1 == 1) {
         uVar2 = 1;
       }
@@ -435,7 +436,7 @@ void sdhc_reset_card_state(void *param_1)
 
 {
   sd_cid_clear((char *)((int)param_1 + 0x165));
-  zero_sixteen_bytes((char *)((int)param_1 + 0x17d));
+  sd_csd_clear((char *)((int)param_1 + 0x17d));
   sd_ocr_clear((char *)((int)param_1 + 0x161));
   sd_scr_clear((char *)((int)param_1 + 0x175));
   *(uint8_t *)((int)param_1 + 0xf8) = 0;
@@ -985,9 +986,9 @@ uint32_t sdhc_parse_csd_capacity_clock(void *param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = compute_sensor_pixel_count((char *)((int)param_1 + 0x17d));
+  uVar1 = sd_csd_get_sector_count((char *)((int)param_1 + 0x17d));
   *(uint32_t *)((int)param_1 + 0x14) = uVar1;
-  uVar1 = compute_scaled_lookup_value((char *)((int)param_1 + 0x17d));
+  uVar1 = sd_csd_get_max_clock_khz((char *)((int)param_1 + 0x17d));
   *(uint32_t *)((int)param_1 + 0xec) = uVar1;
   return 1;
 }

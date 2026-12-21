@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_csd_reg.h"
 #include "sd_cid_reg.h"
 
 #include "sd_activity_led_driver.h"
@@ -64,7 +65,7 @@ int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
     sd_ocr_new(&param_1->field_0x161);
     sd_cid_new(&param_1->field_0x165);
     sd_scr_new(&param_1->field_0x175);
-    zero_initialize_16_bytes_1044ba70(&param_1->field_0x17d);
+    sd_csd_new(&param_1->field_0x17d);
     initialize_lens_update_object(&param_1->field_0x190,4);
     alloc_and_zero_16_bytes_10446ee2((uint8_t *)&param_1->field_0x194);
     alloc_and_zero_16_bytes_10446ff8((uint8_t *)&param_1->field_0x1a4);
