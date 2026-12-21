@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_helper_on_field_16_104406dc(int param_1)
 
 {
-  test_flag_set(*(void **)(param_1 + 0x10));
+  gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)(param_1 + 0x10)));
   return;
 }

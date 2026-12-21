@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "sd_card_subsys_mgr.h"
 #include "irq_driver_base.h"
 #include "service_registry.h"
@@ -177,8 +178,8 @@ uint32_t sd_card_subsys_mgr_init_slot(SdCardSubsysMgr *self, int slot_idx)
     self->slot_locks[slot_idx] = lock;
 
     ret = call_helper_with_fixed_args_1044a9a0((char *)self->slot_locks[slot_idx]);
-    clear_flag3_with_notify(gpio_pin);
-    set_flag2_with_notify(gpio_pin);
+    gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)gpio_pin);
+    gpio_pin_driver_set_output((GpioPinDriver *)(void *)gpio_pin);
 
     initialize_36_byte_struct((uint32_t *)(void *)&cfg);
     cfg.clock_div = 0xc15cU;

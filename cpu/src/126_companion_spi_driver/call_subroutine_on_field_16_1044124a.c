@@ -13,9 +13,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_subroutine_on_field_16_1044124a(int param_1, uint32_t param_2)
 {
-  set_bit_in_mmio_register(*(uint32_t *)(param_1 + 0x10), (uint32_t)param_2);
+  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10)), (uint32_t)param_2);
   return;
 }

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 uint32_t send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int param_3,int param_4)
 
@@ -30,55 +31,55 @@ uint32_t send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int param_3,i
   uVar1 = (uint8_t)((uint)param_2 >> 8);
   uVar2 = (uint8_t)((uint)param_3 >> 8);
   if (param_3 == param_4) {
-    clear_flag_with_notify(*(void **)(param_1 + 0x34));
-    clear_flag_with_notify(*(void **)(param_1 + 0x38));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
     puVar4 = (uint8_t *)(param_1 + 0x14);
     *puVar4 = uVar1;
     *(uint8_t *)(param_1 + 0x15) = uVar5;
     ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1c) = *puVar4;
     *(uint8_t *)(param_1 + 0x1d) = *(uint8_t *)(param_1 + 0x15);
-    set_flag_with_notify(*(void **)(param_1 + 0x34));
-    set_flag_with_notify(*(void **)(param_1 + 0x38));
-    clear_flag_with_notify(*(void **)(param_1 + 0x34));
-    clear_flag_with_notify(*(void **)(param_1 + 0x38));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
     *puVar4 = uVar2;
     *(char *)(param_1 + 0x15) = (char)param_3;
     uVar3 = ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1e) = *puVar4;
     *(uint8_t *)(param_1 + 0x1f) = *(uint8_t *)(param_1 + 0x15);
-    set_flag_with_notify(*(void **)(param_1 + 0x34));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
   }
   else {
-    clear_flag_with_notify(*(void **)(param_1 + 0x34));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
     puVar4 = (uint8_t *)(param_1 + 0x14);
     *puVar4 = uVar1;
     *(uint8_t *)(param_1 + 0x15) = uVar5;
     ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1c) = *puVar4;
     *(uint8_t *)(param_1 + 0x1d) = *(uint8_t *)(param_1 + 0x15);
-    set_flag_with_notify(*(void **)(param_1 + 0x34));
-    clear_flag_with_notify(*(void **)(param_1 + 0x34));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
     *puVar4 = uVar2;
     *(char *)(param_1 + 0x15) = (char)param_3;
     ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1e) = *puVar4;
     *(uint8_t *)(param_1 + 0x1f) = *(uint8_t *)(param_1 + 0x15);
-    set_flag_with_notify(*(void **)(param_1 + 0x34));
-    clear_flag_with_notify(*(void **)(param_1 + 0x38));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
     *puVar4 = uVar1;
     *(uint8_t *)(param_1 + 0x15) = uVar5;
     ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1c) = *puVar4;
     *(uint8_t *)(param_1 + 0x1d) = *(uint8_t *)(param_1 + 0x15);
-    set_flag_with_notify(*(void **)(param_1 + 0x38));
-    clear_flag_with_notify(*(void **)(param_1 + 0x38));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
     *puVar4 = (char)((uint)param_4 >> 8);
     *(char *)(param_1 + 0x15) = (char)param_4;
     uVar3 = ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1e) = *puVar4;
     *(uint8_t *)(param_1 + 0x1f) = *(uint8_t *)(param_1 + 0x15);
   }
-  set_flag_with_notify(*(void **)(param_1 + 0x38));
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
   return uVar3;
 }

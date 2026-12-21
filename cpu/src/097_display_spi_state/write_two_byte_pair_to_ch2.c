@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 uint32_t write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
 
@@ -19,7 +20,7 @@ uint32_t write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
   else {
     iVar3 = 0x34;
   }
-  clear_flag_with_notify(*(void **)(iVar3 + param_1));
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(iVar3 + param_1)));
   pbVar2 = (byte *)(param_1 + 0x14);
   *pbVar2 = (byte)((uint)param_2 >> 8) | 0x80;
   *(char *)(param_1 + 0x15) = (char)param_2;
@@ -32,12 +33,12 @@ uint32_t write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
   else {
     iVar3 = 0x34;
   }
-  set_flag_with_notify(*(void **)(iVar3 + param_1));
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(iVar3 + param_1)));
   iVar3 = 0x34;
   if (param_3 == 0) {
     iVar3 = 0x38;
   }
-  clear_flag_with_notify(*(void **)(iVar3 + param_1));
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(iVar3 + param_1)));
   *pbVar2 = 0;
   *(uint8_t *)(param_1 + 0x15) = 0;
   uVar1 = ch2_buffer_xfer(param_1,pbVar2,2);
@@ -49,6 +50,6 @@ uint32_t write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
   else {
     iVar3 = 0x34;
   }
-  set_flag_with_notify(*(void **)(iVar3 + param_1));
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(iVar3 + param_1)));
   return uVar1;
 }

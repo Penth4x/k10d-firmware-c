@@ -13,15 +13,16 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void toggle_subobject_by_flag_1040fce6(cls_1059be70 *param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    clear_flag_with_notify((char*)(param_1) ->field_0x54);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x54));
   }
   else {
-    set_flag_with_notify((char*)(param_1) ->field_0x54);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x54));
   }
   return;
 }

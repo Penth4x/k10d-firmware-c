@@ -15,30 +15,31 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void toggle_object_subsystem_state(cls_1059be70 *param_1,int param_2)
 
 {
   if (param_2 == 0) {
     param_1->field_0x7d = 0;
-    clear_flag_with_notify((char*)(param_1) ->field_0x3c);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x3c));
     check_kernel_call_success_10459fea(0x1);
-    clear_flag_with_notify((char*)(param_1) ->field_0x60);
-    clear_flag3_with_notify((char*)(param_1) ->field_0x60);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x60));
+    gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x60));
     check_kernel_call_success_10459fea(0x1);
-    clear_flag_with_notify((char*)(param_1) ->field_0x40);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x40));
     if (param_1->field_0xbf != '\0') {
       check_kernel_call_success_10459fea(0x1);
-      clear_flag_with_notify((char*)(param_1) ->field_0x58);
+      gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x58));
     }
   }
   else if (param_1->field_0x7d == '\0') {
     param_1->field_0x7d = 1;
     if (param_1->field_0xbf != '\0') {
-      set_flag_with_notify((char*)(param_1) ->field_0x58);
+      gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x58));
       check_kernel_call_success_10459fea(0x1);
     }
-    set_flag_with_notify((char*)(param_1) ->field_0x40);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x40));
   }
   return;
 }

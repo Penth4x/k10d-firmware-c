@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 bool test_flag_clear_if_active(void *obj)
 
@@ -24,7 +25,7 @@ bool test_flag_clear_if_active(void *obj)
         result = false;
     }
     else {
-        result = test_flag_clear(sub_obj);
+        result = gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)sub_obj);
     }
     return result;
 }

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 bool test_flag_set_if_active(void *param_1)
 
@@ -24,7 +25,7 @@ bool test_flag_set_if_active(void *param_1)
     bVar1 = false;
   }
   else {
-    bVar1 = test_flag_set(*(void **)((int)param_1 + 0x10c));
+    bVar1 = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)((int)param_1 + 0x10c)));
   }
   return bVar1;
 }

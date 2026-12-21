@@ -13,9 +13,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_helper_on_field_0x18_10440856(int param_1, uint32_t param_2)
 {
-  set_bit_in_pointer_target(*(uint32_t *)(param_1 + 0x18), (uint32_t)param_2);
+  gpio_pin_driver_write_dir((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x18)), (uint32_t)param_2);
   return;
 }

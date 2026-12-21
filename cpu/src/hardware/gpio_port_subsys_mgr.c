@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "gpio_port_subsys_mgr.h"
 
 typedef struct GpioPinCfg {
@@ -104,7 +105,7 @@ uint32_t gpio_port_subsys_mgr_init_pins(GpioPortSubsysMgr *self)
     for (i = 0U; i < 9U; i++) {
         forward_three_args_to_helper_10459d64(&self->locks[i], 1, 0x1f);
     }
-    alloc_and_zero_32_bytes((void *)&cfg);
+    gpio_pin_config_new((GpioPinConfig *)(void *)(uintptr_t)((void *)&cfg));
 
     for (i = 0U; i < 16U; i++) {
         uint32_t bit;
@@ -123,7 +124,7 @@ uint32_t gpio_port_subsys_mgr_init_pins(GpioPortSubsysMgr *self)
             ServiceBase *drv;
             cfg.bit_mask = (uint8_t)(1U << bit);
             cfg.service_id = svc_id_table[pin_idx];
-            drv = (ServiceBase *)(void *)cls_105a023c_new((cls_105a023c *)0, (void *)&cfg);
+            drv = (ServiceBase *)(void *)gpio_pin_driver_new((GpioPinDriver *)0, (const GpioPinConfig *)(const void *)(uintptr_t)((void *)&cfg));
             self->pins[pin_idx] = drv;
             if (drv != (ServiceBase *)0) {
                 ret = drv_vcall_init(drv);
@@ -132,7 +133,7 @@ uint32_t gpio_port_subsys_mgr_init_pins(GpioPortSubsysMgr *self)
         }
     }
 
-    free_heap_block_if_flagged_10439b6a(&cfg, 2U);
+    gpio_pin_config_delete((GpioPinConfig *)(void *)&cfg, 2U);
     return ret;
 }
 

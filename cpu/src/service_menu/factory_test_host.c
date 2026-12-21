@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "irq_driver_base.h"
 #include "rtos_heap_pool.h"
 #include "rtos_task.h"
@@ -296,7 +297,7 @@ uint8_t factory_test_host_check_pin(FactoryTestHost *self)
     self->pin_active = 0;
   }
   else {
-    pin_set = test_flag_set(self->jig_pin_drv);
+    pin_set = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)self->jig_pin_drv);
     self->pin_active = pin_set ? 1 : 0;
   }
   return self->pin_active;
@@ -757,8 +758,8 @@ void factory_test_host_init_jig_pins(FactoryTestHost *self)
 void factory_test_host_cfg_pin_input(FactoryTestHost *self)
 
 {
-  clear_flag2_with_notify(self->jig_pin_drv);
-  clear_flag3_with_notify(self->jig_pin_drv);
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)self->jig_pin_drv);
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)self->jig_pin_drv);
   return;
 }
 
@@ -776,7 +777,7 @@ void factory_test_host_cfg_pin_input(FactoryTestHost *self)
 void factory_test_host_read_ack_pin(FactoryTestHost *self)
 
 {
-  test_flag_set((void *)(uintptr_t)self->jig_ack_drv);
+  gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->jig_ack_drv));
   return;
 }
 
@@ -787,7 +788,7 @@ void factory_test_host_read_ack_pin(FactoryTestHost *self)
 void factory_test_host_set_ack_pin(FactoryTestHost *self)
 
 {
-  set_flag_with_notify((void *)(uintptr_t)self->jig_ack_drv);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_ack_drv));
   return;
 }
 
@@ -798,7 +799,7 @@ void factory_test_host_set_ack_pin(FactoryTestHost *self)
 void factory_test_host_clear_ack_pin(FactoryTestHost *self)
 
 {
-  clear_flag_with_notify((void *)(uintptr_t)self->jig_ack_drv);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_ack_drv));
   return;
 }
 
@@ -817,8 +818,8 @@ void factory_test_host_clear_ack_pin(FactoryTestHost *self)
 void factory_test_host_cfg_ack_input(FactoryTestHost *self)
 
 {
-  clear_flag2_with_notify((void *)(uintptr_t)self->jig_ack_drv);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_ack_drv);
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_ack_drv));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_ack_drv));
   return;
 }
 
@@ -837,8 +838,8 @@ void factory_test_host_cfg_ack_input(FactoryTestHost *self)
 void factory_test_host_cfg_ack_output(FactoryTestHost *self)
 
 {
-  set_flag2_with_notify((void *)(uintptr_t)self->jig_ack_drv);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_ack_drv);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_ack_drv));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_ack_drv));
   return;
 }
 
@@ -851,7 +852,7 @@ uint factory_test_host_read_rdy_pin(FactoryTestHost *self)
 {
   bool bVar1;
   
-  bVar1 = test_flag_set((void *)(uintptr_t)self->jig_rdy_drv);
+  bVar1 = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->jig_rdy_drv));
   return (uint)bVar1;
 }
 
@@ -869,7 +870,7 @@ uint factory_test_host_read_rdy_pin(FactoryTestHost *self)
 void factory_test_host_set_rdy_pin(FactoryTestHost *self)
 
 {
-  set_flag_with_notify((void *)(uintptr_t)self->jig_rdy_drv);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_rdy_drv));
   return;
 }
 
@@ -880,7 +881,7 @@ void factory_test_host_set_rdy_pin(FactoryTestHost *self)
 void factory_test_host_clear_rdy_pin(FactoryTestHost *self)
 
 {
-  clear_flag_with_notify((void *)(uintptr_t)self->jig_rdy_drv);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_rdy_drv));
   return;
 }
 
@@ -898,8 +899,8 @@ void factory_test_host_clear_rdy_pin(FactoryTestHost *self)
 void factory_test_host_cfg_rdy_input(FactoryTestHost *self)
 
 {
-  clear_flag2_with_notify((void *)(uintptr_t)self->jig_rdy_drv);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_rdy_drv);
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_rdy_drv));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_rdy_drv));
   return;
 }
 
@@ -918,8 +919,8 @@ void factory_test_host_cfg_rdy_input(FactoryTestHost *self)
 void factory_test_host_cfg_rdy_output(FactoryTestHost *self)
 
 {
-  set_flag2_with_notify((void *)(uintptr_t)self->jig_rdy_drv);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_rdy_drv);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_rdy_drv));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_rdy_drv));
   return;
 }
 
@@ -936,7 +937,7 @@ void factory_test_host_cfg_rdy_output(FactoryTestHost *self)
 void factory_test_host_read_result_pin(FactoryTestHost *self)
 
 {
-  test_flag_set((void *)(uintptr_t)self->jig_result_drv);
+  gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->jig_result_drv));
   return;
 }
 
@@ -954,7 +955,7 @@ void factory_test_host_read_result_pin(FactoryTestHost *self)
 void factory_test_host_set_result_pin(FactoryTestHost *self)
 
 {
-  set_flag_with_notify((void *)(uintptr_t)self->jig_result_drv);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_result_drv));
   return;
 }
 
@@ -972,7 +973,7 @@ void factory_test_host_set_result_pin(FactoryTestHost *self)
 void factory_test_host_clear_result_pin(FactoryTestHost *self)
 
 {
-  clear_flag_with_notify((void *)(uintptr_t)self->jig_result_drv);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_result_drv));
   return;
 }
 
@@ -991,8 +992,8 @@ void factory_test_host_clear_result_pin(FactoryTestHost *self)
 void factory_test_host_cfg_result_input(FactoryTestHost *self)
 
 {
-  clear_flag2_with_notify((void *)(uintptr_t)self->jig_result_drv);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_result_drv);
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_result_drv));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_result_drv));
   return;
 }
 
@@ -1011,8 +1012,8 @@ void factory_test_host_cfg_result_input(FactoryTestHost *self)
 void factory_test_host_cfg_result_output(FactoryTestHost *self)
 
 {
-  set_flag2_with_notify((void *)(uintptr_t)self->jig_result_drv);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_result_drv);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_result_drv));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_result_drv));
   return;
 }
 
@@ -1032,16 +1033,16 @@ void factory_test_host_cfg_result_output(FactoryTestHost *self)
 void factory_test_host_cfg_bus_input(FactoryTestHost *self)
 
 {
-  clear_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[0]);
-  clear_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[1]);
-  clear_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[2]);
-  clear_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[3]);
-  clear_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[4]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[0]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[1]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[2]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[3]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[4]);
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[0]));
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[1]));
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[2]));
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[3]));
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[4]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[0]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[1]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[2]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[3]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[4]));
   return;
 }
 
@@ -1061,16 +1062,16 @@ void factory_test_host_cfg_bus_input(FactoryTestHost *self)
 void factory_test_host_cfg_bus_output(FactoryTestHost *self)
 
 {
-  set_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[0]);
-  set_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[1]);
-  set_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[2]);
-  set_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[3]);
-  set_flag2_with_notify((void *)(uintptr_t)self->jig_bit_drv[4]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[0]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[1]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[2]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[3]);
-  clear_flag3_with_notify((void *)(uintptr_t)self->jig_bit_drv[4]);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[0]));
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[1]));
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[2]));
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[3]));
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[4]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[0]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[1]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[2]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[3]));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[4]));
   return;
 }
 
@@ -1096,29 +1097,29 @@ byte factory_test_host_read_bus_bits(FactoryTestHost *self)
   bool bVar5;
   bool bVar6;
   
-  bVar5 = test_flag_set((void *)(uintptr_t)self->jig_bit_drv[0]);
-  bVar6 = test_flag_set((void *)(uintptr_t)self->jig_bit_drv[1]);
+  bVar5 = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[0]));
+  bVar6 = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[1]));
   if (bVar6) {
     bVar1 = 2;
   }
   else {
     bVar1 = 0;
   }
-  bVar6 = test_flag_set((void *)(uintptr_t)self->jig_bit_drv[2]);
+  bVar6 = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[2]));
   if (bVar6) {
     bVar2 = 4;
   }
   else {
     bVar2 = 0;
   }
-  bVar6 = test_flag_set((void *)(uintptr_t)self->jig_bit_drv[3]);
+  bVar6 = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[3]));
   if (bVar6) {
     bVar3 = 8;
   }
   else {
     bVar3 = 0;
   }
-  bVar6 = test_flag_set((void *)(uintptr_t)self->jig_bit_drv[4]);
+  bVar6 = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->jig_bit_drv[4]));
   if (bVar6) {
     bVar4 = 0x10;
   }
@@ -1135,11 +1136,11 @@ byte factory_test_host_read_bus_bits(FactoryTestHost *self)
 void factory_test_host_write_bus_bits(FactoryTestHost *self,uint bits)
 
 {
-  set_bit_in_mmio_register(self->jig_bit_drv[0],(bits & 1) != 0);
-  set_bit_in_mmio_register(self->jig_bit_drv[1],(bits & 2) != 0);
-  set_bit_in_mmio_register(self->jig_bit_drv[2],(bits & 4) != 0);
-  set_bit_in_mmio_register(self->jig_bit_drv[3],(bits & 8) != 0);
-  set_bit_in_mmio_register(self->jig_bit_drv[4],(bits & 0x10) != 0);
+  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(self->jig_bit_drv[0]), (bits & 1) != 0);
+  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(self->jig_bit_drv[1]), (bits & 2) != 0);
+  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(self->jig_bit_drv[2]), (bits & 4) != 0);
+  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(self->jig_bit_drv[3]), (bits & 8) != 0);
+  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(self->jig_bit_drv[4]), (bits & 0x10) != 0);
   return;
 }
 

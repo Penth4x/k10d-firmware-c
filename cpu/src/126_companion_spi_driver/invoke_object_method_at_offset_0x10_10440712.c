@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void invoke_object_method_at_offset_0x10_10440712(void *sub_obj)
 
 {
   /* flag-object pointer stored at sub_obj + 0x10 (struct type not yet recovered) */
   void *flag_obj = *(void **)((int)sub_obj + 0x10);
-  set_flag2_with_notify(flag_obj);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)flag_obj);
   return;
 }

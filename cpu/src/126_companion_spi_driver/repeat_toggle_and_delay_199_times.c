@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void repeat_toggle_and_delay_199_times(void *param_1)
 
@@ -22,25 +23,25 @@ void repeat_toggle_and_delay_199_times(void *param_1)
   
   iVar1 = 199;
   do {
-    clear_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    set_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    clear_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    set_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    clear_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    set_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    clear_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    set_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    clear_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
-    set_flag_with_notify(*(void **)((int)param_1 + 0x108));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x108)));
     write_buffer_via_virtual_io(param_1,1000);
     iVar1 = iVar1 + -1;
   } while (-1 < iVar1);

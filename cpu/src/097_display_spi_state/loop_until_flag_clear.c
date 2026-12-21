@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void loop_until_flag_clear(cls_1059be70 *param_1)
 
@@ -21,9 +22,9 @@ void loop_until_flag_clear(cls_1059be70 *param_1)
   do {
     param_1->field_0x10 = 1;
     check_kernel_call_success_10459fea(0x4);
-    set_flag3_with_notify((char*)(param_1) ->field_0x60);
+    gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x60));
     check_kernel_call_success_10459fea(0x2);
-    set_flag_with_notify((char*)(param_1) ->field_0x3c);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x3c));
     send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0),(uint32_t)(0),(int)(1));
     write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x1400),(int)(1));
     param_1->field_0xbc = (char)((int)(uint)(byte)param_1->field_0x1e >> 6);

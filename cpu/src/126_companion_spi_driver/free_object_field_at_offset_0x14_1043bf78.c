@@ -12,12 +12,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void free_object_field_at_offset_0x14_1043bf78(int param_1)
 
 {
   if (*(void **)(param_1 + 0x14) != 0) {
-    set_flag_with_notify(*(void **)(param_1 + 0x14));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
   }
   return;
 }

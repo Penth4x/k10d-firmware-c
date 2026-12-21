@@ -13,13 +13,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void clear_flag_if_active(void *obj)
 
 {
   void *companion = *(void **)((int)obj + 0x10c);
   if (companion != 0) {
-    clear_flag2_with_notify(companion);
+    gpio_pin_driver_set_input((GpioPinDriver *)(void *)companion);
   }
   return;
 }

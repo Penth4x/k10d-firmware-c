@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
 #include "cpucom_msg.h"
 #include "cpucom_spi_driver.h"
@@ -173,8 +174,8 @@ void cpucom_spi_driver_reset_hw(CpucomSpiDriver *self)
   call_helper_on_offset_0x10(self->spi_hw);
   call_subroutine_on_field_0x10(self->spi_hw);
   clear_low_bit_at_offset_0x20(self->spi_hw);
-  clear_flag_with_notify(self->gpio_cs);
-  set_flag2_with_notify(self->gpio_cs);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->gpio_cs);
 
   /* Virtual call: vtable entry [12] on gpio_req */
   vtbl_ptr = *(int *)((char *)self->gpio_req + 4);
@@ -298,14 +299,14 @@ uint32_t cpucom_spi_xfer(CpucomSpiDriver *self, CpucomMsg *tx_msg, CpucomMsg *rx
   cpucom_spi_timer_start(self, 0x32);
   byte_val = cpucom_msg_get_cmd(tx_msg);
   spi_write_byte(self->spi_hw, byte_val);
-  set_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
   cpucom_spi_wait_handshake(self);
   byte_val = spi_read_byte(self->spi_hw);
   cpucom_msg_set_cmd(rx_msg, byte_val);
   cpucom_spi_wait_req_high(self);
   ok = cpucom_handshake_ok(self);
   if (ok) {
-    clear_flag_with_notify(self->gpio_cs);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
     cpucom_spi_set_phase(self, 2);
     tx_len = cpucom_msg_get_data_len(tx_msg);
     if (0xfe < tx_len) {
@@ -316,7 +317,7 @@ uint32_t cpucom_spi_xfer(CpucomSpiDriver *self, CpucomMsg *tx_msg, CpucomMsg *rx
     ok = cpucom_handshake_ok(self);
     if (ok) {
       spi_write_byte(self->spi_hw, (char)tx_len);
-      set_flag_with_notify(self->gpio_cs);
+      gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
       cpucom_spi_wait_handshake(self);
       rx_raw_len = spi_read_byte(self->spi_hw);
       rx_len = 0;
@@ -336,7 +337,7 @@ uint32_t cpucom_spi_xfer(CpucomSpiDriver *self, CpucomMsg *tx_msg, CpucomMsg *rx
       idx = 0;
       if ((ok) && (total_len != 0)) {
         do {
-          clear_flag_with_notify(self->gpio_cs);
+          gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
           cpucom_spi_wait_req_low(self);
           ok = cpucom_handshake_ok(self);
           if (ok) {
@@ -347,7 +348,7 @@ uint32_t cpucom_spi_xfer(CpucomSpiDriver *self, CpucomMsg *tx_msg, CpucomMsg *rx
               byte_val = 0;
             }
             spi_write_byte(self->spi_hw, byte_val);
-            set_flag_with_notify(self->gpio_cs);
+            gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
             cpucom_spi_wait_handshake(self);
             byte_val = spi_read_byte(self->spi_hw);
             if (idx < rx_len) {
@@ -399,14 +400,14 @@ uint32_t cpucom_spi_transaction(CpucomSpiDriver *self, uint cmd, const uint8_t *
   cpucom_spi_set_phase(self, 1);
   cpucom_spi_timer_start(self, 0x32);
   spi_write_byte(self->spi_hw, (char)cmd);
-  set_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
   cpucom_spi_wait_handshake(self);
   byte_val = spi_read_byte(self->spi_hw);
   *rx_cmd_out = byte_val;
   cpucom_spi_wait_req_high(self);
   ok = cpucom_handshake_ok(self);
   if (ok) {
-    clear_flag_with_notify(self->gpio_cs);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
     cpucom_spi_set_phase(self, 2);
     if (0xfe < tx_len) {
       tx_len = 0;
@@ -416,7 +417,7 @@ uint32_t cpucom_spi_transaction(CpucomSpiDriver *self, uint cmd, const uint8_t *
     ok = cpucom_handshake_ok(self);
     if (ok) {
       spi_write_byte(self->spi_hw, (char)tx_len);
-      set_flag_with_notify(self->gpio_cs);
+      gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
       cpucom_spi_wait_handshake(self);
       rx_raw_len = spi_read_byte(self->spi_hw);
       rx_len = 0;
@@ -434,7 +435,7 @@ uint32_t cpucom_spi_transaction(CpucomSpiDriver *self, uint cmd, const uint8_t *
       idx = 0;
       if ((ok) && (total_len != 0)) {
         do {
-          clear_flag_with_notify(self->gpio_cs);
+          gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
           cpucom_spi_wait_req_low(self);
           ok = cpucom_handshake_ok(self);
           if (ok) {
@@ -445,7 +446,7 @@ uint32_t cpucom_spi_transaction(CpucomSpiDriver *self, uint cmd, const uint8_t *
               byte_val = 0;
             }
             spi_write_byte(self->spi_hw, byte_val);
-            set_flag_with_notify(self->gpio_cs);
+            gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
             cpucom_spi_wait_handshake(self);
             byte_val = spi_read_byte(self->spi_hw);
             if (idx < rx_len) {
@@ -463,7 +464,7 @@ uint32_t cpucom_spi_transaction(CpucomSpiDriver *self, uint cmd, const uint8_t *
   set_bit_9_in_word_at_offset_0x20(self->spi_hw);
   cpucom_spi_set_phase(self, 0xffff);
   cpucom_spi_timer_stop(self);
-  clear_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
   /* the transaction status: stock returns what cpucom_spi_get_error returns (its last call) */
   return cpucom_spi_get_error(self);
 }
@@ -491,7 +492,7 @@ uint32_t cpucom_spi_write_block(CpucomSpiDriver *self, uint32_t cmd, const uint8
   cpucom_spi_set_phase(self, 1);
   cpucom_spi_timer_stop(self);
   spi_write_byte(self->spi_hw, (uint8_t)cmd);
-  set_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
   cpucom_spi_wait_handshake(self);
   spi_read_byte(self->spi_hw);
   cpucom_spi_wait_req_high(self);
@@ -500,12 +501,12 @@ uint32_t cpucom_spi_write_block(CpucomSpiDriver *self, uint32_t cmd, const uint8
   idx = 0;
   if ((ok) && (len != 0)) {
     do {
-      clear_flag_with_notify(self->gpio_cs);
+      gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
       cpucom_spi_wait_req_low(self);
       ok = cpucom_handshake_ok(self);
       if (ok) {
         spi_write_byte(self->spi_hw, tx_buf[idx]);
-        set_flag_with_notify(self->gpio_cs);
+        gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
         cpucom_spi_wait_handshake(self);
         spi_read_byte(self->spi_hw);
         cpucom_spi_wait_req_high(self);
@@ -517,7 +518,7 @@ uint32_t cpucom_spi_write_block(CpucomSpiDriver *self, uint32_t cmd, const uint8
   }
   set_bit_9_in_word_at_offset_0x20(self->spi_hw);
   cpucom_spi_set_phase(self, 0xffff);
-  clear_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
   return cpucom_spi_get_error(self);
 }
 
@@ -548,7 +549,7 @@ uint32_t cpucom_spi_read_block(CpucomSpiDriver *self, uint expected_cmd, uint8_t
   cpucom_spi_set_phase(self, 1);
   cpucom_spi_timer_stop(self);
   spi_write_byte(self->spi_hw, 0);
-  set_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
   cpucom_spi_wait_handshake(self);
   rx_cmd = spi_read_byte(self->spi_hw);
   cpucom_spi_wait_req_high(self);
@@ -562,12 +563,12 @@ uint32_t cpucom_spi_read_block(CpucomSpiDriver *self, uint expected_cmd, uint8_t
     idx = 0;
     if ((ok) && (len != 0)) {
       do {
-        clear_flag_with_notify(self->gpio_cs);
+        gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
         cpucom_spi_wait_req_low(self);
         ok = cpucom_handshake_ok(self);
         if (ok) {
           spi_write_byte(self->spi_hw, 0);
-          set_flag_with_notify(self->gpio_cs);
+          gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
           cpucom_spi_wait_handshake(self);
           byte_val = spi_read_byte(self->spi_hw);
           rx_buf[idx] = byte_val;
@@ -581,7 +582,7 @@ uint32_t cpucom_spi_read_block(CpucomSpiDriver *self, uint expected_cmd, uint8_t
   }
   set_bit_9_in_word_at_offset_0x20(self->spi_hw);
   cpucom_spi_set_phase(self, 0xffff);
-  clear_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
   return cpucom_spi_get_error(self);
 }
 
@@ -876,7 +877,7 @@ void cpucom_spi_hw_op_14_b(CpucomSpiDriver *self)
 void cpucom_spi_cs_deassert(CpucomSpiDriver *self)
 {
   call_kernel_with_short_id(self->lock);
-  clear_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_cs);
   check_kernel_call_success_10459d88(self->lock);
 }
 
@@ -896,7 +897,7 @@ void cpucom_spi_cs_deassert(CpucomSpiDriver *self)
 void cpucom_spi_cs_assert(CpucomSpiDriver *self)
 {
   call_kernel_with_short_id(self->lock);
-  set_flag_with_notify(self->gpio_cs);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_cs);
   check_kernel_call_success_10459d88(self->lock);
 }
 
@@ -916,7 +917,7 @@ void cpucom_spi_cs_assert(CpucomSpiDriver *self)
 void cpucom_spi_cs_set_mode(CpucomSpiDriver *self)
 {
   call_kernel_with_short_id(self->lock);
-  set_flag2_with_notify(self->gpio_cs);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->gpio_cs);
   check_kernel_call_success_10459d88(self->lock);
 }
 

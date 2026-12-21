@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_subobject_at_offset_0x14_104400ee(int param_1)
 
 {
-  set_flag2_with_notify(*(void **)(param_1 + 0x14));
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
   return;
 }

@@ -25,6 +25,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "rtos_task.h"
 #include "key_record.h"
 #include "cpucom_button_status.h"
@@ -146,9 +147,9 @@ uint32_t screen_mgr_init_task(ScreenManager *self)
  * @end */
 uint32_t screen_mgr_reset_refs(ScreenManager *self)
 {
-  clear_flag2_with_notify(self->refs[0]);
-  clear_flag2_with_notify(self->refs[1]);
-  clear_flag2_with_notify(self->refs[2]);
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(self->refs[0]));
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(self->refs[1]));
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(self->refs[2]));
   self->active_flag = 1;
   return 1;
 }
@@ -556,7 +557,7 @@ void screen_mgr_forward_input(ScreenManager *self, uint32_t key_rec)
  * @end */
 uint gpio_input_item_2b(ScreenManager *self)
 {
-  return (uint)test_flag_clear(self->refs[0]);
+  return (uint)gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)(uintptr_t)(self->refs[0]));
 }
 
 /* @k10d gpio_input_item_2c @ 0x1046be3e
@@ -565,7 +566,7 @@ uint gpio_input_item_2b(ScreenManager *self)
  * @end */
 uint gpio_input_item_2c(ScreenManager *self)
 {
-  return (uint)test_flag_clear(self->refs[1]);
+  return (uint)gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)(uintptr_t)(self->refs[1]));
 }
 
 /* @k10d gpio_input_item_2d @ 0x1046be50
@@ -574,5 +575,5 @@ uint gpio_input_item_2c(ScreenManager *self)
  * @end */
 uint gpio_input_item_2d(ScreenManager *self)
 {
-  return (uint)test_flag_clear(self->refs[2]);
+  return (uint)gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)(uintptr_t)(self->refs[2]));
 }

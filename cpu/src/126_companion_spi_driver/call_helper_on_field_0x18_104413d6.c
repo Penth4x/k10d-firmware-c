@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_helper_on_field_0x18_104413d6(int param_1)
 
 {
-  set_flag_with_notify(*(void **)(param_1 + 0x18));
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x18)));
   return;
 }

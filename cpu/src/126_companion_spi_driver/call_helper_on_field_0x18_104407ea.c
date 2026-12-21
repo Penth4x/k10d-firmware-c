@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_helper_on_field_0x18_104407ea(void *obj)
 
 {
   void *spi_block = *(void **)((int)obj + 0x18);
-  set_flag3_with_notify(spi_block);
+  gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)spi_block);
   return;
 }

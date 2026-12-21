@@ -24,6 +24,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "rtos_heap_pool.h"
 #include "media_root_mgr.h"
 #include "sdfs_locked.h"
@@ -387,7 +388,7 @@ uint32_t fwupdater_flash_factory_main(FwUpdater *self)
     fwupdater_alloc_mem_pools(self);
     fwupdater_reset_spi_hw(self);
     fwupdater_isp_enter_timeout(self, RAMFLASH_TARGET_MAIN);
-    set_flag_with_notify(self->notify_obj);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->notify_obj);
 
     /* [3] Load image from SD into SDRAM. */
     ok = fwupdater_load_kb_main(self, _DAT_800042c0/*SDRAM*/);
@@ -453,7 +454,7 @@ uint32_t fwupdater_flash_factory_companion(FwUpdater *self)
   fwupdater_alloc_mem_pools(self);
   fwupdater_reset_spi_hw(self);
   fwupdater_isp_enter_wait(self, RAMFLASH_TARGET_COMPANION);
-  set_flag_with_notify(self->notify_obj);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->notify_obj);
 
   /* [3] Load image from SD into SDRAM. */
   ok = fwupdater_load_kb_companion(self, _DAT_800042c0/*SDRAM*/);
@@ -526,7 +527,7 @@ uint32_t fwupdater_flash_factory_both(FwUpdater *self)
     fwupdater_alloc_mem_pools(self);
     fwupdater_reset_spi_hw(self);
     fwupdater_isp_enter_wait(self, RAMFLASH_TARGET_BOTH);
-    set_flag_with_notify(self->notify_obj);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->notify_obj);
 
     /* [3] Load image from SD into SDRAM. */
     ok = fwupdater_load_kb_both(self, _DAT_800042c0/*SDRAM*/);
@@ -604,7 +605,7 @@ uint32_t fwupdater_flash_user_main(FwUpdater *self)
     fwupdater_alloc_mem_pools(self);
     fwupdater_reset_spi_hw(self);
     fwupdater_isp_enter_wait(self, RAMFLASH_TARGET_MAIN);
-    set_flag_with_notify(self->notify_obj);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->notify_obj);
 
     /* [3] Load image from SD into SDRAM. */
     ok = fwupdater_load_user_main(self, _DAT_800042c0/*SDRAM*/);
@@ -679,7 +680,7 @@ uint32_t fwupdater_flash_user_companion(FwUpdater *self)
   fwupdater_alloc_mem_pools(self);
   fwupdater_reset_spi_hw(self);
   fwupdater_isp_enter_wait(self, RAMFLASH_TARGET_COMPANION);
-  set_flag_with_notify(self->notify_obj);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->notify_obj);
 
   /* [3] Load image from SD into SDRAM. */
   ok = fwupdater_load_user_companion(self, _DAT_800042c0/*SDRAM*/);
@@ -758,7 +759,7 @@ uint32_t fwupdater_flash_user_both(FwUpdater *self)
     fwupdater_alloc_mem_pools(self);
     fwupdater_reset_spi_hw(self);
     fwupdater_isp_enter_wait(self, RAMFLASH_TARGET_BOTH);
-    set_flag_with_notify(self->notify_obj);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->notify_obj);
 
     /* [3] Load image from SD into SDRAM. */
     ok = fwupdater_load_user_both(self, _DAT_800042c0/*SDRAM*/);
@@ -886,7 +887,7 @@ uint32_t fwupdater_flash_companion_blocks(FwUpdater *self, int target, int mode)
  * @end */
 uint fwupdater_is_factory_mode(FwUpdater *self)
 {
-  return (uint)test_flag_clear(self->mode_flag_obj);
+  return (uint)gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)self->mode_flag_obj);
 }
 
 /* @k10d fwupdater_is_cpucom_ready @ 0x10468608

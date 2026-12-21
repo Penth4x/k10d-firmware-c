@@ -3370,11 +3370,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a023c_delete
+	.DATA.L	_gpio_pin_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_cpucom_rx_handler_idle_stub
+	.DATA.L	_gpio_pin_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_obj_flag_1c_get
+	.DATA.L	_gpio_pin_driver_is_valid
 	.SECTION	VT_105a0468, CONST, LOCATE=0x105a0468
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_helper_on_field_2c_10443e3c(cls_105a0f08 *obj)
 
 {
   /* Forward the object's field_0x1c (a 32-bit pointer) to the notify helper. */
-  set_flag_with_notify((void *)obj->field_0x1c);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)obj->field_0x1c));
   return;
 }

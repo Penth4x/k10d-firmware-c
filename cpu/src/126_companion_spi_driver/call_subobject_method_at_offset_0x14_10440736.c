@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_subobject_method_at_offset_0x14_10440736(void *subobject)
 
 {
   void *spi_block = *(void **)((int)subobject + 0x14);
-  set_flag3_with_notify(spi_block);
+  gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)spi_block);
   return;
 }

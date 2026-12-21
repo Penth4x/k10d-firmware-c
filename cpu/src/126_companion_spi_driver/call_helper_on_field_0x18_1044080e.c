@@ -11,11 +11,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_helper_on_field_0x18_1044080e(void *obj)
 
 {
   void *field_0x18 = *(void **)((int)obj + 0x18);
-  clear_flag_with_notify(field_0x18);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)field_0x18);
   return;
 }

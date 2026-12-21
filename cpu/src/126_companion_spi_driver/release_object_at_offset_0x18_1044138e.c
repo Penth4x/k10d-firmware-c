@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void release_object_at_offset_0x18_1044138e(int param_1)
 
 {
-  clear_flag3_with_notify(*(void **)(param_1 + 0x18));
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x18)));
   return;
 }

@@ -14,6 +14,7 @@
 #include "globals.h"
 
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "osd_display_driver.h"
 
 #include "osd_triple_buffer.h"
@@ -86,7 +87,7 @@ uint32_t osd_blitter_configure_readout(void *disp_ctx,int mode,int submode)
   uVar1 = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx));
   frame_.uStack_20 = 1;
   if (submode == 0) {
-    bVar2 = test_flag_set(*(void **)((char *)disp_ctx + 0x1c));
+    bVar2 = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)((char *)disp_ctx + 0x1c)));
     if (bVar2) {
       osd_display_driver_set_mode_lcd((OsdDisplayDriver *)(uintptr_t)((int)disp_ctx),uVar1,frame_.iStack_88);
     }

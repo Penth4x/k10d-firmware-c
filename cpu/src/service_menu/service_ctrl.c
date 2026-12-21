@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
 #include "rtos_heap_pool.h"
 #include "cpucom_cam_ctrl_mgr.h"
@@ -284,7 +285,7 @@ uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2)
   counter = self->blink_counter;
   if (counter == (counter - ((int)counter >> 0x1f) & 0xfffffffe)) {
     /* Even step: increment ramp */
-    set_flag_with_notify(self->blink_flag);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->blink_flag);
     step = (int)self->blink_counter;
     if (step < 0x14) {
       timeout = 0x14;
@@ -294,7 +295,7 @@ uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2)
     }
     else {
       if (99 < step) {
-        set_flag_with_notify(self->blink_flag);
+        gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->blink_flag);
         set_flg_obj(self->done_flg, 0x2);
         goto done;
       }
@@ -303,7 +304,7 @@ uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2)
   }
   else {
     /* Odd step: decrement ramp */
-    clear_flag_with_notify(self->blink_flag);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->blink_flag);
     step = (int)self->blink_counter;
     if (step < 0x14) {
       timeout = 10;
@@ -313,7 +314,7 @@ uint32_t svc_ctrl_on_blink_timer_0x2d(ServiceCtrl *self, int arg2)
     }
     else {
       if (99 < step) {
-        set_flag_with_notify(self->blink_flag);
+        gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->blink_flag);
         set_flg_obj(self->done_flg, 0x2);
         goto done;
       }
@@ -1707,7 +1708,7 @@ void svc_diag_set_indicator_b_mmio(ServiceCtrl *self, int arg2)
   cpucom_cam_cmd_0x84((CpucomCameraChannel *)(uintptr_t)(self->diag_ctrl), val);
   sram_buf = (void *)service_registry_get_instance();
   val = service_registry_lookup(sram_buf, 0x7f);
-  set_bit_in_mmio_register(val, arg2);
+  gpio_pin_driver_write_data((GpioPinDriver *)(void *)val, arg2);
 }
 
 /* @k10d svc_diag_set_indicator_c @ 0x1046fd9e
@@ -2147,15 +2148,15 @@ uint32_t svc_run_blink_ramp_sequence(ServiceCtrl *self)
 
   timer_obj_a = (void *)service_registry_get_instance();
   timer_obj_a = (void *)service_registry_lookup(timer_obj_a, 0x31);
-  set_flag_with_notify(timer_obj_a);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)timer_obj_a);
   check_kernel_call_success_10459fea(0xa);
 
   timer_obj_b = (void *)service_registry_get_instance();
   timer_obj_b = (void *)service_registry_lookup(timer_obj_b, 0x32);
-  set_flag_with_notify(timer_obj_b);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)timer_obj_b);
   check_kernel_call_success_10459fea(0xa);
 
-  set_flag2_with_notify(self->blink_flag);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->blink_flag);
   eventflag_clr_flg(self->done_flg, 2);
   self->blink_counter = 0;
 
@@ -2168,11 +2169,11 @@ uint32_t svc_run_blink_ramp_sequence(ServiceCtrl *self)
   blink_timer_stop_ramp(self);
 
   check_kernel_call_success_10459fea(0x3e8);
-  clear_flag_with_notify(self->blink_flag);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->blink_flag);
   check_kernel_call_success_10459fea(0xa);
-  clear_flag_with_notify(timer_obj_b);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)timer_obj_b);
   check_kernel_call_success_10459fea(0xa);
-  clear_flag_with_notify(timer_obj_a);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)timer_obj_a);
   return 1;
 }
 

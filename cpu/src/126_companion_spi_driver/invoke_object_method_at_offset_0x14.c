@@ -12,10 +12,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void invoke_object_method_at_offset_0x14(void *parent)
 
 {
   /* extract the sub-object pointer stored at parent+0x14 and dispatch clear_flag2 on it */
-  clear_flag2_with_notify(*(void **)((int)parent + 0x14));
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)parent + 0x14)));
 }

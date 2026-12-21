@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "rtos_heap_pool.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
@@ -271,7 +272,7 @@ void dbg_lcd_console_set_bg_color(uint param_1)
 void dbg_lcd_console_set_mode_lcd(void)
 
 {
-  set_flag_with_notify((void *)pvRam800102c8);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)pvRam800102c8));
   write_fixed_register_values_10446024(uRam800102c0);
   call_subroutine_with_0x8000(_DAT_800102bc/*SDRAM*/);
   return;
@@ -293,7 +294,7 @@ void dbg_lcd_console_set_mode_lcd(void)
 void dbg_lcd_console_set_mode_ntsc(void)
 
 {
-  clear_flag_with_notify((void *)pvRam800102c8);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((void *)pvRam800102c8));
   write_fixed_register_values_10445f42(uRam800102c0);
   call_helper_with_0x4000_104453da(_DAT_800102bc/*SDRAM*/);
   return;
@@ -315,7 +316,7 @@ void dbg_lcd_console_set_mode_ntsc(void)
 void dbg_lcd_console_set_mode_pal(void)
 
 {
-  set_flag_with_notify((void *)pvRam800102c8);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((void *)pvRam800102c8));
   write_fixed_values_to_register_block(uRam800102c0);
   call_helper_with_0xc000_104453e6(_DAT_800102bc/*SDRAM*/);
   return;

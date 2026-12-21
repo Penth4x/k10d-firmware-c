@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
 #include "rtos_alarm.h"
 #include "cpucom_spi_driver.h"
@@ -198,10 +199,10 @@ uint32_t cpucom_poll_timeout_reset_hw(CpucomPollTimeout *self)
   int *vtbl;
 
   call_kernel_with_short_id(self->lock);
-  set_flag_with_notify(self->gpio_req);
-  set_flag2_with_notify(self->gpio_req);
-  clear_flag_with_notify(self->gpio_rst);
-  set_flag2_with_notify(self->gpio_rst);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_req);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->gpio_req);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_rst);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)self->gpio_rst);
 
   rdy = self->gpio_rdy;
   vtbl = *(int **)((char *)rdy + 4);
@@ -270,7 +271,7 @@ int cpucom_execute_transaction(CpucomPollTimeout *self)
 void cpucom_poll_timeout_rst_low(CpucomPollTimeout *self)
 {
   call_kernel_with_short_id(self->lock);
-  clear_flag_with_notify(self->gpio_rst);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_rst);
   check_kernel_call_success_10459d88(self->lock);
 }
 
@@ -289,7 +290,7 @@ void cpucom_poll_timeout_rst_low(CpucomPollTimeout *self)
 void cpucom_poll_timeout_rst_high(CpucomPollTimeout *self)
 {
   call_kernel_with_short_id(self->lock);
-  set_flag_with_notify(self->gpio_rst);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_rst);
   check_kernel_call_success_10459d88(self->lock);
 }
 
@@ -299,7 +300,7 @@ void cpucom_poll_timeout_rst_high(CpucomPollTimeout *self)
  * @end */
 void cpucom_poll_timeout_rst_test_low(CpucomPollTimeout *self)
 {
-  test_flag_clear(self->gpio_rst);
+  gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)self->gpio_rst);
 }
 
 /* @k10d cpucom_poll_timeout_rst_test_high @ 0x10466d48
@@ -316,7 +317,7 @@ void cpucom_poll_timeout_rst_test_low(CpucomPollTimeout *self)
  * @end */
 void cpucom_poll_timeout_rst_test_high(CpucomPollTimeout *self)
 {
-  test_flag_set(self->gpio_rst);
+  gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)self->gpio_rst);
 }
 
 /* @k10d cpucom_poll_timeout_req_low @ 0x10466d5a
@@ -334,7 +335,7 @@ void cpucom_poll_timeout_rst_test_high(CpucomPollTimeout *self)
 void cpucom_poll_timeout_req_low(CpucomPollTimeout *self)
 {
   call_kernel_with_short_id(self->lock);
-  clear_flag_with_notify(self->gpio_req);
+  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->gpio_req);
   check_kernel_call_success_10459d88(self->lock);
 }
 
@@ -353,7 +354,7 @@ void cpucom_poll_timeout_req_low(CpucomPollTimeout *self)
 void cpucom_poll_timeout_req_high(CpucomPollTimeout *self)
 {
   call_kernel_with_short_id(self->lock);
-  set_flag_with_notify(self->gpio_req);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->gpio_req);
   check_kernel_call_success_10459d88(self->lock);
 }
 
@@ -363,7 +364,7 @@ void cpucom_poll_timeout_req_high(CpucomPollTimeout *self)
  * @end */
 void cpucom_poll_timeout_req_test_low(CpucomPollTimeout *self)
 {
-  test_flag_clear(self->gpio_req);
+  gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)self->gpio_req);
 }
 
 /* @k10d cpucom_poll_timeout_req_test_high @ 0x10466dcc
@@ -380,7 +381,7 @@ void cpucom_poll_timeout_req_test_low(CpucomPollTimeout *self)
  * @end */
 void cpucom_poll_timeout_req_test_high(CpucomPollTimeout *self)
 {
-  test_flag_set(self->gpio_req);
+  gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)self->gpio_req);
 }
 
 /* @k10d cpucom_poll_timeout_rdy_is_low @ 0x10466dde

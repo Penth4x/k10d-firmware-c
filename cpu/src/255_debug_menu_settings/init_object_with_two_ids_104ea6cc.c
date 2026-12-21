@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "service_registry.h"
 
 uint32_t init_object_with_two_ids_104ea6cc(cls_105c2120 *param_1)
@@ -23,7 +24,7 @@ uint32_t init_object_with_two_ids_104ea6cc(cls_105c2120 *param_1)
   pvVar1 = (void *)service_registry_get_instance();
   pvVar1 = (void *)service_registry_lookup(pvVar1,0x7f);
   param_1->field_0x10 = (uintptr_t)(pvVar1);
-  clear_flag3_with_notify(pvVar1);
-  set_flag2_with_notify((char*)(param_1) ->field_0x10);
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)pvVar1);
+  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x10));
   return 1;
 }

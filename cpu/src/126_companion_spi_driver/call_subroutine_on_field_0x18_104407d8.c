@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_subroutine_on_field_0x18_104407d8(void *obj)
 
 {
   void *target = *(void **)((int)obj + 0x18);
-  clear_flag3_with_notify(target);
+  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)target);
   return;
 }

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 #include "img_proc_subsys_mgr.h"
 #include "gui_bounds.h"
 #include "gui_size.h"
@@ -446,12 +447,12 @@ void osd_display_driver_enable(OsdDisplayDriver *self)
     call_helper_with_0x4000_10445e54(self->disp_ctrl_drv);
   }
   if (self->output_mode == 1) {
-    set_flag_with_notify(self->backlight_ctl);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->backlight_ctl);
   }
   else {
     osd_display_driver_init_lcd_panel(self);
     call_single_helper_with_param_104436da(self->lcd_panel_drv);
-    clear_flag_with_notify(self->backlight_ctl);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->backlight_ctl);
   }
   self->display_on = 1;
   return;
@@ -804,7 +805,7 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
     if (flag) {
       settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)(uintptr_t)self->settings_store));
     }
-    flag = test_flag_set((void *)(uintptr_t)self->tv_cable_det);
+    flag = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->tv_cable_det));
     if (flag) {
       if (self->lcd_active == 0) {
         self->lcd_active = 1;
@@ -823,7 +824,7 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
           osd_display_driver_init_lcd_panel(self);
           call_single_helper_with_param_104436da(self->lcd_panel_drv);
         }
-        clear_flag_with_notify(self->backlight_ctl);
+        gpio_pin_driver_clear_data((GpioPinDriver *)(void *)self->backlight_ctl);
       }
     }
     else {
@@ -859,7 +860,7 @@ void osd_display_driver_poll_tv_out(OsdDisplayDriver *self)
         reset_display_layer_registers_104452ba(self->disp_layer_drv);
       }
       call_helper_with_0x4000_10445e54(self->disp_ctrl_drv);
-      set_flag_with_notify(self->backlight_ctl);
+      gpio_pin_driver_set_data((GpioPinDriver *)(void *)self->backlight_ctl);
     }
   }
   return;
@@ -889,7 +890,7 @@ void osd_display_driver_configure_output(OsdDisplayDriver *self, uint32_t layer_
   if (flag) {
     settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((void *)(uintptr_t)self->settings_store));
   }
-  flag = test_flag_set((void *)(uintptr_t)self->tv_cable_det);
+  flag = gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)((void *)(uintptr_t)self->tv_cable_det));
   if (flag) {
     self->lcd_active = 1;
     if (self->output_mode == 3) {

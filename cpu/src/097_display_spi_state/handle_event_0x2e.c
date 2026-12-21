@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 /* WARNING: Instruction at (ram,0x1040fbda) overlaps instruction at (ram,0x1040fbd8)
     */
@@ -29,7 +30,7 @@ uint32_t handle_event_0x2e(cls_1059be70 *param_1,int param_2)
   }
   uVar1 = param_1->field_0x70;
   if (uVar1 == (uVar1 - ((int)uVar1 >> 0x1f) & 0xfffffffe)) {
-    set_flag_with_notify((char*)(param_1) ->field_0x44);
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x44));
     iVar2 = param_1->field_0x70;
     if (iVar2 < 6) {
       iVar4 = param_1->field_0x6c;
@@ -52,12 +53,12 @@ uint32_t handle_event_0x2e(cls_1059be70 *param_1,int param_2)
     if (0x12 < (int)uVar1) {
       iVar4 = *(int *)(param_1->field_0x6c + 4);
       (((vtbl_entry*)(iVar4))[11].fn)(param_1->field_0x6c + (int)((vtbl_entry*)(iVar4))[11].adj);
-      set_flag_with_notify((char*)(param_1) ->field_0x44);
+      gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x44));
 code_r0x1040fcca:
       set_flg_obj(&param_1->field_0x74, 0x1);
       goto code_r0x1040fcd8;
     }
-    clear_flag_with_notify((char*)(param_1) ->field_0x44);
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x44));
     iVar4 = param_1->field_0x6c;
     uVar3 = 10;
   }

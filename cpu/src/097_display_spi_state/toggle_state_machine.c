@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 /* WARNING: Instruction at (ram,0x1041174e) overlaps instruction at (ram,0x1041174c)
     */
@@ -30,12 +31,12 @@ void toggle_state_machine(void *param_1,int param_2)
   
   if (param_2 == 0) {
     *(uint8_t *)((int)param_1 + 0x7c) = 0;
-    clear_flag_with_notify(*(void **)((int)param_1 + 0x4c));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x4c)));
     check_kernel_call_success_10459fea(0x5);
-    clear_flag_with_notify(*(void **)((int)param_1 + 0x48));
+    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x48)));
     check_kernel_call_success_10459fea(0x5);
     if (*(char *)((int)param_1 + 0xc0) == '\0') {
-      clear_flag_with_notify(*(void **)((int)param_1 + 0x44));
+      gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x44)));
     }
     else {
       call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),0);
@@ -47,7 +48,7 @@ void toggle_state_machine(void *param_1,int param_2)
     if (*(char *)((int)param_1 + 0xc0) == '\0') {
       eventflag_clr_flg((uint32_t *)((int)param_1 + 0x74),1);
       *(uint32_t *)((int)param_1 + 0x70) = 0;
-      clear_flag_with_notify(*(void **)((int)param_1 + 0x44));
+      gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x44)));
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[8].fn)
                 (*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[8].adj,10,1,0);
@@ -86,9 +87,9 @@ void toggle_state_machine(void *param_1,int param_2)
     }
     empty_stub_function_103b76f0(0);
     check_kernel_call_success_10459fea(0x1);
-    set_flag_with_notify(*(void **)((int)param_1 + 0x48));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x48)));
     check_kernel_call_success_10459fea(0x3);
-    set_flag_with_notify(*(void **)((int)param_1 + 0x4c));
+    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x4c)));
     check_kernel_call_success_10459fea(0x4);
   }
   return;

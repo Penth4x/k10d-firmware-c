@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_helper_on_offset_0x10(void *sub_obj)
 
 {
   void *target = *(void **)((int)sub_obj + 0x10);
-  clear_flag2_with_notify(target);
+  gpio_pin_driver_set_input((GpioPinDriver *)(void *)target);
 }

@@ -11,10 +11,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_subroutine_on_field_16_10441238(int param_1)
 
 {
-  set_flag3_with_notify(*(void **)(param_1 + 0x10));
+  gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x10)));
   return;
 }

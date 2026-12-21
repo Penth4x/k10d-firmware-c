@@ -13,11 +13,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void call_subroutine_on_field_16_104ea70a(void *obj)
 
 {
   void *stored_callback = *(void **)((int)obj + 0x10);
-  set_flag_with_notify(stored_callback);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)stored_callback);
   return;
 }

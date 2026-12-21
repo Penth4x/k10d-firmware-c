@@ -13,9 +13,10 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 bool call_subroutine_on_object_field(int param_1)
 
 {
-  return test_flag_set(*(void **)(param_1 + 0x14));
+  return gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
 }

@@ -14,11 +14,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void invoke_object_method_at_offset_0x10_104406b8(void *obj)
 
 {
   void *field_0x10 = *(void **)((int)obj + 0x10);
-  set_flag_with_notify(field_0x10);
+  gpio_pin_driver_set_data((GpioPinDriver *)(void *)field_0x10);
   return;
 }

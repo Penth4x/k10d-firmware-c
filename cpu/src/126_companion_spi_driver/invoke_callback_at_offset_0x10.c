@@ -12,11 +12,12 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "gpio_pin_driver.h"
 
 void invoke_callback_at_offset_0x10(void *subobj)
 
 {
   void *callback = *(void **)((int)subobj + 0x10);
-  set_flag3_with_notify(callback);
+  gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)callback);
   return;
 }

@@ -7840,9 +7840,9 @@
 	.SECTION	FP_105a0238, CONST, LOCATE=0x105a0238
 	.DATA.L	_app_main_boot_mgr_launch_all
 	.SECTION	FP_105a0260, CONST, LOCATE=0x105a0260
-	.DATA.L	_empty_stub_104397c6
+	.DATA.L	_gpio_pin_driver_stop_noop
 	.SECTION	FP_105a0270, CONST, LOCATE=0x105a0270
-	.DATA.L	_cls_105a023c_delete
+	.DATA.L	_gpio_pin_driver_delete
 	.SECTION	FP_105a0278, CONST, LOCATE=0x105a0278
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a0280, CONST, LOCATE=0x105a0280
