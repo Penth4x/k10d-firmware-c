@@ -1,4 +1,4 @@
-/* @k10d alloc_and_zero_small_struct_104bb18e @ 0x104bb18e
+/* @k10d cpucom_cmd03_param_new @ 0x104bb18e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void alloc_and_zero_small_struct_104bb18e(uint16_t *param_1)
+void cpucom_cmd03_param_new(uint16_t *param_1)
 
 {
   if ((param_1 != (uint16_t *)0x0) ||

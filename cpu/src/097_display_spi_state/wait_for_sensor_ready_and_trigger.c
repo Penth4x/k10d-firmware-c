@@ -73,7 +73,7 @@ LAB_10419a4c:
     if (bVar2) {
       eventflag_clr_flg((uint32_t *)(param_1 + 0x1548),(uint)(1));
       eventflag_clr_flg((uint32_t *)(param_1 + 0x1548),(uint)(2));
-      iVar3 = get_or_create_singleton_object_104bb22a();
+      iVar3 = cpucom_cam_ctrl_mgr_instance();
       uVar4 = cpucom_cam_ctrl_send_ctrl_78_7a((CpucomCamCtrl *)(uintptr_t)((int)(*(uint32_t *)(iVar3 + 4))),(char *)(param_1 + 0x40),(int)(uVar4));
       check_kernel_call_success_10459fea(0x12c);
     }

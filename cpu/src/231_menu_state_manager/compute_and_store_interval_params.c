@@ -5,7 +5,7 @@
  *   Computes a base offset and two derived interval values from param_2, storing them into
  *   a struct at param_1.
  * summary:
- *   Checks if param_1+4 is zero; if so returns 0. Otherwise calls get_aligned_next_pointer
+ *   Checks if param_1+4 is zero; if so returns 0. Otherwise calls aligned_pool_buf_get_ptr
  *   to get a base value and return_first_word_1045c514/read_struct_field_at_offset_4 to get
  *   multipliers. It calculates a primary offset (mult1 * mult2 + base) and a secondary
  *   offset (mult1 * (mult2/2) + primary), with an optional shift of mult1 by 1 bit if
@@ -33,14 +33,14 @@ uint32_t compute_and_store_interval_params(int param_1,uint32_t *param_2,int par
   }
   else {
     if (param_3 == 1) {
-      uVar2 = get_aligned_next_pointer(param_1);
+      uVar2 = aligned_pool_buf_get_ptr(param_1);
       iVar3 = return_first_word_1045c514(param_2);
       iVar4 = read_struct_field_at_offset_4(param_2);
       iVar3 = iVar3 * iVar4 + uVar2;
       uVar5 = return_first_word_1045c514(param_2);
     }
     else {
-      uVar2 = get_aligned_next_pointer(param_1);
+      uVar2 = aligned_pool_buf_get_ptr(param_1);
       iVar3 = return_first_word_1045c514(param_2);
       iVar4 = read_struct_field_at_offset_4(param_2);
       iVar3 = iVar3 * iVar4 + uVar2;

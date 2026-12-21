@@ -24,7 +24,7 @@ uint32_t compute_buffer_size_and_init(void *param_1,uint32_t *param_2,int param_
     iVar2 = read_struct_field_at_offset_4(param_2);
     uVar4 = (uint)(iVar1 * iVar2 * 3) >> 1;
   }
-  uVar3 = init_buffer_with_pool_alloc(param_1,uVar4);
+  uVar3 = aligned_pool_buf_alloc(param_1,uVar4);
   compute_and_store_interval_params((int)param_1,param_2,param_3);
   return uVar3;
 }

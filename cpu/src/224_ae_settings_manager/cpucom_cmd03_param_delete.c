@@ -1,4 +1,4 @@
-/* @k10d free_if_flag_set_104bb1c2 @ 0x104bb1c2
+/* @k10d cpucom_cmd03_param_delete @ 0x104bb1c2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void free_if_flag_set_104bb1c2(void *param_1,uint param_2)
+void cpucom_cmd03_param_delete(void *param_1,uint param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {

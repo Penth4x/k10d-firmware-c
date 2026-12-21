@@ -1,4 +1,4 @@
-/* @k10d get_aligned_next_pointer @ 0x104bcd44
+/* @k10d aligned_pool_buf_get_ptr @ 0x104bcd44
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint get_aligned_next_pointer(int param_1)
+uint aligned_pool_buf_get_ptr(int param_1)
 
 {
   return *(int *)(param_1 + 4) + 0xfU & 0xfffffff0;

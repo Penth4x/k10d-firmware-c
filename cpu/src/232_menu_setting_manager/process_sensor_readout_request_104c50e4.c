@@ -6,7 +6,7 @@
  *   transfer based on state.
  * summary:
  *   The function checks a status flag via read_byte_at_offset_104c2842. If valid, it
- *   processes the request using init_buffer_with_pool_alloc. Depending on the state at
+ *   processes the request using aligned_pool_buf_alloc. Depending on the state at
  *   param_1+0x50, it either initializes a buffer (calling
  *   prepare_and_dispatch_event_104be6aa and looping with eventflag_wai_flg) or performs a
  *   data transfer (calling init_buffer_and_dispatch). It sets a flag at param_1+0x219 and
@@ -45,7 +45,7 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
   }
   else {
     uVar1 = FUN_104c287e((int)((void *)((int)param_2 + 0x34)), (int)(iVar5));
-    iVar2 = init_buffer_with_pool_alloc(param_2,uVar1);
+    iVar2 = aligned_pool_buf_alloc(param_2,uVar1);
     if (iVar2 == 0) {
       if (*(int *)((int)param_2 + 0x10) == 2) {
         *(uint8_t *)(param_1 + 0x219) = 1;
@@ -57,8 +57,8 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
       if (*(int *)(param_1 + 0x50) == 0) {
         eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
         iVar2 = *(int *)(param_1 + 0x48);
-        uVar3 = get_aligned_next_pointer((int)param_2);
-        uVar1 = FUN_104bcd52((int *)(param_2));
+        uVar3 = aligned_pool_buf_get_ptr((int)param_2);
+        uVar1 = aligned_pool_buf_get_size((int *)(param_2));
         uVar6 = *(uint32_t *)((int)param_2 + 0x3c);
         *puVar7 = uVar1;
         puVar7[1] = uVar6;
@@ -81,8 +81,8 @@ int process_sensor_readout_request_104c50e4(int param_1,void *param_2)
       }
       else {
         iVar2 = *(int *)(param_1 + 0x48);
-        uVar3 = get_aligned_next_pointer((int)param_2);
-        uVar1 = FUN_104bcd52((int *)(param_2));
+        uVar3 = aligned_pool_buf_get_ptr((int)param_2);
+        uVar1 = aligned_pool_buf_get_size((int *)(param_2));
         *puVar7 = *(uint32_t *)((int)param_2 + 0x3c);
         iVar5 = init_buffer_and_dispatch(iVar2,iVar5,uVar3,uVar1,*puVar7);
       }

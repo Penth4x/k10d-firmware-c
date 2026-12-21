@@ -7,7 +7,7 @@
  * summary:
  *   The function retrieves pointers from three global accessor functions
  *   (cpucom_channel_mgr_get_instance, camera_settings_mgr_get_instance,
- *   get_or_create_singleton_object_104bb22a) and copies specific 32-bit fields into the
+ *   cpucom_cam_ctrl_mgr_instance) and copies specific 32-bit fields into the
  *   object at param_1. It also calls find_free_slot_in_array with a pointer field and an
  *   offset, and initializes sub-objects at offsets 0x38 and 0x48 using wait_flg_obj and
  *   forward_three_args_to_helper_10459d64. The return value is passed through from
@@ -38,7 +38,7 @@ uint32_t init_object_from_global_states(void *param_1)
   iVar1 = camera_settings_mgr_get_instance();
   *(uint32_t *)((int)param_1 + 0xc) = *(uint32_t *)(iVar1 + 4);
   *(uint32_t *)((int)param_1 + 0x10) = *(uint32_t *)(iVar1 + 0x24);
-  iVar1 = get_or_create_singleton_object_104bb22a();
+  iVar1 = cpucom_cam_ctrl_mgr_instance();
   *(uint32_t *)((int)param_1 + 0x28) = *(uint32_t *)(iVar1 + 4);
   *(uint32_t *)((int)param_1 + 0x34) = *(uint32_t *)(iVar1 + 8);
   wait_flg_obj((char *)((int)param_1 + 0x38),0);

@@ -7183,22 +7183,22 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b931c_delete
+	.DATA.L	_cpucom_cam_ctrl_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_two_subobjects
+	.DATA.L	_cpucom_cam_ctrl_mgr_init_children
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_2_on_children
+	.DATA.L	_cpucom_cam_ctrl_mgr_start_children
 	.DATA.L	0x00000000
-	.DATA.L	_release_two_member_objects_104bb31e
+	.DATA.L	_cpucom_cam_ctrl_mgr_release_children
 	.DATA.L	0x00000000
-	.DATA.L	_empty_virtual_slot5_104bb39c
+	.DATA.L	_cpucom_cam_ctrl_mgr_noop_slot5
 	.SECTION	VT_105b934c, CONST, LOCATE=0x105b934c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b934c_delete
+	.DATA.L	_aligned_pool_buf_delete
 	.DATA.L	0x00000000
-	.DATA.L	_release_heap_block_and_clear_104bcd58
+	.DATA.L	_aligned_pool_buf_release
 	.SECTION	VT_105b93b8, CONST, LOCATE=0x105b93b8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

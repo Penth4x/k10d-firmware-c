@@ -8,7 +8,7 @@
  *   The function reads a status value from a pointer at offset 0x1e0 of the input object.
  *   If the status is zero, it clears the state field at 0x214. Otherwise, it performs a
  *   series of checks and calls helper functions (process_buffer_entry_and_dispatch,
- *   init_buffer_with_pool_alloc) to process the readout. It updates the state field at
+ *   aligned_pool_buf_alloc) to process the readout. It updates the state field at
  *   0x214 to 0, 3, or leaves it unchanged based on the results of these operations and the
  *   value at offset 0x10 of an intermediate object. It also calls
  *   prepare_and_dispatch_event_104be6aa and branch_on_byte_at_fd98, which appear to manage
@@ -53,7 +53,7 @@ int process_sensor_readout_status(int param_1)
       call_helper_with_offset_arg_1052d62e(*(uint32_t *)(param_1 + 0x1e0));
       iVar1 = FUN_1052d61c((int)(*(uint32_t *)(param_1 + 0x1e0)));
       uVar3 = FUN_104c287e((int)(iVar2), (int)(3));
-      iVar4 = init_buffer_with_pool_alloc((int *)(iVar1),(int)(uVar3));
+      iVar4 = aligned_pool_buf_alloc((int *)(iVar1),(int)(uVar3));
       if (iVar4 == 0) {
         uVar3 = 3;
         if (*(int *)(iVar1 + 0x10) != 2) {
@@ -64,8 +64,8 @@ int process_sensor_readout_status(int param_1)
       }
       eventflag_clr_flg((uint32_t *)(param_1 + 0x34),(uint)(0xffffffff));
       iVar4 = *(int *)(param_1 + 0x48);
-      uVar5 = get_aligned_next_pointer(iVar1);
-      uVar3 = FUN_104bcd52((int *)(iVar1));
+      uVar5 = aligned_pool_buf_get_ptr(iVar1);
+      uVar3 = aligned_pool_buf_get_size((int *)(iVar1));
       uVar6 = *(uint32_t *)(iVar2 + 8);
       *puVar7 = uVar3;
       puVar7[1] = uVar6;

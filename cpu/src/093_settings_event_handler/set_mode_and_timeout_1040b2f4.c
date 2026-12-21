@@ -27,7 +27,7 @@ cls_10599b9c * set_mode_and_timeout_1040b2f4(cls_10599b9c *param_1,int param_2)
         check_kernel_call_success_10459fea(0x32);
         iVar2 = get_or_create_singleton_object_1050b118();
       }
-      iVar2 = get_or_create_singleton_object_104bb22a();
+      iVar2 = cpucom_cam_ctrl_mgr_instance();
       init_and_start_timer_object(*(uint32_t *)(iVar2 + 8));
     }
     pcVar1 = (cls_10599b9c *)init_singleton_object_103cc008();

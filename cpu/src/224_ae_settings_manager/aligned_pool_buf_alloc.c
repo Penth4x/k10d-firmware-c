@@ -1,4 +1,4 @@
-/* @k10d init_buffer_with_pool_alloc @ 0x104bccce
+/* @k10d aligned_pool_buf_alloc @ 0x104bccce
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * purpose:
@@ -8,14 +8,14 @@
  *   Sets the struct's size field to param_2 + 0xf and initializes a status flag. If param_2
  *   is non-zero, it attempts to allocate a memory block of that size from the system heap
  *   using mempool_get_block, retrying up to the limit specified in param_1[2]. On success,
- *   it stores the pointer in param_1[1] and calls get_aligned_next_pointer; on failure, it
+ *   it stores the pointer in param_1[1] and calls aligned_pool_buf_get_ptr; on failure, it
  *   sets the status to 2. If param_2 is zero, it sets the status to 1.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-uint init_buffer_with_pool_alloc(int *param_1,int param_2)
+uint aligned_pool_buf_alloc(int *param_1,int param_2)
 
 {
   uint uVar1;
@@ -43,7 +43,7 @@ uint init_buffer_with_pool_alloc(int *param_1,int param_2)
       uVar1 = 0;
     }
     else {
-      uVar1 = get_aligned_next_pointer((int)param_1);
+      uVar1 = aligned_pool_buf_get_ptr((int)param_1);
     }
   }
   return uVar1;

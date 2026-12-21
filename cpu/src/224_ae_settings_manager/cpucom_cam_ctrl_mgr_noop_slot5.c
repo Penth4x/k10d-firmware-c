@@ -1,4 +1,4 @@
-/* @k10d empty_virtual_slot5_104bb39c @ 0x104bb39c
+/* @k10d cpucom_cam_ctrl_mgr_noop_slot5 @ 0x104bb39c
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * purpose:
@@ -13,7 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t empty_virtual_slot5_104bb39c(uint32_t param_1)
+uint32_t cpucom_cam_ctrl_mgr_noop_slot5(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;

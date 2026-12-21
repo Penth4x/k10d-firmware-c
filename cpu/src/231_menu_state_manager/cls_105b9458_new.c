@@ -16,7 +16,7 @@ cls_105b9458 * cls_105b9458_new(cls_105b9458 *self)
 {
   if ((self != (cls_105b9458 *)0x0) ||
      (self = (cls_105b9458 *)heap_alloc((void *)0x214), self != (cls_105b9458 *)0x0)) {
-    cls_105b934c_new((cls_105b934c *)self);
+    aligned_pool_buf_new((cls_105b934c *)self);
     self->field_0x14 = (uint32_t)&DAT_105b9458/*ROM*/;
     self->field_0x18 = 0;
     self->field_0x1c = 2;

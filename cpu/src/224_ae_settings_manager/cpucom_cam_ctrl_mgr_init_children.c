@@ -1,4 +1,4 @@
-/* @k10d init_two_subobjects @ 0x104bb25c
+/* @k10d cpucom_cam_ctrl_mgr_init_children @ 0x104bb25c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
@@ -7,7 +7,7 @@
 #include "funcs.h"
 
 #include "cpucom_cam_ctrl.h"
-void init_two_subobjects(cls_105b931c *param_1)
+void cpucom_cam_ctrl_mgr_init_children(cls_105b931c *param_1)
 
 {
   int *piVar1;

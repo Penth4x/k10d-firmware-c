@@ -1,4 +1,4 @@
-/* @k10d release_heap_block_and_clear_104bcd58 @ 0x104bcd58
+/* @k10d aligned_pool_buf_release @ 0x104bcd58
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * @end */
@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_heap_block_and_clear_104bcd58(cls_105b934c *param_1)
+void aligned_pool_buf_release(cls_105b934c *param_1)
 
 {
   void *pvVar1;

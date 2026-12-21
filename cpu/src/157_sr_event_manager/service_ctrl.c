@@ -164,7 +164,7 @@ ServiceCtrl *service_ctrl_new(ServiceCtrl *self)
 
     mgr = (int)(uintptr_t)cpucom_mgr_get_instance();
     self->release_ctx = *(void **)(mgr + 8);
-    mgr = get_or_create_singleton_object_104bb22a();
+    mgr = cpucom_cam_ctrl_mgr_instance();
     self->display_mode_mgr = *(void **)(mgr + 4);
 
     ptr = (void *)get_or_init_sram_buffer_104277bc();
@@ -1539,7 +1539,7 @@ void svc_menu_release_aging_loop(ServiceCtrl *self, uint8_t *arg2, int arg3, uin
   int cycle = 0;
   bool finite = (0 < (int)arg2);
 
-  singleton = get_or_create_singleton_object_104bb22a();
+  singleton = cpucom_cam_ctrl_mgr_instance();
   dispatcher = *(uint32_t *)(singleton + 4);
   rel_ctx = self->release_ctx;
   self->cancel_flag = 0;

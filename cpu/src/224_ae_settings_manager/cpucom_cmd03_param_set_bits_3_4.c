@@ -1,6 +1,6 @@
-/* @k10d FUN_104bb218 @ 0x104bb218
+/* @k10d cpucom_cmd03_param_set_bits_3_4 @ 0x104bb1f0
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 6 bytes)
- * unit: 224_ae_settings_manager (address-natural: after free_if_flag_set_104bb1c2 0x104bb1c2)
+ * unit: 224_ae_settings_manager (address-natural: after cpucom_cmd03_param_delete 0x104bb1c2)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
@@ -8,8 +8,9 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-uint8_t FUN_104bb218(int param_1)
+void cpucom_cmd03_param_set_bits_3_4(int param_1,uint8_t param_2)
 
 {
-  return *(uint8_t *)(param_1 + 6);
+  *(uint8_t *)(param_1 + 6) = param_2;
+  return;
 }

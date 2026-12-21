@@ -68,7 +68,7 @@ Ura4MenuScreen * ura4_menu_render_and_exec(Ura4MenuScreen *self, uint32_t unused
       style_words[3] = 0xff;
       style_bytes[0xb] = 0xd;
       svc_screen_draw_text((SvcScreenBase *)(uintptr_t)((int)self), 4, 2, (byte *)(0x105d6e80/*ROM*/), style_words[1], style_words[3], (char)style_bytes[0xb]);
-      row_off = get_or_create_singleton_object_104bb22a();
+      row_off = cpucom_cam_ctrl_mgr_instance();
       init_and_start_timer_object(*(uint32_t *)(row_off + 8));
     }
     else if (selected_row == URA4_ROW_DSP_VER) {

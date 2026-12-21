@@ -1,4 +1,4 @@
-/* @k10d cls_105b931c_new @ 0x104bb39e
+/* @k10d cpucom_cam_ctrl_mgr_new @ 0x104bb39e
  * name: verified (structural evidence: heap_alloc(0xc) when NULL; stores vtable 0x105b931c; returns param_1)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * purpose:
@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-cls_1059e380 * cls_105b931c_new(cls_105b931c *obj)
+cls_1059e380 * cpucom_cam_ctrl_mgr_new(cls_105b931c *obj)
 
 {
   if ((obj != (cls_105b931c *)0x0) ||

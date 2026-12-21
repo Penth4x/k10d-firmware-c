@@ -6,7 +6,7 @@
  *   zeroes the remaining fields.
  * summary:
  *   If param_1 is NULL, it calls heap_alloc(0x254) to obtain memory. It then calls
- *   cls_105b9400_new on the base pointer and cls_105b934c_new at offset 0x1dc. The rest of
+ *   cls_105b9400_new on the base pointer and aligned_pool_buf_new at offset 0x1dc. The rest of
  *   the object (offsets 0x1f4 through 0x253) is explicitly zeroed out. The function returns
  *   the pointer to the initialized object.
  * @end */
@@ -20,7 +20,7 @@ int construct_0x254_byte_object(void *param_1)
   if ((param_1 != 0) ||
      (param_1 = (void *)heap_alloc((void *)0x254), param_1 != (cls_105b9400 *)0x0)) {
     cls_105b9400_new(param_1);
-    cls_105b934c_new((cls_105b934c *)((int)param_1 + 0x1dc));
+    aligned_pool_buf_new((cls_105b934c *)((int)param_1 + 0x1dc));
     *(uint32_t *)((uint32_t *)(((cls_105b9400 *)((int)param_1 + 0x1dc))) + 6) = 0;
     ((cls_105b9400 *)((int)param_1 + 0x1dc))->field_0x1c = 0;
     *(uint32_t *)&((cls_105b9400 *)((int)param_1 + 0x1dc))->field_0x20 = 0;

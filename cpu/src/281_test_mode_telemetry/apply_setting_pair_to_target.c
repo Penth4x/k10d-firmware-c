@@ -54,7 +54,7 @@ void apply_setting_pair_to_target(int param_1,uint8_t param_2,int param_3)
     if (*(char *)(param_1 + 4) == '\0') {
       uVar6 = uVar3;
     }
-    iVar1 = get_or_create_singleton_object_104bb22a();
+    iVar1 = cpucom_cam_ctrl_mgr_instance();
     cpucom_cam_ctrl_disp2f_var_b((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)),uVar6,uVar4,0);
   }
   else {

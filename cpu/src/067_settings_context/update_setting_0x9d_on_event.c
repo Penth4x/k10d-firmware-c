@@ -6,7 +6,7 @@
  *   and param_3 values.
  * summary:
  *   The function writes param_3 to *(param_1 + 0x14). It calls
- *   get_or_create_singleton_object_104bb22a to get a pointer and reads offset +4. If
+ *   cpucom_cam_ctrl_mgr_instance to get a pointer and reads offset +4. If
  *   param_2 is 0x192001a, it checks param_3: for values 0x11 or 0xe, it calls setting_set
  *   with ID 0x9d and the byte at param_1+0x20, then calls acquire_lock_and_process_event
  *   and check_kernel_call_success_10459fea(0x80). For values 7, 0, 1, or 3, it calls
@@ -26,7 +26,7 @@ cls_10595e74 * update_setting_0x9d_on_event(cls_10595e74 *param_1,int param_2,in
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = get_or_create_singleton_object_104bb22a();
+  iVar1 = cpucom_cam_ctrl_mgr_instance();
   uVar2 = *(uint32_t *)(iVar1 + 4);
   param_1->field_0x14 = param_3;
   if (param_2 == 0x192001a) {

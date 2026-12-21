@@ -9,7 +9,7 @@
  *   values at offsets 0xbc, 0xcc, 0xd0, 0xd4, and 0x118. It branches based on the value at
  *   0xcc (checking for 5) to call either process_ae_metering_update or
  *   process_event_with_state_update. Subsequent logic involves checking values via
- *   init_buffer_with_pool_alloc and updating status fields at 0x1d8-0x1de, likely
+ *   aligned_pool_buf_alloc and updating status fields at 0x1d8-0x1de, likely
  *   representing EV or exposure compensation values. The final result is stored at 0x214
  *   and returned, with 3 indicating a specific condition (possibly under/over-exposure or
  *   error) and 0 indicating success/neutral.
@@ -65,7 +65,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
     }
   }
   else {
-    iVar6 = init_buffer_with_pool_alloc((int *)(*(uint32_t *)(param_1 + 0x124)),(int)(*(uint32_t *)(param_1 + 0x108)));
+    iVar6 = aligned_pool_buf_alloc((int *)(*(uint32_t *)(param_1 + 0x124)),(int)(*(uint32_t *)(param_1 + 0x108)));
     if (iVar6 == 0) {
       if (*(int *)(param_1 + 0x108) == 0) {
         uVar1 = 0;
@@ -97,7 +97,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
       *piVar10 = 1;
       iVar6 = process_two_point_pair(param_1,puVar5,frame_.auStack_10,iVar6,*piVar10);
       if (iVar6 == 0) goto code_r0x104c9b64;
-      iVar6 = init_buffer_with_pool_alloc((int *)(*(uint32_t *)(param_1 + 0x120)),(int)(*(uint32_t *)(param_1 + 0x100)));
+      iVar6 = aligned_pool_buf_alloc((int *)(*(uint32_t *)(param_1 + 0x120)),(int)(*(uint32_t *)(param_1 + 0x100)));
       if (iVar6 == 0) {
         if (*(int *)(param_1 + 0x100) == 0) {
           uVar1 = 0;
@@ -134,7 +134,7 @@ uint32_t evaluate_exposure_conditions(int param_1)
             *(short *)(param_1 + 0x1da) = (short)((int)(uint)*(ushort *)(param_1 + 0x1d2) >> 2);
             *(short *)(param_1 + 0x1dc) = (short)((int)(uint)*(ushort *)(param_1 + 0x1d4) >> 2);
             *(short *)(param_1 + 0x1de) = (short)((int)(uint)*(ushort *)(param_1 + 0x1d6) >> 2);
-            iVar6 = init_buffer_with_pool_alloc((int *)(*(uint32_t *)(param_1 + 0x11c)),(int)(*(uint32_t *)(param_1 + 0xf8)));
+            iVar6 = aligned_pool_buf_alloc((int *)(*(uint32_t *)(param_1 + 0x11c)),(int)(*(uint32_t *)(param_1 + 0xf8)));
             if (iVar6 == 0) {
               if (*(int *)(param_1 + 0xf8) == 0) {
                 uVar1 = 0;

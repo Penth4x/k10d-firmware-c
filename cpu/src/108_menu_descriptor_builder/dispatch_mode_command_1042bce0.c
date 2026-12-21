@@ -187,7 +187,7 @@ int dispatch_mode_command_1042bce0(int param_1,uint32_t param_2,int param_3)
     break;
   case 0x11:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    iVar3 = get_or_create_singleton_object_104bb22a();
+    iVar3 = cpucom_cam_ctrl_mgr_instance();
     iVar3 = init_and_start_timer_object(*(uint32_t *)(iVar3 + 8));
     if (iVar3 == 0) {
       iVar3 = 0x82;

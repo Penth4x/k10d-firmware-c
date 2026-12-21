@@ -1,4 +1,4 @@
-/* @k10d release_two_member_objects_104bb31e @ 0x104bb31e
+/* @k10d cpucom_cam_ctrl_mgr_release_children @ 0x104bb31e
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 224_ae_settings_manager (unit names are model-proposed)
  * purpose:
@@ -15,7 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void release_two_member_objects_104bb31e(cls_105b931c *param_1)
+void cpucom_cam_ctrl_mgr_release_children(cls_105b931c *param_1)
 
 {
   int *piVar1;

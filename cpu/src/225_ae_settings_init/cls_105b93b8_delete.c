@@ -51,7 +51,7 @@ void cls_105b93b8_delete(cls_105b93b8 *param_1, uint param_2)
     lens_fw_update_teardown(0x15e4 + (uint32_t)param_1,0x1,0xb34,(void *)free_heap_if_flagged_1051ec9e,0);
     cls_105b9400_delete((cls_105b9400 *)((char *)param_1 + 0x1408), 2);
     free_heap_if_flagged_1051ec9e(((char *)param_1 + 0x8d4),2);
-    cls_105b934c_delete((cls_105b934c *)((char *)param_1 + 0x8ac), 2);
+    aligned_pool_buf_delete((cls_105b934c *)((char *)param_1 + 0x8ac), 2);
     cluster_map2_delete((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)((char *)param_1 + 0x890)), 2);
     cluster_map2_delete((ClusterMap2 *)(uintptr_t)((cls_105aae94 *)((char *)param_1 + 0x874)), 2);
     free_heap_if_flag_set_1045c56c(((char *)param_1 + 0x86c),2);

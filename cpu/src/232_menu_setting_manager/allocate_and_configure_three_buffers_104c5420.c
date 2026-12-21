@@ -72,14 +72,14 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
   uVar12 = FUN_104c285c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
   uVar13 = FUN_104c286c((int)(param_2 + 0x34), (int)(*(uint32_t *)(param_2 + 0x18)));
   *(uint8_t *)(param_1 + 0x219) = 0;
-  cls_105b934c_new((cls_105b934c *)auStack_2a4);
+  aligned_pool_buf_new((cls_105b934c *)auStack_2a4);
   pcVar2 = (cls_105b934c *)(auStack_2a4 + 0x18);
-  cls_105b934c_new(pcVar2);
-  cls_105b934c_new((cls_105b934c *)_cfg_274.auStack_274);
+  aligned_pool_buf_new(pcVar2);
+  aligned_pool_buf_new((cls_105b934c *)_cfg_274.auStack_274);
   iVar11 = (uint)uVar12 * (uint)uVar13;
-  iVar4 = init_buffer_with_pool_alloc((void*)((cls_105b934c *)auStack_2a4),iVar11);
-  iVar5 = init_buffer_with_pool_alloc((void*)(pcVar2),iVar11);
-  iVar6 = init_buffer_with_pool_alloc((void*)((cls_105b934c *)_cfg_274.auStack_274),iVar11);
+  iVar4 = aligned_pool_buf_alloc((void*)((cls_105b934c *)auStack_2a4),iVar11);
+  iVar5 = aligned_pool_buf_alloc((void*)(pcVar2),iVar11);
+  iVar6 = aligned_pool_buf_alloc((void*)((cls_105b934c *)_cfg_274.auStack_274),iVar11);
   if (((iVar4 == 0) || (iVar5 == 0)) || (iVar6 == 0)) {
     if (iVar11 != 0) {
       *(uint8_t *)(param_1 + 0x219) = 1;
@@ -88,10 +88,10 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
   }
   else {
     uVar16 = *(uint32_t *)(param_1 + 0x4c);
-    uVar7 = get_aligned_next_pointer(param_2);
-    uVar8 = get_aligned_next_pointer((int)auStack_2a4);
-    uVar9 = get_aligned_next_pointer((int)pcVar2);
-    uVar10 = get_aligned_next_pointer((int)_cfg_274.auStack_274);
+    uVar7 = aligned_pool_buf_get_ptr(param_2);
+    uVar8 = aligned_pool_buf_get_ptr((int)auStack_2a4);
+    uVar9 = aligned_pool_buf_get_ptr((int)pcVar2);
+    uVar10 = aligned_pool_buf_get_ptr((int)_cfg_274.auStack_274);
     *puVar17 = uVar10;
     *(ushort *)((int)puVar17 + 6) = uVar12;
     *(ushort *)((int)puVar17 + 10) = uVar13;
@@ -109,9 +109,9 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
     else {
       if (iStack_2c0 != 0) {
         uVar14 = *(uint32_t *)(param_1 + 0x4c);
-        uVar7 = get_aligned_next_pointer((int)auStack_2a4);
-        uVar8 = get_aligned_next_pointer((int)pcVar2);
-        uVar9 = get_aligned_next_pointer((int)_cfg_274.auStack_274);
+        uVar7 = aligned_pool_buf_get_ptr((int)auStack_2a4);
+        uVar8 = aligned_pool_buf_get_ptr((int)pcVar2);
+        uVar9 = aligned_pool_buf_get_ptr((int)_cfg_274.auStack_274);
         uVar1 = _cfg_274.uStack_234;
         uVar16 = _cfg_274.uStack_238;
         *puVar17 = *(uint32_t *)&_cfg_274.auStack_23c[0];
@@ -173,9 +173,9 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
         }
         free_heap_if_flagged_1045c402(auStack_48,2);
         cls_105b9458_delete(pcVar3,2);
-        cls_105b934c_delete((cls_105b934c *)_cfg_274.auStack_274,2);
-        cls_105b934c_delete(pcVar2,2);
-        cls_105b934c_delete((cls_105b934c *)auStack_2a4,2);
+        aligned_pool_buf_delete((cls_105b934c *)_cfg_274.auStack_274,2);
+        aligned_pool_buf_delete(pcVar2,2);
+        aligned_pool_buf_delete((cls_105b934c *)auStack_2a4,2);
         return iStack_2c0;
       }
       if (*(int *)((int)param_3 + 0x10) == 2) {
@@ -186,8 +186,8 @@ int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *
     free_heap_if_flagged_1045c402(auStack_48,2);
     cls_105b9458_delete(pcVar3,2);
   }
-  cls_105b934c_delete((cls_105b934c *)_cfg_274.auStack_274,2);
-  cls_105b934c_delete(pcVar2,2);
-  cls_105b934c_delete((cls_105b934c *)auStack_2a4,2);
+  aligned_pool_buf_delete((cls_105b934c *)_cfg_274.auStack_274,2);
+  aligned_pool_buf_delete(pcVar2,2);
+  aligned_pool_buf_delete((cls_105b934c *)auStack_2a4,2);
   return 0;
 }

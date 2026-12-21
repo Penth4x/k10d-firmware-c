@@ -536,7 +536,7 @@
 	.SECTION	DP_1001e478, CONST, LOCATE=0x1001e478
 	.DATA.L	_script_shutter_ctrl_delete
 	.SECTION	DP_1001e48c, CONST, LOCATE=0x1001e48c
-	.DATA.L	_cls_105b931c_delete
+	.DATA.L	_cpucom_cam_ctrl_mgr_delete
 	.SECTION	DP_1001e4a0, CONST, LOCATE=0x1001e4a0
 	.DATA.L	_cls_105b93b8_delete
 	.SECTION	DP_1001e4b4, CONST, LOCATE=0x1001e4b4

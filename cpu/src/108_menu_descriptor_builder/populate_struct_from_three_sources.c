@@ -19,7 +19,7 @@ uint32_t populate_struct_from_three_sources(int param_1, uint32_t param_x1)
   *(uint32_t *)(param_1 + 0x18) = *(uint32_t *)(iVar1 + 8);
   *(uint32_t *)(param_1 + 0x1c) = *(uint32_t *)(iVar1 + 0x24);
   *(uint32_t *)(param_1 + 0x20) = *(uint32_t *)(iVar1 + 0x28);
-  iVar1 = get_or_create_singleton_object_104bb22a();
+  iVar1 = cpucom_cam_ctrl_mgr_instance();
   *(uint32_t *)(param_1 + 0x24) = *(uint32_t *)(iVar1 + 4);
   wait_flg_obj((char *)(param_1 + 0x2c),0);
   iVar1 = get_or_create_singleton_104e7b68();

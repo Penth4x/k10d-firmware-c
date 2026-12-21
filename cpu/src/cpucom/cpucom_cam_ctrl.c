@@ -489,32 +489,32 @@ uint32_t cpucom_cam_ctrl_read_cmd03_status(CpucomCamCtrl *self,uint8_t *param_2,
   if (bVar3) {
     if (param_4 == 0) {
       uVar2 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(2));
-      FUN_104bb1da((uint16_t *)(param_3), (uint16_t)(uVar2));
+      cpucom_cmd03_param_set_val00((uint16_t *)(param_3), (uint16_t)(uVar2));
       uVar1 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(3));
-      FUN_104bb1e4((int)(param_3), (uint8_t)(uVar1 & 3));
-      FUN_104bb1ea((int)(param_3), (uint8_t)((int)(uVar1 & 4) >> 2));
-      FUN_104bb1f0((int)(param_3), (uint8_t)((int)(uVar1 & 0x18) >> 3));
-      FUN_104bb1f6((int)(param_3), (uint8_t)((int)(uVar1 & 0x20) >> 5));
+      cpucom_cmd03_param_set_bits_0_1((int)(param_3), (uint8_t)(uVar1 & 3));
+      cpucom_cmd03_param_set_bit_2((int)(param_3), (uint8_t)((int)(uVar1 & 4) >> 2));
+      cpucom_cmd03_param_set_bits_3_4((int)(param_3), (uint8_t)((int)(uVar1 & 0x18) >> 3));
+      cpucom_cmd03_param_set_bit_5((int)(param_3), (uint8_t)((int)(uVar1 & 0x20) >> 5));
     }
     else {
       uVar2 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(0));
-      FUN_104bb1da((uint16_t *)(param_3), (uint16_t)(uVar2));
+      cpucom_cmd03_param_set_val00((uint16_t *)(param_3), (uint16_t)(uVar2));
       uVar1 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(1));
-      FUN_104bb1e4((int)(param_3), (uint8_t)(uVar1 & 3));
-      FUN_104bb1ea((int)(param_3), (uint8_t)((int)(uVar1 & 4) >> 2));
-      FUN_104bb1f0((int)(param_3), (uint8_t)((int)(uVar1 & 0x18) >> 3));
-      FUN_104bb1f6((int)(param_3), (uint8_t)((int)(uVar1 & 0x20) >> 5));
-      FUN_104bb1fc((int)(param_3), (uint8_t)((int)(uVar1 & 0xc0) >> 6));
+      cpucom_cmd03_param_set_bits_0_1((int)(param_3), (uint8_t)(uVar1 & 3));
+      cpucom_cmd03_param_set_bit_2((int)(param_3), (uint8_t)((int)(uVar1 & 4) >> 2));
+      cpucom_cmd03_param_set_bits_3_4((int)(param_3), (uint8_t)((int)(uVar1 & 0x18) >> 3));
+      cpucom_cmd03_param_set_bit_5((int)(param_3), (uint8_t)((int)(uVar1 & 0x20) >> 5));
+      cpucom_cmd03_param_set_bits_6_7((int)(param_3), (uint8_t)((int)(uVar1 & 0xc0) >> 6));
       uVar2 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(2));
-      FUN_104bb1da((uint16_t *)(param_4), (uint16_t)(uVar2));
+      cpucom_cmd03_param_set_val00((uint16_t *)(param_4), (uint16_t)(uVar2));
       uVar1 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(3));
-      FUN_104bb1e4((int)(param_4), (uint8_t)(uVar1 & 3));
-      FUN_104bb1ea((int)(param_4), (uint8_t)((int)(uVar1 & 4) >> 2));
-      FUN_104bb1f0((int)(param_4), (uint8_t)((int)(uVar1 & 0x18) >> 3));
-      FUN_104bb1f6((int)(param_4), (uint8_t)((int)(uVar1 & 0x20) >> 5));
+      cpucom_cmd03_param_set_bits_0_1((int)(param_4), (uint8_t)(uVar1 & 3));
+      cpucom_cmd03_param_set_bit_2((int)(param_4), (uint8_t)((int)(uVar1 & 4) >> 2));
+      cpucom_cmd03_param_set_bits_3_4((int)(param_4), (uint8_t)((int)(uVar1 & 0x18) >> 3));
+      cpucom_cmd03_param_set_bit_5((int)(param_4), (uint8_t)((int)(uVar1 & 0x20) >> 5));
       param_3 = param_4;
     }
-    FUN_104bb1fc((int)(param_3), (uint8_t)((int)(uVar1 & 0xc0) >> 6));
+    cpucom_cmd03_param_set_bits_6_7((int)(param_3), (uint8_t)((int)(uVar1 & 0xc0) >> 6));
     uVar4 = cpucom_cmd03_channel_get_field(self->cmd03_ch, (int)(4));
     *param_2 = uVar4;
     delete_signal_semaphore((int *)&self->lock);
@@ -558,30 +558,30 @@ int cpucom_cam_ctrl_config_cmd03(CpucomCamCtrl *self,uint32_t param_2,void *para
     if (param_4 == 0) {
       cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(0),(uint)(0));
       cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(1),(uint)(0));
-      uVar1 = FUN_104bb202((uint16_t *)(param_3));
-      uVar2 = FUN_104bb20c((int)(param_3));
-      uVar3 = FUN_104bb212((int)(param_3));
-      uVar4 = FUN_104bb218((int)(param_3));
-      uVar5 = FUN_104bb21e((int)(param_3));
+      uVar1 = cpucom_cmd03_param_get_val00((uint16_t *)(param_3));
+      uVar2 = cpucom_cmd03_param_get_bits_0_1((int)(param_3));
+      uVar3 = cpucom_cmd03_param_get_bit_2((int)(param_3));
+      uVar4 = cpucom_cmd03_param_get_bits_3_4((int)(param_3));
+      uVar5 = cpucom_cmd03_param_get_bit_5((int)(param_3));
       uVar2 = uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5;
-      uVar3 = FUN_104bb224((int)(param_3));
+      uVar3 = cpucom_cmd03_param_get_bits_6_7((int)(param_3));
     }
     else {
-      uVar1 = FUN_104bb202((uint16_t *)(param_3));
-      uVar2 = FUN_104bb20c((int)(param_3));
-      uVar3 = FUN_104bb212((int)(param_3));
-      uVar4 = FUN_104bb218((int)(param_3));
-      uVar5 = FUN_104bb21e((int)(param_3));
-      uVar6 = FUN_104bb224((int)(param_3));
+      uVar1 = cpucom_cmd03_param_get_val00((uint16_t *)(param_3));
+      uVar2 = cpucom_cmd03_param_get_bits_0_1((int)(param_3));
+      uVar3 = cpucom_cmd03_param_get_bit_2((int)(param_3));
+      uVar4 = cpucom_cmd03_param_get_bits_3_4((int)(param_3));
+      uVar5 = cpucom_cmd03_param_get_bit_5((int)(param_3));
+      uVar6 = cpucom_cmd03_param_get_bits_6_7((int)(param_3));
       cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(0),(uint)(uVar1));
       cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(1), (uint)(uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5 | (uVar6 & 3) << 6));
-      uVar1 = FUN_104bb202((uint16_t *)(param_4));
-      uVar2 = FUN_104bb20c((int)(param_4));
-      uVar3 = FUN_104bb212((int)(param_4));
-      uVar4 = FUN_104bb218((int)(param_4));
-      uVar5 = FUN_104bb21e((int)(param_4));
+      uVar1 = cpucom_cmd03_param_get_val00((uint16_t *)(param_4));
+      uVar2 = cpucom_cmd03_param_get_bits_0_1((int)(param_4));
+      uVar3 = cpucom_cmd03_param_get_bit_2((int)(param_4));
+      uVar4 = cpucom_cmd03_param_get_bits_3_4((int)(param_4));
+      uVar5 = cpucom_cmd03_param_get_bit_5((int)(param_4));
       uVar2 = uVar2 & 3 | (uVar3 & 1) << 2 | (uVar4 & 3) << 3 | (uVar5 & 1) << 5;
-      uVar3 = FUN_104bb224((int)(param_4));
+      uVar3 = cpucom_cmd03_param_get_bits_6_7((int)(param_4));
     }
     cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(2),(uint)(uVar1));
     cpucom_cmd03_channel_set_field(self->cmd03_ch, (int)(3),(uint)(uVar2 | (uVar3 & 3) << 6));

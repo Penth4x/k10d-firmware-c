@@ -8,10 +8,10 @@
  *   The function initializes a local 32-byte structure and calls copy_two_words_from_param2
  *   to populate it based on param_2. It retrieves two values from this structure via
  *   return_first_word_1045c514 and read_struct_field_at_offset_4, multiplies them, and uses
- *   the product to call init_buffer_with_pool_alloc on three input pointers (param_3,
+ *   the product to call aligned_pool_buf_alloc on three input pointers (param_3,
  *   param_4, param_5). If any of these calls return zero, it sets a flag at param_1+0x219
  *   and returns 0. Otherwise, it gathers additional data from the input pointers via
- *   get_aligned_next_pointer, packs them into the local structure, and calls
+ *   aligned_pool_buf_get_ptr, packs them into the local structure, and calls
  *   build_and_send_command_packet_104c33c2 with these values along with data from param_1
  *   and param_2. Finally, it calls free_heap_if_flagged_1045c402 to clean up the local
  *   structure and returns the result of build_and_send_command_packet_104c33c2.
@@ -49,9 +49,9 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
   iVar4 = return_first_word_1045c514(frame_.auStack_18);
   iVar5 = read_struct_field_at_offset_4(frame_.auStack_18);
   iVar4 = iVar4 * iVar5;
-  iVar5 = init_buffer_with_pool_alloc(param_3,iVar4);
-  iVar6 = init_buffer_with_pool_alloc(param_4,iVar4);
-  iVar7 = init_buffer_with_pool_alloc(param_5,iVar4);
+  iVar5 = aligned_pool_buf_alloc(param_3,iVar4);
+  iVar6 = aligned_pool_buf_alloc(param_4,iVar4);
+  iVar7 = aligned_pool_buf_alloc(param_5,iVar4);
   *(uint8_t *)(param_1 + 0x219) = 0;
   if (((iVar5 == 0) || (iVar6 == 0)) || (iVar7 == 0)) {
     if (iVar4 != 0) {
@@ -65,9 +65,9 @@ uint32_t compute_three_channel_metric(int param_1,int param_2,int *param_3,int *
     uVar1 = *(uint32_t *)(param_2 + 0x20);
     uVar2 = *(uint32_t *)(param_2 + 0x24);
     uVar3 = *(uint32_t *)(param_2 + 0x28);
-    uVar9 = get_aligned_next_pointer((int)param_3);
-    uVar10 = get_aligned_next_pointer((int)param_4);
-    uVar11 = get_aligned_next_pointer((int)param_5);
+    uVar9 = aligned_pool_buf_get_ptr((int)param_3);
+    uVar10 = aligned_pool_buf_get_ptr((int)param_4);
+    uVar11 = aligned_pool_buf_get_ptr((int)param_5);
     uVar12 = return_first_word_1045c514(frame_.auStack_18);
     uVar13 = read_struct_field_at_offset_4(frame_.auStack_18);
     *puVar14 = uVar9;

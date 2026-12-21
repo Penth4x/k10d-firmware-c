@@ -5,7 +5,7 @@
  *   Destroys two nested class members at fixed offsets and frees the object if the flag bit
  *   is set.
  * summary:
- *   Takes a non-null object pointer and a flags word. Calls cls_105b934c_delete on the
+ *   Takes a non-null object pointer and a flags word. Calls aligned_pool_buf_delete on the
  *   member at offset 0x1dc and cls_105b9400_delete on the object itself, both with a mode
  *   argument of 2. If bit 0 of param_2 is set, calls heap_free on the object pointer. This
  *   is a standard C++ deleting destructor pattern that cleans up members before releasing
@@ -19,7 +19,7 @@ void destroy_object_and_free_heap_1052cda2(void *param_1,uint param_2)
 
 {
   if (param_1 != 0) {
-    cls_105b934c_delete((cls_105b934c *)((int)param_1 + 0x1dc),2);
+    aligned_pool_buf_delete((cls_105b934c *)((int)param_1 + 0x1dc),2);
     cls_105b9400_delete(param_1,2);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);

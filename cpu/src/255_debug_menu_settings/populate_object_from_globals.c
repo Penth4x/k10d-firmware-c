@@ -8,7 +8,7 @@
  *   The function writes multiple 32-bit values into the object pointed to by param_1 at
  *   offsets 0xc through 0x44. It retrieves these values by calling
  *   cpucom_channel_mgr_get_instance (five times),
- *   get_or_create_singleton_object_104bb22a, camera_settings_mgr_get_instance,
+ *   cpucom_cam_ctrl_mgr_instance, camera_settings_mgr_get_instance,
  *   media_root_mgr_get_instance, and get_or_init_heap_block. It also calls wait_flg_obj to
  *   initialize a sub-structure at offset 0x28 with a zero argument. The function returns 1
  *   upon completion.
@@ -30,7 +30,7 @@ uint32_t populate_object_from_globals(cls_105c2e90 *param_1)
   param_1->field_0x8 = *(uint32_t *)(iVar1 + 0x1c);
   iVar1 = cpucom_channel_mgr_get_instance();
   param_1->field_0x10 = *(uint32_t *)(iVar1 + 8);
-  iVar1 = get_or_create_singleton_object_104bb22a();
+  iVar1 = cpucom_cam_ctrl_mgr_instance();
   param_1->field_0x20 = *(uint32_t *)(iVar1 + 4);
   iVar1 = cpucom_channel_mgr_get_instance();
   param_1->field_0x14 = *(uint32_t *)(iVar1 + 0xc);
