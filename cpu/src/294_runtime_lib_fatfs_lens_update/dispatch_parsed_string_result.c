@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "path_str_utils.h"
 
 int dispatch_parsed_string_result(char *param_1, void *param_2, int *param_3)
 

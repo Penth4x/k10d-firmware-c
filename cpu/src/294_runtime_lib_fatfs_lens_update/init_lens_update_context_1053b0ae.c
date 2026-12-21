@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "path_str_utils.h"
 
 int init_lens_update_context_1053b0ae(void *param_1,void *param_2)
 

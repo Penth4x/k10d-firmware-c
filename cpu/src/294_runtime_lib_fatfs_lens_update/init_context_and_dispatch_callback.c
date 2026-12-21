@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "path_str_utils.h"
 int init_context_and_dispatch_callback(void *param_1,uint8_t *param_2,int param_3)
 
 {

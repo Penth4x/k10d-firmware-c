@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "path_str_utils.h"
 
 void swap_lens_info_fields(void *param_1,uint param_2,void *param_3)
 

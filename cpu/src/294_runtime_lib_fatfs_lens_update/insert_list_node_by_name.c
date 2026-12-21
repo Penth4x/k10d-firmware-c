@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "path_str_utils.h"
 /* WARNING: Type propagation algorithm not settling */
 
 int insert_list_node_by_name(int param_1,int param_2,char *param_3)

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "path_str_utils.h"
 
 int process_buffer_state_transition_1053f676(char *name_str, void *payload_src, int record_word)
 

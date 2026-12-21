@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "path_str_utils.h"
 
 void build_lens_update_packet_1053a8a4(int param_1,void *param_2)
 

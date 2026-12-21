@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "path_str_utils.h"
 
 /* WARNING: Instruction at (ram,0x1053af30) overlaps instruction at (ram,0x1053af2e)
     */
