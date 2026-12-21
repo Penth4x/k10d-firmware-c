@@ -16,7 +16,7 @@
 #include "funcs.h"
 #include "usb_buf_util.h"
 
-int advance_stream_read_cursor(int *param_1,uint8_t *param_2,uint32_t param_3)
+int usb_xfer_buf_write_bytes(int *param_1,uint8_t *param_2,uint32_t param_3)
 
 {
   int iVar1;

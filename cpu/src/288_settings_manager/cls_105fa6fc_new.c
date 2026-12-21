@@ -25,10 +25,10 @@ cls_105b7ee0 * cls_105fa6fc_new(cls_105fa6fc *param_1)
     param_1->field_0x8 = 0;
     puVar1 = (uint32_t *)heap_alloc_2(8);
     param_1->field_0xc = (uintptr_t)(puVar1);
-    uVar2 = (uintptr_t)(alloc_and_zero_small_object((uint32_t *)0x0));
+    uVar2 = (uintptr_t)(usb_xfer_buf_new((uint32_t *)0x0));
     param_1->field_0x10 = uVar2;
     param_1->field_0x14 = 0;
-    FUN_104ad2d4((uint32_t *)(uVar2),param_1->field_0xc,6,0);
+    usb_xfer_buf_init_empty((uint32_t *)(uVar2),param_1->field_0xc,6,0);
   }
   return (param_1 != (cls_105fa6fc *)0x0) ? &param_1->base_105b7ee0 : (cls_105b7ee0 *)0x0;
 }

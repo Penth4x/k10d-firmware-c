@@ -11,7 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void cls_105b74d8_new(cls_105b74d8 *param_1)
+void usb_ep_base_new(cls_105b74d8 *param_1)
 
 {
   if ((param_1 != (cls_105b74d8 *)0x0) ||

@@ -17,7 +17,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int dispatch_aligned_or_unaligned_copy(int *param_1,int *param_2,uint32_t param_3)
+int usb_xfer_buf_copy_from_buf(int *param_1,int *param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -29,13 +29,13 @@ int dispatch_aligned_or_unaligned_copy(int *param_1,int *param_2,uint32_t param_
   if ((*param_1 != 0) && (iVar1 != 0)) {
     uVar2 = param_2[2];
     if (((uVar2 & 3) == 0) && ((param_1[3] & 3U) == 0)) {
-      iVar3 = advance_buffer_pointer(param_1,(uint32_t *)((uVar2 >> (_DAT_800491c0/*SDRAM*/ & 0x1f)) * 4 + iVar1),
+      iVar3 = usb_xfer_buf_write_words(param_1,(uint32_t *)((uVar2 >> (_DAT_800491c0/*SDRAM*/ & 0x1f)) * 4 + iVar1),
                            param_3);
     }
     else {
-      iVar3 = advance_stream_read_cursor(param_1,(uint8_t *)(iVar1 + uVar2),param_3);
+      iVar3 = usb_xfer_buf_write_bytes(param_1,(uint8_t *)(iVar1 + uVar2),param_3);
     }
-    advance_buffer_read_pointer_104ad348(param_2,iVar3);
+    usb_xfer_buf_advance_read(param_2,iVar3);
   }
   return iVar3;
 }

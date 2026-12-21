@@ -6622,25 +6622,25 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7458_delete
+	.DATA.L	_usb_tx_ep_base_delete
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_and_store_param
+	.DATA.L	_usb_tx_ep_base_set_speed
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105b7498, CONST, LOCATE=0x105b7498
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b7498_delete
+	.DATA.L	_usb_rx_ep_base_delete
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_104ad21e
+	.DATA.L	_usb_rx_ep_base_set_speed
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.SECTION	VT_105b74d8, CONST, LOCATE=0x105b74d8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105b74d8_delete
+	.DATA.L	_usb_ep_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000

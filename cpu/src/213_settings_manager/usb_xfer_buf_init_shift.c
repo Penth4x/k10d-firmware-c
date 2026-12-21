@@ -16,7 +16,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void store_byte_from_helper(void)
+void usb_xfer_buf_init_shift(void)
 
 {
   byte bVar1;

@@ -16,7 +16,7 @@ void cls_105d70a0_delete(cls_105d70a0 *param_1,uint param_2)
 {
   if (param_1 != (cls_105d70a0 *)0x0) {
     param_1->field_0x0 = 0x105d70a0/*ROM*/;
-    zero_four_words_and_maybe_free((void *)param_1->field_0x10,3);
+    usb_xfer_buf_delete((void *)param_1->field_0x10,3);
     param_1->field_0x4 = 0;
     param_1->field_0x8 = 0;
     reset_vtable_and_free_if_flagged_104b2852(&param_1->base_105b7ee0,0);

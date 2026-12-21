@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-uint16_t FUN_104ad250(int param_1,int param_2)
+uint16_t usb_rx_ep_base_get_max_pkt(int param_1,int param_2)
 
 {
   uint16_t uVar1;

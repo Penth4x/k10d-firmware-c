@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "usb_buf_util.h"
 
-uint32_t append_to_buffer(int *param_1,uint8_t *param_2,uint32_t param_3)
+uint32_t usb_xfer_buf_read_bytes(int *param_1,uint8_t *param_2,uint32_t param_3)
 
 {
   int iVar1;

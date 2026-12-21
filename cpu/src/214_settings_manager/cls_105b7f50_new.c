@@ -24,7 +24,7 @@ cls_105b7f08 * cls_105b7f50_new(cls_105b7f50 *param_1)
     ((cls_105b7f08 *)param_1)->field_0x0 = 0x105b7f50/*ROM*/;
     ((cls_105b7f08 *)param_1)->field1_0x4 = 0;
     ((cls_105b7f08 *)param_1)->field2_0x8 = 0;
-    uVar1 = (uintptr_t)(alloc_and_zero_small_object((uint32_t *)0x0));
+    uVar1 = (uintptr_t)(usb_xfer_buf_new((uint32_t *)0x0));
     ((cls_105b7f08 *)param_1)->field3_0xc = uVar1;
     iVar2 = usb_buf_div_pow2(0x200,4,1);
     uVar1 = heap_alloc_2(iVar2 << 2);

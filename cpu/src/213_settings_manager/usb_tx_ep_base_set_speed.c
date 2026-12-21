@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t invoke_virtual_slot_5_and_store_param(cls_105b7458 *param_1,int param_2)
+uint32_t usb_tx_ep_base_set_speed(cls_105b7458 *param_1,int param_2)
 
 {
   uint32_t uVar1;

@@ -20,7 +20,7 @@
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int advance_buffer_pointer(int *param_1,uint32_t *param_2,uint32_t param_3)
+int usb_xfer_buf_write_words(int *param_1,uint32_t *param_2,uint32_t param_3)
 
 {
   uint uVar1;

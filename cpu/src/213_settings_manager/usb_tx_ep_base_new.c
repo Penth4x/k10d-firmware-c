@@ -1,17 +1,17 @@
-/* @k10d cls_105b7498_new @ 0x104ad138
- * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b7498; returns param_1)
+/* @k10d cls_105b7458_new @ 0x104acff8
+ * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b7458; returns param_1)
  * unit: 213_settings_manager (unit names are model-proposed)
  * purpose:
- *   Constructor of class cls_105b7498 (vtable 0x105b7498, 0x10 bytes): heap-allocates the
+ *   Constructor of class cls_105b7458 (vtable 0x105b7458, 0x10 bytes): heap-allocates the
  *   object when this is NULL, initialises it, returns it.
  * summary:
- *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105b7498; returns param_1
+ *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105b7458; returns param_1
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 
-cls_105b7498 * cls_105b7498_new(cls_105b7498 *param_1,int param_2,int param_3)
+cls_105b7458 * usb_tx_ep_base_new(cls_105b7458 *param_1,int param_2,int param_3)
 
 {
   int iVar1;
@@ -19,10 +19,10 @@ cls_105b7498 * cls_105b7498_new(cls_105b7498 *param_1,int param_2,int param_3)
   uint32_t uVar3;
   int iVar4;
   
-  if ((param_1 != (cls_105b7498 *)0x0) ||
-     (param_1 = (cls_105b7498 *)heap_alloc((void *)0x10), param_1 != (cls_105b7498 *)0x0)) {
-    cls_105b74d8_new((cls_105b74d8 *)param_1);
-    param_1->field_0x0 = 0x105b7498/*ROM*/;
+  if ((param_1 != (cls_105b7458 *)0x0) ||
+     (param_1 = (cls_105b7458 *)heap_alloc((void *)0x10), param_1 != (cls_105b7458 *)0x0)) {
+    usb_ep_base_new((cls_105b74d8 *)param_1);
+    param_1->field_0x0 = 0x105b7458/*ROM*/;
     param_1->field_0x4 = param_2;
     param_1->field_0x8 = 1;
     uVar3 = heap_alloc_2(param_2 << 1);

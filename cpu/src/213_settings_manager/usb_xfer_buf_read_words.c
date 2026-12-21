@@ -17,7 +17,7 @@
 #include "funcs.h"
 #include "usb_buf_util.h"
 
-int advance_buffer_read_pointer_104ad4f8(int *param_1,void *param_2,uint32_t param_3)
+int usb_xfer_buf_read_words(int *param_1,void *param_2,uint32_t param_3)
 
 {
   int iVar1;

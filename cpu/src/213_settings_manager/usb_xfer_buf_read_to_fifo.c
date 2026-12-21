@@ -18,7 +18,7 @@
 #include "funcs.h"
 #include "usb_buf_util.h"
 
-uint read_bytes_from_buffer(int *param_1,uint32_t *param_2,uint param_3)
+uint usb_xfer_buf_read_to_fifo(int *param_1,uint32_t *param_2,uint param_3)
 
 {
   uint uVar1;

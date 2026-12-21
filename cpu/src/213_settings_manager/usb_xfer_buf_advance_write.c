@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint advance_buffer_read_pointer_104ad326(int *param_1,uint param_2)
+uint usb_xfer_buf_advance_write(int *param_1,uint param_2)
 
 {
   uint uVar1;

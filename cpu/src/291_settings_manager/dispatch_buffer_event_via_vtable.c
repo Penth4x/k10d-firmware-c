@@ -34,7 +34,7 @@ int dispatch_buffer_event_via_vtable(cls_1061e14c *param_1)
       uVar2 = usb_buf_read_le(*(void **)param_1->field_0x18,4);
       param_1->field_0xc = uVar2;
     }
-    iVar3 = dispatch_buffer_copy((void*)(param_1->field_0x18),(void*)(param_1->field_0x1c),uVar4);
+    iVar3 = usb_xfer_buf_copy_to_buf((void*)(param_1->field_0x18),(void*)(param_1->field_0x1c),uVar4);
     uVar1 = param_1->field_0xc - iVar3;
     param_1->field_0xc = uVar1;
     uVar2 = *(int *)(param_1->field_0x1c + 4) - *(int *)(param_1->field_0x1c + 0xc);
@@ -43,10 +43,10 @@ int dispatch_buffer_event_via_vtable(cls_1061e14c *param_1)
     }
     if ((uVar1 == 0) || (uVar2 == 0)) {
       param_1->field_0x1c = 0;
-      FUN_104ad2d4((uint32_t *)(param_1->field_0x18),0,0,0);
+      usb_xfer_buf_init_empty((uint32_t *)(param_1->field_0x18),0,0,0);
     }
     else {
-      FUN_104ad2d4((uint32_t *)(param_1->field_0x18),param_1->field_0x10,uVar2,0);
+      usb_xfer_buf_init_empty((uint32_t *)(param_1->field_0x18),param_1->field_0x10,uVar2,0);
       iVar5 = *(int *)param_1->field_0x4;
       iVar5 = (((vtbl_entry*)(iVar5))[6].fn)
                         (param_1->field_0x4 + (int)((vtbl_entry*)(iVar5))[6].adj,1,param_1->field_0x18);

@@ -29,14 +29,14 @@ int * allocate_and_init_six_field_struct(int *param_1)
     iVar2 = usb_buf_div_pow2(8,4,1);
     iVar2 = heap_alloc_2(iVar2 << 2);
     param_1[1] = iVar2;
-    iVar2 = (uintptr_t)(alloc_and_zero_small_object((uint32_t *)0x0));
+    iVar2 = (uintptr_t)(usb_xfer_buf_new((uint32_t *)0x0));
     param_1[2] = iVar2;
     param_1[3] = 0;
     iVar2 = heap_alloc_2(8);
     param_1[4] = iVar2;
     param_1[5] = 0;
-    FUN_104ad2d4((uint32_t *)(param_1[2]),param_1[1],8,0);
-    clear_two_fields_and_reset((uint32_t *)(param_1[2]),(int)(1));
+    usb_xfer_buf_init_empty((uint32_t *)(param_1[2]),param_1[1],8,0);
+    usb_xfer_buf_reset((uint32_t *)(param_1[2]),(int)(1));
     iVar1 = 3;
     iVar2 = 0;
     do {

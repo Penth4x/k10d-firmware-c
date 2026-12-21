@@ -6,7 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-void zero_four_words_and_maybe_free(uint32_t *param_1,uint param_2)
+void usb_xfer_buf_delete(uint32_t *param_1,uint param_2)
 
 {
   if (param_1 != (uint32_t *)0x0) {

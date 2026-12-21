@@ -27,10 +27,10 @@ cls_105b7f08 * cls_105b7f20_new(cls_105b7f20 *param_1,uint32_t param_2)
     iVar1 = usb_buf_div_pow2(param_2,4,1);
     uVar2 = heap_alloc_2(iVar1 << 2);
     ((cls_105b7f08 *)param_1)->field3_0xc = uVar2;
-    uVar2 = (uintptr_t)(alloc_and_zero_small_object((uint32_t *)0x0));
+    uVar2 = (uintptr_t)(usb_xfer_buf_new((uint32_t *)0x0));
     ((cls_105b7f08 *)param_1)->field4_0x10 = uVar2;
-    FUN_104ad2d4((uint32_t *)(uVar2),((cls_105b7f08 *)param_1)->field3_0xc,param_2,0);
-    clear_two_fields_and_reset((uint32_t *)(((cls_105b7f08 *)param_1)->field4_0x10),(int)(1));
+    usb_xfer_buf_init_empty((uint32_t *)(uVar2),((cls_105b7f08 *)param_1)->field3_0xc,param_2,0);
+    usb_xfer_buf_reset((uint32_t *)(((cls_105b7f08 *)param_1)->field4_0x10),(int)(1));
   }
   return (cls_105b7f08 *)param_1;
 }

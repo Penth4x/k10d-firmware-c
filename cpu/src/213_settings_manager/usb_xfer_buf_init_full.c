@@ -8,7 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-void FUN_104ad2ea(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
+void usb_xfer_buf_init_full(uint32_t *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4)
 
 {
   *param_1 = param_2;

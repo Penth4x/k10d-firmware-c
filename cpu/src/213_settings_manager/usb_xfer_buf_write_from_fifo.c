@@ -7,7 +7,7 @@
 #include "funcs.h"
 #include "usb_buf_util.h"
 
-uint append_bytes_to_dynamic_buffer(int *param_1,uint32_t *param_2,uint param_3)
+uint usb_xfer_buf_write_from_fifo(int *param_1,uint32_t *param_2,uint param_3)
 
 {
   uint32_t *puVar1;

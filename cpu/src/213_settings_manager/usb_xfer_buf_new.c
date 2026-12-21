@@ -14,7 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 
-uint32_t * alloc_and_zero_small_object(uint32_t *param_1)
+uint32_t * usb_xfer_buf_new(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
