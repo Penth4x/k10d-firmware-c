@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_device_mgr.h"
 
 void forward_param_to_helper_104b3e2c(uint32_t param_1,uint32_t param_2)
 

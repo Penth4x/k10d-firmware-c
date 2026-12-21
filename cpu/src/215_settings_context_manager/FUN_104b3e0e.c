@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_device_mgr.h"
 
 void FUN_104b3e0e(uint32_t param_1,uint32_t param_2)
 

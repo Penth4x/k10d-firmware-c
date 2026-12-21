@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_device_mgr.h"
 
 uint32_t call_two_helpers_and_return_104b3df8(void)
 

@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_device_mgr.h"
 
 void call_two_unnamed_helpers_104b3dc4(uint32_t param_x0)
 

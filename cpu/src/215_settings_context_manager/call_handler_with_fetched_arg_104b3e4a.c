@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_device_mgr.h"
 
 void call_handler_with_fetched_arg_104b3e4a(uint32_t param_1,uint32_t param_2)
 

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_device_mgr.h"
 
 uint32_t call_helper_with_param_two_104b3da4(uint32_t param_1,uint32_t param_2)
 
