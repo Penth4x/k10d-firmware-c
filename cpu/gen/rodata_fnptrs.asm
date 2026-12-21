@@ -13346,7 +13346,7 @@
 	.SECTION	FP_105d6d8c, CONST, LOCATE=0x105d6d8c
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d6dc4, CONST, LOCATE=0x105d6dc4
-	.DATA.L	_empty_stub_1051d754
+	.DATA.L	_img_color_lut_loader_stop_noop
 	.SECTION	FP_105d70b4, CONST, LOCATE=0x105d70b4
 	.DATA.L	_FUN_10520238
 	.SECTION	FP_105d70bc, CONST, LOCATE=0x105d70bc

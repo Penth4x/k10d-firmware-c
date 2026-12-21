@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_color_lut_loader.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 
@@ -29,7 +30,7 @@ cls_10597b5c * set_state_and_timeout(cls_10597b5c *param_1,int param_2)
     if ((param_1->field_0xc & 1) != 1) {
       camera_settings_store_sync_fields_to_master((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0);
     }
-    write_structured_data_blocks(pvVar3);
+    img_color_lut_loader_upload((ImgColorLutLoader *)pvVar3);
     param_1->field_0x22 = 0x50;
     pcVar2 = (cls_10597b5c *)0x0;
   }

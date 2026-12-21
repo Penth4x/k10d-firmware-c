@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_color_lut_loader.h"
 #include "object_base.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
@@ -102,7 +103,7 @@ void camera_settings_mgr_init(CameraSettingsMgr *self)
   piVar2 = (int *)heap_alloc((void *)0x1d4);
   self->extra_store = piVar2;
   if (piVar2 != (int *)0x0) {
-    cls_105d6da0_new(piVar2);
+    img_color_lut_loader_new((ImgColorLutLoader *)(void *)piVar2);
     (((vtbl_entry*)(*piVar2))[2].fn)((int)((vtbl_entry*)(*piVar2))[2].adj + (int)piVar2, 0);
   }
   return;

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_color_lut_loader.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"
@@ -49,7 +50,7 @@ cls_10597680 * dispatch_mode_state_change_103e8a78(cls_10597680 *param_1,int par
         camera_settings_store_reset_defaults_user_mode((CameraSettingsStore *)(uintptr_t)((void *)(param_1->field_0x8)),(uint32_t)(0));
         apply_mode_setting_defaults_103e8d02((int)(param_1));
         iVar1 = camera_settings_mgr_get_instance();
-        write_structured_data_blocks(*(void **)(iVar1 + 0x24));
+        img_color_lut_loader_upload(*(ImgColorLutLoader **)(iVar1 + 0x24));
       }
       send_two_settings_and_state((int)(param_1));
       param_1->field_0x22 = 0xfa;

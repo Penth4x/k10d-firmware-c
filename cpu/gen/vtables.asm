@@ -8817,16 +8817,16 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_deallocate_object_if_flagged_1051d6f6
+	.DATA.L	_ae_state_block_delete
 	.SECTION	VT_105d6da0, CONST, LOCATE=0x105d6da0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d6da0_delete
+	.DATA.L	_img_color_lut_loader_delete
 	.DATA.L	0x00000000
-	.DATA.L	_populate_object_with_two_values
+	.DATA.L	_img_color_lut_loader_init
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_and_return_one_1051d74a
+	.DATA.L	_img_color_lut_loader_start
 	.SECTION	VT_105d6dc8, CONST, LOCATE=0x105d6dc8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

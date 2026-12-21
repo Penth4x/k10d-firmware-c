@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "img_color_lut_loader.h"
 #include "gpio_pin_driver.h"
 #include "irq_dispatcher.h"
 #include "rtos_heap_pool.h"
@@ -493,7 +494,7 @@ void svc_usr_dat_clear_reset_all(ServiceCtrl *self)
   /* Reset/sync settings store */
   nv_settings_mgr_reset_block0((NvSettingsMgr *)self->settings_store);
   settings_root = (SettingsRootSingleton *)(void *)camera_settings_mgr_get_instance();
-  write_structured_data_blocks(settings_root->data_blocks);
+  img_color_lut_loader_upload((ImgColorLutLoader *)settings_root->data_blocks);
   nv_settings_mgr_reset_block1((NvSettingsMgr *)self->settings_store);
 
   /* Save all settings blocks */
