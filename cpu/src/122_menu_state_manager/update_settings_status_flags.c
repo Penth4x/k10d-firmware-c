@@ -5,6 +5,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_ctrl.h"
+#include "top_lcd_subsystem.h"
 #include "camera_settings_store.h"
 
 void update_settings_status_flags(int param_1,int param_2)

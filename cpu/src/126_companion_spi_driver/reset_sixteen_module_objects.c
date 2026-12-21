@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_subsystem.h"
 #include "camera_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 #include "media_root_mgr.h"

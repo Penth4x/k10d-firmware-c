@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_subsystem.h"
 
 uint32_t copy_field_from_global_struct(cls_105c2e90 *param_1)
 

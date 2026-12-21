@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_ctrl.h"
 #include "key_record.h"
 
 /* WARNING: Instruction at (ram,0x10430960) overlaps instruction at (ram,0x1043095e)

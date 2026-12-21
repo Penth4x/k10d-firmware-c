@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_ctrl.h"
 
 void mode_ctrl_on_status_h_104329b0(int param_1,void *param_2)
 

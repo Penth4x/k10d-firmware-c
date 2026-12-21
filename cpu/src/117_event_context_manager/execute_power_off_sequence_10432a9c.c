@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_ctrl.h"
 
 uint32_t execute_power_off_sequence_10432a9c(void *param_1,int param_2)
 

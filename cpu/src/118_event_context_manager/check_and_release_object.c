@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_ctrl.h"
 
 uint32_t check_and_release_object(int param_1,void *param_2,int *param_3,int *param_4)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_subsystem.h"
 #include "osd_display_driver.h"
 #include "settings_snapshot.h"
 #include "cpucom_fwinfo_channel.h"

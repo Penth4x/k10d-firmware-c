@@ -16,6 +16,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_ctrl.h"
+#include "top_lcd_subsystem.h"
 #include "cpucom_mgr.h"
 #include "screen_manager_holder.h"
 #include "screen_manager.h"

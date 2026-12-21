@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_ctrl.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

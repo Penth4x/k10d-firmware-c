@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "top_lcd_ctrl.h"
 
 uint32_t dispatch_mode_event_locked(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
