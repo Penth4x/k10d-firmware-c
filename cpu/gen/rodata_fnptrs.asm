@@ -8442,13 +8442,13 @@
 	.SECTION	FP_105a2a08, CONST, LOCATE=0x105a2a08
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2a58, CONST, LOCATE=0x105a2a58
-	.DATA.L	_empty_stub_10458ff6
+	.DATA.L	_prime_imgp_a_vslot4_noop
 	.SECTION	FP_105a2a60, CONST, LOCATE=0x105a2a60
-	.DATA.L	_call_virtual_slot_two_on_member_10458ff8
+	.DATA.L	_prime_imgp_a_dispatch_irq
 	.SECTION	FP_105a2a70, CONST, LOCATE=0x105a2a70
-	.DATA.L	_cls_105a2a34_delete
+	.DATA.L	_prime_imgp_a_delete
 	.SECTION	FP_105a2a78, CONST, LOCATE=0x105a2a78
-	.DATA.L	_call_virtual_slot_two_on_member_10458ff8
+	.DATA.L	_prime_imgp_a_dispatch_irq
 	.SECTION	FP_105a2a80, CONST, LOCATE=0x105a2a80
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2a88, CONST, LOCATE=0x105a2a88

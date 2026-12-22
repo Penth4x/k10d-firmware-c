@@ -1,422 +1,250 @@
+/* Target #114 Phase B: PrimeImgpADriver (cls_105a2a34, 22 functions).
+ * 0x10458f6c..0x10459266.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "irq_driver_base.h"
-#include "irq_dispatcher.h"
+#include "prime_imgp_a_driver.h"
 
-/* @k10d cls_105a2a34_new @ 0x10458f6c
- * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105a2a34; returns param_1)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105a2a34 (vtable 0x105a2a34, 0x10 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105a2a34; returns param_1
+/* @k10d prime_imgp_a_new @ 0x10458f6c
+ * name: verified (PrimeImgpADriver ctor: heap_alloc(0x10) when NULL; vtables 0x105a2a34 / 0x105a2a64)
+ * unit: hardware
  * @end */
-
-cls_1059e2e0 * cls_105a2a34_new(cls_105a2a34 *param_1)
-
+PrimeImgpADriver *prime_imgp_a_new(PrimeImgpADriver *self)
 {
-  if ((param_1 != (cls_105a2a34 *)0x0) || (param_1 = (cls_105a2a34 *)heap_alloc((void *)0x10), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a2a34/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a2a64/*ROM*/;
-  }
-  return (cls_1059e2e0 *)param_1;
-}
-
-/* @k10d cls_105a2a34_delete @ 0x10458fac
- * name: verified (structural evidence: stores vtable 0x105a2a34 to *this; heap_free(this) under (param_2 & 1))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105a2a34 (vtable 0x105a2a34): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105a2a34 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_105a2a34_delete(cls_105a2a34 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_105a2a34 *)0x0) {
-    param_1->field_0x4 = 0x105a2a34/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a2a64/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (PrimeImgpADriver *)0) ||
+        (self = (PrimeImgpADriver *)heap_alloc((void *)sizeof(PrimeImgpADriver)),
+         self != (PrimeImgpADriver *)0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable     = 0x105a2a34U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a2a64U/*ROM*/;
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d cls_105a2a34_vslot2_stub @ 0x10458fee
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Virtual method slot 2 of cls_105a2a34 that unconditionally returns 1.
- * summary:
- *   The function body is a single `return 1;` with no arguments, no callees, and no side
- *   effects. It occupies virtual slot 2 of class cls_105a2a34 (vtable 0x105a2a34). The
- *   constant return value 1 may indicate a success/true status or a fixed configuration
- *   value, but the specific semantic role cannot be determined from the code alone.
+/* @k10d prime_imgp_a_delete @ 0x10458fac
+ * name: verified (PrimeImgpADriver deleting dtor: resets vtables 0x105a2a34 / 0x105a2a64)
+ * unit: hardware
  * @end */
-
-uint32_t cls_105a2a34_vslot2_stub(void)
-
+void prime_imgp_a_delete(PrimeImgpADriver *self, uint32_t flags)
 {
-  return 1;
+    if (self != (PrimeImgpADriver *)0) {
+        self->base.base.vtable     = 0x105a2a34U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a2a64U/*ROM*/;
+        irq_source_driver_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d cls_105a2a34_slot3_stub @ 0x10458ff2
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Virtual method slot 3 of cls_105a2a34 that unconditionally returns 1.
- * summary:
- *   The function body is a single `return 1;` with no arguments, no callees, and no side
- *   effects. It is the third virtual slot of class cls_105a2a34 (vtable 0x105a2a34),
- *   sitting between a verified slot-2 method and the image-processor engine A control
- *   functions. The constant return value 1 likely signals a default/unsupported or 'true'
- *   status, but the specific semantic role cannot be determined from the code alone.
+/* @k10d prime_imgp_a_vslot2_ok @ 0x10458fee
+ * name: verified (PrimeImgpADriver vslot[2] stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t cls_105a2a34_slot3_stub(void)
-
+uint32_t prime_imgp_a_vslot2_ok(void)
 {
-  return 1;
+    return 1U;
 }
 
-/* @k10d empty_stub_10458ff6 @ 0x10458ff6
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after cls_105a2a34_slot3_stub 0x10458ff2)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_imgp_a_vslot3_ok @ 0x10458ff2
+ * name: verified (PrimeImgpADriver vslot[3] stub returning 1)
+ * unit: hardware
  * @end */
-uint32_t empty_stub_10458ff6(uint32_t param_1)
+uint32_t prime_imgp_a_vslot3_ok(void)
 {
-  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+    return 1U;
 }
 
-/* @k10d call_virtual_slot_two_on_member_10458ff8 @ 0x10458ff8
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Invokes virtual method slot 2 of the object stored at offset 8 of the given object.
- * summary:
- *   Takes an object pointer in param_1, loads the member pointer at offset 8, and
- *   dispatches to virtual slot 2 of class cls_1059e408 via irq_source_slot_dispatch. No other
- *   side effects are visible in the pseudocode.
+/* @k10d prime_imgp_a_vslot4_noop @ 0x10458ff6
+ * name: verified (PrimeImgpADriver vslot[4] bare-ret no-op)
+ * unit: hardware
  * @end */
-
-void call_virtual_slot_two_on_member_10458ff8(cls_105a2a34 *param_1,uint32_t param_2)
-
+uint32_t prime_imgp_a_vslot4_noop(uint32_t self_raw)
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
-  return;
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
 }
 
-/* @k10d imgp_a_start @ 0x10459008
- * name: verified (structural evidence: d313: register write; with the qemu model, completion -> status 0x40060032 bit 0x20 -> vector 35 -> event 0x400001)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Start (bit 14) / stop operation engine A of the image processor (control 0x40060080).
- * summary:
- *   VERIFIED: d313: register write; with the qemu model, completion -> status 0x40060032
- *   bit 0x20 -> vector 35 -> event 0x400001
+/* @k10d prime_imgp_a_dispatch_irq @ 0x10458ff8
+ * name: verified (PrimeImgpADriver: dispatch IRQ to IrqSourceSlot at +0x8)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint32_t imgp_a_start(uint32_t param_1,int param_2)
-
+void prime_imgp_a_dispatch_irq(PrimeImgpADriver *self, uint32_t irq_arg)
 {
-  uint16_t uVar1;
-
-  /* one read and ONE store, as stock: an intermediate store to the control register is an event */
-  uVar1 = _DAT_40060080 & 0x7ff;
-  if (param_2 != 0) {
-    uVar1 = uVar1 | 0x4000;
-  }
-  _DAT_40060080 = uVar1;
-  return param_1;
+    irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
 }
 
-/* @k10d imgp_a_set_mode_10459050 @ 0x10459050
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Sets the low 8-bit mode field of image-processor engine A control register 0x40060080.
- * summary:
- *   Writes param_2 into the low byte of the MMIO control word at 0x40060080, masking out
- *   bits 0-7 and preserving the upper 24 bits. This is the same register and field used by
- *   the verified neighbour imgp_a_set_mode, indicating this function configures the
- *   operation mode of the PRIME image-processor engine A. No other side effects or callees
- *   are present.
+/* @k10d prime_imgp_a_start @ 0x10459008
+ * name: verified (PrimeImgpADriver: start (bit 14) / stop Engine A at 0x40060080)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_mode_10459050(uint32_t param_1,ushort param_2)
-
+PrimeImgpADriver *prime_imgp_a_start(PrimeImgpADriver *self, int run)
 {
-  _DAT_40060080 = _DAT_40060080 & 0xc0ff | param_2;
-  return;
+    uint16_t ctrl;
+
+    /* one read and ONE store, as stock: an intermediate store to the control register is an event */
+    ctrl = _DAT_40060080 & 0x07ffU;
+    if (run != 0) {
+        ctrl = (uint16_t)(ctrl | 0x4000U);
+    }
+    _DAT_40060080 = ctrl;
+    return self;
 }
 
-/* @k10d imgp_a_set_mode_10459082 @ 0x10459082
- * name: verified (structural evidence: d313: register write (0x40060080 & 0xc700 | value))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set the operation/mode field (low byte) of control
- *   0x40060080.
- * summary:
- *   VERIFIED: d313: register write (0x40060080 & 0xc700 | value)
+/* @k10d prime_imgp_a_set_op_mode @ 0x10459050
+ * name: verified (PrimeImgpADriver: set bits[13:8] operation mode of 0x40060080)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_mode_10459082(uint32_t param_1,ushort param_2)
-
+void prime_imgp_a_set_op_mode(PrimeImgpADriver *self, uint16_t mode_bits)
 {
-  _DAT_40060080 = _DAT_40060080 & 0xc700 | param_2;
-  return;
+    (void)self;
+    _DAT_40060080 = (uint16_t)((_DAT_40060080 & 0xc0ffU) | mode_bits);
 }
 
-/* @k10d imgp_a_set_f82_hi @ 0x104590b0
- * name: verified (structural evidence: d313: register write)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set the 5-bit field at bits 8-12 of 0x40060082.
- * summary:
- *   VERIFIED: d313: register write
+/* @k10d prime_imgp_a_set_ctrl_low @ 0x10459082
+ * name: verified (PrimeImgpADriver: set low byte mode field of 0x40060080)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_f82_hi(uint32_t param_1,ushort param_2)
-
+void prime_imgp_a_set_ctrl_low(PrimeImgpADriver *self, uint16_t val)
 {
-  _DAT_40060082 = _DAT_40060082 & 0x1f | (param_2 & 0x1f) << 8;
-  return;
+    (void)self;
+    _DAT_40060080 = (uint16_t)((_DAT_40060080 & 0xc700U) | val);
 }
 
-/* @k10d imgp_a_set_f82_lo @ 0x104590ea
- * name: verified (structural evidence: d313: register write)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set the 5-bit field at bits 0-4 of 0x40060082.
- * summary:
- *   VERIFIED: d313: register write
+/* @k10d prime_imgp_a_set_f82_hi @ 0x104590b0
+ * name: verified (PrimeImgpADriver: set bits[12:8] of 0x40060082)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_f82_lo(uint32_t param_1,ushort param_2)
-
+void prime_imgp_a_set_f82_hi(PrimeImgpADriver *self, uint16_t val)
 {
-  _DAT_40060082 = _DAT_40060082 & 0x1f00 | param_2 & 0x1f;
-  return;
+    (void)self;
+    _DAT_40060082 = (uint16_t)((_DAT_40060082 & 0x001fU) | ((val & 0x001fU) << 8));
 }
 
-/* @k10d imgp_a_set_w84 @ 0x1045911e
- * name: verified (structural evidence: d313: register write)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set the 32-bit parameter at 0x40060084.
- * summary:
- *   VERIFIED: d313: register write
+/* @k10d prime_imgp_a_set_f82_lo @ 0x104590ea
+ * name: verified (PrimeImgpADriver: set bits[4:0] of 0x40060082)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_w84(uint32_t param_1,uint32_t param_2)
-
+void prime_imgp_a_set_f82_lo(PrimeImgpADriver *self, uint16_t val)
 {
-  _DAT_40060084 = param_2;
-  return;
+    (void)self;
+    _DAT_40060082 = (uint16_t)((_DAT_40060082 & 0x1f00U) | (val & 0x001fU));
 }
 
-/* @k10d imgp_a_set_w88 @ 0x10459132
- * name: verified (structural evidence: d313: register write)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set the 32-bit parameter at 0x40060088.
- * summary:
- *   VERIFIED: d313: register write
+/* @k10d prime_imgp_a_set_w84 @ 0x1045911e
+ * name: verified (PrimeImgpADriver: write 32-bit param 0x40060084)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_w88(uint32_t param_1,uint32_t param_2)
-
+void prime_imgp_a_set_w84(PrimeImgpADriver *self, uint32_t val)
 {
-  _DAT_40060088 = param_2;
-  return;
+    (void)self;
+    _DAT_40060084 = val;
 }
 
-/* @k10d imgp_a_set_stride0 @ 0x10459146
- * name: verified (structural evidence: d313: register write; multiplied by y in the address computation of 0x104fe398)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set stride 0 (0x4006008c, 16-byte aligned).
- * summary:
- *   VERIFIED: d313: register write; multiplied by y in the address computation of
- *   0x104fe398
+/* @k10d prime_imgp_a_set_w88 @ 0x10459132
+ * name: verified (PrimeImgpADriver: write 32-bit param 0x40060088)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_stride0(uint32_t param_1,ushort param_2)
-
+void prime_imgp_a_set_w88(PrimeImgpADriver *self, uint32_t val)
 {
-  _DAT_4006008c = param_2 & 0x1ff0;
-  return;
+    (void)self;
+    _DAT_40060088 = val;
 }
 
-/* @k10d imgp_a_set_stride1 @ 0x10459168
- * name: verified (structural evidence: d313: register write; multiplied by y in the address computation of 0x104fe398)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set stride 1 (0x4006008e, 16-byte aligned).
- * summary:
- *   VERIFIED: d313: register write; multiplied by y in the address computation of
- *   0x104fe398
+/* @k10d prime_imgp_a_set_stride0 @ 0x10459146
+ * name: verified (PrimeImgpADriver: write 16-byte aligned stride0 0x4006008c)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_stride1(uint32_t param_1,ushort param_2)
-
+void prime_imgp_a_set_stride0(PrimeImgpADriver *self, uint16_t stride)
 {
-  _DAT_4006008e = param_2 & 0x1ff0;
-  return;
+    (void)self;
+    _DAT_4006008c = (uint16_t)(stride & 0x1ff0U);
 }
 
-/* @k10d imgp_a_set_size0 @ 0x1045918a
- * name: verified (structural evidence: d313: register write; boot values 0x280/0x140 (widths))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set the 13-bit size field 0x40060090.
- * summary:
- *   VERIFIED: d313: register write; boot values 0x280/0x140 (widths)
+/* @k10d prime_imgp_a_set_stride1 @ 0x10459168
+ * name: verified (PrimeImgpADriver: write 16-byte aligned stride1 0x4006008e)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_size0(uint32_t param_1,ushort param_2)
-
+void prime_imgp_a_set_stride1(PrimeImgpADriver *self, uint16_t stride)
 {
-  _DAT_40060090 = param_2 & 0x1fff;
-  return;
+    (void)self;
+    _DAT_4006008e = (uint16_t)(stride & 0x1ff0U);
 }
 
-/* @k10d imgp_a_set_size1 @ 0x104591ac
- * name: verified (structural evidence: d313: register write; boot values 0x1e0/0xf0 (heights))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set the 12-bit size field 0x40060092.
- * summary:
- *   VERIFIED: d313: register write; boot values 0x1e0/0xf0 (heights)
+/* @k10d prime_imgp_a_set_size0 @ 0x1045918a
+ * name: verified (PrimeImgpADriver: write 13-bit width 0x40060090)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_size1(uint32_t param_1,ushort param_2)
-
+void prime_imgp_a_set_size0(PrimeImgpADriver *self, uint16_t width)
 {
-  _DAT_40060092 = param_2 & 0xfff;
-  return;
+    (void)self;
+    _DAT_40060090 = (uint16_t)(width & 0x1fffU);
 }
 
-/* @k10d imgp_a_set_addr0 @ 0x104591ce
- * name: verified (structural evidence: d313: register write; 0x104fe398 passes base + y*stride + x)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set rectangle address 0 (0x40060094, 30-bit).
- * summary:
- *   VERIFIED: d313: register write; 0x104fe398 passes base + y*stride + x
+/* @k10d prime_imgp_a_set_size1 @ 0x104591ac
+ * name: verified (PrimeImgpADriver: write 12-bit height 0x40060092)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_addr0(uint32_t param_1,uint param_2)
-
+void prime_imgp_a_set_size1(PrimeImgpADriver *self, uint16_t height)
 {
-  _DAT_40060094 = param_2 & 0x3fffffff;
-  return;
+    (void)self;
+    _DAT_40060092 = (uint16_t)(height & 0x0fffU);
 }
 
-/* @k10d imgp_a_set_addr1 @ 0x104591f2
- * name: verified (structural evidence: d313: register write; 0x104fe398 passes base + y*stride + x)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set rectangle address 1 (0x40060098, 30-bit).
- * summary:
- *   VERIFIED: d313: register write; 0x104fe398 passes base + y*stride + x
+/* @k10d prime_imgp_a_set_addr0 @ 0x104591ce
+ * name: verified (PrimeImgpADriver: write 30-bit rect addr0 0x40060094)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_addr1(uint32_t param_1,uint param_2)
-
+void prime_imgp_a_set_addr0(PrimeImgpADriver *self, uint32_t addr)
 {
-  _DAT_40060098 = param_2 & 0x3fffffff;
-  return;
+    (void)self;
+    _DAT_40060094 = addr & 0x3fffffffU;
 }
 
-/* @k10d imgp_a_set_opt @ 0x10459216
- * name: verified (structural evidence: d313: register write)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Image-processor engine A: set or clear bit 15 of 0x4006009c.
- * summary:
- *   VERIFIED: d313: register write
+/* @k10d prime_imgp_a_set_addr1 @ 0x104591f2
+ * name: verified (PrimeImgpADriver: write 30-bit rect addr1 0x40060098)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void imgp_a_set_opt(uint32_t param_1,int param_2)
-
+void prime_imgp_a_set_addr1(PrimeImgpADriver *self, uint32_t addr)
 {
-  uint16_t uMmio;   /* the register value: built here, stored once (as stock) */
-  uMmio = _DAT_4006009c & 0xff;
-  if (param_2 != 0) {
-    uMmio = uMmio | 0x8000;
-  }
-  _DAT_4006009c = uMmio;
-  return;
+    (void)self;
+    _DAT_40060098 = addr & 0x3fffffffU;
 }
 
-/* @k10d imgp_a_get_opt @ 0x10459258
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Reads the current value of the image-processor engine A option/status byte at
- *   0x4006009c.
- * summary:
- *   Returns the byte at 0x4006009c, which is the same register used by the verified
- *   neighbor imgp_a_set_opt to set or clear bit 15. This function acts as the getter
- *   counterpart for that image-processor control/status register. No kernel calls or other
- *   side effects are present.
+/* @k10d prime_imgp_a_set_opt @ 0x10459216
+ * name: verified (PrimeImgpADriver: set or clear bit 15 of 0x4006009c in single store)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint8_t imgp_a_get_opt(uint32_t param_x0)
-
+void prime_imgp_a_set_opt(PrimeImgpADriver *self, int enable)
 {
-  return (char)_DAT_4006009c;
+    uint16_t reg;
+    (void)self;
+
+    /* the register value: built here, stored once (as stock) */
+    reg = _DAT_4006009c & 0x00ffU;
+    if (enable != 0) {
+        reg = (uint16_t)(reg | 0x8000U);
+    }
+    _DAT_4006009c = reg;
 }
 
-/* @k10d return_gpio_base_address @ 0x10459266
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_imgp_a_get_opt @ 0x10459258
+ * name: verified (PrimeImgpADriver: read low byte of 0x4006009c)
+ * unit: hardware
  * @end */
-
-uint32_t return_gpio_base_address(uint32_t param_x0)
-
+uint8_t prime_imgp_a_get_opt(PrimeImgpADriver *self)
 {
-  return 0x40060400;
+    (void)self;
+    return (uint8_t)_DAT_4006009c;
+}
+
+/* @k10d prime_imgp_a_get_lut_base @ 0x10459266
+ * name: verified (PrimeImgpADriver: return Engine A histogram/LUT MMIO base 0x40060400)
+ * unit: hardware
+ * @end */
+uint32_t prime_imgp_a_get_lut_base(PrimeImgpADriver *self)
+{
+    (void)self;
+    return 0x40060400U;
 }

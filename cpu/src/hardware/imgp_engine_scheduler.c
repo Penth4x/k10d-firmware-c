@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_imgp_c_driver.h"
+#include "prime_imgp_a_driver.h"
 #include "ae_ev_offset_control_ops.h"
 #include "object_base.h"
 #include "irq_dispatcher.h"
@@ -250,26 +251,26 @@ void imgp_a_program_and_start_104fe398(int param_1,uint32_t *param_2)
   default:
     goto switchD_104fe3b0_default;
   }
-  imgp_a_set_mode_10459050(*(uint32_t *)(param_1 + 0xc),uVar1);
+  prime_imgp_a_set_op_mode((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),uVar1);
 switchD_104fe3b0_default:
-  imgp_a_set_mode_10459082(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_2 + 7));
-  imgp_a_set_f82_hi(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)((int)param_2 + 0x1e));
-  imgp_a_set_f82_lo(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_2 + 8));
-  imgp_a_set_w84(*(uint32_t *)(param_1 + 0xc),param_2[9]);
-  imgp_a_set_w88(*(uint32_t *)(param_1 + 0xc),param_2[10]);
-  imgp_a_set_stride0(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_2 + 4));
-  imgp_a_set_stride1(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)((int)param_2 + 0x12));
-  imgp_a_set_size0(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_2 + 3));
-  imgp_a_set_size1(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)((int)param_2 + 0xe));
-  imgp_a_set_addr0(*(uint32_t *)(param_1 + 0xc),
+  prime_imgp_a_set_ctrl_low((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)(param_2 + 7));
+  prime_imgp_a_set_f82_hi((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)((int)param_2 + 0x1e));
+  prime_imgp_a_set_f82_lo((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)(param_2 + 8));
+  prime_imgp_a_set_w84((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),param_2[9]);
+  prime_imgp_a_set_w88((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),param_2[10]);
+  prime_imgp_a_set_stride0((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)(param_2 + 4));
+  prime_imgp_a_set_stride1((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)((int)param_2 + 0x12));
+  prime_imgp_a_set_size0((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)(param_2 + 3));
+  prime_imgp_a_set_size1((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)((int)param_2 + 0xe));
+  prime_imgp_a_set_addr0((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),
                    (uint)*(ushort *)(param_2 + 4) * (uint)*(ushort *)((int)param_2 + 0x16) +
                    param_2[1] + (uint)*(ushort *)(param_2 + 5));
-  imgp_a_set_addr1(*(uint32_t *)(param_1 + 0xc),
+  prime_imgp_a_set_addr1((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),
                    (uint)*(ushort *)((int)param_2 + 0x12) * (uint)*(ushort *)((int)param_2 + 0x1a) +
                    param_2[2] + (uint)*(ushort *)(param_2 + 6));
-  imgp_a_set_opt(*(uint32_t *)(param_1 + 0xc),0);
+  prime_imgp_a_set_opt((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0);
   aeev_set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffffe,0x20);
-  imgp_a_start(*(uint32_t *)(param_1 + 0xc),1);
+  prime_imgp_a_start((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),1);
   return;
 }
 
@@ -292,7 +293,7 @@ uint32_t get_field_at_offset_c_104fe502(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = imgp_a_get_opt(*(uint32_t *)(param_1 + 0xc));
+  uVar1 = prime_imgp_a_get_opt((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   return uVar1;
 }
 
@@ -314,7 +315,7 @@ uint32_t get_field_at_offset_c_104fe514(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = return_gpio_base_address(*(uint32_t *)(param_1 + 0xc));
+  uVar1 = prime_imgp_a_get_lut_base((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   return uVar1;
 }
 
@@ -367,7 +368,7 @@ void imgp_a_stop_and_reset(int param_1)
   uint uVar2;
   
   aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffffe,0x20);
-  imgp_a_start(*(uint32_t *)(param_1 + 0xc),0);
+  prime_imgp_a_start((PrimeImgpADriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0);
   pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
   uVar2 = read_bounded_array_element_1051d696(pvVar1,7);
   update_camera_state_flags(pvVar1,7,uVar2 & 0xfffffffe);

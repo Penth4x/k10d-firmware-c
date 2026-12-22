@@ -4133,11 +4133,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2a34_delete
+	.DATA.L	_prime_imgp_a_delete
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2a34_vslot2_stub
+	.DATA.L	_prime_imgp_a_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2a34_slot3_stub
+	.DATA.L	_prime_imgp_a_vslot3_ok
 	.SECTION	VT_105a2a8c, CONST, LOCATE=0x105a2a8c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
