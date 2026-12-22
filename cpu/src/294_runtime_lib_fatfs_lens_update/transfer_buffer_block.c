@@ -6,6 +6,7 @@
  *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_transfer_ops.h"
 #include "globals.h"
 #include "funcs.h"
 int transfer_buffer_block(void *param_1,uint param_2,uint param_3,uint *param_4,uint *param_5)

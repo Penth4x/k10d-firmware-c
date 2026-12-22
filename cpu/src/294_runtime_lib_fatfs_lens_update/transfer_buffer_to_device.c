@@ -12,6 +12,7 @@
  *   device (lens, companion chip, etc.) is not explicitly identified in the pseudocode.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_transfer_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_node_ops.h"

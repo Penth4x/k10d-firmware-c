@@ -1,5 +1,6 @@
 /* SdfsNodePool (10 flat FATFS/SDFS open-file & transfer linked-list pool funcs) */
 #include "frv_intrinsics.h"
+#include "fatfs_transfer_ops.h"
 #include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"

@@ -13,6 +13,7 @@
  *   specific device or data type is not identifiable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_transfer_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

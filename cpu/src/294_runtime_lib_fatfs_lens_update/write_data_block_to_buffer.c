@@ -13,6 +13,7 @@
  *   buffer and updates a status field (param_1+0x28) if it changes.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_transfer_ops.h"
 #include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"

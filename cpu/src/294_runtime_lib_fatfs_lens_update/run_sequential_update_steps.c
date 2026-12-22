@@ -15,6 +15,7 @@
  *   release_lens_update_resource) and sets the first byte of the context to 0x00.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_transfer_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_node_ops.h"
