@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_b.h"
 
 uint clamp_value_to_500(int param_1)
 

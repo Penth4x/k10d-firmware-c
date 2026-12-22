@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_b.h"
 
 uint32_t store_result_at_offset_2b78(int param_1)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_b.h"
 
 void store_computed_value_at_offset_2b78(int param_1)
 

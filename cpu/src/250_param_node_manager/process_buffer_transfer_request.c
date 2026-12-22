@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_b.h"
 
 int process_buffer_transfer_request(cls_105bc4d8 *param_1)
 

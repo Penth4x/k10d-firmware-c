@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_b.h"
 
 void call_three_helpers_with_params(uint32_t param_1,char *param_2)
 

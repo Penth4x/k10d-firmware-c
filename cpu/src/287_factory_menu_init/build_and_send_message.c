@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "settings_pair_mgr.h"
 #include "calendar_date.h"
+#include "state_buf_ops_b.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

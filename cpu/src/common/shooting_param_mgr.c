@@ -14,6 +14,7 @@
 #include "scsi_cdb_base.h"
 #include "shooting_telemetry_ops.h"
 #include "sys_buf_state_ops_b.h"
+#include "state_buf_ops_b.h"
 
 /* @k10d cls_105d74ac_new @ 0x10521418
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105d74ac; returns param_1)

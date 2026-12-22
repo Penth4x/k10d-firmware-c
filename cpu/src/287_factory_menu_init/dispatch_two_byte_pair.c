@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_b.h"
 
 uint32_t dispatch_two_byte_pair(int param_1,uint32_t param_2)
 
