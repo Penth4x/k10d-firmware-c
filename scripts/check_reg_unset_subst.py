@@ -893,11 +893,15 @@ def run_self_test(name2va, name2path, va2name):
     if len(good3) != 0:
         print(f"SELF-TEST FAIL: expected 0 hits on fixed init_fifteen_subobjects, got {len(good3)}")
         return 1
+    alloc_fn = va2name.get(0x10513404, "alloc_first_ring_entry")
+    rel_fn = va2name.get(0x105134fc, "remove_node_from_list")
     bad4 = check_text_reassigned_locals(
-        KNOWN_BAD_INIT_SENSOR, "fixture/init_sensor_bad.c", name2va, name2path, va2name, use_cache
+        KNOWN_BAD_INIT_SENSOR.replace("alloc_first_ring_entry", alloc_fn).replace("remove_node_from_list", rel_fn),
+        "fixture/init_sensor_bad.c", name2va, name2path, va2name, use_cache
     )
     good4 = check_text_reassigned_locals(
-        KNOWN_GOOD_INIT_SENSOR, "fixture/init_sensor_good.c", name2va, name2path, va2name, use_cache
+        KNOWN_GOOD_INIT_SENSOR.replace("alloc_first_ring_entry", alloc_fn).replace("remove_node_from_list", rel_fn),
+        "fixture/init_sensor_good.c", name2va, name2path, va2name, use_cache
     )
     if len(bad4) != 1:
         print(f"SELF-TEST FAIL: expected 1 hit on pre-fix initialize_sensor_object_from_config, got {len(bad4)}: {bad4}")
