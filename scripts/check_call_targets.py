@@ -572,6 +572,23 @@ def _trap_stock_vas(cand_at: dict, name_to_stock: dict) -> set:
     return out
 
 
+def _pre_existing(findings, cand_bytes: bytes, base_bytes: bytes, cand_at: dict, c_len: dict,
+                  base: int = 0x10000000) -> set:
+    """Names of findings whose function is byte-identical in the baseline in-place image at the same
+    address: identical code makes identical calls, so the mismatch was there before this change.
+    In-place images pin functions at their stock VA; a function that moved or changed size is never
+    excused."""
+    out = set()
+    for n, _sva, _extra, _missing in findings:
+        va, ln = cand_at.get(n), c_len.get(n)
+        if va is None or not ln:
+            continue
+        o = va - base
+        if 0 <= o and o + ln <= min(len(cand_bytes), len(base_bytes)) and cand_bytes[o:o + ln] == base_bytes[o:o + ln]:
+            out.add(n)
+    return out
+
+
 def _git_changed_c_files(repo: Path, base: str):
     """Return sorted list of existing cpu/src/**/*.c files changed vs base or dirty."""
     changed = set()
@@ -1128,7 +1145,16 @@ def run_self_test(repo: Path):
     assert B + 2 not in kept and B + 0x14 not in kept, f"push-run split ghosts kept: {sorted(hex(x) for x in kept)}"
     assert B + 0x24 in kept, "a split after a non-push instruction must stay a boundary"
 
-    print("check_call_targets --self-test: PASS (22/22: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard + spilled-pointer ld widening guard + shared-epilogue push-entry/multi-word/call-site guard)")
+    # 23. Baseline mode: a finding is pre-existing only when its function's bytes are identical in the
+    #     baseline image at the same address; one changed byte (or a missing function) keeps it a failure.
+    cb = bytearray(0x40); cb[0x10:0x18] = b"\x9f\x81\x10\x4b\xd0\x00\x97\x10"
+    bb = bytearray(cb); bb2 = bytearray(cb); bb2[0x14] ^= 1
+    f23 = [("f", 0x10000010, [0x104BD000], [])]
+    assert _pre_existing(f23, bytes(cb), bytes(bb), {"f": 0x10000010}, {"f": 8}) == {"f"}, "identical bytes not excused"
+    assert _pre_existing(f23, bytes(cb), bytes(bb2), {"f": 0x10000010}, {"f": 8}) == set(), "changed code wrongly excused"
+    assert _pre_existing(f23, bytes(cb), bytes(bb), {}, {"f": 8}) == set(), "unmapped function wrongly excused"
+
+    print("check_call_targets --self-test: PASS (23/23: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard + spilled-pointer ld widening guard + shared-epilogue push-entry/multi-word/call-site guard)")
     return 0
 
 
@@ -1142,6 +1168,9 @@ def main():
     ap.add_argument("--map", default=None)
     ap.add_argument("--stock", default=DEFAULT_STOCK)
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--baseline-cand", default=None,
+                    help="in-place BIN of the commit this change is based on: a finding whose function bytes are "
+                         "identical there is pre-existing (same codegen), reported but not failed")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
@@ -1346,17 +1375,25 @@ def main():
         c_direct[n] = out
 
     findings = _compare_targets(targets, stock_at, tu_stock_vas, s_direct, c_direct)
+    pre_existing = set()
+    if args.baseline_cand:
+        pre_existing = _pre_existing(findings, cand_bytes, Path(args.baseline_cand).read_bytes(), cand_at, c_len)
     for n, sva, extra, missing in findings:
-        print(f"MISMATCH {n} (stock 0x{sva:08x}):")
+        tag = "PRE-EXISTING " if n in pre_existing else ""
+        print(f"{tag}MISMATCH {n} (stock 0x{sva:08x}):")
         if extra:
             print("  EXTRA   in cand:", [f"0x{v:08x}({stock_to_name.get(v, '?')})" for v in extra])
         if missing:
             print("  MISSING in cand:", [f"0x{v:08x}({stock_to_name.get(v, '?')})" for v in missing])
 
-    if not findings:
-        print(f"PASS: check_call_targets: 0 call-target mismatches across {len(targets)} function(s) ({len(file_list)} file(s))")
+    new = [f for f in findings if f[0] not in pre_existing]
+    if not new:
+        note = f"; {len(pre_existing)} pre-existing (byte-identical to baseline)" if pre_existing else ""
+        print(f"PASS: check_call_targets: 0 call-target mismatches introduced across {len(targets)} function(s) "
+              f"({len(file_list)} file(s)){note}")
         return 0
-    print(f"FAIL: check_call_targets: {len(findings)} function(s) with call-target mismatches")
+    print(f"FAIL: check_call_targets: {len(new)} function(s) with call-target mismatches"
+          + (f" (+{len(pre_existing)} pre-existing)" if pre_existing else ""))
     return 1
 
 
