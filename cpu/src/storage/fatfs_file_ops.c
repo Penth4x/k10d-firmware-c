@@ -1,5 +1,6 @@
 /* FatfsFileOps (12 flat C FATFS file operation helpers) */
 #include "frv_intrinsics.h"
+#include "fatfs_chunk_ops.h"
 #include "fatfs_transfer_ops.h"
 #include "fatfs_table_ops.h"
 #include "fatfs_media_io.h"

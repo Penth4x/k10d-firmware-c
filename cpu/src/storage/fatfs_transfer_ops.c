@@ -1,5 +1,6 @@
 /* FatfsTransferOps (16 FATFS data transfer/block operation helpers) */
 #include "frv_intrinsics.h"
+#include "fatfs_chunk_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_transfer_ops.h"

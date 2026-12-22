@@ -4058,15 +4058,6 @@ int dispatch_lens_fw_update(int param_1,int param_2,void *param_3);
 int dispatch_lens_fw_update_step_1053d2bc(int param_1,uint param_2,int param_3,uint *param_4);
 uint32_t dispatch_by_mode_field_1053dc22(int param_1);
 int init_param_struct_and_dispatch_1054019a(int param_1,void *param_2);
-int write_buffered_data_block(int param_1,int param_2,int param_3,void *param_4,int *param_5,char param_6);
-int write_data_block_with_offset(void *param_1,int param_2,uint param_3);
-int compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6);
-int compute_lens_fw_offset(void *param_1,void *param_2,int *param_3,uint *param_4);
-int iterate_context_blocks(void *param_1,int param_2,int *param_3,int *param_4);
-int send_data_chunk_with_retry(void *param_1,int param_2,int *param_3,int *param_4,int *param_5,byte param_6);
-uint32_t validate_lens_fw_params(int param_1,int param_2);
-void release_lens_update_context_105441b6(void);
-uint32_t call_function_at_0x1053e4f4(void);
 ulonglong compare_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
 ulonglong add_two_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
 uint compare_signed_fixed_point(uint param_1,uint param_2);
@@ -5174,8 +5165,6 @@ void FUN_10478e4c(int param_1,uint32_t param_2,uint32_t param_3);
 uint32_t FUN_104e68ca(int param_1,uint32_t param_2,uint32_t param_3,int param_4);
 void empty_stub_105370b0(void);
 void empty_stub_105370be(void);
-int check_lens_fw_update_ready(uint32_t param_1);
-int process_data_with_retry_flag(void *param_1);
 /* recovered from the original code region (add_recovered_functions.py) */
 void FUN_1036a736(int param_1);
 uint8_t FUN_1036b8e8(void);
@@ -5364,9 +5353,6 @@ uint32_t empty_stub_104ed854(uint32_t param_1);
 uint32_t empty_stub_104edd12(uint32_t param_1);
 int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3);
 uint32_t strip_matching_pairs_from_buffer(int param_1,int param_2);
-int write_data_in_blocks(int param_1,int param_2,uint32_t *param_3,int *param_4);
-int write_2d_region_with_padding(int param_1,int param_2,int param_3,uint32_t *param_4,int *param_5);
-int transfer_buffer_block(void *param_1,uint param_2,uint param_3,uint *param_4,uint *param_5);
 int forward_six_args_to_helper_10546f88(int param_1, int param_2, void *param_3, uint32_t param_4, void *param_5);
 void call_lens_update_helper_1054705e(int param_1,int param_2,int param_3,void *param_4,uint32_t param_5, uint32_t param_6);
 /* recovered from the original code region (add_recovered_functions.py) */
@@ -6299,10 +6285,6 @@ void copy_two_word_block_via_helper(int param_1, uint32_t param_x1);
 void copy_two_word_blocks_via_helper(int param_1, uint32_t param_x1);
 /* recovered from the original code region (add_recovered_functions.py) */
 /* recovered from the original code region (add_recovered_functions.py) */
-int transfer_buffer_in_chunks_10542f3a(int param_1,uint *param_2,uint32_t *param_3,int *param_4);
-int calculate_lens_fw_transfer_bounds(int param_1,int *param_2,uint32_t *param_3,int *param_4);
-int validate_and_dispatch_lens_state(uint32_t param_1);
-int process_two_object_transfer(uint32_t param_1,uint32_t param_2);
 /* recovered from the original code region (add_recovered_functions.py) */
 /* recovered from the original code region (add_recovered_functions.py) */
 /* recovered from the original code region (add_recovered_functions.py) */

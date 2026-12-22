@@ -1,5 +1,6 @@
 /* PathStrUtils (13 flat C path/string/version utility funcs, consolidated from 294_runtime_lib_fatfs_lens_update) */
 #include "frv_intrinsics.h"
+#include "fatfs_chunk_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "path_str_utils.h"
