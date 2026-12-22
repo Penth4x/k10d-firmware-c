@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_a.h"
 
 int process_state_machine_step(cls_105bc1c4 *param_1)
 

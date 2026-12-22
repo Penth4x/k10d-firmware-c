@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_a.h"
 
 void write_struct_fields_to_target_104e2e9a(int param_1)
 

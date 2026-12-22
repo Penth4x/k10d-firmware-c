@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "sys_buf_state_ops_a.h"
 
 void allocate_and_register_subobjects(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,

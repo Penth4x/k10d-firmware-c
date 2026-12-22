@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "rtos_heap_pool.h"
 #include "usb_device_facade.h"
+#include "sys_buf_state_ops_a.h"
 
 uint32_t init_camera_pipeline_objects(cls_105c26f0 *param_1)
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_a.h"
 
 uint32_t dispatch_object_operation(cls_105bf838 *param_1)
 

@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_a.h"
 
 uint32_t compute_and_store_readout_params(cls_105befcc *param_1)
 

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_a.h"
 
 int serialize_struct_to_buffer(int param_1)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_a.h"
 
 uint32_t invoke_virtual_method_on_nested_object_104dfc4c(void *param_1)
 

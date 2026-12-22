@@ -17,6 +17,7 @@
 #include "sd_file_info.h"
 #include "usb_msc_block_dev.h"
 #include "shooting_ctrl_ops_b.h"
+#include "sys_buf_state_ops_a.h"
 
 /* @k10d alloc_sysparam_store_if_null @ 0x10534bc6
  * name: unnamed (no name assigned (model abstained or not yet seen))

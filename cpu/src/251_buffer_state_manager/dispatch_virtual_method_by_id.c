@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_a.h"
 
 uint32_t dispatch_virtual_method_by_id(cls_105be3a8 *param_1)
 

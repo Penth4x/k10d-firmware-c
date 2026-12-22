@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "shooting_param_mgr.h"
+#include "sys_buf_state_ops_a.h"
 
 uint32_t process_buffer_state_transition_104dfc94(void *param_1)
 

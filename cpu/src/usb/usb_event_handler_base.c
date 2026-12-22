@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "usb_event_handler_base.h"
+#include "sys_buf_state_ops_a.h"
 
 /* @k10d cls_105b7d6c_new @ 0x104b04fe
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b7d6c; returns param_1)

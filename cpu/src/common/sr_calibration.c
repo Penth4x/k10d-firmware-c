@@ -8,6 +8,7 @@
 #include "osd_display_driver.h"
 #include "osd_blitter.h"
 #include "gui_bounds.h"
+#include "sys_buf_state_ops_a.h"
 
 /* @k10d initialize_twai_semaphore @ 0x1052b590
  * name: model (proposed by the local model from the decompile, confidence 0.60)
