@@ -16,6 +16,7 @@
 #include "cpucom_channel_mgr.h"
 #include "rtos_task.h"
 #include "ae_ev_offset_control_ops.h"
+#include "keypad_gpio_driver_ops.h"
 
 /* Member index helper: stock field_0xNN -> members[(0xNN - 4) / 4]. */
 #define M_IDX(off) (((off) - 4U) >> 2)
@@ -324,7 +325,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x44);
     M_PTR(self, 0x20U) = obj;
     if (obj != (void *)0) {
-        cls_105d49dc_new(obj);
+        kp_cls_105d49dc_new(obj);
         *(void **)((uint8_t *)obj + 0x30) = M_PTR(self, 0x24U);
         subobj_vcall_init(M_PTR(self, 0x20U), 0U);
     }

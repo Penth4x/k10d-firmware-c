@@ -12394,7 +12394,7 @@
 	.SECTION	FP_105d41e4, CONST, LOCATE=0x105d41e4
 	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105d4518, CONST, LOCATE=0x105d4518
-	.DATA.L	_cls_105d439c_delete
+	.DATA.L	_kp_cls_105d439c_delete
 	.SECTION	FP_105d4520, CONST, LOCATE=0x105d4520
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105d4528, CONST, LOCATE=0x105d4528
@@ -12402,7 +12402,7 @@
 	.SECTION	FP_105d4530, CONST, LOCATE=0x105d4530
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4540, CONST, LOCATE=0x105d4540
-	.DATA.L	_cls_105d4534_delete
+	.DATA.L	_kp_cls_105d4534_delete
 	.SECTION	FP_105d4550, CONST, LOCATE=0x105d4550
 	.DATA.L	_imgp_base_interface_delete
 	.SECTION	FP_105d4558, CONST, LOCATE=0x105d4558
@@ -12590,21 +12590,21 @@
 	.SECTION	FP_105d4938, CONST, LOCATE=0x105d4938
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4a00, CONST, LOCATE=0x105d4a00
-	.DATA.L	_empty_stub_104ff422
+	.DATA.L	_kp_empty_stub_104ff422
 	.SECTION	FP_105d4a08, CONST, LOCATE=0x105d4a08
-	.DATA.L	_set_image_processor_param
+	.DATA.L	_kp_set_image_processor_param
 	.SECTION	FP_105d4a10, CONST, LOCATE=0x105d4a10
-	.DATA.L	_dispatch_image_processor_command
+	.DATA.L	_kp_dispatch_image_processor_command
 	.SECTION	FP_105d4a20, CONST, LOCATE=0x105d4a20
-	.DATA.L	_cls_105d49dc_delete
+	.DATA.L	_kp_cls_105d49dc_delete
 	.SECTION	FP_105d4a28, CONST, LOCATE=0x105d4a28
-	.DATA.L	_set_image_processor_param
+	.DATA.L	_kp_set_image_processor_param
 	.SECTION	FP_105d4a38, CONST, LOCATE=0x105d4a38
-	.DATA.L	_cls_105d49dc_delete
+	.DATA.L	_kp_cls_105d49dc_delete
 	.SECTION	FP_105d4a40, CONST, LOCATE=0x105d4a40
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4a48, CONST, LOCATE=0x105d4a48
-	.DATA.L	_dispatch_image_processor_command
+	.DATA.L	_kp_dispatch_image_processor_command
 	.SECTION	FP_105d4c94, CONST, LOCATE=0x105d4c94
 	.DATA.L	_empty_stub_105001ce
 	.SECTION	FP_105d4c9c, CONST, LOCATE=0x105d4c9c

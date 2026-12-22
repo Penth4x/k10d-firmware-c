@@ -8255,7 +8255,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d439c_delete
+	.DATA.L	_kp_cls_105d439c_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -8370,11 +8370,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d49dc_delete
+	.DATA.L	_kp_cls_105d49dc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_image_processor_channel
+	.DATA.L	_kp_init_image_processor_channel
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_104ff41e
+	.DATA.L	_kp_return_true_stub_104ff41e
 	.SECTION	VT_105d4c70, CONST, LOCATE=0x105d4c70
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
