@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_event_mgr.h"
+#include "event_settings_mgr_242.h"
 #include "settings_pair_mgr.h"
 #include "exif_ifd_table.h"
 #include "exif_tag_entry.h"

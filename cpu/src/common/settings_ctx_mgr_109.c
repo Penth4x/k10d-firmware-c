@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_settings_mgr_242.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "fat_geom_req.h"
