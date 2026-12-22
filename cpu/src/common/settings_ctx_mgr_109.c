@@ -17,6 +17,7 @@
 #include "cpucom_batt_channel.h"
 #include "cpucom_batt_info.h"
 #include "cpucom_diag_handlers.h"
+#include "core_descriptor_ops.h"
 
 /* @k10d cls_1059ebd0_delete @ 0x1042e0dc
  * name: verified (structural evidence: stores vtable 0x1059ebd0 to *this; heap_free(this) under (param_2 & 1))

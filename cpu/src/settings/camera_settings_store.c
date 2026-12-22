@@ -10,6 +10,7 @@
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 #include "camera_settings_store.h"
+#include "core_descriptor_ops.h"
 
 /* @k10d camera_settings_store_init @ 0x10484722
  * name: model (proposed by the local model from the decompile, confidence 0.90)

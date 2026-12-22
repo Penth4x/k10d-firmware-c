@@ -30,6 +30,7 @@
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
 #include "imaging_ctx_ops.h"
+#include "core_descriptor_ops.h"
 
 /* @k10d dispatch_display_mode_command @ 0x1042ecc0
  * name: unnamed (no name assigned (model abstained or not yet seen))

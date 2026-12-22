@@ -26,6 +26,7 @@
 #include "cpucom_channel_mgr.h"
 #include "exif_subifd_tag_entry.h"
 #include "exif_datetime_codec.h"
+#include "core_descriptor_ops.h"
 
 /* @k10d FUN_104cfe98 @ 0x104cfe98
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)

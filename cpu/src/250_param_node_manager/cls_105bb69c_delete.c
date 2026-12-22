@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "core_descriptor_ops.h"
 
 void cls_105bb69c_delete(cls_105bb69c *param_1, uint param_2)
 

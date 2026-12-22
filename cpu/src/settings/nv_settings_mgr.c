@@ -10,6 +10,7 @@
 #include "nv_settings_mgr.h"
 #include "service_registry.h"
 #include "rtos_kernel_ops.h"
+#include "core_descriptor_ops.h"
 
 /* @k10d nv_settings_mgr_init @ 0x104834a8
  * name: model (proposed by the local model from the decompile, confidence 0.85)

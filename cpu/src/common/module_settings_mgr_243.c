@@ -14,6 +14,7 @@
 #include "camera_settings_mgr.h"
 #include "cpucom_channel_mgr.h"
 #include "imaging_ctx_ops.h"
+#include "core_descriptor_ops.h"
 
 /* @k10d check_field_at_offset_0x18 @ 0x104d1ac2
  * name: model (proposed by the local model from the decompile, confidence 0.85)

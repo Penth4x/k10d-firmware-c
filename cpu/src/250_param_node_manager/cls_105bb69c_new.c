@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "core_descriptor_ops.h"
 
 /* WARNING: Instruction at (ram,0x104df6a4) overlaps instruction at (ram,0x104df6a2)
     */

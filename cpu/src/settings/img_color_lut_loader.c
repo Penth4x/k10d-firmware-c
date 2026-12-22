@@ -10,6 +10,7 @@
 #include "object_base.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
+#include "core_descriptor_ops.h"
 
 /* @k10d cls_105d6d90_new @ 0x1051d6aa
  * name: verified (structural evidence: heap_alloc(0x70) when NULL; stores vtable 0x105d6d90)

@@ -21,6 +21,7 @@
 #include "cpucom_d1_packet.h"
 #include "cpucom_be16_req.h"
 #include "cpucom_camera_channel.h"
+#include "core_descriptor_ops.h"
 CpucomCamCmdHandler * cpucom_cam_cmd_handler_new(CpucomCamCmdHandler *self)
 
 {
