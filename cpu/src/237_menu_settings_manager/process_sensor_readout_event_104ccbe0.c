@@ -217,11 +217,11 @@ void process_sensor_readout_event_104ccbe0(int param_1)
                   _cfg_40.uStack_28 = 0;
                   _cfg_40.uStack_2e = (short)uVar3;
                   uVar7 = gui_size_get_height((const GuiSize *)(const void *)ppuVar11);
-                  uVar13 = rt_abs_uint32(uVar7 & 0xffff);
+                  uVar13 = rt_itod(uVar7 & 0xffff);
                   uVar7 = gui_size_get_width((const GuiSize *)(const void *)ppuVar11);
-                  uVar14 = rt_abs_uint32(uVar7 & 0xffff);
+                  uVar14 = rt_itod(uVar7 & 0xffff);
                   uVar7 = gui_size_get_height((const GuiSize *)(const void *)(*(int *)(param_1 + 0x1e4) + 0x2c));
-                  uVar15 = rt_abs_uint32(uVar7 & 0xffff);
+                  uVar15 = rt_itod(uVar7 & 0xffff);
                   uVar13 = multiply_fixed_point_values_105445a2((int)((ulonglong)uVar15 >> 0x20),(int)uVar15,
                                         (int)((ulonglong)uVar13 >> 0x20),(int)uVar13);
                   d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar13 >> 0x20),(uint)uVar13,

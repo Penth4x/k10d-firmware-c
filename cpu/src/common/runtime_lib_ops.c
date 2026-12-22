@@ -25,20 +25,20 @@ __attribute__((noinline)) int rt_abs_int(int param_1)
   return param_1;
 }
 
-/* @k10d rt_abs_uint32 @ 0x1054494a
- * name: model (proposed by the local model from the decompile, confidence 0.95)
+/* @k10d rt_itod @ 0x1054494a
+ * name: Softune __itod (int32 -> IEEE double)
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * purpose:
- *   Computes the absolute value of a 32-bit signed integer and returns it as an unsigned
- *   value.
+ *   Converts a 32-bit signed integer to an IEEE 754 double-precision floating-point value.
+ *   Extracts the sign bit, computes the magnitude via __utod (0x10544b8c), and ORs the sign
+ *   into the high word of the double bits.
  * summary:
- *   The function implements a standard absolute value operation using bit manipulation to
- *   avoid branching. It calls compute_lens_fw_crc32 with the computed absolute value as an
- *   argument, likely for logging or side effects, before returning the result. The source
- *   module context suggests this utility is used within the lens firmware update process.
+ *   Softune __itod runtime helper. Takes an int32, splits sign/magnitude, calls __utod on
+ *   the magnitude, then re-applies the sign to the double's exponent/sign field. Returns
+ *   the 64-bit double representation.
  * @end */
 
-uint64_t rt_abs_uint32(uint param_1)
+uint64_t rt_itod(uint param_1)
 
 {
   uint uVar1;

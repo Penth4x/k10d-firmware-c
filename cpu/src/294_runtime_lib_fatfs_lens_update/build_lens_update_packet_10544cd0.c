@@ -68,7 +68,7 @@ uint64_t build_lens_update_packet_10544cd0(uint param_1,void *param_2)
     else {
       iVar4 = iVar4 + 1;
     }
-    uVar7 = rt_abs_uint32(iVar4);
+    uVar7 = rt_itod(iVar4);
     uVar1 = (uint)(uVar7 >> 32);
     d_sub = compare_64_bit_integers(uStack_8,(uint)uStack_4,0x3ff00000,0);
     d_add = add_two_64_bit_integers(uStack_8,(uint)uStack_4,0x3ff00000,0);

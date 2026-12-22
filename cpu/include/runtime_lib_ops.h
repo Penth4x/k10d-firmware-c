@@ -10,7 +10,7 @@
  */
 
 int rt_abs_int(int param_1);
-uint64_t rt_abs_uint32(uint param_1);
+uint64_t rt_itod(uint param_1);
 int rt_integer_divide(int param_1,int param_2);
 uint rt_negate_signed_integer(uint param_1);
 double rt_log10_10544eca(double x);

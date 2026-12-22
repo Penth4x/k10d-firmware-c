@@ -28,7 +28,7 @@ int compute_shifted_bitfield(uint32_t param_1,uint32_t *param_2,uint32_t param_3
   d1 = compute_lens_fw_crc32(uVar1);
   uVar1 = gui_size_get_height((const GuiSize *)(const void *)param_2);
   d2 = compute_lens_fw_crc32(uVar1);
-  uVar2 = rt_abs_uint32(param_3);
+  uVar2 = rt_itod(param_3);
   d3 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3fa00000,0);
   uVar2 = multiply_fixed_point_values_105445a2((uint)(d2 >> 32),(uint)d2,(uint)(d1 >> 32),(uint)d1);
   d4 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,(uint)(d3 >> 32),(uint)d3);

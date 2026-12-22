@@ -657,9 +657,9 @@ int am_process_ae_metering_update(int param_1,void *param_2,int param_3,int para
     }
     puVar2 = (uint32_t *)(param_3 + 0x2c);
     uVar8 = gui_size_get_width((const GuiSize *)(const void *)puVar2);
-    uVar12 = rt_abs_uint32(uVar8 & 0xffff);
+    uVar12 = rt_itod(uVar8 & 0xffff);
     uVar8 = gui_size_get_height((const GuiSize *)(const void *)puVar2);
-    uVar13 = rt_abs_uint32(uVar8 & 0xffff);
+    uVar13 = rt_itod(uVar8 & 0xffff);
     d1 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar12 >> 0x20),(uint)uVar12,0x408f4000,0);
     d2 = compute_lens_fw_crc32(uVar3);
     uVar12 = multiply_fixed_point_values_105445a2((uint)(d1 >> 32),(uint)d1,(uint)(d2 >> 32),(uint)d2);
