@@ -22,6 +22,7 @@
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 #include "ae_register_writer_ops.h"
+#include "ae_metering_pipe_ops.h"
 
 /* WARNING: Instruction at (ram,0x104e904a) overlaps instruction at (ram,0x104e9048)
     */

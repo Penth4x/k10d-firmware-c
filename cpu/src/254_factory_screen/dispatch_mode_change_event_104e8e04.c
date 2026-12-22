@@ -19,6 +19,7 @@
 
 #include "rtos_event_flag.h"
 #include "ae_register_writer_ops.h"
+#include "ae_metering_pipe_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_mode_change_event_104e8e04(cls_105c1610 *param_1,uint32_t param_2)

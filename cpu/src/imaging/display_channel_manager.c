@@ -43,6 +43,7 @@
 #include "cpucom_status_channel.h"
 #include "prime_b2y_lut_driver.h"
 #include "imaging_ctx_ops.h"
+#include "ae_metering_pipe_ops.h"
 
 /* @k10d call_two_helpers_on_object_10506c36 @ 0x10506c36
  * name: model (proposed by the local model from the decompile, confidence 0.90)

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_pipe_ops.h"
 
 void zero_eight_words_at_offsets(void *param_1)
 

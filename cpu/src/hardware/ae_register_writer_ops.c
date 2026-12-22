@@ -10,6 +10,7 @@
 #include "syscall_traps.h"
 #include "ae_register_writer_ops.h"
 #include "ae_ev_offset_control_ops.h"
+#include "ae_metering_pipe_ops.h"
 
 /* @k10d FUN_10514cd4 @ 0x10514cd4
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)
