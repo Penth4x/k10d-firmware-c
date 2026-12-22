@@ -13,6 +13,7 @@
 #include "cpucom_channel_mgr.h"
 #include "cpucom_batt_channel.h"
 #include "cpucom_batt_info.h"
+#include "cpucom_diag_handlers.h"
 
 /* @k10d cls_1059ebd0_delete @ 0x1042e0dc
  * name: verified (structural evidence: stores vtable 0x1059ebd0 to *this; heap_free(this) under (param_2 & 1))
@@ -271,10 +272,10 @@ uint32_t init_composite_object_members_1042d952(int param_1)
     iVar1 = 0;
   }
   else {
-    cls_1059ed0c_new((uint32_t *)(iVar1));
+    cpucom_cam_diag_new((CpucomCamDiagHandler *)(uintptr_t)(iVar1));
   }
   *(int *)(param_1 + 0x20) = iVar1;
-  copy_three_fields_from_struct(iVar1,0);
+  cpucom_cam_diag_init((CpucomCamDiagHandler *)(uintptr_t)(iVar1), 0U);
   settings_dispatcher_register_slot((SettingsDispatcher *)(uintptr_t)((int)(uVar4)), (int)(0x13), (void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x20))));
   pv_alloc_ = heap_alloc((void *)0x10);
   iVar1 = (uintptr_t)pv_alloc_;
@@ -282,12 +283,12 @@ uint32_t init_composite_object_members_1042d952(int param_1)
     iVar1 = 0;
   }
   else {
-    cls_1059ed94_new((uint32_t *)(iVar1));
+    cpucom_delegate_diag_new((CpucomDelegateDiagHandler *)(uintptr_t)(iVar1));
   }
   *(int *)(param_1 + 0x24) = iVar1;
   iVar2 = media_root_mgr_get_instance();
   *(uint32_t *)(iVar1 + 8) = *(uint32_t *)(iVar2 + 0x10);
-  copy_word_from_global_1042e68a(*(uint32_t *)(param_1 + 0x24),0);
+  cpucom_delegate_diag_init((CpucomDelegateDiagHandler *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)), 0U);
   settings_dispatcher_register_slot((SettingsDispatcher *)(uintptr_t)((int)(uVar4)), (int)(4), (void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x24))));
   settings_dispatcher_register_slot((SettingsDispatcher *)(uintptr_t)((int)(uVar4)), (int)(5), (void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x24))));
   pv_alloc_ = heap_alloc((void *)0x38);
@@ -351,7 +352,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
     iVar1 = 0;
   }
   else {
-    cls_1059eec4_new((uint32_t *)(iVar1));
+    cpucom_sysinfo_diag_new((CpucomSysInfoDiagHandler *)(uintptr_t)(iVar1));
   }
   *(int *)(param_1 + 4) = iVar1;
   *(uint32_t *)(iVar1 + 0x4c) = *(uint32_t *)(param_1 + 0x14);
@@ -359,7 +360,7 @@ uint32_t init_composite_object_members_1042d952(int param_1)
   *(uint32_t *)(*(int *)(param_1 + 4) + 0x54) = *(uint32_t *)(param_1 + 0x1c);
   *(uint32_t *)(*(int *)(param_1 + 4) + 0x5c) = *(uint32_t *)(param_1 + 0x10);
   *(uint32_t *)(*(int *)(param_1 + 4) + 0x58) = *(uint32_t *)(param_1 + 0x30);
-  uVar3 = copy_state_from_source(*(uint32_t *)(param_1 + 4),0);
+  uVar3 = cpucom_sysinfo_diag_init((CpucomSysInfoDiagHandler *)(uintptr_t)(*(uint32_t *)(param_1 + 4)), 0U);
   settings_dispatcher_register_slot((SettingsDispatcher *)(uintptr_t)((int)(uVar4)), (int)(0), (void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 4))));
   settings_dispatcher_register_slot((SettingsDispatcher *)(uintptr_t)((int)(uVar4)), (int)(1), (void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 4))));
   return uVar3;
@@ -450,7 +451,7 @@ uint32_t release_ten_pointers(cls_1059ebd0 *param_1)
 
 {
   if (param_1->field_0x4 != 0) {
-    return_1_stub_1042e87e((uint32_t)(param_1->field_0x4), (uint32_t)(0));
+    cpucom_sysinfo_diag_start((CpucomSysInfoDiagHandler *)(uintptr_t)(param_1->field_0x4), 0U);
   }
   if (param_1->field_0x8 != 0) {
     return_1_stub_1042a3c0((uint32_t)(param_1->field_0x8), (uint32_t)(0));
@@ -471,10 +472,10 @@ uint32_t release_ten_pointers(cls_1059ebd0 *param_1)
     return_1_stub_10429c74((uint32_t)(param_1->field_0x1c), (uint32_t)(0));
   }
   if (param_1->field_0x20 != 0) {
-    return_1_stub_1042e3fc((uint32_t)(param_1->field_0x20), (uint32_t)(0));
+    cpucom_cam_diag_start((CpucomCamDiagHandler *)(uintptr_t)(param_1->field_0x20), 0U);
   }
   if (param_1->field_0x24 != 0) {
-    return_1_stub_1042e6a8((uint32_t)(param_1->field_0x24), (uint32_t)(0));
+    cpucom_delegate_diag_start((CpucomDelegateDiagHandler *)(uintptr_t)(param_1->field_0x24), 0U);
   }
   if (param_1->field_0x28 != 0) {
     return_1_stub_1042e240((uint32_t)(param_1->field_0x28), (uint32_t)(0));
@@ -505,7 +506,7 @@ void release_virtual_members(cls_1059ebd0 *param_1)
   int *piVar1;
   
   if (param_1->field_0x4 != 0) {
-    empty_stub_1042e882((uint32_t)(0));
+    cpucom_sysinfo_diag_stop((CpucomSysInfoDiagHandler *)0);
     piVar1 = (int *)param_1->field_0x4;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
@@ -561,7 +562,7 @@ void release_virtual_members(cls_1059ebd0 *param_1)
   }
   param_1->field_0x1c = (uintptr_t)((void *)0x0);
   if (param_1->field_0x20 != 0) {
-    empty_stub_1042e400((uint32_t)(0));
+    cpucom_cam_diag_stop((CpucomCamDiagHandler *)0);
     piVar1 = (int *)param_1->field_0x20;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);
@@ -569,7 +570,7 @@ void release_virtual_members(cls_1059ebd0 *param_1)
   }
   param_1->field_0x20 = (uintptr_t)((void *)0x0);
   if (param_1->field_0x24 != 0) {
-    empty_stub_1042e6ac((uint32_t)(0));
+    cpucom_delegate_diag_stop((CpucomDelegateDiagHandler *)0);
     piVar1 = (int *)param_1->field_0x24;
     if (piVar1 != (int *)0x0) {
       (((vtbl_entry*)(*piVar1))[1].fn)((void *)((int)*(short *)(*piVar1 + 8) + (int)piVar1),3);

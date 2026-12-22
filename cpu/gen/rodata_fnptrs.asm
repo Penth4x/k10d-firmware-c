@@ -7078,13 +7078,13 @@
 	.SECTION	FP_1059ec9c, CONST, LOCATE=0x1059ec9c
 	.DATA.L	_return_0x81_stub_1042b9e6
 	.SECTION	FP_1059eca4, CONST, LOCATE=0x1059eca4
-	.DATA.L	_dispatch_mode_transition_request_1042e26c
+	.DATA.L	_cpucom_osd_diag_dispatch
 	.SECTION	FP_1059ecac, CONST, LOCATE=0x1059ecac
-	.DATA.L	_set_flag_on_event_10008
+	.DATA.L	_cpucom_osd_diag_on_event
 	.SECTION	FP_1059ecbc, CONST, LOCATE=0x1059ecbc
 	.DATA.L	_cls_1059ec78_delete
 	.SECTION	FP_1059ecc4, CONST, LOCATE=0x1059ecc4
-	.DATA.L	_set_flag_on_event_10008
+	.DATA.L	_cpucom_osd_diag_on_event
 	.SECTION	FP_1059ed20, CONST, LOCATE=0x1059ed20
 	.DATA.L	_FUN_1042b9c6
 	.SECTION	FP_1059ed28, CONST, LOCATE=0x1059ed28
@@ -7092,21 +7092,21 @@
 	.SECTION	FP_1059ed30, CONST, LOCATE=0x1059ed30
 	.DATA.L	_return_0x81_stub_1042b9e6
 	.SECTION	FP_1059ed38, CONST, LOCATE=0x1059ed38
-	.DATA.L	_dispatch_command_by_type_1042e402
+	.DATA.L	_cpucom_cam_diag_dispatch
 	.SECTION	FP_1059eda8, CONST, LOCATE=0x1059eda8
 	.DATA.L	_FUN_1042b9c6
 	.SECTION	FP_1059edb0, CONST, LOCATE=0x1059edb0
 	.DATA.L	_set_flag_and_call_helper_1042b9cc
 	.SECTION	FP_1059edb8, CONST, LOCATE=0x1059edb8
-	.DATA.L	_check_mode_and_dispatch_1042e6ae
+	.DATA.L	_cpucom_delegate_diag_dispatch_a
 	.SECTION	FP_1059edc0, CONST, LOCATE=0x1059edc0
-	.DATA.L	_check_state_and_dispatch_1042e6ea
+	.DATA.L	_cpucom_delegate_diag_dispatch_b
 	.SECTION	FP_1059eed8, CONST, LOCATE=0x1059eed8
 	.DATA.L	_FUN_1042b9c6
 	.SECTION	FP_1059eee0, CONST, LOCATE=0x1059eee0
 	.DATA.L	_set_flag_and_call_helper_1042b9cc
 	.SECTION	FP_1059eee8, CONST, LOCATE=0x1059eee8
-	.DATA.L	_dispatch_mode_transition_request_1042e884
+	.DATA.L	_cpucom_sysinfo_diag_dispatch
 	.SECTION	FP_1059eef0, CONST, LOCATE=0x1059eef0
 	.DATA.L	_dispatch_display_mode_command
 	.SECTION	FP_1059ef00, CONST, LOCATE=0x1059ef00
