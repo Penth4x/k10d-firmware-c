@@ -13,7 +13,7 @@
  * @end */
 #include "funcs.h"
 #include "path_str_utils.h"
-int __attribute__((noinline)) fatfs_process_lens_update_entry(char *param_1)
+int __attribute__((noinline)) fatfs_sync_handle(char *param_1)
 
 {
   int iVar1;
@@ -77,7 +77,7 @@ int __attribute__((noinline)) fatfs_process_lens_update_entry(char *param_1)
  * @end */
 #include "funcs.h"
 #include "sdfs_node_pool.h"
-int fatfs_validate_and_copy_lens_object_fields(uint32_t param_1,int param_2)
+int fatfs_stat_handle(uint32_t param_1,int param_2)
 
 {
   int iVar1;
@@ -140,7 +140,7 @@ int fatfs_validate_and_copy_lens_object_fields(uint32_t param_1,int param_2)
 #include "funcs.h"
 #include "fatfs_block_io.h"
 
-int __attribute__((noinline)) fatfs_read_byte_via_helper(char *param_1,uint8_t *param_2)
+int __attribute__((noinline)) fatfs_get_attr(char *param_1,uint8_t *param_2)
 
 {
   int iVar1;
@@ -174,7 +174,7 @@ int __attribute__((noinline)) fatfs_read_byte_via_helper(char *param_1,uint8_t *
  * @end */
 #include "funcs.h"
 #include "path_str_utils.h"
-int __attribute__((noinline)) fatfs_init_context_and_dispatch_callback(void *param_1,uint8_t *param_2,int param_3)
+int __attribute__((noinline)) fatfs_truncate(void *param_1,uint8_t *param_2,int param_3)
 
 {
   int iVar1;
@@ -221,7 +221,7 @@ int __attribute__((noinline)) fatfs_init_context_and_dispatch_callback(void *par
  *   is no longer executed.
  * @end */
 #include "funcs.h"
-int fatfs_lens_fw_update_step_1053f500(void *param_1)
+int fatfs_unmount_vol(void *param_1)
 
 {
   int iVar1;
@@ -256,7 +256,7 @@ int fatfs_lens_fw_update_step_1053f500(void *param_1)
  * @end */
 #include "funcs.h"
 
-int fatfs_init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,int param_4)
+int fatfs_get_free_space(void *param_1,uint32_t *param_2,int *param_3,int param_4)
 
 {
   uint32_t *puVar1;
@@ -303,7 +303,7 @@ int fatfs_init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3
 /* WARNING: Removing unreachable block (ram,0x1053f5f0) */
 /* WARNING: Removing unreachable block (ram,0x1053f660) */
 
-int fatfs_get_lens_info_string(void *param_1,char *param_2)
+int fatfs_format_drive(void *param_1,char *param_2)
 
 {
   int iVar1;
@@ -362,7 +362,7 @@ int fatfs_get_lens_info_string(void *param_1,char *param_2)
 #include "funcs.h"
 #include "path_str_utils.h"
 
-int __attribute__((noinline)) fatfs_process_buffer_state_transition_1053f676(char *name_str, void *payload_src, int record_word)
+int __attribute__((noinline)) fatfs_mount_drive_slot(char *name_str, void *payload_src, int record_word)
 
 {
   int result;
@@ -404,7 +404,7 @@ int __attribute__((noinline)) fatfs_process_buffer_state_transition_1053f676(cha
 #include "sdfs_node_pool.h"
 /* WARNING: Removing unreachable block (ram,0x1053f790) */
 
-int __attribute__((noinline)) fatfs_validate_lens_fw_update_offset(uint32_t param_1,uint param_2,ushort param_3,int *param_4)
+int __attribute__((noinline)) fatfs_seek(uint32_t param_1,uint param_2,ushort param_3,int *param_4)
 
 {
   uint uVar1;
@@ -497,7 +497,7 @@ LAB_1053f8c8:
  * @end */
 #include "funcs.h"
 #include "sdfs_driver.h"
-int fatfs_run_lens_update_sequence_1053f8de(uint32_t param_1, uint32_t param_x1)
+int fatfs_mkdir(uint32_t param_1, uint32_t param_x1)
 
 {
   void *pvVar1;
@@ -713,7 +713,7 @@ int __attribute__((noinline)) fatfs_send_lens_command_block(void *param_1,int pa
 /* WARNING: Instruction at (ram,0x1053fdc0) overlaps instruction at (ram,0x1053fdbe)
     */
 
-int fatfs_run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3)
+int fatfs_open(uint32_t param_1,uint param_2,uint param_3)
 
 {
   void *pvVar1;
