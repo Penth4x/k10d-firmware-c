@@ -7,6 +7,7 @@
 #include "prime_isp_sub_2820_driver.h"
 #include "event_dispatcher_ops.h"
 #include "prime_isp_sub_28b4_driver.h"
+#include "prime_isp_sub_27a8_driver.h"
 #include "ae_ev_offset_control_ops.h"
 #include "prime_ccd_dma_driver.h"
 #include "object_base.h"
@@ -1785,17 +1786,17 @@ void configure_device_from_params_10503b80(int param_1,int param_2,void *param_3
 
 {
   async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),(void *)param_2);
-  FUN_10456f92((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
-  FUN_10456f92((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
-  FUN_1045700a((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
-  FUN_10457084((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x34)));
-  FUN_104570a6((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x36)));
-  FUN_104570c8((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x38)));
-  FUN_104570ec((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x3c)));
-  FUN_1045742a((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x40)));
+  prime_isp_sub27a8_set_reset((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
+  prime_isp_sub27a8_set_reset((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
+  prime_isp_sub27a8_set_direction((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
+  prime_isp_sub27a8_set_width((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x34)));
+  prime_isp_sub27a8_set_height((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x36)));
+  prime_isp_sub27a8_set_src_addr((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x38)));
+  prime_isp_sub27a8_set_dst_addr((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x3c)));
+  prime_isp_sub27a8_set_max_bytes((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x40)));
   populate_param_block_and_call_driver(param_1,param_3,*(uint8_t *)((int)param_3 + 0x50));
   aeev_set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7fffffed,1);
-  FUN_10456fbe((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(1));
+  prime_isp_sub27a8_set_mode_bits((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short)(1));
   return;
 }
 
@@ -1808,17 +1809,17 @@ void configure_device_from_params_10503c40(int param_1,int param_2,void *param_3
 
 {
   async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),(void *)param_2);
-  FUN_10456f92((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
-  FUN_10456f92((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
-  FUN_1045700a((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
-  FUN_10457084((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x34)));
-  FUN_104570a6((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x36)));
-  FUN_104570c8((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x38)));
-  FUN_104570ec((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x3c)));
-  FUN_1045742a((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x40)));
+  prime_isp_sub27a8_set_reset((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
+  prime_isp_sub27a8_set_reset((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
+  prime_isp_sub27a8_set_direction((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
+  prime_isp_sub27a8_set_width((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x34)));
+  prime_isp_sub27a8_set_height((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x36)));
+  prime_isp_sub27a8_set_src_addr((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x38)));
+  prime_isp_sub27a8_set_dst_addr((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x3c)));
+  prime_isp_sub27a8_set_max_bytes((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x40)));
   populate_param_block_and_call_driver(param_1,param_3,*(uint8_t *)((int)param_3 + 0x50));
   aeev_set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7fffffed,1);
-  FUN_10456fbe((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(1));
+  prime_isp_sub27a8_set_mode_bits((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short)(1));
   return;
 }
 
@@ -1838,7 +1839,7 @@ uint32_t call_subroutine_at_offset_c(int param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = FUN_1045744e((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar1 = prime_isp_sub27a8_get_out_bytes((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   return uVar1;
 }
 
@@ -1860,7 +1861,7 @@ uint32_t clamp_status_to_range(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = read_watch_counter_low_bits(*(uint32_t *)(param_1 + 0xc));
+  iVar1 = prime_isp_sub27a8_get_status((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   if (iVar1 == 0) {
     uVar2 = 0;
   }
@@ -1896,7 +1897,7 @@ uint32_t clamp_status_to_range(int param_1)
 void call_two_helpers_on_struct_10503d44(int param_1)
 
 {
-  FUN_10456fbe((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(0));
+  prime_isp_sub27a8_set_mode_bits((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short)(0));
   async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
   return;
 }
@@ -2023,8 +2024,8 @@ void populate_param_block_and_call_driver(int param_1,ushort *param_2,int param_
   if (0x3ff < *param_2) {
     *param_2 = 0;
   }
-  FUN_10457110((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*param_2));
-  FUN_10457132((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short *)(&_cfg_3c.uStack_3c));
+  prime_isp_sub27a8_set_table_cfg((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*param_2));
+  prime_isp_sub27a8_set_huff_table((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short *)(&_cfg_3c.uStack_3c));
   return;
 }
 

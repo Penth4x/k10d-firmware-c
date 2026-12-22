@@ -4088,11 +4088,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a27a8_delete
+	.DATA.L	_prime_isp_sub27a8_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10456f78
+	.DATA.L	_prime_isp_sub27a8_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10456f7c
+	.DATA.L	_prime_isp_sub27a8_vslot3_ok
 	.SECTION	VT_105a2820, CONST, LOCATE=0x105a2820
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

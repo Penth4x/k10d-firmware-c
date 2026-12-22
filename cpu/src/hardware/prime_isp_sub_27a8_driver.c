@@ -1,322 +1,241 @@
+/* Target #121 Phase B: PrimeIspSub27a8Driver (cls_105a27a8, 18 functions).
+ * 0x10456ef6..0x1045744e.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "irq_driver_base.h"
-#include "irq_dispatcher.h"
+#include "prime_isp_sub_27a8_driver.h"
 
-/* @k10d cls_105a27a8_new @ 0x10456ef6
- * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105a27a8; returns param_1)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105a27a8 (vtable 0x105a27a8, 0x10 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105a27a8; returns param_1
+/* @k10d prime_isp_sub27a8_new @ 0x10456ef6
+ * name: verified (PrimeIspSub27a8Driver ctor: heap_alloc(0x10) when NULL; vtables 0x105a27a8 / 0x105a27d8)
+ * unit: hardware
  * @end */
-
-cls_1059e2e0 * cls_105a27a8_new(cls_105a27a8 *param_1)
-
+PrimeIspSub27a8Driver *prime_isp_sub27a8_new(PrimeIspSub27a8Driver *self)
 {
-  if ((param_1 != (cls_105a27a8 *)0x0) ||
-     (param_1 = (cls_105a27a8 *)heap_alloc((void *)0x10), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a27a8/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a27d8/*ROM*/;
-  }
-  return (cls_1059e2e0 *)param_1;
-}
-
-/* @k10d cls_105a27a8_delete @ 0x10456f36
- * name: verified (structural evidence: stores vtable 0x105a27a8 to *this; heap_free(this) under (param_2 & 1))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105a27a8 (vtable 0x105a27a8): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105a27a8 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_105a27a8_delete(cls_105a27a8 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_105a27a8 *)0x0) {
-    param_1->field_0x4 = 0x105a27a8/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a27d8/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (PrimeIspSub27a8Driver *)0) ||
+        (self = (PrimeIspSub27a8Driver *)heap_alloc((void *)sizeof(PrimeIspSub27a8Driver)),
+         self != (PrimeIspSub27a8Driver *)0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable     = 0x105a27a8U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a27d8U/*ROM*/;
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d return_constant_one_10456f78 @ 0x10456f78
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub27a8_delete @ 0x10456f36
+ * name: verified (PrimeIspSub27a8Driver deleting dtor: resets vtables 0x105a27a8 / 0x105a27d8)
+ * unit: hardware
  * @end */
-
-uint32_t return_constant_one_10456f78(void)
-
+void prime_isp_sub27a8_delete(PrimeIspSub27a8Driver *self, uint32_t flags)
 {
-  return 1;
+    if (self != (PrimeIspSub27a8Driver *)0) {
+        self->base.base.vtable     = 0x105a27a8U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a27d8U/*ROM*/;
+        irq_source_driver_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d return_constant_one_10456f7c @ 0x10456f7c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub27a8_vslot2_ok @ 0x10456f78
+ * name: verified (PrimeIspSub27a8Driver vslot[2] stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t return_constant_one_10456f7c(void)
-
+uint32_t prime_isp_sub27a8_vslot2_ok(void)
 {
-  return 1;
+    return 1U;
 }
 
-/* @k10d empty_stub_10456f80 @ 0x10456f80
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after return_constant_one_10456f7c 0x10456f7c)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_vslot3_ok @ 0x10456f7c
+ * name: verified (PrimeIspSub27a8Driver vslot[3] stub returning 1)
+ * unit: hardware
  * @end */
-uint32_t empty_stub_10456f80(uint32_t param_1)
+uint32_t prime_isp_sub27a8_vslot3_ok(void)
 {
-  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+    return 1U;
 }
 
-/* @k10d call_virtual_slot_two_on_member_10456f82 @ 0x10456f82
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Invokes virtual method slot 2 of the object stored at offset 8 of the given object
- *   pointer.
- * summary:
- *   Takes an object pointer in param_1, loads the member at offset 8, and dispatches a
- *   virtual call to slot 2 of class cls_1059e408 via irq_source_slot_dispatch. It is a thin
- *   one-line wrapper that forwards to a single virtual method on a sub-object. No other
- *   side effects or globals are touched.
+/* @k10d prime_isp_sub27a8_vslot4_noop @ 0x10456f80
+ * name: verified (PrimeIspSub27a8Driver vslot[4] bare-ret no-op)
+ * unit: hardware
  * @end */
-
-void call_virtual_slot_two_on_member_10456f82(cls_105a27a8 *param_1,uint32_t param_2)
-
+uint32_t prime_isp_sub27a8_vslot4_noop(uint32_t self_raw)
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
-  return;
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
 }
 
-/* @k10d FUN_10456f92 @ 0x10456f92
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 22 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after call_virtual_slot_two_on_member_10456f82 0x10456f82)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_dispatch_irq @ 0x10456f82
+ * name: verified (PrimeIspSub27a8Driver: dispatch IRQ to IrqSourceSlot at +0x8)
+ * unit: hardware
  * @end */
-void FUN_10456f92(uint32_t param_1,int param_2)
-
+void prime_isp_sub27a8_dispatch_irq(PrimeIspSub27a8Driver *self, uint32_t irq_arg)
 {
-  uint16_t uVar1;
-  
-  if (param_2 == 0) {
-    uVar1 = 0;
-  }
-  else {
-    uVar1 = 0x8000;
-  }
-  DAT_40090000/*RTC*/ = uVar1;
-  return;
+    irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
 }
 
-/* @k10d FUN_10456fbe @ 0x10456fbe
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 38 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after call_virtual_slot_two_on_member_10456f82 0x10456f82)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_reset @ 0x10456f92
+ * name: verified (PrimeIspSub27a8Driver: write 0x8000 or 0 to DAT_40090000)
+ * unit: hardware
  * @end */
-void FUN_10456fbe(uint32_t param_1,short param_2)
-
+void prime_isp_sub27a8_set_reset(PrimeIspSub27a8Driver *self, int assert_rst)
 {
-  ushort uVar1;
-  
-  uVar1 = DAT_40090002/*RTC*/;
-  DAT_40090002/*RTC*/ = uVar1 & 1 | param_2 << 0xe;
-  return;
+    uint16_t val;
+    (void)self;
+
+    if (assert_rst == 0) {
+        val = 0U;
+    } else {
+        val = 0x8000U;
+    }
+    DAT_40090000/*RTC*/ = val;
 }
 
-/* @k10d FUN_1045700a @ 0x1045700a
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 44 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after call_virtual_slot_two_on_member_10456f82 0x10456f82)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_mode_bits @ 0x10456fbe
+ * name: verified (PrimeIspSub27a8Driver: write bits[15:14] of DAT_40090002)
+ * unit: hardware
  * @end */
-void FUN_1045700a(uint32_t param_1,int param_2)
-
+void prime_isp_sub27a8_set_mode_bits(PrimeIspSub27a8Driver *self, int16_t mode)
 {
-  ushort uVar1;
-  
-  uVar1 = DAT_40090002/*RTC*/;
-  uVar1 = uVar1 & 0xc000;
-  if (param_2 == 0) {
-    uVar1 = uVar1 | 1;
-  }
-  DAT_40090002/*RTC*/ = uVar1;
-  return;
+    uint16_t reg;
+    (void)self;
+
+    reg = DAT_40090002/*RTC*/;
+    DAT_40090002/*RTC*/ = (uint16_t)((reg & 0x0001U) | (uint16_t)(mode << 14));
 }
 
-/* @k10d read_watch_counter_low_bits @ 0x1045704a
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub27a8_set_direction @ 0x1045700a
+ * name: verified (PrimeIspSub27a8Driver: set bit 0 of DAT_40090002 when decode == 0)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint32_t read_watch_counter_low_bits(uint32_t param_x0)
-
+void prime_isp_sub27a8_set_direction(PrimeIspSub27a8Driver *self, int decode)
 {
-  ushort uVar1;
-  uint32_t uVar2;
-  
-  uVar1 = _DAT_40090006/*RTC*/ & 7;
-  uVar2 = 3;
-  if (uVar1 == 0) {
-    uVar2 = 0;
-  }
-  else if (uVar1 == 1) {
-    uVar2 = 1;
-  }
-  else if (uVar1 == 2) {
-    uVar2 = 2;
-  }
-  else if (uVar1 == 3) {
-    uVar2 = 3;
-  }
-  return uVar2;
+    uint16_t reg;
+    (void)self;
+
+    reg = DAT_40090002/*RTC*/;
+    reg = (uint16_t)(reg & 0xc000U);
+    if (decode == 0) {
+        reg = (uint16_t)(reg | 0x0001U);
+    }
+    DAT_40090002/*RTC*/ = reg;
 }
 
-/* @k10d FUN_10457084 @ 0x10457084
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after read_watch_counter_low_bits 0x1045704a)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_get_status @ 0x1045704a
+ * name: verified (PrimeIspSub27a8Driver: decode status bits[2:0] of _DAT_40090006 -> 0..3)
+ * unit: hardware
  * @end */
-void FUN_10457084(uint32_t param_1,ushort param_2)
-
+uint32_t prime_isp_sub27a8_get_status(PrimeIspSub27a8Driver *self)
 {
-  DAT_40090008/*RTC*/ = param_2 & 0x1fe0;
-  return;
+    uint16_t st;
+    uint32_t ret = 3U;
+    (void)self;
+
+    st = _DAT_40090006/*RTC*/ & 7U;
+    if (st == 0U) {
+        ret = 0U;
+    } else if (st == 1U) {
+        ret = 1U;
+    } else if (st == 2U) {
+        ret = 2U;
+    } else if (st == 3U) {
+        ret = 3U;
+    }
+    return ret;
 }
 
-/* @k10d FUN_104570a6 @ 0x104570a6
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after read_watch_counter_low_bits 0x1045704a)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_width @ 0x10457084
+ * name: verified (PrimeIspSub27a8Driver: write 32-byte aligned width to DAT_40090008)
+ * unit: hardware
  * @end */
-void FUN_104570a6(uint32_t param_1,ushort param_2)
-
+void prime_isp_sub27a8_set_width(PrimeIspSub27a8Driver *self, uint16_t width)
 {
-  DAT_4009000a/*RTC*/ = param_2 & 0xffe;
-  return;
+    (void)self;
+    DAT_40090008/*RTC*/ = (uint16_t)(width & 0x1fe0U);
 }
 
-/* @k10d FUN_104570c8 @ 0x104570c8
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 18 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after read_watch_counter_low_bits 0x1045704a)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_height @ 0x104570a6
+ * name: verified (PrimeIspSub27a8Driver: write even height to DAT_4009000a)
+ * unit: hardware
  * @end */
-void FUN_104570c8(uint32_t param_1,uint param_2)
-
+void prime_isp_sub27a8_set_height(PrimeIspSub27a8Driver *self, uint16_t height)
 {
-  DAT_4009000c/*RTC*/ = param_2 & 0x3ffffff0;
-  return;
+    (void)self;
+    DAT_4009000a/*RTC*/ = (uint16_t)(height & 0x0ffeU);
 }
 
-/* @k10d FUN_104570ec @ 0x104570ec
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 18 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after read_watch_counter_low_bits 0x1045704a)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_src_addr @ 0x104570c8
+ * name: verified (PrimeIspSub27a8Driver: write 16-byte aligned 30-bit src addr to DAT_4009000c)
+ * unit: hardware
  * @end */
-void FUN_104570ec(uint32_t param_1,uint param_2)
-
+void prime_isp_sub27a8_set_src_addr(PrimeIspSub27a8Driver *self, uint32_t addr)
 {
-  DAT_40090010/*RTC*/ = param_2 & 0x3ffffff0;
-  return;
+    (void)self;
+    DAT_4009000c/*RTC*/ = addr & 0x3ffffff0U;
 }
 
-/* @k10d FUN_10457110 @ 0x10457110
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after read_watch_counter_low_bits 0x1045704a)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_dst_addr @ 0x104570ec
+ * name: verified (PrimeIspSub27a8Driver: write 16-byte aligned 30-bit dst addr to DAT_40090010)
+ * unit: hardware
  * @end */
-void FUN_10457110(uint32_t param_1,ushort param_2)
-
+void prime_isp_sub27a8_set_dst_addr(PrimeIspSub27a8Driver *self, uint32_t addr)
 {
-  DAT_40090014/*RTC*/ = param_2 & 0x3ff;
-  return;
+    (void)self;
+    DAT_40090010/*RTC*/ = addr & 0x3ffffff0U;
 }
 
-/* @k10d FUN_10457132 @ 0x10457132
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 294 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after read_watch_counter_low_bits 0x1045704a)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_table_cfg @ 0x10457110
+ * name: verified (PrimeIspSub27a8Driver: write 10-bit table config to DAT_40090014)
+ * unit: hardware
  * @end */
-void FUN_10457132(uint32_t param_1,short *param_2)
-
+void prime_isp_sub27a8_set_table_cfg(PrimeIspSub27a8Driver *self, uint16_t cfg)
 {
-  DAT_40090016/*RTC*/ = *param_2 << 4 | param_2[1] & 0xfU;
-  DAT_40090018/*RTC*/ = param_2[2] << 4 | param_2[3] & 0xfU;
-  DAT_4009001a/*RTC*/ = param_2[4] << 4 | param_2[5] & 0xfU;
-  DAT_4009001c/*RTC*/ = param_2[6] << 4 | param_2[7] & 0xfU;
-  DAT_4009001e/*RTC*/ = param_2[8] << 4 | param_2[9] & 0xfU;
-  DAT_40090020/*RTC*/ = param_2[10] << 4 | param_2[0xb] & 0xfU;
-  DAT_40090022/*RTC*/ = param_2[0xc] << 4 | param_2[0xd] & 0xfU;
-  DAT_40090024/*RTC*/ = param_2[0xe] << 4 | param_2[0xf] & 0xfU;
-  DAT_40090026/*RTC*/ = param_2[0x10] << 4 | param_2[0x11] & 0xfU;
-  DAT_40090028/*RTC*/ = param_2[0x12] << 4 | param_2[0x13] & 0xfU;
-  DAT_4009002a/*RTC*/ = param_2[0x14] << 4 | param_2[0x15] & 0xfU;
-  DAT_4009002c/*RTC*/ = param_2[0x16] << 4 | param_2[0x17] & 0xfU;
-  DAT_4009002e/*RTC*/ = param_2[0x18] << 4 | param_2[0x19] & 0xfU;
-  return;
+    (void)self;
+    DAT_40090014/*RTC*/ = (uint16_t)(cfg & 0x03ffU);
 }
 
-/* @k10d FUN_1045742a @ 0x1045742a
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 18 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after read_watch_counter_low_bits 0x1045704a)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_huff_table @ 0x10457132
+ * name: verified (PrimeIspSub27a8Driver: program 13 packed Huffman/DPCM pairs at DAT_40090016..2e)
+ * unit: hardware
  * @end */
-void FUN_1045742a(uint32_t param_1,uint param_2)
-
+void prime_isp_sub27a8_set_huff_table(PrimeIspSub27a8Driver *self, const int16_t *entries)
 {
-  DAT_40090030/*RTC*/ = param_2 & 0x3ffffc0;
-  return;
+    (void)self;
+    DAT_40090016/*RTC*/ = (uint16_t)((entries[0]  << 4) | (entries[1]  & 0xfU));
+    DAT_40090018/*RTC*/ = (uint16_t)((entries[2]  << 4) | (entries[3]  & 0xfU));
+    DAT_4009001a/*RTC*/ = (uint16_t)((entries[4]  << 4) | (entries[5]  & 0xfU));
+    DAT_4009001c/*RTC*/ = (uint16_t)((entries[6]  << 4) | (entries[7]  & 0xfU));
+    DAT_4009001e/*RTC*/ = (uint16_t)((entries[8]  << 4) | (entries[9]  & 0xfU));
+    DAT_40090020/*RTC*/ = (uint16_t)((entries[10] << 4) | (entries[11] & 0xfU));
+    DAT_40090022/*RTC*/ = (uint16_t)((entries[12] << 4) | (entries[13] & 0xfU));
+    DAT_40090024/*RTC*/ = (uint16_t)((entries[14] << 4) | (entries[15] & 0xfU));
+    DAT_40090026/*RTC*/ = (uint16_t)((entries[16] << 4) | (entries[17] & 0xfU));
+    DAT_40090028/*RTC*/ = (uint16_t)((entries[18] << 4) | (entries[19] & 0xfU));
+    DAT_4009002a/*RTC*/ = (uint16_t)((entries[20] << 4) | (entries[21] & 0xfU));
+    DAT_4009002c/*RTC*/ = (uint16_t)((entries[22] << 4) | (entries[23] & 0xfU));
+    DAT_4009002e/*RTC*/ = (uint16_t)((entries[24] << 4) | (entries[25] & 0xfU));
 }
 
-/* @k10d FUN_1045744e @ 0x1045744e
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 18 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after read_watch_counter_low_bits 0x1045704a)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub27a8_set_max_bytes @ 0x1045742a
+ * name: verified (PrimeIspSub27a8Driver: write 64-byte aligned 26-bit max size to DAT_40090030)
+ * unit: hardware
  * @end */
-uint FUN_1045744e(uint32_t param_x0)
-
+void prime_isp_sub27a8_set_max_bytes(PrimeIspSub27a8Driver *self, uint32_t max_bytes)
 {
-  uint uVar1;
-  
-  uVar1 = DAT_40090034/*RTC*/;
-  return uVar1 & 0x3ffffff;
+    (void)self;
+    DAT_40090030/*RTC*/ = max_bytes & 0x03ffffc0U;
+}
+
+/* @k10d prime_isp_sub27a8_get_out_bytes @ 0x1045744e
+ * name: verified (PrimeIspSub27a8Driver: read 26-bit output byte count from DAT_40090034)
+ * unit: hardware
+ * @end */
+uint32_t prime_isp_sub27a8_get_out_bytes(PrimeIspSub27a8Driver *self)
+{
+    uint32_t val;
+    (void)self;
+
+    val = DAT_40090034/*RTC*/;
+    return val & 0x03ffffffU;
 }

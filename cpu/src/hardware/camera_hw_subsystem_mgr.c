@@ -9,6 +9,7 @@
 #include "prime_imgp_a_driver.h"
 #include "prime_isp_sub_2524_driver.h"
 #include "prime_isp_sub_2820_driver.h"
+#include "prime_isp_sub_27a8_driver.h"
 #include "prime_ccd_dma_driver.h"
 #include "prime_jpeg_codec_driver.h"
 #include "img_engine_400d_driver.h"
@@ -71,7 +72,7 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
     PrimeIspSub2524Driver *d7;
     ImgEngine400dDriver *d8;
     PrimeCcdDmaDriver *d9;
-    cls_105a27a8 *d10;
+    PrimeIspSub27a8Driver *d10;
     PrimeIspSub2820Driver *d11;
     PrimeIspSub28b4Driver *d12;
     PrimeIspSub2820Driver *d13;
@@ -180,9 +181,9 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
         service_base_vcall_init(self->drivers[9]);
     }
 
-    d10 = (cls_105a27a8 *)heap_alloc((void *)0x10);
-    if (d10 != (cls_105a27a8 *)0) {
-        cls_105a27a8_new(d10);
+    d10 = (PrimeIspSub27a8Driver *)heap_alloc((void *)sizeof(PrimeIspSub27a8Driver));
+    if (d10 != (PrimeIspSub27a8Driver *)0) {
+        prime_isp_sub27a8_new(d10);
     }
     self->drivers[10] = (ServiceBase *)(void *)d10;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d10, 0xca);
