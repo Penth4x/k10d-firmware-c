@@ -8348,9 +8348,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d47d4_delete
+	.DATA.L	_imgp_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_image_processor_client
+	.DATA.L	_imgp_client_init
 	.DATA.L	0x00000000
 	.DATA.L	_imgp_client_start
 	.SECTION	VT_105d48e4, CONST, LOCATE=0x105d48e4

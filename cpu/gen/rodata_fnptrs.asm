@@ -12566,21 +12566,21 @@
 	.SECTION	FP_105d47d0, CONST, LOCATE=0x105d47d0
 	.DATA.L	_imgp_base_vslot_ret0_104fcc66
 	.SECTION	FP_105d47f8, CONST, LOCATE=0x105d47f8
-	.DATA.L	_empty_stub_104fcda0
+	.DATA.L	_imgp_client_vslot4_noop
 	.SECTION	FP_105d4800, CONST, LOCATE=0x105d4800
 	.DATA.L	_imgp_client_on_done
 	.SECTION	FP_105d4808, CONST, LOCATE=0x105d4808
-	.DATA.L	_dispatch_image_processor_event
+	.DATA.L	_imgp_client_dispatch_event
 	.SECTION	FP_105d4818, CONST, LOCATE=0x105d4818
-	.DATA.L	_cls_105d47d4_delete
+	.DATA.L	_imgp_client_delete
 	.SECTION	FP_105d4820, CONST, LOCATE=0x105d4820
 	.DATA.L	_imgp_client_on_done
 	.SECTION	FP_105d4830, CONST, LOCATE=0x105d4830
-	.DATA.L	_cls_105d47d4_delete
+	.DATA.L	_imgp_client_delete
 	.SECTION	FP_105d4838, CONST, LOCATE=0x105d4838
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4840, CONST, LOCATE=0x105d4840
-	.DATA.L	_dispatch_image_processor_event
+	.DATA.L	_imgp_client_dispatch_event
 	.SECTION	FP_105d4920, CONST, LOCATE=0x105d4920
 	.DATA.L	_cls_105d48e4_delete
 	.SECTION	FP_105d4928, CONST, LOCATE=0x105d4928

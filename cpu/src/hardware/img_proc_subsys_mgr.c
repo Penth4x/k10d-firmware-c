@@ -4,6 +4,7 @@
 #include "prime_sensor_readout_ctrl.h"
 #include "rgb_pipeline_controller.h"
 #include "object_base.h"
+#include "imgp_client.h"
 #include "img_proc_subsys_mgr.h"
 #include "capture_sequence_ctrl.h"
 #include "img_proc_aux_subsys_mgr.h"
@@ -339,12 +340,12 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
         subobj_vcall_init(M_PTR(self, 0x4cU), 0U);
     }
 
-    obj = heap_alloc((void *)0x34);
+    obj = heap_alloc((void *)sizeof(ImgpClient));
     M_PTR(self, 0x18U) = obj;
     if (obj != (void *)0) {
-        cls_105d47d4_new(obj);
-        *(void **)((uint8_t *)obj + 0x24) = M_PTR(self, 0x1cU);
-        *(void **)((uint8_t *)M_PTR(self, 0x18U) + 0x28) = M_PTR(self, 0x40U);
+        ImgpClient *client = imgp_client_new((ImgpClient *)obj);
+        client->imgp_scheduler    = (uintptr_t)M_PTR(self, 0x1cU);
+        ((ImgpClient *)M_PTR(self, 0x18U))->isp_packet_engine = (uintptr_t)M_PTR(self, 0x40U);
         subobj_vcall_init(M_PTR(self, 0x18U), 0U);
     }
 
