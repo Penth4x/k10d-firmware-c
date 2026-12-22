@@ -312,7 +312,7 @@
 	.SECTION	DP_1001daf8, CONST, LOCATE=0x1001daf8
 	.DATA.L	_sdhc_aux_singleton_delete
 	.SECTION	DP_1001db0c, CONST, LOCATE=0x1001db0c
-	.DATA.L	_cls_105a1c3c_delete
+	.DATA.L	_prime_mem_ctrl_4005_mgr_delete
 	.SECTION	DP_1001db20, CONST, LOCATE=0x1001db20
 	.DATA.L	_rtos_heap_pool_delete
 	.SECTION	DP_1001db34, CONST, LOCATE=0x1001db34

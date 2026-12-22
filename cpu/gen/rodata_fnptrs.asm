@@ -8236,13 +8236,13 @@
 	.SECTION	FP_105a1b28, CONST, LOCATE=0x105a1b28
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a1c00, CONST, LOCATE=0x105a1c00
-	.DATA.L	_return_1_stub_1044c0e6
+	.DATA.L	_prime_mem_ctrl_4005_driver_vslot2_ok
 	.SECTION	FP_105a1c08, CONST, LOCATE=0x105a1c08
-	.DATA.L	_return_1_stub_1044c0ea
+	.DATA.L	_prime_mem_ctrl_4005_driver_vslot3_ok
 	.SECTION	FP_105a1c10, CONST, LOCATE=0x105a1c10
-	.DATA.L	_empty_stub_1044c0ee
+	.DATA.L	_prime_mem_ctrl_4005_driver_vslot4_noop
 	.SECTION	FP_105a1c20, CONST, LOCATE=0x105a1c20
-	.DATA.L	_cls_105a1bec_delete
+	.DATA.L	_prime_mem_ctrl_4005_driver_delete
 	.SECTION	FP_105a1c28, CONST, LOCATE=0x105a1c28
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a1c30, CONST, LOCATE=0x105a1c30
@@ -8250,9 +8250,9 @@
 	.SECTION	FP_105a1c38, CONST, LOCATE=0x105a1c38
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a1c68, CONST, LOCATE=0x105a1c68
-	.DATA.L	_empty_stub_1044c1d8
+	.DATA.L	_prime_mem_ctrl_4005_mgr_vslot5_noop
 	.SECTION	FP_105a1de8, CONST, LOCATE=0x105a1de8
-	.DATA.L	_cls_105a1c6c_delete
+	.DATA.L	_prime_mem_ctrl_4005_base_delete
 	.SECTION	FP_105a1df0, CONST, LOCATE=0x105a1df0
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a1df8, CONST, LOCATE=0x105a1df8
@@ -8260,7 +8260,7 @@
 	.SECTION	FP_105a1e00, CONST, LOCATE=0x105a1e00
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a1e10, CONST, LOCATE=0x105a1e10
-	.DATA.L	_free_object_if_flag_set_1044ce88
+	.DATA.L	_prime_mem_ctrl_4005_sub_delete
 	.SECTION	FP_105a1e60, CONST, LOCATE=0x105a1e60
 	.DATA.L	_img_engine_400d_shutdown_noop
 	.SECTION	FP_105a1e68, CONST, LOCATE=0x105a1e68

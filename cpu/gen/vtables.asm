@@ -3889,23 +3889,23 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1bec_delete
+	.DATA.L	_prime_mem_ctrl_4005_driver_delete
 	.SECTION	VT_105a1c3c, CONST, LOCATE=0x105a1c3c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1c3c_delete
+	.DATA.L	_prime_mem_ctrl_4005_mgr_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_heap_subobject
+	.DATA.L	_prime_mem_ctrl_4005_mgr_init
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_with_zero_1044c174
+	.DATA.L	_prime_mem_ctrl_4005_mgr_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_child_and_notify
+	.DATA.L	_prime_mem_ctrl_4005_mgr_stop
 	.SECTION	VT_105a1c6c, CONST, LOCATE=0x105a1c6c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1c6c_delete
+	.DATA.L	_prime_mem_ctrl_4005_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
