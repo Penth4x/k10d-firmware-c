@@ -375,6 +375,9 @@ def check_tree(root):
         k10d_headers.all_c_files(os.path.join(root, "cpu", "src"))
         + glob.glob(os.path.join(root, "gnu-compat", "runtime", "*.c"))
     )
+    if not files:
+        print(f"ERROR: check_pair_local_size: scanned 0 files under {root!r} (wrong root?)")
+        return 1
     findings = []
     files_with_hits = set()
 

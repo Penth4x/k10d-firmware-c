@@ -196,8 +196,8 @@ def main():
             unmerged.remove(args.cfile)
 
         for cf in unmerged:
-            if subprocess.run(["git", "cat-file", "-e", f"HEAD:{cf}"], cwd=repo).returncode == 0:
-                if subprocess.run(["git", "cat-file", "-e", f"{args.sha}:{cf}"], cwd=repo).returncode != 0:
+            if subprocess.run(["git", "cat-file", "-e", f"HEAD:{cf}"], cwd=repo, capture_output=True).returncode == 0:
+                if subprocess.run(["git", "cat-file", "-e", f"{args.sha}:{cf}"], cwd=repo, capture_output=True).returncode != 0:
                     run(["git", "rm", "-f", cf], cwd=repo)
                 else:
                     orig = run(["git", "show", f"HEAD:{cf}"], cwd=repo).stdout
