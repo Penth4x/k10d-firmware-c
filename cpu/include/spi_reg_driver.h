@@ -179,4 +179,9 @@ void spi_reg_driver_rst_set_input(SpiRegDriver *self);
 void spi_reg_driver_rst_set_output(SpiRegDriver *self);
 void spi_reg_driver_write_reg_burst(SpiRegDriver *self, const uint8_t *addrs, const uint8_t *vals, int count);
 
+/* NorFlashIrqBase (cls_105a13c8) vtable stubs */
+uint32_t nor_flash_irq_base_vslot2_ok(void);
+uint32_t nor_flash_irq_base_vslot3_ok(void);
+uint32_t nor_flash_irq_base_vslot4_noop(uint32_t self_raw);
+
 #endif /* K10D_SPI_REG_DRIVER_H */

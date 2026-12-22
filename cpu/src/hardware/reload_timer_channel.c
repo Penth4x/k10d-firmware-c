@@ -132,7 +132,7 @@ uint32_t reload_timer_channel_stop_noop(uint32_t arg)
  * @end */
 void reload_timer_channel_irq_handler(ReloadTimerChannel *self, uint32_t irq_arg)
 {
-    clear_bit_2_of_word_at_offset_0x18_1043c6d8((int)(uintptr_t)self);
+    reload_timer_clear_uf_b(self);
     irq_source_slot_dispatch(&self->base.base.irq_slot, irq_arg);
 }
 
@@ -153,7 +153,7 @@ uint32_t reload_timer_channel_delay_us(ReloadTimerChannel *self, uint32_t us)
 {
     if (us < 0x7c1f07cU) {
         reload_timer_vcall_stop(self);
-        timer_delay_busywait((void *)self, ((us & 0xffffU) * 0x21U) - 1U, 0U);
+        reload_timer_delay_busywait(self, ((us & 0xffffU) * 0x21U) - 1U, 0U);
     }
     return 1U;
 }
@@ -166,7 +166,7 @@ uint32_t reload_timer_channel_delay_ms(ReloadTimerChannel *self, uint32_t ms)
 {
     if (ms < 0x1fc668U) {
         reload_timer_vcall_stop(self);
-        timer_delay_busywait((void *)self, ((ms & 0xffffU) * 0x80eU) - 1U, 0x800U);
+        reload_timer_delay_busywait(self, ((ms & 0xffffU) * 0x80eU) - 1U, 0x800U);
     }
     return 1U;
 }
@@ -182,12 +182,12 @@ uint32_t reload_timer_channel_start_us(ReloadTimerChannel *self,
 {
     if (us < 0x7c1f07cU) {
         reload_timer_vcall_stop(self);
-        update_status_word_bits_1043c816((void *)self, 0x1002U, 0xffffU);
+        reload_timer_rmw_tmcsr(self, 0x1002U, 0xffffU);
         *self->tmrlr_reg = (uint32_t)(((int32_t)((us & 0xffffU) * 0x42U) >> 1) - 1);
-        update_status_word_bits_1043c816((void *)self, 0U, 0x1000U);
-        set_flag_with_default((void *)self, irq_en);
-        clear_or_set_flag_18((void *)self, reload_mode);
-        set_flag_on_object_1043c6fc((void *)self, 1);
+        reload_timer_rmw_tmcsr(self, 0U, 0x1000U);
+        reload_timer_set_reload_mode(self, irq_en);
+        reload_timer_set_irq_enable(self, reload_mode);
+        reload_timer_set_cnte(self, 1);
     }
     return 1U;
 }
@@ -203,12 +203,12 @@ uint32_t reload_timer_channel_start_ms(ReloadTimerChannel *self,
 {
     if (ms < 0x1fc668U) {
         reload_timer_vcall_stop(self);
-        update_status_word_bits_1043c816((void *)self, 0x1802U, 0xffffU);
+        reload_timer_rmw_tmcsr(self, 0x1802U, 0xffffU);
         *self->tmrlr_reg = ((ms & 0xffffU) * 0x80eU) - 1U;
-        update_status_word_bits_1043c816((void *)self, 0U, 0x1000U);
-        set_flag_with_default((void *)self, irq_en);
-        clear_or_set_flag_18((void *)self, reload_mode);
-        set_flag_on_object_1043c6fc((void *)self, 1);
+        reload_timer_rmw_tmcsr(self, 0U, 0x1000U);
+        reload_timer_set_reload_mode(self, irq_en);
+        reload_timer_set_irq_enable(self, reload_mode);
+        reload_timer_set_cnte(self, 1);
     }
     return 1U;
 }
@@ -219,7 +219,7 @@ uint32_t reload_timer_channel_start_ms(ReloadTimerChannel *self,
  * @end */
 bool reload_timer_channel_is_underflow(ReloadTimerChannel *self)
 {
-    return check_bit2_of_vtable_offset_0x18((void *)self);
+    return reload_timer_is_uf_set(self);
 }
 
 /* @k10d call_helper_and_return_one_1043c49e @ 0x1043c49e
@@ -228,7 +228,7 @@ bool reload_timer_channel_is_underflow(ReloadTimerChannel *self)
  * @end */
 uint32_t reload_timer_channel_clear_underflow(ReloadTimerChannel *self)
 {
-    clear_bit_2_of_word_at_offset_0x18_1043c6c8((int)(uintptr_t)self);
+    reload_timer_clear_uf_a(self);
     return 1U;
 }
 
@@ -238,7 +238,7 @@ uint32_t reload_timer_channel_clear_underflow(ReloadTimerChannel *self)
  * @end */
 uint32_t reload_timer_channel_disable_irq(ReloadTimerChannel *self)
 {
-    set_two_byte_state_flag((void *)self, 0);
+    reload_timer_set_trg(self, 0);
     return 1U;
 }
 

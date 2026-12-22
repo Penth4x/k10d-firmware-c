@@ -79,7 +79,7 @@ uint32_t reload_timer_subsys_mgr_init_channels(ReloadTimerSubsysMgr *self)
         }
     }
 
-    alloc_and_zero_struct_1043c836((uint32_t *)(void *)&reload_cfg);
+    reload_timer_channel_config_new(&reload_cfg);
     reload_cfg.irq_mux = (IrqMuxDriverBase *)(uintptr_t)service_registry_lookup(registry, 0x0cU);
     for (i = 0U; i < 4U; i++) {
         uint32_t mmio_base = 0x5c002000U + (i * 0x10U);
@@ -106,7 +106,7 @@ uint32_t reload_timer_subsys_mgr_init_channels(ReloadTimerSubsysMgr *self)
         }
     }
 
-    free_if_flag_set_1043c874((void *)&reload_cfg, 2U);
+    reload_timer_channel_config_delete(&reload_cfg, 2U);
     base_timer_channel_config_delete(&base_cfg, 2U);
     return ret;
 }

@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "hw_boot_init.h"
 #include "rtos_kernel_ops.h"
 
 /* @k10d rtos_FUN_1000d486 @ 0x1000d486

@@ -34,6 +34,9 @@ _Static_assert(offsetof(ImagingIrqMux50Driver, base) == 0x00, "ImagingIrqMux50Dr
 /* ImagingIrqMux49Driver (cls_105a0774, IRQ 0x23) */
 ImagingIrqMux49Driver *imaging_irq_mux49_new(ImagingIrqMux49Driver *self);
 void     imaging_irq_mux49_delete(ImagingIrqMux49Driver *self, uint32_t flags);
+uint32_t imaging_irq_mux49_vslot2_ok(void);
+uint32_t imaging_irq_mux49_vslot3_ok(void);
+uint32_t imaging_irq_mux49_vslot4_noop(uint32_t self_raw);
 uint32_t imaging_irq_mux49_isr(ImagingIrqMux49Driver *self, int irq_num);
 uint32_t imaging_irq_mux49_dispatch(ImagingIrqMux49Driver *self, int event_id, uint32_t arg);
 

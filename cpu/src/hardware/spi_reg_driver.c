@@ -2428,42 +2428,29 @@ void spi_reg_driver_write_reg_burst(SpiRegDriver *self, const uint8_t *addrs, co
 }
 
 /* @k10d return_constant_one_10444112 @ 0x10444112
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * name: verified (NorFlashIrqBase vslot[2]: init stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t return_constant_one_10444112(void)
-
+uint32_t nor_flash_irq_base_vslot2_ok(void)
 {
-  return 1;
+    return 1U;
 }
 
 /* @k10d return_true_stub_10444116 @ 0x10444116
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1 with no side effects.
- * summary:
- *   This function is a trivial stub that immediately returns 1. It is virtual method slot 3
- *   of class cls_105a13c8, which derives from cls_1059e2e0. No callees are present and no
- *   memory accesses occur.
+ * name: verified (NorFlashIrqBase vslot[3]: start stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t return_true_stub_10444116(void)
-
+uint32_t nor_flash_irq_base_vslot3_ok(void)
 {
-  return 1;
+    return 1U;
 }
 
 /* @k10d empty_stub_1044411a @ 0x1044411a
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 126_companion_spi_driver (address-natural: after return_true_stub_10444116 0x10444116)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
+ * name: verified (NorFlashIrqBase vslot[4]: stop no-op returning r4 unchanged)
+ * unit: hardware
  * @end */
-uint32_t empty_stub_1044411a(uint32_t param_1)
+uint32_t nor_flash_irq_base_vslot4_noop(uint32_t self_raw)
 {
-  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
 }

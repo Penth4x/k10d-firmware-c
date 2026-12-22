@@ -3465,9 +3465,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_imaging_irq_mux49_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043cf96
+	.DATA.L	_imaging_irq_mux49_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043cf9a
+	.DATA.L	_imaging_irq_mux49_vslot3_ok
 	.SECTION	VT_105a07cc, CONST, LOCATE=0x105a07cc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3589,9 +3589,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_serial_ch_b94_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10440c9c
+	.DATA.L	_serial_ch_b94_driver_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10440ca0
+	.DATA.L	_serial_ch_b94_driver_vslot3_ok
 	.SECTION	VT_105a0bec, CONST, LOCATE=0x105a0bec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3734,9 +3734,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_nor_flash_irq_base_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10444112
+	.DATA.L	_nor_flash_irq_base_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10444116
+	.DATA.L	_nor_flash_irq_base_vslot3_ok
 	.SECTION	VT_105a1418, CONST, LOCATE=0x105a1418
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -694,42 +694,29 @@ void serial_dev2_config_delete(SerialDev2Config *cfg, uint flags)
 }
 
 /* @k10d return_true_stub_10440c9c @ 0x10440c9c
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1.
- * summary:
- *   This function is a trivial stub that unconditionally returns 1. It is virtual method
- *   slot 2 of class cls_105a0b94, which derives from cls_1059e2e0. No side effects, memory
- *   accesses, or callees are present.
+ * name: verified (SerialChB94Driver vslot[2]: init stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t return_true_stub_10440c9c(void)
-
+uint32_t serial_ch_b94_driver_vslot2_ok(void)
 {
-  return 1;
+    return 1U;
 }
 
 /* @k10d return_constant_one_10440ca0 @ 0x10440ca0
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * name: verified (SerialChB94Driver vslot[3]: start stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t return_constant_one_10440ca0(void)
-
+uint32_t serial_ch_b94_driver_vslot3_ok(void)
 {
-  return 1;
+    return 1U;
 }
 
 /* @k10d empty_stub_10440ca4 @ 0x10440ca4
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 126_companion_spi_driver (address-natural: after return_constant_one_10440ca0 0x10440ca0)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
+ * name: verified (SerialChB94Driver vslot[4]: stop no-op returning r4 unchanged)
+ * unit: hardware
  * @end */
-uint32_t empty_stub_10440ca4(uint32_t param_1)
+uint32_t serial_ch_b94_driver_vslot4_noop(uint32_t self_raw)
 {
-  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
 }

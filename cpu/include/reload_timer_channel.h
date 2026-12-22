@@ -113,4 +113,39 @@ uint32_t reload_timer_channel_get_max_us(void);
 void     reload_timer_channel_trigger(ReloadTimerChannel *self);
 void     reload_timer_channel_set_reload_us(ReloadTimerChannel *self, uint32_t us);
 
+/* ReloadTimerChannelConfig helpers (0x1043c836..0x1043c874) */
+void reload_timer_channel_config_new(ReloadTimerChannelConfig *cfg);
+void reload_timer_channel_config_delete(ReloadTimerChannelConfig *cfg, uint32_t flags);
+
+/* ReloadTimerChannel low-level register & GPIO pin helpers (0x1043c510..0x1043c816) */
+void reload_timer_cfg_prescaler_80(ReloadTimerChannel *self, uint32_t reload_val, int32_t irq_en, uint8_t reload_mode);
+void reload_timer_cfg_prescaler_100(ReloadTimerChannel *self, uint32_t reload_val, int32_t irq_en, uint8_t reload_mode);
+void reload_timer_cfg_prescaler_180(ReloadTimerChannel *self, uint32_t reload_val, int32_t irq_en, uint8_t reload_mode);
+void reload_timer_vcall_slot12(ReloadTimerChannel *self);
+void reload_timer_pin_a_clear(ReloadTimerChannel *self);
+void reload_timer_pin_a_set(ReloadTimerChannel *self);
+void reload_timer_pin_a_input(ReloadTimerChannel *self);
+void reload_timer_pin_a_output(ReloadTimerChannel *self);
+void reload_timer_pin_b_clear(ReloadTimerChannel *self);
+void reload_timer_pin_b_set(ReloadTimerChannel *self);
+void reload_timer_pin_b_input(ReloadTimerChannel *self);
+void reload_timer_pin_b_output(ReloadTimerChannel *self);
+void reload_timer_pin_b_gpio_mode(ReloadTimerChannel *self);
+void reload_timer_pin_b_periph_mode(ReloadTimerChannel *self);
+void reload_timer_set_tmcsr_1000(ReloadTimerChannel *self, uint16_t val);
+void reload_timer_set_reload_mode(ReloadTimerChannel *self, int32_t enable);
+void reload_timer_set_csl_bits(ReloadTimerChannel *self, uint16_t csl);
+void reload_timer_set_mod_bits(ReloadTimerChannel *self, uint16_t mod);
+void reload_timer_set_irq_enable(ReloadTimerChannel *self, int32_t enable);
+void reload_timer_set_outl(ReloadTimerChannel *self, int32_t enable);
+void reload_timer_clear_uf_a(ReloadTimerChannel *self);
+void reload_timer_clear_uf_b(ReloadTimerChannel *self);
+void reload_timer_set_trg(ReloadTimerChannel *self, int32_t enable);
+void reload_timer_set_cnte(ReloadTimerChannel *self, int32_t enable);
+bool reload_timer_is_uf_set(ReloadTimerChannel *self);
+void reload_timer_set_csl_bits_alt(ReloadTimerChannel *self, uint16_t csl);
+void reload_timer_configure(ReloadTimerChannel *self, uint32_t reload_val, uint32_t csl, int32_t irq_en, uint8_t reload_mode);
+void reload_timer_delay_busywait(ReloadTimerChannel *self, uint32_t count, uint16_t prescaler);
+void reload_timer_rmw_tmcsr(ReloadTimerChannel *self, uint16_t val, uint16_t mask);
+
 #endif /* K10D_RELOAD_TIMER_CHANNEL_H */

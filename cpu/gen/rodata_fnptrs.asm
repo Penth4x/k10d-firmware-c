@@ -7834,7 +7834,7 @@
 	.SECTION	FP_105a01c0, CONST, LOCATE=0x105a01c0
 	.DATA.L	_call_helper_with_sram_address_10438a4a
 	.SECTION	FP_105a0208, CONST, LOCATE=0x105a0208
-	.DATA.L	_free_object_if_flag_set_104393f2
+	.DATA.L	_hw_boot_obj_105a01fc_delete
 	.SECTION	FP_105a0230, CONST, LOCATE=0x105a0230
 	.DATA.L	_app_main_boot_mgr_stop_noop
 	.SECTION	FP_105a0238, CONST, LOCATE=0x105a0238
@@ -7934,7 +7934,7 @@
 	.SECTION	FP_105a0770, CONST, LOCATE=0x105a0770
 	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a0798, CONST, LOCATE=0x105a0798
-	.DATA.L	_empty_stub_1043cf9e
+	.DATA.L	_imaging_irq_mux49_vslot4_noop
 	.SECTION	FP_105a07a0, CONST, LOCATE=0x105a07a0
 	.DATA.L	_imaging_irq_mux49_isr
 	.SECTION	FP_105a07b0, CONST, LOCATE=0x105a07b0
@@ -8054,7 +8054,7 @@
 	.SECTION	FP_105a0b60, CONST, LOCATE=0x105a0b60
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0bb8, CONST, LOCATE=0x105a0bb8
-	.DATA.L	_empty_stub_10440ca4
+	.DATA.L	_serial_ch_b94_driver_vslot4_noop
 	.SECTION	FP_105a0bc0, CONST, LOCATE=0x105a0bc0
 	.DATA.L	_serial_ch_b94_driver_on_irq
 	.SECTION	FP_105a0bd0, CONST, LOCATE=0x105a0bd0
@@ -8122,7 +8122,7 @@
 	.SECTION	FP_105a0f54, CONST, LOCATE=0x105a0f54
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a13ec, CONST, LOCATE=0x105a13ec
-	.DATA.L	_empty_stub_1044411a
+	.DATA.L	_nor_flash_irq_base_vslot4_noop
 	.SECTION	FP_105a13fc, CONST, LOCATE=0x105a13fc
 	.DATA.L	_nor_flash_irq_base_delete
 	.SECTION	FP_105a1404, CONST, LOCATE=0x105a1404

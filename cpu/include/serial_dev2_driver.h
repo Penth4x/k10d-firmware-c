@@ -122,4 +122,9 @@ void serial_dev2_pin1_write_dir(SerialDev2Driver *self, uint32_t dir);
 void serial_dev2_pin1_set_input(SerialDev2Driver *self);
 void serial_dev2_pin1_set_output(SerialDev2Driver *self);
 
+/* SerialChB94Driver (cls_105a0b94) vtable stubs */
+uint32_t serial_ch_b94_driver_vslot2_ok(void);
+uint32_t serial_ch_b94_driver_vslot3_ok(void);
+uint32_t serial_ch_b94_driver_vslot4_noop(uint32_t self_raw);
+
 #endif /* K10D_SERIAL_DEV2_DRIVER_H */
