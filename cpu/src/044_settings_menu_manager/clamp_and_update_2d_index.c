@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_a.h"
 
 void clamp_and_update_2d_index(int param_1,int param_2,int param_3,uint param_4)
 

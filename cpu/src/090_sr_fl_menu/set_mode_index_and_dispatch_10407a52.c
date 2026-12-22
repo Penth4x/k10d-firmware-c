@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_ctrl_ops_a.h"
 
 void set_mode_index_and_dispatch_10407a52(void *param_1,uint32_t param_2)
 

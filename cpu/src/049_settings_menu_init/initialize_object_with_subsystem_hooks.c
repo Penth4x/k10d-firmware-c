@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_a.h"
 
 void initialize_object_with_subsystem_hooks(cls_10565d08 *param_1,uint32_t param_2,void *param_3,void *param_4)
 

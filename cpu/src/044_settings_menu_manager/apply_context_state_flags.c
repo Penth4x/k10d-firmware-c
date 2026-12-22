@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "gui_point.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_a.h"
 
 void apply_context_state_flags(void *param_1)
 

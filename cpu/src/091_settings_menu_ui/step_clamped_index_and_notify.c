@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_ctrl_ops_a.h"
 
 void step_clamped_index_and_notify(void *param_1,int param_2,uint param_3)
 

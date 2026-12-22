@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_a.h"
 
 void dispatch_event_by_type_103a9db4(void *param_1,uint32_t param_2)
 

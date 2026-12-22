@@ -18,6 +18,7 @@
 #include "display_channel_manager.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_ctrl_ops_a.h"
 
 void initialize_object_with_flags(cls_105992d4 *param_1,uint param_2)
 

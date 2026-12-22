@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_a.h"
 
 void advance_ring_position_index(int param_1,int param_2)
 

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_a.h"
 
 void dispatch_two_param_calls(void *param_1)
 

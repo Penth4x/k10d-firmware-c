@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "console_uart.h"
+#include "shooting_ctrl_ops_a.h"
 
 void initialize_exposure_state(cls_105649cc *param_1)
 

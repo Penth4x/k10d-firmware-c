@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "gui_point.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_a.h"
 
 /* WARNING: Instruction at (ram,0x103aa1b4) overlaps instruction at (ram,0x103aa1b2)
     */

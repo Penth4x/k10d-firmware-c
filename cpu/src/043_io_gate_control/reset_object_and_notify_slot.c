@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_a.h"
 
 void reset_object_and_notify_slot(int param_1)
 

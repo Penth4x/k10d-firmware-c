@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_a.h"
 
 void clear_flag_and_invoke_virtual_10407630(int param_1)
 

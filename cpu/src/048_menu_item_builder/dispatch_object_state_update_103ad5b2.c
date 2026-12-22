@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_a.h"
 
 /* WARNING: Instruction at (ram,0x103ad61e) overlaps instruction at (ram,0x103ad61c)
     */

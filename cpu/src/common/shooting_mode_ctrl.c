@@ -32,6 +32,7 @@
 #include "shooting_mode_ctx_ops.h"
 #include "ae_metering_pipe_ops.h"
 #include "shooting_telemetry_ops.h"
+#include "shooting_ctrl_ops_a.h"
 
 /* @k10d cls_1059c10c_new @ 0x10412a46
  * name: verified (structural evidence: heap_alloc(0x15d4) when NULL; stores vtable 0x1059c10c; returns param_1)
