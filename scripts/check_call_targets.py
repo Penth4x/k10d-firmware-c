@@ -361,26 +361,79 @@ def _is_shared_epilogue(data: bytes, va: int, base: int = 0x10000000) -> bool:
     return False
 
 
-def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set, base: int = 0x10000000):
+def _unresolved_call_regs(data: bytes, sites: list, base: int = 0x10000000) -> set:
+    """Return the set of FR30 register numbers (0..15) targeted by genuinely
+    unresolved (tgt is None) indirect `call/call:d/jmp/jmp:d @rN` sites.
+    Skips a call/jmp immediately preceded by `ldi:32 #non_rom_imm, rN` (e.g.
+    RAM-flasher call `ldi:32 0x80000292, r4; call @r4`), whose target is
+    already statically known to lie outside ROM."""
+    regs = set()
+    for ipc, tgt, _, _ in sites:
+        if tgt is not None:
+            continue
+        off = ipc - base
+        if 0 <= off and off + 2 <= len(data):
+            hi, lo = data[off], data[off + 1]
+            if hi in (0x97, 0x9F) and (lo & 0xF0) in (0x00, 0x10):
+                reg = lo & 0x0F
+                if off >= 6 and data[off - 6] == 0x9F and data[off - 5] == (0x80 | reg):
+                    imm = struct.unpack(">I", data[off - 4:off])[0]
+                    if not (0x10000000 <= imm < 0x10840000):
+                        continue
+                regs.add(reg)
+    return regs
+
+
+def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set,
+                        base: int = 0x10000000, call_regs=None):
     """Scan FR30 instruction stream in [start, start+length) for ldi:32 #fn_va, rN
     and PC-relative call/call:d to known function entry addresses. Resolves GCC -Os
     cross-jumped `call @r1` and switch-hoisted `ldi:32` before `jmp @r2` that a
-    per-basic-block tracker leaves as tgt=None."""
+    per-basic-block tracker leaves as tgt=None.
+
+    When `call_regs` (register numbers used by unresolved indirect call/jmp sites)
+    is given, close it backward through `mov rS, rD` (0x8B) within the function
+    so data constants loaded into non-call registers (e.g. flash-sector addresses
+    0x10008000 / 0x10010000 in r1/r4 passed to a sector-scan helper) are not
+    misclassified as function calls."""
     off = start - base
     if off < 0 or off >= len(data):
         return set()
     end = min(off + length, len(data))
+    allowed_regs = None
+    if call_regs is not None:
+        allowed_regs = set(call_regs)
+        mov_edges = []
+        p = off
+        while p + 2 <= end:
+            hi, lo = data[p], data[p + 1]
+            if hi == 0x9F and (lo & 0xF0) == 0x80 and p + 6 <= end:
+                p += 6
+            elif hi == 0x9B and p + 4 <= end:
+                p += 4
+            else:
+                if hi == 0x8B:
+                    mov_edges.append(((lo >> 4) & 0x0F, lo & 0x0F))
+                p += 2
+        changed = True
+        while changed:
+            changed = False
+            for src, dst in mov_edges:
+                if dst in allowed_regs and src not in allowed_regs:
+                    allowed_regs.add(src)
+                    changed = True
     out = set()
     p = off
     while p + 2 <= end:
         hi, lo = data[p], data[p + 1]
         if hi == 0x9F and (lo & 0xF0) == 0x80 and p + 6 <= end:
+            reg = lo & 0x0F
             imm = struct.unpack(">I", data[p + 2:p + 6])[0]
-            if imm in known_vas and not (start <= imm < start + length):
+            if (allowed_regs is None or reg in allowed_regs) and imm in known_vas and not (start <= imm < start + length):
                 # Skip intra-function `ldi:32 #epilogue, rN; jmp/jmp:d @rN` to a
                 # non-prologue shared frame-teardown epilogue (never a real call).
                 is_epilogue_jmp = False
-                if p + 8 <= end and data[p + 6] in (0x97, 0x9F) and data[p + 7] == (lo & 0x0F):
+                if p + 8 <= end and data[p + 6] in (0x97, 0x9F) and data[p + 7] == reg:
                     if _is_shared_epilogue(data, imm, base=base) or _is_bare_ret_epilogue(data, imm, base=base):
                         is_epilogue_jmp = True
                 if not is_epilogue_jmp:
@@ -940,7 +993,43 @@ def run_self_test(repo: Path):
     # Negative control 2: fall-through hitting real FR30 prologue (+0x44) MUST NOT swallow +0x44
     assert _extend_stock_extent(bytes(ft_rom), 0x10000040, 0x04, ft_svas, base=0x10000000) == 0x04
 
-    print("check_call_targets --self-test: PASS (18/18: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard)")
+    # 19. Register-scoped ldi:32 fallback scan (modeled on sram_FUN_100f04fc):
+    #     POSITIVE: flash-sector data constants `ldi:32 #0x10010000, r1` and
+    #               `ldi:32 #0x10008000, r4` are NOT reported as calls when only
+    #               `call:d @r8` is unresolved.
+    #     NEGATIVE 1: `ldi:32 #0x104bcf70, r8` (direct call register) IS reported.
+    #     NEGATIVE 2: `ldi:32 #0x104bd000, r9; mov r9, r8; call @r8` (mov-copied
+    #                 into call register) IS reported.
+    reg_rom = bytearray(0x40)
+    # +0x00: ldi:32 0x10010000, r1 (data constant)
+    reg_rom[0x00:0x06] = bytes([0x9F, 0x81, 0x10, 0x01, 0x00, 0x00])
+    # +0x06: ldi:32 0x104bcf70, r8 (hoisted callee)
+    reg_rom[0x06:0x0C] = bytes([0x9F, 0x88, 0x10, 0x4B, 0xCF, 0x70])
+    # +0x0C: call:d @r8; mov r1, r4
+    reg_rom[0x0C:0x10] = bytes([0x9F, 0x18, 0x8B, 0x14])
+    # +0x10: ldi:32 0x10008000, r4 (data constant)
+    reg_rom[0x10:0x16] = bytes([0x9F, 0x84, 0x10, 0x00, 0x80, 0x00])
+    # +0x16: ldi:32 0x104bd000, r9; mov r9, r8; call @r8
+    reg_rom[0x16:0x20] = bytes([0x9F, 0x89, 0x10, 0x4B, 0xD0, 0x00, 0x8B, 0x98, 0x97, 0x18])
+    # +0x20: ldi:32 0x80000292, r4; call @r4 (known RAM-flasher call -> NOT unresolved!)
+    reg_rom[0x20:0x28] = bytes([0x9F, 0x84, 0x80, 0x00, 0x02, 0x92, 0x97, 0x14])
+    reg_sites = [
+        (0x1044F9F2 + 0x0C, None, None, None),
+        (0x1044F9F2 + 0x1E, None, None, None),
+        (0x1044F9F2 + 0x26, None, None, None),
+    ]
+    uregs = _unresolved_call_regs(bytes(reg_rom), reg_sites, base=0x1044F9F2)
+    assert uregs == {8}, f"expected unresolved call reg {{8}} (RAM call @r4 excluded), got {uregs}"
+    # If ONLY the RAM call @r4 is present, uregs must be empty
+    assert _unresolved_call_regs(bytes(reg_rom), [(0x1044F9F2 + 0x26, None, None, None)], base=0x1044F9F2) == set()
+    found_refs = _scan_ldi32_fn_refs(
+        bytes(reg_rom), 0x1044F9F2, 0x28,
+        {0x10010000, 0x10008000, 0x104BCF70, 0x104BD000},
+        base=0x1044F9F2, call_regs=uregs,
+    )
+    assert found_refs == {0x104BCF70, 0x104BD000}, f"register-scoped ldi32 scan failed: {[hex(x) for x in found_refs]}"
+
+    print("check_call_targets --self-test: PASS (19/19: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard)")
     return 0
 
 
@@ -1109,16 +1198,18 @@ def main():
             if _is_uncond_branch_site(stock_bytes, ipc) and _is_bare_ret_epilogue(stock_bytes, tgt):
                 continue
             sd.add(tgt)
-        if any(tgt is None for _, tgt, _, _ in S[n]):
-            sd |= _scan_ldi32_fn_refs(stock_bytes, stock_at[n][0], s_len[n], known_stock_vas)
+        s_uregs = _unresolved_call_regs(stock_bytes, S[n])
+        if s_uregs:
+            sd |= _scan_ldi32_fn_refs(stock_bytes, stock_at[n][0], s_len[n], known_stock_vas, call_regs=s_uregs)
         s_direct[n] = {
             v for v in sd
             if v not in runtime_stock_vas and not _is_shared_epilogue(stock_bytes, v)
         }
 
         cd = {tgt for _, tgt, _, _ in C[n] if tgt is not None}
-        if any(tgt is None for _, tgt, _, _ in C[n]):
-            cd |= _scan_ldi32_fn_refs(cand_bytes, cand_at[n], c_len[n], known_cand_vas)
+        c_uregs = _unresolved_call_regs(cand_bytes, C[n])
+        if c_uregs:
+            cd |= _scan_ldi32_fn_refs(cand_bytes, cand_at[n], c_len[n], known_cand_vas, call_regs=c_uregs)
         c_raw[n] = cd
 
     libgcc_vas = {cva for k, cva in cand_at.items() if k in LIBGCC_NAMES or k.startswith("__trap_") or k.startswith("__") and any(k.endswith(s) for s in ("sf3", "df3", "sf2", "df2", "si3", "di3", "sfsi", "dfsi", "sisf", "sidf"))}
