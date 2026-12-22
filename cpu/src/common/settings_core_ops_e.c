@@ -25,6 +25,7 @@
 #include "settings_pair_mgr.h"
 #include "console_uart.h"
 #include "settings_core_ops_d.h"
+#include "settings_core_ops_f.h"
 
 /* @k10d free_heap_block_if_flagged_104780e8 @ 0x104780e8
  * name: unnamed (no name assigned (model abstained or not yet seen))

@@ -11,6 +11,7 @@
 #include "storage_subsystem.h"
 #include "sdfs_locked.h"
 #include "dcf_media_mgr.h"
+#include "settings_core_ops_f.h"
 
 /* @k10d dcf_media_mgr_get_instance @ 0x1047c910
  * name: unnamed (no name assigned (model abstained or not yet seen))
