@@ -70,7 +70,7 @@ _enqueue_timeout_event_10011a74:
 	.DATA.B	0x8b,0x45
 	.DATA.B	0x05,0x84
 	.DATA.B	0xa1,0x25
-	LDI:32	#_insert_into_priority_queue, R12
+	LDI:32	#_rtos_insert_into_priority_queue, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x97,0xa4
 	.DATA.B	0x8d,0x07

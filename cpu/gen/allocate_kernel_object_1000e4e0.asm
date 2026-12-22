@@ -17,7 +17,7 @@ _allocate_kernel_object_1000e4e0:
 	.DATA.B	0x17,0x81
 	.DATA.B	0x0f,0x01
 	.DATA.B	0x8f,0xc0
-	LDI:32	#_rtos_can_dispatch, R12
+	LDI:32	#_rtos_rtos_can_dispatch, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x48
 	.GLOBAL	_terminate_current_task

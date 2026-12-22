@@ -23,7 +23,7 @@ _cre_tsk_insert_setup:
 	.DATA.B	0x17,0x81
 	.DATA.B	0x8f,0xc0
 	.DATA.B	0x8b,0x49
-	LDI:32	#_cre_tsk, R12
+	LDI:32	#_rtos_cre_tsk, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x58
 	.GLOBAL	_insert_task_into_ready_list
@@ -34,7 +34,7 @@ _insert_task_into_ready_list:
 	.GLOBAL	_FUN_1000fa1a
 _FUN_1000fa1a:
 	.DATA.B	0x8b,0x94
-	LDI:32	#_setup_task_stack, R12
+	LDI:32	#_rtos_setup_task_stack, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x85
 	.GLOBAL	_FUN_1000fa26

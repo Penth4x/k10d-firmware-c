@@ -36,7 +36,7 @@ _dequeue_timeout_entry:
 	.DATA.B	0xa2,0xa0
 	.DATA.B	0x97,0x8d
 	.DATA.B	0x11,0x08
-	LDI:32	#_insert_into_timeout_queue_1000fc60, R12
+	LDI:32	#_rtos_insert_into_timeout_queue_1000fc60, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x84
 	.DATA.B	0x04,0x90

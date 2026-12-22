@@ -81,7 +81,7 @@ _store_task_state_and_reschedule_1000f5a0:
 	.DATA.B	0x97,0x80
 	.DATA.B	0x15,0x10
 	.DATA.B	0xc0,0x2d
-	LDI:32	#_reschedule_raise_dicr, R12
+	LDI:32	#_rtos_reschedule_raise_dicr, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x11,0x12
 	.GLOBAL	_FUN_1000f5b0

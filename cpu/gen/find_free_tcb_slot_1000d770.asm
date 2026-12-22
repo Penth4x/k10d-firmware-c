@@ -77,7 +77,7 @@ _conditionally_initialize_list_node:
 	.GLOBAL	_delegate_node_initialization
 _delegate_node_initialization:
 	.DATA.B	0x8b,0x94
-	LDI:32	#_write_timeout_queue_node, R12
+	LDI:32	#_rtos_write_timeout_queue_node, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0xa5
 	.GLOBAL	_empty_function_1000d7e2

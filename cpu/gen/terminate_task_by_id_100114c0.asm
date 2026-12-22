@@ -83,7 +83,7 @@ _terminate_task_by_id_100114c0:
 	.DATA.B	0xce,0x40
 	.DATA.B	0xf0,0x08
 	.DATA.B	0x97,0x80
-	LDI:32	#_remove_task_from_timeout_queue_100115c4, R12
+	LDI:32	#_rtos_remove_task_from_timeout_queue_100115c4, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x85
 	.DATA.B	0x93,0x10

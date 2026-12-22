@@ -29,7 +29,7 @@ _get_task_state_or_current:
 	.DATA.B	0x97,0xa0
 	.DATA.B	0xaa,0x04
 	.DATA.B	0xe3,0x06
-	LDI:32	#_empty_stub_1000d3ca, R12		; was a literal load of 0x1000d3ca (stock's copy)
+	LDI:32	#_rtos_empty_stub_1000d3ca, R12		; was a literal load of 0x1000d3ca (stock's copy)
 	.DATA.B	0x97,0x1c
 	.DATA.B	0xf0,0x08
 	.DATA.B	0x14,0x84

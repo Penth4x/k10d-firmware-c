@@ -28,7 +28,7 @@ _act_tsk:
 	.DATA.B	0xb4,0x28
 	.DATA.B	0xa2,0x8c
 	.DATA.B	0x04,0xc4
-	LDI:32	#_act_tsk_framewrite, R12
+	LDI:32	#_rtos_act_tsk_framewrite, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_write_word_to_memory
 _write_word_to_memory:
@@ -36,7 +36,7 @@ _write_word_to_memory:
 	.DATA.B	0x6a,0x00
 	.DATA.B	0x37,0x78
 	.DATA.B	0xa2,0x84
-	LDI:32	#_store_word_to_pointer_1000d41a, R12
+	LDI:32	#_rtos_store_word_to_pointer_1000d41a, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x95
 	.GLOBAL	_FUN_1000e6da

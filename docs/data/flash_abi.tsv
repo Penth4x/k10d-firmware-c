@@ -62,9 +62,9 @@ main	sector0	address	0x10006880		3	0x10437d5e
 main	sector0	address	0x100068c0		3	0x10437e88
 main	sector0	address	0x10006900		3	0x10437fb2
 main	sector0	address	0x10006940		3	0x104380dc
-main	sector0	function	0x100080f4	copy_564_bytes_to_sram	5	0x10467ee4
+main	sector0	function	0x100080f4	rtos_copy_564_bytes_to_sram	5	0x10467ee4
 main	sector0	function	0x10008114	copy_rodata_to_sram	4	0x10467eec
-main	sector0	function	0x10008134	copy_0x28c3_bytes_to_low_memory	1	0x1046a5ae
+main	sector0	function	0x10008134	rtos_copy_0x28c3_bytes_to_low_memory	1	0x1046a5ae
 main	sector0	address	0x1000bfcc		7	0x1042991c
 main	sector0	address	0x1000c310		2	0x10520a9a
 main	sector0	address	0x1000c418		1	0x10436e9c
@@ -99,7 +99,7 @@ main	sector0	function	0x1000d100	validate_and_store_task_params	1	0x1045a1f4
 main	sector0	function	0x1000d208	rtos_ext_tsk_entry	2	0x104396c8
 main	sector0	function	0x1000d36a	check_kernel_flag_bit5	4	0x10010518
 main	sector0	function	0x1000d3e8	FUN_1000d3e8	1	0x100114b2
-main	sector0	function	0x1000d486	FUN_1000d486	1	0x10010b22
+main	sector0	function	0x1000d486	rtos_FUN_1000d486	1	0x10010b22
 main	sector0	function	0x1000d540	check_task_state_transition	1	0x1045a0c0
 main	sector0	function	0x1000d66c	find_free_queue_slot	1	0x104593e4
 main	sector0	function	0x1000d6e4	find_free_tcb_slot	2	0x10459518
@@ -109,16 +109,16 @@ main	sector0	function	0x1000d89c	allocate_kernel_task_slot	1	0x10459cac
 main	sector0	function	0x1000d978	find_free_queue_slot	1	0x10459dda
 main	sector0	function	0x1000da18	find_free_queue_slot	1	0x10459f72
 main	sector0	function	0x1000dac0	allocate_kernel_task_slot	1	0x1045a1d6
-main	sector0	function	0x1000dbd0	allocate_kernel_memory_block	1	0x100118f8
-main	sector0	function	0x1000dcf4	remove_node_from_queue	1	0x100100f4
+main	sector0	function	0x1000dbd0	rtos_allocate_kernel_memory_block	1	0x100118f8
+main	sector0	function	0x1000dcf4	rtos_remove_node_from_queue	1	0x100100f4
 main	sector0	function	0x1000ddbc	process_task_timeout_queue	1	0x100108b2
 main	sector0	function	0x1000deec	dequeue_timeout_entry	2	0x100115a0
 main	sector0	function	0x1000dfc8	set_timer_channel_value	6	0x1041c172
-main	sector0	function	0x1000e1d0	clear_task_flag_bits	1	0x104596f2
-main	sector0	function	0x1000e23c	validate_task_id_and_flag	1	0x104597e2
-main	sector0	function	0x1000e2b0	validate_and_store_task_param	1	0x10459a10
-main	sector0	function	0x1000e344	validate_task_request	1	0x10459df6
-main	sector0	function	0x1000e3d8	validate_and_dispatch_event	1	0x10459f8c
+main	sector0	function	0x1000e1d0	rtos_clear_task_flag_bits	1	0x104596f2
+main	sector0	function	0x1000e23c	rtos_validate_task_id_and_flag	1	0x104597e2
+main	sector0	function	0x1000e2b0	rtos_validate_and_store_task_param	1	0x10459a10
+main	sector0	function	0x1000e344	rtos_validate_task_request	1	0x10459df6
+main	sector0	function	0x1000e3d8	rtos_validate_and_dispatch_event	1	0x10459f8c
 main	sector0	function	0x1000e46c	remove_node_from_timeout_queue	1	0x10459582
 main	sector0	function	0x1000e4e0	allocate_kernel_object	1	0x10459fea
 main	sector0	function	0x1000e6e0	dispatch_kernel_service	1	0x100108e0
@@ -128,7 +128,7 @@ main	sector0	function	0x1000e780	insert_into_timeout_queue	1	0x10011852
 main	sector0	function	0x1000e82c	allocate_heap_block	1	0x1001024e
 main	sector0	function	0x1000e924	get_entry_status_word	3	0x1041c15c
 main	sector0	function	0x1000e9b4	write_constant_to_param	1	0x10459fd8
-main	sector0	function	0x1000e9d8	call_kernel_service_with_param	5	0x1046d176
+main	sector0	function	0x1000e9d8	rtos_call_kernel_service_with_param	5	0x1046d176
 main	sector0	function	0x1000f420	reset_tcb_dormant_state	1	0x100108cc
 main	sector0	function	0x1000f534	insert_task_into_ready_list	8	0x100100b0
 main	sector0	function	0x1000f5b4	unlink_task_from_ready_list	8	0x1001009e
@@ -138,8 +138,8 @@ main	sector0	function	0x1000fa2c	process_delayed_task_events	1	0x10537118
 main	sector0	function	0x1000fc60	insert_into_timeout_queue	1	0x10011132
 main	sector0	function	0x1000fcd4	insert_into_timeout_queue	2	0x10010e20
 main	sector0	function	0x1000fd20	subtract_timeout_from_queue	4	0x10011166
-main	sector0	function	0x1000fdd4	insert_into_priority_queue	5	0x10011796
-main	sector0	function	0x1000fe60	call_kernel_service_at_0x1000d3ce	1	0x10444622
+main	sector0	function	0x1000fdd4	rtos_insert_into_priority_queue	5	0x10011796
+main	sector0	function	0x1000fe60	rtos_call_kernel_service_at_0x1000d3ce	1	0x10444622
 main	sector0	function	0x1000ff54	test_task_state_bit	1	0x100100de
 sector0	boot	address	0x100f0000		1	0x100088b6
 sector0	main	function	0x10010000	test_bit_in_table	1	0x100085ea
@@ -149,10 +149,10 @@ sector0	main	function	0x10010026	empty_kernel_stub	1	0x1000ffbe
 sector0	main	function	0x100108c8	call_three_kernel_routines	1	0x1000ce9a
 sector0	main	function	0x10011644	insert_into_timeout_queue	3	0x1000e4be
 sector0	main	function	0x1001166c	remove_task_from_timeout_queue	5	0x1000ce1a
-sector0	main	function	0x10011834	terminate_task_if_flag_set	1	0x1000cedc
-sector0	main	function	0x10011860	validate_and_dispatch_task_request	2	0x1000d1c6
-sector0	main	function	0x1001194c	check_task_state_and_activate	2	0x1000d59e
-sector0	main	function	0x10011b7c	link_node_into_list	4	0x1000dc5a
+sector0	main	function	0x10011834	rtos_terminate_task_if_flag_set	1	0x1000cedc
+sector0	main	function	0x10011860	rtos_validate_and_dispatch_task_request	2	0x1000d1c6
+sector0	main	function	0x1001194c	rtos_check_task_state_and_activate	2	0x1000d59e
+sector0	main	function	0x10011b7c	rtos_link_node_into_list	4	0x1000dc5a
 sector0	main	address	0x10011c24		2	0x1000ece4
 sector0	main	address	0x10011c38		1	0x1000eb38
 sector0	main	address	0x10011c5c		2	0x1000d07e

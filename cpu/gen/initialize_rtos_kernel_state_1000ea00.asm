@@ -72,7 +72,7 @@ _initialize_rtos_kernel_state_1000ea00:
 	.DATA.B	0x97,0xa5
 	.DATA.B	0xa8,0x05
 	.DATA.B	0xeb,0x05
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x14
 	.GLOBAL	_initialize_kernel_task_tables_1000ea28
@@ -84,7 +84,7 @@ _initialize_kernel_task_tables_1000ea28:
 	.DATA.B	0x97,0xa5
 	.DATA.B	0xa8,0x05
 	.DATA.B	0xeb,0x05
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x24
 	.GLOBAL	_initialize_kernel_task_tables_1000ea40
@@ -96,7 +96,7 @@ _initialize_kernel_task_tables_1000ea40:
 	.DATA.B	0x97,0xa5
 	.DATA.B	0xa8,0x05
 	.DATA.B	0xeb,0x05
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x44
 	.GLOBAL	_initialize_kernel_task_tables_1000ea58
@@ -108,7 +108,7 @@ _initialize_kernel_task_tables_1000ea58:
 	.DATA.B	0x97,0xa5
 	.DATA.B	0xa8,0x05
 	.DATA.B	0xeb,0x05
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x84
 	.GLOBAL	_initialize_kernel_task_tables_1000ea70
@@ -120,7 +120,7 @@ _initialize_kernel_task_tables_1000ea70:
 	.DATA.B	0x97,0xa5
 	.DATA.B	0xa8,0x05
 	.DATA.B	0xeb,0x05
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc1,0x04
 	.GLOBAL	_initialize_kernel_task_tables_1000ea88
@@ -132,7 +132,7 @@ _initialize_kernel_task_tables_1000ea88:
 	.DATA.B	0x97,0xa5
 	.DATA.B	0xa8,0x05
 	.DATA.B	0xeb,0x05
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc2,0x04
 	.GLOBAL	_initialize_kernel_task_tables_1000eaa0
@@ -144,7 +144,7 @@ _initialize_kernel_task_tables_1000eaa0:
 	.DATA.B	0x97,0xa5
 	.DATA.B	0xa8,0x05
 	.DATA.B	0xeb,0x05
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc4,0x04
 	.GLOBAL	_initialize_kernel_task_tables_1000eab8
@@ -156,7 +156,7 @@ _initialize_kernel_task_tables_1000eab8:
 	.DATA.B	0x97,0xa5
 	.DATA.B	0xa8,0x05
 	.DATA.B	0xeb,0x05
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc8,0x04
 	.GLOBAL	_initialize_kernel_task_tables_1000ead0
@@ -170,7 +170,7 @@ _initialize_kernel_task_tables_1000ead0:
 	.DATA.B	0xeb,0x06
 	.DATA.B	0x9b,0x04
 	.DATA.B	0x01,0x00
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_kernel_task_tables_1000eaea
 _initialize_kernel_task_tables_1000eaea:
@@ -183,7 +183,7 @@ _initialize_kernel_task_tables_1000eaea:
 	.DATA.B	0xeb,0x06
 	.DATA.B	0x9b,0x04
 	.DATA.B	0x02,0x00
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_kernel_task_tables_1000eb04
 _initialize_kernel_task_tables_1000eb04:
@@ -196,7 +196,7 @@ _initialize_kernel_task_tables_1000eb04:
 	.DATA.B	0xeb,0x06
 	.DATA.B	0x9b,0x04
 	.DATA.B	0x04,0x00
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_kernel_task_tables_1000eb1e
 _initialize_kernel_task_tables_1000eb1e:
@@ -209,7 +209,7 @@ _initialize_kernel_task_tables_1000eb1e:
 	.DATA.B	0xeb,0x06
 	.DATA.B	0x9b,0x04
 	.DATA.B	0x08,0x00
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_kernel_task_tables_1000eb38
 _initialize_kernel_task_tables_1000eb38:
@@ -222,7 +222,7 @@ _initialize_kernel_task_tables_1000eb38:
 	.DATA.B	0xe5,0x07
 	.DATA.B	0x9b,0x04
 	.DATA.B	0x10,0x00
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x97,0x1c
 	.DATA.B	0xe0,0x0a
 	.GLOBAL	_initialize_rtos_kernel_state_1000eb54
@@ -233,7 +233,7 @@ _initialize_rtos_kernel_state_1000eb54:
 	.DATA.B	0x3f,0x01
 	.DATA.B	0x9b,0x04
 	.DATA.B	0x10,0x00
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_rtos_kernel_state_1000eb68
 _initialize_rtos_kernel_state_1000eb68:
@@ -246,7 +246,7 @@ _initialize_rtos_kernel_state_1000eb68:
 	.DATA.B	0xeb,0x06
 	.DATA.B	0x9b,0x04
 	.DATA.B	0x20,0x00
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_kernel_task_tables_1000eb82
 _initialize_kernel_task_tables_1000eb82:
@@ -259,11 +259,11 @@ _initialize_kernel_task_tables_1000eb82:
 	.DATA.B	0xeb,0x06
 	.DATA.B	0x9b,0x04
 	.DATA.B	0x40,0x00
-	LDI:32	#_kernel_panic, R12
+	LDI:32	#_rtos_kernel_panic, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_kernel_task_tables_1000eb9c
 _initialize_kernel_task_tables_1000eb9c:
-	LDI:32	#_kernel_sched_setup, R12
+	LDI:32	#_rtos_kernel_sched_setup, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_kernel_task_tables_1000eba4
 _initialize_kernel_task_tables_1000eba4:
@@ -381,7 +381,7 @@ _initialize_kernel_task_tables_1000ec64:
 	.DATA.B	0x9f,0x84
 	.DATA.B	0x6a,0x00
 	.DATA.B	0x36,0xc8
-	LDI:32	#_zero_two_word_struct, R12
+	LDI:32	#_rtos_zero_two_word_struct, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_initialize_kernel_task_tables_1000ec84
 _initialize_kernel_task_tables_1000ec84:
@@ -1357,7 +1357,7 @@ _dispatch_task_entry_point:
 	.DATA.B	0x97,0xa0
 	.DATA.B	0xaa,0x08
 	.DATA.B	0xea,0xef
-	LDI:32	#_svc_raise_dicr_thunk, R12
+	LDI:32	#_rtos_svc_raise_dicr_thunk, R12
 	.DATA.B	0x97,0x1c
 	.DATA.B	0x8d,0x0f
 	.DATA.B	0x9f,0x90
@@ -1367,6 +1367,6 @@ _vnr_initialize_rtos_kernel_state_1000ea00_init_kernel_timer_struct:				; veneer
 	LDI:32	#_init_kernel_timer_struct, R12
 	JMP	@R12
 _vnr_initialize_rtos_kernel_state_1000ea00_iterate_virtual_callback_table:				; veneer (out-of-range call label12)
-	LDI:32	#_iterate_virtual_callback_table, R12
+	LDI:32	#_rtos_iterate_virtual_callback_table, R12
 	JMP	@R12
 	.END

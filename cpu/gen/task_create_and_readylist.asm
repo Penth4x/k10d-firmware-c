@@ -42,7 +42,7 @@ _initialize_task_context:
 	.GLOBAL	_setup_task_stack_frame
 _setup_task_stack_frame:
 	.DATA.B	0x8b,0x94
-	LDI:32	#_setup_task_stack, R12
+	LDI:32	#_rtos_setup_task_stack, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x85
 	.GLOBAL	_FUN_1000f418
@@ -51,7 +51,7 @@ _FUN_1000f418:
 	.DATA.B	0x07,0x81
 	.DATA.B	0x97,0x20
 _vnr_task_create_and_readylist_cre_tsk:				; veneer (out-of-range call label12)
-	LDI:32	#_cre_tsk, R12
+	LDI:32	#_rtos_cre_tsk, R12
 	JMP	@R12
 _vnr_task_create_and_readylist_ready_list_insert:				; veneer (out-of-range call label12)
 	LDI:32	#_ready_list_insert, R12

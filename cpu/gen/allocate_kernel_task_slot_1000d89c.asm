@@ -115,7 +115,7 @@ _allocate_and_init_queue_node_1000d93c:
 	.DATA.B	0xc0,0x4d
 	.DATA.B	0x00,0x84
 	.DATA.B	0x8b,0xe5
-	LDI:32	#_allocate_kernel_memory_block, R12
+	LDI:32	#_rtos_allocate_kernel_memory_block, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xa1,0xc5
 	.DATA.B	0xa8,0x14

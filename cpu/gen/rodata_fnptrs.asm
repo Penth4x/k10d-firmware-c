@@ -4,393 +4,393 @@
 ; through the table reaches the recompiled function. Gated on CONFIRMED_TABLES +
 ; scripts/confirmed_fnptrs.txt (emulator-proven) — NOT blanket (that regresses boot).
 	.SECTION	FP_10003c00, CONST, LOCATE=0x10003c00
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c04, CONST, LOCATE=0x10003c04
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c08, CONST, LOCATE=0x10003c08
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c0c, CONST, LOCATE=0x10003c0c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c10, CONST, LOCATE=0x10003c10
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c14, CONST, LOCATE=0x10003c14
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c18, CONST, LOCATE=0x10003c18
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c1c, CONST, LOCATE=0x10003c1c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c20, CONST, LOCATE=0x10003c20
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c24, CONST, LOCATE=0x10003c24
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c28, CONST, LOCATE=0x10003c28
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c2c, CONST, LOCATE=0x10003c2c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c30, CONST, LOCATE=0x10003c30
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c34, CONST, LOCATE=0x10003c34
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c38, CONST, LOCATE=0x10003c38
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c3c, CONST, LOCATE=0x10003c3c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c40, CONST, LOCATE=0x10003c40
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c44, CONST, LOCATE=0x10003c44
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c48, CONST, LOCATE=0x10003c48
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c4c, CONST, LOCATE=0x10003c4c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c50, CONST, LOCATE=0x10003c50
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c54, CONST, LOCATE=0x10003c54
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c58, CONST, LOCATE=0x10003c58
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c5c, CONST, LOCATE=0x10003c5c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c60, CONST, LOCATE=0x10003c60
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c64, CONST, LOCATE=0x10003c64
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c68, CONST, LOCATE=0x10003c68
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c6c, CONST, LOCATE=0x10003c6c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c70, CONST, LOCATE=0x10003c70
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c74, CONST, LOCATE=0x10003c74
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c78, CONST, LOCATE=0x10003c78
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c7c, CONST, LOCATE=0x10003c7c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c80, CONST, LOCATE=0x10003c80
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c84, CONST, LOCATE=0x10003c84
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c88, CONST, LOCATE=0x10003c88
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c8c, CONST, LOCATE=0x10003c8c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c90, CONST, LOCATE=0x10003c90
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c94, CONST, LOCATE=0x10003c94
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c98, CONST, LOCATE=0x10003c98
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003c9c, CONST, LOCATE=0x10003c9c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ca0, CONST, LOCATE=0x10003ca0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ca4, CONST, LOCATE=0x10003ca4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ca8, CONST, LOCATE=0x10003ca8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cac, CONST, LOCATE=0x10003cac
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cb0, CONST, LOCATE=0x10003cb0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cb4, CONST, LOCATE=0x10003cb4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cb8, CONST, LOCATE=0x10003cb8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cbc, CONST, LOCATE=0x10003cbc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cc0, CONST, LOCATE=0x10003cc0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cc4, CONST, LOCATE=0x10003cc4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cc8, CONST, LOCATE=0x10003cc8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ccc, CONST, LOCATE=0x10003ccc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cd0, CONST, LOCATE=0x10003cd0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cd4, CONST, LOCATE=0x10003cd4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cd8, CONST, LOCATE=0x10003cd8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cdc, CONST, LOCATE=0x10003cdc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ce0, CONST, LOCATE=0x10003ce0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ce4, CONST, LOCATE=0x10003ce4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ce8, CONST, LOCATE=0x10003ce8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cec, CONST, LOCATE=0x10003cec
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cf0, CONST, LOCATE=0x10003cf0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cf4, CONST, LOCATE=0x10003cf4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cf8, CONST, LOCATE=0x10003cf8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003cfc, CONST, LOCATE=0x10003cfc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d00, CONST, LOCATE=0x10003d00
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d04, CONST, LOCATE=0x10003d04
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d08, CONST, LOCATE=0x10003d08
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d0c, CONST, LOCATE=0x10003d0c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d10, CONST, LOCATE=0x10003d10
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d14, CONST, LOCATE=0x10003d14
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d18, CONST, LOCATE=0x10003d18
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d1c, CONST, LOCATE=0x10003d1c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d20, CONST, LOCATE=0x10003d20
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d24, CONST, LOCATE=0x10003d24
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d28, CONST, LOCATE=0x10003d28
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d2c, CONST, LOCATE=0x10003d2c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d30, CONST, LOCATE=0x10003d30
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d34, CONST, LOCATE=0x10003d34
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d38, CONST, LOCATE=0x10003d38
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d3c, CONST, LOCATE=0x10003d3c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d40, CONST, LOCATE=0x10003d40
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d44, CONST, LOCATE=0x10003d44
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d48, CONST, LOCATE=0x10003d48
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d4c, CONST, LOCATE=0x10003d4c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d50, CONST, LOCATE=0x10003d50
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d54, CONST, LOCATE=0x10003d54
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d58, CONST, LOCATE=0x10003d58
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d5c, CONST, LOCATE=0x10003d5c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d60, CONST, LOCATE=0x10003d60
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d64, CONST, LOCATE=0x10003d64
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d68, CONST, LOCATE=0x10003d68
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d6c, CONST, LOCATE=0x10003d6c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d70, CONST, LOCATE=0x10003d70
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d74, CONST, LOCATE=0x10003d74
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d78, CONST, LOCATE=0x10003d78
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d7c, CONST, LOCATE=0x10003d7c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d80, CONST, LOCATE=0x10003d80
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d84, CONST, LOCATE=0x10003d84
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d88, CONST, LOCATE=0x10003d88
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d8c, CONST, LOCATE=0x10003d8c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d90, CONST, LOCATE=0x10003d90
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d94, CONST, LOCATE=0x10003d94
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d98, CONST, LOCATE=0x10003d98
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003d9c, CONST, LOCATE=0x10003d9c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003da0, CONST, LOCATE=0x10003da0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003da4, CONST, LOCATE=0x10003da4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003da8, CONST, LOCATE=0x10003da8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dac, CONST, LOCATE=0x10003dac
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003db0, CONST, LOCATE=0x10003db0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003db4, CONST, LOCATE=0x10003db4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003db8, CONST, LOCATE=0x10003db8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dbc, CONST, LOCATE=0x10003dbc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dc0, CONST, LOCATE=0x10003dc0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dc4, CONST, LOCATE=0x10003dc4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dc8, CONST, LOCATE=0x10003dc8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dcc, CONST, LOCATE=0x10003dcc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dd0, CONST, LOCATE=0x10003dd0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dd4, CONST, LOCATE=0x10003dd4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dd8, CONST, LOCATE=0x10003dd8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ddc, CONST, LOCATE=0x10003ddc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003de0, CONST, LOCATE=0x10003de0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003de4, CONST, LOCATE=0x10003de4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003de8, CONST, LOCATE=0x10003de8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dec, CONST, LOCATE=0x10003dec
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003df0, CONST, LOCATE=0x10003df0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003df4, CONST, LOCATE=0x10003df4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003df8, CONST, LOCATE=0x10003df8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003dfc, CONST, LOCATE=0x10003dfc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e00, CONST, LOCATE=0x10003e00
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e04, CONST, LOCATE=0x10003e04
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e08, CONST, LOCATE=0x10003e08
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e0c, CONST, LOCATE=0x10003e0c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e10, CONST, LOCATE=0x10003e10
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e14, CONST, LOCATE=0x10003e14
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e18, CONST, LOCATE=0x10003e18
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e1c, CONST, LOCATE=0x10003e1c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e20, CONST, LOCATE=0x10003e20
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e24, CONST, LOCATE=0x10003e24
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e28, CONST, LOCATE=0x10003e28
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e2c, CONST, LOCATE=0x10003e2c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e30, CONST, LOCATE=0x10003e30
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e34, CONST, LOCATE=0x10003e34
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e38, CONST, LOCATE=0x10003e38
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e3c, CONST, LOCATE=0x10003e3c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e40, CONST, LOCATE=0x10003e40
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e44, CONST, LOCATE=0x10003e44
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e48, CONST, LOCATE=0x10003e48
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e4c, CONST, LOCATE=0x10003e4c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e50, CONST, LOCATE=0x10003e50
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e54, CONST, LOCATE=0x10003e54
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e58, CONST, LOCATE=0x10003e58
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e5c, CONST, LOCATE=0x10003e5c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e60, CONST, LOCATE=0x10003e60
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e64, CONST, LOCATE=0x10003e64
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e68, CONST, LOCATE=0x10003e68
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e6c, CONST, LOCATE=0x10003e6c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e70, CONST, LOCATE=0x10003e70
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e74, CONST, LOCATE=0x10003e74
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e78, CONST, LOCATE=0x10003e78
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e7c, CONST, LOCATE=0x10003e7c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e80, CONST, LOCATE=0x10003e80
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e84, CONST, LOCATE=0x10003e84
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e88, CONST, LOCATE=0x10003e88
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e8c, CONST, LOCATE=0x10003e8c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e90, CONST, LOCATE=0x10003e90
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e94, CONST, LOCATE=0x10003e94
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e98, CONST, LOCATE=0x10003e98
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003e9c, CONST, LOCATE=0x10003e9c
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ea0, CONST, LOCATE=0x10003ea0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ea4, CONST, LOCATE=0x10003ea4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ea8, CONST, LOCATE=0x10003ea8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003eac, CONST, LOCATE=0x10003eac
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003eb0, CONST, LOCATE=0x10003eb0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003eb4, CONST, LOCATE=0x10003eb4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003eb8, CONST, LOCATE=0x10003eb8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ebc, CONST, LOCATE=0x10003ebc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ec0, CONST, LOCATE=0x10003ec0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ec4, CONST, LOCATE=0x10003ec4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ec8, CONST, LOCATE=0x10003ec8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ecc, CONST, LOCATE=0x10003ecc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ed0, CONST, LOCATE=0x10003ed0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ed4, CONST, LOCATE=0x10003ed4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ed8, CONST, LOCATE=0x10003ed8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003edc, CONST, LOCATE=0x10003edc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ee0, CONST, LOCATE=0x10003ee0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ee4, CONST, LOCATE=0x10003ee4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ee8, CONST, LOCATE=0x10003ee8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003eec, CONST, LOCATE=0x10003eec
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ef0, CONST, LOCATE=0x10003ef0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ef4, CONST, LOCATE=0x10003ef4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ef8, CONST, LOCATE=0x10003ef8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003efc, CONST, LOCATE=0x10003efc
 	.DATA.L	_rtos_dispatch_entry
 	.SECTION	FP_10003f00, CONST, LOCATE=0x10003f00
 	.DATA.L	_dicr_dispatch_handler
 	.SECTION	FP_10003f04, CONST, LOCATE=0x10003f04
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003f08, CONST, LOCATE=0x10003f08
 	.DATA.L	_isr_stub_104914d6
 	.SECTION	FP_10003f0c, CONST, LOCATE=0x10003f0c
@@ -420,11 +420,11 @@
 	.SECTION	FP_10003f3c, CONST, LOCATE=0x10003f3c
 	.DATA.L	_isr_stub_vec48_basetimer2
 	.SECTION	FP_10003f40, CONST, LOCATE=0x10003f40
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003f44, CONST, LOCATE=0x10003f44
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003f48, CONST, LOCATE=0x10003f48
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003f4c, CONST, LOCATE=0x10003f4c
 	.DATA.L	_isr_vec44_dmalast
 	.SECTION	FP_10003f50, CONST, LOCATE=0x10003f50
@@ -484,49 +484,49 @@
 	.SECTION	FP_10003fbc, CONST, LOCATE=0x10003fbc
 	.DATA.L	_isr_stub_10490e46
 	.SECTION	FP_10003fc0, CONST, LOCATE=0x10003fc0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fc4, CONST, LOCATE=0x10003fc4
 	.DATA.L	_call_kernel_service_with_four_args
 	.SECTION	FP_10003fc8, CONST, LOCATE=0x10003fc8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fcc, CONST, LOCATE=0x10003fcc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fd0, CONST, LOCATE=0x10003fd0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fd4, CONST, LOCATE=0x10003fd4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fd8, CONST, LOCATE=0x10003fd8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fdc, CONST, LOCATE=0x10003fdc
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fe0, CONST, LOCATE=0x10003fe0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fe4, CONST, LOCATE=0x10003fe4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fe8, CONST, LOCATE=0x10003fe8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003fec, CONST, LOCATE=0x10003fec
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ff0, CONST, LOCATE=0x10003ff0
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ff4, CONST, LOCATE=0x10003ff4
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10003ff8, CONST, LOCATE=0x10003ff8
-	.DATA.L	_kernel_cyclic_tick_isr
+	.DATA.L	_rtos_kernel_cyclic_tick_isr
 	.SECTION	FP_10011c14, CONST, LOCATE=0x10011c14
 	.DATA.L	_osd_idle_task
 	.SECTION	FP_10011c20, CONST, LOCATE=0x10011c20
-	.DATA.L	_hw_init_runner
+	.DATA.L	_rtos_hw_init_runner
 	.SECTION	FP_10011c30, CONST, LOCATE=0x10011c30
-	.DATA.L	_ready_list_insert_spin
+	.DATA.L	_rtos_ready_list_insert_spin
 	.SECTION	FP_10011c4c, CONST, LOCATE=0x10011c4c
 	.DATA.L	_app_main_task1
 	.SECTION	FP_10011c70, CONST, LOCATE=0x10011c70
 	.DATA.L	_osd_idle_task_noop
 	.SECTION	FP_10011c74, CONST, LOCATE=0x10011c74
-	.DATA.L	_terminate_task_chain
+	.DATA.L	_rtos_terminate_task_chain
 	.SECTION	FP_10011c78, CONST, LOCATE=0x10011c78
-	.DATA.L	_adjust_task_priority
+	.DATA.L	_rtos_adjust_task_priority
 	.SECTION	FP_10011c7c, CONST, LOCATE=0x10011c7c
 	.DATA.L	_dequeue_timeout_entry
 	.SECTION	FP_10011c84, CONST, LOCATE=0x10011c84
@@ -560,35 +560,35 @@
 	.SECTION	FP_10011db4, CONST, LOCATE=0x10011db4
 	.DATA.L	_caseD_e_1000ffea
 	.SECTION	FP_10011db8, CONST, LOCATE=0x10011db8
-	.DATA.L	_return_one_constant_100119e4
+	.DATA.L	_rtos_return_one_constant_100119e4
 	.SECTION	FP_10011dbc, CONST, LOCATE=0x10011dbc
-	.DATA.L	_return_constant_two
+	.DATA.L	_rtos_return_constant_two
 	.SECTION	FP_10011dc0, CONST, LOCATE=0x10011dc0
-	.DATA.L	_return_constant_four
+	.DATA.L	_rtos_return_constant_four
 	.SECTION	FP_10011dc4, CONST, LOCATE=0x10011dc4
-	.DATA.L	_return_constant_eight_100119ec
+	.DATA.L	_rtos_return_constant_eight_100119ec
 	.SECTION	FP_10011dc8, CONST, LOCATE=0x10011dc8
-	.DATA.L	_return_constant_0x10
+	.DATA.L	_rtos_return_constant_0x10
 	.SECTION	FP_10011dcc, CONST, LOCATE=0x10011dcc
-	.DATA.L	_return_constant_0x20
+	.DATA.L	_rtos_return_constant_0x20
 	.SECTION	FP_10011dd0, CONST, LOCATE=0x10011dd0
-	.DATA.L	_return_constant_0x40
+	.DATA.L	_rtos_return_constant_0x40
 	.SECTION	FP_10011dd4, CONST, LOCATE=0x10011dd4
-	.DATA.L	_return_constant_0x80
+	.DATA.L	_rtos_return_constant_0x80
 	.SECTION	FP_10011dd8, CONST, LOCATE=0x10011dd8
-	.DATA.L	_return_constant_0x100
+	.DATA.L	_rtos_return_constant_0x100
 	.SECTION	FP_10011ddc, CONST, LOCATE=0x10011ddc
-	.DATA.L	_return_constant_0x200
+	.DATA.L	_rtos_return_constant_0x200
 	.SECTION	FP_10011de0, CONST, LOCATE=0x10011de0
-	.DATA.L	_return_zero_stub_10011a1c
+	.DATA.L	_rtos_return_zero_stub_10011a1c
 	.SECTION	FP_10011de4, CONST, LOCATE=0x10011de4
-	.DATA.L	_return_zero_stub_10011a1c
+	.DATA.L	_rtos_return_zero_stub_10011a1c
 	.SECTION	FP_10011de8, CONST, LOCATE=0x10011de8
-	.DATA.L	_return_zero_stub_10011a1c
+	.DATA.L	_rtos_return_zero_stub_10011a1c
 	.SECTION	FP_10011dec, CONST, LOCATE=0x10011dec
-	.DATA.L	_return_constant_0x2000
+	.DATA.L	_rtos_return_constant_0x2000
 	.SECTION	FP_10011df0, CONST, LOCATE=0x10011df0
-	.DATA.L	_return_constant_0x4000
+	.DATA.L	_rtos_return_constant_0x4000
 	.SECTION	FP_10011df4, CONST, LOCATE=0x10011df4
 	.DATA.L	_find_free_queue_slot_1000d66c
 	.SECTION	FP_10011dfc, CONST, LOCATE=0x10011dfc
@@ -608,17 +608,17 @@
 	.SECTION	FP_10011e34, CONST, LOCATE=0x10011e34
 	.DATA.L	_set_timer_channel_value
 	.SECTION	FP_10011e3c, CONST, LOCATE=0x10011e3c
-	.DATA.L	_clear_task_flag_bits
+	.DATA.L	_rtos_clear_task_flag_bits
 	.SECTION	FP_10011e44, CONST, LOCATE=0x10011e44
-	.DATA.L	_validate_task_id_and_flag
+	.DATA.L	_rtos_validate_task_id_and_flag
 	.SECTION	FP_10011e4c, CONST, LOCATE=0x10011e4c
-	.DATA.L	_validate_and_store_task_param
+	.DATA.L	_rtos_validate_and_store_task_param
 	.SECTION	FP_10011e54, CONST, LOCATE=0x10011e54
-	.DATA.L	_validate_task_request
+	.DATA.L	_rtos_validate_task_request
 	.SECTION	FP_10011e5c, CONST, LOCATE=0x10011e5c
-	.DATA.L	_validate_and_dispatch_event
+	.DATA.L	_rtos_validate_and_dispatch_event
 	.SECTION	FP_10011e64, CONST, LOCATE=0x10011e64
-	.DATA.L	_remove_node_from_timeout_queue_1000e46c
+	.DATA.L	_rtos_remove_node_from_timeout_queue_1000e46c
 	.SECTION	FP_10011e6c, CONST, LOCATE=0x10011e6c
 	.DATA.L	_allocate_kernel_object_1000e4e0
 	.SECTION	FP_10011e74, CONST, LOCATE=0x10011e74
@@ -626,47 +626,47 @@
 	.SECTION	FP_10011e7c, CONST, LOCATE=0x10011e7c
 	.DATA.L	_write_constant_to_param
 	.SECTION	FP_10011e84, CONST, LOCATE=0x10011e84
-	.DATA.L	_call_kernel_service_with_param
+	.DATA.L	_rtos_call_kernel_service_with_param
 	.SECTION	FP_10011e8c, CONST, LOCATE=0x10011e8c
 	.DATA.L	_act_tsk_syscall_dispatcher
 	.SECTION	FP_10011e94, CONST, LOCATE=0x10011e94
-	.DATA.L	_call_kernel_service_at_0x1000d3ce
+	.DATA.L	_rtos_call_kernel_service_at_0x1000d3ce
 	.SECTION	FP_10011e9c, CONST, LOCATE=0x10011e9c
 	.DATA.L	_kernel_alloc_pool_block
 	.SECTION	FP_10011ea4, CONST, LOCATE=0x10011ea4
-	.DATA.L	_dequeue_timeout_queue_entry
+	.DATA.L	_rtos_dequeue_timeout_queue_entry
 	.SECTION	FP_10011eac, CONST, LOCATE=0x10011eac
-	.DATA.L	_initialize_timeout_queue_node_10010304
+	.DATA.L	_rtos_initialize_timeout_queue_node_10010304
 	.SECTION	FP_10011eb4, CONST, LOCATE=0x10011eb4
-	.DATA.L	_get_task_state_by_id
+	.DATA.L	_rtos_get_task_state_by_id
 	.SECTION	FP_10011ebc, CONST, LOCATE=0x10011ebc
-	.DATA.L	_get_task_timeout_value
+	.DATA.L	_rtos_get_task_timeout_value
 	.SECTION	FP_10011ec4, CONST, LOCATE=0x10011ec4
-	.DATA.L	_get_timeout_queue_entry
+	.DATA.L	_rtos_get_timeout_queue_entry
 	.SECTION	FP_10011ecc, CONST, LOCATE=0x10011ecc
 	.DATA.L	_get_task_status_info
 	.SECTION	FP_10011ed4, CONST, LOCATE=0x10011ed4
-	.DATA.L	_heap_pool_free_block
+	.DATA.L	_rtos_heap_pool_free_block
 	.SECTION	FP_10011edc, CONST, LOCATE=0x10011edc
 	.DATA.L	_terminate_task_by_id_100108f0
 	.SECTION	FP_10011ee4, CONST, LOCATE=0x10011ee4
 	.DATA.L	_set_event_flag_bits
 	.SECTION	FP_10011eec, CONST, LOCATE=0x10011eec
-	.DATA.L	_dispatch_kernel_service_10010b10
+	.DATA.L	_rtos_dispatch_kernel_service_10010b10
 	.SECTION	FP_10011ef4, CONST, LOCATE=0x10011ef4
-	.DATA.L	_kernel_sig_sem
+	.DATA.L	_rtos_kernel_sig_sem
 	.SECTION	FP_10011efc, CONST, LOCATE=0x10011efc
-	.DATA.L	_insert_into_timeout_queue_10010c18
+	.DATA.L	_rtos_insert_into_timeout_queue_10010c18
 	.SECTION	FP_10011f04, CONST, LOCATE=0x10011f04
-	.DATA.L	_query_kernel_state_flag
+	.DATA.L	_rtos_query_kernel_state_flag
 	.SECTION	FP_10011f0c, CONST, LOCATE=0x10011f0c
-	.DATA.L	_store_value_in_kernel_table_slot
+	.DATA.L	_rtos_store_value_in_kernel_table_slot
 	.SECTION	FP_10011f14, CONST, LOCATE=0x10011f14
-	.DATA.L	_activate_timeout_queue_entry
+	.DATA.L	_rtos_activate_timeout_queue_entry
 	.SECTION	FP_10011f1c, CONST, LOCATE=0x10011f1c
-	.DATA.L	_validate_and_lock_task_slot
+	.DATA.L	_rtos_validate_and_lock_task_slot
 	.SECTION	FP_10011f24, CONST, LOCATE=0x10011f24
-	.DATA.L	_cancel_timeout_queue_entry
+	.DATA.L	_rtos_cancel_timeout_queue_entry
 	.SECTION	FP_10011f2c, CONST, LOCATE=0x10011f2c
 	.DATA.L	_allocate_kernel_object_10010fe0
 	.SECTION	FP_10011f34, CONST, LOCATE=0x10011f34
@@ -676,7 +676,7 @@
 	.SECTION	FP_10011f44, CONST, LOCATE=0x10011f44
 	.DATA.L	_kernel_twai_sem
 	.SECTION	FP_10011f4c, CONST, LOCATE=0x10011f4c
-	.DATA.L	_call_kernel_service_at_0x1000d3e8
+	.DATA.L	_rtos_call_kernel_service_at_0x1000d3e8
 	.SECTION	FP_10011f54, CONST, LOCATE=0x10011f54
 	.DATA.L	_terminate_task_by_id_100114c0
 	.SECTION	FP_10011f5c, CONST, LOCATE=0x10011f5c

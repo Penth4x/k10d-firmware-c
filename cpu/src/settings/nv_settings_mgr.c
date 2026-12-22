@@ -8,6 +8,7 @@
 #include "object_base.h"
 #include "nv_settings_mgr.h"
 #include "service_registry.h"
+#include "rtos_kernel_ops.h"
 
 /* @k10d nv_settings_mgr_init @ 0x104834a8
  * name: model (proposed by the local model from the decompile, confidence 0.85)
@@ -42,7 +43,7 @@ uint32_t nv_settings_mgr_init(NvSettingsMgr *self)
  *   returns 1.
  * summary:
  *   This is virtual slot 3 of class cls_105ab8ac. It passes the object pointer (param_1) to
- *   nv_settings_mgr_validate_all, then calls copy_564_bytes_to_sram with no arguments,
+ *   nv_settings_mgr_validate_all, then calls rtos_copy_564_bytes_to_sram with no arguments,
  *   and finally returns the constant 1. The specific roles of the two callees are unknown,
  *   so the function's behavior is described mechanically as a sequence of two calls
  *   followed by a constant return.
@@ -51,7 +52,7 @@ uint32_t nv_settings_mgr_start(NvSettingsMgr *self)
 
 {
   nv_settings_mgr_validate_all(self);
-  copy_564_bytes_to_sram();
+  rtos_copy_564_bytes_to_sram();
   return 1;
 }
 

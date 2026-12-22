@@ -251,7 +251,7 @@ _check_task_timeout_queue:
 	.DATA.B	0x01,0x94
 	.DATA.B	0x8b,0xa5
 	.DATA.B	0x97,0xa4
-	LDI:32	#_remove_node_from_queue, R12
+	LDI:32	#_rtos_remove_node_from_queue, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x16
 	.DATA.B	0xc1,0xfd

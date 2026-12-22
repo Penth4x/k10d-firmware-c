@@ -117,7 +117,7 @@ _clear_interrupt_flag:
 	.DATA.B	0x84,0x2c
 	.GLOBAL	_request_scheduler_reschedule
 _request_scheduler_reschedule:
-	LDI:32	#_reschedule_raise_dicr, R12
+	LDI:32	#_rtos_reschedule_raise_dicr, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_FUN_1000f664
 _FUN_1000f664:

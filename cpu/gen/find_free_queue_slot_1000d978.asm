@@ -97,7 +97,7 @@ _conditional_write_table_record:
 	.GLOBAL	_forward_record_write_request
 _forward_record_write_request:
 	.DATA.B	0x8b,0xa4
-	LDI:32	#_initialize_queue_node, R12
+	LDI:32	#_rtos_initialize_queue_node, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x95
 	.GLOBAL	_empty_function_1000da0c

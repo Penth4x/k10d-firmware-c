@@ -60,7 +60,7 @@ _initialize_task_control_block_1000f9d2:
 	.DATA.B	0x10,0x01
 	.DATA.B	0xc0,0x01
 	.DATA.B	0xc2,0xcd
-	LDI:32	#_kernel_stub_noop, R12
+	LDI:32	#_rtos_kernel_stub_noop, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x11,0x01
 	.GLOBAL	_FUN_1000f9fc

@@ -74,7 +74,7 @@ _conditional_initialize_list_node_1000d6c0:
 	.GLOBAL	_initialize_list_node
 _initialize_list_node:
 	.DATA.B	0x8b,0x94
-	LDI:32	#_insert_timeout_queue_node, R12
+	LDI:32	#_rtos_insert_timeout_queue_node, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0xa5
 	.GLOBAL	_empty_function_1000d6d8

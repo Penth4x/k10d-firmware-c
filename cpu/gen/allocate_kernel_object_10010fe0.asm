@@ -27,7 +27,7 @@ _allocate_kernel_object_10010fe0:
 	.DATA.B	0x10,0x01
 	.DATA.B	0x1d,0x04
 	.DATA.B	0x8b,0x4a
-	LDI:32	#_rtos_can_dispatch, R12
+	LDI:32	#_rtos_rtos_can_dispatch, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x59
 	.DATA.B	0xa8,0x04
@@ -175,7 +175,7 @@ _kernel_timeout_queue_insert:
 	.DATA.B	0x11,0x01
 	.DATA.B	0x05,0x84
 	.DATA.B	0x97,0xa4
-	LDI:32	#_insert_into_timeout_queue_1000fc60, R12
+	LDI:32	#_rtos_insert_into_timeout_queue_1000fc60, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0xa5
 	.DATA.B	0xe0,0x31
@@ -216,7 +216,7 @@ _kernel_timeout_queue_insert:
 	.DATA.B	0xa2,0xc0
 	.DATA.B	0xc1,0x8d
 	.DATA.B	0x01,0x05
-	LDI:32	#_adjust_task_priority, R12
+	LDI:32	#_rtos_adjust_task_priority, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x97,0xa5
 	.DATA.B	0x93,0x10

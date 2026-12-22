@@ -41,6 +41,7 @@
 #include "fw_updater.h"
 #include "ram_flasher.h"
 #include "service_registry.h"
+#include "rtos_kernel_ops.h"
 
 /* @k10d populate_object_fields_from_globals @ 0x1046789c
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -414,8 +415,8 @@ uint32_t fwupdater_flash_factory_main(FwUpdater *self)
                                      (uint)(ushort)(_DAT_800042d0/*SDRAM*/ + 1));
         fwupdater_wait_rdy_low_timeout(self);
         fwupdater_isp_assert_timeout(self);
-        copy_564_bytes_to_sram();
-        copy_rodata_to_sram_10008114();
+        rtos_copy_564_bytes_to_sram();
+        rtos_copy_rodata_to_sram_10008114();
         ramflash_8000067e(RAMFLASH_TARGET_MAIN, RAMFLASH_MODE_FACTORY);
       }
     }
@@ -565,8 +566,8 @@ uint32_t fwupdater_flash_factory_both(FwUpdater *self)
             /* [7] Copy SRAM NOR flasher + rodata, jump to ramflash. */
             fwupdater_shutdown_spi_hw(self);
             fwupdater_isp_assert_wait(self);
-            copy_564_bytes_to_sram();
-            copy_rodata_to_sram_10008114();
+            rtos_copy_564_bytes_to_sram();
+            rtos_copy_rodata_to_sram_10008114();
             ramflash_8000067e(RAMFLASH_TARGET_BOTH, RAMFLASH_MODE_FACTORY);
           }
         }
@@ -635,8 +636,8 @@ uint32_t fwupdater_flash_user_main(FwUpdater *self)
           if (ok != 0) {
             fwupdater_wait_rdy_low_a(self);
             fwupdater_isp_assert_wait(self);
-            copy_564_bytes_to_sram();
-            copy_rodata_to_sram_10008114();
+            rtos_copy_564_bytes_to_sram();
+            rtos_copy_rodata_to_sram_10008114();
             ramflash_8000067e(RAMFLASH_TARGET_MAIN, RAMFLASH_MODE_USER);
           }
         }
@@ -798,8 +799,8 @@ uint32_t fwupdater_flash_user_both(FwUpdater *self)
                 /* [7] Copy SRAM NOR flasher + rodata, jump to ramflash. */
                 fwupdater_shutdown_spi_hw(self);
                 fwupdater_isp_assert_wait(self);
-                copy_564_bytes_to_sram();
-                copy_rodata_to_sram_10008114();
+                rtos_copy_564_bytes_to_sram();
+                rtos_copy_rodata_to_sram_10008114();
                 ramflash_8000067e(RAMFLASH_TARGET_BOTH, RAMFLASH_MODE_USER);
               }
             }
@@ -3240,7 +3241,7 @@ uint32_t fwupdater_prompt_eject_card(FwUpdater *self,uint32_t arg2,uint32_t arg3
  *   The function calls get_system_heap and mempool_get_block three times to allocate blocks
  *   of sizes 0x880000, 0x96000, and 0x96000. The resulting pointers are stored in globals
  *   _DAT_800042c0, _DAT_800042c4, and _DAT_800042c8. It also writes two 16-bit values from
- *   ROM to offsets 0x260 and 0x262 of param_1, and calls copy_0x28c3_bytes_to_low_memory.
+ *   ROM to offsets 0x260 and 0x262 of param_1, and calls rtos_copy_0x28c3_bytes_to_low_memory.
  * @end */
 void fwupdater_alloc_mem_pools(FwUpdater *self)
 {
@@ -3255,7 +3256,7 @@ void fwupdater_alloc_mem_pools(FwUpdater *self)
   self->block_count = DAT_10547398/*ROM*/;
   self->reserved_262 = DAT_1054739a/*ROM*/;
   _DAT_800042d0/*SDRAM*/ = DAT_1054739c/*ROM*/;
-  copy_0x28c3_bytes_to_low_memory();
+  rtos_copy_0x28c3_bytes_to_low_memory();
   return;
 }
 

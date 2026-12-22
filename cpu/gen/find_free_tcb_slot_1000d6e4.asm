@@ -86,7 +86,7 @@ _conditional_initialize_list_node_1000d74a:
 	.GLOBAL	_delegate_list_node_init
 _delegate_list_node_init:
 	.DATA.B	0x8b,0xa4
-	LDI:32	#_insert_into_timeout_queue_1000f6b4, R12
+	LDI:32	#_rtos_insert_into_timeout_queue_1000f6b4, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x95
 	.GLOBAL	_empty_function_1000d762

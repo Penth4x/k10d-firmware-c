@@ -82,7 +82,7 @@ _get_task_status_info:
 	.DATA.B	0x97,0xa0
 	.DATA.B	0x11,0x90
 	.DATA.B	0xc1,0xfd
-	LDI:32	#_FUN_100119d4, R12		; was a literal load of 0x100119d4 (stock's copy)
+	LDI:32	#_rtos_FUN_100119d4, R12		; was a literal load of 0x100119d4 (stock's copy)
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x02,0xa4
 	.DATA.B	0xc0,0x6d

@@ -102,7 +102,7 @@ _store_queue_node_state_1000d86e:
 	.DATA.B	0x97,0x8d
 	.DATA.B	0x11,0x02
 	.DATA.B	0x8b,0xa4
-	LDI:32	#_initialize_timeout_queue_node_1000f778, R12
+	LDI:32	#_rtos_initialize_timeout_queue_node_1000f778, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x85
 	.GLOBAL	_empty_function_1000d88e

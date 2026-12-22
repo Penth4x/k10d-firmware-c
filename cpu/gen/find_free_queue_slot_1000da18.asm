@@ -100,7 +100,7 @@ _conditional_write_event_record:
 	.GLOBAL	_write_event_record_1000daa6
 _write_event_record_1000daa6:
 	.DATA.B	0x8b,0xa4
-	LDI:32	#_write_task_control_block_entry, R12
+	LDI:32	#_rtos_write_task_control_block_entry, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x85
 	.GLOBAL	_empty_function_1000dab2

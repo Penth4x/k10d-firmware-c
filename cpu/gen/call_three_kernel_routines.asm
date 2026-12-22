@@ -21,13 +21,13 @@
 _call_three_kernel_routines:
 	.DATA.B	0x17,0x81
 	.DATA.B	0x17,0x08
-	LDI:32	#_cre_tsk, R12
+	LDI:32	#_rtos_cre_tsk, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x48
 	LDI:32	#_ready_list_insert, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x84
-	LDI:32	#_dispatch_kernel_service_1000e6e0, R12
+	LDI:32	#_rtos_dispatch_kernel_service_1000e6e0, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x84
 	.DATA.B	0x07,0x08

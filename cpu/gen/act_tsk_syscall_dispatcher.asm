@@ -44,7 +44,7 @@ _act_tsk_syscall_dispatcher:
 	.DATA.B	0x9f,0x84
 	.DATA.B	0x6a,0x00
 	.DATA.B	0x36,0xc8
-	LDI:32	#_increment_timeout_counter, R12
+	LDI:32	#_rtos_increment_timeout_counter, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_process_timeout_queue_1000fa44
 _process_timeout_queue_1000fa44:
@@ -121,7 +121,7 @@ _process_task_event_queue_1000fabe:
 	.DATA.B	0x01,0x84
 	.DATA.B	0x8b,0x95
 	.DATA.B	0x97,0xa4
-	LDI:32	#_remove_node_from_queue, R12
+	LDI:32	#_rtos_remove_node_from_queue, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x06
 	.DATA.B	0xcc,0xe5
@@ -196,7 +196,7 @@ _process_timeout_queue_1000fb1a:
 	.DATA.B	0x2f,0xec
 	.DATA.B	0xa2,0x84
 	.DATA.B	0xa2,0xc4
-	LDI:32	#_insert_into_timeout_queue_10011644, R12
+	LDI:32	#_rtos_insert_into_timeout_queue_10011644, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_FUN_1000fb64
 _FUN_1000fb64:
@@ -237,7 +237,7 @@ _FUN_1000fb64:
 	.DATA.B	0x2f,0xfc
 	.DATA.B	0xa2,0x84
 	.DATA.B	0xa2,0xc4
-	LDI:32	#_insert_into_timeout_queue_10011644, R12
+	LDI:32	#_rtos_insert_into_timeout_queue_10011644, R12
 	.DATA.B	0x97,0x1c
 	.DATA.B	0x04,0xbc
 	.DATA.B	0xcf,0x4d

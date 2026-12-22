@@ -41,7 +41,7 @@ _initialize_scheduler_state:
 _disable_dispatcher:
 	.DATA.B	0x8b,0xa4
 	.DATA.B	0xa2,0x84
-	LDI:32	#_store_word_to_pointer_1000d41a, R12
+	LDI:32	#_rtos_store_word_to_pointer_1000d41a, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x05
 	.GLOBAL	_FUN_1000e5f4
@@ -49,7 +49,7 @@ _FUN_1000e5f4:
 	.DATA.B	0xa0,0x48
 	.DATA.B	0x8b,0xa4
 	.DATA.B	0xa2,0x84
-	LDI:32	#_store_word_to_pointer_1000d41a, R12
+	LDI:32	#_rtos_store_word_to_pointer_1000d41a, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x05
 	.GLOBAL	_FUN_1000e604
@@ -57,7 +57,7 @@ _FUN_1000e604:
 	.DATA.B	0xa0,0x48
 	.DATA.B	0x8b,0xa4
 	.DATA.B	0xa2,0x84
-	LDI:32	#_store_word_to_pointer_1000d41a, R12
+	LDI:32	#_rtos_store_word_to_pointer_1000d41a, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x05
 	.GLOBAL	_FUN_1000e614
@@ -75,7 +75,7 @@ _FUN_1000e614:
 _clear_dispatcher_flag:
 	.DATA.B	0x8b,0xa4
 	.DATA.B	0xa2,0x84
-	LDI:32	#_store_word_to_pointer_1000d41a, R12
+	LDI:32	#_rtos_store_word_to_pointer_1000d41a, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0xc0,0x05
 	.GLOBAL	_FUN_1000e634

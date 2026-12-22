@@ -51,7 +51,7 @@ void ramflash_800019cc(undefined4 param_1,undefined4 param_2,undefined4 param_3)
 static inline void flasher_kernel_service_d3ce(void)
 {
 #ifndef __clang__
-    __asm__ volatile ("ldi:32 #_call_kernel_service_at_0x1000d3ce, r12\n\tint #0x40"
+    __asm__ volatile ("ldi:32 #_rtos_call_kernel_service_at_0x1000d3ce, r12\n\tint #0x40"
                       ::: "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r12", "ac", "rp", "mdh", "mdl", "cc", "memory");
 #endif
 }

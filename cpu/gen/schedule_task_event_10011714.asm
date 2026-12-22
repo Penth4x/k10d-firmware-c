@@ -81,7 +81,7 @@ _schedule_task_event_10011714:
 	.DATA.B	0xa1,0x40
 	.DATA.B	0x05,0x84
 	.DATA.B	0x97,0xa4
-	LDI:32	#_insert_into_priority_queue, R12
+	LDI:32	#_rtos_insert_into_priority_queue, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x05
 	.DATA.B	0xe0,0x05

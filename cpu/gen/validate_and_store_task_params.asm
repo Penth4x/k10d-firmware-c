@@ -76,7 +76,7 @@ _validate_and_store_task_params:
 	.DATA.B	0xe3,0x09
 	.DATA.B	0x17,0x05
 	.DATA.B	0x8b,0xe5
-	LDI:32	#_allocate_kernel_memory_block, R12
+	LDI:32	#_rtos_allocate_kernel_memory_block, R12
 	.DATA.B	0x97,0x1c
 	.DATA.B	0x07,0x05
 	.DATA.B	0xa8,0x14
@@ -120,7 +120,7 @@ _validate_and_store_task_params:
 	.GLOBAL	_forward_event_to_enqueue
 _forward_event_to_enqueue:
 	.DATA.B	0x07,0x81
-	LDI:32	#_validate_and_dispatch_task_request, R12
+	LDI:32	#_rtos_validate_and_dispatch_task_request, R12
 	.DATA.B	0x97,0x0c
 	.DATA.B	0x93,0x10
 	.DATA.B	0x07,0x81

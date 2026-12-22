@@ -26,13 +26,13 @@
 _rtos_sched_start_gate:
 	.DATA.B	0x17,0x81
 	.DATA.B	0x0f,0x01
-	LDI:32	#_rtos_can_dispatch, R12
+	LDI:32	#_rtos_rtos_can_dispatch, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_handle_timer_interrupt
 _handle_timer_interrupt:
 	.DATA.B	0xa8,0x14
 	.DATA.B	0xe3,0x04
-	LDI:32	#_iterate_virtual_object_array, R12
+	LDI:32	#_rtos_iterate_virtual_object_array, R12
 	.DATA.B	0x97,0x0c
 	.GLOBAL	_decrement_counter_and_reschedule
 _decrement_counter_and_reschedule:
@@ -66,7 +66,7 @@ _set_flag_and_request_reschedule:
 	.DATA.B	0x00,0x00
 	.DATA.B	0x80,0x00
 	.DATA.B	0x15,0x23
-	LDI:32	#_reschedule_raise_dicr, R12
+	LDI:32	#_rtos_reschedule_raise_dicr, R12
 	.DATA.B	0x97,0x1c
 	.GLOBAL	_empty_function_stub
 _empty_function_stub:

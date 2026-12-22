@@ -72,7 +72,7 @@ _enqueue_kernel_event:
 	.DATA.B	0xa1,0x00
 	.DATA.B	0x05,0x94
 	.DATA.B	0x97,0xa4
-	LDI:32	#_insert_into_priority_queue, R12
+	LDI:32	#_rtos_insert_into_priority_queue, R12
 	.DATA.B	0x9f,0x1c
 	.DATA.B	0x8b,0x05
 	.DATA.B	0xe0,0x05

@@ -57,7 +57,7 @@ _check_task_state_transition:
 	.GLOBAL	_check_task_state_and_create
 _check_task_state_and_create:
 	.DATA.B	0x07,0x81
-	LDI:32	#_check_task_state_and_activate, R12
+	LDI:32	#_rtos_check_task_state_and_activate, R12
 	.DATA.B	0x97,0x0c
 	.DATA.B	0x93,0x10
 	.DATA.B	0x07,0x81

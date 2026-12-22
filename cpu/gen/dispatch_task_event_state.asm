@@ -145,7 +145,7 @@ _terminate_task_context:
 	.DATA.B	0x9f,0x86
 	.DATA.B	0x00,0x00
 	.DATA.B	0x00,0x00
-	LDI:32	#_remove_node_from_queue, R8
+	LDI:32	#_rtos_remove_node_from_queue, R8
 	.DATA.B	0x97,0x18
 	.DATA.B	0xc1,0x0d
 	.DATA.B	0x71,0xed
@@ -209,7 +209,7 @@ _dispatch_kernel_event_1000cea8:
 	.DATA.B	0x82,0xcd
 	.DATA.B	0xe2,0x05
 	.DATA.B	0x40,0x8d
-	LDI:32	#_insert_into_timeout_queue_1000e780, R12
+	LDI:32	#_rtos_insert_into_timeout_queue_1000e780, R12
 	.DATA.B	0x97,0x1c
 	.DATA.B	0xcf,0xea
 	.DATA.B	0x97,0x8a
@@ -223,7 +223,7 @@ _dispatch_kernel_event_1000cea8:
 	.DATA.B	0xcf,0xea
 	.DATA.B	0x97,0x8a
 	.DATA.B	0x50,0x0a
-	LDI:32	#_terminate_task_if_flag_set, R12
+	LDI:32	#_rtos_terminate_task_if_flag_set, R12
 	.DATA.B	0x97,0x1c
 	.DATA.B	0xa4,0x1f
 	.DATA.B	0x89,0x1f
