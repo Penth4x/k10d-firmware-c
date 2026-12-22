@@ -4,7 +4,7 @@
  * purpose:
  *   Stops image processor engine A, clears its start flag, and resets associated state.
  * summary:
- *   The function calls set_irq_mask_by_channel with a negative value (-0x7ffffffe) and
+ *   The function calls aeev_set_irq_mask_by_channel with a negative value (-0x7ffffffe) and
  *   0x20, likely to stop or disable engine A (completion bit 0x20). It then calls
  *   imgp_a_start with 0 to clear the start state. It retrieves a pointer via
  *   get_or_init_singleton_object_1051d40e, reads a value with
@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "async_listener_slot.h"
+#include "ae_ev_offset_control_ops.h"
 
 void imgp_a_stop_and_reset(int param_1)
 
@@ -23,7 +24,7 @@ void imgp_a_stop_and_reset(int param_1)
   void *pvVar1;
   uint uVar2;
   
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffffe,0x20);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffffe,0x20);
   imgp_a_start(*(uint32_t *)(param_1 + 0xc),0);
   pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
   uVar2 = read_bounded_array_element_1051d696(pvVar1,7);

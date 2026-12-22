@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_jpeg_codec_driver.h"
+#include "ae_ev_offset_control_ops.h"
 
 void configure_sensor_readout_params_10500602(int param_1,uint32_t *param_2)
 
@@ -39,7 +40,7 @@ void configure_sensor_readout_params_10500602(int param_1,uint32_t *param_2)
     iVar1 = prime_jpeg_if_1045312e((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)));
   }
   prime_jpeg_if_104531a2((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)), (int)(1));
-  set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff1,0x80);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff1,0x80);
   prime_jpeg_core_104534a8((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
   prime_jpeg_core_10453492((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
   prime_jpeg_core_10453384((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
@@ -82,9 +83,9 @@ void configure_sensor_readout_params_10500602(int param_1,uint32_t *param_2)
   }
   prime_jpeg_core_10453630((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(iVar1 + 0x11)), (uint32_t)(uVar2));
   prime_jpeg_core_104533f4((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(*(char *)(param_2 + 0xb) != '\0'));
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff2,0x2000);
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff1,0x3c);
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff0,0xff);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff2,0x2000);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff1,0x3c);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff0,0xff);
   prime_jpeg_dma_10452b14((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(1));
   prime_jpeg_core_set_start_flag((PrimeJpegCore *)(void *)(uintptr_t)(*(int *)(param_1 + 0x14) + 0x11),1);
   return;

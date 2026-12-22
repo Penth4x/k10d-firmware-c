@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_ev_offset_control_ops.h"
 
 void imgp_a_program_and_start_104fe398(int param_1,uint32_t *param_2)
 
@@ -63,7 +64,7 @@ switchD_104fe3b0_default:
                    (uint)*(ushort *)((int)param_2 + 0x12) * (uint)*(ushort *)((int)param_2 + 0x1a) +
                    param_2[2] + (uint)*(ushort *)(param_2 + 6));
   imgp_a_set_opt(*(uint32_t *)(param_1 + 0xc),0);
-  set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffffe,0x20);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffffe,0x20);
   imgp_a_start(*(uint32_t *)(param_1 + 0xc),1);
   return;
 }

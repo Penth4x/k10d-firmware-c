@@ -4,6 +4,7 @@
 #include "funcs.h"
 #include "syscall_traps.h"
 #include "ae_register_writer_ops.h"
+#include "ae_ev_offset_control_ops.h"
 
 /* @k10d FUN_10514cd4 @ 0x10514cd4
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)
@@ -2108,7 +2109,7 @@ void arw_set_mode_state_and_notify(int param_1,int param_2,int param_3)
   else {
     iVar1 = 2;
   }
-  issue_sequential_channel_commands(*(void **)(param_1 + 0x34),iVar1);
+  aeev_issue_sequential_channel_commands(*(void **)(param_1 + 0x34),iVar1);
   *(char *)(param_1 + 0x29d) = (char)param_2;
   return;
 }
@@ -2147,6 +2148,7 @@ uint32_t arw_set_two_flags_and_call_helper_twice(cls_105d624c *param_1,int param
  *   finally calls rtos_msg_task_send with a pointer derived from param_1+0x48.
  * @end */
 #include "rtos_msg_task.h"
+#include "ae_ev_offset_control_ops.h"
 
 void arw_update_object_state_and_notify_1051576a(int param_1,void *param_2)
 

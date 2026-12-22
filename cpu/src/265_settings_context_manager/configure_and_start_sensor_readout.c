@@ -9,7 +9,7 @@
  *   pointed to by *(param_1+0x14) via a sequence of setter calls. It then manipulates
  *   control signals on *(param_1+0x14)+0x10 and +0x11, including toggling bits and polling
  *   status functions (0x1045318c, 0x1045312e) in loops until specific conditions are met.
- *   Finally, it calls set_irq_enable_bit and set_irq_mask_by_channel with various
+ *   Finally, it calls aeev_set_irq_enable_bit and aeev_set_irq_mask_by_channel with various
  *   constants, likely setting up DMA or interrupt contexts, and ends with a final enable
  *   call. The pattern of configuring parameters, waiting for hardware readiness, and
  *   starting a process is consistent with initiating a sensor readout or similar hardware
@@ -19,13 +19,14 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_jpeg_codec_driver.h"
+#include "ae_ev_offset_control_ops.h"
 
 void configure_and_start_sensor_readout(int param_1,uint32_t *param_2)
 
 {
   int iVar1;
   
-  set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff2,0x4000);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff2,0x4000);
   prime_jpeg_dma_10453098((PrimeJpegCodecDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)),((uint)param_2[4] >> 9 & 0xffff) + 1 & 0xffff);
   prime_jpeg_dma_104530cc((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (uint)(*param_2));
   prime_jpeg_dma_1045302c((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (uint)(param_2[1]));
@@ -47,7 +48,7 @@ void configure_and_start_sensor_readout(int param_1,uint32_t *param_2)
     iVar1 = prime_jpeg_if_1045312e((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)));
   }
   prime_jpeg_if_104531a2((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)), (int)(0));
-  set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff1,0x80);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff1,0x80);
   prime_jpeg_core_104534a8((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
   prime_jpeg_core_104533bc((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(0));
   prime_jpeg_core_104533f4((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(0));
@@ -55,10 +56,10 @@ void configure_and_start_sensor_readout(int param_1,uint32_t *param_2)
   prime_jpeg_core_10453492((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
   prime_jpeg_core_1045342e((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
   prime_jpeg_core_10453698((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(2));
-  set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff0,0xe0);
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff2,0xa000);
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff1,0x3c);
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff0,0x1f);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff0,0xe0);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff2,0xa000);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff1,0x3c);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff0,0x1f);
   prime_jpeg_dma_10452b14((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(1));
   prime_jpeg_core_set_start_flag((PrimeJpegCore *)(void *)(uintptr_t)(*(int *)(param_1 + 0x14) + 0x11),1);
   return;

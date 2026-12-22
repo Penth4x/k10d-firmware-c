@@ -4,6 +4,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_buffer_config_ops.h"
+#include "ae_ev_offset_control_ops.h"
 
 /* @k10d allocate_and_configure_buffer_104f6c38 @ 0x104f6c38
  * name: model (proposed by the local model from the decompile, confidence 0.90)
@@ -16,7 +17,7 @@
  *   calculates a size based on fields in param_2 and allocates a block from the system heap
  *   using mempool_get_block. If allocation succeeds, it initializes a local stack structure
  *   with hardcoded values (0xff00, 0x100) and fields from param_2. It then calls
- *   init_event_struct_and_dispatch_104f8314 and register_event_handler_104f80dc, passing
+ *   aeev_init_event_struct_and_dispatch_104f8314 and aeev_register_event_handler_104f80dc, passing
  *   the allocated buffer and the initialized structure, before releasing the memory block
  *   via mempool_release_block.
  * @end */
@@ -68,14 +69,14 @@ void aebuf_allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
     puVar7_h[11] = 0;
     puVar7[0x1b] = 1;
     puVar7_h[15] = 0x80;
-    init_event_struct_and_dispatch_104f8314(param_1,iVar6,pvVar4,uVar3,puVar7_h[1],puVar7_w[1],
+    aeev_init_event_struct_and_dispatch_104f8314(param_1,iVar6,pvVar4,uVar3,puVar7_h[1],puVar7_w[1],
                  puVar7_h[5],puVar7_h[7],
                  puVar7_h[9],puVar7_h[11],puVar7[0x1b],
                  puVar7_h[15]);
     iVar6 = param_2[1];
     uVar3 = *(uint16_t *)(param_2 + 4);
     puVar7_h[1] = *(uint16_t *)((int)param_2 + 0x12);
-    register_event_handler_104f80dc(param_1,pvVar4,iVar6,uVar3,puVar7_h[1]);
+    aeev_register_event_handler_104f80dc(param_1,pvVar4,iVar6,uVar3,puVar7_h[1]);
     pvVar5 = (void *)get_system_heap();
     mempool_release_block(pvVar5,pvVar4);
   }
@@ -92,8 +93,8 @@ void aebuf_allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
  *   The function reads width and height from param_2, allocates a buffer of size
  *   (width/8)*(height/8) and a second buffer of size width*height*2 from the system heap.
  *   It initializes a large local structure with these pointers, dimensions, and various
- *   flags, then calls several helper functions (init_event_struct_and_dispatch_104f827a,
- *   init_and_start_image_pipeline, send_three_payload_blocks) passing this structure and
+ *   flags, then calls several helper functions (aeev_init_event_struct_and_dispatch_104f827a,
+ *   aeev_init_and_start_image_pipeline, aeev_send_three_payload_blocks) passing this structure and
  *   the allocated buffers. Finally, it releases both memory blocks and calls a virtual
  *   method on a class instance.
  * @end */
@@ -336,28 +337,28 @@ void aebuf_allocate_and_configure_image_buffers(int param_1,void *param_2,int pa
       auStack_116[8] = 0x1c;
       *(uint16_t *)((int)puVar18 + 2) = uVar13;
       *(uint16_t **)((int)puVar18 + 4) = &auStack_116[0];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
       *(uint16_t *)((int)puVar18 + 2) = uVar13;
       *(uint16_t **)((int)puVar18 + 4) = &auStack_116[0];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
       *(uint16_t *)((int)puVar18 + 2) = uVar13;
       *(uint16_t **)((int)puVar18 + 4) = &auStack_116[0];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
       *(uint16_t *)((int)puVar18 + 2) = uVar13;
       *(uint16_t **)((int)puVar18 + 4) = &auStack_116[0];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
       *(uint16_t *)((int)puVar18 + 2) = uVar13;
       *(uint16_t **)((int)puVar18 + 4) = &auStack_116[0];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
       *(uint16_t *)((int)puVar18 + 2) = uVar13;
       *(uint16_t **)((int)puVar18 + 4) = &auStack_116[0];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
       *(uint16_t *)((int)puVar18 + 2) = uVar13;
       *(uint16_t **)((int)puVar18 + 4) = &auStack_116[0];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
       *(uint16_t *)((int)puVar18 + 2) = uVar13;
       *(uint16_t **)((int)puVar18 + 4) = &auStack_116[0];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar14,pvVar14,uVar12,*(uint16_t *)((int)puVar18 + 2), *(uint32_t *)((int)puVar18 + 4));
       _cfg_84.uStack_48 = 0;
       _cfg_84.uStack_24 = 0;
       _cfg_84.uStack_2e = 0;
@@ -406,7 +407,7 @@ void aebuf_allocate_and_configure_image_buffers(int param_1,void *param_2,int pa
       *(ushort *)((int)puVar18 + 6) = uVar3;
       *(uint16_t *)((int)puVar18 + 10) = uVar10;
       *(uint16_t *)((int)puVar18 + 0xe) = uVar11;
-      init_and_start_image_pipeline(param_1,uVar6,pvVar15,uVar6,*(uint16_t *)((int)puVar18 + 2), *(uint16_t *)((int)puVar18 + 6),*(uint16_t *)((int)puVar18 + 10), *(uint16_t *)((int)puVar18 + 0xe));
+      aeev_init_and_start_image_pipeline(param_1,uVar6,pvVar15,uVar6,*(uint16_t *)((int)puVar18 + 2), *(uint16_t *)((int)puVar18 + 6),*(uint16_t *)((int)puVar18 + 10), *(uint16_t *)((int)puVar18 + 0xe));
       _cfg_104.uStack_ee = 0;
       _cfg_104.uStack_ec = 0;
       _cfg_e8.uStack_d2 = 0;
@@ -446,7 +447,7 @@ void aebuf_allocate_and_configure_image_buffers(int param_1,void *param_2,int pa
       puVar18[2] = uVar8;
       *(ushort *)((int)puVar18 + 0xe) = uVar2;
       *(ushort *)((int)puVar18 + 0x12) = uVar3;
-      send_three_payload_blocks((int)(param_1),(void *)(pvVar15),(void *)(pvVar16),(void *)(iVar17),(uint32_t)(*puVar18),(uint32_t)(puVar18[1]),(uint32_t)(puVar18[2]), (ushort)(*(ushort *)((int)puVar18 + 0xe)),(uint16_t)(*(uint16_t *)((int)puVar18 + 0x12)));
+      aeev_send_three_payload_blocks((int)(param_1),(void *)(pvVar15),(void *)(pvVar16),(void *)(iVar17),(uint32_t)(*puVar18),(uint32_t)(puVar18[1]),(uint32_t)(puVar18[2]), (ushort)(*(ushort *)((int)puVar18 + 0xe)),(uint16_t)(*(uint16_t *)((int)puVar18 + 0x12)));
       pvVar16 = (void *)get_system_heap();
       mempool_release_block((RtosHeapPool *)pvVar16,pvVar15);
     }
@@ -467,8 +468,8 @@ void aebuf_allocate_and_configure_image_buffers(int param_1,void *param_2,int pa
  *   The function calculates a block size from two 16-bit fields in param_2 (offsets 0x12
  *   and 0x14) and allocates three blocks of that size from the system heap via
  *   mempool_get_block. If all three allocations succeed, it builds a local struct
- *   containing the pointers and fields from param_2, calls init_event_queue_struct_104f84b4
- *   with that struct, then calls init_event_queue_struct_104f8648 with the pointers and an
+ *   containing the pointers and fields from param_2, calls aeev_init_event_queue_struct_104f84b4
+ *   with that struct, then calls aeev_init_event_queue_struct_104f8648 with the pointers and an
  *   additional value selected from a table based on param_3 (0x74/0x78/0x7c). Finally, it
  *   releases all three blocks via mempool_release_block. On allocation failure, it releases
  *   any blocks that were successfully obtained.
@@ -515,7 +516,7 @@ void aebuf_allocate_and_dispatch_three_blocks(int param_1,int param_2,int param_
       puVar12[5] = 0;
       puVar12[6] = 0;
       puVar12[7] = 0;
-      init_event_queue_struct_104f84b4(param_1,uVar8,uVar9,uVar10,*puVar12,puVar12[1],puVar12[2],
+      aeev_init_event_queue_struct_104f84b4(param_1,uVar8,uVar9,uVar10,*puVar12,puVar12[1],puVar12[2],
                    *(ushort *)((int)puVar12 + 0xe),*(uint16_t *)((int)puVar12 + 0x12),puVar12[5],
                    puVar12[6],puVar12[7]);
       iVar7 = get_or_init_sram_buffer_1052c5b8();
@@ -542,7 +543,7 @@ void aebuf_allocate_and_dispatch_three_blocks(int param_1,int param_2,int param_
       puVar12[6] = 0;
       puVar12[7] = 0;
       puVar12[8] = uVar8;
-      init_event_queue_struct_104f8648(param_1,pvVar3,pvVar4,pvVar6,*puVar12,puVar12[1],puVar12[2],
+      aeev_init_event_queue_struct_104f8648(param_1,pvVar3,pvVar4,pvVar6,*puVar12,puVar12[1],puVar12[2],
                    *(ushort *)((int)puVar12 + 0xe),*(uint16_t *)((int)puVar12 + 0x12),puVar12[5],
                    puVar12[6],puVar12[7],(uint16_t *)puVar12[8]);
       pvVar5 = (void *)get_system_heap();
@@ -571,19 +572,19 @@ void aebuf_allocate_and_dispatch_three_blocks(int param_1,int param_2,int param_
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 260_ae_ev_offset_config (unit names are model-proposed)
  * purpose:
- *   Calls send_two_param_updates with param_1, param_2, and two 0x80 constants.
+ *   Calls aeev_send_two_param_updates with param_1, param_2, and two 0x80 constants.
  * summary:
  *   This function is a thin wrapper that forwards its two arguments to
- *   send_two_param_updates, appending the constant values 0x80 and 0x80 as the third and
+ *   aeev_send_two_param_updates, appending the constant values 0x80 and 0x80 as the third and
  *   fourth parameters. It performs no other operations or side effects. The specific role
- *   of send_two_param_updates is unknown, so the camera subsystem context cannot be
+ *   of aeev_send_two_param_updates is unknown, so the camera subsystem context cannot be
  *   determined.
  * @end */
 
 void aebuf_call_helper_with_128_128(int param_1,int *param_2)
 
 {
-  send_two_param_updates(param_1,param_2,0x80,0x80);
+  aeev_send_two_param_updates(param_1,param_2,0x80,0x80);
   return;
 }
 
@@ -598,7 +599,7 @@ void aebuf_call_helper_with_128_128(int param_1,int *param_2)
  *   get_or_init_sram_buffer_1052c5b8 to get a base pointer, then indexes into an array of
  *   pointers at offset 0x80 using param_3/3 to select one of six entries. It reads two
  *   consecutive shorts from the selected entry, multiplies both by (param_3 % 3) + 2,
- *   stores them in the local struct, and finally calls build_and_send_event_packet_104f87d0
+ *   stores them in the local struct, and finally calls aeev_build_and_send_event_packet_104f87d0
  *   with param_1, param_2, and a pointer to the struct.
  * @end */
 
@@ -667,7 +668,7 @@ void aebuf_compute_scaled_pair_and_call(int param_1,int param_2,uint param_3)
   _cfg_20.sStack_a = (short)(param_3 % 3) + 2;
   _cfg_20.sStack_12 = _cfg_20.sStack_a * sVar3;
   _cfg_20.sStack_a = _cfg_20.sStack_a * sVar4;
-  build_and_send_event_packet_104f87d0(param_1,param_2,&_cfg_20.local_20);
+  aeev_build_and_send_event_packet_104f87d0(param_1,param_2,&_cfg_20.local_20);
   return;
 }
 
@@ -678,6 +679,7 @@ void aebuf_compute_scaled_pair_and_call(int param_1,int param_2,uint param_3)
 #include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
 #include "rtos_msg_task.h"
+#include "ae_ev_offset_control_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -915,7 +917,7 @@ LAB_104f5298:
   puVar23[5] = 0;
   puVar23[6] = 0;
   puVar23[7] = 0;
-  init_event_queue_struct_104f84b4(param_1,uVar16,uVar17,uVar18,*puVar23,puVar23[1],puVar23[2],
+  aeev_init_event_queue_struct_104f84b4(param_1,uVar16,uVar17,uVar18,*puVar23,puVar23[1],puVar23[2],
                *(ushort *)((int)puVar23 + 0xe),*(uint16_t *)((int)puVar23 + 0x12),puVar23[5],
                puVar23[6],puVar23[7]);
   auStack_186[0] = 0x4c;
@@ -961,7 +963,7 @@ LAB_104f5298:
   puVar23[6] = 0;
   puVar23[7] = 0;
   puVar23[8] = (uintptr_t)(&auStack_186[0]);
-  init_event_queue_struct_104f8648(param_1,pvVar10,pvVar11,pvVar13,*puVar23,puVar23[1],puVar23[2],
+  aeev_init_event_queue_struct_104f8648(param_1,pvVar10,pvVar11,pvVar13,*puVar23,puVar23[1],puVar23[2],
                *(ushort *)((int)puVar23 + 0xe),*(uint16_t *)((int)puVar23 + 0x12),puVar23[5],
                puVar23[6],puVar23[7],(uint16_t *)puVar23[8]);
   pvVar12 = (void *)get_system_heap();
@@ -1123,83 +1125,83 @@ LAB_104f5298:
       auStack_186[20] = auStack_186[17];
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       *(uint16_t *)((int)puVar23 + 2) = _cfg_90.uStack_84;
       *(uint16_t **)((int)puVar23 + 4) = &auStack_186[12];
-      init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
+      aeev_init_event_struct_and_dispatch_104f827a(param_1,pvVar11,pvVar11,_cfg_90.uStack_88,*(uint16_t *)((int)puVar23 + 2),
                    *(uint32_t *)((int)puVar23 + 4));
       _cfg_90.uStack_90 = 0;
       _cfg_90.uStack_6c = 0;
@@ -1512,7 +1514,7 @@ void aebuf_median_smooth_image_rows(uint32_t param_1, int param_2, uint32_t para
  *   and whether (param_3 & 0x4fffffff) is zero or one to index into offsets 0x84, 0x88,
  *   0x8c, 0x90, 0x94, or 0x98. Reads a pointer at the chosen offset, then dereferences it
  *   to get two 16-bit values (uVar3, uVar4). Passes param_1, param_2, uVar3, and uVar4 to
- *   send_two_param_updates. The specific camera subsystem is not identifiable from the
+ *   aeev_send_two_param_updates. The specific camera subsystem is not identifiable from the
  *   available information.
  * @end */
 
@@ -1556,6 +1558,6 @@ void aebuf_select_pair_by_two_flags(int param_1,int *param_2,uint param_3)
     uVar3 = **(uint16_t **)(iVar2 + 0x84);
     uVar4 = (*(uint16_t **)(iVar2 + 0x84))[1];
   }
-  send_two_param_updates(param_1,param_2,uVar3,uVar4);
+  aeev_send_two_param_updates(param_1,param_2,uVar3,uVar4);
   return;
 }

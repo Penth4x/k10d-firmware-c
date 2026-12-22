@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "async_listener_slot.h"
+#include "ae_ev_offset_control_ops.h"
 
 void configure_device_from_params_10503c40(int param_1,int param_2,void *param_3)
 
@@ -20,7 +21,7 @@ void configure_device_from_params_10503c40(int param_1,int param_2,void *param_3
   FUN_104570ec((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x3c)));
   FUN_1045742a((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x40)));
   populate_param_block_and_call_driver(param_1,param_3,*(uint8_t *)((int)param_3 + 0x50));
-  set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7fffffed,1);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7fffffed,1);
   FUN_10456fbe((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(1));
   return;
 }

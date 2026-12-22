@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_buffer_config_ops.h"
+#include "ae_ev_offset_control_ops.h"
 
 /* WARNING: Instruction at (ram,0x104f4e1e) overlaps instruction at (ram,0x104f4e1c)
     */
@@ -52,7 +53,7 @@ void dispatch_event_by_type_104f4e0c(cls_105d3f20 *param_1,int *param_2, uint32_
     piVar3 = (int *)*param_2;
     break;
   case 3:
-    allocate_and_configure_three_buffers_104f7774((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
+    aeev_allocate_and_configure_three_buffers_104f7774((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
     piVar3 = (int *)*param_2;
     break;
   case 4:
@@ -72,10 +73,10 @@ void dispatch_event_by_type_104f4e0c(cls_105d3f20 *param_1,int *param_2, uint32_
     piVar3 = (int *)*param_2;
     break;
   case 8:
-    process_sensor_buffer_blocks((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
+    aeev_process_sensor_buffer_blocks((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
     goto code_r0x104f4f60;
   case 9:
-    allocate_and_configure_buffer_regions((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
+    aeev_allocate_and_configure_buffer_regions((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
     piVar3 = (int *)*param_2;
     break;
   case 10:
@@ -83,7 +84,7 @@ void dispatch_event_by_type_104f4e0c(cls_105d3f20 *param_1,int *param_2, uint32_
     piVar3 = (int *)*param_2;
     break;
   case 0xb:
-    allocate_and_init_buffer_struct_104f711e((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
+    aeev_allocate_and_init_buffer_struct_104f711e((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
     piVar3 = (int *)*param_2;
     break;
   default:

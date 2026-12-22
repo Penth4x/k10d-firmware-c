@@ -8,6 +8,7 @@
 #include "rtos_alarm.h"
 #include "syscall_traps.h"
 #include "console_uart.h"
+#include "ae_ev_offset_control_ops.h"
 
 /* @k10d cls_1059d1d8_new @ 0x1041b970
  * name: verified (structural evidence: heap_alloc(0xf8) when NULL; stores vtable 0x1059d1d8; returns param_1)
@@ -398,7 +399,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
   read_word_at_offset_0xc4_1041da14(param_1);
   release_object_at_offset_four_10501766(param_1->field_0x38);
   release_capture_resource(param_1);
-  set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
+  aeev_set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
   iVar12 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar12))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[10].adj,1);
   signal_twai_flag_object(param_1->field_0x3c);
@@ -645,13 +646,13 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
         frame_.iStack_2c = frame_.iStack_2c + -1;
       } while (-1 < frame_.iStack_2c);
     }
-    set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
+    aeev_set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
     uVar4 = 1;
   }
   else {
     param_1->field_0x98 = 0;
     spc_release_object_at_offset_0x18_10506c0c(param_1->field_0x3c);
-    set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
+    aeev_set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
     iVar12 = *(int *)(param_1->field_0x2c + 4);
     (((vtbl_entry*)(iVar12))[11].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[11].adj);
     iVar12 = *(int *)param_1->field_0x50;
@@ -701,7 +702,7 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   uVar2 = read_bounded_array_element_1051d696(pvVar6,0x18);
   update_camera_state_flags(pvVar6,0x18,uVar2 & 0xffff | 4);
   release_capture_resource(param_1);
-  set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
+  aeev_set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
   iVar7 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar7))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[10].adj,1);
   iVar7 = *(int *)param_1->field_0x50;
@@ -826,7 +827,7 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(iVar7))[7].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[7].adj);
   iVar7 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar7))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[10].adj,0);
-  set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
+  aeev_set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
   pvVar6 = (char*)(param_1) ->field_0x44;
   uVar2 = read_bounded_array_element_1051d696(pvVar6,0x18);
   update_camera_state_flags(pvVar6,0x18,uVar2 & 0xfffb);
@@ -862,7 +863,7 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   
   param_1->field_0xf4 = *(uint32_t *)(param_1->field_0x74 + 0x50);
   release_capture_resource(param_1);
-  set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
+  aeev_set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
   iVar1 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar1))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[10].adj,1);
   iVar1 = *(int *)(param_1->field_0x2c + 4);
@@ -1011,7 +1012,7 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   }
   sVar3 = call_kernel_with_zero_arg();
   __trap_set_timer_channel_value((int)sVar3,(int)sStack_a);
-  set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
+  aeev_set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
   iVar1 = *(int *)param_1->field_0x50;
   (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar1))[2].adj,0xd00010,0);
   return;

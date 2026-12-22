@@ -9,6 +9,7 @@
 #include "cpucom_mgr.h"
 #include "cpucom_channel_mgr.h"
 #include "rtos_task.h"
+#include "ae_ev_offset_control_ops.h"
 
 /* Member index helper: stock field_0xNN -> members[(0xNN - 4) / 4]. */
 #define M_IDX(off) (((off) - 4U) >> 2)
@@ -122,7 +123,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x120);
     M_PTR(self, 0x14U) = obj;
     if (obj != (void *)0) {
-        cls_105d4190_new((int *)obj);
+        aeev_cls_105d4190_new((int *)obj);
         subobj_vcall_init(obj, 0U);
     }
 
@@ -348,7 +349,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x34);
     M_PTR(self, 0x64U) = obj;
     if (obj != (void *)0) {
-        cls_105d4108_new((uint32_t *)obj);
+        aeev_cls_105d4108_new((uint32_t *)obj);
         *(void **)((uint8_t *)obj + 0x24) = M_PTR(self, 0x40U);
         *(void **)((uint8_t *)M_PTR(self, 0x64U) + 0x28) = M_PTR(self, 0x60U);
         subobj_vcall_init(M_PTR(self, 0x64U), 0U);

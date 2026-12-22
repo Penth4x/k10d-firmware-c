@@ -8217,27 +8217,27 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d40b0_delete
+	.DATA.L	_aeev_cls_105d40b0_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_virtual_call_104f8afc
+	.DATA.L	_aeev_init_object_with_virtual_call_104f8afc
 	.SECTION	VT_105d4108, CONST, LOCATE=0x105d4108
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4108_delete
+	.DATA.L	_aeev_cls_105d4108_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_helpers_104f8cea
+	.DATA.L	_aeev_init_object_with_two_helpers_104f8cea
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_two_args_104f8d1a
+	.DATA.L	_aeev_call_helper_with_two_args_104f8d1a
 	.SECTION	VT_105d4190, CONST, LOCATE=0x105d4190
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4190_delete
+	.DATA.L	_aeev_cls_105d4190_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_from_config
+	.DATA.L	_aeev_init_object_from_config
 	.DATA.L	0x00000000
-	.DATA.L	_deactivate_dual_object_pair
+	.DATA.L	_aeev_deactivate_dual_object_pair
 	.SECTION	VT_105d436c, CONST, LOCATE=0x105d436c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

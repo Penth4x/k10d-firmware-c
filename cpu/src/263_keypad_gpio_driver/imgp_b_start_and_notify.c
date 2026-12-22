@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "async_listener_slot.h"
+#include "ae_ev_offset_control_ops.h"
 
 void imgp_b_start_and_notify(int param_1)
 
@@ -21,7 +22,7 @@ void imgp_b_start_and_notify(int param_1)
   void *pvVar1;
   uint uVar2;
   
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffffe,4);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffffe,4);
   imgp_b_start(*(uint32_t *)(param_1 + 0x10),0);
   pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
   uVar2 = read_bounded_array_element_1051d696(pvVar1,7);

@@ -6,7 +6,7 @@
  *   and 0x14.
  * summary:
  *   The function takes a pointer to a struct and calls three unnamed helpers on specific
- *   offsets. It passes the value at offset 0x10 to set_irq_mask_by_channel with constants
+ *   offsets. It passes the value at offset 0x10 to aeev_set_irq_mask_by_channel with constants
  *   -0x7ffffff3 and 1, passes the value at offset 0xc to set_mmio_flag_bit14 with 0, and
  *   passes the address of offset 0x14 to delete_signal_semaphore. The specific roles of
  *   these helpers and the struct are unknown.
@@ -15,11 +15,12 @@
 #include "globals.h"
 #include "funcs.h"
 #include "async_listener_slot.h"
+#include "ae_ev_offset_control_ops.h"
 
 void reset_object_three_fields(int param_1)
 
 {
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x10),-0x7ffffff3,1);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x10),-0x7ffffff3,1);
   set_mmio_flag_bit14(*(uint32_t *)(param_1 + 0xc),0);
   async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
   return;

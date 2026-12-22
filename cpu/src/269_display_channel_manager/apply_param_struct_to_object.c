@@ -14,7 +14,7 @@
  *   passing individual fields from the parameter struct to a sub-object at offset 0xc.
  *   Finally, it conditionally calls dispatch_heap_operation_1045857a,
  *   dispatch_heap_operation_1045888c, and dispatch_heap_operation_10458c40 based on the
- *   mode, and finishes with calls to set_irq_enable_bit and set_mmio_flag_bit14. The
+ *   mode, and finishes with calls to aeev_set_irq_enable_bit and set_mmio_flag_bit14. The
  *   pattern is a generic configuration application routine where the specific subsystem is
  *   not identifiable from the code alone.
  * @end */
@@ -22,6 +22,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "async_listener_slot.h"
+#include "ae_ev_offset_control_ops.h"
 
 void apply_param_struct_to_object(int param_1,void *param_2,int *param_3)
 
@@ -114,7 +115,7 @@ LAB_10506f8a:
       dispatch_heap_operation_10458c40(*(uint32_t *)(param_1 + 0xc),uVar2,param_3[9]);
     }
   }
-  set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7ffffff3,0);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7ffffff3,0);
   set_mmio_flag_bit14(*(uint32_t *)(param_1 + 0xc),1);
   return;
 }

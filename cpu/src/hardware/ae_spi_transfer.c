@@ -4,6 +4,7 @@
 #include "object_base.h"
 #include "irq_dispatcher.h"
 #include "async_listener_slot.h"
+#include "ae_ev_offset_control_ops.h"
 #include "rtos_semaphore.h"
 #include "service_registry.h"
 #include "prime_sensor_fe_driver.h"
@@ -446,7 +447,7 @@ LAB_104f40b0:
                  *(uint16_t *)(param_3 + 0xf));
     prime_b2y_lut_set_reg_0d02((uint32_t)(*(uint32_t *)(param_1 + 0x10)),(ushort *)(param_3[0x10]),(ushort *)(param_3[0x11]));
   }
-  set_irq_enable_bit(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
   prime_sensor_fe_set_reg_8200(*(uint32_t *)(param_1 + 0xc),1);
   prime_b2y_lut_set_reg_0000(*(uint32_t *)(param_1 + 0x10),1);
   prime_sensor_fe_set_reg_8100(*(uint32_t *)(param_1 + 0xc),1);
@@ -476,7 +477,7 @@ void initialize_object_fields_104f4184(int param_1)
 {
   void *pvVar1;
   
-  set_irq_mask_by_channel(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
+  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
   prime_sensor_fe_set_reg_8200(*(uint32_t *)(param_1 + 0xc),0);
   prime_sensor_fe_set_reg_8100(*(uint32_t *)(param_1 + 0xc),0);
   prime_b2y_lut_set_reg_0000(*(uint32_t *)(param_1 + 0x10),0);
@@ -729,7 +730,7 @@ LAB_104f466e:
   prime_sensor_fe_set_reg_8280(*(int *)(param_1 + 0xc) + 0x11,*(uint8_t *)(param_3 + 0xc));
   prime_sensor_fe_set_reg_8282(*(int *)(param_1 + 0xc) + 0x11,*(uint16_t *)((int)param_3 + 0x32),
                *(uint16_t *)(param_3 + 0xd));
-  set_irq_enable_bit(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x14),-0x7fffffff,0x300);
   prime_sensor_fe_set_reg_8200(*(uint32_t *)(param_1 + 0xc),1);
   prime_b2y_lut_set_reg_0000(*(uint32_t *)(param_1 + 0x10),1);
   prime_sensor_fe_set_reg_8100(*(uint32_t *)(param_1 + 0xc),1);

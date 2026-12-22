@@ -10,6 +10,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "async_listener_slot.h"
+#include "ae_ev_offset_control_ops.h"
 
 void imgp_b_program_and_start_104fe72c(int param_1,void *param_2,uint32_t *param_3)
 
@@ -108,7 +109,7 @@ LAB_104fe8ac:
   imgp_b_set_stride1_104582d0(*(uint32_t *)(param_1 + 0x10),*(uint16_t *)((int)param_3 + 0x12));
   imgp_b_set_stride1_104582f2(*(uint32_t *)(param_1 + 0x10),*(uint16_t *)(param_3 + 3));
   imgp_b_set_stride1_10458314(*(uint32_t *)(param_1 + 0x10),*(uint16_t *)((int)param_3 + 0xe));
-  set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffffe,4);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffffe,4);
   imgp_b_start(*(uint32_t *)(param_1 + 0x10),1);
   return;
 }

@@ -11,6 +11,7 @@
 #include "funcs.h"
 #include "prime_imgp_c_driver.h"
 #include "async_listener_slot.h"
+#include "ae_ev_offset_control_ops.h"
 
 void imgp_c_program_and_start_104fe976(int param_1,void *param_2,int *param_3)
 
@@ -100,7 +101,7 @@ switchD_104fe9c2_default:
   prime_imgp_c_driver_set_flag_f0((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint8_t *)(param_3 + 0xe));
   prime_imgp_c_driver_set_flag_f2((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint8_t *)((int)param_3 + 0x39));
   prime_imgp_c_driver_set_coeffs_f8((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), (const uint16_t *)(param_3[0xf]));
-  set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffffe,8);
+  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffffe,8);
   prime_imgp_c_driver_set_run((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), 1);
   return;
 }

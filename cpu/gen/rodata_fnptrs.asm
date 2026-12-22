@@ -12352,43 +12352,43 @@
 	.SECTION	FP_105d3f8c, CONST, LOCATE=0x105d3f8c
 	.DATA.L	_dispatch_event_by_type_104f4e0c
 	.SECTION	FP_105d40cc, CONST, LOCATE=0x105d40cc
-	.DATA.L	_return_1_stub_104f8b54
+	.DATA.L	_aeev_return_1_stub_104f8b54
 	.SECTION	FP_105d40d4, CONST, LOCATE=0x105d40d4
-	.DATA.L	_invoke_virtual_slot_on_nested_object_104f8b58
+	.DATA.L	_aeev_invoke_virtual_slot_on_nested_object_104f8b58
 	.SECTION	FP_105d40dc, CONST, LOCATE=0x105d40dc
-	.DATA.L	_call_helper_on_flagged_param
+	.DATA.L	_aeev_call_helper_on_flagged_param
 	.SECTION	FP_105d40ec, CONST, LOCATE=0x105d40ec
-	.DATA.L	_cls_105d40b0_delete
+	.DATA.L	_aeev_cls_105d40b0_delete
 	.SECTION	FP_105d40f4, CONST, LOCATE=0x105d40f4
-	.DATA.L	_call_helper_on_flagged_param
+	.DATA.L	_aeev_call_helper_on_flagged_param
 	.SECTION	FP_105d40fc, CONST, LOCATE=0x105d40fc
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4104, CONST, LOCATE=0x105d4104
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d412c, CONST, LOCATE=0x105d412c
-	.DATA.L	_empty_stub_104f8d36
+	.DATA.L	_aeev_empty_stub_104f8d36
 	.SECTION	FP_105d4134, CONST, LOCATE=0x105d4134
-	.DATA.L	_set_flag_on_two_event_codes
+	.DATA.L	_aeev_set_flag_on_two_event_codes
 	.SECTION	FP_105d413c, CONST, LOCATE=0x105d413c
-	.DATA.L	_dispatch_three_event_types
+	.DATA.L	_aeev_dispatch_three_event_types
 	.SECTION	FP_105d414c, CONST, LOCATE=0x105d414c
-	.DATA.L	_cls_105d4108_delete
+	.DATA.L	_aeev_cls_105d4108_delete
 	.SECTION	FP_105d4154, CONST, LOCATE=0x105d4154
-	.DATA.L	_set_flag_on_two_event_codes
+	.DATA.L	_aeev_set_flag_on_two_event_codes
 	.SECTION	FP_105d4164, CONST, LOCATE=0x105d4164
-	.DATA.L	_cls_105d4108_delete
+	.DATA.L	_aeev_cls_105d4108_delete
 	.SECTION	FP_105d416c, CONST, LOCATE=0x105d416c
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4174, CONST, LOCATE=0x105d4174
-	.DATA.L	_dispatch_three_event_types
+	.DATA.L	_aeev_dispatch_three_event_types
 	.SECTION	FP_105d41b4, CONST, LOCATE=0x105d41b4
-	.DATA.L	_empty_stub_104f949e
+	.DATA.L	_aeev_empty_stub_104f949e
 	.SECTION	FP_105d41bc, CONST, LOCATE=0x105d41bc
-	.DATA.L	_hw_irq_source_demux
+	.DATA.L	_aeev_hw_irq_source_demux
 	.SECTION	FP_105d41cc, CONST, LOCATE=0x105d41cc
-	.DATA.L	_cls_105d4190_delete
+	.DATA.L	_aeev_cls_105d4190_delete
 	.SECTION	FP_105d41d4, CONST, LOCATE=0x105d41d4
-	.DATA.L	_hw_irq_source_demux
+	.DATA.L	_aeev_hw_irq_source_demux
 	.SECTION	FP_105d41dc, CONST, LOCATE=0x105d41dc
 	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105d41e4, CONST, LOCATE=0x105d41e4
