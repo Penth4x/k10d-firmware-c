@@ -144,18 +144,19 @@ class UsbHost:
 
 
 def make_test_sd(path: str):
-    # 4 MiB SD image with recognizable MBR boot signature + FAT16 label at LBA 0
-    size = 4 * 1024 * 1024
-    img = bytearray(size)
-    # Minimal FAT16 BPB at LBA 0 so K10D SDFS recognizes it cleanly
-    img[0:3] = b"\xeb\x3c\x90"
-    img[3:11] = b"PENTH4X "
-    struct.pack_into("<HBHBHHBHHHII", img, 11,
-                     512, 8, 1, 2, 512, 8192, 0xF8, 8, 32, 64, 0, 0)
-    img[510:512] = b"\x55\xAA"
-    # Distinct test marker at LBA 0 offset 0x100
-    img[0x100:0x110] = b"K10D_SD_LBA0_OK!"
-    pathlib.Path(path).write_bytes(img)
+    # 16 MiB real FAT16 SD image formatted by mkfs.vfat so K10D SDFS can
+    # mount, list, read, and write files (!ls/!put/!cat/!run/!reload),
+    # PLUS a recognizable marker at LBA 0 offset 0x100 for SCSI READ(10).
+    size = 16 * 1024 * 1024
+    with open(path, "wb") as f:
+        f.truncate(size)
+    subprocess.check_call(
+        ["mkfs.vfat", "-F", "16", "-n", "PENTH4X", path],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+    )
+    with open(path, "r+b") as f:
+        f.seek(0x100)
+        f.write(b"K10D_SD_LBA0_OK!")
 
 
 def main():
@@ -201,6 +202,7 @@ def main():
 
         print("\n=== 3. Testing Live Lua 5.4 REPL over USB CDC-ACM (EP2 OUT / EP1 IN) ===")
         for cmd, expect in [
+            ("!help\n", "K10D PentH4X USB CDC-ACM Commands"),
             ("!info\n", "PENTAX K10D PentH4X"),
             ("=1+2*21\n", "43"),
             ("=cam.model()\n", "PENTAX K10D"),
@@ -208,9 +210,51 @@ def main():
         ]:
             host.bulk_out(cmd.encode())
             resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
-            print(f"  CDC> {cmd.strip()}  =>  {resp}")
+            print(f"  CDC> {cmd.strip()}  =>  {resp.splitlines()[0]}")
             assert expect in resp, f"Expected {expect!r} in {resp!r}"
         print("  PASS: Live Lua 5.4 REPL over USB CDC-ACM verified!")
+
+        print("\n=== 3b. Testing Live SD File Transfer (!put / !ls / !cat / !run / !reload) over USB CDC ===")
+        lua_payload = b'HELLO_FROM_USB_UPLOAD = "PENTH4X_LIVE_SD_OK"\n'
+        host.bulk_out(f"!put C:\\HELLO.LUA {len(lua_payload)}\n".encode())
+        rdy = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        print(f"  CDC> !put C:\\HELLO.LUA {len(lua_payload)}  =>  {rdy}")
+        assert rdy == f"READY {len(lua_payload)}", f"Bad READY: {rdy!r}"
+        host.bulk_out(lua_payload)
+        wrote = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        print(f"  CDC> [raw {len(lua_payload)}B]  =>  {wrote}")
+        assert wrote.startswith("OK: wrote "), f"Upload failed: {wrote!r}"
+
+        host.bulk_out(b"!ls C:\\\n")
+        ls_out = host.bulk_in_pkt().decode("utf-8", errors="replace")
+        while "END\r\n" not in ls_out:
+            ls_out += host.bulk_in_pkt().decode("utf-8", errors="replace")
+        print(f"  CDC> !ls C:\\  =>  {ls_out.strip().replace(chr(13)+chr(10), ' | ')}")
+        assert "HELLO.LUA" in ls_out.upper(), f"HELLO.LUA missing in !ls: {ls_out!r}"
+
+        host.bulk_out(b"!cat C:\\HELLO.LUA\n")
+        cat_raw = host.bulk_in_pkt()
+        while b"\r\nEND\r\n" not in cat_raw:
+            cat_raw += host.bulk_in_pkt()
+        assert f"OK {len(lua_payload)}\r\n".encode() in cat_raw
+        assert lua_payload in cat_raw, f"Readback mismatch: {cat_raw!r}"
+        print("  PASS: !put + !ls + !cat verified byte-for-byte on live K10D SDFS!")
+
+        host.bulk_out(b"!run C:\\HELLO.LUA\n")
+        run_out = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        print(f"  CDC> !run C:\\HELLO.LUA  =>  {run_out}")
+        assert run_out.startswith("OK: ran "), f"!run failed: {run_out!r}"
+
+        host.bulk_out(b"=HELLO_FROM_USB_UPLOAD\n")
+        val_out = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        print(f"  CDC> =HELLO_FROM_USB_UPLOAD  =>  {val_out}")
+        assert val_out == "PENTH4X_LIVE_SD_OK", f"Unexpected Lua global: {val_out!r}"
+
+        host.bulk_out(b"!reload\n")
+        rel_out = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        print(f"  CDC> !reload  =>  {rel_out}")
+        assert rel_out.startswith("OK: reloaded "), f"!reload failed: {rel_out!r}"
+        print("  PASS: Live SD Lua script upload, execution & UI hot-reload verified!")
 
         print("\n=== 4. Live Mode Switch (!mode msc) & USB Mass Storage Enumeration (VID=0x0A17 PID=0x006D) ===")
         host.bulk_out(b"!mode msc\n")
@@ -249,15 +293,15 @@ def main():
         assert st == 0 and sec0[510:512] == b"\x55\xAA" and sec0[0x100:0x110] == b"K10D_SD_LBA0_OK!"
         print("  PASS: SCSI READ(10) LBA 0 matched SD card MBR & marker byte-for-byte!")
 
-        # WRITE(10) LBA 64 -> write unique 512B pattern over USB MSC, verify READ(10) AND host SD image!
+        # WRITE(10) LBA 1024 -> write unique 512B pattern over USB MSC (well past FAT16 tables), verify READ(10) AND host SD image!
         pattern = (b"PENTH4X_USB_MSC_WRITE10_VERIFIED!" * 16)[:512]
-        st, _, _ = host.scsi_cmd(5, struct.pack(">BBIBHB", 0x2A, 0, 64, 0, 1, 0), 512, False, pattern)
+        st, _, _ = host.scsi_cmd(5, struct.pack(">BBIBHB", 0x2A, 0, 1024, 0, 1, 0), 512, False, pattern)
         assert st == 0, f"SCSI WRITE(10) failed status={st}"
-        st, _, rd64 = host.scsi_cmd(6, struct.pack(">BBIBHB", 0x28, 0, 64, 0, 1, 0), 512, True)
-        assert st == 0 and rd64 == pattern, "SCSI READ(10) readback mismatch!"
-        disk_sec64 = pathlib.Path(sd_path).read_bytes()[64 * 512:65 * 512]
-        assert disk_sec64 == pattern, "Host SD image on disk did not receive USB WRITE(10)!"
-        print("  PASS: SCSI WRITE(10) + READ(10) LBA 64 verified byte-for-byte on BOTH USB & SD image!")
+        st, _, rd1024 = host.scsi_cmd(6, struct.pack(">BBIBHB", 0x28, 0, 1024, 0, 1, 0), 512, True)
+        assert st == 0 and rd1024 == pattern, "SCSI READ(10) readback mismatch!"
+        disk_sec1024 = pathlib.Path(sd_path).read_bytes()[1024 * 512:1025 * 512]
+        assert disk_sec1024 == pattern, "Host SD image on disk did not receive USB WRITE(10)!"
+        print("  PASS: SCSI WRITE(10) + READ(10) LBA 1024 verified byte-for-byte on BOTH USB & SD image!")
 
         host.close()
         print("\n=== ALL USB CDC-ACM + USB MSC END-TO-END TESTS PASSED 100%! ===")

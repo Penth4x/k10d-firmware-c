@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Pentax K10D PentH4X USB CDC-ACM Host Control & Live Lua 5.4 REPL CLI.
+
+Works seamlessly with BOTH:
+  - Real Pentax K10D hardware via Linux/macOS CDC-ACM serial port:
+      python3 custom/k10d_usb_ctl.py --port /dev/ttyACM0 repl
+      python3 custom/k10d_usb_ctl.py --port /dev/ttyACM0 upload MENU.LUA 'C:\\LUA\\MENU.LUA' --reload
+  - QEMU virtual MB86S02 USB 2.0 HDC socket (FRN_USB_SOCK=/tmp/k10d_usb.sock):
+      python3 custom/k10d_usb_ctl.py --sock /tmp/k10d_usb.sock info
+      python3 custom/k10d_usb_ctl.py --sock /tmp/k10d_usb.sock ls 'C:\\'
+      python3 custom/k10d_usb_ctl.py --sock /tmp/k10d_usb.sock exec '=cam.model()'
+      python3 custom/k10d_usb_ctl.py --sock /tmp/k10d_usb.sock repl
+"""
+import argparse
+import os
+import select
+import socket
+import struct
+import sys
+import termios
+import time
+
+MSG_BUS_RESET = 0x01
+MSG_SETUP     = 0x02
+MSG_BULK_OUT  = 0x03
+MSG_EP0_OUT   = 0x04
+
+MSG_CONNECT   = 0x81
+MSG_EP0_IN    = 0x82
+MSG_BULK_IN   = 0x83
+MSG_INT_IN    = 0x84
+MSG_STALL     = 0x85
+
+
+class QemuUsbCdcTransport:
+    """Connects to qemu-frn-usb FRN_USB_SOCK and enumerates CDC-ACM."""
+
+    def __init__(self, sock_path: str, timeout: float = 10.0):
+        self.s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        self.s.settimeout(timeout)
+        self.s.connect(sock_path)
+        self._buf = bytearray()
+        self._enumerate_cdc()
+
+    def close(self):
+        self.s.close()
+
+    def _send_msg(self, mtype: int, ep: int, payload: bytes = b""):
+        self.s.sendall(struct.pack("<BBH", mtype, ep, len(payload)) + payload)
+
+    def _recv_exact(self, n: int) -> bytes:
+        out = bytearray()
+        while len(out) < n:
+            chunk = self.s.recv(n - len(out))
+            if not chunk:
+                raise EOFError("QEMU USB socket closed")
+            out.extend(chunk)
+        return bytes(out)
+
+    def _recv_expect(self, expected: int) -> bytes:
+        while True:
+            t, ep, length = struct.unpack("<BBH", self._recv_exact(4))
+            pay = self._recv_exact(length) if length else b""
+            if t == MSG_CONNECT:
+                continue
+            if t != expected:
+                raise RuntimeError(f"Unexpected USB msg 0x{t:02x} ep={ep} len={len(pay)}")
+            return pay
+
+    def _ctrl_in(self, rt: int, req: int, val: int, idx: int, length: int) -> bytes:
+        self._send_msg(MSG_SETUP, 0, struct.pack("<BBHHH", rt, req, val, idx, length))
+        out = bytearray()
+        while len(out) < length:
+            pkt = self._recv_expect(MSG_EP0_IN)
+            out.extend(pkt)
+            if len(pkt) < 64:
+                break
+        return bytes(out)
+
+    def _ctrl_out(self, rt: int, req: int, val: int, idx: int, data: bytes = b""):
+        self._send_msg(MSG_SETUP, 0, struct.pack("<BBHHH", rt, req, val, idx, len(data)))
+        if data:
+            self._send_msg(MSG_EP0_OUT, 0, data)
+        self._recv_expect(MSG_EP0_IN)
+
+    def _enumerate_cdc(self):
+        self._send_msg(MSG_BUS_RESET, 0)
+        dev = self._ctrl_in(0x80, 0x06, 0x0100, 0, 18)
+        vid, pid = struct.unpack_from("<HH", dev, 8)
+        if vid != 0x0A17 or pid != 0x006E:
+            raise RuntimeError(f"Expected CDC-ACM 0x0A17:0x006E, got 0x{vid:04x}:0x{pid:04x}")
+        self._ctrl_out(0x00, 0x05, 7, 0)
+        self._ctrl_out(0x00, 0x09, 1, 0)
+        self._ctrl_out(0x21, 0x20, 0, 0, struct.pack("<IBBB", 115200, 0, 0, 8))
+        self._ctrl_out(0x21, 0x22, 0x0003, 0)
+
+    def write(self, data: bytes):
+        for off in range(0, len(data), 512):
+            self._send_msg(MSG_BULK_OUT, 2, data[off:off + 512])
+
+    def read_chunk(self) -> bytes:
+        return self._recv_expect(MSG_BULK_IN)
+
+    def read_line(self) -> bytes:
+        while b"\n" not in self._buf:
+            self._buf.extend(self.read_chunk())
+        idx = self._buf.index(b"\n") + 1
+        line = bytes(self._buf[:idx])
+        del self._buf[:idx]
+        return line
+
+    def read_exact(self, n: int) -> bytes:
+        while len(self._buf) < n:
+            self._buf.extend(self.read_chunk())
+        out = bytes(self._buf[:n])
+        del self._buf[:n]
+        return out
+
+
+class PosixSerialTransport:
+    """Zero-dependency POSIX /dev/ttyACM0 raw serial transport."""
+
+    def __init__(self, port: str, timeout: float = 10.0):
+        self.fd = os.open(port, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+        self.timeout = timeout
+        self._buf = bytearray()
+        attrs = termios.tcgetattr(self.fd)
+        attrs[0] = 0
+        attrs[1] = 0
+        attrs[2] = termios.CS8 | termios.CREAD | termios.CLOCAL
+        attrs[3] = 0
+        attrs[4] = termios.B115200
+        attrs[5] = termios.B115200
+        attrs[6][termios.VMIN] = 1
+        attrs[6][termios.VTIME] = 0
+        termios.tcsetattr(self.fd, termios.TCSANOW, attrs)
+
+    def close(self):
+        os.close(self.fd)
+
+    def write(self, data: bytes):
+        view = memoryview(data)
+        sent = 0
+        while sent < len(data):
+            _, w, _ = select.select([], [self.fd], [], self.timeout)
+            if not w:
+                raise TimeoutError("Serial write timeout")
+            sent += os.write(self.fd, view[sent:])
+
+    def read_chunk(self) -> bytes:
+        r, _, _ = select.select([self.fd], [], [], self.timeout)
+        if not r:
+            raise TimeoutError("Serial read timeout")
+        data = os.read(self.fd, 4096)
+        if not data:
+            raise EOFError("Serial port closed")
+        return data
+
+    def read_line(self) -> bytes:
+        while b"\n" not in self._buf:
+            self._buf.extend(self.read_chunk())
+        idx = self._buf.index(b"\n") + 1
+        line = bytes(self._buf[:idx])
+        del self._buf[:idx]
+        return line
+
+    def read_exact(self, n: int) -> bytes:
+        while len(self._buf) < n:
+            self._buf.extend(self.read_chunk())
+        out = bytes(self._buf[:n])
+        del self._buf[:n]
+        return out
+
+
+def cmd_single(tr, line: str) -> str:
+    tr.write((line + "\n").encode("utf-8"))
+    return tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
+
+
+def cmd_ls(tr, directory: str):
+    tr.write(f"!ls {directory}\n".encode("utf-8"))
+    hdr = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
+    print(hdr)
+    if not hdr.startswith("OK "):
+        return 1
+    while True:
+        ln = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
+        if ln == "END":
+            break
+        print(ln)
+    return 0
+
+
+def cmd_cat(tr, path: str):
+    tr.write(f"!cat {path}\n".encode("utf-8"))
+    hdr = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
+    if not hdr.startswith("OK "):
+        print(hdr, file=sys.stderr)
+        return 1
+    nbytes = int(hdr.split()[1])
+    data = tr.read_exact(nbytes)
+    tail = tr.read_line()  # \r\n
+    end = tr.read_line().decode("utf-8", "replace").strip()
+    if end != "END":
+        print(f"Warning: expected END, got {end!r} (tail={tail!r})", file=sys.stderr)
+    sys.stdout.buffer.write(data)
+    sys.stdout.buffer.flush()
+    return 0
+
+
+def cmd_upload(tr, local_path: str, sd_path: str, reload_ui: bool):
+    with open(local_path, "rb") as f:
+        data = f.read()
+    resp = cmd_single(tr, f"!put {sd_path} {len(data)}")
+    if not resp.startswith("READY "):
+        print(resp, file=sys.stderr)
+        return 1
+    tr.write(data)
+    done = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
+    print(done)
+    if not done.startswith("OK:"):
+        return 1
+    if reload_ui:
+        print(cmd_single(tr, "!reload"))
+    return 0
+
+
+def cmd_repl(tr):
+    print("Connected to PENTAX K10D PentH4X USB CDC-ACM Lua 5.4 REPL (Ctrl-D to exit, !help for commands)")
+    while True:
+        try:
+            line = input("k10d> ")
+        except EOFError:
+            print()
+            return 0
+        if not line.strip():
+            continue
+        if line.strip().startswith("!ls"):
+            parts = line.strip().split(None, 1)
+            cmd_ls(tr, parts[1] if len(parts) > 1 else "C:\\")
+        elif line.strip().startswith("!cat "):
+            cmd_cat(tr, line.strip().split(None, 1)[1])
+        else:
+            print(cmd_single(tr, line))
+
+
+def main():
+    p = argparse.ArgumentParser(description="Pentax K10D PentH4X USB CDC-ACM CLI")
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--sock", help="QEMU FRN_USB_SOCK unix socket path")
+    g.add_argument("--port", help="Real K10D CDC-ACM serial device (e.g. /dev/ttyACM0)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("info")
+    sp_ls = sub.add_parser("ls")
+    sp_ls.add_argument("dir", nargs="?", default="C:\\")
+    sp_cat = sub.add_parser("cat")
+    sp_cat.add_argument("path")
+    sp_up = sub.add_parser("upload")
+    sp_up.add_argument("local_file")
+    sp_up.add_argument("sd_path")
+    sp_up.add_argument("--reload", action="store_true")
+    sp_run = sub.add_parser("run")
+    sp_run.add_argument("sd_path")
+    sub.add_parser("reload")
+    sp_ex = sub.add_parser("exec")
+    sp_ex.add_argument("lua")
+    sp_md = sub.add_parser("mode")
+    sp_md.add_argument("target", choices=["cdc", "msc", "off"])
+    sub.add_parser("repl")
+
+    args = p.parse_args()
+    tr = QemuUsbCdcTransport(args.sock) if args.sock else PosixSerialTransport(args.port)
+    try:
+        if args.cmd == "info":
+            print(cmd_single(tr, "!info"))
+            return 0
+        if args.cmd == "ls":
+            return cmd_ls(tr, args.dir)
+        if args.cmd == "cat":
+            return cmd_cat(tr, args.path)
+        if args.cmd == "upload":
+            return cmd_upload(tr, args.local_file, args.sd_path, args.reload)
+        if args.cmd == "run":
+            print(cmd_single(tr, f"!run {args.sd_path}"))
+            return 0
+        if args.cmd == "reload":
+            print(cmd_single(tr, "!reload"))
+            return 0
+        if args.cmd == "exec":
+            print(cmd_single(tr, args.lua))
+            return 0
+        if args.cmd == "mode":
+            if args.target == "off":
+                print(cmd_single(tr, "cam.usb_mode('off')"))
+            else:
+                print(cmd_single(tr, f"!mode {args.target}"))
+            return 0
+        if args.cmd == "repl":
+            return cmd_repl(tr)
+    finally:
+        tr.close()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

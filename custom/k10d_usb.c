@@ -17,6 +17,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <string.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include "lua.h"
 #include "lauxlib.h"
@@ -158,11 +159,16 @@ static struct {
     uint8_t  cdc_line_coding[7];
     uint16_t cdc_ctrl_line_state;
 
-    /* CDC-ACM line accumulator & TX staging */
+    /* CDC-ACM line accumulator, raw !put uploader, & TX staging */
     char     cdc_rx_line[512];
     uint16_t cdc_rx_pos;
     char     cdc_tx_buf[2048];
     uint16_t cdc_tx_len;
+    uint8_t  cdc_put_active;
+    char     cdc_put_path[64];
+    uint32_t cdc_put_total;
+    uint32_t cdc_put_got;
+    uint8_t *cdc_put_buf;
     uint8_t  cdc_pending_mode_switch;
     k10d_usb_mode_t cdc_next_mode;
 
@@ -719,24 +725,203 @@ static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
 
 /* ===== USB CDC-ACM Virtual Serial & Live Lua 5.4 REPL ===== */
 
-void k10d_usb_cdc_write(const char *data, size_t len)
-{
-    if (!data || len == 0u) return;
-    if (g_u.cdc_tx_len + len >= sizeof(g_u.cdc_tx_buf)) {
-        len = sizeof(g_u.cdc_tx_buf) - 1u - g_u.cdc_tx_len;
-    }
-    if (len > 0u) {
-        memcpy(g_u.cdc_tx_buf + g_u.cdc_tx_len, data, len);
-        g_u.cdc_tx_len += (uint16_t)len;
-    }
-}
-
 static void cdc_flush_tx(void)
 {
     if (g_u.cdc_tx_len > 0u) {
         usb_ep1_send((const uint8_t *)g_u.cdc_tx_buf, g_u.cdc_tx_len);
         g_u.cdc_tx_len = 0;
     }
+}
+
+void k10d_usb_cdc_write(const char *data, size_t len)
+{
+    if (!data || len == 0u) return;
+    while (len > 0u) {
+        size_t space = sizeof(g_u.cdc_tx_buf) - 1u - g_u.cdc_tx_len;
+        if (space == 0u) {
+            cdc_flush_tx();
+            space = sizeof(g_u.cdc_tx_buf) - 1u;
+        }
+        size_t take = len < space ? len : space;
+        memcpy(g_u.cdc_tx_buf + g_u.cdc_tx_len, data, take);
+        g_u.cdc_tx_len += (uint16_t)take;
+        data += take;
+        len -= take;
+    }
+}
+
+static void cdc_put_abort(void)
+{
+    if (g_u.cdc_put_buf) {
+        free(g_u.cdc_put_buf);
+        g_u.cdc_put_buf = NULL;
+    }
+    g_u.cdc_put_active = 0;
+    g_u.cdc_put_total = 0;
+    g_u.cdc_put_got = 0;
+}
+
+static void cdc_cmd_ls(lua_State *L, const char *dir)
+{
+    if (!L) {
+        k10d_usb_cdc_write("ERR: Lua state not ready\r\n", 26u);
+        return;
+    }
+    if (!dir || *dir == '\0') dir = "C:\\";
+    lua_getglobal(L, "cam");
+    if (!lua_istable(L, -1)) { lua_pop(L, 1); k10d_usb_cdc_write("ERR: no cam\r\n", 13u); return; }
+    lua_getfield(L, -1, "list_dir");
+    lua_pushstring(L, dir);
+    lua_pushstring(L, "*.*");
+    lua_pushboolean(L, 0);
+    if (lua_pcall(L, 3, 1, 0) != LUA_OK) {
+        const char *e = lua_tostring(L, -1);
+        k10d_usb_cdc_write("ERR: ", 5u);
+        if (e) k10d_usb_cdc_write(e, strlen(e));
+        k10d_usb_cdc_write("\r\n", 2u);
+        lua_pop(L, 2);
+        return;
+    }
+    int n = (int)lua_rawlen(L, -1);
+    char line[128];
+    int hdr = snprintf(line, sizeof(line), "OK %d %s\r\n", n, dir);
+    if (hdr > 0) k10d_usb_cdc_write(line, (size_t)hdr);
+    for (int i = 1; i <= n; i++) {
+        lua_rawgeti(L, -1, i);
+        lua_getfield(L, -1, "name");
+        const char *nm = lua_tostring(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, -1, "size");
+        long sz = (long)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, -1, "is_dir");
+        int isd = lua_toboolean(L, -1);
+        lua_pop(L, 2);
+        int m = isd ? snprintf(line, sizeof(line), "<DIR>   %s\r\n", nm ? nm : "")
+                    : snprintf(line, sizeof(line), "%7ld %s\r\n", sz, nm ? nm : "");
+        if (m > 0) k10d_usb_cdc_write(line, (size_t)m);
+    }
+    k10d_usb_cdc_write("END\r\n", 5u);
+    lua_pop(L, 2);
+}
+
+static void cdc_cmd_cat(lua_State *L, const char *path)
+{
+    if (!L || !path || *path == '\0') {
+        k10d_usb_cdc_write("ERR: usage !cat <path>\r\n", 24u);
+        return;
+    }
+    lua_getglobal(L, "cam");
+    lua_getfield(L, -1, "read_sd_file");
+    lua_pushstring(L, path);
+    if (lua_pcall(L, 1, 1, 0) != LUA_OK) {
+        const char *e = lua_tostring(L, -1);
+        k10d_usb_cdc_write("ERR: ", 5u);
+        if (e) k10d_usb_cdc_write(e, strlen(e));
+        k10d_usb_cdc_write("\r\n", 2u);
+        lua_pop(L, 2);
+        return;
+    }
+    if (lua_isnil(L, -1)) {
+        k10d_usb_cdc_write("ERR: not found\r\n", 16u);
+        lua_pop(L, 2);
+        return;
+    }
+    size_t len = 0;
+    const char *data = lua_tolstring(L, -1, &len);
+    char hdr[64];
+    int n = snprintf(hdr, sizeof(hdr), "OK %u\r\n", (unsigned)len);
+    if (n > 0) k10d_usb_cdc_write(hdr, (size_t)n);
+    if (data && len > 0u) k10d_usb_cdc_write(data, len);
+    k10d_usb_cdc_write("\r\nEND\r\n", 7u);
+    lua_pop(L, 2);
+}
+
+static void cdc_cmd_run(lua_State *L, const char *path)
+{
+    if (!L || !path || *path == '\0') {
+        k10d_usb_cdc_write("ERR: usage !run <path>\r\n", 24u);
+        return;
+    }
+    lua_getglobal(L, "cam");
+    lua_getfield(L, -1, "run_sd_script");
+    lua_pushstring(L, path);
+    if (lua_pcall(L, 1, 2, 0) != LUA_OK) {
+        const char *e = lua_tostring(L, -1);
+        k10d_usb_cdc_write("ERR: ", 5u);
+        if (e) k10d_usb_cdc_write(e, strlen(e));
+        k10d_usb_cdc_write("\r\n", 2u);
+        lua_pop(L, 2);
+        return;
+    }
+    int ok = lua_toboolean(L, -2);
+    if (ok) {
+        char buf[96];
+        int n = snprintf(buf, sizeof(buf), "OK: ran %s\r\n", path);
+        if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+    } else {
+        const char *e = lua_tostring(L, -1);
+        k10d_usb_cdc_write("ERR: ", 5u);
+        if (e) k10d_usb_cdc_write(e, strlen(e));
+        k10d_usb_cdc_write("\r\n", 2u);
+    }
+    lua_pop(L, 3);
+}
+
+static void cdc_cmd_reload(lua_State *L)
+{
+    if (!L) {
+        k10d_usb_cdc_write("ERR: Lua state not ready\r\n", 26u);
+        return;
+    }
+    static const char *const paths[2] = { "C:\\LUA\\MENU.LUA", "C:\\MENU.LUA" };
+    for (int i = 0; i < 2; i++) {
+        lua_getglobal(L, "cam");
+        lua_getfield(L, -1, "run_sd_script");
+        lua_pushstring(L, paths[i]);
+        if (lua_pcall(L, 1, 2, 0) == LUA_OK && lua_toboolean(L, -2)) {
+            char buf[96];
+            int n = snprintf(buf, sizeof(buf), "OK: reloaded %s\r\n", paths[i]);
+            if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+            lua_pop(L, 3);
+            return;
+        }
+        lua_pop(L, 3);
+    }
+    lua_getglobal(L, "cam");
+    lua_getfield(L, -1, "reload_default_ui");
+    if (lua_pcall(L, 0, 2, 0) == LUA_OK && lua_toboolean(L, -2)) {
+        k10d_usb_cdc_write("OK: reloaded ROM default UI\r\n", 29u);
+    } else {
+        const char *e = lua_tostring(L, -1);
+        k10d_usb_cdc_write("ERR: ", 5u);
+        if (e) k10d_usb_cdc_write(e, strlen(e));
+        k10d_usb_cdc_write("\r\n", 2u);
+    }
+    lua_pop(L, 3);
+}
+
+static void cdc_finish_put(lua_State *L)
+{
+    int ok = 0;
+    if (L && g_u.cdc_put_buf) {
+        lua_getglobal(L, "cam");
+        lua_getfield(L, -1, "write_sd_file");
+        lua_pushstring(L, g_u.cdc_put_path);
+        lua_pushlstring(L, (const char *)g_u.cdc_put_buf, g_u.cdc_put_total);
+        if (lua_pcall(L, 2, 1, 0) == LUA_OK) {
+            ok = lua_toboolean(L, -1);
+        }
+        lua_pop(L, 2);
+    }
+    char buf[128];
+    int n = ok
+        ? snprintf(buf, sizeof(buf), "OK: wrote %u B -> %s\r\n",
+                   (unsigned)g_u.cdc_put_total, g_u.cdc_put_path)
+        : snprintf(buf, sizeof(buf), "ERR: write failed -> %s\r\n", g_u.cdc_put_path);
+    cdc_put_abort();
+    if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+    cdc_flush_tx();
 }
 
 static int l_usb_cdc_print(lua_State *L)
@@ -762,6 +947,21 @@ static void cdc_exec_line(lua_State *L, const char *line)
         cdc_flush_tx();
         return;
     }
+    if (strcmp(line, "!help") == 0) {
+        static const char k_help[] =
+            "K10D PentH4X USB CDC-ACM Commands:\r\n"
+            "  !info                 Device/SD/USB counters\r\n"
+            "  !ls [dir]             List SD directory (default C:\\)\r\n"
+            "  !cat <path>           Read SD file\r\n"
+            "  !put <path> <bytes>   Upload raw bytes to SD file\r\n"
+            "  !run <path>           Execute Lua script from SD\r\n"
+            "  !reload               Hot-reload MENU.LUA or ROM UI\r\n"
+            "  !mode <cdc|msc>       Switch USB class live\r\n"
+            "  =<expr> | <lua>       Evaluate Lua 5.4 live\r\n";
+        k10d_usb_cdc_write(k_help, sizeof(k_help) - 1u);
+        cdc_flush_tx();
+        return;
+    }
     if (strcmp(line, "!info") == 0) {
         char buf[192];
         int n = snprintf(buf, sizeof(buf),
@@ -770,6 +970,73 @@ static void cdc_exec_line(lua_State *L, const char *line)
                          (unsigned)(usb_sd_sector_count() / 2048u),
                          (unsigned)g_u.rx_pkts, (unsigned)g_u.tx_pkts, (unsigned)g_u.cdc_cmds);
         if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!ls") == 0 || strncmp(line, "!ls ", 4) == 0) {
+        const char *arg = (line[3] == ' ') ? line + 4 : "C:\\";
+        while (*arg == ' ') arg++;
+        cdc_cmd_ls(L, arg);
+        cdc_flush_tx();
+        return;
+    }
+    if (strncmp(line, "!cat ", 5) == 0) {
+        const char *arg = line + 5;
+        while (*arg == ' ') arg++;
+        cdc_cmd_cat(L, arg);
+        cdc_flush_tx();
+        return;
+    }
+    if (strncmp(line, "!run ", 5) == 0) {
+        const char *arg = line + 5;
+        while (*arg == ' ') arg++;
+        cdc_cmd_run(L, arg);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!reload") == 0) {
+        cdc_cmd_reload(L);
+        cdc_flush_tx();
+        return;
+    }
+    if (strncmp(line, "!put ", 5) == 0) {
+        const char *p = line + 5;
+        while (*p == ' ') p++;
+        const char *sp = strchr(p, ' ');
+        if (!sp || sp == p) {
+            k10d_usb_cdc_write("ERR: usage !put <path> <bytes>\r\n", 32u);
+            cdc_flush_tx();
+            return;
+        }
+        size_t plen = (size_t)(sp - p);
+        if (plen >= sizeof(g_u.cdc_put_path)) plen = sizeof(g_u.cdc_put_path) - 1u;
+        while (*sp == ' ') sp++;
+        unsigned long nbytes = 0;
+        while (*sp >= '0' && *sp <= '9') {
+            nbytes = nbytes * 10ul + (unsigned long)(*sp - '0');
+            if (nbytes > 65536ul) break;
+            sp++;
+        }
+        if (nbytes == 0ul || nbytes > 65536ul) {
+            k10d_usb_cdc_write("ERR: size must be 1..65536\r\n", 28u);
+            cdc_flush_tx();
+            return;
+        }
+        cdc_put_abort();
+        g_u.cdc_put_buf = (uint8_t *)malloc((size_t)nbytes);
+        if (!g_u.cdc_put_buf) {
+            k10d_usb_cdc_write("ERR: out of memory\r\n", 20u);
+            cdc_flush_tx();
+            return;
+        }
+        memcpy(g_u.cdc_put_path, p, plen);
+        g_u.cdc_put_path[plen] = '\0';
+        g_u.cdc_put_total = (uint32_t)nbytes;
+        g_u.cdc_put_got = 0;
+        g_u.cdc_put_active = 1u;
+        char rdy[64];
+        int n = snprintf(rdy, sizeof(rdy), "READY %u\r\n", (unsigned)nbytes);
+        if (n > 0) k10d_usb_cdc_write(rdy, (size_t)n);
         cdc_flush_tx();
         return;
     }
@@ -843,8 +1110,20 @@ static void cdc_exec_line(lua_State *L, const char *line)
 
 static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
 {
-    for (uint32_t i = 0; i < len; i++) {
-        char c = (char)pkt[i];
+    uint32_t i = 0;
+    while (i < len) {
+        if (g_u.cdc_put_active) {
+            uint32_t rem = g_u.cdc_put_total - g_u.cdc_put_got;
+            uint32_t take = (len - i) < rem ? (len - i) : rem;
+            memcpy(g_u.cdc_put_buf + g_u.cdc_put_got, pkt + i, take);
+            g_u.cdc_put_got += take;
+            i += take;
+            if (g_u.cdc_put_got >= g_u.cdc_put_total) {
+                cdc_finish_put(L);
+            }
+            continue;
+        }
+        char c = (char)pkt[i++];
         if (c == '\r' || c == '\n') {
             if (g_u.cdc_rx_pos > 0u) {
                 g_u.cdc_rx_line[g_u.cdc_rx_pos] = '\0';
@@ -879,6 +1158,7 @@ void k10d_usb_init(k10d_usb_mode_t initial_mode)
 
 void k10d_usb_set_mode(k10d_usb_mode_t mode)
 {
+    cdc_put_abort();
     usb_hdc_disconnect();
     g_u.mode = mode;
     g_u.cdc_rx_pos = 0;
