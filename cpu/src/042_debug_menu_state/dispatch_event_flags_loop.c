@@ -19,6 +19,7 @@
 #include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 #include "console_uart.h"
+#include "shooting_sensor_cfg_ops.h"
 
 /* WARNING: Instruction at (ram,0x1039e1d2) overlaps instruction at (ram,0x1039e1d0)
     */

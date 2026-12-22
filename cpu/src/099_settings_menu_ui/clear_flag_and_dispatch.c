@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "img_proc_subsys_mgr.h"
+#include "shooting_sensor_cfg_ops.h"
 
 void clear_flag_and_dispatch(cls_1059dd24 *param_1,uint32_t param_2)
 

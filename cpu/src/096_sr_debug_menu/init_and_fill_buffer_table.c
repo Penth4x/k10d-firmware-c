@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_sensor_cfg_ops.h"
 
 /* WARNING: Instruction at (ram,0x1040e49c) overlaps instruction at (ram,0x1040e49a)
     */

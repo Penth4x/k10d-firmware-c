@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_sensor_cfg_ops.h"
 
 void populate_menu_item_strings(int param_1)
 

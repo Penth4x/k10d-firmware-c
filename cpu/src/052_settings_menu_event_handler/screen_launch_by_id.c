@@ -20,6 +20,7 @@
 #include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
+#include "shooting_sensor_cfg_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

@@ -28,6 +28,7 @@
 #include "ui_mode_subsys_mgr.h"
 #include "irq_driver_base.h"
 #include "shooting_mode_ctrl.h"
+#include "shooting_sensor_cfg_ops.h"
 
 /* @k10d cls_1059c10c_new @ 0x10412a46
  * name: verified (structural evidence: heap_alloc(0x15d4) when NULL; stores vtable 0x1059c10c; returns param_1)

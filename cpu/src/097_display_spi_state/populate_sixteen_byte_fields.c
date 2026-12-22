@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_sensor_cfg_ops.h"
 
 void populate_sixteen_byte_fields(int param_1,uint32_t param_2,uint32_t param_3,void *param_4)
 

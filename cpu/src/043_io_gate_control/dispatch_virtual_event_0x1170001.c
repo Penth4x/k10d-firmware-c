@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_sensor_cfg_ops.h"
 
 void dispatch_virtual_event_0x1170001(int param_1)
 

@@ -18,6 +18,7 @@
 #include "img_proc_subsys_mgr.h"
 #include "gui_numeric.h"
 #include "ui_screen_base.h"
+#include "shooting_sensor_cfg_ops.h"
 
 uint32_t build_menu_with_three_items(cls_1059dd24 *param_1)
 
