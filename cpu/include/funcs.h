@@ -3190,12 +3190,6 @@ uint32_t initialize_0x80_byte_record(void *expected_name, void *payload_src, uin
 uint32_t init_lens_update_context_10537c34(uint8_t *param_1, uint32_t param_x1);
 int run_sequential_update_steps(char *ctx);
 int validate_update_parameter_block(uint8_t *cfg);
-int try_primary_then_fallback_loader(void *param_1);
-uint32_t alloc_lens_fw_update_ctx(void *param_1);
-uint32_t free_lens_update_lists(void *param_1);
-int process_unhandled_list_entries(void *param_1);
-int allocate_and_link_event_node_105382e4(int param_1,ushort param_2,int *param_3,void *param_4);
-int decrement_lens_update_step(uint16_t param_1,int *param_2);
 ulonglong compare_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
 ulonglong add_two_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
 uint compare_signed_fixed_point(uint param_1,uint param_2);
@@ -4995,8 +4989,6 @@ void FUN_104dfefc(int param_1);
 uint32_t return_1_stub_104e02c4(void);
 void FUN_104e02d0(uint32_t *param_1);
 void FUN_104e031a(int *param_1,int param_2);
-uint32_t FUN_105385ea(int param_1,int param_2,int *param_3,int *param_4);
-#define FUN_1054534e(d, s, n) ((void)strncpy((char *)(d), (const char *)(s), (size_t)(n)))
 /* recovered from the original code region (add_recovered_functions.py) */
 void transform_and_copy_six_words(int param_1,int param_2);
 void copy_two_word_block_via_helper(int param_1, uint32_t param_x1);
@@ -5004,6 +4996,7 @@ void copy_two_word_blocks_via_helper(int param_1, uint32_t param_x1);
 /* recovered from the original code region (add_recovered_functions.py) */
 /* recovered from the original code region (add_recovered_functions.py) */
 /* recovered from the original code region (add_recovered_functions.py) */
+#define FUN_1054534e(d, s, n) ((void)strncpy((char *)(d), (const char *)(s), (size_t)(n)))
 /* recovered from the original code region (add_recovered_functions.py) */
 /* recovered from the original code region (add_recovered_functions.py) */
 void transform_and_store_vector_10375ec0(int param_1,int param_2);

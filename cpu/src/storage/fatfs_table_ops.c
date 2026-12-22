@@ -4,6 +4,7 @@
 #include "funcs.h"
 #include "fatfs_table_ops.h"
 #include "fatfs_dirent_ops.h"
+#include "fatfs_ctx_ops.h"
 
 /* @k10d reset_lens_update_context @ 0x1053e552
  * name: model (proposed by the local model from the decompile, confidence 0.65)

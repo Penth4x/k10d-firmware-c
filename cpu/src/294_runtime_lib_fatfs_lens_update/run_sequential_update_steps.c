@@ -20,6 +20,7 @@
 #include "funcs.h"
 #include "fatfs_sector_ops.h"
 #include "fatfs_node_ops.h"
+#include "fatfs_ctx_ops.h"
 
 int run_sequential_update_steps(char *ctx)
 

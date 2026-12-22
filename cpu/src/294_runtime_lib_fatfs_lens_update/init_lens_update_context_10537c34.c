@@ -8,6 +8,7 @@
 #include "funcs.h"
 #include "fatfs_sector_ops.h"
 #include "fatfs_node_ops.h"
+#include "fatfs_ctx_ops.h"
 
 uint32_t init_lens_update_context_10537c34(uint8_t *param_1, uint32_t param_x1)
 

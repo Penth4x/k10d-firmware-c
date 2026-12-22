@@ -21,6 +21,7 @@
 #include "funcs.h"
 #include "sdfs_node_pool.h"
 #include "fatfs_dirent_ops.h"
+#include "fatfs_ctx_ops.h"
 int fatfs_opendir(uint32_t param_1,int param_2)
 
 {
