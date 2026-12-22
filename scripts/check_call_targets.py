@@ -236,30 +236,98 @@ def _extend_stock_extent(data: bytes, sva: int, init_len: int, sorted_vas: list,
         if off < 0 or off >= len(data):
             break
         max_tgt = end
+        terminated = False
+        bcc_to_end = False
         p = off
-        while p + 8 <= eoff:
+        while p + 2 <= eoff:
             hi, lo = data[p], data[p + 1]
-            if hi == 0x9F and (lo & 0xF0) == 0x80:
+            if hi == 0x9F and (lo & 0xF0) == 0x80 and p + 6 <= eoff:
                 reg = lo & 0x0F
-                nhi, nlo = data[p + 6], data[p + 7]
-                if nhi in (0x97, 0x9F) and nlo == reg:
-                    imm = struct.unpack(">I", data[p + 2:p + 6])[0]
-                    if end <= imm < cap and (imm & 1) == 0:
-                        toff = imm - base
-                        if 0 <= toff + 2 <= len(data) and not _is_fr30_prologue(data[toff], data[toff + 1]):
-                            idx = bisect.bisect_right(sorted_vas, imm)
-                            nxt = sorted_vas[idx] if idx < len(sorted_vas) else min(imm + 0x20, cap)
-                            if nxt > max_tgt:
-                                max_tgt = min(nxt, cap)
+                if p + 8 <= eoff:
+                    nhi, nlo = data[p + 6], data[p + 7]
+                    if nhi in (0x97, 0x9F) and nlo == reg:
+                        imm = struct.unpack(">I", data[p + 2:p + 6])[0]
+                        if end <= imm < cap and (imm & 1) == 0:
+                            toff = imm - base
+                            if 0 <= toff + 2 <= len(data) and not _is_fr30_prologue(data[toff], data[toff + 1]):
+                                idx = bisect.bisect_right(sorted_vas, imm)
+                                nxt = sorted_vas[idx] if idx < len(sorted_vas) else min(imm + 0x20, cap)
+                                if nxt > max_tgt:
+                                    max_tgt = min(nxt, cap)
+                terminated = False
                 p += 6
             elif hi == 0x9B and p + 4 <= eoff:
+                terminated = False
                 p += 4
-            else:
+            elif (hi == 0x97 and (lo == 0x20 or (lo & 0xF0) == 0x00)) or (hi == 0x9F and lo == 0x91) or hi == 0xE0:
+                terminated = True
                 p += 2
+            elif (hi == 0x9F and (lo == 0x20 or (lo & 0xF0) == 0x00)) or hi == 0xF0:
+                terminated = True
+                p += 4
+            elif 0xE1 <= hi <= 0xEF:
+                disp = lo if lo < 128 else lo - 256
+                if (base + p + 2) + disp * 2 == end:
+                    bcc_to_end = True
+                terminated = False
+                p += 2
+            elif 0xF1 <= hi <= 0xFF:
+                disp = lo if lo < 128 else lo - 256
+                if (base + p + 2) + disp * 2 == end:
+                    bcc_to_end = True
+                terminated = False
+                p += 4
+            elif (hi & 0xF8) == 0xD8 or (hi == 0x9F and (lo & 0xF0) == 0x10):
+                terminated = False
+                p += 4
+            elif (hi == 0x9F and lo == 0xA0) or (hi == 0x00 and lo == 0x00):
+                p += 2
+            else:
+                terminated = False
+                p += 2
+        # Extend across a Ghidra-split non-prologue continuation when [sva, end)
+        # either falls straight through without an unconditional terminator (and
+        # without ending in 0x0000 padding) — e.g. REALOS multi-entry asm
+        # 0x1000e59c/e644/e758 — or has a conditional branch directly targeting
+        # `end` (e.g. 0x1000f6b4/fc60 if/else splits).
+        ended_in_zero_pad = (eoff - off >= 2 and data[eoff - 2] == 0x00 and data[eoff - 1] == 0x00)
+        if ((not terminated and not ended_in_zero_pad) or bcc_to_end) and end < cap:
+            toff = end - base
+            if (0 <= toff + 2 <= len(data)
+                    and not (data[toff] == 0x00 and data[toff + 1] == 0x00)
+                    and not _is_fr30_prologue(data[toff], data[toff + 1])):
+                idx = bisect.bisect_right(sorted_vas, end)
+                if idx < len(sorted_vas):
+                    nxt = sorted_vas[idx]
+                    if nxt > max_tgt:
+                        max_tgt = min(nxt, cap)
         if max_tgt <= end:
             break
         end = max_tgt
     return end - sva
+
+
+def _is_bare_ret_epilogue(data: bytes, va: int, base: int = 0x10000000) -> bool:
+    """Return True iff `va` in `data` begins with `ret` (0x97 0x20) or `ret:d`
+    (0x9F 0x20) — a shared return epilogue (e.g. 0x10011a1e `ret`, 0x1000ff50
+    `ret:d; mov r0,r4`) targeted by compiler-emitted `bra`/`bra:d`/`jmp`/`jmp:d`."""
+    off = va - base
+    if off < 0 or off + 2 > len(data):
+        return False
+    return (data[off] in (0x97, 0x9F)) and data[off + 1] == 0x20
+
+
+def _is_uncond_branch_site(data: bytes, pc: int, base: int = 0x10000000) -> bool:
+    """Return True iff the instruction at `pc` in `data` is an unconditional
+    branch/jump (`bra` 0xE0, `bra:d` 0xF0, `jmp @rN` 0x97 0x0r, `jmp:d @rN`
+    0x9F 0x0r) rather than a real `call`/`call:d`."""
+    off = pc - base
+    if off < 0 or off + 2 > len(data):
+        return False
+    hi, lo = data[off], data[off + 1]
+    if hi in (0xE0, 0xF0):
+        return True
+    return (hi in (0x97, 0x9F)) and (lo & 0xF0) == 0x00
 
 
 def _is_shared_epilogue(data: bytes, va: int, base: int = 0x10000000) -> bool:
@@ -313,7 +381,7 @@ def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set, ba
                 # non-prologue shared frame-teardown epilogue (never a real call).
                 is_epilogue_jmp = False
                 if p + 8 <= end and data[p + 6] in (0x97, 0x9F) and data[p + 7] == (lo & 0x0F):
-                    if _is_shared_epilogue(data, imm, base=base):
+                    if _is_shared_epilogue(data, imm, base=base) or _is_bare_ret_epilogue(data, imm, base=base):
                         is_epilogue_jmp = True
                 if not is_epilogue_jmp:
                     out.add(imm)
@@ -820,7 +888,59 @@ def run_self_test(repo: Path):
     assert _extend_stock_extent(bytes(dth_rom), 0x104D0EB0, 0x10, dth_svas, base=0x104D0E50) == 10
     assert _scan_ldi32_fn_refs(bytes(dth_rom), 0x104D0EB0, 10, {0x104D0ED0}, base=0x104D0E50) == {0x104D0ED0}
 
-    print("check_call_targets --self-test: PASS (16/16: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards)")
+    # 17. Shared bare `ret` / `ret:d` epilogue reached via `bra`/`bra:d`/`jmp`
+    #     (modeled on RTOSKernelOps 0x10011a08 `bra:d 0x10011a1e; ldi:8 #0x10,r4`
+    #     and 0x1000feb6 `bra:d 0x1000ff50; addn2 #-16,r0` -> `ret:d; mov r0,r4`):
+    #     POSITIVE: bra/bra:d to bare `ret` or `ret:d` is a shared return epilogue.
+    #     NEGATIVE 1: genuine `call @r12` (0x97 0x1C) to a bare-ret stub is NOT an
+    #                 unconditional branch site -> stays strictly checked.
+    #     NEGATIVE 2: `bra:d` to a real prologue function is NOT a bare-ret epilogue
+    #                 -> genuine tail-call stays strictly checked.
+    ret_rom = bytearray(0x40)
+    ret_rom[0x00:0x04] = bytes([0xF0, 0x0E, 0xC1, 0x04])  # bra:d +0x1c -> +0x1e (`ret`); ldi:8 #0x10,r4
+    ret_rom[0x08:0x0A] = bytes([0x97, 0x1C])              # call @r12 (real call site)
+    ret_rom[0x10:0x14] = bytes([0xF0, 0x08, 0xA0, 0x00])  # bra:d -> +0x22 (`ret:d; mov r0,r4`)
+    ret_rom[0x1E:0x20] = bytes([0x97, 0x20])              # ret
+    ret_rom[0x22:0x26] = bytes([0x9F, 0x20, 0x8B, 0x04])  # ret:d; mov r0,r4
+    ret_rom[0x30:0x34] = bytes([0x17, 0x81, 0x97, 0x20])  # st rp,@-r15; ret (real prologue fn)
+    assert _is_uncond_branch_site(bytes(ret_rom), 0x10000000, base=0x10000000)
+    assert _is_bare_ret_epilogue(bytes(ret_rom), 0x1000001E, base=0x10000000)
+    assert _is_bare_ret_epilogue(bytes(ret_rom), 0x10000022, base=0x10000000)
+    assert not _is_uncond_branch_site(bytes(ret_rom), 0x10000008, base=0x10000000), "real call @r12 wrongly marked branch"
+    assert not _is_bare_ret_epilogue(bytes(ret_rom), 0x10000030, base=0x10000000), "real prologue fn wrongly marked bare ret"
+
+    # 18. Fall-through & forward `bcc` into Ghidra-split non-prologue continuation
+    #     (modeled on REALOS 0x1000e644 falling into 0x1000e64e and 0x1000fc60
+    #     `bne 0x1000fc94` falling into 0x1000fcb8), plus negative controls:
+    #     NEGATIVE 1: terminated (`ret` + 0x0000 pad) before non-prologue -> MUST NOT extend.
+    #     NEGATIVE 2: fall-through into real FR30 prologue (`st rp,@-r15`) -> MUST NOT extend.
+    ft_rom = bytearray(0x80)
+    # +0x00..+0x0A: `st rp,@-r15; ldi:32 #0x1000d4e2,r12; call @r12` -> falls through into +0x0A
+    ft_rom[0x00:0x0A] = bytes([0x17, 0x81, 0x9F, 0x8C, 0x10, 0x00, 0xD4, 0xE2, 0x97, 0x1C])
+    # +0x0A..+0x16: continuation `ldi:32 #0x1000d320,r12; call @r12; ld @r15+,rp; ret`
+    ft_rom[0x0A:0x16] = bytes([0x9F, 0x8C, 0x10, 0x00, 0xD3, 0x20, 0x97, 0x1C, 0x07, 0x81, 0x97, 0x20])
+    # +0x16..+0x18: 0x0000 alignment pad, then +0x18 non-prologue unrelated block
+    ft_rom[0x16:0x18] = bytes([0x00, 0x00])
+    ft_rom[0x18:0x1C] = bytes([0xC0, 0x14, 0x97, 0x20])
+    # +0x20..+0x28: `bne +0x06 (-> +0x28); bra:d +0x0c (-> +0x32); ldi:8 #0,r0`
+    ft_rom[0x20:0x28] = bytes([0xE3, 0x03, 0xF0, 0x06, 0xC0, 0x00, 0x9F, 0xA0])
+    # +0x28..+0x30: else block `ldi:8 #1,r0` falling into +0x30 merge tail `ret:d; nop`
+    ft_rom[0x28:0x30] = bytes([0xC0, 0x10, 0xC0, 0x20, 0xC0, 0x30, 0xC0, 0x40])
+    ft_rom[0x30:0x34] = bytes([0x9F, 0x20, 0x9F, 0xA0])
+    # +0x40..+0x44: fall-through into real prologue at +0x44 (`st rp,@-r15; ret`)
+    ft_rom[0x40:0x44] = bytes([0xC0, 0x14, 0xC0, 0x24])
+    ft_rom[0x44:0x48] = bytes([0x17, 0x81, 0x97, 0x20])
+    ft_svas = [0x10000000, 0x1000000A, 0x10000018, 0x10000020, 0x10000028, 0x10000030, 0x10000034, 0x10000040, 0x10000044, 0x10000048]
+    # Fall-through extends 0x00..0x0A -> 0x18 (stops at ret+pad, does NOT swallow +0x18!)
+    assert _extend_stock_extent(bytes(ft_rom), 0x10000000, 0x0A, ft_svas, base=0x10000000) == 0x18
+    # bcc-to-end extends 0x20..0x28 -> 0x30 -> 0x34 (swallows else + merge tail, stops at ret:d!)
+    assert _extend_stock_extent(bytes(ft_rom), 0x10000020, 0x08, ft_svas, base=0x10000000) == 0x14
+    # Negative control 1: terminated block (+0x0A..+0x18 ends with ret+0x0000) MUST NOT swallow +0x18
+    assert _extend_stock_extent(bytes(ft_rom), 0x1000000A, 0x0E, ft_svas, base=0x10000000) == 0x0E
+    # Negative control 2: fall-through hitting real FR30 prologue (+0x44) MUST NOT swallow +0x44
+    assert _extend_stock_extent(bytes(ft_rom), 0x10000040, 0x04, ft_svas, base=0x10000000) == 0x04
+
+    print("check_call_targets --self-test: PASS (18/18: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard)")
     return 0
 
 
@@ -982,7 +1102,13 @@ def main():
     s_direct = {}
     c_raw = {}
     for n in targets:
-        sd = {tgt for _, tgt, _, _ in S[n] if tgt is not None}
+        sd = set()
+        for ipc, tgt, _, _ in S[n]:
+            if tgt is None:
+                continue
+            if _is_uncond_branch_site(stock_bytes, ipc) and _is_bare_ret_epilogue(stock_bytes, tgt):
+                continue
+            sd.add(tgt)
         if any(tgt is None for _, tgt, _, _ in S[n]):
             sd |= _scan_ldi32_fn_refs(stock_bytes, stock_at[n][0], s_len[n], known_stock_vas)
         s_direct[n] = {
