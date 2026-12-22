@@ -1,114 +1,76 @@
-/* Target #179A: PrimeIspSub2260Driver (cls_105a2260, 0x10451706..0x10451792) verbatim consolidation (6 -> 1).
- * Consolidated from cpu/src/127_rtos_kernel_services/.
+/* Target #180 Phase B: PrimeIspSub2260Driver (cls_105a2260, 0x10 bytes, 6 methods).
+ * 0x10451706..0x10451792 — Service 200 (0xc8) Milbeaut M-4 PRIME ISP sub-block driver.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "irq_driver_base.h"
-#include "irq_dispatcher.h"
+#include "prime_isp_sub_2260_driver.h"
 
-/* @k10d cls_105a2260_new @ 0x10451706
- * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105a2260; returns param_1)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105a2260 (vtable 0x105a2260, 0x10 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105a2260; returns param_1
+/* @k10d prime_isp_sub2260_new @ 0x10451706
+ * name: verified (PrimeIspSub2260Driver ctor: heap_alloc(0x10) when NULL; vtables 0x105a2260 / 0x105a2290)
+ * unit: hardware
  * @end */
-
-cls_1059e2e0 * cls_105a2260_new(cls_105a2260 *param_1)
-
+PrimeIspSub2260Driver *prime_isp_sub2260_new(PrimeIspSub2260Driver *self)
 {
-  if ((param_1 != (cls_105a2260 *)0x0) ||
-     (param_1 = (cls_105a2260 *)heap_alloc((void *)0x10), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a2260/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a2290/*ROM*/;
-  }
-  return (cls_1059e2e0 *)param_1;
-}
-
-/* @k10d cls_105a2260_delete @ 0x10451746
- * name: verified (structural evidence: stores vtable 0x105a2260 to *this; heap_free(this) under (param_2 & 1))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105a2260 (vtable 0x105a2260): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105a2260 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_105a2260_delete(cls_105a2260 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_105a2260 *)0x0) {
-    param_1->field_0x4 = 0x105a2260/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a2290/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (PrimeIspSub2260Driver *)0) ||
+        (self = (PrimeIspSub2260Driver *)heap_alloc((void *)sizeof(PrimeIspSub2260Driver)),
+         self != (PrimeIspSub2260Driver *)0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable     = 0x105a2260U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a2290U/*ROM*/;
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d virtual_slot2_stub @ 0x10451788
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1 as virtual method slot 2 of class cls_105a2260.
- * summary:
- *   The function body consists solely of returning the integer 1. It is identified as
- *   virtual method slot 2 of class cls_105a2260, which derives from cls_1059e2e0. No other
- *   operations, memory accesses, or kernel calls are performed.
+/* @k10d prime_isp_sub2260_delete @ 0x10451746
+ * name: verified (PrimeIspSub2260Driver deleting dtor: resets vtables, destroys base, heap_free under flags&1)
+ * unit: hardware
  * @end */
-
-uint32_t virtual_slot2_stub(void)
-
+void prime_isp_sub2260_delete(PrimeIspSub2260Driver *self, uint32_t flags)
 {
-  return 1;
+    if (self != (PrimeIspSub2260Driver *)0) {
+        self->base.base.vtable     = 0x105a2260U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a2290U/*ROM*/;
+        irq_source_driver_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d virtual_slot3_return_one @ 0x1045178c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2260_vslot2_ok @ 0x10451788
+ * name: verified (PrimeIspSub2260Driver vslot[2] stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t virtual_slot3_return_one(void)
-
+uint32_t prime_isp_sub2260_vslot2_ok(void)
 {
-  return 1;
+    return 1U;
 }
 
-/* @k10d empty_stub_10451790 @ 0x10451790
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after virtual_slot3_return_one 0x1045178c)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub2260_vslot3_ok @ 0x1045178c
+ * name: verified (PrimeIspSub2260Driver vslot[3] stub returning 1)
+ * unit: hardware
  * @end */
-uint32_t empty_stub_10451790(uint32_t param_1)
+uint32_t prime_isp_sub2260_vslot3_ok(void)
 {
-  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+    return 1U;
 }
 
-/* @k10d call_virtual_slot_two_on_member_10451792 @ 0x10451792
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Invokes virtual method slot 2 of the object stored at offset 8 of the given object.
- * summary:
- *   Takes an object pointer in param_1, loads the member pointer at offset 8, and
- *   dispatches to virtual slot 2 of class cls_1059e408 via irq_source_slot_dispatch. This is
- *   a one-line wrapper that forwards a virtual call to an embedded sub-object. No other
- *   side effects are visible.
+/* @k10d prime_isp_sub2260_vslot4_noop @ 0x10451790
+ * name: verified (PrimeIspSub2260Driver vslot[4] bare-ret no-op)
+ * unit: hardware
  * @end */
-
-void call_virtual_slot_two_on_member_10451792(cls_105a2260 *param_1,uint32_t param_2)
-
+uint32_t prime_isp_sub2260_vslot4_noop(uint32_t self_raw)
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
-  return;
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
+}
+
+/* @k10d prime_isp_sub2260_on_irq @ 0x10451792
+ * name: verified (PrimeIspSub2260Driver IRQ slot forwarder to irq_source_slot_dispatch)
+ * unit: hardware
+ * @end */
+void prime_isp_sub2260_on_irq(PrimeIspSub2260Driver *self, uint32_t irq_mask)
+{
+    irq_source_slot_dispatch(&self->base.irq_slot, irq_mask);
 }

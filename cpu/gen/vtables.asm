@@ -4034,11 +4034,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2260_delete
+	.DATA.L	_prime_isp_sub2260_delete
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot2_stub
+	.DATA.L	_prime_isp_sub2260_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot3_return_one
+	.DATA.L	_prime_isp_sub2260_vslot3_ok
 	.SECTION	VT_105a22e4, CONST, LOCATE=0x105a22e4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
