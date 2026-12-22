@@ -9,22 +9,7 @@
 #include "sd_card_subsys_mgr.h"
 #include "irq_driver_base.h"
 #include "service_registry.h"
-
-typedef struct SdSlotInitCfg {
-    uint32_t      clock_div;    /* +0x00: 0xc15c */
-    uint32_t      clock_khz;    /* +0x04: 66000 */
-    uint16_t      flag_a;       /* +0x08: 1 */
-    uint16_t      flag_b;       /* +0x0a: 1 */
-    uint8_t       mode_a;       /* +0x0c: 1 */
-    uint8_t       mode_b;       /* +0x0d: 1 */
-    uint8_t       _pad_0e[2];
-    void         *gpio_pin;     /* +0x10: ServiceRegistry GPIO pin */
-    uint32_t      bus_reg;      /* +0x14: ServiceRegistry bus entry */
-    ServiceBase  *dma_helper_a; /* +0x18 */
-    ServiceBase  *dma_helper_b; /* +0x1c */
-    cls_105a2be0 *slot_lock;    /* +0x20 */
-} SdSlotInitCfg;
-_Static_assert(sizeof(SdSlotInitCfg) == 0x24, "SdSlotInitCfg size");
+#include "sdhc_controller_driver.h"
 
 typedef struct SdSlotRomDesc {
     int32_t  bus_svc_id;   /* +0x00 */
@@ -158,7 +143,7 @@ uint32_t sd_card_subsys_mgr_init_slot(SdCardSubsysMgr *self, int slot_idx)
 {
     const SdSlotRomDesc *table = (const SdSlotRomDesc *)(void *)0x105a1888/*ROM*/;
     const SdSlotRomDesc *desc = &table[slot_idx];
-    SdSlotInitCfg cfg;
+    SdhcSlotInitCfg cfg;
     void *reg;
     void *gpio_pin;
     uint32_t bus_reg;
@@ -171,7 +156,7 @@ uint32_t sd_card_subsys_mgr_init_slot(SdCardSubsysMgr *self, int slot_idx)
     reg = (void *)service_registry_get_instance();
     bus_reg = service_registry_lookup(reg, desc->bus_svc_id);
 
-    slot = (ServiceBase *)(void *)(uintptr_t)cls_105a1a84_new((cls_105a1a84 *)0, 0);
+    slot = (ServiceBase *)(void *)sdhc_ctrl_new((SdhcControllerDriver *)0, 0U);
     self->slots[slot_idx] = slot;
 
     lock = (cls_105a2be0 *)heap_alloc((void *)0xc);
@@ -185,7 +170,7 @@ uint32_t sd_card_subsys_mgr_init_slot(SdCardSubsysMgr *self, int slot_idx)
     gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)gpio_pin);
     gpio_pin_driver_set_output((GpioPinDriver *)(void *)gpio_pin);
 
-    initialize_36_byte_struct((uint32_t *)(void *)&cfg);
+    sdhc_slot_init_cfg_new(&cfg);
     cfg.clock_div = 0xc15cU;
     cfg.clock_khz = 66000U;
     cfg.flag_a = 1U;
@@ -203,7 +188,7 @@ uint32_t sd_card_subsys_mgr_init_slot(SdCardSubsysMgr *self, int slot_idx)
             (IrqSourceDriverBase *)(void *)self->slots[slot_idx], desc->reg_svc_id);
         ret = sd_card_subsys_mgr_bind_slot_irq(self, slot_idx);
     }
-    free_if_flag_set_1044a988((uint32_t *)(void *)&cfg, 2U);
+    sdhc_slot_init_cfg_delete(&cfg, 2U);
     return ret;
 }
 

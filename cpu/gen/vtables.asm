@@ -3872,19 +3872,19 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1a84_delete
+	.DATA.L	_sdhc_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_config_into_object
+	.DATA.L	_sdhc_ctrl_configure
 	.DATA.L	0x00000000
-	.DATA.L	_menu_screen_build
+	.DATA.L	_sdhc_ctrl_init_media
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_0xfc
+	.DATA.L	_sdhc_ctrl_free_bounce_buf
 	.DATA.L	0x00000000
-	.DATA.L	_set_timer_value_by_flag
+	.DATA.L	_sdhc_ctrl_set_power
 	.DATA.L	0x00000000
-	.DATA.L	_sdhc_transfer_blocks
+	.DATA.L	_sdhc_ctrl_read_blocks
 	.DATA.L	0x00000000
-	.DATA.L	_menu_screen_activate
+	.DATA.L	_sdhc_ctrl_write_blocks
 	.SECTION	VT_105a1bec, CONST, LOCATE=0x105a1bec
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

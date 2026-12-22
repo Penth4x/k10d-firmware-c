@@ -1,4 +1,4 @@
-/* Target #103 Phase A: SdhcControllerDriver (cls_105a1a84) verbatim consolidation (85 -> 1).
+/* Target #103 Phase B: SdhcControllerDriver (cls_105a1a84) typed driver (85 funcs).
  * 0x10447436..0x1044c063 (SDHC Host Controller Driver owning SdOcrReg/SdScrReg/SdCidReg/SdCsdReg/SdStatusReg)
  * consolidated from cpu/src/126_companion_spi_driver/.
  */
@@ -15,6 +15,7 @@
 #include "sdhc_cmd_transfer.h"
 #include "gpio_pin_driver.h"
 #include "sdhc_core_io.h"
+#include "sdhc_controller_driver.h"
 
 /* @k10d cls_105a1a84_new @ 0x10447436
  * name: verified (structural evidence: heap_alloc(0x3cc) when NULL; stores vtable 0x105a1a84; returns param_1)
@@ -26,212 +27,83 @@
  *   VERIFIED: heap_alloc(0x3cc) when NULL; stores vtable 0x105a1a84; returns param_1
  * @end */
 
-int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
-
+SdhcControllerDriver *sdhc_ctrl_new(SdhcControllerDriver *self, uint32_t bus_id)
 {
   int iVar1;
   int iVar2;
-  
-  if ((param_1 != (cls_105a1a84 *)0x0) ||
-     (param_1 = (cls_105a1a84 *)heap_alloc((void *)0x3cc), param_1 != (cls_105a1a84 *)0x0)) {
-    cls_105a1798_new((cls_105a1798 *)param_1,param_2);
-    param_1->field_0x4 = 0x105a1a84/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a1b04/*ROM*/;
-    param_1->field_0xdc = 0;
-    param_1->field_0xdd = 0;
-    param_1->field_0xde = 1;
-    param_1->field_0xe0 = 0;
-    param_1->field_0xe4 = 0;
-    param_1->field_0xe8 = 0;
-    param_1->field_0xec = 0;
-    param_1->field_0xf0 = 1;
-    param_1->field_0xf2 = 0;
-    param_1->field_0xf4 = 0;
-    param_1->field_0xf6 = 0;
-    param_1->field_0xf7 = 0;
-    param_1->field_0xf8 = 0;
-    param_1->field_0xfc = 0;
-    param_1->field_0x100 = 0;
-    param_1->field_0x104 = 0;
-    param_1->field_0x108 = 0;
-    param_1->field_0x10c = 0;
-    param_1->field_0x110 = 0;
-    *(uint32_t *)&param_1->field_0x114 = 0;
-    param_1->field_0x118 = 0;
-    param_1->field_0x11c = 0;
-    param_1->field_0x120 = 0;
-    sd_activity_led_driver_new((SdActivityLedDriver *)(void *)((cls_105c2120 *)&param_1->field_0x124));
-    param_1->field_0x15a = 0;
+
+  if ((self != (SdhcControllerDriver *)0) ||
+     (self = (SdhcControllerDriver *)heap_alloc((void *)0x3cc), self != (SdhcControllerDriver *)0)) {
+    cls_105a1798_new((cls_105a1798 *)(void *)self, bus_id);
+    self->base.base.vtable = 0x105a1a84/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a1b04/*ROM*/;
+    self->abort_flag = 0;
+    self->card_initialized = 0;
+    self->field_0xde = 1;
+    self->card_rca = 0;
+    self->clock_div = 0;
+    self->clock_khz = 0;
+    self->bus_clock_khz = 0;
+    self->dma_enable = 1;
+    self->cfg_flag_a = 0;
+    self->cfg_flag_b = 0;
+    self->field_0xf6 = 0;
+    self->cfg_mode_a = 0;
+    self->high_speed_mode = 0;
+    self->bounce_buf = 0;
+    self->irq_signal_mask = 0;
+    self->timeout_ms = 0;
+    self->gpio_pin = (GpioPinDriver *)0;
+    self->bus_reg = 0;
+    self->regs = (SdhcRegs *)0;
+    self->dma_helper_a = (ServiceBase *)0;
+    self->dma_helper_b = (ServiceBase *)0;
+    self->active_dma = (ServiceBase *)0;
+    self->last_error = 0;
+    sd_activity_led_driver_new(&self->activity_led);
+    self->field_0x15a = 0;
     iVar1 = 0;
     iVar2 = 0x10;
     do {
-      ((uint8_t *)((uint8_t *)param_1 + 0x138))[iVar1] = 0;
-      ((uint8_t *)((uint8_t *)param_1 + 0x139))[iVar1] = 0;
+      ((uint8_t *)self->cmd_state_pairs)[iVar1] = 0;
+      ((uint8_t *)self->cmd_state_pairs)[iVar1 + 1] = 0;
       iVar2 = iVar2 + -1;
       iVar1 = iVar1 + 2;
     } while (-1 < iVar2);
-    param_1->field_0x15c = 0;
-    param_1->field_0x160 = 1;
-    sd_ocr_new(&param_1->field_0x161);
-    sd_cid_new(&param_1->field_0x165);
-    sd_scr_new(&param_1->field_0x175);
-    sd_csd_new(&param_1->field_0x17d);
-    initialize_lens_update_object(&param_1->field_0x190,4);
-    alloc_and_zero_16_bytes_10446ee2((uint8_t *)&param_1->field_0x194);
-    alloc_and_zero_16_bytes_10446ff8((uint8_t *)&param_1->field_0x1a4);
-    alloc_and_init_512_bytes(&param_1->field_0x1b4);
-    param_1->field_0x3c4 = 0;
-    param_1->field_0x3c8 = 0;
-    param_1->field_0x3b4 = 0;
-    param_1->field_0x3b8 = 0;
-    param_1->field_0x3bc = 0;
-    param_1->field_0x3c0 = 0;
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x18 + iVar1) = *(uint32_t *)(iVar1 + 0x105a19d8/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x20 + iVar1) = *(uint32_t *)(iVar1 + 0x105a19e0/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x28 + iVar1) = *(uint32_t *)(iVar1 + 0x105a19e8/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x30 + iVar1) = *(uint32_t *)(iVar1 + 0x105a19f0/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x38 + iVar1) = *(uint32_t *)(iVar1 + 0x105a19f8/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x40 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a00/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x48 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a08/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x50 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a10/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x58 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a18/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x60 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a20/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x68 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a28/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x70 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a30/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x78 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a38/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x80 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a40/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x88 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a48/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x90 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a50/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0x98 + iVar1) = *(uint32_t *)(iVar1 + 0x105a19f8/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0xa0 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a58/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0xa8 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a20/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0xb0 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a30/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0xb8 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a60/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0xc0 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a68/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0xc8 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a30/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
-    iVar1 = 8;
-    do {
-      iVar2 = iVar1 + -4;
-      *(uint32_t *)((int)&param_1->field_0xd0 + iVar1) = *(uint32_t *)(iVar1 + 0x105a1a70/*ROM*/);
-      iVar1 = iVar2;
-    } while (iVar2 != 0);
+    self->field_0x15c = 0;
+    self->card_type = 1;
+    sd_ocr_new(&self->ocr);
+    sd_cid_new(&self->cid);
+    sd_scr_new(&self->scr);
+    sd_csd_new(&self->csd);
+    initialize_lens_update_object(&self->sd_spec_obj, 4);
+    alloc_and_zero_16_bytes_10446ee2(self->mmc_cid_buf);
+    alloc_and_zero_16_bytes_10446ff8(self->mmc_csd_buf);
+    alloc_and_init_512_bytes((uint32_t *)(void *)self->sd_status_buf);
+    self->card_block_count = 0;
+    self->card_status = 0;
+    self->resp_r0 = 0;
+    self->resp_r1 = 0;
+    self->resp_r2 = 0;
+    self->resp_r3 = 0;
+    {
+      static const uint32_t rom_bases[24] = {
+        0x105a19d8/*ROM*/, 0x105a19e0/*ROM*/, 0x105a19e8/*ROM*/, 0x105a19f0/*ROM*/,
+        0x105a19f8/*ROM*/, 0x105a1a00/*ROM*/, 0x105a1a08/*ROM*/, 0x105a1a10/*ROM*/,
+        0x105a1a18/*ROM*/, 0x105a1a20/*ROM*/, 0x105a1a28/*ROM*/, 0x105a1a30/*ROM*/,
+        0x105a1a38/*ROM*/, 0x105a1a40/*ROM*/, 0x105a1a48/*ROM*/, 0x105a1a50/*ROM*/,
+        0x105a19f8/*ROM*/, 0x105a1a58/*ROM*/, 0x105a1a20/*ROM*/, 0x105a1a30/*ROM*/,
+        0x105a1a60/*ROM*/, 0x105a1a68/*ROM*/, 0x105a1a30/*ROM*/, 0x105a1a70/*ROM*/
+      };
+      int step;
+      for (step = 0; step < 24; step++) {
+        uint32_t base_rom = rom_bases[step];
+        self->init_steps[step][1] = *(uint32_t *)(uintptr_t)(base_rom + 8U);
+        self->init_steps[step][0] = *(uint32_t *)(uintptr_t)(base_rom + 4U);
+      }
+    }
   }
-  return (int)param_1;
+  return self;
 }
 
 /* @k10d cls_105a1a84_delete @ 0x1044779e
@@ -244,23 +116,22 @@ int cls_105a1a84_new(cls_105a1a84 *param_1,uint32_t param_2)
  *   VERIFIED: stores vtable 0x105a1a84 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105a1a84_delete(cls_105a1a84 *param_1,uint param_2)
-
+void sdhc_ctrl_delete(SdhcControllerDriver *self, uint32_t flags)
 {
-  if (param_1 != (cls_105a1a84 *)0x0) {
-    param_1->field_0x4 = 0x105a1a84/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a1b04/*ROM*/;
-    free_heap_if_flagged_10447356((int)(&param_1->field_0x1b4),(uint)(2));
-    free_heap_if_flagged_10447066((int)(&param_1->field_0x1a4),(uint)(2));
-    free_heap_if_flagged_10446f50((int)(&param_1->field_0x194),(uint)(2));
-    sd_csd_delete(&param_1->field_0x17d,(uint)(2));
-    sd_scr_delete(&param_1->field_0x175, 2);
-    sd_cid_delete(&param_1->field_0x165,(uint)(2));
-    sd_ocr_delete(&param_1->field_0x161,2);
-    sd_activity_led_driver_delete((SdActivityLedDriver *)(void *)((cls_105c2120 *)&param_1->field_0x124), 2);
-    cls_105a1798_delete((cls_105a1798 *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (SdhcControllerDriver *)0) {
+    self->base.base.vtable = 0x105a1a84/*ROM*/;
+    self->base.irq_slot.vtable = 0x105a1b04/*ROM*/;
+    free_heap_if_flagged_10447356((int)(uintptr_t)self->sd_status_buf, 2U);
+    free_heap_if_flagged_10447066((int)(uintptr_t)self->mmc_csd_buf, 2U);
+    free_heap_if_flagged_10446f50((int)(uintptr_t)self->mmc_cid_buf, 2U);
+    sd_csd_delete(&self->csd, 2U);
+    sd_scr_delete(&self->scr, 2U);
+    sd_cid_delete(&self->cid, 2U);
+    sd_ocr_delete(&self->ocr, 2U);
+    sd_activity_led_driver_delete(&self->activity_led, 2U);
+    cls_105a1798_delete((cls_105a1798 *)(void *)self, 0U);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -279,25 +150,21 @@ void cls_105a1a84_delete(cls_105a1a84 *param_1,uint param_2)
  *   pseudocode alone.
  * @end */
 
-uint32_t copy_config_into_object(cls_105a1a84 *param_1,uint32_t *param_2)
-
+uint32_t sdhc_ctrl_configure(SdhcControllerDriver *self, const SdhcSlotInitCfg *cfg)
 {
-  uint32_t uVar1;
-  
-  param_1->field_0x108 = param_2[4];
-  param_1->field_0x10c = param_2[5];
-  param_1->field_0x118 = param_2[7];
-  *(uint32_t *)&param_1->field_0x114 = param_2[6];
-  param_1->field_0xf0 = *(uint8_t *)((int)param_2 + 0xd);
-  param_1->field_0xe4 = *param_2;
-  param_1->field_0xe8 = param_2[1];
-  param_1->field_0xf2 = *(uint16_t *)(param_2 + 2);
-  param_1->field_0xf4 = *(uint16_t *)((int)param_2 + 10);
-  param_1->field_0xf7 = *(uint8_t *)(param_2 + 3);
-  param_1->field_0x110 = param_2[8];
-  uVar1 = heap_alloc_2(0x200);
-  param_1->field_0xfc = uVar1;
-  return 1;
+  self->gpio_pin = (GpioPinDriver *)cfg->gpio_pin;
+  self->bus_reg = cfg->bus_reg;
+  self->dma_helper_b = cfg->dma_helper_b;
+  self->dma_helper_a = cfg->dma_helper_a;
+  self->dma_enable = cfg->mode_b;
+  self->clock_div = cfg->clock_div;
+  self->clock_khz = cfg->clock_khz;
+  self->cfg_flag_a = cfg->flag_a;
+  self->cfg_flag_b = cfg->flag_b;
+  self->cfg_mode_a = cfg->mode_a;
+  self->regs = (SdhcRegs *)cfg->slot_lock;
+  self->bounce_buf = heap_alloc_2(0x200);
+  return 1U;
 }
 
 /* @k10d menu_screen_build @ 0x104478de
@@ -313,26 +180,25 @@ uint32_t copy_config_into_object(cls_105a1a84 *param_1,uint32_t *param_2)
  *   it sets 0x120 to 0xffffffff to indicate a failure or specific state.
  * @end */
 
-void menu_screen_build(cls_105a1a84 *param_1)
-
+void sdhc_ctrl_init_media(SdhcControllerDriver *self)
 {
   int iVar1;
-  
-  param_1->field_0x120 = 0;
-  if (param_1->field_0xdd == '\0') {
-    (((vtbl_entry*)(param_1->field_0x4))[5].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[5].adj,0);
-    (((vtbl_entry*)(param_1->field_0x4))[5].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x4))[5].adj,1);
-    sdhc_reset_card_state(param_1);
-    sdhc_host_hw_init(param_1);
-    iVar1 = sd_card_init_worker(param_1);
+
+  self->last_error = 0U;
+  if (self->card_initialized == 0U) {
+    (((vtbl_entry *)(uintptr_t)self->base.base.vtable)[5].fn)
+              ((int)(uintptr_t)self + (int)((vtbl_entry *)(uintptr_t)self->base.base.vtable)[5].adj, 0);
+    (((vtbl_entry *)(uintptr_t)self->base.base.vtable)[5].fn)
+              ((int)(uintptr_t)self + (int)((vtbl_entry *)(uintptr_t)self->base.base.vtable)[5].adj, 1);
+    sdhc_reset_card_state(self);
+    sdhc_host_hw_init(self);
+    iVar1 = sd_card_init_worker(self);
   }
   else {
     iVar1 = 1;
   }
-  if ((iVar1 == 0) && (param_1->field_0x120 == 0)) {
-    param_1->field_0x120 = 0xffffffff;
+  if ((iVar1 == 0) && (self->last_error == 0U)) {
+    self->last_error = 0xffffffffU;
   }
   return;
 }
@@ -349,10 +215,9 @@ void menu_screen_build(cls_105a1a84 *param_1)
  *   effects are visible in the pseudocode.
  * @end */
 
-void call_helper_with_offset_0xfc(cls_105a1a84 *param_1)
-
+void sdhc_ctrl_free_bounce_buf(SdhcControllerDriver *self)
 {
-  heap_free_2((cls_105c0074 *)(param_1->field_0xfc));
+  heap_free_2((cls_105c0074 *)(uintptr_t)self->bounce_buf);
   return;
 }
 
@@ -361,21 +226,20 @@ void call_helper_with_offset_0xfc(cls_105a1a84 *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t sdhc_interrupt_handler(cls_105a1a84 *param_1)
-
+uint32_t sdhc_ctrl_irq_handler(SdhcControllerDriver *self)
 {
-  ushort uVar1;
-  ushort uVar2;
-  
-  uVar1 = sdhc_read_int_status((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
-  uVar2 = sdhc_read_err_int_status((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
-  if ((uVar1 & 0x80) != 0) {
-    param_1->field_0xdc = 1;
-    param_1->field_0xdd = 0;
+  uint16_t uVar1;
+  uint16_t uVar2;
+
+  uVar1 = sdhc_read_int_status(self->regs);
+  uVar2 = sdhc_read_err_int_status(self->regs);
+  if ((uVar1 & 0x80U) != 0U) {
+    self->abort_flag = 1U;
+    self->card_initialized = 0U;
   }
-  sdhc_ack_int_status((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),uVar1);
-  sdhc_ack_err_int_status((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),uVar2);
-  return 0;
+  sdhc_ack_int_status(self->regs, uVar1);
+  sdhc_ack_err_int_status(self->regs, uVar2);
+  return 0U;
 }
 
 /* @k10d set_timer_value_by_flag @ 0x104479cc
@@ -391,20 +255,19 @@ uint32_t sdhc_interrupt_handler(cls_105a1a84 *param_1)
  *   specific subsystem is not identifiable from the provided callees.
  * @end */
 
-void set_timer_value_by_flag(cls_105a1a84 *param_1,int param_2)
-
+void sdhc_ctrl_set_power(SdhcControllerDriver *self, int enable)
 {
-  int iVar1;
-  
-  if (param_2 == 0) {
-    gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x108));
-    iVar1 = 0xf;
+  int delay_ms;
+
+  if (enable == 0) {
+    gpio_pin_driver_clear_data(self->gpio_pin);
+    delay_ms = 0xf;
   }
   else {
-    gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x108));
-    iVar1 = 200;
+    gpio_pin_driver_set_data(self->gpio_pin);
+    delay_ms = 200;
   }
-  sdhc_delay_ms(param_1,iVar1);
+  sdhc_delay_ms(self, delay_ms);
   return;
 }
 
@@ -423,37 +286,35 @@ void set_timer_value_by_flag(cls_105a1a84 *param_1,int param_2)
  *   position. Sets status +0x120 to 1 on success.
  * @end */
 
-int menu_screen_activate(cls_105a1a84 *param_1,int param_2,int param_3,uint param_4)
-
+int sdhc_ctrl_write_blocks(SdhcControllerDriver *self, int lba, int count, uint32_t buf_addr)
 {
-  int iVar1;
-  
-  iVar1 = 0;
-  if ((uint)(param_2 + param_3) <= (uint)param_1->field_0x14) {
-    if (param_1->field_0xdd == '\0') {
-      param_1->field_0x120 = 6;
+  int ok = 0;
+
+  if ((uint32_t)(lba + count) <= self->capacity_blocks) {
+    if (self->card_initialized == 0U) {
+      self->last_error = 6U;
     }
     else {
-      param_1->field_0x120 = 0;
-      sdhc_set_sd_clock(param_1,1);
-      sdhc_ack_err_int_status((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),0x1ff);
-      sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),0x200);
-      if (param_3 == 1) {
-        iVar1 = dispatch_mode_based_on_flag(param_1,param_2,param_4);
+      self->last_error = 0U;
+      sdhc_set_sd_clock(self, 1);
+      sdhc_ack_err_int_status(self->regs, 0x1ffU);
+      sdhc_set_block_size(self->regs, 0x200U);
+      if (count == 1) {
+        ok = sdhc_ctrl_write_single_dispatch(self, (uint32_t)lba, buf_addr);
       }
-      else if ((int)param_1->field_0x14 == param_2 + param_3) {
-        iVar1 = dispatch_two_phase_write((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3,(uint32_t)param_4);
+      else if ((int)self->capacity_blocks == lba + count) {
+        ok = (int)sdhc_ctrl_write_tail_two_phase(self, lba, count, buf_addr);
       }
       else {
-        iVar1 = dispatch_mode_state_update_104494dc(param_1,param_2,param_3,param_4);
+        ok = sdhc_ctrl_write_multi_dispatch(self, lba, (uint32_t)count, buf_addr);
       }
-      sdhc_set_sd_clock(param_1,0);
-      if (iVar1 == 0) {
-        param_1->field_0x120 = 1;
+      sdhc_set_sd_clock(self, 0);
+      if (ok == 0) {
+        self->last_error = 1U;
       }
     }
   }
-  return iVar1;
+  return ok;
 }
 
 /* @k10d sdhc_transfer_blocks @ 0x10447ac4
@@ -471,33 +332,31 @@ int menu_screen_activate(cls_105a1a84 *param_1,int param_2,int param_3,uint para
  *   state at offset 0x120 based on the result.
  * @end */
 
-int sdhc_transfer_blocks(cls_105a1a84 *param_1,int param_2,uint param_3,uint param_4)
-
+int sdhc_ctrl_read_blocks(SdhcControllerDriver *self, int lba, uint32_t count, uint32_t buf_addr)
 {
-  int iVar1;
-  
-  iVar1 = 0;
-  if (param_2 + param_3 <= (uint)param_1->field_0x14) {
-    if (param_1->field_0xdd == '\0') {
-      param_1->field_0x120 = 6;
+  int ok = 0;
+
+  if ((uint32_t)lba + count <= self->capacity_blocks) {
+    if (self->card_initialized == 0U) {
+      self->last_error = 6U;
     }
     else {
-      param_1->field_0x120 = 0;
-      sdhc_set_sd_clock(param_1,1);
-      sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),0x200);
-      if (param_3 == 1) {
-        iVar1 = select_and_call_based_on_param3((int)param_1,param_2,param_4);
+      self->last_error = 0U;
+      sdhc_set_sd_clock(self, 1);
+      sdhc_set_block_size(self->regs, 0x200U);
+      if (count == 1U) {
+        ok = (int)sdhc_ctrl_read_single_dispatch((int)(uintptr_t)self, (uint32_t)lba, buf_addr);
       }
       else {
-        iVar1 = dispatch_state_transition_10448ddc(param_1,param_2,param_3,param_4);
+        ok = sdhc_ctrl_read_multi_dispatch(self, lba, count, buf_addr);
       }
-      sdhc_set_sd_clock(param_1,0);
-      if (iVar1 == 0) {
-        param_1->field_0x120 = 2;
+      sdhc_set_sd_clock(self, 0);
+      if (ok == 0) {
+        self->last_error = 2U;
       }
     }
   }
-  return iVar1;
+  return ok;
 }
 
 /* @k10d return_1_stub_10447b5c @ 0x10447b5c
@@ -507,7 +366,7 @@ int sdhc_transfer_blocks(cls_105a1a84 *param_1,int param_2,uint param_3,uint par
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_10447b5c(void)
+uint32_t sdhc_ctrl_vslot_ret_one(void)
 
 {
   return 1;
@@ -526,16 +385,15 @@ uint32_t return_1_stub_10447b5c(void)
  *   action is unknown because the callees are unnamed.
  * @end */
 
-void layout_wait_ready(cls_105a1a84 *param_1)
-
+void sdhc_ctrl_check_card_inserted(SdhcControllerDriver *self)
 {
-  bool bVar1;
-  
-  bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
-  while (!bVar1) {
-    bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
+  bool stable;
+
+  stable = sdhc_is_card_state_stable(self->regs);
+  while (!stable) {
+    stable = sdhc_is_card_state_stable(self->regs);
   }
-  sdhc_is_card_inserted((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
+  sdhc_is_card_inserted(self->regs);
   return;
 }
 
@@ -553,16 +411,15 @@ void layout_wait_ready(cls_105a1a84 *param_1)
  *   action/acknowledge step.
  * @end */
 
-void wait_for_flag_then_acknowledge(cls_105a1a84 *param_1)
-
+void sdhc_ctrl_check_write_protect(SdhcControllerDriver *self)
 {
-  bool bVar1;
-  
-  bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
-  while (!bVar1) {
-    bVar1 = sdhc_is_card_state_stable((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
+  bool stable;
+
+  stable = sdhc_is_card_state_stable(self->regs);
+  while (!stable) {
+    stable = sdhc_is_card_state_stable(self->regs);
   }
-  sdhc_is_write_protected((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110));
+  sdhc_is_write_protected(self->regs);
   return;
 }
 
@@ -580,20 +437,19 @@ void wait_for_flag_then_acknowledge(cls_105a1a84 *param_1)
  *   The specific subsystem is not identifiable from the pseudocode alone.
  * @end */
 
-void toggle_control_flag_and_notify(cls_105a1a84 *param_1,int param_2)
-
+void sdhc_ctrl_set_card_irq_enable(SdhcControllerDriver *self, int enable)
 {
-  ushort uVar1;
-  
-  if (param_2 == 0) {
-    uVar1 = param_1->field_0x100 & 0xff3f;
-    param_1->field_0x100 = uVar1;
-    sdhc_disable_int_signal((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),(uVar1 ^ 0xffff) & 0x1ff);
+  uint16_t mask;
+
+  if (enable == 0) {
+    mask = (uint16_t)(self->irq_signal_mask & 0xff3fU);
+    self->irq_signal_mask = mask;
+    sdhc_disable_int_signal(self->regs, (uint16_t)((mask ^ 0xffffU) & 0x1ffU));
   }
   else {
-    uVar1 = param_1->field_0x100 | 0xc0;
-    param_1->field_0x100 = uVar1;
-    sdhc_enable_int_signal((SdhcRegs *)(void *)(uintptr_t)((char*)(param_1) ->field_0x110),uVar1);
+    mask = (uint16_t)(self->irq_signal_mask | 0xc0U);
+    self->irq_signal_mask = mask;
+    sdhc_enable_int_signal(self->regs, mask);
   }
   return;
 }
@@ -605,7 +461,7 @@ void toggle_control_flag_and_notify(cls_105a1a84 *param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10447c2e(int param_1)
+uint32_t sdhc_ctrl_get_last_error(int param_1)
 
 {
   return *(uint32_t *)(param_1 + 0x120);
@@ -618,7 +474,7 @@ uint32_t FUN_10447c2e(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0x200_stub_10447c36(void)
+uint32_t sdhc_ctrl_get_sector_size(void)
 
 {
   return 0x200;
@@ -631,7 +487,7 @@ uint32_t return_0x200_stub_10447c36(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0x8000_stub_10447c3c(void)
+uint32_t sdhc_ctrl_get_max_xfer_blocks(void)
 
 {
   return 0x8000;
@@ -653,7 +509,7 @@ uint32_t return_0x8000_stub_10447c3c(void)
  *   within a larger structure.
  * @end */
 
-void call_seven_object_methods(uint8_t *param_1)
+void sdhc_ctrl_clear_card_regs(uint8_t *param_1)
 
 {
   uint8_t *puVar1;
@@ -685,7 +541,7 @@ void call_seven_object_methods(uint8_t *param_1)
  *   success and 0 on failure.
  * @end */
 
-int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,uint8_t *param_4)
+int sdhc_ctrl_cmd_xfer_seq(void *param_1,int param_2,uint8_t *param_3,uint8_t *param_4)
 
 {
   int iVar1;
@@ -696,20 +552,20 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
   sdhc_set_sd_clock(param_1,1);
   iVar4 = 0;
   if ((param_3 != (uint8_t *)0x0) &&
-     (iVar1 = FUN_1044c03a((uint32_t *)((int)param_1 + 0x15c)), iVar1 == 0)) {
-    FUN_1044bf2a((uint8_t *)(param_3));
+     (iVar1 = sdhc_state_get((uint32_t *)((int)param_1 + 0x15c)), iVar1 == 0)) {
+    sdhc_pstr_clear((uint8_t *)(param_3));
   }
-  iVar1 = FUN_1044bfc8((int *)((int)param_1 + 0x15c), (uint32_t)(param_2));
+  iVar1 = sdhc_state_check_transition((int *)((int)param_1 + 0x15c), (uint32_t)(param_2));
   if ((iVar1 != 0) && (param_3 != (uint8_t *)0x0)) {
-    iVar1 = build_two_string_concat_buffer((uint8_t *)((int)param_1 + 0x138),param_2,param_3,param_4);
+    iVar1 = sdhc_pstr_build_concat_pkt((uint8_t *)((int)param_1 + 0x138),param_2,param_3,param_4);
     if ((iVar1 != 0) && (iVar1 = sdhc_supports_cmd_class(param_1,param_2), iVar1 == 0)) {
-      uVar2 = FUN_1044bfc2((int)((uint8_t *)((int)param_1 + 0x138)));
+      uVar2 = sdhc_pstr_pkt_total_len((int)((uint8_t *)((int)param_1 + 0x138)));
       iVar1 = sdhc_send_cmd16_set_blklen(param_1,uVar2);
       if ((iVar1 != 0) &&
-         (((iVar1 = sdhc_init_card(param_1), iVar1 != 0 &&
+         (((iVar1 = sdhc_ctrl_init_card_hw(param_1), iVar1 != 0 &&
            (iVar1 = sdhc_send_cmd13_send_status(param_1,*(uint16_t *)((int)param_1 + 0xe0)), iVar1 != 0)) &&
           ((*(uint *)((int)param_1 + 0x3c8) & 0x1000000) == 0)))) {
-        FUN_1044c03e((uint32_t *)((int)param_1 + 0x15c), (int)(param_2));
+        sdhc_state_apply_cmd((uint32_t *)((int)param_1 + 0x15c), (int)(param_2));
         iVar1 = sdhc_send_cmd16_set_blklen(param_1,0x200);
         if (iVar1 != 0) {
           iVar4 = 1;
@@ -720,7 +576,7 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
       }
       bVar3 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if ((bVar3) || (iVar4 == 0)) {
-        rearui_draw_active_screen(param_1);
+        sdhc_ctrl_handle_cmd_error(param_1);
         iVar4 = 0;
       }
     }
@@ -743,7 +599,7 @@ int sdhc_command_transfer_sequence(void *param_1,int param_2,uint8_t *param_3,ui
  *   cannot be confirmed from this code alone.
  * @end */
 
-void repeat_toggle_and_delay_199_times(void *param_1)
+void sdhc_ctrl_toggle_power_199x(void *param_1)
 
 {
   int iVar1;
@@ -790,7 +646,7 @@ void repeat_toggle_and_delay_199_times(void *param_1)
  *   role is not determinable.
  * @end */
 
-uint32_t sdhc_send_command_183a(void *param_1,uint32_t param_2)
+uint32_t sdhc_ctrl_send_cmd24_write_single(void *param_1,uint32_t param_2)
 
 {
   int iVar1;
@@ -818,7 +674,7 @@ uint32_t sdhc_send_command_183a(void *param_1,uint32_t param_2)
  *   mask at host+0x3c8 is clear.
  * @end */
 
-uint32_t sdhc_send_command_with_flag_10448392(void *param_1,uint32_t param_2,int param_3)
+uint32_t sdhc_ctrl_send_cmd25_write_multi(void *param_1,uint32_t param_2,int param_3)
 
 {
   ushort uVar1;
@@ -858,7 +714,7 @@ uint32_t sdhc_send_command_with_flag_10448392(void *param_1,uint32_t param_2,int
  *   on success.
  * @end */
 
-uint32_t sdhc_init_card(void *param_1)
+uint32_t sdhc_ctrl_init_card_hw(void *param_1)
 
 {
   ushort uVar3;
@@ -867,11 +723,11 @@ uint32_t sdhc_init_card(void *param_1)
   void *pvVar4;
   
   pvVar4 = *(void **)((int)param_1 + 0x110);
-  uVar3 = FUN_1044bfc2((int)param_1 + 0x138);
+  uVar3 = sdhc_pstr_pkt_total_len((int)param_1 + 0x138);
   sdhc_set_block_size((SdhcRegs *)(void *)(uintptr_t)(pvVar4),uVar3);
   *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x118);
-  uVar1 = empty_stub_1044bfc0((uint32_t)((int)param_1 + 0x138));
-  iVar2 = sdhc_virtual_write(param_1,uVar1,1);
+  uVar1 = sdhc_pstr_noop_ret_arg((uint32_t)((int)param_1 + 0x138));
+  iVar2 = sdhc_ctrl_dma_write_chunk(param_1,uVar1,1);
   uVar1 = 0;
   if ((((iVar2 != 0) && (iVar2 = sdhc_send_command(param_1,0x2a3a,0,1), iVar2 != 0)) &&
       ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) &&
@@ -895,7 +751,7 @@ uint32_t sdhc_init_card(void *param_1)
  *   command and capturing its response.
  * @end */
 
-bool sdhc_send_cmd_258(void *param_1,uint32_t param_2)
+bool sdhc_ctrl_send_cmd2_all_cid(void *param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
@@ -924,7 +780,7 @@ bool sdhc_send_cmd_258(void *param_1,uint32_t param_2)
  *   other side effects are visible in this function.
  * @end */
 
-uint32_t sdhc_send_cmd_790(void *param_1,int param_2)
+uint32_t sdhc_ctrl_send_cmd7_select(void *param_1,int param_2)
 
 {
   uint32_t uVar1;
@@ -946,7 +802,7 @@ uint32_t sdhc_send_cmd_790(void *param_1,int param_2)
  *   result of poll_event_until_timeout.
  * @end */
 
-uint32_t sdhc_send_cmd_0x61b(void *param_1,uint32_t param_2)
+uint32_t sdhc_ctrl_send_cmd6_switch(void *param_1,uint32_t param_2)
 
 {
   int iVar1;
@@ -955,7 +811,7 @@ uint32_t sdhc_send_cmd_0x61b(void *param_1,uint32_t param_2)
   iVar1 = sdhc_send_command(param_1,0x61b,param_2,0);
   uVar2 = 0;
   if ((iVar1 != 0) && ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) {
-    uVar2 = poll_event_until_timeout(param_1,2,100);
+    uVar2 = sdhc_ctrl_poll_event_timeout(param_1,2,100);
   }
   return uVar2;
 }
@@ -973,7 +829,7 @@ uint32_t sdhc_send_cmd_0x61b(void *param_1,uint32_t param_2)
  *   0 on failure.
  * @end */
 
-uint32_t sdhc_read_512_byte_block(int param_1,uint32_t *param_2)
+uint32_t sdhc_ctrl_read_512b_block(int param_1,uint32_t *param_2)
 
 {
   int iVar1;
@@ -997,7 +853,7 @@ uint32_t sdhc_read_512_byte_block(int param_1,uint32_t *param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t sdhc_read_block_with_retry(int param_1,uint32_t *param_2,uint param_3)
+uint32_t sdhc_ctrl_read_block_retry(int param_1,uint32_t *param_2,uint param_3)
 
 {
   int iVar1;
@@ -1034,7 +890,7 @@ uint32_t sdhc_read_block_with_retry(int param_1,uint32_t *param_2,uint param_3)
  *   success.
  * @end */
 
-uint32_t sdhc_transfer_32_bytes(void *param_1,uint *param_2)
+uint32_t sdhc_ctrl_xfer_32b_pio(void *param_1,uint *param_2)
 
 {
   int iVar1;
@@ -1047,7 +903,7 @@ uint32_t sdhc_transfer_32_bytes(void *param_1,uint *param_2)
   uVar3 = 0;
   if ((((iVar1 != 0) && ((*(uint *)((int)param_1 + 0x3c8) & 0xfdf90008) == 0)) &&
       (bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar2)) &&
-     ((iVar1 = sdhc_write_buffer_data(param_1,param_2,0x20), iVar1 != 0 &&
+     ((iVar1 = sdhc_ctrl_write_pio_buffer(param_1,param_2,0x20), iVar1 != 0 &&
       (iVar1 = sdhc_wait_data_ready(param_1,100), iVar1 != 0)))) {
     uVar3 = 1;
   }
@@ -1060,7 +916,7 @@ uint32_t sdhc_transfer_32_bytes(void *param_1,uint *param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t send_sdhc_command_170a(void *param_1,uint32_t param_2)
+uint32_t sdhc_ctrl_send_cmd23_set_blk_cnt(void *param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
@@ -1083,7 +939,7 @@ uint32_t send_sdhc_command_170a(void *param_1,uint32_t param_2)
  *   pseudocode alone.
  * @end */
 
-uint32_t poll_until_two_flags_set(void *param_1)
+uint32_t sdhc_ctrl_poll_cmd_dat_ready(void *param_1)
 
 {
   bool bVar1;
@@ -1116,7 +972,7 @@ uint32_t poll_until_two_flags_set(void *param_1)
  *   changing, otherwise 0.
  * @end */
 
-uint32_t poll_event_until_timeout(void *param_1,uint param_2,int param_3)
+uint32_t sdhc_ctrl_poll_event_timeout(void *param_1,uint param_2,int param_3)
 
 {
   uint uVar1;
@@ -1157,7 +1013,7 @@ uint32_t poll_event_until_timeout(void *param_1,uint param_2,int param_3)
  *   process_object_state_transition_10448bfc and updates the status word in the sub-object.
  * @end */
 
-uint32_t rearui_draw_active_screen(void *param_1)
+uint32_t sdhc_ctrl_handle_cmd_error(void *param_1)
 
 {
   ushort uVar2;
@@ -1184,7 +1040,7 @@ uint32_t rearui_draw_active_screen(void *param_1)
     sdhc_reset_all(param_1);
     *(uint8_t *)((int)param_1 + 0xdc) = 0;
   }
-  uVar1 = process_object_state_transition_10448bfc(param_1);
+  uVar1 = sdhc_ctrl_recover_xfer_error(param_1);
   sdhc_ack_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)),uVar2);
   return uVar1;
 }
@@ -1194,7 +1050,7 @@ uint32_t rearui_draw_active_screen(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t process_object_state_transition_10448bfc(void *param_1)
+uint32_t sdhc_ctrl_recover_xfer_error(void *param_1)
 
 {
   int iVar1;
@@ -1202,7 +1058,7 @@ uint32_t process_object_state_transition_10448bfc(void *param_1)
   uint32_t uVar3;
   
   uVar3 = 0;
-  if ((*(char *)((int)param_1 + 0xde) != '\0') && (iVar1 = poll_until_two_flags_set(param_1), iVar1 != 0)) {
+  if ((*(char *)((int)param_1 + 0xde) != '\0') && (iVar1 = sdhc_ctrl_poll_cmd_dat_ready(param_1), iVar1 != 0)) {
     uVar2 = sdhc_read_err_int_status((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
     if ((uVar2 & 0x15) == 0) {
       iVar1 = sdhc_dat_lines_nonzero((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))));
@@ -1254,7 +1110,7 @@ uint32_t process_object_state_transition_10448bfc(void *param_1)
  *   return value is passed through from the called helper.
  * @end */
 
-uint32_t select_and_call_based_on_param3(int param_1,uint32_t param_2,uint param_3)
+uint32_t sdhc_ctrl_read_single_dispatch(int param_1,uint32_t param_2,uint param_3)
 
 {
   uint32_t uVar1;
@@ -1264,11 +1120,11 @@ uint32_t select_and_call_based_on_param3(int param_1,uint32_t param_2,uint param
   *(bool *)(param_1 + 0x160) = bVar2;
   if (bVar2) {
     *(uint32_t *)(param_1 + 0x11c) = *(uint32_t *)(param_1 + 0x118);
-    uVar1 = sdhc_command_transfer((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3);
+    uVar1 = sdhc_ctrl_read_single_dma((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3);
   }
   else {
     *(uint32_t *)(param_1 + 0x11c) = *(uint32_t *)(param_1 + 0x114);
-    uVar1 = sdhc_command_transfer_with_retry((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3);
+    uVar1 = sdhc_ctrl_read_single_pio((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3);
   }
   return uVar1;
 }
@@ -1288,7 +1144,7 @@ uint32_t select_and_call_based_on_param3(int param_1,uint32_t param_2,uint param
  *   (likely cleanup/reset) and returns 0; otherwise, it returns 1.
  * @end */
 
-int sdhc_command_transfer_with_retry(void *param_1,int param_2,uint32_t param_3)
+int sdhc_ctrl_read_single_pio(void *param_1,int param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -1297,15 +1153,15 @@ int sdhc_command_transfer_with_retry(void *param_1,int param_2,uint32_t param_3)
   
   iVar3 = 0;
   iVar1 = sdhc_block_to_card_addr(param_1,param_2);
-  iVar1 = sdhc_send_command_183a(param_1,iVar1);
+  iVar1 = sdhc_ctrl_send_cmd24_write_single(param_1,iVar1);
   if ((((iVar1 != 0) && (bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar2)) &&
-      (iVar1 = widget_frame_pump(param_1,param_3), iVar1 != 0)) &&
+      (iVar1 = sdhc_ctrl_read_dma_chunk(param_1,param_3), iVar1 != 0)) &&
      (iVar1 = sdhc_wait_data_ready(param_1,1000), iVar1 != 0)) {
     iVar3 = 1;
   }
   bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if ((bVar2) || (iVar3 == 0)) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
     iVar3 = 0;
   }
   return iVar3;
@@ -1324,25 +1180,25 @@ int sdhc_command_transfer_with_retry(void *param_1,int param_2,uint32_t param_3)
  *   and returns 0. Returns 1 on success.
  * @end */
 
-int sdhc_command_transfer(void *param_1,int param_2,uint32_t param_3)
+int sdhc_ctrl_read_single_dma(void *param_1,int param_2,uint32_t param_3)
 
 {
   int iVar1;
   bool bVar2;
   int iVar3;
   
-  iVar1 = sdhc_virtual_write(param_1,param_3,1);
+  iVar1 = sdhc_ctrl_dma_write_chunk(param_1,param_3,1);
   iVar3 = 0;
   if (iVar1 != 0) {
     iVar1 = sdhc_block_to_card_addr(param_1,param_2);
-    iVar1 = sdhc_send_command_183a(param_1,iVar1);
+    iVar1 = sdhc_ctrl_send_cmd24_write_single(param_1,iVar1);
     if ((iVar1 != 0) && (iVar1 = sdhc_wait_data_ready(param_1,1000), iVar1 != 0)) {
       iVar3 = 1;
     }
   }
   bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if ((bVar2) || (iVar3 == 0)) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
     iVar3 = 0;
   }
   return iVar3;
@@ -1363,7 +1219,7 @@ int sdhc_command_transfer(void *param_1,int param_2,uint32_t param_3)
  *   sdhc_transfer_blocks_with_retry_10449004, or process_sdhc_error_interrupt_104490c2).
  * @end */
 
-int dispatch_state_transition_10448ddc(void *param_1,int param_2,uint param_3,uint param_4)
+int sdhc_ctrl_read_multi_dispatch(void *param_1,int param_2,uint param_3,uint param_4)
 
 {
   int iVar1;
@@ -1371,28 +1227,28 @@ int dispatch_state_transition_10448ddc(void *param_1,int param_2,uint param_3,ui
   uint32_t auStack_18[1];
   
   piVar2 = (int *)auStack_18;
-  compute_and_store_timeout_value(param_1,1,param_3);
+  sdhc_ctrl_compute_timeout_ms(param_1,1,param_3);
   *(bool *)((int)param_1 + 0x160) = (param_4 & 3) == 0;
   if ((*(int *)((int)param_1 + 0x3c4) == 0) ||
      (iVar1 = FUN_104470d8((byte *)((int)param_1 + 0x1a4)), iVar1 < 3)) {
     if (*(char *)((int)param_1 + 0x160) == '\0') {
       *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);
       *piVar2 = 0;
-      iVar1 = sdhc_write_blocks_with_retry(param_1,param_2,param_3,param_4,*piVar2);
+      iVar1 = sdhc_ctrl_read_multi_pio_loop(param_1,param_2,param_3,param_4,*piVar2);
     }
     else {
       *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x118);
       *piVar2 = 0;
-      iVar1 = process_sdhc_error_interrupt_10448f52(param_1,param_2,param_3,param_4,*piVar2);
+      iVar1 = sdhc_ctrl_read_multi_dma_loop(param_1,param_2,param_3,param_4,*piVar2);
     }
   }
   else if (*(char *)((int)param_1 + 0x160) == '\0') {
     *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);
-    iVar1 = sdhc_transfer_blocks_with_retry_10449004(param_1,param_2,param_3,param_4);
+    iVar1 = sdhc_ctrl_read_multi_pio(param_1,param_2,param_3,param_4);
   }
   else {
     *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x118);
-    iVar1 = process_sdhc_error_interrupt_104490c2((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3,(uint32_t)param_4);
+    iVar1 = sdhc_ctrl_read_multi_dma((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3,(uint32_t)param_4);
   }
   return iVar1;
 }
@@ -1402,7 +1258,7 @@ int dispatch_state_transition_10448ddc(void *param_1,int param_2,uint param_3,ui
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-int sdhc_write_blocks_with_retry(void *param_1,int param_2,uint param_3,int param_4,int param_5)
+int sdhc_ctrl_read_multi_pio_loop(void *param_1,int param_2,uint param_3,int param_4,int param_5)
 
 {
   int iVar1;
@@ -1411,7 +1267,7 @@ int sdhc_write_blocks_with_retry(void *param_1,int param_2,uint param_3,int para
   
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
   iVar1 = sdhc_block_to_card_addr(param_1,param_2);
-  iVar1 = sdhc_send_command_with_flag_10448392(param_1,iVar1,param_5);
+  iVar1 = sdhc_ctrl_send_cmd25_write_multi(param_1,iVar1,param_5);
   if (iVar1 == 0) {
 LAB_10448ef8:
     iVar1 = 0;
@@ -1424,7 +1280,7 @@ LAB_10448ef8:
   else {
     do {
       bVar3 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
-      if ((bVar3) || (iVar1 = widget_frame_pump(param_1,param_4), iVar1 == 0)) goto LAB_10448ef8;
+      if ((bVar3) || (iVar1 = sdhc_ctrl_read_dma_chunk(param_1,param_4), iVar1 == 0)) goto LAB_10448ef8;
       param_4 = param_4 + 0x200;
       param_3 = param_3 - 1;
     } while (param_3 != 0);
@@ -1438,12 +1294,12 @@ LAB_10448ef8:
     if (param_5 == 1) {
       sdhc_send_cmd12_stop_tx(param_1);
     }
-    iVar1 = poll_object_until_flag_set(param_1);
+    iVar1 = sdhc_ctrl_wait_tran_state(param_1);
   }
   bVar3 = iVar1 == 0;
 LAB_10448f42:
   if (bVar3) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
   }
   return iVar1;
 }
@@ -1465,7 +1321,7 @@ LAB_10448f42:
  *   it calls rearui_draw_active_screen to finalize the state.
  * @end */
 
-int process_sdhc_error_interrupt_10448f52(void *param_1,int param_2,uint param_3,uint32_t param_4,int param_5)
+int sdhc_ctrl_read_multi_dma_loop(void *param_1,int param_2,uint param_3,uint32_t param_4,int param_5)
 
 {
   int iVar1;
@@ -1473,11 +1329,11 @@ int process_sdhc_error_interrupt_10448f52(void *param_1,int param_2,uint param_3
   int iVar3;
   
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
-  iVar1 = sdhc_virtual_write(param_1,param_4,param_3);
+  iVar1 = sdhc_ctrl_dma_write_chunk(param_1,param_4,param_3);
   iVar3 = 0;
   if (iVar1 != 0) {
     iVar1 = sdhc_block_to_card_addr(param_1,param_2);
-    iVar1 = sdhc_send_command_with_flag_10448392(param_1,iVar1,param_5);
+    iVar1 = sdhc_ctrl_send_cmd25_write_multi(param_1,iVar1,param_5);
     if (iVar1 != 0) {
       bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if (bVar2) {
@@ -1493,14 +1349,14 @@ int process_sdhc_error_interrupt_10448f52(void *param_1,int param_2,uint param_3
         if (param_5 == 1) {
           sdhc_send_cmd12_stop_tx(param_1);
         }
-        iVar3 = poll_object_until_flag_set(param_1);
+        iVar3 = sdhc_ctrl_wait_tran_state(param_1);
       }
     }
   }
   bVar2 = iVar3 == 0;
 LAB_10448ff4:
   if (bVar2) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
   }
   return iVar3;
 }
@@ -1510,7 +1366,7 @@ LAB_10448ff4:
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-int sdhc_transfer_blocks_with_retry_10449004(void *param_1,int param_2,uint param_3,int param_4)
+int sdhc_ctrl_read_multi_pio(void *param_1,int param_2,uint param_3,int param_4)
 
 {
   int iVar1;
@@ -1518,7 +1374,7 @@ int sdhc_transfer_blocks_with_retry_10449004(void *param_1,int param_2,uint para
   int iVar3;
   
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
-  iVar1 = send_sdhc_command_170a(param_1,param_3);
+  iVar1 = sdhc_ctrl_send_cmd23_set_blk_cnt(param_1,param_3);
   iVar3 = 0;
   if (iVar1 == 0) {
 LAB_1044907a:
@@ -1530,11 +1386,11 @@ LAB_1044907a:
   }
   else {
     iVar1 = sdhc_block_to_card_addr(param_1,param_2);
-    iVar1 = sdhc_send_command_with_flag_10448392(param_1,iVar1,2);
+    iVar1 = sdhc_ctrl_send_cmd25_write_multi(param_1,iVar1,2);
     if (iVar1 == 0) goto LAB_1044907a;
     do {
       bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
-      if ((bVar2) || (iVar1 = widget_frame_pump(param_1,param_4), iVar1 == 0)) goto LAB_1044907a;
+      if ((bVar2) || (iVar1 = sdhc_ctrl_read_dma_chunk(param_1,param_4), iVar1 == 0)) goto LAB_1044907a;
       param_4 = param_4 + 0x200;
       param_3 = param_3 - 1;
     } while (param_3 != 0);
@@ -1544,12 +1400,12 @@ LAB_1044907a:
     sdhc_send_cmd12_stop_tx(param_1);
   }
   else {
-    iVar3 = poll_object_until_flag_set(param_1);
+    iVar3 = sdhc_ctrl_wait_tran_state(param_1);
   }
   bVar2 = iVar3 == 0;
 LAB_104490b2:
   if (bVar2) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
   }
   return iVar3;
 }
@@ -1572,7 +1428,7 @@ LAB_104490b2:
  *   operation was successful or the interrupt was handled.
  * @end */
 
-int process_sdhc_error_interrupt_104490c2(void *param_1,int param_2,uint param_3,uint32_t param_4)
+int sdhc_ctrl_read_multi_dma(void *param_1,int param_2,uint param_3,uint32_t param_4)
 
 {
   int iVar1;
@@ -1580,12 +1436,12 @@ int process_sdhc_error_interrupt_104490c2(void *param_1,int param_2,uint param_3
   int iVar3;
   
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
-  send_sdhc_command_170a(param_1,param_3);
-  iVar1 = sdhc_virtual_write(param_1,param_4,param_3);
+  sdhc_ctrl_send_cmd23_set_blk_cnt(param_1,param_3);
+  iVar1 = sdhc_ctrl_dma_write_chunk(param_1,param_4,param_3);
   iVar3 = 0;
   if (iVar1 != 0) {
     iVar1 = sdhc_block_to_card_addr(param_1,param_2);
-    iVar1 = sdhc_send_command_with_flag_10448392(param_1,iVar1,2);
+    iVar1 = sdhc_ctrl_send_cmd25_write_multi(param_1,iVar1,2);
     if (iVar1 != 0) {
       bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
       if (bVar2) {
@@ -1598,14 +1454,14 @@ int process_sdhc_error_interrupt_104490c2(void *param_1,int param_2,uint param_3
         sdhc_send_cmd12_stop_tx(param_1);
       }
       else {
-        iVar3 = poll_object_until_flag_set(param_1);
+        iVar3 = sdhc_ctrl_wait_tran_state(param_1);
       }
     }
   }
   bVar2 = iVar3 == 0;
 LAB_1044915e:
   if (bVar2) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
   }
   return iVar3;
 }
@@ -1624,7 +1480,7 @@ LAB_1044915e:
  *   Returns 0 on success or the DMA status/error code.
  * @end */
 
-uint32_t widget_frame_pump(void *param_1,uint param_2)
+uint32_t sdhc_ctrl_read_dma_chunk(void *param_1,uint param_2)
 
 {
   int iVar1;
@@ -1688,7 +1544,7 @@ uint32_t widget_frame_pump(void *param_1,uint param_2)
  *   buffer address, and param_3. Returns the result of the virtual call or 0 if inactive.
  * @end */
 
-uint32_t sdhc_virtual_write(void *param_1,uint32_t param_2,uint32_t param_3)
+uint32_t sdhc_ctrl_dma_write_chunk(void *param_1,uint32_t param_2,uint32_t param_3)
 
 {
   uint32_t uVar1;
@@ -1711,7 +1567,7 @@ uint32_t sdhc_virtual_write(void *param_1,uint32_t param_2,uint32_t param_3)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t sdhc_write_buffer_data(void *param_1,uint *param_2,uint param_3)
+uint32_t sdhc_ctrl_write_pio_buffer(void *param_1,uint *param_2,uint param_3)
 
 {
   uint *puVar1;
@@ -1767,7 +1623,7 @@ uint32_t sdhc_write_buffer_data(void *param_1,uint *param_2,uint param_3)
  *   the second call (or 0 if not reached).
  * @end */
 
-uint32_t dispatch_two_phase_write(void *param_1,int param_2,int param_3,uint param_4)
+uint32_t sdhc_ctrl_write_tail_two_phase(void *param_1,int param_2,int param_3,uint param_4)
 
 {
   int iVar1;
@@ -1779,15 +1635,15 @@ uint32_t dispatch_two_phase_write(void *param_1,int param_2,int param_3,uint par
   iVar4 = param_2 + -1 + param_3;
   uVar3 = (param_3 - 1U) * 0x200 + param_4;
   if (param_3 == 2) {
-    iVar1 = dispatch_mode_based_on_flag(param_1,param_2,param_4);
+    iVar1 = sdhc_ctrl_write_single_dispatch(param_1,param_2,param_4);
     if (iVar1 != 0) {
-      uVar2 = dispatch_mode_based_on_flag(param_1,iVar4,uVar3);
+      uVar2 = sdhc_ctrl_write_single_dispatch(param_1,iVar4,uVar3);
     }
   }
   else {
-    iVar1 = dispatch_mode_state_update_104494dc(param_1,param_2,param_3 - 1U,param_4);
+    iVar1 = sdhc_ctrl_write_multi_dispatch(param_1,param_2,param_3 - 1U,param_4);
     if (iVar1 != 0) {
-      uVar2 = dispatch_mode_based_on_flag(param_1,iVar4,uVar3);
+      uVar2 = sdhc_ctrl_write_single_dispatch(param_1,iVar4,uVar3);
     }
   }
   return uVar2;
@@ -1807,7 +1663,7 @@ uint32_t dispatch_two_phase_write(void *param_1,int param_2,int param_3,uint par
  *   sdhc_wait_error_interrupt. The return value comes from the final callee.
  * @end */
 
-int dispatch_mode_based_on_flag(void *param_1,uint32_t param_2,uint param_3)
+int sdhc_ctrl_write_single_dispatch(void *param_1,uint32_t param_2,uint param_3)
 
 {
   int iVar1;
@@ -1818,11 +1674,11 @@ int dispatch_mode_based_on_flag(void *param_1,uint32_t param_2,uint param_3)
   }
   if (*(char *)((int)param_1 + 0x160) == '\0') {
     *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);
-    iVar1 = sdhc_command_transfer_with_timeout((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3);
+    iVar1 = sdhc_ctrl_write_single_pio((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3);
   }
   else {
     *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x118);
-    iVar1 = sdhc_wait_error_interrupt(param_1,param_2,param_3);
+    iVar1 = sdhc_ctrl_write_single_dma(param_1,param_2,param_3);
   }
   return iVar1;
 }
@@ -1842,7 +1698,7 @@ int dispatch_mode_based_on_flag(void *param_1,uint32_t param_2,uint param_3)
  *   on failure.
  * @end */
 
-int sdhc_command_transfer_with_timeout(void *param_1,int param_2,uint32_t param_3)
+int sdhc_ctrl_write_single_pio(void *param_1,int param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -1853,13 +1709,13 @@ int sdhc_command_transfer_with_timeout(void *param_1,int param_2,uint32_t param_
   iVar1 = sdhc_block_to_card_addr(param_1,param_2);
   iVar1 = sdhc_send_cmd17_read_single(param_1,iVar1);
   if ((((iVar1 != 0) && (bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110))), !bVar2)) &&
-      (iVar1 = sdhc_transfer_block(param_1,param_3), iVar1 != 0)) &&
+      (iVar1 = sdhc_ctrl_write_dma_chunk(param_1,param_3), iVar1 != 0)) &&
      (iVar1 = sdhc_wait_data_ready(param_1,1000), iVar1 != 0)) {
     iVar3 = 1;
   }
   bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if ((bVar2) || (iVar3 == 0)) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
     iVar3 = 0;
   }
   return iVar3;
@@ -1880,7 +1736,7 @@ int sdhc_command_transfer_with_timeout(void *param_1,int param_2,uint32_t param_
  *   1.
  * @end */
 
-int sdhc_wait_error_interrupt(void *param_1,int param_2,uint32_t param_3)
+int sdhc_ctrl_write_single_dma(void *param_1,int param_2,uint32_t param_3)
 
 {
   int iVar1;
@@ -1899,7 +1755,7 @@ int sdhc_wait_error_interrupt(void *param_1,int param_2,uint32_t param_3)
   }
   bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
   if ((bVar2) || (iVar3 == 0)) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
     iVar3 = 0;
   }
   return iVar3;
@@ -1923,7 +1779,7 @@ int sdhc_wait_error_interrupt(void *param_1,int param_2,uint32_t param_3)
  *   through from the called helper.
  * @end */
 
-int dispatch_mode_state_update_104494dc(void *param_1,int param_2,uint param_3,uint param_4)
+int sdhc_ctrl_write_multi_dispatch(void *param_1,int param_2,uint param_3,uint param_4)
 
 {
   int iVar1;
@@ -1931,28 +1787,28 @@ int dispatch_mode_state_update_104494dc(void *param_1,int param_2,uint param_3,u
   uint32_t auStack_18[1];
   
   piVar2 = (int *)auStack_18;
-  compute_and_store_timeout_value(param_1,0,param_3);
+  sdhc_ctrl_compute_timeout_ms(param_1,0,param_3);
   *(bool *)((int)param_1 + 0x160) = (param_4 & 3) == 0;
   if ((*(int *)((int)param_1 + 0x3c4) == 0) ||
      (iVar1 = FUN_104470d8((byte *)((int)param_1 + 0x1a4)), iVar1 < 3)) {
     if (*(char *)((int)param_1 + 0x160) == '\0') {
       *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);
       *piVar2 = 0;
-      iVar1 = sdhc_transfer_blocks_with_retry_1044958a(param_1,param_2,param_3,param_4,*piVar2);
+      iVar1 = sdhc_ctrl_write_multi_pio_loop(param_1,param_2,param_3,param_4,*piVar2);
     }
     else {
       *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x118);
       *piVar2 = 0;
-      iVar1 = sdhc_transfer_with_error_recovery(param_1,param_2,param_3,param_4,*piVar2);
+      iVar1 = sdhc_ctrl_write_multi_dma_loop(param_1,param_2,param_3,param_4,*piVar2);
     }
   }
   else if (*(char *)((int)param_1 + 0x160) == '\0') {
     *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);
-    iVar1 = sdhc_transfer_blocks_with_retry_10449710(param_1,param_2,param_3,param_4);
+    iVar1 = sdhc_ctrl_write_multi_pio(param_1,param_2,param_3,param_4);
   }
   else {
     *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x118);
-    iVar1 = process_sdhc_transfer_request((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3,(uint32_t)param_4);
+    iVar1 = sdhc_ctrl_write_multi_dma((void *)(uint32_t)param_1,(uint32_t)param_2,(uint32_t)param_3,(uint32_t)param_4);
   }
   return iVar1;
 }
@@ -1962,7 +1818,7 @@ int dispatch_mode_state_update_104494dc(void *param_1,int param_2,uint param_3,u
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-int sdhc_transfer_blocks_with_retry_1044958a(void *param_1,int param_2,uint param_3,int param_4,int param_5)
+int sdhc_ctrl_write_multi_pio_loop(void *param_1,int param_2,uint param_3,int param_4,int param_5)
 
 {
   int iVar1;
@@ -1984,7 +1840,7 @@ LAB_104495f2:
   else {
     do {
       bVar3 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
-      if ((bVar3) || (iVar1 = sdhc_transfer_block(param_1,param_4), iVar1 == 0)) goto LAB_104495f2;
+      if ((bVar3) || (iVar1 = sdhc_ctrl_write_dma_chunk(param_1,param_4), iVar1 == 0)) goto LAB_104495f2;
       param_4 = param_4 + 0x200;
       param_3 = param_3 - 1;
     } while (param_3 != 0);
@@ -1998,12 +1854,12 @@ LAB_104495f2:
     if (param_5 == 1) {
       sdhc_send_cmd12_stop_tx(param_1);
     }
-    iVar1 = poll_object_until_flag_set(param_1);
+    iVar1 = sdhc_ctrl_wait_tran_state(param_1);
   }
   bVar3 = iVar1 == 0;
 LAB_10449642:
   if (bVar3) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
   }
   return iVar1;
 }
@@ -2025,7 +1881,7 @@ LAB_10449642:
  *   cleanup. The return value indicates the status of the operation.
  * @end */
 
-int sdhc_transfer_with_error_recovery(void *param_1,int param_2,uint param_3,uint32_t param_4,int param_5)
+int sdhc_ctrl_write_multi_dma_loop(void *param_1,int param_2,uint param_3,uint32_t param_4,int param_5)
 
 {
   int iVar1;
@@ -2053,14 +1909,14 @@ int sdhc_transfer_with_error_recovery(void *param_1,int param_2,uint param_3,uin
         if (param_5 == 1) {
           sdhc_send_cmd12_stop_tx(param_1);
         }
-        iVar3 = poll_object_until_flag_set(param_1);
+        iVar3 = sdhc_ctrl_wait_tran_state(param_1);
       }
     }
   }
   bVar2 = iVar3 == 0;
 LAB_104496fa:
   if (bVar2) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
   }
   return iVar3;
 }
@@ -2070,7 +1926,7 @@ LAB_104496fa:
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-int sdhc_transfer_blocks_with_retry_10449710(void *param_1,int param_2,uint param_3,int param_4)
+int sdhc_ctrl_write_multi_pio(void *param_1,int param_2,uint param_3,int param_4)
 
 {
   int iVar1;
@@ -2078,7 +1934,7 @@ int sdhc_transfer_blocks_with_retry_10449710(void *param_1,int param_2,uint para
   int iVar3;
   
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
-  iVar1 = send_sdhc_command_170a(param_1,param_3);
+  iVar1 = sdhc_ctrl_send_cmd23_set_blk_cnt(param_1,param_3);
   iVar3 = 0;
   if (iVar1 == 0) {
 LAB_10449786:
@@ -2094,7 +1950,7 @@ LAB_10449786:
     if (iVar1 == 0) goto LAB_10449786;
     do {
       bVar2 = sdhc_error_interrupt_pending((SdhcRegs *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x110)));
-      if ((bVar2) || (iVar1 = sdhc_transfer_block(param_1,param_4), iVar1 == 0)) goto LAB_10449786;
+      if ((bVar2) || (iVar1 = sdhc_ctrl_write_dma_chunk(param_1,param_4), iVar1 == 0)) goto LAB_10449786;
       param_4 = param_4 + 0x200;
       param_3 = param_3 - 1;
     } while (param_3 != 0);
@@ -2104,12 +1960,12 @@ LAB_10449786:
     sdhc_send_cmd12_stop_tx(param_1);
   }
   else {
-    iVar3 = poll_object_until_flag_set(param_1);
+    iVar3 = sdhc_ctrl_wait_tran_state(param_1);
   }
   bVar2 = iVar3 == 0;
 LAB_104497c4:
   if (bVar2) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
   }
   return iVar3;
 }
@@ -2130,7 +1986,7 @@ LAB_104497c4:
  *   returning the result of the final step.
  * @end */
 
-int process_sdhc_transfer_request(void *param_1,int param_2,uint param_3,uint32_t param_4)
+int sdhc_ctrl_write_multi_dma(void *param_1,int param_2,uint param_3,uint32_t param_4)
 
 {
   int iVar1;
@@ -2138,7 +1994,7 @@ int process_sdhc_transfer_request(void *param_1,int param_2,uint param_3,uint32_
   int iVar3;
   
   sdhc_set_block_count((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (uint16_t)(param_3 & 0xffff));
-  iVar1 = send_sdhc_command_170a(param_1,param_3);
+  iVar1 = sdhc_ctrl_send_cmd23_set_blk_cnt(param_1,param_3);
   iVar3 = 0;
   if ((iVar1 != 0) && (iVar1 = sdhc_dma_transfer_buffer(param_1,param_4,param_3), iVar1 != 0)) {
     iVar1 = sdhc_block_to_card_addr(param_1,param_2);
@@ -2155,14 +2011,14 @@ int process_sdhc_transfer_request(void *param_1,int param_2,uint param_3,uint32_
         sdhc_send_cmd12_stop_tx(param_1);
       }
       else {
-        iVar3 = poll_object_until_flag_set(param_1);
+        iVar3 = sdhc_ctrl_wait_tran_state(param_1);
       }
     }
   }
   bVar2 = iVar3 == 0;
 LAB_1044987a:
   if (bVar2) {
-    rearui_draw_active_screen(param_1);
+    sdhc_ctrl_handle_cmd_error(param_1);
   }
   return iVar3;
 }
@@ -2172,7 +2028,7 @@ LAB_1044987a:
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t sdhc_transfer_block(void *param_1,uint param_2)
+uint32_t sdhc_ctrl_write_dma_chunk(void *param_1,uint param_2)
 
 {
   int iVar1;
@@ -2239,7 +2095,7 @@ uint32_t sdhc_transfer_block(void *param_1,uint param_2)
  *   is less than 0x40. Returns the result of the last executed step function.
  * @end */
 
-int menu_build_path_A(int param_1)
+int sdhc_ctrl_run_sd_init_path(int param_1)
 
 {
   struct { int16_t adj; int16_t idx; uint32_t fn_or_off; } *pmf1;
@@ -2283,7 +2139,7 @@ int menu_build_path_A(int param_1)
  *   true if the loop exited early (success), false if it timed out.
  * @end */
 
-bool poll_status_with_retry_1044a574(void *param_1)
+bool sdhc_ctrl_poll_cmd1_mmc_ready(void *param_1)
 
 {
   short sVar1;
@@ -2291,7 +2147,7 @@ bool poll_status_with_retry_1044a574(void *param_1)
   
   sVar1 = 200;
   do {
-    iVar2 = sdhc_send_cmd_258(param_1,0x40ff8000);
+    iVar2 = sdhc_ctrl_send_cmd2_all_cid(param_1,0x40ff8000);
     if ((iVar2 != 0) && ((*(byte *)((int)param_1 + 400) & 0x80) != 0)) break;
     sdhc_delay_ms(param_1,5);
     sVar1 = sVar1 + -1;
@@ -2318,7 +2174,7 @@ bool poll_status_with_retry_1044a574(void *param_1)
  *   result. This is a simple conditional dispatch or guard pattern.
  * @end */
 
-uint32_t check_and_get_value(void *param_1)
+uint32_t sdhc_ctrl_parse_mmc_cid(void *param_1)
 
 {
   int iVar1;
@@ -2329,7 +2185,7 @@ uint32_t check_and_get_value(void *param_1)
     uVar2 = 0;
   }
   else {
-    uVar2 = return_constant_one_1044a7ee((int)param_1);
+    uVar2 = sdhc_ctrl_noop_step_ret_one((int)param_1);
   }
   return uVar2;
 }
@@ -2348,13 +2204,13 @@ uint32_t check_and_get_value(void *param_1)
  *   information.
  * @end */
 
-bool set_field_and_call_helper_1044a60e(void *param_1)
+bool sdhc_ctrl_set_mmc_rca(void *param_1)
 
 {
   int iVar1;
   
   *(uint16_t *)((int)param_1 + 0xe0) = 2;
-  iVar1 = sdhc_send_cmd_790(param_1,2);
+  iVar1 = sdhc_ctrl_send_cmd7_select(param_1,2);
   if (iVar1 == 0) {
     *(uint16_t *)((int)param_1 + 0xe0) = 0;
   }
@@ -2375,7 +2231,7 @@ bool set_field_and_call_helper_1044a60e(void *param_1)
  *   described mechanically.
  * @end */
 
-uint32_t call_helper_then_followup(void *param_1)
+uint32_t sdhc_ctrl_parse_mmc_csd(void *param_1)
 
 {
   int iVar1;
@@ -2386,7 +2242,7 @@ uint32_t call_helper_then_followup(void *param_1)
     uVar2 = 0;
   }
   else {
-    uVar2 = populate_card_capacity_fields(param_1);
+    uVar2 = sdhc_ctrl_populate_capacity(param_1);
   }
   return uVar2;
 }
@@ -2407,7 +2263,7 @@ uint32_t call_helper_then_followup(void *param_1)
  *   last method call.
  * @end */
 
-int iterate_virtual_method_table(int param_1)
+int sdhc_ctrl_run_mmc_init_path(int param_1)
 
 {
   struct { int16_t adj; int16_t idx; uint32_t fn_or_off; } *pmf1;
@@ -2451,7 +2307,7 @@ int iterate_virtual_method_table(int param_1)
  *   stores it at offset 0x14. Returns 1 on success, 0 on failure.
  * @end */
 
-uint32_t check_sd_card_csd_valid(int param_1)
+uint32_t sdhc_ctrl_validate_csd(int param_1)
 
 {
   uint32_t *puVar1;
@@ -2459,7 +2315,7 @@ uint32_t check_sd_card_csd_valid(int param_1)
   uint32_t uVar3;
   
   puVar1 = (uint32_t *)empty_stub_1044736e((uint32_t)(param_1 + 0x1b4));
-  iVar2 = sdhc_read_512_byte_block(param_1,puVar1);
+  iVar2 = sdhc_ctrl_read_512b_block(param_1,puVar1);
   uVar3 = 0;
   if (iVar2 != 0) {
     if ((*(char *)(param_1 + 0xf6) == '\x01') &&
@@ -2486,13 +2342,13 @@ uint32_t check_sd_card_csd_valid(int param_1)
  *   virtual call succeeded, otherwise 0.
  * @end */
 
-uint32_t init_object_with_two_ids_1044a72c(void *param_1)
+uint32_t sdhc_ctrl_select_and_set_bus(void *param_1)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = sdhc_send_cmd_0x61b(param_1,0x3b90100);
+  iVar1 = sdhc_ctrl_send_cmd6_switch(param_1,0x3b90100);
   uVar2 = 0;
   if (iVar1 != 0) {
     *(uint8_t *)((int)param_1 + 0xf8) = 1;
@@ -2521,12 +2377,12 @@ uint32_t init_object_with_two_ids_1044a72c(void *param_1)
  *   succeeded.
  * @end */
 
-bool init_sdhc_data_width(void *param_1)
+bool sdhc_ctrl_init_bus_width(void *param_1)
 
 {
   int iVar1;
   
-  iVar1 = sdhc_send_cmd_0x61b(param_1,0x3b70100);
+  iVar1 = sdhc_ctrl_send_cmd6_switch(param_1,0x3b70100);
   if (iVar1 != 0) {
     sdhc_set_data_width((SdhcRegs *)(void *)(uintptr_t)((uint32_t *)(*(uint32_t *)((int)param_1 + 0x110))),2);
   }
@@ -2538,7 +2394,7 @@ bool init_sdhc_data_width(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t populate_card_capacity_fields(void *param_1)
+uint32_t sdhc_ctrl_populate_capacity(void *param_1)
 
 {
   uint32_t uVar1;
@@ -2555,7 +2411,7 @@ uint32_t populate_card_capacity_fields(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t return_constant_one_1044a7ee(uint32_t param_x0)
+uint32_t sdhc_ctrl_noop_step_ret_one(uint32_t param_x0)
 
 {
   return 1;
@@ -2566,7 +2422,7 @@ uint32_t return_constant_one_1044a7ee(uint32_t param_x0)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint32_t check_and_set_state_flag(void *param_1)
+uint32_t sdhc_ctrl_check_card_lock_state(void *param_1)
 
 {
   int iVar1;
@@ -2576,11 +2432,11 @@ uint32_t check_and_set_state_flag(void *param_1)
   uVar2 = 0;
   if (iVar1 != 0) {
     if ((*(uint *)((int)param_1 + 0x3c8) & 0x2000000) == 0) {
-      store_value_to_pointer_1044c036((uint32_t *)((int)param_1 + 0x15c),0);
+      sdhc_state_set((uint32_t *)((int)param_1 + 0x15c),0);
       uVar2 = 1;
     }
     else {
-      store_value_to_pointer_1044c036((uint32_t *)((int)param_1 + 0x15c),2);
+      sdhc_state_set((uint32_t *)((int)param_1 + 0x15c),2);
       *(uint32_t *)((int)param_1 + 0x120) = 5;
     }
   }
@@ -2592,7 +2448,7 @@ uint32_t check_and_set_state_flag(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-bool set_sdhc_block_size_512(void *param_1)
+bool sdhc_ctrl_set_blklen_512(void *param_1)
 
 {
   int iVar1;
@@ -2616,7 +2472,7 @@ bool set_sdhc_block_size_512(void *param_1)
  *   returns 1. The specific roles of the callees and struct fields are unknown.
  * @end */
 
-uint32_t call_two_helpers_with_struct_fields_1044a87e(void *param_1)
+uint32_t sdhc_ctrl_apply_speed_and_clk(void *param_1)
 
 {
   sdhc_set_high_speed((SdhcRegs *)(void *)(uintptr_t)((uint32_t *)(*(uint32_t *)((int)param_1 + 0x110))),(int)(*(uint8_t *)((int)param_1 + 0xf8)));
@@ -2638,7 +2494,7 @@ uint32_t call_two_helpers_with_struct_fields_1044a87e(void *param_1)
  *   The loop continues until one of these conditions is met.
  * @end */
 
-uint32_t poll_object_until_flag_set(void *param_1)
+uint32_t sdhc_ctrl_wait_tran_state(void *param_1)
 
 {
   int iVar1;
@@ -2661,7 +2517,7 @@ uint32_t poll_object_until_flag_set(void *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void compute_and_store_timeout_value(void *param_1,int param_2,int param_3)
+void sdhc_ctrl_compute_timeout_ms(void *param_1,int param_2,int param_3)
 
 {
   uint32_t uVar1;
@@ -2691,22 +2547,21 @@ void compute_and_store_timeout_value(void *param_1,int param_2,int param_3)
  *   subsystem role is not determinable from the pseudocode alone.
  * @end */
 
-void initialize_36_byte_struct(uint32_t *param_1)
-
+void sdhc_slot_init_cfg_new(SdhcSlotInitCfg *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x24), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    *(uint16_t *)(param_1 + 2) = 0;
-    *(uint16_t *)((int)param_1 + 10) = 0;
-    *(uint8_t *)(param_1 + 3) = 1;
-    *(uint8_t *)((int)param_1 + 0xd) = 1;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
+  if ((self != (SdhcSlotInitCfg *)0) ||
+     (self = (SdhcSlotInitCfg *)heap_alloc((void *)0x24), self != (SdhcSlotInitCfg *)0)) {
+    self->clock_div = 0U;
+    self->clock_khz = 0U;
+    self->flag_a = 0U;
+    self->flag_b = 0U;
+    self->mode_a = 1U;
+    self->mode_b = 1U;
+    self->gpio_pin = (void *)0;
+    self->bus_reg = 0U;
+    self->dma_helper_a = (ServiceBase *)0;
+    self->dma_helper_b = (ServiceBase *)0;
+    self->slot_lock = (void *)0;
   }
   return;
 }
@@ -2716,11 +2571,10 @@ void initialize_36_byte_struct(uint32_t *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void free_if_flag_set_1044a988(void *param_1,uint param_2)
-
+void sdhc_slot_init_cfg_delete(SdhcSlotInitCfg *self, uint32_t flags)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
+  if ((self != (SdhcSlotInitCfg *)0) && ((flags & 1U) != 0U)) {
+    heap_free((void *)self);
   }
   return;
 }
@@ -2739,12 +2593,12 @@ void free_if_flag_set_1044a988(void *param_1,uint param_2)
  *   unknown, but the pattern is a lazy one-time setup returning a static buffer pointer.
  * @end */
 
-uint32_t get_or_init_sram_block_1044b676(void)
+uint32_t sdhc_aux_singleton_get(void)
 
 {
   if (iRam8002efe8 == 0) {
     iRam8002efe8 = 1;
-    alloc_one_byte_if_null_1044b6a8(0x8002efe4/*SDRAM*/);
+    sdhc_aux_singleton_new(0x8002efe4/*SDRAM*/);
     prepend_to_singly_linked_list((void*)0x8000fdf8/*SDRAM*/);
   }
   return 0x8002efe4/*SDRAM*/;
@@ -2755,7 +2609,7 @@ uint32_t get_or_init_sram_block_1044b676(void)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void alloc_one_byte_if_null_1044b6a8(int param_1)
+void sdhc_aux_singleton_new(int param_1)
 
 {
   if (param_1 == 0) {
@@ -2769,7 +2623,7 @@ void alloc_one_byte_if_null_1044b6a8(int param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void free_heap_if_flag_set_1044b6bc(int param_1,uint param_2)
+void sdhc_aux_singleton_delete(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {
@@ -2783,7 +2637,7 @@ void free_heap_if_flag_set_1044b6bc(int param_1,uint param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-uint8_t read_first_byte_1044bf22(uint8_t *param_1)
+uint8_t sdhc_pstr_len(uint8_t *param_1)
 
 {
   return *param_1;
@@ -2800,7 +2654,7 @@ uint8_t read_first_byte_1044bf22(uint8_t *param_1)
  *   specific context of this increment is unknown.
  * @end */
 
-int increment_value(int param_1)
+int sdhc_pstr_data_ptr(int param_1)
 
 {
   return param_1 + 1;
@@ -2813,7 +2667,7 @@ int increment_value(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044bf2a(uint8_t *param_1)
+void sdhc_pstr_clear(uint8_t *param_1)
 
 {
   *param_1 = 0;
@@ -2836,7 +2690,7 @@ void FUN_1044bf2a(uint8_t *param_1)
  *   address helpers, respectively.
  * @end */
 
-uint32_t build_two_string_concat_buffer(uint8_t *param_1,int param_2,uint8_t *param_3,uint8_t *param_4)
+uint32_t sdhc_pstr_build_concat_pkt(uint8_t *param_1,int param_2,uint8_t *param_3,uint8_t *param_4)
 
 {
   char cVar4;
@@ -2845,8 +2699,8 @@ uint32_t build_two_string_concat_buffer(uint8_t *param_1,int param_2,uint8_t *pa
   int iVar2;
   int iVar3;
   
-  cVar4 = read_first_byte_1044bf22(param_3);
-  cVar5 = read_first_byte_1044bf22(param_4);
+  cVar4 = sdhc_pstr_len(param_3);
+  cVar5 = sdhc_pstr_len(param_4);
   param_1[0x22] = cVar4 + cVar5 + '\x02';
   if (param_2 == 8) {
     param_1[0x22] = 1;
@@ -2854,18 +2708,18 @@ uint32_t build_two_string_concat_buffer(uint8_t *param_1,int param_2,uint8_t *pa
   }
   else {
     *param_1 = (char)param_2;
-    cVar4 = read_first_byte_1044bf22(param_3);
-    cVar5 = read_first_byte_1044bf22(param_4);
+    cVar4 = sdhc_pstr_len(param_3);
+    cVar5 = sdhc_pstr_len(param_4);
     param_1[1] = cVar4 + cVar5;
-    iVar1 = increment_value((int)param_3);
-    iVar2 = read_first_byte_1044bf22(param_3);
+    iVar1 = sdhc_pstr_data_ptr((int)param_3);
+    iVar2 = sdhc_pstr_len(param_3);
     while (iVar2 != 0) {
       param_1[iVar2 + 1] = *(uint8_t *)(iVar2 + -1 + iVar1);
       iVar2 = iVar2 + -1;
     }
-    iVar1 = read_first_byte_1044bf22(param_3);
-    iVar3 = increment_value((int)param_4);
-    iVar2 = read_first_byte_1044bf22(param_4);
+    iVar1 = sdhc_pstr_len(param_3);
+    iVar3 = sdhc_pstr_data_ptr((int)param_4);
+    iVar2 = sdhc_pstr_len(param_4);
     while (iVar2 != 0) {
       iVar2 = iVar2 + -1;
       param_1[iVar2 + iVar1 + 2] = *(uint8_t *)(iVar2 + iVar3);
@@ -2881,7 +2735,7 @@ uint32_t build_two_string_concat_buffer(uint8_t *param_1,int param_2,uint8_t *pa
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1044bfc0(uint32_t param_1)
+uint32_t sdhc_pstr_noop_ret_arg(uint32_t param_1)
 
 {
   /* a bare ret: r4 comes back unchanged, and stock callers read it */
@@ -2895,7 +2749,7 @@ uint32_t empty_stub_1044bfc0(uint32_t param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t FUN_1044bfc2(int param_1)
+uint8_t sdhc_pstr_pkt_total_len(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 0x22);
@@ -2908,7 +2762,7 @@ uint8_t FUN_1044bfc2(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1044bfc8(int *param_1,uint32_t param_2)
+uint32_t sdhc_state_check_transition(int *param_1,uint32_t param_2)
 
 {
   uint32_t uVar1;
@@ -2961,7 +2815,7 @@ uint32_t FUN_1044bfc8(int *param_1,uint32_t param_2)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void store_value_to_pointer_1044c036(uint32_t *param_1,uint32_t param_2)
+void sdhc_state_set(uint32_t *param_1,uint32_t param_2)
 
 {
   *param_1 = param_2;
@@ -2975,7 +2829,7 @@ void store_value_to_pointer_1044c036(uint32_t *param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1044c03a(uint32_t *param_1)
+uint32_t sdhc_state_get(uint32_t *param_1)
 
 {
   return *param_1;
@@ -2988,7 +2842,7 @@ uint32_t FUN_1044c03a(uint32_t *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1044c03e(uint32_t *param_1,int param_2)
+void sdhc_state_apply_cmd(uint32_t *param_1,int param_2)
 
 {
   if ((param_2 == 4) || (param_2 == 5)) {

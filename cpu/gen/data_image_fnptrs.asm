@@ -310,7 +310,7 @@
 	.SECTION	DP_1001dae4, CONST, LOCATE=0x1001dae4
 	.DATA.L	_free_heap_if_flag_set_10446eca
 	.SECTION	DP_1001daf8, CONST, LOCATE=0x1001daf8
-	.DATA.L	_free_heap_if_flag_set_1044b6bc
+	.DATA.L	_sdhc_aux_singleton_delete
 	.SECTION	DP_1001db0c, CONST, LOCATE=0x1001db0c
 	.DATA.L	_cls_105a1c3c_delete
 	.SECTION	DP_1001db20, CONST, LOCATE=0x1001db20

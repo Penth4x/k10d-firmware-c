@@ -8178,7 +8178,7 @@
 	.SECTION	FP_105a19f8, CONST, LOCATE=0x105a19f8
 	.DATA.L	_sdhc_init_cmd9_read_csd
 	.SECTION	FP_105a1a00, CONST, LOCATE=0x105a1a00
-	.DATA.L	_check_and_set_state_flag
+	.DATA.L	_sdhc_ctrl_check_card_lock_state
 	.SECTION	FP_105a1a08, CONST, LOCATE=0x105a1a08
 	.DATA.L	_sdhc_init_acmd51_read_scr
 	.SECTION	FP_105a1a10, CONST, LOCATE=0x105a1a10
@@ -8188,49 +8188,49 @@
 	.SECTION	FP_105a1a20, CONST, LOCATE=0x105a1a20
 	.DATA.L	_sdhc_init_acmd13_sd_status
 	.SECTION	FP_105a1a28, CONST, LOCATE=0x105a1a28
-	.DATA.L	_set_sdhc_block_size_512
+	.DATA.L	_sdhc_ctrl_set_blklen_512
 	.SECTION	FP_105a1a30, CONST, LOCATE=0x105a1a30
 	.DATA.L	_sd_select_bus_width
 	.SECTION	FP_105a1a38, CONST, LOCATE=0x105a1a38
-	.DATA.L	_call_two_helpers_with_struct_fields_1044a87e
+	.DATA.L	_sdhc_ctrl_apply_speed_and_clk
 	.SECTION	FP_105a1a40, CONST, LOCATE=0x105a1a40
-	.DATA.L	_poll_status_with_retry_1044a574
+	.DATA.L	_sdhc_ctrl_poll_cmd1_mmc_ready
 	.SECTION	FP_105a1a48, CONST, LOCATE=0x105a1a48
-	.DATA.L	_check_and_get_value
+	.DATA.L	_sdhc_ctrl_parse_mmc_cid
 	.SECTION	FP_105a1a50, CONST, LOCATE=0x105a1a50
-	.DATA.L	_set_field_and_call_helper_1044a60e
+	.DATA.L	_sdhc_ctrl_set_mmc_rca
 	.SECTION	FP_105a1a58, CONST, LOCATE=0x105a1a58
-	.DATA.L	_call_helper_then_followup
+	.DATA.L	_sdhc_ctrl_parse_mmc_csd
 	.SECTION	FP_105a1a60, CONST, LOCATE=0x105a1a60
-	.DATA.L	_iterate_virtual_method_table
+	.DATA.L	_sdhc_ctrl_run_mmc_init_path
 	.SECTION	FP_105a1a68, CONST, LOCATE=0x105a1a68
-	.DATA.L	_check_sd_card_csd_valid
+	.DATA.L	_sdhc_ctrl_validate_csd
 	.SECTION	FP_105a1a70, CONST, LOCATE=0x105a1a70
-	.DATA.L	_init_object_with_two_ids_1044a72c
+	.DATA.L	_sdhc_ctrl_select_and_set_bus
 	.SECTION	FP_105a1a78, CONST, LOCATE=0x105a1a78
-	.DATA.L	_init_sdhc_data_width
+	.DATA.L	_sdhc_ctrl_init_bus_width
 	.SECTION	FP_105a1a80, CONST, LOCATE=0x105a1a80
 	.DATA.L	_sdhc_init_acmd41_sd2
 	.SECTION	FP_105a1ac8, CONST, LOCATE=0x105a1ac8
-	.DATA.L	_return_1_stub_10447b5c
+	.DATA.L	_sdhc_ctrl_vslot_ret_one
 	.SECTION	FP_105a1ad0, CONST, LOCATE=0x105a1ad0
-	.DATA.L	_layout_wait_ready
+	.DATA.L	_sdhc_ctrl_check_card_inserted
 	.SECTION	FP_105a1ad8, CONST, LOCATE=0x105a1ad8
-	.DATA.L	_wait_for_flag_then_acknowledge
+	.DATA.L	_sdhc_ctrl_check_write_protect
 	.SECTION	FP_105a1ae0, CONST, LOCATE=0x105a1ae0
-	.DATA.L	_toggle_control_flag_and_notify
+	.DATA.L	_sdhc_ctrl_set_card_irq_enable
 	.SECTION	FP_105a1ae8, CONST, LOCATE=0x105a1ae8
-	.DATA.L	_FUN_10447c2e
+	.DATA.L	_sdhc_ctrl_get_last_error
 	.SECTION	FP_105a1af0, CONST, LOCATE=0x105a1af0
-	.DATA.L	_return_0x200_stub_10447c36
+	.DATA.L	_sdhc_ctrl_get_sector_size
 	.SECTION	FP_105a1af8, CONST, LOCATE=0x105a1af8
-	.DATA.L	_return_0x8000_stub_10447c3c
+	.DATA.L	_sdhc_ctrl_get_max_xfer_blocks
 	.SECTION	FP_105a1b00, CONST, LOCATE=0x105a1b00
-	.DATA.L	_sdhc_interrupt_handler
+	.DATA.L	_sdhc_ctrl_irq_handler
 	.SECTION	FP_105a1b10, CONST, LOCATE=0x105a1b10
-	.DATA.L	_cls_105a1a84_delete
+	.DATA.L	_sdhc_ctrl_delete
 	.SECTION	FP_105a1b18, CONST, LOCATE=0x105a1b18
-	.DATA.L	_sdhc_interrupt_handler
+	.DATA.L	_sdhc_ctrl_irq_handler
 	.SECTION	FP_105a1b20, CONST, LOCATE=0x105a1b20
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a1b28, CONST, LOCATE=0x105a1b28

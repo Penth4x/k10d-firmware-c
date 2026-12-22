@@ -11,6 +11,7 @@
 #include "sdhc_regs.h"
 #include "sdhc_core_io.h"
 #include "sdhc_cmd_transfer.h"
+#include "sdhc_controller_driver.h"
 #include "sdhc_init_xfer.h"
 #include "sd_ocr_reg.h"
 
@@ -120,7 +121,7 @@ uint32_t sdhc_send_command(void *host, uint32_t cmd, uint32_t arg, uint32_t xfer
                 sdhc_host_set_card_status(host, sdhc_host_resp0(host));
             }
             if (sdhc_error_interrupt_pending(sdhc_host_regs(host))) {
-                rearui_draw_active_screen(host);
+                sdhc_ctrl_handle_cmd_error(host);
                 ok = 0U;
             } else {
                 ok = 1U;

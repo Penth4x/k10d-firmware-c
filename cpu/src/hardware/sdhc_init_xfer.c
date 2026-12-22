@@ -13,6 +13,7 @@
 #include "sdhc_init_xfer.h"
 #include "sd_ocr_reg.h"
 #include "sd_scr_reg.h"
+#include "sdhc_controller_driver.h"
 
 /* @k10d invoke_sdhc_buffer_write @ 0x10449984
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -472,7 +473,7 @@ uint32_t sd_card_init_worker(void *param_1)
   if (iVar1 != 0) {
     iVar1 = sd_cmd55_app_cmd(param_1,0);
     if (iVar1 == 0) {
-      uVar2 = menu_build_path_A((int)param_1);
+      uVar2 = sdhc_ctrl_run_sd_init_path((int)param_1);
     }
     else {
       uVar2 = sdhc_run_sd_init_steps(param_1);
