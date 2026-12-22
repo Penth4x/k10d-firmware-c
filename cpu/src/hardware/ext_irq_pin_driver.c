@@ -36,8 +36,8 @@ ExtIrqPinDriver *ext_irq_pin_driver_new(ExtIrqPinDriver *self, const ExtIrqPinCo
         bit_idx = cfg->bit_index;
         self->bit_index = bit_idx;
         self->elvr_shift = bit_idx << 1;
-        self->elvr_mask = (uint16_t)(3U << ((uint8_t)(bit_idx << 1) & 0xfU));
-        bit_mask = (uint8_t)(1U << ((uint8_t)bit_idx & 0xfU));
+        self->elvr_mask = (uint16_t)(3U << ((uint8_t)(bit_idx << 1) & 0x1fU));
+        bit_mask = (uint8_t)(1U << ((uint8_t)bit_idx & 0x1fU));
         self->enir_mask = bit_mask;
         self->eirr_mask = bit_mask;
         self->elvr_reg = cfg->elvr_reg;
@@ -113,7 +113,7 @@ void ext_irq_pin_driver_set_trigger(ExtIrqPinDriver *self, int mode)
 {
     ext_irq_pin_driver_update_elvr(
         self,
-        (uint16_t)((uint16_t)(mode << ((uint8_t)self->elvr_shift & 0xfU)) & self->elvr_mask),
+        (uint16_t)((uint16_t)(mode << ((uint8_t)self->elvr_shift & 0x1fU)) & self->elvr_mask),
         self->elvr_mask);
 }
 
@@ -125,7 +125,7 @@ void ext_irq_pin_driver_set_trigger_low(ExtIrqPinDriver *self)
 {
     ext_irq_pin_driver_update_elvr(
         self,
-        (uint16_t)(0U << ((uint8_t)self->elvr_shift & 0xfU)),
+        (uint16_t)(0U << ((uint8_t)self->elvr_shift & 0x1fU)),
         self->elvr_mask);
 }
 
@@ -137,7 +137,7 @@ void ext_irq_pin_driver_set_trigger_high(ExtIrqPinDriver *self)
 {
     ext_irq_pin_driver_update_elvr(
         self,
-        (uint16_t)(1U << ((uint8_t)self->elvr_shift & 0xfU)),
+        (uint16_t)(1U << ((uint8_t)self->elvr_shift & 0x1fU)),
         self->elvr_mask);
 }
 
@@ -149,7 +149,7 @@ void ext_irq_pin_driver_set_trigger_rising(ExtIrqPinDriver *self)
 {
     ext_irq_pin_driver_update_elvr(
         self,
-        (uint16_t)(2U << ((uint8_t)self->elvr_shift & 0xfU)),
+        (uint16_t)(2U << ((uint8_t)self->elvr_shift & 0x1fU)),
         self->elvr_mask);
 }
 
@@ -161,7 +161,7 @@ void ext_irq_pin_driver_set_trigger_falling(ExtIrqPinDriver *self)
 {
     ext_irq_pin_driver_update_elvr(
         self,
-        (uint16_t)(3U << ((uint8_t)self->elvr_shift & 0xfU)),
+        (uint16_t)(3U << ((uint8_t)self->elvr_shift & 0x1fU)),
         self->elvr_mask);
 }
 

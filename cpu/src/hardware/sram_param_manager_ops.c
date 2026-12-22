@@ -1552,7 +1552,7 @@ void sram_find_first_divisor_threshold(void)
   matched_index = 0;
   shift_index = 0;
   do {
-    if (999 < (uint)(0x2000 << ((byte)shift_index & 0xf)) / 66000) {
+    if (999 < (uint)(0x2000 << ((byte)shift_index & 0x1f)) / 66000) {
       matched_index = shift_index & 0xff;
       break;
     }
@@ -2701,9 +2701,9 @@ void sram_select_divisor_for_limit(int limit)
   }
   shift = 0;
   do {
-    divisor = 2 << ((byte)shift & 0xf);
+    divisor = 2 << ((byte)shift & 0x1f);
     if ((int)(0xc15c / divisor + (uint)(0xc15c % divisor != 0)) <= limit) {
-      selected_bit = 1 << ((byte)shift & 0xf) & 0xff;
+      selected_bit = 1 << ((byte)shift & 0x1f) & 0xff;
       break;
     }
     shift = shift + 1;

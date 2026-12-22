@@ -208,7 +208,7 @@ uint32_t sdhc_calc_clock_divider(void *param_1,uint32_t param_2)
       uVar2 = uVar1 + 1;
       uVar1 = uVar2 & 0xff;
     } while (param_2 < *(uint *)((int)param_1 + 0xe4) >> (uVar2 & 0x1f));
-    uVar1 = 1 << ((char)uVar2 - 1U & 0xf) & 0xff;
+    uVar1 = 1 << ((char)uVar2 - 1U & 0x1f) & 0xff;
   }
   return uVar1;
 }
@@ -343,8 +343,8 @@ uint32_t sdhc_set_data_timeout_ms(void *param_1,uint32_t param_2)
     bVar1 = 0;
     do {
       bVar3 = bVar1;
-      if (((uint)(1 << (bVar3 + 0xd & 0xf)) / *(uint *)((int)param_1 + 0xe8) < param_2) &&
-         (param_2 <= (uint)(1 << (bVar3 + 0xe & 0xf)) / *(uint *)((int)param_1 + 0xe8))) break;
+      if (((uint)(1 << (bVar3 + 0xd & 0x1f)) / *(uint *)((int)param_1 + 0xe8) < param_2) &&
+         (param_2 <= (uint)(1 << (bVar3 + 0xe & 0x1f)) / *(uint *)((int)param_1 + 0xe8))) break;
       bVar1 = bVar3 + 1;
     } while ((byte)(bVar3 + 1) < 0xf);
     sdhc_set_timeout_counter((SdhcRegs *)(void *)(uintptr_t)((int)(*(uint32_t *)((int)param_1 + 0x110))), (byte)(bVar3 + 1));

@@ -184,7 +184,7 @@ uint rt_log2_of_power_of_two(uint param_1)
   
   uVar1 = 0;
   while( true ) {
-    uVar2 = 1 << ((byte)uVar1 & 0xf);
+    uVar2 = 1U << ((byte)uVar1 & 0x1f);
     if (param_1 < uVar2) {
       return 0xffffffff;
     }
@@ -273,10 +273,10 @@ int rt_normalize_fixed_point_value_10546d6a(uint *param_1)
     uStack_20 = uStack_20 & 0xfffff | 0x100000;
     iVar4 = ((int)((uVar3 & 0x7ff0) - 0x3ff0) >> 4) + 4;
     bVar1 = (byte)iVar4;
-    uStack_20 = uStack_20 << (bVar1 & 0xf);
+    uStack_20 = uStack_20 << (bVar1 & 0x1f);
     *param_1 = uStack_20;
     *param_1 = uStack_20 | uStack_1c >> (0x20U - iVar4 & 0x1f);
-    param_1[1] = uStack_1c << (bVar1 & 0xf);
+    param_1[1] = uStack_1c << (bVar1 & 0x1f);
   }
   return iVar2;
 }

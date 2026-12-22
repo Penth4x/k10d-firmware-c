@@ -559,7 +559,7 @@ void top_lcd_ctrl_set_bitfield(TopLcdCtrl *self,int param_2,int param_3)
   self->lcd_buf[*(int *)(DAT_105b6d44/*ROM*/ + param_2)] =
        self->lcd_buf[*(int *)(DAT_105b6d44/*ROM*/ + param_2)] &
        (DAT_105b6d48[param_2] ^ 0xff) |
-       (byte)(param_3 << (DAT_105b6d49[param_2] & 0xf)) & DAT_105b6d48[param_2];
+       (byte)(param_3 << (DAT_105b6d49[param_2] & 0x1f)) & DAT_105b6d48[param_2];
   return;
 }
 

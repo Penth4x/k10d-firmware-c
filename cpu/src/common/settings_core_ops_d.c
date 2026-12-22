@@ -218,7 +218,7 @@ short count_set_bits_in_mask(void *param_1)
   sVar2 = 0;
   uVar1 = 0;
   do {
-    sVar2 = sVar2 + (ushort)((1 << ((byte)uVar1 & 0xf) &
+    sVar2 = sVar2 + (ushort)((1 << ((byte)uVar1 & 0x1f) &
                              (uint)(*(ushort *)((int)param_1 + 4) & *(ushort *)((int)param_1 + 6)))
                             != 0);
     uVar1 = uVar1 + 1;
@@ -374,7 +374,7 @@ __attribute__((noinline, noipa)) void release_heap_block_104771e0(void *param_1)
 __attribute__((noinline, noipa)) uint make_bit_mask_from_index(void *param_1,byte param_2)
 
 {
-  return 1 << (param_2 & 0xf) & 0xffff;
+  return 1 << (param_2 & 0x1f) & 0xffff;
 }
 
 /* @k10d alloc_and_init_timer_object @ 0x10477206

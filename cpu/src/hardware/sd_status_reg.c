@@ -115,7 +115,7 @@ int sd_status_get_au_size_kb(uint32_t param_x0)
     iVar1 = 0;
   }
   else {
-    iVar1 = 8 << ((byte)iVar1 & 0xf);
+    iVar1 = 8 << ((byte)iVar1 & 0x1f);
   }
   return iVar1;
 }

@@ -868,7 +868,7 @@ void call_helper_with_fixed_args_1051a668(uint32_t param_1,int param_2)
 void call_helper_with_shifted_mask(int param_1,int param_2)
 
 {
-  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,(1 << ((byte)*(uint16_t *)(*(int *)(param_1 + 0x5c) + 0x24) & 0xf)) + -1)
+  exif_tag_entry_set_u32((ExifTagEntry *)(uintptr_t)(param_2),0,(1 << ((byte)*(uint16_t *)(*(int *)(param_1 + 0x5c) + 0x24) & 0x1f)) + -1)
   ;
   return;
 }

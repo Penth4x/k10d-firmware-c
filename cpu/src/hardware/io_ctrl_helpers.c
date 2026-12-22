@@ -192,11 +192,11 @@ __attribute__((noinline, noipa)) uint32_t build_status_word_from_flags(int param
   param_2[3] = iVar3;
   iVar3 = cpucom_ctrl_get_flag((CpucomCtrlChannel *)(uintptr_t)((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100))));
   if (iVar3 != 0) {
-    param_2[3] = param_2[3] | (uint)DAT_105a66b4/*ROM*/ << (3U - (char)_DAT_105a66b0/*ROM*/ & 0xf);
+    param_2[3] = param_2[3] | (uint)DAT_105a66b4/*ROM*/ << (3U - (char)_DAT_105a66b0/*ROM*/ & 0x1f);
   }
   iVar3 = cpucom_ctrl_get_busy_flag((CpucomCtrlChannel *)(uintptr_t)((CpucomSvcChannel *)(uintptr_t)(*(uint32_t *)(param_1 + 100))));
   if (iVar3 != 0) {
-    param_2[3] = param_2[3] | (uint)DAT_105a66cc/*ROM*/ << (3U - (char)_DAT_105a66c8/*ROM*/ & 0xf);
+    param_2[3] = param_2[3] | (uint)DAT_105a66cc/*ROM*/ << (3U - (char)_DAT_105a66c8/*ROM*/ & 0x1f);
   }
   uVar2 = cpucom_status_ctx_get_field((CpucomStatusCtx *)(uintptr_t)((int *)(*(uint32_t *)(param_1 + 0x68))), (int)(0x19));
   param_2[4] = uVar2;

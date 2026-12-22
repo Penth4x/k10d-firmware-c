@@ -307,7 +307,7 @@ int32_t mmc_csd_get_capacity_sectors(const MmcCsdReg *self)
     char bl_len = (char)mmc_csd_get_read_bl_len(self);
     char mult   = (char)mmc_csd_get_c_size_mult(self);
     int32_t c_size = (int32_t)mmc_csd_get_c_size(self);
-    return (c_size + 1) * (2 << (mult + 1U & 0xfU)) * (int32_t)((uint32_t)(2 << (bl_len - 1U & 0xfU)) >> 9);
+    return (c_size + 1) * (2 << (mult + 1U & 0x1fU)) * (int32_t)((uint32_t)(2 << (bl_len - 1U & 0x1fU)) >> 9);
 }
 
 /* @k10d mmc_csd_get_max_clock_khz @ 0x10447296

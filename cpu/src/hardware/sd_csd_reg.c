@@ -294,7 +294,7 @@ int sd_csd_get_sector_count(byte *param_1)
     bVar2 = sd_csd_get_read_bl_len(param_1);
     cVar3 = sd_csd_get_c_size_mult(param_1);
     iVar1 = sd_csd_get_c_size(param_1);
-    iVar1 = (iVar1 + 1) * (2 << (cVar3 + 1U & 0xf)) * ((uint)(2 << (bVar2 - 1 & 0xf)) >> 9);
+    iVar1 = (iVar1 + 1) * (2 << (cVar3 + 1U & 0x1f)) * ((uint)(2 << (bVar2 - 1 & 0x1f)) >> 9);
   }
   else if (iVar1 == 1) {
     iVar1 = sd_csd_get_c_size(param_1);

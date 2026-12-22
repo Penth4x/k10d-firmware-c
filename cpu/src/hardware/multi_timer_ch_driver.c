@@ -149,26 +149,26 @@ void multi_timer_ch_driver_reset_regs(MultiTimerChDriver *self)
   *self->reg_ctrl = *self->reg_ctrl & 0x100;
   ch = self->channel_idx;
   sh4 = (uint8_t)self->shift_4x;
-  mask4 = (uint16_t)(0xf << (sh4 & 0xf));
+  mask4 = (uint16_t)(0xf << (sh4 & 0x1f));
   multi_timer_ch_driver_lock(self);
   *self->reg_clk_sel =
       (*self->reg_clk_sel & (uint16_t)(mask4 ^ 0xffff)) |
-      ((uint16_t)((ch & 0xf) << (sh4 & 0xf)) & mask4);
+      ((uint16_t)((ch & 0xf) << (sh4 & 0x1f)) & mask4);
   multi_timer_ch_driver_unlock(self);
   sh = self->channel_idx;
   multi_timer_ch_driver_lock(self);
   *self->reg_ch_enable =
-      *self->reg_ch_enable & (uint16_t)((uint16_t)(0x1101 << ((uint8_t)sh & 0xf)) ^ 0xffff);
+      *self->reg_ch_enable & (uint16_t)((uint16_t)(0x1101 << ((uint8_t)sh & 0x1f)) ^ 0xffff);
   multi_timer_ch_driver_unlock(self);
   sh = self->shift_2x;
   multi_timer_ch_driver_lock(self);
   *self->reg_mode_27 =
-      *self->reg_mode_27 & (uint8_t)((uint8_t)(3 << ((uint8_t)sh & 0xf)) ^ 0xff);
+      *self->reg_mode_27 & (uint8_t)((uint8_t)(3 << ((uint8_t)sh & 0x1f)) ^ 0xff);
   multi_timer_ch_driver_unlock(self);
   sh = self->channel_idx;
   multi_timer_ch_driver_lock(self);
   *self->reg_grp_50 =
-      *self->reg_grp_50 & (uint16_t)((uint16_t)(0x100 << ((uint8_t)sh & 0xf)) ^ 0xffff);
+      *self->reg_grp_50 & (uint16_t)((uint16_t)(0x100 << ((uint8_t)sh & 0x1f)) ^ 0xffff);
   multi_timer_ch_driver_unlock(self);
   return;
 }
@@ -192,7 +192,7 @@ void multi_timer_ch_driver_start(MultiTimerChDriver *self)
   ch = self->channel_idx;
   multi_timer_ch_driver_lock(self);
   *self->reg_ch_enable =
-      *self->reg_ch_enable & (uint16_t)((uint16_t)(0x1000 << ((uint8_t)ch & 0xf)) ^ 0xffff);
+      *self->reg_ch_enable & (uint16_t)((uint16_t)(0x1000 << ((uint8_t)ch & 0x1f)) ^ 0xffff);
   multi_timer_ch_driver_unlock(self);
   multi_timer_ch_driver_update_ctrl(self, 0x8000, 0x8000);
   return;
@@ -397,11 +397,11 @@ void multi_timer_ch_driver_set_clk_sel(MultiTimerChDriver *self, uint32_t sel)
   uint16_t mask4;
 
   sh4 = (uint8_t)self->shift_4x;
-  mask4 = (uint16_t)(0xf << (sh4 & 0xf));
+  mask4 = (uint16_t)(0xf << (sh4 & 0x1f));
   multi_timer_ch_driver_lock(self);
   *self->reg_clk_sel =
       (*self->reg_clk_sel & (uint16_t)(mask4 ^ 0xffff)) |
-      ((uint16_t)((sel & 0xf) << (sh4 & 0xf)) & mask4);
+      ((uint16_t)((sel & 0xf) << (sh4 & 0x1f)) & mask4);
   multi_timer_ch_driver_unlock(self);
   return;
 }
@@ -415,11 +415,11 @@ void multi_timer_ch_driver_set_mode_27(MultiTimerChDriver *self, uint32_t mode)
   uint8_t mask2;
 
   sh2 = (uint8_t)self->shift_2x;
-  mask2 = (uint8_t)(3 << (sh2 & 0xf));
+  mask2 = (uint8_t)(3 << (sh2 & 0x1f));
   multi_timer_ch_driver_lock(self);
   *self->reg_mode_27 =
       (*self->reg_mode_27 & (uint8_t)(mask2 ^ 0xff)) |
-      ((uint8_t)((mode & 3) << (sh2 & 0xf)) & mask2);
+      ((uint8_t)((mode & 3) << (sh2 & 0x1f)) & mask2);
   multi_timer_ch_driver_unlock(self);
   return;
 }

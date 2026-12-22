@@ -105,7 +105,7 @@ void cpucom_status_ctx_set_field(CpucomStatusCtx *self, int field_idx, uint val)
     cpucom_msg_set_byte(
         self,
         (int)(*(uint *)(DAT_105a78c4 + desc) & 0xffu),
-        (uint8_t)((val << (DAT_105a78c4[desc + 5] & 0xfu)) & 0xffu),
+        (uint8_t)((val << (DAT_105a78c4[desc + 5] & 0x1fu)) & 0xffu),
         DAT_105a78c4[desc + 4]);
   }
 }

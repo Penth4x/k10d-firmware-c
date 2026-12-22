@@ -477,7 +477,7 @@ uint scan_short_array_for_nonzero(int param_1,short *param_2)
       }
       cVar1 = read_byte_at_offset_1051ed64(param_2,iVar4);
       if (cVar1 != '\0') {
-        uVar5 = 1 << ((byte)iVar4 & 0xf) | uVar5;
+        uVar5 = 1 << ((byte)iVar4 & 0x1f) | uVar5;
       }
       iVar4 = iVar3 + 1;
       if (*(char *)(param_1 + 0x1e) == '\0') {
@@ -485,7 +485,7 @@ uint scan_short_array_for_nonzero(int param_1,short *param_2)
       }
       cVar1 = read_byte_at_offset_1051ed64(param_2,iVar4);
       if (cVar1 != '\0') {
-        uVar5 = 1 << ((byte)iVar4 & 0xf) | uVar5;
+        uVar5 = 1 << ((byte)iVar4 & 0x1f) | uVar5;
       }
       iVar4 = iVar3 + 2;
       if (*(char *)(param_1 + 0x1e) == '\0') {
@@ -493,7 +493,7 @@ uint scan_short_array_for_nonzero(int param_1,short *param_2)
       }
       cVar1 = read_byte_at_offset_1051ed64(param_2,iVar4);
       if (cVar1 != '\0') {
-        uVar5 = 1 << ((byte)iVar4 & 0xf) | uVar5;
+        uVar5 = 1 << ((byte)iVar4 & 0x1f) | uVar5;
       }
       iVar3 = iVar3 + 3;
       iStack_c = iStack_c + -1;

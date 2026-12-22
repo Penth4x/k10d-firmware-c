@@ -241,7 +241,7 @@ uint32_t rtos_allocate_kernel_memory_block(uint requested_bytes, uint32_t *out_b
 
   /* Find the smallest size class (32 << shift) that fits the request. */
   do {
-    if (want_bytes < (uint)(0x20 << ((byte)class_shift & 0xf))) break;
+    if (want_bytes < (uint)(0x20 << ((byte)class_shift & 0x1f))) break;
     class_shift = class_shift + 3;
     class_idx = class_idx + 1;
   } while (class_shift < 0xf);
@@ -283,7 +283,7 @@ uint32_t rtos_allocate_kernel_memory_block(uint requested_bytes, uint32_t *out_b
       *grant_ptr = want_bytes >> 2 | 0x80000000/*SDRAM*/;
       *size_word = rem_bytes >> 2 | 0x40000000;
       grant_ptr[-1] = (uint)node;
-      if ((0 < class_idx) && (rem_bytes < (uint)(0x20 << (((char)class_idx + -1) * '\x03' & 0xfU)))) {
+      if ((0 < class_idx) && (rem_bytes < (uint)(0x20 << (((char)class_idx + -1) * '\x03' & 0x1fU)))) {
         rtos_link_node_into_list(node);
         rtos_insert_into_timeout_queue_1000fc34(node, rem_bytes);
       }
@@ -1477,7 +1477,7 @@ void rtos_insert_into_timeout_queue_1000fc34(int *node, uint priority)
   bucket_idx = 0;
   bit_pos = 0;
   do {
-    if (priority < (uint)(0x20 << ((byte)bit_pos & 0xf)))
+    if (priority < (uint)(0x20 << ((byte)bit_pos & 0x1f)))
       break;
     bit_pos = bit_pos + 3;
     bucket_idx = bucket_idx + 1;

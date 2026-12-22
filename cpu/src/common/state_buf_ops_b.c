@@ -894,9 +894,9 @@ uint32_t extract_bitfield_from_word(int param_1,uint *param_2)
     uVar5 = 0x20 - (uVar2 + 1);
     *param_2 = _cfg_14.uStack_10 >> (uVar5 & 0x1f);
     bVar1 = (byte)(uVar2 + 1);
-    param_2[1] = _cfg_14.uStack_10 << (bVar1 & 0xf);
+    param_2[1] = _cfg_14.uStack_10 << (bVar1 & 0x1f);
     param_2[2] = _cfg_14.uStack_c >> (uVar5 & 0x1f);
-    param_2[3] = _cfg_14.uStack_c << (bVar1 & 0xf);
+    param_2[3] = _cfg_14.uStack_c << (bVar1 & 0x1f);
     uVar4 = 1;
   }
   sd_dir_find_delete((SdDirFind *)&_cfg_14.iStack_14,2);

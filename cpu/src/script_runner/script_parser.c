@@ -877,7 +877,7 @@ void script_parser_exec_assign(ScriptParser *self,char *param_2,uint32_t param_3
   }
   else if (((cVar1 == '<') && (param_2[1] == '<')) && (param_2[2] == '=')) {
     uVar3 = script_parser_eval_expr(self,3,param_2,r7_in);
-    self->regs[uVar2] = self->regs[uVar2] << ((byte)uVar3 & 0xf);
+    self->regs[uVar2] = self->regs[uVar2] << ((byte)uVar3 & 0x1f);
   }
   else if (((cVar1 == '>') && (param_2[1] == '>')) && (param_2[2] == '=')) {
     uVar3 = script_parser_eval_expr(self,3,param_2,r7_in);

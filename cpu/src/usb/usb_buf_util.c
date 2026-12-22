@@ -323,7 +323,7 @@ uint usb_buf_read_be(int param_1,uint param_2)
   if (0 < (int)param_2) {
     do {
       uVar1 = (uint)*(byte *)(param_1 + uVar2) <<
-              ((((char)param_2 + -1) - (char)uVar2) * '\b' & 0xfU) | uVar1;
+              ((((char)param_2 + -1) - (char)uVar2) * '\b' & 0x1fU) | uVar1;
       uVar2 = uVar2 + 1 & 0xff;
     } while ((int)uVar2 < (int)param_2);
   }
@@ -354,7 +354,7 @@ uint usb_buf_read_le(void *param_1,uint param_2)
   uVar2 = 0;
   if (0 < (int)param_2) {
     do {
-      uVar1 = (uint)*(byte *)((int)param_1 + uVar2) << ((byte)(uVar2 << 3) & 0xf) | uVar1;
+      uVar1 = (uint)*(byte *)((int)param_1 + uVar2) << ((byte)(uVar2 << 3) & 0x1f) | uVar1;
       uVar2 = uVar2 + 1 & 0xff;
     } while ((int)uVar2 < (int)param_2);
   }
