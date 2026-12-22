@@ -1,345 +1,199 @@
+/* Target #120 Phase B: PrimeIspSub20ccDriver (cls_105a20cc, 13 functions).
+ * 0x10450eba..0x104516cc.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "irq_driver_base.h"
-#include "irq_dispatcher.h"
+#include "prime_isp_sub_20cc_driver.h"
 
-/* @k10d cls_105a20cc_new @ 0x10450eba
- * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105a20cc; returns param_1)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105a20cc (vtable 0x105a20cc, 0x10 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105a20cc; returns param_1
+/* @k10d prime_isp_sub20cc_new @ 0x10450eba
+ * name: verified (PrimeIspSub20ccDriver ctor: heap_alloc(0x10) when NULL; vtables 0x105a20cc / 0x105a20fc)
+ * unit: hardware
  * @end */
-
-cls_1059e2e0 * cls_105a20cc_new(cls_105a20cc *param_1)
-
+PrimeIspSub20ccDriver *prime_isp_sub20cc_new(PrimeIspSub20ccDriver *self)
 {
-  if ((param_1 != (cls_105a20cc *)0x0) ||
-     (param_1 = (cls_105a20cc *)heap_alloc((void *)0x10), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a20cc/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a20fc/*ROM*/;
-  }
-  return (cls_1059e2e0 *)param_1;
-}
-
-/* @k10d cls_105a20cc_delete @ 0x10450efa
- * name: verified (structural evidence: stores vtable 0x105a20cc to *this; heap_free(this) under (param_2 & 1))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105a20cc (vtable 0x105a20cc): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105a20cc to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_105a20cc_delete(cls_105a20cc *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_105a20cc *)0x0) {
-    param_1->field_0x4 = 0x105a20cc/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a20fc/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (PrimeIspSub20ccDriver *)0) ||
+        (self = (PrimeIspSub20ccDriver *)heap_alloc((void *)sizeof(PrimeIspSub20ccDriver)),
+         self != (PrimeIspSub20ccDriver *)0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable     = 0x105a20ccU/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a20fcU/*ROM*/;
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d return_constant_one_10450f3c @ 0x10450f3c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub20cc_delete @ 0x10450efa
+ * name: verified (PrimeIspSub20ccDriver deleting dtor: resets vtables 0x105a20cc / 0x105a20fc)
+ * unit: hardware
  * @end */
-
-uint32_t return_constant_one_10450f3c(void)
-
+void prime_isp_sub20cc_delete(PrimeIspSub20ccDriver *self, uint32_t flags)
 {
-  return 1;
+    if (self != (PrimeIspSub20ccDriver *)0) {
+        self->base.base.vtable     = 0x105a20ccU/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a20fcU/*ROM*/;
+        irq_source_driver_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d virtual_slot3_check_and_notify @ 0x10450f40
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Checks a condition via read_gpio_key_bit15 and calls set_gpio_key_port_bit15 with
- *   param_1 and 0 if true, always returning 1.
- * summary:
- *   This is virtual method slot 3 of class cls_105a20cc. It calls read_gpio_key_bit15 to
- *   test a condition; if non-zero, it invokes set_gpio_key_port_bit15 passing the input
- *   parameter and 0. The function unconditionally returns 1. The specific roles of the
- *   callees are unknown, so the behavior is described mechanically.
+/* @k10d prime_isp_sub20cc_vslot2_ok @ 0x10450f3c
+ * name: verified (PrimeIspSub20ccDriver vslot[2] stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t virtual_slot3_check_and_notify(cls_105a20cc *param_1)
-
+uint32_t prime_isp_sub20cc_vslot2_ok(void)
 {
-  int iVar1;
-  
-  iVar1 = read_gpio_key_bit15();
-  if (iVar1 != 0) {
-    set_gpio_key_port_bit15((int)param_1,0);
-  }
-  return 1;
+    return 1U;
 }
 
-/* @k10d empty_stub_10450f5a @ 0x10450f5a
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after virtual_slot3_check_and_notify 0x10450f40)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub20cc_vslot3_start @ 0x10450f40
+ * name: verified (PrimeIspSub20ccDriver vslot[3]: release master reset if asserted, return 1)
+ * unit: hardware
  * @end */
-uint32_t empty_stub_10450f5a(uint32_t param_1)
+uint32_t prime_isp_sub20cc_vslot3_start(PrimeIspSub20ccDriver *self)
 {
-  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+    if (prime_isp_sub20cc_is_master_rst()) {
+        prime_isp_sub20cc_set_master_rst(self, 0);
+    }
+    return 1U;
 }
 
-/* @k10d call_virtual_slot_two_on_member_10450f5c @ 0x10450f5c
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Invokes virtual method slot 2 of the object at offset 8 of the given pointer.
- * summary:
- *   Takes a pointer in param_1, adds 8 to reach a member object, and calls its virtual
- *   method slot 2 (class cls_1059e408). The function is a thin one-line wrapper with no
- *   other side effects. The camera subsystem role of the target member is not determinable
- *   from this code alone.
+/* @k10d prime_isp_sub20cc_vslot4_noop @ 0x10450f5a
+ * name: verified (PrimeIspSub20ccDriver vslot[4] bare-ret no-op)
+ * unit: hardware
  * @end */
-
-void call_virtual_slot_two_on_member_10450f5c(cls_105a20cc *param_1,uint32_t param_2)
-
+uint32_t prime_isp_sub20cc_vslot4_noop(uint32_t self_raw)
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
-  return;
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
 }
 
-/* @k10d set_gpio_key_port_bit15 @ 0x10450f6c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub20cc_dispatch_irq @ 0x10450f5c
+ * name: verified (PrimeIspSub20ccDriver: dispatch IRQ to IrqSourceSlot at +0x8)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void set_gpio_key_port_bit15(uint32_t param_1,int param_2)
-
+void prime_isp_sub20cc_dispatch_irq(PrimeIspSub20ccDriver *self, uint32_t irq_arg)
 {
-  if (param_2 == 0) {
-    _DAT_40060000/*KEYPAD*/ = 0;
-  }
-  else {
-    _DAT_40060000/*KEYPAD*/ = 0x8000;
-  }
-  return;
+    irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
 }
 
-/* @k10d read_gpio_key_bit15 @ 0x10450f82
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub20cc_set_master_rst @ 0x10450f6c
+ * name: verified (PrimeIspSub20ccDriver: write 0x8000 or 0 to _DAT_40060000)
+ * unit: hardware
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-bool read_gpio_key_bit15(void)
-
+void prime_isp_sub20cc_set_master_rst(PrimeIspSub20ccDriver *self, int assert_rst)
 {
-  return (_DAT_40060000/*KEYPAD*/ & 0x8000) != 0;
+    (void)self;
+    if (assert_rst == 0) {
+        _DAT_40060000/*KEYPAD*/ = 0U;
+    } else {
+        _DAT_40060000/*KEYPAD*/ = 0x8000U;
+    }
 }
 
-/* @k10d set_gpio_key_port_bit6 @ 0x10450f98
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub20cc_is_master_rst @ 0x10450f82
+ * name: verified (PrimeIspSub20ccDriver: read bit 15 of _DAT_40060000)
+ * unit: hardware
  * @end */
-
-void set_gpio_key_port_bit6(uint32_t param_1,int param_2)
-
+bool prime_isp_sub20cc_is_master_rst(void)
 {
-  uRam40060004 = 0x40;
-  if (param_2 == 0) {
-    uRam40060004 = 0;
-  }
-  return;
+    return (_DAT_40060000/*KEYPAD*/ & 0x8000U) != 0U;
 }
 
-/* @k10d FUN_10450faa @ 0x10450faa
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 20 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after set_gpio_key_port_bit6 0x10450f98)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub20cc_set_ctrl_bit6 @ 0x10450f98
+ * name: verified (PrimeIspSub20ccDriver: write 0x40 or 0 to uRam40060004)
+ * unit: hardware
  * @end */
-bool FUN_10450faa(uint32_t param_x0)
-
+void prime_isp_sub20cc_set_ctrl_bit6(PrimeIspSub20ccDriver *self, int enable)
 {
-  ushort uVar1;
-  
-  uVar1 = (*(volatile uint16_t *)0x40060004);
-  return (uVar1 & 0x40) != 0;
+    (void)self;
+    uRam40060004 = 0x40U;
+    if (enable == 0) {
+        uRam40060004 = 0U;
+    }
 }
 
-/* @k10d write_nibble_to_gpio_port @ 0x10450fbe
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub20cc_get_ctrl_bit6 @ 0x10450faa
+ * name: verified (PrimeIspSub20ccDriver: read bit 6 of 0x40060004)
+ * unit: hardware
  * @end */
-
-/* WARNING: Instruction at (ram,0x10450fce) overlaps instruction at (ram,0x10450fcc)
-    */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void write_nibble_to_gpio_port(uint32_t param_1,uint32_t param_2,uint param_3)
-
+bool prime_isp_sub20cc_get_ctrl_bit6(PrimeIspSub20ccDriver *self)
 {
-  ushort uVar1;
-  uint uVar2;
-  
-  uVar2 = param_3 & 0xffff;
-  uVar1 = (ushort)param_3;
-  switch(param_2) {
-  case 0:
-    _DAT_40060012/*KEYPAD*/ = _DAT_40060012/*KEYPAD*/ & 0xff | (ushort)(uVar2 << 0xc);
-    break;
-  case 1:
-    _DAT_40060012/*KEYPAD*/ = _DAT_40060012/*KEYPAD*/ & 0xf00f | (ushort)(uVar2 << 4);
-    break;
-  case 2:
-    _DAT_40060012/*KEYPAD*/ = _DAT_40060012/*KEYPAD*/ & 0xf0f0 | uVar1;
-    break;
-  case 3:
-    _DAT_40060014/*KEYPAD*/ = _DAT_40060014/*KEYPAD*/ & 0xfff | (ushort)(uVar2 << 0xc);
-    break;
-  case 4:
-    _DAT_40060014/*KEYPAD*/ = _DAT_40060014/*KEYPAD*/ & 0xf0ff | (ushort)(uVar2 << 8);
-    break;
-  case 5:
-    _DAT_40060014/*KEYPAD*/ = _DAT_40060014/*KEYPAD*/ & 0xff0f | (ushort)(uVar2 << 4);
-    break;
-  case 6:
-    _DAT_40060014/*KEYPAD*/ = _DAT_40060014/*KEYPAD*/ & 0xfff0 | uVar1;
-    break;
-  case 7:
-    _DAT_40060016/*KEYPAD*/ = _DAT_40060016/*KEYPAD*/ & 0xff | (ushort)(uVar2 << 8);
-    break;
-  case 8:
-    _DAT_40060016/*KEYPAD*/ = _DAT_40060016/*KEYPAD*/ & 0xf0f | (ushort)(uVar2 << 4);
-    break;
-  case 9:
-    _DAT_40060016/*KEYPAD*/ = _DAT_40060016/*KEYPAD*/ & 0xff0 | uVar1;
-    break;
-  case 10:
-    _DAT_40060018/*KEYPAD*/ = _DAT_40060018/*KEYPAD*/ & 0xf00 | (ushort)(uVar2 << 0xc);
-    break;
-  case 0xb:
-    _DAT_40060018/*KEYPAD*/ = _DAT_40060018/*KEYPAD*/ & 0xf000 | (ushort)(uVar2 << 8);
-    break;
-  case 0xc:
-    _DAT_4006001a/*KEYPAD*/ = _DAT_4006001a/*KEYPAD*/ & 0xfff | (ushort)(uVar2 << 0xc);
-    break;
-  case 0xd:
-    _DAT_4006001a/*KEYPAD*/ = _DAT_4006001a/*KEYPAD*/ & 0xf0ff | (ushort)(uVar2 << 8);
-    break;
-  case 0xe:
-    _DAT_4006001a/*KEYPAD*/ = _DAT_4006001a/*KEYPAD*/ & 0xff0f | (ushort)(uVar2 << 4);
-    break;
-  case 0xf:
-    _DAT_4006001a/*KEYPAD*/ = _DAT_4006001a/*KEYPAD*/ & 0xfff0 | uVar1;
-    break;
-  case 0x10:
-    _DAT_4006001c/*KEYPAD*/ = _DAT_4006001c/*KEYPAD*/ & 0xff0 | (ushort)(uVar2 << 0xc);
-    break;
-  case 0x11:
-    _DAT_4006001c/*KEYPAD*/ = _DAT_4006001c/*KEYPAD*/ & 0xf0f0 | (ushort)(uVar2 << 8);
-    break;
-  case 0x12:
-    _DAT_4006001c/*KEYPAD*/ = _DAT_4006001c/*KEYPAD*/ & 0xff00 | (ushort)(uVar2 << 4);
-    break;
-  case 0x13:
-    _DAT_4006001e/*KEYPAD*/ = _DAT_4006001e/*KEYPAD*/ & 0xff0 | (ushort)(uVar2 << 0xc);
-    break;
-  case 0x14:
-    _DAT_4006001e/*KEYPAD*/ = _DAT_4006001e/*KEYPAD*/ & 0xf0f0 | (ushort)(uVar2 << 8);
-    break;
-  case 0x15:
-    _DAT_4006001e/*KEYPAD*/ = _DAT_4006001e/*KEYPAD*/ & 0xff0 | (ushort)(uVar2 << 4);
-    break;
-  case 0x16:
-    _DAT_40060022/*KEYPAD*/ = _DAT_40060022/*KEYPAD*/ & 0xf00 | (ushort)(uVar2 << 0xc);
-    break;
-  case 0x17:
-    _DAT_40060022/*KEYPAD*/ = _DAT_40060022/*KEYPAD*/ & 0xf000 | (ushort)(uVar2 << 8);
-    break;
-  case 0x18:
-    _DAT_40060024/*KEYPAD*/ = _DAT_40060024/*KEYPAD*/ & 0xff | (ushort)(uVar2 << 0xc);
-    break;
-  case 0x19:
-    _DAT_40060024/*KEYPAD*/ = _DAT_40060024/*KEYPAD*/ & 0xf00f | (ushort)(uVar2 << 4);
-    break;
-  case 0x1a:
-    _DAT_40060024/*KEYPAD*/ = _DAT_40060024/*KEYPAD*/ & 0xf0f0 | uVar1;
-    break;
-  case 0x1b:
-    _DAT_40060026/*KEYPAD*/ = _DAT_40060026/*KEYPAD*/ & 0xf00 | (ushort)(uVar2 << 0xc);
-    break;
-  case 0x1c:
-    _DAT_40060026/*KEYPAD*/ = _DAT_40060026/*KEYPAD*/ & 0xf000 | (ushort)(uVar2 << 8);
-    break;
-  case 0x1d:
-    _DAT_40060028/*KEYPAD*/ = _DAT_40060028/*KEYPAD*/ & 0xfff | (ushort)(uVar2 << 0xc);
-    break;
-  case 0x1e:
-    _DAT_40060028/*KEYPAD*/ = _DAT_40060028/*KEYPAD*/ & 0xf0ff | (ushort)(uVar2 << 8);
-    break;
-  case 0x1f:
-    _DAT_40060028/*KEYPAD*/ = _DAT_40060028/*KEYPAD*/ & 0xff0f | (ushort)(uVar2 << 4);
-    break;
-  case 0x20:
-    _DAT_40060028/*KEYPAD*/ = _DAT_40060028/*KEYPAD*/ & 0xfff0 | uVar1;
-    break;
-  case 0x21:
-    _DAT_4006002a/*KEYPAD*/ = _DAT_4006002a/*KEYPAD*/ & 0xf00 | (ushort)(uVar2 << 0xc);
-    break;
-  case 0x22:
-    _DAT_4006002a/*KEYPAD*/ = _DAT_4006002a/*KEYPAD*/ & 0xf000 | (ushort)(uVar2 << 8);
-    break;
-  default:
-  }
-  return;
+    uint16_t reg;
+    (void)self;
+
+    reg = *(volatile uint16_t *)0x40060004;
+    return (reg & 0x40U) != 0U;
 }
 
-/* @k10d FUN_104516b8 @ 0x104516b8
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 20 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after write_nibble_to_gpio_port 0x10450fbe)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub20cc_set_arb_slot @ 0x10450fbe
+ * name: verified (PrimeIspSub20ccDriver: update 4-bit arbiter slot 0..0x22 in 0x40060012..0x4006002a)
+ * unit: hardware
  * @end */
-int FUN_104516b8(void)
-
+void prime_isp_sub20cc_set_arb_slot(PrimeIspSub20ccDriver *self, uint32_t slot, uint32_t val)
 {
-  ushort uVar1;
-  
-  uVar1 = DAT_4006002a/*KEYPAD*/;
-  return (int)(uVar1 & 0xf00) >> 8;
+    uint16_t v16 = (uint16_t)val;
+    uint32_t v32 = val & 0xffffU;
+    (void)self;
+
+    switch (slot) {
+    case 0x00U: _DAT_40060012/*KEYPAD*/ = (uint16_t)((_DAT_40060012/*KEYPAD*/ & 0x00ffU) | (uint16_t)(v32 << 12)); break;
+    case 0x01U: _DAT_40060012/*KEYPAD*/ = (uint16_t)((_DAT_40060012/*KEYPAD*/ & 0xf00fU) | (uint16_t)(v32 << 4));  break;
+    case 0x02U: _DAT_40060012/*KEYPAD*/ = (uint16_t)((_DAT_40060012/*KEYPAD*/ & 0xf0f0U) | v16);                   break;
+    case 0x03U: _DAT_40060014/*KEYPAD*/ = (uint16_t)((_DAT_40060014/*KEYPAD*/ & 0x0fffU) | (uint16_t)(v32 << 12)); break;
+    case 0x04U: _DAT_40060014/*KEYPAD*/ = (uint16_t)((_DAT_40060014/*KEYPAD*/ & 0xf0ffU) | (uint16_t)(v32 << 8));  break;
+    case 0x05U: _DAT_40060014/*KEYPAD*/ = (uint16_t)((_DAT_40060014/*KEYPAD*/ & 0xff0fU) | (uint16_t)(v32 << 4));  break;
+    case 0x06U: _DAT_40060014/*KEYPAD*/ = (uint16_t)((_DAT_40060014/*KEYPAD*/ & 0xfff0U) | v16);                   break;
+    case 0x07U: _DAT_40060016/*KEYPAD*/ = (uint16_t)((_DAT_40060016/*KEYPAD*/ & 0x00ffU) | (uint16_t)(v32 << 8));  break;
+    case 0x08U: _DAT_40060016/*KEYPAD*/ = (uint16_t)((_DAT_40060016/*KEYPAD*/ & 0x0f0fU) | (uint16_t)(v32 << 4));  break;
+    case 0x09U: _DAT_40060016/*KEYPAD*/ = (uint16_t)((_DAT_40060016/*KEYPAD*/ & 0x0ff0U) | v16);                   break;
+    case 0x0aU: _DAT_40060018/*KEYPAD*/ = (uint16_t)((_DAT_40060018/*KEYPAD*/ & 0x0f00U) | (uint16_t)(v32 << 12)); break;
+    case 0x0bU: _DAT_40060018/*KEYPAD*/ = (uint16_t)((_DAT_40060018/*KEYPAD*/ & 0xf000U) | (uint16_t)(v32 << 8));  break;
+    case 0x0cU: _DAT_4006001a/*KEYPAD*/ = (uint16_t)((_DAT_4006001a/*KEYPAD*/ & 0x0fffU) | (uint16_t)(v32 << 12)); break;
+    case 0x0dU: _DAT_4006001a/*KEYPAD*/ = (uint16_t)((_DAT_4006001a/*KEYPAD*/ & 0xf0ffU) | (uint16_t)(v32 << 8));  break;
+    case 0x0eU: _DAT_4006001a/*KEYPAD*/ = (uint16_t)((_DAT_4006001a/*KEYPAD*/ & 0xff0fU) | (uint16_t)(v32 << 4));  break;
+    case 0x0fU: _DAT_4006001a/*KEYPAD*/ = (uint16_t)((_DAT_4006001a/*KEYPAD*/ & 0xfff0U) | v16);                   break;
+    case 0x10U: _DAT_4006001c/*KEYPAD*/ = (uint16_t)((_DAT_4006001c/*KEYPAD*/ & 0x0ff0U) | (uint16_t)(v32 << 12)); break;
+    case 0x11U: _DAT_4006001c/*KEYPAD*/ = (uint16_t)((_DAT_4006001c/*KEYPAD*/ & 0xf0f0U) | (uint16_t)(v32 << 8));  break;
+    case 0x12U: _DAT_4006001c/*KEYPAD*/ = (uint16_t)((_DAT_4006001c/*KEYPAD*/ & 0xff00U) | (uint16_t)(v32 << 4));  break;
+    case 0x13U: _DAT_4006001e/*KEYPAD*/ = (uint16_t)((_DAT_4006001e/*KEYPAD*/ & 0x0ff0U) | (uint16_t)(v32 << 12)); break;
+    case 0x14U: _DAT_4006001e/*KEYPAD*/ = (uint16_t)((_DAT_4006001e/*KEYPAD*/ & 0xf0f0U) | (uint16_t)(v32 << 8));  break;
+    case 0x15U: _DAT_4006001e/*KEYPAD*/ = (uint16_t)((_DAT_4006001e/*KEYPAD*/ & 0x0ff0U) | (uint16_t)(v32 << 4));  break;
+    case 0x16U: _DAT_40060022/*KEYPAD*/ = (uint16_t)((_DAT_40060022/*KEYPAD*/ & 0x0f00U) | (uint16_t)(v32 << 12)); break;
+    case 0x17U: _DAT_40060022/*KEYPAD*/ = (uint16_t)((_DAT_40060022/*KEYPAD*/ & 0xf000U) | (uint16_t)(v32 << 8));  break;
+    case 0x18U: _DAT_40060024/*KEYPAD*/ = (uint16_t)((_DAT_40060024/*KEYPAD*/ & 0x00ffU) | (uint16_t)(v32 << 12)); break;
+    case 0x19U: _DAT_40060024/*KEYPAD*/ = (uint16_t)((_DAT_40060024/*KEYPAD*/ & 0xf00fU) | (uint16_t)(v32 << 4));  break;
+    case 0x1aU: _DAT_40060024/*KEYPAD*/ = (uint16_t)((_DAT_40060024/*KEYPAD*/ & 0xf0f0U) | v16);                   break;
+    case 0x1bU: _DAT_40060026/*KEYPAD*/ = (uint16_t)((_DAT_40060026/*KEYPAD*/ & 0x0f00U) | (uint16_t)(v32 << 12)); break;
+    case 0x1cU: _DAT_40060026/*KEYPAD*/ = (uint16_t)((_DAT_40060026/*KEYPAD*/ & 0xf000U) | (uint16_t)(v32 << 8));  break;
+    case 0x1dU: _DAT_40060028/*KEYPAD*/ = (uint16_t)((_DAT_40060028/*KEYPAD*/ & 0x0fffU) | (uint16_t)(v32 << 12)); break;
+    case 0x1eU: _DAT_40060028/*KEYPAD*/ = (uint16_t)((_DAT_40060028/*KEYPAD*/ & 0xf0ffU) | (uint16_t)(v32 << 8));  break;
+    case 0x1fU: _DAT_40060028/*KEYPAD*/ = (uint16_t)((_DAT_40060028/*KEYPAD*/ & 0xff0fU) | (uint16_t)(v32 << 4));  break;
+    case 0x20U: _DAT_40060028/*KEYPAD*/ = (uint16_t)((_DAT_40060028/*KEYPAD*/ & 0xfff0U) | v16);                   break;
+    case 0x21U: _DAT_4006002a/*KEYPAD*/ = (uint16_t)((_DAT_4006002a/*KEYPAD*/ & 0x0f00U) | (uint16_t)(v32 << 12)); break;
+    case 0x22U: _DAT_4006002a/*KEYPAD*/ = (uint16_t)((_DAT_4006002a/*KEYPAD*/ & 0xf000U) | (uint16_t)(v32 << 8));  break;
+    default:
+        break;
+    }
 }
 
-/* @k10d write_key_port_masked @ 0x104516cc
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Writes the lower 12 bits of param_2 to the byte-addressed GPIO/key port at 0x4006002c.
- * summary:
- *   The function masks param_2 with 0xfff and stores the result into uRam4006002c, which
- *   maps to the 0x40060000..0x4006003f GPIO/key port region. It has no callees and performs
- *   a single MMIO store. The specific key or control function of this port offset is not
- *   determinable from the pseudocode alone.
+/* @k10d prime_isp_sub20cc_get_arb_2a_hi @ 0x104516b8
+ * name: verified (PrimeIspSub20ccDriver: read bits[11:8] of DAT_4006002a)
+ * unit: hardware
  * @end */
-
-void write_key_port_masked(uint32_t param_1,ushort param_2)
-
+int prime_isp_sub20cc_get_arb_2a_hi(void)
 {
-  uRam4006002c = param_2 & 0xfff;
-  return;
+    uint16_t reg = DAT_4006002a/*KEYPAD*/;
+    return (int)(reg & 0x0f00U) >> 8;
+}
+
+/* @k10d prime_isp_sub20cc_set_arb_mask @ 0x104516cc
+ * name: verified (PrimeIspSub20ccDriver: write low 12 bits of uRam4006002c)
+ * unit: hardware
+ * @end */
+void prime_isp_sub20cc_set_arb_mask(PrimeIspSub20ccDriver *self, uint16_t mask)
+{
+    (void)self;
+    uRam4006002c = (uint16_t)(mask & 0x0fffU);
 }

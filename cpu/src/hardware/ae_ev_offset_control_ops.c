@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_sys_irq_driver.h"
+#include "prime_isp_sub_20cc_driver.h"
 #include "event_dispatcher_ops.h"
 #include "ae_ev_offset_control_ops.h"
 
@@ -753,7 +754,7 @@ void aeev_build_and_send_param_block(int param_1,uint32_t *param_2)
 void aeev_call_function_with_offset_0x10c(int param_1)
 
 {
-  FUN_10450faa((uint32_t)(*(uint32_t *)(param_1 + 0x10c)));
+  prime_isp_sub20cc_get_ctrl_bit6((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10c)));
   return;
 }
 
@@ -2242,84 +2243,84 @@ void aeev_issue_sequential_channel_commands(void *param_1,int param_2)
   uint32_t uVar2;
   
   if (param_2 == 0) {
-    write_key_port_masked(*(uint32_t *)((int)param_1 + 0x10c),0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),10,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xb,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x12,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x13,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x14,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),5,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),3,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),1,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),9,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),8,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),7,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),6,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),4,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),2,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x21,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x22,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xc,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xd,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x10,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x11,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xe,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xf,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x15,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1f,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x20,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1d,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1e,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x16,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1b,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1c,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x18,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x19,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1a,0);
+    prime_isp_sub20cc_set_arb_mask((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),10,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xb,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x12,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x13,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x14,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),5,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),3,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),1,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),9,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),8,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),7,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),6,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),4,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),2,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x21,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x22,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xc,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xd,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x10,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x11,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xe,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xf,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x15,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1f,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x20,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1d,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1e,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x16,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1b,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1c,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x18,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x19,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1a,0);
     uVar1 = 0x17;
     uVar2 = 0;
   }
   else if (param_2 == 1) {
-    write_key_port_masked(*(uint32_t *)((int)param_1 + 0x10c),0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),10,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xb,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x12,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x13,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x14,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),5,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),3,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),1,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),9,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),8,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),7,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),6,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),4,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),2,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x21,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x22,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xc,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xd,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x10,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x11,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xe,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xf,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x15,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1f,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x20,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1d,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1e,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x16,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1b,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1c,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x18,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x19,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1a,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x17,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1f,5);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x20,5);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1d,5);
+    prime_isp_sub20cc_set_arb_mask((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),10,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xb,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x12,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x13,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x14,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),5,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),3,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),1,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),9,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),8,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),7,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),6,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),4,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),2,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x21,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x22,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xc,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xd,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x10,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x11,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xe,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xf,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x15,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1f,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x20,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1d,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1e,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x16,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1b,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1c,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x18,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x19,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1a,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x17,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1f,5);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x20,5);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1d,5);
     uVar1 = 0x1e;
     uVar2 = 5;
   }
@@ -2327,45 +2328,45 @@ void aeev_issue_sequential_channel_commands(void *param_1,int param_2)
     if (param_2 != 2) {
       return;
     }
-    write_key_port_masked(*(uint32_t *)((int)param_1 + 0x10c),0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),10,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xb,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x12,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x13,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x14,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),5,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),3,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),1,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),9,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),8,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),7,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),6,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),4,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),2,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x21,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x22,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xc,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xd,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x10,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x11,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xe,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0xf,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x15,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1f,5);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x20,5);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1d,5);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1e,5);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x16,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1b,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1c,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x18,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x19,0);
-    write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),0x1a,0);
+    prime_isp_sub20cc_set_arb_mask((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),10,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xb,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x12,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x13,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x14,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),5,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),3,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),1,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),9,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),8,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),7,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),6,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),4,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),2,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x21,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x22,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xc,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xd,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x10,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x11,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xe,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0xf,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x15,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1f,5);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x20,5);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1d,5);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1e,5);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x16,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1b,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1c,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x18,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x19,0);
+    prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),0x1a,0);
     uVar1 = 0x17;
     uVar2 = 0;
   }
-  write_nibble_to_gpio_port(*(uint32_t *)((int)param_1 + 0x10c),uVar1,uVar2);
+  prime_isp_sub20cc_set_arb_slot((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),uVar1,uVar2);
   return;
 }
 
@@ -3142,6 +3143,6 @@ void aeev_set_irq_mask_by_channel(int param_1,int param_2,uint param_3)
 void aeev_write_field_at_offset_0x10c(void *param_1,int param_2)
 
 {
-  set_gpio_key_port_bit6(*(uint32_t *)((int)param_1 + 0x10c),param_2);
+  prime_isp_sub20cc_set_ctrl_bit6((PrimeIspSub20ccDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x10c)),param_2);
   return;
 }

@@ -4025,11 +4025,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a20cc_delete
+	.DATA.L	_prime_isp_sub20cc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10450f3c
+	.DATA.L	_prime_isp_sub20cc_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot3_check_and_notify
+	.DATA.L	_prime_isp_sub20cc_vslot3_start
 	.SECTION	VT_105a2260, CONST, LOCATE=0x105a2260
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
