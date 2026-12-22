@@ -4097,11 +4097,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2820_delete
+	.DATA.L	_prime_isp_sub2820_delete
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2820_virtual_slot_2
+	.DATA.L	_prime_isp_sub2820_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_104574ec
+	.DATA.L	_prime_isp_sub2820_vslot3_ok
 	.SECTION	VT_105a28b4, CONST, LOCATE=0x105a28b4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

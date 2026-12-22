@@ -6236,15 +6236,6 @@ typedef struct cls_105a27a8 {
 } cls_105a27a8;
 _Static_assert(offsetof(cls_105a27a8, base_1059e2b8) == 0, "cls_105a27a8.base_1059e2b8 offset");
 
-typedef struct cls_105a2820 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x4];
-  uint32_t field_0x10;
-  uint8_t _tail[0x70];
-} cls_105a2820;
-
 typedef struct cls_105a28b4 {
   uint8_t _pad_0x0[0x4];
   uint32_t field_0x4;

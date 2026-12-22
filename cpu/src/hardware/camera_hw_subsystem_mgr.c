@@ -8,6 +8,7 @@
 #include "prime_isp_sub_28b4_driver.h"
 #include "prime_imgp_a_driver.h"
 #include "prime_isp_sub_2524_driver.h"
+#include "prime_isp_sub_2820_driver.h"
 #include "prime_ccd_dma_driver.h"
 #include "prime_jpeg_codec_driver.h"
 #include "img_engine_400d_driver.h"
@@ -71,9 +72,9 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
     ImgEngine400dDriver *d8;
     PrimeCcdDmaDriver *d9;
     cls_105a27a8 *d10;
-    cls_105a2820 *d11;
+    PrimeIspSub2820Driver *d11;
     PrimeIspSub28b4Driver *d12;
-    cls_105a2820 *d13;
+    PrimeIspSub2820Driver *d13;
     PrimeIspSub28b4Driver *d14;
     cls_105a2928 *d15;
     PrimeResizeDmaDriver *d16;
@@ -189,11 +190,11 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
         service_base_vcall_init(self->drivers[10]);
     }
 
-    d11 = (cls_105a2820 *)heap_alloc((void *)0x14);
+    d11 = (PrimeIspSub2820Driver *)heap_alloc((void *)sizeof(PrimeIspSub2820Driver));
     self->drivers[11] = (ServiceBase *)(void *)d11;
-    if (d11 != (cls_105a2820 *)0) {
-        cls_105a2820_new(d11);
-        d11->field_0x10 = 0x40020000U;
+    if (d11 != (PrimeIspSub2820Driver *)0) {
+        prime_isp_sub2820_new(d11);
+        d11->regs = 0x40020000U;
         irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)self->drivers[11], 0xc3);
         service_base_vcall_init(self->drivers[11]);
     }
@@ -207,11 +208,11 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
         service_base_vcall_init(self->drivers[12]);
     }
 
-    d13 = (cls_105a2820 *)heap_alloc((void *)0x14);
+    d13 = (PrimeIspSub2820Driver *)heap_alloc((void *)sizeof(PrimeIspSub2820Driver));
     self->drivers[13] = (ServiceBase *)(void *)d13;
-    if (d13 != (cls_105a2820 *)0) {
-        cls_105a2820_new(d13);
-        d13->field_0x10 = 0x400f0000U;
+    if (d13 != (PrimeIspSub2820Driver *)0) {
+        prime_isp_sub2820_new(d13);
+        d13->regs = 0x400f0000U;
         irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)self->drivers[13], 0xc5);
         service_base_vcall_init(self->drivers[13]);
     }

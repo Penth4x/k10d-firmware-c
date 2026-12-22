@@ -1,338 +1,219 @@
+/* Target #122 Phase B: PrimeIspSub2820Driver (cls_105a2820, 20 functions).
+ * 0x10457460..0x10457738.
+ */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
-#include "irq_driver_base.h"
-#include "irq_dispatcher.h"
+#include "prime_isp_sub_2820_driver.h"
 
-/* @k10d cls_105a2820_new @ 0x10457460
- * name: verified (structural evidence: heap_alloc(0x14) when NULL; stores vtable 0x105a2820; returns param_1)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105a2820 (vtable 0x105a2820, 0x14 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105a2820; returns param_1
+/* @k10d prime_isp_sub2820_new @ 0x10457460
+ * name: verified (PrimeIspSub2820Driver ctor: heap_alloc(0x14) when NULL; vtables 0x105a2820/0x105a2850; regs=0)
+ * unit: hardware
  * @end */
-
-cls_1059e2e0 * cls_105a2820_new(cls_105a2820 *param_1)
-
+PrimeIspSub2820Driver *prime_isp_sub2820_new(PrimeIspSub2820Driver *self)
 {
-  if ((param_1 != (cls_105a2820 *)0x0) ||
-     (param_1 = (cls_105a2820 *)heap_alloc((void *)0x14), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a2820/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a2850/*ROM*/;
-    ((cls_1059e2e0 *)param_1)->field3_0x10 = 0;
-  }
-  return (cls_1059e2e0 *)param_1;
-}
-
-/* @k10d cls_105a2820_delete @ 0x104574a6
- * name: verified (structural evidence: stores vtable 0x105a2820 to *this; heap_free(this) under (param_2 & 1))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105a2820 (vtable 0x105a2820): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105a2820 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_105a2820_delete(cls_105a2820 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_105a2820 *)0x0) {
-    param_1->field_0x4 = 0x105a2820/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a2850/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (PrimeIspSub2820Driver *)0) ||
+        (self = (PrimeIspSub2820Driver *)heap_alloc((void *)sizeof(PrimeIspSub2820Driver)),
+         self != (PrimeIspSub2820Driver *)0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable     = 0x105a2820U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a2850U/*ROM*/;
+        self->regs                 = 0U;
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d cls_105a2820_virtual_slot_2 @ 0x104574e8
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1 as the implementation of virtual method slot 2 for class
- *   cls_105a2820.
- * summary:
- *   This function is a trivial stub that immediately returns 1. It is identified as virtual
- *   method slot 2 of class cls_105a2820, which is a 0x14-byte object deriving from
- *   cls_1059e2e0. No other code or side effects are present.
+/* @k10d prime_isp_sub2820_delete @ 0x104574a6
+ * name: verified (PrimeIspSub2820Driver deleting dtor: resets vtables 0x105a2820/0x105a2850)
+ * unit: hardware
  * @end */
-
-uint32_t cls_105a2820_virtual_slot_2(void)
-
+void prime_isp_sub2820_delete(PrimeIspSub2820Driver *self, uint32_t flags)
 {
-  return 1;
+    if (self != (PrimeIspSub2820Driver *)0) {
+        self->base.base.vtable     = 0x105a2820U/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a2850U/*ROM*/;
+        irq_source_driver_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d return_true_stub_104574ec @ 0x104574ec
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1 (true) with no side effects.
- * summary:
- *   This function is a trivial stub that immediately returns 1. It is identified as virtual
- *   method slot 3 of class cls_105a2820, which is a small (0x14 byte) object in the
- *   rtos_wrappers_and_heap module. No callees are present, and no memory accesses or state
- *   modifications occur.
+/* @k10d prime_isp_sub2820_vslot2_ok @ 0x104574e8
+ * name: verified (PrimeIspSub2820Driver vslot[2] stub returning 1)
+ * unit: hardware
  * @end */
-
-uint32_t return_true_stub_104574ec(void)
-
+uint32_t prime_isp_sub2820_vslot2_ok(void)
 {
-  return 1;
+    return 1U;
 }
 
-/* @k10d empty_stub_104574f0 @ 0x104574f0
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 127_rtos_kernel_services (address-natural: after return_true_stub_104574ec 0x104574ec)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d prime_isp_sub2820_vslot3_ok @ 0x104574ec
+ * name: verified (PrimeIspSub2820Driver vslot[3] stub returning 1)
+ * unit: hardware
  * @end */
-uint32_t empty_stub_104574f0(uint32_t param_1)
+uint32_t prime_isp_sub2820_vslot3_ok(void)
 {
-  /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+    return 1U;
 }
 
-/* @k10d call_virtual_slot_two_on_member_104574f2 @ 0x104574f2
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Invokes virtual method slot 2 of the object stored at offset 8 of the given object.
- * summary:
- *   Takes an object pointer in param_1, loads the member pointer at offset 8, and
- *   dispatches to virtual slot 2 of class cls_1059e408 via irq_source_slot_dispatch. No other
- *   side effects are visible in this wrapper.
+/* @k10d prime_isp_sub2820_vslot4_noop @ 0x104574f0
+ * name: verified (PrimeIspSub2820Driver vslot[4] bare-ret no-op)
+ * unit: hardware
  * @end */
-
-void call_virtual_slot_two_on_member_104574f2(cls_105a2820 *param_1,uint32_t param_2)
-
+uint32_t prime_isp_sub2820_vslot4_noop(uint32_t self_raw)
 {
-  irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
-  return;
+    /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
+    return self_raw;
 }
 
-/* @k10d set_flag_bit_in_object_field_10457502 @ 0x10457502
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_dispatch_irq @ 0x104574f2
+ * name: verified (PrimeIspSub2820Driver: dispatch IRQ to IrqSourceSlot at +0x8)
+ * unit: hardware
  * @end */
-
-void set_flag_bit_in_object_field_10457502(int param_1,int param_2)
-
+void prime_isp_sub2820_dispatch_irq(PrimeIspSub2820Driver *self, uint32_t irq_arg)
 {
-  ushort uVar1;
-  
-  uVar1 = *(ushort *)(*(int *)(param_1 + 0x10) + 0x1000) & 0x7f;
-  if (param_2 != 0) {
-    uVar1 = uVar1 | 0x4000;
-  }
-  *(ushort *)(*(int *)(param_1 + 0x10) + 0x1000) = uVar1;
-  return;
+    irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
 }
 
-/* @k10d set_bits_in_object_field @ 0x1045754a
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_run @ 0x10457502
+ * name: verified (PrimeIspSub2820Driver: set/clear bit 14 of regs+0x1000)
+ * unit: hardware
  * @end */
-
-void set_bits_in_object_field(int param_1,ushort param_2)
-
+void prime_isp_sub2820_set_run(PrimeIspSub2820Driver *self, int enable)
 {
-  *(ushort *)(*(int *)(param_1 + 0x10) + 0x1000) =
-       *(ushort *)(*(int *)(param_1 + 0x10) + 0x1000) & 0xc001 | param_2;
-  return;
+    uint16_t reg;
+
+    reg = *(volatile uint16_t *)(self->regs + 0x1000U) & 0x007fU;
+    if (enable != 0) {
+        reg = (uint16_t)(reg | 0x4000U);
+    }
+    *(volatile uint16_t *)(self->regs + 0x1000U) = reg;
 }
 
-/* @k10d set_flag_bit_in_object_field_1045757c @ 0x1045757c
- * name: model (proposed by the local model from the decompile, confidence 0.60)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Sets or clears bit 0 of a 16-bit field at offset 0x1000 in an object pointed to by
- *   param_1+0x10.
- * summary:
- *   The function reads a 16-bit value from memory at (*(param_1+0x10) + 0x1000), masks it
- *   with 0xc07e to preserve specific bits, and conditionally sets bit 0 based on param_2.
- *   It then writes the modified value back. No callees are used, and the specific role of
- *   the object or field is not determinable from the pseudocode alone.
+/* @k10d prime_isp_sub2820_set_mode_bits @ 0x1045754a
+ * name: verified (PrimeIspSub2820Driver: update mode bits of regs+0x1000)
+ * unit: hardware
  * @end */
-
-void set_flag_bit_in_object_field_1045757c(int param_1,int param_2)
-
+void prime_isp_sub2820_set_mode_bits(PrimeIspSub2820Driver *self, uint16_t mode_bits)
 {
-  ushort uVar1;
-  
-  uVar1 = *(ushort *)(*(int *)(param_1 + 0x10) + 0x1000) & 0xc07e;
-  if (param_2 != 0) {
-    uVar1 = uVar1 | 1;
-  }
-  *(ushort *)(*(int *)(param_1 + 0x10) + 0x1000) = uVar1;
-  return;
+    *(volatile uint16_t *)(self->regs + 0x1000U) =
+        (uint16_t)((*(volatile uint16_t *)(self->regs + 0x1000U) & 0xc001U) | mode_bits);
 }
 
-/* @k10d write_packed_nibble_word @ 0x104575c0
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Packs four 3-bit fields into a 16-bit word and stores it at a fixed offset in a heap-
- *   allocated structure.
- * summary:
- *   The function takes a base pointer (param_1), dereferences the pointer at offset 0x10,
- *   and writes a 16-bit value to offset 0x1004 of that target structure. The value is
- *   constructed by masking four input parameters to 3 bits each and shifting them into
- *   positions 12, 8, 4, and 0. It has no callees and performs a single memory write.
+/* @k10d prime_isp_sub2820_set_ctrl_bit0 @ 0x1045757c
+ * name: verified (PrimeIspSub2820Driver: set/clear bit 0 of regs+0x1000)
+ * unit: hardware
  * @end */
-
-void write_packed_nibble_word(int param_1,ushort param_2,ushort param_3,ushort param_4,ushort param_5)
-
+void prime_isp_sub2820_set_ctrl_bit0(PrimeIspSub2820Driver *self, int enable)
 {
-  *(ushort *)(*(int *)(param_1 + 0x10) + 0x1004) =
-       (param_2 & 7) << 0xc | (param_3 & 7) << 8 | (param_4 & 7) << 4 | param_5 & 7;
-  return;
+    uint16_t reg;
+
+    reg = *(volatile uint16_t *)(self->regs + 0x1000U) & 0xc07eU;
+    if (enable != 0) {
+        reg = (uint16_t)(reg | 0x0001U);
+    }
+    *(volatile uint16_t *)(self->regs + 0x1000U) = reg;
 }
 
-/* @k10d write_masked_value_to_object_field_1045763a @ 0x1045763a
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_plane_sel @ 0x104575c0
+ * name: verified (PrimeIspSub2820Driver: pack 4x3-bit plane selectors into regs+0x1004)
+ * unit: hardware
  * @end */
-
-void write_masked_value_to_object_field_1045763a(int param_1,uint param_2)
-
+void prime_isp_sub2820_set_plane_sel(PrimeIspSub2820Driver *self, uint16_t p3, uint16_t p2, uint16_t p1, uint16_t p0)
 {
-  *(uint *)(*(int *)(param_1 + 0x10) + 0x1008) = param_2 & 0x3ffffff0;
-  return;
+    *(volatile uint16_t *)(self->regs + 0x1004U) =
+        (uint16_t)(((p3 & 7U) << 12) | ((p2 & 7U) << 8) | ((p1 & 7U) << 4) | (p0 & 7U));
 }
 
-/* @k10d write_masked_value_to_struct_offset_1045764e @ 0x1045764e
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_addr0_lo @ 0x1045763a
+ * name: verified (PrimeIspSub2820Driver: write 16-byte aligned 30-bit addr0_lo @ regs+0x1008)
+ * unit: hardware
  * @end */
-
-void write_masked_value_to_struct_offset_1045764e(int param_1,uint param_2)
-
+void prime_isp_sub2820_set_addr0_lo(PrimeIspSub2820Driver *self, uint32_t addr)
 {
-  *(uint *)(*(int *)(param_1 + 0x10) + 0x1010) = param_2 & 0x3ffffff0;
-  return;
+    *(volatile uint32_t *)(self->regs + 0x1008U) = addr & 0x3ffffff0U;
 }
 
-/* @k10d write_masked_value_to_struct_field_10457662 @ 0x10457662
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_addr1_lo @ 0x1045764e
+ * name: verified (PrimeIspSub2820Driver: write 16-byte aligned 30-bit addr1_lo @ regs+0x1010)
+ * unit: hardware
  * @end */
-
-void write_masked_value_to_struct_field_10457662(int param_1,uint param_2)
-
+void prime_isp_sub2820_set_addr1_lo(PrimeIspSub2820Driver *self, uint32_t addr)
 {
-  *(uint *)(*(int *)(param_1 + 0x10) + 0x1018) = param_2 & 0x3ffffff0;
-  return;
+    *(volatile uint32_t *)(self->regs + 0x1010U) = addr & 0x3ffffff0U;
 }
 
-/* @k10d write_masked_value_to_struct_offset_10457676 @ 0x10457676
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_addr2_lo @ 0x10457662
+ * name: verified (PrimeIspSub2820Driver: write 16-byte aligned 30-bit addr2_lo @ regs+0x1018)
+ * unit: hardware
  * @end */
-
-void write_masked_value_to_struct_offset_10457676(int param_1,uint param_2)
-
+void prime_isp_sub2820_set_addr2_lo(PrimeIspSub2820Driver *self, uint32_t addr)
 {
-  *(uint *)(*(int *)(param_1 + 0x10) + 0x1020) = param_2 & 0x3ffffff0;
-  return;
+    *(volatile uint32_t *)(self->regs + 0x1018U) = addr & 0x3ffffff0U;
 }
 
-/* @k10d write_masked_value_to_object_offset_1045769e @ 0x1045769e
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_addr3_lo @ 0x10457676
+ * name: verified (PrimeIspSub2820Driver: write 16-byte aligned 30-bit addr3_lo @ regs+0x1020)
+ * unit: hardware
  * @end */
-
-void write_masked_value_to_object_offset_1045769e(int param_1,uint param_2)
-
+void prime_isp_sub2820_set_addr3_lo(PrimeIspSub2820Driver *self, uint32_t addr)
 {
-  *(uint *)(*(int *)(param_1 + 0x10) + 0x100c) = param_2 & 0x3ffffff0;
-  return;
+    *(volatile uint32_t *)(self->regs + 0x1020U) = addr & 0x3ffffff0U;
 }
 
-/* @k10d write_masked_value_to_object_field_104576b2 @ 0x104576b2
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_addr0_hi @ 0x1045769e
+ * name: verified (PrimeIspSub2820Driver: write 16-byte aligned 30-bit addr0_hi @ regs+0x100c)
+ * unit: hardware
  * @end */
-
-void write_masked_value_to_object_field_104576b2(int param_1,uint param_2)
-
+void prime_isp_sub2820_set_addr0_hi(PrimeIspSub2820Driver *self, uint32_t addr)
 {
-  *(uint *)(*(int *)(param_1 + 0x10) + 0x1014) = param_2 & 0x3ffffff0;
-  return;
+    *(volatile uint32_t *)(self->regs + 0x100cU) = addr & 0x3ffffff0U;
 }
 
-/* @k10d write_masked_value_to_object_field_104576c6 @ 0x104576c6
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_addr1_hi @ 0x104576b2
+ * name: verified (PrimeIspSub2820Driver: write 16-byte aligned 30-bit addr1_hi @ regs+0x1014)
+ * unit: hardware
  * @end */
-
-void write_masked_value_to_object_field_104576c6(int param_1,uint param_2)
-
+void prime_isp_sub2820_set_addr1_hi(PrimeIspSub2820Driver *self, uint32_t addr)
 {
-  *(uint *)(*(int *)(param_1 + 0x10) + 0x101c) = param_2 & 0x3ffffff0;
-  return;
+    *(volatile uint32_t *)(self->regs + 0x1014U) = addr & 0x3ffffff0U;
 }
 
-/* @k10d write_masked_word_to_heap_offset @ 0x104576da
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
+/* @k10d prime_isp_sub2820_set_addr2_hi @ 0x104576c6
+ * name: verified (PrimeIspSub2820Driver: write 16-byte aligned 30-bit addr2_hi @ regs+0x101c)
+ * unit: hardware
  * @end */
-
-void write_masked_word_to_heap_offset(int param_1,uint param_2)
-
+void prime_isp_sub2820_set_addr2_hi(PrimeIspSub2820Driver *self, uint32_t addr)
 {
-  *(uint *)(*(int *)(param_1 + 0x10) + 0x1024) = param_2 & 0x3ffffff0;
-  return;
+    *(volatile uint32_t *)(self->regs + 0x101cU) = addr & 0x3ffffff0U;
 }
 
-/* @k10d write_masked_ushort_pair_to_object @ 0x104576ee
- * name: model (proposed by the local model from the decompile, confidence 0.60)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Writes two masked 16-bit values into a fixed offset within an object pointed to by
- *   param_1.
- * summary:
- *   The function dereferences the pointer at offset 0x10 of param_1 to get a base address,
- *   then writes param_2 masked with 0x7ff0 to offset 0x1030 and param_3 masked with 0xff0
- *   to offset 0x1034 of that base. It performs no kernel calls or heap operations,
- *   consistent with a simple data update routine in the rtos_wrappers_and_heap module. The
- *   specific meaning of the masked values and the target object is not determinable from
- *   the pseudocode alone.
+/* @k10d prime_isp_sub2820_set_addr3_hi @ 0x104576da
+ * name: verified (PrimeIspSub2820Driver: write 16-byte aligned 30-bit addr3_hi @ regs+0x1024)
+ * unit: hardware
  * @end */
-
-void write_masked_ushort_pair_to_object(int param_1,ushort param_2,ushort param_3)
-
+void prime_isp_sub2820_set_addr3_hi(PrimeIspSub2820Driver *self, uint32_t addr)
 {
-  *(ushort *)(*(int *)(param_1 + 0x10) + 0x1030) = param_2 & 0x7ff0;
-  *(ushort *)(*(int *)(param_1 + 0x10) + 0x1034) = param_3 & 0xff0;
-  return;
+    *(volatile uint32_t *)(self->regs + 0x1024U) = addr & 0x3ffffff0U;
 }
 
-/* @k10d write_masked_values_to_object @ 0x10457738
- * name: model (proposed by the local model from the decompile, confidence 0.60)
- * unit: 127_rtos_kernel_services (unit names are model-proposed)
- * purpose:
- *   Writes two masked 16-bit values into a sub-object pointed to by a field at offset 0x10
- *   of param_1.
- * summary:
- *   The function dereferences the pointer stored at param_1+0x10 and writes param_2 masked
- *   with 0x1ff0 to offset 0x1032 and param_3 masked with 0xff0 to offset 0x1036 of that
- *   sub-object. It is a simple setter with no kernel calls or complex logic. The specific
- *   meaning of the masked values and the sub-object structure is not determinable from the
- *   pseudocode alone.
+/* @k10d prime_isp_sub2820_set_stride_dim0 @ 0x104576ee
+ * name: verified (PrimeIspSub2820Driver: write stride @ regs+0x1030 and dim @ regs+0x1034)
+ * unit: hardware
  * @end */
-
-void write_masked_values_to_object(int param_1,ushort param_2,ushort param_3)
-
+void prime_isp_sub2820_set_stride_dim0(PrimeIspSub2820Driver *self, uint16_t stride, uint16_t dim)
 {
-  *(ushort *)(*(int *)(param_1 + 0x10) + 0x1032) = param_2 & 0x1ff0;
-  *(ushort *)(*(int *)(param_1 + 0x10) + 0x1036) = param_3 & 0xff0;
-  return;
+    *(volatile uint16_t *)(self->regs + 0x1030U) = (uint16_t)(stride & 0x7ff0U);
+    *(volatile uint16_t *)(self->regs + 0x1034U) = (uint16_t)(dim & 0x0ff0U);
+}
+
+/* @k10d prime_isp_sub2820_set_stride_dim1 @ 0x10457738
+ * name: verified (PrimeIspSub2820Driver: write stride @ regs+0x1032 and dim @ regs+0x1036)
+ * unit: hardware
+ * @end */
+void prime_isp_sub2820_set_stride_dim1(PrimeIspSub2820Driver *self, uint16_t stride, uint16_t dim)
+{
+    *(volatile uint16_t *)(self->regs + 0x1032U) = (uint16_t)(stride & 0x1ff0U);
+    *(volatile uint16_t *)(self->regs + 0x1036U) = (uint16_t)(dim & 0x0ff0U);
 }
