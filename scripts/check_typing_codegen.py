@@ -46,6 +46,9 @@ def anchors(src):
     for l in open(src, errors='replace'):
         a = re.search(r'@k10d \S+ @ (0x1[0-9a-f]{7})', l)
         if a: pending = a.group(1); continue
+        # `__attribute__((noinline)) int f(` / `int __attribute__((noinline)) f(`: the attribute's own `((`
+        # would otherwise be read as the definition, naming every attributed function `__attribute__`
+        l = re.sub(r'__attribute__\s*\(\(.*?\)\)\s*', '', l)
         d = re.match(r'^[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$', l)
         if d and pending and not l.startswith(('if', 'while', 'for', 'return', 'typedef')):
             m[d.group(1)] = pending; pending = None
