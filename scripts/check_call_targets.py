@@ -404,6 +404,7 @@ def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set,
     if call_regs is not None:
         allowed_regs = set(call_regs)
         mov_edges = []
+        ld_dsts = set()
         p = off
         while p + 2 <= end:
             hi, lo = data[p], data[p + 1]
@@ -414,6 +415,8 @@ def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set,
             else:
                 if hi == 0x8B:
                     mov_edges.append(((lo >> 4) & 0x0F, lo & 0x0F))
+                elif hi in (0x00, 0x03, 0x04) or (0x20 <= hi <= 0x2F) or (hi == 0x07 and (lo & 0xF0) == 0x00):
+                    ld_dsts.add(lo & 0x0F)
                 p += 2
         changed = True
         while changed:
@@ -422,6 +425,12 @@ def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set,
                 if dst in allowed_regs and src not in allowed_regs:
                     allowed_regs.add(src)
                     changed = True
+        # Spilled-pointer guard: if any register feeding an unresolved call/jmp
+        # is loaded from memory (e.g. stack spill `ld @(r14,-k), rY`), fall back
+        # to scanning all ldi:32 #fn_va in the function so a spilled wrong callee
+        # can never slip past register scoping.
+        if allowed_regs & ld_dsts:
+            allowed_regs = None
     out = set()
     p = off
     while p + 2 <= end:
@@ -1029,7 +1038,20 @@ def run_self_test(repo: Path):
     )
     assert found_refs == {0x104BCF70, 0x104BD000}, f"register-scoped ldi32 scan failed: {[hex(x) for x in found_refs]}"
 
-    print("check_call_targets --self-test: PASS (19/19: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard)")
+    # 20. Spilled-pointer fallback guard: if an unresolved call reg (r8) is loaded
+    #     from memory (`ld @(r14,-8), r8`), register scoping widens back to all
+    #     ldi:32 #fn_va in the function so a spilled wrong callee in r1 is caught.
+    spill_rom = bytearray(0x20)
+    # +0x00: ldi:32 0x104bd000, r1 (spilled callee loaded into r1)
+    spill_rom[0x00:0x06] = bytes([0x9F, 0x81, 0x10, 0x4B, 0xD0, 0x00])
+    # +0x06: st r1, @(r14,-8); ld @(r14,-8), r8; call @r8
+    spill_rom[0x06:0x0C] = bytes([0x3F, 0xE1, 0x2F, 0xE8, 0x97, 0x18])
+    spill_uregs = _unresolved_call_regs(bytes(spill_rom), [(0x1044F9F2 + 0x0A, None, None, None)], base=0x1044F9F2)
+    assert spill_uregs == {8}
+    spill_refs = _scan_ldi32_fn_refs(bytes(spill_rom), 0x1044F9F2, 0x0C, {0x104BD000}, base=0x1044F9F2, call_regs=spill_uregs)
+    assert spill_refs == {0x104BD000}, f"spilled-pointer guard failed to catch 0x104bd000: {spill_refs}"
+
+    print("check_call_targets --self-test: PASS (20/20: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard + spilled-pointer ld widening guard)")
     return 0
 
 
