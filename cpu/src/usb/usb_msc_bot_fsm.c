@@ -4,6 +4,7 @@
 #include "sys_param_mgr.h"
 #include "usb_fsm_base.h"
 #include "usb_msc_bot_fsm.h"
+#include "usb_msc_bot_cmd_ops.h"
 
 /* @k10d cls_105b7838_new @ 0x104af6ea
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b7838; returns param_1)
@@ -60,7 +61,7 @@ void usb_msc_bot_fsm_delete(UsbMscBotFsm *self, uint param_2)
 void usb_msc_bot_fsm_abort(UsbMscBotFsm *self)
 {
   if (self->cmd_dispatcher != (void *)0x0) {
-    destroy_lens_update_objects((int)(uintptr_t)self->cmd_dispatcher);
+    usbot_destroy_lens_update_objects((int)(uintptr_t)self->cmd_dispatcher);
   }
   return;
 }
@@ -255,7 +256,7 @@ bool usb_msc_bot_fsm_state_idle(UsbMscBotFsm *self, int event)
 {
   if (event == 0x80) {
     release_system_parameter_entries((uint32_t)(uintptr_t)self->cmd_dispatcher);
-    invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
+    usbot_invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
     self->active = 1;
   }
   return event == 0x80;
@@ -275,7 +276,7 @@ uint32_t usb_msc_bot_fsm_state_cbw(UsbMscBotFsm *self, int event, uint32_t arg)
   }
   if (event == 0x40) {
     if (self->active == 1) {
-      invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
+      usbot_invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
       return 1;
     }
   }
@@ -288,7 +289,7 @@ uint32_t usb_msc_bot_fsm_state_cbw(UsbMscBotFsm *self, int event, uint32_t arg)
       return uVar1;
     }
     if (self->active == 1) {
-      invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
+      usbot_invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
       return 1;
     }
   }
@@ -304,7 +305,7 @@ uint32_t usb_msc_bot_fsm_state_cbw(UsbMscBotFsm *self, int event, uint32_t arg)
  * summary:
  *   Switches on param_2: case 0 zeroes *param_1; cases 1-2 call
  *   check_and_handle_status(param_1); cases 3-4 call call_helper_and_return_three(param_1);
- *   case 0x40 calls invoke_virtual_update_callback(param_1[3]) only when *param_1==1 and
+ *   case 0x40 calls usbot_invoke_virtual_update_callback(param_1[3]) only when *param_1==1 and
  *   returns 1, else 0. Default returns 2. No camera-specific behavior is evident from the
  *   pseudocode or callees.
  * @end */
@@ -327,7 +328,7 @@ uint32_t usb_msc_bot_fsm_state_data(UsbMscBotFsm *self, uint32_t event, uint32_t
     break;
   case 0x40:
     if (self->active == 1) {
-      invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
+      usbot_invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
       uVar1 = 1;
     }
     else {
@@ -354,7 +355,7 @@ uint32_t usb_msc_bot_fsm_state_csw(UsbMscBotFsm *self, int event)
   }
   else if ((event == 2) || (event == 0x40)) {
     if (self->active == 1) {
-      invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
+      usbot_invoke_virtual_update_callback((uint32_t)(uintptr_t)self->cmd_dispatcher);
       uVar1 = 1;
     }
     else {
@@ -380,7 +381,7 @@ uint32_t usb_msc_bot_fsm_exec_cbw(UsbMscBotFsm *self, uint32_t arg)
 {
   uint32_t uVar1;
 
-  if (select_lens_fw_update_entry((uint32_t *)self->cmd_dispatcher, arg) == 0) {
+  if (usbot_select_lens_fw_update_entry((uint32_t *)self->cmd_dispatcher, arg) == 0) {
     usb_msc_bot_fsm_send_csw(self);
     uVar1 = 3;
   }
@@ -407,7 +408,7 @@ uint32_t usb_msc_bot_fsm_exec_data(UsbMscBotFsm *self, uint32_t arg)
   int iVar1;
   uint32_t uVar2;
 
-  iVar1 = call_helper_with_field8((int)(uintptr_t)self->cmd_dispatcher, arg);
+  iVar1 = usbot_call_helper_with_field8((int)(uintptr_t)self->cmd_dispatcher, arg);
   if (iVar1 == 0) {
     usb_msc_bot_fsm_send_csw(self);
     uVar2 = 3;
@@ -442,6 +443,6 @@ uint32_t usb_msc_bot_fsm_finish_to_csw(UsbMscBotFsm *self)
  * @end */
 void usb_msc_bot_fsm_send_csw(UsbMscBotFsm *self)
 {
-  send_lens_fw_update_packet((uint32_t)(uintptr_t)self->cmd_dispatcher);
+  usbot_send_lens_fw_update_packet((uint32_t)(uintptr_t)self->cmd_dispatcher);
   return;
 }
