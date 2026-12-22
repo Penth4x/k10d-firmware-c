@@ -533,6 +533,109 @@ def both_snapshots(spath, req_s, cpath, req_c):
     return {k: have[k] for k in set(req_s)}, sc
 
 
+
+# ---- fdiff fast path -------------------------------------------------------------------------------
+# fdiff compares, per context, the store multiset of every matched call.  Holding a record + Counter per
+# call for the whole 3.4 GB stock trace cost ~12 GB per gate and a full stock decode every time.  The fast
+# path keeps, per context, only each call's function and a digest of its store multiset (a frame's stores
+# are complete once it is popped: stores go to the innermost open frame), caches stock's digests, and
+# prints the usual "stores identical" lines when every context matches.  Any store divergence falls back
+# to the full comparison below, so divergence reports are produced exactly as before.
+#
+# Stock frames depend on: the stock trace, the stock catalog (M.starts/ends: M.fn and val_fn with
+# cand=False), the stack pages, the --task filter -- all in the cache key -- and on M.is_trap of every
+# stock call target, which also reads the CANDIDATE's map: those decisions are stored with the cache and
+# re-checked on every use.
+import array, hashlib
+from collections import Counter
+FDIG_VER = 1
+# the code that labels and groups records: a cache built by another worktree's identical etr.py is valid,
+# one built by different code is not (mtimes differ across worktrees, content does not)
+_SRC_HASH = hashlib.blake2b(open(__file__, 'rb').read(), digest_size=16).hexdigest()
+
+def _fdig(cnt):
+    return hashlib.blake2b(repr(sorted(cnt.items(), key=repr)).encode(), digest_size=16).digest()
+
+def _frame_digests(M, path, c, pages, want):
+    """{ctx: (array('Q') of call functions (None -> 0), bytearray of 16-byte store digests)}, and
+    {call target: is_trap}.  Mirrors fdiff's frames() record for record."""
+    in_stack = lambda a: any(p - 0x4000 <= a < p + 0x8000 for p in pages)
+    fs = defaultdict(lambda: array.array('Q')); dg = defaultdict(list)
+    open_ = defaultdict(list); cnt = {}; traps = {}
+    for r in decode(path):
+        ctx = r[1]
+        if want is not None and ctx != want: continue
+        t = r[2]
+        if t == 0x20:
+            a = r[3]
+            tr = traps.get(a)
+            if tr is None: tr = traps[a] = M.is_trap(a)
+            if tr:
+                open_[ctx].append(None); continue
+            f, _ = M.fn(a, c)
+            fs[ctx].append(f or 0); dg[ctx].append(None)
+            i = len(dg[ctx]) - 1
+            open_[ctx].append(i); cnt[(ctx, i)] = Counter()
+        elif t == 0x21:
+            if open_[ctx]:
+                i = open_[ctx].pop()
+                if i is not None: dg[ctx][i] = _fdig(cnt.pop((ctx, i)))
+        elif t & 0x10 and t < 0x20:
+            st = open_[ctx]; k = len(st) - 1
+            while k >= 0 and st[k] is None: k -= 1
+            if k < 0: continue
+            if in_stack(r[3]): continue
+            v = r[4]
+            if ROM_LO <= v < ROM_HI:
+                f = val_fn(M, v, c); v = ('fn', f) if f is not None else v
+            elif in_stack(v):
+                v = ('stk', 0)
+            cnt[(ctx, st[k])][((t & 0xf) * 8, r[3], v)] += 1
+    for (ctx, i), cc in cnt.items():                     # frames still open at the end of the trace
+        dg[ctx][i] = _fdig(cc)
+    return {ctx: (fs[ctx], bytearray(b''.join(dg[ctx]))) for ctx in dg}, traps
+
+def _stock_pages(path, stack_pages):
+    """stack_pages() of the stock trace, cached"""
+    if os.environ.get('ETR_NOCACHE'): return stack_pages(path)
+    st = os.stat(path); key = ('pages', FDIG_VER, st.st_size, st.st_mtime, _SRC_HASH)
+    fname = path + '.pages.pkl'
+    v = _cache_load(fname, key)
+    if v is None:
+        v = stack_pages(path)
+        try: _cache_save(fname, key, v)
+        except OSError: pass
+    return v
+
+def _fdiff_fast(M, spath, cpath, pages, want):
+    """the output lines when every context's matched calls have identical stores, else None"""
+    if os.environ.get('ETR_NOCACHE'): return None
+    st = os.stat(spath)
+    cat = hashlib.blake2b(array.array('Q', M.starts).tobytes() + array.array('Q', M.ends).tobytes(),
+                          digest_size=16).hexdigest()
+    key = ('fdig', FDIG_VER, st.st_size, st.st_mtime, cat, tuple(sorted(pages)), want,
+           _SRC_HASH)
+    fname = spath + '.fdig.pkl'
+    v = _cache_load(fname, key)
+    if v is not None and any(M.is_trap(a) != tr for a, tr in v[1].items()):
+        v = None                                          # a stock call's transparency changed: rebuild
+    if v is None:
+        v = _frame_digests(M, spath, False, pages, want)
+        try: _cache_save(fname, key, v)
+        except OSError: pass
+    S, _ = v
+    C, _ = _frame_digests(M, cpath, True, pages, want)
+    ctxs = [want] if (want is not None and want in S and want in C) else sorted(set(S) & set(C))
+    out = []
+    for ctx in ctxs:
+        (sf, sd), (cf, cd) = S[ctx], C[ctx]
+        n = min(len(sf), len(cf)); k = 0
+        while k < n and sf[k] == cf[k]: k += 1
+        if sd[:16 * k] != cd[:16 * k]: return None       # a store divergence: the full comparison reports it
+        out.append('%s: %d matched calls, stores identical' % (ctx, k))
+    return out
+
+
 def main():
     cmd = sys.argv[1]
     cand = '--cand' in sys.argv
@@ -621,7 +724,7 @@ def main():
                 i += L
             return pages
         want = arg('--task', None)
-        ALLPAGES = stack_pages(sys.argv[2]) | stack_pages(sys.argv[3])   # union: a stack one run never used is still a stack
+        ALLPAGES = _stock_pages(sys.argv[2], stack_pages) | stack_pages(sys.argv[3])   # union: a stack one run never used is still a stack
         def frames(path, c):
             pages = ALLPAGES
             in_stack = lambda a: any(p - 0x4000 <= a < p + 0x8000 for p in pages)
@@ -652,6 +755,10 @@ def main():
                         v = ('stk', 0)                 # a stack address stored as data (saved SP)
                     per[ctx][st[-1]][2][((r[2] & 0xf) * 8, r[3], v)] += 1
             return per
+        fast = _fdiff_fast(M, sys.argv[2], sys.argv[3], ALLPAGES, want)
+        if fast is not None:
+            for line in fast: print(line)
+            return
         S = frames(sys.argv[2], False); C = frames(sys.argv[3], True)
         ctxs = [want] if (want is not None and want in S and want in C) else sorted(set(S) & set(C))
         for ctx in ctxs:
