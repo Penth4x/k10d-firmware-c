@@ -14,6 +14,7 @@
  *   subsystem is not determinable from the code alone.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_table_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_node_ops.h"

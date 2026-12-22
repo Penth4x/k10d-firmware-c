@@ -1,5 +1,6 @@
 /* FatfsMediaIo (14 FATFS media I/O helpers) */
 #include "frv_intrinsics.h"
+#include "fatfs_table_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_media_io.h"
