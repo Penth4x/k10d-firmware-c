@@ -3587,7 +3587,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0b94_delete
+	.DATA.L	_serial_ch_b94_driver_delete
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_10440c9c
 	.DATA.L	0x00000000
@@ -3611,9 +3611,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105a0c1c_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1044167c
+	.DATA.L	_serial_ch_b94_driver_vslot_ret1_a
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10441680
+	.DATA.L	_serial_ch_b94_driver_vslot_ret1_b
 	.SECTION	VT_105a0c74, CONST, LOCATE=0x105a0c74
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

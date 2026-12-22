@@ -8056,17 +8056,17 @@
 	.SECTION	FP_105a0bb8, CONST, LOCATE=0x105a0bb8
 	.DATA.L	_empty_stub_10440ca4
 	.SECTION	FP_105a0bc0, CONST, LOCATE=0x105a0bc0
-	.DATA.L	_dispatch_object_state_flags
+	.DATA.L	_serial_ch_b94_driver_on_irq
 	.SECTION	FP_105a0bd0, CONST, LOCATE=0x105a0bd0
-	.DATA.L	_cls_105a0b94_delete
+	.DATA.L	_serial_ch_b94_driver_delete
 	.SECTION	FP_105a0bd8, CONST, LOCATE=0x105a0bd8
-	.DATA.L	_dispatch_object_state_flags
+	.DATA.L	_serial_ch_b94_driver_on_irq
 	.SECTION	FP_105a0be0, CONST, LOCATE=0x105a0be0
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0be8, CONST, LOCATE=0x105a0be8
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0c40, CONST, LOCATE=0x105a0c40
-	.DATA.L	_empty_stub_10441684
+	.DATA.L	_serial_ch_b94_driver_vslot_nop
 	.SECTION	FP_105a0c48, CONST, LOCATE=0x105a0c48
 	.DATA.L	_call_virtual_slot_two_then_helper_1044173c
 	.SECTION	FP_105a0c58, CONST, LOCATE=0x105a0c58

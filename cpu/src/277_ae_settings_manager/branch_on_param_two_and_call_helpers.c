@@ -12,18 +12,19 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_ch_b94_driver.h"
 
 void branch_on_param_two_and_call_helpers(int param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    FUN_10440eb0((int)(*(uint32_t *)(param_1 + 8)));
-    FUN_104411bc((int)(*(uint32_t *)(param_1 + 8)));
+    serial_ch_b94_driver_rx_disable((SerialChB94Driver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 8)));
+    serial_ch_b94_driver_ssr_clear_bit1((SerialChB94Driver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 8)));
     DAT_0000044b = 0x1f;
   }
   else {
-    FUN_10440ec0((int)(*(uint32_t *)(param_1 + 8)));
-    FUN_104411cc((int)(*(uint32_t *)(param_1 + 8)));
+    serial_ch_b94_driver_rx_enable((SerialChB94Driver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 8)));
+    serial_ch_b94_driver_ssr_set_bit1((SerialChB94Driver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 8)));
     DAT_0000044b = 0x1c;
   }
   return;

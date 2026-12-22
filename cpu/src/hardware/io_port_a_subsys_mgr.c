@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "object_base.h"
 #include "io_port_a_subsys_mgr.h"
+#include "serial_ch_b94_driver.h"
 #include "service_registry.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
@@ -49,31 +50,31 @@ IoPortASubsysMgr *io_port_a_subsys_mgr_get_instance(void)
  * @end */
 uint32_t io_port_a_subsys_mgr_init_driver(IoPortASubsysMgr *self)
 {
-    uint32_t cfg[12];
+    SerialChB94Config cfg;
     void *registry = (void *)service_registry_get_instance();
     ServiceBase *drv;
     uint32_t ret = 0U;
 
-    initialize_48_byte_struct(cfg);
-    cfg[0]  = service_registry_lookup(registry, 0x37);
-    cfg[1]  = service_registry_lookup(registry, 0x39);
-    cfg[2]  = service_registry_lookup(registry, 0x3b);
-    cfg[3]  = service_registry_lookup(registry, 0xb3);
-    cfg[4]  = 0x63U;
-    cfg[5]  = 0x62U;
-    cfg[6]  = 0x61U;
-    cfg[7]  = 0x60U;
-    cfg[8]  = 0x66U;
-    cfg[9]  = 0x0cU;
-    cfg[10] = 0x0bU;
-    cfg[11] = 0xb2U;
+    serial_ch_b94_config_new(&cfg);
+    cfg.pin0       = (GpioPinDriver *)(void *)(uintptr_t)service_registry_lookup(registry, 0x37);
+    cfg.pin1       = (GpioPinDriver *)(void *)(uintptr_t)service_registry_lookup(registry, 0x39);
+    cfg.pin2       = (GpioPinDriver *)(void *)(uintptr_t)service_registry_lookup(registry, 0x3b);
+    cfg.baud_timer = (void *)(uintptr_t)service_registry_lookup(registry, 0xb3);
+    cfg.reg_smr    = (volatile uint8_t *)(uintptr_t)0x63U;
+    cfg.reg_scr    = (volatile uint8_t *)(uintptr_t)0x62U;
+    cfg.reg_sidr   = (volatile uint8_t *)(uintptr_t)0x61U;
+    cfg.reg_ssr    = (volatile uint8_t *)(uintptr_t)0x60U;
+    cfg.reg_escr   = (volatile uint8_t *)(uintptr_t)0x66U;
+    cfg.tx_irq_id  = 0x0cU;
+    cfg.rx_irq_id  = 0x0bU;
+    cfg.service_id = 0xb2U;
 
-    drv = (ServiceBase *)(void *)cls_105a0b94_new((cls_105a0b94 *)0, cfg);
+    drv = (ServiceBase *)(void *)serial_ch_b94_driver_new((SerialChB94Driver *)0, &cfg);
     self->driver = drv;
     if (drv != (ServiceBase *)0) {
         ret = drv_vcall_init(drv);
     }
-    free_if_flag_set_1044148a(cfg, 2U);
+    serial_ch_b94_config_delete(&cfg, 2U);
     return ret;
 }
 
