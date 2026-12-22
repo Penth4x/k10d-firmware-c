@@ -351,6 +351,10 @@ TEXTSRC_RC=0
 python3 "$SCRIPT_DIR/check_text_sources.py" --self-test --repo "$ORPHAN_REPO" | tee "$OUTDIR/check_text_sources.txt" || TEXTSRC_RC=$?
 echo ""
 
+echo "[51/54] Running check_typing_codegen.py (INFO: lists functions whose GCC code a typing change altered; never fails)..."
+python3 "$SCRIPT_DIR/check_typing_codegen.py" --repo "$ORPHAN_REPO" --base "$ORPHAN_BASE" --head HEAD | tee "$OUTDIR/check_typing_codegen.txt" || true
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
 echo "[43/45] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
