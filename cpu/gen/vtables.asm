@@ -4043,11 +4043,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a22e4_delete
+	.DATA.L	_prime_imgp_c_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a22e4_vslot2_stub
+	.DATA.L	_prime_imgp_c_driver_vslot2_ret1
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a22e4_slot3_stub
+	.DATA.L	_prime_imgp_c_driver_vslot3_ret1
 	.SECTION	VT_105a2388, CONST, LOCATE=0x105a2388
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

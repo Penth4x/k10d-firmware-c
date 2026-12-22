@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_imgp_c_driver.h"
 #include "async_listener_slot.h"
 
 void imgp_c_start_and_ack(int param_1)
@@ -23,7 +24,7 @@ void imgp_c_start_and_ack(int param_1)
   uint uVar2;
   
   set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffffe,8);
-  imgp_c_start(*(uint32_t *)(param_1 + 0x14),0);
+  prime_imgp_c_driver_set_run((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), 0);
   pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
   uVar2 = read_bounded_array_element_1051d696(pvVar1,7);
   update_camera_state_flags(pvVar1,7,uVar2 & 0xfffffffb);

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_imgp_c_driver.h"
 #include "prime_ccd_dma_driver.h"
 #include "prime_jpeg_codec_driver.h"
 #include "img_engine_400d_driver.h"
@@ -114,7 +115,7 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
 
     d4 = (cls_105a22e4 *)heap_alloc((void *)0x10);
     if (d4 != (cls_105a22e4 *)0) {
-        cls_105a22e4_new(d4);
+        prime_imgp_c_driver_new((PrimeImgpCDriver *)d4);
     }
     self->drivers[4] = (ServiceBase *)(void *)d4;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d4, 0xbf);

@@ -8322,13 +8322,13 @@
 	.SECTION	FP_105a22b4, CONST, LOCATE=0x105a22b4
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2308, CONST, LOCATE=0x105a2308
-	.DATA.L	_empty_stub_10451c28
+	.DATA.L	_prime_imgp_c_driver_vslot_noop_10451c28
 	.SECTION	FP_105a2310, CONST, LOCATE=0x105a2310
-	.DATA.L	_call_virtual_slot_two_on_member_10451c2a
+	.DATA.L	_prime_imgp_c_driver_handle_irq
 	.SECTION	FP_105a2320, CONST, LOCATE=0x105a2320
-	.DATA.L	_cls_105a22e4_delete
+	.DATA.L	_prime_imgp_c_driver_delete
 	.SECTION	FP_105a2328, CONST, LOCATE=0x105a2328
-	.DATA.L	_call_virtual_slot_two_on_member_10451c2a
+	.DATA.L	_prime_imgp_c_driver_handle_irq
 	.SECTION	FP_105a2330, CONST, LOCATE=0x105a2330
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2338, CONST, LOCATE=0x105a2338

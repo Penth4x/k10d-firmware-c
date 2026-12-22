@@ -9,6 +9,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_imgp_c_driver.h"
 #include "async_listener_slot.h"
 
 void imgp_c_program_and_start_104fe976(int param_1,void *param_2,int *param_3)
@@ -64,17 +65,17 @@ void imgp_c_program_and_start_104fe976(int param_1,void *param_2,int *param_3)
   default:
     goto switchD_104fe9c2_default;
   }
-  set_engine_c_mode_bits(*(uint32_t *)(param_1 + 0x14),uVar7);
+  prime_imgp_c_driver_set_mode_bits((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), uVar7);
 switchD_104fe9c2_default:
-  write_imgp_c_program_mask(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)(param_3 + 1));
-  write_engine_c_control_word(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)((int)param_3 + 6));
-  write_engine_c_status_bits(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)(param_3 + 2));
-  write_masked_value_to_mmio_10451cfa(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)((int)param_3 + 10));
-  write_masked_value_to_gpio_port_10451d0a(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)(param_3 + 3));
-  write_masked_value_to_gpio_port_10451d1a(*(uint32_t *)(param_1 + 0x14),param_3[4]);
-  write_masked_value_to_gpio_port_10451d3e(*(uint32_t *)(param_1 + 0x14),param_3[5]);
-  write_masked_value_to_gpio_port_10451d62(*(uint32_t *)(param_1 + 0x14),param_3[6]);
-  map_mode_index_to_gpio_value(*(uint32_t *)(param_1 + 0x14),param_3[7]);
+  prime_imgp_c_driver_set_reg_c2((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)(param_3 + 1));
+  prime_imgp_c_driver_set_reg_c4((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)((int)param_3 + 6));
+  prime_imgp_c_driver_set_reg_c6((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)(param_3 + 2));
+  prime_imgp_c_driver_set_reg_c8((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)((int)param_3 + 10));
+  prime_imgp_c_driver_set_reg_ca((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)(param_3 + 3));
+  prime_imgp_c_driver_set_addr_cc((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), param_3[4]);
+  prime_imgp_c_driver_set_addr_d0((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), param_3[5]);
+  prime_imgp_c_driver_set_addr_d4((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), param_3[6]);
+  prime_imgp_c_driver_set_mode_d8((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), param_3[7]);
   iVar4 = *param_3;
   if ((iVar4 == 0) || (iVar4 == 1)) {
     uVar7 = *(uint32_t *)(param_1 + 0x14);
@@ -82,24 +83,24 @@ switchD_104fe9c2_default:
     uVar2 = *(ushort *)((int)param_3 + 0x26);
     uVar3 = *(ushort *)(param_3 + 10);
     puVar8_h[1] = *(uint16_t *)((int)param_3 + 0x2a);
-    write_four_mmio_values(uVar7,uVar1,uVar2,uVar3,puVar8_h[1]);
+    prime_imgp_c_driver_set_quad_da((PrimeImgpCDriver *)(uintptr_t)uVar7, uVar1, uVar2, uVar3, puVar8_h[1]);
     uVar7 = *(uint32_t *)(param_1 + 0x14);
     uVar1 = *(ushort *)(param_3 + 0xb);
     uVar2 = *(ushort *)((int)param_3 + 0x2e);
     uVar3 = *(ushort *)(param_3 + 0xc);
     puVar8_h[1] = *(uint16_t *)((int)param_3 + 0x32);
-    write_four_12bit_fields_to_mmio(uVar7,uVar1,uVar2,uVar3,puVar8_h[1]);
+    prime_imgp_c_driver_set_quad_e2((PrimeImgpCDriver *)(uintptr_t)uVar7, uVar1, uVar2, uVar3, puVar8_h[1]);
   }
   else if (iVar4 == 2) {
-    write_12bit_field_to_gpio_port_10451de0(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)(param_3 + 8));
-    write_12bit_field_to_gpio_port_10451e02(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)((int)param_3 + 0x22));
+    prime_imgp_c_driver_set_reg_da((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)(param_3 + 8));
+    prime_imgp_c_driver_set_reg_e2((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)((int)param_3 + 0x22));
   }
-  write_key_port_low_bits(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)(param_3 + 0xd));
-  write_keypad_port_low_bits(*(uint32_t *)(param_1 + 0x14),*(uint16_t *)((int)param_3 + 0x36));
-  set_gpio_key_port_bit_10451f20(*(uint32_t *)(param_1 + 0x14),*(uint8_t *)(param_3 + 0xe));
-  set_gpio_key_port_bit_10451f46(*(uint32_t *)(param_1 + 0x14),*(uint8_t *)((int)param_3 + 0x39));
-  write_keypad_port_bytes((uint32_t)(*(uint32_t *)(param_1 + 0x14)),(ushort *)(param_3[0xf]));
+  prime_imgp_c_driver_set_reg_ea((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)(param_3 + 0xd));
+  prime_imgp_c_driver_set_reg_ec((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint16_t *)((int)param_3 + 0x36));
+  prime_imgp_c_driver_set_flag_f0((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint8_t *)(param_3 + 0xe));
+  prime_imgp_c_driver_set_flag_f2((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), *(uint8_t *)((int)param_3 + 0x39));
+  prime_imgp_c_driver_set_coeffs_f8((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), (const uint16_t *)(param_3[0xf]));
   set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffffe,8);
-  imgp_c_start(*(uint32_t *)(param_1 + 0x14),1);
+  prime_imgp_c_driver_set_run((PrimeImgpCDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), 1);
   return;
 }
