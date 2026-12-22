@@ -5,6 +5,7 @@
 #include "object_base.h"
 #include "img_proc_aux_subsys_mgr.h"
 #include "camera_mode_ops_c.h"
+#include "camera_mode_ops_d.h"
 
 static inline void obj_vcall_slot2(void *obj)
 {

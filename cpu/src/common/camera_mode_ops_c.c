@@ -19,6 +19,7 @@
 #include "display_channel_manager.h"
 #include "capture_param_mgr.h"
 #include "runtime_list_ops.h"
+#include "camera_mode_ops_d.h"
 
 /* @k10d initialize_object_subsystem_104eb5da @ 0x104eb5da
  * name: model (proposed by the local model from the decompile, confidence 0.60)

@@ -40,6 +40,7 @@
 #include "prime_sensor_readout_ctrl.h"
 #include "shooting_ctrl_ops_b.h"
 #include "camera_mode_ops_c.h"
+#include "camera_mode_ops_d.h"
 
 /* @k10d check_mode_flag_condition @ 0x104f2902
  * name: model (proposed by the local model from the decompile, confidence 0.85)
