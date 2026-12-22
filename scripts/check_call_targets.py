@@ -676,20 +676,35 @@ def run_self_test(repo: Path):
 
     # 14. Softune sret-prologue split ghost guard (st r4,@-r15 at s-2 followed by
     # Ghidra TSV entry at s absent from real_vas, e.g. 0x10520d1a/0x10520d1c).
+    # Includes positive control proving an unfiltered ghost truncates extent to 2B
+    # and silently MISSES a dropped call in the body, while the filter catches it.
     sret_rom = bytearray(0x60)
     sret_rom[0x00:0x02] = bytes([0x17, 0x04])  # st r4, @-r15
     sret_rom[0x02:0x04] = bytes([0x17, 0x81])  # st rp, @-r15
     sret_rom[0x04:0x06] = bytes([0x0F, 0x05])  # enter 0x14
+    # ldi:32 0x1045c3dc, r12 (9f 8c 10 45 c3 dc) at +0x12
+    sret_rom[0x12:0x18] = bytes([0x9F, 0x8C, 0x10, 0x45, 0xC3, 0xDC])
     sret_rom[0x50:0x52] = bytes([0x97, 0x20])  # ret
     sret_rom[0x52:0x54] = bytes([0x17, 0x81])  # next real fn: st rp, @-r15
     sret_ranges = [(0x10520D1A, 0x10520D1B), (0x10520D1C, 0x10520D6B), (0x10520D6C, 0x10520D79)]
     sret_kept = _filter_tsv_interior_ghosts(sret_ranges, {0x10520D1A, 0x10520D6C}, bytes(sret_rom), base=0x10520D1A)
     assert 0x10520D1C not in sret_kept and 0x10520D1A in sret_kept and 0x10520D6C in sret_kept, f"sret split ghost not filtered: {sret_kept}"
+    # Missed-mismatch control: unfiltered boundaries truncate 0x10520D1A to 2B -> misses 0x1045c3dc
+    unfilt_ext = _extents_bounded({"f": 0x10520D1A}, sorted({0x10520D1A, 0x10520D1C, 0x10520D6C}))["f"]
+    filt_ext = _extents_bounded({"f": 0x10520D1A}, sorted(sret_kept))["f"]
+    assert unfilt_ext == 2 and filt_ext == 0x52, f"sret extents unexpected: unfilt={unfilt_ext} filt={filt_ext}"
+    valid_tgts = {0x1045C3DC}
+    unfilt_calls = _scan_ldi32_fn_refs(bytes(sret_rom), 0x10520D1A, unfilt_ext, valid_tgts, base=0x10520D1A)
+    filt_calls = _scan_ldi32_fn_refs(bytes(sret_rom), 0x10520D1A, filt_ext, valid_tgts, base=0x10520D1A)
+    assert unfilt_calls == set(), f"unfiltered 2B scan should miss 0x1045c3dc: {unfilt_calls}"
+    assert filt_calls == {0x1045C3DC}, f"filtered 0x52B scan must see 0x1045c3dc: {filt_calls}"
+    sret_miss = _compare_targets(["f"], {"f": (0x10520D1A, "x.c")}, {"f": {0x10520D1A}}, {"f": filt_calls}, {"f": set()})
+    assert len(sret_miss) == 1 and sret_miss[0][3] == [0x1045C3DC], f"filtered scan failed to catch dropped call: {sret_miss}"
     # Guard: if 0x10520D1C IS itself in real_vas (genuine entry), keep it!
     sret_real = _filter_tsv_interior_ghosts(sret_ranges, {0x10520D1A, 0x10520D1C, 0x10520D6C}, bytes(sret_rom), base=0x10520D1A)
     assert 0x10520D1C in sret_real, f"real entry wrongly filtered: {sret_real}"
 
-    print("check_call_targets --self-test: PASS (14/14: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard)")
+    print("check_call_targets --self-test: PASS (14/14: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control)")
     return 0
 
 
