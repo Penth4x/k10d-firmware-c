@@ -160,6 +160,16 @@ def main():
     hdr_base = os.path.basename(args.hdr)
     run(["git", "checkout", "master"], cwd=repo)
 
+    # Guard against untracked or dirty source/gen/header files sneaking into Makefile.gnu wildcards
+    dirty_cpu = run(
+        ["git", "status", "--porcelain", "--untracked-files=all", "--", "cpu/src", "cpu/gen", "cpu/include"],
+        cwd=repo,
+    ).stdout.strip()
+    if dirty_cpu:
+        raise RuntimeError(
+            "Refusing to land onto dirty/untracked cpu/{src,gen,include} tree:\n" + dirty_cpu
+        )
+
     # Extract moved symbol set from the unit's new header
     unit_h = run(["git", "show", f"{args.sha}:{args.hdr}"], cwd=repo).stdout
     moved_fns = {fn for k, _, fn in parse_funcs_h_decls(unit_h) if k == "decl" and fn}
