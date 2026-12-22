@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_param_mgr.h"
 
 void call_helper_on_field_0x34(int param_1)
 

@@ -9241,32 +9241,32 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1061e0fc_delete
+	.DATA.L	_img_proc_task_worker_delete
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_on_offset_field_105312d2
+	.DATA.L	_img_proc_task_worker_start_task
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_105312ec
+	.DATA.L	_img_proc_task_worker_is_ready
 	.SECTION	VT_1061e14c, CONST, LOCATE=0x1061e14c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1061e14c_delete
+	.DATA.L	_usb_bulk_pipe_handler_delete
 	.SECTION	VT_1061e19c, CONST, LOCATE=0x1061e19c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1061e19c_delete
+	.DATA.L	_cpucom_aux_listener_delete
 	.DATA.L	0x00000000
-	.DATA.L	_copy_word_from_global_to_offset_8
+	.DATA.L	_cpucom_aux_listener_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_105319a8
+	.DATA.L	_cpucom_aux_listener_is_ready
 	.SECTION	VT_1061e22c, CONST, LOCATE=0x1061e22c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1061e22c_delete
+	.DATA.L	_exif_ext_tag_visitor_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_two_values_and_call_helper
+	.DATA.L	_exif_ext_tag_visitor_visit
 	.SECTION	VT_1061e380, CONST, LOCATE=0x1061e380
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

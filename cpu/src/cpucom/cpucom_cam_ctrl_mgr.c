@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_param_mgr.h"
 #include "object_base.h"
 #include "cpucom_cam_ctrl.h"
 #include "cpucom_cam_ctrl_mgr.h"
@@ -38,7 +39,7 @@ void cpucom_cam_ctrl_mgr_init_children(CpucomCamCtrlMgr *self)
   piVar1 = (int *)heap_alloc((void *)0x14);
   self->aux_ctrl = (void *)piVar1;
   if (piVar1 != (int *)0x0) {
-    cls_1061e19c_new(piVar1);
+    cpucom_aux_listener_new((CpucomAuxListener *)(void *)piVar1);
     (((vtbl_entry*)(*piVar1))[2].fn)((void *)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1),0);
   }
   return;

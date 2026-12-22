@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_param_mgr.h"
 
 void call_subroutine_with_offset_0x34(int param_1)
 

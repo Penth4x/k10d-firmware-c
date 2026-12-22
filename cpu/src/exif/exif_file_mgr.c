@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_param_mgr.h"
+#include "capture_param_mgr.h"
 #include "exif_gui_font_ops.h"
 #include "object_base.h"
 #include "rtos_task.h"
@@ -50,7 +51,7 @@ uint32_t exif_file_mgr_init(ExifFileMgr *self)
   self->mn_codec_a = makernote_codec_new(NULL);
   self->mn_codec_b = makernote_codec_new(NULL);
   self->mn_visitor = exif_makernote_visitor_new(NULL);
-  self->tag_visitor_ext = (void *)cls_1061e22c_new((cls_1061e22c *)0);
+  self->tag_visitor_ext = (void *)exif_ext_tag_visitor_new((ExifExtTagVisitor *)0);
   self->mn_codec_a->tag_table = (void *)(uintptr_t)exif_mn_tag_factory_get_instance();
   self->mn_codec_b->tag_table = (void *)(uintptr_t)(uint32_t)(uintptr_t)exif_std_factory_get_instance();
   exif_file_mgr_init_jpeg_codec(self);

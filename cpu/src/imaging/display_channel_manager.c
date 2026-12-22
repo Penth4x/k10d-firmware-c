@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_state_ctrl_107.h"
+#include "capture_param_mgr.h"
 #include "prime_pipeline_clients.h"
 #include "ae_metering_sensor_ops.h"
 #include "imgp_engine_scheduler.h"

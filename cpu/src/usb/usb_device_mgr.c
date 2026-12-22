@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_param_mgr.h"
 #include "rtos_task.h"
 #include "usb_mode_config.h"
 #include "usb_mode_registry.h"
@@ -537,7 +538,7 @@ int usb_device_mgr_build_ep0_handlers(UsbDeviceMgr *self,ushort param_2,int para
   uVar3 = 0;
   do {
     iVar4 = uVar3 * 4;
-    uVar2 = (uint32_t)(cls_1061e14c_new((cls_1061e14c *)0x0,(uint)auStack_c[uVar3], (uint32_t)(uintptr_t)self->field_38,param_4 * param_3));
+    uVar2 = (uint32_t)(uintptr_t)usb_bulk_pipe_handler_new((UsbBulkPipeHandler *)0, (uint32_t)auStack_c[uVar3], (uint32_t)(uintptr_t)self->field_38, (uint32_t)(param_4 * param_3));
     uVar3 = uVar3 + 1 & 0xff;
     *(uint32_t *)(iVar1 + iVar4) = uVar2;
   } while (uVar3 < 2);

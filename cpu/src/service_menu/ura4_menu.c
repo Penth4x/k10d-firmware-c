@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_param_mgr.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "svc_screen_base.h"
 #include "ura4_menu.h"

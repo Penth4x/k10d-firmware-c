@@ -6,6 +6,7 @@
 #include "funcs.h"
 #include "settings_pair_mgr.h"
 #include "mode_state_ctrl_107.h"
+#include "capture_param_mgr.h"
 #include "object_base.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
@@ -275,92 +276,58 @@ void FUN_1053109c(uint32_t param_1,uint8_t *param_2,int param_3)
   return;
 }
 
-/* @k10d cls_1061e0fc_new @ 0x10531234
- * name: verified (structural evidence: heap_alloc(0x24) when NULL; stores vtable 0x1061e0fc; returns param_1)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e0fc (vtable 0x1061e0fc, 0x24 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x24) when NULL; stores vtable 0x1061e0fc; returns param_1
+/* @k10d img_proc_task_worker_new @ 0x10531234
+ * name: verified (ImgProcTaskWorker constructor, 0x24 bytes, vtables 0x1061e0fc / 0x1061e12c)
+ * unit: capture_param_mgr
  * @end */
-
-uint32_t * cls_1061e0fc_new(uint32_t *param_1)
-
+ImgProcTaskWorker *img_proc_task_worker_new(ImgProcTaskWorker *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x24), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    rtos_msg_task_new((RtosMsgTask *)((param_1 + 1)));
-    *param_1 = 0x1061e0fc;
-    param_1[5] = 0x1061e12c;
-    param_1[8] = 0;
-  }
-  return param_1;
-}
-
-/* @k10d cls_1061e0fc_delete @ 0x10531284
- * name: verified (structural evidence: stores vtable 0x1061e0fc to *this; heap_free(this) under (param_2 & 1))
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e0fc (vtable 0x1061e0fc): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e0fc to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1061e0fc_delete(cls_1061e0fc *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_1061e0fc *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e0fc);
-    ((uint32_t *)&(param_1->field_0x4))[4] = (uint32_t)((void *)0x1061e12c);
-    rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (ImgProcTaskWorker *)0) ||
+        (self = (ImgProcTaskWorker *)heap_alloc((void *)sizeof(ImgProcTaskWorker)),
+         self != (ImgProcTaskWorker *)0)) {
+        subsystem_base_new(&self->subsys_base);
+        rtos_msg_task_new(&self->msg_task);
+        self->subsys_base.vtable = 0x1061e0fcU;
+        self->msg_task.task.vtable = 0x1061e12cU;
+        self->worker_ctx = 0U;
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d call_helper_on_offset_field_105312d2 @ 0x105312d2
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Calls rtos_task_alloc_and_create on the field at param_1+4 with fixed arguments 0xf,
- *   0x1000, 4 and returns 1.
- * summary:
- *   The function takes an object pointer (param_1), passes the address of its 4th byte
- *   (param_1 + 4) as the first argument to rtos_task_alloc_and_create along with constants
- *   0xf, 0x1000, and 4. It then returns the constant 1. It is virtual method slot 2 of
- *   cls_1061e0fc. The specific role of rtos_task_alloc_and_create is unknown, so the
- *   operation is described mechanically as invoking a helper on a specific object field.
+/* @k10d img_proc_task_worker_delete @ 0x10531284
+ * name: verified (ImgProcTaskWorker deleting destructor, vtables 0x1061e0fc / 0x1061e12c)
+ * unit: capture_param_mgr
  * @end */
-
-uint32_t call_helper_on_offset_field_105312d2(cls_1061e0fc *param_1)
-
+void img_proc_task_worker_delete(ImgProcTaskWorker *self, uint32_t flags)
 {
-  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xf,0x1000,4);
-  return 1;
+    if (self != (ImgProcTaskWorker *)0) {
+        self->subsys_base.vtable = 0x1061e0fcU;
+        self->msg_task.task.vtable = 0x1061e12cU;
+        rtos_msg_task_delete(&self->msg_task, 0U);
+        subsystem_base_delete(&self->subsys_base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d return_true_stub_105312ec @ 0x105312ec
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1.
- * summary:
- *   This function is a virtual method (slot 3) of class cls_1061e0fc that simply returns 1.
- *   It has no callees, no side effects, and no access to memory or registers other than the
- *   return value. The specific camera subsystem role cannot be determined from the code
- *   alone.
+/* @k10d img_proc_task_worker_start_task @ 0x105312d2
+ * name: verified (ImgProcTaskWorker vslot 2: allocate and start worker RTOS task prio 0xf stack 0x1000)
+ * unit: capture_param_mgr
  * @end */
-
-uint32_t return_true_stub_105312ec(void)
-
+uint32_t img_proc_task_worker_start_task(ImgProcTaskWorker *self)
 {
-  return 1;
+    rtos_task_alloc_and_create(&self->msg_task.task, 0xf, 0x1000, 4);
+    return 1U;
+}
+
+/* @k10d img_proc_task_worker_is_ready @ 0x105312ec
+ * name: verified (ImgProcTaskWorker vslot 3: return 1)
+ * unit: capture_param_mgr
+ * @end */
+uint32_t img_proc_task_worker_is_ready(void)
+{
+    return 1U;
 }
 
 /* @k10d empty_stub_105312f0 @ 0x105312f0
@@ -376,42 +343,31 @@ uint32_t empty_stub_105312f0(uint32_t param_1)
   return (uint32_t)param_1;
 }
 
-/* @k10d dispatch_event_0x1180001 @ 0x105312f2
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Checks for event ID 0x1180001 and dispatches it to a virtual handler with optional sub-
- *   calls.
- * summary:
- *   Validates that param_2 is non-null and its third field equals 0x1180001. If valid, it
- *   calls an unknown function at 0x10529e56 with data from param_1 and param_2. It
- *   conditionally calls iterate_and_call_handler_for_entries and
- *   iterate_and_dispatch_param_records based on non-zero bytes in the event payload.
- *   Finally, it invokes virtual slot 2 of the object pointed to by param_2[0] with the
- *   event ID and a parameter from param_2[3].
+/* @k10d img_proc_task_worker_on_msg @ 0x105312f2
+ * name: verified (ImgProcTaskWorker message handler for event 0x1180001)
+ * unit: capture_param_mgr
  * @end */
-
-void dispatch_event_0x1180001(cls_1061e0fc *param_1,int *param_2)
-
+void img_proc_task_worker_on_msg(ImgProcTaskWorker *self, int *msg)
 {
-  uint32_t *puVar1;
-  int iVar2;
-  
-  if ((param_2 != (int *)0x0) && (param_2[2] == 0x1180001)) {
-    puVar1 = (uint32_t *)param_2[1];
-    FUN_10529e56
-              (param_1->field_0x20,*(uint16_t *)(puVar1 + 1),*(uint16_t *)((int)puVar1 + 6),
-               puVar1[2]);
-    if (*(char *)(puVar1 + 3) != '\0') {
-      iterate_and_call_handler_for_entries(param_1->field_0x20,*puVar1);
+    uint32_t *payload;
+    int vt;
+
+    if ((msg != (int *)0) && (msg[2] == 0x1180001)) {
+        payload = (uint32_t *)(uintptr_t)msg[1];
+        FUN_10529e56(self->worker_ctx,
+                     *(uint16_t *)(payload + 1),
+                     *(uint16_t *)((uintptr_t)payload + 6U),
+                     payload[2]);
+        if (*(char *)(payload + 3) != '\0') {
+            iterate_and_call_handler_for_entries(self->worker_ctx, *payload);
+        }
+        if (*(char *)((uintptr_t)payload + 0xdU) != '\0') {
+            iterate_and_dispatch_param_records(self->worker_ctx, *payload);
+        }
+        vt = *(int *)(uintptr_t)*msg;
+        (((vtbl_entry *)(uintptr_t)vt)[2].fn)(
+            *msg + (int)((vtbl_entry *)(uintptr_t)vt)[2].adj, 0x1180001, msg[3]);
     }
-    if (*(char *)((int)puVar1 + 0xd) != '\0') {
-      iterate_and_dispatch_param_records(param_1->field_0x20,*puVar1);
-    }
-    iVar2 = *(int *)*param_2;
-    (((vtbl_entry*)(iVar2))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar2))[2].adj,0x1180001,param_2[3]);
-  }
-  return;
 }
 
 /* @k10d xor_encrypt_buffer_block @ 0x10531378
@@ -490,62 +446,45 @@ void empty_stub_1053160e(void)
   return;
 }
 
-/* @k10d cls_1061e14c_new @ 0x10531614
- * name: verified (structural evidence: heap_alloc(0x20) when NULL; stores vtable 0x1061e14c; returns param_1)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e14c (vtable 0x1061e14c, 0x20 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x20) when NULL; stores vtable 0x1061e14c; returns param_1
+/* @k10d usb_bulk_pipe_handler_new @ 0x10531614
+ * name: verified (UsbBulkPipeHandler constructor, 0x20 bytes, vtable 0x1061e14c)
+ * unit: capture_param_mgr
  * @end */
-
-cls_105b81b0 *
-cls_1061e14c_new(cls_1061e14c *param_1,uint32_t param_2,uint32_t param_3,int param_4)
-
+UsbPipePairBase *usb_bulk_pipe_handler_new(UsbBulkPipeHandler *self, uint32_t chunk_limit,
+                                           uint32_t staging_buf, uint32_t max_transfer)
 {
-  uint32_t uVar1;
-  
-  if ((param_1 != (cls_1061e14c *)0x0) ||
-     (param_1 = (cls_1061e14c *)heap_alloc((void *)0x20), (cls_105b81b0 *)param_1 != (cls_105b81b0 *)0x0)) {
-    usb_pipe_pair_base_new((UsbPipePairBase *)(uintptr_t)((cls_105b81b0 *)param_1));
-    ((cls_105b81b0 *)param_1)->field_0x0 = 0x1061e14c;
-    ((cls_105b81b0 *)param_1)->field1_0x4 = 0;
-    ((cls_105b81b0 *)param_1)->field2_0x8 = param_2;
-    ((cls_105b81b0 *)param_1)->field3_0xc = 0;
-    ((cls_105b81b0 *)param_1)->field4_0x10 = param_3;
-    ((cls_105b81b0 *)param_1)->field5_0x14 = param_4;
-    uVar1 = (uintptr_t)(usb_xfer_buf_new((UsbXferBuf *)(uintptr_t)((uint32_t *)0x0)));
-    ((cls_105b81b0 *)param_1)->field6_0x18 = uVar1;
-    ((cls_105b81b0 *)param_1)->field7_0x1c = 0;
-  }
-  return (cls_105b81b0 *)param_1;
+    if ((self != (UsbBulkPipeHandler *)0) ||
+        (self = (UsbBulkPipeHandler *)heap_alloc((void *)sizeof(UsbBulkPipeHandler)),
+         self != (UsbBulkPipeHandler *)0)) {
+        usb_pipe_pair_base_new(&self->base);
+        self->base.vtable = 0x1061e14cU;
+        self->parent_pipe = (void *)0;
+        self->chunk_limit = chunk_limit;
+        self->remaining = 0U;
+        self->staging_buf = staging_buf;
+        self->max_transfer = max_transfer;
+        self->xfer_buf = usb_xfer_buf_new((UsbXferBuf *)0);
+        self->active_buf = (void *)0;
+    }
+    return (self != (UsbBulkPipeHandler *)0) ? &self->base : (UsbPipePairBase *)0;
 }
 
-/* @k10d cls_1061e14c_delete @ 0x1053167c
- * name: verified (structural evidence: stores vtable 0x1061e14c to *this; heap_free(this) under (param_2 & 1))
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e14c (vtable 0x1061e14c): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e14c to *this; heap_free(this) under (param_2 & 1)
+/* @k10d usb_bulk_pipe_handler_delete @ 0x1053167c
+ * name: verified (UsbBulkPipeHandler deleting destructor, vtable 0x1061e14c)
+ * unit: capture_param_mgr
  * @end */
-
-void cls_1061e14c_delete(cls_1061e14c *param_1,uint param_2)
-
+void usb_bulk_pipe_handler_delete(UsbBulkPipeHandler *self, uint32_t flags)
 {
-  if (param_1 != (cls_1061e14c *)0x0) {
-    param_1->field_0x0 = 0x1061e14c;
-    usb_xfer_buf_delete((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),(uint)(3));
-    param_1->field_0x4 = 0;
-    param_1->field_0x1c = 0;
-    usb_pipe_pair_base_delete((UsbPipePairBase *)(uintptr_t)(param_1),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if (self != (UsbBulkPipeHandler *)0) {
+        self->base.vtable = 0x1061e14cU;
+        usb_xfer_buf_delete(self->xfer_buf, 3U);
+        self->parent_pipe = (void *)0;
+        self->active_buf = (void *)0;
+        usb_pipe_pair_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
     }
-  }
-  return;
 }
 
 /* @k10d return_1_stub_105316ca @ 0x105316ca
@@ -561,28 +500,25 @@ uint32_t return_1_stub_105316ca(void)
   return 1;
 }
 
-/* @k10d invoke_virtual_slot_and_clear_fields_105316ce @ 0x105316ce
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 291_settings_manager (unit names are model-proposed)
+/* @k10d usb_bulk_pipe_handler_reset @ 0x105316ce
+ * name: verified (UsbBulkPipeHandler reset: forward vslot 3 to parent_pipe and clear xfer state)
+ * unit: capture_param_mgr
  * @end */
-
-uint32_t invoke_virtual_slot_and_clear_fields_105316ce(cls_1061e14c *param_1)
-
+uint32_t usb_bulk_pipe_handler_reset(UsbBulkPipeHandler *self)
 {
-  int *piVar1;
-  uint32_t uVar2;
-  
-  piVar1 = (int *)param_1->field_0x4;
-  if (piVar1 == (int *)0x0) {
-    uVar2 = 1;
-  }
-  else {
-    uVar2 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1);
-  }
-  param_1->field_0xc = 0;
-  usb_xfer_buf_reset((UsbXferBuf *)(uintptr_t)((void*)(param_1->field_0x18)),0);
-  param_1->field_0x1c = 0;
-  return uVar2;
+    int *parent = (int *)self->parent_pipe;
+    uint32_t res;
+
+    if (parent == (int *)0) {
+        res = 1U;
+    } else {
+        const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)*parent;
+        res = (vt[3].fn)((int)(uintptr_t)parent + (int)vt[3].adj);
+    }
+    self->remaining = 0U;
+    usb_xfer_buf_reset(self->xfer_buf, 0);
+    self->active_buf = (void *)0;
+    return res;
 }
 
 /* @k10d empty_stub_10531714 @ 0x10531714
@@ -612,229 +548,166 @@ void FUN_10531716(int param_1,uint32_t param_2)
   return;
 }
 
-/* @k10d dispatch_virtual_slot_8_1053171c @ 0x1053171c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 291_settings_manager (unit names are model-proposed)
+/* @k10d usb_bulk_pipe_handler_vslot8 @ 0x1053171c
+ * name: verified (UsbBulkPipeHandler vslot 8 forward to parent_pipe)
+ * unit: capture_param_mgr
  * @end */
-
-void dispatch_virtual_slot_8_1053171c(cls_1061e14c *param_1)
-
+void usb_bulk_pipe_handler_vslot8(UsbBulkPipeHandler *self)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar1))[8].fn)(param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[8].adj);
-  return;
+    int vt = *(int *)self->parent_pipe;
+    (((vtbl_entry *)(uintptr_t)vt)[8].fn)(
+        (int)(uintptr_t)self->parent_pipe + (int)((vtbl_entry *)(uintptr_t)vt)[8].adj);
 }
 
-/* @k10d invoke_virtual_slot_seven_10531736 @ 0x10531736
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 291_settings_manager (unit names are model-proposed)
+/* @k10d usb_bulk_pipe_handler_vslot9 @ 0x10531736
+ * name: verified (UsbBulkPipeHandler vslot 9 forward to parent_pipe)
+ * unit: capture_param_mgr
  * @end */
-
-void invoke_virtual_slot_seven_10531736(cls_1061e14c *param_1)
-
+void usb_bulk_pipe_handler_vslot9(UsbBulkPipeHandler *self)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar1))[9].fn)(param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[9].adj);
-  return;
+    int vt = *(int *)self->parent_pipe;
+    (((vtbl_entry *)(uintptr_t)vt)[9].fn)(
+        (int)(uintptr_t)self->parent_pipe + (int)((vtbl_entry *)(uintptr_t)vt)[9].adj);
 }
 
-/* @k10d dispatch_buffer_update_event @ 0x10531750
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Updates a buffer descriptor and invokes a virtual method to process the change.
- * summary:
- *   The function modifies fields in a structure pointed to by param_1, specifically at
- *   offsets 0xc, 0x1c, and 0x18. It conditionally calls a helper at 0x104ad2d4 with
- *   parameters derived from the structure. Finally, it performs a virtual function call via
- *   a vtable pointer stored at param_1 + 4, using slot 0x34 (slot 6) to pass param_2 and
- *   the updated pointer from param_1 + 0x18.
+/* @k10d usb_bulk_pipe_handler_prepare_xfer @ 0x10531750
+ * name: verified (UsbBulkPipeHandler vslot 6: stage chunked USB transfer and dispatch to parent_pipe)
+ * unit: capture_param_mgr
  * @end */
-
-void dispatch_buffer_update_event(cls_1061e14c *param_1,int param_2,int param_3)
-
+void usb_bulk_pipe_handler_prepare_xfer(UsbBulkPipeHandler *self, int dir, void *buf)
 {
-  uint uVar1;
-  uint uVar2;
-  int iVar3;
-  
-  if ((param_2 == 0) || (param_3 == 0)) {
-    param_1->field_0xc = 0;
-    param_1->field_0x1c = 0;
-    usb_xfer_buf_reset((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),(int)(0));
-  }
-  else {
-    uVar1 = param_1->field_0xc;
-    if (uVar1 == 0) {
-      if ((uint)param_1->field_0x8 < (uint)(*(int *)(param_3 + 4) - *(int *)(param_3 + 0xc))) {
-        param_1->field_0x1c = param_3;
-        usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),param_1->field_0x10,param_1->field_0x8,0);
-        param_3 = param_1->field_0x18;
-      }
+    uint32_t rem;
+    uint32_t chunk;
+    int vt;
+
+    if ((dir == 0) || (buf == (void *)0)) {
+        self->remaining = 0U;
+        self->active_buf = (void *)0;
+        usb_xfer_buf_reset(self->xfer_buf, 0);
+    } else {
+        rem = self->remaining;
+        if (rem == 0U) {
+            if (self->chunk_limit <
+                (uint32_t)(*(int *)((uintptr_t)buf + 4U) - *(int *)((uintptr_t)buf + 0xcU))) {
+                self->active_buf = buf;
+                usb_xfer_buf_init_empty(self->xfer_buf, self->staging_buf, self->chunk_limit, 0);
+                buf = (void *)self->xfer_buf;
+            }
+        } else {
+            chunk = self->max_transfer;
+            if (rem <= self->max_transfer) {
+                chunk = rem;
+            }
+            self->active_buf = buf;
+            usb_xfer_buf_init_empty(self->xfer_buf, self->staging_buf, chunk, 0);
+            buf = (void *)self->xfer_buf;
+        }
     }
-    else {
-      uVar2 = param_1->field_0x14;
-      if (uVar1 <= (uint)param_1->field_0x14) {
-        uVar2 = uVar1;
-      }
-      param_1->field_0x1c = param_3;
-      usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),param_1->field_0x10,uVar2,0);
-      param_3 = param_1->field_0x18;
-    }
-  }
-  iVar3 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar3))[6].fn)(param_1->field_0x4 + (int)((vtbl_entry*)(iVar3))[6].adj,param_2,param_3);
-  return;
+    vt = *(int *)self->parent_pipe;
+    (((vtbl_entry *)(uintptr_t)vt)[6].fn)(
+        (int)(uintptr_t)self->parent_pipe + (int)((vtbl_entry *)(uintptr_t)vt)[6].adj,
+        dir, (int)(uintptr_t)buf);
 }
 
-/* @k10d dispatch_buffer_event_via_vtable @ 0x105317f6
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Invokes a virtual method on an object, and if the result is 2, processes a buffer state
- *   change and calls a second virtual method.
- * summary:
- *   The function retrieves a pointer from param_1+4 and calls virtual slot 7 (offset 0x3c).
- *   If the return value is 2 and a flag at param_1+0x1c is set, it calls
- *   read_little_endian_word_104acb5e and dispatch_buffer_copy to compute a size. It then
- *   calls a function at 0x104ad2d4 with computed parameters. Finally, it calls virtual slot
- *   6 (offset 0x34) with the result. The specific subsystem is not identifiable from the
- *   provided callees.
+/* @k10d usb_bulk_pipe_handler_poll_xfer @ 0x105317f6
+ * name: verified (UsbBulkPipeHandler vslot 7: poll parent_pipe and continue split USB transfer)
+ * unit: capture_param_mgr
  * @end */
-
-int dispatch_buffer_event_via_vtable(cls_1061e14c *param_1)
-
+int usb_bulk_pipe_handler_poll_xfer(UsbBulkPipeHandler *self)
 {
-  uint uVar1;
-  uint uVar2;
-  int iVar3;
-  uint32_t uVar4;
-  int iVar5;
-  
-  iVar5 = *(int *)param_1->field_0x4;
-  iVar5 = (((vtbl_entry*)(iVar5))[7].fn)(param_1->field_0x4 + (int)((vtbl_entry*)(iVar5))[7].adj);
-  if ((param_1->field_0x1c != 0) && (iVar5 == 2)) {
-    uVar4 = ((uint32_t *)param_1->field_0x18)[3];
-    if (param_1->field_0xc == 0) {
-      uVar2 = usb_buf_read_le(*(void **)param_1->field_0x18,4);
-      param_1->field_0xc = uVar2;
+    uint32_t rem;
+    uint32_t avail;
+    int copied;
+    uint32_t xfer_len;
+    int status;
+    int vt;
+
+    vt = *(int *)self->parent_pipe;
+    status = (int)(((vtbl_entry *)(uintptr_t)vt)[7].fn)(
+        (int)(uintptr_t)self->parent_pipe + (int)((vtbl_entry *)(uintptr_t)vt)[7].adj);
+    if ((self->active_buf != (void *)0) && (status == 2)) {
+        xfer_len = ((uint32_t *)self->xfer_buf)[3];
+        if (self->remaining == 0U) {
+            self->remaining = usb_buf_read_le(*(void **)self->xfer_buf, 4);
+        }
+        copied = usb_xfer_buf_copy_to_buf(self->xfer_buf, (UsbXferBuf *)self->active_buf, xfer_len);
+        rem = self->remaining - (uint32_t)copied;
+        self->remaining = rem;
+        avail = (uint32_t)(*(int *)((uintptr_t)self->active_buf + 4U) -
+                           *(int *)((uintptr_t)self->active_buf + 0xcU));
+        if (rem <= avail) {
+            avail = rem;
+        }
+        if ((rem == 0U) || (avail == 0U)) {
+            self->active_buf = (void *)0;
+            usb_xfer_buf_init_empty(self->xfer_buf, 0U, 0U, 0);
+        } else {
+            usb_xfer_buf_init_empty(self->xfer_buf, self->staging_buf, avail, 0);
+            vt = *(int *)self->parent_pipe;
+            status = (int)(((vtbl_entry *)(uintptr_t)vt)[6].fn)(
+                (int)(uintptr_t)self->parent_pipe + (int)((vtbl_entry *)(uintptr_t)vt)[6].adj,
+                1, (int)(uintptr_t)self->xfer_buf);
+        }
     }
-    iVar3 = usb_xfer_buf_copy_to_buf((UsbXferBuf *)(uintptr_t)((void*)(param_1->field_0x18)),(UsbXferBuf *)(uintptr_t)((void*)(param_1->field_0x1c)),uVar4);
-    uVar1 = param_1->field_0xc - iVar3;
-    param_1->field_0xc = uVar1;
-    uVar2 = *(int *)(param_1->field_0x1c + 4) - *(int *)(param_1->field_0x1c + 0xc);
-    if (uVar1 <= uVar2) {
-      uVar2 = uVar1;
-    }
-    if ((uVar1 == 0) || (uVar2 == 0)) {
-      param_1->field_0x1c = 0;
-      usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),0,0,0);
-    }
-    else {
-      usb_xfer_buf_init_empty((UsbXferBuf *)(uintptr_t)((uint32_t *)(param_1->field_0x18)),param_1->field_0x10,uVar2,0);
-      iVar5 = *(int *)param_1->field_0x4;
-      iVar5 = (((vtbl_entry*)(iVar5))[6].fn)
-                        (param_1->field_0x4 + (int)((vtbl_entry*)(iVar5))[6].adj,1,param_1->field_0x18);
-    }
-  }
-  return iVar5;
+    return status;
 }
 
-/* @k10d cls_1061e19c_new @ 0x105318c4
- * name: verified (structural evidence: heap_alloc(0x14) when NULL; stores vtable 0x1061e19c; returns param_1)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e19c (vtable 0x1061e19c, 0x14 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x1061e19c; returns param_1
+/* @k10d cpucom_aux_listener_new @ 0x105318c4
+ * name: verified (CpucomAuxListener constructor, 0x14 bytes, vtables 0x1061e19c / 0x1061e1cc)
+ * unit: capture_param_mgr
  * @end */
-
-uint32_t * cls_1061e19c_new(uint32_t *param_1)
-
+CpucomAuxListener *cpucom_aux_listener_new(CpucomAuxListener *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x14), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
-    *param_1 = 0x1061e19c;
-    param_1[1] = 0x1061e1cc;
-    param_1[2] = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 3))));
-  }
-  return param_1;
-}
-
-/* @k10d cls_1061e19c_delete @ 0x10531920
- * name: verified (structural evidence: stores vtable 0x1061e19c to *this; heap_free(this) under (param_2 & 1))
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e19c (vtable 0x1061e19c): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e19c to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1061e19c_delete(cls_1061e19c *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_1061e19c *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e19c);
-    param_1->field_0x4 = 0x1061e1cc;
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xc), 2);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (CpucomAuxListener *)0) ||
+        (self = (CpucomAuxListener *)heap_alloc((void *)sizeof(CpucomAuxListener)),
+         self != (CpucomAuxListener *)0)) {
+        subsystem_base_new(&self->subsys_base);
+        state_listener_base_new(&self->listener_base);
+        self->subsys_base.vtable = 0x1061e19cU;
+        self->listener_base.vtable = 0x1061e1ccU;
+        self->ctrl_chan = (CpucomCtrlChannel *)0;
+        rtos_event_flag_new(&self->event_flag);
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d copy_word_from_global_to_offset_8 @ 0x1053197c
- * name: model (proposed by the local model from the decompile, confidence 0.75)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Copies a 32-bit word from a global pointer's offset 0x20 into param_1+8 and calls a
- *   helper on param_1+0xc.
- * summary:
- *   Calls cpucom_channel_mgr_get_instance to obtain a pointer, dereferences offset
- *   0x20 of that pointer, and stores the result at param_1+8. Then calls wait_flg_obj with
- *   param_1+0xc and 0. Returns 1. The specific subsystem role is not determinable from the
- *   available callees.
+/* @k10d cpucom_aux_listener_delete @ 0x10531920
+ * name: verified (CpucomAuxListener deleting destructor, vtables 0x1061e19c / 0x1061e1cc)
+ * unit: capture_param_mgr
  * @end */
-
-uint32_t copy_word_from_global_to_offset_8(cls_1061e19c *param_1)
-
+void cpucom_aux_listener_delete(CpucomAuxListener *self, uint32_t flags)
 {
-  int iVar1;
-  
-  iVar1 = cpucom_channel_mgr_get_instance();
-  param_1->field_0x8 = *(uint32_t *)(iVar1 + 0x20);
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xc), 0);
-  return 1;
+    if (self != (CpucomAuxListener *)0) {
+        self->subsys_base.vtable = 0x1061e19cU;
+        self->listener_base.vtable = 0x1061e1ccU;
+        rtos_event_flag_delete(&self->event_flag, 2U);
+        state_listener_base_delete(&self->listener_base, 0U);
+        subsystem_base_delete(&self->subsys_base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d return_true_stub_105319a8 @ 0x105319a8
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1 with no side effects.
- * summary:
- *   This function is a trivial stub that immediately returns 1. It is virtual method slot 3
- *   of class cls_1061e19c, which derives from cls_1059e4e0. No callees are present and no
- *   memory accesses occur, so the specific camera subsystem role cannot be determined from
- *   the code alone.
+/* @k10d cpucom_aux_listener_init @ 0x1053197c
+ * name: verified (CpucomAuxListener vslot 2: bind ctrl_chan from CpucomChannelMgr +0x20 & create event flag)
+ * unit: capture_param_mgr
  * @end */
-
-uint32_t return_true_stub_105319a8(void)
-
+uint32_t cpucom_aux_listener_init(CpucomAuxListener *self)
 {
-  return 1;
+    int mgr = cpucom_channel_mgr_get_instance();
+    self->ctrl_chan = (CpucomCtrlChannel *)(uintptr_t)*(uint32_t *)((uintptr_t)mgr + 0x20U);
+    rtos_event_flag_create_auto(&self->event_flag, 0U);
+    return 1U;
+}
+
+/* @k10d cpucom_aux_listener_is_ready @ 0x105319a8
+ * name: verified (CpucomAuxListener vslot 3: return 1)
+ * unit: capture_param_mgr
+ * @end */
+uint32_t cpucom_aux_listener_is_ready(void)
+{
+    return 1U;
 }
 
 /* @k10d empty_stub_105319ac @ 0x105319ac
@@ -850,25 +723,16 @@ uint32_t empty_stub_105319ac(uint32_t param_1)
   return (uint32_t)param_1;
 }
 
-/* @k10d set_flag_on_two_event_ids_105319ae @ 0x105319ae
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Sets a flag in an object field when the event ID matches one of two specific values.
- * summary:
- *   Checks if param_2 equals 0x1040007 or 0x1040015. If so, calls set_flg_obj on the field
- *   at offset 0xc of the object pointed to by param_1. Returns 0 unconditionally. The
- *   specific meaning of the event IDs and the flag is not determinable from the pseudocode
- *   alone.
+/* @k10d cpucom_aux_listener_on_event @ 0x105319ae
+ * name: verified (CpucomAuxListener event callback: signal event_flag on 0x1040007 or 0x1040015)
+ * unit: capture_param_mgr
  * @end */
-
-uint32_t set_flag_on_two_event_ids_105319ae(cls_1061e19c *param_1,int param_2)
-
+uint32_t cpucom_aux_listener_on_event(CpucomAuxListener *self, int event_id)
 {
-  if ((param_2 == 0x1040007) || (param_2 == 0x1040015)) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0xc), 0x1);
-  }
-  return 0;
+    if ((event_id == 0x1040007) || (event_id == 0x1040015)) {
+        rtos_event_flag_set(&self->event_flag, 1U);
+    }
+    return 0U;
 }
 
 /* @k10d init_and_check_object @ 0x105319da
@@ -927,72 +791,57 @@ int init_and_start_timer_object(int param_1)
   return iVar1;
 }
 
-/* @k10d cls_1061e22c_new @ 0x10531a6e
- * name: verified (structural evidence: heap_alloc(0x24) when NULL; stores vtable 0x1061e22c; returns param_1)
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e22c (vtable 0x1061e22c, 0x24 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x24) when NULL; stores vtable 0x1061e22c; returns param_1
+/* @k10d exif_ext_tag_visitor_new @ 0x10531a6e
+ * name: verified (ExifExtTagVisitor constructor, 0x24 bytes, vtables 0x1061e22c / 0x1061e25c)
+ * unit: capture_param_mgr
  * @end */
-
-cls_1061e22c * cls_1061e22c_new(cls_1061e22c *param_1)
-
+ExifExtTagVisitor *exif_ext_tag_visitor_new(ExifExtTagVisitor *self)
 {
-  if ((param_1 != (cls_1061e22c *)0x0) ||
-     (param_1 = (cls_1061e22c *)heap_alloc((void *)0x24), param_1 != (cls_1061e22c *)0x0)) {
-    exif_tag_visitor_base_new((ExifTagVisitorBase *)param_1);
-    cls_105b9734_new((cls_105b9734 *)&param_1->field_0x4);
-    param_1->field_0x0 = 0x1061e22c;
-    param_1->field_0x8 = 0x1061e25c;
-    param_1->field_0xc = 0;
-    param_1->field_0x10 = 0;
-    param_1->field_0x14 = 0;
-    param_1->field_0x18 = 0;
-    param_1->field_0x1c = 0;
-    param_1->field_0x20 = 0;
-  }
-  return param_1;
-}
-
-/* @k10d cls_1061e22c_delete @ 0x10531ad4
- * name: verified (structural evidence: stores vtable 0x1061e22c to *this; heap_free(this) under (param_2 & 1))
- * unit: 291_settings_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e22c (vtable 0x1061e22c): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e22c to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1061e22c_delete(cls_1061e22c *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_1061e22c *)0x0) {
-    param_1->field_0x0 = 0x1061e22c;
-    param_1->field_0x8 = 0x1061e25c;
-    reset_vtable_and_free_if_flagged_104cee74(&param_1->field_0x4,0);
-    exif_tag_visitor_base_delete((ExifTagVisitorBase *)param_1, 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (ExifExtTagVisitor *)0) ||
+        (self = (ExifExtTagVisitor *)heap_alloc((void *)sizeof(ExifExtTagVisitor)),
+         self != (ExifExtTagVisitor *)0)) {
+        exif_tag_visitor_base_new(&self->visitor_base);
+        cls_105b9734_new(&self->record_handler);
+        self->visitor_base.vtable = (const vtbl_entry *)0x1061e22cU;
+        self->record_handler.field_0x4 = 0x1061e25cU;
+        self->target_buf = 0U;
+        self->target_ctx = 0U;
+        self->field_14 = 0U;
+        self->field_18 = 0U;
+        self->field_1c = 0U;
+        self->field_20 = 0U;
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d store_two_values_and_call_helper @ 0x10531b22
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 291_settings_manager (unit names are model-proposed)
+/* @k10d exif_ext_tag_visitor_delete @ 0x10531ad4
+ * name: verified (ExifExtTagVisitor deleting destructor, vtables 0x1061e22c / 0x1061e25c)
+ * unit: capture_param_mgr
  * @end */
-
-void store_two_values_and_call_helper(cls_1061e22c *param_1,uint32_t param_2,uint32_t param_3)
-
+void exif_ext_tag_visitor_delete(ExifExtTagVisitor *self, uint32_t flags)
 {
-  param_1->field_0xc = param_2;
-  param_1->field_0x10 = param_3;
-  traverse_tree_with_virtual_handlers((uint32_t)&param_1->field_0x4,*(uint32_t *)(param_1->field_0xc + 4),0,0);
-  return;
+    if (self != (ExifExtTagVisitor *)0) {
+        self->visitor_base.vtable = (const vtbl_entry *)0x1061e22cU;
+        self->record_handler.field_0x4 = 0x1061e25cU;
+        reset_vtable_and_free_if_flagged_104cee74(&self->record_handler, 0U);
+        exif_tag_visitor_base_delete(&self->visitor_base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* @k10d exif_ext_tag_visitor_visit @ 0x10531b22
+ * name: verified (ExifExtTagVisitor vslot 2: bind target_buf/target_ctx and traverse IFD tree)
+ * unit: capture_param_mgr
+ * @end */
+void exif_ext_tag_visitor_visit(ExifExtTagVisitor *self, uint32_t buf, uint32_t ctx)
+{
+    self->target_buf = buf;
+    self->target_ctx = ctx;
+    traverse_tree_with_virtual_handlers(
+        (uint32_t)(uintptr_t)&self->record_handler,
+        *(uint32_t *)((uintptr_t)self->target_buf + 4U), 0, 0);
 }
 
 /* @k10d FUN_10531b4a @ 0x10531b4a

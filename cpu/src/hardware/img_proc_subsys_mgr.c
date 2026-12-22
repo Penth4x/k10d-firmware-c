@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_param_mgr.h"
 #include "prime_sensor_readout_ctrl.h"
 #include "rgb_pipeline_controller.h"
 #include "object_base.h"
@@ -286,7 +287,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x24);
     M_PTR(self, 0x7cU) = obj;
     if (obj != (void *)0) {
-        cls_1061e0fc_new((uint32_t *)obj);
+        img_proc_task_worker_new((ImgProcTaskWorker *)obj);
         *(void **)((uint8_t *)obj + 0x20) = M_PTR(self, 0x78U);
         subobj_vcall_init(M_PTR(self, 0x7cU), 0U);
     }

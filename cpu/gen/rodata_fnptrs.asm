@@ -13742,37 +13742,37 @@
 	.SECTION	FP_1061e120, CONST, LOCATE=0x1061e120
 	.DATA.L	_empty_stub_105312f0
 	.SECTION	FP_1061e128, CONST, LOCATE=0x1061e128
-	.DATA.L	_dispatch_event_0x1180001
+	.DATA.L	_img_proc_task_worker_on_msg
 	.SECTION	FP_1061e138, CONST, LOCATE=0x1061e138
-	.DATA.L	_cls_1061e0fc_delete
+	.DATA.L	_img_proc_task_worker_delete
 	.SECTION	FP_1061e140, CONST, LOCATE=0x1061e140
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_1061e148, CONST, LOCATE=0x1061e148
-	.DATA.L	_dispatch_event_0x1180001
+	.DATA.L	_img_proc_task_worker_on_msg
 	.SECTION	FP_1061e160, CONST, LOCATE=0x1061e160
 	.DATA.L	_return_1_stub_105316ca
 	.SECTION	FP_1061e168, CONST, LOCATE=0x1061e168
-	.DATA.L	_invoke_virtual_slot_and_clear_fields_105316ce
+	.DATA.L	_usb_bulk_pipe_handler_reset
 	.SECTION	FP_1061e170, CONST, LOCATE=0x1061e170
 	.DATA.L	_empty_stub_10531714
 	.SECTION	FP_1061e178, CONST, LOCATE=0x1061e178
 	.DATA.L	_FUN_10531716
 	.SECTION	FP_1061e180, CONST, LOCATE=0x1061e180
-	.DATA.L	_dispatch_buffer_update_event
+	.DATA.L	_usb_bulk_pipe_handler_prepare_xfer
 	.SECTION	FP_1061e188, CONST, LOCATE=0x1061e188
-	.DATA.L	_dispatch_buffer_event_via_vtable
+	.DATA.L	_usb_bulk_pipe_handler_poll_xfer
 	.SECTION	FP_1061e190, CONST, LOCATE=0x1061e190
-	.DATA.L	_dispatch_virtual_slot_8_1053171c
+	.DATA.L	_usb_bulk_pipe_handler_vslot8
 	.SECTION	FP_1061e198, CONST, LOCATE=0x1061e198
-	.DATA.L	_invoke_virtual_slot_seven_10531736
+	.DATA.L	_usb_bulk_pipe_handler_vslot9
 	.SECTION	FP_1061e1c0, CONST, LOCATE=0x1061e1c0
 	.DATA.L	_empty_stub_105319ac
 	.SECTION	FP_1061e1c8, CONST, LOCATE=0x1061e1c8
-	.DATA.L	_set_flag_on_two_event_ids_105319ae
+	.DATA.L	_cpucom_aux_listener_on_event
 	.SECTION	FP_1061e1d8, CONST, LOCATE=0x1061e1d8
-	.DATA.L	_cls_1061e19c_delete
+	.DATA.L	_cpucom_aux_listener_delete
 	.SECTION	FP_1061e1e0, CONST, LOCATE=0x1061e1e0
-	.DATA.L	_set_flag_on_two_event_ids_105319ae
+	.DATA.L	_cpucom_aux_listener_on_event
 	.SECTION	FP_1061e248, CONST, LOCATE=0x1061e248
 	.DATA.L	_FUN_10531b4a
 	.SECTION	FP_1061e250, CONST, LOCATE=0x1061e250
@@ -13780,7 +13780,7 @@
 	.SECTION	FP_1061e258, CONST, LOCATE=0x1061e258
 	.DATA.L	_return_0_stub_10532034
 	.SECTION	FP_1061e268, CONST, LOCATE=0x1061e268
-	.DATA.L	_cls_1061e22c_delete
+	.DATA.L	_exif_ext_tag_visitor_delete
 	.SECTION	FP_1061e270, CONST, LOCATE=0x1061e270
 	.DATA.L	_FUN_10531b4a
 	.SECTION	FP_1061e278, CONST, LOCATE=0x1061e278
