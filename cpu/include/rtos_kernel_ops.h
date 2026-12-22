@@ -106,5 +106,7 @@ void rtos_write_task_control_block_entry(short param_1,uint16_t *param_2);
 void rtos_write_timeout_queue_node(short param_1,uint16_t *param_2);
 uint32_t rtos_zero_if_flag_set(uint32_t param_1);
 void rtos_zero_two_word_struct(uint32_t *param_1);
+void rtos_empty_kernel_stub_1000e6a6(void);
+bool rtos_check_flag_or_global_1000e762(int param_1);
 
 #endif /* K10D_RTOS_KERNEL_OPS_H */

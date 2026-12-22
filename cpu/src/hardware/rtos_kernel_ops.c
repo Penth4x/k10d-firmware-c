@@ -2933,3 +2933,25 @@ void rtos_zero_two_word_struct(uint32_t *param_1)
   param_1[1] = 0;
   return;
 }
+
+/* @k10d FUN_1000e6a6 @ 0x1000e6a6
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 000_rtos_kernel (routed from 999_unassigned by VA neighborhood)
+ * @end */
+
+void __attribute__((noinline)) rtos_empty_kernel_stub_1000e6a6(void)
+
+{
+  return;
+}
+
+/* @k10d FUN_1000e762 @ 0x1000e762
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 000_rtos_kernel (routed from 999_unassigned by VA neighborhood)
+ * @end */
+
+bool __attribute__((noinline)) rtos_check_flag_or_global_1000e762(int param_1)
+
+{
+  return param_1 != 0 || DAT_6a003aa8 != '\0';
+}

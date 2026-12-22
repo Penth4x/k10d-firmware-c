@@ -21,5 +21,6 @@ uint32_t kp_empty_stub_104ff422(uint32_t param_1);
 uint32_t kp_init_image_processor_channel(cls_105d49dc *param_1);
 uint32_t kp_return_true_stub_104ff41e(void);
 uint32_t kp_set_image_processor_param(cls_105d49dc *param_1,int param_2,uint32_t param_3);
+uint32_t clamp_index_to_fifteen_104fff62(uint32_t param_1,int param_2);
 
 #endif /* K10D_KEYPAD_GPIO_DRIVER_OPS_H */
