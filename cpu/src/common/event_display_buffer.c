@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_display_buffer.h"
+#include "display_state_alloc.h"
 #include "camera_model_info.h"
 
 /* @k10d cls_105f9250_delete @ 0x10527c3a
@@ -64,7 +65,7 @@ int sum_loop_over_struct_array(cls_105f9250 *param_1)
     iVar2 = 0;
     do {
       iVar1 = FUN_10526df0
-                        (*(uint32_t *)((int)&param_1[1].field_0x0 + iVar2),param_1->field_0x0);
+                        (*(uint32_t *)((int)param_1->field_0x214 + iVar2),param_1->field_0x0);
       iVar2 = iVar2 + 4;
       iVar4 = iVar1 + iVar4;
       iVar3 = iVar3 + 1;
@@ -100,7 +101,7 @@ int sum_call_results_over_array(cls_105f9250 *param_1)
     iVar2 = 0;
     do {
       iVar1 = FUN_10526e72
-                        (*(uint32_t *)((int)&param_1[1].field_0x0 + iVar2),param_1->field_0x0);
+                        (*(uint32_t *)((int)param_1->field_0x214 + iVar2),param_1->field_0x0);
       iVar2 = iVar2 + 4;
       iVar4 = iVar1 + iVar4;
       iVar3 = iVar3 + 1;
@@ -128,7 +129,7 @@ int sum_pointer_table_entries(cls_105f9250 *param_1)
     iVar2 = 0;
     do {
       iVar1 = FUN_10526eec
-                        (*(uint32_t *)((int)&param_1[1].field_0x0 + iVar2),param_1->field_0x0);
+                        (*(uint32_t *)((int)param_1->field_0x214 + iVar2),param_1->field_0x0);
       iVar2 = iVar2 + 4;
       iVar4 = iVar1 + iVar4;
       iVar3 = iVar3 + 1;
@@ -165,7 +166,7 @@ int sum_pointer_array_entries(cls_105f9250 *param_1)
     iVar2 = 0;
     do {
       iVar1 = FUN_10526f6e
-                        (*(uint32_t *)((int)&param_1[1].field_0x0 + iVar2),param_1->field_0x0);
+                        (*(uint32_t *)((int)param_1->field_0x214 + iVar2),param_1->field_0x0);
       iVar2 = iVar2 + 4;
       iVar4 = iVar1 + iVar4;
       iVar3 = iVar3 + 1;
@@ -193,7 +194,7 @@ int sum_virtual_method_results(cls_105f9250 *param_1)
   if (0 < (int)param_1->field_0x20c) {
     iVar2 = 0;
     do {
-      iVar1 = *(int *)((int)&param_1[1].field_0x0 + iVar2);
+      iVar1 = *(int *)((int)param_1->field_0x214 + iVar2);
       iVar5 = *(int *)(iVar1 + 0x208);
       iVar1 = (((vtbl_entry*)(iVar5))[11].fn)(iVar1 + ((vtbl_entry*)(iVar5))[11].adj,param_1->field_0x0);
       iVar2 = iVar2 + 4;
@@ -232,7 +233,7 @@ uint compute_weighted_virtual_sum(cls_105f9250 *param_1)
   if (0 < (int)param_1->field_0x20c) {
     iVar2 = 0;
     do {
-      iVar1 = *(int *)((int)&param_1[1].field_0x0 + iVar2);
+      iVar1 = *(int *)((int)param_1->field_0x214 + iVar2);
       iVar5 = *(int *)(iVar1 + 0x208);
       iVar1 = (((vtbl_entry*)(iVar5))[12].fn)(iVar1 + ((vtbl_entry*)(iVar5))[12].adj,param_1->field_0x0);
       iVar2 = iVar2 + 4;
@@ -262,7 +263,7 @@ int accumulate_virtual_call_results_10527e56(cls_105f9250 *param_1)
   if (0 < (int)param_1->field_0x20c) {
     iVar2 = 0;
     do {
-      iVar1 = *(int *)((int)&param_1[1].field_0x0 + iVar2);
+      iVar1 = *(int *)((int)param_1->field_0x214 + iVar2);
       iVar5 = *(int *)(iVar1 + 0x208);
       iVar1 = (((vtbl_entry*)(iVar5))[13].fn)(iVar1 + ((vtbl_entry*)(iVar5))[13].adj,param_1->field_0x0);
       iVar2 = iVar2 + 4;
@@ -293,7 +294,7 @@ int accumulate_virtual_call_results_10527eb8(cls_105f9250 *param_1)
   if (0 < (int)param_1->field_0x20c) {
     iVar2 = 0;
     do {
-      iVar1 = *(int *)((int)&param_1[1].field_0x0 + iVar2);
+      iVar1 = *(int *)((int)param_1->field_0x214 + iVar2);
       iVar5 = *(int *)(iVar1 + 0x208);
       iVar1 = (((vtbl_entry*)(iVar5))[14].fn)(iVar1 + ((vtbl_entry*)(iVar5))[14].adj,param_1->field_0x0);
       iVar2 = iVar2 + 4;

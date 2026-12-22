@@ -10855,6 +10855,7 @@ typedef struct cls_105f9250 {
   uint32_t field_0x208;
   uint32_t field_0x20c;
   uint32_t field_0x210;
+  uint32_t field_0x214[16]; /* +0x214..+0x253: 4x16B zeroed in ctor 0x10527b78 (heap_alloc 0x254) */
 } cls_105f9250;
 
 typedef struct cls_105f9a64 {
