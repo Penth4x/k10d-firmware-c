@@ -1008,6 +1008,12 @@ uint32_t fwupdater_check_wordsum(FwUpdater *self,int arg2)
  * @end */
 uint32_t fwupdater_check_version(FwUpdater *self,int arg2)
 {
+#ifdef K10D_CUSTOM_LVGL_LUA
+  /* Custom firmware allows flashing any valid K10D image (including downgrade back to Stock 1.31);
+   * model ID, image size, and 32-bit checksum guards still run unmodified. */
+  (void)self;
+  return (arg2 == 0 || arg2 == 1) ? 1u : 0u;
+#else
   uint32_t uv1;
   
   uv1 = 0;
@@ -1024,6 +1030,7 @@ uint32_t fwupdater_check_version(FwUpdater *self,int arg2)
     uv1 = 1;
   }
   return uv1;
+#endif
 }
 
 /* @k10d fwupdater_verify_companion_ram @ 0x1046872c
