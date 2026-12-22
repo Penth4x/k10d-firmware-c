@@ -25,7 +25,12 @@ local SHOTS_PAGE_SIZE = 6
 local shots_built_page = 0
 -- Authentic K10D Playback Rear E-Dial Zoom Hierarchy:
 --   20x <-> 16x <-> 12x <-> 8x <-> 4x <-> 2x <-> 1x (photo) <-> Gallery (thumb_grid) <-> Folder View (dcim_dirs)
-local pz = { levels = {1, 2, 4, 8, 12, 16, 20}, zi = 1, px = 0, py = 0, dir_path = nil, dir_name = 'ALL', dirs = {}, dir_sel = 1 }
+local pz = {
+  levels = {1, 2, 4, 8, 12, 16, 20}, zi = 1, px = 0, py = 0,
+  dir_path = nil, dir_name = 'ALL', dirs = {}, dir_sel = 1,
+  thumb_page = -1, thumb_n = -1, thumb_dir = '',
+  pal_sel = 1,
+}
 
 local function format_exif_summary(ex, fsz)
   if not ex then return string.format('%d KB', (fsz or 0) // 1024) end
@@ -79,10 +84,14 @@ local function load_shot_log()
       }
     end
   end
+  if #shot_lines > 1 then
+    table.sort(shot_lines, function(a, b) return a.name < b.name end)
+  end
   if #shot_lines > shot_count then shot_count = #shot_lines end
   if #shot_lines == 0 then shot_sel = 1
   elseif shot_sel > #shot_lines then shot_sel = #shot_lines
   elseif shot_sel < 1 then shot_sel = #shot_lines end
+  pz.thumb_page = -1
   built_screen = nil
 end
 
@@ -96,6 +105,9 @@ local function open_shot_photo(idx)
   if entry.kind == 'jpg' then
     local ok, fsz, h, ex, err = cam.load_jpeg_layer_a(entry.path)
     if ok then
+      if (photo_kind == 'dng' or photo_kind == 'pef') and photo_view_mode == 3 then
+        photo_view_mode = 1
+      end
       photo_path = entry.path
       photo_bytes = fsz or entry.size or 0
       photo_kind = 'jpg'
@@ -131,6 +143,9 @@ local function open_shot_photo(idx)
   else
     local ok, fsz, h = cam.load_bmp_layer_a(entry.path)
     if ok then
+      if (photo_kind == 'dng' or photo_kind == 'pef') and photo_view_mode == 3 then
+        photo_view_mode = 1
+      end
       photo_path = entry.path
       photo_bytes = fsz or entry.size or 0
       photo_kind = 'bmp'
@@ -145,6 +160,15 @@ local function open_shot_photo(idx)
       return true
     end
     return false
+  end
+end
+
+local function enter_playback_mode()
+  load_shot_log()
+  if #shot_lines > 0 then
+    if not open_shot_photo(#shot_lines) then screen = 'thumb_grid' end
+  else
+    screen = 'thumb_grid'
   end
 end
 
@@ -184,7 +208,7 @@ local function draw_photo_view()
     ui.box(rx, ry, rw, rh, T.sel_bg, T.white, 2, 2)
     ui.box(0, 424, 640, 56, T.frost, T.setup, 0, 1)
     ui.label(string.format('Zoom: %dx / 20x  |  Rear Dial: Zoom In/Out (Out @ 1x -> Gallery -> Folders)', z), 14, 434, T.value, 14)
-    ui.label('4-Way: Pan Frame  |  GREEN / OK: Reset 1x  |  MENU: Gallery', 14, 456, T.muted, 14)
+    ui.label('4-Way: Pan Frame  |  GREEN / OK: Reset 1x  |  PLAY: Exit', 14, 456, T.muted, 14)
     ui.render()
     return
   end
@@ -206,7 +230,7 @@ local function draw_photo_view()
     end
     ui.label(string.format('Mean Y: %d / 255', photo_rgb.mean_y or 0), 456, 214, T.text, 14)
     ui.label(string.format('Hi-Clip: %d%%  Shad: %d%%', photo_rgb.clip_pct or 0, photo_rgb.shad_pct or 0), 456, 238, T.value, 14)
-    ui.label('G: Re-Dev -> ' .. recipes[redev_idx].tag, 456, 264, T.ok, 14)
+    ui.label('INFO: Cycle Overlay', 456, 264, T.ok, 14)
   elseif photo_view_mode == 3 then
     -- Detailed EXIF metadata overlay sheet
     ui.box(24, 58, 592, 350, T.frost, T.setup, 6, 1)
@@ -224,7 +248,7 @@ local function draw_photo_view()
                          ex.iso or 0,
                          ((ex.focal_num or 0) > 0 and (ex.focal_den or 0) > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 0) },
       { 'Recipe/Note', (ex.description and ex.description ~= '') and ex.description or '(none)' },
-      { 'Protect',     photo_protected and 'LOCKED (FAT Read-Only - press Fn to unlock)' or 'Unlocked (press Fn to protect)' },
+      { 'Protect',     photo_protected and 'LOCKED (FAT Read-Only - Fn Palette to unlock)' or 'Unlocked (Fn Palette to protect)' },
     }
     for i, r in ipairs(rows) do
       local y = 102 + (i - 1) * 36
@@ -252,7 +276,37 @@ local function draw_photo_view()
   else
     ui.label(string.sub(photo_info, 1, 74), 14, 434, T.white, 14)
   end
-  ui.label('Rear Dial: Zoom/Grid | U/D: View | L/R: Prev/Next | Fn: Lock | ERASE: Del', 14, 456, T.muted, 14)
+  ui.label('Rear Dial: Zoom/Grid | INFO: View | L/R: Photo | Fn: Palette | ERASE: Del', 14, 456, T.muted, 14)
+  ui.render()
+end
+
+-- ---- Authentic Pentax K10D Playback Mode Palette (Fn button during Playback) ----
+local function draw_play_palette()
+  chrome.begin()
+  local entry = shot_lines[shot_sel]
+  local nm = entry and entry.name or '(no photo)'
+  chrome.header('PLAYBACK MODE PALETTE', nm, T.play, T.value)
+  chrome.body(T.play)
+  local cards = {
+    { title = 'RAW Develop',     sub = 'Develop .DNG/.PEF -> EXIF JPEG',      accent = T.pro },
+    { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm / Cyan / Vivid',   accent = T.play },
+    { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
+      sub = (entry and entry.protected) and 'Clear FAT Read-Only lock' or 'Set FAT Read-Only lock', accent = T.warn },
+    { title = '4-Up Gallery Grid', sub = 'Hardware-decoded 2x2 thumbnails',   accent = T.setup },
+  }
+  for i, c in ipairs(cards) do
+    local col = (i - 1) % 2
+    local row = (i - 1) // 2
+    local x = 28 + col * 296
+    local y = 96 + row * 150
+    local sel = (i == pz.pal_sel)
+    ui.box(x, y, 282, 132, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
+    ui.box(x + 14, y + 16, 6, 44, c.accent, c.accent, 2, 0)
+    ui.label(c.title, x + 32, y + 20, sel and T.white or T.text, 20)
+    ui.label(c.sub, x + 16, y + 74, sel and T.sel_fg or T.muted, 14)
+    if sel then ui.label('OK: Select', x + 16, y + 102, T.value, 14) end
+  end
+  chrome.footer('4-Way: Select  |  OK: Run  |  Fn / MENU: Back to Photo  |  PLAY: Exit')
   ui.render()
 end
 
@@ -266,7 +320,7 @@ local function draw_delete_photo()
     and 'This photo is PROTECTED (FAT Read-Only) and cannot be erased.'
     or 'Permanently delete this file from the SD card?'
   local l2 = (entry and entry.protected)
-    and 'Press Fn in Playback to unlock before deleting.'
+    and 'Unlock via Fn Playback Palette before deleting.'
     or 'Uses SDFS sdfs_locked_remove() directly on FAT16/32.'
   chrome.confirm_dialog('DELETE PHOTO', 'ERASE', l1, l2, det, del_confirm, tr('delete'), T.danger, del_msg)
 end
@@ -278,7 +332,7 @@ local function draw_dcim_dirs()
   chrome.header('DCIM FOLDERS (ZOOM OUT)', string.format('%d folder%s', total, (total == 1) and '' or 's'), T.play, T.value)
   chrome.body(T.play)
   if total == 0 then
-    ui.label('No DCIM folders on SD card yet (press Spacebar to shoot).', 34, 120, T.value, 16)
+    ui.label('No DCIM folders on SD card yet (press Shutter to shoot).', 34, 120, T.value, 16)
   else
     local cols = 3
     for i = 1, math.min(6, total) do
@@ -301,43 +355,76 @@ local function draw_dcim_dirs()
   ui.render()
 end
 
--- ---- 4-Up Thumbnail Index Grid (2x2 Cards) ----
+-- ---- 4-Up Thumbnail Index Grid (2x2 Real Hardware-Decoded Layer A Photo Thumbnails!) ----
 local function draw_thumb_grid()
-  chrome.begin()
   local total = #shot_lines
   local per_page = 4
   local total_pages = math.max(1, (total + per_page - 1) // per_page)
   local page = (total > 0) and (((shot_sel - 1) // per_page) + 1) or 1
+  local first_i = (page - 1) * per_page + 1
+  local coords = {
+    { x = 24,  y = 80 },  { x = 318, y = 80 },
+    { x = 24,  y = 250 }, { x = 318, y = 250 },
+  }
+  local cur_dir = pz.dir_path or ''
+  -- Decode real JPEG thumbnails onto Layer A only when page/dir/count changes (instant arrow nav!)
+  if pz.thumb_page ~= page or pz.thumb_n ~= total or pz.thumb_dir ~= cur_dir then
+    cam.layer_a_clear()
+    for slot = 1, 4 do
+      local idx = first_i + slot - 1
+      if idx <= total then
+        local e = shot_lines[idx]
+        if e.kind == 'jpg' then
+          local c = coords[slot]
+          cam.layer_a_draw_thumb(e.path, c.x + 4, c.y + 4, 274, 118)
+        end
+      end
+    end
+    pz.thumb_page = page
+    pz.thumb_n = total
+    pz.thumb_dir = cur_dir
+  end
+
+  ui.clear()
+  ui.set_bg(T.bg)
   chrome.header('GALLERY [' .. (pz.dir_name or 'ALL') .. ']', string.format('%d files (%d/%d)', total, page, total_pages), T.play, T.ok)
   chrome.body(T.play)
   chrome.scrollbar(page, total_pages, T.play)
 
   if total == 0 then
-    ui.label('No photos on SD card yet (press Spacebar to capture real JPEG).', 34, 114, T.value, 16)
+    ui.label('No photos on SD card yet (press Shutter to capture).', 34, 114, T.value, 16)
   else
-    local first_i = (page - 1) * per_page + 1
-    local coords = {
-      { x = 24,  y = 82 },  { x = 318, y = 82 },
-      { x = 24,  y = 252 }, { x = 318, y = 252 },
-    }
     for slot = 1, 4 do
       local idx = first_i + slot - 1
       if idx <= total then
         local e = shot_lines[idx]
         local c = coords[slot]
         local sel = (idx == shot_sel)
-        ui.box(c.x, c.y, 282, 156, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 6, sel and 3 or 1)
-        -- Top badge strip inside tile
-        ui.box(c.x + 10, c.y + 10, 262, 68, T.bg, sel and T.white or T.border, 4, 1)
-        ui.label(e.name, c.x + 22, c.y + 24, sel and T.value or T.text, 20)
-        ui.label(string.format('#%02d  [%s]  %s', idx, string.upper(e.kind), e.protected and 'LOCKED' or 'OPEN'),
-          c.x + 22, c.y + 52, e.protected and T.warn or T.info, 14)
-        ui.label(string.format('Size: %d KB (%d B)', (e.size // 1024), e.size), c.x + 14, c.y + 92, sel and T.sel_fg or T.text, 14)
-        ui.label(e.path, c.x + 14, c.y + 120, sel and T.white or T.muted, 14)
+        ui.box(c.x, c.y, 282, 158, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 6, sel and 3 or 1)
+        if e.kind == 'jpg' then
+          -- Transparent alpha cutout reveals real hardware-decoded JPEG thumbnail on Layer A! (radius=0 avoids AA magenta edge)
+          ui.box(c.x + 4, c.y + 4, 274, 118, T.key_trans, sel and T.white or T.border, 0, 1)
+          if e.protected then
+            ui.box(c.x + 212, c.y + 8, 62, 22, T.frost, T.warn, 3, 1)
+            ui.label('LOCK', c.x + 220, c.y + 11, T.warn, 14)
+          end
+          ui.label(e.name, c.x + 10, c.y + 130, sel and T.sel_fg or T.text, 14)
+          ui.label(string.format('#%02d  %d KB', idx, (e.size // 1024)), c.x + 178, c.y + 130, sel and T.white or T.info, 14)
+        else
+          -- RAW (.DNG/.PEF) or BMP metadata tile
+          ui.box(c.x + 4, c.y + 4, 274, 118, T.bg, sel and T.white or T.border, 4, 1)
+          ui.label(e.name, c.x + 18, c.y + 24, sel and T.value or T.text, 20)
+          local ktag = (e.kind == 'dng' or e.kind == 'pef') and ('12-BIT RAW [' .. string.upper(e.kind) .. ']') or string.upper(e.kind)
+          ui.label(ktag, c.x + 18, c.y + 56, T.pro, 14)
+          local sz_s = (e.size >= 1048576) and string.format('%d.%d MB', (e.size * 10 // 1048576) // 10, (e.size * 10 // 1048576) % 10)
+                       or string.format('%d KB', e.size // 1024)
+          ui.label(string.format('#%02d  %s  %s', idx, sz_s, e.protected and '[LOCK]' or ''), c.x + 18, c.y + 84, e.protected and T.warn or T.info, 14)
+          ui.label((e.kind == 'dng' or e.kind == 'pef') and 'OK: View EXIF  |  Fn: Palette' or e.path, c.x + 10, c.y + 130, sel and T.sel_fg or T.muted, 14)
+        end
       end
     end
   end
-  chrome.footer('Rear Dial: CW=Photo CCW=Folders | 4-Way: Tile | OK: View | Fn: Lock | MENU: Back')
+  chrome.footer('Rear Dial: CW=Photo CCW=Folders | 4-Way: Tile | OK: View | ERASE: Del | PLAY: Exit')
   ui.render()
 end
 
@@ -369,7 +456,7 @@ local function draw_shots()
   chrome.scrollbar(page, total_pages, T.play)
   shots_ui = { n = total, rows = {} }
   if total == 0 then
-    ui.label('No photos on SD card yet (press Spacebar to capture real JPEG).', 32, 112, T.value, 16)
+    ui.label('No photos on SD card yet (press Shutter to capture).', 32, 112, T.value, 16)
   else
     local rw_w = (total_pages > 1) and 580 or 592
     for slot = 1, (last_i - first_i + 1) do
@@ -387,7 +474,7 @@ local function draw_shots()
   if photo_dev_msg ~= '' then
     ui.label(photo_dev_msg, 28, 398, T.warn, 14)
   end
-  chrome.footer('U/D: Select  |  OK: View HW JPEG  |  LEFT: 4-Up Grid  |  Fn: Lock  |  MENU: Back')
+  chrome.footer('U/D: Select  |  OK: View HW JPEG  |  LEFT: 4-Up Grid  |  ERASE: Del  |  PLAY: Exit')
   built_screen = 'shots'
   shots_built_page = page
   ui.render()
@@ -461,5 +548,90 @@ local function draw_play_filter()
     ui.label(f.name .. ': ' .. f.desc .. '  |  OK: Save EXIF JPEG', 38, 378, T.info, 14)
   end
   chrome.footer('U/D: Filter  |  OK: Redevelop & Save EXIF JPEG  |  MENU: ' .. tr('back'))
+  ui.render()
+end
+
+-- ---- Authentic Pentax K10D In-Camera RAW -> JPEG Hardware Development (Lua-Orchestrated!) ----
+-- Loads a 12-bit .DNG/.PEF off SD -> PRIME B2Y (custom WB + Film Recipe) -> HW JPEG -> DCIM!
+local rdev = { row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, msg = '' }
+
+local function find_active_raw_entry()
+  local e = shot_lines[shot_sel]
+  if e and (e.kind == 'dng' or e.kind == 'pef') then return e end
+  for _, x in ipairs(shot_lines) do
+    if x.kind == 'dng' or x.kind == 'pef' then return x end
+  end
+  return nil
+end
+
+local function run_raw_develop()
+  local entry = find_active_raw_entry()
+  if not entry then
+    rdev.msg = 'No .DNG or .PEF RAW file found on SD card!'
+    return false
+  end
+  local sz_tbl = { {3872, 2592, '10M'}, {3008, 2000, '6M'}, {1824, 1216, '2M'} }
+  local res = sz_tbl[rdev.sz_i] or sz_tbl[1]
+  local rr  = recipes[rdev.rec_i] or recipes[1]
+  local ex  = cam.raw_exif(entry.path) or {}
+
+  cam.sd_led(true)
+  local ok, _, err = cam.prime_load_raw(entry.path)
+  if not ok then cam.sd_led(false); rdev.msg = 'RAW load ERR: ' .. tostring(err); return false end
+  cam.prime_set_ccm(1, rr.ccm)
+  cam.prime_set_chroma(true, rr.chr)
+  ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm })
+  if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'B2Y ERR: ' .. tostring(err); return false end
+  local raw_len
+  ok, raw_len, err = cam.prime_jpeg_encode({ w = res[1], h = res[2], quality = rdev.q_i - 1 })
+  if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'JPEG ERR: ' .. tostring(err); return false end
+  local jpath, jsz
+  ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
+    w = res[1], h = res[2],
+    iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
+    fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
+    focal_mm = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 58,
+    desc = 'RAW Dev: ' .. rr.name .. ' (' .. entry.name .. ')',
+  })
+  apply_recipe_hw()
+  cam.sd_led(false)
+  if not ok then rdev.msg = 'Save ERR: ' .. tostring(err); return false end
+  cam.prime_decode_last_layer_a()
+  load_shot_log()
+  local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
+  rdev.msg = string.format('Developed %s (%s, %d KB) [%s]', nm, res[3], (jsz or 0) // 1024, rr.name)
+  return true
+end
+
+local function draw_raw_dev()
+  chrome.begin()
+  local entry = find_active_raw_entry()
+  local src_lbl = entry and entry.name or '(no RAW)'
+  chrome.header('IN-CAMERA RAW DEVELOP', src_lbl, T.pro, T.value)
+  chrome.body(T.pro)
+  local sz_names = { '10M (3872x2592)', '6M (3008x2000)', '2M (1824x1216)' }
+  local q_names  = { '*** Best', '** Better', '* Good' }
+  local rows = {
+    { lbl = 'Film Recipe',     val = (recipes[rdev.rec_i] or recipes[1]).name },
+    { lbl = 'White Balance',   val = fn_items.left.vals[rdev.wb_i] or 'AWB' },
+    { lbl = 'Output Size',     val = sz_names[rdev.sz_i] or sz_names[1] },
+    { lbl = 'JPEG Quality',    val = q_names[rdev.q_i] or q_names[1] },
+    { lbl = 'Develop & Save',  val = 'Run PRIME B2Y -> EXIF JPEG ->' },
+  }
+  for i, r in ipairs(rows) do
+    local y = 80 + (i - 1) * 52
+    local sel = (i == rdev.row)
+    ui.box(24, y, 592, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(r.lbl, 38, y + 12, sel and T.sel_fg or T.text, 16)
+    local vtxt = (sel and i < 5) and ('< ' .. r.val .. ' >') or r.val
+    ui.label(vtxt, 268, y + 12, sel and T.white or (i == 5 and T.info or T.value), 16)
+  end
+  ui.box(24, 352, 592, 56, T.card, (rdev.msg ~= '') and T.ok or T.border_hi, 6, 1)
+  if rdev.msg ~= '' then
+    ui.label(string.sub(rdev.msg, 1, 70), 38, 372, T.ok, 14)
+  else
+    ui.label('Lua-orchestrated: prime_load_raw -> prime_b2y -> prime_jpeg_encode -> DCIM', 38, 372, T.info, 14)
+  end
+  chrome.footer('U/D: Setting  |  L/R/Dial: Adjust  |  OK: Develop RAW  |  MENU: ' .. tr('back'))
   ui.render()
 end

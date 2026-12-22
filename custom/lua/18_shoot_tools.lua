@@ -235,7 +235,7 @@ local function draw_memory_cfg()
   if mem_state.msg ~= '' then
     ui.label(mem_state.msg, 30, 392, T.ok, 14)
   end
-  chrome.footer('U/D: Item  |  OK / L / R: Toggle  |  GREEN: Save SD  |  MENU: ' .. tr('back'))
+  chrome.footer('U/D: Item  |  L/R: Toggle  |  OK: Save SD  |  GREEN: Reset  |  MENU: ' .. tr('back'))
   ui.render()
 end
 

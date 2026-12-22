@@ -15,6 +15,8 @@ function on_draw()
   elseif screen == 'memory_cfg' then draw_memory_cfg()
   elseif screen == 'af_adjust' then draw_af_adjust()
   elseif screen == 'play_filter' then draw_play_filter()
+  elseif screen == 'play_palette' then draw_play_palette()
+  elseif screen == 'raw_dev' then draw_raw_dev()
   elseif screen == 'sd' then draw_sd_browser()
   elseif screen == 'm42' then draw_m42_menu()
   elseif screen == 'lut' then draw_lut_menu()
@@ -75,21 +77,56 @@ function on_input(ev)
     last_shot_msg = ''
     last_shot_ttl = 0
   end
-  if ev.prv then
-    screen = (screen == 'lut') and 'info' or 'lut'
-    on_draw()
-    return
-  end
-  if ev.ael then
-    screen = (screen == 'diag') and 'info' or 'diag'
+
+  -- Authentic Pentax K10D [▷] Playback button (byte 2 bit 0x20, QEMU D/V):
+  -- Toggles between Playback mode (latest photo) and Shooting Info!
+  if ev.disp then
+    if screen == 'photo' or screen == 'thumb_grid' or screen == 'shots'
+        or screen == 'dcim_dirs' or screen == 'play_palette'
+        or screen == 'delete_photo' or screen == 'play_filter' or screen == 'raw_dev' then
+      pz.zi = 1; pz.px = 0; pz.py = 0
+      pz.dir_path = nil; pz.dir_name = 'ALL'
+      screen = 'info'
+    else
+      enter_playback_mode()
+    end
     on_draw()
     return
   end
 
-  -- ---- Playback Photo View (Authentic K10D Rear E-Dial Zoom Hierarchy: 12x <-> 1x <-> Gallery <-> Folders) ----
+  -- Authentic Pentax K10D PRV (Optical / Digital Preview lever, byte 2 bit 0x04, QEMU W):
+  if ev.prv then
+    screen = (screen == 'preview') and 'info' or 'preview'
+    on_draw()
+    return
+  end
+
+  -- ---- Playback Mode Palette (Fn during Playback) ----
+  if screen == 'play_palette' then
+    if ev.menu or ev.fn or ev.info then screen = 'photo'; on_draw(); return end
+    if ev.right then pz.pal_sel = (pz.pal_sel % 4) + 1; on_draw(); return end
+    if ev.left  then pz.pal_sel = ((pz.pal_sel - 2) % 4) + 1; on_draw(); return end
+    if ev.down  then pz.pal_sel = ((pz.pal_sel + 1) % 4) + 1; on_draw(); return end
+    if ev.up    then pz.pal_sel = ((pz.pal_sel - 3) % 4) + 1; on_draw(); return end
+    if ev.ok then
+      if pz.pal_sel == 1 then
+        rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'
+      elseif pz.pal_sel == 2 then
+        pfilt.msg = ''; screen = 'play_filter'
+      elseif pz.pal_sel == 3 then
+        toggle_selected_protect(); screen = 'photo'
+      else
+        load_shot_log(); screen = 'thumb_grid'
+      end
+      on_draw(); return
+    end
+    return
+  end
+
+  -- ---- Playback Photo View (Authentic K10D Rear E-Dial Zoom Hierarchy: 20x <-> 1x <-> Gallery <-> Folders) ----
   if screen == 'photo' then
     local z = pz.levels[pz.zi] or 1
-    -- Rear E-Dial: CW = zoom in (1x..12x), CCW = zoom out (12x..1x -> Gallery!)
+    -- Rear E-Dial: CW = zoom in (1x..20x), CCW = zoom out (20x..1x -> Gallery!)
     if ev.rear_dial and ev.rear_dial ~= 0 then
       if ev.rear_dial > 0 then
         if (photo_kind == 'jpg' or photo_kind == 'bmp') and pz.zi < #pz.levels then
@@ -111,9 +148,9 @@ function on_input(ev)
         end
       end
     end
-    -- When zoomed in (>1x): 4-way D-pad pans; OK/GREEN resets to 1x; MENU exits to Gallery
+    -- When zoomed in (>1x): 4-way D-pad pans; OK/GREEN resets to 1x; MENU opens Playback Menu
     if z > 1 then
-      if ev.menu or ev.info then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); load_shot_log(); screen = 'thumb_grid'; on_draw(); return end
+      if ev.menu then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
       if ev.ok or ev.green then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); on_draw(); return end
       if ev.left  then pz.px = math.max(-100, pz.px - 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
       if ev.right then pz.px = math.min( 100, pz.px + 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
@@ -121,33 +158,28 @@ function on_input(ev)
       if ev.down  then pz.py = math.min( 100, pz.py + 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
       return
     end
-    if ev.menu or ev.info or ev.ok then load_shot_log(); screen = 'thumb_grid'; on_draw(); return end
-    if ev.up   then photo_view_mode = (photo_view_mode % 4) + 1; on_draw(); return end
-    if ev.down then photo_view_mode = ((photo_view_mode - 2) % 4) + 1; on_draw(); return end
-    if ev.fn   then toggle_selected_protect(); on_draw(); return end
+    -- Authentic Pentax K10D Playback controls at 1x:
+    --   MENU: Main Menu (Playback tab)
+    --   INFO: Cycle 4 playback display overlays (Standard -> RGB -> Full EXIF -> Clean)
+    --   Fn:   Playback Mode Palette (RAW Dev / Digital Filter / Protect / Gallery)
+    --   OK:   Quick Zoom (CameraSettingsStore 0x7e: Off / 4x / 8x / 12x / 20x)
+    --   ERASE: Delete photo confirmation
+    --   L/R:  Previous / Next photo
+    if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
+    if ev.info then photo_view_mode = (photo_view_mode % 4) + 1; on_draw(); return end
+    if ev.fn   then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
+    if ev.ok then
+      local qz = cam.setting_get(0x7e) or 0
+      local qz_idx = { [1] = 3, [2] = 4, [3] = 5, [4] = 7 }
+      if qz >= 1 and qz <= 4 and (photo_kind == 'jpg' or photo_kind == 'bmp') then
+        pz.zi = qz_idx[qz] or 3; pz.px = 0; pz.py = 0
+        cam.layer_a_zoom(pz.levels[pz.zi], 0, 0)
+        on_draw()
+      end
+      return
+    end
     if ev.erase then
       del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return
-    end
-    if ev.front_dial and ev.front_dial ~= 0 then
-      local d = (ev.front_dial < 0) and -1 or 1
-      redev_idx = ((redev_idx - 1 + d) % #recipes) + 1
-      on_draw(); return
-    end
-    if ev.green then
-      local rr = recipes[redev_idx]
-      cam.prime_set_ccm(1, rr.ccm)
-      photo_hist = cam.layer_a_redevelop()
-      photo_rgb  = cam.layer_a_rgb_stats()
-      local desc = string.format('Re-Developed: %s', rr.name)
-      local jok, jpath, jsz, jerr = cam.save_layer_a_jpeg({ desc = desc })
-      if jok then
-        photo_path = jpath; photo_bytes = jsz or 0; photo_kind = 'jpg'; photo_protected = false
-        photo_dev_msg = string.format('RE-DEV -> %s (%d KB) [%s]', jpath, (photo_bytes // 1024), rr.name)
-      else
-        photo_dev_msg = 'RE-DEV ERR: ' .. tostring(jerr or 'JPEG encode failed')
-      end
-      apply_recipe_hw()
-      on_draw(); return
     end
     if ev.left  and shot_sel > 1 then open_shot_photo(shot_sel - 1); on_draw(); return end
     if ev.right and shot_sel < #shot_lines then open_shot_photo(shot_sel + 1); on_draw(); return end
@@ -204,11 +236,11 @@ function on_input(ev)
 
   -- ---- 4-Up Thumbnail Index Grid (Gallery View: Rear E-Dial CW -> Photo, CCW -> DCIM Folders!) ----
   if screen == 'thumb_grid' then
-    if ev.menu or ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; screen = 'info'; on_draw(); return end
+    if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
+    if ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; screen = 'info'; on_draw(); return end
     if ev.rear_dial and ev.rear_dial < 0 then load_dcim_dirs(); screen = 'dcim_dirs'; on_draw(); return end
     if ev.rear_dial and ev.rear_dial > 0 and #shot_lines > 0 then if open_shot_photo(shot_sel) then on_draw(); return end end
-    if ev.disp then screen = 'shots'; built_screen = nil; on_draw(); return end
-    if ev.fn   then toggle_selected_protect(); on_draw(); return end
+    if ev.fn   and #shot_lines > 0 then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
     if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
     if ev.right and shot_sel < #shot_lines then shot_sel = shot_sel + 1; on_draw(); return end
     if ev.left  and shot_sel > 1 then shot_sel = shot_sel - 1; on_draw(); return end
@@ -220,11 +252,12 @@ function on_input(ev)
 
   -- ---- DCIM Gallery List ----
   if screen == 'shots' then
-    if ev.menu or ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; screen = 'info'; on_draw(); return end
+    if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
+    if ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; screen = 'info'; on_draw(); return end
     if ev.rear_dial and ev.rear_dial < 0 then load_dcim_dirs(); screen = 'dcim_dirs'; on_draw(); return end
     if ev.rear_dial and ev.rear_dial > 0 and #shot_lines > 0 then if open_shot_photo(shot_sel) then on_draw(); return end end
-    if ev.left or ev.disp then screen = 'thumb_grid'; on_draw(); return end
-    if ev.fn   then toggle_selected_protect(); on_draw(); return end
+    if ev.left then screen = 'thumb_grid'; on_draw(); return end
+    if ev.fn   and #shot_lines > 0 then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
     if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
     if ev.down and shot_sel < #shot_lines then shot_sel = shot_sel + 1; on_draw(); return end
     if ev.up   and shot_sel > 1 then shot_sel = shot_sel - 1; on_draw(); return end
@@ -232,15 +265,6 @@ function on_input(ev)
       if open_shot_photo(shot_sel) then on_draw(); return end
     end
     return
-  end
-
-  -- Global shortcuts outside playback screens
-  if ev.disp then
-    screen = (screen == 'preview') and 'info' or 'preview'
-    on_draw(); return
-  end
-  if ev.erase then
-    load_shot_log(); screen = 'shots'; on_draw(); return
   end
 
   -- ---- Live Preview ----
@@ -255,7 +279,8 @@ function on_input(ev)
       local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       ev_steps = math.max(-6, math.min(6, ev_steps + d)); on_draw(); return
     end
-    if ev.green then drive_mode = (drive_mode % 3) + 1; on_draw(); return end
+    if ev.green then ev_steps = 0; ae_locked = false; on_draw(); return end
+    if ev.ael   then ae_locked = not ae_locked; on_draw(); return end
     if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
     return
   end
@@ -481,11 +506,16 @@ function on_input(ev)
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down then mem_state.row = (mem_state.row % #mem_flags) + 1; on_draw(); return end
     if ev.up   then mem_state.row = ((mem_state.row - 2) % #mem_flags) + 1; on_draw(); return end
-    if ev.ok or ev.left or ev.right then
+    if ev.left or ev.right then
       mem_flags[mem_state.row].on = not mem_flags[mem_state.row].on
       mem_state.msg = ''; on_draw(); return
     end
-    if ev.green then save_memory_cfg(); on_draw(); return end
+    if ev.green then
+      local defs = { true, true, true, true, false, true, true }
+      for i = 1, #mem_flags do mem_flags[i].on = defs[i] end
+      mem_state.msg = 'Reset defaults (press OK to save)'; on_draw(); return
+    end
+    if ev.ok then save_memory_cfg(); on_draw(); return end
     return
   end
   if screen == 'af_adjust' then
@@ -506,13 +536,25 @@ function on_input(ev)
     if ev.ok then apply_play_filter(); on_draw(); return end
     return
   end
-
-  -- ---- M42 Lenses & SD Browser ----
-  if ev.raw then
-    screen = (screen == 'm42') and 'info' or 'm42'; on_draw(); return
+  if screen == 'raw_dev' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.down then rdev.row = (rdev.row % 5) + 1; on_draw(); return end
+    if ev.up   then rdev.row = ((rdev.row - 2) % 5) + 1; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      if rdev.row == 1 then rdev.rec_i = ((rdev.rec_i - 1 + d) % #recipes) + 1
+      elseif rdev.row == 2 then rdev.wb_i = ((rdev.wb_i - 1 + d) % #fn_items.left.vals) + 1
+      elseif rdev.row == 3 then rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1
+      elseif rdev.row == 4 then rdev.q_i  = ((rdev.q_i  - 1 + d) % 3) + 1 end
+      rdev.msg = ''; on_draw(); return
+    end
+    if ev.ok then run_raw_develop(); on_draw(); return end
+    return
   end
+
+  -- ---- M42 Lenses, SD Browser & Diagnostics (opened via Main Menu) ----
   if screen == 'm42' then
-    if ev.menu or ev.info then screen = 'info'; on_draw(); return end
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down or (ev.rear_dial and ev.rear_dial > 0) then m42_idx = (m42_idx % #m42_lenses) + 1; on_draw(); return end
     if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then m42_idx = ((m42_idx - 2) % #m42_lenses) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
@@ -522,10 +564,6 @@ function on_input(ev)
     end
     if ev.ok then save_m42_state(); screen = 'info'; on_draw(); return end
     return
-  end
-  if ev.green then
-    scan_sd_scripts(); sd_msg = ''
-    screen = (screen == 'sd') and 'menu' or 'sd'; on_draw(); return
   end
   if screen == 'sd' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
@@ -540,8 +578,12 @@ function on_input(ev)
     end
     return
   end
+  if screen == 'diag' then
+    if ev.menu or ev.info or ev.ok then screen = 'menu'; on_draw(); return end
+    return
+  end
 
-  -- ---- Global Mode Switches (Fn / MENU / INFO) ----
+  -- ---- Authentic Pentax K10D Mode Switches (Fn / MENU / INFO) ----
   if ev.fn then
     screen = (screen == 'fn') and 'info' or 'fn'; on_draw(); return
   end
@@ -549,11 +591,31 @@ function on_input(ev)
     screen = (screen == 'menu') and 'info' or 'menu'; on_draw(); return
   end
   if ev.info then
-    screen = (screen == 'info') and 'menu' or 'info'; on_draw(); return
+    -- INFO returns to Shooting Status from menus; on Shooting Status it refreshes (never opens MENU!)
+    screen = 'info'; built_screen = nil; on_draw(); return
   end
 
   -- ---- Status / Shooting Info Controls ----
   if screen == 'info' then
+    if ev.raw then
+      -- Dedicated physical RAW button: toggles File Format (JPEG -> RAW -> RAW+JPEG)
+      step_item(tabs[1].items[1], 1)
+      local ff = tabs[1].items[1].vals[get_item_idx(tabs[1].items[1])]
+      local rf = tabs[1].items[2].vals[get_item_idx(tabs[1].items[2])]
+      last_shot_msg = 'File Format: ' .. ff .. ((ff ~= 'JPEG') and (' (' .. rf .. ')') or '')
+      last_shot_ttl = 30
+      cam.sync_companion()
+      built_screen = nil
+      on_draw(); return
+    end
+    if ev.ael then
+      ae_locked = not ae_locked
+      on_draw(); return
+    end
+    if ev.green then
+      ev_steps = 0; ae_locked = false
+      on_draw(); return
+    end
     if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
     if ev.front_dial and ev.front_dial ~= 0 then
       local l = m42_lenses[m42_idx]
@@ -603,15 +665,19 @@ function on_input(ev)
     elseif act == 'thumb_grid' then
       load_shot_log(); screen = 'thumb_grid'; on_draw(); return
     elseif act == 'preview' or act == 'lut' or act == 'm42' or act == 'about'
-        or act == 'af_points' or act == 'image_tone' or act == 'aeb_cfg'
-        or act == 'interval_cfg' then
+        or act == 'diag' or act == 'af_points' or act == 'image_tone'
+        or act == 'aeb_cfg' or act == 'interval_cfg' then
       screen = act; on_draw(); return
+    elseif act == 'sd' then
+      scan_sd_scripts(); sd_msg = ''; screen = 'sd'; on_draw(); return
     elseif act == 'memory_cfg' then
       mem_state.msg = ''; screen = 'memory_cfg'; on_draw(); return
     elseif act == 'af_adjust' then
       af_adj.msg = ''; screen = 'af_adjust'; on_draw(); return
     elseif act == 'play_filter' then
       load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return
+    elseif act == 'raw_dev' then
+      load_shot_log(); rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return
     elseif act == 'datetime' then
       local rt = cam.rtc_table()
       dt_edit.year   = (rt.year and rt.year >= 2005) and rt.year or 2026

@@ -439,10 +439,8 @@ static int wait_u8_mask(uint32_t addr, uint8_t mask, uint32_t max_iters) {
     return 0;
 }
 
-/* ---- Hardware JPEG Decode (0x40030000) -> Layer A (640x480 YCbCr 4:2:0) ---- */
-int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
-                                      k10d_exif_info_t *info_out,
-                                      uint8_t hist16_out[16]) {
+static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
+                                      uint32_t dst_fb, k10d_exif_info_t *info_out) {
     if (!jpg || jpg_len < 4U || jpg_len > K10D_PLAY_MAX_BYTES) return 0;
     if (jpg[0] != 0xffU || jpg[1] != 0xd8U) return 0;
 
@@ -457,37 +455,100 @@ int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
     uint16_t lim_blocks = (uint16_t)((jpg_len + 511U) >> 9);
     if (lim_blocks == 0U) lim_blocks = 1U;
 
-    /* Mask JPEG ICR during polled DMA so stock IRQ38 handler doesn't race status clear */
     uint8_t saved_icr = mmio_rd8(K10D_ICR_JPEG);
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
 
-    /* Hardware JPEG Decode directly to Layer A (640x480 planar YCbCr 4:2:0) */
     uint8_t sub = info.subsampling & 0x07U;
-    mmio_wr8(0x4003000fU, 0x00U);       /* W0C clear status */
-    mmio_wr16(0x40030402U, 0x00ffU);    /* W1C clear DMA status, IRQs masked */
-    mmio_wr8(0x4003000eU, 0x00U);       /* full decode (not AnalyzeMarker) */
+    mmio_wr8(0x4003000fU, 0x00U);
+    mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr8(0x4003000eU, 0x00U);
     mmio_wr8(0x40030000U, (uint8_t)(0x08U | sub));
-    mmio_wr8(0x40030012U, 0x02U);       /* 4:2:0 planar output matching Layer A! */
-    mmio_wr16(0x40030f04U, 640U);       /* dma_w */
-    mmio_wr16(0x40030f06U, 480U);       /* dma_h */
-    mmio_wr16(0x40030f02U, 640U);       /* y_stride */
-    mmio_wr16(0x40030f08U, 320U);       /* c_stride */
-    mmio_wr32(0x40030f10U, K10D_LAYER_A_BASE);
-    mmio_wr32(0x40030f14U, K10D_LAYER_A_BASE + K10D_FB_CB_OFF);
-    mmio_wr32(0x40030f18U, K10D_LAYER_A_BASE + K10D_FB_CR_OFF);
+    mmio_wr8(0x40030012U, 0x02U);       /* 4:2:0 planar output */
+    mmio_wr16(0x40030f04U, 640U);
+    mmio_wr16(0x40030f06U, 480U);
+    mmio_wr16(0x40030f02U, 640U);
+    mmio_wr16(0x40030f08U, 320U);
+    mmio_wr32(0x40030f10U, dst_fb);
+    mmio_wr32(0x40030f14U, dst_fb + K10D_FB_CB_OFF);
+    mmio_wr32(0x40030f18U, dst_fb + K10D_FB_CR_OFF);
     mmio_wr32(0x40030f28U, K10D_PLAY_JPG_BUF);
     mmio_wr16(0x40030f24U, lim_blocks);
-    mmio_wr8(0x40030001U, 0x01U);       /* Start hardware JPEG decode */
+    mmio_wr8(0x40030001U, 0x01U);
 
     int ok = wait_u8_mask(0x4003000fU, 0x40U, 200000U);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(K10D_ICR_JPEG, saved_icr);
     if (!ok) return 0;
-
-    k10d_layer_a_snapshot_orig();
     if (info_out) *info_out = info;
+    return 1;
+}
+
+/* ---- Hardware JPEG Decode (0x40030000) -> Layer A (640x480 YCbCr 4:2:0) ---- */
+int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
+                                      k10d_exif_info_t *info_out,
+                                      uint8_t hist16_out[16]) {
+    if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_LAYER_A_BASE, info_out)) return 0;
+    k10d_layer_a_snapshot_orig();
     if (hist16_out) k10d_layer_a_compute_luma_hist(hist16_out);
+    return 1;
+}
+
+void k10d_layer_a_clear_dark(void) {
+    uint8_t *base = (uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    memset(base, 14, K10D_FB_CB_OFF);
+    memset(base + K10D_FB_CB_OFF, 128, 0x25800U);
+}
+
+/* Hardware-decode a JPEG into K10D_PLAY_ORIG_BUF and fast-downsample into (dx,dy,dw,dh) on Layer A. */
+int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
+                                    int dx, int dy, int dw, int dh) {
+    if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_PLAY_ORIG_BUF, NULL)) return 0;
+    dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
+    if (dx < 0) dx = 0;
+    if (dy < 0) dy = 0;
+    if (dw < 4 || dh < 4) return 0;
+    if (dx + dw > 640) dw = (640 - dx) & ~1;
+    if (dy + dh > 480) dh = (480 - dy) & ~1;
+
+    const uint8_t *src_y  = (const uint8_t *)(uintptr_t)K10D_PLAY_ORIG_BUF;
+    const uint8_t *src_cb = src_y + K10D_FB_CB_OFF;
+    const uint8_t *src_cr = src_y + K10D_FB_CR_OFF;
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    uint16_t sx_y[640];
+    uint16_t sx_c[320];
+    uint32_t step_x = (640U << 16) / (uint32_t)dw;
+    uint32_t acc = 0U;
+    for (int x = 0; x < dw; x++, acc += step_x) sx_y[x] = (uint16_t)(acc >> 16);
+    int cw = dw >> 1, ch = dh >> 1, cx = dx >> 1, cy = dy >> 1;
+    uint32_t step_cx = (320U << 16) / (uint32_t)cw;
+    acc = 0U;
+    for (int x = 0; x < cw; x++, acc += step_cx) sx_c[x] = (uint16_t)(acc >> 16);
+
+    uint32_t step_y = (480U << 16) / (uint32_t)dh;
+    acc = 0U;
+    for (int y = 0; y < dh; y++, acc += step_y) {
+        const uint8_t *srow = src_y + (size_t)(acc >> 16) * 640U;
+        uint8_t *drow = dst_y + (size_t)(dy + y) * 640U + dx;
+        for (int x = 0; x < dw; x++) drow[x] = srow[sx_y[x]];
+    }
+    uint32_t step_cy = (240U << 16) / (uint32_t)ch;
+    acc = 0U;
+    for (int y = 0; y < ch; y++, acc += step_cy) {
+        size_t sy = (size_t)(acc >> 16) * 320U;
+        const uint8_t *scb = src_cb + sy;
+        const uint8_t *scr = src_cr + sy;
+        uint8_t *dcb = dst_cb + (size_t)(cy + y) * 320U + cx;
+        uint8_t *dcr = dst_cr + (size_t)(cy + y) * 320U + cx;
+        for (int x = 0; x < cw; x++) {
+            uint16_t sx = sx_c[x];
+            dcb[x] = scb[sx];
+            dcr[x] = scr[sx];
+        }
+    }
     return 1;
 }
 
@@ -672,6 +733,11 @@ int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t 
 const uint8_t *k10d_prime_get_raw_buf(uint32_t *len_out) {
     if (len_out) *len_out = (3936U * 2624U * 3U) / 2U; /* 15,492,096 B */
     return (const uint8_t *)(uintptr_t)K10D_CAP_RAW_BUF;
+}
+
+uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out) {
+    if (len_out) *len_out = (3936U * 2624U * 3U) / 2U; /* 15,492,096 B */
+    return (uint8_t *)(uintptr_t)K10D_CAP_RAW_BUF;
 }
 
 /* Build a 1024-byte Big-Endian Adobe DNG 1.1+ (or uncompressed TIFF-EP PEF) header.

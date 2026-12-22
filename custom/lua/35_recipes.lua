@@ -28,13 +28,13 @@ local function draw_lut_menu()
       local rw = lut_ui.rows[i]
       local sel = (i == recipe_idx)
       if rw.sel ~= sel then
-        ui.set_box(rw.box, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, sel and 2 or 1)
-        ui.set_color(rw.nlbl, sel and 0x101216 or 0xECEFF4)
-        ui.set_color(rw.tlbl, sel and 0xFFFFFF or 0x88C0D0)
+        ui.set_box(rw.box, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, sel and 2 or 1)
+        ui.set_color(rw.nlbl, sel and T.sel_fg or T.text)
+        ui.set_color(rw.tlbl, sel and T.white or T.info)
         rw.sel = sel
       end
     end
-    ui.set_box(lut_ui.card, 0x161B24, cur.c1, 2)
+    ui.set_box(lut_ui.card, T.surface, cur.c1, 2)
     ui.set_text(lut_ui.name_lbl, cur.name)
     for pi, p in ipairs(cc) do
       local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])

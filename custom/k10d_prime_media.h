@@ -92,8 +92,14 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
 void k10d_layer_a_compute_luma_hist(uint8_t hist16[16]);
 
 /* Snapshot current 1x Layer A (640x480 YCbCr420) for lossless zoom/pan playback,
- * and apply 1x..12x digital zoom + pan (-100..+100) from the snapshot onto Layer A. */
+ * and apply 1x..20x digital zoom + pan (-100..+100) from the snapshot onto Layer A. */
 void k10d_layer_a_snapshot_orig(void);
 void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y);
+
+/* Clear Layer A to dark matte and hardware-decode a JPEG into a (dx,dy,dw,dh) thumbnail on Layer A. */
+void k10d_layer_a_clear_dark(void);
+int  k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
+                                     int dx, int dy, int dw, int dh);
+uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out);
 
 #endif /* K10D_PRIME_MEDIA_H */

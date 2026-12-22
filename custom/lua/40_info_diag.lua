@@ -24,6 +24,8 @@ local function format_apex_tv(tvd)
   end
 end
 
+local ae_locked = false
+
 -- ---- Authentic Pentax K10D Shooting Status Screen ----
 local function draw_info()
   local tel = cam.telemetry()
@@ -48,13 +50,13 @@ local function draw_info()
   if wb_fine.ba ~= 0 or wb_fine.gm ~= 0 then
     wb_tag = wb_tag .. ' ' .. fmt_signed(wb_fine.ba) .. '/' .. fmt_signed(wb_fine.gm)
   end
-  local ev_txt = 'EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. '   WB: ' .. wb_tag
+  local ev_txt = 'EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. (ae_locked and ' [AE-L]' or '') .. '   WB: ' .. wb_tag
   local bar_v = 50 + ev_steps * 8
   if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end
   local af_locked = mf_locked or ((af.af_mask0 or 0) ~= 0)
   local mf_txt = af_locked and 'SAFOX FOCUS LOCK [OK]' or ('AF-Pt: ' .. (tel.af_point or 'Center') .. '  |  MF Confirm')
   local drv_txt = fn_items.up.vals[drv_i] or 'Single'
-  local shot_txt = (last_shot_msg ~= '') and last_shot_msg or 'Front: F-Stop  |  Rear: EV  |  S: Half-Press  |  SPACE: Capture JPEG'
+  local shot_txt = (last_shot_msg ~= '') and last_shot_msg or 'Front: F-Stop  |  Rear: EV  |  Half-Press: AF  |  Shutter: Shoot'
   local shot_col = (last_shot_msg ~= '') and T.ok or T.muted
 
   if built_screen == 'info' and info_ui then
@@ -148,7 +150,7 @@ local function draw_info()
     #shot_lines), 26, 350, T.text, 14)
   local shot_l = ui.label(string.sub(shot_txt, 1, 74), 26, 386, shot_col, 14)
 
-  chrome.footer('MENU: Menus  |  Fn: Quick  |  RAW: M42  |  PRV: LUT  |  ERASE: Gallery  |  GREEN: SD')
+  chrome.footer('MENU: Menus | Fn: Quick | PLAY: View | RAW: Format | PRV: Prev | GREEN: 0')
 
   info_ui = {
     exp_box = exp_bx, tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
@@ -231,12 +233,12 @@ local function draw_diag()
 
   ui.box(24, 324, 592, 88, T.card, T.border, 6, 1)
   local usb_st = string.format('USB 2.0 HDC: %s (%s)  |  RX:%d TX:%d  |  REPL:%d',
-    string.upper(us.mode or 'off'), us.configured and 'HOST' or 'WAIT', us.cdc_rx or 0, us.cdc_tx or 0, us.repl_cmds or 0)
+    string.upper(us.mode or 'off'), us.configured and 'HOST' or 'WAIT', us.rx or 0, us.tx or 0, us.cdc_cmds or 0)
   ui.label(usb_st, 36, 336, us.configured and T.ok or T.text, 14)
   local mem_st = string.format('MEM: Lua %dKB | Heap %d/%dKB (pool %dKB) | RTOS %d pools',
     mi.lua_kb or 0, (mi.heap_cur or 0) // 1024, (mi.heap_peak or 0) // 1024, (mi.sys_heap_bytes or 0) // 1024, mi.rtos_pools or 0)
   ui.label(mem_st, 36, 368, T.info, 14)
 
-  chrome.footer('AEL: Close   |   MENU: Main Menu   |   INFO: Status')
+  chrome.footer('OK / MENU: Main Menu   |   INFO: Status')
   ui.render()
 end

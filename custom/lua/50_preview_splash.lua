@@ -9,55 +9,55 @@ local drive_tags        = { '', 'AEB3 ', 'TL3 ' }
 local function draw_preview()
   local hist = cam.layer_a_preview(prev_assist_idx - 1, lab.desq_i - 1, ev_steps, prev_zoom2x)
   ui.clear()
-  ui.set_bg(0xFF00FF) -- 0xF81F -> 4-bit hardware alpha 0x0 (transparent Layer A viewport!)
+  ui.set_bg(T.key_trans) -- 0xF81F -> 4-bit hardware alpha 0x0 (transparent Layer A viewport!)
   local lens = m42_lenses[m42_idx]
   local r = recipes[recipe_idx]
   local iso_i = get_item_idx(fn_items.right)
   local tv_i = 2 + lens.stop_i + (iso_i - 2) + (ev_steps // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local ev_str = (ev_labels[ev_steps + 7] or '0.0') .. 'EV'
-  -- Top frosted-glass HUD bar (0x080810 -> RGB565 0x0842 -> 4-bit alpha 0xB!)
-  ui.box(0, 0, 640, 44, 0x080810, 0xD49B2A, 0, 1)
-  ui.label(prev_zoom2x and 'MF LOUPE [2.0x]' or 'LIVE PREVIEW [A+B]', 16, 12, prev_zoom2x and 0x00FF88 or 0xFFFFFF, 16)
-  local acol = (prev_assist_idx == 2) and 0xFF4D4D or ((prev_assist_idx == 3) and 0xF5C76B or 0x34D399)
+  -- Top frosted-glass HUD bar (T.frost -> 4-bit alpha 0xB over Layer A!)
+  ui.box(0, 0, 640, 44, T.frost, T.setup, 0, 1)
+  ui.label(prev_zoom2x and 'MF LOUPE [2.0x]' or 'LIVE PREVIEW [A+B]', 16, 12, prev_zoom2x and T.ok or T.white, 16)
+  local acol = (prev_assist_idx == 2) and T.danger or ((prev_assist_idx == 3) and T.value or T.ok)
   ui.label(prev_assist_names[prev_assist_idx], 208, 12, acol, 16)
-  local dcol = (drive_mode == 2) and 0x38BDF8 or ((drive_mode == 3) and 0x00FF88 or 0xF5C76B)
+  local dcol = (drive_mode == 2) and T.diag or ((drive_mode == 3) and T.ok or T.value)
   ui.label((drive_tags[drive_mode] or '') .. r.tag .. '  ' .. ev_str, 412, 12, dcol, 16)
   -- Dynamic cinema frame-guide bars & aspect badge synced with Anamorphic De-Squeeze
   local gy = prev_matte_y[lab.desq_i] or 100
   if lab.desq_i > 1 then
-    ui.box(0, gy, 640, 2, 0xF5C76B, 0xF5C76B, 0, 0)
-    ui.box(0, 480 - gy - 2, 640, 2, 0xF5C76B, 0xF5C76B, 0, 0)
+    ui.box(0, gy, 640, 2, T.value, T.value, 0, 0)
+    ui.box(0, 480 - gy - 2, 640, 2, T.value, T.value, 0, 0)
   end
-  ui.box(10, gy + 5, 132, 22, 0x080810, 0xF5C76B, 0, 1)
-  ui.label(prev_aspect_names[lab.desq_i], 16, gy + 8, 0xF5C76B, 14)
+  ui.box(10, gy + 5, 132, 22, T.frost, T.value, 0, 1)
+  ui.label(prev_aspect_names[lab.desq_i], 16, gy + 8, T.value, 14)
   -- Picture-in-Picture 2x Loupe crop minimap when 2x MF Loupe is active
   if prev_zoom2x then
-    ui.box(10, gy + 32, 84, 60, 0x080810, 0x9AA5B4, 0, 1)
-    ui.box(31, gy + 45, 42, 30, 0x080810, 0x00FF88, 0, 2)
-    ui.label('2x', 44, gy + 52, 0x00FF88, 14)
+    ui.box(10, gy + 32, 84, 60, T.frost, T.muted, 0, 1)
+    ui.box(31, gy + 45, 42, 30, T.frost, T.ok, 0, 2)
+    ui.label('2x', 44, gy + 52, T.ok, 14)
   end
   -- Center SAFOX MF focus confirmation bracket
-  ui.box(296, 216, 48, 48, 0xFF00FF, mf_locked and 0x00FF88 or 0xF5C76B, 0, 2)
+  ui.box(296, 216, 48, 48, T.key_trans, mf_locked and T.ok or T.value, 0, 2)
   -- Live 16-bin Layer A Luma Histogram (frosted-glass bottom-right overlay)
-  ui.box(464, 356, 164, 60, 0x080810, 0x64748B, 0, 1)
-  ui.label('LUMA HIST [A]', 472, 360, 0x9AA5B4, 14)
+  ui.box(464, 356, 164, 60, T.frost, T.border_hi, 0, 1)
+  ui.label('LUMA HIST [A]', 472, 360, T.muted, 14)
   if hist then
     for i = 1, 16 do
       local h = hist[i] or 0
       if h > 0 then
-        local bcol = (i >= 14) and 0xF5C76B or ((i <= 3) and 0x60A5FA or 0xE2E8F0)
+        local bcol = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
         ui.box(470 + (i - 1) * 9, 412 - h, 7, h, bcol, bcol, 0, 0)
       end
     end
   end
   -- Bottom frosted-glass exposure telemetry strip
-  ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)
-  ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. (fn_items.right.vals[iso_i] or 'ISO 200') .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, 0xFFFFFF, 16)
+  ui.box(0, 424, 640, 56, T.frost, T.border, 0, 1)
+  ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. (fn_items.right.vals[iso_i] or 'ISO 200') .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, T.white, 16)
   if last_shot_msg ~= '' and last_shot_ttl > 0 then
-    ui.label(last_shot_msg, 16, 456, 0x00FF88, 14)
+    ui.label(last_shot_msg, 16, 456, T.ok, 14)
   else
-    ui.label('S:2x Loupe | L/R:Peak/Zeb | OK:Desq | G:Drive | SPC:Shoot', 16, 456, 0x9AA5B4, 14)
+    ui.label('S:2x Loupe | L/R:Peak/Zeb | OK:Desq | GREEN:EV 0 | PRV/MENU:Exit', 16, 456, T.muted, 14)
   end
   ui.render()
 end
@@ -126,7 +126,7 @@ local function draw_splash()
   -- Animated Boot Progress Bar
   splash_lbl_ui = ui.label(stxt, 64, 380, 0xD0D7E2, 14)
   splash_bar_ui = ui.bar(64, 406, 512, 14, pct, 0xF5A623)
-  ui.label_center('Any key to skip  |  M: Menu  I: Info  D: Preview  Backspace: Photos', 432, 0x9AA5B4, 14)
+  ui.label_center('Any key to continue  |  MENU: Menus  |  Fn: Quick  |  PLAY: Photos', 432, T.muted, 14)
   built_screen = 'splash'
   ui.render()
 end

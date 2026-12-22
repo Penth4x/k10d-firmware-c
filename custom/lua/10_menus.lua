@@ -29,6 +29,7 @@ local tabs = {
     items = {
       { name = 'DCIM Photo Gallery',  action = 'shots',      vals = {'Open ->'}, idx = 1 },
       { name = '4-Up Index Grid',     action = 'thumb_grid',  vals = {'Open Grid ->'}, idx = 1 },
+      { name = 'RAW Develop',         action = 'raw_dev',     vals = {'Develop RAW ->'}, idx = 1 },
       { name = 'Digital Filter',      action = 'play_filter', vals = {'Apply Filter ->'}, idx = 1 },
       { name = 'Instant Review',      sid = 0x70, vals = {'Off', '1 sec', '3 sec', '5 sec'}, idx = 3, offset = 0 },
       { name = 'Histogram Display',   sid = 0x71, vals = {'Off', 'Brightness', 'RGB'}, idx = 2, offset = 0 },
@@ -53,6 +54,8 @@ local tabs = {
       { name = 'Dust Removal',        action = 'dust_removal', vals = {'Sensor Shake ->'}, idx = 1 },
       { name = 'Format SD Card',      action = 'format_sd',    vals = {'Format FAT ->'}, idx = 1 },
       { name = 'Reset All Settings',  action = 'reset_cfg',    vals = {'Factory Reset ->'}, idx = 1 },
+      { name = 'SD Lua Scripts',      action = 'sd',           vals = {'Browse C:\\ ->'}, idx = 1 },
+      { name = 'Hardware Diagnostics',action = 'diag',         vals = {'MMIO / Bus ->'}, idx = 1 },
       { name = 'Firmware & About',    action = 'about',        vals = {'System Info ->'}, idx = 1 },
     }
   },
@@ -244,7 +247,7 @@ local function draw_about()
     ui.label(r[1], 38, y + 14, T.muted, 14)
     ui.label(r[2], 174, y + 14, (i == 1) and T.value or T.text, 14)
   end
-  chrome.footer('AEL: Live HW Telemetry   |   MENU / OK: ' .. tr('back'))
+  chrome.footer('OK / MENU: ' .. tr('back'))
   ui.render()
 end
 

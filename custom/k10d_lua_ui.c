@@ -760,6 +760,50 @@ static int l_cam_layer_a_zoom(lua_State *L) {
     return 0;
 }
 
+static int l_cam_layer_a_clear(lua_State *L) {
+    (void)L;
+    k10d_layer_a_clear_dark();
+    return 0;
+}
+
+/* Hardware-decode a real DCIM .JPG into a (x, y, w, h) thumbnail tile directly on Layer A! */
+static int l_cam_layer_a_draw_thumb(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    int dx = (int)luaL_checkinteger(L, 2);
+    int dy = (int)luaL_checkinteger(L, 3);
+    int dw = (int)luaL_checkinteger(L, 4);
+    int dh = (int)luaL_checkinteger(L, 5);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); return 1; }
+    ensure_sd_mounted(sd_fs);
+
+    k10d_sd_info_t st;
+    memset(&st, 0, sizeof(st));
+    sd_file_info_new(&st);
+    char pbuf[64];
+    snprintf(pbuf, sizeof(pbuf), "%s", path);
+    if (!sdfs_locked_stat(sd_fs, pbuf, &st)) { lua_pushboolean(L, 0); return 1; }
+    uint32_t fsz = st.file_size;
+    if (fsz < 128U || fsz > 8U * 1024U * 1024U) { lua_pushboolean(L, 0); return 1; }
+
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) { lua_pushboolean(L, 0); return 1; }
+    uint8_t *dst = (uint8_t *)(uintptr_t)0x8b000000U;
+    uint32_t off = 0;
+    int rok = 1;
+    while (off < fsz) {
+        uint32_t chunk = fsz - off;
+        if (chunk > 32768U) chunk = 32768U;
+        if (k10d_sdfs_read(sd_fs, handle, dst + off, chunk) == 0) { rok = 0; break; }
+        off += chunk;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (!rok) { lua_pushboolean(L, 0); return 1; }
+    int ok = k10d_prime_decode_jpeg_to_thumb(dst, fsz, dx, dy, dw, dh);
+    lua_pushboolean(L, ok ? 1 : 0);
+    return 1;
+}
+
 static void push_exif_table(lua_State *L, const k10d_exif_info_t *ex) {
     lua_newtable(L);
     lua_pushinteger(L, (lua_Integer)ex->width);       lua_setfield(L, -2, "width");
@@ -1108,6 +1152,50 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
     lua_pushinteger(L, frame_num);
     lua_pushnil(L);
     return 5;
+}
+
+/* Load a 12-bit packed RGGB Bayer RAW (.DNG / .PEF) off SD directly into K10D_CAP_RAW_BUF
+ * (0x88000000) so Lua can orchestrate in-camera RAW->JPEG development via cam.prime_b2y()!
+ * Returns (ok, raw_bytes, err). */
+static int l_cam_prime_load_raw(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "SD unavailable");
+        return 3;
+    }
+    ensure_sd_mounted(sd_fs);
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Cannot open RAW");
+        return 3;
+    }
+    uint8_t hdr[1024];
+    if (k10d_sdfs_read(sd_fs, handle, hdr, sizeof(hdr)) == 0 ||
+        hdr[0] != 'M' || hdr[1] != 'M' || hdr[2] != 0x00U || hdr[3] != 0x2aU) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Unsupported RAW header");
+        return 3;
+    }
+    uint32_t raw_len = 0;
+    uint8_t *raw_dst = k10d_prime_get_raw_buf_mut(&raw_len);
+    uint32_t off = 0;
+    int ok = 1;
+    while (off < raw_len) {
+        uint32_t chunk = raw_len - off;
+        if (chunk > 65536U) chunk = 65536U;
+        if (k10d_sdfs_read(sd_fs, handle, raw_dst + off, chunk) == 0) { ok = 0; break; }
+        off += chunk;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (!ok) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "RAW read failed");
+        return 3;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)raw_len);
+    lua_pushnil(L);
+    return 3;
 }
 
 static int l_cam_raw_exif(lua_State *L) {
@@ -2200,7 +2288,9 @@ static int l_cam_hw_sensors(lua_State *L) {
     cpucom_lens_info_new(&ln);
     cpucom_status_get_pkt_fh(st, &ln);
     lua_pushinteger(L, (int8_t)tp.d[0]); lua_setfield(L, -2, "temp_c");
-    lua_pushinteger(L, (lua_Integer)cpucom_release_count_get_value(&rc)); lua_setfield(L, -2, "shutter_cnt");
+    uint32_t rc_val = cpucom_release_count_get_value(&rc);
+    lua_pushinteger(L, (lua_Integer)rc_val); lua_setfield(L, -2, "shutter_cnt");
+    lua_pushinteger(L, (lua_Integer)rc_val); lua_setfield(L, -2, "shutter_count");
     lua_pushinteger(L, (int)ln.d[0]); lua_setfield(L, -2, "lens_id");
     return 1;
 }
@@ -2428,6 +2518,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_jpeg_encode", l_cam_prime_jpeg_encode},
     {"prime_write_dcim_jpeg", l_cam_prime_write_dcim_jpeg},
     {"prime_write_dcim_raw",  l_cam_prime_write_dcim_raw},
+    {"prime_load_raw",        l_cam_prime_load_raw},
     {"prime_decode_last_layer_a", l_cam_prime_decode_last_layer_a},
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
@@ -2446,6 +2537,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"layer_a_rgb_stats", l_cam_layer_a_rgb_stats},
     {"layer_a_redevelop", l_cam_layer_a_redevelop},
     {"layer_a_zoom",      l_cam_layer_a_zoom},
+    {"layer_a_clear",     l_cam_layer_a_clear},
+    {"layer_a_draw_thumb",l_cam_layer_a_draw_thumb},
     {"rtc_now",           l_cam_rtc_now},
     {"rtc_table",         l_cam_rtc_table},
     {"rtc_set",           l_cam_rtc_set},

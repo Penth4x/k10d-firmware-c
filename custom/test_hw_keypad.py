@@ -4,7 +4,7 @@ and real RAW capture on custom/lvgl-lua-poc using real QEMU companion hardware k
 
 Drives: F (Fn compass) -> M (Rec Mode Menu) -> Enter (switch JPEG->RAW) -> M (Status) ->
         Space (shutter release -> real 15.5 MB 12-bit RAW written to C:\DCIM\100PENTX\) ->
-        D (Live Preview / Image View).
+        D ([|>] Playback -> opens newly captured RAW EXIF sheet).
 Verifies every keypress renders a new screen, a real valid TIFF/EP RAW file (15,493,120 B)
 is written to SD with ZERO .JPG written, and optionally exports the Status PNG.
 """
