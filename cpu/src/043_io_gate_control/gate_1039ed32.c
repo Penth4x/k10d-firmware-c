@@ -8,7 +8,7 @@
  *   The function acts as a command dispatcher, using param_2 to select one of nine cases.
  *   It modifies various offsets in the object pointed to by param_1, such as flags at 0xd8
  *   and 0xc5, and pointers at 0x48 and 0xc8. It calls helper functions like
- *   clear_flag_and_invoke_virtual_slot and clear_flag_and_invoke_virtual_10407630 to
+ *   cuart_clear_flag_and_invoke_virtual_slot and clear_flag_and_invoke_virtual_10407630 to
  *   perform specific state changes or transitions based on the current mode stored at
  *   offset 0x38.
  * @end */
@@ -17,6 +17,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "console_uart_driver_ops.h"
 /* WARNING: Instruction at (ram,0x1039eb7e) overlaps instruction at (ram,0x1039eb7c)
     */
 
@@ -41,7 +42,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     if ((current_target != (uint32_t *)0x0) && (arg_ptr == (uint32_t *)0x0)) {
       current_mode = obj->field_0x38;
       if ((current_mode == (int)obj->field_0x74) && (current_target == (uint32_t *)0x1)) {
-        clear_flag_and_invoke_virtual_slot(obj->field_0x74);
+        cuart_clear_flag_and_invoke_virtual_slot(obj->field_0x74);
       }
       else if ((current_mode == (int)obj->field_0x90) && (current_target == (uint32_t *)0x1)) {
         clear_flag_and_invoke_virtual_10407630(obj->field_0x90);
@@ -96,7 +97,7 @@ uint32_t gate_1039ed32(cls_10564150 *obj, uint32_t cmd_code, uint32_t *arg_ptr)
     if (obj->field_0xd6 == '\0') {
       return 1;
     }
-    store_pointer_at_offset_0x44(obj->field_0x8c, arg_ptr);
+    cuart_store_pointer_at_offset_0x44(obj->field_0x8c, arg_ptr);
     obj->field_0x48 = 0x65;
     bit = 0x8000000;
     break;

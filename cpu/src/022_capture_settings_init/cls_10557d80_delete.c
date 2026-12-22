@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "console_uart_driver_ops.h"
 
 void cls_10557d80_delete(cls_10557d80 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_10557d80 *)0x0) {
     param_1->field_0x0 = (uint)&DAT_10557d80/*ROM*/;
-    cls_1056b154_delete((cls_1056b154 *)&param_1->field_0x21c,2);
+    cuart_cls_1056b154_delete((cls_1056b154 *)&param_1->field_0x21c,2);
     cls_105590b8_delete((cls_105590b8 *)&param_1->field_0x170,2);
     cls_10559448_delete((cls_10559448 *)&param_1->field_0xe4,2);
     cls_105592e8_delete((cls_105592e8 *)&param_1->field_0x74,2);

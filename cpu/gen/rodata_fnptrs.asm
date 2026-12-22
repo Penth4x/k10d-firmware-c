@@ -4122,11 +4122,11 @@
 	.SECTION	FP_10566750, CONST, LOCATE=0x10566750
 	.DATA.L	_empty_stub_1039fdb6
 	.SECTION	FP_10566758, CONST, LOCATE=0x10566758
-	.DATA.L	_dispatch_event_with_state_flag
+	.DATA.L	_cuart_dispatch_event_with_state_flag
 	.SECTION	FP_10566760, CONST, LOCATE=0x10566760
-	.DATA.L	_dispatch_event_if_flag_clear_103b68e6
+	.DATA.L	_cuart_dispatch_event_if_flag_clear_103b68e6
 	.SECTION	FP_10566768, CONST, LOCATE=0x10566768
-	.DATA.L	_instantiate_object_graph
+	.DATA.L	_cuart_instantiate_object_graph
 	.SECTION	FP_10566770, CONST, LOCATE=0x10566770
 	.DATA.L	_init_subobject_at_offset_8
 	.SECTION	FP_10566778, CONST, LOCATE=0x10566778
@@ -4134,25 +4134,25 @@
 	.SECTION	FP_10566780, CONST, LOCATE=0x10566780
 	.DATA.L	_call_helper_with_offset_pointer_1039fcea
 	.SECTION	FP_10566788, CONST, LOCATE=0x10566788
-	.DATA.L	_initialize_ui_menu_item
+	.DATA.L	_cuart_initialize_ui_menu_item
 	.SECTION	FP_10566790, CONST, LOCATE=0x10566790
 	.DATA.L	_call_helper_with_offset_pointer_1039fd48
 	.SECTION	FP_10566798, CONST, LOCATE=0x10566798
-	.DATA.L	_call_single_helper_103b692e
+	.DATA.L	_cuart_call_single_helper_103b692e
 	.SECTION	FP_105667a0, CONST, LOCATE=0x105667a0
-	.DATA.L	_FUN_103b6408
+	.DATA.L	_cuart_FUN_103b6408
 	.SECTION	FP_105667a8, CONST, LOCATE=0x105667a8
-	.DATA.L	_init_object_and_call_helpers
+	.DATA.L	_cuart_init_object_and_call_helpers
 	.SECTION	FP_105667b0, CONST, LOCATE=0x105667b0
 	.DATA.L	_call_helper_with_offset_eight_1039fd9e
 	.SECTION	FP_105667b8, CONST, LOCATE=0x105667b8
 	.DATA.L	_invoke_virtual_slot_14_1039fdf8
 	.SECTION	FP_105667c0, CONST, LOCATE=0x105667c0
-	.DATA.L	_clear_flag_and_invoke_virtual_103b7586
+	.DATA.L	_cuart_clear_flag_and_invoke_virtual_103b7586
 	.SECTION	FP_105667d0, CONST, LOCATE=0x105667d0
-	.DATA.L	_cls_10566724_delete
+	.DATA.L	_cuart_cls_10566724_delete
 	.SECTION	FP_105667d8, CONST, LOCATE=0x105667d8
-	.DATA.L	_clear_flag_and_invoke_virtual_103b7586
+	.DATA.L	_cuart_clear_flag_and_invoke_virtual_103b7586
 	.SECTION	FP_1056aca0, CONST, LOCATE=0x1056aca0
 	.DATA.L	_return_0_stub_1039fdae
 	.SECTION	FP_1056aca8, CONST, LOCATE=0x1056aca8
@@ -4162,11 +4162,11 @@
 	.SECTION	FP_1056acb8, CONST, LOCATE=0x1056acb8
 	.DATA.L	_empty_stub_1039fdb6
 	.SECTION	FP_1056acc0, CONST, LOCATE=0x1056acc0
-	.DATA.L	_dispatch_mode_event_by_state
+	.DATA.L	_cuart_dispatch_mode_event_by_state
 	.SECTION	FP_1056acc8, CONST, LOCATE=0x1056acc8
-	.DATA.L	_dispatch_state_event_by_id_103b84ce
+	.DATA.L	_cuart_dispatch_state_event_by_id_103b84ce
 	.SECTION	FP_1056acd0, CONST, LOCATE=0x1056acd0
-	.DATA.L	_build_object_tree_with_18_nodes
+	.DATA.L	_cuart_build_object_tree_with_18_nodes
 	.SECTION	FP_1056acd8, CONST, LOCATE=0x1056acd8
 	.DATA.L	_init_subobject_at_offset_8
 	.SECTION	FP_1056ace0, CONST, LOCATE=0x1056ace0
@@ -4174,19 +4174,19 @@
 	.SECTION	FP_1056ace8, CONST, LOCATE=0x1056ace8
 	.DATA.L	_call_helper_with_offset_pointer_1039fcea
 	.SECTION	FP_1056acf0, CONST, LOCATE=0x1056acf0
-	.DATA.L	_show_status_message
+	.DATA.L	_cuart_show_status_message
 	.SECTION	FP_1056acf8, CONST, LOCATE=0x1056acf8
 	.DATA.L	_call_helper_with_offset_pointer_1039fd48
 	.SECTION	FP_1056ad00, CONST, LOCATE=0x1056ad00
 	.DATA.L	_invoke_virtual_slot_two_1039fd58
 	.SECTION	FP_1056ad08, CONST, LOCATE=0x1056ad08
-	.DATA.L	_check_state_and_dispatch_event
+	.DATA.L	_cuart_check_state_and_dispatch_event
 	.SECTION	FP_1056ad10, CONST, LOCATE=0x1056ad10
-	.DATA.L	_call_single_helper_103b7eb8
+	.DATA.L	_cuart_call_single_helper_103b7eb8
 	.SECTION	FP_1056ad18, CONST, LOCATE=0x1056ad18
 	.DATA.L	_call_helper_with_offset_eight_1039fd9e
 	.SECTION	FP_1056ad20, CONST, LOCATE=0x1056ad20
-	.DATA.L	_dispatch_mode_change_event_103b8432
+	.DATA.L	_cuart_dispatch_mode_change_event_103b8432
 	.SECTION	FP_1056b168, CONST, LOCATE=0x1056b168
 	.DATA.L	_ui_screen_get_visible_byte
 	.SECTION	FP_1056b170, CONST, LOCATE=0x1056b170
@@ -4216,9 +4216,9 @@
 	.SECTION	FP_1056b1d0, CONST, LOCATE=0x1056b1d0
 	.DATA.L	_empty_stub_1038e7be
 	.SECTION	FP_1056b1d8, CONST, LOCATE=0x1056b1d8
-	.DATA.L	_create_and_register_ten_objects
+	.DATA.L	_cuart_create_and_register_ten_objects
 	.SECTION	FP_1056b1e8, CONST, LOCATE=0x1056b1e8
-	.DATA.L	_cls_1056b154_delete
+	.DATA.L	_cuart_cls_1056b154_delete
 	.SECTION	FP_1056b1f0, CONST, LOCATE=0x1056b1f0
 	.DATA.L	_ui_screen_stub_true
 	.SECTION	FP_1056b1f8, CONST, LOCATE=0x1056b1f8
@@ -4226,15 +4226,15 @@
 	.SECTION	FP_1056b200, CONST, LOCATE=0x1056b200
 	.DATA.L	_ui_screen_invalidate_event_ctx
 	.SECTION	FP_1056b210, CONST, LOCATE=0x1056b210
-	.DATA.L	_cls_1056b154_delete
+	.DATA.L	_cuart_cls_1056b154_delete
 	.SECTION	FP_1056b218, CONST, LOCATE=0x1056b218
 	.DATA.L	_ui_screen_stub_true_noarg
 	.SECTION	FP_1056b220, CONST, LOCATE=0x1056b220
 	.DATA.L	_ui_request_dispatch
 	.SECTION	FP_10594c78, CONST, LOCATE=0x10594c78
-	.DATA.L	_empty_stub_103b8a74
+	.DATA.L	_cuart_empty_stub_103b8a74
 	.SECTION	FP_10594c80, CONST, LOCATE=0x10594c80
-	.DATA.L	_return_1_stub_103b8a8a
+	.DATA.L	_cuart_return_1_stub_103b8a8a
 	.SECTION	FP_10594c88, CONST, LOCATE=0x10594c88
 	.DATA.L	_invoke_virtual_method_on_object_10427008
 	.SECTION	FP_10594c90, CONST, LOCATE=0x10594c90
@@ -4262,9 +4262,9 @@
 	.SECTION	FP_10594ce8, CONST, LOCATE=0x10594ce8
 	.DATA.L	_process_event_with_setting_check
 	.SECTION	FP_10594cf0, CONST, LOCATE=0x10594cf0
-	.DATA.L	_return_1_stub_103b8a76
+	.DATA.L	_cuart_return_1_stub_103b8a76
 	.SECTION	FP_10594cf8, CONST, LOCATE=0x10594cf8
-	.DATA.L	_FUN_103b8a7a
+	.DATA.L	_cuart_FUN_103b8a7a
 	.SECTION	FP_10594d00, CONST, LOCATE=0x10594d00
 	.DATA.L	_set_flag_at_offset_0x48_103b8aa8
 	.SECTION	FP_10594d08, CONST, LOCATE=0x10594d08
@@ -4276,13 +4276,13 @@
 	.SECTION	FP_10594d20, CONST, LOCATE=0x10594d20
 	.DATA.L	_select_value_by_flag_and_call
 	.SECTION	FP_10594d30, CONST, LOCATE=0x10594d30
-	.DATA.L	_cls_10594c54_delete
+	.DATA.L	_cuart_cls_10594c54_delete
 	.SECTION	FP_10594d38, CONST, LOCATE=0x10594d38
-	.DATA.L	_return_1_stub_103b8a76
+	.DATA.L	_cuart_return_1_stub_103b8a76
 	.SECTION	FP_10594d40, CONST, LOCATE=0x10594d40
-	.DATA.L	_FUN_103b8a7a
+	.DATA.L	_cuart_FUN_103b8a7a
 	.SECTION	FP_10594d50, CONST, LOCATE=0x10594d50
-	.DATA.L	_cls_10594c54_delete
+	.DATA.L	_cuart_cls_10594c54_delete
 	.SECTION	FP_10594d58, CONST, LOCATE=0x10594d58
 	.DATA.L	_set_flag_at_offset_0x48_103b8aa8
 	.SECTION	FP_10594d60, CONST, LOCATE=0x10594d60
@@ -4292,17 +4292,17 @@
 	.SECTION	FP_10594d70, CONST, LOCATE=0x10594d70
 	.DATA.L	_empty_stub_103b8ac2
 	.SECTION	FP_10594d80, CONST, LOCATE=0x10594d80
-	.DATA.L	_cls_10594c54_delete
+	.DATA.L	_cuart_cls_10594c54_delete
 	.SECTION	FP_10594d88, CONST, LOCATE=0x10594d88
 	.DATA.L	_loop_virtual_ops_on_object
 	.SECTION	FP_10594d98, CONST, LOCATE=0x10594d98
-	.DATA.L	_cls_10594c54_delete
+	.DATA.L	_cuart_cls_10594c54_delete
 	.SECTION	FP_10594da0, CONST, LOCATE=0x10594da0
-	.DATA.L	_return_1_stub_103b8a8a
+	.DATA.L	_cuart_return_1_stub_103b8a8a
 	.SECTION	FP_10594da8, CONST, LOCATE=0x10594da8
 	.DATA.L	_invoke_virtual_method_on_object_10427008
 	.SECTION	FP_10594db8, CONST, LOCATE=0x10594db8
-	.DATA.L	_cls_10594c54_delete
+	.DATA.L	_cuart_cls_10594c54_delete
 	.SECTION	FP_10594dc0, CONST, LOCATE=0x10594dc0
 	.DATA.L	_invoke_virtual_slot_8_103b915a
 	.SECTION	FP_10594dc8, CONST, LOCATE=0x10594dc8
@@ -4316,7 +4316,7 @@
 	.SECTION	FP_10594de8, CONST, LOCATE=0x10594de8
 	.DATA.L	_process_event_with_setting_check
 	.SECTION	FP_10594df8, CONST, LOCATE=0x10594df8
-	.DATA.L	_cls_10594c54_delete
+	.DATA.L	_cuart_cls_10594c54_delete
 	.SECTION	FP_10594e00, CONST, LOCATE=0x10594e00
 	.DATA.L	_select_value_by_flag_and_call
 	.SECTION	FP_10594ecc, CONST, LOCATE=0x10594ecc

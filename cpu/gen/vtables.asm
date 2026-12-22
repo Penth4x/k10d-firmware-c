@@ -641,30 +641,30 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_10566724_delete
+	.DATA.L	_cuart_cls_10566724_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_state_transition_103b6492
+	.DATA.L	_cuart_dispatch_state_transition_103b6492
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_mode_change_event_103b65d0
+	.DATA.L	_cuart_dispatch_mode_change_event_103b65d0
 	.SECTION	VT_1056ac8c, CONST, LOCATE=0x1056ac8c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1056ac8c_delete
+	.DATA.L	_cuart_cls_1056ac8c_delete
 	.SECTION	VT_1056b154, CONST, LOCATE=0x1056b154
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1056b154_delete
+	.DATA.L	_cuart_cls_1056b154_delete
 	.SECTION	VT_10594c54, CONST, LOCATE=0x10594c54
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_10594c54_delete
+	.DATA.L	_cuart_cls_10594c54_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_subfields_103b8a18
+	.DATA.L	_cuart_init_object_subfields_103b8a18
 	.DATA.L	0x00000000
-	.DATA.L	_copy_word_from_helper
+	.DATA.L	_cuart_copy_word_from_helper
 	.SECTION	VT_10594e04, CONST, LOCATE=0x10594e04
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "img_proc_subsys_mgr.h"
+#include "console_uart_driver_ops.h"
 
 uint32_t init_twelve_subobjects(cls_10564150 *param_1, uint32_t param_2, uint32_t param_3, uint32_t param_4)
 {
@@ -100,7 +101,7 @@ uint32_t init_twelve_subobjects(cls_10564150 *param_1, uint32_t param_2, uint32_
   pcVar9 = (cls_10566724 *)heap_alloc((void *)0x60);
   param_1->field_0x74 = (uintptr_t)(pcVar9);
   if (pcVar9 != (cls_10566724 *)0x0) {
-    cls_10566724_new(pcVar9);
+    cuart_cls_10566724_new(pcVar9);
     pcVar9->field_0x38 = param_1->field_0x9c;
     pcVar9->field_0x3c = (int)puVar1;
     *(uint32_t *)(param_1->field_0x74 + 0x28) = param_1->field_0xbc;
@@ -166,7 +167,7 @@ uint32_t init_twelve_subobjects(cls_10564150 *param_1, uint32_t param_2, uint32_
   pcVar15 = (cls_1056ac8c *)heap_alloc((void *)0x48);
   param_1->field_0x8c = (uintptr_t)(pcVar15);
   if (pcVar15 != (cls_1056ac8c *)0x0) {
-    cls_1056ac8c_new(pcVar15);
+    cuart_cls_1056ac8c_new(pcVar15);
     pcVar15->field_0x38 = param_1->field_0x9c;
     pcVar15->field_0x3c = (int)&param_1->field_0xa0;
     *(uint32_t *)(param_1->field_0x8c + 0x28) = param_1->field_0xbc;

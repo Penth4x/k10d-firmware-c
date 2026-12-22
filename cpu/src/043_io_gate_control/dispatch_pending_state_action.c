@@ -10,7 +10,7 @@
  *   0x38 against values stored at offsets 0x74, 0x90, and 0x78. Depending on which match
  *   occurs, it calls a virtual method (slot 3) on the object at offset 0x2c with arguments
  *   0x130068 and 2, then calls one of three specific functions
- *   (dispatch_virtual_event_with_flag, notify_object_event_if_active, or
+ *   (cuart_dispatch_virtual_event_with_flag, notify_object_event_if_active, or
  *   register_menu_item_on_state_change) with the matched value, and finally calls the
  *   virtual method again with 0. The function always concludes by calling virtual method
  *   slot 2 on the object at offset 0x30 with arguments 0x1170005 and 0.
@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "console_uart_driver_ops.h"
 
 /* WARNING: Instruction at (ram,0x1039f4dc) overlaps instruction at (ram,0x1039f4da)
     */
@@ -34,7 +35,7 @@ void dispatch_pending_state_action(int param_1)
       iVar1 = **(int **)(param_1 + 0x2c);
       (((vtbl_entry*)(iVar1))[3].fn)
                 ((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar1))[3].adj,0x130068,2);
-      dispatch_virtual_event_with_flag(*(uint32_t *)(param_1 + 0x74));
+      cuart_dispatch_virtual_event_with_flag(*(uint32_t *)(param_1 + 0x74));
       iVar1 = **(int **)(param_1 + 0x2c);
       (((vtbl_entry*)(iVar1))[3].fn)
                 ((int)*(int **)(param_1 + 0x2c) + (int)((vtbl_entry*)(iVar1))[3].adj,0x130068,0);

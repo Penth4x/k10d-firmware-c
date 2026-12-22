@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "console_uart_driver_ops.h"
 
 cls_10557c88 * cls_10557d80_new(cls_10557d80 *param_1)
 
@@ -27,7 +28,7 @@ cls_10557c88 * cls_10557d80_new(cls_10557d80 *param_1)
     cls_105592e8_new((cls_105592e8 *)&((cls_10557c88 *)param_1)->field_0x74);
     cls_10559448_new((cls_10559448 *)&((cls_10557c88 *)param_1)->field149_0xe4);
     cls_105590b8_new((cls_105590b8 *)&((cls_10557c88 *)param_1)->field277_0x170);
-    cls_1056b154_new((cls_1056b154 *)&((cls_10557c88 *)param_1)->field_0x21c);
+    cuart_cls_1056b154_new((cls_1056b154 *)&((cls_10557c88 *)param_1)->field_0x21c);
     param_1->field_0x244 = 0x0;
     param_1->field_0x248 = 0x0;
     *(uint32_t *)((uint8_t *)param_1 + 0x24c) = 0x0;

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "console_uart_driver_ops.h"
 
 /* WARNING: Instruction at (ram,0x1039f89e) overlaps instruction at (ram,0x1039f89c)
     */
@@ -138,7 +139,7 @@ void update_mode_transition_flags(int param_1,void *param_2)
     }
     if (*(int *)(param_1 + 0x38) == *(int *)(param_1 + 0x74)) {
       *(uint *)(param_1 + 0x50) = *(uint *)(param_1 + 0x50) | 2;
-      iVar3 = register_menu_item_if_enabled_103b69aa(*(uint32_t *)(param_1 + 0x74));
+      iVar3 = cuart_register_menu_item_if_enabled_103b69aa(*(uint32_t *)(param_1 + 0x74));
       if (iVar3 != 0) {
         *(uint *)(param_1 + 0x50) = *(uint *)(param_1 + 0x50) | 8;
       }

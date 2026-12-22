@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "console_uart_driver_ops.h"
 
 /* WARNING: Instruction at (ram,0x103a01bc) overlaps instruction at (ram,0x103a01ba)
     */
@@ -430,38 +431,38 @@ void step_metering_zone_counters(cls_10564530 *param_1,int param_2,uint32_t para
     break;
   default:
   }
-  empty_noop_stub_103b88d2();
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   *puVar16 = (uint)(ushort)param_1->field_0x56;
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   *puVar16 = (uint)(ushort)param_1->field_0x5a;
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   *puVar16 = (uint)(ushort)param_1->field_0x5e;
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   *puVar16 = (uint)(ushort)param_1->field_0x62;
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   *puVar16 = (uint)(ushort)param_1->field_0x66;
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   *puVar16 = (uint)(ushort)param_1->field_0x6a;
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   uVar10 = param_1->field_0x70;
   uVar8 = param_1->field_0x72;
   *puVar16 = (uint)(ushort)param_1->field_0x6e;
   puVar16[1] = (uint)uVar10;
   puVar16[2] = (uint)uVar8;
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   uVar10 = param_1->field_0x78;
   uVar8 = param_1->field_0x7a;
   *puVar16 = (uint)(ushort)param_1->field_0x76;
   puVar16[1] = (uint)uVar10;
   puVar16[2] = (uint)uVar8;
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   uVar10 = param_1->field_0x80;
   uVar8 = param_1->field_0x82;
   *puVar16 = (uint)(ushort)param_1->field_0x7e;
   puVar16[1] = (uint)uVar10;
   puVar16[2] = (uint)uVar8;
-  empty_noop_stub_103b88d2();
-  empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
+  cuart_empty_noop_stub_103b88d2();
   return;
 }
