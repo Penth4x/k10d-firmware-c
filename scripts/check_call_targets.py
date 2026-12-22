@@ -142,6 +142,28 @@ def _extents_bounded(addrs: dict, boundary_vas: list, tsv_end_map: dict = None,
     return out
 
 
+def _is_push_run_split(stock_bytes: bytes, s: int, real_vas: set, base: int = 0x10000000) -> bool:
+    """True when a real C/asm function starts at r, s - 8 <= r < s, and every halfword in [r, s) is a
+    register push (`st Ri,@-r15` 0x17 0x0i, `stm0` 0x8E, `stm1` 0x8F): the catalog entry at s is the
+    same function seen after its pushes, e.g. 0x1053ab02 `st r8,@-r15` -> 0x1053ab04, and 0x1053ed6c
+    `stm0; stm1` -> 0x1053ed70.  Bounding r's extent at s would cut it to 2-4 bytes and hide every
+    stock callee."""
+    for r in range(s - 2, s - 10, -2):
+        if r not in real_vas:
+            continue
+        ok = True
+        for q in range(r, s, 2):
+            o = q - base
+            if not (0 <= o and o + 2 <= len(stock_bytes)):
+                ok = False; break
+            hi, lo = stock_bytes[o], stock_bytes[o + 1]
+            if not ((hi == 0x17 and lo < 0x10) or hi in (0x8E, 0x8F)):
+                ok = False; break
+        if ok:
+            return True
+    return False
+
+
 def _filter_tsv_interior_ghosts(tsv_ranges: list, real_vas: set, stock_bytes: bytes,
                                 base: int = 0x10000000) -> set:
     """Return stock_functions.tsv start VAs excluding Ghidra split-prologue and
@@ -162,9 +184,8 @@ def _filter_tsv_interior_ghosts(tsv_ranges: list, real_vas: set, stock_bytes: by
             if s <= max_end:
                 if 0 <= off + 2 <= len(stock_bytes) and not _is_fr30_prologue(stock_bytes[off], stock_bytes[off + 1]):
                     is_ghost = True
-            if not is_ghost and (s - 2) in real_vas and 2 <= off <= len(stock_bytes):
-                if stock_bytes[off - 2] == 0x17 and stock_bytes[off - 1] == 0x04:
-                    is_ghost = True
+            if not is_ghost:
+                is_ghost = _is_push_run_split(stock_bytes, s, real_vas, base)
         if not is_ghost:
             kept.add(s)
         if e > max_end:
@@ -1091,7 +1112,23 @@ def run_self_test(repo: Path):
     assert not _is_shared_epilogue(bytes(ep21), 0x1045C290 + 0x2C, base=0x1045C290), "general st Ri,@-r15 push falsely flagged as shared epilogue"
     assert not _is_shared_epilogue(bytes(ep21), 0x1045C290 + 0x34, base=0x1045C290), "4-byte copop payload 0x8c falsely flagged as ldm0"
 
-    print("check_call_targets --self-test: PASS (21/21: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard + spilled-pointer ld widening guard + shared-epilogue push-entry/multi-word/call-site guard)")
+    # 22. Push-run catalog split: stock_functions.tsv lists the same function twice, once at the C
+    #     entry and once after its register pushes (0x1053ab02 `st r8,@-r15` -> 0x1053ab04;
+    #     0x1053ed6c `stm0; stm1` -> 0x1053ed70).  The later start must be a ghost, or the real
+    #     function's extent is cut to 2-4 bytes and every stock callee disappears.  A push run
+    #     longer than 8 bytes, or one containing a non-push, must not qualify.
+    gh = bytearray(0x40)
+    gh[0x00:0x06] = bytes([0x17, 0x08, 0x17, 0x81, 0x0F, 0x01])              # st r8; st rp; enter
+    gh[0x10:0x18] = bytes([0x8E, 0x0D, 0x8F, 0xF0, 0x17, 0x81, 0x0F, 0xB0])  # stm0; stm1; st rp; enter
+    gh[0x20:0x26] = bytes([0x17, 0x08, 0x9B, 0x00, 0x17, 0x81])              # st r8; <non-push>; st rp
+    B = 0x1053AB02
+    kept = _filter_tsv_interior_ghosts([(B, B + 0x9D), (B + 2, B + 0x9D), (B + 0x10, B + 0x1F), (B + 0x14, B + 0x1F),
+                                        (B + 0x20, B + 0x2F), (B + 0x24, B + 0x2F)],
+                                       {B, B + 0x10, B + 0x20}, bytes(gh), base=B)
+    assert B + 2 not in kept and B + 0x14 not in kept, f"push-run split ghosts kept: {sorted(hex(x) for x in kept)}"
+    assert B + 0x24 in kept, "a split after a non-push instruction must stay a boundary"
+
+    print("check_call_targets --self-test: PASS (22/22: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard + spilled-pointer ld widening guard + shared-epilogue push-entry/multi-word/call-site guard)")
     return 0
 
 
