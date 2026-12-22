@@ -17,7 +17,7 @@
 # held by another helper-run gate is refused (exit 75) instead of queued.
 #
 # Environment:
-#   K10D_GATE_SLOTS  number of slots (default 2)
+#   K10D_GATE_SLOTS  number of slots (default 3; safe with 21s/0.5GB cached fdiff)
 #   K10D_GATE_LOCK   lock-path prefix (default /tmp/k10d_heavy_gate): slot 0 = <prefix>.lock,
 #                    slot i = <prefix>_<i>.lock, output-directory locks = <prefix>_out_<name>.lock
 #
@@ -25,7 +25,7 @@
 set -u
 
 PREFIX="${K10D_GATE_LOCK:-/tmp/k10d_heavy_gate}"
-SLOTS="${K10D_GATE_SLOTS:-2}"
+SLOTS="${K10D_GATE_SLOTS:-3}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 export K10D_ETR="${K10D_ETR:-$SCRIPT_DIR/etr.py}"
 
