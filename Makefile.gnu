@@ -233,6 +233,10 @@ check-self-add:
 	@echo "Checking for GCC backend bug pattern (ldi negative-constant + self-add)..."
 	@python3 scripts/check_self_add.py $(OUT)/firmware_gnu.elf
 
+.PHONY: print-cflags
+print-cflags:
+	@printf '%s\n' "$(CFLAGS)"
+
 # Include GCC -MMD -MP header dependency files for every C object (-MF $@.d -> <obj>.o.d).
 DEPS := $(addsuffix .d,$(COBJS))
 -include $(DEPS)
