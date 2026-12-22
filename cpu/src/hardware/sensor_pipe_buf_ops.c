@@ -25,6 +25,7 @@
 #include "lib911_fcmp.h"
 #include "sensor_pipe_cmd_ops.h"
 #include "imaging_ctx_ops.h"
+#include "viewport_crop_ops.h"
 
 /* @k10d cls_105b9574_delete @ 0x104c438a
  * name: verified (structural evidence: stores vtable 0x105b9574 to *this; heap_free(this) under (param_2 & 1))

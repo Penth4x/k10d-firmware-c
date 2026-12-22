@@ -2640,15 +2640,6 @@ uint64_t isr_vec31_periph(void);
 uint64_t isr_stub_vec41_maintimer(void);
 void gui_container_init_glyph_list(void);
 void call_two_helpers_on_field_104b59c8(int param_1,uint32_t param_2,uint32_t param_3);
-int configure_viewport_transform_params(int param_1,uint32_t *param_2,int param_3,uint8_t *param_4,int param_5,
-                int param_6);
-int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int param_3,int param_4,uint32_t param_5,
-                int param_6);
-int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int param_4,int param_5,int param_6);
-uint32_t process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4,int param_5,int param_6);
-void clamp_crop_to_sensor_bounds(uint32_t param_1,int param_2,uint param_3,uint param_4,ushort *param_5,
-                 ushort *param_6,uint *param_7,uint *param_8);
-int copy_two_region_blocks(int param_1,int param_2,void *param_3,int param_4);
 uint32_t write_setting_pair_by_id(int param_1,int param_2,uint param_3,uint param_4);
 uint32_t compute_and_store_setting_value_104d3e0a(int param_1,uint param_2);
 uint32_t write_setting_from_index(int param_1,int param_2,uint param_3);
