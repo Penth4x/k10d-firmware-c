@@ -144,19 +144,27 @@ def _extents_bounded(addrs: dict, boundary_vas: list, tsv_end_map: dict = None,
 
 def _filter_tsv_interior_ghosts(tsv_ranges: list, real_vas: set, stock_bytes: bytes,
                                 base: int = 0x10000000) -> set:
-    """Return stock_functions.tsv start VAs excluding Ghidra mid-instruction
-    interior ghosts (entries strictly inside an enclosing TSV function's
-    [start, end] range, absent from C/cpu-gen-asm/lib911 real_vas, and not
-    starting with an FR30 function prologue -- e.g. 0x10470978 inside
-    svc_lens_cpu_fw_update 0x10470808..0x104709dd)."""
+    """Return stock_functions.tsv start VAs excluding Ghidra split-prologue and
+    mid-instruction interior ghosts:
+    (a) entries strictly inside an enclosing TSV function's [start, end] range,
+        absent from C/cpu-gen-asm/lib911 real_vas, and not starting with an FR30
+        function prologue -- e.g. 0x10470978 inside svc_lens_cpu_fw_update;
+    (b) Softune sret-prologue splits where a real C/asm function at (s - 2)
+        begins with 2-byte `st r4, @-r15` (0x17 0x04) falling directly into
+        `st rp, @-r15` at `s` (absent from real_vas) -- e.g. 0x10520d1a/0x10520d1c
+        (copy_stack_bytes_via_helper) and 18 other sret functions in stock."""
     kept = set()
     max_end = -1
     for s, e in sorted(tsv_ranges, key=lambda r: (r[0], -r[1])):
         is_ghost = False
-        if s <= max_end and s not in real_vas:
+        if s not in real_vas:
             off = s - base
-            if 0 <= off + 2 <= len(stock_bytes) and not _is_fr30_prologue(stock_bytes[off], stock_bytes[off + 1]):
-                is_ghost = True
+            if s <= max_end:
+                if 0 <= off + 2 <= len(stock_bytes) and not _is_fr30_prologue(stock_bytes[off], stock_bytes[off + 1]):
+                    is_ghost = True
+            if not is_ghost and (s - 2) in real_vas and 2 <= off <= len(stock_bytes):
+                if stock_bytes[off - 2] == 0x17 and stock_bytes[off - 1] == 0x04:
+                    is_ghost = True
         if not is_ghost:
             kept.add(s)
         if e > max_end:
@@ -666,7 +674,22 @@ def run_self_test(repo: Path):
     assert te_comp_init == 0x80
     assert _extend_stock_extent(bytes(rom_ret), 0x10000000, te_comp_init, svas, base=0x10000000) == 0x170
 
-    print("check_call_targets --self-test: PASS (13/13: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound)")
+    # 14. Softune sret-prologue split ghost guard (st r4,@-r15 at s-2 followed by
+    # Ghidra TSV entry at s absent from real_vas, e.g. 0x10520d1a/0x10520d1c).
+    sret_rom = bytearray(0x60)
+    sret_rom[0x00:0x02] = bytes([0x17, 0x04])  # st r4, @-r15
+    sret_rom[0x02:0x04] = bytes([0x17, 0x81])  # st rp, @-r15
+    sret_rom[0x04:0x06] = bytes([0x0F, 0x05])  # enter 0x14
+    sret_rom[0x50:0x52] = bytes([0x97, 0x20])  # ret
+    sret_rom[0x52:0x54] = bytes([0x17, 0x81])  # next real fn: st rp, @-r15
+    sret_ranges = [(0x10520D1A, 0x10520D1B), (0x10520D1C, 0x10520D6B), (0x10520D6C, 0x10520D79)]
+    sret_kept = _filter_tsv_interior_ghosts(sret_ranges, {0x10520D1A, 0x10520D6C}, bytes(sret_rom), base=0x10520D1A)
+    assert 0x10520D1C not in sret_kept and 0x10520D1A in sret_kept and 0x10520D6C in sret_kept, f"sret split ghost not filtered: {sret_kept}"
+    # Guard: if 0x10520D1C IS itself in real_vas (genuine entry), keep it!
+    sret_real = _filter_tsv_interior_ghosts(sret_ranges, {0x10520D1A, 0x10520D1C, 0x10520D6C}, bytes(sret_rom), base=0x10520D1A)
+    assert 0x10520D1C in sret_real, f"real entry wrongly filtered: {sret_real}"
+
+    print("check_call_targets --self-test: PASS (14/14: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard)")
     return 0
 
 
