@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "exif_subifd_tag_entry.h"
 #include "exif_ifd_table.h"
 #include "tiff_byte_order_util.h"
@@ -363,7 +364,7 @@ int jpeg_exif_reader_walk_ifds(JpegExifReader *self, int param_2)
   int iVar2;
   int iVar3;
   
-  uVar1 = get_or_create_singleton_object_10516ff2();
+  uVar1 = (uint32_t)(uintptr_t)exif_pef_factory_get_instance();
   iVar2 = tiff_header_reader_read_ifd0((TiffHeaderReader *)(uintptr_t)((char *)&self->ifd_walker), (int *)&self->tiff_io, uVar1);
   iVar3 = 0;
   if (iVar2 != 0) {

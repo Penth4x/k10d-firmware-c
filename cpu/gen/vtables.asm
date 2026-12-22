@@ -8679,26 +8679,26 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d6484_delete
+	.DATA.L	_exif_pef_factory_delete
 	.DATA.L	0x00000000
 	.DATA.L	_return_one_stub_10517024
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot5_with_branch
+	.DATA.L	_exif_pef_factory_create_tag
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_param_by_range
+	.DATA.L	_exif_pef_factory_lookup_spec
 	.SECTION	VT_105d6524, CONST, LOCATE=0x105d6524
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d6524_delete
+	.DATA.L	_exif_dng_tag_factory_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_helper_result_at_offset_four
+	.DATA.L	_exif_dng_tag_factory_init
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_three_10517564
+	.DATA.L	_exif_dng_tag_factory_create_tag
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_3_or_call_helper
+	.DATA.L	_exif_dng_tag_factory_lookup_spec
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_5_on_member
+	.DATA.L	_exif_dng_tag_factory_is_subifd_tag
 	.SECTION	VT_105d6574, CONST, LOCATE=0x105d6574
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -7,6 +7,7 @@
 #include "globals.h"
 #include "structs.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "object_base.h"
 #include "rtos_task.h"
 #include "ui_screen_base.h"

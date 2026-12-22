@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "exif_gui_font_ops.h"
 #include "object_base.h"
 #include "rtos_task.h"

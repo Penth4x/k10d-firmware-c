@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "ae_metering_sensor_ops.h"
 #include "display_channel_manager.h"
 #include "rtos_mutex.h"
@@ -427,7 +428,7 @@ int allocate_and_bind_resource(int param_1,int param_2)
   int iVar2;
   int iVar3;
   
-  uVar1 = get_or_init_singleton_object_10517512();
+  uVar1 = (uint32_t)(uintptr_t)exif_dng_tag_factory_get_instance();
   iVar2 = tiff_header_reader_read_ifd0((TiffHeaderReader *)(uintptr_t)((char *)(param_1 + 0x3c)),(int *)(param_1 + 0x14),(uint32_t)(uVar1));
   iVar3 = 0;
   if (iVar2 != 0) {
@@ -1096,97 +1097,68 @@ void clear_five_word_fields(cls_105d6608 *param_1)
   return;
 }
 
-/* @k10d cls_105d6484_delete @ 0x105174dc
- * name: verified (structural evidence: stores vtable 0x105d6484 to *this; heap_free(this) under (param_2 & 1))
- * unit: 274_ae_param_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105d6484 (vtable 0x105d6484): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105d6484 to *this; heap_free(this) under (param_2 & 1)
+/* @k10d exif_pef_factory_delete @ 0x105174dc
+ * name: verified (ExifPefTagFactory deleting destructor, vtable 0x105d6484)
+ * unit: ae_param_mgr
  * @end */
-
-void cls_105d6484_delete(cls_105d6484 *param_1,uint param_2)
-
+void exif_pef_factory_delete(ExifPefTagFactory *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d6484 *)0x0) {
-    *(uint32_t *)&param_1->field_0x0 = (uint32_t)&DAT_105d6484/*ROM*/;
-    exif_tag_factory_base_delete((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if (self != (ExifPefTagFactory *)0) {
+        self->base.vtable = (uint32_t)(uintptr_t)&DAT_105d6484/*ROM*/;
+        exif_tag_factory_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
     }
-  }
-  return;
 }
 
-/* @k10d cls_105d6484_new @ 0x1051749a
- * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105d6484; returns param_1)
- * unit: 274_ae_param_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105d6484 (vtable 0x105d6484, 0x10 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x105d6484; returns param_1
+/* @k10d exif_pef_factory_new @ 0x1051749a
+ * name: verified (ExifPefTagFactory constructor, 0x10 bytes, vtable 0x105d6484)
+ * unit: ae_param_mgr
  * @end */
-
-cls_105b6a50 * cls_105d6484_new(cls_105d6484 *obj)
-
+ExifTagFactoryBase *exif_pef_factory_new(ExifPefTagFactory *self)
 {
-  if ((obj != (cls_105d6484 *)0x0) ||
-     (obj = (cls_105d6484 *)heap_alloc((void *)0x10), obj != (cls_105d6484 *)0x0)) {
-    
-    exif_tag_factory_base_new((ExifTagFactoryBase *)(uintptr_t)(&obj->base_105b6a50));
-    obj->field_0x0 = (uint32_t)&DAT_105d6484/*ROM*/;
-    obj->field_0x4 = 0;
-    obj->field_0x8 = 0;
-    obj->field_0xc = 0;
-  }
-  return (obj != (cls_105d6484 *)0x0) ? &obj->base_105b6a50 : (cls_105b6a50 *)0x0;
-}
-
-/* @k10d cls_105d6524_delete @ 0x10517dc4
- * name: verified (structural evidence: stores vtable 0x105d6524 to *this; heap_free(this) under (param_2 & 1))
- * unit: 274_ae_param_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105d6524 (vtable 0x105d6524): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105d6524 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_105d6524_delete(cls_105d6524 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_105d6524 *)0x0) {
-    param_1->field_0x0 = (uint32_t)&DAT_105d6524/*ROM*/;
-    exif_tag_factory_base_delete((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (ExifPefTagFactory *)0) ||
+        (self = (ExifPefTagFactory *)heap_alloc((void *)sizeof(ExifPefTagFactory)),
+         self != (ExifPefTagFactory *)0)) {
+        exif_tag_factory_base_new(&self->base);
+        self->base.vtable = (uint32_t)(uintptr_t)&DAT_105d6484/*ROM*/;
+        self->subifd_ptr = (void *)0;
+        self->exif_ifd_ptr = (void *)0;
+        self->gps_ifd_ptr = (void *)0;
     }
-  }
-  return;
+    return (self != (ExifPefTagFactory *)0) ? &self->base : (ExifTagFactoryBase *)0;
 }
 
-/* @k10d cls_105d6524_new @ 0x10517d8a
- * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x105d6524; returns param_1)
- * unit: 274_ae_param_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105d6524 (vtable 0x105d6524, 0x8 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105d6524; returns param_1
+/* @k10d exif_dng_tag_factory_delete @ 0x10517dc4
+ * name: verified (ExifDngTagFactory deleting destructor, vtable 0x105d6524)
+ * unit: ae_param_mgr
  * @end */
-
-cls_105b6a50 * cls_105d6524_new(cls_105d6524 *obj)
-
+void exif_dng_tag_factory_delete(ExifDngTagFactory *self, uint32_t flags)
 {
-  if ((obj != (cls_105d6524 *)0x0) ||
-     (obj = (cls_105d6524 *)heap_alloc((void *)8), obj != (cls_105d6524 *)0x0)) {
-    exif_tag_factory_base_new((ExifTagFactoryBase *)(uintptr_t)(&obj->base_105b6a50));
-    obj->field_0x0 = (uint32_t)&DAT_105d6524/*ROM*/;
-    obj->field_0x4 = (uint32_t)(void *)0x0;
-  }
-  return (obj != (cls_105d6524 *)0x0) ? &obj->base_105b6a50 : (cls_105b6a50 *)0x0;
+    if (self != (ExifDngTagFactory *)0) {
+        self->base.vtable = (uint32_t)(uintptr_t)&DAT_105d6524/*ROM*/;
+        exif_tag_factory_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* @k10d exif_dng_tag_factory_new @ 0x10517d8a
+ * name: verified (ExifDngTagFactory constructor, 0x08 bytes, vtable 0x105d6524)
+ * unit: ae_param_mgr
+ * @end */
+ExifTagFactoryBase *exif_dng_tag_factory_new(ExifDngTagFactory *self)
+{
+    if ((self != (ExifDngTagFactory *)0) ||
+        (self = (ExifDngTagFactory *)heap_alloc((void *)sizeof(ExifDngTagFactory)),
+         self != (ExifDngTagFactory *)0)) {
+        exif_tag_factory_base_new(&self->base);
+        self->base.vtable = (uint32_t)(uintptr_t)&DAT_105d6524/*ROM*/;
+        self->pef_factory = (ExifPefTagFactory *)0;
+    }
+    return (self != (ExifDngTagFactory *)0) ? &self->base : (ExifTagFactoryBase *)0;
 }
 
 /* @k10d cls_105d6574_delete @ 0x10517e94
@@ -3105,40 +3077,32 @@ LAB_105173fe:
   return uVar1;
 }
 
-/* @k10d dispatch_param_by_range @ 0x1051707a
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 274_ae_param_manager (unit names are model-proposed)
+/* @k10d exif_pef_factory_lookup_spec @ 0x1051707a
+ * name: verified (ExifPefTagFactory vslot 4: dispatch TIFF/EXIF tag ID range to spec builder)
+ * unit: ae_param_mgr
  * @end */
-
-uint32_t dispatch_param_by_range(cls_105d6484 *param_1,uint param_2)
-
+uint32_t exif_pef_factory_lookup_spec(ExifPefTagFactory *self, uint32_t tag_id)
 {
-  uint32_t uVar1;
-  
-  uVar1 = 0;
-  if ((int)param_2 < 0x100) {
-    uVar1 = construct_specialized_object((uint)param_1,param_2);
-  }
-  else if ((int)param_2 < 0x200) {
-    uVar1 = dispatch_event_to_class_ctor((uint)param_1,param_2);
-  }
-  else if ((int)param_2 < 0x300) {
-    uVar1 = dispatch_param2_to_cls_constructor((uint)param_1,param_2);
-  }
-  else if (((int)param_2 < 0x8000) || (0x8fff < (int)param_2)) {
-    if (((int)param_2 < 0x9000) || (0x9fff < (int)param_2)) {
-      if ((0xbfff < (int)param_2) && ((int)param_2 < 0xd000)) {
-        uVar1 = query_status_if_magic_id((uint)param_1,param_2);
-      }
+    uint32_t res = 0U;
+
+    if ((int)tag_id < 0x100) {
+        res = construct_specialized_object((uint32_t)(uintptr_t)self, tag_id);
+    } else if ((int)tag_id < 0x200) {
+        res = dispatch_event_to_class_ctor((uint32_t)(uintptr_t)self, tag_id);
+    } else if ((int)tag_id < 0x300) {
+        res = dispatch_param2_to_cls_constructor((uint32_t)(uintptr_t)self, tag_id);
+    } else if (((int)tag_id < 0x8000) || (0x8fff < (int)tag_id)) {
+        if (((int)tag_id < 0x9000) || (0x9fff < (int)tag_id)) {
+            if ((0xbfff < (int)tag_id) && ((int)tag_id < 0xd000)) {
+                res = query_status_if_magic_id((uint32_t)(uintptr_t)self, tag_id);
+            }
+        } else {
+            res = return_zero_stub_1051746e();
+        }
+    } else {
+        res = dispatch_class_constructor_by_id_10517404((uint32_t)(uintptr_t)self, tag_id);
     }
-    else {
-      uVar1 = return_zero_stub_1051746e();
-    }
-  }
-  else {
-    uVar1 = dispatch_class_constructor_by_id_10517404((uint)param_1,param_2);
-  }
-  return uVar1;
+    return res;
 }
 
 /* @k10d dispatch_param_update_by_type @ 0x1051a5e2
@@ -3433,70 +3397,41 @@ uint32_t dispatch_virtual_method_on_object_1051ae58(int param_1)
   return uVar2;
 }
 
-/* @k10d dispatch_virtual_slot5_with_branch @ 0x10517028
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 274_ae_param_manager (unit names are model-proposed)
- * purpose:
- *   Invokes virtual slot 5 of the object and branches to one of two helper functions based
- *   on the return value.
- * summary:
- *   The function performs a virtual call to slot 5 (offset 0x2c) of the object passed in
- *   param_1. It stores param_5 in a local stack variable. If the virtual call returns 0, it
- *   calls construct_object_with_vtable; otherwise, it calls construct_cls_105b6d0c. Both
- *   callees are identified as constructor/destructor bodies for related classes, suggesting
- *   this function manages object lifecycle or state transitions based on the virtual
- *   method's result.
+/* @k10d exif_pef_factory_create_tag @ 0x10517028
+ * name: verified (ExifPefTagFactory vslot 3: create ExifTagEntry or ExifSubIfdTagEntry via vslot 5)
+ * unit: ae_param_mgr
  * @end */
-
-void dispatch_virtual_slot5_with_branch(cls_105d6484 *param_1,uint32_t param_2,uint32_t param_3,int param_4,
-                 uint32_t param_5)
-
+void exif_pef_factory_create_tag(ExifPefTagFactory *self, uint32_t tag_id,
+                                 uint32_t type_id, int count, uint32_t data)
 {
-  int iVar1;
-  uint32_t *puVar2;
-  uint32_t auStack_18[1];
-  
-  puVar2 = (uint32_t *)auStack_18;
-  iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
-  if (iVar1 == 0) {
-    *puVar2 = param_5;
-    exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar2);
-  }
-  else {
-    *puVar2 = param_5;
-    exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),param_2,param_3,param_4,*puVar2);
-  }
-  return;
+    const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->base.vtable;
+    uint32_t data_slot[1];
+    int is_subifd;
+
+    is_subifd = (int)(vt[5].fn)(
+        (int)(uintptr_t)&self->base + (int)vt[5].adj, tag_id, type_id, count);
+    if (is_subifd == 0) {
+        data_slot[0] = data;
+        exif_tag_entry_new((ExifTagEntry *)0, (short)tag_id, (short)type_id, count, data_slot[0]);
+    } else {
+        data_slot[0] = data;
+        exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)0, tag_id, type_id, count, data_slot[0]);
+    }
 }
 
-/* @k10d dispatch_virtual_slot_3_or_call_helper @ 0x105175e2
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 274_ae_param_manager (unit names are model-proposed)
- * purpose:
- *   Calls virtual slot 3 of an object if param_2 is below 0xc000, otherwise calls
- *   dispatch_event_to_object_10517672.
- * summary:
- *   The function branches on param_2. If param_2 < 0xc000, it dereferences the pointer at
- *   param_1+4 to get an object, then invokes virtual slot 3 (offset 0x24) on that object
- *   with a this-adjustment. If param_2 >= 0xc000, it calls
- *   dispatch_event_to_object_10517672. This is virtual method slot 4 of class cls_105d6524.
+/* @k10d exif_dng_tag_factory_lookup_spec @ 0x105175e2
+ * name: verified (ExifDngTagFactory vslot 4: delegate <0xc000 to pef_factory vslot 4 else DNG spec lookup)
+ * unit: ae_param_mgr
  * @end */
-
-void dispatch_virtual_slot_3_or_call_helper(cls_105d6524 *param_1,int param_2)
-
+void exif_dng_tag_factory_lookup_spec(ExifDngTagFactory *self, int tag_id)
 {
-  int iVar1;
-  
-  if (param_2 < 0xc000) {
-    iVar1 = *(int *)param_1->field_0x4;
-    (((vtbl_entry*)(iVar1))[4].fn)
-              ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[4].adj),param_2);
-  }
-  else {
-    dispatch_event_to_object_10517672((uint32_t)param_1, (uint32_t)param_2);
-  }
-  return;
+    if (tag_id < 0xc000) {
+        const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->pef_factory->base.vtable;
+        (vt[4].fn)(
+            (void *)((int)(uintptr_t)self->pef_factory + (int)vt[4].adj), tag_id);
+    } else {
+        dispatch_event_to_object_10517672((uint32_t)(uintptr_t)self, (uint32_t)tag_id);
+    }
 }
 
 /* @k10d dispatch_virtual_slot_9_10519f72 @ 0x10519f72
@@ -3530,50 +3465,33 @@ uint32_t dispatch_virtual_slot_9_10519f72(cls_105d6608 *param_1,uint32_t param_2
   return uVar1;
 }
 
-/* @k10d dispatch_virtual_slot_three_10517564 @ 0x10517564
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 274_ae_param_manager (unit names are model-proposed)
- * purpose:
- *   Invokes virtual slots 5 and 6 of the object and branches to one of three helper
- *   constructors based on their return values.
- * summary:
- *   The function performs two virtual calls on param_1: slot 5 (offset 0x2c) and, if that
- *   returns 0, slot 6 (offset 0x34). Depending on the results, it calls one of three
- *   functions (construct_object_with_vtable, construct_cls_105fa778_object, or
- *   construct_cls_105b6d0c) with param_2 through param_5. The callees are identified as
- *   constructor/destructor bodies for different classes, suggesting this function
- *   initializes or finalizes an object based on state checks.
+/* @k10d exif_dng_tag_factory_create_tag @ 0x10517564
+ * name: verified (ExifDngTagFactory vslot 3: create tag entry via vslot 5/6 classification)
+ * unit: ae_param_mgr
  * @end */
-
-void dispatch_virtual_slot_three_10517564(cls_105d6524 *param_1,uint32_t param_2,uint32_t param_3,int param_4,
-                 uint32_t param_5)
-
+void exif_dng_tag_factory_create_tag(ExifDngTagFactory *self, uint32_t tag_id,
+                                     uint32_t type_id, int count, uint32_t data)
 {
-  int iVar1;
-  uint32_t *puVar2;
-  uint32_t auStack_1c[1];
-  
-  puVar2 = (uint32_t *)auStack_1c;
-  iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
-  if (iVar1 == 0) {
-    iVar1 = (((vtbl_entry*)(param_1->field_0x0))[6].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[6].adj,param_2
-                      );
-    if (iVar1 == 0) {
-      *puVar2 = param_5;
-      exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar2);
+    const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->base.vtable;
+    uint32_t data_slot[1];
+    int match;
+
+    match = (int)(vt[5].fn)(
+        (int)(uintptr_t)&self->base + (int)vt[5].adj, tag_id, type_id, count);
+    if (match == 0) {
+        match = (int)(vt[6].fn)(
+            (int)(uintptr_t)&self->base + (int)vt[6].adj, tag_id);
+        if (match == 0) {
+            data_slot[0] = data;
+            exif_tag_entry_new((ExifTagEntry *)0, (short)tag_id, (short)type_id, count, data_slot[0]);
+        } else {
+            data_slot[0] = data;
+            construct_cls_105fa778_object(0, tag_id, type_id, count);
+        }
+    } else {
+        data_slot[0] = data;
+        exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)0, tag_id, type_id, count, data_slot[0]);
     }
-    else {
-      *puVar2 = param_5;
-      construct_cls_105fa778_object(0,param_2,param_3,param_4);
-    }
-  }
-  else {
-    *puVar2 = param_5;
-    exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),param_2,param_3,param_4,*puVar2);
-  }
-  return;
 }
 
 /* @k10d empty_stub_10517f30 @ 0x10517f30
@@ -3885,42 +3803,32 @@ uint32_t get_or_create_singleton_1051b824(void)
   return 0x8005a154/*SDRAM*/;
 }
 
-/* @k10d get_or_create_singleton_object_10516ff2 @ 0x10516ff2
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 274_ae_param_manager (unit names are model-proposed)
+/* @k10d exif_pef_factory_get_instance @ 0x10516ff2
+ * name: verified (ExifPefTagFactory lazy singleton @ 0x8005a134)
+ * unit: ae_param_mgr
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint32_t get_or_create_singleton_object_10516ff2(void)
+ExifPefTagFactory *exif_pef_factory_get_instance(void)
 {
-  /* Lazy-init singleton: on first call, construct the object and link it
-   * into the global list; subsequent calls just return the stored address. */
-  if (_DAT_8005a144/*SDRAM*/ == 0) {
-    _DAT_8005a144/*SDRAM*/ = 1;
-    cls_105d6484_new((cls_105d6484 *)0x8005a134/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x8001336c/*SDRAM*/);
-  }
-  return 0x8005a134/*SDRAM*/;
+    if (_DAT_8005a144/*SDRAM*/ == 0) {
+        _DAT_8005a144/*SDRAM*/ = 1;
+        exif_pef_factory_new((ExifPefTagFactory *)0x8005a134/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x8001336c/*SDRAM*/);
+    }
+    return (ExifPefTagFactory *)0x8005a134/*SDRAM*/;
 }
 
-/* @k10d get_or_init_singleton_object_10517512 @ 0x10517512
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 274_ae_param_manager (unit names are model-proposed)
+/* @k10d exif_dng_tag_factory_get_instance @ 0x10517512
+ * name: verified (ExifDngTagFactory lazy singleton @ 0x8005a148)
+ * unit: ae_param_mgr
  * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint32_t get_or_init_singleton_object_10517512(void)
+ExifDngTagFactory *exif_dng_tag_factory_get_instance(void)
 {
-  // Lazy-init: on first call, set the ready flag, construct the object,
-  // and register its list node; always return the object address.
-  if (_DAT_8005a150/*SDRAM*/ == 0) {
-    _DAT_8005a150/*SDRAM*/ = 1;
-    cls_105d6524_new((cls_105d6524 *)0x8005a148/*SDRAM*/);
-    prepend_to_singly_linked_list((uint32_t *)0x80013380/*SDRAM*/);
-  }
-  return 0x8005a148/*SDRAM*/;
+    if (_DAT_8005a150/*SDRAM*/ == 0) {
+        _DAT_8005a150/*SDRAM*/ = 1;
+        exif_dng_tag_factory_new((ExifDngTagFactory *)0x8005a148/*SDRAM*/);
+        prepend_to_singly_linked_list((uint32_t *)0x80013380/*SDRAM*/);
+    }
+    return (ExifDngTagFactory *)0x8005a148/*SDRAM*/;
 }
 
 /* @k10d get_or_init_sram_block_10516f94 @ 0x10516f94
@@ -4295,54 +4203,39 @@ void invoke_virtual_slot_5_if_flag_set(cls_105d6afc *param_1)
   return;
 }
 
-/* @k10d invoke_virtual_slot_5_on_member @ 0x1051760a
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 274_ae_param_manager (unit names are model-proposed)
+/* @k10d exif_dng_tag_factory_is_subifd_tag @ 0x1051760a
+ * name: verified (ExifDngTagFactory vslot 5: forward SubIFD-tag query to pef_factory vslot 5)
+ * unit: ae_param_mgr
  * @end */
-
-void invoke_virtual_slot_5_on_member(cls_105d6524 *param_1,uint32_t param_2)
-
+void exif_dng_tag_factory_is_subifd_tag(ExifDngTagFactory *self, uint32_t tag_id)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar1))[5].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[5].adj), param_2);
-  return;
+    const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->pef_factory->base.vtable;
+    (vt[5].fn)(
+        (void *)((int)(uintptr_t)self->pef_factory + (int)vt[5].adj), tag_id);
 }
 
-/* @k10d invoke_virtual_slot_if_param2_not_330_1051764c @ 0x1051764c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 274_ae_param_manager (unit names are model-proposed)
+/* @k10d exif_dng_tag_factory_get_subifd @ 0x1051764c
+ * name: verified (ExifDngTagFactory vslot 9: forward SubIFD lookup != 0x14a to pef_factory vslot 9)
+ * unit: ae_param_mgr
  * @end */
-
-void invoke_virtual_slot_if_param2_not_330_1051764c(cls_105d6524 *param_1,int param_2)
-
+void exif_dng_tag_factory_get_subifd(ExifDngTagFactory *self, int tag_id)
 {
-  int iVar1;
-  
-  if (param_2 != 0x14a) {
-    iVar1 = *(int *)param_1->field_0x4;
-    (((vtbl_entry*)(iVar1))[9].fn)
-              ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[9].adj),param_2);
-  }
-  return;
+    if (tag_id != 0x14a) {
+        const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->pef_factory->base.vtable;
+        (vt[9].fn)(
+            (void *)((int)(uintptr_t)self->pef_factory + (int)vt[9].adj), tag_id);
+    }
 }
 
-/* @k10d invoke_virtual_slot_seven_10517632 @ 0x10517632
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 274_ae_param_manager (unit names are model-proposed)
+/* @k10d exif_dng_tag_factory_reset_subifds @ 0x10517632
+ * name: verified (ExifDngTagFactory vslot 7: forward SubIFD reset to pef_factory vslot 7)
+ * unit: ae_param_mgr
  * @end */
-
-void invoke_virtual_slot_seven_10517632(cls_105d6524 *param_1)
-
+void exif_dng_tag_factory_reset_subifds(ExifDngTagFactory *self)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar1))[7].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[7].adj));
-  return;
+    const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->pef_factory->base.vtable;
+    (vt[7].fn)(
+        (void *)((int)(uintptr_t)self->pef_factory + (int)vt[7].adj));
 }
 
 /* @k10d iterate_and_call_with_deref_values_1051a67c @ 0x1051a67c
@@ -4596,7 +4489,7 @@ void populate_event_handler_table(int param_1)
   int iVar7;
   
   puVar8 = (uint32_t *)frame_.auStack_28;
-  piVar2 = (int *)get_or_init_singleton_object_10517512();
+  piVar2 = (int *)exif_dng_tag_factory_get_instance();
   frame_.aiStack_14[1] = 0;
   frame_.aiStack_14[2] = 1;
   iVar4 = param_1 + 0x44;
@@ -4940,7 +4833,7 @@ void populate_struct_with_virtual_queries(int param_1)
   uint32_t *puVar8;
   
   puVar8 = (uint32_t *)_frm.auStack_24;
-  piVar2 = (int *)get_or_init_singleton_object_10517512();
+  piVar2 = (int *)exif_dng_tag_factory_get_instance();
   iVar4 = param_1 + 0x7c;
   /* Stock 0x10518c52..0x10518c72: stores 0 and 2 into @(r14,-8) and @(r14,-4),
    * then copies those 8 bytes into param_1 + 0x9c..0xa0. Ghidra dropped the two
@@ -5074,7 +4967,7 @@ void query_camera_property_table(int param_1)
   int iVar8;
   
   puVar9 = (uint32_t *)frame_.auStack_34;
-  piVar2 = (int *)get_or_init_singleton_object_10517512();
+  piVar2 = (int *)exif_dng_tag_factory_get_instance();
   iVar4 = param_1 + 0xc;
   frame_.aiStack_14[1] = 0;
   frame_.aiStack_14[2] = 0;
@@ -5552,30 +5445,22 @@ uint32_t set_flag_on_event_0x10f0001(uint32_t param_1,int param_2)
   return 0;
 }
 
-/* @k10d set_pointer_by_type_id_10517166 @ 0x10517166
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 274_ae_param_manager (unit names are model-proposed)
+/* @k10d exif_pef_factory_set_subifd @ 0x10517166
+ * name: verified (ExifPefTagFactory vslot 8: bind SubIFDs 0x14a / ExifIFD 0x8769 / GPS 0x8825)
+ * unit: ae_param_mgr
  * @end */
-
-uint32_t set_pointer_by_type_id_10517166(cls_105d6484 *param_1,int param_2,void *param_3)
-
+uint32_t exif_pef_factory_set_subifd(ExifPefTagFactory *self, int tag_id, void *ptr)
 {
-  int iVar1;
-  
-  if (param_2 == 0x14a) {
-    iVar1 = 4;
-  }
-  else if (param_2 == 0x8769) {
-    iVar1 = 8;
-  }
-  else {
-    if (param_2 != 0x8825) {
-      return 0;
+    if (tag_id == 0x14a) {
+        self->subifd_ptr = ptr;
+    } else if (tag_id == 0x8769) {
+        self->exif_ifd_ptr = ptr;
+    } else if (tag_id == 0x8825) {
+        self->gps_ifd_ptr = ptr;
+    } else {
+        return 0U;
     }
-    iVar1 = 0xc;
-  }
-  *(void **)((int)&param_1->field_0x0 + iVar1) = param_3;
-  return 1;
+    return 1U;
 }
 
 /* @k10d set_two_flags_and_call_helper @ 0x10516b28
@@ -5603,28 +5488,14 @@ void set_two_flags_and_call_helper(char *param_1)
   return;
 }
 
-/* @k10d store_helper_result_at_offset_four @ 0x1051754a
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 274_ae_param_manager (unit names are model-proposed)
- * purpose:
- *   Calls get_or_create_singleton_object_10516ff2 and stores its return value at offset 4
- *   of the object, returning 1.
- * summary:
- *   This is virtual slot 2 of cls_105d6524. It invokes the single callee
- *   get_or_create_singleton_object_10516ff2 with no arguments, writes the 32-bit result
- *   into the second word (offset +4) of the object pointed to by param_1, and returns the
- *   constant 1. The object size is 0x8 bytes, so this fills the upper half of the object.
- *   No camera-specific behavior is evident from the code or the unnamed callee.
+/* @k10d exif_dng_tag_factory_init @ 0x1051754a
+ * name: verified (ExifDngTagFactory vslot 2: bind pef_factory = exif_pef_factory_get_instance())
+ * unit: ae_param_mgr
  * @end */
-
-uint32_t store_helper_result_at_offset_four(cls_105d6524 *param_1)
-
+uint32_t exif_dng_tag_factory_init(ExifDngTagFactory *self)
 {
-  void *puVar1;
-  
-  puVar1 = (void *)get_or_create_singleton_object_10516ff2();
-  param_1->field_0x4 = (uint32_t)puVar1;
-  return 1;
+    self->pef_factory = exif_pef_factory_get_instance();
+    return 1U;
 }
 
 /* @k10d store_three_words_at_offset_0x14 @ 0x1051b6a4

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "exif_gui_font_ops.h"
 #include "exif_subifd_tag_entry.h"
 #include "exif_tag_entry.h"
@@ -37,7 +38,7 @@ ExifDngPrivateFactory *exif_dng_factory_get_instance(void)
  * @end */
 uint32_t exif_dng_factory_init(ExifDngPrivateFactory *self)
 {
-    self->sub_factory = (void *)(uintptr_t)get_or_create_singleton_object_10516ff2();
+    self->sub_factory = (void *)exif_pef_factory_get_instance();
     return 1U;
 }
 

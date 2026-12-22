@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "exif_mn_tag_factory.h"
 #include "exif_subifd_tag_entry.h"
 #include "exif_mn_tag_filler.h"
@@ -199,7 +200,7 @@ void exif_jpeg_srgb_builder_build_ifd0(ExifJpegSrgbBuilder *self)
     uint32_t auStack_14[3];
   } frame_;
   puVar8 = (uint32_t *)frame_.auStack_2c;
-  piVar3 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar3 = (int *)exif_pef_factory_get_instance();
   frame_.auStack_14[0] = 0;
   frame_.auStack_14[1] = 0;
   frame_.auStack_14[2] = 0;
@@ -418,7 +419,7 @@ void exif_jpeg_srgb_builder_build_ifd1(ExifJpegSrgbBuilder *self)
   int iVar4;
   int iVar5;
   
-  piVar1 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar1 = (int *)exif_pef_factory_get_instance();
   iVar3 = (int)(uintptr_t)self->ifd1_tbl;
   iVar5 = 8;
   do {

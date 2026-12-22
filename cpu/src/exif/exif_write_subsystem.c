@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "object_base.h"
 #include "rtos_heap_pool.h"
 #include "rtos_task.h"

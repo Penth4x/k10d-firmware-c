@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "exif_mn_tag_factory.h"
 #include "exif_subifd_tag_entry.h"
 #include "exif_mn_tag_filler.h"
@@ -209,7 +210,7 @@ void pef_raw_exif_builder_build_ifd0(PefRawExifBuilder *self)
   
   puVar8 = (uint32_t *)frame_.auStack_28;
   frame_.aiStack_14[0] = (int)(uintptr_t)self;
-  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar2 = (int *)exif_pef_factory_get_instance();
   frame_.aiStack_14[1] = 0;
   frame_.aiStack_14[2] = 0;
   iVar4 = frame_.aiStack_14[0] + 0xc;
@@ -373,7 +374,7 @@ void pef_raw_exif_builder_build_ifd1(PefRawExifBuilder *self)
   int iVar4;
   int iVar5;
   
-  piVar1 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar1 = (int *)exif_pef_factory_get_instance();
   iVar3 = (int)(uintptr_t)self->ifd1_tbl;
   iVar5 = 8;
   do {
@@ -415,7 +416,7 @@ void pef_raw_exif_builder_build_ifd2(PefRawExifBuilder *self)
   int iVar4;
   int iVar5;
   
-  piVar1 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar1 = (int *)exif_pef_factory_get_instance();
   iVar3 = (int)(uintptr_t)self->ifd2_tbl;
   iVar5 = 8;
   do {

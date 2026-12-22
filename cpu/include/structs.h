@@ -10432,23 +10432,6 @@ typedef struct cls_105d6450 {
   uint8_t _tail[0x238];
 } cls_105d6450;
 
-typedef struct cls_105d6484 {
-  union { cls_105b6a50 base_105b6a50; uint32_t field_0x0; };
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint32_t field_0xc;
-} cls_105d6484;
-_Static_assert(offsetof(cls_105d6484, base_105b6a50) == 0x0, "cls_105d6484.base_105b6a50 offset");
-_Static_assert(sizeof(cls_105d6484) == 0x10, "cls_105d6484 size");
-
-typedef struct cls_105d6524 {
-  union { cls_105b6a50 base_105b6a50; uint32_t field_0x0; };
-  uint32_t field_0x4;
-  uint8_t _tail[0x8];
-} cls_105d6524;
-_Static_assert(offsetof(cls_105d6524, base_105b6a50) == 0x0, "cls_105d6524.base_105b6a50 offset");
-_Static_assert(sizeof(cls_105d6524) == 0x10, "cls_105d6524 size");
-
 typedef struct cls_105d6574 {
   uint32_t field_0x0;
   uint32_t field_0x4;

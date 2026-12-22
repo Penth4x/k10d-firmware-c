@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "ae_metering_sensor_ops.h"
 #include "syscall_traps.h"
 #include "cpucom_ae_info.h"

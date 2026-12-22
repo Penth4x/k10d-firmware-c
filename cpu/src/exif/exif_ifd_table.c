@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "rtos_heap_pool.h"
 #include "exif_tag_entry.h"
 #include "ptr_vec.h"

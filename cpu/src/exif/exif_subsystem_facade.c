@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_param_mgr.h"
 #include "exif_gui_font_ops.h"
 #include "object_base.h"
 #include "exif_mn_tag_factory.h"
@@ -115,11 +116,11 @@ uint32_t exif_subsystem_facade_init_factories(void)
   uint32_t uVar4;
   int iVar5;
   
-  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar2 = (int *)exif_pef_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)exif_ifd_tag_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_init_singleton_object_10517512();
+  piVar2 = (int *)exif_dng_tag_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)exif_mn_tag_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
@@ -131,17 +132,17 @@ uint32_t exif_subsystem_facade_init_factories(void)
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)(uint32_t)(uintptr_t)exif_std_factory_get_instance();
   uVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar2 = (int *)exif_pef_factory_get_instance();
   iVar5 = *piVar2;
   sVar1 = *(short *)(iVar5 + 0x40);
   uVar4 = (uint32_t)(uintptr_t)exif_ifd_tag_factory_get_instance();
   (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0x8769,uVar4);
-  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar2 = (int *)exif_pef_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[8].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[8].adj,0x8825,0);
-  piVar2 = (int *)get_or_create_singleton_object_10516ff2();
+  piVar2 = (int *)exif_pef_factory_get_instance();
   iVar5 = *piVar2;
   sVar1 = *(short *)(iVar5 + 0x40);
-  uVar4 = get_or_create_singleton_object_10516ff2();
+  uVar4 = (uint32_t)(uintptr_t)exif_pef_factory_get_instance();
   (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0x14a,uVar4);
   piVar2 = (int *)exif_ifd_tag_factory_get_instance();
   iVar5 = *piVar2;
