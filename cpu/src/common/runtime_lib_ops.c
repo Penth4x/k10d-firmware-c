@@ -1,5 +1,6 @@
 /* RuntimeLibOps (19 flat C runtime helpers: math, parsing, string, memory, decoding, checksum, lookup) */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 #include "runtime_lib_ops.h"

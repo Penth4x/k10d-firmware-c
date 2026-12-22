@@ -6,6 +6,7 @@
  *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_node_ops.h"

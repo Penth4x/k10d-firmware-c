@@ -12,6 +12,7 @@
  *   negative error codes (e.g., -0x38e) if validation fails.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 #include "runtime_lib_ops.h"

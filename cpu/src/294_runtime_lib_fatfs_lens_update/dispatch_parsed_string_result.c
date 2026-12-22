@@ -13,6 +13,7 @@
  *   state-based dispatcher for string processing results.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 #include "path_str_utils.h"

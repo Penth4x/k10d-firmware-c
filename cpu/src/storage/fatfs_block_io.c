@@ -1,5 +1,6 @@
 /* FatfsBlockIo (12 flat C FATFS data transfer & block I/O helpers) */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_block_io.h"

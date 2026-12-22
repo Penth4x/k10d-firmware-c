@@ -11,6 +11,7 @@
  *   allocated update state. The specific roles of the three callees are unknown.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sdfs_driver.h"

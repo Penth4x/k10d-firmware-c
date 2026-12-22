@@ -12,6 +12,7 @@
  *   0x34 of param_1. Maps a return code of -5 from the callee to -0x387.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 

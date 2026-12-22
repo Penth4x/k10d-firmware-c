@@ -3,6 +3,7 @@
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 

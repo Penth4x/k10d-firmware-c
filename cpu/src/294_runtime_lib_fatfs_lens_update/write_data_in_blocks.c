@@ -6,6 +6,7 @@
  *   is no longer executed.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 int write_data_in_blocks(int param_1,int param_2,uint32_t *param_3,int *param_4)

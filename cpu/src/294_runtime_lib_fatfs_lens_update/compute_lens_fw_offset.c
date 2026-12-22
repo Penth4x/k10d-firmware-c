@@ -12,6 +12,7 @@
  *   stored in param_4. The module context is lens firmware update.
  * @end */
 #include "frv_intrinsics.h"
+#include "fatfs_media_io.h"
 #include "globals.h"
 #include "funcs.h"
 
