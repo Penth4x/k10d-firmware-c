@@ -151,18 +151,21 @@ def main() -> int:
             )
 
         if re.search(r">>\s*(?:0x20|32)\b", code):
-            for v in sorted(set(shr32_var_re.findall(code))):
-                for m_a in re.finditer(
-                    rf"\b{re.escape(v)}\s*=\s*(?:\([^)]+\)\s*)*([A-Za-z_]\w*)\s*\(", code
-                ):
-                    callee = m_a.group(1)
-                    if callee in ret32_syms:
-                        violations.append(
-                            f"[SHR32_ON_32BIT_RET] {rel}: `{v} = {callee}(...)` (32-bit return) shifted right by 32"
-                        )
+            for chunk_raw in re.split(r"(?=/\*\s*@k10d\b)", raw):
+                chunk = strip_comments(chunk_raw)
+                if not re.search(r">>\s*(?:0x20|32)\b", chunk):
+                    continue
+                for v in sorted(set(shr32_var_re.findall(chunk))):
+                    for m_a in re.finditer(
+                        rf"\b{re.escape(v)}\s*=\s*(?:\([^)]+\)\s*)*([A-Za-z_]\w*)\s*\(", chunk
+                    ):
+                        callee = m_a.group(1)
+                        if callee in ret32_syms:
+                            violations.append(
+                                f"[SHR32_ON_32BIT_RET] {rel}: `{v} = {callee}(...)` (32-bit return) shifted right by 32"
+                            )
 
-        m_def = ret64_def_re.search(code)
-        if m_def:
+        for m_def in ret64_def_re.finditer(code):
             ret64_defs.append((rel, m_def.group(1)))
 
     syms = load_elf_syms(args.elf, args.nm)
