@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 int compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
 

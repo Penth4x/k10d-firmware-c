@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 #include "sdfs_node_pool.h"
 int populate_lens_info_struct(void *param_1,uint32_t *param_2)
 

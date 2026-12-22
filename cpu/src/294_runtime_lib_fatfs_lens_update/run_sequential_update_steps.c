@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 int run_sequential_update_steps(char *ctx)
 

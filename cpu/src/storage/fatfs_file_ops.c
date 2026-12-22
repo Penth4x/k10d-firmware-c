@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_file_ops.h"
+#include "fatfs_node_ops.h"
 
 /* @k10d process_lens_update_entry @ 0x1053f278
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 252 bytes)

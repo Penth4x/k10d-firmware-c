@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 #include "sdfs_node_pool.h"
 int validate_and_dispatch_lens_state(uint32_t param_1)
 

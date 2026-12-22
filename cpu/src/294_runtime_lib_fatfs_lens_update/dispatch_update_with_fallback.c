@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 #include "sdfs_node_pool.h"
 
 int dispatch_update_with_fallback(void *param_1,int param_2,int param_3,uint32_t *param_4)

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 int write_swapped_data_range(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5)
 

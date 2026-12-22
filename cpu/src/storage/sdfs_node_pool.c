@@ -4,6 +4,7 @@
 #include "funcs.h"
 #include "sdfs_driver.h"
 #include "sdfs_node_pool.h"
+#include "fatfs_node_ops.h"
 
 /* @k10d allocate_and_link_lens_fw_record @ 0x10538b86
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 234 bytes)

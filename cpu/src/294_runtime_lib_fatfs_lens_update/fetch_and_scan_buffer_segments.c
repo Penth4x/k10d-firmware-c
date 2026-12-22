@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 /* WARNING: Instruction at (ram,0x1053c534) overlaps instruction at (ram,0x1053c532)
     */

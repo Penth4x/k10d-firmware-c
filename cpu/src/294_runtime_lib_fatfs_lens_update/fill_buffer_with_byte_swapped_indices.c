@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 int fill_buffer_with_byte_swapped_indices(void *param_1,uint *param_2,uint *param_3)
 

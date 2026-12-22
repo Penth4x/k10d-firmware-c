@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 #include "sdfs_driver.h"
 int write_data_block_to_device(uint32_t param_1,uint param_2,uint *param_3)
 

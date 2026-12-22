@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 uint32_t scan_lens_fw_update_blocks(int param_1,int param_2)
 

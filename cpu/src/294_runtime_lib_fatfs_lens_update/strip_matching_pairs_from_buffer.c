@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 uint32_t strip_matching_pairs_from_buffer(int param_1,int param_2)
 
 {

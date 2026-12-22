@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 #include "runtime_lib_ops.h"
 
 int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *param_4)

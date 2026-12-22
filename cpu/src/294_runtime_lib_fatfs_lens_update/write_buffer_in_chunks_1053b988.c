@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 uint32_t write_buffer_in_chunks_1053b988(int param_1,uint *param_2)
 

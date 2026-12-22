@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 #include "sdfs_driver.h"
 #include "fatfs_block_io.h"
 /* WARNING: Instruction at (ram,0x10543da0) overlaps instruction at (ram,0x10543d9e)

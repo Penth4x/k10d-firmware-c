@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 int validate_segmented_data_table(void *param_1,uint *param_2,uint param_3,uint *param_4)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 #include "runtime_lib_ops.h"
 
 int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)

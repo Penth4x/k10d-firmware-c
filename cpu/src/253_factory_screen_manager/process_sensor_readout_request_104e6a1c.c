@@ -10,6 +10,7 @@
 #include "funcs.h"
 #include "sdfs_node_pool.h"
 #include "sdfs_driver.h"
+#include "fatfs_node_ops.h"
 /* WARNING: Instruction at (ram,0x104e6b80) overlaps instruction at (ram,0x104e6b7e)
     */
 

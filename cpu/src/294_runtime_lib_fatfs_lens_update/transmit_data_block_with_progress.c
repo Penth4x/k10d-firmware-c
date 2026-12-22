@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 
 int transmit_data_block_with_progress(void *param_1,uint *param_2,uint *param_3)
 

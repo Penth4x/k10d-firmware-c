@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_node_ops.h"
 #include "runtime_lib_ops.h"
 
 int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
