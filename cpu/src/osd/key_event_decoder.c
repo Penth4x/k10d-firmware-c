@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_queue_mgr_285.h"
 #include "exif_gui_font_ops.h"
 #include "img_proc_subsys_mgr.h"
 #include "key_event_decoder.h"

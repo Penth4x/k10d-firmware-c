@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_queue_mgr_285.h"
 #include "gui_size.h"
 #include "gui_point.h"
 #include "lib911_fcmp.h"

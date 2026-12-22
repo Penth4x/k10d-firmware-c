@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_queue_mgr_285.h"
 #include "display_channel_manager.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"

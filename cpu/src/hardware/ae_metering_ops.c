@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_queue_mgr_285.h"
 #include "ae_metering_ops.h"
 
 /* @k10d build_and_send_command_packet_104ca462 @ 0x104ca462

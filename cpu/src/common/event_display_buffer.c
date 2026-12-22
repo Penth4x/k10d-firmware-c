@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "event_display_buffer.h"
 #include "display_state_alloc.h"
+#include "event_queue_mgr_285.h"
 #include "camera_model_info.h"
 
 /* @k10d cls_105f9250_delete @ 0x10527c3a

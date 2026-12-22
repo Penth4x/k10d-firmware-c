@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_queue_mgr_285.h"
 #include "top_lcd_ctrl.h"
 #include "top_lcd_subsystem.h"
 #include "camera_settings_store.h"

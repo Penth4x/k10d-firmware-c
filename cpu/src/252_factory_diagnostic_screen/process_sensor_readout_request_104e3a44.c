@@ -22,6 +22,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_queue_mgr_285.h"
 #include "settings_pair_mgr.h"
 #include "dcf_file_info_base.h"
 #include "exif_photo_info.h"

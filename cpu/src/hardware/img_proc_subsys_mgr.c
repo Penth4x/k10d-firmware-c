@@ -4,6 +4,7 @@
 #include "capture_param_mgr.h"
 #include "sensor_sync_ctx.h"
 #include "settings_buf_mgr_259.h"
+#include "event_queue_mgr_285.h"
 #include "prime_sensor_readout_ctrl.h"
 #include "rgb_pipeline_controller.h"
 #include "object_base.h"

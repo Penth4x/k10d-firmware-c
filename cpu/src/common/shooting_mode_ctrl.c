@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_queue_mgr_285.h"
 #include "mode_state_ctrl_107.h"
 #include "settings_buf_mgr_259.h"
 #include "ae_metering_sensor_ops.h"
