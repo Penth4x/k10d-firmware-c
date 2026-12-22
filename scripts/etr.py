@@ -614,6 +614,31 @@ def _stock_pages(path, stack_pages):
         except OSError: pass
     return v
 
+# fdiff compares stores only over each context's ALIGNED prefix (calls until the stock and candidate call
+# sequences first differ).  Interrupt/task contexts whose interleaving depends on code timing (irq41, irq50,
+# t1, ...) align only a few calls on every good run, so their prefix length means nothing.  The anchor
+# contexts align fully on good runs (irq24, the timer ISR: 39300 of 39300); one of them aligning far less --
+# e.g. a name skew between this etr.py and the candidate map (irq24 3 of 39300) -- means stores were compared
+# over almost nothing, and must not read as "stores identical".
+FDIFF_ANCHORS = tuple(os.environ.get('ETR_FDIFF_ANCHORS', 'irq24').split(','))
+FDIFF_MIN_CALLS = 100        # an anchor this short is too small to judge
+FDIFF_MIN_ALIGNED = 0.95
+
+def _fdiff_alignment_verdict(lines):
+    """exit status for fdiff: 0, or 3 (printed) when an anchor context aligned too little or is missing"""
+    seen, bad = set(), []
+    for line in lines:
+        m = re.match(r'(\S+): \d+ matched calls, stores identical \(aligned (\d+) of (\d+)\)', line)
+        if not m or m.group(1) not in FDIFF_ANCHORS: continue
+        seen.add(m.group(1))
+        k, n = int(m.group(2)), int(m.group(3))
+        if n >= FDIFF_MIN_CALLS and k < FDIFF_MIN_ALIGNED * n: bad.append('%s %d/%d' % (m.group(1), k, n))
+    bad += ['%s missing' % a for a in FDIFF_ANCHORS if a and a not in seen]
+    if bad:
+        print('fdiff: ALIGNMENT COLLAPSE (stores compared over too few calls): %s' % ', '.join(bad))
+        return 3
+    return 0
+
 def _fdiff_fast(M, spath, cpath, pages, want):
     """the output lines when every context's matched calls have identical stores, else None"""
     if os.environ.get('ETR_NOCACHE'): return None
@@ -639,7 +664,7 @@ def _fdiff_fast(M, spath, cpath, pages, want):
         n = min(len(sf), len(cf)); k = 0
         while k < n and sf[k] == cf[k]: k += 1
         if sd[:16 * k] != cd[:16 * k]: return None       # a store divergence: the full comparison reports it
-        out.append('%s: %d matched calls, stores identical' % (ctx, k))
+        out.append('%s: %d matched calls, stores identical (aligned %d of %d)' % (ctx, k, k, n))
     return out
 
 
@@ -765,9 +790,10 @@ def main():
         fast = _fdiff_fast(M, sys.argv[2], sys.argv[3], ALLPAGES, want)
         if fast is not None:
             for line in fast: print(line)
-            return
+            sys.exit(_fdiff_alignment_verdict(fast))
         S = frames(sys.argv[2], False); C = frames(sys.argv[3], True)
         ctxs = [want] if (want is not None and want in S and want in C) else sorted(set(S) & set(C))
+        lines, diverged = [], False
         for ctx in ctxs:
             s, c = S[ctx], C[ctx]; n = min(len(s), len(c)); k = 0
             while k < n and s[k][0] == c[k][0]: k += 1
@@ -778,9 +804,13 @@ def main():
                     print('%s: first STORE divergence in matched call #%d %s' % (ctx, j, fmt(M, s[j][1], False)[:70]))
                     print('     stock only: %s' % fmtst(only_s))
                     print('     cand  only: %s' % fmtst(only_c))
+                    diverged = True
                     break
             else:
-                print('%s: %d matched calls, stores identical' % (ctx, k))
+                line = '%s: %d matched calls, stores identical (aligned %d of %d)' % (ctx, k, k, n)
+                print(line); lines.append(line)
+        if diverged: sys.exit(2)
+        sys.exit(_fdiff_alignment_verdict(lines))
     elif cmd == 'diff':
         ctx = arg('--ctx', 12, int)
         # --deref: an r4 that is a RAM pointer in BOTH builds diverges only if the objects it points to

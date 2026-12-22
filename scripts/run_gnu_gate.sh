@@ -379,16 +379,17 @@ fi
 echo ""
 
 # Step 8: fdiff vs stock (stock FIRST, candidate SECOND — etr.py keys ETR_MAP/ETR_CAND on position)
-echo "[42/42] Running etr.py fdiff vs stock..."
+echo "[42/42] Running etr.py fdiff vs stock (HARD check)..."
+FDIFF_RC=0
 if [ "$IS_INPLACE" -eq 1 ]; then
     export ETR_CODEBASE="${ETR_CODEBASE:-0x10000000}"
 fi
 STOCK_TRACE="${STOCK_TRACE:-/home/memorai/k10d-re/traces/harness_stock_9656f98ae9.etr}"
 if [ -f "$CAND_MAP" ]; then
-    ETR_MAP="$CAND_MAP" ETR_CAND="$BIN" timeout 1800 python3 "$ETR" fdiff "$STOCK_TRACE" "$OUTDIR/trace.etr" > "$OUTDIR/fdiff.txt" 2>&1 || echo "WARN: fdiff failed"
+    ETR_MAP="$CAND_MAP" ETR_CAND="$BIN" timeout 1800 python3 "$ETR" fdiff "$STOCK_TRACE" "$OUTDIR/trace.etr" > "$OUTDIR/fdiff.txt" 2>&1 || FDIFF_RC=$?
 else
     echo "  WARN: candidate map not found at $CAND_MAP — using default (may give 0 matched calls)"
-    ETR_CAND="$BIN" timeout 1800 python3 "$ETR" fdiff "$STOCK_TRACE" "$OUTDIR/trace.etr" > "$OUTDIR/fdiff.txt" 2>&1 || echo "WARN: fdiff failed"
+    ETR_CAND="$BIN" timeout 1800 python3 "$ETR" fdiff "$STOCK_TRACE" "$OUTDIR/trace.etr" > "$OUTDIR/fdiff.txt" 2>&1 || FDIFF_RC=$?
 fi
 
 if [ -f "$OUTDIR/fdiff.txt" ]; then
@@ -623,6 +624,17 @@ if [ "$ORPHAN_RC" -ne 0 ]; then
 fi
 if [ "$TEXTSRC_RC" -ne 0 ]; then
     echo "  FAIL: check_text_sources.py found a cpu/ source with NUL/control bytes or invalid UTF-8 -- grep skips such files (rc=$TEXTSRC_RC)"
+    GATE_FAIL=1
+fi
+# fdiff is a HARD check: a store divergence (rc 2), stores compared over too few aligned calls (rc 3, e.g. a
+# name skew between etr.py and the candidate map), a crash or the 1800 s timeout (124) all fail the gate.
+if [ "$FDIFF_RC" -ne 0 ] || [ ! -s "$OUTDIR/fdiff.txt" ]; then
+    case "$FDIFF_RC" in
+        2)   echo "  FAIL: etr.py fdiff: STORE divergence vs stock (see $OUTDIR/fdiff.txt)";;
+        3)   echo "  FAIL: etr.py fdiff: alignment collapse -- stores compared over too few calls ($(grep -m1 'ALIGNMENT COLLAPSE' "$OUTDIR/fdiff.txt" | cut -c1-160))";;
+        124) echo "  FAIL: etr.py fdiff timed out (1800 s)";;
+        *)   echo "  FAIL: etr.py fdiff did not complete (rc=$FDIFF_RC, $(wc -l < "$OUTDIR/fdiff.txt" 2>/dev/null || echo 0) lines)";;
+    esac
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
