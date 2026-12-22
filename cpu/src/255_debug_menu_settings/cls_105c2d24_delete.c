@@ -12,6 +12,7 @@
 #include "funcs.h"
 
 #include "object_base.h"
+#include "exif_sr_meta_ops.h"
 /* WARNING: Instruction at (ram,0x104edab0) overlaps instruction at (ram,0x104edaae)
     */
 

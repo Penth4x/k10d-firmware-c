@@ -13,6 +13,7 @@
 #include "event_display_buffer.h"
 
 #include "object_base.h"
+#include "exif_sr_meta_ops.h"
 uint32_t * cls_105c2d24_new(uint32_t *param_1)
 
 {

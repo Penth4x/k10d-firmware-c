@@ -5,6 +5,7 @@
 #include "exif_tag_entry.h"
 #include "exif_tag_factory_base.h"
 #include "exif_ifd_tag_factory.h"
+#include "exif_sr_meta_ops.h"
 
 /* @k10d get_or_init_sram_object_104a7cf2 @ 0x104a7cf2
  * name: unnamed (no name assigned (model abstained or not yet seen))

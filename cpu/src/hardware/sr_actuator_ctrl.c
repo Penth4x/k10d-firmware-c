@@ -14,6 +14,7 @@
 #include "gui_component.h"
 #include "gui_drawable.h"
 #include "gui_leaf.h"
+#include "exif_sr_meta_ops.h"
 
 /* =========================================================================
  * ExifDngPrivateFactory (cls_1061e380, 0x08 B, SDRAM singleton 0x8005b108)

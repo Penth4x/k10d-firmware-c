@@ -41,6 +41,7 @@
 #include "exif_ifd_tag_factory.h"
 #include "rtos_event_flag.h"
 #include "imaging_ctx_ops.h"
+#include "exif_sr_meta_ops.h"
 
 /* @k10d FUN_10516a20 @ 0x10516a20
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 6 bytes)

@@ -29,6 +29,7 @@
 #include "event_queue_mgr_285.h"
 #include "event_handler_state_282.h"
 #include "shooting_telemetry_ops.h"
+#include "exif_sr_meta_ops.h"
 
 /* @k10d cls_105d5584_new @ 0x1050d244
  * name: verified (structural evidence: heap_alloc(0x84) when NULL; stores vtable 0x105d5584; returns param_1)

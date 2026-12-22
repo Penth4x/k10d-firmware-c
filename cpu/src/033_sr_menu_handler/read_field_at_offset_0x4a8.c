@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_sr_meta_ops.h"
 
 uint32_t read_field_at_offset_0x4a8(cls_10558104 *mode_obj)
 

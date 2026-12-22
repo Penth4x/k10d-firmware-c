@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_sr_meta_ops.h"
 
 void dispatch_parameter_update(int param_1,ushort *param_2,int param_3,int param_4,ushort *param_5)
 

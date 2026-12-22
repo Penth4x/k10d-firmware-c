@@ -12,6 +12,7 @@
 #include "object_base.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
+#include "exif_sr_meta_ops.h"
 
 /* @k10d nv_settings_subsystem_get_instance @ 0x10483fc6
  * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed get_sr_driver_singleton)

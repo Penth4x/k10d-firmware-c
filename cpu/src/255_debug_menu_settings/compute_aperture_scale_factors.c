@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "event_display_buffer.h"
 #include "settings_mgr_288.h"
+#include "exif_sr_meta_ops.h"
 
 /* WARNING: Instruction at (ram,0x104ede68) overlaps instruction at (ram,0x104ede66)
     */

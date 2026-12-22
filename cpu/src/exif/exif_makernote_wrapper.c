@@ -6,6 +6,7 @@
 #include "exif_tag_filler_base.h"
 #include "exif_ifd_table.h"
 #include "exif_makernote_wrapper.h"
+#include "exif_sr_meta_ops.h"
 
 /* @k10d cls_105b6aa0_new @ 0x104a910e
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b6aa0; returns param_1)
