@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_param_mgr.h"
 #include "multi_timer_ch_driver.h"
 #include "rtos_event_flag.h"
 #include "irq_driver_base.h"

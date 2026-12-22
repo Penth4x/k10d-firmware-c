@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_param_mgr.h"
 #include "usb_fsm_base.h"
 #include "usb_msc_bot_fsm.h"
 

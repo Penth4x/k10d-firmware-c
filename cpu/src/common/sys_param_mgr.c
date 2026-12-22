@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_param_mgr.h"
 #include "usb_tx_ep_base.h"
 #include "usb_buf_util.h"
 #include "usb_reg_bitfield.h"

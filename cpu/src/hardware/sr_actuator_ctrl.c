@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_param_mgr.h"
 #include "ae_param_mgr.h"
 #include "exif_gui_font_ops.h"
 #include "exif_subifd_tag_entry.h"

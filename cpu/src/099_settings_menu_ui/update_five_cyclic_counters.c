@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_param_mgr.h"
 #include "gui_numeric.h"
 #include "ui_screen_base.h"
 

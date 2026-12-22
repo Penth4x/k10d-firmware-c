@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_param_mgr.h"
 #include "scsi_cdb_base.h"
 
 int select_lens_fw_update_entry(uint32_t *param_1,int param_2)

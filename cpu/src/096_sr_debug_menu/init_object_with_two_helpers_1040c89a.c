@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_param_mgr.h"
 #include "rtos_alarm.h"
 
 void init_object_with_two_helpers_1040c89a(void *param_1)

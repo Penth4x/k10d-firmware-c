@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_param_mgr.h"
 #include "object_base.h"
 #include "usb_buf_util.h"
 #include "settings_dispatcher.h"

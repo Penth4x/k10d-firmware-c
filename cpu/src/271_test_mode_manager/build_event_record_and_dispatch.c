@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_buf_mgr_259.h"
+#include "sys_param_mgr.h"
 #include "ae_metering_sensor_ops.h"
 
 void build_event_record_and_dispatch(int param_1,int param_2,int param_3,int param_4,char param_5)

@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "sensor_sync_ctx.h"
 #include "settings_buf_mgr_259.h"
+#include "sys_param_mgr.h"
 #include "prime_pipeline_clients.h"
 #include "display_channel_manager.h"
 #include "playback_disp_state_ctrl.h"

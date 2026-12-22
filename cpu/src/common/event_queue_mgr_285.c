@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "display_state_alloc.h"
 #include "event_queue_mgr_285.h"
+#include "sys_param_mgr.h"
 #include "display_channel_manager.h"
 #include "key_event_decoder.h"
 #include "object_base.h"
