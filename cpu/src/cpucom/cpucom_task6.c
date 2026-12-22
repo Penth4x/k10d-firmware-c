@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_event_disp_115.h"
 #include "object_base.h"
 #include "rtos_task.h"
 #include "rtos_mailbox.h"

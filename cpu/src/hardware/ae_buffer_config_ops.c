@@ -4,6 +4,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_288.h"
+#include "param_event_handler_101.h"
 #include "mode_state_ctrl_107.h"
 #include "prime_pipeline_clients.h"
 #include "display_channel_manager.h"

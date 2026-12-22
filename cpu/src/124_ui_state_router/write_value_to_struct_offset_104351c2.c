@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_sync_init_125.h"
 
 uint32_t write_value_to_struct_offset_104351c2(uint32_t param_1,void *param_2,int param_3)
 

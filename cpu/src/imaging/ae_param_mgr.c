@@ -7,6 +7,8 @@
 #include "settings_init_241.h"
 #include "settings_mgr_275.h"
 #include "settings_framework_238.h"
+#include "ae_settings_mgr_277.h"
+#include "settings_entry_init_239.h"
 #include "ae_param_mgr.h"
 #include "ae_settings_calc_driver.h"
 #include "ae_metering_sensor_ops.h"

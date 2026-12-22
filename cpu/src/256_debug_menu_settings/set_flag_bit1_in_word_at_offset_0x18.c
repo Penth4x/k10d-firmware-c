@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_mgr_277.h"
 
 void set_flag_bit1_in_word_at_offset_0x18(uint32_t param_1,int param_2)
 

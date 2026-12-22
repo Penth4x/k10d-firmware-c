@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_mgr_277.h"
 #include "imgp_engine_scheduler.h"
 #include "prime_pipeline_clients.h"
 #include "imgp_client.h"

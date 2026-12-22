@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_ctx_mgr_109.h"
 #include "mode_ctrl_subsys_mgr.h"
 
 int serialize_object_fields_to_buffer(int param_1,uint32_t *param_2)

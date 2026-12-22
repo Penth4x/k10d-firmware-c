@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_event_mgr.h"
+#include "cpucom_dispatch_139.h"
 #include "rtos_event_flag.h"
 #include "event_ctx_subsys_mgr.h"
 #include "service_ctrl_mgr.h"

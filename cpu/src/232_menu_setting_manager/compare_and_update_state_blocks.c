@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 #include "gui_size.h"
 
 int compare_and_update_state_blocks(int param_1,uint32_t *param_2,int param_3,int param_4)

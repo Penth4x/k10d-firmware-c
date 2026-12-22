@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 
 int poll_and_dispatch_event(cls_105b9458 *ctx)
 

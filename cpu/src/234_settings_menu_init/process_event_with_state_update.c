@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 #include "gui_size.h"
 
 int process_event_with_state_update(int param_1,void *param_2,int param_3,int param_4,int param_5,uint param_6,

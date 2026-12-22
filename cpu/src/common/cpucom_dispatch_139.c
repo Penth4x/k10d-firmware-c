@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_dispatch_139.h"
 #include "cpucom_channel_base.h"
 
 /* @k10d invoke_virtual_two_byte_write @ 0x10463cfa

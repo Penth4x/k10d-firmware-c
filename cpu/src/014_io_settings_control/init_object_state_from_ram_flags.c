@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 
 uint32_t init_object_state_from_ram_flags(void *obj)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 
 uint32_t check_status_and_set_error_code(cls_10557ecc *obj, uint32_t *p_error_code)
 

@@ -4,6 +4,8 @@
 #include "funcs.h"
 #include "mode_event_mgr.h"
 #include "mode_ctx_mgr_114.h"
+#include "event_ctx_mgr_119.h"
+#include "mode_event_disp_115.h"
 #include "shooting_mode_ctrl.h"
 #include "mode_state_ops.h"
 #include "ae_register_writer_ops.h"

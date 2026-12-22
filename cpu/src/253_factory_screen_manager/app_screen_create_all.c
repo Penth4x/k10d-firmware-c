@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_ctx_mgr_109.h"
 #include "rtos_mutex.h"
 #include "script_runner_mgr.h"
 #include "usb_subsystem.h"

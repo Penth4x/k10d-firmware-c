@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 
 int poll_subsystem_state_change(cls_105b9458 *mode_obj)
 

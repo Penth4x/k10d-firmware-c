@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_entry_mgr_264.h"
 #include "sensor_sync_ctx.h"
 #include "prime_jpeg_codec_driver.h"
 #include "object_base.h"

@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_buf_mgr_259.h"
+#include "event_handler_state_282.h"
 #include "object_base.h"
 #include "img_proc_subsys_mgr.h"
 

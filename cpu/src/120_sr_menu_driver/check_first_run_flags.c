@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_sync_init_125.h"
 #include "camera_settings_store.h"
 
 uint32_t check_first_run_flags(int param_1)

@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sensor_config_mgr.h"
+#include "state_struct_utils_229.h"
 #include "calendar_date.h"
 
 /* @k10d FUN_104c289e @ 0x104c289e

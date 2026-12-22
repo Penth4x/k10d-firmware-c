@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 #include "config_mgr_ops.h"
 
 uint dispatch_param_based_on_flag(int param_1,void *param_2,void *param_3)

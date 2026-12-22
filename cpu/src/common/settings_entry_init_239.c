@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_entry_init_239.h"
 
 /* @k10d cls_105b9714_delete @ 0x104ced94
  * name: model (proposed by the local model from the decompile, confidence 0.95)

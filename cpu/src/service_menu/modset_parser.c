@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_dispatch_139.h"
 #include "camera_model_info.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"

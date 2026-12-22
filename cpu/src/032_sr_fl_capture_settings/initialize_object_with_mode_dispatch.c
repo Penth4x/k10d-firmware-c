@@ -21,6 +21,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_288.h"
+#include "state_struct_utils_229.h"
 
 cls_10558104 * initialize_object_with_mode_dispatch(cls_10558104 *param_1)
 

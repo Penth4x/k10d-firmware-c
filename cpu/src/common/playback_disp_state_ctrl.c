@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_mgr_277.h"
 #include "sensor_sync_ctx.h"
 #include "sys_param_mgr.h"
 #include "display_channel_manager.h"

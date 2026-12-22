@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_queue_mgr_285.h"
+#include "ae_settings_mgr_277.h"
 #include "imgp_engine_scheduler.h"
 #include "prime_pipeline_clients.h"
 #include "prime_isp_sub_2820_driver.h"

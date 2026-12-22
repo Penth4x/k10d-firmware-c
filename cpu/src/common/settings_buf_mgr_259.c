@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_buf_mgr_259.h"
+#include "ae_settings_mgr_277.h"
 #include "rtos_heap_pool.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_sync_init_125.h"
 #include "mode_state_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */

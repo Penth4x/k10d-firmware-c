@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_ctx_mgr_104.h"
 #include "rtos_semaphore.h"
 #include "rtos_event_flag.h"
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

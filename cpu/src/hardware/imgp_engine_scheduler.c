@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_mgr_277.h"
 #include "ae_ev_offset_control_ops.h"
 #include "rtos_semaphore.h"
 #include "service_registry.h"

@@ -6,6 +6,7 @@
 #include "funcs.h"
 #include "capture_state_mgr_276.h"
 #include "settings_mgr_275.h"
+#include "ae_settings_mgr_277.h"
 #include "mode_state_ctrl_107.h"
 #include "exif_tag_entry.h"
 #include "calendar_date.h"

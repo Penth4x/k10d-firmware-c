@@ -4,6 +4,8 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_288.h"
+#include "param_event_handler_101.h"
+#include "state_struct_utils_229.h"
 #include "ae_settings_calc_driver.h"
 #include "sensor_pipeline_ops.h"
 #include "config_mgr_ops.h"

@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 #include "config_mgr_ops.h"
 
 int poll_for_matching_event_103724dc(cls_105b9458 *obj)

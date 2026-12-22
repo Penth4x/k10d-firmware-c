@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_sync_init_125.h"
 #include "cpucom_status_ctx.h"
 
 void update_status_flags_from_params(int param_1,void *param_2,int param_3)

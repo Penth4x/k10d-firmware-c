@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_288.h"
+#include "ae_settings_mgr_277.h"
 #include "prime_pipeline_clients.h"
 #include "display_channel_manager.h"
 #include "imgp_engine_scheduler.h"

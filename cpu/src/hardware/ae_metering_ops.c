@@ -3,6 +3,8 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_queue_mgr_285.h"
+#include "param_event_handler_101.h"
+#include "state_struct_utils_229.h"
 #include "ae_metering_ops.h"
 #include "runtime_lib_ops.h"
 

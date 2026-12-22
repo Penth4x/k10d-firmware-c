@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "param_event_handler_101.h"
 #include "gui_size.h"
 
 uint32_t check_dimension_fit(uint32_t param_1,int param_2)

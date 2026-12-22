@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_sync_init_125.h"
 #include "mode_state_ops.h"
 
 uint32_t init_and_set_value_10434d94(uint32_t param_1,void *param_2,int param_3)

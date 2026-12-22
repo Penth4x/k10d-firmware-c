@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_entry_mgr_264.h"
 #include "sensor_sync_ctx.h"
 #include "prime_isp_sub_2524_driver.h"
 #include "ae_ev_offset_control_ops.h"

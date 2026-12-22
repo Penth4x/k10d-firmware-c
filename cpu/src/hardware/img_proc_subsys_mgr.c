@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "param_event_handler_101.h"
+#include "settings_entry_mgr_264.h"
 #include "capture_param_mgr.h"
 #include "sensor_sync_ctx.h"
 #include "settings_buf_mgr_259.h"

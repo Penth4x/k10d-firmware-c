@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "param_event_handler_101.h"
 #include "ae_param_mgr.h"
 #include "mode_state_ctrl_107.h"
 #include "ae_metering_sensor_ops.h"

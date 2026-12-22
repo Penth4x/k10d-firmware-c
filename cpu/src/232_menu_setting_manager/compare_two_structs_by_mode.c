@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 #include "gui_size.h"
 
 int compare_two_structs_by_mode(int param_1,int param_2,void *param_3,void *param_4)

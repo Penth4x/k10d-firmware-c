@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "mode_event_mgr.h"
 #include "settings_handle_mgr.h"
+#include "module_settings_mgr_243.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_cam_ctrl.h"
 #include "camera_settings_store.h"

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
 #include "ui_screen_base.h"

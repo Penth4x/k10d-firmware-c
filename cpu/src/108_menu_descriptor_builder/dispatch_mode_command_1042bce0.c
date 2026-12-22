@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_ctx_mgr_109.h"
 #include "capture_param_mgr.h"
 #include "rtos_event_flag.h"
 #include "cpucom_cam_ctrl_mgr.h"

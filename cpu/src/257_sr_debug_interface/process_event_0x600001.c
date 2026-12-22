@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "ae_settings_mgr_277.h"
 #include "display_channel_manager.h"
 #include "syscall_traps.h"
 

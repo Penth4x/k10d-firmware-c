@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_struct_utils_229.h"
 
 int lookup_and_copy_result(void *mode_mgr, uint32_t *dest_buf)
 

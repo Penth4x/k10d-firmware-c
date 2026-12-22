@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_queue_mgr_285.h"
+#include "ae_settings_mgr_277.h"
 #include "mode_state_ctrl_107.h"
 #include "capture_param_mgr.h"
 #include "display_settings_init.h"

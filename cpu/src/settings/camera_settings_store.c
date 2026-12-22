@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "module_settings_mgr_243.h"
 #include "mode_state_ctrl_107.h"
 #include "object_base.h"
 #include "nv_settings_mgr.h"

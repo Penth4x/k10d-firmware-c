@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_mgr_277.h"
 #include "camera_model_info.h"
 #include "service_ctrl.h"
 #include "svc_screen_base.h"

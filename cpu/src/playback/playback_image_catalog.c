@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_init_241.h"
+#include "state_struct_utils_229.h"
 #include "capture_session_mgr.h"
 #include "sensor_config_mgr.h"
 #include "ae_param_mgr.h"

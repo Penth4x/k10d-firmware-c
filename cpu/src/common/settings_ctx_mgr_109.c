@@ -2,6 +2,8 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_settings_mgr_242.h"
+#include "module_settings_mgr_243.h"
+#include "settings_ctx_mgr_109.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "fat_geom_req.h"

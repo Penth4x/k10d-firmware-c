@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_mgr_277.h"
 #include "object_base.h"
 #include "irq_dispatcher.h"
 #include "async_listener_slot.h"

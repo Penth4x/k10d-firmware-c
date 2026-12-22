@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_handler_state_282.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
