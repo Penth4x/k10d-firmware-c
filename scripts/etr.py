@@ -23,6 +23,7 @@ Stack traffic (addresses within the current task stack window) is RECORDED like 
 the diff view classifies it as 'stk' and compares it separately because frame layouts legitimately
 differ across compilers.
 """
+import mmap
 import bisect, glob, os, re, sqlite3, struct, sys
 from collections import defaultdict
 
@@ -59,7 +60,10 @@ def _data(path):
     k = (path, os.path.getmtime(path))
     if k not in _DATA:
         while len(_DATA) >= 2: _DATA.pop(next(iter(_DATA)))     # stock + candidate, not every trace
-        _DATA[k] = open(path, 'rb').read()
+        # mapped, not read: the page cache holds the bytes once for every process that reads the same
+        # trace (concurrent gates all decode the 3.4 GB stock trace) instead of a private copy each
+        with open(path, 'rb') as fh:
+            _DATA[k] = mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ)
     return _DATA[k]
 
 
@@ -609,7 +613,7 @@ def main():
         def stack_pages(path):
             # every page the trace ever used as a stack (SPPG records): task stacks, the boot stack
             # and the SYSTEM stack a syscall switches to after the call frame was opened
-            data = open(path, 'rb').read(); pages = set(); i = 4
+            data = _data(path); pages = set(); i = 4
             while i < len(data):
                 t = data[i]; L = LEN.get(t)
                 if L is None: break
