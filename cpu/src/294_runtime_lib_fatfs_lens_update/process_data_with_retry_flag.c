@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_block_io.h"
 int process_data_with_retry_flag(void *param_1)
 
 {
@@ -18,7 +19,7 @@ int process_data_with_retry_flag(void *param_1)
   iVar1 = lookup_table_entry_by_match(param_1,&uStack_10);
   iVar2 = 0;
   if (iVar1 == 0) {
-    iVar1 = start_update_if_flag_clear((void *)uStack_10);
+    iVar1 = fatfs_start_update_if_flag_clear((void *)uStack_10);
     if (iVar1 != 0) {
       if (iVar1 != -6) {
         return iVar1;

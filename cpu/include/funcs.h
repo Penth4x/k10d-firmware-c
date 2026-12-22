@@ -4792,14 +4792,8 @@ int process_buffer_state_transition_1053f676(char *name_str, void *payload_src, 
 int send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,uint *param_5);
 uint32_t check_lens_update_status(void *param_1,void *param_2,int param_3);
 int init_param_struct_and_dispatch_1054019a(int param_1,void *param_2);
-int run_seven_step_state_sequence_105406f4(char *param_1);
 int run_seven_step_operation_sequence(char *param_1,uint param_2);
-int write_buffer_to_device(void *param_1,uint param_2);
-int allocate_lens_fw_buffer_10541184(void);
-int process_buffer_with_status_check(char *param_1,void *param_2);
-int run_two_step_helper(void *param_1);
 int dispatch_lens_fw_update_step_10541460(uint32_t param_1);
-int start_update_if_flag_clear(void *param_1);
 int transfer_data_blocks_with_retry(void *param_1,int param_2,int param_3,uint32_t param_4,int *param_5,int *param_6,
                 int *param_7);
 int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *param_4);
@@ -4817,7 +4811,6 @@ int compute_lens_fw_offset(void *param_1,void *param_2,int *param_3,uint *param_
 int iterate_context_blocks(void *param_1,int param_2,int *param_3,int *param_4);
 int send_data_chunk_with_retry(void *param_1,int param_2,int *param_3,int *param_4,int *param_5,byte param_6);
 uint32_t validate_lens_fw_params(int param_1,int param_2);
-int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,void *param_4,int *param_5);
 void release_lens_update_context_105441b6(void);
 uint32_t call_function_at_0x1053e4f4(void);
 ulonglong compare_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
@@ -5950,7 +5943,6 @@ void FUN_1052e43c(uint32_t param_1,uint32_t param_2,int param_3,uint32_t param_4
 void empty_stub_105370b0(void);
 void empty_stub_105370be(void);
 int run_lens_update_sequence_1053f8de(uint32_t param_1, uint32_t param_x1);
-int execute_lens_operation(uint32_t param_1,int param_2);
 int validate_and_dispatch_update_request(uint32_t param_1,int param_2);
 int check_lens_fw_update_ready(uint32_t param_1);
 int process_data_with_retry_flag(void *param_1);
@@ -6175,9 +6167,7 @@ int validate_and_copy_lens_object_fields(uint32_t param_1,int param_2);
 int init_context_and_dispatch_callback(void *param_1,uint8_t *param_2,int param_3);
 int lens_fw_update_step_1053f500(void *param_1);
 int validate_lens_fw_update_offset(uint32_t param_1,uint param_2,ushort param_3,int *param_4);
-int write_data_blocks_to_device(uint32_t param_1,int param_2,uint param_3,int *param_4);
 int run_seven_step_state_sequence_10540d3c(uint32_t param_1);
-int set_lens_update_state(void *param_1,int param_2);
 int populate_lens_info_struct(void *param_1,uint32_t *param_2);
 int write_data_in_blocks(int param_1,int param_2,uint32_t *param_3,int *param_4);
 int write_2d_region_with_padding(int param_1,int param_2,int param_3,uint32_t *param_4,int *param_5);
@@ -7171,7 +7161,6 @@ int process_32_byte_record_stream_10539f70(void *param_1,uint param_2,uint *para
 int process_lens_firmware_blocks(void *param_1,uint *param_2);
 int process_block_buffer_with_gaps(void *param_1,uint *param_2);
 int run_lens_update_sequence_1053fcb4(uint32_t param_1,uint param_2,uint param_3);
-int write_data_to_connected_device(uint32_t param_1,void *param_2,uint param_3,int *param_4);
 #define FUN_1054534e(d, s, n) ((void)strncpy((char *)(d), (const char *)(s), (size_t)(n)))
 /* recovered from the original code region (add_recovered_functions.py) */
 void extract_lens_fw_header_fields(int param_1,int param_2,void *param_3);
@@ -7187,7 +7176,6 @@ int calculate_lens_fw_transfer_bounds(int param_1,int *param_2,uint32_t *param_3
 int validate_and_dispatch_lens_state(uint32_t param_1);
 int process_two_object_transfer(uint32_t param_1,uint32_t param_2);
 /* recovered from the original code region (add_recovered_functions.py) */
-int process_two_buffer_transfer(uint32_t param_1,uint32_t param_2);
 /* recovered from the original code region (add_recovered_functions.py) */
 /* recovered from the original code region (add_recovered_functions.py) */
 void transform_and_store_vector_10375ec0(int param_1,int param_2);

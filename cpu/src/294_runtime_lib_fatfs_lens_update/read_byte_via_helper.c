@@ -6,7 +6,7 @@
  *   an output pointer.
  * summary:
  *   Returns error code -0x16 if the output pointer is null. Otherwise, calls
- *   process_buffer_with_status_check with the input parameter and a local stack buffer. If
+ *   fatfs_process_buffer_with_status_check with the input parameter and a local stack buffer. If
  *   the callee returns 0, it copies the byte at uStack_17 (the last byte of the buffer) to
  *   the output pointer and returns 0. The specific subsystem or data type is not
  *   determinable from the pseudocode alone.
@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_block_io.h"
 
 int read_byte_via_helper(char *param_1,uint8_t *param_2)
 
@@ -30,7 +31,7 @@ int read_byte_via_helper(char *param_1,uint8_t *param_2)
     iVar1 = -0x16;
   }
   else {
-    extraout_r4 = (int)process_buffer_with_status_check(param_1,frame_.auStack_224);
+    extraout_r4 = (int)fatfs_process_buffer_with_status_check(param_1,frame_.auStack_224);
     iVar1 = extraout_r4;
     if (extraout_r4 == 0) {
       iVar1 = 0;

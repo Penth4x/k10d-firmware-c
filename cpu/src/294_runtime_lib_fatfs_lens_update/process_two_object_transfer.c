@@ -9,6 +9,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sdfs_driver.h"
+#include "fatfs_block_io.h"
 /* WARNING: Instruction at (ram,0x10543da0) overlaps instruction at (ram,0x10543d9e)
     */
 
@@ -163,7 +164,7 @@ joined_r0x10543da6:
   else {
     if (frame_.uStack_c0 != 0) {
       *piVar6 = (int)&frame_.uStack_34;
-      iVar5 = transfer_data_blocks_with_checksum((int)frame_.pvStack_2c,(uint)(frame_.uStack_c4),(uint)(uVar2),(void *)(pvVar4),(int *)*piVar6);
+      iVar5 = fatfs_transfer_data_blocks_with_checksum((int)frame_.pvStack_2c,(uint)(frame_.uStack_c4),(uint)(uVar2),(void *)(pvVar4),(int *)*piVar6);
       if ((iVar5 != 0) || (iVar5 = lens_fw_update_step_1053db22((int)(frame_.pvStack_28)), iVar5 != 0)) goto LAB_10543eee;
     }
     frame_.uStack_40 = frame_.uStack_90;
