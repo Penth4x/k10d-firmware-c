@@ -6,6 +6,7 @@
 
 local shot_count = 0
 local last_shot_msg = ''
+local last_shot_ttl = 0
 local shot_lines = {}     -- { path, name, size, kind, protected }
 local shot_sel = 1
 local photo_path = ''
@@ -22,6 +23,9 @@ local del_confirm = false
 local del_msg = ''
 local SHOTS_PAGE_SIZE = 6
 local shots_built_page = 0
+-- Authentic K10D Playback Rear E-Dial Zoom Hierarchy:
+--   20x <-> 16x <-> 12x <-> 8x <-> 4x <-> 2x <-> 1x (photo) <-> Gallery (thumb_grid) <-> Folder View (dcim_dirs)
+local pz = { levels = {1, 2, 4, 8, 12, 16, 20}, zi = 1, px = 0, py = 0, dir_path = nil, dir_name = 'ALL', dirs = {}, dir_sel = 1 }
 
 local function format_exif_summary(ex, fsz)
   if not ex then return string.format('%d KB', (fsz or 0) // 1024) end
@@ -53,9 +57,20 @@ local function format_exif_summary(ex, fsz)
   return table.concat(parts, '  ')
 end
 
+local function load_dcim_dirs()
+  pz.dirs = cam.list_dcim_dirs() or {}
+  if #pz.dirs == 0 then
+    pz.dir_sel = 1
+  elseif pz.dir_sel > #pz.dirs then
+    pz.dir_sel = #pz.dirs
+  elseif pz.dir_sel < 1 then
+    pz.dir_sel = 1
+  end
+end
+
 local function load_shot_log()
   shot_lines = {}
-  local dcim = cam.list_dcim()
+  local dcim = pz.dir_path and cam.list_dcim(pz.dir_path) or cam.list_dcim()
   if dcim and #dcim > 0 then
     for _, f in ipairs(dcim) do
       shot_lines[#shot_lines + 1] = {
@@ -92,11 +107,27 @@ local function open_shot_photo(idx)
       photo_hist = h
       photo_rgb = cam.layer_a_rgb_stats()
       photo_dev_msg = ''
+      pz.zi = 1; pz.px = 0; pz.py = 0
       screen = 'photo'
       return true
     end
     photo_dev_msg = err or 'JPEG decode error'
     return false
+  elseif entry.kind == 'dng' or entry.kind == 'pef' then
+    photo_path = entry.path
+    photo_bytes = entry.size or 0
+    photo_kind = entry.kind
+    photo_protected = entry.protected
+    photo_exif = cam.raw_exif(entry.path)
+    local sum = format_exif_summary(photo_exif, photo_bytes)
+    photo_info = string.upper(entry.kind) .. ' 12-bit RAW  |  ' .. sum
+    photo_hist = nil
+    photo_rgb = nil
+    photo_view_mode = 3 -- Open straight to EXIF metadata sheet for RAW files
+    photo_dev_msg = ''
+    pz.zi = 1; pz.px = 0; pz.py = 0
+    screen = 'photo'
+    return true
   else
     local ok, fsz, h = cam.load_bmp_layer_a(entry.path)
     if ok then
@@ -109,6 +140,7 @@ local function open_shot_photo(idx)
       photo_hist = h
       photo_rgb = cam.layer_a_rgb_stats()
       photo_dev_msg = ''
+      pz.zi = 1; pz.px = 0; pz.py = 0
       screen = 'photo'
       return true
     end
@@ -120,7 +152,8 @@ end
 local function draw_photo_view()
   ui.clear()
   ui.set_bg(T.key_trans) -- Transparent alpha 0x0 revealing decoded Hardware Layer A!
-  if photo_view_mode == 4 then
+  local z = pz.levels[pz.zi] or 1
+  if photo_view_mode == 4 and z == 1 then
     -- Clean borderless fullscreen playback
     ui.render()
     return
@@ -128,15 +161,33 @@ local function draw_photo_view()
   local short_name = string.match(photo_path, '([^\\]+)$') or photo_path
   local lock_tag = photo_protected and ' [LOCK]' or ''
   -- Frosted top HUD strip
-  ui.box(0, 0, 640, 44, T.frost, T.play, 0, 1)
+  ui.box(0, 0, 640, 44, T.frost, (z > 1) and T.setup or T.play, 0, 1)
   local mode_titles = {
-    (photo_kind == 'jpg') and 'PLAYBACK [HW JPEG]' or 'PLAYBACK [BMP]',
+    (photo_kind == 'jpg') and 'PLAYBACK [HW JPEG]' or ((photo_kind == 'dng' or photo_kind == 'pef') and ('PLAYBACK [RAW ' .. string.upper(photo_kind) .. ']') or 'PLAYBACK [BMP]'),
     'PLAYBACK [RGB PARADE]',
-    'PLAYBACK [EXIF SHEET]',
+    (photo_kind == 'dng' or photo_kind == 'pef') and ('RAW ' .. string.upper(photo_kind) .. ' [EXIF SHEET]') or 'PLAYBACK [EXIF SHEET]',
   }
-  ui.label(mode_titles[photo_view_mode] or 'PLAYBACK', 14, 12, T.ok, 16)
+  local hdr_title = (z > 1) and string.format('ZOOM %dx  (PAN %s,%s)', z, fmt_signed(pz.px), fmt_signed(pz.py)) or (mode_titles[photo_view_mode] or 'PLAYBACK')
+  ui.label(hdr_title, 14, 12, (z > 1) and T.value or T.ok, 16)
   ui.label(string.format('%d/%d  %s (%d KB)%s', shot_sel, #shot_lines, short_name, (photo_bytes // 1024), lock_tag),
-    268, 12, photo_protected and T.warn or T.value, 16)
+    284, 12, photo_protected and T.warn or T.value, 16)
+
+  if z > 1 then
+    -- Authentic Pentax K10D zoom crop navigation minimap (bottom-right)
+    local mw, mh = 128, 96
+    local mx, my = 496, 316
+    ui.box(mx, my, mw, mh, T.frost, T.border_hi, 4, 1)
+    local rw = math.max(10, mw // z)
+    local rh = math.max(8, mh // z)
+    local rx = mx + ((mw - rw) * (pz.px + 100)) // 200
+    local ry = my + ((mh - rh) * (pz.py + 100)) // 200
+    ui.box(rx, ry, rw, rh, T.sel_bg, T.white, 2, 2)
+    ui.box(0, 424, 640, 56, T.frost, T.setup, 0, 1)
+    ui.label(string.format('Zoom: %dx / 20x  |  Rear Dial: Zoom In/Out (Out @ 1x -> Gallery -> Folders)', z), 14, 434, T.value, 14)
+    ui.label('4-Way: Pan Frame  |  GREEN / OK: Reset 1x  |  MENU: Gallery', 14, 456, T.muted, 14)
+    ui.render()
+    return
+  end
 
   if photo_view_mode == 2 and photo_rgb then
     ui.box(446, 56, 182, 238, T.frost, T.diag, 0, 1)
@@ -201,7 +252,7 @@ local function draw_photo_view()
   else
     ui.label(string.sub(photo_info, 1, 74), 14, 434, T.white, 14)
   end
-  ui.label('U/D: View | L/R: Prev/Next | Fn: Lock | ERASE: Del | G: Re-Dev | OK: Back', 14, 456, T.muted, 14)
+  ui.label('Rear Dial: Zoom/Grid | U/D: View | L/R: Prev/Next | Fn: Lock | ERASE: Del', 14, 456, T.muted, 14)
   ui.render()
 end
 
@@ -220,6 +271,36 @@ local function draw_delete_photo()
   chrome.confirm_dialog('DELETE PHOTO', 'ERASE', l1, l2, det, del_confirm, tr('delete'), T.danger, del_msg)
 end
 
+-- ---- DCIM Directory / Folder View (Rear E-Dial Zoom Out from Gallery: 100 / 101 / 102) ----
+local function draw_dcim_dirs()
+  chrome.begin()
+  local total = #pz.dirs
+  chrome.header('DCIM FOLDERS (ZOOM OUT)', string.format('%d folder%s', total, (total == 1) and '' or 's'), T.play, T.value)
+  chrome.body(T.play)
+  if total == 0 then
+    ui.label('No DCIM folders on SD card yet (press Spacebar to shoot).', 34, 120, T.value, 16)
+  else
+    local cols = 3
+    for i = 1, math.min(6, total) do
+      local d = pz.dirs[i]
+      local col = (i - 1) % cols
+      local row = (i - 1) // cols
+      local x = 26 + col * 198
+      local y = 86 + row * 162
+      local sel = (i == pz.dir_sel)
+      ui.box(x, y, 186, 146, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
+      -- Folder tab silhouette + bold DCF number (100 / 101 / 102)
+      ui.box(x + 14, y + 12, 72, 16, sel and T.white or T.play, sel and T.white or T.play, 3, 0)
+      ui.box(x + 14, y + 24, 158, 60, T.bg, sel and T.white or T.border, 5, 1)
+      ui.label(d.num or d.name, x + 28, y + 42, sel and T.value or T.white, 20)
+      ui.label(d.name, x + 16, y + 94, sel and T.sel_fg or T.text, 14)
+      ui.label(string.format('%d file%s', d.count or 0, (d.count == 1) and '' or 's'), x + 16, y + 116, sel and T.white or T.info, 14)
+    end
+  end
+  chrome.footer('4-Way: Select Folder  |  Rear Dial CW / OK: Open Gallery  |  MENU: Status')
+  ui.render()
+end
+
 -- ---- 4-Up Thumbnail Index Grid (2x2 Cards) ----
 local function draw_thumb_grid()
   chrome.begin()
@@ -227,7 +308,7 @@ local function draw_thumb_grid()
   local per_page = 4
   local total_pages = math.max(1, (total + per_page - 1) // per_page)
   local page = (total > 0) and (((shot_sel - 1) // per_page) + 1) or 1
-  chrome.header('4-UP INDEX GRID', string.format('%d files  (%d/%d)', total, page, total_pages), T.play, T.ok)
+  chrome.header('GALLERY [' .. (pz.dir_name or 'ALL') .. ']', string.format('%d files (%d/%d)', total, page, total_pages), T.play, T.ok)
   chrome.body(T.play)
   chrome.scrollbar(page, total_pages, T.play)
 
@@ -256,7 +337,7 @@ local function draw_thumb_grid()
       end
     end
   end
-  chrome.footer('4-Way: Tile  |  OK: Decode to Layer A  |  Fn: Lock  |  DISP: List View  |  MENU: Back')
+  chrome.footer('Rear Dial: CW=Photo CCW=Folders | 4-Way: Tile | OK: View | Fn: Lock | MENU: Back')
   ui.render()
 end
 
@@ -309,5 +390,76 @@ local function draw_shots()
   chrome.footer('U/D: Select  |  OK: View HW JPEG  |  LEFT: 4-Up Grid  |  Fn: Lock  |  MENU: Back')
   built_screen = 'shots'
   shots_built_page = page
+  ui.render()
+end
+
+-- ---- Authentic Pentax K10D Playback Digital Filters (PRIME HW Redevelop -> Save EXIF JPEG) ----
+local pfilt = {
+  idx = 1,
+  msg = '',
+  list = {
+    { name = 'B&W Monochrome',     tag = 'BW',    desc = 'Classic neutral luminance monochrome',      ccm = {0x04d,0x096,0x01d, 0x04d,0x096,0x01d, 0x04d,0x096,0x01d} },
+    { name = 'Sepia Darkroom',     tag = 'SEPIA', desc = 'Warm archival silver-sepia tone',           ccm = {0x064,0x0c4,0x030, 0x058,0x0ae,0x02a, 0x044,0x086,0x020} },
+    { name = 'Warm Vintage',       tag = 'WARM',  desc = 'Golden hour highlight warmth + soft blue',  ccm = {0x120,0x010,0x000, 0x008,0x104,0x000, 0x000,0x008,0x0d8} },
+    { name = 'Cool Cyanotype',     tag = 'CYAN',  desc = 'Deep blueprint cobalt/cyan tonal shift',    ccm = {0x0c8,0x008,0x010, 0x000,0x104,0x014, 0x000,0x018,0x128} },
+    { name = 'High-Contrast Vivid',tag = 'VIVID', desc = 'Punchy slide-film saturation boost',        ccm = {0x128,0x000,0x000, 0x000,0x11c,0x000, 0x000,0x000,0x124} },
+    { name = 'Soft Pastel',        tag = 'SOFT',  desc = 'Gentle low-contrast muted film palette',    ccm = {0x0dc,0x016,0x00e, 0x014,0x0dc,0x010, 0x012,0x014,0x0da} },
+  }
+}
+
+local function apply_play_filter()
+  if #shot_lines == 0 then
+    pfilt.msg = 'No photo on SD card yet - capture a shot first!'
+    return false
+  end
+  local entry = shot_lines[shot_sel] or shot_lines[1]
+  if entry.kind == 'jpg' then
+    local ok = cam.load_jpeg_layer_a(entry.path)
+    if not ok then pfilt.msg = 'Decode failed: ' .. entry.name; return false end
+  elseif entry.kind == 'bmp' then
+    local ok = cam.load_bmp_layer_a(entry.path)
+    if not ok then pfilt.msg = 'BMP load failed: ' .. entry.name; return false end
+  else
+    pfilt.msg = 'Select a JPEG/BMP photo for Digital Filter'
+    return false
+  end
+  local f = pfilt.list[pfilt.idx]
+  cam.prime_set_ccm(1, f.ccm)
+  photo_hist = cam.layer_a_redevelop()
+  photo_rgb  = cam.layer_a_rgb_stats()
+  local desc = string.format('Digital Filter: %s (%s)', f.name, entry.name)
+  local jok, jpath, jsz, jerr = cam.save_layer_a_jpeg({ desc = desc })
+  apply_recipe_hw()
+  if jok then
+    load_shot_log()
+    pfilt.msg = string.format('Saved %s (%d KB) [%s]', jpath, (jsz or 0) // 1024, f.name)
+    return true
+  else
+    pfilt.msg = 'Filter save ERR: ' .. tostring(jerr or 'JPEG encode failed')
+    return false
+  end
+end
+
+local function draw_play_filter()
+  chrome.begin()
+  local entry = shot_lines[shot_sel] or shot_lines[1]
+  local src_lbl = entry and entry.name or '(no photo)'
+  chrome.header('PLAYBACK DIGITAL FILTER', src_lbl, T.play, T.value)
+  chrome.body(T.play)
+  for i, f in ipairs(pfilt.list) do
+    local y = 78 + (i - 1) * 46
+    local sel = (i == pfilt.idx)
+    ui.box(24, y, 592, 40, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(f.name, 38, y + 10, sel and T.sel_fg or T.text, 16)
+    ui.label(f.desc, 268, y + 11, sel and T.white or T.muted, 14)
+  end
+  ui.box(24, 360, 592, 52, T.card, (pfilt.msg ~= '') and T.ok or T.border_hi, 6, 1)
+  if pfilt.msg ~= '' then
+    ui.label(string.sub(pfilt.msg, 1, 70), 38, 378, T.ok, 14)
+  else
+    local f = pfilt.list[pfilt.idx]
+    ui.label(f.name .. ': ' .. f.desc .. '  |  OK: Save EXIF JPEG', 38, 378, T.info, 14)
+  end
+  chrome.footer('U/D: Filter  |  OK: Redevelop & Save EXIF JPEG  |  MENU: ' .. tr('back'))
   ui.render()
 end

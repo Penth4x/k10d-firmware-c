@@ -1,4 +1,4 @@
--- Pentax K10D Unified Screen Router & Input Controller (23 Screens)
+-- Pentax K10D Unified Screen Router & Input Controller (30 Screens)
 
 function on_draw()
   if screen == 'splash' then draw_splash()
@@ -8,12 +8,20 @@ function on_draw()
   elseif screen == 'drive_pick' then draw_drive_pick()
   elseif screen == 'iso_pick' then draw_iso_pick()
   elseif screen == 'flash_pick' then draw_flash_pick()
+  elseif screen == 'af_points' then draw_af_points()
+  elseif screen == 'image_tone' then draw_image_tone()
+  elseif screen == 'aeb_cfg' then draw_aeb_cfg()
+  elseif screen == 'interval_cfg' then draw_interval_cfg()
+  elseif screen == 'memory_cfg' then draw_memory_cfg()
+  elseif screen == 'af_adjust' then draw_af_adjust()
+  elseif screen == 'play_filter' then draw_play_filter()
   elseif screen == 'sd' then draw_sd_browser()
   elseif screen == 'm42' then draw_m42_menu()
   elseif screen == 'lut' then draw_lut_menu()
   elseif screen == 'lab' then draw_lab()
   elseif screen == 'shots' then draw_shots()
   elseif screen == 'thumb_grid' then draw_thumb_grid()
+  elseif screen == 'dcim_dirs' then draw_dcim_dirs()
   elseif screen == 'photo' then draw_photo_view()
   elseif screen == 'delete_photo' then draw_delete_photo()
   elseif screen == 'preview' then draw_preview()
@@ -28,7 +36,14 @@ function on_draw()
 end
 
 function on_tick()
-  -- Splash dismisses immediately when boot init finishes; zero artificial wait ticks.
+  -- Auto-clear transient capture toast banner after ~3 seconds
+  if last_shot_ttl > 0 then
+    last_shot_ttl = last_shot_ttl - 1
+    if last_shot_ttl == 0 and last_shot_msg ~= '' then
+      last_shot_msg = ''
+      if screen == 'info' or screen == 'preview' then on_draw() end
+    end
+  end
 end
 
 local function toggle_selected_protect()
@@ -55,6 +70,11 @@ function on_input(ev)
     on_draw()
     return
   end
+  -- Clear transient capture toast as soon as the user navigates to another view
+  if last_shot_msg ~= '' and (ev.menu or ev.fn or ev.disp or ev.erase or ev.prv or ev.raw or ev.green) then
+    last_shot_msg = ''
+    last_shot_ttl = 0
+  end
   if ev.prv then
     screen = (screen == 'lut') and 'info' or 'lut'
     on_draw()
@@ -66,17 +86,50 @@ function on_input(ev)
     return
   end
 
-  -- ---- Playback Photo View ----
+  -- ---- Playback Photo View (Authentic K10D Rear E-Dial Zoom Hierarchy: 12x <-> 1x <-> Gallery <-> Folders) ----
   if screen == 'photo' then
-    if ev.menu or ev.info or ev.ok then load_shot_log(); screen = 'shots'; on_draw(); return end
+    local z = pz.levels[pz.zi] or 1
+    -- Rear E-Dial: CW = zoom in (1x..12x), CCW = zoom out (12x..1x -> Gallery!)
+    if ev.rear_dial and ev.rear_dial ~= 0 then
+      if ev.rear_dial > 0 then
+        if (photo_kind == 'jpg' or photo_kind == 'bmp') and pz.zi < #pz.levels then
+          pz.zi = pz.zi + 1
+          cam.layer_a_zoom(pz.levels[pz.zi], pz.px, pz.py)
+          on_draw()
+        end
+        return
+      else
+        if pz.zi > 1 then
+          pz.zi = pz.zi - 1
+          if pz.zi == 1 then pz.px = 0; pz.py = 0 end
+          cam.layer_a_zoom(pz.levels[pz.zi], pz.px, pz.py)
+          on_draw()
+          return
+        else
+          -- Zoomed all the way out at 1x -> drop into Gallery Thumbnail Grid!
+          load_shot_log(); screen = 'thumb_grid'; on_draw(); return
+        end
+      end
+    end
+    -- When zoomed in (>1x): 4-way D-pad pans; OK/GREEN resets to 1x; MENU exits to Gallery
+    if z > 1 then
+      if ev.menu or ev.info then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); load_shot_log(); screen = 'thumb_grid'; on_draw(); return end
+      if ev.ok or ev.green then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); on_draw(); return end
+      if ev.left  then pz.px = math.max(-100, pz.px - 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
+      if ev.right then pz.px = math.min( 100, pz.px + 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
+      if ev.up    then pz.py = math.max(-100, pz.py - 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
+      if ev.down  then pz.py = math.min( 100, pz.py + 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
+      return
+    end
+    if ev.menu or ev.info or ev.ok then load_shot_log(); screen = 'thumb_grid'; on_draw(); return end
     if ev.up   then photo_view_mode = (photo_view_mode % 4) + 1; on_draw(); return end
     if ev.down then photo_view_mode = ((photo_view_mode - 2) % 4) + 1; on_draw(); return end
     if ev.fn   then toggle_selected_protect(); on_draw(); return end
     if ev.erase then
       del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return
     end
-    if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
-      local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+    if ev.front_dial and ev.front_dial ~= 0 then
+      local d = (ev.front_dial < 0) and -1 or 1
       redev_idx = ((redev_idx - 1 + d) % #recipes) + 1
       on_draw(); return
     end
@@ -85,7 +138,7 @@ function on_input(ev)
       cam.prime_set_ccm(1, rr.ccm)
       photo_hist = cam.layer_a_redevelop()
       photo_rgb  = cam.layer_a_rgb_stats()
-      local desc = string.format('RE-DEV %s CCM=%03X/%03X/%03X', rr.tag, rr.ccm[1], rr.ccm[5], rr.ccm[9])
+      local desc = string.format('Re-Developed: %s', rr.name)
       local jok, jpath, jsz, jerr = cam.save_layer_a_jpeg({ desc = desc })
       if jok then
         photo_path = jpath; photo_bytes = jsz or 0; photo_kind = 'jpg'; photo_protected = false
@@ -124,9 +177,36 @@ function on_input(ev)
     return
   end
 
-  -- ---- 4-Up Thumbnail Index Grid ----
+  -- ---- DCIM Directory / Folder View (Rear E-Dial Zoomed Out from Gallery) ----
+  if screen == 'dcim_dirs' then
+    if ev.menu or ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; screen = 'info'; on_draw(); return end
+    if ev.right and pz.dir_sel < #pz.dirs then pz.dir_sel = pz.dir_sel + 1; on_draw(); return end
+    if ev.left  and pz.dir_sel > 1 then pz.dir_sel = pz.dir_sel - 1; on_draw(); return end
+    if ev.down  and pz.dir_sel + 3 <= #pz.dirs then pz.dir_sel = pz.dir_sel + 3; on_draw(); return end
+    if ev.up    and pz.dir_sel - 3 >= 1 then pz.dir_sel = pz.dir_sel - 3; on_draw(); return end
+    if ev.ok or (ev.rear_dial and ev.rear_dial > 0) then
+      local d = pz.dirs[pz.dir_sel]
+      if d then
+        pz.dir_path = d.path
+        pz.dir_name = d.name
+      else
+        pz.dir_path = nil
+        pz.dir_name = 'ALL'
+      end
+      shot_sel = 1
+      load_shot_log()
+      screen = 'thumb_grid'
+      on_draw()
+      return
+    end
+    return
+  end
+
+  -- ---- 4-Up Thumbnail Index Grid (Gallery View: Rear E-Dial CW -> Photo, CCW -> DCIM Folders!) ----
   if screen == 'thumb_grid' then
-    if ev.menu or ev.info then screen = 'info'; on_draw(); return end
+    if ev.menu or ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; screen = 'info'; on_draw(); return end
+    if ev.rear_dial and ev.rear_dial < 0 then load_dcim_dirs(); screen = 'dcim_dirs'; on_draw(); return end
+    if ev.rear_dial and ev.rear_dial > 0 and #shot_lines > 0 then if open_shot_photo(shot_sel) then on_draw(); return end end
     if ev.disp then screen = 'shots'; built_screen = nil; on_draw(); return end
     if ev.fn   then toggle_selected_protect(); on_draw(); return end
     if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
@@ -140,7 +220,9 @@ function on_input(ev)
 
   -- ---- DCIM Gallery List ----
   if screen == 'shots' then
-    if ev.menu or ev.info then screen = 'info'; on_draw(); return end
+    if ev.menu or ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; screen = 'info'; on_draw(); return end
+    if ev.rear_dial and ev.rear_dial < 0 then load_dcim_dirs(); screen = 'dcim_dirs'; on_draw(); return end
+    if ev.rear_dial and ev.rear_dial > 0 and #shot_lines > 0 then if open_shot_photo(shot_sel) then on_draw(); return end end
     if ev.left or ev.disp then screen = 'thumb_grid'; on_draw(); return end
     if ev.fn   then toggle_selected_protect(); on_draw(); return end
     if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
@@ -214,7 +296,7 @@ function on_input(ev)
     if ev.down  then wb_fine.gm = math.max(-7, wb_fine.gm - 1); on_draw(); return end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
-      step_item(fn_items.down, d); cam.sync_companion(); on_draw(); return
+      step_item(fn_items.left, d); cam.sync_companion(); on_draw(); return
     end
     return
   end
@@ -232,8 +314,8 @@ function on_input(ev)
   end
   if screen == 'flash_pick' then
     if ev.menu or ev.info or ev.ok then cam.sync_companion(); screen = 'fn'; on_draw(); return end
-    if ev.down then step_item(fn_items.left, 1); on_draw(); return end
-    if ev.up   then step_item(fn_items.left, -1); on_draw(); return end
+    if ev.down then step_item(fn_items.down, 1); on_draw(); return end
+    if ev.up   then step_item(fn_items.down, -1); on_draw(); return end
     if ev.right then flash_ev = math.min(2, flash_ev + 1); on_draw(); return end
     if ev.left  then flash_ev = math.max(-4, flash_ev - 1); on_draw(); return end
     return
@@ -314,6 +396,114 @@ function on_input(ev)
   end
   if screen == 'about' then
     if ev.menu or ev.info or ev.ok then screen = 'menu'; on_draw(); return end
+    return
+  end
+
+  -- ---- Batch 2 Shooting, Calibration & Playback Filter Sub-Screens ----
+  if screen == 'af_points' then
+    if ev.menu or ev.info or ev.ok then screen = 'menu'; on_draw(); return end
+    if ev.green then af_sel_pt = 6; on_draw(); return end
+    if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      af_mode_idx = ((af_mode_idx - 1 + d) % #af_modes) + 1; on_draw(); return
+    end
+    if ev.right then af_mode_idx = 2; af_sel_pt = (af_sel_pt % 11) + 1; on_draw(); return end
+    if ev.left  then af_mode_idx = 2; af_sel_pt = ((af_sel_pt - 2) % 11) + 1; on_draw(); return end
+    if ev.up then
+      af_mode_idx = 2
+      if af_sel_pt >= 9 then af_sel_pt = af_sel_pt - 4
+      elseif af_sel_pt >= 4 and af_sel_pt <= 8 then af_sel_pt = math.max(1, math.min(3, af_sel_pt - 4)) end
+      on_draw(); return
+    end
+    if ev.down then
+      af_mode_idx = 2
+      if af_sel_pt <= 3 then af_sel_pt = af_sel_pt + 4
+      elseif af_sel_pt >= 4 and af_sel_pt <= 8 then af_sel_pt = math.max(9, math.min(11, af_sel_pt + 4)) end
+      on_draw(); return
+    end
+    return
+  end
+  if screen == 'image_tone' then
+    if ev.menu or ev.info or ev.ok then apply_tone_hw(); screen = 'menu'; on_draw(); return end
+    if ev.green then tone_cfg.sat = 0; tone_cfg.sharp = 0; tone_cfg.con = 0; apply_tone_hw(); on_draw(); return end
+    if ev.down then tone_cfg.row = (tone_cfg.row % 4) + 1; on_draw(); return end
+    if ev.up   then tone_cfg.row = ((tone_cfg.row - 2) % 4) + 1; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      if tone_cfg.row == 1 then
+        local cur = cam.setting_get(0x55) or 0
+        cam.setting_set(0x55, (cur == 0) and 1 or 0)
+      elseif tone_cfg.row == 2 then tone_cfg.sat = math.max(-2, math.min(2, tone_cfg.sat + d))
+      elseif tone_cfg.row == 3 then tone_cfg.sharp = math.max(-2, math.min(2, tone_cfg.sharp + d))
+      elseif tone_cfg.row == 4 then tone_cfg.con = math.max(-2, math.min(2, tone_cfg.con + d)) end
+      apply_tone_hw(); on_draw(); return
+    end
+    return
+  end
+  if screen == 'aeb_cfg' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.down then aeb_cfg.row = (aeb_cfg.row % 4) + 1; on_draw(); return end
+    if ev.up   then aeb_cfg.row = ((aeb_cfg.row - 2) % 4) + 1; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      if aeb_cfg.row == 1 then aeb_cfg.frames = (aeb_cfg.frames == 3) and 5 or 3
+      elseif aeb_cfg.row == 2 then aeb_cfg.step_i = ((aeb_cfg.step_i - 1 + d) % #aeb_step_labels) + 1
+      elseif aeb_cfg.row == 3 then
+        local cur = cam.setting_get(0xb4) or 0
+        cam.setting_set(0xb4, (cur + d) % 3)
+      end
+      on_draw(); return
+    end
+    if ev.ok then
+      drive_mode = 2; cam.setting_set(0x21, 5); cam.sync_companion()
+      screen = 'info'; on_draw(); return
+    end
+    return
+  end
+  if screen == 'interval_cfg' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.down then ivl_cfg.row = (ivl_cfg.row % 4) + 1; on_draw(); return end
+    if ev.up   then ivl_cfg.row = ((ivl_cfg.row - 2) % 4) + 1; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      if ivl_cfg.row == 1 then ivl_cfg.shots = math.max(2, math.min(10, ivl_cfg.shots + d))
+      elseif ivl_cfg.row == 2 then ivl_cfg.sec_i = ((ivl_cfg.sec_i - 1 + d) % #ivl_secs) + 1
+      elseif ivl_cfg.row == 3 then ivl_cfg.delay_i = ((ivl_cfg.delay_i - 1 + d) % #ivl_delays) + 1 end
+      on_draw(); return
+    end
+    if ev.ok then
+      drive_mode = 3; cam.setting_set(0x21, 6); cam.sync_companion()
+      screen = 'info'; on_draw(); return
+    end
+    return
+  end
+  if screen == 'memory_cfg' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.down then mem_state.row = (mem_state.row % #mem_flags) + 1; on_draw(); return end
+    if ev.up   then mem_state.row = ((mem_state.row - 2) % #mem_flags) + 1; on_draw(); return end
+    if ev.ok or ev.left or ev.right then
+      mem_flags[mem_state.row].on = not mem_flags[mem_state.row].on
+      mem_state.msg = ''; on_draw(); return
+    end
+    if ev.green then save_memory_cfg(); on_draw(); return end
+    return
+  end
+  if screen == 'af_adjust' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.green then af_adj.offset = 0; af_adj.msg = 'Reset AF trim to 0'; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      af_adj.offset = math.max(-10, math.min(10, af_adj.offset + d))
+      af_adj.msg = ''; on_draw(); return
+    end
+    if ev.ok then save_af_adj(); on_draw(); return end
+    return
+  end
+  if screen == 'play_filter' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then pfilt.idx = (pfilt.idx % #pfilt.list) + 1; pfilt.msg = ''; on_draw(); return end
+    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then pfilt.idx = ((pfilt.idx - 2) % #pfilt.list) + 1; pfilt.msg = ''; on_draw(); return end
+    if ev.ok then apply_play_filter(); on_draw(); return end
     return
   end
 
@@ -412,8 +602,16 @@ function on_input(ev)
       load_shot_log(); screen = 'shots'; on_draw(); return
     elseif act == 'thumb_grid' then
       load_shot_log(); screen = 'thumb_grid'; on_draw(); return
-    elseif act == 'preview' or act == 'lut' or act == 'm42' or act == 'about' then
+    elseif act == 'preview' or act == 'lut' or act == 'm42' or act == 'about'
+        or act == 'af_points' or act == 'image_tone' or act == 'aeb_cfg'
+        or act == 'interval_cfg' then
       screen = act; on_draw(); return
+    elseif act == 'memory_cfg' then
+      mem_state.msg = ''; screen = 'memory_cfg'; on_draw(); return
+    elseif act == 'af_adjust' then
+      af_adj.msg = ''; screen = 'af_adjust'; on_draw(); return
+    elseif act == 'play_filter' then
+      load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return
     elseif act == 'datetime' then
       local rt = cam.rtc_table()
       dt_edit.year   = (rt.year and rt.year >= 2005) and rt.year or 2026
@@ -455,6 +653,8 @@ end
 if cam.load_bmp_layer_a('C:\\SPLASH.BMP') then splash_has_bmp = true end
 splash_step = 1; draw_splash()
 load_m42_state()
+load_af_adj()
+load_memory_cfg()
 splash_step = 2; draw_splash()
 load_lab_lut()
 load_recipe_state()

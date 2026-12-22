@@ -32,6 +32,8 @@
 #define K10D_CAP_JPG_RAW     0x8a800000U
 #define K10D_CAP_JPG_FINAL   0x8ac00000U
 #define K10D_PLAY_JPG_BUF    0x8b000000U
+#define K10D_PLAY_ORIG_BUF   0x8b800000U  /* 450 KB clean 1x Layer A snapshot for playback zoom/pan */
+#define K10D_LAYER_A_BYTES   0x70800U     /* Y (0x4b000) + Cb (0x12c00) + Cr (0x12c00) */
 
 #define K10D_JPG_MAX_BYTES   (4U * 1024U * 1024U)
 #define K10D_PLAY_MAX_BYTES  (8U * 1024U * 1024U)
@@ -93,6 +95,76 @@ static void load_jpeg_quant_tables(uint8_t quality_idx) {
         if (qc < 1U) qc = 1U; else if (qc > 255U) qc = 255U;
         mmio_wr8(0x40030100U + i, (uint8_t)ql);
         mmio_wr8(0x40030140U + i, (uint8_t)qc);
+    }
+}
+
+static uint8_t g_layer_a_has_orig = 0U;
+
+void k10d_layer_a_snapshot_orig(void) {
+    memcpy((void *)(uintptr_t)K10D_PLAY_ORIG_BUF,
+           (const void *)(uintptr_t)K10D_LAYER_A_BASE,
+           K10D_LAYER_A_BYTES);
+    g_layer_a_has_orig = 1U;
+}
+
+void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y) {
+    if (!g_layer_a_has_orig) k10d_layer_a_snapshot_orig();
+    if (zoom <= 1) {
+        memcpy((void *)(uintptr_t)K10D_LAYER_A_BASE,
+               (const void *)(uintptr_t)K10D_PLAY_ORIG_BUF,
+               K10D_LAYER_A_BYTES);
+        return;
+    }
+    if (zoom > 20) zoom = 20;
+    if (pan_x < -100) pan_x = -100; else if (pan_x > 100) pan_x = 100;
+    if (pan_y < -100) pan_y = -100; else if (pan_y > 100) pan_y = 100;
+
+    int cw = (640 / zoom) & ~1;
+    int ch = (480 / zoom) & ~1;
+    if (cw < 32) cw = 32;
+    if (ch < 24) ch = 24;
+    int max_x = 640 - cw;
+    int max_y = 480 - ch;
+    int x0 = (((max_x * (pan_x + 100)) / 200)) & ~1;
+    int y0 = (((max_y * (pan_y + 100)) / 200)) & ~1;
+
+    const uint8_t *src_y  = (const uint8_t *)(uintptr_t)K10D_PLAY_ORIG_BUF;
+    const uint8_t *src_cb = src_y + K10D_FB_CB_OFF;
+    const uint8_t *src_cr = src_y + K10D_FB_CR_OFF;
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    /* Precompute fixed-point x source indices for Y (640) and C (320) */
+    uint16_t sx_y[640];
+    uint16_t sx_c[320];
+    uint32_t step_x = ((uint32_t)cw << 16) / 640U;
+    uint32_t acc = (uint32_t)x0 << 16;
+    for (int x = 0; x < 640; x++, acc += step_x) sx_y[x] = (uint16_t)(acc >> 16);
+    uint32_t step_cx = ((uint32_t)(cw >> 1) << 16) / 320U;
+    acc = (uint32_t)(x0 >> 1) << 16;
+    for (int x = 0; x < 320; x++, acc += step_cx) sx_c[x] = (uint16_t)(acc >> 16);
+
+    uint32_t step_y = ((uint32_t)ch << 16) / 480U;
+    acc = (uint32_t)y0 << 16;
+    for (int y = 0; y < 480; y++, acc += step_y) {
+        const uint8_t *srow = src_y + (size_t)(acc >> 16) * 640U;
+        uint8_t *drow = dst_y + (size_t)y * 640U;
+        for (int x = 0; x < 640; x++) drow[x] = srow[sx_y[x]];
+    }
+    uint32_t step_cy = ((uint32_t)(ch >> 1) << 16) / 240U;
+    acc = (uint32_t)(y0 >> 1) << 16;
+    for (int y = 0; y < 240; y++, acc += step_cy) {
+        size_t sy = (size_t)(acc >> 16) * 320U;
+        const uint8_t *scb = src_cb + sy;
+        const uint8_t *scr = src_cr + sy;
+        uint8_t *dcb = dst_cb + (size_t)y * 320U;
+        uint8_t *dcr = dst_cr + (size_t)y * 320U;
+        for (int x = 0; x < 320; x++) {
+            uint16_t sx = sx_c[x];
+            dcb[x] = scb[sx];
+            dcr[x] = scr[sx];
+        }
     }
 }
 
@@ -185,6 +257,21 @@ static void parse_ifd(const uint8_t *tiff, uint32_t tiff_len, uint32_t ifd_off,
     }
 }
 
+void k10d_tiff_parse_exif(const uint8_t *tiff, uint32_t tlen, k10d_exif_info_t *out) {
+    memset(out, 0, sizeof(*out));
+    if (!tiff || tlen < 16U) return;
+    int le = (tiff[0] == 'I' && tiff[1] == 'I');
+    int be = (tiff[0] == 'M' && tiff[1] == 'M');
+    if ((!le && !be) || rd_u16_e(tiff + 2U, le) != 0x002aU) return;
+    out->has_exif = 1;
+    out->width = 3936U;
+    out->height = 2624U;
+    uint32_t ifd0 = rd_u32_e(tiff + 4U, le);
+    uint32_t exif_ifd = 0;
+    parse_ifd(tiff, tlen, ifd0, le, out, &exif_ifd);
+    if (exif_ifd) parse_ifd(tiff, tlen, exif_ifd, le, out, NULL);
+}
+
 void k10d_exif_parse(const uint8_t *jpg, uint32_t len, k10d_exif_info_t *out) {
     memset(out, 0, sizeof(*out));
     if (!jpg || len < 4U || jpg[0] != 0xffU || jpg[1] != 0xd8U) return;
@@ -249,6 +336,13 @@ static uint32_t exif_add_rat(exif_wr_t *w, uint32_t num, uint32_t den) {
     uint32_t off = w->data_pos;
     wr_be32(w->tiff + off, num);
     wr_be32(w->tiff + off + 4U, den ? den : 1U);
+    w->data_pos += 8U;
+    return off;
+}
+static uint32_t exif_add_srat(exif_wr_t *w, int32_t num, int32_t den) {
+    uint32_t off = w->data_pos;
+    wr_be32(w->tiff + off, (uint32_t)num);
+    wr_be32(w->tiff + off + 4U, (uint32_t)(den ? den : 1));
     w->data_pos += 8U;
     return off;
 }
@@ -391,6 +485,7 @@ int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr8(K10D_ICR_JPEG, saved_icr);
     if (!ok) return 0;
 
+    k10d_layer_a_snapshot_orig();
     if (info_out) *info_out = info;
     if (hist16_out) k10d_layer_a_compute_luma_hist(hist16_out);
     return 1;
@@ -572,6 +667,114 @@ int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t 
     if (out_buf) *out_buf = (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
     if (out_len) *out_len = final_sz;
     return 1;
+}
+
+const uint8_t *k10d_prime_get_raw_buf(uint32_t *len_out) {
+    if (len_out) *len_out = (3936U * 2624U * 3U) / 2U; /* 15,492,096 B */
+    return (const uint8_t *)(uintptr_t)K10D_CAP_RAW_BUF;
+}
+
+/* Build a 1024-byte Big-Endian Adobe DNG 1.1+ (or uncompressed TIFF-EP PEF) header.
+ * All IFD entries are strictly sorted in ascending tag order per TIFF 6.0 / DNG spec. */
+uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
+                                     uint8_t hdr_buf[1024], uint32_t *raw_bytes_out) {
+    const uint32_t raw_w = 3936U;
+    const uint32_t raw_h = 2624U;
+    const uint32_t raw_bytes = (raw_w * raw_h * 3U) / 2U; /* 15,492,096 B */
+    const uint32_t strip_off = 1024U;
+    if (raw_bytes_out) *raw_bytes_out = raw_bytes;
+
+    memset(hdr_buf, 0, 1024U);
+    hdr_buf[0] = 'M'; hdr_buf[1] = 'M';
+    wr_be16(hdr_buf + 2U, 0x002aU);
+    wr_be32(hdr_buf + 4U, 8U); /* IFD0 at offset 8 */
+
+    const uint16_t n_ifd0 = is_dng ? 30U : 20U;
+    const uint32_t ifd0_off = 8U;
+    const uint32_t exif_off = ifd0_off + 2U + (uint32_t)n_ifd0 * 12U + 4U;
+    /* ExifIFD: 6 entries = 2 + 6*12 + 4 = 78 bytes */
+    exif_wr_t w;
+    w.tiff = hdr_buf;
+    w.data_pos = exif_off + 2U + 6U * 12U + 4U;
+
+    const char *desc = (p && p->description && p->description[0]) ? p->description : "PENTAX K10D RAW";
+    const char *dt   = (p && p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
+    uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_umod = 0;
+    uint32_t o_desc  = exif_add_ascii(&w, desc, &c_desc);
+    uint32_t o_make  = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
+    uint32_t o_model = exif_add_ascii(&w, "PENTAX K10D", &c_model);
+    uint32_t o_sw    = exif_add_ascii(&w, "K10D PentH4X 1.31", &c_sw);
+    uint32_t o_dt    = exif_add_ascii(&w, dt, &c_dt);
+    uint32_t o_exp   = exif_add_rat(&w, (p && p->exp_num) ? p->exp_num : 1U, (p && p->exp_den) ? p->exp_den : 250U);
+    uint32_t o_fnum  = exif_add_rat(&w, (p && p->fnum_num) ? p->fnum_num : 28U, (p && p->fnum_den) ? p->fnum_den : 10U);
+    uint32_t o_focal = exif_add_rat(&w, (p && p->focal_mm) ? p->focal_mm * 10U : 580U, 10U);
+
+    uint32_t o_umod = 0, o_cm1 = 0, o_asn = 0;
+    if (is_dng) {
+        o_umod = exif_add_ascii(&w, "PENTAX K10D", &c_umod);
+        /* Authentic Pentax K10D D65 ColorMatrix1 (XYZ->Cam, Adobe/dcraw table, /10000) */
+        static const int32_t cm1[9] = {
+             9566, -2863,  -803,
+            -7170, 15172,  2112,
+             -818,   803,  9705
+        };
+        o_cm1 = w.data_pos;
+        for (int i = 0; i < 9; i++) exif_add_srat(&w, cm1[i], 10000);
+        o_asn = w.data_pos;
+        exif_add_rat(&w, 10000U, 16400U); /* R neutral */
+        exif_add_rat(&w, 10000U, 10000U); /* G neutral */
+        exif_add_rat(&w, 10000U, 11250U); /* B neutral */
+    }
+
+    /* Write IFD0 in strictly ascending tag order */
+    uint8_t *e = hdr_buf + ifd0_off;
+    wr_be16(e, n_ifd0); e += 2U;
+    exif_entry(e, 0x00feU, 4U, 1U, 0U);                         e += 12U; /* NewSubfileType = full res */
+    exif_entry(e, 0x0100U, 4U, 1U, raw_w);                      e += 12U; /* ImageWidth = 3936 */
+    exif_entry(e, 0x0101U, 4U, 1U, raw_h);                      e += 12U; /* ImageLength = 2624 */
+    exif_entry(e, 0x0102U, 3U, 1U, 12U << 16);                  e += 12U; /* BitsPerSample = 12 */
+    exif_entry(e, 0x0103U, 3U, 1U, 1U << 16);                   e += 12U; /* Compression = Uncompressed */
+    exif_entry(e, 0x0106U, 3U, 1U, 32803U << 16);               e += 12U; /* Photometric = CFA */
+    exif_entry(e, 0x010eU, 2U, c_desc, o_desc);                 e += 12U; /* ImageDescription */
+    exif_entry(e, 0x010fU, 2U, c_make, o_make);                 e += 12U; /* Make */
+    exif_entry(e, 0x0110U, 2U, c_model, o_model);               e += 12U; /* Model */
+    exif_entry(e, 0x0111U, 4U, 1U, strip_off);                  e += 12U; /* StripOffsets = 1024 */
+    exif_entry(e, 0x0112U, 3U, 1U, 1U << 16);                   e += 12U; /* Orientation = Normal */
+    exif_entry(e, 0x0115U, 3U, 1U, 1U << 16);                   e += 12U; /* SamplesPerPixel = 1 */
+    exif_entry(e, 0x0116U, 4U, 1U, raw_h);                      e += 12U; /* RowsPerStrip = 2624 */
+    exif_entry(e, 0x0117U, 4U, 1U, raw_bytes);                  e += 12U; /* StripByteCounts = 15492096 */
+    exif_entry(e, 0x011cU, 3U, 1U, 1U << 16);                   e += 12U; /* PlanarConfiguration = Chunky */
+    exif_entry(e, 0x0131U, 2U, c_sw, o_sw);                     e += 12U; /* Software */
+    exif_entry(e, 0x0132U, 2U, c_dt, o_dt);                     e += 12U; /* DateTime */
+    exif_entry(e, 0x828dU, 3U, 2U, (2U << 16) | 2U);            e += 12U; /* CFARepeatPatternDim = 2x2 */
+    exif_entry(e, 0x828eU, 1U, 4U, 0x00010102U);                e += 12U; /* CFAPattern = R,G,G,B */
+    exif_entry(e, 0x8769U, 4U, 1U, exif_off);                   e += 12U; /* ExifIFD */
+    if (is_dng) {
+        exif_entry(e, 0xc612U, 1U, 4U, 0x01010000U);            e += 12U; /* DNGVersion 1.1.0.0 */
+        exif_entry(e, 0xc613U, 1U, 4U, 0x01010000U);            e += 12U; /* DNGBackwardVersion 1.1.0.0 */
+        exif_entry(e, 0xc614U, 2U, c_umod, o_umod);             e += 12U; /* UniqueCameraModel */
+        exif_entry(e, 0xc61aU, 3U, 1U, 0U);                     e += 12U; /* BlackLevel = 0 */
+        exif_entry(e, 0xc61dU, 4U, 1U, 4095U);                  e += 12U; /* WhiteLevel = 4095 */
+        exif_entry(e, 0xc61fU, 3U, 2U, (32U << 16) | 16U);      e += 12U; /* DefaultCropOrigin = 32,16 */
+        exif_entry(e, 0xc620U, 3U, 2U, (3872U << 16) | 2592U);  e += 12U; /* DefaultCropSize = 3872x2592 */
+        exif_entry(e, 0xc621U, 10U, 9U, o_cm1);                 e += 12U; /* ColorMatrix1 */
+        exif_entry(e, 0xc628U, 5U, 3U, o_asn);                  e += 12U; /* AsShotNeutral */
+        exif_entry(e, 0xc65aU, 3U, 1U, 21U << 16);              e += 12U; /* CalibrationIlluminant1 = D65 */
+    }
+    wr_be32(e, 0U); /* next IFD = 0 */
+
+    /* Write ExifIFD (6 entries, strictly ascending) */
+    e = hdr_buf + exif_off;
+    wr_be16(e, 6U); e += 2U;
+    exif_entry(e, 0x829aU, 5U, 1U, o_exp);   e += 12U;
+    exif_entry(e, 0x829dU, 5U, 1U, o_fnum);  e += 12U;
+    exif_entry(e, 0x8827U, 3U, 1U, ((uint32_t)((p && p->iso) ? p->iso : 200U)) << 16); e += 12U;
+    exif_entry(e, 0x9000U, 7U, 4U, 0x30323231U); e += 12U; /* ExifVersion 0221 */
+    exif_entry(e, 0x9003U, 2U, c_dt, o_dt);  e += 12U;
+    exif_entry(e, 0x920aU, 5U, 1U, o_focal); e += 12U;
+    wr_be32(e, 0U);
+
+    return strip_off;
 }
 
 /* ---- Convenience Full Pipeline (Stages 1..4) ---- */

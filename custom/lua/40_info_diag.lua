@@ -5,17 +5,23 @@ local mode_names = {
   [5] = 'TAv',   [6] = 'M', [7] = 'B',  [8] = 'X',  [9] = 'USER',
 }
 
+-- Pure-integer Pentax APEX TvD -> standard camera shutter speed string (zero float math!)
+local APEX_TV_LUT = {
+  [0] = '1"', [1] = '1/2', [2] = '1/4', [3] = '1/8', [4] = '1/15',
+  [5] = '1/30', [6] = '1/60', [7] = '1/125', [8] = '1/250',
+  [9] = '1/500', [10] = '1/1000', [11] = '1/2000', [12] = '1/4000',
+}
+
 local function format_apex_tv(tvd)
-  if not tvd or tvd == 0 then return nil end
-  local stops = (tvd - 0x20) / 8.0
-  if stops >= 0 then
-    local den = math.floor((2 ^ stops) + 0.5)
-    if den >= 1 then return '1/' .. tostring(den) end
+  if not tvd or tvd < 0x10 or tvd > 0x88 then return nil end
+  if tvd >= 0x20 then
+    local st = (tvd - 0x20 + 4) // 8
+    return APEX_TV_LUT[st] or '1/4000'
   else
-    local sec = math.floor((2 ^ (-stops)) + 0.5)
-    if sec >= 1 then return tostring(sec) .. 's' end
+    local neg = (0x20 - tvd + 4) // 8
+    local sec = 1 << math.min(5, neg)
+    return tostring(sec) .. '"'
   end
-  return nil
 end
 
 -- ---- Authentic Pentax K10D Shooting Status Screen ----
@@ -28,9 +34,9 @@ local function draw_info()
   local lens = m42_lenses[m42_idx]
   local mode_str = mode_names[tel.mode_code or 4] or 'Av'
   local iso_i = get_item_idx(fn_items.right)
-  local wb_i  = get_item_idx(fn_items.down)
+  local wb_i  = get_item_idx(fn_items.left)
   local drv_i = get_item_idx(fn_items.up)
-  local fl_i  = get_item_idx(fn_items.left)
+  local fl_i  = get_item_idx(fn_items.down)
   local f_str = lens.stops[lens.stop_i]
   local live_tv = format_apex_tv(ae.tvd)
   local tv_i = 2 + lens.stop_i + (iso_i - 2) + (ev_steps // 3)
@@ -38,7 +44,7 @@ local function draw_info()
   local tv_txt = live_tv or tv_table[tv_i]
   local f_txt = 'F ' .. f_str
   local iso_txt = fn_items.right.vals[iso_i] or 'ISO 200'
-  local wb_tag = fn_items.down.vals[wb_i] or 'AWB'
+  local wb_tag = fn_items.left.vals[wb_i] or 'AWB'
   if wb_fine.ba ~= 0 or wb_fine.gm ~= 0 then
     wb_tag = wb_tag .. ' ' .. fmt_signed(wb_fine.ba) .. '/' .. fmt_signed(wb_fine.gm)
   end
@@ -105,7 +111,7 @@ local function draw_info()
   -- Right 2x3 Pentax Quick-Status Grid (Format, Drive, Flash, SR, Film LUT, USB)
   local ff = tabs[1].items[1].vals[get_item_idx(tabs[1].items[1])]
   local px = string.match(tabs[1].items[3].vals[get_item_idx(tabs[1].items[3])], '^(%S+)') or '10M'
-  local fl_txt = fn_items.left.vals[fl_i] or 'Off'
+  local fl_txt = fn_items.down.vals[fl_i] or 'Off'
   local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
   local us = cam.usb_stats()
   local usb_tag = (us.mode == 'off') and 'OFF' or (string.upper(us.mode) .. (us.configured and ' OK' or ''))
@@ -144,8 +150,6 @@ local function draw_info()
 
   chrome.footer('MENU: Menus  |  Fn: Quick  |  RAW: M42  |  PRV: LUT  |  ERASE: Gallery  |  GREEN: SD')
 
-  -- Live Top LCD sync
-  cam.top_lcd((cam.setting_get(0x51) > 0) and 1 or 0, est_rem)
   info_ui = {
     exp_box = exp_bx, tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
     ev_bar = ev_b, mf_lbl = mf_l, drv_lbl = drv_l, shot_lbl = shot_l,

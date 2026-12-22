@@ -68,6 +68,14 @@ int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t 
                                   const char **err_out);
 const uint8_t *k10d_prime_get_last_final_jpeg(uint32_t *len_out);
 
+/* Build a 1024-byte Big-Endian TIFF/DNG 1.1+ (or uncompressed TIFF-EP PEF) header
+ * for the 3936x2624 12-bit packed RGGB Bayer RAW frame sitting in SDRAM after
+ * k10d_prime_stage_deint(). is_dng=1 includes DNG 1.1 tags; is_dng=0 writes TIFF-EP CFA. */
+uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
+                                     uint8_t hdr_buf[1024], uint32_t *raw_bytes_out);
+const uint8_t *k10d_prime_get_raw_buf(uint32_t *len_out);
+void k10d_tiff_parse_exif(const uint8_t *tiff, uint32_t len, k10d_exif_info_t *out);
+
 /* Run the full Milbeaut M-4 hardware capture pipeline (convenience wrapper over stages 1..4). */
 int k10d_prime_capture_jpeg(const k10d_capture_params_t *p,
                             const uint8_t **out_buf, uint32_t *out_len,
@@ -82,5 +90,10 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
 
 /* Compute 16-bin luma histogram directly from Layer A Y plane (0x8FA7AC00). */
 void k10d_layer_a_compute_luma_hist(uint8_t hist16[16]);
+
+/* Snapshot current 1x Layer A (640x480 YCbCr420) for lossless zoom/pan playback,
+ * and apply 1x..12x digital zoom + pan (-100..+100) from the snapshot onto Layer A. */
+void k10d_layer_a_snapshot_orig(void);
+void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y);
 
 #endif /* K10D_PRIME_MEDIA_H */

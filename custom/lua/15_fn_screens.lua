@@ -1,10 +1,12 @@
 -- Pentax K10D Authentic Fn Quick Menu & Dedicated 4-Way Sub-Screens
 -- (White Balance + 2D G-M/B-A Fine-Tune Grid, Drive Mode, ISO Speed, Flash Mode)
 
+-- Authentic Pentax K10D 4-Way Fn Compass:
+--   UP = Drive Mode, LEFT = White Balance, RIGHT = ISO Speed, DOWN = Flash Mode
 local fn_items = {
   up    = { title = 'Drive Mode',    sub = 'drive_pick', sid = 0x00, vals = {'Single', 'Continuous', 'Self-Timer 12s', 'Self-Timer 2s', 'Remote', 'AEB 3-Shot', 'Interval 3x'}, idx = 1, offset = 0 },
-  down  = { title = 'White Balance', sub = 'wb_tune',    sid = 0x68, vals = {'AWB', 'Daylight', 'Shade', 'Cloudy', 'Tungsten', 'Fluorescent', 'Flash', 'Manual K'}, idx = 1, offset = 0 },
-  left  = { title = 'Flash Mode',    sub = 'flash_pick', sid = 0x10, vals = {'Auto', 'Flash On', 'Slow Sync', 'Wireless', 'Off'}, idx = 5, offset = 0 },
+  left  = { title = 'White Balance', sub = 'wb_tune',    sid = 0x68, vals = {'AWB', 'Daylight', 'Shade', 'Cloudy', 'Tungsten', 'Fluorescent', 'Flash', 'Manual K'}, idx = 1, offset = 0 },
+  down  = { title = 'Flash Mode',    sub = 'flash_pick', sid = 0x10, vals = {'Auto', 'Flash On', 'Slow Sync', 'Wireless', 'Off'}, idx = 5, offset = 0 },
   right = { title = 'ISO Speed',     sub = 'iso_pick',   sid = 0x0f, vals = {'ISO 100', 'ISO 200', 'ISO 400', 'ISO 800', 'ISO 1600'}, idx = 2, offset = 0 },
 }
 local fn_sel = 'right'
@@ -63,7 +65,7 @@ end
 -- ---- White Balance + Authentic Pentax 2D G-M / B-A Fine-Tune Grid ----
 local function draw_wb_tune()
   chrome.begin()
-  local it = fn_items.down
+  local it = fn_items.left
   local wi = get_item_idx(it)
   local wname = it.vals[wi] or 'AWB'
   local kstr = wb_kelvin[wi] or 'Auto'
@@ -163,7 +165,7 @@ end
 -- ---- Flash Mode & Flash EV Picker ----
 local function draw_flash_pick()
   chrome.begin()
-  local it = fn_items.left
+  local it = fn_items.down
   local cur = get_item_idx(it)
   local ft = flash_ev * 5
   local fsign = (ft > 0) and '+' or ((ft < 0) and '-' or '')

@@ -706,6 +706,7 @@ static int l_cam_load_bmp_layer_a(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
+    k10d_layer_a_snapshot_orig();
     uint8_t hist16[16];
     k10d_layer_a_normalize_hist(bins, hist16);
     lua_pushboolean(L, 1);
@@ -742,12 +743,21 @@ static int l_cam_layer_a_rgb_stats(lua_State *L) {
 static int l_cam_layer_a_redevelop(lua_State *L) {
     uint8_t hist16[16];
     k10d_layer_a_redevelop_ccm(hist16);
+    k10d_layer_a_snapshot_orig();
     lua_createtable(L, 16, 0);
     for (int i = 0; i < 16; i++) {
         lua_pushinteger(L, (lua_Integer)hist16[i]);
         lua_rawseti(L, -2, i + 1);
     }
     return 1;
+}
+
+static int l_cam_layer_a_zoom(lua_State *L) {
+    int zoom  = (int)luaL_optinteger(L, 1, 1);
+    int pan_x = (int)luaL_optinteger(L, 2, 0);
+    int pan_y = (int)luaL_optinteger(L, 3, 0);
+    k10d_layer_a_apply_zoom(zoom, pan_x, pan_y);
+    return 0;
 }
 
 static void push_exif_table(lua_State *L, const k10d_exif_info_t *ex) {
@@ -783,28 +793,36 @@ static int parse_imgp_num(const char *nm) {
     return 0;
 }
 
-static void ensure_dcim_dirs_and_next_path(void *sd_fs, char *path_out, size_t path_sz) {
+static int ensure_dcim_dirs_and_next_num(void *sd_fs) {
     char d1[16] = "C:\\DCIM";
     char d2[24] = "C:\\DCIM\\100PENTX";
     sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d1);
     sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d2);
 
+    static const char *const pats[3] = { "*.JPG", "*.DNG", "*.PEF" };
     int max_n = 0;
-    char pat[8] = "*.JPG";
-    k10d_sd_find_ctx_t ctx;
-    memset(&ctx, 0, sizeof(ctx));
-    sd_file_info_new(&ctx.info);
-    if (sdfs_locked_find_first(sd_fs, d2, pat, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
-        do {
-            char nm[14];
-            memcpy(nm, ctx.info.name, 13);
-            nm[13] = '\0';
-            int n = parse_imgp_num(nm);
-            if (n > max_n) max_n = n;
-        } while (sdfs_locked_find_next(sd_fs, &ctx) == 1U);
-        sdfs_locked_find_close(sd_fs, &ctx);
+    for (int pi = 0; pi < 3; pi++) {
+        char pat[8];
+        snprintf(pat, sizeof(pat), "%s", pats[pi]);
+        k10d_sd_find_ctx_t ctx;
+        memset(&ctx, 0, sizeof(ctx));
+        sd_file_info_new(&ctx.info);
+        if (sdfs_locked_find_first(sd_fs, d2, pat, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
+            do {
+                char nm[14];
+                memcpy(nm, ctx.info.name, 13);
+                nm[13] = '\0';
+                int n = parse_imgp_num(nm);
+                if (n > max_n) max_n = n;
+            } while (sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+            sdfs_locked_find_close(sd_fs, &ctx);
+        }
     }
-    int next_n = (max_n >= 9999) ? 9999 : (max_n + 1);
+    return (max_n >= 9999) ? 9999 : (max_n + 1);
+}
+
+static void ensure_dcim_dirs_and_next_path(void *sd_fs, char *path_out, size_t path_sz) {
+    int next_n = ensure_dcim_dirs_and_next_num(sd_fs);
     snprintf(path_out, path_sz, "C:\\DCIM\\100PENTX\\IMGP%04d.JPG", next_n);
 }
 
@@ -826,6 +844,34 @@ static int write_buf_to_sdfs(void *sd_fs, const char *path, const uint8_t *data,
     return ok;
 }
 
+static int write_two_bufs_to_sdfs(void *sd_fs, const char *path,
+                                  const uint8_t *hdr, uint32_t hdr_len,
+                                  const uint8_t *body, uint32_t body_len) {
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
+    int ok = 1;
+    if (hdr && hdr_len > 0U) {
+        if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)hdr, hdr_len) == 0U) ok = 0;
+    }
+    uint32_t off = 0;
+    while (ok && off < body_len) {
+        uint32_t chunk = body_len - off;
+        if (chunk > 65536U) chunk = 65536U;
+        if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)(body + off), chunk) == 0U) {
+            ok = 0;
+            break;
+        }
+        off += chunk;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (!ok) {
+        char pbuf[64];
+        snprintf(pbuf, sizeof(pbuf), "%s", path);
+        sdfs_locked_remove(sd_fs, pbuf);
+    }
+    return ok;
+}
+
 static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
                                          k10d_capture_params_t *cp,
                                          char dt_buf[24], char desc_buf[64]) {
@@ -834,7 +880,7 @@ static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
     void *store = get_settings_store();
     uint32_t sz_idx = store ? setting_get(store, 0x52) : 0U;
     uint32_t q_idx  = store ? setting_get(store, 0x53) : 0U;
-    uint32_t wb_idx = store ? setting_get(store, 0x10) : 0U;
+    uint32_t wb_idx = store ? setting_get(store, 0x68) : 0U;
     static const uint16_t res_w[3] = { 3872U, 3008U, 1824U };
     static const uint16_t res_h[3] = { 2592U, 2000U, 1216U };
     if (sz_idx > 2U) sz_idx = 0U;
@@ -971,8 +1017,22 @@ static int l_cam_prime_write_dcim_jpeg(lua_State *L) {
         lua_pushstring(L, err ? err : "exif package failed");
         return 4;
     }
+    int frame_num = 0;
+    if (lua_istable(L, 2)) {
+        lua_getfield(L, 2, "frame_num");
+        if (lua_isinteger(L, -1)) frame_num = (int)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+    }
     char path[48];
-    ensure_dcim_dirs_and_next_path(sd_fs, path, sizeof(path));
+    if (frame_num >= 1 && frame_num <= 9999) {
+        char d1[16] = "C:\\DCIM";
+        char d2[24] = "C:\\DCIM\\100PENTX";
+        sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d1);
+        sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d2);
+        snprintf(path, sizeof(path), "C:\\DCIM\\100PENTX\\IMGP%04d.JPG", frame_num);
+    } else {
+        ensure_dcim_dirs_and_next_path(sd_fs, path, sizeof(path));
+    }
     if (!write_buf_to_sdfs(sd_fs, path, jpg_buf, jpg_len)) {
         lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
         lua_pushstring(L, "SD write failed");
@@ -983,6 +1043,89 @@ static int l_cam_prime_write_dcim_jpeg(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)jpg_len);
     lua_pushnil(L);
     return 4;
+}
+
+/* Write the 3936x2624 12-bit packed RGGB Bayer RAW buffer (0x88000000) captured by
+ * cam.prime_deint() to C:\DCIM\100PENTX\IMGPxxxx.DNG (Adobe DNG 1.1+) or .PEF (TIFF-EP).
+ * Returns (ok, path, total_bytes, frame_num, err). */
+static int l_cam_prime_write_dcim_raw(lua_State *L) {
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0); lua_pushnil(L); lua_pushinteger(L, 0); lua_pushinteger(L, 0);
+        lua_pushstring(L, "SD unavailable");
+        return 5;
+    }
+    ensure_sd_mounted(sd_fs);
+
+    int is_dng = 1;
+    if (lua_istable(L, 1)) {
+        lua_getfield(L, 1, "ext");
+        if (lua_isstring(L, -1)) {
+            const char *ext = lua_tostring(L, -1);
+            if (ext && (ext[0] == 'P' || ext[0] == 'p')) is_dng = 0;
+        }
+        lua_pop(L, 1);
+    }
+
+    /* Check SD free space up front (~15.2 MB needed for full 10MP 12-bit RAW) */
+    char drv[4] = "C:";
+    uint32_t info[3] = {0, 0, 0};
+    uint32_t free_kb = 0;
+    if (sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
+        uint32_t ckb = info[0] >> 10;
+        free_kb = (ckb > 0U) ? (info[2] * ckb) : ((info[2] * info[0]) >> 10);
+    }
+    if (free_kb > 0U && free_kb < 15200U) {
+        lua_pushboolean(L, 0); lua_pushnil(L); lua_pushinteger(L, 0); lua_pushinteger(L, 0);
+        lua_pushstring(L, "SD FULL (RAW needs 15 MB free)");
+        return 5;
+    }
+
+    k10d_capture_params_t cp;
+    char dt_buf[24], desc_buf[64];
+    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf);
+
+    uint8_t hdr[1024];
+    uint32_t raw_bytes = 0;
+    uint32_t hdr_len = k10d_prime_build_raw_header(&cp, is_dng, hdr, &raw_bytes);
+    uint32_t buf_len = 0;
+    const uint8_t *raw_buf = k10d_prime_get_raw_buf(&buf_len);
+
+    int frame_num = ensure_dcim_dirs_and_next_num(sd_fs);
+    char path[48];
+    snprintf(path, sizeof(path), "C:\\DCIM\\100PENTX\\IMGP%04d.%s",
+             frame_num, is_dng ? "DNG" : "PEF");
+
+    if (!write_two_bufs_to_sdfs(sd_fs, path, hdr, hdr_len, raw_buf, raw_bytes)) {
+        lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
+        lua_pushinteger(L, frame_num);
+        lua_pushstring(L, "SD write failed (RAW needs 15 MB)");
+        return 5;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushstring(L, path);
+    lua_pushinteger(L, (lua_Integer)(hdr_len + raw_bytes));
+    lua_pushinteger(L, frame_num);
+    lua_pushnil(L);
+    return 5;
+}
+
+static int l_cam_raw_exif(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushnil(L); return 1; }
+    ensure_sd_mounted(sd_fs);
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) { lua_pushnil(L); return 1; }
+    uint8_t hdr[1024];
+    memset(hdr, 0, sizeof(hdr));
+    int ok = k10d_sdfs_read(sd_fs, handle, hdr, sizeof(hdr));
+    k10d_sdfs_close(sd_fs, handle);
+    if (!ok) { lua_pushnil(L); return 1; }
+    k10d_exif_info_t ex;
+    k10d_tiff_parse_exif(hdr, sizeof(hdr), &ex);
+    push_exif_table(L, &ex);
+    return 1;
 }
 
 static int l_cam_prime_decode_last_layer_a(lua_State *L) {
@@ -1193,22 +1336,20 @@ static int l_cam_jpeg_exif(lua_State *L) {
 }
 
 /* Scan C:\DCIM\100PENTX\*.JPG, C:\*.JPG, and legacy C:\*.BMP on the SD card. */
-static int l_cam_list_dcim(lua_State *L) {
-    lua_newtable(L);
-    void *sd_fs = get_sdfs();
-    if (!sd_fs) return 1;
-    ensure_sd_mounted(sd_fs);
-
-    static const struct { const char *dir; const char *pfx; const char *pat; const char *kind; } scans[3] = {
-        { "C:\\DCIM\\100PENTX", "C:\\DCIM\\100PENTX\\", "*.JPG", "jpg" },
-        { "C:\\",               "C:\\",                 "*.JPG", "jpg" },
-        { "C:\\",               "C:\\",                 "*.BMP", "bmp" },
+static int scan_dcim_dir_into_lua(lua_State *L, void *sd_fs, const char *dir, const char *pfx,
+                                  int is_root, int idx) {
+    static const struct { const char *pat; const char *kind; } dcim_pats[3] = {
+        { "*.JPG", "jpg" }, { "*.DNG", "dng" }, { "*.PEF", "pef" }
     };
-    int idx = 1;
-    for (int s = 0; s < 3; s++) {
-        char dir_b[32], pat_b[12];
-        snprintf(dir_b, sizeof(dir_b), "%s", scans[s].dir);
-        snprintf(pat_b, sizeof(pat_b), "%s", scans[s].pat);
+    static const struct { const char *pat; const char *kind; } root_pats[2] = {
+        { "*.JPG", "jpg" }, { "*.BMP", "bmp" }
+    };
+    int npats = is_root ? 2 : 3;
+    for (int p = 0; p < npats && idx <= 64; p++) {
+        char dir_b[48], pat_b[12];
+        snprintf(dir_b, sizeof(dir_b), "%s", dir);
+        snprintf(pat_b, sizeof(pat_b), "%s", is_root ? root_pats[p].pat : dcim_pats[p].pat);
+        const char *kind = is_root ? root_pats[p].kind : dcim_pats[p].kind;
         k10d_sd_find_ctx_t ctx;
         memset(&ctx, 0, sizeof(ctx));
         sd_file_info_new(&ctx.info);
@@ -1218,21 +1359,139 @@ static int l_cam_list_dcim(lua_State *L) {
                 memcpy(nm, ctx.info.name, 13);
                 nm[13] = '\0';
                 if (nm[0] == '\0' || nm[0] == '.') continue;
-                /* Skip boot SPLASH.BMP from photo gallery */
                 if (strcmp(nm, "SPLASH.BMP") == 0) continue;
                 char full[64];
-                snprintf(full, sizeof(full), "%s%s", scans[s].pfx, nm);
+                snprintf(full, sizeof(full), "%s%s", pfx, nm);
                 lua_newtable(L);
-                lua_pushstring(L, full);                  lua_setfield(L, -2, "path");
-                lua_pushstring(L, nm);                    lua_setfield(L, -2, "name");
+                lua_pushstring(L, full);                             lua_setfield(L, -2, "path");
+                lua_pushstring(L, nm);                               lua_setfield(L, -2, "name");
                 lua_pushinteger(L, (lua_Integer)ctx.info.file_size); lua_setfield(L, -2, "size");
-                lua_pushstring(L, scans[s].kind);         lua_setfield(L, -2, "kind");
-                lua_pushboolean(L, (ctx.info.attr & 0x01U) != 0U); lua_setfield(L, -2, "protected");
+                lua_pushstring(L, kind);                             lua_setfield(L, -2, "kind");
+                lua_pushboolean(L, (ctx.info.attr & 0x01U) != 0U);   lua_setfield(L, -2, "protected");
                 lua_rawseti(L, -2, idx++);
             } while (idx <= 64 && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
             sdfs_locked_find_close(sd_fs, &ctx);
         }
     }
+    return idx;
+}
+
+static int count_media_in_dir(void *sd_fs, const char *dir, int is_root) {
+    static const char *const dpats[3] = { "*.JPG", "*.DNG", "*.PEF" };
+    static const char *const rpats[2] = { "*.JPG", "*.BMP" };
+    int npats = is_root ? 2 : 3;
+    int cnt = 0;
+    for (int p = 0; p < npats; p++) {
+        char dir_b[48], pat_b[12];
+        snprintf(dir_b, sizeof(dir_b), "%s", dir);
+        snprintf(pat_b, sizeof(pat_b), "%s", is_root ? rpats[p] : dpats[p]);
+        k10d_sd_find_ctx_t ctx;
+        memset(&ctx, 0, sizeof(ctx));
+        sd_file_info_new(&ctx.info);
+        if (sdfs_locked_find_first(sd_fs, dir_b, pat_b, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
+            do {
+                char nm[14];
+                memcpy(nm, ctx.info.name, 13);
+                nm[13] = '\0';
+                if (nm[0] == '\0' || nm[0] == '.' || strcmp(nm, "SPLASH.BMP") == 0) continue;
+                cnt++;
+            } while (sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+            sdfs_locked_find_close(sd_fs, &ctx);
+        }
+    }
+    return cnt;
+}
+
+static int l_cam_list_dcim_dirs(lua_State *L) {
+    lua_newtable(L);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return 1;
+    ensure_sd_mounted(sd_fs);
+
+    int idx = 1;
+    char d_dcim[16] = "C:\\DCIM";
+    char pat_all[8] = "*";
+    k10d_sd_find_ctx_t ctx;
+    memset(&ctx, 0, sizeof(ctx));
+    sd_file_info_new(&ctx.info);
+    if (sdfs_locked_find_first(sd_fs, d_dcim, pat_all, 1U, (uint32_t)(uintptr_t)&ctx) == 1U) {
+        do {
+            char nm[14];
+            memcpy(nm, ctx.info.name, 13);
+            nm[13] = '\0';
+            if (nm[0] == '\0' || nm[0] == '.') continue;
+            if ((ctx.info.attr & 0x10U) == 0U) continue;
+            char full[48];
+            snprintf(full, sizeof(full), "C:\\DCIM\\%s", nm);
+            int cnt = count_media_in_dir(sd_fs, full, 0);
+            char num[8];
+            int ni = 0;
+            while (ni < 3 && nm[ni] >= '0' && nm[ni] <= '9') { num[ni] = nm[ni]; ni++; }
+            num[ni] = '\0';
+            lua_newtable(L);
+            lua_pushstring(L, nm);                  lua_setfield(L, -2, "name");
+            lua_pushstring(L, ni ? num : nm);       lua_setfield(L, -2, "num");
+            lua_pushstring(L, full);                lua_setfield(L, -2, "path");
+            lua_pushinteger(L, cnt);                lua_setfield(L, -2, "count");
+            lua_rawseti(L, -2, idx++);
+        } while (idx <= 16 && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+        sdfs_locked_find_close(sd_fs, &ctx);
+    }
+    int root_cnt = count_media_in_dir(sd_fs, "C:\\", 1);
+    if (root_cnt > 0) {
+        lua_newtable(L);
+        lua_pushstring(L, "ROOT (C:\\)"); lua_setfield(L, -2, "name");
+        lua_pushstring(L, "C:");           lua_setfield(L, -2, "num");
+        lua_pushstring(L, "C:\\");         lua_setfield(L, -2, "path");
+        lua_pushinteger(L, root_cnt);      lua_setfield(L, -2, "count");
+        lua_rawseti(L, -2, idx++);
+    }
+    return 1;
+}
+
+static int l_cam_list_dcim(lua_State *L) {
+    const char *dir_opt = luaL_optstring(L, 1, NULL);
+    lua_newtable(L);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return 1;
+    ensure_sd_mounted(sd_fs);
+
+    int idx = 1;
+    if (dir_opt && dir_opt[0] != '\0') {
+        int is_root = (strcmp(dir_opt, "C:\\") == 0 || strcmp(dir_opt, "C:") == 0);
+        char pfx[64];
+        size_t dl = strlen(dir_opt);
+        if (dl > 0 && dir_opt[dl - 1] == '\\') snprintf(pfx, sizeof(pfx), "%s", dir_opt);
+        else snprintf(pfx, sizeof(pfx), "%s\\", dir_opt);
+        scan_dcim_dir_into_lua(L, sd_fs, dir_opt, pfx, is_root, idx);
+        return 1;
+    }
+
+    /* Scan all real DCF subdirectories under C:\DCIM (100PENTX, 101PENTX, 102PENTX, ...) */
+    char d_dcim[16] = "C:\\DCIM";
+    char pat_all[8] = "*";
+    k10d_sd_find_ctx_t ctx;
+    memset(&ctx, 0, sizeof(ctx));
+    sd_file_info_new(&ctx.info);
+    int found_any_dir = 0;
+    if (sdfs_locked_find_first(sd_fs, d_dcim, pat_all, 1U, (uint32_t)(uintptr_t)&ctx) == 1U) {
+        do {
+            char nm[14];
+            memcpy(nm, ctx.info.name, 13);
+            nm[13] = '\0';
+            if (nm[0] == '\0' || nm[0] == '.' || (ctx.info.attr & 0x10U) == 0U) continue;
+            found_any_dir = 1;
+            char dir_b[48], pfx_b[52];
+            snprintf(dir_b, sizeof(dir_b), "C:\\DCIM\\%s", nm);
+            snprintf(pfx_b, sizeof(pfx_b), "C:\\DCIM\\%s\\", nm);
+            idx = scan_dcim_dir_into_lua(L, sd_fs, dir_b, pfx_b, 0, idx);
+        } while (idx <= 64 && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+        sdfs_locked_find_close(sd_fs, &ctx);
+    }
+    if (!found_any_dir) {
+        idx = scan_dcim_dir_into_lua(L, sd_fs, "C:\\DCIM\\100PENTX", "C:\\DCIM\\100PENTX\\", 0, idx);
+    }
+    scan_dcim_dir_into_lua(L, sd_fs, "C:\\", "C:\\", 1, idx);
     return 1;
 }
 
@@ -1506,7 +1765,8 @@ static int l_cam_poll_input(lua_State *L) {
     int8_t  cur_f  = (int8_t)pkt.data[7];
     int8_t  cur_r  = (int8_t)pkt.data[8];
     int8_t  fdial  = (cur_f != 0 && cur_f != (int8_t)g_prev_btn[7]) ? cur_f : 0;
-    int8_t  rdial  = (cur_r != 0 && cur_r != (int8_t)g_prev_btn[8]) ? cur_r : 0;
+    /* Companion CPU reports CW rear-dial detents (']') as negative byte 8; negate so +1 = CW (Zoom In / +EV) */
+    int8_t  rdial  = (cur_r != 0 && cur_r != (int8_t)g_prev_btn[8]) ? (int8_t)(-cur_r) : 0;
     memcpy(g_prev_btn, pkt.data, 9);
 
     if ((press0 | press2 | press3 | press5 | lever_chg) == 0 && fdial == 0 && rdial == 0) {
@@ -1673,19 +1933,12 @@ static int l_cam_battery(lua_State *L) {
 }
 
 static int l_cam_top_lcd(lua_State *L) {
-    int icon = (int)luaL_optinteger(L, 1, 1);
-    uint32_t count = (uint32_t)luaL_optinteger(L, 2, 999);
-    uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
-    if (sub && *(void **)(uintptr_t)(sub + 0x04U) == NULL) {
-        top_lcd_subsystem_init(sub);
-    }
-    void *lcd = sub ? *(void **)(uintptr_t)(sub + 0x04U) : NULL;
-    if (lcd) {
-        top_lcd_ctrl_set_backlight(lcd, 1U, 1);
-        top_lcd_ctrl_set_icon_pair(lcd, icon);
-        top_lcd_ctrl_set_numeric_pair(lcd, 0U, count & 0xffffU);
-        top_lcd_ctrl_flush(lcd);
-    }
+    /* SAFETY: Do NOT call top_lcd_ctrl_flush() -> cpucom_ctrl_cmd_0x70 ('p')!
+     * Packet 0x70 ('p') with bit 0x01 is the Companion CPU power-off/standby command
+     * (see event_ctx_mgr_ops.c:503), which shuts down the companion CPUCOM link and
+     * stops all hardware button Packet 'A' delivery! Keep this a safe no-op until the
+     * real top-LCD packet command is verified independently. */
+    (void)L;
     return 0;
 }
 
@@ -2174,7 +2427,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_b2y",         l_cam_prime_b2y},
     {"prime_jpeg_encode", l_cam_prime_jpeg_encode},
     {"prime_write_dcim_jpeg", l_cam_prime_write_dcim_jpeg},
+    {"prime_write_dcim_raw",  l_cam_prime_write_dcim_raw},
     {"prime_decode_last_layer_a", l_cam_prime_decode_last_layer_a},
+    {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},
     {"hw_sensors",        l_cam_hw_sensors},
@@ -2187,8 +2442,10 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"load_jpeg_layer_a", l_cam_load_jpeg_layer_a},
     {"jpeg_exif",         l_cam_jpeg_exif},
     {"list_dcim",         l_cam_list_dcim},
+    {"list_dcim_dirs",    l_cam_list_dcim_dirs},
     {"layer_a_rgb_stats", l_cam_layer_a_rgb_stats},
     {"layer_a_redevelop", l_cam_layer_a_redevelop},
+    {"layer_a_zoom",      l_cam_layer_a_zoom},
     {"rtc_now",           l_cam_rtc_now},
     {"rtc_table",         l_cam_rtc_table},
     {"rtc_set",           l_cam_rtc_set},

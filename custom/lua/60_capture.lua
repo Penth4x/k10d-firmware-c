@@ -1,16 +1,17 @@
 -- Lua-Orchestrated Milbeaut M-4 Hardware Capture Pipeline!
 -- Calls composable thin C hardware drivers stage-by-stage so any SD script can hook
 -- or replace any step:
---   1. cam.prime_deint()            -> 0x400D0000 2-field CCD deinterlace (3936x2624 12-bit RAW)
---   2. cam.prime_b2y({wb,ba,gm})    -> 0x40100000/0x40128000 B2Y develop (live WB + 2D fine-tune + Q8 CCM)
---   3. cam.prime_jpeg_encode({w,h,quality}) -> 0x40030000 Hardware JPEG encoder
---   4. cam.prime_write_dcim_jpeg()  -> EXIF 2.21 APP1 packaging + C:\DCIM\100PENTX\IMGPxxxx.JPG
---   5. cam.prime_decode_last_layer_a() -> 0x40030000 Hardware JPEG decode -> Layer A quick-review
+--   1. cam.prime_deint()              -> 0x400D0000 2-field CCD deinterlace (3936x2624 12-bit RAW)
+--   2. cam.prime_write_dcim_raw()     -> Adobe DNG 1.1+ / TIFF-EP PEF RAW (when File Format = RAW or RAW+JPEG)
+--   3. cam.prime_b2y({wb,ba,gm})      -> 0x40100000/0x40128000 B2Y develop (live WB + 2D fine-tune + Q8 CCM)
+--   4. cam.prime_jpeg_encode({w,h,q}) -> 0x40030000 Hardware JPEG encoder
+--   5. cam.prime_write_dcim_jpeg()    -> EXIF 2.21 APP1 packaging + C:\DCIM\100PENTX\IMGPxxxx.JPG
+--   6. cam.prime_decode_last_layer_a()-> 0x40030000 Hardware JPEG decode -> Layer A quick-review
 
 local CAP_RES_TABLE = {
-  [0] = { w = 3872, h = 2592 }, -- 10M
-  [1] = { w = 3008, h = 2000 }, -- 6M
-  [2] = { w = 1824, h = 1216 }, -- 2M
+  [0] = { w = 3872, h = 2592, tag = '10M' },
+  [1] = { w = 3008, h = 2000, tag = '6M'  },
+  [2] = { w = 1824, h = 1216, tag = '2M'  },
 }
 
 -- User-overridable hook: SD scripts can replace capture_single_frame() or add pre/post hooks!
@@ -27,87 +28,129 @@ function capture_single_frame(cap_ev)
   local tv_str = tv_table[tv_i]
   local exp_den = tonumber(string.match(tv_str, '1/(%d+)')) or 250
 
-  local sz_idx = cam.setting_get(0x52) or 0
-  local q_idx  = cam.setting_get(0x53) or 0
-  local wb_idx = (get_item_idx(fn_items.down) - 1)
-  local res = CAP_RES_TABLE[sz_idx] or CAP_RES_TABLE[0]
-  local c0 = cam.mmio_read16(0x40100402) or 0
-  local c4 = cam.mmio_read16(0x4010040a) or 0
-  local c8 = cam.mmio_read16(0x40100412) or 0
-  local desc = string.format('%s %s F%s CCM=%03X/%03X/%03X',
-    recipes[recipe_idx].tag, lens.fl or '58mm', f_str, c0, c4, c8)
+  local fmt_idx = cam.setting_get(0x51) or 0 -- 0=JPEG, 1=RAW, 2=RAW+JPEG
+  local raw_idx = cam.setting_get(0x5b) or 1 -- 0=PEF, 1=DNG
+  local sz_idx  = cam.setting_get(0x52) or 0
+  local q_idx   = cam.setting_get(0x53) or 0
+  local wb_idx  = (get_item_idx(fn_items.left) - 1)
+  local res     = CAP_RES_TABLE[sz_idx] or CAP_RES_TABLE[0]
+  local rec_nm  = recipes[recipe_idx].name
+  local raw_ext = (raw_idx == 0) and 'PEF' or 'DNG'
+  local desc    = string.format('%s | %s F%s', rec_nm, lens.fl or '58mm', f_str)
+
+  local meta = {
+    w = res.w, h = res.h, iso = iso_val, exp_num = 1, exp_den = exp_den,
+    fnum_x10 = f_num_x10, focal_mm = focal_mm, desc = desc, ext = raw_ext,
+  }
 
   cam.sd_led(true)
-  -- Stage 1: CCD Deinterlace -> 12-bit RAW
+  -- Stage 1: CCD Deinterlace -> 3936x2624 12-bit packed RGGB RAW in SDRAM
   local ok, _, _, _, err = cam.prime_deint()
   if not ok then
     cam.sd_led(false)
-    return false, nil, 0, 0, 0, err, c0, c4, c8
+    return false, nil, 0, 0, 0, err, fmt_idx, nil
   end
-  -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + live Q8 CCM!
-  ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
-  if not ok then
-    cam.sd_led(false)
-    return false, nil, 0, 0, 0, err, c0, c4, c8
+
+  local raw_path, raw_sz, frame_num = nil, 0, nil
+  if fmt_idx == 1 or fmt_idx == 2 then
+    local rok, rp, rsz, fnum, rerr = cam.prime_write_dcim_raw(meta)
+    if not rok then
+      cam.sd_led(false)
+      return false, rp, 0, 3936, 2624, rerr, fmt_idx, nil
+    end
+    raw_path, raw_sz, frame_num = rp, rsz or 0, fnum
   end
-  -- Stage 3: Hardware JPEG Encode at selected Recorded Pixels & Quality Level
-  local raw_len
-  ok, raw_len, err = cam.prime_jpeg_encode({ w = res.w, h = res.h, quality = q_idx })
-  if not ok then
-    cam.sd_led(false)
-    return false, nil, 0, 0, 0, err, c0, c4, c8
+
+  local jpg_path, jpg_sz = nil, 0
+  if fmt_idx == 0 or fmt_idx == 2 then
+    -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe
+    ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
+    if not ok then
+      cam.sd_led(false)
+      return false, raw_path, raw_sz, res.w, res.h, err, fmt_idx, raw_path
+    end
+    -- Stage 3: Hardware JPEG Encode at selected Recorded Pixels & Quality Level
+    local raw_len
+    ok, raw_len, err = cam.prime_jpeg_encode({ w = res.w, h = res.h, quality = q_idx })
+    if not ok then
+      cam.sd_led(false)
+      return false, raw_path, raw_sz, res.w, res.h, err, fmt_idx, raw_path
+    end
+    -- Stage 4: EXIF 2.21 APP1 packaging + DCF write (paired frame_num in RAW+JPEG mode!)
+    meta.frame_num = frame_num
+    ok, jpg_path, jpg_sz, err = cam.prime_write_dcim_jpeg(raw_len, meta)
+    if not ok then
+      cam.sd_led(false)
+      return false, jpg_path, 0, res.w, res.h, err, fmt_idx, raw_path
+    end
+    -- Stage 5: Hardware JPEG Decode -> Layer A instant review
+    cam.prime_decode_last_layer_a()
   end
-  -- Stage 4: EXIF 2.21 APP1 packaging + DCF write to C:\DCIM\100PENTX\IMGPxxxx.JPG
-  local jpath, jsz
-  ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
-    w = res.w, h = res.h, iso = iso_val, exp_num = 1, exp_den = exp_den,
-    fnum_x10 = f_num_x10, focal_mm = focal_mm, desc = desc,
-  })
   cam.sd_led(false)
-  if not ok then
-    return false, jpath, 0, res.w, res.h, err, c0, c4, c8
-  end
-  -- Stage 5: Hardware JPEG Decode -> Layer A instant review
-  cam.prime_decode_last_layer_a()
 
   local ev_tag = (ev_labels[cap_ev + 7] or '0.0') .. 'EV'
-  local rec = string.format('#%04d %s | %s F%s %s ISO%d %s | %s %s (%dx%d)\n',
+  local saved_p = (fmt_idx == 1) and raw_path or ((fmt_idx == 2) and (raw_path .. '+' .. (string.match(jpg_path or '', '([^\\]+)$') or 'JPG')) or jpg_path)
+  local dim_str = (fmt_idx == 1) and '3936x2624 RAW' or string.format('%dx%d', res.w, res.h)
+  local rec = string.format('#%04d %s | %s F%s %s ISO%d %s | %s | %s (%s)\n',
     shot_count, cam.rtc_now(), lens.name, f_str, tv_str, iso_val,
-    ev_tag, recipes[recipe_idx].tag, jpath, res.w, res.h)
+    ev_tag, rec_nm, tostring(saved_p), dim_str)
   cam.append_sd_file('C:\\SHOTLOG.TXT', rec)
-  return true, jpath, jsz, res.w, res.h, nil, c0, c4, c8
+  local out_sz = (fmt_idx == 1) and raw_sz or jpg_sz
+  local out_p  = (fmt_idx == 1) and raw_path or jpg_path
+  load_shot_log() -- refresh gallery count + SD free space on Status screen
+  return true, out_p, out_sz, res.w, res.h, nil, fmt_idx, raw_path
 end
 
 function trigger_shutter_capture()
+  last_shot_ttl = 25 -- ~3s transient capture toast; auto-clears on tick or navigation
   local drv_i = get_item_idx(fn_items.up)
   if drv_i == 6 or drive_mode == 2 then
-    -- AEB 3-Shot Bracketing (-1 / 0 / +1 EV)
-    local ok1, p1 = capture_single_frame(math.max(-6, ev_steps - 3))
-    local ok2, p2 = capture_single_frame(ev_steps)
-    local ok3, p3 = capture_single_frame(math.min(6, ev_steps + 3))
-    if ok1 or ok2 or ok3 then
-      last_shot_msg = string.format('AEB 3-SHOT DCIM JPEG SAVED -> %s', tostring(p3 or p2 or p1))
+    local seq = aeb_build_seq()
+    local saved, last_p = 0, nil
+    for _, off in ipairs(seq) do
+      local ok, p = capture_single_frame(math.max(-6, math.min(6, ev_steps + off)))
+      if ok then saved = saved + 1; last_p = p end
+    end
+    if saved > 0 then
+      local nm = string.match(tostring(last_p), '([^\\]+)$') or tostring(last_p)
+      last_shot_msg = string.format('AEB %d-shot saved (last: %s)', saved, nm)
     else
-      last_shot_msg = 'AEB CAPTURE ERROR (enable FRN_CAP_MODEL=1 in QEMU)'
+      last_shot_msg = 'AEB capture error (check SD free space)'
     end
     return
   elseif drv_i == 7 or drive_mode == 3 then
-    -- 3-Frame Intervalometer Sequence
-    local ok1, p1 = capture_single_frame(math.max(-6, ev_steps - 2))
-    local ok2, p2 = capture_single_frame(ev_steps)
-    local ok3, p3 = capture_single_frame(math.min(6, ev_steps + 2))
-    if ok1 or ok2 or ok3 then
-      last_shot_msg = string.format('INTERVAL 3x DCIM JPEG -> %s', tostring(p3 or p2 or p1))
+    local nshots = math.max(1, math.min(10, ivl_cfg.shots or 3))
+    local saved, last_p = 0, nil
+    for _ = 1, nshots do
+      local ok, p = capture_single_frame(ev_steps)
+      if ok then saved = saved + 1; last_p = p end
+    end
+    if saved > 0 then
+      local nm = string.match(tostring(last_p), '([^\\]+)$') or tostring(last_p)
+      last_shot_msg = string.format('Interval %dx saved (last: %s)', saved, nm)
     else
-      last_shot_msg = 'INTERVAL CAPTURE ERROR (enable FRN_CAP_MODEL=1 in QEMU)'
+      last_shot_msg = 'Interval capture error (check SD free space)'
     end
     return
   end
-  local ok, jpath, jsz, jw, jh, jerr, c0, c4, c8 = capture_single_frame(ev_steps)
-  if ok then
-    last_shot_msg = string.format('CAPTURED %s (%dx%d, %d KB) [CCM %03X/%03X/%03X]',
-      jpath, jw or 0, jh or 0, (jsz or 0) // 1024, c0, c4, c8)
+
+  local ok, path, sz, _, _, err, fmt_idx, raw_path = capture_single_frame(ev_steps)
+  if not ok then
+    last_shot_msg = 'Capture error: ' .. tostring(err or 'PRIME pipeline inactive')
+    return
+  end
+  local rec_nm = recipes[recipe_idx].name
+  local sz_idx = cam.setting_get(0x52) or 0
+  local res_tag = (CAP_RES_TABLE[sz_idx] or CAP_RES_TABLE[0]).tag
+  if fmt_idx == 1 then
+    local nm = string.match(tostring(raw_path), '([^\\]+)$') or tostring(raw_path)
+    local mb10 = ((sz or 0) * 10 + 524288) // 1048576
+    last_shot_msg = string.format('Saved %s (12-bit RAW, %d.%d MB)', nm, mb10 // 10, mb10 % 10)
+  elseif fmt_idx == 2 then
+    local rnm = string.match(tostring(raw_path), '([^\\]+)$') or tostring(raw_path)
+    last_shot_msg = string.format('Saved %s + .JPG (%s, %d KB) - %s', rnm, res_tag, (sz or 0) // 1024, rec_nm)
   else
-    last_shot_msg = 'CAPTURE ERR: ' .. tostring(jerr or 'PRIME pipeline inactive')
+    local nm = string.match(tostring(path), '([^\\]+)$') or tostring(path)
+    last_shot_msg = string.format('Saved %s (%s, %d KB) - %s', nm, res_tag, (sz or 0) // 1024, rec_nm)
   end
 end

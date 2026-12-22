@@ -22,7 +22,7 @@ local function draw_preview()
   local acol = (prev_assist_idx == 2) and 0xFF4D4D or ((prev_assist_idx == 3) and 0xF5C76B or 0x34D399)
   ui.label(prev_assist_names[prev_assist_idx], 208, 12, acol, 16)
   local dcol = (drive_mode == 2) and 0x38BDF8 or ((drive_mode == 3) and 0x00FF88 or 0xF5C76B)
-  ui.label((drive_tags[drive_mode] or '') .. 'CCM:' .. r.tag .. ' ' .. ev_str, 412, 12, dcol, 16)
+  ui.label((drive_tags[drive_mode] or '') .. r.tag .. '  ' .. ev_str, 412, 12, dcol, 16)
   -- Dynamic cinema frame-guide bars & aspect badge synced with Anamorphic De-Squeeze
   local gy = prev_matte_y[lab.desq_i] or 100
   if lab.desq_i > 1 then
@@ -54,7 +54,7 @@ local function draw_preview()
   -- Bottom frosted-glass exposure telemetry strip
   ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)
   ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. (fn_items.right.vals[iso_i] or 'ISO 200') .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, 0xFFFFFF, 16)
-  if last_shot_msg ~= '' then
+  if last_shot_msg ~= '' and last_shot_ttl > 0 then
     ui.label(last_shot_msg, 16, 456, 0x00FF88, 14)
   else
     ui.label('S:2x Loupe | L/R:Peak/Zeb | OK:Desq | G:Drive | SPC:Shoot', 16, 456, 0x9AA5B4, 14)

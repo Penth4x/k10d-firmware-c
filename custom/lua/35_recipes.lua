@@ -1,4 +1,4 @@
-local function apply_recipe_hw()
+function apply_recipe_hw()
   local r = recipes[recipe_idx]
   cam.prime_set_ccm(1, r.ccm)
   cam.prime_set_chroma(true, r.chr)

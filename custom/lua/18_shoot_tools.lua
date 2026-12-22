@@ -1,0 +1,288 @@
+-- Pentax K10D Authentic Shooting & System Sub-Screens (Batch 2, Unified 05_theme.lua):
+--   1. SAFOX VIII 11-Point AF Selector Diagram (af_points)
+--   2. Custom Image Tone / Saturation / Sharpness / Contrast (image_tone)
+--   3. Auto Exposure Bracketing (AEB) Config (aeb_cfg) -> orchestrated by 60_capture.lua
+--   4. Interval Shooting / Timelapse Config (interval_cfg) -> orchestrated by 60_capture.lua
+--   5. Power-Off Memory Persistence Checklist (memory_cfg)
+--   6. Per-Lens AF Micro-Adjust & Lens Telemetry (af_adjust)
+
+-- ---- 1. SAFOX VIII 11-Point AF Selector ----
+-- Authentic Pentax K10D 11-point layout (top row 3, middle row 5, bottom row 3)
+local af_modes = { 'Auto (11-Pt)', 'Select (Manual)', 'Center Fixed' }
+local af_mode_idx = 2
+local af_sel_pt = 6 -- 1..11 (6 = Center cross-type)
+local af_pts = {
+  { id = 1,  lbl = 'TL', x = 186, y = 148, cross = true  },
+  { id = 2,  lbl = 'TC', x = 304, y = 136, cross = true  },
+  { id = 3,  lbl = 'TR', x = 422, y = 148, cross = true  },
+  { id = 4,  lbl = 'ML', x = 96,  y = 220, cross = false },
+  { id = 5,  lbl = 'CL', x = 200, y = 220, cross = true  },
+  { id = 6,  lbl = 'CT', x = 304, y = 220, cross = true  },
+  { id = 7,  lbl = 'CR', x = 408, y = 220, cross = true  },
+  { id = 8,  lbl = 'MR', x = 512, y = 220, cross = false },
+  { id = 9,  lbl = 'BL', x = 186, y = 292, cross = true  },
+  { id = 10, lbl = 'BC', x = 304, y = 304, cross = true  },
+  { id = 11, lbl = 'BR', x = 422, y = 292, cross = true  },
+}
+
+local function draw_af_points()
+  chrome.begin()
+  local af = cam.af_info()
+  local locked = mf_locked or ((af.af_mask0 or 0) ~= 0)
+  chrome.header('SAFOX VIII AF POINT', af_modes[af_mode_idx], T.rec, T.value)
+  chrome.body(T.rec)
+  -- Mode selector pills at top of viewfinder card
+  for i, m in ipairs(af_modes) do
+    local x = 26 + (i - 1) * 198
+    local sel = (i == af_mode_idx)
+    ui.box(x, 78, 190, 34, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(m, x + 16, 86, sel and T.sel_fg or T.muted, 14)
+  end
+  -- Viewfinder matte frame
+  ui.box(46, 120, 548, 232, T.bg, locked and T.ok or T.border_hi, 8, 2)
+  -- Spot metering center circle reference
+  ui.box(274, 198, 92, 76, T.bg, T.border, 36, 1)
+  -- Draw all 11 SAFOX VIII points
+  for _, p in ipairs(af_pts) do
+    local active = (af_mode_idx == 1)
+      or (af_mode_idx == 3 and p.id == 6)
+      or (af_mode_idx == 2 and p.id == af_sel_pt)
+    local fill = active and (locked and T.ok or T.rec) or T.card
+    local bd   = active and T.white or (p.cross and T.border_hi or T.border)
+    ui.box(p.x, p.y, 32, 32, fill, bd, 4, active and 2 or 1)
+    ui.label(p.lbl, p.x + 6, p.y + 8, active and T.white or T.muted, 14)
+  end
+  local pt = af_pts[af_sel_pt]
+  local pdesc = (af_mode_idx == 1) and 'All 11 SAFOX VIII sensors active (9 cross-type)'
+    or ((af_mode_idx == 3) and 'Center cross-type sensor fixed (Pt #6)'
+    or string.format('Selected Point #%d (%s) - %s sensor', pt.id, pt.lbl, pt.cross and 'Cross-Type' or 'Linear'))
+  ui.box(26, 366, 588, 44, T.card, T.border, 5, 1)
+  ui.label(pdesc, 40, 380, T.info, 14)
+  chrome.footer('4-Way: Move Point  |  E-Dial: AF Mode  |  GREEN: Center  |  OK/MENU: Apply')
+  ui.render()
+end
+
+-- ---- 2. Custom Image Tone (Bright / Natural + Saturation / Sharpness / Contrast) ----
+local tone_cfg = { sat = 0, sharp = 0, con = 0, row = 1 }
+local function apply_tone_hw()
+  local scale = 0x100 + tone_cfg.sat * 0x20
+  if scale < 0x40 then scale = 0x40 elseif scale > 0x1c0 then scale = 0x1c0 end
+  cam.prime_set_chroma(true, { scale, 0, 0, 0, scale, 0, 0, 0, scale })
+end
+
+local function draw_image_tone()
+  chrome.begin()
+  local tmode = (cam.setting_get(0x55) == 0) and 'Bright' or 'Natural'
+  chrome.header('IMAGE TONE & FINISHING', tmode, T.rec, T.value)
+  chrome.body(T.rec)
+  local rows = {
+    { lbl = 'Image Tone',  val = tmode,                     bar = nil,                       col = T.rec },
+    { lbl = 'Saturation',  val = fmt_signed(tone_cfg.sat),  bar = 50 + tone_cfg.sat * 22,    col = T.pro },
+    { lbl = 'Sharpness',   val = fmt_signed(tone_cfg.sharp),bar = 50 + tone_cfg.sharp * 22,  col = T.diag },
+    { lbl = 'Contrast',    val = fmt_signed(tone_cfg.con),  bar = 50 + tone_cfg.con * 22,    col = T.ok },
+  }
+  for i, r in ipairs(rows) do
+    local y = 84 + (i - 1) * 66
+    local sel = (i == tone_cfg.row)
+    ui.box(24, y, 592, 56, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
+    ui.label(r.lbl, 38, y + 18, sel and T.sel_fg or T.text, 16)
+    if r.bar then
+      ui.bar(210, y + 20, 290, 16, r.bar, r.col)
+      ui.label(r.val, 520, y + 18, sel and T.white or T.value, 16)
+    else
+      local vtxt = sel and ('< ' .. r.val .. ' >') or r.val
+      ui.label(vtxt, 210, y + 18, sel and T.white or T.value, 16)
+    end
+  end
+  local ch0 = cam.mmio_read16(0x40100b02) or 0
+  ui.box(24, 356, 592, 52, T.card, T.border_hi, 6, 1)
+  ui.label(string.format('Store 0x55=%d (%s)  |  PRIME Chroma Gain 0x40100B02 = 0x%03X',
+    cam.setting_get(0x55), tmode, ch0), 38, 374, T.info, 14)
+  chrome.footer('U/D: Param  |  L/R/Dial: Adjust (-2..+2)  |  GREEN: Reset 0  |  OK: Apply')
+  ui.render()
+end
+
+-- ---- 3. Auto Exposure Bracketing (AEB) Config ----
+local aeb_cfg = { frames = 3, step_i = 3, row = 1 } -- frames: 3 or 5
+local aeb_step_labels = { '0.3 EV', '0.5 EV', '1.0 EV', '1.5 EV', '2.0 EV' }
+local aeb_step_ticks  = { 1, 2, 3, 4, 6 } -- in 1/3 EV ev_steps units
+local aeb_orders      = { '0 / - / +', '- / 0 / +', '+ / 0 / -' }
+
+local function aeb_build_seq()
+  local st = aeb_step_ticks[aeb_cfg.step_i] or 3
+  local ord_i = (cam.setting_get(0xb4) or 0) + 1
+  if ord_i < 1 or ord_i > 3 then ord_i = 1 end
+  if aeb_cfg.frames == 5 then
+    if ord_i == 1 then return { 0, -2*st, -st, st, 2*st }
+    elseif ord_i == 2 then return { -2*st, -st, 0, st, 2*st }
+    else return { 2*st, st, 0, -st, -2*st } end
+  else
+    if ord_i == 1 then return { 0, -st, st }
+    elseif ord_i == 2 then return { -st, 0, st }
+    else return { st, 0, -st } end
+  end
+end
+
+local function draw_aeb_cfg()
+  chrome.begin()
+  local ord_i = (cam.setting_get(0xb4) or 0) + 1
+  if ord_i < 1 or ord_i > 3 then ord_i = 1 end
+  chrome.header('EXPOSURE BRACKETING (AEB)', string.format('%d x %s', aeb_cfg.frames, aeb_step_labels[aeb_cfg.step_i]), T.rec, T.value)
+  chrome.body(T.rec)
+  local rows = {
+    { lbl = 'Bracket Frames', val = tostring(aeb_cfg.frames) .. ' Frames' },
+    { lbl = 'EV Step Width',  val = '+/- ' .. aeb_step_labels[aeb_cfg.step_i] },
+    { lbl = 'Bracket Order',  val = aeb_orders[ord_i] .. ' (0xB4)' },
+    { lbl = 'Activate Drive', val = 'Set Drive = AEB & Shoot ->' },
+  }
+  for i, r in ipairs(rows) do
+    local y = 84 + (i - 1) * 56
+    local sel = (i == aeb_cfg.row)
+    ui.box(24, y, 592, 46, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(r.lbl, 38, y + 13, sel and T.sel_fg or T.text, 16)
+    local vtxt = (sel and i < 4) and ('< ' .. r.val .. ' >') or r.val
+    ui.label(vtxt, 290, y + 13, sel and T.white or (i == 4 and T.info or T.value), 16)
+  end
+  -- Visual bracket EV meter showing the exact ordered offsets 60_capture.lua will fire!
+  ui.box(24, 320, 592, 86, T.card, T.border_hi, 6, 1)
+  ui.label('Planned Lua Bracket Sequence (60_capture.lua, EV):', 38, 332, T.muted, 14)
+  local seq = aeb_build_seq()
+  local parts = {}
+  for _, v in ipairs(seq) do
+    local idx = math.max(1, math.min(#ev_labels, ev_steps + v + 7))
+    parts[#parts + 1] = '[' .. (ev_labels[idx] or '0.0') .. ']'
+  end
+  ui.label(table.concat(parts, '  '), 38, 364, T.ok, 16)
+  chrome.footer('U/D: Select  |  L/R/Dial: Adjust  |  OK: Activate AEB  |  MENU: ' .. tr('back'))
+  ui.render()
+end
+
+-- ---- 4. Interval Shooting / Timelapse Config ----
+local ivl_cfg = { shots = 3, sec_i = 2, delay_i = 1, row = 1 }
+local ivl_secs   = { 1, 2, 5, 10, 30, 60 }
+local ivl_delays = { 'Immediate', '2 sec', '10 sec', '1 min' }
+
+local function draw_interval_cfg()
+  chrome.begin()
+  chrome.header('INTERVAL SHOOTING', string.format('%d shots @ %ds', ivl_cfg.shots, ivl_secs[ivl_cfg.sec_i]), T.rec, T.info)
+  chrome.body(T.rec)
+  local rows = {
+    { lbl = 'Number of Shots', val = tostring(ivl_cfg.shots) .. ' frames' },
+    { lbl = 'Interval Time',   val = tostring(ivl_secs[ivl_cfg.sec_i]) .. ' sec' },
+    { lbl = 'Start Delay',     val = ivl_delays[ivl_cfg.delay_i] },
+    { lbl = 'Activate Drive',  val = 'Set Drive = Interval ->' },
+  }
+  for i, r in ipairs(rows) do
+    local y = 84 + (i - 1) * 56
+    local sel = (i == ivl_cfg.row)
+    ui.box(24, y, 592, 46, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(r.lbl, 38, y + 13, sel and T.sel_fg or T.text, 16)
+    local vtxt = (sel and i < 4) and ('< ' .. r.val .. ' >') or r.val
+    ui.label(vtxt, 290, y + 13, sel and T.white or (i == 4 and T.info or T.value), 16)
+  end
+  local total_s = (ivl_cfg.shots - 1) * ivl_secs[ivl_cfg.sec_i]
+  local sdi = cam.sd_info()
+  ui.box(24, 320, 592, 86, T.card, T.border_hi, 6, 1)
+  ui.label(string.format('Total sequence duration: %d sec  |  SD Free: %d KB', total_s, sdi.free_kb or 0), 38, 336, T.text, 14)
+  ui.label('Orchestrated in Lua (custom/lua/60_capture.lua) -> C:\\DCIM\\100PENTX', 38, 366, T.info, 14)
+  chrome.footer('U/D: Select  |  L/R/Dial: Adjust  |  OK: Activate  |  MENU: ' .. tr('back'))
+  ui.render()
+end
+
+-- ---- 5. Power-Off Memory Persistence Checklist (SD-Persisted, Zero Flash Writes) ----
+local mem_flags = {
+  { lbl = 'Flash Mode',        on = true  },
+  { lbl = 'Drive Mode',        on = true  },
+  { lbl = 'White Balance',     on = true  },
+  { lbl = 'ISO Sensitivity',   on = true  },
+  { lbl = 'EV Compensation',   on = false },
+  { lbl = 'Playback Info Mode',on = true  },
+  { lbl = 'File Numbering',    on = true  },
+}
+local mem_state = { row = 1, msg = '' }
+
+local function load_memory_cfg()
+  local txt = cam.read_sd_file('C:\\MEMORY.TXT')
+  if not txt then return end
+  local bits = string.match(txt, 'flags=([01]+)')
+  if bits then
+    for i = 1, math.min(#mem_flags, #bits) do
+      mem_flags[i].on = (string.sub(bits, i, i) == '1')
+    end
+  end
+end
+
+local function save_memory_cfg()
+  local t = {}
+  for i, m in ipairs(mem_flags) do t[i] = m.on and '1' or '0' end
+  local bits = table.concat(t)
+  cam.write_sd_file('C:\\MEMORY.TXT', 'flags=' .. bits .. '\n')
+  mem_state.msg = 'Saved C:\\MEMORY.TXT (flags=' .. bits .. ')'
+end
+
+local function draw_memory_cfg()
+  chrome.begin()
+  chrome.header('MEMORY (POWER-OFF)', 'SD PERSIST', T.setup, T.value)
+  chrome.body(T.setup)
+  for i, m in ipairs(mem_flags) do
+    local y = 78 + (i - 1) * 44
+    local sel = (i == mem_state.row)
+    ui.box(24, y, 592, 38, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(m.lbl, 38, y + 9, sel and T.sel_fg or T.text, 16)
+    local tag = m.on and '[ON]  Remember' or '[OFF] Reset on Boot'
+    ui.label(tag, 376, y + 9, sel and T.white or (m.on and T.ok or T.muted), 16)
+  end
+  if mem_state.msg ~= '' then
+    ui.label(mem_state.msg, 30, 392, T.ok, 14)
+  end
+  chrome.footer('U/D: Item  |  OK / L / R: Toggle  |  GREEN: Save SD  |  MENU: ' .. tr('back'))
+  ui.render()
+end
+
+-- ---- 6. Per-Lens AF Micro-Adjust & Lens Telemetry ----
+local af_adj = { offset = 0, enabled = true, msg = '' }
+
+local function load_af_adj()
+  local txt = cam.read_sd_file('C:\\AFADJ.TXT')
+  if not txt then return end
+  local v = string.match(txt, 'offset=([%-]?%d+)')
+  if v then af_adj.offset = math.max(-10, math.min(10, tonumber(v) or 0)) end
+end
+
+local function save_af_adj()
+  local hs = cam.hw_sensors()
+  cam.write_sd_file('C:\\AFADJ.TXT', string.format('lens_id=0x%02X offset=%d\n', hs.lens_id or 0, af_adj.offset))
+  af_adj.msg = string.format('Saved C:\\AFADJ.TXT (AF Adjust %s)', fmt_signed(af_adj.offset))
+end
+
+local function draw_af_adjust()
+  chrome.begin()
+  local af = cam.af_info()
+  local hs = cam.hw_sensors()
+  local lstr = ((hs.lens_id or 0) == 0) and m42_lenses[m42_idx].name or string.format('K-Mount LensID 0x%02X', hs.lens_id or 0)
+  chrome.header('AF MICRO-ADJUST', 'SAFOX PINT', T.pro, T.value)
+  chrome.body(T.pro)
+  ui.box(24, 82, 592, 74, T.card, T.border, 6, 1)
+  ui.label('Active Lens: ' .. lstr, 38, 94, T.value, 16)
+  ui.label(string.format('Live SAFOX Telemetry: pint=%d um  |  pint_shift=%d um  |  mask0=0x%X',
+    af.pint_um or 0, af.pint_shift_um or 0, af.af_mask0 or 0), 38, 124, T.info, 14)
+
+  -- Micro-adjust scale (-10 Front Focus .. 0 .. +10 Back Focus)
+  ui.box(24, 174, 592, 136, T.card, T.pro, 6, 2)
+  ui.label('Micro-Adjustment Offset:  ' .. fmt_signed(af_adj.offset) .. '  (' ..
+    ((af_adj.offset < 0) and 'Front-Focus Trim' or ((af_adj.offset > 0) and 'Back-Focus Trim' or 'Neutral 0')) .. ')',
+    38, 192, T.white, 16)
+  ui.bar(38, 232, 564, 22, 50 + af_adj.offset * 5, T.pro)
+  ui.label('-10 (Front)', 38, 266, T.muted, 14)
+  ui.label('-5', 174, 266, T.muted, 14)
+  ui.label('0', 316, 266, T.text, 14)
+  ui.label('+5', 446, 266, T.muted, 14)
+  ui.label('+10 (Back)', 512, 266, T.muted, 14)
+
+  if af_adj.msg ~= '' then
+    ui.box(24, 330, 592, 46, T.card, T.ok, 6, 1)
+    ui.label(af_adj.msg, 38, 344, T.ok, 14)
+  end
+  chrome.footer('L/R / Dial: Trim (-10..+10)  |  GREEN: Zero  |  OK: Save to SD  |  MENU: ' .. tr('back'))
+  ui.render()
+end

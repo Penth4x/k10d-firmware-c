@@ -14,6 +14,10 @@ local tabs = {
       { name = 'Quality Level',       sid = 0x53, vals = {'*** Best', '** Better', '* Good'}, idx = 1, offset = 0 },
       { name = 'Color Space',         sid = 0x54, vals = {'sRGB', 'AdobeRGB'}, idx = 1, offset = 0 },
       { name = 'Image Tone',          sid = 0x55, vals = {'Bright', 'Natural'}, idx = 2, offset = 0 },
+      { name = 'Image Tone & Tune',   action = 'image_tone',   vals = {'Sat/Sharp/Con ->'}, idx = 1 },
+      { name = 'SAFOX AF Point',      action = 'af_points',    vals = {'11-Pt Diagram ->'}, idx = 1 },
+      { name = 'Exposure Bracketing', action = 'aeb_cfg',      vals = {'AEB Setup ->'}, idx = 1 },
+      { name = 'Interval Shooting',   action = 'interval_cfg', vals = {'Timelapse ->'}, idx = 1 },
       { name = 'Shake Reduction',     sid = 0x62, vals = {'Off', 'On (In-Body)'}, idx = 2, offset = 0 },
       { name = 'Film Recipes & LUT',  action = 'lut',     vals = {'Open ->'}, idx = 1 },
       { name = 'M42 Manual Lenses',   action = 'm42',     vals = {'Configure ->'}, idx = 1 },
@@ -24,13 +28,14 @@ local tabs = {
     key = 'play', name = 'Playback', short = 'PLAY', accent = T.play,
     items = {
       { name = 'DCIM Photo Gallery',  action = 'shots',      vals = {'Open ->'}, idx = 1 },
-      { name = '4-Up Index Grid',     action = 'thumb_grid', vals = {'Open Grid ->'}, idx = 1 },
+      { name = '4-Up Index Grid',     action = 'thumb_grid',  vals = {'Open Grid ->'}, idx = 1 },
+      { name = 'Digital Filter',      action = 'play_filter', vals = {'Apply Filter ->'}, idx = 1 },
       { name = 'Instant Review',      sid = 0x70, vals = {'Off', '1 sec', '3 sec', '5 sec'}, idx = 3, offset = 0 },
       { name = 'Histogram Display',   sid = 0x71, vals = {'Off', 'Brightness', 'RGB'}, idx = 2, offset = 0 },
       { name = 'Bright/Dark Area',    sid = 0x72, vals = {'Off', 'On'}, idx = 2, offset = 0 },
       { name = 'Auto Image Rotation', sid = 0xc9, vals = {'Off', 'On'}, idx = 2, offset = 0 },
       { name = 'Slideshow Interval',  sid = 0x7f, vals = {'3 sec', '5 sec', '10 sec', '30 sec'}, idx = 1, offset = 0 },
-      { name = 'Quick Zoom',          sid = 0x7e, vals = {'Off', '4x', '8x', '12x'}, idx = 2, offset = 0 },
+      { name = 'Quick Zoom',          sid = 0x7e, vals = {'Off', '4x', '8x', '12x', '20x'}, idx = 2, offset = 0 },
     }
   },
   {
@@ -43,6 +48,7 @@ local tabs = {
       { name = 'Language',            sid = 0xa9, vals = {'English','Francais','Deutsch','Espanol','Portugues','Italiano','Japanese'}, idx = 1, offset = 0 },
       { name = 'Beep / Sound',        sid = 0x90, vals = {'Off', 'On'}, idx = 2, offset = 0 },
       { name = 'Auto Power Off',      sid = 0x9d, vals = {'1 min', '3 min', '5 min', '10 min', '30 min', 'Off'}, idx = 2, offset = 0 },
+      { name = 'Memory (Power-Off)',  action = 'memory_cfg',   vals = {'Checklist ->'}, idx = 1 },
       { name = 'Video Out',           sid = 0xaa, vals = {'NTSC', 'PAL'}, idx = 1, offset = 0 },
       { name = 'Dust Removal',        action = 'dust_removal', vals = {'Sensor Shake ->'}, idx = 1 },
       { name = 'Format SD Card',      action = 'format_sd',    vals = {'Format FAT ->'}, idx = 1 },
@@ -64,7 +70,8 @@ local tabs = {
       { name = 'Catch-in Focus',      sid = 0xc5, vals = {'Off', 'On'}, idx = 1, offset = 0 },
       { name = 'Using Aperture Ring', sid = 0xd2, vals = {'Prohibited', 'Permitted'}, idx = 2, offset = 0 },
       { name = 'SR Focal Length',     sid = 0x60, vals = {'35mm','50mm','58mm','85mm','135mm'}, idx = 3, offset = 0 },
-      { name = 'Save NV Flash',       action = 'save_nv', vals = {'Commit ->'}, idx = 1 },
+      { name = 'AF Micro-Adjust',     action = 'af_adjust', vals = {'Lens Trim ->'}, idx = 1 },
+      { name = 'Save NV Flash',       action = 'save_nv',   vals = {'Commit ->'}, idx = 1 },
     }
   }
 }
