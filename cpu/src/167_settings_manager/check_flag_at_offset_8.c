@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_b.h"
 
 bool check_flag_at_offset_8(int param_1,uint32_t param_2,int *param_3)
 

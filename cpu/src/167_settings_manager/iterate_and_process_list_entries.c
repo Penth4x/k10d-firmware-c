@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cluster_map.h"
+#include "settings_core_ops_b.h"
 
 uint32_t iterate_and_process_list_entries(int param_1,int param_2)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_b.h"
 
 uint32_t call_function_at_offset_8_104767f8(int param_1)
 

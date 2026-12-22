@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_b.h"
 
 uint32_t execute_three_step_operation(int param_1,uint16_t *param_2,int *param_3)
 

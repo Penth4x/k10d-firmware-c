@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_b.h"
 
 uint32_t forward_field_at_offset_0x10(int param_1,int r5_in,void *r6_in)
 

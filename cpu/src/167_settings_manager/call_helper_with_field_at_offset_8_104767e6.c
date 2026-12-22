@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_b.h"
 
 uint32_t call_helper_with_field_at_offset_8_104767e6(int param_1)
 

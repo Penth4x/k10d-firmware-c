@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_b.h"
 
 void forward_three_args_to_helper_10476840(int param_1,void *param_2,int param_3)
 

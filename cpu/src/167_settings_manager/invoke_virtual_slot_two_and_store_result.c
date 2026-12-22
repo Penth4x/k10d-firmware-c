@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_b.h"
 
 uint32_t invoke_virtual_slot_two_and_store_result(int param_1,uint32_t param_2,uint32_t param_3)
 
