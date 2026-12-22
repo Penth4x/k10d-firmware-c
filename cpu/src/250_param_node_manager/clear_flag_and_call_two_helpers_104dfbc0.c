@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_b.h"
 
 void clear_flag_and_call_two_helpers_104dfbc0(cls_105bc1c4 *param_1)
 

@@ -18,6 +18,7 @@
 #include "exif_photo_info.h"
 #include "dcf_ext_registry.h"
 #include "rtos_heap_pool.h"
+#include "sys_buf_state_ops_b.h"
 
 /* @k10d cls_105bfd6c_new @ 0x104e32f6
  * name: verified (structural evidence: heap_alloc(0x24) when NULL; stores vtable 0x105bfd6c; returns param_1)

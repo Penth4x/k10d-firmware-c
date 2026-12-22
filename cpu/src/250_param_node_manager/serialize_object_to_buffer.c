@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_buf_state_ops_a.h"
+#include "sys_buf_state_ops_b.h"
 
 void serialize_object_to_buffer(cls_105bc4d8 *param_1)
 

@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_heap_pool.h"
+#include "sys_buf_state_ops_b.h"
 
 void destroy_object_members_104eb792(int param_1)
 

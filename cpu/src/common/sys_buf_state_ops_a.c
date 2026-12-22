@@ -9,6 +9,7 @@
 #include "sys_buf_state_ops_a.h"
 #include "usb_event_handler_base.h"
 #include "usb_fsm_base.h"
+#include "sys_buf_state_ops_b.h"
 
 /* @k10d allocate_and_zero_struct_104e0340 @ 0x104e0340
  * name: unnamed (no name assigned (model abstained or not yet seen))

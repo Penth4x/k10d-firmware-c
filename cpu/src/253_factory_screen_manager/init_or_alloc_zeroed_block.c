@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sys_buf_state_ops_b.h"
 
 void init_or_alloc_zeroed_block(uint32_t *param_1)
 
