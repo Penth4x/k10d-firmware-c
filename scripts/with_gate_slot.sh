@@ -26,6 +26,8 @@ set -u
 
 PREFIX="${K10D_GATE_LOCK:-/tmp/k10d_heavy_gate}"
 SLOTS="${K10D_GATE_SLOTS:-2}"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+export K10D_ETR="${K10D_ETR:-$SCRIPT_DIR/etr.py}"
 
 slot_path() { if [ "$1" -eq 0 ]; then echo "$PREFIX.lock"; else echo "${PREFIX}_$1.lock"; fi; }
 

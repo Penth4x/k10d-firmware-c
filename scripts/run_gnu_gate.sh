@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN="${1:?Usage: run_gnu_gate.sh <candidate.BIN> [label]}"
 LABEL="${2:-gnu}"
 QEMU=/home/memorai/qemu-frn/build/qemu-system-frn
-ETR="$SCRIPT_DIR/etr.py"
+ETR="${K10D_ETR:-$SCRIPT_DIR/etr.py}"
 STOCK=/home/memorai/k10d-re/FWDC162B.BIN
 OUTDIR="${GATE_OUTDIR:-/dev/shm/gate_${LABEL}}"
 mkdir -p "$OUTDIR"
