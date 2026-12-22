@@ -2580,13 +2580,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059d1d8_delete
+	.DATA.L	_capture_seq_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_fields_from_base
+	.DATA.L	_capture_seq_ctrl_init
 	.DATA.L	0x00000000
-	.DATA.L	_override_parent_slot3
+	.DATA.L	_capture_seq_ctrl_is_ready
 	.DATA.L	0x00000000
-	.DATA.L	_override_slot4_call_base
+	.DATA.L	_capture_seq_ctrl_unregister_irqs
 	.DATA.L	0x00000000
 	.DATA.L	_playback_disp_state_ctrl_dispatch_irq
 	.SECTION	VT_1059d568, CONST, LOCATE=0x1059d568

@@ -9,6 +9,7 @@
 #include "syscall_traps.h"
 #include "console_uart.h"
 #include "ae_ev_offset_control_ops.h"
+#include "capture_sequence_ctrl.h"
 
 /* @k10d cls_1059d1d8_new @ 0x1041b970
  * name: verified (structural evidence: heap_alloc(0xf8) when NULL; stores vtable 0x1059d1d8; returns param_1)
@@ -20,52 +21,51 @@
  *   VERIFIED: heap_alloc(0xf8) when NULL; stores vtable 0x1059d1d8; returns param_1
  * @end */
 
-cls_1059cbf0 * cls_1059d1d8_new(cls_1059d1d8 *param_1)
-
+CaptureSequenceCtrl *capture_seq_ctrl_new(CaptureSequenceCtrl *self)
 {
-  if ((param_1 != (cls_1059d1d8 *)0x0) ||
-     (param_1 = (cls_1059d1d8 *)heap_alloc((void *)0xf8), (cls_1059cbf0 *)param_1 != (cls_1059cbf0 *)0x0)) {
-    playback_disp_state_ctrl_new((PlaybackDispStateCtrl *)param_1);
-    rtos_alarm_new((RtosAlarm *)&((cls_1059cbf0 *)param_1)->field72_0x90);
-    ((cls_1059cbf0 *)param_1)->field_0x0 = (uintptr_t)((void *)0x1059d1d8/*ROM*/);
-    ((cls_1059cbf0 *)param_1)->field_0x4 = 0x1059d2d0/*ROM*/;
-    ((cls_1059cbf0 *)param_1)->field_0x8 = 0x1059d2f0/*ROM*/;
-    ((cls_1059cbf0 *)param_1)->field_0x20 = 0x1059d318/*ROM*/;
-    ((cls_1059cbf0 *)param_1)->field76_0x94 = 0x1059d330/*ROM*/;
-    ((cls_1059cbf0 *)param_1)->field77_0x98 = 0;
-    ((cls_1059cbf0 *)param_1)->field81_0x9c = 0;
-    ((cls_1059cbf0 *)param_1)->field82_0xa0 = 0;
-    ((cls_1059cbf0 *)param_1)->field83_0xa1 = 0;
-    ((cls_1059cbf0 *)param_1)->field84_0xa2 = 0;
-    ((cls_1059cbf0 *)param_1)->field85_0xa3 = 0;
-    ((cls_1059cbf0 *)param_1)->field86_0xa4 = 0;
-    ((cls_1059cbf0 *)param_1)->field87_0xa5 = 0;
-    ((cls_1059cbf0 *)param_1)->field88_0xa6 = 0;
-    ((cls_1059cbf0 *)param_1)->field89_0xa7 = 0;
-    ((cls_1059cbf0 *)param_1)->field90_0xa8 = 0;
-    ((cls_1059cbf0 *)param_1)->field91_0xa9 = 0;
-    ((cls_1059cbf0 *)param_1)->field92_0xaa = 0;
-    ((cls_1059cbf0 *)param_1)->field93_0xab = 0;
-    ((cls_1059cbf0 *)param_1)->field94_0xac = 0;
-    ((cls_1059cbf0 *)param_1)->field95_0xae = 0;
-    ((cls_1059cbf0 *)param_1)->field96_0xb0 = 0;
-    ((cls_1059cbf0 *)param_1)->field97_0xb2 = 0;
-    ((cls_1059cbf0 *)param_1)->field98_0xb4 = 0;
-    ((cls_1059cbf0 *)param_1)->field101_0xb8 = 2;
-    ((cls_1059cbf0 *)param_1)->field106_0xc0 = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)&((cls_1059cbf0 *)param_1)->field110_0xc4));
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)&((cls_1059cbf0 *)param_1)->field115_0xcc));
-    ((cls_1059cbf0 *)param_1)->field120_0xd4 = 0;
-    ((cls_1059cbf0 *)param_1)->field121_0xd8 = 0;
-    ((cls_1059cbf0 *)param_1)->field122_0xdc = 0;
-    ((cls_1059cbf0 *)param_1)->field123_0xe0 = 0;
-    ((cls_1059cbf0 *)param_1)->field124_0xe4 = 0;
-    ((cls_1059cbf0 *)param_1)->field125_0xe8 = 0;
-    *(uint32_t *)&((cls_1059cbf0 *)param_1)->field126_0xec = 0x0;   /* stock: one 4-byte store */
-    ((cls_1059cbf0 *)param_1)->field130_0xf0 = 0;
-    ((cls_1059cbf0 *)param_1)->field131_0xf4 = 0;
+  if ((self != (CaptureSequenceCtrl *)0) ||
+     (self = (CaptureSequenceCtrl *)heap_alloc((void *)0xf8), self != (CaptureSequenceCtrl *)0)) {
+    playback_disp_state_ctrl_new(&self->base);
+    rtos_alarm_new(&self->alarm);
+    self->base.subsystem.vtable = 0x1059d1d8/*ROM*/;
+    self->base.event_sink.vtable = 0x1059d2d0/*ROM*/;
+    self->base.irq_slot.vtable = 0x1059d2f0/*ROM*/;
+    self->base.task.vtable = 0x1059d318/*ROM*/;
+    self->alarm.vtable = 0x1059d330/*ROM*/;
+    self->state_flag_98 = 0U;
+    self->field_0x9c = 0U;
+    self->field_0xa0 = 0U;
+    self->field_0xa1 = 0U;
+    self->field_0xa2 = 0U;
+    self->field_0xa3 = 0U;
+    self->field_0xa4 = 0U;
+    self->field_0xa5 = 0U;
+    self->field_0xa6 = 0U;
+    self->field_0xa7 = 0U;
+    self->field_0xa8 = 0U;
+    self->field_0xa9 = 0U;
+    self->field_0xaa = 0U;
+    self->field_0xab = 0U;
+    self->field_0xac = 0U;
+    self->field_0xae = 0U;
+    self->field_0xb0 = 0U;
+    self->field_0xb2 = 0U;
+    self->field_0xb4 = 0U;
+    self->capture_state = 2U;
+    self->field_0xc0 = 0U;
+    rtos_event_flag_new(&self->capture_flag_a);
+    rtos_event_flag_new(&self->capture_flag_b);
+    self->ccd_chan_68 = 0U;
+    self->ccd_chan_6c = 0U;
+    self->ccd_chan_70 = 0U;
+    self->ccd_chan_74 = 0U;
+    self->ccd_chan_7c = 0U;
+    self->ccd_chan_80 = 0U;
+    self->ccd_chan_30 = 0U;
+    self->ccd_chan_4c = 0U;
+    self->field_0xf4 = 0U;
   }
-  return (cls_1059cbf0 *)param_1;
+  return self;
 }
 
 /* @k10d cls_1059d1d8_delete @ 0x1041ba70
@@ -78,21 +78,20 @@ cls_1059cbf0 * cls_1059d1d8_new(cls_1059d1d8 *param_1)
  *   VERIFIED: stores vtable 0x1059d1d8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_1059d1d8_delete(cls_1059d1d8 *param_1,uint param_2)
-
+void capture_seq_ctrl_delete(CaptureSequenceCtrl *self, uint32_t flags)
 {
-  if (param_1 != (cls_1059d1d8 *)0x0) {
-    param_1->field_0x0 = (uint32_t)((void *)0x1059d1d8/*ROM*/);
-    param_1->field_0x4 = 0x1059d2d0/*ROM*/;
-    param_1->field_0x8 = 0x1059d2f0/*ROM*/;
-    param_1->field_0x20 = 0x1059d318/*ROM*/;
-    param_1->field_0x94 = 0x1059d330/*ROM*/;
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xcc), 2);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xc4), 2);
-    rtos_alarm_delete((RtosAlarm *)(&param_1->field_0x90),0);
-    playback_disp_state_ctrl_delete((PlaybackDispStateCtrl *)param_1, 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (CaptureSequenceCtrl *)0) {
+    self->base.subsystem.vtable = 0x1059d1d8/*ROM*/;
+    self->base.event_sink.vtable = 0x1059d2d0/*ROM*/;
+    self->base.irq_slot.vtable = 0x1059d2f0/*ROM*/;
+    self->base.task.vtable = 0x1059d318/*ROM*/;
+    self->alarm.vtable = 0x1059d330/*ROM*/;
+    rtos_event_flag_delete(&self->capture_flag_b, 2U);
+    rtos_event_flag_delete(&self->capture_flag_a, 2U);
+    rtos_alarm_delete(&self->alarm, 0U);
+    playback_disp_state_ctrl_delete(&self->base, 0U);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -113,21 +112,21 @@ void cls_1059d1d8_delete(cls_1059d1d8 *param_1,uint param_2)
  *   returns 1.
  * @end */
 
-uint32_t init_object_fields_from_base(cls_1059d1d8 *param_1)
+uint32_t capture_seq_ctrl_init(CaptureSequenceCtrl *param_1)
 
 {
   playback_disp_state_ctrl_init((PlaybackDispStateCtrl *)param_1);
-  rtos_alarm_create((RtosAlarm *)(&param_1->field_0x90));
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xc4), 0);
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xcc), 0);
-  param_1->field_0xd4 = param_1->field_0x4c + 0x68;
-  param_1->field_0xd8 = param_1->field_0x4c + 0x6c;
-  param_1->field_0xdc = param_1->field_0x4c + 0x70;
-  param_1->field_0xe0 = param_1->field_0x4c + 0x74;
-  param_1->field_0xe4 = param_1->field_0x4c + 0x7c;
-  param_1->field_0xe8 = param_1->field_0x4c + 0x80;
-  *(int *)&param_1->field_0xec = param_1->field_0x4c + 0x30;
-  param_1->field_0xf0 = param_1->field_0x4c + 0x4c;
+  rtos_alarm_create((RtosAlarm *)(&param_1->alarm));
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->capture_flag_a), 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->capture_flag_b), 0);
+  param_1->ccd_chan_68 = param_1->base.ccd_dma_drv + 0x68;
+  param_1->ccd_chan_6c = param_1->base.ccd_dma_drv + 0x6c;
+  param_1->ccd_chan_70 = param_1->base.ccd_dma_drv + 0x70;
+  param_1->ccd_chan_74 = param_1->base.ccd_dma_drv + 0x74;
+  param_1->ccd_chan_7c = param_1->base.ccd_dma_drv + 0x7c;
+  param_1->ccd_chan_80 = param_1->base.ccd_dma_drv + 0x80;
+  *(int *)&param_1->ccd_chan_30 = param_1->base.ccd_dma_drv + 0x30;
+  param_1->ccd_chan_4c = param_1->base.ccd_dma_drv + 0x4c;
   return 1;
 }
 
@@ -142,7 +141,7 @@ uint32_t init_object_fields_from_base(cls_1059d1d8 *param_1)
  *   constant value 1. No other state is modified or inspected.
  * @end */
 
-uint32_t override_parent_slot3(void)
+uint32_t capture_seq_ctrl_is_ready(void)
 
 {
   playback_disp_state_ctrl_is_ready();
@@ -162,7 +161,7 @@ uint32_t override_parent_slot3(void)
  *   specific virtual method.
  * @end */
 
-void override_slot4_call_base(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_unregister_irqs(CaptureSequenceCtrl *param_1)
 
 {
   playback_disp_state_ctrl_unregister_irqs((PlaybackDispStateCtrl *)param_1);
@@ -174,18 +173,18 @@ void override_slot4_call_base(cls_1059d1d8 *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void dispatch_on_state_field_1041bbb4(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_on_alarm(CaptureSequenceCtrl *param_1)
 
 {
   int iVar1;
   
   iVar1 = param_1->field_0xbc;
   if (iVar1 == 0) {
-    (((vtbl_entry*)(param_1->field_0x0))[25].fn)
-              ((int)&param_1->field_0x0 + (int)*(short *)(param_1->field_0x0 + 200));
+    (((vtbl_entry*)(param_1->base.subsystem.vtable))[25].fn)
+              ((int)&param_1->base.subsystem.vtable + (int)*(short *)(param_1->base.subsystem.vtable + 200));
   }
   else if (iVar1 == 1) {
-    set_flag_at_offset_0xc4_1041da92((uint32_t)param_1);
+    capture_seq_ctrl_set_flag_a_bit1((uint32_t)param_1);
   }
   else if (iVar1 == 2) {
     param_1->field_0xc0 = 1;
@@ -198,27 +197,27 @@ void dispatch_on_state_field_1041bbb4(cls_1059d1d8 *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void query_object_state_via_virtual_calls(cls_1059d1d8 *param_1,uint *param_2,uint32_t *param_3,uint32_t *param_4)
+void capture_seq_ctrl_query_timing(CaptureSequenceCtrl *param_1,uint *param_2,uint32_t *param_3,uint32_t *param_4)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar2))[32].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[32].adj,1,param_3,param_4);
-  iVar2 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar2))[31].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[31].adj);
-  iVar2 = *(int *)(param_1->field_0x2c + 4);
-  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[34].adj,1);
+  iVar2 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar2))[32].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar2))[32].adj,1,param_3,param_4);
+  iVar2 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar2))[31].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar2))[31].adj);
+  iVar2 = *(int *)(param_1->base.service_b8 + 4);
+  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar2))[34].adj,1);
   *param_3 = uVar1;
-  iVar2 = *(int *)(param_1->field_0x2c + 4);
-  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[34].adj,0);
+  iVar2 = *(int *)(param_1->base.service_b8 + 4);
+  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar2))[34].adj,0);
   *param_4 = uVar1;
-  iVar2 = *(int *)(param_1->field_0x2c + 4);
-  iVar2 = (((vtbl_entry*)(iVar2))[33].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[33].adj);
+  iVar2 = *(int *)(param_1->base.service_b8 + 4);
+  iVar2 = (((vtbl_entry*)(iVar2))[33].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar2))[33].adj);
   *param_2 = (uint)(iVar2 != 0);
-  iVar2 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar2))[32].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[32].adj,0);
+  iVar2 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar2))[32].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar2))[32].adj,0);
   return;
 }
 
@@ -227,13 +226,13 @@ void query_object_state_via_virtual_calls(cls_1059d1d8 *param_1,uint *param_2,ui
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void invoke_virtual_slot_28(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_vslot28_start(CaptureSequenceCtrl *param_1)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[35].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[35].adj);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[35].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[35].adj);
   return;
 }
 
@@ -242,13 +241,13 @@ void invoke_virtual_slot_28(cls_1059d1d8 *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void invoke_virtual_slot_29(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_vslot29_stop(CaptureSequenceCtrl *param_1)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[36].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[36].adj);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[36].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[36].adj);
   return;
 }
 
@@ -267,17 +266,17 @@ void invoke_virtual_slot_29(cls_1059d1d8 *param_1)
  *   structure alone.
  * @end */
 
-void call_virtual_slots_with_flags(cls_1059d1d8 *param_1,uint32_t *param_2,uint32_t *param_3)
+void capture_seq_ctrl_query_flags(CaptureSequenceCtrl *param_1,uint32_t *param_2,uint32_t *param_3)
 
 {
   uint32_t uVar1;
   int iVar2;
   
-  iVar2 = *(int *)(param_1->field_0x2c + 4);
-  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[34].adj,1,param_3);
+  iVar2 = *(int *)(param_1->base.service_b8 + 4);
+  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar2))[34].adj,1,param_3);
   *param_2 = uVar1;
-  iVar2 = *(int *)(param_1->field_0x2c + 4);
-  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar2))[34].adj,0);
+  iVar2 = *(int *)(param_1->base.service_b8 + 4);
+  uVar1 = (((vtbl_entry*)(iVar2))[34].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar2))[34].adj,0);
   *param_3 = uVar1;
   return;
 }
@@ -287,13 +286,13 @@ void call_virtual_slots_with_flags(cls_1059d1d8 *param_1,uint32_t *param_2,uint3
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void invoke_virtual_slot_two_1041bd2e(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_vslot_notify(CaptureSequenceCtrl *param_1)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[33].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[33].adj);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[33].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[33].adj);
   return;
 }
 
@@ -304,7 +303,7 @@ void invoke_virtual_slot_two_1041bd2e(cls_1059d1d8 *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1041bd4c(int param_1)
+void capture_seq_ctrl_set_flag_c0(int param_1)
 
 {
   *(uint8_t *)(param_1 + 0xa1) = 1;
@@ -323,9 +322,9 @@ void FUN_1041bd4c(int param_1)
  *   wrapper's specific purpose cannot be determined beyond forwarding the call.
  * @end */
 
-void call_single_helper_1041bd54(uint32_t param_x0)
+void capture_seq_ctrl_vslot_release(uint32_t param_x0)
 {
-  set_state_two_and_clear_flag((uint32_t)param_x0);
+  capture_seq_ctrl_reset_state_two((uint32_t)param_x0);
   return;
 }
 
@@ -342,7 +341,7 @@ void call_single_helper_1041bd54(uint32_t param_x0)
  *   structure before the capture sequence begins. No other callees are present.
  * @end */
 
-void initialize_capture_state_flags(void *param_1,uint8_t *param_2)
+void capture_seq_ctrl_init_slot_flags(void *param_1,uint8_t *param_2)
 
 {
   *param_2 = 1;
@@ -368,7 +367,7 @@ void initialize_capture_state_flags(void *param_1,uint8_t *param_2)
 /* WARNING: Instruction at (ram,0x1041c72e) overlaps instruction at (ram,0x1041c72c)
     */
 
-uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
+uint32_t capture_seq_ctrl_exec_capture(CaptureSequenceCtrl *param_1)
 
 {
   char cVar1;
@@ -395,64 +394,64 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     short sStack_a;
   } frame_;
   puVar14 = frame_.auStack_44;
-  call_helper_on_field_0x18_10506c50(param_1->field_0x3c);
-  read_word_at_offset_0xc4_1041da14(param_1);
-  release_object_at_offset_four_10501766(param_1->field_0x38);
-  release_capture_resource(param_1);
-  aeev_set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
-  iVar12 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar12))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[10].adj,1);
-  signal_twai_flag_object(param_1->field_0x3c);
-  iVar12 = query_object_property_slot3(param_1->field_0x3c);
+  call_helper_on_field_0x18_10506c50(param_1->base.spi_ctx);
+  capture_seq_ctrl_wait_flag_a_bit0(param_1);
+  release_object_at_offset_four_10501766(param_1->base.sensor_sync_ctx);
+  capture_seq_ctrl_release_resource(param_1);
+  aeev_set_irq_enable_bit(param_1->base.irq_dispatcher,-0x7fffffe6,0);
+  iVar12 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar12))[10].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[10].adj,1);
+  signal_twai_flag_object(param_1->base.spi_ctx);
+  iVar12 = query_object_property_slot3(param_1->base.spi_ctx);
   bVar15 = iVar12 == 0;
-  cVar8 = read_sysparam_byte((uint8_t *)param_1->field_0x48);
-  iVar12 = *(int *)param_1->field_0x50;
+  cVar8 = read_sysparam_byte((uint8_t *)param_1->base.sysparam_store);
+  iVar12 = *(int *)param_1->base.event_observer;
   iVar12 = (((vtbl_entry*)(iVar12))[2].fn)
-                     ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00002,0);
+                     ((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00002,0);
   if (iVar12 == 0) {
-    param_1->field_0x78 = 1;
+    param_1->base.suspend_flag = 1;
   }
   else {
-    param_1->field_0x54 = iVar12;
+    param_1->base.seq_ctx = iVar12;
     iVar12 = *(int *)(iVar12 + 0xf4);
     param_1->field_0xf4 = iVar12;
     if (*(char *)(iVar12 + 0x40) != '\0') {
       append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d348/*ROM*/,2);
       iVar12 = param_1->field_0xf4;
-      iVar13 = *(int *)(param_1->field_0x2c + 4);
+      iVar13 = *(int *)(param_1->base.service_b8 + 4);
       pvVar3 = (void *)(((vtbl_entry*)(iVar13))[37].fn)
-                                 (param_1->field_0x2c + (int)((vtbl_entry*)(iVar13))[37].adj);
+                                 (param_1->base.service_b8 + (int)((vtbl_entry*)(iVar13))[37].adj);
       parse_and_store_buffered_records(iVar12,pvVar3,1,2);
       append_newline_to_buffer(param_1->field_0xf4,2);
       append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d358/*ROM*/,2);
       iVar12 = param_1->field_0xf4;
-      iVar13 = *(int *)(param_1->field_0x2c + 4);
+      iVar13 = *(int *)(param_1->base.service_b8 + 4);
       pvVar3 = (void *)(((vtbl_entry*)(iVar13))[39].fn)
-                                 (param_1->field_0x2c + (int)((vtbl_entry*)(iVar13))[39].adj);
+                                 (param_1->base.service_b8 + (int)((vtbl_entry*)(iVar13))[39].adj);
       parse_and_store_buffered_records(iVar12,pvVar3,1,2);
       append_newline_to_buffer(param_1->field_0xf4,2);
       append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d364/*ROM*/,2);
       uVar10 = param_1->field_0xf4;
-      iVar12 = *(int *)(param_1->field_0x2c + 4);
-      uVar4 = (((vtbl_entry*)(iVar12))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[34].adj,1)
+      iVar12 = *(int *)(param_1->base.service_b8 + 4);
+      uVar4 = (((vtbl_entry*)(iVar12))[34].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[34].adj,1)
       ;
       copy_stream_bytes_into_struct(uVar10,(void*)(uVar4),1,(void *)2);
       uVar10 = param_1->field_0xf4;
-      iVar12 = *(int *)(param_1->field_0x2c + 4);
-      uVar4 = (((vtbl_entry*)(iVar12))[34].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[34].adj,0)
+      iVar12 = *(int *)(param_1->base.service_b8 + 4);
+      uVar4 = (((vtbl_entry*)(iVar12))[34].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[34].adj,0)
       ;
       copy_stream_bytes_into_struct(uVar10,(void*)(uVar4),1,(void *)2);
       append_newline_to_buffer(param_1->field_0xf4,2);
     }
-    initialize_capture_state_flags(param_1,(void*)(&param_1->field_0x5c));
-    (((vtbl_entry*)(param_1->field_0x0))[28].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[28].adj,
-               param_1->field_0x54 + 0x60,0);
+    capture_seq_ctrl_init_slot_flags(param_1,(void*)(&param_1->base.slot_a));
+    (((vtbl_entry*)(param_1->base.subsystem.vtable))[28].fn)
+              ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[28].adj,
+               param_1->base.seq_ctx + 0x60,0);
     iVar12 = playback_disp_state_ctrl_wait_sync((PlaybackDispStateCtrl *)param_1);
     if (iVar12 == 0) {
       param_1->field_0xa6 = 0;
       param_1->field_0xa7 = 0;
-      piVar5 = (int *)param_1->field_0x50;
+      piVar5 = (int *)param_1->base.event_observer;
       if (param_1->field_0xa0 == '\0') {
         (((vtbl_entry*)(*piVar5))[2].fn)((int)piVar5 + (int)((vtbl_entry*)(*piVar5))[2].adj,0xd00005,0);
       }
@@ -461,66 +460,66 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
         param_1->field_0xa0 = 0;
       }
     }
-    pvVar3 = (char*)(param_1) ->field_0x44;
+    pvVar3 = (void *)(uintptr_t)param_1->base.singleton_1051d40e;
     uVar6 = read_bounded_array_element_1051d696(pvVar3,0);
     update_camera_state_flags(pvVar3,0,uVar6 & 0xfffd);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[5].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[5].adj,0);
-    populate_and_send_capture_params(param_1);
-    invoke_virtual_method_batch(param_1);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[5].adj,0);
+    capture_seq_ctrl_send_capture_params(param_1);
+    capture_seq_ctrl_invoke_vmethod_batch(param_1);
     query_four_virtual_properties(param_1);
-    build_capture_status_packet_1041fee6(param_1,0);
-    build_capture_status_packet_10420374(param_1,0,param_1->field_0x54);
-    classify_capture_quality(param_1,param_1->field_0x54);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    iVar12 = (((vtbl_entry*)(iVar12))[38].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[38].adj);
+    capture_seq_ctrl_build_status_pkt(param_1,0);
+    build_capture_status_packet_10420374(param_1,0,param_1->base.seq_ctx);
+    capture_seq_ctrl_classify_quality(param_1,param_1->base.seq_ctx);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    iVar12 = (((vtbl_entry*)(iVar12))[38].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[38].adj);
     if (iVar12 == 0) {
-      uVar6 = *(uint *)(param_1->field_0x54 + 0x18);
-      iVar12 = param_1->field_0x54;
+      uVar6 = *(uint *)(param_1->base.seq_ctx + 0x18);
+      iVar12 = param_1->base.seq_ctx;
       iVar13 = 0x1c;
     }
     else {
-      uVar6 = *(uint *)(param_1->field_0x54 + 0x1c);
-      iVar12 = param_1->field_0x54;
+      uVar6 = *(uint *)(param_1->base.seq_ctx + 0x1c);
+      iVar12 = param_1->base.seq_ctx;
       iVar13 = 0x18;
     }
-    compute_and_send_exposure_offsets(param_1,uVar6,*(uint *)(iVar13 + iVar12));
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[8].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[8].adj,0);
+    capture_seq_ctrl_send_exposure_offsets(param_1,uVar6,*(uint *)(iVar13 + iVar12));
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[8].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[8].adj,0);
   }
-  wait_cpucom_line_clear_10501778(param_1->field_0x38);
-  iVar12 = *(int *)param_1->field_0x50;
-  (((vtbl_entry*)(iVar12))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00003,0)
+  wait_cpucom_line_clear_10501778(param_1->base.sensor_sync_ctx);
+  iVar12 = *(int *)param_1->base.event_observer;
+  (((vtbl_entry*)(iVar12))[2].fn)((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00003,0)
   ;
-  iVar12 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar12))[12].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[12].adj);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  param_1->field_0x98 = 1;
-  spc_release_object_at_offset_0x18_10506c1e(param_1->field_0x3c);
-  if (param_1->field_0x78 == '\0') {
+  iVar12 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar12))[12].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[12].adj);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  param_1->state_flag_98 = 1;
+  spc_release_object_at_offset_0x18_10506c1e(param_1->base.spi_ctx);
+  if (param_1->base.suspend_flag == '\0') {
     console_trace_exit_noop(0);
     frame_.sStack_a = 0;
     sVar7 = call_kernel_with_zero_arg();
     __trap_get_entry_status_word((int)sVar7,&frame_.sStack_a);
     sVar7 = call_kernel_with_zero_arg();
     __trap_set_timer_channel_value((int)sVar7,6);
-    param_1->field_0x58 = param_1->field_0x54;
-    puVar2 = (void*)(&param_1->field_0x68);
-    initialize_capture_state_flags(param_1,puVar2);
-    param_1->field_0x54 = 0;
-    piVar5 = (int *)param_1->field_0x58;
+    param_1->base.active_job = param_1->base.seq_ctx;
+    puVar2 = (void*)(&param_1->base.slot_b);
+    capture_seq_ctrl_init_slot_flags(param_1,puVar2);
+    param_1->base.seq_ctx = 0;
+    piVar5 = (int *)param_1->base.active_job;
     puVar14[3] = 0;
     configure_sensor_readout_channels((int)param_1,0,piVar5,puVar2,puVar14[3]);
-    spc_empty_stub_10506c30((uint32_t)(param_1->field_0x3c));
-    call_helper_with_global_arg(param_1->field_0x38);
+    spc_empty_stub_10506c30((uint32_t)(param_1->base.spi_ctx));
+    call_helper_with_global_arg(param_1->base.sensor_sync_ctx);
     if ((bVar15) || (cVar8 != '\0')) {
       param_1->field_0xc0 = 0;
       param_1->field_0xbc = 2;
-      rtos_alarm_start((RtosAlarm *)(&param_1->field_0x90),0xc);
+      rtos_alarm_start((RtosAlarm *)(&param_1->alarm),0xc);
     }
-    param_1->field_0x98 = 0;
-    iVar12 = param_1->field_0x58;
+    param_1->state_flag_98 = 0;
+    iVar12 = param_1->base.active_job;
     uVar6 = compute_scaled_value(param_1);
     *(uint *)(iVar12 + 0x48) = uVar6;
     if (*(char *)(param_1->field_0xf4 + 0x40) != '\0') {
@@ -529,92 +528,92 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
       append_newline_to_buffer(param_1->field_0xf4,0);
     }
     param_1->field_0x9c = 0;
-    iVar12 = *(int *)param_1->field_0x50;
+    iVar12 = *(int *)param_1->base.event_observer;
     (((vtbl_entry*)(iVar12))[2].fn)
-              ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00004,0);
-    pvVar3 = (char*)(param_1) ->field_0x44;
+              ((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00004,0);
+    pvVar3 = (void *)(uintptr_t)param_1->base.singleton_1051d40e;
     uVar6 = read_bounded_array_element_1051d696(pvVar3,0);
     update_camera_state_flags(pvVar3,0,uVar6 & 0xffff | 2);
-    (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
+    (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+              ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
     if ((bVar15) || (cVar8 != '\0')) {
       cVar1 = param_1->field_0xc0;
       while (cVar1 == '\0') {
-        (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-                  ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
+        (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+                  ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
         cVar1 = param_1->field_0xc0;
       }
     }
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[9].adj,0);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[9].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[9].adj,0);
     playback_disp_state_ctrl_clear_sync((PlaybackDispStateCtrl *)param_1);
-    write_value_to_object_offset(param_1);
-    init_capture_state_block(param_1,param_1->field_0x58,puVar2);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[5].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[5].adj,1);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[6].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[6].adj,1);
-    (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-    write_two_bytes_to_param_offset(param_1);
+    capture_seq_ctrl_clear_flag_b_bit0(param_1);
+    init_capture_state_block(param_1,param_1->base.active_job,puVar2);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[5].adj,1);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[6].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[6].adj,1);
+    (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+              ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+    capture_seq_ctrl_clear_flag_a_bit1(param_1);
     if ((bVar15) || (cVar8 != '\0')) {
       param_1->field_0xbc = 1;
-      rtos_alarm_start((RtosAlarm *)(&param_1->field_0x90),0x19);
+      rtos_alarm_start((RtosAlarm *)(&param_1->alarm),0x19);
     }
-    piVar5 = (int *)param_1->field_0x58;
+    piVar5 = (int *)param_1->base.active_job;
     puVar14[3] = 0;
     configure_sensor_readout_channels((int)param_1,1,piVar5,puVar2,puVar14[3]);
-    build_capture_status_packet_1041fee6(param_1,1);
-    build_capture_status_packet_10420374(param_1,1,param_1->field_0x58);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    iVar12 = (((vtbl_entry*)(iVar12))[38].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[38].adj);
+    capture_seq_ctrl_build_status_pkt(param_1,1);
+    build_capture_status_packet_10420374(param_1,1,param_1->base.active_job);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    iVar12 = (((vtbl_entry*)(iVar12))[38].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[38].adj);
     if (iVar12 == 0) {
-      uVar6 = *(uint *)(param_1->field_0x58 + 0x24);
-      iVar12 = param_1->field_0x58;
+      uVar6 = *(uint *)(param_1->base.active_job + 0x24);
+      iVar12 = param_1->base.active_job;
       iVar13 = 0x20;
     }
     else {
-      uVar6 = *(uint *)(param_1->field_0x58 + 0x20);
-      iVar12 = param_1->field_0x58;
+      uVar6 = *(uint *)(param_1->base.active_job + 0x20);
+      iVar12 = param_1->base.active_job;
       iVar13 = 0x24;
     }
-    compute_and_send_exposure_offsets(param_1,uVar6,*(uint *)(iVar13 + iVar12));
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[8].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[8].adj,1);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[9].adj,1);
+    capture_seq_ctrl_send_exposure_offsets(param_1,uVar6,*(uint *)(iVar13 + iVar12));
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[8].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[8].adj,1);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[9].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[9].adj,1);
     if ((bVar15) || (cVar8 != '\0')) {
-      read_word_at_offset_0xc4_1041da6c(param_1);
+      capture_seq_ctrl_wait_flag_a_bit1(param_1);
     }
-    spc_empty_stub_10506c32((uint32_t)(param_1->field_0x3c));
-    release_object_at_offset_four_105017ac(param_1->field_0x38);
+    spc_empty_stub_10506c32((uint32_t)(param_1->base.spi_ctx));
+    release_object_at_offset_four_105017ac(param_1->base.sensor_sync_ctx);
     sVar7 = call_kernel_with_zero_arg();
     __trap_set_timer_channel_value((int)sVar7,(int)frame_.sStack_a);
-    (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-    set_flag_at_offset_0xc4_1041da56(param_1);
+    (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+              ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+    capture_seq_ctrl_clear_flag_a_bit0(param_1);
     param_1->field_0xbc = 0;
-    rtos_alarm_start((RtosAlarm *)(&param_1->field_0x90),0x1e);
+    rtos_alarm_start((RtosAlarm *)(&param_1->alarm),0x1e);
     console_trace_enter_noop(0);
     release_capture_resources(param_1);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[7].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[7].adj);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[10].adj,0);
-    iVar12 = *(int *)param_1->field_0x50;
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[7].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[7].adj);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[10].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[10].adj,0);
+    iVar12 = *(int *)param_1->base.event_observer;
     (((vtbl_entry*)(iVar12))[2].fn)
-              ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00006,0);
-    spc_empty_stub_10506c34((uint32_t)(param_1->field_0x3c));
-    wait_cpucom_line_clear_105017be(param_1->field_0x38);
-    call_two_helpers_on_object_10506c36(param_1->field_0x3c);
-    clear_twai_flag(param_1->field_0x3c);
-    iVar12 = *(int *)param_1->field_0x50;
+              ((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00006,0);
+    spc_empty_stub_10506c34((uint32_t)(param_1->base.spi_ctx));
+    wait_cpucom_line_clear_105017be(param_1->base.sensor_sync_ctx);
+    call_two_helpers_on_object_10506c36(param_1->base.spi_ctx);
+    clear_twai_flag(param_1->base.spi_ctx);
+    iVar12 = *(int *)param_1->base.event_observer;
     (((vtbl_entry*)(iVar12))[2].fn)
-              ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0xd0000c,0);
+              ((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar12))[2].adj,0xd0000c,0);
     if (*(char *)(param_1->field_0xf4 + 0x40) != '\0') {
       append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d380/*ROM*/,0);
-      iVar12 = *(int *)(param_1->field_0x2c + 4);
-      iVar12 = (((vtbl_entry*)(iVar12))[45].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[45].adj);
+      iVar12 = *(int *)(param_1->base.service_b8 + 4);
+      iVar12 = (((vtbl_entry*)(iVar12))[45].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[45].adj);
       iVar13 = 0;
       frame_.iStack_2c = 4;
       iVar11 = 0;
@@ -646,19 +645,19 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
         frame_.iStack_2c = frame_.iStack_2c + -1;
       } while (-1 < frame_.iStack_2c);
     }
-    aeev_set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
+    aeev_set_irq_mask_by_channel(param_1->base.irq_dispatcher,-0x7fffffe6,0);
     uVar4 = 1;
   }
   else {
-    param_1->field_0x98 = 0;
-    spc_release_object_at_offset_0x18_10506c0c(param_1->field_0x3c);
-    aeev_set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
-    iVar12 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar12))[11].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[11].adj);
-    iVar12 = *(int *)param_1->field_0x50;
+    param_1->state_flag_98 = 0;
+    spc_release_object_at_offset_0x18_10506c0c(param_1->base.spi_ctx);
+    aeev_set_irq_mask_by_channel(param_1->base.irq_dispatcher,-0x7fffffe6,0);
+    iVar12 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar12))[11].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar12))[11].adj);
+    iVar12 = *(int *)param_1->base.event_observer;
     (((vtbl_entry*)(iVar12))[2].fn)
-              ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar12))[2].adj,0xd0000b,0);
-    param_1->field_0x78 = 0;
+              ((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar12))[2].adj,0xd0000b,0);
+    param_1->base.suspend_flag = 0;
     uVar4 = 0;
   }
   return uVar4;
@@ -679,7 +678,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
  *   logic for calculating values based on object fields and conditionally executing loops.
  * @end */
 
-void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_exec_two_phase(CaptureSequenceCtrl *param_1)
 
 {
   uint8_t *puVar1;
@@ -698,69 +697,69 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
     short sStack_a;
   } frame_;
   puVar9 = frame_.auStack_44;
-  pvVar6 = (char*)(param_1) ->field_0x44;
+  pvVar6 = (void *)(uintptr_t)param_1->base.singleton_1051d40e;
   uVar2 = read_bounded_array_element_1051d696(pvVar6,0x18);
   update_camera_state_flags(pvVar6,0x18,uVar2 & 0xffff | 4);
-  release_capture_resource(param_1);
-  aeev_set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[10].adj,1);
-  iVar7 = *(int *)param_1->field_0x50;
+  capture_seq_ctrl_release_resource(param_1);
+  aeev_set_irq_enable_bit(param_1->base.irq_dispatcher,-0x7fffffe6,0);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[10].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[10].adj,1);
+  iVar7 = *(int *)param_1->base.event_observer;
   uVar3 = (((vtbl_entry*)(iVar7))[2].fn)
-                    ((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar7))[2].adj,0xd0000a,0);
-  param_1->field_0x54 = uVar3;
-  initialize_capture_state_flags(param_1,(void*)(&param_1->field_0x5c));
-  (((vtbl_entry*)(param_1->field_0x0))[28].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[28].adj,
-             param_1->field_0x54 + 0x60,1);
+                    ((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar7))[2].adj,0xd0000a,0);
+  param_1->base.seq_ctx = uVar3;
+  capture_seq_ctrl_init_slot_flags(param_1,(void*)(&param_1->base.slot_a));
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[28].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[28].adj,
+             param_1->base.seq_ctx + 0x60,1);
   iVar7 = playback_disp_state_ctrl_wait_sync((PlaybackDispStateCtrl *)param_1);
   if (iVar7 == 0) {
     param_1->field_0xa6 = 0;
     param_1->field_0xa7 = 0;
-    iVar7 = *(int *)param_1->field_0x50;
-    (((vtbl_entry*)(iVar7))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar7))[2].adj,0xd00005,0)
+    iVar7 = *(int *)param_1->base.event_observer;
+    (((vtbl_entry*)(iVar7))[2].fn)((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar7))[2].adj,0xd00005,0)
     ;
   }
-  pvVar6 = (char*)(param_1) ->field_0x44;
+  pvVar6 = (void *)(uintptr_t)param_1->base.singleton_1051d40e;
   uVar2 = read_bounded_array_element_1051d696(pvVar6,0);
   update_camera_state_flags(pvVar6,0,uVar2 & 0xfffd);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[5].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[5].adj,0);
-  build_capture_status_packet_1041fee6(param_1,0);
-  build_capture_status_packet_10420374(param_1,0,param_1->field_0x54);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  iVar7 = (((vtbl_entry*)(iVar7))[38].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[38].adj);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[5].adj,0);
+  capture_seq_ctrl_build_status_pkt(param_1,0);
+  build_capture_status_packet_10420374(param_1,0,param_1->base.seq_ctx);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  iVar7 = (((vtbl_entry*)(iVar7))[38].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[38].adj);
   if (iVar7 == 0) {
-    uVar2 = *(uint *)(param_1->field_0x54 + 0x18);
-    iVar7 = param_1->field_0x54;
+    uVar2 = *(uint *)(param_1->base.seq_ctx + 0x18);
+    iVar7 = param_1->base.seq_ctx;
     iVar8 = 0x1c;
   }
   else {
-    uVar2 = *(uint *)(param_1->field_0x54 + 0x1c);
-    iVar7 = param_1->field_0x54;
+    uVar2 = *(uint *)(param_1->base.seq_ctx + 0x1c);
+    iVar7 = param_1->base.seq_ctx;
     iVar8 = 0x18;
   }
-  compute_and_send_exposure_offsets(param_1,uVar2,*(uint *)(iVar8 + iVar7));
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[8].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[8].adj,0);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  iVar7 = *(int *)param_1->field_0x50;
-  (((vtbl_entry*)(iVar7))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar7))[2].adj,0xd00007,0);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[12].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[12].adj);
+  capture_seq_ctrl_send_exposure_offsets(param_1,uVar2,*(uint *)(iVar8 + iVar7));
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[8].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[8].adj,0);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  iVar7 = *(int *)param_1->base.event_observer;
+  (((vtbl_entry*)(iVar7))[2].fn)((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar7))[2].adj,0xd00007,0);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[12].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[12].adj);
   frame_.sStack_a = 0;
   sVar4 = call_kernel_with_zero_arg();
   __trap_get_entry_status_word((int)sVar4,&frame_.sStack_a);
   sVar4 = call_kernel_with_zero_arg();
   __trap_set_timer_channel_value((int)sVar4,6);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  iVar7 = (int)((uint)(*(int *)(param_1->field_0x54 + 0x48) << 3) / 10) >> 5;
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  iVar7 = (int)((uint)(*(int *)(param_1->base.seq_ctx + 0x48) << 3) / 10) >> 5;
   param_1->field_0xa1 = 0;
-  check_kernel_call_success_10459fea((int)((uint)(*(int *)(param_1->field_0x54 + 0x48) << 3) / 10) & 0x1f);
+  check_kernel_call_success_10459fea((int)((uint)(*(int *)(param_1->base.seq_ctx + 0x48) << 3) / 10) & 0x1f);
   if ((iVar7 != 0) && (iVar8 = 0, iVar7 != 0)) {
     do {
       if (param_1->field_0xa1 != '\0') break;
@@ -769,66 +768,66 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
     } while (iVar8 < iVar7);
   }
   console_trace_exit_noop(0);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  param_1->field_0x58 = param_1->field_0x54;
-  puVar1 = (void*)(&param_1->field_0x68);
-  initialize_capture_state_flags(param_1,puVar1);
-  param_1->field_0x54 = 0;
-  piVar5 = (int *)param_1->field_0x58;
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  param_1->base.active_job = param_1->base.seq_ctx;
+  puVar1 = (void*)(&param_1->base.slot_b);
+  capture_seq_ctrl_init_slot_flags(param_1,puVar1);
+  param_1->base.seq_ctx = 0;
+  piVar5 = (int *)param_1->base.active_job;
   puVar9[3] = 1;
   configure_sensor_readout_channels((int)param_1,0,piVar5,puVar1,puVar9[3]);
-  iVar7 = *(int *)param_1->field_0x50;
-  (((vtbl_entry*)(iVar7))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar7))[2].adj,0xd00008,0);
-  pvVar6 = (char*)(param_1) ->field_0x44;
+  iVar7 = *(int *)param_1->base.event_observer;
+  (((vtbl_entry*)(iVar7))[2].fn)((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar7))[2].adj,0xd00008,0);
+  pvVar6 = (void *)(uintptr_t)param_1->base.singleton_1051d40e;
   uVar2 = read_bounded_array_element_1051d696(pvVar6,0);
   update_camera_state_flags(pvVar6,0,uVar2 & 0xffff | 2);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[9].adj,0);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[9].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[9].adj,0);
   playback_disp_state_ctrl_clear_sync((PlaybackDispStateCtrl *)param_1);
-  write_value_to_object_offset(param_1);
-  init_capture_state_block(param_1,param_1->field_0x58,puVar1);
+  capture_seq_ctrl_clear_flag_b_bit0(param_1);
+  init_capture_state_block(param_1,param_1->base.active_job,puVar1);
   param_1->field_0xa0 = 1;
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[5].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[5].adj,1);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[6].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[6].adj,1);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  piVar5 = (int *)param_1->field_0x58;
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[5].adj,1);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[6].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[6].adj,1);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  piVar5 = (int *)param_1->base.active_job;
   puVar9[3] = 1;
   configure_sensor_readout_channels((int)param_1,1,piVar5,puVar1,puVar9[3]);
-  build_capture_status_packet_1041fee6(param_1,1);
-  build_capture_status_packet_10420374(param_1,1,param_1->field_0x58);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  iVar7 = (((vtbl_entry*)(iVar7))[38].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[38].adj);
+  capture_seq_ctrl_build_status_pkt(param_1,1);
+  build_capture_status_packet_10420374(param_1,1,param_1->base.active_job);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  iVar7 = (((vtbl_entry*)(iVar7))[38].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[38].adj);
   if (iVar7 == 0) {
-    uVar2 = *(uint *)(param_1->field_0x58 + 0x24);
-    iVar7 = param_1->field_0x58;
+    uVar2 = *(uint *)(param_1->base.active_job + 0x24);
+    iVar7 = param_1->base.active_job;
     iVar8 = 0x20;
   }
   else {
-    uVar2 = *(uint *)(param_1->field_0x58 + 0x20);
-    iVar7 = param_1->field_0x58;
+    uVar2 = *(uint *)(param_1->base.active_job + 0x20);
+    iVar7 = param_1->base.active_job;
     iVar8 = 0x24;
   }
-  compute_and_send_exposure_offsets(param_1,uVar2,*(uint *)(iVar8 + iVar7));
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[8].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[8].adj,1);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[9].adj,1);
+  capture_seq_ctrl_send_exposure_offsets(param_1,uVar2,*(uint *)(iVar8 + iVar7));
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[8].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[8].adj,1);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[9].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[9].adj,1);
   sVar4 = call_kernel_with_zero_arg();
   __trap_set_timer_channel_value((int)sVar4,(int)frame_.sStack_a);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
   console_trace_enter_noop(0);
   release_capture_resources(param_1);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[7].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[7].adj);
-  iVar7 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar7))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[10].adj,0);
-  aeev_set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
-  pvVar6 = (char*)(param_1) ->field_0x44;
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[7].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[7].adj);
+  iVar7 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar7))[10].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[10].adj,0);
+  aeev_set_irq_mask_by_channel(param_1->base.irq_dispatcher,-0x7fffffe6,0);
+  pvVar6 = (void *)(uintptr_t)param_1->base.singleton_1051d40e;
   uVar2 = read_bounded_array_element_1051d696(pvVar6,0x18);
   update_camera_state_flags(pvVar6,0x18,uVar2 & 0xfffb);
   return;
@@ -850,7 +849,7 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
  *   0x10456ee6, and conditionally updates a UI or status object at param_1[0x3d].
  * @end */
 
-void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_run_exposure(CaptureSequenceCtrl *param_1)
 
 {
   int iVar1;
@@ -861,160 +860,160 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
   int iVar6;
   short sStack_a;
   
-  param_1->field_0xf4 = *(uint32_t *)(param_1->field_0x74 + 0x50);
-  release_capture_resource(param_1);
-  aeev_set_irq_enable_bit(param_1->field_0x24,-0x7fffffe6,0);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[10].adj,1);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[5].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[5].adj,0);
-  initialize_capture_state_flags(param_1,(void*)(&param_1->field_0x5c));
-  populate_and_send_four_property_structs(param_1);
-  invoke_virtual_method_batch(param_1);
+  param_1->field_0xf4 = *(uint32_t *)(param_1->base.pending_cmd + 0x50);
+  capture_seq_ctrl_release_resource(param_1);
+  aeev_set_irq_enable_bit(param_1->base.irq_dispatcher,-0x7fffffe6,0);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[10].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[10].adj,1);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[5].adj,0);
+  capture_seq_ctrl_init_slot_flags(param_1,(void*)(&param_1->base.slot_a));
+  capture_seq_ctrl_send_property_structs(param_1);
+  capture_seq_ctrl_invoke_vmethod_batch(param_1);
   query_four_virtual_properties(param_1);
-  build_capture_status_packet_1041fee6(param_1,0);
-  build_and_send_two_property_packets(param_1,0,(uint32_t *)param_1->field_0x74);
-  classify_and_dispatch_value(param_1,param_1->field_0x74);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  iVar1 = (((vtbl_entry*)(iVar1))[38].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[38].adj);
+  capture_seq_ctrl_build_status_pkt(param_1,0);
+  build_and_send_two_property_packets(param_1,0,(uint32_t *)param_1->base.pending_cmd);
+  capture_seq_ctrl_classify_and_dispatch(param_1,param_1->base.pending_cmd);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  iVar1 = (((vtbl_entry*)(iVar1))[38].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[38].adj);
   if (iVar1 == 0) {
-    uVar4 = *(uint *)(param_1->field_0x74 + 0x1c);
-    iVar1 = param_1->field_0x74;
+    uVar4 = *(uint *)(param_1->base.pending_cmd + 0x1c);
+    iVar1 = param_1->base.pending_cmd;
     iVar6 = 0x20;
   }
   else {
-    uVar4 = *(uint *)(param_1->field_0x74 + 0x20);
-    iVar1 = param_1->field_0x74;
+    uVar4 = *(uint *)(param_1->base.pending_cmd + 0x20);
+    iVar1 = param_1->base.pending_cmd;
     iVar6 = 0x1c;
   }
-  compute_and_send_exposure_offsets(param_1,uVar4,*(uint *)(iVar6 + iVar1));
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[8].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[8].adj,0);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[12].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[12].adj);
+  capture_seq_ctrl_send_exposure_offsets(param_1,uVar4,*(uint *)(iVar6 + iVar1));
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[8].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[8].adj,0);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[12].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[12].adj);
   sStack_a = 0;
   sVar3 = call_kernel_with_zero_arg();
   __trap_get_entry_status_word((int)sVar3,&sStack_a);
   sVar3 = call_kernel_with_zero_arg();
   __trap_set_timer_channel_value((int)sVar3,6);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  check_kernel_call_success_10459fea(*(uint32_t *)(param_1->field_0x74 + 0x18));
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  check_kernel_call_success_10459fea(*(uint32_t *)(param_1->base.pending_cmd + 0x18));
   console_trace_exit_noop(0);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
   configure_timer_channel_pair(param_1,0);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[9].adj,0);
-  write_value_to_object_offset(param_1);
-  *(uint8_t *)(param_1->field_0x74 + 0x2c) = 1;
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[9].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[9].adj,0);
+  capture_seq_ctrl_clear_flag_b_bit0(param_1);
+  *(uint8_t *)(param_1->base.pending_cmd + 0x2c) = 1;
   configure_timer_channels(param_1);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[5].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[5].adj,1);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[6].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[6].adj,1);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[5].adj,1);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[6].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[6].adj,1);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
   configure_timer_channel_pair(param_1,1);
-  build_capture_status_packet_1041fee6(param_1,1);
-  build_and_send_two_property_packets(param_1,1,(uint32_t *)param_1->field_0x74);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  iVar1 = (((vtbl_entry*)(iVar1))[38].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[38].adj);
+  capture_seq_ctrl_build_status_pkt(param_1,1);
+  build_and_send_two_property_packets(param_1,1,(uint32_t *)param_1->base.pending_cmd);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  iVar1 = (((vtbl_entry*)(iVar1))[38].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[38].adj);
   if (iVar1 == 0) {
-    uVar4 = *(uint *)(param_1->field_0x74 + 0x28);
-    iVar1 = param_1->field_0x74;
+    uVar4 = *(uint *)(param_1->base.pending_cmd + 0x28);
+    iVar1 = param_1->base.pending_cmd;
     iVar6 = 0x24;
   }
   else {
-    uVar4 = *(uint *)(param_1->field_0x74 + 0x24);
-    iVar1 = param_1->field_0x74;
+    uVar4 = *(uint *)(param_1->base.pending_cmd + 0x24);
+    iVar1 = param_1->base.pending_cmd;
     iVar6 = 0x28;
   }
-  compute_and_send_exposure_offsets(param_1,uVar4,*(uint *)(iVar6 + iVar1));
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[8].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[8].adj,1);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[9].adj,1);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  iVar1 = param_1->field_0x74;
-  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe4));
+  capture_seq_ctrl_send_exposure_offsets(param_1,uVar4,*(uint *)(iVar6 + iVar1));
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[8].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[8].adj,1);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[9].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[9].adj,1);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  iVar1 = param_1->base.pending_cmd;
+  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->ccd_chan_7c));
   *(uint32_t *)(iVar1 + 0x30) = uVar2;
-  iVar1 = param_1->field_0x74;
-  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe8));
+  iVar1 = param_1->base.pending_cmd;
+  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->ccd_chan_80));
   *(uint32_t *)(iVar1 + 0x34) = uVar2;
-  iVar1 = param_1->field_0x74;
-  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe4));
+  iVar1 = param_1->base.pending_cmd;
+  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->ccd_chan_7c));
   *(uint32_t *)(iVar1 + 0x40) = uVar2;
-  iVar1 = param_1->field_0x74;
-  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe8));
+  iVar1 = param_1->base.pending_cmd;
+  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->ccd_chan_80));
   *(uint32_t *)(iVar1 + 0x44) = uVar2;
   if ((param_1->field_0xf4 != 0) && (*(char *)(param_1->field_0xf4 + 0x40) != '\0')) {
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d38c/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe4));
+    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->ccd_chan_7c));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe4));
+    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->ccd_chan_7c));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3a0/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe8));
+    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->ccd_chan_80));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe8));
+    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->ccd_chan_80));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
   }
   console_trace_enter_noop(0);
   release_capture_resources(param_1);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[7].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[7].adj);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[10].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[10].adj,0);
-  (((vtbl_entry*)(param_1->field_0x0))[26].fn)
-            ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[26].adj,0);
-  iVar1 = param_1->field_0x74;
-  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe4));
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[7].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[7].adj);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[10].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[10].adj,0);
+  (((vtbl_entry*)(param_1->base.subsystem.vtable))[26].fn)
+            ((int)&param_1->base.subsystem.vtable + (int)((vtbl_entry*)(param_1->base.subsystem.vtable))[26].adj,0);
+  iVar1 = param_1->base.pending_cmd;
+  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->ccd_chan_7c));
   *(uint32_t *)(iVar1 + 0x38) = uVar2;
-  iVar1 = param_1->field_0x74;
-  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe8));
+  iVar1 = param_1->base.pending_cmd;
+  uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->ccd_chan_80));
   *(uint32_t *)(iVar1 + 0x3c) = uVar2;
-  iVar1 = param_1->field_0x74;
-  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe4));
+  iVar1 = param_1->base.pending_cmd;
+  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->ccd_chan_7c));
   *(uint32_t *)(iVar1 + 0x48) = uVar2;
-  iVar1 = param_1->field_0x74;
-  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe8));
+  iVar1 = param_1->base.pending_cmd;
+  uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->ccd_chan_80));
   *(uint32_t *)(iVar1 + 0x4c) = uVar2;
-  set_flag_at_offset_0x7c_1041dabe(param_1);
+  capture_seq_ctrl_set_flag_b_bit0(param_1);
   if ((param_1->field_0xf4 != 0) && (*(char *)(param_1->field_0xf4 + 0x40) != '\0')) {
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3b4/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe4));
+    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->ccd_chan_7c));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe4));
+    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->ccd_chan_7c));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
     append_bytes_to_ring_buffer(param_1->field_0xf4,0x1059d3c8/*ROM*/,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->field_0xe8));
+    uVar2 = prime_ccd_ch_reg_34_6ed6((int *)(param_1->ccd_chan_80));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     uVar5 = param_1->field_0xf4;
-    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->field_0xe8));
+    uVar2 = prime_ccd_ch_reg_38_6ee6((int *)(param_1->ccd_chan_80));
     copy_stream_bytes_into_struct(uVar5,(void*)(uVar2),1,0);
     append_newline_to_buffer(param_1->field_0xf4,0);
   }
   sVar3 = call_kernel_with_zero_arg();
   __trap_set_timer_channel_value((int)sVar3,(int)sStack_a);
-  aeev_set_irq_mask_by_channel(param_1->field_0x24,-0x7fffffe6,0);
-  iVar1 = *(int *)param_1->field_0x50;
-  (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x50 + (int)((vtbl_entry*)(iVar1))[2].adj,0xd00010,0);
+  aeev_set_irq_mask_by_channel(param_1->base.irq_dispatcher,-0x7fffffe6,0);
+  iVar1 = *(int *)param_1->base.event_observer;
+  (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar1))[2].adj,0xd00010,0);
   return;
 }
 
@@ -1033,18 +1032,18 @@ void run_exposure_sequence_1041cd02(cls_1059d1d8 *param_1)
  *   the specific subsystem is unknown.
  * @end */
 
-void invoke_two_virtual_methods_and_update_flags(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_update_capture_flags(CaptureSequenceCtrl *param_1)
 
 {
   uint uVar1;
   void *pvVar2;
   int iVar3;
   
-  iVar3 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar3))[5].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[5].adj,0);
-  iVar3 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar3))[6].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar3))[6].adj,0);
-  pvVar2 = (char*)(param_1) ->field_0x44;
+  iVar3 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar3))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar3))[5].adj,0);
+  iVar3 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar3))[6].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar3))[6].adj,0);
+  pvVar2 = (void *)(uintptr_t)param_1->base.singleton_1051d40e;
   uVar1 = read_bounded_array_element_1051d696(pvVar2,0);
   update_camera_state_flags(pvVar2,0,uVar1 & 0xfffd);
   return;
@@ -1058,7 +1057,7 @@ void invoke_two_virtual_methods_and_update_flags(cls_1059d1d8 *param_1)
 /* WARNING: Instruction at (ram,0x1041d384) overlaps instruction at (ram,0x1041d382)
     */
 
-void accumulate_and_flush_sensor_offsets(cls_1059d1d8 *param_1,int param_2,uint param_3)
+void capture_seq_ctrl_flush_sensor_offsets(CaptureSequenceCtrl *param_1,int param_2,uint param_3)
 
 {
   uint16_t uVar1;
@@ -1083,7 +1082,7 @@ void accumulate_and_flush_sensor_offsets(cls_1059d1d8 *param_1,int param_2,uint 
     if (param_2 != -0x7ffffffa) goto code_r0x1041d3c6;
     iVar5 = 0xa5;
   }
-  *(uint8_t *)((int)&param_1->field_0x0 + iVar5) = 1;
+  *(uint8_t *)((int)&param_1->base.subsystem.vtable + iVar5) = 1;
 code_r0x1041d3c6:
   if (param_1->field_0xa6 == '\0') {
     if (((param_1->field_0xa2 != '\0') && (param_1->field_0xa3 != '\0')) &&
@@ -1109,17 +1108,17 @@ code_r0x1041d3c6:
     param_1->field_0xa7 = 0;
     playback_disp_state_ctrl_signal_sync((PlaybackDispStateCtrl *)param_1);
     if (param_1->field_0xa0 == '\0') {
-      if (*(char *)(param_1->field_0x58 + 0x5d) == '\0') {
-        set_flag_at_offset_0x7c_1041dabe(param_1);
+      if (*(char *)(param_1->base.active_job + 0x5d) == '\0') {
+        capture_seq_ctrl_set_flag_b_bit0(param_1);
       }
     }
     else {
-      set_flag_at_offset_0x7c_1041dabe(param_1);
+      capture_seq_ctrl_set_flag_b_bit0(param_1);
     }
-    iVar5 = *(int *)param_1->field_0x30;
-    iVar5 = (((vtbl_entry*)(iVar5))[79].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar5))[79].adj);
+    iVar5 = *(int *)param_1->base.exposure_param_src;
+    iVar5 = (((vtbl_entry*)(iVar5))[79].fn)((int)param_1->base.exposure_param_src + (int)((vtbl_entry*)(iVar5))[79].adj);
     if (iVar5 == 0) {
-      iVar5 = param_1->field_0x58;
+      iVar5 = param_1->base.active_job;
       uVar1 = param_1->field_0xae;
       uVar2 = param_1->field_0xb0;
       uVar3 = param_1->field_0xb2;
@@ -1129,7 +1128,7 @@ code_r0x1041d3c6:
       *(uint16_t *)(iVar5 + 0x46) = uVar3;
     }
     else {
-      iVar5 = param_1->field_0x58;
+      iVar5 = param_1->base.active_job;
       *(uint16_t *)(iVar5 + 0xc0) = 0;
       *(uint16_t *)(iVar5 + 0xc2) = 0;
       *(uint16_t *)(iVar5 + 0xc4) = 0;
@@ -1143,7 +1142,7 @@ code_r0x1041d3c6:
     param_1->field_0xb0 = 0;
     param_1->field_0xae = 0;
     param_1->field_0xac = 0;
-    piVar4 = (int *)param_1->field_0x50;
+    piVar4 = (int *)param_1->base.event_observer;
     if (param_1->field_0xa0 == '\0') {
       (((vtbl_entry*)(*piVar4))[2].fn)((int)piVar4 + (int)((vtbl_entry*)(*piVar4))[2].adj,0xd00005,0);
     }
@@ -1162,7 +1161,7 @@ code_r0x1041d3c6:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1041d578(int param_1,uint32_t param_2,uint param_3)
+void capture_seq_ctrl_dispatch_offsets(int param_1,uint32_t param_2,uint param_3)
 
 {
   if ((param_3 & 4) != 0) {
@@ -1182,7 +1181,7 @@ void FUN_1041d578(int param_1,uint32_t param_2,uint param_3)
 /* WARNING: Instruction at (ram,0x1041d5b0) overlaps instruction at (ram,0x1041d5ae)
     */
 
-void compute_two_normalized_ratios(cls_1059d1d8 *param_1,int param_2,uint param_3)
+void capture_seq_ctrl_compute_ratios(CaptureSequenceCtrl *param_1,int param_2,uint param_3)
 
 {
   struct {
@@ -1241,10 +1240,10 @@ void compute_two_normalized_ratios(cls_1059d1d8 *param_1,int param_2,uint param_
   int iVar4;
   int iVar5;
   if ((param_3 & 0x10) != 0) {
-    iVar4 = *(int *)param_1->field_0x30;
-    iVar4 = (((vtbl_entry*)(iVar4))[64].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar4))[64].adj,param_2,param_3);
-    iVar5 = *(int *)param_1->field_0x30;
-    iVar5 = (((vtbl_entry*)(iVar5))[65].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar5))[65].adj);
+    iVar4 = *(int *)param_1->base.exposure_param_src;
+    iVar4 = (((vtbl_entry*)(iVar4))[64].fn)((int)param_1->base.exposure_param_src + (int)((vtbl_entry*)(iVar4))[64].adj,param_2,param_3);
+    iVar5 = *(int *)param_1->base.exposure_param_src;
+    iVar5 = (((vtbl_entry*)(iVar5))[65].fn)((int)param_1->base.exposure_param_src + (int)((vtbl_entry*)(iVar5))[65].adj);
     uVar1 = iVar4 * iVar5;
     if (param_2 == -0x7ffffff5) {
       param_1->field_0xa8 = 1;
@@ -1281,8 +1280,8 @@ void compute_two_normalized_ratios(cls_1059d1d8 *param_1,int param_2,uint param_
         _cfg_a8.uStack_5e = 0;
         _cfg_a8.uStack_5c = 0;
         _cfg_a8.uStack_5a = 0;
-        read_structured_fields_via_getters(param_1->field_0x28,*(uint32_t *)&param_1->field_0xec,&_cfg_a8.iStack_a8);
-        read_structured_fields_via_getters(param_1->field_0x28,param_1->field_0xf0,&_cfg_a8.iStack_80);
+        read_structured_fields_via_getters(param_1->base.field_0x28,*(uint32_t *)&param_1->ccd_chan_30,&_cfg_a8.iStack_a8);
+        read_structured_fields_via_getters(param_1->base.field_0x28,param_1->ccd_chan_4c,&_cfg_a8.iStack_80);
         uVar2 = (uVar1 - _cfg_a8.iStack_98) - _cfg_a8.iStack_94;
         if (uVar2 == 0) {
           uVar2 = uVar1;
@@ -1332,8 +1331,8 @@ void compute_two_normalized_ratios(cls_1059d1d8 *param_1,int param_2,uint param_
       _cfg_a8.uStack_e = 0;
       _cfg_a8.uStack_c = 0;
       _cfg_a8.uStack_a = 0;
-      read_structured_fields_via_getters(param_1->field_0x28,*(uint32_t *)&param_1->field_0xec,&_cfg_a8.uStack_58);
-      read_structured_fields_via_getters(param_1->field_0x28,param_1->field_0xf0,&_cfg_a8.uStack_30);
+      read_structured_fields_via_getters(param_1->base.field_0x28,*(uint32_t *)&param_1->ccd_chan_30,&_cfg_a8.uStack_58);
+      read_structured_fields_via_getters(param_1->base.field_0x28,param_1->ccd_chan_4c,&_cfg_a8.uStack_30);
       uVar2 = (uVar1 - _cfg_a8.iStack_3c) - _cfg_a8.iStack_40;
       if (uVar2 == 0) {
         uVar2 = uVar1;
@@ -1368,7 +1367,7 @@ void compute_two_normalized_ratios(cls_1059d1d8 *param_1,int param_2,uint param_
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void empty_stub_1041d9e2(void)
+void capture_seq_ctrl_noop_1041d9e2(void)
 
 {
   return;
@@ -1379,11 +1378,11 @@ void empty_stub_1041d9e2(void)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_flag_and_increment_counter(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_on_frame_done(CaptureSequenceCtrl *param_1)
 
 {
-  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0xcc), 0x1);
-  if (param_1->field_0x98 != '\0') {
+  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->capture_flag_b), 0x1);
+  if (param_1->state_flag_98 != '\0') {
     param_1->field_0x9c = param_1->field_0x9c + 1;
   }
   return;
@@ -1404,7 +1403,7 @@ void set_flag_and_increment_counter(cls_1059d1d8 *param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t read_word_at_offset_0xc4_1041da14(void *param_1)
+uint32_t capture_seq_ctrl_wait_flag_a_bit0(void *param_1)
 
 {
   uint32_t uStack_c;
@@ -1419,10 +1418,10 @@ uint32_t read_word_at_offset_0xc4_1041da14(void *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_flag_at_offset_0xc4_1041da40(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_set_flag_a_bit0(CaptureSequenceCtrl *param_1)
 
 {
-  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0xc4), 0x1);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->capture_flag_a), 0x1);
   return;
 }
 
@@ -1431,7 +1430,7 @@ void set_flag_at_offset_0xc4_1041da40(cls_1059d1d8 *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_flag_at_offset_0xc4_1041da56(void *param_1)
+void capture_seq_ctrl_clear_flag_a_bit0(void *param_1)
 
 {
   rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0xc4)), (uint)(1));
@@ -1451,7 +1450,7 @@ void set_flag_at_offset_0xc4_1041da56(void *param_1)
  *   determinable from the provided information.
  * @end */
 
-uint32_t read_word_at_offset_0xc4_1041da6c(void *param_1)
+uint32_t capture_seq_ctrl_wait_flag_a_bit1(void *param_1)
 
 {
   uint32_t uStack_c;
@@ -1466,7 +1465,7 @@ uint32_t read_word_at_offset_0xc4_1041da6c(void *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_flag_at_offset_0xc4_1041da92(int param_1)
+void capture_seq_ctrl_set_flag_a_bit1(int param_1)
 
 {
   rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0xc4)), 0x2);
@@ -1486,7 +1485,7 @@ void set_flag_at_offset_0xc4_1041da92(int param_1)
  *   pseudocode alone.
  * @end */
 
-void write_two_bytes_to_param_offset(void *param_1)
+void capture_seq_ctrl_clear_flag_a_bit1(void *param_1)
 
 {
   rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0xc4)), 2);
@@ -1498,7 +1497,7 @@ void write_two_bytes_to_param_offset(void *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_flag_at_offset_0x7c_1041dabe(void *param_1)
+void capture_seq_ctrl_set_flag_b_bit0(void *param_1)
 
 {
   rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)((int)param_1 + 0x7c)), 0x8);
@@ -1518,7 +1517,7 @@ void set_flag_at_offset_0x7c_1041dabe(void *param_1)
  *   the capture task's state management.
  * @end */
 
-void write_value_to_object_offset(void *param_1)
+void capture_seq_ctrl_clear_flag_b_bit0(void *param_1)
 
 {
   rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(void *)((char *)param_1 + 0x7c)), 8);
@@ -1539,17 +1538,17 @@ void write_value_to_object_offset(void *param_1)
  *   typical for inter-task communication or synchronization primitives in an RTOS.
  * @end */
 
-void wait_on_object_with_timeout(cls_1059d1d8 *param_1,int param_2)
+void capture_seq_ctrl_wait_with_timeout(CaptureSequenceCtrl *param_1,int param_2)
 
 {
   uint32_t uStack_c;
   
   if (param_2 == 0) {
-    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0xcc), 1);
+    rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->capture_flag_b), 1);
   }
   uStack_c = 0;
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->field_0xcc), 1, (uint32_t *)(void *)(&uStack_c), 500);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0xcc), 1);
+  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(&param_1->capture_flag_b), 1, (uint32_t *)(void *)(&uStack_c), 500);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->capture_flag_b), 1);
   return;
 }
 
@@ -1568,7 +1567,7 @@ void wait_on_object_with_timeout(cls_1059d1d8 *param_1,int param_2)
  *   two helpers on the pointer at param_1+0x44.
  * @end */
 
-void dispatch_object_state_update_1041db34(cls_1059d1d8 *param_1)
+void capture_seq_ctrl_dispatch_state_update(CaptureSequenceCtrl *param_1)
 
 {
   struct {
@@ -1584,7 +1583,7 @@ void dispatch_object_state_update_1041db34(cls_1059d1d8 *param_1)
   int iVar1;
   uint uVar2;
   void *pvVar4;
-  cVar3 = read_sysparam_byte((uint8_t *)param_1->field_0x48);
+  cVar3 = read_sysparam_byte((uint8_t *)param_1->base.sysparam_store);
   if (cVar3 != '\0') {
     _cfg_14.uStack_c = 0x1059cf38/*ROM*/;
     _cfg_14.uStack_14 = 0;
@@ -1593,23 +1592,23 @@ void dispatch_object_state_update_1041db34(cls_1059d1d8 *param_1)
     _cfg_14.uStack_11 = 0;
     _cfg_14.uStack_10 = 0;
     _cfg_14.uStack_e = 0;
-    iVar1 = get_sysparam_store_byte((uint8_t *)(param_1->field_0x48),(uint32_t)(6));
+    iVar1 = get_sysparam_store_byte((uint8_t *)(param_1->base.sysparam_store),(uint32_t)(6));
     _cfg_14.uStack_14 = iVar1 == 0;
-    _cfg_14.uStack_13 = get_sysparam_store_byte((uint8_t *)(param_1->field_0x48),(uint32_t)(7));
+    _cfg_14.uStack_13 = get_sysparam_store_byte((uint8_t *)(param_1->base.sysparam_store),(uint32_t)(7));
     _cfg_14.uStack_12 = 1;
-    _cfg_14.uStack_11 = get_sysparam_store_byte((uint8_t *)(param_1->field_0x48),(uint32_t)(0xb));
-    _cfg_14.uStack_10 = get_sysparam_store_byte((uint8_t *)(param_1->field_0x48),(uint32_t)(9));
-    _cfg_14.uStack_e = *(uint16_t *)(param_1->field_0x48 + 0x20);
-    iVar1 = *(int *)(param_1->field_0x2c + 4);
-    (((vtbl_entry*)(iVar1))[30].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[30].adj,&_cfg_14.uStack_14);
+    _cfg_14.uStack_11 = get_sysparam_store_byte((uint8_t *)(param_1->base.sysparam_store),(uint32_t)(0xb));
+    _cfg_14.uStack_10 = get_sysparam_store_byte((uint8_t *)(param_1->base.sysparam_store),(uint32_t)(9));
+    _cfg_14.uStack_e = *(uint16_t *)(param_1->base.sysparam_store + 0x20);
+    iVar1 = *(int *)(param_1->base.service_b8 + 4);
+    (((vtbl_entry*)(iVar1))[30].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[30].adj,&_cfg_14.uStack_14);
     _cfg_14.uStack_c = 0x1059cf38/*ROM*/;
   }
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[14].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[14].adj);
-  iVar1 = *(int *)(param_1->field_0x2c + 4);
-  (((vtbl_entry*)(iVar1))[13].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar1))[13].adj);
-  param_1->field_0xb8 = 1;
-  pvVar4 = (char*)(param_1) ->field_0x44;
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[14].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[14].adj);
+  iVar1 = *(int *)(param_1->base.service_b8 + 4);
+  (((vtbl_entry*)(iVar1))[13].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar1))[13].adj);
+  param_1->capture_state = 1;
+  pvVar4 = (void *)(uintptr_t)param_1->base.singleton_1051d40e;
   uVar2 = read_bounded_array_element_1051d696(pvVar4,0);
   update_camera_state_flags(pvVar4,0,uVar2 & 0xfffb);
   return;
@@ -1620,7 +1619,7 @@ void dispatch_object_state_update_1041db34(cls_1059d1d8 *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_state_two_and_clear_flag(int param_1)
+void capture_seq_ctrl_reset_state_two(int param_1)
 
 {
   uint uVar1;
@@ -1643,7 +1642,7 @@ void set_state_two_and_clear_flag(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void release_capture_resource(void *param_1)
+void capture_seq_ctrl_release_resource(void *param_1)
 
 {
   uint uVar1;
@@ -1678,7 +1677,7 @@ void release_capture_resource(void *param_1)
  *   exposure or metering setup during capture.
  * @end */
 
-void compute_and_send_exposure_offsets(void *param_1,uint param_2,uint param_3)
+void capture_seq_ctrl_send_exposure_offsets(void *param_1,uint param_2,uint param_3)
 
 {
   double d2;
@@ -1729,7 +1728,7 @@ void compute_and_send_exposure_offsets(void *param_1,uint param_2,uint param_3)
  *   (slot 17) on an object pointer found at param_1+0x2c.
  * @end */
 
-void classify_capture_quality(void *param_1,int param_2)
+void capture_seq_ctrl_classify_quality(void *param_1,int param_2)
 
 {
   uint uVar1;
@@ -1780,7 +1779,7 @@ void classify_capture_quality(void *param_1,int param_2)
  *   identifiable from the code alone.
  * @end */
 
-void classify_and_dispatch_value(void *param_1,int param_2)
+void capture_seq_ctrl_classify_and_dispatch(void *param_1,int param_2)
 
 {
   uint uVar1;
@@ -1835,7 +1834,7 @@ void classify_and_dispatch_value(void *param_1,int param_2)
  *   0xf0, followed by a final update via write_fourteen_mmio_values.
  * @end */
 
-void populate_and_send_capture_params(void *param_1)
+void capture_seq_ctrl_send_capture_params(void *param_1)
 
 {
   struct {
@@ -2589,7 +2588,7 @@ void populate_and_send_capture_params(void *param_1)
  *   updates a status byte in the object.
  * @end */
 
-void populate_and_send_four_property_structs(void *param_1)
+void capture_seq_ctrl_send_property_structs(void *param_1)
 
 {
   struct {
@@ -3330,7 +3329,7 @@ void populate_and_send_four_property_structs(void *param_1)
  *   determinable from the provided context.
  * @end */
 
-void invoke_virtual_method_batch(void *param_1)
+void capture_seq_ctrl_invoke_vmethod_batch(void *param_1)
 
 {
   struct {
@@ -3418,7 +3417,7 @@ void invoke_virtual_method_batch(void *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void build_capture_status_packet_1041fee6(void *param_1,int param_2)
+void capture_seq_ctrl_build_status_pkt(void *param_1,int param_2)
 
 {
   struct {

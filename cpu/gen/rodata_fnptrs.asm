@@ -6380,53 +6380,53 @@
 	.SECTION	FP_1059d22c, CONST, LOCATE=0x1059d22c
 	.DATA.L	_playback_disp_state_ctrl_post_cmd
 	.SECTION	FP_1059d234, CONST, LOCATE=0x1059d234
-	.DATA.L	_query_object_state_via_virtual_calls
+	.DATA.L	_capture_seq_ctrl_query_timing
 	.SECTION	FP_1059d23c, CONST, LOCATE=0x1059d23c
-	.DATA.L	_invoke_virtual_slot_28
+	.DATA.L	_capture_seq_ctrl_vslot28_start
 	.SECTION	FP_1059d244, CONST, LOCATE=0x1059d244
-	.DATA.L	_invoke_virtual_slot_29
+	.DATA.L	_capture_seq_ctrl_vslot29_stop
 	.SECTION	FP_1059d24c, CONST, LOCATE=0x1059d24c
-	.DATA.L	_call_virtual_slots_with_flags
+	.DATA.L	_capture_seq_ctrl_query_flags
 	.SECTION	FP_1059d254, CONST, LOCATE=0x1059d254
-	.DATA.L	_invoke_virtual_slot_two_1041bd2e
+	.DATA.L	_capture_seq_ctrl_vslot_notify
 	.SECTION	FP_1059d25c, CONST, LOCATE=0x1059d25c
-	.DATA.L	_FUN_1041bd4c
+	.DATA.L	_capture_seq_ctrl_set_flag_c0
 	.SECTION	FP_1059d264, CONST, LOCATE=0x1059d264
-	.DATA.L	_call_single_helper_1041bd54
+	.DATA.L	_capture_seq_ctrl_vslot_release
 	.SECTION	FP_1059d26c, CONST, LOCATE=0x1059d26c
-	.DATA.L	_execute_capture_sequence
+	.DATA.L	_capture_seq_ctrl_exec_capture
 	.SECTION	FP_1059d274, CONST, LOCATE=0x1059d274
-	.DATA.L	_execute_two_phase_state_transition
+	.DATA.L	_capture_seq_ctrl_exec_two_phase
 	.SECTION	FP_1059d27c, CONST, LOCATE=0x1059d27c
-	.DATA.L	_run_exposure_sequence_1041cd02
+	.DATA.L	_capture_seq_ctrl_run_exposure
 	.SECTION	FP_1059d284, CONST, LOCATE=0x1059d284
-	.DATA.L	_accumulate_and_flush_sensor_offsets
+	.DATA.L	_capture_seq_ctrl_flush_sensor_offsets
 	.SECTION	FP_1059d28c, CONST, LOCATE=0x1059d28c
-	.DATA.L	_FUN_1041d578
+	.DATA.L	_capture_seq_ctrl_dispatch_offsets
 	.SECTION	FP_1059d294, CONST, LOCATE=0x1059d294
-	.DATA.L	_compute_two_normalized_ratios
+	.DATA.L	_capture_seq_ctrl_compute_ratios
 	.SECTION	FP_1059d29c, CONST, LOCATE=0x1059d29c
-	.DATA.L	_set_flag_and_increment_counter
+	.DATA.L	_capture_seq_ctrl_on_frame_done
 	.SECTION	FP_1059d2a4, CONST, LOCATE=0x1059d2a4
-	.DATA.L	_set_flag_at_offset_0xc4_1041da40
+	.DATA.L	_capture_seq_ctrl_set_flag_a_bit0
 	.SECTION	FP_1059d2ac, CONST, LOCATE=0x1059d2ac
-	.DATA.L	_wait_on_object_with_timeout
+	.DATA.L	_capture_seq_ctrl_wait_with_timeout
 	.SECTION	FP_1059d2b4, CONST, LOCATE=0x1059d2b4
-	.DATA.L	_dispatch_object_state_update_1041db34
+	.DATA.L	_capture_seq_ctrl_dispatch_state_update
 	.SECTION	FP_1059d2bc, CONST, LOCATE=0x1059d2bc
 	.DATA.L	_populate_config_struct_from_object
 	.SECTION	FP_1059d2c4, CONST, LOCATE=0x1059d2c4
-	.DATA.L	_invoke_two_virtual_methods_and_update_flags
+	.DATA.L	_capture_seq_ctrl_update_capture_flags
 	.SECTION	FP_1059d2cc, CONST, LOCATE=0x1059d2cc
-	.DATA.L	_dispatch_on_state_field_1041bbb4
+	.DATA.L	_capture_seq_ctrl_on_alarm
 	.SECTION	FP_1059d2dc, CONST, LOCATE=0x1059d2dc
-	.DATA.L	_cls_1059d1d8_delete
+	.DATA.L	_capture_seq_ctrl_delete
 	.SECTION	FP_1059d2e4, CONST, LOCATE=0x1059d2e4
 	.DATA.L	_playback_disp_state_ctrl_vslot_ret1_1041b00c
 	.SECTION	FP_1059d2ec, CONST, LOCATE=0x1059d2ec
 	.DATA.L	_playback_disp_state_ctrl_handle_event
 	.SECTION	FP_1059d2fc, CONST, LOCATE=0x1059d2fc
-	.DATA.L	_cls_1059d1d8_delete
+	.DATA.L	_capture_seq_ctrl_delete
 	.SECTION	FP_1059d304, CONST, LOCATE=0x1059d304
 	.DATA.L	_playback_disp_state_ctrl_dispatch_irq
 	.SECTION	FP_1059d30c, CONST, LOCATE=0x1059d30c
@@ -6434,13 +6434,13 @@
 	.SECTION	FP_1059d314, CONST, LOCATE=0x1059d314
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059d324, CONST, LOCATE=0x1059d324
-	.DATA.L	_cls_1059d1d8_delete
+	.DATA.L	_capture_seq_ctrl_delete
 	.SECTION	FP_1059d32c, CONST, LOCATE=0x1059d32c
 	.DATA.L	_playback_disp_state_ctrl_task_loop
 	.SECTION	FP_1059d33c, CONST, LOCATE=0x1059d33c
-	.DATA.L	_cls_1059d1d8_delete
+	.DATA.L	_capture_seq_ctrl_delete
 	.SECTION	FP_1059d344, CONST, LOCATE=0x1059d344
-	.DATA.L	_dispatch_on_state_field_1041bbb4
+	.DATA.L	_capture_seq_ctrl_on_alarm
 	.SECTION	FP_1059d714, CONST, LOCATE=0x1059d714
 	.DATA.L	_cls_1059d598_delete
 	.SECTION	FP_1059d71c, CONST, LOCATE=0x1059d71c

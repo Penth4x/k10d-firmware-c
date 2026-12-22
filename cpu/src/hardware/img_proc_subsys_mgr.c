@@ -4,6 +4,7 @@
 #include "rgb_pipeline_controller.h"
 #include "object_base.h"
 #include "img_proc_subsys_mgr.h"
+#include "capture_sequence_ctrl.h"
 #include "img_proc_aux_subsys_mgr.h"
 #include "media_root_mgr.h"
 #include "cpucom_mgr.h"
@@ -226,7 +227,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     M_PTR(self, 0x6cU) = obj;
     if (obj != (void *)0) {
         uintptr_t ccm;
-        cls_1059d1d8_new((cls_1059d1d8 *)obj);
+        capture_seq_ctrl_new((CaptureSequenceCtrl *)obj);
         ((cls_1059d1d8 *)obj)->field_0x24 = (uintptr_t)M_PTR(self, 0x14U);
         *(void **)((uint8_t *)M_PTR(self, 0x6cU) + 0x30) = M_PTR(self, 0x70U);
         *(void **)((uint8_t *)M_PTR(self, 0x6cU) + 0x28) = M_PTR(self, 0x30U);
