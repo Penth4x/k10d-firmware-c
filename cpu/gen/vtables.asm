@@ -4061,11 +4061,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2450_delete
+	.DATA.L	_prime_jpeg_codec_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot_two_stub
+	.DATA.L	_prime_jpeg_codec_driver_vslot_ret1_a
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10452afe
+	.DATA.L	_prime_jpeg_codec_driver_vslot_ret1_b
 	.SECTION	VT_105a2524, CONST, LOCATE=0x105a2524
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_jpeg_codec_driver.h"
 
 uint32_t clamp_index_to_fifteen_105015dc(int param_1)
 
@@ -12,7 +13,7 @@ uint32_t clamp_index_to_fifteen_105015dc(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = FUN_10453676((uint32_t)(*(int *)(param_1 + 0x14) + 0x11));
+  iVar1 = prime_jpeg_core_10453676((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)));
   if (iVar1 == 0) {
     uVar2 = 0;
   }

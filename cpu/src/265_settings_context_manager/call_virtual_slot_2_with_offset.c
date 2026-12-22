@@ -15,12 +15,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_jpeg_codec_driver.h"
 
 uint32_t call_virtual_slot_2_with_offset(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = FUN_1045365a((uint32_t)(*(int *)(param_1 + 0x14) + 0x11));
+  uVar1 = prime_jpeg_core_1045365a((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)));
   return uVar1;
 }

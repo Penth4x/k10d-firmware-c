@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_jpeg_codec_driver.h"
 #include "rtos_alarm.h"
 #include "async_listener_slot.h"
 
@@ -41,12 +42,12 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
   }
   if ((param_2 == -0x7ffffff1) && ((param_3 & 0x80) != 0)) {
     if (param_1->field_0x3c == 0) {
-      FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
+      prime_jpeg_core_10453492((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14 + 0x11)), (int)(1));
       uVar1 = call_virtual_slot_2_with_offset((int)param_1);
       async_listener_slot_notify((AsyncListenerSlot *)&param_1->field_0x1c,0xe00001,uVar1);
-      set_bit_14_in_ram40030400(param_1->field_0x14 + 0x10,0);
-      FUN_10452b14((uint32_t)(param_1->field_0x14), (int)(0));
-      FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
+      prime_jpeg_if_set_bit14((PrimeJpegIfCtrl *)(void *)(uintptr_t)(param_1->field_0x14 + 0x10),0);
+      prime_jpeg_dma_10452b14((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14)), (int)(0));
+      prime_jpeg_core_10453492((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14 + 0x11)), (int)(1));
       param_1->field_0x40 = '\0';
       param_1->field_0x41 = '\0';
       param_1->field_0x42 = '\0';
@@ -65,11 +66,11 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
       rtos_alarm_stop((RtosAlarm *)(&((uint32_t *)&(param_1->field_0x4))[2]));
     }
     if ((param_3 & 8) != 0) {
-      uVar3 = FUN_1045361a((uint32_t)(param_1->field_0x14 + 0x11));
+      uVar3 = prime_jpeg_core_1045361a((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14 + 0x11)));
       param_1->field_0x36 = uVar3;
-      uVar3 = FUN_10453644((uint32_t)(param_1->field_0x14 + 0x11));
+      uVar3 = prime_jpeg_core_10453644((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14 + 0x11)));
       param_1->field_0x34 = uVar3;
-      iVar2 = FUN_1045334e((uint32_t)(param_1->field_0x14 + 0x11));
+      iVar2 = prime_jpeg_core_1045334e((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14 + 0x11)));
       if (iVar2 == 0) {
         uVar1 = 0;
       }
@@ -104,10 +105,10 @@ uint32_t dispatch_apex_mode_events(cls_105d4c70 *param_1,int param_2,uint param_
   }
   if ((param_1->field_0x40 != '\0') &&
      ((param_1->field_0x41 != '\0' || (param_1->field_0x42 != '\0')))) {
-    FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
-    set_ram_flag_40030001(param_1->field_0x14 + 0x11,0);
-    FUN_10452b14((uint32_t)(param_1->field_0x14), (int)(0));
-    FUN_10453492((uint32_t)(param_1->field_0x14 + 0x11), (int)(1));
+    prime_jpeg_core_10453492((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14 + 0x11)), (int)(1));
+    prime_jpeg_core_set_start_flag((PrimeJpegCore *)(void *)(uintptr_t)(param_1->field_0x14 + 0x11),0);
+    prime_jpeg_dma_10452b14((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14)), (int)(0));
+    prime_jpeg_core_10453492((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(param_1->field_0x14 + 0x11)), (int)(1));
     param_1->field_0x40 = '\0';
     param_1->field_0x41 = '\0';
     param_1->field_0x42 = '\0';

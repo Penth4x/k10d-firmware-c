@@ -17,16 +17,17 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_jpeg_codec_driver.h"
 #include "async_listener_slot.h"
 
 void reset_object_fields_and_call_vtable(int param_1)
 
 {
   set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff1,0x80);
-  FUN_10453492((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(1));
-  FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  set_ram_flag_40030001(*(int *)(param_1 + 0x14) + 0x11,0);
-  set_bit_14_in_ram40030400(*(int *)(param_1 + 0x14) + 0x10,0);
+  prime_jpeg_core_10453492((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
+  prime_jpeg_dma_10452b14((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
+  prime_jpeg_core_set_start_flag((PrimeJpegCore *)(void *)(uintptr_t)(*(int *)(param_1 + 0x14) + 0x11),0);
+  prime_jpeg_if_set_bit14((PrimeJpegIfCtrl *)(void *)(uintptr_t)(*(int *)(param_1 + 0x14) + 0x10),0);
   async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c));
   return;
 }

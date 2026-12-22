@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_jpeg_codec_driver.h"
 #include "async_listener_slot.h"
 
 uint32_t configure_sensor_readout_sequence(int param_1,void *param_2,uint32_t *param_3)
@@ -25,45 +26,44 @@ uint32_t configure_sensor_readout_sequence(int param_1,void *param_2,uint32_t *p
   
   async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x1c),param_2);
   *(uint32_t *)(param_1 + 0x3c) = 2;
-  FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_10452ce6((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_10452f4a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_10452e22((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_10452d86((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
-  FUN_10452eae((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(0));
+  prime_jpeg_dma_10452b14((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
+  prime_jpeg_dma_10452ce6((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
+  prime_jpeg_dma_10452f4a((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
+  prime_jpeg_dma_10452e22((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
+  prime_jpeg_dma_10452d86((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
+  prime_jpeg_dma_10452eae((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(0));
   set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff2,0x4000);
-  FUN_10453098
-            (*(uint32_t *)(param_1 + 0x14),((uint)param_3[4] >> 9 & 0xffff) + 1 & 0xffff);
-  FUN_104530cc((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (uint)(*param_3));
-  FUN_10452f92((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(0));
-  FUN_10452fb4((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(0));
-  FUN_10452fd6((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(0));
-  FUN_10452ff8((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (ushort)(0));
-  FUN_10453156((uint32_t)(*(int *)(param_1 + 0x14) + 0x10), (int)(1));
-  FUN_10453156((uint32_t)(*(int *)(param_1 + 0x14) + 0x10), (int)(0));
-  iVar1 = FUN_1045318c((uint32_t)(*(int *)(param_1 + 0x14) + 0x10));
+  prime_jpeg_dma_10453098((PrimeJpegCodecDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)),((uint)param_3[4] >> 9 & 0xffff) + 1 & 0xffff);
+  prime_jpeg_dma_104530cc((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (uint)(*param_3));
+  prime_jpeg_dma_10452f92((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (ushort)(0));
+  prime_jpeg_dma_10452fb4((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (ushort)(0));
+  prime_jpeg_dma_10452fd6((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (ushort)(0));
+  prime_jpeg_dma_10452ff8((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (ushort)(0));
+  prime_jpeg_if_10453156((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)), (int)(1));
+  prime_jpeg_if_10453156((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)), (int)(0));
+  iVar1 = prime_jpeg_if_1045318c((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)));
   while (iVar1 != 0) {
-    iVar1 = FUN_1045318c((uint32_t)(*(int *)(param_1 + 0x14) + 0x10));
+    iVar1 = prime_jpeg_if_1045318c((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)));
   }
-  set_bit_14_in_ram40030400(*(int *)(param_1 + 0x14) + 0x10,1);
-  iVar1 = FUN_1045312e((uint32_t)(*(int *)(param_1 + 0x14) + 0x10));
+  prime_jpeg_if_set_bit14((PrimeJpegIfCtrl *)(void *)(uintptr_t)(*(int *)(param_1 + 0x14) + 0x10),1);
+  iVar1 = prime_jpeg_if_1045312e((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)));
   while (iVar1 == 0) {
-    iVar1 = FUN_1045312e((uint32_t)(*(int *)(param_1 + 0x14) + 0x10));
+    iVar1 = prime_jpeg_if_1045312e((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)));
   }
-  FUN_104531a2((uint32_t)(*(int *)(param_1 + 0x14) + 0x10), (int)(0));
+  prime_jpeg_if_104531a2((PrimeJpegIfCtrl *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x10)), (int)(0));
   set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff1,0x80);
-  FUN_104534a8((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(1));
-  FUN_104533bc((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(0));
-  FUN_104533f4((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(0));
-  FUN_10453384((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(0));
-  FUN_10453492((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(1));
+  prime_jpeg_core_104534a8((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
+  prime_jpeg_core_104533bc((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(0));
+  prime_jpeg_core_104533f4((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(0));
+  prime_jpeg_core_10453384((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(0));
+  prime_jpeg_core_10453492((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
   set_irq_enable_bit(*(int *)(param_1 + 0x18),-0x7ffffff0,0xcc);
-  FUN_1045342e((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(1));
-  FUN_10453698((uint32_t)(*(int *)(param_1 + 0x14) + 0x11), (int)(2));
+  prime_jpeg_core_1045342e((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(1));
+  prime_jpeg_core_10453698((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)), (int)(2));
   set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff2,0xa000);
   set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff1,0x3c);
   set_irq_mask_by_channel(*(int *)(param_1 + 0x18),-0x7ffffff0,0x33);
-  FUN_10452b14((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(1));
-  set_ram_flag_40030001(*(int *)(param_1 + 0x14) + 0x11,1);
+  prime_jpeg_dma_10452b14((PrimeJpegCodecDriver *)(void *)(uintptr_t)((uint32_t)(*(uint32_t *)(param_1 + 0x14))), (int)(1));
+  prime_jpeg_core_set_start_flag((PrimeJpegCore *)(void *)(uintptr_t)(*(int *)(param_1 + 0x14) + 0x11),1);
   return 0;
 }

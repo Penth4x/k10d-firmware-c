@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_ccd_dma_driver.h"
+#include "prime_jpeg_codec_driver.h"
 #include "img_engine_400d_driver.h"
 #include "prime_sensor_fe_driver.h"
 #include "prime_b2y_lut_driver.h"
@@ -58,7 +59,7 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
     cls_105a2260 *d3;
     cls_105a22e4 *d4;
     cls_105a2388 *d5;
-    cls_105a2450 *d6;
+    PrimeJpegCodecDriver *d6;
     cls_105a2524 *d7;
     ImgEngine400dDriver *d8;
     PrimeCcdDmaDriver *d9;
@@ -131,9 +132,9 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
         service_base_vcall_init(self->drivers[5]);
     }
 
-    d6 = (cls_105a2450 *)heap_alloc((void *)0x14);
-    if (d6 != (cls_105a2450 *)0) {
-        cls_105a2450_new(d6);
+    d6 = (PrimeJpegCodecDriver *)heap_alloc((void *)sizeof(PrimeJpegCodecDriver));
+    if (d6 != (PrimeJpegCodecDriver *)0) {
+        prime_jpeg_codec_driver_new(d6);
     }
     self->drivers[6] = (ServiceBase *)(void *)d6;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d6, 0xc0);

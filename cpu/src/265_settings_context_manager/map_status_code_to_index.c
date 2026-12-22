@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_jpeg_codec_driver.h"
 
 uint32_t map_status_code_to_index(int param_1)
 
@@ -12,7 +13,7 @@ uint32_t map_status_code_to_index(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = FUN_104536d8((uint32_t)(*(int *)(param_1 + 0x14) + 0x11));
+  iVar1 = prime_jpeg_core_104536d8((PrimeJpegCore *)(void *)(uintptr_t)((uint32_t)(*(int *)(param_1 + 0x14) + 0x11)));
   if (iVar1 == 1) {
     uVar2 = 0;
   }
