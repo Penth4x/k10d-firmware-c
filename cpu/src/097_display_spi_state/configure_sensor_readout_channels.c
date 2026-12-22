@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_disp_state_ctrl.h"
 #include "prime_ccd_dma_driver.h"
 
 void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint8_t *param_4,char param_5)
@@ -41,7 +42,7 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
   else {
     iVar7 = param_3[1];
   }
-  iVar8 = FUN_1041b790((uint32_t)(param_1), (int)(iVar8 * iVar9 * 4 + iVar7));
+  iVar8 = playback_disp_align16((uint32_t)(param_1), (int)(iVar8 * iVar9 * 4 + iVar7));
   if (param_2 == 0) {
     prime_ccd_ch_op_4796((int *)(*(uint32_t *)(param_1 + 0xec)), (ushort)(0x8000));
     prime_ccd_ch_op_4796((int *)(*(uint32_t *)(param_1 + 0xf0)), (ushort)(0x8000));
@@ -50,21 +51,21 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
     iVar8 = **(int **)(param_1 + 0x30);
     iVar8 = (((vtbl_entry*)(iVar8))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[19].adj);
-    uVar1 = FUN_1041b790((uint32_t)(param_1), (int)(iVar8 + iVar7));
+    uVar1 = playback_disp_align16((uint32_t)(param_1), (int)(iVar8 + iVar7));
     iVar8 = **(int **)(param_1 + 0x30);
     iVar8 = (((vtbl_entry*)(iVar8))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[19].adj);
     iVar9 = **(int **)(param_1 + 0x30);
     iVar9 = (((vtbl_entry*)(iVar9))[26].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[26].adj);
-    uVar2 = FUN_1041b790((uint32_t)(param_1), (int)(iVar8 * (iVar9 * 4 + -3) + iVar7));
+    uVar2 = playback_disp_align16((uint32_t)(param_1), (int)(iVar8 * (iVar9 * 4 + -3) + iVar7));
     iVar8 = **(int **)(param_1 + 0x30);
     iVar8 = (((vtbl_entry*)(iVar8))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar8))[19].adj);
     iVar9 = **(int **)(param_1 + 0x30);
     iVar9 = (((vtbl_entry*)(iVar9))[26].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[26].adj);
-    uVar3 = FUN_1041b790((uint32_t)(param_1), (int)(iVar8 * (iVar9 * 4 + -4) + iVar7));
+    uVar3 = playback_disp_align16((uint32_t)(param_1), (int)(iVar8 * (iVar9 * 4 + -4) + iVar7));
     prime_ccd_ch_reg_48_6a8e((int *)(*(uint32_t *)(param_1 + 0xd4)), (uint)(iVar7));
     prime_ccd_ch_reg_48_6a8e((int *)(*(uint32_t *)(param_1 + 0xdc)), (uint)(uVar1));
     prime_ccd_ch_reg_48_6a8e((int *)(*(uint32_t *)(param_1 + 0xd8)), (uint)(uVar2));
@@ -142,21 +143,21 @@ void configure_sensor_readout_channels(int param_1,int param_2,int *param_3,uint
     iVar9 = **(int **)(param_1 + 0x30);
     iVar9 = (((vtbl_entry*)(iVar9))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[19].adj);
-    uVar1 = FUN_1041b790((uint32_t)(param_1), (int)(iVar9 + iVar8));
+    uVar1 = playback_disp_align16((uint32_t)(param_1), (int)(iVar9 + iVar8));
     iVar9 = **(int **)(param_1 + 0x30);
     iVar9 = (((vtbl_entry*)(iVar9))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[19].adj);
     iVar7 = **(int **)(param_1 + 0x30);
     iVar7 = (((vtbl_entry*)(iVar7))[26].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar7))[26].adj);
-    uVar2 = FUN_1041b790((uint32_t)(param_1), (int)(iVar9 * (iVar7 * 4 + -3) + iVar8));
+    uVar2 = playback_disp_align16((uint32_t)(param_1), (int)(iVar9 * (iVar7 * 4 + -3) + iVar8));
     iVar9 = **(int **)(param_1 + 0x30);
     iVar9 = (((vtbl_entry*)(iVar9))[19].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar9))[19].adj);
     iVar7 = **(int **)(param_1 + 0x30);
     iVar7 = (((vtbl_entry*)(iVar7))[26].fn)
                       ((int)*(int **)(param_1 + 0x30) + (int)((vtbl_entry*)(iVar7))[26].adj);
-    uVar3 = FUN_1041b790((uint32_t)(param_1), (int)(iVar9 * (iVar7 * 4 + -4) + iVar8));
+    uVar3 = playback_disp_align16((uint32_t)(param_1), (int)(iVar9 * (iVar7 * 4 + -4) + iVar8));
     prime_ccd_ch_reg_48_6a8e((int *)(*(uint32_t *)(param_1 + 0xd4)), (uint)(iVar8));
     prime_ccd_ch_reg_48_6a8e((int *)(*(uint32_t *)(param_1 + 0xdc)), (uint)(uVar1));
     prime_ccd_ch_reg_48_6a8e((int *)(*(uint32_t *)(param_1 + 0xd8)), (uint)(uVar2));

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_disp_state_ctrl.h"
 #include "spi_context_ops.h"
 #include "prime_ccd_dma_driver.h"
 #include "rtos_event_flag.h"
@@ -23,7 +24,7 @@ cls_1059cbf0 * cls_1059d1d8_new(cls_1059d1d8 *param_1)
 {
   if ((param_1 != (cls_1059d1d8 *)0x0) ||
      (param_1 = (cls_1059d1d8 *)heap_alloc((void *)0xf8), (cls_1059cbf0 *)param_1 != (cls_1059cbf0 *)0x0)) {
-    cls_1059cbf0_new((cls_1059cbf0 *)param_1);
+    playback_disp_state_ctrl_new((PlaybackDispStateCtrl *)param_1);
     rtos_alarm_new((RtosAlarm *)&((cls_1059cbf0 *)param_1)->field72_0x90);
     ((cls_1059cbf0 *)param_1)->field_0x0 = (uintptr_t)((void *)0x1059d1d8/*ROM*/);
     ((cls_1059cbf0 *)param_1)->field_0x4 = 0x1059d2d0/*ROM*/;
@@ -88,7 +89,7 @@ void cls_1059d1d8_delete(cls_1059d1d8 *param_1,uint param_2)
     rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xcc), 2);
     rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0xc4), 2);
     rtos_alarm_delete((RtosAlarm *)(&param_1->field_0x90),0);
-    cls_1059cbf0_delete((cls_1059cbf0 *)param_1,0);
+    playback_disp_state_ctrl_delete((PlaybackDispStateCtrl *)param_1, 0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
     }
@@ -114,7 +115,7 @@ void cls_1059d1d8_delete(cls_1059d1d8 *param_1,uint param_2)
 uint32_t init_object_fields_from_base(cls_1059d1d8 *param_1)
 
 {
-  initialize_object_state_1041ad18((cls_1059cbf0 *)param_1);
+  playback_disp_state_ctrl_init((PlaybackDispStateCtrl *)param_1);
   rtos_alarm_create((RtosAlarm *)(&param_1->field_0x90));
   rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xc4), 0);
   rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0xcc), 0);
@@ -143,7 +144,7 @@ uint32_t init_object_fields_from_base(cls_1059d1d8 *param_1)
 uint32_t override_parent_slot3(void)
 
 {
-  return_constant_one_1041aeb6();
+  playback_disp_state_ctrl_is_ready();
   return 1;
 }
 
@@ -163,7 +164,7 @@ uint32_t override_parent_slot3(void)
 void override_slot4_call_base(cls_1059d1d8 *param_1)
 
 {
-  invoke_virtual_slot_3_three_times((cls_1059cbf0 *)param_1);
+  playback_disp_state_ctrl_unregister_irqs((PlaybackDispStateCtrl *)param_1);
   return;
 }
 
@@ -446,7 +447,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     (((vtbl_entry*)(param_1->field_0x0))[28].fn)
               ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[28].adj,
                param_1->field_0x54 + 0x60,0);
-    iVar12 = call_helper_with_zero_flag_1041b732(param_1);
+    iVar12 = playback_disp_state_ctrl_wait_sync((PlaybackDispStateCtrl *)param_1);
     if (iVar12 == 0) {
       param_1->field_0xa6 = 0;
       param_1->field_0xa7 = 0;
@@ -545,7 +546,7 @@ uint32_t execute_capture_sequence(cls_1059d1d8 *param_1)
     }
     iVar12 = *(int *)(param_1->field_0x2c + 4);
     (((vtbl_entry*)(iVar12))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar12))[9].adj,0);
-    set_flag_at_offset_0x84_1041b770(param_1);
+    playback_disp_state_ctrl_clear_sync((PlaybackDispStateCtrl *)param_1);
     write_value_to_object_offset(param_1);
     init_capture_state_block(param_1,param_1->field_0x58,puVar2);
     iVar12 = *(int *)(param_1->field_0x2c + 4);
@@ -711,7 +712,7 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   (((vtbl_entry*)(param_1->field_0x0))[28].fn)
             ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[28].adj,
              param_1->field_0x54 + 0x60,1);
-  iVar7 = call_helper_with_zero_flag_1041b732(param_1);
+  iVar7 = playback_disp_state_ctrl_wait_sync((PlaybackDispStateCtrl *)param_1);
   if (iVar7 == 0) {
     param_1->field_0xa6 = 0;
     param_1->field_0xa7 = 0;
@@ -783,7 +784,7 @@ void execute_two_phase_state_transition(cls_1059d1d8 *param_1)
   update_camera_state_flags(pvVar6,0,uVar2 & 0xffff | 2);
   iVar7 = *(int *)(param_1->field_0x2c + 4);
   (((vtbl_entry*)(iVar7))[9].fn)(param_1->field_0x2c + (int)((vtbl_entry*)(iVar7))[9].adj,0);
-  set_flag_at_offset_0x84_1041b770(param_1);
+  playback_disp_state_ctrl_clear_sync((PlaybackDispStateCtrl *)param_1);
   write_value_to_object_offset(param_1);
   init_capture_state_block(param_1,param_1->field_0x58,puVar1);
   param_1->field_0xa0 = 1;
@@ -1105,7 +1106,7 @@ code_r0x1041d3c6:
   if ((param_1->field_0xa6 != '\0') && (param_1->field_0xa7 != '\0')) {
     param_1->field_0xa6 = 0;
     param_1->field_0xa7 = 0;
-    set_flag_at_offset_0x84_1041b75a(param_1);
+    playback_disp_state_ctrl_signal_sync((PlaybackDispStateCtrl *)param_1);
     if (param_1->field_0xa0 == '\0') {
       if (*(char *)(param_1->field_0x58 + 0x5d) == '\0') {
         set_flag_at_offset_0x7c_1041dabe(param_1);

@@ -2474,20 +2474,20 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059cbf0_delete
+	.DATA.L	_playback_disp_state_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_state_1041ad18
+	.DATA.L	_playback_disp_state_ctrl_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1041aeb6
+	.DATA.L	_playback_disp_state_ctrl_is_ready
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_3_three_times
+	.DATA.L	_playback_disp_state_ctrl_unregister_irqs
 	.DATA.L	0x00000000
-	.DATA.L	_state_accessor_disp
+	.DATA.L	_playback_disp_state_ctrl_dispatch_irq
 	.SECTION	VT_1059cda0, CONST, LOCATE=0x1059cda0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059cda0_delete
+	.DATA.L	_playback_disp_irq_driver_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -2588,7 +2588,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_override_slot4_call_base
 	.DATA.L	0x00000000
-	.DATA.L	_state_accessor_disp
+	.DATA.L	_playback_disp_state_ctrl_dispatch_irq
 	.SECTION	VT_1059d568, CONST, LOCATE=0x1059d568
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

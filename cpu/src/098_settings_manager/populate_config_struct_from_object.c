@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_disp_state_ctrl.h"
 
 void populate_config_struct_from_object(cls_1059d1d8 *param_1,uint16_t *param_2,int param_3)
 
@@ -25,18 +26,18 @@ void populate_config_struct_from_object(cls_1059d1d8 *param_1,uint16_t *param_2,
   iVar3 = iVar3 * 2;
   iVar1 = *(int *)param_1->field_0x30;
   iVar1 = (((vtbl_entry*)(iVar1))[2].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar1))[2].adj);
-  iVar1 = FUN_1041b790((uint32_t)(param_1), (int)((iVar1 * 3) / 2));
+  iVar1 = playback_disp_align16((uint32_t)(param_1), (int)((iVar1 * 3) / 2));
   if (param_3 == 0) {
     iVar10 = *(int *)param_1->field_0x54;
     iVar2 = *(int *)param_1->field_0x30;
     iVar2 = (((vtbl_entry*)(iVar2))[19].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar2))[19].adj);
-    uVar4 = FUN_1041b790((uint32_t)(param_1), (int)(iVar2 * iVar3 + iVar10));
+    uVar4 = playback_disp_align16((uint32_t)(param_1), (int)(iVar2 * iVar3 + iVar10));
     iVar2 = *(int *)param_1->field_0x30;
     iVar2 = (((vtbl_entry*)(iVar2))[19].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar2))[19].adj);
-    uVar5 = FUN_1041b790((uint32_t)(param_1), (int)(iVar3 * iVar2 * 2 + iVar10));
+    uVar5 = playback_disp_align16((uint32_t)(param_1), (int)(iVar3 * iVar2 * 2 + iVar10));
     iVar2 = *(int *)param_1->field_0x30;
     iVar2 = (((vtbl_entry*)(iVar2))[19].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar2))[19].adj);
-    uVar6 = FUN_1041b790((uint32_t)(param_1), (int)(iVar3 * iVar2 * 3 + iVar10));
+    uVar6 = playback_disp_align16((uint32_t)(param_1), (int)(iVar3 * iVar2 * 3 + iVar10));
     *(int *)(param_2 + 2) = iVar10;
     *(uint32_t *)(param_2 + 4) = uVar4;
     *(uint32_t *)(param_2 + 6) = uVar6;
@@ -88,13 +89,13 @@ void populate_config_struct_from_object(cls_1059d1d8 *param_1,uint16_t *param_2,
     iVar10 = *(int *)(param_1->field_0x54 + 4);
     iVar2 = *(int *)param_1->field_0x30;
     iVar2 = (((vtbl_entry*)(iVar2))[19].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar2))[19].adj);
-    uVar4 = FUN_1041b790((uint32_t)(param_1), (int)(iVar2 * iVar3 + iVar10));
+    uVar4 = playback_disp_align16((uint32_t)(param_1), (int)(iVar2 * iVar3 + iVar10));
     iVar2 = *(int *)param_1->field_0x30;
     iVar2 = (((vtbl_entry*)(iVar2))[19].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar2))[19].adj);
-    uVar5 = FUN_1041b790((uint32_t)(param_1), (int)(iVar3 * iVar2 * 2 + iVar10));
+    uVar5 = playback_disp_align16((uint32_t)(param_1), (int)(iVar3 * iVar2 * 2 + iVar10));
     iVar2 = *(int *)param_1->field_0x30;
     iVar2 = (((vtbl_entry*)(iVar2))[19].fn)((int)param_1->field_0x30 + (int)((vtbl_entry*)(iVar2))[19].adj);
-    uVar6 = FUN_1041b790((uint32_t)(param_1), (int)(iVar3 * iVar2 * 3 + iVar10));
+    uVar6 = playback_disp_align16((uint32_t)(param_1), (int)(iVar3 * iVar2 * 3 + iVar10));
     *(int *)(param_2 + 10) = iVar10;
     *(uint32_t *)(param_2 + 0xc) = uVar4;
     *(uint32_t *)(param_2 + 0xe) = uVar6;

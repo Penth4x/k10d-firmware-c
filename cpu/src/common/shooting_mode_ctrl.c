@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "playback_disp_state_ctrl.h"
 #include "ae_register_writer_ops.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
@@ -996,7 +997,7 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   param_1[1].field_0x558 = 0;
   uVar2 = test_mode_config_singleton();
   apply_setting_pair_to_target(uVar2,0,0);
-  set_flag_and_store_byte_1041b406(param_1->field_0x4c,0);
+  playback_disp_state_ctrl_set_run_request((PlaybackDispStateCtrl *)(uintptr_t)param_1->field_0x4c, 0);
   set_mode_state_flag((uint32_t)(param_1),0,0);
   puVar1 = (void*)(&param_1[1].field_0x588);
   rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 2);
@@ -1119,7 +1120,7 @@ void init_object_state_once(int param_1)
     _cfg_50.uStack_40 = 1;
     _cfg_50.uStack_3c = 0x20;
     _cfg_50.uStack_38 = 0;
-    read_exposure_params_via_vtable(*(uint32_t *)(param_1 + 0x4c),&_cfg_50.uStack_50);
+    playback_disp_state_ctrl_read_exposure_params((PlaybackDispStateCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x4c)), &_cfg_50.uStack_50);
     _cfg_24.uStack_20 = 4;
     _cfg_24.uStack_1a = 0;
     _cfg_34.uStack_30 = 2;
@@ -2123,7 +2124,7 @@ uint32_t check_and_handle_mode_transition(int param_1)
     }
     else {
       rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), (uint)(0x20));
-      set_flag_at_offset_0x7c_1041b42e(*(uint32_t *)(param_1 + 0x4c));
+      playback_disp_state_ctrl_signal_reset((PlaybackDispStateCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x4c)));
       uVar1 = 1;
     }
   }
@@ -2322,14 +2323,14 @@ uint32_t set_state_flag_and_notify(int param_1, int param_2)
     if (*(int *)(param_1 + 0x1504) == 2) {
       store_word_at_offset_0x1504(param_1,3);
       rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), (uint)(0x80));
-      uVar1 = set_flag_and_store_byte_1041b406(*(uint32_t *)(param_1 + 0x4c),0);
+      uVar1 = playback_disp_state_ctrl_set_run_request((PlaybackDispStateCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x4c)), 0);
       *(uint8_t *)(param_1 + 0x1534) = 1;
     }
   }
   else if (*(int *)(param_1 + 0x1504) == 0) {
     store_word_at_offset_0x1504(param_1,1);
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), (uint)(0x40));
-    uVar1 = set_flag_and_store_byte_1041b406(*(uint32_t *)(param_1 + 0x4c),1);
+    uVar1 = playback_disp_state_ctrl_set_run_request((PlaybackDispStateCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x4c)), 1);
     *(uint8_t *)(param_1 + 0x1534) = 1;
   }
   return uVar1;
@@ -4299,7 +4300,7 @@ void init_object_and_wait_for_idle(int param_1)
   _cfg_50.iStack_44 = 8;
   _cfg_50.uStack_3c = 0x20;
   _cfg_50.uStack_38 = 0;
-  read_exposure_params_via_vtable(*(uint32_t *)(param_1 + 0x4c),&_cfg_50.uStack_50);
+  playback_disp_state_ctrl_read_exposure_params((PlaybackDispStateCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x4c)), &_cfg_50.uStack_50);
   _cfg_24.uStack_20 = 4;
   _cfg_24.uStack_1a = 0;
   _cfg_34.uStack_30 = 0;

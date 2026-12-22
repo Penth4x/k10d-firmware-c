@@ -6132,73 +6132,73 @@
 	.SECTION	FP_1059cbec, CONST, LOCATE=0x1059cbec
 	.DATA.L	_return_0_stub_1041ab6a
 	.SECTION	FP_1059cc24, CONST, LOCATE=0x1059cc24
-	.DATA.L	_return_1_stub_1041b00c
+	.DATA.L	_playback_disp_state_ctrl_vslot_ret1_1041b00c
 	.SECTION	FP_1059cc2c, CONST, LOCATE=0x1059cc2c
-	.DATA.L	_handle_object_event_flags
+	.DATA.L	_playback_disp_state_ctrl_handle_event
 	.SECTION	FP_1059cc34, CONST, LOCATE=0x1059cc34
-	.DATA.L	_store_value_and_set_flag_1041b06c
+	.DATA.L	_playback_disp_state_ctrl_set_observer
 	.SECTION	FP_1059cc3c, CONST, LOCATE=0x1059cc3c
-	.DATA.L	_poll_event_flags_and_dispatch_1041b086
+	.DATA.L	_playback_disp_state_ctrl_task_loop
 	.SECTION	FP_1059cc44, CONST, LOCATE=0x1059cc44
-	.DATA.L	_store_value_and_set_flag_1041b444
+	.DATA.L	_playback_disp_state_ctrl_post_cmd
 	.SECTION	FP_1059cc4c, CONST, LOCATE=0x1059cc4c
-	.DATA.L	_empty_stub_1041b460
+	.DATA.L	_playback_disp_vslot_noop_1041b460
 	.SECTION	FP_1059cc54, CONST, LOCATE=0x1059cc54
-	.DATA.L	_empty_stub_1041b462
+	.DATA.L	_playback_disp_vslot_noop_1041b462
 	.SECTION	FP_1059cc5c, CONST, LOCATE=0x1059cc5c
-	.DATA.L	_return_0_stub_1041b464
+	.DATA.L	_playback_disp_vslot_ret0_1041b464
 	.SECTION	FP_1059cc64, CONST, LOCATE=0x1059cc64
-	.DATA.L	_empty_stub_1041b468
+	.DATA.L	_playback_disp_vslot_noop_1041b468
 	.SECTION	FP_1059cc6c, CONST, LOCATE=0x1059cc6c
-	.DATA.L	_return_1_stub_1041b46a
+	.DATA.L	_playback_disp_vslot_ret1_1041b46a
 	.SECTION	FP_1059cc74, CONST, LOCATE=0x1059cc74
-	.DATA.L	_empty_stub_1041b46e
+	.DATA.L	_playback_disp_vslot_noop_1041b46e
 	.SECTION	FP_1059cc7c, CONST, LOCATE=0x1059cc7c
-	.DATA.L	_empty_stub_1041b5ca
+	.DATA.L	_playback_disp_vslot_noop_1041b5ca
 	.SECTION	FP_1059cc84, CONST, LOCATE=0x1059cc84
-	.DATA.L	_dispatch_sequential_state_transitions
+	.DATA.L	_playback_disp_state_ctrl_run_sequence
 	.SECTION	FP_1059cc8c, CONST, LOCATE=0x1059cc8c
-	.DATA.L	_empty_stub_1041b726
+	.DATA.L	_playback_disp_vslot_noop_1041b726
 	.SECTION	FP_1059cc94, CONST, LOCATE=0x1059cc94
-	.DATA.L	_empty_stub_1041b728
+	.DATA.L	_playback_disp_vslot_noop_1041b728
 	.SECTION	FP_1059cc9c, CONST, LOCATE=0x1059cc9c
-	.DATA.L	_empty_stub_1041b72a
+	.DATA.L	_playback_disp_vslot_noop_1041b72a
 	.SECTION	FP_1059cca4, CONST, LOCATE=0x1059cca4
-	.DATA.L	_empty_stub_1041b72c
+	.DATA.L	_playback_disp_vslot_noop_1041b72c
 	.SECTION	FP_1059ccac, CONST, LOCATE=0x1059ccac
-	.DATA.L	_empty_stub_1041b72e
+	.DATA.L	_playback_disp_vslot_noop_1041b72e
 	.SECTION	FP_1059ccb4, CONST, LOCATE=0x1059ccb4
-	.DATA.L	_empty_stub_1041b730
+	.DATA.L	_playback_disp_vslot_noop_1041b730
 	.SECTION	FP_1059ccbc, CONST, LOCATE=0x1059ccbc
-	.DATA.L	_empty_stub_1041b786
+	.DATA.L	_playback_disp_vslot_noop_1041b786
 	.SECTION	FP_1059ccc4, CONST, LOCATE=0x1059ccc4
-	.DATA.L	_empty_stub_1041b788
+	.DATA.L	_playback_disp_vslot_noop_1041b788
 	.SECTION	FP_1059cccc, CONST, LOCATE=0x1059cccc
-	.DATA.L	_empty_stub_1041b78a
+	.DATA.L	_playback_disp_vslot_noop_1041b78a
 	.SECTION	FP_1059ccd4, CONST, LOCATE=0x1059ccd4
-	.DATA.L	_empty_stub_1041b78c
+	.DATA.L	_playback_disp_vslot_noop_1041b78c
 	.SECTION	FP_1059ccdc, CONST, LOCATE=0x1059ccdc
-	.DATA.L	_empty_stub_1041b78e
+	.DATA.L	_playback_disp_vslot_noop_1041b78e
 	.SECTION	FP_1059ccec, CONST, LOCATE=0x1059ccec
-	.DATA.L	_cls_1059cbf0_delete
+	.DATA.L	_playback_disp_state_ctrl_delete
 	.SECTION	FP_1059ccf4, CONST, LOCATE=0x1059ccf4
-	.DATA.L	_return_1_stub_1041b00c
+	.DATA.L	_playback_disp_state_ctrl_vslot_ret1_1041b00c
 	.SECTION	FP_1059ccfc, CONST, LOCATE=0x1059ccfc
-	.DATA.L	_handle_object_event_flags
+	.DATA.L	_playback_disp_state_ctrl_handle_event
 	.SECTION	FP_1059cd0c, CONST, LOCATE=0x1059cd0c
-	.DATA.L	_cls_1059cbf0_delete
+	.DATA.L	_playback_disp_state_ctrl_delete
 	.SECTION	FP_1059cd14, CONST, LOCATE=0x1059cd14
-	.DATA.L	_state_accessor_disp
+	.DATA.L	_playback_disp_state_ctrl_dispatch_irq
 	.SECTION	FP_1059cd1c, CONST, LOCATE=0x1059cd1c
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059cd24, CONST, LOCATE=0x1059cd24
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059cd34, CONST, LOCATE=0x1059cd34
-	.DATA.L	_cls_1059cbf0_delete
+	.DATA.L	_playback_disp_state_ctrl_delete
 	.SECTION	FP_1059cd3c, CONST, LOCATE=0x1059cd3c
-	.DATA.L	_poll_event_flags_and_dispatch_1041b086
+	.DATA.L	_playback_disp_state_ctrl_task_loop
 	.SECTION	FP_1059cf1c, CONST, LOCATE=0x1059cf1c
-	.DATA.L	_cls_1059cda0_delete
+	.DATA.L	_playback_disp_irq_driver_base_delete
 	.SECTION	FP_1059cf24, CONST, LOCATE=0x1059cf24
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059cf2c, CONST, LOCATE=0x1059cf2c
@@ -6206,179 +6206,179 @@
 	.SECTION	FP_1059cf34, CONST, LOCATE=0x1059cf34
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059cf44, CONST, LOCATE=0x1059cf44
-	.DATA.L	_free_object_if_flag_set_1041b7ee
+	.DATA.L	_playback_disp_iface_cf38_delete
 	.SECTION	FP_1059cf54, CONST, LOCATE=0x1059cf54
-	.DATA.L	_store_vtable_and_free_if_flagged_1041b810
+	.DATA.L	_playback_disp_iface_cf48_delete
 	.SECTION	FP_1059cf5c, CONST, LOCATE=0x1059cf5c
-	.DATA.L	_return_0_stub_1041b830
+	.DATA.L	_playback_disp_vslot_ret0_1041b830
 	.SECTION	FP_1059cf64, CONST, LOCATE=0x1059cf64
-	.DATA.L	_return_0_stub_1041b834
+	.DATA.L	_playback_disp_vslot_ret0_1041b834
 	.SECTION	FP_1059cf6c, CONST, LOCATE=0x1059cf6c
-	.DATA.L	_return_0_stub_1041b838
+	.DATA.L	_playback_disp_vslot_ret0_1041b838
 	.SECTION	FP_1059cf74, CONST, LOCATE=0x1059cf74
-	.DATA.L	_return_0_stub_1041b83c
+	.DATA.L	_playback_disp_vslot_ret0_1041b83c
 	.SECTION	FP_1059cf7c, CONST, LOCATE=0x1059cf7c
-	.DATA.L	_return_0_stub_1041b840
+	.DATA.L	_playback_disp_vslot_ret0_1041b840
 	.SECTION	FP_1059cf84, CONST, LOCATE=0x1059cf84
-	.DATA.L	_return_1_stub_1041b844
+	.DATA.L	_playback_disp_vslot_ret1_1041b844
 	.SECTION	FP_1059cf8c, CONST, LOCATE=0x1059cf8c
-	.DATA.L	_return_1_stub_1041b848
+	.DATA.L	_playback_disp_vslot_ret1_1041b848
 	.SECTION	FP_1059cf94, CONST, LOCATE=0x1059cf94
-	.DATA.L	_return_1_stub_1041b84c
+	.DATA.L	_playback_disp_vslot_ret1_1041b84c
 	.SECTION	FP_1059cf9c, CONST, LOCATE=0x1059cf9c
-	.DATA.L	_return_1_stub_1041b850
+	.DATA.L	_playback_disp_vslot_ret1_1041b850
 	.SECTION	FP_1059cfa4, CONST, LOCATE=0x1059cfa4
-	.DATA.L	_return_2_stub_1041b854
+	.DATA.L	_playback_disp_vslot_ret2_1041b854
 	.SECTION	FP_1059cfac, CONST, LOCATE=0x1059cfac
-	.DATA.L	_return_0_stub_1041b858
+	.DATA.L	_playback_disp_vslot_ret0_1041b858
 	.SECTION	FP_1059cfb4, CONST, LOCATE=0x1059cfb4
-	.DATA.L	_return_0_stub_1041b85c
+	.DATA.L	_playback_disp_vslot_ret0_1041b85c
 	.SECTION	FP_1059cfbc, CONST, LOCATE=0x1059cfbc
-	.DATA.L	_return_0_stub_1041b860
+	.DATA.L	_playback_disp_vslot_ret0_1041b860
 	.SECTION	FP_1059cfc4, CONST, LOCATE=0x1059cfc4
-	.DATA.L	_return_0_stub_1041b864
+	.DATA.L	_playback_disp_vslot_ret0_1041b864
 	.SECTION	FP_1059cfcc, CONST, LOCATE=0x1059cfcc
-	.DATA.L	_return_0_stub_1041b868
+	.DATA.L	_playback_disp_vslot_ret0_1041b868
 	.SECTION	FP_1059cfd4, CONST, LOCATE=0x1059cfd4
-	.DATA.L	_return_0_stub_1041b86c
+	.DATA.L	_playback_disp_vslot_ret0_1041b86c
 	.SECTION	FP_1059cfdc, CONST, LOCATE=0x1059cfdc
-	.DATA.L	_return_0_stub_1041b870
+	.DATA.L	_playback_disp_vslot_ret0_1041b870
 	.SECTION	FP_1059cfe4, CONST, LOCATE=0x1059cfe4
-	.DATA.L	_return_0_stub_1041b874
+	.DATA.L	_playback_disp_vslot_ret0_1041b874
 	.SECTION	FP_1059cfec, CONST, LOCATE=0x1059cfec
-	.DATA.L	_return_0_stub_1041b878
+	.DATA.L	_playback_disp_vslot_ret0_1041b878
 	.SECTION	FP_1059cff4, CONST, LOCATE=0x1059cff4
-	.DATA.L	_return_0_stub_1041b87c
+	.DATA.L	_playback_disp_vslot_ret0_1041b87c
 	.SECTION	FP_1059cffc, CONST, LOCATE=0x1059cffc
-	.DATA.L	_return_1_stub_1041b880
+	.DATA.L	_playback_disp_vslot_ret1_1041b880
 	.SECTION	FP_1059d004, CONST, LOCATE=0x1059d004
-	.DATA.L	_return_0_stub_1041b884
+	.DATA.L	_playback_disp_vslot_ret0_1041b884
 	.SECTION	FP_1059d00c, CONST, LOCATE=0x1059d00c
-	.DATA.L	_return_0_stub_1041b888
+	.DATA.L	_playback_disp_vslot_ret0_1041b888
 	.SECTION	FP_1059d014, CONST, LOCATE=0x1059d014
-	.DATA.L	_return_0_stub_1041b88c
+	.DATA.L	_playback_disp_vslot_ret0_1041b88c
 	.SECTION	FP_1059d01c, CONST, LOCATE=0x1059d01c
-	.DATA.L	_return_0_stub_1041b890
+	.DATA.L	_playback_disp_vslot_ret0_1041b890
 	.SECTION	FP_1059d024, CONST, LOCATE=0x1059d024
-	.DATA.L	_return_0_stub_1041b894
+	.DATA.L	_playback_disp_vslot_ret0_1041b894
 	.SECTION	FP_1059d02c, CONST, LOCATE=0x1059d02c
-	.DATA.L	_return_0_stub_1041b898
+	.DATA.L	_playback_disp_vslot_ret0_1041b898
 	.SECTION	FP_1059d034, CONST, LOCATE=0x1059d034
-	.DATA.L	_return_0_stub_1041b89c
+	.DATA.L	_playback_disp_vslot_ret0_1041b89c
 	.SECTION	FP_1059d03c, CONST, LOCATE=0x1059d03c
-	.DATA.L	_return_0_stub_1041b8a0
+	.DATA.L	_playback_disp_vslot_ret0_1041b8a0
 	.SECTION	FP_1059d044, CONST, LOCATE=0x1059d044
-	.DATA.L	_return_0_stub_1041b8a4
+	.DATA.L	_playback_disp_vslot_ret0_1041b8a4
 	.SECTION	FP_1059d04c, CONST, LOCATE=0x1059d04c
-	.DATA.L	_return_0_stub_1041b8a8
+	.DATA.L	_playback_disp_vslot_ret0_1041b8a8
 	.SECTION	FP_1059d054, CONST, LOCATE=0x1059d054
-	.DATA.L	_return_0_stub_1041b8ac
+	.DATA.L	_playback_disp_vslot_ret0_1041b8ac
 	.SECTION	FP_1059d05c, CONST, LOCATE=0x1059d05c
-	.DATA.L	_return_0_stub_1041b8b0
+	.DATA.L	_playback_disp_vslot_ret0_1041b8b0
 	.SECTION	FP_1059d064, CONST, LOCATE=0x1059d064
-	.DATA.L	_return_0_stub_1041b8b4
+	.DATA.L	_playback_disp_vslot_ret0_1041b8b4
 	.SECTION	FP_1059d06c, CONST, LOCATE=0x1059d06c
-	.DATA.L	_return_0_stub_1041b8b8
+	.DATA.L	_playback_disp_vslot_ret0_1041b8b8
 	.SECTION	FP_1059d074, CONST, LOCATE=0x1059d074
-	.DATA.L	_return_0_stub_1041b8bc
+	.DATA.L	_playback_disp_vslot_ret0_1041b8bc
 	.SECTION	FP_1059d07c, CONST, LOCATE=0x1059d07c
-	.DATA.L	_return_0_stub_1041b8c0
+	.DATA.L	_playback_disp_vslot_ret0_1041b8c0
 	.SECTION	FP_1059d084, CONST, LOCATE=0x1059d084
-	.DATA.L	_return_0_stub_1041b8c4
+	.DATA.L	_playback_disp_vslot_ret0_1041b8c4
 	.SECTION	FP_1059d08c, CONST, LOCATE=0x1059d08c
-	.DATA.L	_return_1_stub_1041b8c8
+	.DATA.L	_playback_disp_vslot_ret1_1041b8c8
 	.SECTION	FP_1059d094, CONST, LOCATE=0x1059d094
-	.DATA.L	_return_0_stub_1041b8cc
+	.DATA.L	_playback_disp_vslot_ret0_1041b8cc
 	.SECTION	FP_1059d09c, CONST, LOCATE=0x1059d09c
-	.DATA.L	_return_1_stub_1041b8d0
+	.DATA.L	_playback_disp_vslot_ret1_1041b8d0
 	.SECTION	FP_1059d0a4, CONST, LOCATE=0x1059d0a4
-	.DATA.L	_return_0_stub_1041b8d4
+	.DATA.L	_playback_disp_vslot_ret0_1041b8d4
 	.SECTION	FP_1059d0ac, CONST, LOCATE=0x1059d0ac
-	.DATA.L	_return_0_stub_1041b8d8
+	.DATA.L	_playback_disp_vslot_ret0_1041b8d8
 	.SECTION	FP_1059d0b4, CONST, LOCATE=0x1059d0b4
-	.DATA.L	_return_1_stub_1041b8dc
+	.DATA.L	_playback_disp_vslot_ret1_1041b8dc
 	.SECTION	FP_1059d0bc, CONST, LOCATE=0x1059d0bc
-	.DATA.L	_return_0_stub_1041b8e0
+	.DATA.L	_playback_disp_vslot_ret0_1041b8e0
 	.SECTION	FP_1059d0c4, CONST, LOCATE=0x1059d0c4
-	.DATA.L	_return_0_stub_1041b8e4
+	.DATA.L	_playback_disp_vslot_ret0_1041b8e4
 	.SECTION	FP_1059d0cc, CONST, LOCATE=0x1059d0cc
-	.DATA.L	_return_0_stub_1041b8e8
+	.DATA.L	_playback_disp_vslot_ret0_1041b8e8
 	.SECTION	FP_1059d0d4, CONST, LOCATE=0x1059d0d4
-	.DATA.L	_return_0_stub_1041b8ec
+	.DATA.L	_playback_disp_vslot_ret0_1041b8ec
 	.SECTION	FP_1059d0dc, CONST, LOCATE=0x1059d0dc
-	.DATA.L	_return_0_stub_1041b8f0
+	.DATA.L	_playback_disp_vslot_ret0_1041b8f0
 	.SECTION	FP_1059d0e4, CONST, LOCATE=0x1059d0e4
-	.DATA.L	_return_0_stub_1041b8f4
+	.DATA.L	_playback_disp_vslot_ret0_1041b8f4
 	.SECTION	FP_1059d0ec, CONST, LOCATE=0x1059d0ec
-	.DATA.L	_return_0_stub_1041b8f8
+	.DATA.L	_playback_disp_vslot_ret0_1041b8f8
 	.SECTION	FP_1059d0f4, CONST, LOCATE=0x1059d0f4
-	.DATA.L	_return_0_stub_1041b8fc
+	.DATA.L	_playback_disp_vslot_ret0_1041b8fc
 	.SECTION	FP_1059d0fc, CONST, LOCATE=0x1059d0fc
-	.DATA.L	_return_0_stub_1041b900
+	.DATA.L	_playback_disp_vslot_ret0_1041b900
 	.SECTION	FP_1059d104, CONST, LOCATE=0x1059d104
-	.DATA.L	_return_0_stub_1041b904
+	.DATA.L	_playback_disp_vslot_ret0_1041b904
 	.SECTION	FP_1059d10c, CONST, LOCATE=0x1059d10c
-	.DATA.L	_return_0_stub_1041b908
+	.DATA.L	_playback_disp_vslot_ret0_1041b908
 	.SECTION	FP_1059d114, CONST, LOCATE=0x1059d114
-	.DATA.L	_return_0_stub_1041b90c
+	.DATA.L	_playback_disp_vslot_ret0_1041b90c
 	.SECTION	FP_1059d11c, CONST, LOCATE=0x1059d11c
-	.DATA.L	_return_0_stub_1041b910
+	.DATA.L	_playback_disp_vslot_ret0_1041b910
 	.SECTION	FP_1059d124, CONST, LOCATE=0x1059d124
-	.DATA.L	_return_0_stub_1041b914
+	.DATA.L	_playback_disp_vslot_ret0_1041b914
 	.SECTION	FP_1059d12c, CONST, LOCATE=0x1059d12c
-	.DATA.L	_return_0_stub_1041b918
+	.DATA.L	_playback_disp_vslot_ret0_1041b918
 	.SECTION	FP_1059d134, CONST, LOCATE=0x1059d134
-	.DATA.L	_return_0_stub_1041b91c
+	.DATA.L	_playback_disp_vslot_ret0_1041b91c
 	.SECTION	FP_1059d13c, CONST, LOCATE=0x1059d13c
-	.DATA.L	_return_0_stub_1041b920
+	.DATA.L	_playback_disp_vslot_ret0_1041b920
 	.SECTION	FP_1059d144, CONST, LOCATE=0x1059d144
-	.DATA.L	_return_0_stub_1041b924
+	.DATA.L	_playback_disp_vslot_ret0_1041b924
 	.SECTION	FP_1059d14c, CONST, LOCATE=0x1059d14c
-	.DATA.L	_return_0_stub_1041b928
+	.DATA.L	_playback_disp_vslot_ret0_1041b928
 	.SECTION	FP_1059d154, CONST, LOCATE=0x1059d154
-	.DATA.L	_return_0_stub_1041b92c
+	.DATA.L	_playback_disp_vslot_ret0_1041b92c
 	.SECTION	FP_1059d15c, CONST, LOCATE=0x1059d15c
-	.DATA.L	_return_0_stub_1041b930
+	.DATA.L	_playback_disp_vslot_ret0_1041b930
 	.SECTION	FP_1059d164, CONST, LOCATE=0x1059d164
-	.DATA.L	_return_0_stub_1041b934
+	.DATA.L	_playback_disp_vslot_ret0_1041b934
 	.SECTION	FP_1059d16c, CONST, LOCATE=0x1059d16c
-	.DATA.L	_return_0_stub_1041b938
+	.DATA.L	_playback_disp_vslot_ret0_1041b938
 	.SECTION	FP_1059d174, CONST, LOCATE=0x1059d174
-	.DATA.L	_return_0_stub_1041b93c
+	.DATA.L	_playback_disp_vslot_ret0_1041b93c
 	.SECTION	FP_1059d17c, CONST, LOCATE=0x1059d17c
-	.DATA.L	_return_0_stub_1041b940
+	.DATA.L	_playback_disp_vslot_ret0_1041b940
 	.SECTION	FP_1059d184, CONST, LOCATE=0x1059d184
-	.DATA.L	_return_0_stub_1041b944
+	.DATA.L	_playback_disp_vslot_ret0_1041b944
 	.SECTION	FP_1059d18c, CONST, LOCATE=0x1059d18c
-	.DATA.L	_return_1_stub_1041b948
+	.DATA.L	_playback_disp_vslot_ret1_1041b948
 	.SECTION	FP_1059d194, CONST, LOCATE=0x1059d194
-	.DATA.L	_return_0_stub_1041b94c
+	.DATA.L	_playback_disp_vslot_ret0_1041b94c
 	.SECTION	FP_1059d19c, CONST, LOCATE=0x1059d19c
-	.DATA.L	_return_0_stub_1041b950
+	.DATA.L	_playback_disp_vslot_ret0_1041b950
 	.SECTION	FP_1059d1a4, CONST, LOCATE=0x1059d1a4
-	.DATA.L	_return_0_stub_1041b954
+	.DATA.L	_playback_disp_vslot_ret0_1041b954
 	.SECTION	FP_1059d1ac, CONST, LOCATE=0x1059d1ac
-	.DATA.L	_return_0_stub_1041b958
+	.DATA.L	_playback_disp_vslot_ret0_1041b958
 	.SECTION	FP_1059d1b4, CONST, LOCATE=0x1059d1b4
-	.DATA.L	_return_0_stub_1041b95c
+	.DATA.L	_playback_disp_vslot_ret0_1041b95c
 	.SECTION	FP_1059d1bc, CONST, LOCATE=0x1059d1bc
-	.DATA.L	_return_0_stub_1041b960
+	.DATA.L	_playback_disp_vslot_ret0_1041b960
 	.SECTION	FP_1059d1c4, CONST, LOCATE=0x1059d1c4
-	.DATA.L	_return_1_stub_1041b964
+	.DATA.L	_playback_disp_vslot_ret1_1041b964
 	.SECTION	FP_1059d1cc, CONST, LOCATE=0x1059d1cc
-	.DATA.L	_return_0_stub_1041b968
+	.DATA.L	_playback_disp_vslot_ret0_1041b968
 	.SECTION	FP_1059d1d4, CONST, LOCATE=0x1059d1d4
-	.DATA.L	_return_0_stub_1041b96c
+	.DATA.L	_playback_disp_vslot_ret0_1041b96c
 	.SECTION	FP_1059d20c, CONST, LOCATE=0x1059d20c
-	.DATA.L	_return_1_stub_1041b00c
+	.DATA.L	_playback_disp_state_ctrl_vslot_ret1_1041b00c
 	.SECTION	FP_1059d214, CONST, LOCATE=0x1059d214
-	.DATA.L	_handle_object_event_flags
+	.DATA.L	_playback_disp_state_ctrl_handle_event
 	.SECTION	FP_1059d21c, CONST, LOCATE=0x1059d21c
-	.DATA.L	_store_value_and_set_flag_1041b06c
+	.DATA.L	_playback_disp_state_ctrl_set_observer
 	.SECTION	FP_1059d224, CONST, LOCATE=0x1059d224
-	.DATA.L	_poll_event_flags_and_dispatch_1041b086
+	.DATA.L	_playback_disp_state_ctrl_task_loop
 	.SECTION	FP_1059d22c, CONST, LOCATE=0x1059d22c
-	.DATA.L	_store_value_and_set_flag_1041b444
+	.DATA.L	_playback_disp_state_ctrl_post_cmd
 	.SECTION	FP_1059d234, CONST, LOCATE=0x1059d234
 	.DATA.L	_query_object_state_via_virtual_calls
 	.SECTION	FP_1059d23c, CONST, LOCATE=0x1059d23c
@@ -6422,13 +6422,13 @@
 	.SECTION	FP_1059d2dc, CONST, LOCATE=0x1059d2dc
 	.DATA.L	_cls_1059d1d8_delete
 	.SECTION	FP_1059d2e4, CONST, LOCATE=0x1059d2e4
-	.DATA.L	_return_1_stub_1041b00c
+	.DATA.L	_playback_disp_state_ctrl_vslot_ret1_1041b00c
 	.SECTION	FP_1059d2ec, CONST, LOCATE=0x1059d2ec
-	.DATA.L	_handle_object_event_flags
+	.DATA.L	_playback_disp_state_ctrl_handle_event
 	.SECTION	FP_1059d2fc, CONST, LOCATE=0x1059d2fc
 	.DATA.L	_cls_1059d1d8_delete
 	.SECTION	FP_1059d304, CONST, LOCATE=0x1059d304
-	.DATA.L	_state_accessor_disp
+	.DATA.L	_playback_disp_state_ctrl_dispatch_irq
 	.SECTION	FP_1059d30c, CONST, LOCATE=0x1059d30c
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059d314, CONST, LOCATE=0x1059d314
@@ -6436,7 +6436,7 @@
 	.SECTION	FP_1059d324, CONST, LOCATE=0x1059d324
 	.DATA.L	_cls_1059d1d8_delete
 	.SECTION	FP_1059d32c, CONST, LOCATE=0x1059d32c
-	.DATA.L	_poll_event_flags_and_dispatch_1041b086
+	.DATA.L	_playback_disp_state_ctrl_task_loop
 	.SECTION	FP_1059d33c, CONST, LOCATE=0x1059d33c
 	.DATA.L	_cls_1059d1d8_delete
 	.SECTION	FP_1059d344, CONST, LOCATE=0x1059d344
