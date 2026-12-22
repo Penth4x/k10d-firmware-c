@@ -308,7 +308,7 @@
 	.SECTION	DP_1001dad0, CONST, LOCATE=0x1001dad0
 	.DATA.L	_sd_card_subsys_mgr_delete
 	.SECTION	DP_1001dae4, CONST, LOCATE=0x1001dae4
-	.DATA.L	_free_heap_if_flag_set_10446eca
+	.DATA.L	_sd_card_regs_helper_delete
 	.SECTION	DP_1001daf8, CONST, LOCATE=0x1001daf8
 	.DATA.L	_sdhc_aux_singleton_delete
 	.SECTION	DP_1001db0c, CONST, LOCATE=0x1001db0c

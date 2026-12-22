@@ -5928,18 +5928,6 @@ typedef struct cls_105a1748 {
   uint8_t _tail[0x4];
 } cls_105a1748;
 
-typedef struct cls_105a1798 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t _pad_0xc[0x4];
-  uint32_t field_0x10;
-  uint32_t field_0x14;
-  uint16_t field_0x18;
-  uint16_t field_0x1a;
-  uint8_t _tail[0x19c];
-} cls_105a1798;
-
 typedef struct cls_105a1838 {
   uint8_t _pad_0x0[0x4];
   uint32_t field_0x4;

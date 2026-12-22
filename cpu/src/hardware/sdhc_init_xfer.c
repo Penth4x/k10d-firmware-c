@@ -6,6 +6,7 @@
 #include "funcs.h"
 #include "sd_status_reg.h"
 #include "sd_csd_reg.h"
+#include "sd_card_csd_base.h"
 #include "sd_cid_reg.h"
 #include "sdhc_regs.h"
 #include "sdhc_core_io.h"
@@ -381,7 +382,7 @@ uint32_t sdhc_supports_cmd_class(void *param_1,int32_t param_2)
       }
     }
     else if ((*(int *)((int)param_1 + 0x3c4) == 1) &&
-            (iVar1 = FUN_10447236((int)param_1 + 0x1a4), iVar1 == 1)) {
+            (iVar1 = mmc_csd_is_write_protected((const MmcCsdReg *)((int)param_1 + 0x1a4)), iVar1 == 1)) {
       uVar2 = 1;
     }
   }

@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sd_csd_reg.h"
+#include "sd_card_csd_base.h"
 #include "sd_cid_reg.h"
 #include "reload_timer_channel.h"
 #include "sdhc_regs.h"
@@ -80,7 +81,7 @@ void sdhc_delay_ms(void *host, uint32_t ms)
     uint32_t chunk;
 
     for (; ms != 0U; ms -= chunk) {
-        chunk = clamp_value_to_max_1044742e((int)ms, (int)max_ms);
+        chunk = sd_clamp_u32_max((uint32_t)ms, (uint32_t)max_ms);
         timer_vcall_delay_ms(sdhc_host_timer(host), chunk & 0xffffU);
     }
 }
@@ -171,7 +172,7 @@ uint32_t sdhc_send_cmd2_all_send_cid(void *host)
         if (sdhc_host_is_mmc(host) == 0U) {
             dst = (void *)(uintptr_t)sd_cid_raw_ptr((int)(uintptr_t)((uint8_t *)host + 0x165));
         } else {
-            dst = (void *)(uintptr_t)empty_stub_10446fb6((uint32_t)(uintptr_t)((uint8_t *)host + 0x194));
+            dst = (void *)(uintptr_t)mmc_cid_raw_ptr((uint32_t)(uintptr_t)((uint8_t *)host + 0x194));
         }
         sdhc_copy_response_bytes(host, dst);
         ok = 1U;
@@ -254,7 +255,7 @@ uint32_t sdhc_send_cmd9_send_csd(void *host, int32_t rca)
         if (sdhc_host_is_mmc(host) == 0U) {
             dst = (void *)(uintptr_t)sd_csd_raw_ptr((int)(uintptr_t)((uint8_t *)host + 0x17d));
         } else {
-            dst = (void *)(uintptr_t)empty_stub_104470cc((uint32_t)(uintptr_t)((uint8_t *)host + 0x1a4));
+            dst = (void *)(uintptr_t)mmc_csd_raw_ptr((uint32_t)(uintptr_t)((uint8_t *)host + 0x1a4));
         }
         sdhc_copy_response_bytes(host, dst);
         ok = 1U;

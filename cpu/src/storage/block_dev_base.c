@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_card_csd_base.h"
 #include "block_dev_base.h"
 
 /* @k10d block_dev_base_new @ 0x1048218e
@@ -23,7 +24,7 @@ BlockDevBase *block_dev_base_new(BlockDevBase *self, uint32_t param_2)
 {
   if ((self != (BlockDevBase *)0x0) ||
      (self = (BlockDevBase *)heap_alloc((void *)sizeof(BlockDevBase)), self != (BlockDevBase *)0x0)) {
-    cls_105a1798_new((cls_105a1798 *)self,param_2);
+    sd_host_driver_base_new((SdHostDriverBase *)self,param_2);
     self->vtable = 0x105ab600/*ROM*/;
     self->iface_vtable = 0x105ab678/*ROM*/;
   }
@@ -45,7 +46,7 @@ void block_dev_base_delete(BlockDevBase *self, uint flags)
   if (self != (BlockDevBase *)0x0) {
     self->vtable = 0x105ab600/*ROM*/;
     self->iface_vtable = 0x105ab678/*ROM*/;
-    cls_105a1798_delete((cls_105a1798 *)self,0);
+    sd_host_driver_base_delete((SdHostDriverBase *)self,0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

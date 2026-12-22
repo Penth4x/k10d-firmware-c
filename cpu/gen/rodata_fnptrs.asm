@@ -8162,7 +8162,7 @@
 	.SECTION	FP_105a1794, CONST, LOCATE=0x105a1794
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a181c, CONST, LOCATE=0x105a181c
-	.DATA.L	_cls_105a1798_delete
+	.DATA.L	_sd_host_driver_base_delete
 	.SECTION	FP_105a1824, CONST, LOCATE=0x105a1824
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a182c, CONST, LOCATE=0x105a182c

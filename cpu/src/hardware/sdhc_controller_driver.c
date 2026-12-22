@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sd_csd_reg.h"
+#include "sd_card_csd_base.h"
 #include "sd_cid_reg.h"
 #include "sd_activity_led_driver.h"
 #include "sd_ocr_reg.h"
@@ -34,7 +35,7 @@ SdhcControllerDriver *sdhc_ctrl_new(SdhcControllerDriver *self, uint32_t bus_id)
 
   if ((self != (SdhcControllerDriver *)0) ||
      (self = (SdhcControllerDriver *)heap_alloc((void *)0x3cc), self != (SdhcControllerDriver *)0)) {
-    cls_105a1798_new((cls_105a1798 *)(void *)self, bus_id);
+    sd_host_driver_base_new((SdHostDriverBase *)(void *)self, bus_id);
     self->base.base.vtable = 0x105a1a84/*ROM*/;
     self->base.irq_slot.vtable = 0x105a1b04/*ROM*/;
     self->abort_flag = 0;
@@ -77,9 +78,9 @@ SdhcControllerDriver *sdhc_ctrl_new(SdhcControllerDriver *self, uint32_t bus_id)
     sd_scr_new(&self->scr);
     sd_csd_new(&self->csd);
     initialize_lens_update_object(&self->sd_spec_obj, 4);
-    alloc_and_zero_16_bytes_10446ee2(self->mmc_cid_buf);
-    alloc_and_zero_16_bytes_10446ff8(self->mmc_csd_buf);
-    alloc_and_init_512_bytes((uint32_t *)(void *)self->sd_status_buf);
+    mmc_cid_new((MmcCidReg *)(void *)self->mmc_cid_buf);
+    mmc_csd_new((MmcCsdReg *)(void *)self->mmc_csd_buf);
+    mmc_ext_csd_new((MmcExtCsdReg *)(void *)self->sd_status_buf);
     self->card_block_count = 0;
     self->card_status = 0;
     self->resp_r0 = 0;
@@ -121,15 +122,15 @@ void sdhc_ctrl_delete(SdhcControllerDriver *self, uint32_t flags)
   if (self != (SdhcControllerDriver *)0) {
     self->base.base.vtable = 0x105a1a84/*ROM*/;
     self->base.irq_slot.vtable = 0x105a1b04/*ROM*/;
-    free_heap_if_flagged_10447356((int)(uintptr_t)self->sd_status_buf, 2U);
-    free_heap_if_flagged_10447066((int)(uintptr_t)self->mmc_csd_buf, 2U);
-    free_heap_if_flagged_10446f50((int)(uintptr_t)self->mmc_cid_buf, 2U);
+    mmc_ext_csd_delete((MmcExtCsdReg *)(void *)self->sd_status_buf, 2U);
+    mmc_csd_delete((MmcCsdReg *)(void *)self->mmc_csd_buf, 2U);
+    mmc_cid_delete((MmcCidReg *)(void *)self->mmc_cid_buf, 2U);
     sd_csd_delete(&self->csd, 2U);
     sd_scr_delete(&self->scr, 2U);
     sd_cid_delete(&self->cid, 2U);
     sd_ocr_delete(&self->ocr, 2U);
     sd_activity_led_driver_delete(&self->activity_led, 2U);
-    cls_105a1798_delete((cls_105a1798 *)(void *)self, 0U);
+    sd_host_driver_base_delete((SdHostDriverBase *)(void *)self, 0U);
     if ((flags & 1U) != 0U) {
       heap_free((void *)self);
     }
@@ -1230,7 +1231,7 @@ int sdhc_ctrl_read_multi_dispatch(void *param_1,int param_2,uint param_3,uint pa
   sdhc_ctrl_compute_timeout_ms(param_1,1,param_3);
   *(bool *)((int)param_1 + 0x160) = (param_4 & 3) == 0;
   if ((*(int *)((int)param_1 + 0x3c4) == 0) ||
-     (iVar1 = FUN_104470d8((byte *)((int)param_1 + 0x1a4)), iVar1 < 3)) {
+     (iVar1 = mmc_csd_get_spec_vers((const MmcCsdReg *)((int)param_1 + 0x1a4)), iVar1 < 3)) {
     if (*(char *)((int)param_1 + 0x160) == '\0') {
       *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);
       *piVar2 = 0;
@@ -1790,7 +1791,7 @@ int sdhc_ctrl_write_multi_dispatch(void *param_1,int param_2,uint param_3,uint p
   sdhc_ctrl_compute_timeout_ms(param_1,0,param_3);
   *(bool *)((int)param_1 + 0x160) = (param_4 & 3) == 0;
   if ((*(int *)((int)param_1 + 0x3c4) == 0) ||
-     (iVar1 = FUN_104470d8((byte *)((int)param_1 + 0x1a4)), iVar1 < 3)) {
+     (iVar1 = mmc_csd_get_spec_vers((const MmcCsdReg *)((int)param_1 + 0x1a4)), iVar1 < 3)) {
     if (*(char *)((int)param_1 + 0x160) == '\0') {
       *(uint32_t *)((int)param_1 + 0x11c) = *(uint32_t *)((int)param_1 + 0x114);
       *piVar2 = 0;
@@ -2272,7 +2273,7 @@ int sdhc_ctrl_run_mmc_init_path(int param_1)
   int iVar3;
   int iVar4;
   
-  iVar3 = FUN_104470d8((byte *)(param_1 + 0x1a4));
+  iVar3 = mmc_csd_get_spec_vers((const MmcCsdReg *)(param_1 + 0x1a4));
   iVar4 = 1;
   if (3 < iVar3) {
     iVar3 = 0;
@@ -2314,13 +2315,13 @@ uint32_t sdhc_ctrl_validate_csd(int param_1)
   int iVar2;
   uint32_t uVar3;
   
-  puVar1 = (uint32_t *)empty_stub_1044736e((uint32_t)(param_1 + 0x1b4));
+  puVar1 = (uint32_t *)mmc_ext_csd_raw_ptr((uint32_t)(param_1 + 0x1b4));
   iVar2 = sdhc_ctrl_read_512b_block(param_1,puVar1);
   uVar3 = 0;
   if (iVar2 != 0) {
     if ((*(char *)(param_1 + 0xf6) == '\x01') &&
-       (iVar2 = sd_csd_c_size(param_1 + 0x1a4), iVar2 == 0xfff)) {
-      uVar3 = FUN_10447378((int)(param_1 + 0x1b4));
+       (iVar2 = mmc_csd_get_c_size((const MmcCsdReg *)(param_1 + 0x1a4)), iVar2 == 0xfff)) {
+      uVar3 = mmc_ext_csd_get_sec_count((const MmcExtCsdReg *)(param_1 + 0x1b4));
       *(uint32_t *)(param_1 + 0x14) = uVar3;
     }
     uVar3 = 1;
@@ -2352,10 +2353,10 @@ uint32_t sdhc_ctrl_select_and_set_bus(void *param_1)
   uVar2 = 0;
   if (iVar1 != 0) {
     *(uint8_t *)((int)param_1 + 0xf8) = 1;
-    iVar1 = FUN_104473ec((int)param_1 + 0x1b4);
+    iVar1 = mmc_ext_csd_supports_26mhz((const MmcExtCsdReg *)((int)param_1 + 0x1b4));
     if (iVar1 != 0) {
       *(uint32_t *)((int)param_1 + 0xec) = 26000;
-      iVar1 = FUN_104473da((int)param_1 + 0x1b4);
+      iVar1 = mmc_ext_csd_supports_52mhz((const MmcExtCsdReg *)((int)param_1 + 0x1b4));
       if (iVar1 != 0) {
         *(uint32_t *)((int)param_1 + 0xec) = 52000;
       }
@@ -2399,9 +2400,9 @@ uint32_t sdhc_ctrl_populate_capacity(void *param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = sd_csd_capacity_sectors((int)param_1 + 0x1a4);
+  uVar1 = mmc_csd_get_capacity_sectors((const MmcCsdReg *)((int)param_1 + 0x1a4));
   *(uint32_t *)((int)param_1 + 0x14) = uVar1;
-  uVar1 = compute_scaled_table_lookup((int)param_1 + 0x1a4);
+  uVar1 = mmc_csd_get_max_clock_khz((const MmcCsdReg *)((int)param_1 + 0x1a4));
   *(uint32_t *)((int)param_1 + 0xec) = uVar1;
   return 1;
 }
@@ -2528,7 +2529,7 @@ void sdhc_ctrl_compute_timeout_ms(void *param_1,int param_2,int param_3)
   else {
     *(int *)((int)param_1 + 0x104) = param_3 * 0xfa + 2000;
   }
-  uVar1 = clamp_value_to_max_1044742e(*(uint32_t *)((int)param_1 + 0x104),300000);
+  uVar1 = sd_clamp_u32_max(*(uint32_t *)((int)param_1 + 0x104),300000U);
   *(uint32_t *)((int)param_1 + 0x104) = uVar1;
   return;
 }

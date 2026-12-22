@@ -10,13 +10,14 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sd_card_csd_base.h"
 
 cls_105a1838 * cls_105c11c8_new(cls_105c11c8 *param_1)
 
 {
   if ((param_1 != (cls_105c11c8 *)0x0) ||
      (param_1 = (cls_105c11c8 *)heap_alloc((void *)0x2c), (cls_105a1838 *)param_1 != (cls_105a1838 *)0x0)) {
-    cls_105a1838_new((cls_105a1838 *)param_1);
+    sd_card_service_base_new((SdCardServiceBase *)param_1);
     ((cls_105a1838 *)param_1)->field_0x4 = 0x105c11c8/*ROM*/;
     ((cls_105a1838 *)param_1)->field2_0x8 = 0;
     ((cls_105a1838 *)param_1)->field3_0xc = 0;
