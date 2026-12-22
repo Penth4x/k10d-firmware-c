@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_config_mgr.h"
 #include "gui_size.h"
 #include "aligned_pool_buf.h"
 

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_config_mgr.h"
 #include "ae_settings_calc_driver.h"
 #include "config_mgr_ops.h"
 #include "exif_tag_entry.h"

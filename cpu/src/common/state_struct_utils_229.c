@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_config_mgr.h"
 #include "calendar_date.h"
 
 /* @k10d FUN_104c289e @ 0x104c289e

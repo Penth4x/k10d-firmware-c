@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_config_mgr.h"
 #include "mode_state_ctrl_107.h"
 #include "capture_param_mgr.h"
 #include "display_settings_init.h"
