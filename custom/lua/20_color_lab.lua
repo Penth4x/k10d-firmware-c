@@ -35,7 +35,7 @@ local function sync_custom_recipe()
   local m = lab_build_ccm()
   recipes[7].ccm = m
   recipes[7].desq = lab_desq[lab.desq_i]
-  recipes[7].desc = string.format('SD LUT R:%+d G:%+d B:%+d W:%+d', lab.r, lab.g, lab.b, lab.warm)
+  recipes[7].desc = 'SD LUT R:' .. fmt_signed(lab.r) .. ' G:' .. fmt_signed(lab.g) .. ' B:' .. fmt_signed(lab.b) .. ' W:' .. fmt_signed(lab.warm)
   recipes[7].desc2 = string.format('CCM %03X/%03X/%03X %s', m[1], m[5], m[9], lab_desq[lab.desq_i])
 end
 
@@ -71,10 +71,10 @@ end
 
 local function draw_lab()
   local rows = {
-    { name = 'Red Gain',   val = string.format('%+d', lab.r),    bar = 50 + lab.r * 12,    col = 0xEF4444 },
-    { name = 'Green Gain', val = string.format('%+d', lab.g),    bar = 50 + lab.g * 12,    col = 0x22C55E },
-    { name = 'Blue Gain',  val = string.format('%+d', lab.b),    bar = 50 + lab.b * 12,    col = 0x3B82F6 },
-    { name = 'Warmth R/B', val = string.format('%+d', lab.warm), bar = 50 + lab.warm * 12, col = 0xF59E0B },
+    { name = 'Red Gain',   val = fmt_signed(lab.r),              bar = 50 + lab.r * 12,    col = 0xEF4444 },
+    { name = 'Green Gain', val = fmt_signed(lab.g),              bar = 50 + lab.g * 12,    col = 0x22C55E },
+    { name = 'Blue Gain',  val = fmt_signed(lab.b),              bar = 50 + lab.b * 12,    col = 0x3B82F6 },
+    { name = 'Warmth R/B', val = fmt_signed(lab.warm),           bar = 50 + lab.warm * 12, col = 0xF59E0B },
     { name = 'De-Squeeze', val = lab_desq[lab.desq_i],           bar = lab.desq_i * 20,    col = 0xA855F7 },
   }
   local cc = {{0xc2,0x96,0x82},{0x62,0x7a,0x9d},{0x57,0x6c,0x43},{0xaf,0x36,0x3c},{0xe7,0xc7,0x1f},{0x38,0x3d,0x96}}
@@ -110,40 +110,36 @@ local function draw_lab()
     ui.render()
     return
   end
-  ui.clear()
-  ui.set_bg(0x0B0F17)
-  ui.box(14, 14, 612, 50, 0x1A202C, 0xA855F7, 6, 2)
-  ui.label('CUSTOM CCM LAB (LIVE PRIME HW)', 28, 27, 0xFFFFFF, 20)
-  ui.label('0x40100402', 524, 31, 0xC084FC, 14)
-  ui.box(14, 74, 356, 342, 0x151B26, 0x3A404D, 6, 2)
+  chrome.begin()
+  chrome.header('CUSTOM CCM LAB (PRIME HW)', '0x40100402', T.pro, T.value)
+  ui.box(12, 68, 358, 356, T.surface, T.border, 6, 2)
   lab_ui = { rows = {}, out_sw = {}, c0 = c0, c4 = c4, c8 = c8, msg = lab_msg }
   for i, r in ipairs(rows) do
-    local y = 86 + (i - 1) * 58
+    local y = 80 + (i - 1) * 58
     local sel = (i == lab_row)
-    local bx = ui.box(24, y, 336, 50, sel and 0x2B2142 or 0x1C222E, sel and 0xC084FC or 0x2D3442, 5, sel and 2 or 1)
-    local nl = ui.label(r.name, 34, y + 6, sel and 0xFFFFFF or 0xD0D7E2, 14)
-    local vl = ui.label(r.val, 290, y + 6, sel and 0xF5C76B or 0x88C0D0, 14)
-    local br = ui.bar(34, y + 28, 314, 12, r.bar, r.col)
+    local bx = ui.box(24, y, 334, 50, sel and 0x2B2142 or T.card, sel and 0xC084FC or T.border, 5, sel and 2 or 1)
+    local nl = ui.label(r.name, 34, y + 6, sel and T.white or T.text, 14)
+    local vl = ui.label(r.val, 288, y + 6, sel and T.value or T.info, 14)
+    local br = ui.bar(34, y + 28, 312, 12, r.bar, r.col)
     lab_ui.rows[i] = { box = bx, nlbl = nl, vlbl = vl, bar = br, sel = sel, val = r.val, bar_v = r.bar }
   end
-  lab_ui.msg_lbl = ui.label(lab_msg, 24, 386, 0x7ED321, 14)
-  ui.box(382, 74, 244, 342, 0x151B26, 0xA855F7, 6, 2)
-  ui.label('Live MMIO Output', 396, 90, 0xFFFFFF, 16)
+  lab_ui.msg_lbl = ui.label(lab_msg, 24, 386, T.ok, 14)
+  ui.box(380, 68, 248, 356, T.surface, T.pro, 6, 2)
+  ui.label('Live MMIO Output (Q8.8)', 394, 84, T.white, 16)
   for pi, p in ipairs(cc) do
-    local px = 396 + (pi - 1) * 36
+    local px = 394 + (pi - 1) * 36
     local src_c = (p[1] << 16) | (p[2] << 8) | p[3]
     local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])
-    ui.box(px, 124, 32, 30, src_c, 0x4C566A, 3, 1)
-    lab_ui.out_sw[pi] = ui.box(px, 160, 32, 36, out_c, 0xFFFFFF, 3, 1)
+    ui.box(px, 118, 32, 30, src_c, T.border_hi, 3, 1)
+    lab_ui.out_sw[pi] = ui.box(px, 154, 32, 36, out_c, T.white, 3, 1)
   end
-  lab_ui.r_lbl = ui.label(string.format('R Gain: 0x%03X', c0), 396, 218, 0xEF4444, 16)
-  lab_ui.g_lbl = ui.label(string.format('G Gain: 0x%03X', c4), 396, 248, 0x22C55E, 16)
-  lab_ui.b_lbl = ui.label(string.format('B Gain: 0x%03X', c8), 396, 278, 0x3B82F6, 16)
+  lab_ui.r_lbl = ui.label(string.format('R Gain: 0x%03X', c0), 394, 212, 0xEF4444, 16)
+  lab_ui.g_lbl = ui.label(string.format('G Gain: 0x%03X', c4), 394, 242, 0x22C55E, 16)
+  lab_ui.b_lbl = ui.label(string.format('B Gain: 0x%03X', c8), 394, 272, 0x3B82F6, 16)
   lab_ui.dtxt = 'Anamorphic: ' .. lab_desq[lab.desq_i]
-  lab_ui.d_lbl = ui.label(lab_ui.dtxt, 396, 314, 0xF5C76B, 14)
-  ui.label('OK -> C:\\CUSTOM.LUT', 396, 376, 0x7ED321, 14)
-  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)
-  ui.label('U/D: Param | L/R or Dial: Tune Live CCM | OK: Export LUT | MENU: Back', 26, 438, 0xD0D7E2, 14)
+  lab_ui.d_lbl = ui.label(lab_ui.dtxt, 394, 310, T.value, 14)
+  ui.label('OK -> C:\\CUSTOM.LUT', 394, 376, T.ok, 14)
+  chrome.footer('U/D: Param  |  L/R or Dial: Tune Live CCM  |  OK: Export LUT  |  MENU: ' .. tr('back'))
   built_screen = 'lab'
   ui.render()
 end

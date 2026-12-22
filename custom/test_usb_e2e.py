@@ -216,6 +216,7 @@ def main():
             ('local af=cam.af_info(); local ln=cam.lens_info(); local sb=cam.strobe_info(); local sr=cam.sr_info(); local sd=cam.sd_info(); print("HW_OK", af.pint_um~=nil, af.pint_shift_um~=nil, #ln.fields, #sb.fields, #sr.fields, sd.mounted, sd.total_kb>0, sd.label)\n', "HW_OK\ttrue\ttrue\t12\t12\t10\ttrue\ttrue\tPENTH4X"),
             ('cam.setting_set(0x52, 2); local sv=cam.settings_save(); local sy=cam.sync_companion(); print("CFG_OK", cam.setting_get(0x52), sv, sy)\n', "CFG_OK\t2\ttrue\ttrue"),
             ('local ok,p,sz,w,h=cam.capture_jpeg({iso=400,exp_num=1,exp_den=500,fnum_x10=28,focal_mm=58,desc="E2E_TEST"}); local ex=cam.jpeg_exif(p); local dok,dsz,dh,dex=cam.load_jpeg_layer_a(p); print("CAP_OK", ok, p, sz>1000, w, h, ex.model, ex.iso, dok, #cam.list_dcim()>=1)\n', "CAP_OK\ttrue\tC:\\DCIM\\100PENTX\\IMGP0001.JPG\ttrue\t1824\t1216\tPENTAX K10D\t400\ttrue\ttrue"),
+            ('local o1=cam.prime_deint(); local o2=cam.prime_b2y({wb=1,ba=2,gm=-1}); local o3,rl=cam.prime_jpeg_encode({w=1824,h=1216,quality=1}); local o4,p2,sz2=cam.prime_write_dcim_jpeg(rl,{iso=200,desc="LUA_ORCH"}); local lk=cam.set_file_protect(p2,true); local d1=cam.delete_file(p2); cam.set_file_protect(p2,false); local d2=cam.delete_file(p2); print("ORCH_OK", o1, o2, o3, o4, sz2>1000, lk, d1, d2)\n', "ORCH_OK\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\tfalse\ttrue"),
             ('local ms=cam.uptime_ms(); print("UP_OK", ms>=0)\n', "UP_OK\ttrue"),
         ]:
             host.bulk_out(cmd.encode())

@@ -12,7 +12,8 @@ local function draw_preview()
   ui.set_bg(0xFF00FF) -- 0xF81F -> 4-bit hardware alpha 0x0 (transparent Layer A viewport!)
   local lens = m42_lenses[m42_idx]
   local r = recipes[recipe_idx]
-  local tv_i = 2 + lens.stop_i + (fn_items.right.idx - 2) + (ev_steps // 3)
+  local iso_i = get_item_idx(fn_items.right)
+  local tv_i = 2 + lens.stop_i + (iso_i - 2) + (ev_steps // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local ev_str = (ev_labels[ev_steps + 7] or '0.0') .. 'EV'
   -- Top frosted-glass HUD bar (0x080810 -> RGB565 0x0842 -> 4-bit alpha 0xB!)
@@ -52,7 +53,7 @@ local function draw_preview()
   end
   -- Bottom frosted-glass exposure telemetry strip
   ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)
-  ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. fn_items.right.vals[fn_items.right.idx] .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, 0xFFFFFF, 16)
+  ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. (fn_items.right.vals[iso_i] or 'ISO 200') .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, 0xFFFFFF, 16)
   if last_shot_msg ~= '' then
     ui.label(last_shot_msg, 16, 456, 0x00FF88, 14)
   else

@@ -163,6 +163,9 @@ extern uint32_t      sdfs_locked_find_next(void *sd_fs, void *find_ctx);
 extern void          sdfs_locked_find_close(void *sd_fs, void *find_ctx);
 extern uint32_t      sdfs_locked_write(void *sd_fs, uint32_t handle, uint32_t buf, uint32_t size);
 extern uint32_t      sdfs_locked_mkdir(void *sd_fs, uint32_t path_ptr);
+extern uint32_t      sdfs_locked_remove(void *sd_fs, void *path_ptr);
+extern uint32_t      sdfs_locked_set_attr(void *sd_fs, void *path_ptr, uint32_t attr);
+extern uint32_t      camera_settings_store_start(void *store, uint32_t is_non_pentax);
 
 typedef struct {
     uint16_t year;
@@ -402,6 +405,70 @@ static int l_cam_setting_set(lua_State *L) {
         setting_set(store, id, val);
     }
     return 0;
+}
+
+static int l_cam_reset_settings(lua_State *L) {
+    void *store = get_settings_store();
+    if (!store) { lua_pushboolean(L, 0); return 1; }
+    camera_settings_store_start(store, 0U);
+    void *nv = (void *)(uintptr_t)nv_settings_subsystem_get_instance();
+    void *mgr = nv ? *(void **)((uintptr_t)nv + 0x04U) : NULL;
+    if (mgr) {
+        nv_settings_mgr_save_block0(mgr);
+        nv_settings_mgr_save_block1(mgr);
+    }
+    uint32_t cmgr = cpucom_cam_ctrl_mgr_instance();
+    void *ctrl = cmgr ? *(void **)((uintptr_t)cmgr + 0x04U) : NULL;
+    if (ctrl) cpucom_cam_ctrl_disp06_settings(ctrl, (uint32_t)(uintptr_t)store);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_get_file_attr(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushinteger(L, 0); return 1; }
+    ensure_sd_mounted(sd_fs);
+    k10d_sd_info_t st;
+    memset(&st, 0, sizeof(st));
+    sd_file_info_new(&st);
+    if (sdfs_locked_stat(sd_fs, path, &st) == 0) { lua_pushinteger(L, 0); return 1; }
+    lua_pushinteger(L, (lua_Integer)st.attr);
+    return 1;
+}
+
+static int l_cam_set_file_protect(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    int protect = lua_toboolean(L, 2) ? 1 : 0;
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); return 1; }
+    ensure_sd_mounted(sd_fs);
+    char pbuf[64];
+    snprintf(pbuf, sizeof(pbuf), "%s", path);
+    uint32_t ok = sdfs_locked_set_attr(sd_fs, pbuf, protect ? 0x01U : 0x00U);
+    lua_pushboolean(L, ok != 0U);
+    return 1;
+}
+
+static int l_cam_delete_file(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SD unavailable"); return 2; }
+    ensure_sd_mounted(sd_fs);
+    k10d_sd_info_t st;
+    memset(&st, 0, sizeof(st));
+    sd_file_info_new(&st);
+    if (sdfs_locked_stat(sd_fs, path, &st) != 0 && (st.attr & 0x01U) != 0U) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "Protected file (unlock first)");
+        return 2;
+    }
+    char pbuf[64];
+    snprintf(pbuf, sizeof(pbuf), "%s", path);
+    uint32_t ok = sdfs_locked_remove(sd_fs, pbuf);
+    lua_pushboolean(L, ok != 0U);
+    lua_pushstring(L, ok != 0U ? "" : "Remove failed");
+    return 2;
 }
 
 static int l_cam_read_sd_file(lua_State *L) {
@@ -823,6 +890,112 @@ static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
     }
 }
 
+/* ---- Granular Composable PRIME Driver Bindings (orchestrated from Lua!) ---- */
+static int l_cam_prime_deint(lua_State *L) {
+    uint32_t raw_addr = 0;
+    uint16_t w = 0, h = 0;
+    const char *err = NULL;
+    if (!k10d_prime_stage_deint(&raw_addr, &w, &h, &err)) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0);
+        lua_pushstring(L, err ? err : "deint failed");
+        return 5;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)raw_addr);
+    lua_pushinteger(L, (lua_Integer)w);
+    lua_pushinteger(L, (lua_Integer)h);
+    lua_pushnil(L);
+    return 5;
+}
+
+static int l_cam_prime_b2y(lua_State *L) {
+    uint8_t wb = 0;
+    int8_t ba = 0, gm = 0;
+    if (lua_istable(L, 1)) {
+        lua_getfield(L, 1, "wb"); if (lua_isinteger(L, -1)) wb = (uint8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 1, "ba"); if (lua_isinteger(L, -1)) ba = (int8_t)lua_tointeger(L, -1);  lua_pop(L, 1);
+        lua_getfield(L, 1, "gm"); if (lua_isinteger(L, -1)) gm = (int8_t)lua_tointeger(L, -1);  lua_pop(L, 1);
+    }
+    uint16_t w = 0, h = 0;
+    const char *err = NULL;
+    if (!k10d_prime_stage_b2y(wb, ba, gm, &w, &h, &err)) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0);
+        lua_pushstring(L, err ? err : "b2y failed");
+        return 4;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)w);
+    lua_pushinteger(L, (lua_Integer)h);
+    lua_pushnil(L);
+    return 4;
+}
+
+static int l_cam_prime_jpeg_encode(lua_State *L) {
+    uint16_t w = 3872U, h = 2592U;
+    uint8_t q = 0U;
+    if (lua_istable(L, 1)) {
+        lua_getfield(L, 1, "w");       if (lua_isinteger(L, -1)) w = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 1, "h");       if (lua_isinteger(L, -1)) h = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 1, "quality"); if (lua_isinteger(L, -1)) q = (uint8_t)lua_tointeger(L, -1);  lua_pop(L, 1);
+    }
+    uint32_t raw_len = 0;
+    const char *err = NULL;
+    if (!k10d_prime_stage_jpeg_encode(w, h, q, &raw_len, &err)) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0);
+        lua_pushstring(L, err ? err : "jpeg encode failed");
+        return 3;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)raw_len);
+    lua_pushnil(L);
+    return 3;
+}
+
+static int l_cam_prime_write_dcim_jpeg(lua_State *L) {
+    uint32_t raw_len = (uint32_t)luaL_checkinteger(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0); lua_pushnil(L); lua_pushinteger(L, 0);
+        lua_pushstring(L, "SD unavailable");
+        return 4;
+    }
+    ensure_sd_mounted(sd_fs);
+    k10d_capture_params_t cp;
+    char dt_buf[24], desc_buf[64];
+    fill_capture_params_from_lua(L, 2, &cp, dt_buf, desc_buf);
+    const uint8_t *jpg_buf = NULL;
+    uint32_t jpg_len = 0;
+    const char *err = NULL;
+    if (!k10d_prime_stage_package_exif(raw_len, &cp, &jpg_buf, &jpg_len, &err)) {
+        lua_pushboolean(L, 0); lua_pushnil(L); lua_pushinteger(L, 0);
+        lua_pushstring(L, err ? err : "exif package failed");
+        return 4;
+    }
+    char path[48];
+    ensure_dcim_dirs_and_next_path(sd_fs, path, sizeof(path));
+    if (!write_buf_to_sdfs(sd_fs, path, jpg_buf, jpg_len)) {
+        lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
+        lua_pushstring(L, "SD write failed");
+        return 4;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushstring(L, path);
+    lua_pushinteger(L, (lua_Integer)jpg_len);
+    lua_pushnil(L);
+    return 4;
+}
+
+static int l_cam_prime_decode_last_layer_a(lua_State *L) {
+    uint32_t jpg_len = 0;
+    const uint8_t *jpg = k10d_prime_get_last_final_jpeg(&jpg_len);
+    if (!jpg || jpg_len == 0U) { lua_pushboolean(L, 0); return 1; }
+    k10d_exif_info_t ex;
+    uint8_t hist16[16];
+    int ok = k10d_prime_decode_jpeg_to_layer_a(jpg, jpg_len, &ex, hist16);
+    lua_pushboolean(L, ok ? 1 : 0);
+    return 1;
+}
+
 /* Real Milbeaut M-4 Hardware Capture:
  * CCD Deinterlace -> B2Y (live WB + live Film Recipe CCM) -> Hardware JPEG Encode ->
  * EXIF 2.21 APP1 -> C:\DCIM\100PENTX\IMGPxxxx.JPG + hardware quick-review decode to Layer A! */
@@ -1054,6 +1227,7 @@ static int l_cam_list_dcim(lua_State *L) {
                 lua_pushstring(L, nm);                    lua_setfield(L, -2, "name");
                 lua_pushinteger(L, (lua_Integer)ctx.info.file_size); lua_setfield(L, -2, "size");
                 lua_pushstring(L, scans[s].kind);         lua_setfield(L, -2, "kind");
+                lua_pushboolean(L, (ctx.info.attr & 0x01U) != 0U); lua_setfield(L, -2, "protected");
                 lua_rawseti(L, -2, idx++);
             } while (idx <= 64 && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
             sdfs_locked_find_close(sd_fs, &ctx);
@@ -1967,8 +2141,12 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"setting_get",       l_cam_setting_get},
     {"setting_set",       l_cam_setting_set},
     {"settings_save",     l_cam_settings_save},
+    {"reset_settings",    l_cam_reset_settings},
     {"sync_companion",    l_cam_sync_companion},
     {"format_sd",         l_cam_format_sd},
+    {"delete_file",       l_cam_delete_file},
+    {"set_file_protect",  l_cam_set_file_protect},
+    {"get_file_attr",     l_cam_get_file_attr},
     {"read_sd_file",      l_cam_read_sd_file},
     {"write_sd_file",     l_cam_write_sd_file},
     {"append_sd_file",    l_cam_append_sd_file},
@@ -1992,6 +2170,11 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_set_ccm",     l_cam_prime_set_ccm},
     {"prime_set_chroma",  l_cam_prime_set_chroma},
     {"prime_eval_ccm",    l_cam_prime_eval_ccm},
+    {"prime_deint",       l_cam_prime_deint},
+    {"prime_b2y",         l_cam_prime_b2y},
+    {"prime_jpeg_encode", l_cam_prime_jpeg_encode},
+    {"prime_write_dcim_jpeg", l_cam_prime_write_dcim_jpeg},
+    {"prime_decode_last_layer_a", l_cam_prime_decode_last_layer_a},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},
     {"hw_sensors",        l_cam_hw_sensors},

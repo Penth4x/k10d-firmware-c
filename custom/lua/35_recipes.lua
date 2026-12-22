@@ -48,39 +48,35 @@ local function draw_lut_menu()
     ui.render()
     return
   end
-  ui.clear()
-  ui.set_bg(0x0D1117)
-  ui.box(14, 14, 612, 50, 0x1A202C, 0xE05A2B, 6, 2)
-  ui.label('FILM RECIPES & COLOR LUTS', 28, 27, 0xFFFFFF, 20)
-  ui.label('PRIME 0x40104000', 462, 31, 0xF5C76B, 14)
-  ui.box(14, 74, 340, 342, 0x161B24, 0x3A404D, 6, 2)
+  chrome.begin()
+  chrome.header('FILM RECIPES & COLOR LUTS', 'PRIME Q8.8', T.pro, T.value)
+  ui.box(12, 68, 342, 356, T.surface, T.border, 6, 2)
   lut_ui = { rows = {}, out_sw = {} }
   for i, r in ipairs(recipes) do
-    local y = 82 + (i - 1) * 46
+    local y = 78 + (i - 1) * 48
     local sel = (i == recipe_idx)
-    local bx = ui.box(24, y, 320, 40, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, 5, sel and 2 or 1)
-    local nl = ui.label(r.name, 36, y + 10, sel and 0x101216 or 0xECEFF4, 16)
-    local tl = ui.label(r.tag, 286, y + 12, sel and 0xFFFFFF or 0x88C0D0, 14)
+    local bx = ui.box(24, y, 318, 42, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    local nl = ui.label(r.name, 36, y + 11, sel and T.sel_fg or T.text, 16)
+    local tl = ui.label(r.tag, 282, y + 12, sel and T.white or T.info, 14)
     lut_ui.rows[i] = { box = bx, nlbl = nl, tlbl = tl, sel = sel }
   end
-  lut_ui.card = ui.box(366, 74, 260, 342, 0x161B24, cur.c1, 6, 2)
-  lut_ui.name_lbl = ui.label(cur.name, 382, 88, 0xFFFFFF, 20)
-  ui.label('Live PRIME CCM Preview (MMIO)', 382, 118, 0x9AA5B4, 14)
+  lut_ui.card = ui.box(364, 68, 264, 356, T.surface, cur.c1, 6, 2)
+  lut_ui.name_lbl = ui.label(cur.name, 380, 84, T.white, 20)
+  ui.label('Live PRIME CCM Preview (MMIO)', 380, 114, T.muted, 14)
   for pi, p in ipairs(cc) do
-    local px = 382 + (pi - 1) * 38
+    local px = 380 + (pi - 1) * 38
     local src_c = (p[1] << 16) | (p[2] << 8) | p[3]
     local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])
-    ui.box(px, 140, 34, 26, src_c, 0x4C566A, 3, 1)
-    lut_ui.out_sw[pi] = ui.box(px, 170, 34, 30, out_c, 0xFFFFFF, 3, 1)
+    ui.box(px, 138, 34, 26, src_c, T.border_hi, 3, 1)
+    lut_ui.out_sw[pi] = ui.box(px, 168, 34, 30, out_c, T.white, 3, 1)
   end
-  lut_ui.con_lbl = ui.label('Contrast:    ' .. cur.con, 382, 212, 0xECEFF4, 16)
-  lut_ui.sat_lbl = ui.label('Saturation:  ' .. cur.sat, 382, 240, 0xECEFF4, 16)
-  lut_ui.desq_lbl = ui.label('De-Squeeze:  ' .. cur.desq, 382, 268, 0xF5C76B, 16)
-  lut_ui.desc_lbl = ui.label(cur.desc, 382, 304, 0x88C0D0, 14)
-  lut_ui.desc2_lbl = ui.label(cur.desc2, 382, 326, 0x88C0D0, 14)
-  ui.label('HW 0x40100402 Live + SD Save', 382, 378, 0x7ED321, 14)
-  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)
-  ui.label('U/D: Pick | RIGHT: Custom CCM Lab | OK: Save SD | MENU: Back', 26, 438, 0xD0D7E2, 14)
+  lut_ui.con_lbl = ui.label('Contrast:    ' .. cur.con, 380, 212, T.text, 16)
+  lut_ui.sat_lbl = ui.label('Saturation:  ' .. cur.sat, 380, 240, T.text, 16)
+  lut_ui.desq_lbl = ui.label('De-Squeeze:  ' .. cur.desq, 380, 268, T.value, 16)
+  lut_ui.desc_lbl = ui.label(cur.desc, 380, 304, T.info, 14)
+  lut_ui.desc2_lbl = ui.label(cur.desc2, 380, 326, T.info, 14)
+  ui.label('HW 0x40100402 Live + SD Save', 380, 382, T.ok, 14)
+  chrome.footer('U/D: Pick  |  RIGHT: Custom CCM Lab  |  OK: Save SD  |  MENU: ' .. tr('back'))
   built_screen = 'lut'
   ui.render()
 end

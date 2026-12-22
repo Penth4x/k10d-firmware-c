@@ -52,11 +52,23 @@ int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
                                       k10d_exif_info_t *info_out,
                                       uint8_t hist16_out[16]);
 
-/* Run the full Milbeaut M-4 hardware capture pipeline:
- *   CCD Deinterlace (0x400D0000) -> B2Y Bayer->YCbCr422 with live CCM (0x40100000/0x40128000)
- *   -> Hardware JPEG Encode (0x40030000) -> Standard EXIF 2.21 APP1 packaging.
- * On success, sets *out_buf and *out_len to the complete EXIF JPEG in SDRAM
- * (K10D_CAP_FINAL_BUF) and returns 1. Returns 0 with err_out populated on failure. */
+/* Granular composable hardware driver stages (orchestrated from Lua!):
+ *   Stage 1: CCD 2-field Deinterlace (0x400D0000) -> 12-bit packed RAW in SDRAM
+ *   Stage 2: B2Y Bayer->YCbCr422 (0x40100000/0x40128000) with WB + 2D fine-tune + live CCM
+ *   Stage 3: Hardware JPEG Encode (0x40030000) -> raw JPEG bitstream in SDRAM
+ *   Stage 4: Standard EXIF 2.21 APP1 packaging -> final JPEG in SDRAM */
+int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_out,
+                           const char **err_out);
+int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                         uint16_t *w_out, uint16_t *h_out, const char **err_out);
+int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality_idx,
+                                 uint32_t *raw_len_out, const char **err_out);
+int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t *p,
+                                  const uint8_t **out_buf, uint32_t *out_len,
+                                  const char **err_out);
+const uint8_t *k10d_prime_get_last_final_jpeg(uint32_t *len_out);
+
+/* Run the full Milbeaut M-4 hardware capture pipeline (convenience wrapper over stages 1..4). */
 int k10d_prime_capture_jpeg(const k10d_capture_params_t *p,
                             const uint8_t **out_buf, uint32_t *out_len,
                             const char **err_out);
