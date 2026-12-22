@@ -37,6 +37,7 @@
 #include "fatfs_sector_ops.h"
 #include "settings_core_ops_b.h"
 #include "fatfs_dir_ops.h"
+#include "fatfs_dirent_ops.h"
 
 /* @k10d copy_nine_words_to_object_104e687a @ 0x104e687a
  * name: unnamed (no name assigned (model abstained or not yet seen))

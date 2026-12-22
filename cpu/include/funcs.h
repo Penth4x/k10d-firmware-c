@@ -3212,17 +3212,6 @@ uint32_t free_lens_update_lists(void *param_1);
 int process_unhandled_list_entries(void *param_1);
 int allocate_and_link_event_node_105382e4(int param_1,ushort param_2,int *param_3,void *param_4);
 int decrement_lens_update_step(uint16_t param_1,int *param_2);
-uint32_t forward_lens_update_request(void *param_1,int param_2,void *param_3);
-int validate_and_dispatch_lens_write(void *param_1,uint param_2,uint32_t *param_3,uint32_t *param_4);
-int write_block_with_offset_check(void *param_1,uint param_2,int param_3,int *param_4,uint32_t *param_5,
-                uint *param_6);
-int process_0x20_byte_records(void *param_1,uint param_2,uint *param_3);
-int process_32_byte_record_stream_10539d34(void *param_1,int param_2,uint param_3,int *param_4,void *param_5);
-int scan_record_array_for_marker(void *param_1,uint32_t *param_2,void *param_3);
-uint32_t validate_block_sequence(void *param_1,uint param_2,uint *param_3);
-void build_lens_update_packet_1053a8a4(int param_1,void *param_2);
-void swap_lens_info_fields(void *param_1,uint param_2,void *param_3);
-int init_buffer_with_0xe5_padding(void *param_1,void *param_2);
 ulonglong compare_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
 ulonglong add_two_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
 uint compare_signed_fixed_point(uint param_1,uint param_2);
@@ -4375,8 +4364,6 @@ uint32_t empty_stub_104df724(uint32_t param_1);
 void FUN_104dfafa(int param_1,uint16_t param_2);
 void FUN_104e0324(int param_1,uint32_t param_2);
 void FUN_104e032c(int param_1,uint32_t param_2);
-int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3);
-int iterate_0x20_byte_records(void *param_1,uint param_2);
 void FUN_100081e6(void);
 void FUN_100081f2(uint16_t *param_1);
 void FUN_10008214(uint16_t *param_1,uint16_t param_2);
@@ -5025,11 +5012,7 @@ uint32_t return_1_stub_104e02c4(void);
 void FUN_104e02d0(uint32_t *param_1);
 void FUN_104e031a(int *param_1,int param_2);
 uint32_t FUN_105385ea(int param_1,int param_2,int *param_3,int *param_4);
-int iterate_32byte_records(void *param_1,int param_2,uint32_t param_3);
-int process_32_byte_record_stream_10539f70(void *param_1,uint param_2,uint *param_3);
 #define FUN_1054534e(d, s, n) ((void)strncpy((char *)(d), (const char *)(s), (size_t)(n)))
-/* recovered from the original code region (add_recovered_functions.py) */
-void extract_lens_fw_header_fields(int param_1,int param_2,void *param_3);
 /* recovered from the original code region (add_recovered_functions.py) */
 void transform_and_copy_six_words(int param_1,int param_2);
 void copy_two_word_block_via_helper(int param_1, uint32_t param_x1);

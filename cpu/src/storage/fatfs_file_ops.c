@@ -20,6 +20,7 @@
  * @end */
 #include "funcs.h"
 #include "path_str_utils.h"
+#include "fatfs_dirent_ops.h"
 int __attribute__((noinline)) fatfs_sync_handle(char *param_1)
 
 {

@@ -6,6 +6,7 @@
 #include "fatfs_transfer_ops.h"
 #include "fatfs_sector_ops.h"
 #include "fatfs_dir_ops.h"
+#include "fatfs_dirent_ops.h"
 
 /* @k10d check_lens_update_status @ 0x10540162
  * name: unnamed (no name assigned (model abstained or not yet seen))

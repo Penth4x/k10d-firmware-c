@@ -5,6 +5,7 @@
 #include "funcs.h"
 #include "path_str_utils.h"
 #include "runtime_lib_ops.h"
+#include "fatfs_dirent_ops.h"
 
 /* @k10d find_last_path_separator @ 0x1053eac8
  * name: model (proposed by the local model from the decompile, confidence 0.95)

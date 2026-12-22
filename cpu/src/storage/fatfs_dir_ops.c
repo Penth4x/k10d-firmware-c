@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_dir_ops.h"
+#include "fatfs_dirent_ops.h"
 
 /* @k10d process_buffered_data_block @ 0x1053ac22
  * name: model (proposed by the local model from the decompile, confidence 0.85)
