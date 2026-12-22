@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_flag_sync_ops.h"
 
 void release_five_mode_objects(uint32_t param_1)
 
@@ -13,39 +14,39 @@ void release_five_mode_objects(uint32_t param_1)
   
   iVar1 = app_mode_activate(param_1,0);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   iVar1 = app_mode_activate(param_1,1);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   iVar1 = app_mode_activate(param_1,2);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   iVar1 = app_mode_activate(param_1,3);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   iVar1 = app_mode_activate(param_1,4);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   iVar1 = get_or_init_cached_value(param_1,0);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   iVar1 = get_or_init_cached_value(param_1,1);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   iVar1 = get_or_init_cached_value(param_1,2);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   iVar1 = get_or_init_cached_value(param_1,3);
   if (iVar1 != 0) {
-    call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
+    efs_call_helper_with_offset_and_flag_104279d4(iVar1 + 8);
   }
   return;
 }

@@ -16,6 +16,7 @@
 #include "konami_seq.h"
 #include "ura1_menu_screen.h"
 #include "service_menu_host.h"
+#include "event_flag_sync_ops.h"
 
 /* @k10d svc_menu_host_new @ 0x10485f3c
  * name: verified (structural evidence: heap_alloc(0xac) when NULL; stores vtable 0x105b2b70; returns param_1)
@@ -474,7 +475,7 @@ void svc_menu_host_stop_timer(ServiceMenuHost *self)
  *   enters a loop calling virtual slot 2 (offset 0x14) to get the next node, then virtual
  *   slot 3 (offset 0x24) on the current node. It updates the list head in param_1+0x54 with
  *   the next pointer. If the list becomes null, it calls call_helper_with_0x50000 with 0.
- *   It also checks a condition via check_and_clear_event_flag on param_1+8 and calls
+ *   It also checks a condition via efs_check_and_clear_event_flag on param_1+8 and calls
  *   call_helper_with_0x50000 if that returns 0. Returns 1 if the list was non-empty
  *   initially, 0 otherwise.
  * @end */
@@ -506,7 +507,7 @@ uint32_t svc_menu_host_dispatch_event(ServiceMenuHost *self, uint32_t event_type
     }
   }
   if ((self->active_screen == (void *)0x0) &&
-      (check_and_clear_event_flag((void *)&self->boot_mode) == 0)) {
+      (efs_check_and_clear_event_flag((void *)&self->boot_mode) == 0)) {
     still_active = 0;
     call_helper_with_0x50000((int)(uintptr_t)self, 0);
   }
