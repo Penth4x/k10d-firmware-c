@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_ctx_ops_b.h"
 uint16_t FUN_10422d64(int param_1)
 
 {

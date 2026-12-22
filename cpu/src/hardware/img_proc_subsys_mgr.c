@@ -27,6 +27,7 @@
 #include "shooting_sensor_cfg_ops.h"
 #include "shooting_telemetry_ops.h"
 #include "camera_mode_ops_d.h"
+#include "ui_ctx_ops_b.h"
 
 /* Member index helper: stock field_0xNN -> members[(0xNN - 4) / 4]. */
 #define M_IDX(off) (((off) - 4U) >> 2)
