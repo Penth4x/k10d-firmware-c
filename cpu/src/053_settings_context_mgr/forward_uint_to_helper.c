@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctx_ops.h"
 
 bool forward_uint_to_helper(uint param_1)
 

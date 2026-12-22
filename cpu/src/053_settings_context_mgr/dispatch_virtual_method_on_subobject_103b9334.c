@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctx_ops.h"
 
 void dispatch_virtual_method_on_subobject_103b9334(cls_10594c54 *param_1)
 

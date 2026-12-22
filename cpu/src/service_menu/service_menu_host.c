@@ -17,6 +17,7 @@
 #include "ura1_menu_screen.h"
 #include "service_menu_host.h"
 #include "event_flag_sync_ops.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* @k10d svc_menu_host_new @ 0x10485f3c
  * name: verified (structural evidence: heap_alloc(0xac) when NULL; stores vtable 0x105b2b70; returns param_1)

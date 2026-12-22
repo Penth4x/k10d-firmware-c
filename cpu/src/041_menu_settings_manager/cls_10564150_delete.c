@@ -14,6 +14,7 @@
 #include "object_base.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
+#include "shooting_mode_ctx_ops.h"
 
 void cls_10564150_delete(cls_10564150 *param_1,uint param_2)
 

@@ -14,6 +14,7 @@
 #include "rtos_event_flag.h"
 #include "object_base.h"
 #include "rtos_msg_task.h"
+#include "shooting_mode_ctx_ops.h"
 
 uint32_t * cls_105c1610_new(uint32_t *param_1)
 

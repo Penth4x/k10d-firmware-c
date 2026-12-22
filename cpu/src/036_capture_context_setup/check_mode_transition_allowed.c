@@ -18,6 +18,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_mode_ctx_ops.h"
 
 uint32_t check_mode_transition_allowed(uint param_1,int *param_2,int param_3)
 

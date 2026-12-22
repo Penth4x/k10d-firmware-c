@@ -8,6 +8,7 @@
 #include "settings_buf_mgr_259.h"
 #include "sys_param_mgr.h"
 #include "media_root_mgr.h"
+#include "shooting_mode_ctx_ops.h"
 
 void init_buffer_struct_with_offsets(int param_1,uint32_t *param_2)
 

@@ -20,6 +20,7 @@
 #include "script_runner_mgr.h"
 #include "usb_subsystem.h"
 #include "imaging_ctx_ops.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* WARNING: Instruction at (ram,0x104e737e) overlaps instruction at (ram,0x104e737c)
     */

@@ -42,6 +42,7 @@ uint32_t cuart_FUN_103b8a7a(int param_1,int param_2,uint32_t param_3)
 #include "gui_factory.h"
 #include "ui_screen_base.h"
 #include "gui_container.h"
+#include "shooting_mode_ctx_ops.h"
 
 void cuart_build_object_tree_with_18_nodes(cls_1056ac8c *param_1,uint32_t param_2,void *param_3,void *param_4)
 

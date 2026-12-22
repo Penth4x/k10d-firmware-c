@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "shooting_mode_ctx_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void dispatch_event_by_state_flag(cls_1055a304 *param_1,uint param_2,uint32_t param_3)

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* WARNING: Instruction at (ram,0x103c6f9c) overlaps instruction at (ram,0x103c6f9a)
     */

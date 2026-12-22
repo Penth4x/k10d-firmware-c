@@ -10,6 +10,7 @@
 #include "script_file_loader.h"
 #include "script_key_monitor.h"
 #include "script_runner_task.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* @k10d cls_105b8354_new @ 0x104b47e4
  * name: verified (structural evidence: heap_alloc(0x78) when NULL; stores vtable 0x105b8354; returns param_1)

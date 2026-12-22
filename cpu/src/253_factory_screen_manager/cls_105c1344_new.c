@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_mutex.h"
+#include "shooting_mode_ctx_ops.h"
 
 uint32_t * cls_105c1344_new(uint32_t *param_1)
 

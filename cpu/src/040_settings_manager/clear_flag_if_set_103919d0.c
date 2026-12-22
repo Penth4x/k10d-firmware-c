@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctx_ops.h"
 
 void clear_flag_if_set_103919d0(uint param_1)
 

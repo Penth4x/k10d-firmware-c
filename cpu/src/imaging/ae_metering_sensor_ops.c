@@ -18,6 +18,7 @@
 #include "irq_dispatcher.h"
 #include "rtos_task.h"
 #include "rtos_cyclic.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* @k10d copy_object_fields_to_target @ 0x10511a36
  * name: model (proposed by the local model from the decompile, confidence 0.95)

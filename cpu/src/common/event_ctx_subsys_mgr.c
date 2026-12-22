@@ -17,6 +17,7 @@
 #include "event_state_router.h"
 #include "io_ctrl_helpers.h"
 #include "imaging_ctx_ops.h"
+#include "shooting_mode_ctx_ops.h"
 
 static inline void obj_vcall_slot2(void *obj)
 {

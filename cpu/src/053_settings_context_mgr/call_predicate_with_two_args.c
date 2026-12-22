@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctx_ops.h"
 
 uint call_predicate_with_two_args(uint param_1,int *param_2)
 

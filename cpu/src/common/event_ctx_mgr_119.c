@@ -13,6 +13,7 @@
 #include "cpucom_channel_mgr.h"
 #include "cpucom_disp_channel.h"
 #include "cpucom_status_ctx.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* @k10d FUN_10433c70 @ 0x10433c70
  * unit: 119_event_context_manager (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)

@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_mutex.h"
+#include "shooting_mode_ctx_ops.h"
 
 void cls_105c1344_delete(cls_105c1344 *param_1,uint param_2)
 

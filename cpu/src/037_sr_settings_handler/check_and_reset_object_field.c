@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_mode_ctx_ops.h"
 
 bool check_and_reset_object_field(uint param_1)
 

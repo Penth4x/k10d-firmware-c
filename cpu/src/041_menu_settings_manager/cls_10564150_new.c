@@ -14,6 +14,7 @@
 #include "object_base.h"
 #include "rtos_task.h"
 #include "rtos_alarm.h"
+#include "shooting_mode_ctx_ops.h"
 
 uint32_t * cls_10564150_new(cls_10564150 *_self_p1)
 

@@ -8,6 +8,7 @@
 
 #include "rtos_event_flag.h"
 #include "console_uart.h"
+#include "shooting_mode_ctx_ops.h"
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

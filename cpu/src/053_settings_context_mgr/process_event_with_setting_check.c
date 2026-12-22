@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "rtos_event_flag.h"
 #include "camera_settings_store.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

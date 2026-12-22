@@ -14,6 +14,7 @@
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 #include "rtos_semaphore.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* @k10d FUN_10529e56 @ 0x10529e56
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 14 bytes)

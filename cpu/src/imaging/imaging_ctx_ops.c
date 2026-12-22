@@ -51,6 +51,7 @@
 #include "cpucom_ae_info.h"
 #include "ev_display_mapping.h"
 #include "camera_settings_mgr.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* @k10d process_sensor_readout_event_104ccbe0 @ 0x104ccbe0
  * name: model (proposed by the local model from the decompile, confidence 0.65)

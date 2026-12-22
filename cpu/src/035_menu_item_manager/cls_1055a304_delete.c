@@ -13,6 +13,7 @@
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_alarm.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
 

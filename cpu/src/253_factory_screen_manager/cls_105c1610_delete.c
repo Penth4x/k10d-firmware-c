@@ -14,6 +14,7 @@
 #include "rtos_event_flag.h"
 #include "object_base.h"
 #include "rtos_msg_task.h"
+#include "shooting_mode_ctx_ops.h"
 
 void cls_105c1610_delete(cls_105c1610 *param_1,uint param_2)
 

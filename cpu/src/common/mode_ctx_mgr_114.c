@@ -14,6 +14,7 @@
 #include "rtos_mailbox.h"
 #include "script_runner_mgr.h"
 #include "script_runner_task.h"
+#include "shooting_mode_ctx_ops.h"
 
 /* @k10d FUN_1042fe0a @ 0x1042fe0a
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 8 bytes)
