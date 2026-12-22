@@ -4316,6 +4316,7 @@ void compute_ratio_of_three_arrays(uint32_t param_1,ushort *param_2,ushort *para
 void populate_struct_from_sources(uint32_t param_1,int param_2,ushort *param_3,ushort *param_4,int param_5,
                  int param_6);
 void copy_two_point_arrays_to_struct(uint32_t param_1,uint16_t *param_2,uint16_t *param_3,uint16_t param_4,
+                 int param_5);
 void cls_105f91c0_delete_3(int param_1,uint param_2);
 void alloc_or_zero_16_byte_block(uint32_t *param_1);
 void free_heap_if_flag_set_104ef02e(int param_1,uint param_2);
@@ -4612,7 +4613,6 @@ void call_three_helpers_with_params(uint32_t param_1,char *param_2);
 uint32_t build_and_send_message(uint32_t param_1,uint param_2);
 void build_path_with_slash(uint32_t param_1,char *param_2);
 uint clamp_value_to_range(int param_1);
-                 int param_5);
 void write_struct_fields_to_target_1052d6d8(int param_1);
 uint32_t invoke_virtual_slot_3_with_arg_16(int param_1);
 void send_thirty_three_bytes_1052d880(int param_1,int param_2);
