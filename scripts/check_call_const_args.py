@@ -677,28 +677,35 @@ def _callee_info_batch(stock_bin, vas_lens, nproc=32):
     return res
 
 def _load_proto_info():
+    import glob
     info = {}
-    for line in open(os.path.join(ROOT, 'cpu/include/funcs.h'), errors='replace'):
-        m = re.match(r'^[^/]*?\b([A-Za-z_]\w*)\s*\(([^)]*)\)\s*;', line.strip())
-        if not m: continue
-        nm, args = m.group(1), m.group(2).strip()
-        if not args or args == 'void': info[nm] = (0, [])
-        else:
-            parts = []; depth = 0; cur = []
-            for ch in args:
-                if ch == '(': depth += 1; cur.append(ch)
-                elif ch == ')': depth -= 1; cur.append(ch)
-                elif ch == ',' and depth == 0: parts.append(''.join(cur).strip()); cur = []
-                else: cur.append(ch)
-            if cur: parts.append(''.join(cur).strip())
-            widths = []
-            for p in parts:
-                pl = p.lower()
-                if '*' in pl: widths.append(32)
-                elif any(x in pl for x in ('uint8_t', 'int8_t', 'byte', 'char', 'bool')): widths.append(8)
-                elif any(x in pl for x in ('uint16_t', 'int16_t', 'ushort', 'short')): widths.append(16)
-                else: widths.append(32)
-            info[nm] = (len(parts), widths)
+    hdrs = [os.path.join(ROOT, 'cpu/include/funcs.h')] + sorted(
+        p for p in glob.glob(os.path.join(ROOT, 'cpu/include/*.h'))
+        if os.path.basename(p) != 'funcs.h'
+    )
+    for hp in hdrs:
+        for line in open(hp, errors='replace'):
+            m = re.match(r'^[^/]*?\b([A-Za-z_]\w*)\s*\(([^)]*)\)\s*;', line.strip())
+            if not m: continue
+            nm, args = m.group(1), m.group(2).strip()
+            if nm in info: continue
+            if not args or args == 'void': info[nm] = (0, [])
+            else:
+                parts = []; depth = 0; cur = []
+                for ch in args:
+                    if ch == '(': depth += 1; cur.append(ch)
+                    elif ch == ')': depth -= 1; cur.append(ch)
+                    elif ch == ',' and depth == 0: parts.append(''.join(cur).strip()); cur = []
+                    else: cur.append(ch)
+                if cur: parts.append(''.join(cur).strip())
+                widths = []
+                for p in parts:
+                    pl = p.lower()
+                    if '*' in pl: widths.append(32)
+                    elif any(x in pl for x in ('uint8_t', 'int8_t', 'byte', 'char', 'bool')): widths.append(8)
+                    elif any(x in pl for x in ('uint16_t', 'int16_t', 'ushort', 'short')): widths.append(16)
+                    else: widths.append(32)
+                info[nm] = (len(parts), widths)
     return info
 
 def _arg_label(idx):
@@ -718,9 +725,17 @@ def main():
 
     stock_at = {}
     sname = {}
+    va_to_cname = {}
     for nm, va, p in k10d_headers.all_entries():
         stock_at[nm] = (va, os.path.relpath(p, ROOT))
         sname[va] = nm
+    for cf in k10d_headers.all_c_functions():
+        if cf.c_name:
+            va_to_cname[cf.orig_va] = cf.c_name
+            if cf.c_name not in stock_at:
+                stock_at[cf.c_name] = (cf.orig_va, os.path.relpath(cf.path, ROOT))
+        if cf.orig_va not in sname and cf.c_name:
+            sname[cf.orig_va] = cf.c_name
 
     rom = open(args.stock, 'rb').read()
     sorted_vas = sorted(sname.keys())
@@ -845,6 +860,7 @@ def main():
         return v & 0xffffffff
 
     findings = []
+    cand_va_set = {va for va, _ in cand_addrs}
     for n in names:
         path = stock_at[n][1]
         s_by_t = collections.defaultdict(list)
@@ -852,12 +868,17 @@ def main():
         for ipc, tgt, a in S[n]:
             if tgt is not None: s_by_t[tgt].append(a)
         for ipc, tgt, a in C[n]:
-            if tgt is not None: c_by_t[back.get(tgt, tgt)].append(a)
+            if tgt is not None:
+                if tgt in back:
+                    c_by_t[back[tgt]].append(a)
+                elif tgt not in cand_va_set:
+                    c_by_t[tgt].append(a)
 
         for tgt in sorted(set(s_by_t) & set(c_by_t)):
             rmask, nstk = cinfo.get(tgt, (0, 0))
             cname = sname.get(tgt, f'0x{tgt:08x}')
-            na, widths = pinfo.get(cname, (8, [32]*8))
+            alt_nm = va_to_cname.get(tgt)
+            na, widths = pinfo.get(alt_nm, pinfo.get(cname, (8, [32]*8)))
             idxs = [ri for ri in range(min(4, na)) if (rmask & (1 << ri))] + [4 + si for si in range(nstk)]
             for idx in idxs:
                 w = widths[idx] if idx < len(widths) else 32
