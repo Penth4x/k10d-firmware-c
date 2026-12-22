@@ -19,6 +19,7 @@
 #include "rtos_task.h"
 #include "exif_subsystem_facade.h"
 #include "storage_subsystem.h"
+#include "settings_core_ops_e.h"
 
 bool initialize_object_from_source_1047aae8(void *param_1,uint32_t *param_2)
 

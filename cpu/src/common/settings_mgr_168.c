@@ -17,6 +17,7 @@
 #include "sd_dir_find.h"
 #include "fat_geom_req.h"
 #include "settings_core_ops_d.h"
+#include "settings_core_ops_e.h"
 
 /* @k10d alloc_heap_block_pool2 @ 0x1047c578
  * name: unnamed (no name assigned (model abstained or not yet seen))

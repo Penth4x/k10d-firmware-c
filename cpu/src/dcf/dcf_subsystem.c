@@ -11,6 +11,7 @@
 #include "dcf_req_router.h"
 #include "dcf_ext_registry.h"
 #include "dcf_subsystem.h"
+#include "settings_core_ops_e.h"
 
 /* @k10d dcf_subsystem_get_instance @ 0x1047d890
  * name: unnamed (no name assigned (model abstained or not yet seen))

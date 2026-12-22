@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_e.h"
 
 void call_helper_with_second_field_1047a6be(int param_1, uint32_t param_x1, uint32_t param_x2)
 {

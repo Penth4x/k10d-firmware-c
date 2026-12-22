@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_e.h"
 
 uint32_t allocate_and_init_buffer_1047a664(int param_1)
 

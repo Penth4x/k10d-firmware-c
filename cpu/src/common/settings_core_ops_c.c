@@ -17,6 +17,7 @@
 #include "settings_core_ops_a.h"
 #include "settings_core_ops_b.h"
 #include "settings_core_ops_d.h"
+#include "settings_core_ops_e.h"
 
 /* @k10d copy_four_bytes_from_source @ 0x10475f86
  * name: unnamed (no name assigned (model abstained or not yet seen))

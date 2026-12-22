@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_e.h"
 
 uint32_t call_two_helpers_and_combine(int param_1,uint32_t param_2)
 

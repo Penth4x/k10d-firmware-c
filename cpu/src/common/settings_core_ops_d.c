@@ -15,6 +15,7 @@
 #include "settings_core_ops_a.h"
 #include "settings_core_ops_b.h"
 #include "settings_core_ops_c.h"
+#include "settings_core_ops_e.h"
 
 /* @k10d free_if_flag_set_10476f02 @ 0x10476f02
  * name: unnamed (no name assigned (model abstained or not yet seen))

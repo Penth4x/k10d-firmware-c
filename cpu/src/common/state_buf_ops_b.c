@@ -18,6 +18,7 @@
 #include "event_node_ops_a.h"
 #include "runtime_list_ops.h"
 #include "settings_core_ops_d.h"
+#include "settings_core_ops_e.h"
 
 /* @k10d init_buffer_pool_context @ 0x104e452e
  * name: unnamed (no name assigned (model abstained or not yet seen))

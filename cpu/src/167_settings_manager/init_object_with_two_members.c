@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "storage_subsystem.h"
 #include "sdfs_locked.h"
+#include "settings_core_ops_e.h"
 
 uint32_t init_object_with_two_members(void *param_1)
 
