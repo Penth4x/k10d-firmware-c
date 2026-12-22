@@ -209,15 +209,27 @@ def _extend_stock_extent(data: bytes, sva: int, init_len: int, sorted_vas: list,
     """
     end = sva + init_len
     cap = sva + 0x2000
-    # Unconditional 8-byte `ldi:32 #imm, rN; jmp @rN` jump thunk at sva+0
-    # (e.g. Ghidra-split switch-case return thunks 0x104d0b1c/0x104d0b6c jumping
-    # to shared epilogue 0x104d105a): control leaves unconditionally at sva+8 and
-    # NEVER falls through into adjacent switch cases [sva+8, imm).
+    # Unconditional jump/branch thunks & switch-case return arms at sva+0
+    # (e.g. 0x104d0b6c `ldi:32; jmp @r12` [8B], 0x104d0e50 `ldi:32; jmp:d @r12; ldi:8` [10B],
+    # 0x104d0f8e `bra:d epilogue; ldi:8` [4B] inside dispatch_settings_ui_command):
+    # control leaves unconditionally at the end of the thunk (plus delay slot) and
+    # NEVER falls through into adjacent switch cases. For bra/bra:d, only cap when
+    # the branch target lies outside [sva, end) so an entry branch into the function's
+    # own body is never truncated.
     off0 = sva - base
-    if 0 <= off0 and off0 + 8 <= len(data):
+    if 0 <= off0 and off0 + 2 <= len(data):
         hi0, lo0 = data[off0], data[off0 + 1]
-        if hi0 == 0x9F and (lo0 & 0xF0) == 0x80 and data[off0 + 6] == 0x97 and data[off0 + 7] == (lo0 & 0x0F):
-            return 8
+        if hi0 == 0x9F and (lo0 & 0xF0) == 0x80 and off0 + 8 <= len(data):
+            reg0 = lo0 & 0x0F
+            if data[off0 + 6] == 0x97 and data[off0 + 7] == reg0:
+                return 8
+            if data[off0 + 6] == 0x9F and data[off0 + 7] == reg0 and off0 + 10 <= len(data):
+                return 10
+        if hi0 in (0xE0, 0xF0):
+            disp = lo0 if lo0 < 128 else lo0 - 256
+            btgt = sva + 2 + disp * 2
+            if btgt < sva or btgt >= end:
+                return 4 if hi0 == 0xF0 else 2
     while True:
         off = sva - base
         eoff = min(end - base, len(data))
@@ -775,7 +787,40 @@ def run_self_test(repo: Path):
     # Negative control: genuine tail-call to real prologue fn 0x104d0bdc MUST still be reported
     assert _scan_ldi32_fn_refs(bytes(th_rom), 0x104D0BE4, 8, {0x104D0BDC}, base=0x104D0B6C) == {0x104D0BDC}
 
-    print("check_call_targets --self-test: PASS (15/15: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B jump-thunk & shared-epilogue guard)")
+    # 16. Delayed 10B jump-thunk (`ldi:32; jmp:d; <slot>`, e.g. 0x104d0e50) and
+    #     out-of-range 4B `bra:d` return-arm (e.g. 0x104d0f8e -> 0x104d1064) guards,
+    #     plus negative controls: (a) `bra:d` targeting inside own body MUST NOT cap;
+    #     (b) 10B `jmp:d` tail-call to real prologue fn MUST still report that target.
+    dth_rom = bytearray(0x90)
+    # +0x00 (0x104d0e50): ldi:32 0x104d0ec0, r12; jmp:d @r12; ldi:8 0x82, r8 (10B)
+    dth_rom[0x00:0x0A] = bytes([0x9F, 0x8C, 0x10, 0x4D, 0x0E, 0xC0, 0x9F, 0x0C, 0xC8, 0x28])
+    # +0x0A: unrelated switch case calling 0x1046c7dc
+    dth_rom[0x0A:0x12] = bytes([0x9F, 0x8C, 0x10, 0x46, 0xC7, 0xDC, 0x97, 0x1C])
+    # +0x20 (0x104d0e70): bra:d +0x4e -> 0x104d0ec0 (outside [0x20, 0x40)); ldi:8 0x83, r8 (4B)
+    dth_rom[0x20:0x24] = bytes([0xF0, 0x27, 0xC8, 0x38])
+    dth_rom[0x24:0x2C] = bytes([0x9F, 0x8C, 0x10, 0x46, 0xC7, 0xDC, 0x97, 0x1C])
+    # +0x40 (0x104d0e90): bra:d +6 -> 0x104d0e98 (INSIDE own body [0x40, 0x60))
+    dth_rom[0x40:0x44] = bytes([0xF0, 0x03, 0x9F, 0xA0])
+    dth_rom[0x48:0x50] = bytes([0x9F, 0x8C, 0x10, 0x46, 0xC7, 0xDC, 0x97, 0x1C])
+    # +0x60 (0x104d0eb0): real 10B tail-call `ldi:32 0x104d0ed0, r12; jmp:d @r12; ldi:8 1, r4`
+    dth_rom[0x60:0x6A] = bytes([0x9F, 0x8C, 0x10, 0x4D, 0x0E, 0xD0, 0x9F, 0x0C, 0xC0, 0x14])
+    # +0x70 (0x104d0ec0): shared epilogue (`mov r8,r4; ldm1; leave; ret`)
+    dth_rom[0x70:0x78] = bytes([0x8B, 0x84, 0x8D, 0x0F, 0x9F, 0x90, 0x97, 0x20])
+    # +0x80 (0x104d0ed0): real prologue fn (`st rp,@-r15; ret`)
+    dth_rom[0x80:0x84] = bytes([0x17, 0x81, 0x97, 0x20])
+    dth_svas = [0x104D0E50, 0x104D0E70, 0x104D0E90, 0x104D0EB0, 0x104D0EC0, 0x104D0ED0]
+    assert _extend_stock_extent(bytes(dth_rom), 0x104D0E50, 0x20, dth_svas, base=0x104D0E50) == 10
+    assert _scan_ldi32_fn_refs(bytes(dth_rom), 0x104D0E50, 10, {0x1046C7DC, 0x104D0EC0}, base=0x104D0E50) == set()
+    assert _extend_stock_extent(bytes(dth_rom), 0x104D0E70, 0x20, dth_svas, base=0x104D0E50) == 4
+    assert _scan_ldi32_fn_refs(bytes(dth_rom), 0x104D0E70, 4, {0x1046C7DC, 0x104D0EC0}, base=0x104D0E50) == set()
+    # Negative control (a): intra-body bra:d MUST keep full 0x20 extent and still see 0x1046c7dc
+    assert _extend_stock_extent(bytes(dth_rom), 0x104D0E90, 0x20, dth_svas, base=0x104D0E50) == 0x20
+    assert _scan_ldi32_fn_refs(bytes(dth_rom), 0x104D0E90, 0x20, {0x1046C7DC}, base=0x104D0E50) == {0x1046C7DC}
+    # Negative control (b): real 10B jmp:d tail-call to real prologue fn MUST still report 0x104d0ed0
+    assert _extend_stock_extent(bytes(dth_rom), 0x104D0EB0, 0x10, dth_svas, base=0x104D0E50) == 10
+    assert _scan_ldi32_fn_refs(bytes(dth_rom), 0x104D0EB0, 10, {0x104D0ED0}, base=0x104D0E50) == {0x104D0ED0}
+
+    print("check_call_targets --self-test: PASS (16/16: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards)")
     return 0
 
 
