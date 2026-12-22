@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "dma_channel_driver.h"
 #include "nor_flash_ops.h"
 #include "camera_model_info.h"
 #include "calendar_date.h"
@@ -2092,7 +2093,7 @@ int svc_sdram_dma_verify_test(ServiceCtrl *self)
 
   src_size = 0x100000;
   result_ptr = dst_buf;
-  compare_ok = split_copy_by_alignment(dma_cfg, (uint)src_buf, (uint)dst_buf, 0x100000);
+  compare_ok = dma_channel_memcpy_sync((DmaChannelDriver *)(uintptr_t)dma_cfg, (uint32_t)(uintptr_t)src_buf, (uint32_t)(uintptr_t)dst_buf, 0x100000U);
   elapsed_ptr = (void *)(uintptr_t)rtc_clock_elapsed_ms(clock, _cfg_10.auStack_10);
 
   if (compare_ok == 0) {

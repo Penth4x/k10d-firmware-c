@@ -3631,11 +3631,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0cd0_delete
+	.DATA.L	_dma_channel_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10441b5e
+	.DATA.L	_dma_channel_driver_vslot2_ret1
 	.DATA.L	0x00000000
-	.DATA.L	_return_zero_stub_10441b62
+	.DATA.L	_dma_channel_driver_vslot3_ret0
 	.SECTION	VT_105a0d28, CONST, LOCATE=0x105a0d28
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

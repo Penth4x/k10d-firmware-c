@@ -8078,13 +8078,13 @@
 	.SECTION	FP_105a0c70, CONST, LOCATE=0x105a0c70
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0cf4, CONST, LOCATE=0x105a0cf4
-	.DATA.L	_empty_stub_10441b66
+	.DATA.L	_dma_channel_driver_vslot_noop_10441b66
 	.SECTION	FP_105a0cfc, CONST, LOCATE=0x105a0cfc
-	.DATA.L	_osdc_sub_isr_vec56
+	.DATA.L	_dma_channel_driver_handle_irq
 	.SECTION	FP_105a0d0c, CONST, LOCATE=0x105a0d0c
-	.DATA.L	_cls_105a0cd0_delete
+	.DATA.L	_dma_channel_driver_delete
 	.SECTION	FP_105a0d14, CONST, LOCATE=0x105a0d14
-	.DATA.L	_osdc_sub_isr_vec56
+	.DATA.L	_dma_channel_driver_handle_irq
 	.SECTION	FP_105a0d1c, CONST, LOCATE=0x105a0d1c
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0d24, CONST, LOCATE=0x105a0d24

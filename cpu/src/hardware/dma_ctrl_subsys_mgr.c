@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "object_base.h"
 #include "dma_ctrl_subsys_mgr.h"
+#include "dma_channel_driver.h"
 
 static inline uint32_t drv_vcall_init(ServiceBase *drv)
 {
@@ -48,32 +49,32 @@ DmaCtrlSubsysMgr *dma_ctrl_subsys_mgr_get_instance(void)
  * @end */
 uint32_t dma_ctrl_subsys_mgr_init_channels(DmaCtrlSubsysMgr *self)
 {
-    uint32_t cfg[11];
+    DmaChannelInitCfg cfg;
     ServiceBase *drv;
     uint32_t ret = 0U;
     uint32_t i;
 
-    alloc_and_zero_struct_1044223e(cfg);
+    dma_channel_init_cfg_new(&cfg);
     for (i = 0U; i < 4U; i++) {
         uint32_t base = 0xd00U + (i * 0x20U);
-        cfg[0]  = base + 0x00U;
-        cfg[1]  = base + 0x02U;
-        cfg[2]  = base + 0x04U;
-        cfg[3]  = base + 0x08U;
-        cfg[4]  = base + 0x0cU;
-        cfg[5]  = base + 0x10U;
-        cfg[6]  = base + 0x14U;
-        cfg[7]  = base + 0x18U;
-        cfg[8]  = base + 0x1cU;
-        cfg[9]  = 0x9cU + i;
-        cfg[10] = 0x27U + i;
-        drv = (ServiceBase *)(void *)cls_105a0cd0_new((cls_105a0cd0 *)0, cfg);
+        cfg.reg_ctrl0      = base + 0x00U;
+        cfg.reg_status     = base + 0x02U;
+        cfg.reg_ctrl1      = base + 0x04U;
+        cfg.reg_src_addr   = base + 0x08U;
+        cfg.reg_dst_addr   = base + 0x0cU;
+        cfg.reg_src_stride = base + 0x10U;
+        cfg.reg_dst_stride = base + 0x14U;
+        cfg.reg_count      = base + 0x18U;
+        cfg.reg_1c         = base + 0x1cU;
+        cfg.service_id     = 0x9cU + i;
+        cfg.irq_vec        = 0x27U + i;
+        drv = (ServiceBase *)(void *)dma_channel_driver_new((DmaChannelDriver *)0, &cfg);
         self->channels[i] = drv;
         if (drv != (ServiceBase *)0) {
             ret = drv_vcall_init(drv);
         }
     }
-    free_if_flag_set_10442282(cfg, 2U);
+    dma_channel_init_cfg_delete(&cfg, 2U);
     return ret;
 }
 
