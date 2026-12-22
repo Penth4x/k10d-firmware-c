@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "camera_mode_ops_a.h"
 uint32_t return_0_stub_104ea180(void)
 
 {
