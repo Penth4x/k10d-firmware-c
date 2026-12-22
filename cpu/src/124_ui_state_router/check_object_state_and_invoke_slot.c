@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_event_ops.h"
 
 uint32_t check_object_state_and_invoke_slot(uint32_t param_1,int *param_2)
 

@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "media_drive_mgr.h"
 #include "media_drive_client.h"
+#include "mode_event_ops.h"
 
 /* @k10d media_drive_mgr_new @ 0x104983ca
  * name: verified (structural evidence: heap_alloc(0xc) when NULL; stores vtable 0x105b55d4; returns param_1)

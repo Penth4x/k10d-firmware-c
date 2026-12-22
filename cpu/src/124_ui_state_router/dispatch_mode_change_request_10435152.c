@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_state_ops.h"
+#include "mode_event_ops.h"
 
 uint32_t dispatch_mode_change_request_10435152(uint32_t param_1,void *param_2,int param_3)
 

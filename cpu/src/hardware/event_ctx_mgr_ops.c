@@ -10,6 +10,7 @@
 #include "mode_state_ops.h"
 #include "ae_register_writer_ops.h"
 #include "event_ctx_mgr_ops.h"
+#include "mode_event_ops.h"
 
 /* @k10d FUN_10432dce @ 0x10432dce
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 14 bytes)

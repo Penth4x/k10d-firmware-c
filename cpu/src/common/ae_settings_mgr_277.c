@@ -17,6 +17,7 @@
 #include "cpucom_cam_ctrl.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_channel_mgr.h"
+#include "mode_event_ops.h"
 
 /* @k10d FUN_1051db2e @ 0x1051db2e
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 228 bytes)
