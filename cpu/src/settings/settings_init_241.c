@@ -6,6 +6,7 @@
 #include "gui_rect.h"
 #include "exif_tag_entry.h"
 #include "exif_ifd_table.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d cls_105b989c_new @ 0x104cf6e4
  * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x105b989c; returns param_1)

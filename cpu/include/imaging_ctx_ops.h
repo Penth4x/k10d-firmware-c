@@ -1,0 +1,61 @@
+#ifndef K10D_IMAGING_CTX_OPS_H
+#define K10D_IMAGING_CTX_OPS_H
+
+#include <stdbool.h>
+#include <stdint.h>
+
+/*
+ * #219 ImagingCtxOps (47 imaging/EXIF/settings context helpers from 237_/240_/244_): clean Phase-A consolidation
+ * Consolidated from 237_menu_settings_manager, 240_menu_event_system, 244_menu_context_builder (47 functions).
+ * VA range: 0x104ccbe0..0x104d3c50.
+ */
+
+void process_sensor_readout_event_104ccbe0(int param_1);
+void process_sensor_readout_event_104cd384(int param_1);
+void process_sensor_readout_buffers(int param_1);
+uint32_t configure_sensor_readout_params_104ce0a4(int param_1);
+void write_params_and_table_to_device(int param_1);
+uint32_t get_or_create_singleton_104ce316(void);
+void allocate_and_init_subobject_104ce348(cls_105b9634 *param_1);
+uint32_t invoke_virtual_slot_two_with_zero_104ce38c(cls_105b9634 *param_1);
+void release_child_object_slot4_104ce3aa(cls_105b9634 *param_1);
+void call_helper_with_offset_arg_104ce3f0(cls_105b9634 *param_1);
+cls_1059e380 * cls_105b9634_new(cls_105b9634 *param_1);
+void cls_105b9634_delete(cls_105b9634 *param_1,uint param_2);
+uint return_min_of_two_104ce48e(uint param_1,uint param_2);
+int alloc_and_init_small_object(void *param_1);
+void destroy_and_maybe_free_object(void *param_1,uint param_2);
+uint32_t combine_two_helper_results(void *param_1,int r5_in,uint32_t r6_in);
+uint call_helper_with_three_args_104ce518(int r4_in,int r5_in,uint32_t r6_in);
+uint32_t get_field_if_flag_set(int param_1);
+uint compute_division_ratio(int param_1,int param_2,int param_3);
+uint ceil_divide_by_field_size(int param_1,int param_2);
+void alloc_zeroed_struct_104ce600(uint32_t *param_1);
+void free_if_flag_set_104ce624(void *param_1,uint param_2);
+void cls_105b9664_delete(int param_1,uint param_2);
+uint8_t FUN_104ce65e(int param_1);
+void cls_105b9734_new(cls_105b9734 *param_1);
+void reset_vtable_and_free_if_flagged_104cee74(void *param_1,uint param_2);
+uint traverse_tree_with_virtual_handlers(int param_1,int param_2,int param_3,uint32_t param_4);
+uint32_t * cls_105b979c_new(uint32_t *param_1);
+void cls_105b979c_delete(cls_105b979c *param_1,uint param_2);
+uint32_t init_object_fields_with_helpers_104cf056(cls_105b979c *param_1);
+uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t param_2,void *param_3,void *param_4);
+void invoke_virtual_slot_on_nested_object_104cf21e(cls_105b979c *param_1);
+bool store_value_and_set_flag_104cf23a(int param_1,void *param_2,int param_3);
+void poll_display_state_and_dispatch(cls_105b979c *param_1);
+void register_menu_item_with_status_104cf4e6(int param_1,int param_2);
+void build_and_send_two_param_message(int param_1,int param_2);
+void call_helper_and_set_flag_104cf6c8(int *param_1,uint16_t param_2);
+uint32_t dispatch_command_by_type_byte(cls_105b9e6c *param_1,uint32_t param_2,int param_3);
+uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2);
+uint32_t build_settings_output_array(int param_1,int *param_2);
+uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint param_4);
+uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int param_3);
+uint32_t compute_and_store_setting_value_104d3a8a(int param_1,uint param_2);
+uint32_t compute_and_store_setting_value_104d3af8(int param_1,uint param_2);
+uint32_t return_constant_0x81(uint32_t param_x0, uint32_t param_x1);
+uint32_t write_setting_entry_with_index(int param_1,uint param_2,uint32_t param_3,uint32_t param_4,uint param_5);
+uint32_t write_setting_by_index_and_value(int param_1,uint param_2);
+
+#endif /* K10D_IMAGING_CTX_OPS_H */

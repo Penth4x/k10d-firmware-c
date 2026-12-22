@@ -21,6 +21,7 @@
 #include "gui_component.h"
 #include "ui_screen_base.h"
 #include "gui_container.h"
+#include "imaging_ctx_ops.h"
 
 /* WARNING: Instruction at (ram,0x10374548) overlaps instruction at (ram,0x10374546)
     */

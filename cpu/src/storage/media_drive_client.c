@@ -7,6 +7,7 @@
 #include "media_drive_client.h"
 #include "fat_drive_desc.h"
 #include "media_root_mgr.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d media_drive_client_new @ 0x10498616
  * name: verified (structural evidence: heap_alloc(0x20) when NULL; stores vtable 0x105b55bc; returns param_1)

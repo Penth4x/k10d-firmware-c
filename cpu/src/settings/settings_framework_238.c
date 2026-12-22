@@ -14,6 +14,7 @@
 #include "exif_write_task.h"
 #include "exif_write_subsystem.h"
 #include "exif_file_mgr.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d cls_105b9664_new @ 0x104ce670
  * name: verified (structural evidence: heap_alloc(0x2c) when NULL; stores vtable 0x105b9664; returns param_1)

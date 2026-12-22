@@ -13,6 +13,7 @@
 #include "exif_image_reader_base.h"
 #include "exif_photo_info.h"
 #include "raw_tiff_reader.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d raw_tiff_reader_new @ 0x10499a2e
  * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105b5694; returns param_1)

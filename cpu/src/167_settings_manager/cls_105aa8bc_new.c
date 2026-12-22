@@ -17,6 +17,7 @@
 #include "dcf_req_handler.h"
 #include "fat_dev_ctx.h"
 #include "fat_drive_desc.h"
+#include "imaging_ctx_ops.h"
 
 uint32_t * cls_105aa8bc_new(uint32_t *param_1)
 

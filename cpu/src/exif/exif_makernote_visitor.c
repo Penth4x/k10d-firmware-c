@@ -4,6 +4,7 @@
 #include "funcs.h"
 #include "exif_tag_entry.h"
 #include "exif_makernote_visitor.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d exif_tag_visitor_base_new @ 0x1049b30c
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105b57dc; returns param_1)

@@ -25,6 +25,7 @@
 #include "fat_drive_desc.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
+#include "imaging_ctx_ops.h"
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */

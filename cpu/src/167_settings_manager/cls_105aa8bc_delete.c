@@ -17,6 +17,7 @@
 #include "dcf_req_handler.h"
 #include "fat_dev_ctx.h"
 #include "fat_drive_desc.h"
+#include "imaging_ctx_ops.h"
 
 void cls_105aa8bc_delete(cls_105aa8bc *param_1, uint param_2)
 

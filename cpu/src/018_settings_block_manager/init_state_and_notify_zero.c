@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "imaging_ctx_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_state_and_notify_zero(void)

@@ -8,6 +8,7 @@
 #include "exif_tag_entry.h"
 #include "exif_photo_info.h"
 #include "exif_tag_parser.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d exif_tag_parser_new @ 0x10498b68
  * name: verified (structural evidence: heap_alloc(0x18) when NULL; stores vtable 0x105b55fc; returns param_1)

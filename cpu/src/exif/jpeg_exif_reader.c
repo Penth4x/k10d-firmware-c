@@ -13,6 +13,7 @@
 #include "exif_image_reader_base.h"
 #include "exif_photo_info.h"
 #include "jpeg_exif_reader.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d jpeg_exif_reader_new @ 0x10498f5a
  * name: verified (structural evidence: heap_alloc(0x54) when NULL; stores vtable 0x105b5628; returns param_1)

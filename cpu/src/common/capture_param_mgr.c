@@ -22,6 +22,7 @@
 #include "exif_makernote_visitor.h"
 #include "exif_tag_entry.h"
 #include "calendar_date.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d copy_structured_buffer_blocks @ 0x10530e4a
  * name: unnamed (no name assigned (model abstained or not yet seen))

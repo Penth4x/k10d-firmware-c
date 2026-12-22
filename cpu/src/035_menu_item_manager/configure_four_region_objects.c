@@ -23,6 +23,7 @@
 #include "lib911_fcmp.h"
 #include "ui_screen_base.h"
 #include "runtime_lib_ops.h"
+#include "imaging_ctx_ops.h"
 
 void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src_region_a,uint32_t *src_region_b,
                  uint32_t *src_region_c)

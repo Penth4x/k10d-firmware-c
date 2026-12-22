@@ -7,6 +7,7 @@
 #include "ae_settings_calc_driver.h"
 #include "exif_photo_info.h"
 #include "tiff_ifd_tag_parser.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d tiff_ifd_tag_parser_new @ 0x1049956a
  * name: verified (structural evidence: heap_alloc(0x1c) when NULL; stores vtable 0x105b5668; returns param_1)

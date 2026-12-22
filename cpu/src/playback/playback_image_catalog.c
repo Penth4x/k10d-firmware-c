@@ -30,6 +30,7 @@
 #include "async_listener_slot.h"
 #include "sensor_pipeline_ops.h"
 #include "config_mgr_ops.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d playback_catalog_instance @ 0x104bcd88
  * name: unnamed (no name assigned (model abstained or not yet seen))

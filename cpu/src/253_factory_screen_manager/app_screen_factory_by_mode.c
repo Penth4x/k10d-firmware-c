@@ -18,6 +18,7 @@
 #include "mode_ctrl_subsys_mgr.h"
 #include "usb_subsystem.h"
 #include "service_menu_mgr.h"
+#include "imaging_ctx_ops.h"
 
 void * app_screen_factory_by_mode(int param_1,int param_2,int param_3)
 

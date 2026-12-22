@@ -19,6 +19,7 @@
 #include "gui_point.h"
 #include "gui_rect.h"
 #include "runtime_lib_ops.h"
+#include "imaging_ctx_ops.h"
 
 void configure_three_object_regions(void *param_1)
 

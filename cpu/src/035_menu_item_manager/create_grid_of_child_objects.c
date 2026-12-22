@@ -22,6 +22,7 @@
 #include "gui_component.h"
 #include "ui_screen_base.h"
 #include "gui_container.h"
+#include "imaging_ctx_ops.h"
 
 void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *param_3,void *param_4)
 

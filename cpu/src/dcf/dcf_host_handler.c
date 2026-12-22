@@ -14,6 +14,7 @@
 #include "fat_drive_desc.h"
 #include "settings_snapshot.h"
 #include "dcf_host_handler.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d dcf_host_handler_new @ 0x1047ca90
  * name: verified (structural evidence: heap_alloc(0x64) when NULL; stores vtable 0x105aaa50; returns param_1)
