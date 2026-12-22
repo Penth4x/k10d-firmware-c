@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "shooting_param_mgr.h"
+#include "usb_event_task.h"
 #include "rtos_task.h"
 #include "usb_device_facade.h"
 #include "settings_snapshot.h"

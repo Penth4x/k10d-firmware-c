@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_device_mgr.h"
 #include "usb_ep0_pipe.h"
 #include "usb_msc_data_pipe.h"
 #include "usb_ptp_data_pipe.h"

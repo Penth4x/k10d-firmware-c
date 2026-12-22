@@ -16,4 +16,9 @@ _Static_assert(offsetof(UsbPipeBase, vtable) == 0x00, "UsbPipeBase.vtable");
 void usb_pipe_base_new(UsbPipeBase *self);
 void usb_pipe_base_delete(UsbPipeBase *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+void cls_105b7ee0_new(cls_105b7ee0 *param_1);
+void reset_vtable_and_free_if_flagged_104b2852(cls_105b7ee0 *param_1, uint param_2);
+
 #endif /* K10D_USB_PIPE_BASE_H */

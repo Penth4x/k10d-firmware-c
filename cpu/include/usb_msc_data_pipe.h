@@ -44,4 +44,20 @@ uint32_t usb_msc_data_pipe_stall_tx(UsbMscDataPipe *self);
 uint32_t usb_msc_data_pipe_stage_buf(UsbMscDataPipe *self, uint32_t *src, uint32_t len);
 void usb_msc_data_pipe_notify_ctrl(UsbMscDataPipe *self);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7f08 * cls_105b7f38_new(cls_105b7f38 *param_1);
+void cls_105b7f38_delete(cls_105b7f38 *param_1,uint param_2);
+uint32_t query_child_state_flag(cls_105b7f38 *param_1);
+uint32_t check_and_dispatch_event_104b2bb8(int param_1);
+uint32_t process_object_state_transition_104b2c12(int param_1);
+bool lazy_init_field_at_offset_0x18(int param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4);
+bool check_and_set_flag_if_zero_104b2c9a(int param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4);
+uint32_t process_pending_state_transition_104b2cc6(int param_1);
+uint32_t process_state_transition_104b2d26(int param_1);
+uint32_t invoke_virtual_slot_6_and_7(int param_1);
+uint32_t invoke_virtual_slot_8_on_two_objects(int param_1);
+uint32_t store_result_at_offset_0x14_104b2e32(int param_1,uint32_t *param_2,uint32_t param_3);
+void invoke_two_virtual_methods_104b2e54(int *param_1);
+
 #endif /* K10D_USB_MSC_DATA_PIPE_H */

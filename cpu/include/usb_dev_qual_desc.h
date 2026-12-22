@@ -17,4 +17,9 @@ _Static_assert(offsetof(UsbDevQualDesc, base) == 0x00, "UsbDevQualDesc.base");
 UsbDevQualDesc *usb_dev_qual_desc_new(UsbDevQualDesc *self, int speed_idx, uint32_t param_3, int cfg_list);
 void usb_dev_qual_desc_delete(UsbDevQualDesc *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+int cls_105b7e7c_new(cls_105b7e7c *param_1,int param_2,uint32_t param_3,int param_4);
+void cls_105b7e7c_delete(cls_105b7e7c *param_1,uint param_2);
+
 #endif /* K10D_USB_DEV_QUAL_DESC_H */

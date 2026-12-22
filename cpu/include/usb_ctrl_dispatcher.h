@@ -35,4 +35,15 @@ uint32_t usb_ctrl_dispatcher_on_data_done(UsbCtrlDispatcher *self);
 void *usb_ctrl_dispatcher_lookup_req(UsbCtrlDispatcher *self, uint req_code, int dir_in);
 bool usb_ctrl_dispatcher_is_dir_in(UsbCtrlDispatcher *self, byte *setup);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+int * allocate_and_init_six_field_struct(int *param_1);
+void destroy_object_with_two_lists(int *param_1,uint param_2);
+uint32_t release_object_member_and_flag(int param_1);
+uint32_t init_object_and_call_virtual_slot_104b26e4(int param_1,uint32_t param_2);
+uint32_t invoke_object_method_with_three_words(int *param_1);
+uint32_t invoke_virtual_slot_4_104b27c8(int param_1);
+int lookup_value_by_byte_key(int *param_1,uint param_2,int param_3);
+bool test_high_bit_of_byte(void *param_1,byte *param_2);
+
 #endif /* K10D_USB_CTRL_DISPATCHER_H */

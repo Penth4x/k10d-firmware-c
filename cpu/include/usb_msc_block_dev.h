@@ -44,4 +44,22 @@ int usb_msc_block_dev_check_write(UsbMscBlockDev *self, uint32_t lba, uint32_t c
 uint32_t usb_msc_block_dev_check_lba_range(UsbMscBlockDev *self, uint lba, int count);
 uint32_t usb_msc_block_dev_set_power(UsbMscBlockDev *self, int state);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t * alloc_and_init_small_struct_104af372(uint32_t *param_1);
+void free_heap_if_flag_set_104af3ae(int param_1,uint param_2);
+void store_object_and_call_virtual_slot(int *param_1,int param_2);
+uint32_t check_object_state_flag_104af3f0(int *param_1);
+uint32_t set_object_state_flags(int *param_1,int param_2,int param_3);
+uint32_t check_byte_at_offset_0x16(int param_1);
+uint32_t start_async_operation(int *param_1);
+int get_or_init_vtable_slot2(int *param_1);
+int dispatch_virtual_method_with_lock(int *param_1,void *param_2,uint32_t param_3,uint32_t param_4);
+int call_virtual_method_on_object_104af572(int *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4);
+int dispatch_virtual_slot_8_104af5ca(int *param_1,uint32_t param_2,uint32_t param_3);
+uint32_t dispatch_state_based_on_flag_104af61a(int *param_1,uint param_2,int param_3);
+int check_status_or_field_condition(int param_1, uint32_t param_2, uint32_t param_3);
+uint32_t check_range_overlap(void *param_1,uint param_2,int param_3);
+uint32_t invoke_virtual_method_and_store_result(int *param_1,int param_2);
+
 #endif /* K10D_USB_MSC_BLOCK_DEV_H */

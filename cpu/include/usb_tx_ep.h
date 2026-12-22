@@ -41,4 +41,17 @@ void usb_tx_ep_start_xfer(UsbTxEp *self, int *param_2);
 void usb_tx_ep_abort(UsbTxEp *self);
 uint32_t usb_tx_ep_init_table(uint32_t param_1);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7288 * cls_105b7288_new(cls_105b7288 *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+                uint32_t param_5,int param_6,int param_7);
+void cls_105b7288_delete(cls_105b7288 *param_1,uint param_2);
+uint32_t reset_and_unlink_list_nodes(cls_105b7288 *param_1);
+void invoke_virtual_slot_5_and_copy_field_104ac0fe(cls_105b7288 *param_1,int param_2);
+uint32_t evaluate_state_transition_flags(cls_105b7288 *param_1);
+uint32_t set_state_flag_and_dispatch(cls_105b7288 *param_1,int param_2,int *param_3);
+void store_and_dispatch_buffer_update(int param_1,int *param_2);
+void call_seventh_vtable_slot(int param_1);
+uint32_t copy_two_words_to_sram(uint32_t param_1);
+
 #endif /* K10D_USB_TX_EP_H */

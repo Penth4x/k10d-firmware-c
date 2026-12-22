@@ -19,4 +19,11 @@ UsbConfigDesc *usb_config_desc_new(UsbConfigDesc *self, char cfg_idx, uint32_t s
 void usb_config_desc_delete(UsbConfigDesc *self, uint param_2);
 uint usb_config_desc_append_subdescs(UsbConfigDesc *self, int list, uint offset);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+int cls_105b7dfc_new(cls_105b7dfc *param_1,char param_2,uint32_t param_3,int param_4,int param_5,
+                    uint32_t param_6,int param_7,int param_8);
+void cls_105b7dfc_delete(cls_105b7dfc *param_1,uint param_2);
+uint iterate_and_dispatch_byte_records(int *param_1,int param_2,uint param_3);
+
 #endif /* K10D_USB_CONFIG_DESC_H */

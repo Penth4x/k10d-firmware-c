@@ -42,4 +42,18 @@ uint32_t usb_ptp_data_pipe_start_tx(UsbPtpDataPipe *self);
 uint32_t usb_ptp_data_pipe_stage_buf(UsbPtpDataPipe *self, uint32_t *src, uint32_t len);
 void usb_ptp_data_pipe_notify_ctrl(UsbPtpDataPipe *self);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7f08 * cls_105b7f50_new(cls_105b7f50 *param_1);
+void cls_105b7f50_delete(cls_105b7f50 *param_1,uint param_2);
+uint32_t query_child_object_flag(cls_105b7f50 *param_1);
+uint32_t check_and_dispatch_state_change_104b2fb6(int param_1);
+uint32_t check_and_dispatch_state_transition(int param_1);
+bool call_once_if_flag_zero(int param_1,uint32_t param_2,uint32_t param_3);
+bool init_object_if_flag_zero(int param_1,uint32_t param_2,uint32_t param_3);
+uint32_t process_pending_state_transition_104b30dc(int param_1);
+uint32_t process_state_transition_104b3148(int param_1);
+uint32_t store_result_at_offset_0x14_104b31b6(int param_1,uint32_t *param_2,uint32_t param_3);
+void invoke_two_virtual_methods_104b31d8(int *param_1);
+
 #endif /* K10D_USB_PTP_DATA_PIPE_H */

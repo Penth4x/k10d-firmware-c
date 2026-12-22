@@ -24,4 +24,10 @@ void usb_rx_ep_base_delete(UsbRxEpBase *self, uint param_2);
 uint32_t usb_rx_ep_base_set_speed(UsbRxEpBase *self, int param_2);
 uint16_t usb_rx_ep_base_get_max_pkt(UsbRxEpBase *self, int param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7498 * cls_105b7498_new(cls_105b7498 *param_1,int param_2,int param_3);
+void cls_105b7498_delete(cls_105b7498 *param_1,uint param_2);
+uint32_t invoke_virtual_slot_5_104ad21e(cls_105b7498 *param_1,int param_2);
+
 #endif /* K10D_USB_RX_EP_BASE_H */

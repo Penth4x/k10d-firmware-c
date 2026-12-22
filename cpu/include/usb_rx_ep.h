@@ -41,4 +41,17 @@ void usb_rx_ep_start_xfer(UsbRxEp *self, int param_2);
 void usb_rx_ep_abort_and_wait(UsbRxEp *self);
 uint32_t usb_rx_ep_init_table(uint32_t param_1);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b72e0 * cls_105b72e0_new(cls_105b72e0 *param_1,int param_2,uint32_t param_3,uint32_t param_4,
+                uint32_t param_5,int param_6,int param_7);
+void cls_105b72e0_delete(cls_105b72e0 *param_1,uint param_2);
+uint32_t reset_object_state_and_release_refs(cls_105b72e0 *param_1);
+void invoke_virtual_slot_5_and_copy_field_104ac4ee(cls_105b72e0 *param_1,int param_2);
+bool check_and_update_timer_state(cls_105b72e0 *param_1);
+uint32_t dispatch_on_param_two(cls_105b72e0 *param_1,int param_2,uint32_t param_3);
+void update_object_state_and_dispatch_104ac69a(int param_1,int param_2);
+void wait_for_flag_clear_with_timeout(int param_1);
+uint32_t copy_three_words_from_rom(uint32_t param_1);
+
 #endif /* K10D_USB_RX_EP_H */

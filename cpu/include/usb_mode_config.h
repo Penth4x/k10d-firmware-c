@@ -45,4 +45,11 @@ uint32_t usb_mode_config_set_msc_ep(UsbModeConfig *self, uint32_t idx, void *ep)
 uint32_t usb_mode_config_set_ptp_ep(UsbModeConfig *self, uint32_t idx, void *ep);
 uint32_t usb_mode_config_activate(UsbModeConfig *self);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+uint8_t * alloc_and_init_28_byte_struct(uint8_t *param_1,uint8_t param_2,uint8_t param_3,uint8_t param_4);
+void free_heap_if_flag_set_104b3eda(int param_1,uint param_2);
+uint32_t allocate_struct_buffers(byte *param_1);
+void release_three_pointers(int param_1);
+
 #endif /* K10D_USB_MODE_CONFIG_H */

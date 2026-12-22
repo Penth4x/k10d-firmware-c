@@ -23,4 +23,11 @@ void usb_fsm_base_delete(UsbFsmBase *self, uint param_2);
 void usb_fsm_base_reset_and_start(UsbFsmBase *self);
 bool usb_fsm_base_set_state(UsbFsmBase *self, int state);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+void cls_105b7da4_new(cls_105b7da4 *param_1);
+void cls_105b7da4_delete(int param_1,uint param_2);
+void initialize_object_and_call_virtual_slot_2(uint32_t *param_1);
+bool set_flag_and_return_bool(void *param_1,int param_2);
+
 #endif /* K10D_USB_FSM_BASE_H */

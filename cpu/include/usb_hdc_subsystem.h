@@ -22,4 +22,13 @@ void usb_hdc_subsystem_stop(UsbHdcSubsystem *self);
 UsbHdcSubsystem *usb_hdc_subsystem_new(UsbHdcSubsystem *self);
 void usb_hdc_subsystem_delete(UsbHdcSubsystem *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+void * get_or_init_singleton_104ace60(void);
+uint32_t store_and_init_pointer(cls_105b7418 *param_1);
+uint32_t invoke_virtual_slot_one_104aceb4(cls_105b7418 *param_1);
+void release_slot4_resource(cls_105b7418 *param_1);
+cls_1059e380 * cls_105b7418_new(cls_105b7418 *param_1);
+void cls_105b7418_delete(cls_105b7418 *param_1,uint param_2);
+
 #endif /* K10D_USB_HDC_SUBSYSTEM_H */

@@ -22,4 +22,11 @@ void usb_ep_ctrl_reg_delete(UsbEpCtrlReg *self, uint param_2);
 void usb_ep_ctrl_reg_apply_default(UsbEpCtrlReg *self);
 uint32_t usb_ep_ctrl_reg_init_table(uint32_t param_1);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b703c * cls_105b703c_new(cls_105b703c *param_1,int param_2);
+void cls_105b703c_delete(cls_105b703c *param_1,uint param_2);
+void call_helper_with_param_and_field5(uint32_t *param_1);
+uint32_t initialize_sram_pointer_block(uint32_t param_1);
+
 #endif /* K10D_USB_EP_CTRL_REG_H */

@@ -33,4 +33,16 @@ void usb_task_mgr_new(UsbTaskMgr *self);
 void usb_task_mgr_delete(UsbTaskMgr *self, uint param_2);
 void usb_task_mgr_init_vendor_ctx(UsbTaskMgr *self);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t get_sram_buffer_pointer(void);
+void init_object_with_two_ids_104b02ba(int *param_1,uint32_t param_2);
+void invoke_virtual_slot_with_zero(int *param_1, uint32_t param_x1);
+void invoke_virtual_slot_two_and_call_two_helpers(int *param_1);
+void call_single_helper_on_object_104b0406(uint32_t *param_1);
+void forward_params_to_unnamed_callee(uint32_t param_1,void *param_2,void *param_3,int param_4);
+void alloc_and_zero_small_struct_104b046c(uint32_t *param_1);
+void free_heap_if_flag_set_104b0490(int param_1,uint param_2);
+void init_object_with_two_ids_104b04a8(void *param_1);
+
 #endif /* K10D_USB_TASK_MGR_H */

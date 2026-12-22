@@ -91,4 +91,47 @@ void usb_device_task_reset_all(UsbDeviceTask *self);
 void usb_device_task_dispatch_cfg(UsbDeviceTask *self, uint flags);
 void usb_device_task_abort_pipes(UsbDeviceTask *self);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t * cls_105b7f68_new(uint32_t *param_1);
+void cls_105b7f68_delete(cls_105b7f68 *param_1,uint param_2);
+bool allocate_and_init_subobject_104b333a(cls_105b7f68 *param_1);
+uint32_t check_and_invoke_subobject(cls_105b7f68 *param_1);
+void release_object_at_offset_0x44(cls_105b7f68 *param_1);
+void store_value_and_set_flag_104b33fe(cls_105b7f68 *param_1,uint32_t param_2);
+void set_flag_on_nested_object_104b3418(cls_105b7f68 *param_1);
+void set_flag_on_nested_object_104b342e(cls_105b7f68 *param_1);
+void store_value_and_set_flag_104b3446(cls_105b7f68 *param_1,uint32_t param_2);
+void call_helper_and_set_flag_104b3462(cls_105b7f68 *param_1);
+void set_flag_on_nested_object_104b3482(cls_105b7f68 *param_1);
+void set_flag_on_nested_object_104b3496(cls_105b7f68 *param_1);
+void set_flag_on_nested_object_104b34aa(cls_105b7f68 *param_1);
+void set_flag_on_nested_object_104b34be(cls_105b7f68 *param_1);
+void set_flag_on_nested_object_104b34d2(cls_105b7f68 *param_1);
+void set_flag_on_nested_object_104b34e6(cls_105b7f68 *param_1);
+bool call_subobject_if_flag_set(cls_105b7f68 *param_1,uint32_t *param_2,uint32_t param_3);
+void set_flag_on_nested_object_104b352e(cls_105b7f68 *param_1);
+void set_flag_on_nested_object_104b3542(cls_105b7f68 *param_1);
+bool call_subobject_then_set_flag(cls_105b7f68 *param_1,uint32_t *param_2,uint32_t param_3);
+void call_two_object_helpers_104b35ae(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4);
+void release_and_set_flag_on_object_104b35d6(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3,uint8_t param_4);
+void set_flag_on_object_field_104b35fe(cls_105b7f68 *param_1);
+void set_flag_on_object_field_104b3614(cls_105b7f68 *param_1);
+void call_two_object_helpers_104b362a(cls_105b7f68 *param_1, uint32_t, uint32_t);
+void release_and_set_flag_on_object_104b3652(cls_105b7f68 *param_1, uint32_t, uint32_t);
+void store_value_and_set_flag_104b367a(cls_105b7f68 *param_1,uint32_t param_2);
+void set_flag_on_object_field_104b3696(cls_105b7f68 *param_1);
+void store_two_values_and_set_flag_104b36ae(cls_105b7f68 *param_1,uint32_t param_2,uint32_t param_3);
+void poll_and_process_queue_items(cls_105b7f68 *param_1, uint32_t);
+uint32_t return_one(uint32_t param_x0);
+uint32_t dispatch_flagged_subtasks(uint32_t param_1,uint param_2);
+void dispatch_bitmask_operations(int param_1,uint param_2);
+void dispatch_object_flags(int param_1,uint param_2);
+void dispatch_subsystem_init_flags(int param_1,uint param_2);
+void dispatch_two_virtual_flags_104b3a5e(int param_1,uint param_2);
+void update_object_state_and_dispatch_104b3ade(int param_1,int param_2);
+void invoke_virtual_slot_and_clear_flags(int param_1);
+void dispatch_event_flag_0x20000000(int param_1,uint param_2);
+void invoke_virtual_slot_two_on_two_objects_104b3bca(int param_1);
+
 #endif /* K10D_USB_DEVICE_TASK_H */

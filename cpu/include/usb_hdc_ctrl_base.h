@@ -34,4 +34,21 @@ void usb_hdc_ctrl_base_notify_slot12(UsbHdcCtrlBase *self);
 void usb_hdc_ctrl_base_notify_slot14(UsbHdcCtrlBase *self);
 void usb_hdc_ctrl_base_notify_slot15(UsbHdcCtrlBase *self);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_1059e2e0 * cls_105b73a8_new(cls_105b73a8 *param_1);
+void cls_105b73a8_delete(cls_105b73a8 *param_1,uint param_2);
+void invoke_virtual_slot_5_104acd10(void *param_1, int param_2);
+void invoke_virtual_slot_three_104acd2c(int param_1);
+void invoke_virtual_slot_two_104acd48(int param_1, int param_2);
+void invoke_virtual_slot_two_104acd64(int param_1);
+void invoke_virtual_slot_7_104acd80(void *param_1);
+void invoke_virtual_slot_8_104acd9c(void *param_1);
+void invoke_virtual_slot_seven_104acdb8(int param_1);
+void invoke_virtual_slot_10_104acdd4(int param_1);
+void invoke_virtual_slot_11_104acdf0(void *param_1);
+void invoke_virtual_slot_12_104ace0c(void *param_1);
+void invoke_virtual_slot_14_104ace28(int param_1);
+void invoke_virtual_slot_15_104ace44(void *param_1);
+
 #endif /* K10D_USB_HDC_CTRL_BASE_H */

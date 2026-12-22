@@ -56,4 +56,23 @@ uint32_t usb_hdc_ctrl_apply_speed_and_unmask(UsbHdcCtrl *self, int param_2);
 void usb_hdc_ctrl_set_speed(UsbHdcCtrl *self, int param_2);
 void usb_hdc_ctrl_notify_eps_speed(UsbHdcCtrl *self, uint32_t param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+int cls_105b71d4_new(cls_105b71d4 *param_1,uint8_t param_2,uint8_t param_3);
+void cls_105b71d4_delete(cls_105b71d4 *param_1,uint param_2);
+uint32_t allocate_buffer_arrays(cls_105b71d4 *param_1);
+uint32_t set_object_flag_bits_104ab4d4(cls_105b71d4 *param_1);
+void zero_and_release_three_buffers(cls_105b71d4 *param_1);
+void check_and_handle_condition(cls_105b71d4 *param_1);
+uint8_t dispatch_virtual_slot_5(cls_105b71d4 *param_1,int param_2);
+uint32_t set_object_flags_and_call_virtual(cls_105b71d4 *param_1);
+uint8_t read_byte_at_offset_0x17(cls_105b71d4 *param_1);
+uint32_t query_virtual_state_flag(cls_105b71d4 *param_1);
+uint32_t check_flag_match_in_array(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5);
+uint32_t process_event_flags(void *param_1);
+uint32_t dispatch_pending_event_flags_104ab7f0(void *param_1);
+uint32_t clear_object_flags(void *param_1,int param_2);
+void update_state_and_copy_table(int param_1,int param_2);
+void invoke_virtual_on_two_object_lists(int param_1,uint32_t param_2);
+
 #endif /* K10D_USB_HDC_CTRL_H */

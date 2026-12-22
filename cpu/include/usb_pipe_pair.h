@@ -29,4 +29,14 @@ void usb_pipe_pair_tx_start(UsbPipePair *self);
 void usb_pipe_pair_tx_poll(UsbPipePair *self);
 uint32_t usb_pipe_pair_noop_2(UsbPipePair *self);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b81b0 * cls_105b8160_new(cls_105b8160 *param_1);
+void cls_105b8160_delete(cls_105b8160 *param_1,uint param_2);
+uint32_t check_two_virtual_slots(cls_105b8160 *param_1);
+void invoke_virtual_slot_13_104b3cd4(cls_105b8160 *param_1);
+void invoke_virtual_slot_seven_104b3cee(cls_105b8160 *param_1);
+void invoke_virtual_slot_13_104b3d08(cls_105b8160 *param_1);
+void invoke_virtual_slot_seven_104b3d24(cls_105b8160 *param_1);
+
 #endif /* K10D_USB_PIPE_PAIR_H */

@@ -18,4 +18,10 @@ UsbEndpointDesc *usb_endpoint_desc_new(UsbEndpointDesc *self, byte ep_num, char 
                                        uint16_t max_pkt, uint8_t interval);
 void usb_endpoint_desc_delete(UsbEndpointDesc *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+int cls_105b7e94_new(cls_105b7e94 *param_1,byte param_2,char param_3,uint32_t param_4,
+                    uint16_t param_5,uint8_t param_6);
+void cls_105b7e94_delete(cls_105b7e94 *param_1,uint param_2);
+
 #endif /* K10D_USB_ENDPOINT_DESC_H */

@@ -22,4 +22,11 @@ void usb_reg_bitfield_write_masked(UsbRegBitfield *self, uint param_2, uint para
 void usb_reg_bitfield_new(UsbRegBitfield *self, void *param_2, uint32_t param_3, uint32_t param_4, uint32_t param_5);
 void usb_reg_bitfield_delete(UsbRegBitfield *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+void merge_masked_word_fields(uint32_t *param_1,uint param_2,uint param_3);
+void cls_105b7448_new(cls_105b7448 *param_1,void *param_2,uint32_t param_3,uint32_t param_4,
+                     uint32_t param_5);
+void cls_105b7448_delete(cls_105b7448 *param_1,uint param_2);
+
 #endif /* K10D_USB_REG_BITFIELD_H */

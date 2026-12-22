@@ -30,4 +30,14 @@ uint32_t usb_desc_base_set_u16(UsbDescBase *self, uint32_t val, uint offset, int
 uint32_t usb_desc_base_set_u32(UsbDescBase *self, uint32_t val, uint offset, int little_endian);
 bool usb_desc_base_copy_bytes(UsbDescBase *self, uint8_t *src, int len, int offset);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7e2c * cls_105b7e2c_new(cls_105b7e2c *param_1,int param_2,uint8_t param_3);
+void cls_105b7e2c_delete(cls_105b7e2c *param_1,uint param_2);
+void copy_clamped_length_bytes(cls_105d6d30 *param_1,int *param_2,uint param_3);
+bool set_byte_in_buffer_if_in_range(cls_105b7e2c *param_1,uint8_t param_2,uint param_3);
+uint32_t insert_element_at_index(cls_105b7e2c *param_1,uint32_t param_2,uint param_3,int param_4);
+uint32_t validate_and_dispatch_aligned_request(int *param_1,uint32_t param_2,uint param_3,int param_4);
+bool check_and_copy_buffer_region(int *param_1,uint8_t *param_2,int param_3,int param_4);
+
 #endif /* K10D_USB_DESC_BASE_H */

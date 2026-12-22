@@ -44,4 +44,15 @@ void usb_hdc_mgr_delete_reg_array_b(UsbHdcMgr *self, int param_2, uint param_3);
 void usb_hdc_mgr_new(UsbHdcMgr *self);
 void usb_hdc_mgr_delete(UsbHdcMgr *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+void * get_or_init_ram_buffer_104aba0c(void);
+uint32_t initialize_exposure_metering_state(byte *param_1);
+uint32_t iterate_virtual_object_arrays(void *param_1);
+void release_object_slot_references(int param_1);
+void invoke_virtual_slot_on_array_104abf04(uint32_t param_1,int param_2,uint param_3);
+void invoke_virtual_slot_on_array_104abf48(uint32_t param_1,int param_2,uint param_3);
+void alloc_and_zero_struct_104abf8c(uint8_t *param_1);
+void free_heap_if_flag_set_104abfd2(int param_1,uint param_2);
+
 #endif /* K10D_USB_HDC_MGR_H */

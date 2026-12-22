@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_hdc_mgr.h"
 #include "usb_dma_channel.h"
 
 /* @k10d build_parameter_table_entry @ 0x104aae08

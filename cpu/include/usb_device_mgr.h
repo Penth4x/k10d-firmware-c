@@ -63,4 +63,23 @@ uint32_t usb_device_mgr_register_all_reqs(UsbDeviceMgr *self, int param_2, uint3
 void usb_device_mgr_new(UsbDeviceMgr *self);
 void usb_device_mgr_delete(UsbDeviceMgr *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t get_or_init_ram_buffer_104b172a(void);
+uint32_t init_object_with_subobjects_104b1762(int *param_1,uint32_t param_2);
+void invoke_virtual_slot_3_on_object_array(int *param_1, uint32_t param_x1);
+void release_object_member_refs(int *param_1);
+void call_helper_with_offset_field_104b1e62(int param_1);
+void update_object_state_and_call_vtable(int param_1,uint32_t param_2);
+void invoke_virtual_method_on_nested_object_104b1ea6(int param_1, uint32_t param_x1);
+int map_array_with_helper(void *param_1,uint32_t param_2,void *param_3,int param_4);
+int alloc_two_object_array(void *param_1,ushort param_2,uint16_t param_3);
+int allocate_two_element_array(void *param_1,ushort param_2,int param_3,int param_4);
+int build_object_with_nested_refs(int param_1,uint32_t param_2,uint32_t param_3);
+int build_object_array_from_source(void *param_1,byte *param_2);
+uint32_t * build_four_entry_parameter_table(int *param_1, uint32_t param_x1);
+uint32_t configure_parameter_array(int param_1,int param_2,uint32_t param_3,uint32_t param_4,uint32_t param_5);
+void alloc_and_zero_struct_104b247a(uint32_t *param_1);
+void free_heap_if_flag_set_104b24e0(int param_1,uint param_2);
+
 #endif /* K10D_USB_DEVICE_MGR_H */

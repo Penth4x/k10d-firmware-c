@@ -48,4 +48,24 @@ uint32_t usb_desc_mgr_build_dev_qual(UsbDescMgr *self, int param_2, uint32_t par
 void usb_desc_mgr_new(UsbDescMgr *self);
 void usb_desc_mgr_delete(UsbDescMgr *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+uint8_t read_first_byte_104b0a4e(uint8_t *param_1);
+uint32_t get_field_at_offset_8_104b0a58(int param_1);
+uint32_t get_or_init_sram_block_104b0a5e(void);
+uint32_t init_pipeline_object_array(uint32_t *param_1,int param_2);
+void free_struct_member_pointers(uint32_t *param_1);
+uint32_t build_nested_object_array(void *param_1,int param_2,int param_3,uint16_t *param_4,uint8_t *param_5,
+            uint32_t *param_6);
+uint32_t build_object_array_from_table(void *param_1,uint32_t param_2,int param_3);
+uint32_t build_class_array_from_ram_table(void *param_1,uint32_t param_2,int param_3);
+uint32_t build_event_list_from_arrays_104b125a(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7);
+uint32_t build_event_list_from_arrays_104b12f2(void *param_1,int param_2,int param_3,int param_4,int param_5,int param_6,int param_7);
+uint32_t create_object_with_five_params(void *param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+            uint8_t param_5,uint32_t param_6,uint32_t param_7,uint32_t param_8,
+            uint32_t param_9);
+uint32_t create_object_with_helper(void *param_1,int param_2,uint32_t param_3,int param_4);
+void init_36_byte_struct(uint32_t *param_1);
+void free_heap_if_flag_set_104b1480(int param_1,uint param_2);
+
 #endif /* K10D_USB_DESC_MGR_H */

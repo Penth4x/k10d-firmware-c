@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "usb_desc_base.h"
 #include "usb_config_desc.h"
 
 /* @k10d cls_105b7dfc_new @ 0x104b05c0

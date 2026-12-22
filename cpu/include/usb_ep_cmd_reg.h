@@ -19,4 +19,10 @@ UsbEpCmdReg *usb_ep_cmd_reg_new(UsbEpCmdReg *self, int param_2);
 void usb_ep_cmd_reg_delete(UsbEpCmdReg *self, uint param_2);
 uint32_t usb_ep_cmd_reg_init_table(uint32_t param_1);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b709c * cls_105b709c_new(cls_105b709c *param_1,int param_2);
+void cls_105b709c_delete(cls_105b709c *param_1,uint param_2);
+uint32_t copy_rodata_to_sram_104aabfe(uint32_t param_1);
+
 #endif /* K10D_USB_EP_CMD_REG_H */

@@ -34,4 +34,16 @@ void usb_msc_session_set_ext_arg(UsbMscSession *self, uint32_t arg);
 void usb_msc_session_new(UsbMscSession *self);
 void usb_msc_session_delete(UsbMscSession *self, uint param_2);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t get_or_init_sram_buffer_104af136(void);
+void init_object_with_heap_buffer_104af168(int *param_1,uint32_t param_2);
+void call_three_init_routines_104af1dc(uint32_t *param_1);
+void release_three_object_handles(int *param_1);
+void store_value_in_struct_field(void *param_1,uint32_t param_2);
+void build_pointer_array_from_sources(int param_1,int param_2,int param_3,int param_4);
+void call_handler_with_fetched_arg_104af30e(uint32_t param_1,uint32_t param_2);
+void alloc_and_zero_small_struct_104af32c(uint32_t *param_1);
+void free_heap_if_flag_set_104af35a(int param_1,uint param_2);
+
 #endif /* K10D_USB_MSC_SESSION_H */

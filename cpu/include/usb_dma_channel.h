@@ -32,4 +32,13 @@ void usb_dma_channel_reset_tx(UsbDmaChannel *self);
 void usb_dma_channel_reset_rx(UsbDmaChannel *self);
 uint32_t usb_dma_channel_init_table(uint32_t param_1);
 
+
+/* Remaining USB module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t * build_parameter_table_entry(uint32_t *param_1,int param_2,int param_3);
+void destroy_object_with_flag(uint32_t *param_1,uint param_2);
+uint32_t init_struct_with_two_helpers(uint32_t *param_1);
+void clear_and_set_flag_in_struct(uint32_t *param_1);
+void reset_and_flag_object_state(uint32_t *param_1);
+uint32_t copy_rodata_table_to_sram(uint32_t param_1);
+
 #endif /* K10D_USB_DMA_CHANNEL_H */
