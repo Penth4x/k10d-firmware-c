@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_sector_ops.h"
+#include "fatfs_dir_ops.h"
 
 uint32_t dispatch_by_mode_field_1053dc22(int param_1)
 

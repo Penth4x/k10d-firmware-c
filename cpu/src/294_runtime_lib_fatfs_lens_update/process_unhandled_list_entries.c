@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_dir_ops.h"
 
 int process_unhandled_list_entries(void *param_1)
 

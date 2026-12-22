@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_sector_ops.h"
+#include "fatfs_dir_ops.h"
 
 /* @k10d loop_transfer_data_chunks @ 0x1053bf8c
  * name: model (proposed by the local model from the decompile, confidence 0.80)

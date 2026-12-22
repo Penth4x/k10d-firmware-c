@@ -367,6 +367,7 @@ LAB_1053e884:
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
 #include "sdfs_driver.h"
+#include "fatfs_dir_ops.h"
 
 int __attribute__((noinline, noipa)) parse_and_link_header_records(void *param_1,char *param_2,int param_3,uint param_4,int *param_5,int *param_6)
 
