@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 
 uint32_t check_field_mismatch_or_empty(cls_105575b0 *self)
 

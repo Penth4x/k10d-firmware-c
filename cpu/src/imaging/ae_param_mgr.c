@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_param_mgr.h"
+#include "ae_settings_calc_driver.h"
 #include "ae_metering_sensor_ops.h"
 #include "display_channel_manager.h"
 #include "rtos_mutex.h"
@@ -1403,7 +1404,7 @@ void cls_105d66dc_delete(cls_105d66dc *param_1,uint param_2)
 {
   if (param_1 != (cls_105d66dc *)0x0) {
     param_1->field_0x4 = 0x105d66dc/*ROM*/;
-    cls_105d6dc8_delete((void *)&param_1->field_0x18,2);
+    exif_tag_value_decoder_delete((ExifTagValueDecoder *)(uintptr_t)&param_1->field_0x18, 2U);
     reset_vtable_and_free_if_flagged_104cee74(param_1,0);
     if ((param_2 & 1) != 0) {
       heap_free((void *)param_1);
@@ -1433,7 +1434,7 @@ int cls_105d66dc_new(cls_105d66dc *param_1)
     param_1->field_0xc = 0;
     param_1->field_0x10 = 0;
     param_1->field_0x14 = 0;
-    cls_105d6dc8_new((cls_105d6dc8 *)&param_1->field_0x18);
+    exif_tag_value_decoder_new((ExifTagValueDecoder *)(uintptr_t)&param_1->field_0x18);
   }
   return (int)param_1;
 }

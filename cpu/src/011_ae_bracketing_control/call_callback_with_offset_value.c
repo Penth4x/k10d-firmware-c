@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 
 void call_callback_with_offset_value(cls_10557a18 *obj)
 

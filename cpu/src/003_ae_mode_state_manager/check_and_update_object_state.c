@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 
 void check_and_update_object_state(cls_105575b0 *obj)
 

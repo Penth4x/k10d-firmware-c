@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 #include "exif_photo_info.h"
 #include "tiff_ifd_tag_parser.h"
 
@@ -27,7 +28,7 @@ TiffIfdTagParser *tiff_ifd_tag_parser_new(TiffIfdTagParser *self)
     self->sub2 = (ExifSubImage *)0x0;
     self->sub0 = (ExifSubImage *)0x0;
     self->sub3 = (ExifSubImage *)0x0;
-    cls_105d6dc8_new(&self->tag_helper);
+    exif_tag_value_decoder_new(&self->tag_helper);
   }
   return self;
 }
@@ -46,7 +47,7 @@ void tiff_ifd_tag_parser_delete(TiffIfdTagParser *self, uint flags)
 {
   if (self != (TiffIfdTagParser *)0x0) {
     self->vtable = 0x105b5668/*ROM*/;
-    cls_105d6dc8_delete((void *)&self->tag_helper, 2);
+    exif_tag_value_decoder_delete(&self->tag_helper, 2U);
     reset_vtable_and_free_if_flagged_104cee74((cls_105b5668 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);

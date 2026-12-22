@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 
 uint32_t invoke_object_method_if_flag_clear(cls_10557d80 *obj)
 

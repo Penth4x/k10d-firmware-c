@@ -7,6 +7,7 @@
 #include "frv_intrinsics.h"
 #include "structs.h"
 #include "exif_photo_info.h"
+#include "ae_settings_calc_driver.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -17,7 +18,7 @@ typedef struct TiffIfdTagParser {
   ExifSubImage    *sub2;       /* +0x0c: &record->sub_images[2] */
   ExifSubImage    *sub0;       /* +0x10: &record->sub_images[0] */
   ExifSubImage    *sub3;       /* +0x14: &record->sub_images[3] */
-  cls_105d6dc8     tag_helper; /* +0x18..+0x1b: tag value decoder helper */
+  ExifTagValueDecoder tag_helper; /* +0x18..+0x1b: tag value decoder helper */
 } TiffIfdTagParser;
 
 _Static_assert(offsetof(TiffIfdTagParser, record) == 0x00, "TiffIfdTagParser.record");

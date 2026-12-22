@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 #include "gui_size.h"
 #include "cluster_map.h"
 #include "cluster_map2.h"

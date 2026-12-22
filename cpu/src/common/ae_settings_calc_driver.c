@@ -1,52 +1,36 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 #include "config_mgr_ops.h"
 #include "exif_tag_entry.h"
 #include "exif_datetime_codec.h"
 #include "camera_model_info.h"
 #include "rom_product_info.h"
 
-/* @k10d cls_105d6dc8_new @ 0x1051dc12
- * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105d6dc8; returns param_1)
- * unit: 277_ae_settings_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105d6dc8 (vtable 0x105d6dc8, 0x4 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105d6dc8; returns param_1
+/* @k10d exif_tag_value_decoder_new @ 0x1051dc12
+ * name: verified (ExifTagValueDecoder constructor, 0x04 bytes, vtable 0x105d6dc8)
+ * unit: ae_settings_calc_driver
  * @end */
-
-void cls_105d6dc8_new(cls_105d6dc8 *param_1)
-
+void exif_tag_value_decoder_new(ExifTagValueDecoder *self)
 {
-  if ((param_1 != (cls_105d6dc8 *)0x0) ||
-     (param_1 = (cls_105d6dc8 *)heap_alloc((void *)4), param_1 != (cls_105d6dc8 *)0x0)) {
-    param_1->field_0x0 = 0x105d6dc8/*ROM*/;
-  }
-  return;
+    if ((self != (ExifTagValueDecoder *)0) ||
+        (self = (ExifTagValueDecoder *)heap_alloc((void *)sizeof(ExifTagValueDecoder)),
+         self != (ExifTagValueDecoder *)0)) {
+        self->vtable = 0x105d6dc8U/*ROM*/;
+    }
 }
 
-/* @k10d cls_105d6dc8_delete @ 0x1051dc32
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 277_ae_settings_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor for cls_105d6dc8: resets the vtable pointer and frees the object
- *   when the flag bit is set.
- * summary:
- *   Sets the object's vtable pointer to 0x105d6dc8 (its own vtable) to mark it as
- *   destroyed. If param_2 has bit 0 set, calls heap_free to release the object. This is
- *   virtual slot 1 of cls_105d6dc8, a 4-byte object, and follows the standard Cfront
- *   deleting-destructor pattern seen in the verified callers.
+/* @k10d exif_tag_value_decoder_delete @ 0x1051dc32
+ * name: verified (ExifTagValueDecoder deleting destructor, vtable 0x105d6dc8)
+ * unit: ae_settings_calc_driver
  * @end */
-
-void cls_105d6dc8_delete(uint32_t *param_1,uint param_2)
-
+void exif_tag_value_decoder_delete(ExifTagValueDecoder *self, uint32_t flags)
 {
-  if ((param_1 != (uint32_t *)0x0) && (*param_1 = 0x105d6dc8/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
-  }
-  return;
+    if ((self != (ExifTagValueDecoder *)0) &&
+        (self->vtable = 0x105d6dc8U/*ROM*/, (flags & 1U) != 0U)) {
+        heap_free((void *)self);
+    }
 }
 
 /* @k10d query_mode_state_if_type_three @ 0x1051dc52

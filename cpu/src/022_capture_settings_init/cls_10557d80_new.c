@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 #include "console_uart_driver_ops.h"
 
 cls_10557c88 * cls_10557d80_new(cls_10557d80 *param_1)

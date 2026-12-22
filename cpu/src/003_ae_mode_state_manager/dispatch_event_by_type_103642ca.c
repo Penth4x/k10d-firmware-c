@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 
 uint32_t dispatch_event_by_type_103642ca(cls_105575b0 *obj, uint32_t event_type)
 {

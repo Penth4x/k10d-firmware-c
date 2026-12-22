@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 
 uint32_t check_and_get_value_if_ready(cls_10557a18 *obj)
 

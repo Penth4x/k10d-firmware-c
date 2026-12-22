@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_param_mgr.h"
+#include "ae_settings_calc_driver.h"
 #include "calendar_date.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"

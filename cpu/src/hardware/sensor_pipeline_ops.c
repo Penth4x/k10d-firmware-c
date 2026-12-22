@@ -3,6 +3,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 #include "sensor_pipeline_ops.h"
 #include "config_mgr_ops.h"
 #include "ae_metering_ops.h"

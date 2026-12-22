@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 
 uint32_t dispatch_virtual_event_by_state(cls_105575b0 *param_1,int param_2)
 

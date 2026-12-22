@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_settings_calc_driver.h"
 #include "console_uart_driver_ops.h"
 
 void cls_10557d80_delete(cls_10557d80 *param_1,uint param_2)

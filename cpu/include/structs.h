@@ -10651,10 +10651,6 @@ typedef struct cls_105d6da0 {
 _Static_assert(offsetof(cls_105d6da0, base_1059e4e0) == 0x0, "cls_105d6da0.base_1059e4e0 offset");
 _Static_assert(sizeof(cls_105d6da0) == 0xc, "cls_105d6da0 size");
 
-typedef struct cls_105d6dc8 {
-  uint32_t field_0x0;
-} cls_105d6dc8;
-
 typedef struct cls_105d6e14 {
   uint8_t _pad_0x0[0x44];
   uint32_t field_0x44;
