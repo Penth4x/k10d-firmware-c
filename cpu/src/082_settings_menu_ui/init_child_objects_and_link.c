@@ -19,6 +19,7 @@
 #include "gui_factory.h"
 #include "ui_screen_base.h"
 #include "gui_container.h"
+#include "event_node_ops_b.h"
 
 void init_child_objects_and_link(cls_10596f7c *param_1,uint32_t param_2,void *param_3,void *param_4)
 

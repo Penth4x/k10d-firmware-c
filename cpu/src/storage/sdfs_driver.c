@@ -20,6 +20,7 @@
 #include "sdfs_driver.h"
 #include "fatfs_block_io.h"
 #include "fatfs_file_ops.h"
+#include "event_node_ops_b.h"
 
 /* @k10d fatfs_get_rtc_timestamp @ 0x1047f97e
  * name: model (proposed by the local model from the decompile, confidence 0.90)

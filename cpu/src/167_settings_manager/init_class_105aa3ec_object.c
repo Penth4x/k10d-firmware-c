@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_node_ops_b.h"
 
 void init_class_105aa3ec_object(uint32_t *param_1,uint param_2)
 

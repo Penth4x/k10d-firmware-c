@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_node_ops_b.h"
 
 cls_105c12a0 * construct_cls_105aa3ec(cls_105c12a0 *param_1)
 

@@ -88,6 +88,7 @@
 #include "gui_rounded_rect.h"
 #include "gui_glyph_text.h"
 #include "console_uart.h"
+#include "event_node_ops_b.h"
 
 /* @k10d gui_factory_get_instance @ 0x10495746
  * name: verified (structural evidence: lazy one-time init at 0x80048fb0; returns 0x80048f94)

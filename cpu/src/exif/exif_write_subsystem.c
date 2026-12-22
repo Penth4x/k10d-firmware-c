@@ -18,6 +18,7 @@
 #include "pef_raw_exif_builder.h"
 #include "pef_tiff_packer.h"
 #include "exif_write_subsystem.h"
+#include "event_node_ops_b.h"
 
 /* @k10d exif_write_subsystem_get_instance @ 0x104a2fde
  * name: unnamed (no name assigned (model abstained or not yet seen))
