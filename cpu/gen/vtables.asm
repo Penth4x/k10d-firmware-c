@@ -8388,20 +8388,20 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4ce8_delete
+	.DATA.L	_cpucom_line_poll_subsys_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_1050175c
+	.DATA.L	_cpucom_line_poll_subsys_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_10501760
+	.DATA.L	_cpucom_line_poll_subsys_is_ready
 	.SECTION	VT_105d4d10, CONST, LOCATE=0x105d4d10
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4d10_delete
+	.DATA.L	_prime_sensor_sync_sched_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_event
+	.DATA.L	_prime_sensor_sync_sched_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_105018fe
+	.DATA.L	_prime_sensor_sync_sched_is_ready
 	.SECTION	VT_105d4d68, CONST, LOCATE=0x105d4d68
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

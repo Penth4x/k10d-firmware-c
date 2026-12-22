@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_sync_ctx.h"
 #include "prime_isp_sub_2524_driver.h"
 #include "ae_ev_offset_control_ops.h"
 #include "prime_jpeg_codec_driver.h"
@@ -366,71 +367,53 @@ void reset_object_fields_and_call_vtable(int param_1)
   return;
 }
 
-/* @k10d cls_105d4ce8_new @ 0x105016ec
- * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x105d4ce8; returns param_1)
- * unit: 265_settings_context_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105d4ce8 (vtable 0x105d4ce8, 0x8 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105d4ce8; returns param_1
+/* @k10d cpucom_line_poll_subsys_new @ 0x105016ec
+ * name: verified (CpucomLinePollSubsys constructor, 0x08 bytes, vtable 0x105d4ce8)
+ * unit: sensor_sync_ctx
  * @end */
-
-uint32_t * cls_105d4ce8_new(uint32_t *param_1)
-
+CpucomLinePollSubsys *cpucom_line_poll_subsys_new(CpucomLinePollSubsys *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)8), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    *param_1 = 0x105d4ce8/*ROM*/;
-    param_1[1] = 0;
-  }
-  return param_1;
-}
-
-/* @k10d cls_105d4ce8_delete @ 0x10501726
- * name: verified (structural evidence: stores vtable 0x105d4ce8 to *this; heap_free(this) under (param_2 & 1))
- * unit: 265_settings_context_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105d4ce8 (vtable 0x105d4ce8): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105d4ce8 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_105d4ce8_delete(cls_105d4ce8 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_105d4ce8 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d4ce8/*ROM*/);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (CpucomLinePollSubsys *)0) ||
+        (self = (CpucomLinePollSubsys *)heap_alloc((void *)sizeof(CpucomLinePollSubsys)),
+         self != (CpucomLinePollSubsys *)0)) {
+        subsystem_base_new(&self->base);
+        self->base.vtable = 0x105d4ce8U/*ROM*/;
+        self->poll_timeout = (CpucomPollTimeout *)0;
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d return_one_stub_1050175c @ 0x1050175c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 265_settings_context_manager (unit names are model-proposed)
+/* @k10d cpucom_line_poll_subsys_delete @ 0x10501726
+ * name: verified (CpucomLinePollSubsys deleting destructor, vtable 0x105d4ce8)
+ * unit: sensor_sync_ctx
  * @end */
-
-uint32_t return_one_stub_1050175c(void)
-
+void cpucom_line_poll_subsys_delete(CpucomLinePollSubsys *self, uint32_t flags)
 {
-  return 1;
+    if (self != (CpucomLinePollSubsys *)0) {
+        self->base.vtable = 0x105d4ce8U/*ROM*/;
+        subsystem_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d return_one_stub_10501760 @ 0x10501760
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 265_settings_context_manager (unit names are model-proposed)
+/* @k10d cpucom_line_poll_subsys_init @ 0x1050175c
+ * name: verified (CpucomLinePollSubsys vslot 2: return 1)
+ * unit: sensor_sync_ctx
  * @end */
-
-uint32_t return_one_stub_10501760(void)
-
+uint32_t cpucom_line_poll_subsys_init(void)
 {
-  return 1;
+    return 1U;
+}
+
+/* @k10d cpucom_line_poll_subsys_is_ready @ 0x10501760
+ * name: verified (CpucomLinePollSubsys vslot 3: return 1)
+ * unit: sensor_sync_ctx
+ * @end */
+uint32_t cpucom_line_poll_subsys_is_ready(void)
+{
+    return 1U;
 }
 
 /* @k10d empty_stub_10501764 @ 0x10501764
@@ -543,101 +526,71 @@ uint32_t call_with_second_field(int param_1)
   return uVar1;
 }
 
-/* @k10d cls_105d4d10_new @ 0x105017ea
- * name: verified (structural evidence: heap_alloc(0x2c) when NULL; stores vtable 0x105d4d10; returns param_1)
- * unit: 265_settings_context_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105d4d10 (vtable 0x105d4d10, 0x2c bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x2c) when NULL; stores vtable 0x105d4d10; returns param_1
+/* @k10d prime_sensor_sync_sched_new @ 0x105017ea
+ * name: verified (PrimeSensorSyncSched constructor, 0x2c bytes, vtables 0x105d4d10 / 0x105d4d40)
+ * unit: sensor_sync_ctx
  * @end */
-
-uint32_t * cls_105d4d10_new(uint32_t *param_1)
-
+PrimeSensorSyncSched *prime_sensor_sync_sched_new(PrimeSensorSyncSched *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x2c), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    irq_source_slot_new((IrqSourceSlot *)((param_1 + 1)));
-    *param_1 = 0x105d4d10/*ROM*/;
-    param_1[1] = 0x105d4d40/*ROM*/;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)((param_1 + 5)));
-  }
-  return param_1;
-}
-
-/* @k10d cls_105d4d10_delete @ 0x1050184a
- * name: verified (structural evidence: stores vtable 0x105d4d10 to *this; heap_free(this) under (param_2 & 1))
- * unit: 265_settings_context_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105d4d10 (vtable 0x105d4d10): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105d4d10 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-/* WARNING: Struct "cls_105d4d10": ignoring multiple overlapping fields */
-
-void cls_105d4d10_delete(cls_105d4d10 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_105d4d10 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d4d10/*ROM*/);
-    ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)((void *)0x105d4d40/*ROM*/);
-    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x14,2);
-    irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x4,0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (PrimeSensorSyncSched *)0) ||
+        (self = (PrimeSensorSyncSched *)heap_alloc((void *)sizeof(PrimeSensorSyncSched)),
+         self != (PrimeSensorSyncSched *)0)) {
+        subsystem_base_new(&self->subsys_base);
+        irq_source_slot_new(&self->irq_slot);
+        self->subsys_base.vtable = 0x105d4d10U/*ROM*/;
+        self->irq_slot.vtable = 0x105d4d40U/*ROM*/;
+        self->service_c9 = (void *)0;
+        self->irq_driver = (void *)0;
+        async_listener_slot_new(&self->async_slot);
     }
-  }
-  return;
+    return self;
 }
 
-/* @k10d dispatch_virtual_event @ 0x105018a6
- * name: model (proposed by the local model from the decompile, confidence 0.60)
- * unit: 265_settings_context_manager (unit names are model-proposed)
- * purpose:
- *   Invokes a virtual method on an object stored in the struct and updates a status field.
- * summary:
- *   Retrieves a pointer via get_or_init_sram_buffer_104277bc and calls
- *   read_table_entry_field with argument 0xc9, storing the result at offset 0xc. It then
- *   performs a virtual call (slot 3) on the object at offset 0x10, passing the current
- *   struct and constant 0x80000016. Finally, it calls forward_three_args_to_helper_10459edc
- *   with the pointer at offset 0x18 and returns 1.
+/* @k10d prime_sensor_sync_sched_delete @ 0x1050184a
+ * name: verified (PrimeSensorSyncSched deleting destructor, vtables 0x105d4d10 / 0x105d4d40)
+ * unit: sensor_sync_ctx
  * @end */
-
-/* WARNING: Struct "cls_105d4d10": ignoring multiple overlapping fields */
-
-uint32_t dispatch_virtual_event(cls_105d4d10 *param_1)
-
+void prime_sensor_sync_sched_delete(PrimeSensorSyncSched *self, uint32_t flags)
 {
-  void *pvVar1;
-  void *puVar2;
-  int iVar3;
-  
-  pvVar1 = (void *)service_registry_get_instance();
-  puVar2 = (void *)service_registry_lookup(pvVar1,0xc9);
-  ((uint32_t *)&(param_1->field_0x4))[2] = (uint32_t)(puVar2);
-  puVar2 = (void *)(((uint32_t *)&(param_1->field_0x4))[3]);
-  iVar3 = *(int *)((char*)puVar2 + 4);
-  (((vtbl_entry*)(iVar3))[3].fn)((char*)puVar2 + ((vtbl_entry*)(iVar3))[3].adj + 4,&param_1->field_0x4,0x80000016/*SDRAM*/);
-  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x14))[1]), 1, 1);
-  return 1;
+    if (self != (PrimeSensorSyncSched *)0) {
+        self->subsys_base.vtable = 0x105d4d10U/*ROM*/;
+        self->irq_slot.vtable = 0x105d4d40U/*ROM*/;
+        async_listener_slot_delete(&self->async_slot, 2U);
+        irq_source_slot_delete(&self->irq_slot, 0U);
+        subsystem_base_delete(&self->subsys_base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
 }
 
-/* @k10d return_constant_one_105018fe @ 0x105018fe
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 265_settings_context_manager (unit names are model-proposed)
+/* @k10d prime_sensor_sync_sched_init @ 0x105018a6
+ * name: verified (PrimeSensorSyncSched vslot 2: bind service 0xc9, register IRQ 0x80000016, create semaphore)
+ * unit: sensor_sync_ctx
  * @end */
-
-uint32_t return_constant_one_105018fe(void)
-
+uint32_t prime_sensor_sync_sched_init(PrimeSensorSyncSched *self)
 {
-  return 1;
+    void *reg = (void *)service_registry_get_instance();
+    void *drv;
+    int vt;
+
+    self->service_c9 = (void *)service_registry_lookup(reg, 0xc9);
+    drv = self->irq_driver;
+    vt = *(int *)((char *)drv + 4);
+    (((vtbl_entry *)(uintptr_t)vt)[3].fn)(
+        (char *)drv + ((vtbl_entry *)(uintptr_t)vt)[3].adj + 4,
+        &self->irq_slot, 0x80000016/*SDRAM*/);
+    rtos_semaphore_create_auto(&self->async_slot.sem, 1, 1);
+    return 1U;
+}
+
+/* @k10d prime_sensor_sync_sched_is_ready @ 0x105018fe
+ * name: verified (PrimeSensorSyncSched vslot 3: return 1)
+ * unit: sensor_sync_ctx
+ * @end */
+uint32_t prime_sensor_sync_sched_is_ready(void)
+{
+    return 1U;
 }
 
 /* @k10d empty_stub_10501902 @ 0x10501902

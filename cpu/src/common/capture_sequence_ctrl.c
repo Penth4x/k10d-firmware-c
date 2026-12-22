@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_sync_ctx.h"
 #include "prime_pipeline_clients.h"
 #include "display_channel_manager.h"
 #include "playback_disp_state_ctrl.h"

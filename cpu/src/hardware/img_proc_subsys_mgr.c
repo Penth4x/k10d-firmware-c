@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "capture_param_mgr.h"
+#include "sensor_sync_ctx.h"
 #include "prime_sensor_readout_ctrl.h"
 #include "rgb_pipeline_controller.h"
 #include "object_base.h"
@@ -139,7 +140,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     M_PTR(self, 0x28U) = obj;
     if (obj != (void *)0) {
         CpucomMgr *cm;
-        cls_105d4ce8_new(obj);
+        cpucom_line_poll_subsys_new((CpucomLinePollSubsys *)obj);
         cm = cpucom_mgr_get_instance();
         *(uint32_t *)((uint8_t *)obj + 0x04) = *(uint32_t *)((uint8_t *)cm + 0x08);
         subobj_vcall_init(M_PTR(self, 0x28U), 0U);
@@ -202,7 +203,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x2c);
     M_PTR(self, 0x2cU) = obj;
     if (obj != (void *)0) {
-        cls_105d4d10_new(obj);
+        prime_sensor_sync_sched_new((PrimeSensorSyncSched *)obj);
         *(void **)((uint8_t *)obj + 0x10) = M_PTR(self, 0x14U);
         subobj_vcall_init(M_PTR(self, 0x2cU), 0U);
     }

@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_sync_ctx.h"
 #include "keypad_gpio_driver_ops.h"
 
 /* @k10d kp_FUN_104fff0a @ 0x104fff0a
