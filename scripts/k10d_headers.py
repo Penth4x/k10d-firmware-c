@@ -25,7 +25,7 @@ import collections, glob, os, re, sys
 # not on master yet otherwise misses every renamed function in the trace (irq24 aligned 3 of 39300).
 ROOT = os.environ.get('K10D_SRC_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HDR = re.compile(r'@k10d\s+([A-Za-z0-9_]+)\s+@\s+0x([0-9a-fA-F]+)')
-C_DECL_HDR = re.compile(r'^/\*\s*@k10d\s+([A-Za-z0-9_]+)\s+@\s+0x([0-9a-fA-F]+)', re.M)
+C_DECL_HDR = re.compile(r'/\*\s*@k10d\s+([A-Za-z0-9_]+)\s+@\s+0x([0-9a-fA-F]+)')
 
 ROM_BASE = 0x10000000
 ROM_END = 0x10800000

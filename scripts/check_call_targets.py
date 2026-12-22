@@ -138,7 +138,7 @@ def _extents_bounded(addrs: dict, boundary_vas: list, tsv_end_map: dict = None,
             if v < tsv_nxt < nxt:
                 if stock_bytes is None or _is_closed_tsv_end(stock_bytes, v, tsv_end, base=base):
                     nxt = tsv_nxt
-        out[n] = min(nxt - v, 0x2000)
+        out[n] = min(nxt - v, 0x8000)
     return out
 
 
@@ -225,11 +225,11 @@ def _extend_stock_extent(data: bytes, sva: int, init_len: int, sorted_vas: list,
     those tiny non-prologue epilogues into separate stub entries in stock_at, truncating
     the enclosing function's extent. If [sva, end) contains `ldi:32 #imm, rN` followed
     immediately by `jmp @rN` (0x97 0x0N) or `jmp:d @rN` (0x9F 0x0N) targeting a
-    non-prologue address in [end, sva+0x2000), extend end to the next stock VA past imm.
+    non-prologue address in [end, sva+0x8000), extend end to the next stock VA past imm.
     Never swallows targets starting with a real FR30 function prologue.
     """
     end = sva + init_len
-    cap = sva + 0x2000
+    cap = sva + 0x8000
     # Unconditional jump/branch thunks & switch-case return arms at sva+0
     # (e.g. 0x104d0b6c `ldi:32; jmp @r12` [8B], 0x104d0e50 `ldi:32; jmp:d @r12; ldi:8` [10B],
     # 0x104d0f8e `bra:d epilogue; ldi:8` [4B] inside dispatch_settings_ui_command):
@@ -1251,7 +1251,7 @@ def main():
     def extents(addrs):
         srt = sorted(set(addrs.values()))
         nxt = {x: y for x, y in zip(srt, srt[1:])}
-        return {n: min(nxt.get(v, v + 0x800) - v, 0x2000) for n, v in addrs.items()}
+        return {n: min(nxt.get(v, v + 0x800) - v, 0x8000) for n, v in addrs.items()}
 
     stock_bytes = Path(args.stock).read_bytes()
     tsv_boundary_vas = _filter_tsv_interior_ghosts(tsv_stock_ranges, real_stock_vas, stock_bytes)
@@ -1274,7 +1274,7 @@ def main():
                     try:
                         sz = int(parts[1], 16)
                         if sz > 0:
-                            elf_sizes[parts[3][1:]] = min(sz, 0x2000)
+                            elf_sizes[parts[3][1:]] = min(sz, 0x8000)
                     except ValueError:
                         pass
     c_len_fallback = extents(cand_at)

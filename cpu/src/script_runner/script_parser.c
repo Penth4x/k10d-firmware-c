@@ -33,7 +33,8 @@ ScriptParser *script_parser_get_instance(void)
  * purpose:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
- * @end */void script_parser_reset(ScriptParser *self)
+ * @end */
+void script_parser_reset(ScriptParser *self)
 {
   int iVar1;
   int iVar2;
@@ -67,7 +68,9 @@ ScriptParser *script_parser_get_instance(void)
     iVar1 = iVar1 + 5;
   } while (-1 < iVar2);
   return;
-}/* @k10d call_helper_with_second_field_104b59ec @ 0x104b59ec
+}
+
+/* @k10d call_helper_with_second_field_104b59ec @ 0x104b59ec
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 217_error_display_handler (unit names are model-proposed)
  * purpose:
@@ -2145,7 +2148,8 @@ ScriptParser *script_parser_new(ScriptParser *self)
 /* @k10d free_heap_if_flag_set_104b7260 @ 0x104b7260
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 219_script_shutter_control (unit names are model-proposed)
- * @end */void script_parser_delete(ScriptParser *self, uint param_2)
+ * @end */
+void script_parser_delete(ScriptParser *self, uint param_2)
 {
   if ((self != (ScriptParser *)0x0) && ((param_2 & 1) != 0)) {
     heap_free((void *)self);
