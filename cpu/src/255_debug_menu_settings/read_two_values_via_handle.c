@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_settings_init.h"
 #include "prime_b2y_lut_driver.h"
 
 void read_two_values_via_handle(cls_105c2cdc *param_1,int param_2,int param_3)

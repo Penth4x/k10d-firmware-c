@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "capture_param_mgr.h"
+#include "display_settings_init.h"
 #include "display_channel_manager.h"
 
 /* WARNING: Instruction at (ram,0x104ecc9a) overlaps instruction at (ram,0x104ecc98)

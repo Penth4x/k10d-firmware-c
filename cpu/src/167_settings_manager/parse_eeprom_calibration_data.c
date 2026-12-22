@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_settings_init.h"
 
 uint32_t parse_eeprom_calibration_data(int param_1,void *param_2)
 

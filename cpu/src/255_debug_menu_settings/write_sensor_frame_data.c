@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_settings_init.h"
 #include "prime_b2y_lut_driver.h"
 
 void write_sensor_frame_data(cls_105c2a58 *param_1,int param_2,int param_3)

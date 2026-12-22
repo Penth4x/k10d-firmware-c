@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "capture_param_mgr.h"
+#include "display_settings_init.h"
 #include "exif_tag_entry.h"
 #include "exif_tag_factory_base.h"
 #include "exif_mn_tag_factory.h"

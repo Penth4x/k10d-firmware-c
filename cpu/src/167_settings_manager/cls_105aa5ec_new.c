@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_settings_init.h"
 #include "camera_model_info.h"
 
 #include "object_base.h"

@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_state_ctrl_107.h"
+#include "display_settings_init.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 #include "cpucom_ae_info.h"
