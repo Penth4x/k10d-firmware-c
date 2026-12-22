@@ -346,6 +346,11 @@ ORPHAN_BASE="${ORPHAN_BASE:-HEAD~1}"
 python3 "$SCRIPT_DIR/check_orphan_protos.py" --self-test --repo "$ORPHAN_REPO" --base "$ORPHAN_BASE" --head HEAD | tee "$OUTDIR/check_orphan_protos.txt" || ORPHAN_RC=$?
 echo ""
 
+echo "[50/53] Running check_text_sources.py (HARD check)..."
+TEXTSRC_RC=0
+python3 "$SCRIPT_DIR/check_text_sources.py" --self-test --repo "$ORPHAN_REPO" | tee "$OUTDIR/check_text_sources.txt" || TEXTSRC_RC=$?
+echo ""
+
 # Step 13: Run 300M-insn full-mode boot with etrace
 echo "[43/45] Running 300M-insn full-mode boot..."
 FRN_ETRACE="$OUTDIR/trace.etr" \
@@ -610,6 +615,10 @@ if [ "$STALEOBJ_RC" -ne 0 ]; then
 fi
 if [ "$ORPHAN_RC" -ne 0 ]; then
     echo "  FAIL: check_orphan_protos.py reported orphaned/duplicated funcs.h prototypes (rc=$ORPHAN_RC)"
+    GATE_FAIL=1
+fi
+if [ "$TEXTSRC_RC" -ne 0 ]; then
+    echo "  FAIL: check_text_sources.py found a cpu/ source with NUL/control bytes or invalid UTF-8 -- grep skips such files (rc=$TEXTSRC_RC)"
     GATE_FAIL=1
 fi
 if [ "$TRACESIZE" -eq 0 ]; then
