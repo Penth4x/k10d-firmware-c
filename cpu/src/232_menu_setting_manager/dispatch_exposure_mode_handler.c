@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "runtime_lib_ops.h"
 
 int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int param_4,int param_5)
 
@@ -60,9 +61,9 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
   playback_viewport_get_origin((void *)(uintptr_t)(frame_.auStack_10),(PlaybackViewport *)(uintptr_t)(param_2));
   uVar3 = *(ushort *)((int)param_2 + 0x32);
   iVar5 = check_dimension_fit(param_1,param_3);
-  uVar4 = negate_signed_integer((uint)uVar1);
+  uVar4 = rt_negate_signed_integer((uint)uVar1);
   frame_.auStack_24[0] = compare_version_fields(0x43800000,uVar4);
-  uVar4 = negate_signed_integer((uint)uVar2);
+  uVar4 = rt_negate_signed_integer((uint)uVar2);
   uVar6 = compare_version_fields(0x43800000,uVar4);
   iVar7 = test_two_mmio_writes(param_1,frame_.auStack_24[0]);
   iVar8 = test_two_mmio_writes(param_1,uVar6);

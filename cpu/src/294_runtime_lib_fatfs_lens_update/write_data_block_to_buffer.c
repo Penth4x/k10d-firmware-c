@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
 
@@ -86,7 +87,7 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3)
           memcpy_bytes((char *)(_cfg_24.iStack_24 + 8 + _cfg_54.uStack_4c),_cfg_54.pvStack_54,uStack_2c);
           _cfg_48.aiStack_48[1] = 1;
           _cfg_48.aiStack_48[0] = iVar2;
-          iVar1 = compute_indexed_lookup_value((int)param_1,_cfg_24.iStack_24 + 8,_cfg_48.aiStack_48,&uStack_28);
+          iVar1 = rt_compute_indexed_lookup_value((int)param_1,_cfg_24.iStack_24 + 8,_cfg_48.aiStack_48,&uStack_28);
           if (iVar1 != 0) {
             uStack_30 = *(uint *)((int)param_1 + 0x28);
             if (iVar1 == -6) {

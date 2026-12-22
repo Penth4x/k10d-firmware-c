@@ -8,6 +8,7 @@
 #include "gui_size.h"
 #include "gui_point.h"
 #include "playback_viewport.h"
+#include "runtime_lib_ops.h"
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Restarted to delay deadcode elimination for space: ram */
@@ -130,7 +131,7 @@ void compute_exposure_compensation(void *param_1)
           uRam80004350 = 0x3ff0000000000000ULL;
         }
         else {
-          uVar18 = abs_uint32((uint32_t)gui_point_get_x((const GuiPoint *)(const void *)(uintptr_t)(frame_.auStack_54 + 3)));
+          uVar18 = rt_abs_uint32((uint32_t)gui_point_get_x((const GuiPoint *)(const void *)(uintptr_t)(frame_.auStack_54 + 3)));
           uVar9 = gui_size_get_width((const GuiSize *)(const void *)(uintptr_t)(frame_.auStack_44 + 1));
           uVar17 = compute_lens_fw_crc32(uVar9);
           lVar16 = multiply_two_floats((uint)((ulonglong)uVar17 >> 0x20),(uint)uVar17,0x3fe00000,0);
@@ -153,7 +154,7 @@ void compute_exposure_compensation(void *param_1)
           uRam80004358 = 0x3ff0000000000000ULL;
         }
         else {
-          uVar18 = abs_uint32((uint32_t)gui_point_get_y((const GuiPoint *)(const void *)(uintptr_t)(frame_.auStack_54 + 3)));
+          uVar18 = rt_abs_uint32((uint32_t)gui_point_get_y((const GuiPoint *)(const void *)(uintptr_t)(frame_.auStack_54 + 3)));
           uVar9 = gui_size_get_height((const GuiSize *)(const void *)(uintptr_t)(frame_.auStack_44 + 1));
           uVar17 = compute_lens_fw_crc32(uVar9);
           lVar16 = multiply_two_floats((uint)((ulonglong)uVar17 >> 0x20),(uint)uVar17,0x3fe00000,0);

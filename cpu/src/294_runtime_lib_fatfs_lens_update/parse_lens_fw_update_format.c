@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 /* WARNING: Instruction at (ram,0x1054615a) overlaps instruction at (ram,0x10546158)
     */
@@ -327,7 +328,7 @@ code_r0x10546716:
     }
     *pbStack_50 = 0;
     if (uStack_24 == 0) {
-      d_pf = parse_float_string_to_fixed(local_254);
+      d_pf = rt_parse_float_string_to_fixed(local_254);
       uStack_38 = (uint)(d_pf >> 32);
       if (iStack_48 != 0) {
         uStack_38 = uStack_38 ^ 0x80000000/*SDRAM*/;

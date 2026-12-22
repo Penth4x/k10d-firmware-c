@@ -10,6 +10,7 @@
 #include "gui_point.h"
 #include "osd_triple_buffer.h"
 #include "gui_drawable.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d gui_drawable_new @ 0x1048c43a
  * name: verified (structural evidence: heap_alloc(0x24) when NULL; stores vtable 0x105b3cdc; returns param_1)
@@ -241,7 +242,7 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
       gui_bounds_set_extent((GuiBounds *)(void *)rect_ptr, (const GuiSize *)(const void *)obj_ptr);
       gui_size_delete((GuiSize *)(void *)frame_.buf_30, 2);
       w_val = *(ushort *)(self_addr + 0x14);
-      tmp_11 = abs_uint32(*(uint16_t *)(self_addr + 0x16));
+      tmp_11 = rt_abs_uint32(*(uint16_t *)(self_addr + 0x16));
       d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)tmp_11 >> 0x20),(uint)tmp_11,0x3ff80000,0);
       tmp_8 = normalize_fixed_point_value_105448ac((uint)(d_tmp >> 32),(uint)d_tmp);
       tmp_9 = *(int *)(self_addr + 4);
@@ -299,7 +300,7 @@ void gui_drawable_draw_clipped(GuiDrawable *self, int clip_rect)
     gui_bounds_set_extent((GuiBounds *)(void *)frame_.buf_28, (const GuiSize *)(const void *)obj_ptr);
     gui_size_delete((GuiSize *)(void *)frame_.buf_10, 2);
     w_val = *(ushort *)(self_addr + 0x14);
-    tmp_11 = abs_uint32(*(uint16_t *)(self_addr + 0x16));
+    tmp_11 = rt_abs_uint32(*(uint16_t *)(self_addr + 0x16));
     d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)tmp_11 >> 0x20),(uint)tmp_11,0x3ff80000,0);
     tmp_8 = normalize_fixed_point_value_105448ac((uint)(d_tmp >> 32),(uint)d_tmp);
     tmp_9 = *(int *)(self_addr + 4);

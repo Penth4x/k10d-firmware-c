@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 /* WARNING: Instruction at (ram,0x10537f50) overlaps instruction at (ram,0x10537f4e)
     */
@@ -41,7 +42,7 @@ int validate_update_parameter_block(uint8_t *cfg)
           entry_count = (uint)sec[0x0d];
           *(uint *)(cfg + 0x14) = entry_count;
           if (((entry_count == 0) || (0x80 < entry_count)) ||
-              (entry_count = log2_of_power_of_two(entry_count), (int)entry_count < 0)) {
+              (entry_count = rt_log2_of_power_of_two(entry_count), (int)entry_count < 0)) {
             status = -0x38e;
           }
           else {

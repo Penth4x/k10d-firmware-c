@@ -13,6 +13,7 @@
  * @end */
 #include "frv_intrinsics.h"
 #include "../runtime_decls.h"
+#include "runtime_lib_ops.h"
 /* funcs.h excluded: lib911 macros (3583ef12) rewrite these function names; runtime_decls.h supplies the surface (GNU-lane) */
 
 /* WARNING: Instruction at (ram,0x105456ba) overlaps instruction at (ram,0x105456b8)
@@ -380,7 +381,7 @@ LAB_105459ba:
     goto LAB_10545db2;
   }
   frame_.puStack_44 = &frame_.auStack_4c[0];
-  frame_.iStack_38 = normalize_fixed_point_value_10546d6a(frame_.puStack_44);
+  frame_.iStack_38 = rt_normalize_fixed_point_value_10546d6a(frame_.puStack_44);
   uVar13 = (uint)pbVar11 | uVar13 & 6;
   iVar6 = frame_.iStack_38;
   if (*pbVar9 == 0x66) {
@@ -452,16 +453,16 @@ LAB_10545a80:
     iVar6 = frame_.iStack_38;
     frame_.pbStack_2c = frame_.pbStack_2c + 1;
     if (99 < frame_.iStack_38) {
-      cVar7 = integer_divide(frame_.iStack_38,100);
+      cVar7 = rt_integer_divide(frame_.iStack_38,100);
       *frame_.pbStack_2c = cVar7 + 0x30;
       frame_.pbStack_2c = frame_.pbStack_2c + 1;
-      frame_.iStack_38 = compute_modulo_10546d1c(iVar6,100);
+      frame_.iStack_38 = rt_compute_modulo_10546d1c(iVar6,100);
     }
     iVar6 = frame_.iStack_38;
-    cVar7 = integer_divide(frame_.iStack_38,10);
+    cVar7 = rt_integer_divide(frame_.iStack_38,10);
     *frame_.pbStack_2c = cVar7 + 0x30;
     frame_.pbStack_2c = frame_.pbStack_2c + 1;
-    cVar7 = compute_modulo_10546d1c(iVar6,10);
+    cVar7 = rt_compute_modulo_10546d1c(iVar6,10);
     *frame_.pbStack_2c = cVar7 + 0x30;
     frame_.pbStack_2c = frame_.pbStack_2c + 1;
   }

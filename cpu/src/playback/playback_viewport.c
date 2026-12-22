@@ -6,6 +6,7 @@
 #include "gui_point.h"
 #include "lib911_fcmp.h"
 #include "playback_viewport.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d playback_viewport_new @ 0x104bb416
  * name: model (proposed by the local model from the decompile, confidence 0.95)
@@ -1221,8 +1222,8 @@ void playback_viewport_calc_fit_dim(PlaybackViewport *self, uint param_2, uint p
       uVar2 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);
       iVar3 = compute_log2_index(uVar2);
       uVar4 = compare_version_fields(iVar1,iVar3);
-      uVar2 = negate_signed_integer(param_3);
-      uVar5 = negate_signed_integer(param_2);
+      uVar2 = rt_negate_signed_integer(param_3);
+      uVar5 = rt_negate_signed_integer(param_2);
       uVar6 = compare_version_fields(uVar2,uVar5);
       if (lib911_fcmp(uVar4,uVar6) < 0) {   /* stock: call 0x10544534; bc */
         uVar7 = gui_size_get_width((const GuiSize *)(const void *)self->src_dim);

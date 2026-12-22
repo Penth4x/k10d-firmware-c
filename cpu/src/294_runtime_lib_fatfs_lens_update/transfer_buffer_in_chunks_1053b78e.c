@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 int transfer_buffer_in_chunks_1053b78e(int param_1,void *param_2,uint param_3,int param_4,uint *param_5)
 
@@ -30,7 +31,7 @@ int transfer_buffer_in_chunks_1053b78e(int param_1,void *param_2,uint param_3,in
     if ((_cfg_24.uStack_24 < 2) || (*(uint *)(param_1 + 0x4c) < _cfg_24.uStack_24)) {
       return -0x390;
     }
-    iVar1 = decode_packed_nibble_value(param_1,param_2,param_4,&_cfg_24.uStack_24);
+    iVar1 = rt_decode_packed_nibble_value(param_1,param_2,param_4,&_cfg_24.uStack_24);
     if (iVar1 != 0) {
       return iVar1;
     }

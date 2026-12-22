@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *param_4)
 
@@ -43,7 +44,7 @@ int transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *p
         iVar1 = allocate_lens_fw_buffer_1053d612(param_1,1,_cfg_3c.local_3c);
         if ((iVar1 != 0) || (iVar1 = dispatch_lens_update_step((int)param_1,_cfg_3c.local_3c[0],auStack_2c[1]), iVar1 != 0))
         goto LAB_1054262a;
-        iVar1 = compute_indexed_lookup_value((int)param_1,param_2,_cfg_3c.local_3c,&auStack_2c[0]);
+        iVar1 = rt_compute_indexed_lookup_value((int)param_1,param_2,_cfg_3c.local_3c,&auStack_2c[0]);
         iVar2 = 0;
         if (iVar1 != 0) {
           if (((iVar1 == -6) || (iVar1 = merge_lens_fw_block_entry(param_1,_cfg_3c.local_3c), iVar1 != 0)) ||

@@ -6117,7 +6117,6 @@ int write_data_block_to_buffer(void *param_1,int *param_2,void *param_3);
 int dispatch_update_with_fallback(void *param_1,int param_2,int param_3,uint32_t *param_4);
 int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3);
 int transfer_buffer_in_chunks_10537882(void *param_1,uint param_2,uint param_3,int *param_4);
-uint log2_of_power_of_two(uint param_1);
 uint32_t init_lens_fw_buffer(void);
 void release_0x100_byte_buffer(void);
 int lookup_table_entry_by_match(void *param_1,uint32_t *param_2);
@@ -6140,7 +6139,6 @@ int write_block_with_offset_check(void *param_1,uint param_2,int param_3,int *pa
 int process_0x20_byte_records(void *param_1,uint param_2,uint *param_3);
 int process_32_byte_record_stream_10539d34(void *param_1,int param_2,uint param_3,int *param_4,void *param_5);
 int scan_record_array_for_marker(void *param_1,uint32_t *param_2,void *param_3);
-uint compute_byte_checksum(byte *param_1);
 uint32_t validate_block_sequence(void *param_1,uint param_2,uint *param_3);
 void build_lens_update_packet_1053a8a4(int param_1,void *param_2);
 void swap_lens_info_fields(void *param_1,uint param_2,void *param_3);
@@ -6157,7 +6155,6 @@ int allocate_lens_update_buffers_1053b310(int param_1,uint *param_2);
 uint32_t scan_lens_fw_update_blocks(int param_1,int param_2);
 uint32_t write_lens_fw_byte(void *param_1,void *param_2,uint param_3,uint param_4,uint param_5);
 uint32_t pack_lens_fw_crc_table(uint32_t param_1,void *param_2,uint *param_3);
-uint32_t decode_packed_nibble_value(int param_1,void *param_2,uint param_3,uint *param_4);
 int transfer_buffer_in_chunks_1053b78e(int param_1,void *param_2,uint param_3,int param_4,uint *param_5);
 uint32_t write_packed_nibble_to_buffer(uint32_t param_1,void *param_2,uint param_3,uint param_4);
 int init_lens_update_context_1053b932(int param_1,uint *param_2);
@@ -6216,7 +6213,6 @@ void free_linked_list_nodes(void *param_1);
 void iterate_flagged_table_entries(int param_1);
 int parse_and_link_header_records(void *param_1,char *param_2,int param_3,uint param_4,int *param_5,int *param_6);
 uint32_t update_lens_fw_entry_value(void *param_1,int param_2,int param_3);
-void append_dot_to_buffer(void *param_1,void *param_2);
 int read_byte_via_helper(char *param_1,uint8_t *param_2);
 int init_context_and_dispatch(void *param_1,uint32_t *param_2,int *param_3,int param_4);
 int get_lens_info_string(void *param_1,char *param_2);
@@ -6244,14 +6240,11 @@ int lens_fw_get_block_ptr(void *param_1,uint param_2,int *param_3);
 void clear_lens_update_entry(void *param_1,int param_2);
 int write_buffered_data_block(int param_1,int param_2,int param_3,void *param_4,int *param_5,char param_6);
 int write_data_block_with_offset(void *param_1,int param_2,uint param_3);
-int compute_indexed_lookup_value(int param_1,int param_2,int *param_3,uint *param_4);
 int compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6);
 int compute_lens_fw_offset(void *param_1,void *param_2,int *param_3,uint *param_4);
 int iterate_context_blocks(void *param_1,int param_2,int *param_3,int *param_4);
 int send_data_chunk_with_retry(void *param_1,int param_2,int *param_3,int *param_4,int *param_5,byte param_6);
-int decode_length_prefixed_byte_stream(byte *param_1,byte *param_2);
 uint32_t validate_lens_fw_params(int param_1,int param_2);
-uint32_t validate_ascii_char(int param_1);
 int transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,void *param_4,int *param_5);
 void release_lens_update_context_105441b6(void);
 uint32_t call_function_at_0x1053e4f4(void);
@@ -6268,8 +6261,6 @@ uint encode_float32_to_fixed_point(uint param_1,uint param_2);
 int normalize_fixed_point_value_105448ac(uint param_1,uint param_2);
 uint64_t convert_signed_byte_to_unsigned(uint param_1);
 int count_leading_zeros(uint param_1);
-uint64_t abs_uint32(uint param_1);
-uint negate_signed_integer(uint param_1);
 longlong multiply_two_floats(uint param_1,uint param_2,uint param_3,uint param_4);
 uint compute_float_division(uint param_1,uint param_2);
 uint unsigned_divide(uint dividend, uint divisor);
@@ -6283,7 +6274,6 @@ uint compute_modulo_10544c28(uint dividend, uint divisor);
 
 #define parse_signed_decimal_token(s) ((int)atoi((const char *)(s)))
 uint64_t build_lens_update_packet_10544cd0(uint param_1,void *param_2);
-double log10_10544eca(double x);
 #define compare_byte_arrays(a, b, n) ((int)memcmp((const void *)(a), (const void *)(b), (size_t)(n)))
 #define memcpy_bytes(d, s, n) ((void)memcpy((void *)(d), (const void *)(s), (size_t)(n)))
 #define fill_byte_array(d, v, n) ((void)memset((void *)(d), (int)(v), (size_t)(n)))
@@ -6297,18 +6287,10 @@ int count_lens_fw_update_chars(byte *param_1, byte *param_2, ...);
 #define compare_buffer_bytes(a, b, n) ((int)strncmp((const char *)(a), (const char *)(b), (size_t)(n)))
 #define find_common_string_prefix(a, b) ((char *)strstr((const char *)(a), (const char *)(b)))
 #define allocate_buffer_with_status(s, e, b) ((int)strtol((const char *)(s), (char **)(e), (int)(b)))
-int format_string_to_buffer_1054542a(uint8_t *param_1,char *param_2,void *param_3);
 int format_value_into_buffer(uint8_t *param_1,void *param_2,void *param_3,int param_4);
-int convert_uint_to_hex_string(char *param_1,uint *param_2,uint param_3);
 uint32_t increment_decimal_string(void *param_1,void *param_2,int param_3,int param_4);
 uint32_t parse_lens_fw_update_format(void *param_1,void *param_2,void *param_3);
 uint32_t check_value_in_range_list(uint param_1,byte *param_2,byte *param_3);
-uint parse_integer_token(uint32_t *param_1,uint param_2,uint *param_3);
-ulonglong parse_float_string_to_fixed(byte *param_1);
-int integer_divide(int param_1,int param_2);
-int compute_modulo_10546d1c(int param_1,int param_2);
-int normalize_fixed_point_value_10546d6a(uint *param_1);
-int abs_int(int param_1);
 void dispatch_lens_update_callback(int param_1,int param_2,code *param_3,int param_4);
 int alloc_and_init_lens_fw_buffer(int buf_addr,int entry_count,int entry_stride,vec_ctor_fn init_fn,code *alloc_fn,int use_custom_alloc);
 void call_lens_update_helper_10546fa8(int param_1,int param_2,int param_3,void *param_4);
@@ -6324,7 +6306,6 @@ void call_two_unnamed_helpers_105470e8(void);
 void iterate_lens_fw_update_entries(void);
 uint32_t poll_transfer_state(int *param_1);
 void insert_into_sorted_block_list(int *param_1,int *param_2);
-void copy_bytes_forward_or_backward(int param_1,int param_2,int param_3);
 /* referenced but not in the catalog: type unknown */
 code LAB_1000ce86;
 code LAB_1000cee4;

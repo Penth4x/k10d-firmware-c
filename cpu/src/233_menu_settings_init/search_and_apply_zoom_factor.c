@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "runtime_lib_ops.h"
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
@@ -98,13 +99,13 @@ int search_and_apply_zoom_factor(int param_1,uint32_t *param_2,int param_3,int p
   piVar20 = (int *)local_394;
   *(uint8_t *)(param_1 + 0x219) = 0;
   cls_105b9458_new(&_cfg_2d8.cStack_2d8);
-  uVar5 = negate_signed_integer((uint)*(ushort *)(param_3 + 0x50));
+  uVar5 = rt_negate_signed_integer((uint)*(ushort *)(param_3 + 0x50));
   uVar6 = compare_version_fields(0x43800000,uVar5);
-  uVar5 = negate_signed_integer((uint)*(ushort *)(param_3 + 0x52));
+  uVar5 = rt_negate_signed_integer((uint)*(ushort *)(param_3 + 0x52));
   uVar7 = compare_version_fields(0x43800000,uVar5);
   uVar5 = 2;
   while( true ) {
-    uVar8 = negate_signed_integer(uVar5);
+    uVar8 = rt_negate_signed_integer(uVar5);
     uVar9 = compute_float_division(uVar8,uVar6);
     iVar10 = test_two_mmio_writes(param_1,uVar9);
     uVar9 = compute_float_division(uVar7,uVar8);

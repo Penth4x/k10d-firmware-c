@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 /* WARNING: Instruction at (ram,0x105436e0) overlaps instruction at (ram,0x105436de)
     */
@@ -65,7 +66,7 @@ LAB_10543590:
           return iVar1;
         }
         if (pvVar3 <= (void *)(_cfg_40.auStack_40[1] * (int)pvStack_24) &&_cfg_40.auStack_40[1] * (int)pvStack_24 - (int)pvVar3 != 0) break;
-        iVar1 = compute_indexed_lookup_value((int)param_1,*param_3,piStack_2c,&uStack_20);
+        iVar1 = rt_compute_indexed_lookup_value((int)param_1,*param_3,piStack_2c,&uStack_20);
         *param_3 = (int)pvStack_24 * uStack_20 + *param_3;
         pvVar3 = (void *)((int)pvVar3 - (int)pvStack_24 * uStack_20);
         if (-1 < iVar1) goto LAB_10543882;
@@ -99,7 +100,7 @@ LAB_10543590:
       }
       if (pvVar3 <= pvStack_24) break;
       _cfg_40.auStack_40[1] = _cfg_40.auStack_40[1] + -1;
-      iVar1 = compute_indexed_lookup_value((int)param_1,*param_3,piStack_2c,&uStack_20);
+      iVar1 = rt_compute_indexed_lookup_value((int)param_1,*param_3,piStack_2c,&uStack_20);
       *param_3 = (int)pvStack_24 * uStack_20 + *param_3;
       pvVar3 = (void *)((int)pvVar3 - (int)pvStack_24 * uStack_20);
       _cfg_40.auStack_40[1] = _cfg_40.auStack_40[1] + 1;

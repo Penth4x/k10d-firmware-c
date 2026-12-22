@@ -14,6 +14,7 @@
  * @end */
 #include "frv_intrinsics.h"
 #include "../runtime_decls.h"
+#include "runtime_lib_ops.h"
 /* funcs.h excluded: lib911 macros (3583ef12) rewrite these function names; runtime_decls.h supplies the surface (GNU-lane) */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -28,7 +29,7 @@ int allocate_buffer_with_status(void *param_1,uint32_t *param_2,int param_3)
   
   if ((param_3 == 0) || ((1 < param_3 && (param_3 < 0x25)))) {
     pvStack_18 = param_1;
-    iVar2 = parse_integer_token(&pvStack_18,param_3,&iStack_1c);
+    iVar2 = rt_parse_integer_token((uint32_t *)&pvStack_18,param_3,(uint *)&iStack_1c);
     pvVar1 = param_1;
     if (iVar2 != -1) {
       pvVar1 = pvStack_18;

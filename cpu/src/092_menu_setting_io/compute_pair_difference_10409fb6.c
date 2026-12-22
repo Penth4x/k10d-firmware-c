@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 uint32_t compute_pair_difference_10409fb6(void *param_1,uint param_2,uint param_3)
 
@@ -27,8 +28,8 @@ uint32_t compute_pair_difference_10409fb6(void *param_1,uint param_2,uint param_
     uVar1 = 0;
   }
   else {
-    uVar2 = negate_signed_integer(param_2);
-    uVar3 = negate_signed_integer(param_3);
+    uVar2 = rt_negate_signed_integer(param_2);
+    uVar3 = rt_negate_signed_integer(param_3);
     uVar1 = compare_version_fields(uVar2,uVar3);
   }
   return uVar1;

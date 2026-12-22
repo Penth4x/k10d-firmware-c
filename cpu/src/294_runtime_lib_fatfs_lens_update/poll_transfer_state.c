@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_pair_mgr.h"
+#include "runtime_lib_ops.h"
 
 uint32_t poll_transfer_state(int *param_1)
 
@@ -41,7 +42,7 @@ uint32_t poll_transfer_state(int *param_1)
             }
           }
           else {
-            copy_bytes_forward_or_backward(param_1[2],param_1[2] + iVar2,iVar3 - iVar2);
+            rt_copy_bytes_forward_or_backward(param_1[2],param_1[2] + iVar2,iVar3 - iVar2);
             param_1[4] = param_1[4] - iVar2;
             param_1[5] = param_1[5] + iVar2;
           }

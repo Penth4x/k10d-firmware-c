@@ -7,6 +7,7 @@
 #include "sensor_pipeline_ops.h"
 #include "config_mgr_ops.h"
 #include "ae_metering_ops.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d check_and_set_flag_0x214_104cb468 @ 0x104cb468
  * name: model (proposed by the local model from the decompile, confidence 0.90)
@@ -1619,11 +1620,11 @@ uint32_t sp_process_two_point_event(int param_1,uint32_t *param_2,uint8_t *param
   uVar2 = gui_size_get_height((const GuiSize *)(const void *)(uintptr_t)(param_3 + 0x2c));
   uVar3 = gui_size_get_width((const GuiSize *)(const void *)param_2);
   uVar4 = gui_size_get_height((const GuiSize *)(const void *)param_2);
-  uVar5 = negate_signed_integer(uVar3 & 0xffff);
-  uVar6 = negate_signed_integer(uVar1 & 0xffff);
+  uVar5 = rt_negate_signed_integer(uVar3 & 0xffff);
+  uVar6 = rt_negate_signed_integer(uVar1 & 0xffff);
   uVar7 = compare_version_fields(uVar5,uVar6);
-  uVar5 = negate_signed_integer(uVar4 & 0xffff);
-  uVar6 = negate_signed_integer(uVar2 & 0xffff);
+  uVar5 = rt_negate_signed_integer(uVar4 & 0xffff);
+  uVar6 = rt_negate_signed_integer(uVar2 & 0xffff);
   uVar8 = compare_version_fields(uVar5,uVar6);
   iVar9 = test_two_mmio_writes(param_1,uVar7);
   iVar10 = test_two_mmio_writes(param_1,uVar8);
@@ -1949,6 +1950,7 @@ void sp_store_value_at_offset_0x214(int param_1)
 #include "funcs.h"
 #include "playback_image_catalog.h"
 #include "ae_metering_ops.h"
+#include "runtime_lib_ops.h"
 
 void sp_update_object_state_flags_104cb594(int param_1)
 

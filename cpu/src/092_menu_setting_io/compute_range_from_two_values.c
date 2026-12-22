@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 uint32_t compute_range_from_two_values(void *param_1,uint param_2,uint param_3)
 
@@ -22,8 +23,8 @@ uint32_t compute_range_from_two_values(void *param_1,uint param_2,uint param_3)
   uint uVar2;
   uint32_t uVar3;
   
-  uVar1 = negate_signed_integer(param_2);
-  uVar2 = negate_signed_integer(param_3);
+  uVar1 = rt_negate_signed_integer(param_2);
+  uVar2 = rt_negate_signed_integer(param_3);
   if (param_3 == 0) {
     uVar3 = 0;
   }

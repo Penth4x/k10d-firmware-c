@@ -17,6 +17,7 @@
  * @end */
 #include "frv_intrinsics.h"
 #include "../runtime_decls.h"
+#include "runtime_lib_ops.h"
 /* funcs.h excluded: lib911 macros (3583ef12) rewrite these function names; runtime_decls.h supplies the surface (GNU-lane) */
 
 uint32_t increment_decimal_string(void *param_1_p,void *param_2_p,int param_3,int param_4)
@@ -49,17 +50,17 @@ uint32_t increment_decimal_string(void *param_1_p,void *param_2_p,int param_3,in
       *puVar5 = 0x30;
       puVar5 = puVar5 + 1;
     }
-    iVar4 = convert_uint_to_hex_string(puVar5,param_2,param_4);
+    iVar4 = rt_convert_uint_to_hex_string(puVar5,(uint *)param_2,param_4);
     puVar5 = puVar5 + iVar4;
   }
   else {
-    iVar4 = convert_uint_to_hex_string(puVar5,param_2,param_3 + 1);
+    iVar4 = rt_convert_uint_to_hex_string(puVar5,(uint *)param_2,param_3 + 1);
     puVar5 = puVar5 + iVar4;
     *puVar5 = 0x2e;
     if (0x1f7 < param_3 + param_4) {
       param_4 = 0x1f7 - param_3;
     }
-    iVar4 = convert_uint_to_hex_string(puVar5 + 1,param_2,param_4);
+    iVar4 = rt_convert_uint_to_hex_string(puVar5 + 1,(uint *)param_2,param_4);
     puVar5 = puVar5 + 1 + iVar4;
     iVar4 = (int)puVar5 - *param_1;
   }

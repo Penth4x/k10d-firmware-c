@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 int dispatch_lens_fw_update(int param_1,int param_2,void *param_3)
 
@@ -34,7 +35,7 @@ int dispatch_lens_fw_update(int param_1,int param_2,void *param_3)
       iVar1 = validate_segmented_data_table((void *)param_1,puVar2,param_2,param_3);
     }
     else if (iVar1 == 1) {
-      iVar1 = decode_packed_nibble_value(param_1,puVar2,param_2,param_3);
+      iVar1 = rt_decode_packed_nibble_value(param_1,puVar2,param_2,param_3);
     }
     else {
       iVar1 = -0x321;

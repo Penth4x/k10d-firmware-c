@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 /* WARNING: Instruction at (ram,0x10542200) overlaps instruction at (ram,0x105421fe)
     */
@@ -68,11 +69,11 @@ int transfer_data_blocks_with_retry(void *param_1,int param_2,int param_3,uint32
         _cfg_48.iStack_3c = _cfg_48.iStack_44;
         if ((_cfg_48.iStack_44 == iStack_8) && (uVar2 = compute_modulo_10544c28(_cfg_48.uStack_2c,_cfg_48.uStack_30), uVar2 != 0)) {
           _cfg_48.iStack_44 = _cfg_48.iStack_3c + -1;
-          iVar1 = compute_indexed_lookup_value((int)param_1,*param_5,&_cfg_48.iStack_48,&_cfg_48.uStack_28);
+          iVar1 = rt_compute_indexed_lookup_value((int)param_1,*param_5,&_cfg_48.iStack_48,&_cfg_48.uStack_28);
           _cfg_48.iStack_44 = _cfg_48.iStack_44 + 1;
         }
         else {
-          iVar1 = compute_indexed_lookup_value((int)param_1,*param_5,&_cfg_48.iStack_48,&_cfg_48.uStack_28);
+          iVar1 = rt_compute_indexed_lookup_value((int)param_1,*param_5,&_cfg_48.iStack_48,&_cfg_48.uStack_28);
         }
         if (iVar1 == 0) break;
         if (((iVar1 == -6) || (iVar3 = merge_lens_fw_block_entry(param_1,&_cfg_48.iStack_48), iVar3 != 0)) ||

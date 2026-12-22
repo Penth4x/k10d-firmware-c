@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 int transfer_buffer_in_chunks_10537882(void *param_1,uint param_2,uint param_3,int *param_4)
 
@@ -60,7 +61,7 @@ int transfer_buffer_in_chunks_10537882(void *param_1,uint param_2,uint param_3,i
       memcpy_bytes((char *)(_cfg_28.iStack_20 + 8 + iVar4),(void *)*param_4,iVar2);
       auStack_40[0] = _cfg_28.uStack_28;
       auStack_40[1] = 1;
-      iVar4 = compute_indexed_lookup_value((int)param_1,_cfg_28.iStack_20 + 8,(int *)auStack_40,&_cfg_28.uStack_24);
+      iVar4 = rt_compute_indexed_lookup_value((int)param_1,_cfg_28.iStack_20 + 8,(int *)auStack_40,&_cfg_28.uStack_24);
       if (iVar4 != 0) {
         return iVar4;
       }

@@ -6,6 +6,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d uart_init @ 0x103b7608
  * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed write_config_bytes_to_ram_0x60)
@@ -127,7 +128,7 @@ void console_printf(void *param_1,...)
 {
   int iVar1;
   uint8_t auStack_118 [256];
-  iVar1 = format_string_to_buffer_1054542a(auStack_118,param_1,(char *)&param_1 + 4);
+  iVar1 = rt_format_string_to_buffer_1054542a(auStack_118,param_1,(char *)&param_1 + 4);
   if ((0 < iVar1) && (iVar1 < 0x100)) {
     auStack_118[iVar1] = 0;
     console_puts((char *)auStack_118);

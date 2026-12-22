@@ -18,6 +18,7 @@
 #include "gui_size.h"
 #include "gui_point.h"
 #include "gui_rect.h"
+#include "runtime_lib_ops.h"
 
 void configure_three_object_regions(void *param_1)
 
@@ -57,9 +58,9 @@ void configure_three_object_regions(void *param_1)
   gui_point_new((GuiPoint *)(void *)puVar2, 0, 0);
   puVar3 = _cfg_34.auStack_2c + 7;
   gui_point_new((GuiPoint *)(void *)puVar3, 0, 0);
-  uVar6 = negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x118));
+  uVar6 = rt_negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x118));
   uVar7 = compute_float_division(uVar6,0x3c088889);
-  uVar6 = negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x11a));
+  uVar6 = rt_negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x11a));
   uVar6 = compare_version_fields(uVar6,uVar7);
   iVar11 = count_leading_zeros(uVar6);
   uVar6 = iVar11 + 1U & 0xfffffffe;
@@ -118,11 +119,11 @@ void configure_three_object_regions(void *param_1)
   iVar11 = count_leading_zeros(uVar10);
   gui_size_set_width((GuiSize *)(void *)puVar12, uVar6);
   gui_size_set_height((GuiSize *)(void *)puVar12, iVar11 + 1U & 0xfffffffe);
-  uVar10 = negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x110));
+  uVar10 = rt_negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x110));
   uVar10 = compare_version_fields(uVar10,uVar7);
   iVar4 = count_leading_zeros(uVar10);
   iVar8 = gui_point_get_x((const GuiPoint *)(const void *)puVar2);
-  uVar10 = negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x112));
+  uVar10 = rt_negate_signed_integer((uint)*(ushort *)((int)param_1 + 0x112));
   uVar10 = compare_version_fields(uVar10,uVar7);
   iStack_3c = count_leading_zeros(uVar10);
   iVar13 = gui_point_get_y((const GuiPoint *)(const void *)puVar2);

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 int transfer_buffer_to_device(void *param_1,uint param_2,int *param_3)
 
@@ -141,7 +142,7 @@ LAB_105377b6:
       memcpy_bytes((char *)(_cfg_34.iStack_24 + 8 + _cfg_64.uStack_3c),_cfg_64.pvStack_40,uVar4);
       _cfg_64.auStack_64[0] = _cfg_34.uStack_2c;
       _cfg_64.auStack_64[1] = 1;
-      iVar2 = compute_indexed_lookup_value((int)param_1,_cfg_34.iStack_24 + 8,(int *)_cfg_64.auStack_64,&_cfg_34.uStack_28);
+      iVar2 = rt_compute_indexed_lookup_value((int)param_1,_cfg_34.iStack_24 + 8,(int *)_cfg_64.auStack_64,&_cfg_34.uStack_28);
       if (iVar2 != 0) {
         if (iVar2 == -6) {
           return -6;

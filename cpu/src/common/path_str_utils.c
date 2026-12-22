@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "path_str_utils.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d find_last_path_separator @ 0x1053eac8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
@@ -24,7 +25,7 @@ int find_last_path_separator(char *param_1)
 
   pcVar2 = param_1;
   do {
-    iVar1 = validate_ascii_char(*pcVar2);
+    iVar1 = rt_validate_ascii_char(*pcVar2);
     if (iVar1 == 0) {
       if ((*pcVar2 == '\\') || (*pcVar2 == '/')) break;
     }
@@ -46,7 +47,7 @@ char * find_colon_in_string(char *param_1)
   int iVar1;
 
   do {
-    iVar1 = validate_ascii_char(*param_1);
+    iVar1 = rt_validate_ascii_char(*param_1);
     if (iVar1 == 0) {
       if (*param_1 == ':') {
         return param_1;
@@ -81,7 +82,7 @@ uint32_t validate_hex_string(byte *param_1)
     if (0xff < iVar4) {
       return 0xffffffb2;
     }
-    iVar2 = validate_ascii_char(*param_1);
+    iVar2 = rt_validate_ascii_char(*param_1);
     if (iVar2 == 0) {
       if ((((*param_1 == 0x3a) || (*param_1 == 0x2a)) || (*param_1 == 0x3f)) ||
          (((*param_1 == 0x22 || (*param_1 == 0x3c)) || ((*param_1 == 0x3e || (*param_1 == 0x7c))))))
@@ -128,7 +129,7 @@ int validate_filename_string(char *param_1)
     if (*pcVar2 == '\0') {
       return (int)pcVar2 - (int)param_1;
     }
-    iVar1 = validate_ascii_char(*pcVar2);
+    iVar1 = rt_validate_ascii_char(*pcVar2);
     if (iVar1 == 0) {
       if (((((*pcVar2 == '\\') || (*pcVar2 == '/')) || (*pcVar2 == ':')) ||
           (((*pcVar2 == '*' || (*pcVar2 == '?')) ||
@@ -242,7 +243,7 @@ int build_backslash_separated_path(int param_1,int param_2,char *param_3,uint pa
         }
         param_3[iVar2] = '\\';
         param_3[iVar2 + 1] = '\0';
-        append_dot_to_buffer(frame_.auStack_2d0 + (piVar3[2] + -1) * 0x20,frame_.acStack_2e0);
+        rt_append_dot_to_buffer(frame_.auStack_2d0 + (piVar3[2] + -1) * 0x20,frame_.acStack_2e0);
         frame_.iStack_2c = count_string_bytes(frame_.acStack_2e0);
         frame_.iStack_2c = iVar2 + 1 + frame_.iStack_2c;
         if (param_4 < frame_.iStack_2c + 1U) {
@@ -447,8 +448,8 @@ int parse_dotted_version_string(char *param_1,byte *param_2,byte *param_3,uint32
               iVar2 = -0x208;
             }
             else {
-              decode_length_prefixed_byte_stream(frame_.auStack_38,param_2);
-              decode_length_prefixed_byte_stream(frame_.auStack_2c,param_3);
+              rt_decode_length_prefixed_byte_stream(frame_.auStack_38,param_2);
+              rt_decode_length_prefixed_byte_stream(frame_.auStack_2c,param_3);
               iVar2 = 0;
             }
           }
@@ -491,7 +492,7 @@ uint copy_string_with_escape(void *param_1,uint param_2,void *param_3,uint param
     if ((param_2 <= uVar4) || (cVar1 = *(char *)(uVar4 + (int)param_1), cVar1 == '\0'))
     goto LAB_1053f178;
     if ((cVar1 != ' ') && (cVar1 != '.')) {
-      iVar2 = validate_ascii_char(cVar1);
+      iVar2 = rt_validate_ascii_char(cVar1);
       if (iVar2 == 0) {
         *(char *)(uVar3 + (int)param_3) = cVar1;
         uVar3 = uVar3 + 1;

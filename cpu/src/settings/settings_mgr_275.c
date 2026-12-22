@@ -12,6 +12,7 @@
 #include "exif_tag_filler_base.h"
 #include "camera_model_info.h"
 #include "rom_product_info.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d compute_and_dispatch_pixel_offset @ 0x1051ba92
  * name: model (proposed by the local model from the decompile, confidence 0.60)
@@ -37,7 +38,7 @@ void compute_and_dispatch_pixel_offset(cls_105d6afc *param_1, uint32_t param_2, 
   
   if ((param_1->field_0x8 == 0) && (param_1->field_0xc == 0)) {
     d1 = compute_lens_fw_crc32(param_1->field_0x4);
-    uVar2 = abs_uint32((uint)param_1->field_0x14 * (uint)param_1->field_0x16);
+    uVar2 = rt_abs_uint32((uint)param_1->field_0x14 * (uint)param_1->field_0x16);
     d2 = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar2 >> 0x20),(uint)uVar2,0x3ff80000,0);
     d3 = add_two_64_bit_integers((uint)(d2 >> 32),(uint)d2,(uint)(d1 >> 32),(uint)d1);
     iVar1 = normalize_fixed_point_value_105448ac((uint)(d3 >> 32),(uint)d3);

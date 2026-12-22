@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 void extract_lens_fw_header_fields(int param_1,int param_2,void *param_3)
 
 {
@@ -24,7 +25,7 @@ void extract_lens_fw_header_fields(int param_1,int param_2,void *param_3)
                          CONCAT11(*(uint8_t *)((int)pvVar1 + 0x1d),
                                   *(uint8_t *)((int)pvVar1 + 0x1c))));
   *(uint8_t *)((int)param_3 + 0x20d) = *(uint8_t *)((int)pvVar1 + 0xb);
-  append_dot_to_buffer(pvVar1,(void *)((int)param_3 + 0x200));
+  rt_append_dot_to_buffer(pvVar1,(void *)((int)param_3 + 0x200));
   memcpy_bytes(param_3,(void *)((int)param_3 + 0x200),0xd);
   return;
 }

@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ev_display_mapping.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d map_code_to_value @ 0x1045a8ea
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -172,8 +173,8 @@ uint ev_lookup_or_compute_index(uint32_t first_param,uint expected_field_a,uint 
       index = index + 4 & 0xff;
     } while (index < 0xa5);
   }
-  index = negate_signed_integer(expected_field_a);
-  index_low_bits = negate_signed_integer(expected_field_b);
+  index = rt_negate_signed_integer(expected_field_a);
+  index_low_bits = rt_negate_signed_integer(expected_field_b);
   version_compare_result = compare_version_fields(index_low_bits,index);
   index = compute_float_division(version_compare_result,0x3f800000);
   d1 = convert_signed_byte_to_unsigned(index);
@@ -283,8 +284,8 @@ uint ev_find_exposure_value_index(uint32_t unused_arg, short ev_num, int ev_den,
     } while (scan_idx < 0x81);
   }
 
-  scan_idx = negate_signed_integer((int)ev_num);
-  result = negate_signed_integer(ev_den);
+  scan_idx = rt_negate_signed_integer((int)ev_num);
+  result = rt_negate_signed_integer(ev_den);
   fp_value = compare_version_fields(scan_idx, result);
   fp_value = compute_float_division(fp_value, 0x41000000);
   scan_idx = compare_signed_fixed_point(0x42800000, fp_value);
@@ -410,8 +411,8 @@ uint ev_lookup_aperture_value_index(uint32_t aperture_code, uint numerator, int 
     }
 
     /* no table match: compute a fallback index via fixed-point arithmetic */
-    quotient = negate_signed_integer(numerator);
-    table_index = negate_signed_integer(denominator);
+    quotient = rt_negate_signed_integer(numerator);
+    table_index = rt_negate_signed_integer(denominator);
     version_cmp = compare_version_fields(quotient, table_index);
     quotient = compute_float_division(version_cmp, version_cmp);
     d1 = convert_signed_byte_to_unsigned(quotient);
@@ -501,7 +502,7 @@ uint ev_map_keycode_to_index(uint32_t unused_first_arg,uint raw_keycode)
     }
     scan_index = scan_index + 1 & 0xff;
   } while (scan_index < 0x41);
-  scan_index = negate_signed_integer(raw_keycode);
+  scan_index = rt_negate_signed_integer(raw_keycode);
   scan_index = compute_float_division(scan_index,0x3ea3d70a);
   d1 = convert_signed_byte_to_unsigned(scan_index);
   d2 = build_lens_update_packet_10544cd0((uint)(d1 >> 32),(void *)(uint)d1);
@@ -919,8 +920,8 @@ uint ev_quantize_exposure_value(uint32_t unused_arg,uint ev_num,uint ev_den,uint
   if ((ev_num == 0) || (ev_den == 0)) {
     return 0;
   }
-  ev_scaled = negate_signed_integer(ev_num);
-  ev_table_idx = negate_signed_integer(ev_den);
+  ev_scaled = rt_negate_signed_integer(ev_num);
+  ev_table_idx = rt_negate_signed_integer(ev_den);
   ev_negated_num = compare_version_fields(ev_scaled,ev_table_idx);
   ev_scaled = compute_float_division(ev_negated_num,0x41000000);
   d1 = convert_signed_byte_to_unsigned(ev_scaled);
@@ -1084,6 +1085,7 @@ uint32_t ev_map_mode_index_to_code_1045b3aa(uint32_t unused_first_arg,
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "runtime_lib_ops.h"
 
 uint32_t ev_map_mode_code_to_index_1045b3e8(uint32_t mode_code, uint32_t mode_code_lo, uint32_t sub_mode_code)
 

@@ -9,6 +9,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_size.h"
+#include "runtime_lib_ops.h"
 void compute_and_store_two_word_result(int param_1,uint32_t param_2,uint32_t *param_3,uint32_t *param_4)
 
 {
@@ -25,13 +26,13 @@ void compute_and_store_two_word_result(int param_1,uint32_t param_2,uint32_t *pa
   uVar1 = gui_size_get_width((const GuiSize *)(const void *)param_3);
   uVar1 = uVar1 & 0xffff;
   uVar2 = gui_size_get_height((const GuiSize *)(const void *)param_3);
-  uVar3 = negate_signed_integer(uVar1);
-  uVar2 = negate_signed_integer(uVar2 & 0xffff);
+  uVar3 = rt_negate_signed_integer(uVar1);
+  uVar2 = rt_negate_signed_integer(uVar2 & 0xffff);
   auStack_20[0] = compare_version_fields(uVar2,uVar3);
   do {
     do {
       uVar1 = ((int)uVar1 >> 6) << 5;
-      uVar2 = negate_signed_integer(uVar1);
+      uVar2 = rt_negate_signed_integer(uVar1);
       uVar3 = compute_float_division(uVar2,auStack_20[0]);
       uVar3 = count_leading_zeros(uVar3);
       uVar4 = gui_size_get_width((const GuiSize *)(const void *)param_4);
@@ -39,7 +40,7 @@ void compute_and_store_two_word_result(int param_1,uint32_t param_2,uint32_t *pa
       uVar6 = compare_version_fields(iVar5,uVar2);
       uVar2 = gui_size_get_height((const GuiSize *)(const void *)param_4);
       iVar5 = compute_log2_index(uVar2);
-      uVar2 = negate_signed_integer(uVar3 & 0xfffe);
+      uVar2 = rt_negate_signed_integer(uVar3 & 0xfffe);
       uVar7 = compare_version_fields(iVar5,uVar2);
       iVar5 = test_two_mmio_writes(param_2,uVar6);
       iVar8 = test_two_mmio_writes(param_2,uVar7);

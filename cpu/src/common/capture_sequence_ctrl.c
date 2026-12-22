@@ -15,6 +15,7 @@
 #include "console_uart.h"
 #include "ae_ev_offset_control_ops.h"
 #include "capture_sequence_ctrl.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d cls_1059d1d8_new @ 0x1041b970
  * name: verified (structural evidence: heap_alloc(0xf8) when NULL; stores vtable 0x1059d1d8; returns param_1)
@@ -1693,11 +1694,11 @@ void capture_seq_ctrl_send_exposure_offsets(void *param_1,uint param_2,uint para
   
   d2 = 0.0;
   if (param_2 >= 0x2000) {
-    d2 = log10_10544eca((double)param_2 * (1.0 / 8192.0)) * 20.0;
+    d2 = rt_log10_10544eca((double)param_2 * (1.0 / 8192.0)) * 20.0;
   }
   d3 = 0.0;
   if (param_3 >= 0x2000) {
-    d3 = log10_10544eca((double)param_3 * (1.0 / 8192.0)) * 20.0;
+    d3 = rt_log10_10544eca((double)param_3 * (1.0 / 8192.0)) * 20.0;
   }
   iVar2 = (int)(d2 * 10000.0);
   iVar3 = (int)(d3 * 10000.0);

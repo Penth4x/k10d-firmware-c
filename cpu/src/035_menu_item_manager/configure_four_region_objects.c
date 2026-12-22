@@ -22,6 +22,7 @@
 #include "gui_rect.h"
 #include "lib911_fcmp.h"
 #include "ui_screen_base.h"
+#include "runtime_lib_ops.h"
 
 void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src_region_a,uint32_t *src_region_b,
                  uint32_t *src_region_c)
@@ -97,11 +98,11 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
       region_a_size = 0x1c8 - region_a_offset;
     }
     tmp_val = gui_point_get_x((const GuiPoint *)(const void *)(uintptr_t)(region_buf[0]));
-    tmp_val = negate_signed_integer(tmp_val);
+    tmp_val = rt_negate_signed_integer(tmp_val);
     tmp_val = compare_version_fields(tmp_val,tmp_val2);
     tmp_i = count_leading_zeros(tmp_val);
     tmp_val = gui_point_get_y((const GuiPoint *)(const void *)(uintptr_t)(region_buf[0]));
-    tmp_val = negate_signed_integer(tmp_val);
+    tmp_val = rt_negate_signed_integer(tmp_val);
     tmp_val = compare_version_fields(tmp_val,tmp_val2);
     tmp_i2 = count_leading_zeros(tmp_val);
     region_c_size = tmp_i + 0x21U & 0xfffffffe;
