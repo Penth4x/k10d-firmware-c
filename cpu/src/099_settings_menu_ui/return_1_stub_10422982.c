@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ui_ctx_ops_a.h"
 uint32_t return_1_stub_10422982(void)
 
 {
