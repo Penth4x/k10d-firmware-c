@@ -620,20 +620,36 @@ def _stock_pages(path, stack_pages):
 # contexts align fully on good runs (irq24, the timer ISR: 39300 of 39300); one of them aligning far less --
 # e.g. a name skew between this etr.py and the candidate map (irq24 3 of 39300) -- means stores were compared
 # over almost nothing, and must not read as "stores identical".
-FDIFF_ANCHORS = tuple(os.environ.get('ETR_FDIFF_ANCHORS', 'irq24').split(','))
-FDIFF_MIN_CALLS = 100        # an anchor this short is too small to judge
+# ETR_FDIFF_ANCHORS: comma list of anchor contexts.  A bare name must align >= 95% of its calls (irq24 always
+# aligns fully on good runs); "name:N" must align at least N calls -- for contexts whose natural ceiling is
+# partial (t0 aligns 211 of ~1254 on good runs, then boot timing interleaves), so a collapse (t0 3 of 1254)
+# still fails without the natural 211 failing.
+def _fdiff_anchor_spec(text):
+    spec = {}
+    for a in (x.strip() for x in text.split(',')):
+        if not a: continue
+        name, _, floor = a.partition(':')
+        spec[name] = int(floor) if floor else None
+    return spec
+FDIFF_ANCHORS = _fdiff_anchor_spec(os.environ.get('ETR_FDIFF_ANCHORS', 'irq24'))
+FDIFF_MIN_CALLS = 100        # a percentage anchor this short is too small to judge
 FDIFF_MIN_ALIGNED = 0.95
 
-def _fdiff_alignment_verdict(lines):
+def _fdiff_alignment_verdict(lines, anchors=None):
     """exit status for fdiff: 0, or 3 (printed) when an anchor context aligned too little or is missing"""
+    anchors = FDIFF_ANCHORS if anchors is None else anchors
     seen, bad = set(), []
     for line in lines:
         m = re.match(r'(\S+): \d+ matched calls, stores identical \(aligned (\d+) of (\d+)\)', line)
-        if not m or m.group(1) not in FDIFF_ANCHORS: continue
-        seen.add(m.group(1))
-        k, n = int(m.group(2)), int(m.group(3))
-        if n >= FDIFF_MIN_CALLS and k < FDIFF_MIN_ALIGNED * n: bad.append('%s %d/%d' % (m.group(1), k, n))
-    bad += ['%s missing' % a for a in FDIFF_ANCHORS if a and a not in seen]
+        if not m or m.group(1) not in anchors: continue
+        ctx, k, n = m.group(1), int(m.group(2)), int(m.group(3))
+        seen.add(ctx)
+        floor = anchors[ctx]
+        if floor is None:
+            if n >= FDIFF_MIN_CALLS and k < FDIFF_MIN_ALIGNED * n: bad.append('%s %d/%d' % (ctx, k, n))
+        elif k < floor:
+            bad.append('%s %d/%d (needs >= %d)' % (ctx, k, n, floor))
+    bad += ['%s missing' % a for a in anchors if a not in seen]
     if bad:
         print('fdiff: ALIGNMENT COLLAPSE (stores compared over too few calls): %s' % ', '.join(bad))
         return 3
