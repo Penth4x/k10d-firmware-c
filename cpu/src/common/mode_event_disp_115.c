@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_event_mgr.h"
+#include "mode_ctx_mgr_114.h"
 #include "shooting_mode_ctrl.h"
 #include "rtos_event_flag.h"
 #include "top_lcd_ctrl.h"

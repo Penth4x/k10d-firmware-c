@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_ctx_mgr_114.h"
 #include "service_menu_host.h"
 #include "service_menu_mgr.h"
 #include "event_flag_sync_ops.h"

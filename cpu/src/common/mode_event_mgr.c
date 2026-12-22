@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_event_mgr.h"
+#include "mode_ctx_mgr_114.h"
 #include "mode_state_ops.h"
 #include "event_context_ops.h"
 #include "key_record.h"

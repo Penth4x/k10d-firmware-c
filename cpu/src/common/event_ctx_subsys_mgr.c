@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_ctx_mgr_114.h"
 #include "object_base.h"
 #include "event_ctx_subsys_mgr.h"
 #include "mode_ctrl_subsys_mgr.h"

@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_ctx_mgr_114.h"
 #include "event_context_ops.h"
 #include "event_ctx_mgr_ops.h"
 
