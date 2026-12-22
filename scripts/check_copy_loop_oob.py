@@ -88,7 +88,33 @@ def parse_local_structs(src):
     return res
 
 
-def check_source(src, rel):
+def iter_function_slices(src):
+    """Yield (fn_text, base_line_0) for each top-level brace-delimited function body."""
+    lines = src.splitlines(keepends=True)
+    depth = 0
+    fn_start = 0
+    in_fn = False
+    for i, ln in enumerate(lines):
+        # Strip line/block comments and string literals loosely for brace counting
+        clean = re.sub(r"//.*", "", ln)
+        clean = re.sub(r"/\*.*?\*/", "", clean)
+        clean = re.sub(r'"(?:\\.|[^"\\])*"', '""', clean)
+        opens = clean.count("{")
+        closes = clean.count("}")
+        if depth == 0 and opens > 0:
+            in_fn = True
+        depth += opens - closes
+        if depth < 0:
+            depth = 0
+        if in_fn and depth == 0:
+            yield "".join(lines[fn_start:i + 1]), fn_start
+            fn_start = i + 1
+            in_fn = False
+    if fn_start < len(lines):
+        yield "".join(lines[fn_start:]), fn_start
+
+
+def _check_function_slice(src, rel, base_line_0):
     if "!= 0);" not in src:
         return []
     hits = []
@@ -108,7 +134,7 @@ def check_source(src, rel):
             max_i = lmax
         if max_i < 0:
             continue
-        line_no = src.count("\n", 0, m.start()) + 1
+        line_no = base_line_0 + src.count("\n", 0, m.start()) + 1
         clean_expr = expr.lstrip("&").strip()
         if "." in clean_expr:
             sn, fn = clean_expr.split(".", 1)
@@ -129,9 +155,11 @@ def check_source(src, rel):
             var = clean_expr
             if not ("Stack_" in var or var.startswith("local_")):
                 continue
+            # Match standalone local declaration (not a field inside struct { ... })
+            src_no_structs = STRUCT_RE.sub("", src)
             dm = re.search(
                 rf"^\s*(?:unsigned\s+|signed\s+|const\s+)*(\w+)(\s*\*+\s*|\s+){re.escape(var)}\s*(?:\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])?\s*;",
-                src, re.M,
+                src_no_structs, re.M,
             )
             if not dm:
                 continue
@@ -152,6 +180,15 @@ def check_source(src, rel):
                         rel, line_no,
                         f"{var} (size {sz} B) +{idxv}({max_i})+{add} reaches byte {end_off} > local size {sz}",
                     ))
+    return hits
+
+
+def check_source(src, rel):
+    if "!= 0);" not in src:
+        return []
+    hits = []
+    for fn_src, base_line_0 in iter_function_slices(src):
+        hits.extend(_check_function_slice(fn_src, rel, base_line_0))
     return hits
 
 
@@ -203,11 +240,45 @@ void search_and_apply_zoom_factor(void) {
         "uint16_t auStack_48[2]; } _cfg_60;\n  uint32_t local_44[2];",
         "uint16_t auStack_48[2]; uint32_t local_44[2]; } _cfg_60;",
     )
+    multi_good = """
+void earlier_fn(void) {
+  struct { uint32_t auStack_20[4]; } _cfg_58;
+  _cfg_58.auStack_20[0] = 0;
+}
+void later_fn_good(void) {
+  int iVar5, iVar8;
+  uint32_t auStack_20[5];
+  iVar5 = 8;
+  do {
+    iVar8 = iVar5 + -4;
+    *(uint32_t *)((int)auStack_20 + iVar5) = *(uint32_t *)((int)auStack_20 + iVar5 + 8);
+    iVar5 = iVar8;
+  } while (iVar8 != 0);
+}
+"""
+    multi_bad = """
+void earlier_fn(void) {
+  uint32_t auStack_20[5];
+  auStack_20[0] = 0;
+}
+void later_fn_bad(void) {
+  int iVar5, iVar8;
+  uint32_t auStack_20[4];
+  iVar5 = 8;
+  do {
+    iVar8 = iVar5 + -4;
+    *(uint32_t *)((int)auStack_20 + iVar5) = *(uint32_t *)((int)auStack_20 + iVar5 + 8);
+    iVar5 = iVar8;
+  } while (iVar8 != 0);
+}
+"""
     cases = [
         ("process_sensor_readout_request_104ca646 BAD", bad_nostruct, True),
         ("process_sensor_readout_request_104ca646 GOOD", good_nostruct, False),
         ("search_and_apply_zoom_factor BAD", bad_struct, True),
         ("search_and_apply_zoom_factor GOOD", good_struct, False),
+        ("multi-func shadowing GOOD", multi_good, False),
+        ("multi-func shadowing BAD", multi_bad, True),
     ]
     ok = True
     for name, src, expect_fail in cases:
