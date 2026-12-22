@@ -158,5 +158,6 @@ uint32_t rtc_i2c_driver_rx_block(RtcI2cDriver *self, uint8_t *buf);
 void rtc_i2c_driver_clear_buffers(RtcI2cDriver *self);
 uint32_t rtc_i2c_driver_status_err(RtcI2cDriver *self);
 uint32_t rtc_i2c_driver_bus_busy(RtcI2cDriver *self);
+uint8_t dev2_recv(int param_1);
 
 #endif /* K10D_SERIAL_BAUD_EEPROM_DRIVERS_H */

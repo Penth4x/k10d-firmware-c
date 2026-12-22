@@ -1943,3 +1943,54 @@ __attribute__((noinline, noipa)) uint32_t store_query_result_at_offset_8_104ed4f
   return 1;
 }
 
+
+/* @k10d compute_offset_from_field @ 0x10521ff0
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * purpose:
+ *   Returns a pointer offset computed from a field at param_1+0x10, or zero if the field is
+ *   null.
+ * summary:
+ *   Reads the 32-bit value at offset 0x10 of the object pointed to by param_1. If that
+ *   value is zero, the function returns 0. Otherwise it returns the value plus 0x20. No
+ *   callees are invoked and no memory is written.
+ * @end */
+
+__attribute__((noinline, noipa)) int compute_offset_from_field(int param_1)
+
+{
+  int iVar1;
+  
+  if (*(int *)(param_1 + 0x10) == 0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = *(int *)(param_1 + 0x10) + 0x20;
+  }
+  return iVar1;
+}
+
+/* @k10d FUN_10522002 @ 0x10522002
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 6 bytes)
+ * unit: 999_unassigned (address-natural: after compute_offset_from_field 0x10521ff0)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+__attribute__((noinline, noipa)) uint32_t FUN_10522002(int param_1)
+
+{
+  return *(uint32_t *)(param_1 + 0xc);
+}
+
+/* @k10d FUN_10522008 @ 0x10522008
+ * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 6 bytes)
+ * unit: 999_unassigned (address-natural: after compute_offset_from_field 0x10521ff0)
+ * purpose:
+ *   Reached from the candidate only through indirect calls; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+__attribute__((noinline, noipa)) uint32_t FUN_10522008(int param_1)
+
+{
+  return *(uint32_t *)(param_1 + 0x10);
+}

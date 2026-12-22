@@ -67,5 +67,6 @@ uint32_t * allocate_and_zero_struct_104e43a4(uint32_t *param_1);
 void FUN_104e4422(int param_1,uint32_t param_2,uint32_t param_3);
 int advance_pairwise_buffer_pointers(int *param_1);
 int advance_buffer_read_pointer_104e44ae(int param_1);
+uint swap_bytes_if_flag_set(uint32_t param_1,uint param_2,int param_3);
 
 #endif /* K10D_STATE_BUF_OPS_A_H */

@@ -47,5 +47,6 @@ void osd_base_new(OsdBase *obj);
 void osd_base_delete(OsdBase *self, uint flags);
 void osd_idle_task(void);
 uint32_t osd_idle_task_noop(uint32_t param_1);
+void expand_2bit_pixel_data(void *dest,void *src,int block_size,int total_size,ushort param_5,ushort param_6,int param_7,ushort param_8,ushort param_9,ushort param_10,ushort param_11,char param_12,char param_13,char param_14);
 
 #endif /* OSD_BLITTER_H */

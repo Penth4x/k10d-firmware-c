@@ -66,5 +66,6 @@ uint32_t recursively_traverse_directory_tree(int param_1,char *param_2,int param
 uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3);
 int process_buffered_items(void *param_1,int *param_2,int *param_3);
 void insert_sorted_list_entry(void *param_1,uint param_2,int param_3,int *param_4);
+void move_array_elements_and_update_refs(int param_1,uint param_2,uint param_3,int param_4);
 
 #endif /* K10D_STATE_BUF_OPS_B_H */

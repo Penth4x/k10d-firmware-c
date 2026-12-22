@@ -55,5 +55,6 @@ uint32_t compute_exposure_value_from_settings(int param_1,int param_2);
 bool check_field_at_offset_0x1c(int param_1);
 uint32_t dispatch_event_by_type_10434c16(uint32_t param_1,void *param_2,uint param_3);
 uint32_t init_and_set_value_10434d94(uint32_t param_1,void *param_2,int param_3);
+uint8_t read_byte_at_offset_0x14(int param_1);
 
 #endif /* K10D_MODE_EVENT_OPS_H */

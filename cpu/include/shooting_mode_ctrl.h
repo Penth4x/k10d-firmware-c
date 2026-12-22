@@ -398,5 +398,6 @@ uint32_t smc_return_0_stub_1041ab5e(void); /* 0x1041ab5e */
 uint32_t smc_return_1_stub_1041ab62(void); /* 0x1041ab62 */
 uint32_t smc_return_0_stub_1041ab66(void); /* 0x1041ab66 */
 uint32_t smc_return_0_stub_1041ab6a(void); /* 0x1041ab6a */
+int find_index_in_struct_array(int param_1,int param_2);
 
 #endif /* K10D_SHOOTING_MODE_CTRL_H */

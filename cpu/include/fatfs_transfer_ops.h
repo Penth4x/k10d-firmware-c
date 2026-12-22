@@ -25,5 +25,6 @@ uint32_t free_lens_fw_update_buffers(void *param_1);
 void clear_lens_fw_update_info(int param_1);
 int lens_fw_get_block_ptr(void *param_1,uint param_2,int *param_3);
 void clear_lens_update_entry(void *param_1,int param_2);
+int init_param_struct_and_dispatch_1054019a(int param_1,void *param_2);
 
 #endif /* K10D_FATFS_TRANSFER_OPS_H */

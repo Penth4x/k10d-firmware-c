@@ -27,5 +27,6 @@ uint32_t release_lens_update_resource(void *ctx);
 int write_aligned_data_block(int param_1,int param_2,int param_3,int param_4,uint param_5,int *param_6);
 int transfer_buffer_with_alignment(int param_1,int param_2,void *param_3,void *param_4,int param_5,int *param_6);
 uint32_t store_value_at_offset_0x70(int param_1,uint32_t param_2);
+uint32_t dispatch_by_mode_field_1053dc22(int param_1);
 
 #endif /* K10D_FATFS_NODE_OPS_H */

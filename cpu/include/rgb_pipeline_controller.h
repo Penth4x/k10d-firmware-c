@@ -48,5 +48,6 @@ uint32_t               rgb_pipeline_controller_init(RgbPipelineController *self)
 uint32_t               rgb_pipeline_controller_reset_channels(RgbPipelineController *self);
 uint32_t               rgb_pipeline_controller_stop_noop(uint32_t self_raw);
 uint32_t               rgb_pipeline_controller_stub_zero(void);
+void set_bit15_of_first_word(uint32_t *param_1,int param_2);
 
 #endif /* K10D_RGB_PIPELINE_CONTROLLER_H */

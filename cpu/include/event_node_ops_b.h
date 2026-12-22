@@ -61,5 +61,6 @@ uint32_t check_id_and_set_flag(cls_105c1610 *param_1,int param_2,int param_3);
 uint32_t return_1_stub_104e80e8(void);
 uint32_t return_1_stub_104e80ec(void);
 uint32_t return_1_stub_104e80f0(void);
+int init_struct_and_dispatch(int param_1,void *param_2);
 
 #endif /* K10D_EVENT_NODE_OPS_B_H */

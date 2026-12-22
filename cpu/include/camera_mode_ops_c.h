@@ -73,5 +73,8 @@ void call_virtual_with_six_short_args(cls_105c2be4 *param_1,int param_2,int *par
 uint32_t * cls_105c2c2c_new(uint32_t *param_1);
 void cls_105c2c2c_delete(cls_105c2c2c *param_1,uint param_2);
 uint32_t store_query_result_at_offset_8_104ed4f4(cls_105c2c2c *param_1);
+int compute_offset_from_field(int param_1);
+uint32_t FUN_10522002(int param_1);
+uint32_t FUN_10522008(int param_1);
 
 #endif /* K10D_CAMERA_MODE_OPS_C_H */

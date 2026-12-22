@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "shooting_param_mgr.h"
+#include "camera_mode_ops_c.h"
 
 uint32_t dispatch_virtual_method_on_result(uint32_t param_1,uint32_t param_2,char *param_3)
 
