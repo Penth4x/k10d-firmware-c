@@ -40,6 +40,22 @@ def export(repo, rev, paths, dest):
         sys.exit('git archive %s failed: %s' % (rev, data.stderr.decode(errors='replace')[:200]))
     tarfile.open(fileobj=io.BytesIO(data.stdout)).extractall(dest, filter='data')
 
+def strip_attributes(line):
+    """drop every __attribute__((...)) from a line, matching parentheses so aligned(4) or
+    section("x") inside the attribute does not leave a stray `)` behind"""
+    while True:
+        i = line.find('__attribute__')
+        if i < 0: return line
+        j = line.find('(', i)
+        if j < 0: return line
+        depth = 0
+        for k in range(j, len(line)):
+            depth += {'(': 1, ')': -1}.get(line[k], 0)
+            if depth == 0: break
+        else:
+            return line
+        line = line[:i] + line[k + 1:].lstrip()
+
 def anchors(src):
     """function name -> stock address, from the `@k10d <name> @ 0x...` comment before each definition"""
     m, pending = {}, None
@@ -48,7 +64,7 @@ def anchors(src):
         if a: pending = a.group(1); continue
         # `__attribute__((noinline)) int f(` / `int __attribute__((noinline)) f(`: the attribute's own `((`
         # would otherwise be read as the definition, naming every attributed function `__attribute__`
-        l = re.sub(r'__attribute__\s*\(\(.*?\)\)\s*', '', l)
+        l = strip_attributes(l)
         d = re.match(r'^[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$', l)
         if d and pending and not l.startswith(('if', 'while', 'for', 'return', 'typedef')):
             m[d.group(1)] = pending; pending = None
