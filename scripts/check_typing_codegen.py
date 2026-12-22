@@ -65,7 +65,8 @@ def anchors(src):
         # `__attribute__((noinline)) int f(` / `int __attribute__((noinline)) f(`: the attribute's own `((`
         # would otherwise be read as the definition, naming every attributed function `__attribute__`
         l = strip_attributes(l)
-        d = re.match(r'^[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;]*$', l)
+        # the name may follow its return type on the same line, or stand alone when the type is on the line above
+        d = re.match(r'^(?:[A-Za-z_][\w \*]*?[\s\*])?([A-Za-z_]\w*)\s*\([^;]*$', l)
         if d and pending and not l.startswith(('if', 'while', 'for', 'return', 'typedef')):
             m[d.group(1)] = pending; pending = None
     return m

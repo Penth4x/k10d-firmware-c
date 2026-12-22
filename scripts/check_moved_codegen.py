@@ -53,8 +53,10 @@ def compare(repo, base, head, verbose=True):
     common = sorted(set(B) & set(H))
     ren = {B[v][0]: H[v][0] for v in common}
     norm = lambda code: [re.sub(r'(reloc \S+ )(\S+)$', lambda m: m.group(1) + ren.get(m.group(2), m.group(2)), x) for x in code]
+    # Call targets are function symbols.  Section-relative names (.rodata.CSWTCH.N switch tables, .L labels)
+    # are data, and GCC renumbers them when files merge into one translation unit.
     calls = lambda code: sorted(m.group(1) for x in code for m in [re.search(r'reloc R_FR30_48 (\S+)$', x)]
-                                if m and not m.group(1).startswith('.L'))
+                                if m and not m.group(1).startswith('.'))
     n = {'identical': 0, 'regalloc': 0, 'changed': [], 'callchg': [], 'paired': len(common),
          'base_only': sorted(set(B) - set(H)), 'head_only': sorted(set(H) - set(B))}
     for v in common:
