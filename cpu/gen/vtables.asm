@@ -4124,11 +4124,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a29b4_delete
+	.DATA.L	_prime_resize_dma_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_constant_104583b8
+	.DATA.L	_prime_resize_dma_driver_vslot2_ret1
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_104583bc
+	.DATA.L	_prime_resize_dma_driver_vslot3_ret1
 	.SECTION	VT_105a2a34, CONST, LOCATE=0x105a2a34
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

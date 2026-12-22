@@ -23,6 +23,7 @@
 #include "funcs.h"
 #include "async_listener_slot.h"
 #include "ae_ev_offset_control_ops.h"
+#include "prime_resize_dma_driver.h"
 
 void apply_param_struct_to_object(int param_1,void *param_2,int *param_3)
 
@@ -53,13 +54,13 @@ void apply_param_struct_to_object(int param_1,void *param_2,int *param_3)
   default:
     goto switchD_10506e76_default;
   }
-  set_bits_12_14_of_dat_400a0020(*(uint32_t *)(param_1 + 0xc),uVar2);
+  prime_resize_dma_set_mode_bits((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(uint16_t)uVar2);
 switchD_10506e76_default:
   iVar1 = param_3[1];
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_10506ede:
-    set_mmio_bitfield_400a0020(*(uint32_t *)(param_1 + 0xc),uVar2);
+    prime_resize_dma_set_channel_bits((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(uint16_t)uVar2);
   }
   else {
     if (iVar1 == 1) {
@@ -75,13 +76,13 @@ LAB_10506ede:
       goto LAB_10506ede;
     }
   }
-  set_bit_14_of_dat_400a0020(*(uint32_t *)(param_1 + 0xc),*(uint8_t *)(param_3 + 2));
-  write_masked_value_to_mmio_104584cc(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 3));
-  write_masked_value_to_mmio_104584ee(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)((int)param_3 + 0xe));
-  write_masked_value_to_mmio_104584aa(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)((int)param_3 + 10));
-  write_masked_value_to_mmio_10458510(*(uint32_t *)(param_1 + 0xc),param_3[4]);
-  write_masked_value_to_mmio_10458534(*(uint32_t *)(param_1 + 0xc),*(uint16_t *)(param_3 + 5));
-  write_masked_value_to_mmio_10458556(*(uint32_t *)(param_1 + 0xc),param_3[6]);
+  prime_resize_dma_set_mode_flag_bit14((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint8_t *)(param_3 + 2));
+  prime_resize_dma_set_src_width((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)(param_3 + 3));
+  prime_resize_dma_set_src_height((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)((int)param_3 + 0xe));
+  prime_resize_dma_set_src_stride((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)((int)param_3 + 10));
+  prime_resize_dma_set_src_addr((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(uint32_t)param_3[4]);
+  prime_resize_dma_set_dst_stride((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)(param_3 + 5));
+  prime_resize_dma_set_dst_addr((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(uint32_t)param_3[6]);
   iVar1 = param_3[1];
   uVar2 = 0;
   if (iVar1 == 0) {
@@ -108,14 +109,14 @@ LAB_10506ede:
 LAB_10506f8a:
   if ((iVar1 != 0) && (iVar1 != 1)) {
     if (iVar1 != 5) {
-      dispatch_heap_operation_1045857a(*(uint32_t *)(param_1 + 0xc),uVar2,param_3[7]);
-      dispatch_heap_operation_1045888c(*(uint32_t *)(param_1 + 0xc),uVar2,param_3[8]);
+      prime_resize_dma_write_lut_a((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[7]);
+      prime_resize_dma_write_lut_b((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[8]);
     }
     if (*param_3 != 4) {
-      dispatch_heap_operation_10458c40(*(uint32_t *)(param_1 + 0xc),uVar2,param_3[9]);
+      prime_resize_dma_write_lut_c((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[9]);
     }
   }
   aeev_set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7ffffff3,0);
-  set_mmio_flag_bit14(*(uint32_t *)(param_1 + 0xc),1);
+  prime_resize_dma_set_run((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),1);
   return;
 }

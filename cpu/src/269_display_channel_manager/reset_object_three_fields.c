@@ -16,12 +16,13 @@
 #include "funcs.h"
 #include "async_listener_slot.h"
 #include "ae_ev_offset_control_ops.h"
+#include "prime_resize_dma_driver.h"
 
 void reset_object_three_fields(int param_1)
 
 {
   aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x10),-0x7ffffff3,1);
-  set_mmio_flag_bit14(*(uint32_t *)(param_1 + 0xc),0);
+  prime_resize_dma_set_run((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0);
   async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
   return;
 }

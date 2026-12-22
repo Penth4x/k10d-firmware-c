@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "apex_mode_ctrl.h"
 #include "prime_imgp_c_driver.h"
+#include "prime_resize_dma_driver.h"
 #include "prime_ccd_dma_driver.h"
 #include "prime_jpeg_codec_driver.h"
 #include "img_engine_400d_driver.h"
@@ -71,7 +72,7 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
     cls_105a2820 *d13;
     cls_105a28b4 *d14;
     cls_105a2928 *d15;
-    cls_105a29b4 *d16;
+    PrimeResizeDmaDriver *d16;
     cls_105a2a34 *d17;
     cls_1059be70 *d18;
 
@@ -230,9 +231,9 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
         service_base_vcall_init(self->drivers[15]);
     }
 
-    d16 = (cls_105a29b4 *)heap_alloc((void *)0x10);
-    if (d16 != (cls_105a29b4 *)0) {
-        cls_105a29b4_new(d16);
+    d16 = (PrimeResizeDmaDriver *)heap_alloc((void *)sizeof(PrimeResizeDmaDriver));
+    if (d16 != (PrimeResizeDmaDriver *)0) {
+        prime_resize_dma_driver_new(d16);
     }
     self->drivers[16] = (ServiceBase *)(void *)d16;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d16, 199);

@@ -8430,13 +8430,13 @@
 	.SECTION	FP_105a297c, CONST, LOCATE=0x105a297c
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a29d8, CONST, LOCATE=0x105a29d8
-	.DATA.L	_empty_stub_104583c0
+	.DATA.L	_prime_resize_dma_driver_vslot_noop_104583c0
 	.SECTION	FP_105a29e0, CONST, LOCATE=0x105a29e0
-	.DATA.L	_call_virtual_slot_two_on_member_104583c2
+	.DATA.L	_prime_resize_dma_driver_handle_irq
 	.SECTION	FP_105a29f0, CONST, LOCATE=0x105a29f0
-	.DATA.L	_cls_105a29b4_delete
+	.DATA.L	_prime_resize_dma_driver_delete
 	.SECTION	FP_105a29f8, CONST, LOCATE=0x105a29f8
-	.DATA.L	_call_virtual_slot_two_on_member_104583c2
+	.DATA.L	_prime_resize_dma_driver_handle_irq
 	.SECTION	FP_105a2a00, CONST, LOCATE=0x105a2a00
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2a08, CONST, LOCATE=0x105a2a08
