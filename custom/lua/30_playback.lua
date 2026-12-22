@@ -30,6 +30,8 @@ local pz = {
   dir_path = nil, dir_name = 'ALL', dirs = {}, dir_sel = 1,
   thumb_page = -1, thumb_n = -1, thumb_dir = '',
   pal_sel = 1,
+  cmp_a = 1, cmp_b = 2, cmp_side = 1, cmp_key = '',
+  ss_paused = false, ss_tick = 0, ss_idx = 1,
 }
 
 local function format_exif_summary(ex, fsz)
@@ -280,7 +282,7 @@ local function draw_photo_view()
   ui.render()
 end
 
--- ---- Authentic Pentax K10D Playback Mode Palette (Fn button during Playback) ----
+-- ---- Authentic Pentax K10D Playback Mode Palette (Fn button during Playback: 3x2 = 6 Tools) ----
 local function draw_play_palette()
   chrome.begin()
   local entry = shot_lines[shot_sel]
@@ -288,25 +290,126 @@ local function draw_play_palette()
   chrome.header('PLAYBACK MODE PALETTE', nm, T.play, T.value)
   chrome.body(T.play)
   local cards = {
-    { title = 'RAW Develop',     sub = 'Develop .DNG/.PEF -> EXIF JPEG',      accent = T.pro },
-    { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm / Cyan / Vivid',   accent = T.play },
+    { title = 'RAW Develop',     sub = '.DNG/.PEF -> EXIF JPG',  accent = T.pro },
+    { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm',     accent = T.play },
     { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
-      sub = (entry and entry.protected) and 'Clear FAT Read-Only lock' or 'Set FAT Read-Only lock', accent = T.warn },
-    { title = '4-Up Gallery Grid', sub = 'Hardware-decoded 2x2 thumbnails',   accent = T.setup },
+      sub = (entry and entry.protected) and 'Clear FAT Read-Only' or 'Set FAT Read-Only', accent = T.warn },
+    { title = 'Slideshow',       sub = 'Auto-advance Playback',  accent = T.info },
+    { title = 'Compare 2-Up',    sub = 'Side-by-Side HW JPEG',   accent = T.custom },
+    { title = '4-Up Gallery',    sub = '2x2 HW Thumbnails',      accent = T.setup },
   }
   for i, c in ipairs(cards) do
-    local col = (i - 1) % 2
-    local row = (i - 1) // 2
-    local x = 28 + col * 296
-    local y = 96 + row * 150
+    local col = (i - 1) % 3
+    local row = (i - 1) // 3
+    local x = 24 + col * 200
+    local y = 90 + row * 158
     local sel = (i == pz.pal_sel)
-    ui.box(x, y, 282, 132, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
-    ui.box(x + 14, y + 16, 6, 44, c.accent, c.accent, 2, 0)
-    ui.label(c.title, x + 32, y + 20, sel and T.white or T.text, 20)
-    ui.label(c.sub, x + 16, y + 74, sel and T.sel_fg or T.muted, 14)
-    if sel then ui.label('OK: Select', x + 16, y + 102, T.value, 14) end
+    ui.box(x, y, 190, 142, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
+    ui.box(x + 12, y + 14, 5, 34, c.accent, c.accent, 2, 0)
+    ui.label(c.title, x + 26, y + 20, sel and T.white or T.text, 16)
+    ui.label(c.sub, x + 12, y + 68, sel and T.sel_fg or T.muted, 14)
+    if sel then ui.label('OK: Open', x + 12, y + 106, T.value, 14) end
   end
   chrome.footer('4-Way: Select  |  OK: Run  |  Fn / MENU: Back to Photo  |  PLAY: Exit')
+  ui.render()
+end
+
+-- ---- Side-by-Side 2-Up Hardware-Decoded Photo Comparison (Layer A Dual Thumbnails!) ----
+local function draw_compare_2up()
+  local total = #shot_lines
+  if total == 0 then
+    chrome.begin()
+    chrome.header('COMPARE 2-UP', '0 files', T.custom, T.value)
+    chrome.body(T.custom)
+    ui.label('No photos on SD card yet (press Shutter to capture).', 34, 120, T.value, 16)
+    chrome.footer('MENU: Back  |  PLAY: Exit')
+    ui.render()
+    return
+  end
+  if pz.cmp_a < 1 then pz.cmp_a = 1 elseif pz.cmp_a > total then pz.cmp_a = total end
+  if pz.cmp_b < 1 then pz.cmp_b = 1 elseif pz.cmp_b > total then pz.cmp_b = total end
+  local ea = shot_lines[pz.cmp_a]
+  local eb = shot_lines[pz.cmp_b]
+  local key = string.format('%s|%s|%d', ea.path, eb.path, total)
+  if pz.cmp_key ~= key then
+    cam.layer_a_clear()
+    if ea.kind == 'jpg' then cam.layer_a_draw_thumb(ea.path, 24, 86, 286, 214) end
+    if eb.kind == 'jpg' then cam.layer_a_draw_thumb(eb.path, 330, 86, 286, 214) end
+    pz.cmp_key = key
+  end
+
+  ui.clear()
+  ui.set_bg(T.bg)
+  chrome.header('COMPARE 2-UP [HW LAYER A]', string.format('A:#%d vs B:#%d', pz.cmp_a, pz.cmp_b), T.custom, T.value)
+  chrome.body(T.custom)
+  local panes = {
+    { tag = 'A', idx = pz.cmp_a, e = ea, x = 20,  active = (pz.cmp_side == 1) },
+    { tag = 'B', idx = pz.cmp_b, e = eb, x = 326, active = (pz.cmp_side == 2) },
+  }
+  for _, pn in ipairs(panes) do
+    local e = pn.e
+    ui.box(pn.x, 82, 294, 326, pn.active and T.sel_bg or T.card, pn.active and T.sel_bd or T.border_hi, 6, pn.active and 3 or 1)
+    if e.kind == 'jpg' then
+      ui.box(pn.x + 4, 86, 286, 214, T.key_trans, pn.active and T.white or T.border, 0, 1)
+    else
+      ui.box(pn.x + 4, 86, 286, 214, T.bg, pn.active and T.white or T.border, 0, 1)
+      ui.label(e.name, pn.x + 20, 146, T.value, 20)
+      ui.label('12-BIT RAW [' .. string.upper(e.kind) .. ']', pn.x + 20, 182, T.pro, 14)
+    end
+    ui.label(string.format('[%s] #%02d %s', pn.tag, pn.idx, e.name), pn.x + 10, 310, pn.active and T.white or T.text, 16)
+    local ex = (e.kind == 'jpg') and cam.jpeg_exif(e.path) or ((e.kind == 'dng' or e.kind == 'pef') and cam.raw_exif(e.path) or nil)
+    local desc = (ex and ex.description and ex.description ~= '') and ex.description or string.format('%d KB (%s)', e.size // 1024, string.upper(e.kind))
+    ui.label(string.sub(desc, 1, 32), pn.x + 10, 338, pn.active and T.sel_fg or T.info, 14)
+    local exp_s = string.gsub(string.gsub(format_exif_summary(ex, e.size), '  ', ' '), ' %d%d%d%d:.*$', '')
+    ui.label(string.sub(exp_s, 1, 34), pn.x + 10, 366, pn.active and T.white or T.muted, 14)
+  end
+  chrome.footer('U/D: Side A/B | L/R: Step Photo | OK: Swap A/B | MENU: Back | PLAY: Exit')
+  ui.render()
+end
+
+-- ---- Authentic Pentax K10D Playback Slideshow (CameraSettingsStore 0x7f Interval) ----
+local function slideshow_interval_ticks()
+  local iv = cam.setting_get(0x7f) or 0
+  local tbl = { [0] = 24, [1] = 40, [2] = 80, [3] = 240 } -- ~3s / 5s / 10s / 30s at 8Hz tick
+  return tbl[iv] or 24
+end
+
+local function slideshow_load_current()
+  if #shot_lines == 0 then return end
+  if pz.ss_idx < 1 then pz.ss_idx = #shot_lines elseif pz.ss_idx > #shot_lines then pz.ss_idx = 1 end
+  local e = shot_lines[pz.ss_idx]
+  if e.kind == 'jpg' then
+    cam.load_jpeg_layer_a(e.path)
+  elseif e.kind == 'bmp' then
+    cam.load_bmp_layer_a(e.path)
+  else
+    cam.layer_a_clear()
+  end
+end
+
+local function draw_slideshow()
+  ui.clear()
+  ui.set_bg(T.key_trans)
+  local total = #shot_lines
+  local e = shot_lines[pz.ss_idx]
+  local max_t = slideshow_interval_ticks()
+  local pct = math.min(100, (pz.ss_tick * 100) // math.max(1, max_t))
+  ui.box(0, 0, 640, 40, T.frost, T.play, 0, 1)
+  ui.label(pz.ss_paused and 'SLIDESHOW [PAUSED]' or 'SLIDESHOW [PLAYING]', 14, 10, pz.ss_paused and T.warn or T.ok, 16)
+  if e then
+    ui.label(string.format('%d/%d  %s', pz.ss_idx, total, e.name), 310, 10, T.value, 16)
+    if e.kind ~= 'jpg' and e.kind ~= 'bmp' then
+      ui.box(140, 176, 360, 104, T.frost, T.pro, 8, 2)
+      ui.label(e.name, 174, 198, T.value, 20)
+      ui.label('12-BIT RAW [' .. string.upper(e.kind) .. '] - ' .. tostring(e.size // 1024) .. ' KB', 174, 238, T.info, 14)
+    end
+  else
+    ui.box(120, 190, 400, 72, T.frost, T.warn, 6, 1)
+    ui.label('No photos on SD card for Slideshow.', 152, 218, T.value, 16)
+  end
+  ui.box(0, 428, 640, 52, T.frost, T.border, 0, 1)
+  ui.bar(14, 434, 612, 8, pct, T.play)
+  ui.label('OK: Pause/Resume  |  L/R: Prev/Next  |  MENU: Menu  |  PLAY: Exit', 14, 452, T.muted, 14)
   ui.render()
 end
 

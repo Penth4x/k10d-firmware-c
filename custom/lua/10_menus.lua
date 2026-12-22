@@ -29,8 +29,10 @@ local tabs = {
     items = {
       { name = 'DCIM Photo Gallery',  action = 'shots',      vals = {'Open ->'}, idx = 1 },
       { name = '4-Up Index Grid',     action = 'thumb_grid',  vals = {'Open Grid ->'}, idx = 1 },
+      { name = 'Compare 2-Up',        action = 'compare_2up', vals = {'Side-by-Side ->'}, idx = 1 },
       { name = 'RAW Develop',         action = 'raw_dev',     vals = {'Develop RAW ->'}, idx = 1 },
       { name = 'Digital Filter',      action = 'play_filter', vals = {'Apply Filter ->'}, idx = 1 },
+      { name = 'Slideshow',           action = 'slideshow',   vals = {'Start ->'}, idx = 1 },
       { name = 'Instant Review',      sid = 0x70, vals = {'Off', '1 sec', '3 sec', '5 sec'}, idx = 3, offset = 0 },
       { name = 'Histogram Display',   sid = 0x71, vals = {'Off', 'Brightness', 'RGB'}, idx = 2, offset = 0 },
       { name = 'Bright/Dark Area',    sid = 0x72, vals = {'Off', 'On'}, idx = 2, offset = 0 },
@@ -72,7 +74,7 @@ local tabs = {
       { name = 'Focus Confirm (MF)',  sid = 0xc4, vals = {'Off', 'On (SAFOX)'}, idx = 2, offset = 0 },
       { name = 'Catch-in Focus',      sid = 0xc5, vals = {'Off', 'On'}, idx = 1, offset = 0 },
       { name = 'Using Aperture Ring', sid = 0xd2, vals = {'Prohibited', 'Permitted'}, idx = 2, offset = 0 },
-      { name = 'SR Focal Length',     sid = 0x60, vals = {'35mm','50mm','58mm','85mm','135mm'}, idx = 3, offset = 0 },
+      { name = 'SR Focal Length',     action = 'sr_focal',  vals = {'Input mm ->'}, idx = 1 },
       { name = 'AF Micro-Adjust',     action = 'af_adjust', vals = {'Lens Trim ->'}, idx = 1 },
       { name = 'Save NV Flash',       action = 'save_nv',   vals = {'Commit ->'}, idx = 1 },
     }
@@ -216,8 +218,11 @@ end
 -- ---- Dust Removal / Sensor Cleaning ----
 local function draw_dust_removal()
   local sr = cam.sr_info()
-  local det = string.format('Shake Reduction Hardware: %d fields active | Focal setting: %s',
-    #(sr.fields or {}), tabs[4].items[11].vals[get_item_idx(tabs[4].items[11])] or '58mm')
+  local fl_idx = (cam.setting_get(0x60) or 13) + 1
+  local fl_tbl = {8,10,12,15,18,20,24,28,35,40,45,50,55,58,65,75,85,100,120,135,150,200,250,300,400,500,600,800}
+  local fl_mm = fl_tbl[fl_idx] or 58
+  local det = string.format('Shake Reduction Hardware: %d fields active | Focal setting: %dmm',
+    #(sr.fields or {}), fl_mm)
   chrome.confirm_dialog('DUST REMOVAL', 'SR SENSOR',
     'Vibrate ICX493AQA CCD Shake Reduction stage to shake off dust?',
     'Syncs companion CPU settings and logs cleaning cycle.',

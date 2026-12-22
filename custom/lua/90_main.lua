@@ -14,8 +14,11 @@ function on_draw()
   elseif screen == 'interval_cfg' then draw_interval_cfg()
   elseif screen == 'memory_cfg' then draw_memory_cfg()
   elseif screen == 'af_adjust' then draw_af_adjust()
+  elseif screen == 'sr_focal' then draw_sr_focal()
   elseif screen == 'play_filter' then draw_play_filter()
   elseif screen == 'play_palette' then draw_play_palette()
+  elseif screen == 'compare_2up' then draw_compare_2up()
+  elseif screen == 'slideshow' then draw_slideshow()
   elseif screen == 'raw_dev' then draw_raw_dev()
   elseif screen == 'sd' then draw_sd_browser()
   elseif screen == 'm42' then draw_m42_menu()
@@ -44,6 +47,19 @@ function on_tick()
     if last_shot_ttl == 0 and last_shot_msg ~= '' then
       last_shot_msg = ''
       if screen == 'info' or screen == 'preview' then on_draw() end
+    end
+  end
+  -- Playback Slideshow interval timer (CameraSettingsStore 0x7f)
+  if screen == 'slideshow' and not pz.ss_paused and #shot_lines > 0 then
+    pz.ss_tick = pz.ss_tick + 1
+    local max_t = slideshow_interval_ticks()
+    if pz.ss_tick >= max_t then
+      pz.ss_tick = 0
+      pz.ss_idx = (pz.ss_idx % #shot_lines) + 1
+      slideshow_load_current()
+      on_draw()
+    elseif (pz.ss_tick % 4) == 0 then
+      on_draw()
     end
   end
 end
@@ -83,6 +99,7 @@ function on_input(ev)
   if ev.disp then
     if screen == 'photo' or screen == 'thumb_grid' or screen == 'shots'
         or screen == 'dcim_dirs' or screen == 'play_palette'
+        or screen == 'compare_2up' or screen == 'slideshow'
         or screen == 'delete_photo' or screen == 'play_filter' or screen == 'raw_dev' then
       pz.zi = 1; pz.px = 0; pz.py = 0
       pz.dir_path = nil; pz.dir_name = 'ALL'
@@ -101,13 +118,13 @@ function on_input(ev)
     return
   end
 
-  -- ---- Playback Mode Palette (Fn during Playback) ----
+  -- ---- Playback Mode Palette (Fn during Playback: 3x2 = 6 Tools) ----
   if screen == 'play_palette' then
     if ev.menu or ev.fn or ev.info then screen = 'photo'; on_draw(); return end
-    if ev.right then pz.pal_sel = (pz.pal_sel % 4) + 1; on_draw(); return end
-    if ev.left  then pz.pal_sel = ((pz.pal_sel - 2) % 4) + 1; on_draw(); return end
-    if ev.down  then pz.pal_sel = ((pz.pal_sel + 1) % 4) + 1; on_draw(); return end
-    if ev.up    then pz.pal_sel = ((pz.pal_sel - 3) % 4) + 1; on_draw(); return end
+    if ev.right then pz.pal_sel = (pz.pal_sel % 6) + 1; on_draw(); return end
+    if ev.left  then pz.pal_sel = ((pz.pal_sel - 2) % 6) + 1; on_draw(); return end
+    if ev.down  then pz.pal_sel = ((pz.pal_sel + 2) % 6) + 1; on_draw(); return end
+    if ev.up    then pz.pal_sel = ((pz.pal_sel - 4) % 6) + 1; on_draw(); return end
     if ev.ok then
       if pz.pal_sel == 1 then
         rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'
@@ -115,10 +132,50 @@ function on_input(ev)
         pfilt.msg = ''; screen = 'play_filter'
       elseif pz.pal_sel == 3 then
         toggle_selected_protect(); screen = 'photo'
+      elseif pz.pal_sel == 4 then
+        load_shot_log(); pz.ss_idx = math.max(1, math.min(#shot_lines, shot_sel))
+        pz.ss_paused = false; pz.ss_tick = 0; slideshow_load_current(); screen = 'slideshow'
+      elseif pz.pal_sel == 5 then
+        load_shot_log(); pz.cmp_a = math.max(1, shot_sel); pz.cmp_b = math.max(1, (shot_sel < #shot_lines) and (shot_sel + 1) or 1)
+        pz.cmp_side = 1; pz.cmp_key = ''; screen = 'compare_2up'
       else
         load_shot_log(); screen = 'thumb_grid'
       end
       on_draw(); return
+    end
+    return
+  end
+
+  -- ---- Compare 2-Up Side-by-Side Hardware Photo Comparison ----
+  if screen == 'compare_2up' then
+    if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
+    if ev.info then screen = 'info'; on_draw(); return end
+    if ev.up or ev.down then pz.cmp_side = (pz.cmp_side == 1) and 2 or 1; on_draw(); return end
+    if ev.ok then
+      local tmp = pz.cmp_a; pz.cmp_a = pz.cmp_b; pz.cmp_b = tmp
+      pz.cmp_key = ''; on_draw(); return
+    end
+    if #shot_lines > 0 and (ev.left or ev.right or (ev.rear_dial and ev.rear_dial ~= 0)) then
+      local d = (ev.left or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      if pz.cmp_side == 1 then
+        pz.cmp_a = ((pz.cmp_a - 1 + d) % #shot_lines) + 1
+      else
+        pz.cmp_b = ((pz.cmp_b - 1 + d) % #shot_lines) + 1
+      end
+      on_draw(); return
+    end
+    return
+  end
+
+  -- ---- Playback Slideshow ----
+  if screen == 'slideshow' then
+    if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
+    if ev.info then screen = 'info'; on_draw(); return end
+    if ev.ok then pz.ss_paused = not pz.ss_paused; on_draw(); return end
+    if #shot_lines > 0 and (ev.left or ev.right or (ev.rear_dial and ev.rear_dial ~= 0)) then
+      local d = (ev.left or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      pz.ss_idx = ((pz.ss_idx - 1 + d) % #shot_lines) + 1
+      pz.ss_tick = 0; slideshow_load_current(); on_draw(); return
     end
     return
   end
@@ -529,6 +586,24 @@ function on_input(ev)
     if ev.ok then save_af_adj(); on_draw(); return end
     return
   end
+  if screen == 'sr_focal' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.green then sr_fl.idx = 12; sr_fl.msg = 'Reset to 50mm'; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      sr_fl.idx = math.max(1, math.min(#sr_fl.list, sr_fl.idx + d))
+      sr_fl.msg = ''; on_draw(); return
+    end
+    if ev.ok then
+      local mm = sr_fl.list[sr_fl.idx] or 58
+      cam.setting_set(0x60, sr_fl.idx - 1)
+      cam.sync_companion()
+      m42_lenses[m42_idx].fl = tostring(mm) .. 'mm'
+      sr_fl.msg = string.format('Applied %dmm -> Store 0x60 & Companion Sync!', mm)
+      on_draw(); return
+    end
+    return
+  end
   if screen == 'play_filter' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down or (ev.rear_dial and ev.rear_dial > 0) then pfilt.idx = (pfilt.idx % #pfilt.list) + 1; pfilt.msg = ''; on_draw(); return end
@@ -664,6 +739,16 @@ function on_input(ev)
       load_shot_log(); screen = 'shots'; on_draw(); return
     elseif act == 'thumb_grid' then
       load_shot_log(); screen = 'thumb_grid'; on_draw(); return
+    elseif act == 'compare_2up' then
+      load_shot_log(); pz.cmp_a = 1; pz.cmp_b = math.min(2, math.max(1, #shot_lines))
+      pz.cmp_side = 1; pz.cmp_key = ''; screen = 'compare_2up'; on_draw(); return
+    elseif act == 'slideshow' then
+      load_shot_log(); pz.ss_idx = 1; pz.ss_paused = false; pz.ss_tick = 0
+      slideshow_load_current(); screen = 'slideshow'; on_draw(); return
+    elseif act == 'sr_focal' then
+      local raw_fl = (cam.setting_get(0x60) or 13) + 1
+      sr_fl.idx = math.max(1, math.min(#sr_fl.list, raw_fl))
+      sr_fl.msg = ''; screen = 'sr_focal'; on_draw(); return
     elseif act == 'preview' or act == 'lut' or act == 'm42' or act == 'about'
         or act == 'diag' or act == 'af_points' or act == 'image_tone'
         or act == 'aeb_cfg' or act == 'interval_cfg' then

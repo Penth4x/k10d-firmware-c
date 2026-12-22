@@ -286,3 +286,52 @@ local function draw_af_adjust()
   chrome.footer('L/R / Dial: Trim (-10..+10)  |  GREEN: Zero  |  OK: Save to SD  |  MENU: ' .. tr('back'))
   ui.render()
 end
+
+-- ---- 7. Authentic Pentax K10D Input Focal Length (Non-CPU / M42 Shake Reduction) ----
+-- Matches the exact 28 Pentax K10D focal lengths (8mm..800mm) persisted to CameraSettingsStore 0x60.
+local sr_fl = {
+  list = { 8, 10, 12, 15, 18, 20, 24, 28, 35, 40, 45, 50, 55, 58, 65, 75, 85, 100, 120, 135, 150, 200, 250, 300, 400, 500, 600, 800 },
+  idx  = 14, -- default 58mm (Helios 44-2)
+  msg  = '',
+}
+
+local function draw_sr_focal()
+  chrome.begin()
+  local tel = cam.telemetry()
+  local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
+  chrome.header('INPUT FOCAL LENGTH (SR)', sr_on and 'SR ON' or 'SR OFF', T.custom, sr_on and T.ok or T.muted)
+  chrome.body(T.custom)
+
+  local mm = sr_fl.list[sr_fl.idx] or 58
+  local hs = cam.hw_sensors()
+  local lens_tag = ((hs.lens_id or 0) == 0) and (m42_lenses[m42_idx].name .. ' (Non-CPU)') or string.format('K-Mount LensID 0x%02X', hs.lens_id or 0)
+
+  ui.box(24, 82, 592, 56, T.card, T.border, 6, 1)
+  ui.label('Lens: ' .. lens_tag, 38, 100, T.info, 16)
+
+  -- Bold Pentax K10D focal-length readout card + horizontal tick ruler
+  ui.box(24, 152, 592, 174, T.card, T.custom, 8, 2)
+  ui.label('Shake Reduction Stabilization Focal Length', 38, 166, T.muted, 14)
+  ui.box(210, 194, 220, 56, T.sel_bg, T.sel_bd, 8, 3)
+  ui.label(string.format('<  %d mm  >', mm), 248, 211, T.white, 20)
+
+  -- 5-slot neighboring focal-length tape ruler
+  for off = -2, 2 do
+    local ni = sr_fl.idx + off
+    local x = 76 + (off + 2) * 106
+    if ni >= 1 and ni <= #sr_fl.list then
+      local is_cur = (off == 0)
+      ui.box(x + 28, 264, is_cur and 4 or 2, is_cur and 18 or 10, is_cur and T.value or T.border_hi, is_cur and T.value or T.border_hi, 0, 0)
+      ui.label(tostring(sr_fl.list[ni]), x + 16, 288, is_cur and T.value or T.muted, 14)
+    end
+  end
+
+  ui.box(24, 342, 592, 66, T.card, (sr_fl.msg ~= '') and T.ok or T.border, 6, 1)
+  if sr_fl.msg ~= '' then
+    ui.label(sr_fl.msg, 38, 366, T.ok, 14)
+  else
+    ui.label('28 Pentax K10D SR stops (8..800mm) -> Store 0x60 + Companion Sync', 38, 366, T.text, 14)
+  end
+  chrome.footer('L/R or Dial: Focal Length  |  GREEN: 50mm  |  OK: Apply & Sync  |  MENU: ' .. tr('back'))
+  ui.render()
+end

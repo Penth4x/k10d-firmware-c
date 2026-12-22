@@ -86,9 +86,9 @@ local function draw_lab()
       local rw = lab_ui.rows[i]
       local sel = (i == lab_row)
       if rw.sel ~= sel then
-        ui.set_box(rw.box, sel and 0x2B2142 or 0x1C222E, sel and 0xC084FC or 0x2D3442, sel and 2 or 1)
-        ui.set_color(rw.nlbl, sel and 0xFFFFFF or 0xD0D7E2)
-        ui.set_color(rw.vlbl, sel and 0xF5C76B or 0x88C0D0)
+        ui.set_box(rw.box, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border, sel and 2 or 1)
+        ui.set_color(rw.nlbl, sel and T.sel_fg or T.text)
+        ui.set_color(rw.vlbl, sel and T.white or T.info)
         rw.sel = sel
       end
       if rw.val ~= r.val then ui.set_text(rw.vlbl, r.val); rw.val = r.val end
@@ -98,7 +98,7 @@ local function draw_lab()
     if lab_ui.c0 ~= c0 or lab_ui.c4 ~= c4 or lab_ui.c8 ~= c8 then
       for pi, p in ipairs(cc) do
         local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])
-        ui.set_box(lab_ui.out_sw[pi], out_c, 0xFFFFFF, 1)
+        ui.set_box(lab_ui.out_sw[pi], out_c, T.white, 1)
       end
       ui.set_text(lab_ui.r_lbl, string.format('R Gain: 0x%03X', c0))
       ui.set_text(lab_ui.g_lbl, string.format('G Gain: 0x%03X', c4))
@@ -117,9 +117,9 @@ local function draw_lab()
   for i, r in ipairs(rows) do
     local y = 80 + (i - 1) * 58
     local sel = (i == lab_row)
-    local bx = ui.box(24, y, 334, 50, sel and 0x2B2142 or T.card, sel and 0xC084FC or T.border, 5, sel and 2 or 1)
-    local nl = ui.label(r.name, 34, y + 6, sel and T.white or T.text, 14)
-    local vl = ui.label(r.val, 288, y + 6, sel and T.value or T.info, 14)
+    local bx = ui.box(24, y, 334, 50, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    local nl = ui.label(r.name, 34, y + 6, sel and T.sel_fg or T.text, 14)
+    local vl = ui.label(r.val, 288, y + 6, sel and T.white or T.info, 14)
     local br = ui.bar(34, y + 28, 312, 12, r.bar, r.col)
     lab_ui.rows[i] = { box = bx, nlbl = nl, vlbl = vl, bar = br, sel = sel, val = r.val, bar_v = r.bar }
   end
