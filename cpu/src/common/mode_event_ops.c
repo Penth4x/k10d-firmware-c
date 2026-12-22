@@ -32,6 +32,7 @@
 #include "top_lcd_subsystem.h"
 #include "event_queue_mgr_285.h"
 #include "mode_state_ops.h"
+#include "event_state_router.h"
 
 /* @k10d read_byte_at_offset_0x15 @ 0x10433cee
  * name: unnamed (no name assigned (model abstained or not yet seen))

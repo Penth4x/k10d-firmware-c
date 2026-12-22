@@ -5,6 +5,7 @@
 #include "nv_settings_record_helpers.h"
 #include "display_sync_init_125.h"
 #include "mode_state_ops.h"
+#include "event_state_router.h"
 
 /* @k10d clamp_index_to_range_10434fca @ 0x10434fca
  * name: unnamed (no name assigned (model abstained or not yet seen))

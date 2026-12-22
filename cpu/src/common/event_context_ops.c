@@ -23,6 +23,7 @@
 #include "rtos_event_flag.h"
 #include "rtos_alarm.h"
 #include "mode_event_ops.h"
+#include "event_state_router.h"
 
 void ec_call_two_helpers_on_struct_10433030(int param_1)
 

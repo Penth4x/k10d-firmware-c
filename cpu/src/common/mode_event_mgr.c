@@ -16,6 +16,7 @@
 #include "rtos_semaphore.h"
 #include "rtos_event_flag.h"
 #include "mode_event_ops.h"
+#include "event_state_router.h"
 
 /* @k10d call_helper_with_offset_0x30 @ 0x10431d9e
  * name: model (proposed by the local model from the decompile, confidence 0.90)

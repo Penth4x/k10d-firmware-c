@@ -20,6 +20,7 @@
 #include "cpucom_channel_mgr.h"
 #include "console_uart.h"
 #include "mode_event_ops.h"
+#include "event_state_router.h"
 
 /* @k10d dispatch_mode_event_handler_10430944 @ 0x10430944
  * name: model (proposed by the local model from the decompile, confidence 0.85)
