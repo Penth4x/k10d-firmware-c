@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_display_buffer.h"
 
 #include "object_base.h"
 uint32_t * cls_105c2d24_new(uint32_t *param_1)

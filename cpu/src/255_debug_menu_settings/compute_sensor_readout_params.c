@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_display_buffer.h"
 
 /* WARNING: Instruction at (ram,0x104ee3fa) overlaps instruction at (ram,0x104ee3f8)
     */

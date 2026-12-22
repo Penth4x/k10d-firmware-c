@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_display_buffer.h"
 #include "camera_model_info.h"
 
 /* @k10d cls_105f9250_delete @ 0x10527c3a
