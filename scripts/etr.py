@@ -225,10 +225,17 @@ class Maps:
         # libgcc helpers call internal routines that have no map symbol: a call to any address between a transparent
         # helper's entry and the next map symbol is transparent too
         starts = sorted(set(self.pstarts) | self.traps)
+        # A range also ends at the next STOCK function entry: in an in-place image (CODEBASE 0x10000000) the
+        # candidate's traps sit among stock code, and a range bounded only by the next map symbol swept over
+        # whole stock functions -- the C library functions after stock's arithmetic helpers (memcpy, strlen,
+        # ...: real calls, above) and, depending on the candidate's layout, unrelated stock functions.
         self.trap_ranges = []
         for s in sorted(self.traps):
             k = bisect.bisect_right(starts, s)
-            self.trap_ranges.append((s, starts[k] if k < len(starts) else s + 0x400))
+            end = starts[k] if k < len(starts) else s + 0x400
+            j = bisect.bisect_right(self.starts, s)
+            if j < len(self.starts): end = min(end, self.starts[j])
+            self.trap_ranges.append((s, end))
         self.porig = [pk[a] for a in self.pstarts]
         self.cbin = open(CAND_BIN, 'rb').read() if os.path.exists(CAND_BIN) else b''
 
