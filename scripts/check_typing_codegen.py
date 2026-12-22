@@ -67,7 +67,7 @@ def anchors(src):
         l = strip_attributes(l)
         # the name may follow its return type on the same line, or stand alone when the type is on the line above
         d = re.match(r'^(?:[A-Za-z_][\w \*]*?[\s\*])?([A-Za-z_]\w*)\s*\([^;]*$', l)
-        if d and pending and not l.startswith(('if', 'while', 'for', 'return', 'typedef')):
+        if d and pending and not re.match(r'^(?:if|while|for|return|typedef)\b', l):
             m[d.group(1)] = pending; pending = None
     return m
 
