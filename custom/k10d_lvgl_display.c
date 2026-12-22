@@ -38,7 +38,7 @@ static void fill_u32_bytes(uintptr_t addr, uint8_t val, size_t nbytes) {
 
 #define K10D_LCD_W       640
 #define K10D_LCD_H       480
-#define K10D_BUF_LINES   64
+#define K10D_BUF_LINES   240
 #define K10D_BAND_H      16
 #define K10D_NUM_BANDS   (K10D_LCD_H / K10D_BAND_H)
 #define K10D_FB_Y_OFF    0x00000U
@@ -49,12 +49,12 @@ static void fill_u32_bytes(uintptr_t addr, uint8_t val, size_t nbytes) {
 
 /* Unused SDRAM region above stock Layer B (0x8fb10c00..0x8fba6c00):
  *   0x8fc10000..0x8fc50000 (256 KB): Precomputed RGB565 -> packed (Y|Cb|Cr|A) LUT
- *   0x8fc50000..0x8fc64000 ( 80 KB): 640x64 LVGL RGB565 partial render buffer
- *   0x8fc70000..0x8fd06000 (600 KB): Tear-free double-buffered Layer B back buffer (fb1) */
+ *   0x8fc70000..0x8fd06000 (600 KB): Tear-free double-buffered Layer B back buffer (fb1)
+ *   0x8fd10000..0x8fd5b000 (300 KB): 640x240 LVGL RGB565 draw buffer (only 2 stripes for full screen!) */
 #define K10D_LAYER_B_FB0      0x8fb10c00U
 #define K10D_LAYER_B_FB1      0x8fc70000U
 #define K10D_RGB565_LUT_ADDR  0x8fc10000U
-#define K10D_DRAW_BUF_ADDR    0x8fc50000U
+#define K10D_DRAW_BUF_ADDR    0x8fd10000U
 #define K10D_LAYER_A_FALLBACK 0x8fa7ac00U
 
 static uint32_t  g_fb_addrs[2];
@@ -66,6 +66,8 @@ static uint32_t *g_rgb565_lut;
 static uint32_t  g_band_h1[2][K10D_NUM_BANDS];
 static uint32_t  g_band_h2[2][K10D_NUM_BANDS];
 static uint8_t   g_band_valid[2][K10D_NUM_BANDS];
+static uint32_t  g_diff_band_mask;
+static uint32_t  g_cur_band_mask;
 static uint8_t   g_full_redraw_pending;
 static uint8_t   g_frame_started;
 
@@ -78,6 +80,34 @@ static void copy_u32_4x(uintptr_t dst_addr, uintptr_t src_addr, size_t nbytes) {
         d[0] = v0; d[1] = v1; d[2] = v2; d[3] = v3;
         s += 4;
         d += 4;
+    }
+}
+
+/* Copy ONLY the 16-line bands flagged in band_mask from front buffer into back buffer.
+ * Each 16-line band is: Y = 10240 B, Cb = 2560 B, Cr = 2560 B, A = 5120 B (20 KB total vs 600 KB!). */
+static void sync_dirty_bands(uint8_t dst_i, uint8_t src_i, uint32_t band_mask) {
+    if (!band_mask) return;
+    uintptr_t dst_fb = g_fb_addrs[dst_i];
+    uintptr_t src_fb = g_fb_addrs[src_i];
+    int32_t b = 0;
+    while (b < K10D_NUM_BANDS) {
+        if ((band_mask & (1U << b)) == 0U) {
+            b++;
+            continue;
+        }
+        /* Coalesce contiguous dirty bands into one burst copy per plane! */
+        int32_t b0 = b;
+        while (b < K10D_NUM_BANDS && (band_mask & (1U << b)) != 0U) {
+            g_band_h1[dst_i][b]    = g_band_h1[src_i][b];
+            g_band_h2[dst_i][b]    = g_band_h2[src_i][b];
+            g_band_valid[dst_i][b] = g_band_valid[src_i][b];
+            b++;
+        }
+        uint32_t nb = (uint32_t)(b - b0);
+        copy_u32_4x(dst_fb + K10D_FB_Y_OFF  + (uint32_t)b0 * 10240U, src_fb + K10D_FB_Y_OFF  + (uint32_t)b0 * 10240U, nb * 10240U);
+        copy_u32_4x(dst_fb + K10D_FB_CB_OFF + (uint32_t)b0 * 2560U,  src_fb + K10D_FB_CB_OFF + (uint32_t)b0 * 2560U,  nb * 2560U);
+        copy_u32_4x(dst_fb + K10D_FB_CR_OFF + (uint32_t)b0 * 2560U,  src_fb + K10D_FB_CR_OFF + (uint32_t)b0 * 2560U,  nb * 2560U);
+        copy_u32_4x(dst_fb + K10D_FB_A_OFF  + (uint32_t)b0 * 5120U,  src_fb + K10D_FB_A_OFF  + (uint32_t)b0 * 5120U,  nb * 5120U);
     }
 }
 
@@ -211,9 +241,9 @@ void k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, 
             if (b < 0) b = 0; else if (b > 255) b = 255;
 
             /* Live Milbeaut PRIME 3x3 CCM transform + EV bias gain */
-            int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 10;
-            int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 10;
-            int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 10;
+            int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 8;
+            int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 8;
+            int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 8;
             if (gain_q8 != 256) {
                 ro = (ro * gain_q8) >> 8;
                 go = (go * gain_q8) >> 8;
@@ -413,9 +443,9 @@ void k10d_layer_a_redevelop_ccm(uint8_t hist16[16]) {
             int32_t g = clamp_u8(c - ((88 * d + 183 * e) >> 8));
             int32_t b = clamp_u8(c + ((454 * d) >> 8));
 
-            int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 10;
-            int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 10;
-            int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 10;
+            int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 8;
+            int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 8;
+            int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 8;
             if (ro < 0) ro = 0; else if (ro > 255) ro = 255;
             if (go < 0) go = 0; else if (go > 255) go = 255;
             if (bo < 0) bo = 0; else if (bo > 255) bo = 255;
@@ -494,15 +524,16 @@ static void k10d_flush_rows_fast(const uint16_t *src, int32_t src_stride,
         uint8_t *ad1 = a_plane + (y + 1) * (K10D_LCD_W >> 1);
 
         int32_t x = x1;
+        /* Both x1 and area_x1 are 4-pixel aligned by k10d_rounder_cb, so when row0/row1 are
+         * 4-byte aligned we can run tight 4x2 solid-span bursts with zero alignment re-checks! */
+        int row_aligned = ((((uintptr_t)(row0 + (x1 - area_x1)) | (uintptr_t)(row1 + (x1 - area_x1)) | (uint32_t)x1) & 3U) == 0U);
         while (x <= x2) {
             int32_t sx = x - area_x1;
-            /* Ultra-fast 4x2 (8-pixel) solid-span path when 4-byte aligned (FR30 strict alignment) */
-            if (x + 3 <= x2 && (((uintptr_t)(row0 + sx) | (uintptr_t)(row1 + sx) | (uint32_t)x) & 3U) == 0U) {
-                uint32_t w0a = *(const uint32_t *)(const void *)(row0 + sx);
-                uint32_t w0b = *(const uint32_t *)(const void *)(row0 + sx + 2);
-                uint32_t w1a = *(const uint32_t *)(const void *)(row1 + sx);
-                uint32_t w1b = *(const uint32_t *)(const void *)(row1 + sx + 2);
-                if (w0a == w0b && w0a == w1a && w0a == w1b && ((w0a >> 16) == (w0a & 0xffffU))) {
+            if (row_aligned && (x & 3) == 0 && x + 3 <= x2) {
+                const uint32_t *p0w = (const uint32_t *)(const void *)(row0 + sx);
+                const uint32_t *p1w = (const uint32_t *)(const void *)(row1 + sx);
+                uint32_t w0a = p0w[0];
+                if ((w0a >> 16) == (w0a & 0xffffU) && p0w[1] == w0a && p1w[0] == w0a && p1w[1] == w0a) {
                     uint32_t px = w0a & 0xffffU;
                     if (px != cache_px) {
                         uint32_t e = lut[px];
@@ -518,14 +549,21 @@ static void k10d_flush_rows_fast(const uint16_t *src, int32_t src_stride,
                         cache_a16  = (uint16_t)(((uint16_t)cache_a8 << 8) | cache_a8);
                         cache_px   = px;
                     }
-                    int32_t hx = x >> 1;
-                    *(uint32_t *)(void *)(yd0 + x) = cache_y32;
-                    *(uint32_t *)(void *)(yd1 + x) = cache_y32;
-                    *(uint16_t *)(void *)(cbd + hx) = cache_cb16;
-                    *(uint16_t *)(void *)(crd + hx) = cache_cr16;
-                    *(uint16_t *)(void *)(ad0 + hx) = cache_a16;
-                    *(uint16_t *)(void *)(ad1 + hx) = cache_a16;
-                    x += 4;
+                    uint32_t y32 = cache_y32;
+                    uint16_t cb16 = cache_cb16, cr16 = cache_cr16, a16 = cache_a16;
+                    /* Tight inner run loop: stream all contiguous solid 4x2 blocks! */
+                    do {
+                        int32_t hx = x >> 1;
+                        *(uint32_t *)(void *)(yd0 + x) = y32;
+                        *(uint32_t *)(void *)(yd1 + x) = y32;
+                        *(uint16_t *)(void *)(cbd + hx) = cb16;
+                        *(uint16_t *)(void *)(crd + hx) = cr16;
+                        *(uint16_t *)(void *)(ad0 + hx) = a16;
+                        *(uint16_t *)(void *)(ad1 + hx) = a16;
+                        x += 4;
+                        p0w += 2;
+                        p1w += 2;
+                    } while (x + 3 <= x2 && p0w[0] == w0a && p0w[1] == w0a && p1w[0] == w0a && p1w[1] == w0a);
                     continue;
                 }
             }
@@ -556,10 +594,9 @@ static void k10d_flush_rows_fast(const uint16_t *src, int32_t src_stride,
                 ad1[hx] = cache_a8;
             } else {
                 uint32_t e0 = lut[p0], e1 = lut[p1], e2 = lut[p2], e3 = lut[p3];
-                yd0[x]     = (uint8_t)(e0 >> 24);
-                yd0[x + 1] = (uint8_t)(e1 >> 24);
-                yd1[x]     = (uint8_t)(e2 >> 24);
-                yd1[x + 1] = (uint8_t)(e3 >> 24);
+                /* Big-endian FR30 packed 16-bit aligned Y stores (halves Y-plane store count) */
+                *(uint16_t *)(void *)(yd0 + x) = (uint16_t)(((e0 >> 16) & 0xff00U) | (e1 >> 24));
+                *(uint16_t *)(void *)(yd1 + x) = (uint16_t)(((e2 >> 16) & 0xff00U) | (e3 >> 24));
                 cbd[hx]    = (uint8_t)((((e0 >> 16) & 0xffU) + ((e1 >> 16) & 0xffU) +
                                         ((e2 >> 16) & 0xffU) + ((e3 >> 16) & 0xffU)) >> 2);
                 crd[hx]    = (uint8_t)((((e0 >> 8)  & 0xffU) + ((e1 >> 8)  & 0xffU) +
@@ -585,14 +622,12 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
     uint8_t bi = g_back_idx;
     if (!g_frame_started) {
         g_frame_started = 1U;
+        g_cur_band_mask = 0U;
         if (!g_full_redraw_pending) {
-            /* Partial dirty-rect frame: clone current front buffer into hidden back buffer
-             * so atomic page-flip at frame end is 100% tear-free (~0.38M insns)! */
-            uint8_t fi = bi ^ 1U;
-            copy_u32_4x(g_fb_addrs[bi], g_fb_addrs[fi], K10D_FB_TOTAL);
-            memcpy(g_band_h1[bi], g_band_h1[fi], sizeof(g_band_h1[bi]));
-            memcpy(g_band_h2[bi], g_band_h2[fi], sizeof(g_band_h2[bi]));
-            memcpy(g_band_valid[bi], g_band_valid[fi], sizeof(g_band_valid[bi]));
+            /* Partial dirty-rect frame: sync ONLY the bands touched by the previous frame
+             * from front -> back (20-100 KB instead of 600 KB!), keeping atomic page-flip 100% tear-free! */
+            sync_dirty_bands(bi, bi ^ 1U, g_diff_band_mask);
+            g_diff_band_mask = 0U;
         }
     }
 
@@ -600,7 +635,7 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
     const uint16_t *src = (const uint16_t *)(const void *)px_map;
 
     if (x1 == 0 && x2 == K10D_LCD_W - 1 && (y1 & (K10D_BAND_H - 1)) == 0 && ((y2 + 1) & (K10D_BAND_H - 1)) == 0) {
-        /* Full-width aligned flush: hash each 16-line band and skip byte-identical bands in back buffer! */
+        /* Full-width aligned flush: multiply-free band hash; skip byte-identical bands in back buffer! */
         for (int32_t by = y1; by <= y2; by += K10D_BAND_H) {
             int32_t b = by >> 4;
             const uint32_t *wp = (const uint32_t *)(const void *)(src + (by - area->y1) * w);
@@ -609,7 +644,7 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
             for (int32_t i = 0; i < nwords; i += 4) {
                 uint32_t v0 = wp[i], v1 = wp[i + 1], v2 = wp[i + 2], v3 = wp[i + 3];
                 h1 = (h1 ^ v0) + v1;
-                h2 = ((h2 << 5) | (h2 >> 27)) ^ v2 ^ (v3 * 2654435761U);
+                h2 = (((h2 << 5) | (h2 >> 27)) ^ v2) + v3;
             }
             if (g_band_valid[bi][b] && g_band_h1[bi][b] == h1 && g_band_h2[bi][b] == h2) {
                 continue; /* Unchanged 16-line band already in this back buffer -> 0 YCbCr writes! */
@@ -618,6 +653,7 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
             g_band_h1[bi][b] = h1;
             g_band_h2[bi][b] = h2;
             g_band_valid[bi][b] = 1U;
+            g_cur_band_mask |= (1U << b);
         }
     } else {
         /* Partial dirty-rect flush: convert only the dirty rectangle & invalidate overlapping band hashes */
@@ -626,13 +662,29 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
         int32_t b1 = y2 >> 4;
         for (int32_t b = b0; b <= b1; b++) {
             g_band_valid[bi][b] = 0U;
+            g_cur_band_mask |= (1U << b);
         }
     }
 
     if (lv_display_flush_is_last(disp)) {
         /* Atomic tear-free page-flip: present completed back buffer & swap to the other buffer! */
+        uint8_t fi = bi ^ 1U;
+        if (g_full_redraw_pending) {
+            /* Mark any band whose back-buffer content may differ from old front buffer */
+            uint32_t diff = 0U;
+            for (int32_t b = 0; b < K10D_NUM_BANDS; b++) {
+                if (!g_band_valid[bi][b] || !g_band_valid[fi][b] ||
+                    g_band_h1[bi][b] != g_band_h1[fi][b] ||
+                    g_band_h2[bi][b] != g_band_h2[fi][b]) {
+                    diff |= (1U << b);
+                }
+            }
+            g_diff_band_mask = diff;
+        } else {
+            g_diff_band_mask = g_cur_band_mask;
+        }
         display_set_layer_b_frame(g_disp_layer_drv, (int32_t)(g_fb_base & 0x3fffffffU));
-        g_back_idx ^= 1U;
+        g_back_idx = fi;
         g_fb_base = g_fb_addrs[g_back_idx];
         g_frame_started = 0U;
         g_full_redraw_pending = 0U;
@@ -654,6 +706,8 @@ lv_display_t *k10d_lvgl_display_init(void) {
     g_back_idx = 0U;
     g_fb_base = g_fb_addrs[0];
     memset(g_band_valid, 0, sizeof(g_band_valid));
+    g_diff_band_mask = 0x3fffffffU;
+    g_cur_band_mask = 0U;
     g_full_redraw_pending = 1U;
     g_frame_started = 0U;
     k10d_init_rgb565_lut();
@@ -684,4 +738,101 @@ lv_display_t *k10d_lvgl_display_init(void) {
     lv_display_set_flush_cb(g_disp, k10d_flush_cb);
     lv_display_add_event_cb(g_disp, k10d_rounder_cb, LV_EVENT_INVALIDATE_AREA, NULL);
     return g_disp;
+}
+
+/* ---- Fast -O2 FR30 LV_STDLIB_CUSTOM string/memory ops (4x-u32 unrolled!) ---- */
+void *lv_memcpy(void *dst, const void *src, size_t len) {
+    uint8_t *d = (uint8_t *)dst;
+    const uint8_t *s = (const uint8_t *)src;
+    if (len >= 16U && ((((uintptr_t)d | (uintptr_t)s) & 3U) == 0U)) {
+        uint32_t *dw = (uint32_t *)(void *)d;
+        const uint32_t *sw = (const uint32_t *)(const void *)s;
+        while (len >= 16U) {
+            uint32_t v0 = sw[0], v1 = sw[1], v2 = sw[2], v3 = sw[3];
+            dw[0] = v0; dw[1] = v1; dw[2] = v2; dw[3] = v3;
+            dw += 4; sw += 4; len -= 16U;
+        }
+        while (len >= 4U) {
+            *dw++ = *sw++;
+            len -= 4U;
+        }
+        d = (uint8_t *)dw;
+        s = (const uint8_t *)sw;
+    }
+    while (len--) *d++ = *s++;
+    return dst;
+}
+
+void lv_memset(void *dst, uint8_t v, size_t len) {
+    uint8_t *d = (uint8_t *)dst;
+    while (len && ((uintptr_t)d & 3U)) {
+        *d++ = v;
+        len--;
+    }
+    if (len >= 4U) {
+        uint32_t w = (uint32_t)v;
+        w |= w << 8;
+        w |= w << 16;
+        uint32_t *dw = (uint32_t *)(void *)d;
+        while (len >= 16U) {
+            dw[0] = w; dw[1] = w; dw[2] = w; dw[3] = w;
+            dw += 4; len -= 16U;
+        }
+        while (len >= 4U) {
+            *dw++ = w;
+            len -= 4U;
+        }
+        d = (uint8_t *)dw;
+    }
+    while (len--) *d++ = v;
+}
+
+void *lv_memmove(void *dst, const void *src, size_t len) {
+    return memmove(dst, src, len);
+}
+int lv_memcmp(const void *p1, const void *p2, size_t len) {
+    return memcmp(p1, p2, len);
+}
+size_t lv_strlen(const char *str) {
+    return strlen(str);
+}
+size_t lv_strlcpy(char *dst, const char *src, size_t dst_size) {
+    size_t sl = strlen(src);
+    if (dst_size > 0U) {
+        size_t cp = (sl < dst_size) ? sl : (dst_size - 1U);
+        lv_memcpy(dst, src, cp);
+        dst[cp] = '\0';
+    }
+    return sl;
+}
+char *lv_strncpy(char *dst, const char *src, size_t dest_size) {
+    char *r = dst;
+    while (dest_size && *src) { *dst++ = *src++; dest_size--; }
+    while (dest_size--) *dst++ = '\0';
+    return r;
+}
+char *lv_strcpy(char *dst, const char *src) {
+    return strcpy(dst, src);
+}
+int lv_strcmp(const char *s1, const char *s2) {
+    return strcmp(s1, s2);
+}
+char *lv_strdup(const char *src) {
+    size_t n = strlen(src) + 1U;
+    char *p = (char *)lv_malloc(n);
+    if (p) lv_memcpy(p, src, n);
+    return p;
+}
+char *lv_strcat(char *dst, const char *src) {
+    char *r = dst;
+    while (*dst) dst++;
+    while ((*dst++ = *src++) != 0) {}
+    return r;
+}
+char *lv_strncat(char *dst, const char *src, size_t src_len) {
+    char *r = dst;
+    while (*dst) dst++;
+    while (src_len-- && *src) *dst++ = *src++;
+    *dst = '\0';
+    return r;
 }

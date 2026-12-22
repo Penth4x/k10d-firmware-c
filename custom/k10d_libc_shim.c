@@ -102,6 +102,25 @@ __attribute__((weak)) char *strcpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
     return r;
 }
+__attribute__((weak)) char *strncpy(char *d, const char *s, size_t n) {
+    char *r = d;
+    while (n && *s) { *d++ = *s++; n--; }
+    while (n--) *d++ = '\0';
+    return r;
+}
+__attribute__((weak)) char *strcat(char *d, const char *s) {
+    char *r = d;
+    while (*d) d++;
+    while ((*d++ = *s++) != 0) {}
+    return r;
+}
+__attribute__((weak)) char *strncat(char *d, const char *s, size_t n) {
+    char *r = d;
+    while (*d) d++;
+    while (n-- && *s) *d++ = *s++;
+    *d = '\0';
+    return r;
+}
 char *strchr(const char *s, int c) {
     char ch = (char)c;
     for (;;) {

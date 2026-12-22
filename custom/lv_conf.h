@@ -12,7 +12,7 @@
 
 /* Use K10D SDRAM heap (heap_alloc/heap_free) — zero static .bss pool bloat */
 #define LV_USE_STDLIB_MALLOC    LV_STDLIB_CUSTOM
-#define LV_USE_STDLIB_STRING    LV_STDLIB_BUILTIN
+#define LV_USE_STDLIB_STRING    LV_STDLIB_CUSTOM
 #define LV_USE_STDLIB_SPRINTF   LV_STDLIB_BUILTIN
 
 #define LV_STDINT_INCLUDE       <stdint.h>
@@ -48,10 +48,12 @@
 #define LV_DRAW_SW_COMPLEX           1
 #define LV_DRAW_SW_SHADOW_CACHE_SIZE 0
 #define LV_DRAW_SW_CIRCLE_CACHE_SIZE 4
-#define LV_DRAW_SW_ASM               LV_DRAW_SW_ASM_NONE
+#define LV_DRAW_SW_ASM               LV_DRAW_SW_ASM_CUSTOM
+#define LV_USE_DRAW_SW_ASM           LV_DRAW_SW_ASM_CUSTOM
+#define LV_DRAW_SW_ASM_CUSTOM_INCLUDE "k10d_lvgl_blend_fr30.h"
 
 #define LV_USE_LOG              0
-#define LV_USE_ASSERT_NULL      1
+#define LV_USE_ASSERT_NULL      0
 #define LV_USE_ASSERT_MALLOC    1
 #define LV_USE_ASSERT_STYLE     0
 #define LV_USE_ASSERT_MEM_INTEGRITY 0
@@ -108,8 +110,8 @@
 #define LV_USE_TILEVIEW         0
 #define LV_USE_WIN              0
 
-/* Themes */
-#define LV_USE_THEME_DEFAULT    1
+/* Themes: disabled (custom K10D Lua UI sets explicit styles on every widget — avoids per-widget style cascade overhead) */
+#define LV_USE_THEME_DEFAULT    0
 #define LV_THEME_DEFAULT_DARK   1
 #define LV_THEME_DEFAULT_GROW   0
 #define LV_THEME_DEFAULT_TRANSITION_TIME 0
