@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_baud_eeprom_drivers.h"
 #include "object_base.h"
 #include "io_port_b_subsys_mgr.h"
 
@@ -48,22 +49,22 @@ IoPortBSubsysMgr *io_port_b_subsys_mgr_get_instance(void)
  * @end */
 uint32_t io_port_b_subsys_mgr_init_driver(IoPortBSubsysMgr *self)
 {
-    uint32_t cfg[4];
+    SerialBaudTimerCfg cfg;
     ServiceBase *drv;
     uint32_t ret = 0U;
 
-    alloc_and_zero_16_bytes_104418b8(cfg);
-    cfg[0] = 0x67U;
-    cfg[1] = 0x64U;
-    cfg[3] = 0x0dU;
-    cfg[2] = 0xb3U;
+    serial_baud_timer_cfg_new(&cfg);
+    cfg.ctrl_reg = (volatile uint8_t *)0x67U;
+    cfg.reload_reg = (volatile uint16_t *)0x64U;
+    cfg.irq_id = 0x0dU;
+    cfg.service_id = 0xb3;
 
-    drv = (ServiceBase *)(void *)cls_105a0c1c_new((cls_105a0c1c *)0, cfg);
+    drv = (ServiceBase *)(void *)serial_baud_timer_new((SerialBaudTimerDriver *)0, &cfg);
     self->driver = drv;
     if (drv != (ServiceBase *)0) {
         ret = drv_vcall_init(drv);
     }
-    free_heap_block_if_flagged_104418e0(cfg, 2U);
+    serial_baud_timer_cfg_delete(&cfg, 2U);
     return ret;
 }
 

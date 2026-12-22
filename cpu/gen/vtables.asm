@@ -3609,7 +3609,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0c1c_delete
+	.DATA.L	_serial_baud_timer_delete
 	.DATA.L	0x00000000
 	.DATA.L	_serial_ch_b94_driver_vslot_ret1_a
 	.DATA.L	0x00000000
@@ -3653,11 +3653,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0d5c_delete
+	.DATA.L	_sys_ctrl_irq_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_104427f2
+	.DATA.L	_sys_ctrl_irq_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_104427f6
+	.DATA.L	_sys_ctrl_irq_driver_reset
 	.SECTION	VT_105a0db4, CONST, LOCATE=0x105a0db4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3732,7 +3732,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a13c8_delete
+	.DATA.L	_nor_flash_irq_base_delete
 	.DATA.L	0x00000000
 	.DATA.L	_return_constant_one_10444112
 	.DATA.L	0x00000000
@@ -3754,11 +3754,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a1648_delete
+	.DATA.L	_rtc_i2c_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_constant_104448fa
+	.DATA.L	_rtc_i2c_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_call_subroutine_and_return_one_104448fe
+	.DATA.L	_rtc_i2c_driver_reset
 	.SECTION	VT_105a1698, CONST, LOCATE=0x105a1698
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

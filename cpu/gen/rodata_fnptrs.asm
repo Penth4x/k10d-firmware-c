@@ -8068,11 +8068,11 @@
 	.SECTION	FP_105a0c40, CONST, LOCATE=0x105a0c40
 	.DATA.L	_serial_ch_b94_driver_vslot_nop
 	.SECTION	FP_105a0c48, CONST, LOCATE=0x105a0c48
-	.DATA.L	_call_virtual_slot_two_then_helper_1044173c
+	.DATA.L	_serial_baud_timer_on_irq
 	.SECTION	FP_105a0c58, CONST, LOCATE=0x105a0c58
-	.DATA.L	_cls_105a0c1c_delete
+	.DATA.L	_serial_baud_timer_delete
 	.SECTION	FP_105a0c60, CONST, LOCATE=0x105a0c60
-	.DATA.L	_call_virtual_slot_two_then_helper_1044173c
+	.DATA.L	_serial_baud_timer_on_irq
 	.SECTION	FP_105a0c68, CONST, LOCATE=0x105a0c68
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0c70, CONST, LOCATE=0x105a0c70
@@ -8090,13 +8090,13 @@
 	.SECTION	FP_105a0d24, CONST, LOCATE=0x105a0d24
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0d80, CONST, LOCATE=0x105a0d80
-	.DATA.L	_empty_stub_104427fa
+	.DATA.L	_sys_ctrl_irq_driver_shutdown
 	.SECTION	FP_105a0d88, CONST, LOCATE=0x105a0d88
-	.DATA.L	_dispatch_three_flagged_actions
+	.DATA.L	_sys_ctrl_irq_driver_on_irq
 	.SECTION	FP_105a0d98, CONST, LOCATE=0x105a0d98
-	.DATA.L	_cls_105a0d5c_delete
+	.DATA.L	_sys_ctrl_irq_driver_delete
 	.SECTION	FP_105a0da0, CONST, LOCATE=0x105a0da0
-	.DATA.L	_dispatch_three_flagged_actions
+	.DATA.L	_sys_ctrl_irq_driver_on_irq
 	.SECTION	FP_105a0da8, CONST, LOCATE=0x105a0da8
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0db0, CONST, LOCATE=0x105a0db0
@@ -8124,7 +8124,7 @@
 	.SECTION	FP_105a13ec, CONST, LOCATE=0x105a13ec
 	.DATA.L	_empty_stub_1044411a
 	.SECTION	FP_105a13fc, CONST, LOCATE=0x105a13fc
-	.DATA.L	_cls_105a13c8_delete
+	.DATA.L	_nor_flash_irq_base_delete
 	.SECTION	FP_105a1404, CONST, LOCATE=0x105a1404
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a140c, CONST, LOCATE=0x105a140c
@@ -8132,9 +8132,9 @@
 	.SECTION	FP_105a1414, CONST, LOCATE=0x105a1414
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a166c, CONST, LOCATE=0x105a166c
-	.DATA.L	_empty_stub_10444908
+	.DATA.L	_rtc_i2c_driver_shutdown
 	.SECTION	FP_105a167c, CONST, LOCATE=0x105a167c
-	.DATA.L	_cls_105a1648_delete
+	.DATA.L	_rtc_i2c_driver_delete
 	.SECTION	FP_105a1684, CONST, LOCATE=0x105a1684
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_105a168c, CONST, LOCATE=0x105a168c

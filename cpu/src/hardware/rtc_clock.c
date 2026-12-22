@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_baud_eeprom_drivers.h"
 #include "object_base.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
@@ -115,7 +116,7 @@ int rtc_clock_hw_write_time(RtcClock *self,uint16_t *arg2)
 {
   int iv1;
   
-  iv1 = apply_param_table_to_target((int)(uintptr_t)self->rtc_hw,arg2);
+  iv1 = rtc_i2c_driver_read_date((RtcI2cDriver *)self->rtc_hw,arg2);
   return iv1;
 }
 
@@ -131,7 +132,7 @@ int rtc_clock_hw_write_time(RtcClock *self,uint16_t *arg2)
  * @end */
 void rtc_clock_hw_read_time(RtcClock *self,void *arg2)
 {
-  build_message_from_param2((int)(uintptr_t)self->rtc_hw,arg2);
+  rtc_i2c_driver_write_date((RtcI2cDriver *)self->rtc_hw,arg2);
   return;
 }
 

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_baud_eeprom_drivers.h"
 #include "object_base.h"
 #include "sys_ctrl_subsys_mgr.h"
 #include "service_registry.h"
@@ -49,29 +50,29 @@ SysCtrlSubsysMgr *sys_ctrl_subsys_mgr_get_instance(void)
  * @end */
 uint32_t sys_ctrl_subsys_mgr_init_driver(SysCtrlSubsysMgr *self)
 {
-    int cfg[9];
+    SysCtrlIrqCfg cfg;
     void *registry;
     ServiceBase *drv;
     uint32_t ret = 0U;
 
-    alloc_and_zero_struct_10442b44(cfg);
+    sys_ctrl_irq_cfg_new(&cfg);
     registry = (void *)service_registry_get_instance();
-    cfg[0] = (int)service_registry_lookup(registry, 0x0f);
-    cfg[2] = 0x5c000002;
-    cfg[3] = 0x5c000004;
-    cfg[4] = 0x5c000006;
-    cfg[5] = 0x5c000016;
-    cfg[1] = 0x5c000000;
-    cfg[6] = 0x5c000018;
-    cfg[7] = 0xa6;
-    cfg[8] = 0x49;
+    cfg.parent_irq_ctrl = (uintptr_t)service_registry_lookup(registry, 0x0f);
+    cfg.enable_reg = (volatile uint16_t *)0x5c000002;
+    cfg.status_reg = (volatile uint16_t *)0x5c000004;
+    cfg.reg_06 = (volatile uint16_t *)0x5c000006;
+    cfg.reg_16 = (volatile uint16_t *)0x5c000016;
+    cfg.reg_00 = (volatile uint16_t *)0x5c000000;
+    cfg.reg_18 = (volatile uint16_t *)0x5c000018;
+    cfg.service_id = 0xa6;
+    cfg.irq_id = 0x49U;
 
-    drv = (ServiceBase *)(void *)cls_105a0d5c_new((cls_105a0d5c *)0, cfg);
+    drv = (ServiceBase *)(void *)sys_ctrl_irq_driver_new((SysCtrlIrqDriver *)0, &cfg);
     self->driver = drv;
     if (drv != (ServiceBase *)0) {
         ret = drv_vcall_init(drv);
     }
-    free_heap_if_flag_set_10442b80(cfg, 2U);
+    sys_ctrl_irq_cfg_delete(&cfg, 2U);
     return ret;
 }
 

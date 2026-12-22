@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_baud_eeprom_drivers.h"
 #include "object_base.h"
 #include "nor_flash_subsys_mgr.h"
 
@@ -48,9 +49,9 @@ NorFlashSubsysMgr *nor_flash_subsys_mgr_get_instance(void)
  * @end */
 uint32_t nor_flash_subsys_mgr_init_driver(NorFlashSubsysMgr *self)
 {
-    cls_105a13c8 *drv = (cls_105a13c8 *)heap_alloc((void *)0x10);
-    if (drv != (cls_105a13c8 *)0) {
-        cls_105a13c8_new(drv);
+    NorFlashIrqBase *drv = (NorFlashIrqBase *)heap_alloc((void *)0x10);
+    if (drv != (NorFlashIrqBase *)0) {
+        nor_flash_irq_base_new(drv);
     }
     self->driver = (ServiceBase *)(void *)drv;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)drv, 0xa7);

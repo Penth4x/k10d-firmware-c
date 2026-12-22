@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_baud_eeprom_drivers.h"
 #include "object_base.h"
 #include "eeprom_subsys_mgr.h"
 
@@ -48,10 +49,10 @@ EepromSubsysMgr *eeprom_subsys_mgr_get_instance(void)
  * @end */
 void eeprom_subsys_mgr_init_driver(EepromSubsysMgr *self)
 {
-    cls_105a1648 *drv = (cls_105a1648 *)heap_alloc((void *)0x38);
+    RtcI2cDriver *drv = (RtcI2cDriver *)heap_alloc((void *)0x38);
     self->driver = (ServiceBase *)(void *)drv;
-    if (drv != (cls_105a1648 *)0) {
-        cls_105a1648_new(drv);
+    if (drv != (RtcI2cDriver *)0) {
+        rtc_i2c_driver_new(drv);
         drv_vcall_init(self->driver);
     }
 }

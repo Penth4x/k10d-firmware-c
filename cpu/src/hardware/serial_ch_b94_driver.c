@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_baud_eeprom_drivers.h"
 #include "irq_driver_base.h"
 #include "irq_dispatcher.h"
 #include "gpio_pin_driver.h"
@@ -89,7 +90,7 @@ void serial_ch_b94_driver_reset(SerialChB94Driver *self)
     *self->reg_escr = 0U;
     *self->reg_smr = 0x30U;
     self->baud_mode = 0U;
-    FUN_1044175a((int)(uintptr_t)self->baud_timer);
+    serial_baud_timer_stop((SerialBaudTimerDriver *)self->baud_timer);
 }
 
 /* @k10d FUN_10440eb0 @ 0x10440eb0
@@ -140,7 +141,7 @@ void serial_ch_b94_driver_init_mode(SerialChB94Driver *self, uint baud_mode)
     *self->reg_ssr = 0U;
     self->rx_last_byte = *self->reg_sidr;
     *self->reg_escr = 0U;
-    FUN_1044175a((int)(uintptr_t)self->baud_timer);
+    serial_baud_timer_stop((SerialBaudTimerDriver *)self->baud_timer);
     self->baud_mode = (uint16_t)baud_mode;
     if (baud_mode == 1U) {
         *self->reg_smr = 0xb8U;
@@ -151,12 +152,12 @@ void serial_ch_b94_driver_init_mode(SerialChB94Driver *self, uint baud_mode)
             div = (baud_mode - 2U) & 0xffffU;
         }
         if ((div & 1U) == 0U) {
-            FUN_10441824((int)(uintptr_t)self->baud_timer);
+            serial_baud_timer_clear_prescale((SerialBaudTimerDriver *)self->baud_timer);
         } else {
-            FUN_10441836((int)(uintptr_t)self->baud_timer);
+            serial_baud_timer_set_prescale((SerialBaudTimerDriver *)self->baud_timer);
         }
-        FUN_104417d4((int)(uintptr_t)self->baud_timer, (uint16_t)(div >> 1));
-        FUN_10441774((int)(uintptr_t)self->baud_timer);
+        serial_baud_timer_set_reload((SerialBaudTimerDriver *)self->baud_timer, (uint16_t)(div >> 1));
+        serial_baud_timer_start((SerialBaudTimerDriver *)self->baud_timer);
         *self->reg_smr = 0xb0U;
     }
 }
@@ -175,7 +176,7 @@ void serial_ch_b94_driver_init_mode_flags(SerialChB94Driver *self, uint baud_mod
     *self->reg_ssr = 0U;
     self->rx_last_byte = *self->reg_sidr;
     *self->reg_escr = 0U;
-    FUN_1044175a((int)(uintptr_t)self->baud_timer);
+    serial_baud_timer_stop((SerialBaudTimerDriver *)self->baud_timer);
     self->baud_mode = (uint16_t)baud_mode;
     if (baud_mode < 2U) {
         div = 0U;
@@ -183,12 +184,12 @@ void serial_ch_b94_driver_init_mode_flags(SerialChB94Driver *self, uint baud_mod
         div = (baud_mode - 2U) & 0xffffU;
     }
     if ((div & 1U) == 0U) {
-        FUN_10441824((int)(uintptr_t)self->baud_timer);
+        serial_baud_timer_clear_prescale((SerialBaudTimerDriver *)self->baud_timer);
     } else {
-        FUN_10441836((int)(uintptr_t)self->baud_timer);
+        serial_baud_timer_set_prescale((SerialBaudTimerDriver *)self->baud_timer);
     }
-    FUN_104417d4((int)(uintptr_t)self->baud_timer, (uint16_t)(div >> 1));
-    FUN_10441774((int)(uintptr_t)self->baud_timer);
+    serial_baud_timer_set_reload((SerialBaudTimerDriver *)self->baud_timer, (uint16_t)(div >> 1));
+    serial_baud_timer_start((SerialBaudTimerDriver *)self->baud_timer);
     *self->reg_smr = 0x30U;
     *self->reg_scr = (uint8_t)((scr_bits67 & 0xc0U) | (scr_bit5 & 0x20U) | (scr_bit4 & 0x10U));
 }
