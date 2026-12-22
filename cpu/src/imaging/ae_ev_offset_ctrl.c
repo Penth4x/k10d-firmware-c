@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_dispatcher_ops.h"
 #include "ae_ev_offset_control_ops.h"
 #include "prime_ccd_dma_driver.h"
 #include "object_base.h"
@@ -81,8 +82,8 @@ void dispatch_seven_byte_command(int param_1,uint8_t *param_2)
   prime_ccd_dma_reg_c010_3d0e((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[1]));
   prime_ccd_dma_reg_c010_3d5a((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[3]));
   prime_ccd_dma_reg_c010_3da2((uint32_t)(*(uint32_t *)(param_1 + 0x14)), (int)(param_2[4]));
-  invoke_vtable_slot_by_flag_104fa86a(*(uint32_t *)(param_1 + 0x10),*param_2);
-  invoke_vtable_slot_by_flag_104fa8a0(*(uint32_t *)(param_1 + 0x10),param_2[1]);
+  edsp_invoke_vtable_slot_by_flag_104fa86a(*(uint32_t *)(param_1 + 0x10),*param_2);
+  edsp_invoke_vtable_slot_by_flag_104fa8a0(*(uint32_t *)(param_1 + 0x10),param_2[1]);
   return;
 }
 
@@ -180,7 +181,7 @@ LAB_10502038:
  *   param_3 and passes them to a series of setter functions (0x104545a8 through 0x10454aa0)
  *   operating on the object in param_2. It validates specific bit patterns for the first
  *   four integer fields before passing them, and finally sets the 14-bit saturation to full
- *   scale (0x3fff) and calls invoke_vtable_slot_by_flag_104fa86a with a pointer from
+ *   scale (0x3fff) and calls edsp_invoke_vtable_slot_by_flag_104fa86a with a pointer from
  *   param_1 and a byte from param_3.
  * @end */
 
@@ -285,7 +286,7 @@ LAB_1050225e:
   prime_ccd_ch_reg_c_4a66(param_2,*(uint8_t *)(param_3 + 8));
   prime_ccd_ch_reg_c_4aa0(param_2,*(uint8_t *)((int)param_3 + 0x21));
   prime_ccd_ch_reg_318a_5034(param_2,0x3fff);
-  invoke_vtable_slot_by_flag_104fa86a(*(uint32_t *)(param_1 + 0x10),*(uint8_t *)((int)param_3 + 0x19));
+  edsp_invoke_vtable_slot_by_flag_104fa86a(*(uint32_t *)(param_1 + 0x10),*(uint8_t *)((int)param_3 + 0x19));
   return;
 }
 

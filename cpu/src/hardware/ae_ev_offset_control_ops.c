@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "event_dispatcher_ops.h"
 #include "ae_ev_offset_control_ops.h"
 
 /* @k10d allocate_and_configure_buffer_regions @ 0x104f6d08
@@ -1477,32 +1478,32 @@ uint32_t aeev_hw_irq_source_demux(cls_105d4190 *param_1,uint32_t param_2)
   uVar1 = 0;
   switch(param_2) {
   case 0x10:
-    uVar1 = call_helper_with_fixed_args_104fb03c(param_1);
+    uVar1 = edsp_call_helper_with_fixed_args_104fb03c(param_1);
     break;
   case 0x11:
-    uVar1 = call_helper_with_fixed_args_104fb04c(param_1);
+    uVar1 = edsp_call_helper_with_fixed_args_104fb04c(param_1);
   default:
     break;
   case 0x12:
-    uVar1 = clock_tick_post_a(param_1);
+    uVar1 = edsp_clock_tick_post_a(param_1);
     break;
   case 0x13:
-    uVar1 = imgp_irq_post(param_1);
+    uVar1 = edsp_imgp_irq_post(param_1);
     break;
   case 0x14:
-    uVar1 = clock_tick_post_c(param_1);
+    uVar1 = edsp_clock_tick_post_c(param_1);
     break;
   case 0x15:
-    uVar1 = check_and_acknowledge_irq_source_104fac34(param_1);
+    uVar1 = edsp_check_and_acknowledge_irq_source_104fac34(param_1);
     break;
   case 0x16:
-    uVar1 = poll_three_irq_status_words(param_1);
+    uVar1 = edsp_poll_three_irq_status_words(param_1);
     break;
   case 0x17:
-    uVar1 = rescon0_irq_post(param_1);
+    uVar1 = edsp_rescon0_irq_post(param_1);
     break;
   case 0x18:
-    uVar1 = rescon1_irq_post(param_1);
+    uVar1 = edsp_rescon1_irq_post(param_1);
     break;
   case 0x19:
     uVar1 = asic_irq_handle_watch_counter(param_1);
