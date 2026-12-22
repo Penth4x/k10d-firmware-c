@@ -8334,13 +8334,13 @@
 	.SECTION	FP_105a2338, CONST, LOCATE=0x105a2338
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a23ac, CONST, LOCATE=0x105a23ac
-	.DATA.L	_empty_stub_1045207c
+	.DATA.L	_prime_sys_irq_driver_shutdown
 	.SECTION	FP_105a23b4, CONST, LOCATE=0x105a23b4
-	.DATA.L	_call_virtual_slot_two_on_member_1045207e
+	.DATA.L	_prime_sys_irq_driver_on_irq
 	.SECTION	FP_105a23c4, CONST, LOCATE=0x105a23c4
-	.DATA.L	_cls_105a2388_delete
+	.DATA.L	_prime_sys_irq_driver_delete
 	.SECTION	FP_105a23cc, CONST, LOCATE=0x105a23cc
-	.DATA.L	_call_virtual_slot_two_on_member_1045207e
+	.DATA.L	_prime_sys_irq_driver_on_irq
 	.SECTION	FP_105a23d4, CONST, LOCATE=0x105a23d4
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a23dc, CONST, LOCATE=0x105a23dc

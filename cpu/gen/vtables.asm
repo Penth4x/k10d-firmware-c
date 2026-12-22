@@ -4052,11 +4052,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2388_delete
+	.DATA.L	_prime_sys_irq_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10452074
+	.DATA.L	_prime_sys_irq_driver_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10452078
+	.DATA.L	_prime_sys_irq_driver_reset
 	.SECTION	VT_105a2450, CONST, LOCATE=0x105a2450
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

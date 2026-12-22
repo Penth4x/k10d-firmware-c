@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sys_irq_driver.h"
 #include "apex_mode_ctrl.h"
 #include "prime_imgp_c_driver.h"
 #include "prime_resize_dma_driver.h"
@@ -128,7 +129,7 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
 
     d5 = (cls_105a2388 *)heap_alloc((void *)0x10);
     if (d5 != (cls_105a2388 *)0) {
-        cls_105a2388_new(d5);
+        prime_sys_irq_driver_new((PrimeSysIrqDriver *)(uintptr_t)(d5));
     }
     self->drivers[5] = (ServiceBase *)(void *)d5;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d5, 0xbb);

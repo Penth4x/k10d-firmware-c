@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sys_irq_driver.h"
 #include "event_dispatcher_ops.h"
 
 /* @k10d call_helper_with_fixed_args_104fb03c @ 0x104fb03c
@@ -68,11 +69,11 @@ uint32_t edsp_check_and_acknowledge_irq_source_104fac34(void *param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = test_bit15_of_dat_400a0032(*(uint32_t *)((int)param_1 + 0x108));
+  iVar1 = prime_sys_irq_read_400a0032_256a((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar2 = 0;
   if (iVar1 != 0) {
-    write_constant_to_mmio(*(uint32_t *)((int)param_1 + 0x108));
-    iVar1 = test_bit15_of_dat_400a0030(*(uint32_t *)((int)param_1 + 0x108));
+    prime_sys_irq_write_400a0032_2580((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+    iVar1 = prime_sys_irq_read_400a0030_2554((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
     if (iVar1 != 0) {
       uVar2 = edsp_event_dispatcher(param_1,-0x7ffffff3,1);
     }
@@ -103,9 +104,9 @@ uint32_t edsp_clock_tick_post_a(void *param_1)
   uint uVar2;
   uint32_t uVar3;
   
-  uVar1 = read_mmio_word_masked_104520b0(*(uint32_t *)((int)param_1 + 0x108));
-  write_gpio_key_port(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_mmio_word_masked_1045209e(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_40128004_20b0((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_40128004_20c2((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_40128002_209e((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 == 0) {
     uVar3 = 0;
@@ -139,9 +140,9 @@ uint32_t edsp_clock_tick_post_c(void *param_1)
   uint uVar2;
   uint32_t uVar3;
   
-  uVar1 = read_mmio_word_masked_10452196(*(uint32_t *)((int)param_1 + 0x108));
-  write_masked_value_to_dat_4000c212(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_gpio_key_port_bits_1045211e(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_4000c212_2196((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_4000c212_21a8((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_4000c210_211e((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 == 0) {
     uVar3 = 0;
@@ -149,65 +150,65 @@ uint32_t edsp_clock_tick_post_c(void *param_1)
   else {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffffd,uVar1);
   }
-  uVar1 = read_status_bits_15_14_11_10_104521b8(*(uint32_t *)((int)param_1 + 0x108));
-  write_masked_value_to_dat_4000c312(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_mmio_word_and_mask_10452140(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_4000c312_21b8((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_4000c312_21ca((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_4000c310_2140((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffffc,uVar1);
   }
-  uVar1 = read_mmio_word_and_mask_104521da(*(uint32_t *)((int)param_1 + 0x108));
-  write_masked_value_to_mmio_104521ec(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_mmio_status_bits_10452162(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_4000c412_21da((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_4000c412_21ec((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_4000c410_2162((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffffb,uVar1);
   }
-  uVar1 = read_status_bits_0x9800(*(uint32_t *)((int)param_1 + 0x108));
-  write_masked_value_to_dat_4000c512(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_status_bits_15_14_11_10_10452184(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_4000c512_21fc((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_4000c512_220e((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_4000c510_2184((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffffa,uVar1);
   }
-  uVar1 = read_two_bit_field_from_mmio_10452338(*(uint32_t *)((int)param_1 + 0x108));
-  write_two_mmio_registers_10452374(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_two_bit_status_field(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_4000c612_2338((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_4000c612_2374((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_4000c610_2240((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff9,uVar1);
   }
-  uVar1 = read_two_bit_field_from_mmio_10452396(*(uint32_t *)((int)param_1 + 0x108));
-  write_two_mmio_config_bytes(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_two_bit_field_from_registers_1045229e(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_4000c712_2396((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_4000c712_23d2((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_4000c710_229e((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff8,uVar1);
   }
-  uVar1 = read_two_bit_field_from_mmio_104523f4(*(uint32_t *)((int)param_1 + 0x108));
-  write_two_mmio_registers_10452430(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_two_bit_field_from_registers_104522fc(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_4000c812_23f4((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_4000c812_2430((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_4000c810_22fc((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff7,uVar1);
   }
-  uVar1 = read_mmio_byte_masked(*(uint32_t *)((int)param_1 + 0x108));
-  write_low_byte_to_mmio(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_bits_8_11_from_40000006(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_40000006_24c4((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_40000006_24d4((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_40000006_2464((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff6,uVar1);
   }
-  uVar1 = read_gpio_key_port_masked(*(uint32_t *)((int)param_1 + 0x108));
-  write_low_byte_to_40004006(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_gpio_key_port_bits_1045248a(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_40004006_24ea((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_40004006_24fa((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_40004006_248a((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff5,uVar1);
   }
-  uVar1 = read_mmio_status_bits_10452514(*(uint32_t *)((int)param_1 + 0x108));
-  set_low_byte_of_dat_40008006(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_status_bits_10_15(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_40008006_2514((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_40008006_2524((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_40008006_24b0((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff4,uVar1);
@@ -285,9 +286,9 @@ uint32_t edsp_imgp_irq_post(void *param_1)
   uint uVar2;
   uint32_t uVar3;
   
-  uVar1 = imgp_irq_status(*(uint32_t *)((int)param_1 + 0x108));
-  imgp_irq_clear(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = imgp_irq_enable(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_imgp_irq_status((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_imgp_irq_clear((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_imgp_irq_enable((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 == 0) {
     uVar3 = 0;
@@ -379,9 +380,9 @@ uint32_t edsp_poll_three_irq_status_words(void *param_1)
   uint uVar2;
   uint32_t uVar3;
   
-  uVar1 = read_status_bits_13_15(*(uint32_t *)((int)param_1 + 0x108));
-  store_masked_param_to_dat_104525c2(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_mmio_bits_13_15(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_40030ff6_25b0((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_40030ff6_25c2((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_40030ff4_259e((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 == 0) {
     uVar3 = 0;
@@ -389,17 +390,17 @@ uint32_t edsp_poll_three_irq_status_words(void *param_1)
   else {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff2,uVar1);
   }
-  uVar1 = read_mmio_status_bits_104525f8(*(uint32_t *)((int)param_1 + 0x108));
-  merge_bits_into_mmio_word(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = read_bits_8_11_from_40030402(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_40030402_25f8((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_write_40030402_2608((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_read_40030402_25e4((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 != 0) {
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff1,uVar1);
   }
-  uVar1 = read_byte_at_0x4003000f(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_read_4003000f_2644((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   if (uVar1 != 0) {
-    clear_mmio_byte_at_4003000f(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-    uVar2 = read_byte_at_0x4003000e(*(uint32_t *)((int)param_1 + 0x108));
+    prime_sys_irq_write_4003000f_264e((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+    uVar2 = prime_sys_irq_read_4003000e_263a((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
     uVar3 = edsp_event_dispatcher(param_1,-0x7ffffff0,uVar2 & uVar1 & 0xff);
   }
   return uVar3;
@@ -423,9 +424,9 @@ uint32_t edsp_rescon0_irq_post(void *param_1)
   uint uVar2;
   uint32_t uVar3;
   
-  uVar1 = rescon0_irq_status(*(uint32_t *)((int)param_1 + 0x108));
-  rescon0_irq_clear(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = rescon0_irq_enable(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_rescon0_irq_status((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_rescon0_irq_clear((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_rescon0_irq_enable((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 == 0) {
     uVar3 = 0;
@@ -454,9 +455,9 @@ uint32_t edsp_rescon1_irq_post(void *param_1)
   uint uVar2;
   uint32_t uVar3;
   
-  uVar1 = rescon1_irq_status(*(uint32_t *)((int)param_1 + 0x108));
-  rescon1_irq_clear(*(uint32_t *)((int)param_1 + 0x108),uVar1);
-  uVar2 = rescon1_irq_enable(*(uint32_t *)((int)param_1 + 0x108));
+  uVar1 = prime_sys_irq_rescon1_irq_status((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
+  prime_sys_irq_rescon1_irq_clear((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)),uVar1);
+  uVar2 = prime_sys_irq_rescon1_irq_enable((PrimeSysIrqDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 0x108)));
   uVar1 = uVar1 & uVar2 & 0xffff;
   if (uVar1 == 0) {
     uVar3 = 0;

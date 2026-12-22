@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sys_irq_driver.h"
 #include "asic_irq_regs.h"
 #include "asic_irq_handlers.h"
 #include "event_dispatcher_ops.h"
@@ -27,11 +28,11 @@ uint32_t asic_irq_handle_watch_counter(void *irq_obj)
   int iVar1;
   uint32_t result;
 
-  iVar1 = read_watch_counter_bit15(obj->field_0x108);
+  iVar1 = prime_sys_irq_read_40090006_2832((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
   result = 0;
   if (iVar1 != 0) {
-    write_watch_counter_register(obj->field_0x108);
-    iVar1 = clock_set_check(obj->field_0x108);
+    prime_sys_irq_write_40090006_2848((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
+    iVar1 = prime_sys_irq_read_40090004_281c((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
     if (iVar1 != 0) {
       result = edsp_event_dispatcher(obj, -0x7fffffed, 1);
     }
@@ -59,11 +60,11 @@ uint32_t asic_irq_handle_400d(void *irq_obj)
   int iVar1;
   uint32_t uVar2;
 
-  iVar1 = check_bit15_of_dat_400d0006(obj->field_0x108);
+  iVar1 = prime_sys_irq_read_400d0006_2882((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
   uVar2 = 0;
   if (iVar1 != 0) {
-    write_value_to_dat_400d0006(obj->field_0x108);
-    iVar1 = check_bit15_of_dat_400d0004(obj->field_0x108);
+    prime_sys_irq_write_400d0006_2898((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
+    iVar1 = prime_sys_irq_read_400d0004_286c((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
     if (iVar1 != 0) {
       uVar2 = edsp_event_dispatcher(obj, -0x7fffffec, 1);
     }
@@ -93,9 +94,9 @@ uint32_t asic_irq_handle_rtc(void *irq_obj)
   uint status_0106;
   uint32_t result;
 
-  status_0104 = rtc_read_reg_pair_0104(rtc->field_0x108);
-  store_two_bit_fields_to_globals(rtc->field_0x108, status_0104);
-  status_0106 = rtc_read_reg_pair_0106(rtc->field_0x108);
+  status_0104 = prime_sys_irq_rtc_read_reg_pair_0104((PrimeSysIrqDriver *)(uintptr_t)(rtc->field_0x108));
+  prime_sys_irq_write_401c0104_2930((PrimeSysIrqDriver *)(uintptr_t)(rtc->field_0x108), status_0104);
+  status_0106 = prime_sys_irq_rtc_read_reg_pair_0106((PrimeSysIrqDriver *)(uintptr_t)(rtc->field_0x108));
   status_0104 = status_0104 & status_0106 & 0xffff;
   if (status_0104 == 0) {
     result = 0;
@@ -127,11 +128,11 @@ uint32_t asic_irq_handle_400e(void *irq_obj)
   int iVar1;
   uint32_t uVar2;
 
-  iVar1 = check_bit_15_of_dat_400e0016(obj->field_0x108);
+  iVar1 = prime_sys_irq_read_400e0016_297a((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
   uVar2 = 0;
   if (iVar1 != 0) {
-    set_dat_400e0016_to_8000(obj->field_0x108);
-    iVar1 = test_bit15_of_dat_400e0014(obj->field_0x108);
+    prime_sys_irq_write_400e0016_2990((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
+    iVar1 = prime_sys_irq_read_400e0014_2964((PrimeSysIrqDriver *)(uintptr_t)(obj->field_0x108));
     if (iVar1 != 0) {
       uVar2 = edsp_event_dispatcher(obj, -0x7fffffea, 1);
     }
