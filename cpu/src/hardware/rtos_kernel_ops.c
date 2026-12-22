@@ -2398,6 +2398,7 @@ uint32_t rtos_store_value_in_kernel_table_slot(int entry_index, uint32_t value_t
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * @end */
 
+__attribute__((noinline))
 void rtos_store_word_to_pointer_1000d41a(uint32_t *param_1,uint32_t param_2)
 
 {
