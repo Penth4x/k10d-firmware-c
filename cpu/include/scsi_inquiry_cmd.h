@@ -25,4 +25,15 @@ void scsi_inquiry_cmd_set_vendor(ScsiInquiryCmd *self, uint32_t param_2, int par
 void scsi_inquiry_cmd_set_product(ScsiInquiryCmd *self, uint32_t param_2, int param_3);
 void scsi_inquiry_cmd_set_revision(ScsiInquiryCmd *self, uint param_2);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b7588_new(cls_105b7588 *param_1);
+void cls_105b7588_delete(cls_105b7588 *param_1,uint param_2);
+void clamp_and_copy_buffer_field(cls_105b7588 *param_1);
+void pack_and_write_byte(int param_1,char param_2,byte param_3);
+void write_byte_to_object_field_104ad87a(int param_1);
+void clamp_and_call_helper(int param_1,uint32_t param_2,int param_3);
+void clamp_and_call_subroutine(int param_1,uint32_t param_2,int param_3);
+void format_version_string_104ad8da(int param_1,uint param_2);
+
 #endif /* K10D_SCSI_INQUIRY_CMD_H */

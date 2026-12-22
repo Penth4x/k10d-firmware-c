@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_queue_mgr_285.h"
+#include "ae_exposure_table_helper.h"
 #include "settings_pair_mgr.h"
 #include "img_proc_subsys_mgr.h"
 

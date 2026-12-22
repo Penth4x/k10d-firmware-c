@@ -24,4 +24,10 @@ ScsiModeSenseCmd *scsi_mode_sense_cmd_new(ScsiModeSenseCmd *self, int param_2);
 void scsi_mode_sense_cmd_delete(ScsiModeSenseCmd *self, uint param_2);
 uint32_t scsi_mode_sense_cmd_exec(ScsiModeSenseCmd *self, void *param_2, int param_3);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b75f8_new(cls_105b75f8 *param_1,int param_2);
+void cls_105b75f8_delete(cls_105b75f8 *param_1,uint param_2);
+uint32_t process_buffer_with_two_params(cls_105b75f8 *param_1,void *param_2,int param_3);
+
 #endif /* K10D_SCSI_MODE_SENSE_CMD_H */

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_exposure_table_helper.h"
 #include "settings_pair_mgr.h"
 #include "gui_point.h"
 #include "cpucom_cam_ctrl_mgr.h"

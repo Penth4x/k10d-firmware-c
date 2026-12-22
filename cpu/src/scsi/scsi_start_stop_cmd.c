@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "usb_msc_block_dev.h"
+#include "scsi_cmd_base.h"
 #include "scsi_start_stop_cmd.h"
 
 /* @k10d cls_105b7770_new @ 0x104ae92e

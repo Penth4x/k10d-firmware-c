@@ -30,4 +30,13 @@ uint32_t scsi_read10_cmd_continue(ScsiRead10Cmd *self);
 uint32_t scsi_read10_cmd_transfer_chunk(ScsiRead10Cmd *self, int param_2, uint param_3);
 void scsi_read10_cmd_reset(ScsiRead10Cmd *self);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b7670_new(cls_105b7670 *param_1);
+void cls_105b7670_delete(cls_105b7670 *param_1,uint param_2);
+void init_object_with_two_ids_104ade18(cls_105b7670 *param_1,uint32_t param_2,uint32_t param_3,int param_4);
+uint32_t dispatch_on_offset_0x30(cls_105b7670 *param_1);
+uint32_t dispatch_buffer_write_request(int param_1,int param_2,uint param_3);
+void zero_struct_fields_20_to_30_104adfa2(int param_1);
+
 #endif /* K10D_SCSI_READ10_CMD_H */

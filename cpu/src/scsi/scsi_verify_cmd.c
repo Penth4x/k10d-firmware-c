@@ -2,6 +2,8 @@
 #include "globals.h"
 #include "funcs.h"
 #include "usb_msc_block_dev.h"
+#include "scsi_cdb_base.h"
+#include "scsi_cmd_base.h"
 #include "scsi_verify_cmd.h"
 
 /* @k10d cls_105b77c0_new @ 0x104aebf4

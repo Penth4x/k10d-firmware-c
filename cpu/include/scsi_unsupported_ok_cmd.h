@@ -18,4 +18,10 @@ ScsiUnsupportedOkCmd *scsi_unsupported_ok_cmd_new(ScsiUnsupportedOkCmd *self);
 void scsi_unsupported_ok_cmd_delete(ScsiUnsupportedOkCmd *self, uint param_2);
 void scsi_unsupported_ok_cmd_exec(ScsiUnsupportedOkCmd *self);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b7698_new(cls_105b7698 *param_1);
+void cls_105b7698_delete(cls_105b7698 *param_1,uint param_2);
+void call_two_helpers_with_param_104ae028(cls_105b7698 *param_1);
+
 #endif /* K10D_SCSI_UNSUPPORTED_OK_CMD_H */

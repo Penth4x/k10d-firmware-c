@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_exposure_table_helper.h"
 #include "display_channel_manager.h"
 #include "settings_pair_mgr.h"
 #include "exif_gui_font_ops.h"

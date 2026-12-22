@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_exposure_table_helper.h"
 #include "service_ctrl_mgr.h"
 #include "cpucom_status_ctx.h"
 #include "cpucom_ctrl_channel.h"

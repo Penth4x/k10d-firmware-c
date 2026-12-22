@@ -23,4 +23,10 @@ void scsi_request_sense_cmd_delete(ScsiRequestSenseCmd *self, uint param_2);
 void scsi_request_sense_cmd_exec(ScsiRequestSenseCmd *self);
 void scsi_request_sense_cmd_set_sense(ScsiRequestSenseCmd *self, uint8_t param_2, uint8_t param_3, uint8_t param_4);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b76e8_new(cls_105b76e8 *param_1);
+void cls_105b76e8_delete(cls_105b76e8 *param_1,uint param_2);
+void call_helper_with_offset_and_constant(cls_105b76e8 *param_1);
+
 #endif /* K10D_SCSI_REQUEST_SENSE_CMD_H */

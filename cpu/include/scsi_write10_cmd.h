@@ -34,4 +34,13 @@ uint32_t scsi_write10_cmd_continue(ScsiWrite10Cmd *self);
 uint32_t scsi_write10_cmd_write_chunk(ScsiWrite10Cmd *self, uint32_t lba, int buf, uint32_t count, UsbMscBlockDev *dev);
 void scsi_write10_cmd_reset(ScsiWrite10Cmd *self);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b77e8_new(cls_105b77e8 *param_1);
+void cls_105b77e8_delete(cls_105b77e8 *param_1,uint param_2);
+void init_buffer_dimensions_and_clamp_size(cls_105b77e8 *param_1,int param_2,uint param_3,int param_4);
+uint32_t process_buffer_chunk(cls_105b77e8 *param_1);
+uint32_t dispatch_param5_status_handler(void *param_1,uint32_t param_2,int param_3,uint32_t param_4,int *param_5);
+void zero_struct_fields_20_to_30_104aef4a(void *param_1);
+
 #endif /* K10D_SCSI_WRITE10_CMD_H */

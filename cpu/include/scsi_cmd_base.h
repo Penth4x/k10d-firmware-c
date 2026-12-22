@@ -31,4 +31,19 @@ void scsi_cmd_base_set_sense_unit_attn(ScsiCmdBase *self);
 void scsi_cmd_base_set_sense_read_err(ScsiCmdBase *self);
 void scsi_cmd_base_set_sense_write_prot(ScsiCmdBase *self);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+int cls_105b7748_new(cls_105b7748 *param_1);
+void cls_105b7748_delete(cls_105b7748 *param_1,uint param_2);
+uint32_t call_single_helper_and_return_zero_104ae288(cls_105b77c0 *param_1);
+void invoke_virtual_slot_two_104ae294(void *param_1);
+void invoke_virtual_slot_two_104ae2bc(int param_1);
+void invoke_virtual_slot_two_104ae2e4(void *param_1);
+void invoke_virtual_slot_two_104ae30c(void *param_1);
+void invoke_virtual_slot_two_104ae334(void *param_1);
+void invoke_virtual_slot_two_104ae35c(void *param_1);
+void invoke_virtual_slot_two_104ae384(int param_1);
+void invoke_virtual_slot_two_104ae3ac(int param_1);
+void invoke_virtual_slot_two_104ae3d4(int param_1);
+
 #endif /* K10D_SCSI_CMD_BASE_H */

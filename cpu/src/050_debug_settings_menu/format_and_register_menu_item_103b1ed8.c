@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_exposure_table_helper.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
 

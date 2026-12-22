@@ -19,4 +19,10 @@ void scsi_read_capacity_cmd_delete(ScsiReadCapacityCmd *self, uint param_2);
 uint32_t scsi_read_capacity_cmd_exec(ScsiReadCapacityCmd *self, int *param_2, uint param_3, int *param_4);
 uint32_t scsi_read_capacity_cmd_continue(void);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b7648_new(cls_105b7648 *param_1);
+void cls_105b7648_delete(cls_105b7648 *param_1,uint param_2);
+uint32_t dispatch_state_transition_104adcea(cls_105b7648 *param_1,int *param_2,uint param_3,int *param_4);
+
 #endif /* K10D_SCSI_READ_CAPACITY_CMD_H */

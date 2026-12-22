@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_settings_mgr_277.h"
+#include "ae_exposure_table_helper.h"
 #include "settings_pair_mgr.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"

@@ -37,4 +37,18 @@ uint32_t scsi_cdb_base_send_data(ScsiCdbBase *self, void *buf, int len);
 void scsi_cdb_base_send_status_ok(ScsiCdbBase *self);
 uint32_t scsi_cdb_base_send_status_fail(ScsiCdbBase *self);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7810 * cls_105b7810_new(cls_105b7810 *param_1);
+void cls_105b7810_delete(cls_105b7810 *param_1,uint param_2);
+uint32_t clear_struct_fields_104af000(int param_1);
+int init_object_with_buffer_and_callback_104af018(int param_1,uint8_t *param_2,int param_3,uint32_t param_4,uint32_t param_5,
+                 uint32_t param_6);
+uint32_t increment_field_and_invoke_virtual(int param_1,int param_2);
+uint32_t dispatch_virtual_slot_two_104af096(int param_1,int param_2,uint32_t param_3);
+uint32_t invoke_virtual_slot_1(int *param_1,uint32_t param_2,int param_3,uint32_t param_4);
+uint32_t invoke_virtual_slot_two_104af0c8(int *param_1,void *param_2,int param_3);
+void invoke_virtual_slot_3_104af0e6(int *param_1);
+uint32_t invoke_virtual_slot_4_104af106(int *param_1);
+
 #endif /* K10D_SCSI_CDB_BASE_H */

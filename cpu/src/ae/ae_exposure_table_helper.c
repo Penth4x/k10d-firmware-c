@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "runtime_lib_ops.h"
+#include "ae_exposure_table_helper.h"
 
 /* @k10d heap_alloc_one_byte_1045a22e @ 0x1045a22e
  * name: model (proposed by the local model from the decompile, confidence 0.90)

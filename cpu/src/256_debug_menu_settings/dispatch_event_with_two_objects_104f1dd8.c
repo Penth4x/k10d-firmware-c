@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_exposure_table_helper.h"
 #include "cpucom_strobe_info.h"
 #include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"

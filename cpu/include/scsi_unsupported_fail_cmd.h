@@ -18,4 +18,10 @@ ScsiUnsupportedFailCmd *scsi_unsupported_fail_cmd_new(ScsiUnsupportedFailCmd *se
 void scsi_unsupported_fail_cmd_delete(ScsiUnsupportedFailCmd *self, uint param_2);
 void scsi_unsupported_fail_cmd_exec(ScsiUnsupportedFailCmd *self);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b76c0_new(cls_105b76c0 *param_1);
+void cls_105b76c0_delete(cls_105b76c0 *param_1,uint param_2);
+void call_two_unnamed_helpers_104ae0b4(cls_105b76c0 *param_1);
+
 #endif /* K10D_SCSI_UNSUPPORTED_FAIL_CMD_H */

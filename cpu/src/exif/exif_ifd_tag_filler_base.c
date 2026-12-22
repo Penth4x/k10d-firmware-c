@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_exposure_table_helper.h"
 #include "mode_state_ctrl_107.h"
 #include "exif_tag_entry.h"
 #include "exif_tag_filler_base.h"

@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_dispatch_139.h"
+#include "ae_exposure_table_helper.h"
 #include "settings_pair_mgr.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"

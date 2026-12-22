@@ -18,4 +18,10 @@ ScsiPreventAllowCmd *scsi_prevent_allow_cmd_new(ScsiPreventAllowCmd *self);
 void scsi_prevent_allow_cmd_delete(ScsiPreventAllowCmd *self, uint param_2);
 uint32_t scsi_prevent_allow_cmd_exec(ScsiPreventAllowCmd *self, uint32_t param_2, uint32_t param_3, int *param_4);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+cls_105b7748 * cls_105b7620_new(cls_105b7620 *param_1);
+void cls_105b7620_delete(cls_105b7620 *param_1,uint param_2);
+uint32_t dispatch_state_transition_104adbd8(cls_105b7620 *param_1,uint32_t param_2,uint32_t param_3,int *param_4);
+
 #endif /* K10D_SCSI_PREVENT_ALLOW_CMD_H */
