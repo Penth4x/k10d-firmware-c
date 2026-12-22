@@ -18,6 +18,7 @@
 #include "ae_settings_calc_driver.h"
 #include "gui_size.h"
 #include "cluster_map2.h"
+#include "sensor_pipe_cmd_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

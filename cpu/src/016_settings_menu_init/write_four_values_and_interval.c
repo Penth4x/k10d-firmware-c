@@ -21,6 +21,7 @@
 #include "state_struct_utils_229.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void write_four_values_and_interval(cls_10557ba8 *obj)
 

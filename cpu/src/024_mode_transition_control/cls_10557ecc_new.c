@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 cls_10557c88 * cls_10557ecc_new(cls_10557ecc *obj)
 

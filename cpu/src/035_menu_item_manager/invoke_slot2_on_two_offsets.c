@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void invoke_slot2_on_two_offsets(void *param_1)
 

@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_size.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void initialize_six_sram_objects(void)
 

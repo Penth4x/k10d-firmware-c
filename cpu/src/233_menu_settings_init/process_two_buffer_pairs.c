@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 uint32_t
 process_two_buffer_pairs(int param_1,uint32_t *param_2,void *param_3,int param_4,int param_5,int param_6)

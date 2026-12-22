@@ -19,6 +19,7 @@
 #include "state_struct_utils_229.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void write_exposure_params_to_object(int ctx)
 

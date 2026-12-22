@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void write_six_param_block_to_offset_0x40(cls_10557ecc *mode_obj)
 

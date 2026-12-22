@@ -16,6 +16,7 @@
 #include "playback_image_catalog.h"
 #include "media_root_mgr.h"
 #include "fat_dirent_pos.h"
+#include "sensor_pipe_cmd_ops.h"
 
 uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
 

@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_size.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void read_two_values_and_store_1039244a(int param_1,int param_2)
 

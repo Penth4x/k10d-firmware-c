@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void invoke_virtual_slot_two_on_four_objects_1036b766(void)
 

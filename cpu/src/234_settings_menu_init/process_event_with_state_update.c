@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "state_struct_utils_229.h"
 #include "gui_size.h"
+#include "sensor_pipe_cmd_ops.h"
 
 int process_event_with_state_update(int param_1,void *param_2,int param_3,int param_4,int param_5,uint param_6,
                 uint32_t param_7)

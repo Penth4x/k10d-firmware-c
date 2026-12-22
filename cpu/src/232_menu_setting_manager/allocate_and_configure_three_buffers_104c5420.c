@@ -8,6 +8,7 @@
 #include "gui_size.h"
 #include "aligned_pool_buf.h"
 #include "config_mgr_ops.h"
+#include "sensor_pipe_cmd_ops.h"
 
 int allocate_and_configure_three_buffers_104c5420(int param_1,int param_2,void *param_3)
 

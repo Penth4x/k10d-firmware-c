@@ -11,6 +11,7 @@
 #include "playback_image_catalog.h"
 #include "aligned_pool_buf.h"
 #include "config_mgr_ops.h"
+#include "sensor_pipe_cmd_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

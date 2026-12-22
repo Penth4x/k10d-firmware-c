@@ -9,6 +9,7 @@
 #include "gui_size.h"
 #include "playback_viewport.h"
 #include "ui_screen_base.h"
+#include "sensor_pipe_cmd_ops.h"
 
 cls_10557f3c * initialize_object_state_and_dispatch(cls_10557f3c *param_1)
 

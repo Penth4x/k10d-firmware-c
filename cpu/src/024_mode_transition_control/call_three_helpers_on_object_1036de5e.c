@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void call_three_helpers_on_object_1036de5e(cls_10557ecc *mode_ctrl)
 

@@ -19,6 +19,7 @@
 #include "state_struct_utils_229.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void write_timer_params_to_object(cls_105579a8 *obj)
 

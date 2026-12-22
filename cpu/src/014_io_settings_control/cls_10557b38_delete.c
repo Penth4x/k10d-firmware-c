@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void cls_10557b38_delete(cls_10557b38 *param_1,uint param_2)
 

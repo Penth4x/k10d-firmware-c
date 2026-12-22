@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_cmd_ops.h"
 
 bool dispatch_mode_state_update_10367558(void *param_1)
 

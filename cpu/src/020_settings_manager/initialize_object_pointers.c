@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "rtos_event_flag.h"
 #include "gui_size.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void initialize_object_pointers(void)
 

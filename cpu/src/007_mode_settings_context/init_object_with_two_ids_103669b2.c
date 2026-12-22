@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void init_object_with_two_ids_103669b2(cls_105577f8 *obj)
 

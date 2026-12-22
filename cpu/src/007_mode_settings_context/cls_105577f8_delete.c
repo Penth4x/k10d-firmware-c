@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void cls_105577f8_delete(cls_105577f8 *param_1,uint param_2)
 

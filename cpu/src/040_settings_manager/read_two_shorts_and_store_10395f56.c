@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_size.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void read_two_shorts_and_store_10395f56(int param_1)
 

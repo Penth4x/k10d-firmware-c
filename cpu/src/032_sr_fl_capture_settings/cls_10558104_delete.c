@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_288.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void cls_10558104_delete(cls_10558104 *param_1,uint param_2)
 

@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_size.h"
+#include "sensor_pipe_cmd_ops.h"
 
 uint32_t check_two_short_fields_match(void *param_1)
 

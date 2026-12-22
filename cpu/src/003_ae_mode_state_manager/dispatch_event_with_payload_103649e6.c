@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "gui_size.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void dispatch_event_with_payload_103649e6(cls_105575b0 *obj)
 

@@ -21,6 +21,7 @@
 #include "gui_size.h"
 #include "playback_viewport.h"
 #include "runtime_lib_ops.h"
+#include "sensor_pipe_cmd_ops.h"
 
 int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int param_4,int param_5)
 

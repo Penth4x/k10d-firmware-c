@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 /* WARNING: Type propagation algorithm not settling */
 

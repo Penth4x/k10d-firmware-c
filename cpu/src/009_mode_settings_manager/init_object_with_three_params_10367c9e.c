@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_cmd_ops.h"
 
 uint32_t init_object_with_three_params_10367c9e(cls_105579a8 *obj)
 

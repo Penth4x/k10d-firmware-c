@@ -20,6 +20,7 @@
 #include "gui_size.h"
 #include "playback_viewport.h"
 #include "config_mgr_ops.h"
+#include "sensor_pipe_cmd_ops.h"
 
 /* WARNING: Instruction at (ram,0x104c64c2) overlaps instruction at (ram,0x104c64c0)
     */

@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "state_struct_utils_229.h"
 #include "config_mgr_ops.h"
+#include "sensor_pipe_cmd_ops.h"
 
 int poll_sensor_status_change(cls_105b9458 *sensor_obj)
 

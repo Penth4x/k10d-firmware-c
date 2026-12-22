@@ -20,6 +20,7 @@
 #include "playback_viewport.h"
 #include "aligned_pool_buf.h"
 #include "sensor_pipeline_ops.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void process_sensor_readout_buffers(int param_1)
 

@@ -20,6 +20,7 @@
 #include "state_struct_utils_229.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void write_six_param_config_block_10364da4(int obj)
 

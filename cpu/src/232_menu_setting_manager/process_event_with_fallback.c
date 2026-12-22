@@ -19,6 +19,7 @@
 #include "funcs.h"
 #include "gui_size.h"
 #include "aligned_pool_buf.h"
+#include "sensor_pipe_cmd_ops.h"
 
 bool process_event_with_fallback(int param_1,int param_2,void *param_3)
 

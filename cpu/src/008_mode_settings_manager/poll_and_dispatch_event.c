@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "state_struct_utils_229.h"
+#include "sensor_pipe_cmd_ops.h"
 
 int poll_and_dispatch_event(cls_105b9458 *ctx)
 

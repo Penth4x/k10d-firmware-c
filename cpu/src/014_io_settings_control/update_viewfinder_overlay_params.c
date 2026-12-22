@@ -18,6 +18,7 @@
 #include "state_struct_utils_229.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void update_viewfinder_overlay_params(cls_10557b38 *obj)
 

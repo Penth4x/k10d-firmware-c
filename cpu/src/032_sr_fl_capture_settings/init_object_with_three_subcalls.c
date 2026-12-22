@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_288.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void init_object_with_three_subcalls(cls_10558104 *param_1)
 

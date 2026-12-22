@@ -17,6 +17,7 @@
 #include "state_struct_utils_229.h"
 #include "gui_size.h"
 #include "playback_viewport.h"
+#include "sensor_pipe_cmd_ops.h"
 
 void dispatch_state_change_event_1036fda4(cls_10557f3c *obj)
 
