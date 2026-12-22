@@ -8,6 +8,7 @@
 #include "rtos_task.h"
 #include "capture_seq_ops.h"
 #include "camera_mode_ops_d.h"
+#include "ui_ctx_ops_c.h"
 
 /* @k10d align_down_to_16_bytes @ 0x1042659a
  * name: unnamed (no name assigned (model abstained or not yet seen))

@@ -10,6 +10,7 @@
 #include "top_lcd_subsystem.h"
 #include "camera_settings_store.h"
 #include "shooting_ctrl_ops_b.h"
+#include "ui_ctx_ops_c.h"
 
 /* WARNING: Instruction at (ram,0x103cc75a) overlaps instruction at (ram,0x103cc758)
     */

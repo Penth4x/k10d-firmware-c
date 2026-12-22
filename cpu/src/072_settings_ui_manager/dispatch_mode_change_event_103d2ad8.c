@@ -18,6 +18,7 @@
 #include "display_channel_manager.h"
 #include "battery_monitor.h"
 #include "top_lcd_subsystem.h"
+#include "ui_ctx_ops_c.h"
 
 /* WARNING: Instruction at (ram,0x103d2bc6) overlaps instruction at (ram,0x103d2bc4)
     */
