@@ -12,6 +12,7 @@
 #include "funcs.h"
 
 #include "object_base.h"
+#include "camera_mode_ops_c.h"
 uint32_t * cls_105c2c74_new(uint32_t *param_1)
 
 {

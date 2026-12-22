@@ -22,6 +22,7 @@
 #include "state_buf_ops_a.h"
 #include "camera_mode_ops_a.h"
 #include "runtime_list_ops.h"
+#include "camera_mode_ops_c.h"
 
 /* @k10d return_0_stub_104ea168 @ 0x104ea168
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)

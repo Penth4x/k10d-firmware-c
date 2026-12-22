@@ -12,6 +12,7 @@
 #include "funcs.h"
 
 #include "object_base.h"
+#include "camera_mode_ops_c.h"
 void cls_105c2c74_delete(cls_105c2c74 *param_1,uint param_2)
 
 {
