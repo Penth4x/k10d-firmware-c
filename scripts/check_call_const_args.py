@@ -289,6 +289,9 @@ def _join_map(dst, src):
         if a == b: continue
         if a == TOP: dst[k] = b; changed = True
         elif b == TOP: continue
+        elif a and b and a[0] == 'RET' and b[0] == 'RET':
+            # still a return value, as when RET carried no producer; only the producer becomes unknown
+            if dst.get(k) != ('RET', None): dst[k] = ('RET', None); changed = True
         else:
             if dst.get(k) != BOT: dst[k] = BOT; changed = True
     return changed
@@ -429,7 +432,7 @@ def _analyze_func(start, length):
                                     if slots[sk] and slots[sk][0] == 'IMM':
                                         slots[sk] = BOT
                         for rk in ('r0','r1','r2','r3','r5','r6','r7','r12','r13'): R[rk] = BOT
-                        R['r4'] = ('RET',)
+                        R['r4'] = ('RET', call_tgt)   # which callee produced it (None: indirect)
                     else:
                         terminated = True; break
                     continue
@@ -615,7 +618,7 @@ def _callee_info_chunk(vas_lens):
             insns.append((pc, t, sz, k, tgt))
             pc += max(sz, 2)
         if not insns:
-            out[va] = (0, 0); continue
+            out[va] = (0, 0, None); continue
         read_mask = 0
         seen = {}
         q = collections.deque([(0, 0xf)])
@@ -665,8 +668,22 @@ def _callee_info_chunk(vas_lens):
                 off = int(m.group(2)) if m else (r13 if re.match(r'ld(ub|uh)? @\(r13,r14\),', t) and r13 is not None and r13 < 0x80 else None)
                 if off is not None and off >= base: need = max(need, (off - base) // 4 + 1)
             if t in ('ret', 'reti', 'ret:d'): break
-        out[va] = (read_mask, min(need, 4))
+        out[va] = (read_mask, min(need, 4), _const_leaf(insns))
     return out
+
+
+_RE_LDI_R4 = re.compile(r'ldi:(?:8|20|32) #(0x[0-9a-f]+),r4$')
+
+def _const_leaf(insns):
+    """K when the function is exactly `ret:d ; ldi #K,r4` or `ldi #K,r4 ; ret` -- returns K, stores
+    nothing, calls nothing -- else None"""
+    if len(insns) < 2: return None
+    t0, t1 = insns[0][1], insns[1][1]
+    if t0 == 'ret:d':
+        m = _RE_LDI_R4.match(t1)
+        return int(m.group(1), 16) if m else None
+    m = _RE_LDI_R4.match(t0)
+    return int(m.group(1), 16) if m and t1 == 'ret' else None
 
 def _callee_info_batch(stock_bin, vas_lens, nproc=32):
     chunks = [vas_lens[i::nproc] for i in range(nproc)]
@@ -875,7 +892,7 @@ def main():
                     c_by_t[tgt].append(a)
 
         for tgt in sorted(set(s_by_t) & set(c_by_t)):
-            rmask, nstk = cinfo.get(tgt, (0, 0))
+            rmask, nstk, _ = cinfo.get(tgt, (0, 0, None))
             cname = sname.get(tgt, f'0x{tgt:08x}')
             alt_nm = va_to_cname.get(tgt)
             na, widths = pinfo.get(alt_nm, pinfo.get(cname, (8, [32]*8)))
@@ -913,6 +930,13 @@ def main():
                     findings.append(('PARAM_VS_CONST', path, cname, _arg_label(idx),
                                      f'S=param_{sorted({v[1] for v in s_raw})} C={sorted({hex(x) for x in c_imms})}'))
                 elif s_tags == {'RET'} and c_tags == {'IMM'} and len(s_raw) == len(s_by_t[tgt]) and len(c_imms) == len(c_by_t[tgt]):
+                    # stock passes what a constant-return leaf returned (ret:d ; ldi #K,r4) and the
+                    # candidate the same K: the same leaf inlined in the candidate's translation unit
+                    ks = {cinfo.get(v[1], (0, 0, None))[2] if len(v) > 1 and v[1] is not None else None
+                          for v in s_raw}
+                    leaf = None if None in ks or len(ks) != 1 else norm_imm(next(iter(ks)), False, w)
+                    if leaf is not None and all(x == leaf for x in c_imms):
+                        continue
                     if all(not _is_abs_addr(x) for x in c_imms):
                         findings.append(('RET_VS_CONST', path, cname, _arg_label(idx),
                                          f'S=RET C={sorted({hex(x) for x in c_imms})}'))
