@@ -19,7 +19,11 @@ asmdiff, trace mapping) must see all of them, not just the first.
 """
 import collections, glob, os, re, sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# The source tree whose @k10d anchors name the functions.  K10D_SRC_ROOT points it at the tree being checked
+# (run_gnu_gate.sh sets it to the repo that built the candidate), so a newer copy of these scripts -- e.g.
+# master's etr.py via K10D_ETR -- reads that tree's names instead of its own: a worktree whose renames are
+# not on master yet otherwise misses every renamed function in the trace (irq24 aligned 3 of 39300).
+ROOT = os.environ.get('K10D_SRC_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HDR = re.compile(r'@k10d\s+([A-Za-z0-9_]+)\s+@\s+0x([0-9a-fA-F]+)')
 C_DECL_HDR = re.compile(r'^/\*\s*@k10d\s+([A-Za-z0-9_]+)\s+@\s+0x([0-9a-fA-F]+)', re.M)
 

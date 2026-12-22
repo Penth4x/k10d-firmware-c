@@ -10,6 +10,8 @@ BIN="${1:?Usage: run_gnu_gate.sh <candidate.BIN> [label]}"
 LABEL="${2:-gnu}"
 QEMU=/home/memorai/qemu-frn/build/qemu-system-frn
 ETR="${K10D_ETR:-$SCRIPT_DIR/etr.py}"
+# Function names (@k10d anchors) come from the tree that built the candidate, whichever etr.py / checkers run.
+export K10D_SRC_ROOT="${K10D_SRC_ROOT:-$(git -C "$(dirname "$BIN")" rev-parse --show-toplevel 2>/dev/null || (cd "$SCRIPT_DIR/.." && pwd))}"
 STOCK=/home/memorai/k10d-re/FWDC162B.BIN
 OUTDIR="${GATE_OUTDIR:-/dev/shm/gate_${LABEL}}"
 mkdir -p "$OUTDIR"
