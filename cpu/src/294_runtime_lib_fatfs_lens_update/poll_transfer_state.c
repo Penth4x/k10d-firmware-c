@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 
 uint32_t poll_transfer_state(int *param_1)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "img_proc_subsys_mgr.h"
 
 uint build_event_payload_and_dispatch(int param_1,uint8_t param_2,uint32_t param_3)

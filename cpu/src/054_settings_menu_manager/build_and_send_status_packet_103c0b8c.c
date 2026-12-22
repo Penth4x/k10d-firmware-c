@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "img_proc_subsys_mgr.h"
 
 uint build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,int param_4)

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 
 void format_ordered_numeric_fields(uint32_t param_1,char *param_2,void *param_3,int param_4,char param_5,
                  char param_6)

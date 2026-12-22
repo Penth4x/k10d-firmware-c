@@ -6181,19 +6181,6 @@ typedef struct cls_105a2ab0 {
 
 
 
-typedef struct cls_105a5be8 {
-  uint32_t field_0x0;
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t field_0xc;
-  uint8_t _pad_0xd[0x3];
-  uint32_t field_0x10;
-} cls_105a5be8;
-
-typedef struct cls_105a5bf8 {
-  uint32_t field_0x0;
-} cls_105a5bf8;
-
 typedef struct cls_105a5c2c {
   uint32_t field_0x0;
   uint32_t field_0x4;

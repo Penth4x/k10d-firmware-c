@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 
 cls_10594e70 * dispatch_key_event(cls_10594e70 *param_1,int param_2,int param_3)
 

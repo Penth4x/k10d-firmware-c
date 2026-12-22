@@ -27,6 +27,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "gui_bounds.h"
 #include "gui_size.h"
 #include "gui_point.h"

@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "display_channel_manager.h"
+#include "settings_pair_mgr.h"
 #include "exif_gui_font_ops.h"
 #include "img_proc_subsys_mgr.h"
 #include "cpucom_cam_ctrl_mgr.h"

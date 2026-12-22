@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "cpucom_body_status.h"
 #include "cpucom_status_channel.h"
 

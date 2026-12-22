@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "calendar_date.h"
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"

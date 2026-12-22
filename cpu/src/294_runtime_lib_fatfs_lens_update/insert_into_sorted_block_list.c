@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 
 /* WARNING: Instruction at (ram,0x10547308) overlaps instruction at (ram,0x10547306)
     */

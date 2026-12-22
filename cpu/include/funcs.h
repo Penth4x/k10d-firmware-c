@@ -3414,85 +3414,6 @@ void lookup_three_byte_table_entry_1045a78c(uint32_t param_1,int param_2,int par
 void lookup_three_byte_table_entry_1045a814(uint32_t param_1,int param_2,int param_3,int param_4,uint8_t *param_5,
                  uint8_t *param_6,uint8_t *param_7);
 int lookup_two_byte_table_entry_1045a89c(uint32_t param_1,uint param_2,int param_3);
-int lookup_exposure_compensation_table(uint32_t param_1,uint param_2,int param_3);
-uint32_t map_mode_index_to_code_1045b524(uint32_t param_1,uint32_t param_2);
-uint32_t map_index_to_code_1045b55e(uint32_t param_1,uint32_t param_2);
-uint clamp_byte_plus_one(uint32_t param_1,int param_2);
-uint32_t map_mode_code_to_index_1045b5a6(uint32_t param_1,uint param_2);
-uint16_t read_two_byte_table_entry(uint32_t param_1,int param_2);
-char find_index_in_sorted_table(uint32_t param_1,int param_2);
-void loop_until_flag_then_lookup(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,uint param_5);
-cls_105a5be8 * cls_105a5be8_new(cls_105a5be8 *param_1,int *param_2);
-void cls_105a5be8_delete(cls_105a5be8 *param_1,uint param_2);
-void copy_field_and_call_helper(int *param_1,int *param_2);
-void call_helper_with_object_and_field_1045b75a(int *param_1);
-void copy_first_word_and_call_helper(uint32_t *param_1,int *param_2);
-void call_helper_with_first_word_1045b792(uint32_t *param_1);
-bool insert_node_at_head(void *param_1,uint32_t *param_2,int *param_3);
-void unlink_and_copy_pointer(uint32_t *param_1,void *param_2,uint32_t *param_3);
-void destroy_range_of_objects(cls_105a5be8 *param_1);
-void initialize_object_with_vtable_1045b8d6(int *param_1);
-void cls_105a5bf8_new(cls_105a5bf8 *param_1);
-void delete_object_if_flagged_1045b984(uint32_t *param_1,uint param_2);
-void alloc_zeroed_three_word_block(void);
-void free_heap_block_if_nonzero(uint32_t param_1,int param_2);
-void advance_pointer_to_next_1045b9d8(int *param_1);
-void swap_first_word_and_call_helper_1045b9e2(uint32_t *param_1, uint32_t *param_2, uint32_t param_x2);
-uint32_t * dereference_first_pointer_1045ba02(uint32_t *param_1);
-void swap_first_word_and_call_helper_1045ba0c(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,
-                 uint32_t *param_5);
-int get_pointer_offset_eight_1045ba2a(int *param_1);
-void copy_single_word_to_heap_1045ba30(uint32_t *param_1,uint32_t *param_2);
-void advance_pointer_to_next_1045ba52(int *param_1);
-void swap_and_call_helper_1045ba5e(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,
-                 uint32_t *param_5);
-void dereference_first_pointer_1045ba7c(uint32_t *param_1);
-void swap_first_word_and_call_helper_1045ba86(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,
-                 uint32_t *param_5);
-int get_pointer_offset_eight_1045baa4(int *param_1);
-void copy_single_word_to_heap_1045baaa(uint32_t *param_1,uint32_t *param_2);
-uint32_t * call_helper_and_return_param_1045bacc(uint32_t *param_1);
-void swap_and_call_helper_1045bade(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,
-                 uint32_t *param_5);
-void * call_helper_and_return_param_1045bafc(void *param_1);
-void swap_and_call_helper_1045bb0e(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,
-                 uint32_t *param_5);
-void call_two_helpers_with_param_1045bb2c(uint32_t *param_1);
-void * call_helper_and_return_param_1045bb42(void *param_1);
-void swap_and_call_helper_1045bb54(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,
-                 uint32_t *param_5);
-void * call_helper_and_return_param_1045bb72(void *param_1);
-void swap_first_word_and_call_helper_1045bb84(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,
-                 uint32_t *param_5);
-void call_two_helpers_with_param_1045bba2(uint32_t *param_1);
-int update_min_max_bounds(int param_1);
-uint32_t return_zero_stub_1045bc04(uint32_t param_x0);
-uint32_t return_zero_stub_1045bc08(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2);
-uint32_t empty_noop_function_1045bc0c(uint32_t param_1);
-void copy_four_words_to_param1(int param_1,uint32_t param_2);
-void forward_two_args_to_helper_1045c0e4(uint32_t *param_1,uint32_t param_2);
-uint32_t call_single_helper_1045c0f2(uint32_t *param_1);
-void call_single_helper_1045c100(void *param_1,uint32_t param_2);
-uint32_t call_single_helper_with_param_1045c10e(int param_1);
-void subtract_and_write_offset(uint32_t *param_1,int param_2);
-int sum_two_struct_fields(uint32_t *param_1);
-void adjust_field_by_delta(void *param_1,int param_2);
-int sum_two_object_fields(void *param_1);
-uint32_t read_field_at_offset_8_1045c1b4(int param_1);
-int increment_callee_result_1045c1c4(int r4_in);
-uint32_t call_helper_with_offset_pointer_1045c1ce(int param_1);
-int increment_callee_result_1045c1de(void *param_1);
-void compute_and_store_two_offsets(uint32_t param_1,uint32_t *param_2,uint32_t param_3,uint32_t param_4,
-                 int param_5);
-uint32_t compute_min_of_four_values(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3);
-uint32_t pick_min_of_four_fields(uint32_t *param_1,uint32_t *param_2,uint32_t *param_3);
-uint16_t read_first_word_1045c66c(uint16_t *param_1);
-uint8_t read_byte_at_offset_two(void *param_1);
-uint8_t read_byte_at_offset_three(void *param_1);
-uint compute_checksum_byte(ushort *param_1);
-uint8_t read_byte_at_offset_5(void *param_1);
-uint8_t read_byte_at_offset_six(void *param_1);
-uint8_t read_byte_at_offset_seven(void *param_1);
 uint32_t override_parent_slot2(void *param_1);
 void write_byte_to_virtual_object(int *param_1,int param_2,uint param_3);
 uint read_field_from_object(int *param_1,int param_2);
@@ -7926,7 +7847,6 @@ uint16_t FUN_10435d40(int param_1);
 uint16_t FUN_10435d48(int param_1);
 uint16_t FUN_10435d50(int param_1);
 uint32_t FUN_10435ec2(void);
-byte FUN_1045c808(int param_1);
 void FUN_1047bc36(int param_1);
 
 uint32_t return_1_stub_104df720(uint32_t param_x0, uint32_t param_x1);
@@ -8099,8 +8019,6 @@ uint32_t empty_stub_1042e244(uint32_t param_1);
 uint8_t FUN_10435554(int param_1);
 int FUN_10438446(int param_1);
 int FUN_10438608(int param_1);
-void FUN_1045c290(int param_1,int param_2);
-bool FUN_1045c816(int param_1);
 int FUN_104732da(int param_1,int param_2);
 uint FUN_104752ec(int param_1);
 short FUN_10475326(int param_1);

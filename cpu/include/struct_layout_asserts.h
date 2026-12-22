@@ -115,10 +115,6 @@ _Static_assert(sizeof(cls_1059dd24) == 0x50, "sizeof(cls_1059dd24)");
 _Static_assert(offsetof(cls_1059dd24, field_0x20) == 0x20, "cls_1059dd24 field_0x20");
 _Static_assert(sizeof(((cls_1059dd24 *)0)->field_0x20) == 1, "cls_1059dd24 field_0x20 sz");
 
-_Static_assert(sizeof(cls_105a5be8) == 0x14, "sizeof(cls_105a5be8)");
-_Static_assert(offsetof(cls_105a5be8, field_0xc) == 0xc, "cls_105a5be8 field_0xc");
-_Static_assert(sizeof(((cls_105a5be8 *)0)->field_0xc) == 1, "cls_105a5be8 field_0xc sz");
-
 _Static_assert(sizeof(cls_105b4dac) == 0xb4, "sizeof(cls_105b4dac)");
 _Static_assert(offsetof(cls_105b4dac, field_0xa0) == 0xa0, "cls_105b4dac field_0xa0");
 _Static_assert(sizeof(((cls_105b4dac *)0)->field_0xa0) == 1, "cls_105b4dac field_0xa0 sz");

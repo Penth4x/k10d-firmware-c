@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "serial_dev2_driver.h"
 #include "irq_driver_base.h"
 #include "irq_dispatcher.h"

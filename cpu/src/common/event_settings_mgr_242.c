@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "exif_ifd_table.h"
 #include "exif_tag_entry.h"
 #include "object_base.h"

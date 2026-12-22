@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "ui_screen_base.h"
 
 uint32_t dispatch_mode_state_transition_103bb970(cls_10594e70 *param_1,int param_2)

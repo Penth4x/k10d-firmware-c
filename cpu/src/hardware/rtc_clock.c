@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "serial_baud_eeprom_drivers.h"
 #include "object_base.h"
 #include "camera_settings_store.h"

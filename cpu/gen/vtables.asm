@@ -4192,16 +4192,16 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a5be8_delete
+	.DATA.L	_settings_pair_list_delete
 	.SECTION	VT_105a5bf8, CONST, LOCATE=0x105a5bf8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_delete_object_if_flagged_1045b984
+	.DATA.L	_node_pool_alloc12_delete
 	.DATA.L	0x00000000
-	.DATA.L	_alloc_zeroed_three_word_block
+	.DATA.L	_node_pool_alloc12_alloc
 	.DATA.L	0x00000000
-	.DATA.L	_free_heap_block_if_nonzero
+	.DATA.L	_node_pool_alloc12_free
 	.SECTION	VT_105a5c2c, CONST, LOCATE=0x105a5c2c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "lib911_fcmp.h"
 #include "gui_point.h"
 #include "gui_size.h"
@@ -239,61 +240,47 @@ void loop_until_flag_then_lookup(uint32_t param_1,uint32_t param_2,uint32_t para
   return;
 }
 
-/* @k10d cls_105a5be8_new @ 0x1045b692
- * name: verified (structural evidence: heap_alloc(0x14) when NULL; stores vtable 0x105a5be8; returns param_1)
- * unit: 129_settings_pair_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105a5be8 (vtable 0x105a5be8, 0x14 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x105a5be8; returns param_1
+/* @k10d settings_pair_list_new @ 0x1045b692
+ * name: verified (SettingsPairList constructor, 0x14 bytes, vtable 0x105a5be8 @ +0x10)
+ * unit: settings_pair_mgr
  * @end */
-
-cls_105a5be8 * cls_105a5be8_new(cls_105a5be8 *param_1,int *param_2)
-
+SettingsPairList *settings_pair_list_new(SettingsPairList *self, NodePoolAlloc12 *allocator)
 {
-  if ((param_1 != (cls_105a5be8 *)0x0) ||
-     (param_1 = (cls_105a5be8 *)heap_alloc((void *)0x14), param_1 != (cls_105a5be8 *)0x0)) {
-    param_1->field_0x10 = 0x105a5be8/*ROM*/;
-    param_1->field_0x0 = 0;
-    param_1->field_0x4 = (int)param_2;
-    param_1->field_0x8 = 0;
-    param_1->field_0xc = 0;
-    initialize_object_with_vtable_1045b8d6((void *)param_1);
-  }
-  return param_1;
+    if ((self != (SettingsPairList *)0) ||
+        (self = (SettingsPairList *)heap_alloc((void *)sizeof(SettingsPairList)),
+         self != (SettingsPairList *)0)) {
+        self->vtable = 0x105a5be8U/*ROM*/;
+        self->sentinel = (SettingsPairNode *)0;
+        self->allocator = allocator;
+        self->count = 0U;
+        self->owns_allocator = 0U;
+        settings_pair_list_init_sentinel(self);
+    }
+    return self;
 }
 
-/* @k10d cls_105a5be8_delete @ 0x1045b6d6
- * name: verified (structural evidence: stores vtable 0x105a5be8 to *this; heap_free(this) under (param_2 & 1))
- * unit: 129_settings_pair_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105a5be8 (vtable 0x105a5be8): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105a5be8 to *this; heap_free(this) under (param_2 & 1)
+/* @k10d settings_pair_list_delete @ 0x1045b6d6
+ * name: verified (SettingsPairList deleting destructor, vtable 0x105a5be8)
+ * unit: settings_pair_mgr
  * @end */
-
-void cls_105a5be8_delete(cls_105a5be8 *param_1,uint param_2)
-
+void settings_pair_list_delete(SettingsPairList *self, uint32_t flags)
 {
-  int *piVar1;
-  int iVar2;
-  
-  if (param_1 != (cls_105a5be8 *)0x0) {
-    param_1->field_0x10 = 0x105a5be8/*ROM*/;
-    destroy_range_of_objects(param_1);
-    iVar2 = *(uint32_t *)(param_1->field_0x4);
-    (((vtbl_entry*)(iVar2))[3].fn)
-              ((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar2))[3].adj,param_1->field_0x0);
-    if ((param_1->field_0xc != '\0') && (piVar1 = (int *)(param_1->field_0x4), piVar1 != (int *)0x0)) {
-      (((vtbl_entry*)(*piVar1))[1].fn)((int)*(short *)(*piVar1 + 8) + (int)piVar1,3);
+    if (self != (SettingsPairList *)0) {
+        const vtbl_entry *alloc_vt;
+        self->vtable = 0x105a5be8U/*ROM*/;
+        settings_pair_list_clear(self);
+        alloc_vt = (const vtbl_entry *)(uintptr_t)self->allocator->vtable;
+        (alloc_vt[3].fn)(
+            (int)(uintptr_t)self->allocator + (int)alloc_vt[3].adj,
+            (uint32_t)(uintptr_t)self->sentinel);
+        if ((self->owns_allocator != 0U) && (self->allocator != (NodePoolAlloc12 *)0)) {
+            const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->allocator->vtable;
+            (vt[1].fn)((int)(uintptr_t)self->allocator + (int)vt[1].adj, 3U);
+        }
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
     }
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
-    }
-  }
-  return;
 }
 
 /* @k10d copy_field_and_call_helper @ 0x1045b73e
@@ -460,176 +447,127 @@ void unlink_and_copy_pointer(uint32_t *param_1,void *param_2,uint32_t *param_3)
   return;
 }
 
-/* @k10d destroy_range_of_objects @ 0x1045b870
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 129_settings_pair_manager (unit names are model-proposed)
- * purpose:
- *   Iterates over a range of object pointers and destroys each one via helper calls.
- * summary:
- *   Reads two pointers from the object at param_1 (offsets 0 and 4). If they differ, it
- *   loops from the second pointer down to the first, calling
- *   swap_first_word_and_call_helper_1045b9e2 to prepare a temporary and
- *   unlink_and_copy_pointer to process/destroy the current element. This pattern is typical
- *   for a container's destructor that cleans up its elements before freeing the container
- *   itself.
+/* @k10d settings_pair_list_clear @ 0x1045b870
+ * name: verified (SettingsPairList clear: unlink & free all nodes from sentinel->next to sentinel)
+ * unit: settings_pair_mgr
  * @end */
-
-void destroy_range_of_objects(cls_105a5be8 *_self_p1)
-
+void settings_pair_list_clear(SettingsPairList *self)
 {
-  int *param_1 = (int *)(void *)_self_p1;
-  struct {
-    uint32_t uStack_1c;
-    uint32_t uStack_18;
-    uint32_t uStack_14;
-    int iStack_10;
-    int iStack_c;
-  } _cfg_1c;
-  int auStack_24[2];
-  auStack_24[0] = *(int *)(*param_1 + 4);
-  auStack_24[1] = *param_1;
-  if (auStack_24[0] != auStack_24[1]) {
-    _cfg_1c.iStack_10 = auStack_24[0];
-    _cfg_1c.iStack_c = auStack_24[1];
-    do {
-      swap_first_word_and_call_helper_1045b9e2(&_cfg_1c.uStack_1c,&auStack_24[0],0);
-      _cfg_1c.uStack_18 = _cfg_1c.uStack_1c;
-      unlink_and_copy_pointer(&_cfg_1c.uStack_14,param_1,&_cfg_1c.uStack_18);
-    } while (auStack_24[0] != auStack_24[1]);
-  }
-  return;
-}
+    struct {
+        uint32_t uStack_1c;
+        uint32_t uStack_18;
+        uint32_t uStack_14;
+        int      iStack_10;
+        int      iStack_c;
+    } _cfg_1c;
+    int auStack_24[2];
 
-/* @k10d initialize_object_with_vtable_1045b8d6 @ 0x1045b8d6
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 129_settings_pair_manager (unit names are model-proposed)
- * purpose:
- *   Initializes a 16-byte object structure, allocating and constructing a sub-object if
- *   necessary.
- * summary:
- *   The function takes a pointer to a 4-word structure and initializes it. If the second
- *   word (a pointer) is null, it allocates 4 bytes from the heap and calls a constructor
- *   (cls_105a5bf8_new). It then performs a virtual call on the sub-object (slot 2) to
- *   retrieve a pointer, which is stored in the first word of the structure. The structure
- *   appears to be a wrapper or handle for the allocated object.
- * @end */
-
-void initialize_object_with_vtable_1045b8d6(int *param_1)
-
-{
-  int *piVar1;
-  cls_105a5bf8 *pcVar2;
-  int iVar3;
-  
-  *param_1 = 0;
-  *(uint8_t *)(param_1 + 3) = 0;
-  param_1[2] = 0;
-  piVar1 = (int *)param_1[1];
-  if (piVar1 == (int *)0x0) {
-    pcVar2 = (cls_105a5bf8 *)heap_alloc((void *)4);
-    if (pcVar2 == (cls_105a5bf8 *)0x0) {
-      pcVar2 = (cls_105a5bf8 *)0x0;
+    auStack_24[0] = (int)(uintptr_t)self->sentinel->next;
+    auStack_24[1] = (int)(uintptr_t)self->sentinel;
+    if (auStack_24[0] != auStack_24[1]) {
+        _cfg_1c.iStack_10 = auStack_24[0];
+        _cfg_1c.iStack_c = auStack_24[1];
+        do {
+            swap_first_word_and_call_helper_1045b9e2(&_cfg_1c.uStack_1c, &auStack_24[0], 0);
+            _cfg_1c.uStack_18 = _cfg_1c.uStack_1c;
+            unlink_and_copy_pointer(&_cfg_1c.uStack_14, (int *)(void *)self, &_cfg_1c.uStack_18);
+        } while (auStack_24[0] != auStack_24[1]);
     }
-    else {
-      cls_105a5bf8_new(pcVar2);
+}
+
+/* @k10d settings_pair_list_init_sentinel @ 0x1045b8d6
+ * name: verified (SettingsPairList sentinel + default NodePoolAlloc12 initializer)
+ * unit: settings_pair_mgr
+ * @end */
+void settings_pair_list_init_sentinel(SettingsPairList *self)
+{
+    NodePoolAlloc12 *alloc;
+    SettingsPairNode *node;
+
+    self->sentinel = (SettingsPairNode *)0;
+    self->owns_allocator = 0U;
+    self->count = 0U;
+    alloc = self->allocator;
+    if (alloc == (NodePoolAlloc12 *)0) {
+        alloc = (NodePoolAlloc12 *)heap_alloc((void *)sizeof(NodePoolAlloc12));
+        if (alloc != (NodePoolAlloc12 *)0) {
+            node_pool_alloc12_new(alloc);
+        }
+        self->allocator = alloc;
+        if (alloc != (NodePoolAlloc12 *)0) {
+            const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)alloc->vtable;
+            self->owns_allocator = 1U;
+            node = (SettingsPairNode *)(uintptr_t)(vt[2].fn)(
+                (int)(uintptr_t)alloc + (int)vt[2].adj);
+            self->sentinel = node;
+            if (node != (SettingsPairNode *)0) {
+                node->next = node;
+                self->sentinel->prev = self->sentinel;
+            }
+        }
+    } else {
+        const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)alloc->vtable;
+        node = (SettingsPairNode *)(uintptr_t)(vt[2].fn)(
+            (int)(uintptr_t)alloc + (int)vt[2].adj);
+        self->sentinel = node;
+        if (node != (SettingsPairNode *)0) {
+            node->next = node;
+            self->sentinel->prev = self->sentinel;
+        }
     }
-    param_1[1] = (int)pcVar2;
-    if (pcVar2 != (cls_105a5bf8 *)0x0) {
-      *(uint8_t *)(param_1 + 3) = 1;
-      iVar3 = *(int *)param_1[1];
-      iVar3 = (((vtbl_entry*)(iVar3))[2].fn)(param_1[1] + (int)((vtbl_entry*)(iVar3))[2].adj);
-      *param_1 = iVar3;
-      if (iVar3 != 0) {
-        *(int *)(iVar3 + 4) = iVar3;
-        *(int *)*param_1 = *param_1;
-      }
+}
+
+/* @k10d node_pool_alloc12_new @ 0x1045b964
+ * name: verified (NodePoolAlloc12 constructor, 0x04 bytes, vtable 0x105a5bf8)
+ * unit: settings_pair_mgr
+ * @end */
+void node_pool_alloc12_new(NodePoolAlloc12 *self)
+{
+    if ((self != (NodePoolAlloc12 *)0) ||
+        (self = (NodePoolAlloc12 *)heap_alloc((void *)sizeof(NodePoolAlloc12)),
+         self != (NodePoolAlloc12 *)0)) {
+        self->vtable = 0x105a5bf8U/*ROM*/;
     }
-  }
-  else {
-    iVar3 = (((vtbl_entry*)(*piVar1))[2].fn)((int)((vtbl_entry*)(*piVar1))[2].adj + (int)piVar1);
-    *param_1 = iVar3;
-    if (iVar3 != 0) {
-      *(int *)(iVar3 + 4) = iVar3;
-      *(int *)*param_1 = *param_1;
+}
+
+/* @k10d node_pool_alloc12_delete @ 0x1045b984
+ * name: verified (NodePoolAlloc12 deleting destructor, vtable 0x105a5bf8)
+ * unit: settings_pair_mgr
+ * @end */
+void node_pool_alloc12_delete(NodePoolAlloc12 *self, uint32_t flags)
+{
+    if ((self != (NodePoolAlloc12 *)0) &&
+        (self->vtable = 0x105a5bf8U/*ROM*/, (flags & 1U) != 0U)) {
+        heap_free((void *)self);
     }
-  }
-  return;
 }
 
-/* @k10d cls_105a5bf8_new @ 0x1045b964
- * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105a5bf8; returns param_1)
- * unit: 129_settings_pair_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105a5bf8 (vtable 0x105a5bf8, 0x4 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105a5bf8; returns param_1
+/* @k10d node_pool_alloc12_alloc @ 0x1045b9a4
+ * name: verified (NodePoolAlloc12 vslot 2: allocate and zero 12-byte SettingsPairNode)
+ * unit: settings_pair_mgr
  * @end */
-
-void cls_105a5bf8_new(cls_105a5bf8 *param_1)
-
+SettingsPairNode *node_pool_alloc12_alloc(void)
 {
-  if ((param_1 != (cls_105a5bf8 *)0x0) ||
-     (param_1 = (cls_105a5bf8 *)heap_alloc((void *)4), param_1 != (cls_105a5bf8 *)0x0)) {
-    param_1->field_0x0 = 0x105a5bf8/*ROM*/;
-  }
-  return;
+    SettingsPairNode *node = (SettingsPairNode *)heap_alloc((void *)sizeof(SettingsPairNode));
+
+    if (node != (SettingsPairNode *)0) {
+        node->prev = (SettingsPairNode *)0;
+        node->next = (SettingsPairNode *)0;
+        node->value = 0U;
+    }
+    return node;
 }
 
-/* @k10d delete_object_if_flagged_1045b984 @ 0x1045b984
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 129_settings_pair_manager (unit names are model-proposed)
- * purpose:
- *   Stores the class vtable pointer into the object and frees it if the low bit of param_2
- *   is set.
- * summary:
- *   This is virtual slot 1 of cls_105a5bf8, acting as a C++ deleting destructor. It first
- *   writes the vtable address 0x105a5bf8 into the object header (param_1), then calls
- *   heap_free on the object if param_2 & 1 is non-zero. The heap_free callee is verified to
- *   be the operator delete used by C++ deleting destructors. The function returns void and
- *   does not perform any camera-specific operations.
+/* @k10d node_pool_alloc12_free @ 0x1045b9c4
+ * name: verified (NodePoolAlloc12 vslot 3: free SettingsPairNode if non-NULL)
+ * unit: settings_pair_mgr
  * @end */
-
-void delete_object_if_flagged_1045b984(uint32_t *param_1,uint param_2)
-
+void node_pool_alloc12_free(NodePoolAlloc12 *self, void *node)
 {
-  if ((param_1 != (uint32_t *)0x0) && (*param_1 = 0x105a5bf8/*ROM*/, (param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
-  }
-  return;
-}
-
-/* @k10d alloc_zeroed_three_word_block @ 0x1045b9a4
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 129_settings_pair_manager (unit names are model-proposed)
- * @end */
-
-void alloc_zeroed_three_word_block(void)
-
-{
-  uint32_t *puVar1;
-  
-  puVar1 = (uint32_t *)heap_alloc((void *)0xc);
-  if (puVar1 != (uint32_t *)0x0) {
-    *puVar1 = 0;
-    puVar1[1] = 0;
-    puVar1[2] = 0;
-  }
-  return;
-}
-
-/* @k10d free_heap_block_if_nonzero @ 0x1045b9c4
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 129_settings_pair_manager (unit names are model-proposed)
- * @end */
-
-void free_heap_block_if_nonzero(uint32_t param_1,int param_2)
-
-{
-  if (param_2 != 0) {
-    heap_free((void *)(param_2));
-  }
-  return;
+    (void)self;
+    if (node != (void *)0) {
+        heap_free(node);
+    }
 }
 
 /* @k10d advance_pointer_to_next_1045b9d8 @ 0x1045b9d8

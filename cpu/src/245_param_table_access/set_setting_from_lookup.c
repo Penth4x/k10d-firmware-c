@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "camera_settings_store.h"
 
 uint32_t set_setting_from_lookup(int param_1,int param_2,uint8_t param_3)

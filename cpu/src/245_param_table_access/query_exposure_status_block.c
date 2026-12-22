@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
 #include "ev_display_mapping.h"

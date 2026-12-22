@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "exif_gui_font_ops.h"
 #include "camera_model_info.h"
 #include "calendar_date.h"

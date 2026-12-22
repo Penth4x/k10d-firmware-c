@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 
 void format_two_byte_pair_as_ascii(uint32_t param_1,int param_2,uint32_t param_3,int param_4)
 

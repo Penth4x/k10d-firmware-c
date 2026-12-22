@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_pair_mgr.h"
 #include "calendar_date.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
