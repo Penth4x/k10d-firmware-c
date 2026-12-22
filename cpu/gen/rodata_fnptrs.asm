@@ -12404,167 +12404,167 @@
 	.SECTION	FP_105d4540, CONST, LOCATE=0x105d4540
 	.DATA.L	_cls_105d4534_delete
 	.SECTION	FP_105d4550, CONST, LOCATE=0x105d4550
-	.DATA.L	_cls_105d4544_delete
+	.DATA.L	_imgp_base_interface_delete
 	.SECTION	FP_105d4558, CONST, LOCATE=0x105d4558
-	.DATA.L	_return_0_stub_104fcb2a
+	.DATA.L	_imgp_base_vslot_ret0_104fcb2a
 	.SECTION	FP_105d4560, CONST, LOCATE=0x105d4560
-	.DATA.L	_return_0_stub_104fcb2e
+	.DATA.L	_imgp_base_vslot_ret0_104fcb2e
 	.SECTION	FP_105d4568, CONST, LOCATE=0x105d4568
-	.DATA.L	_return_0_stub_104fcb32
+	.DATA.L	_imgp_base_vslot_ret0_104fcb32
 	.SECTION	FP_105d4570, CONST, LOCATE=0x105d4570
-	.DATA.L	_return_0_stub_104fcb36
+	.DATA.L	_imgp_base_vslot_ret0_104fcb36
 	.SECTION	FP_105d4578, CONST, LOCATE=0x105d4578
-	.DATA.L	_return_0_stub_104fcb3a
+	.DATA.L	_imgp_base_vslot_ret0_104fcb3a
 	.SECTION	FP_105d4580, CONST, LOCATE=0x105d4580
-	.DATA.L	_return_1_stub_104fcb3e
+	.DATA.L	_imgp_base_vslot_ret1_104fcb3e
 	.SECTION	FP_105d4588, CONST, LOCATE=0x105d4588
-	.DATA.L	_return_1_stub_104fcb42
+	.DATA.L	_imgp_base_vslot_ret1_104fcb42
 	.SECTION	FP_105d4590, CONST, LOCATE=0x105d4590
-	.DATA.L	_return_1_stub_104fcb46
+	.DATA.L	_imgp_base_vslot_ret1_104fcb46
 	.SECTION	FP_105d4598, CONST, LOCATE=0x105d4598
-	.DATA.L	_return_1_stub_104fcb4a
+	.DATA.L	_imgp_base_vslot_ret1_104fcb4a
 	.SECTION	FP_105d45a0, CONST, LOCATE=0x105d45a0
-	.DATA.L	_return_2_stub_104fcb4e
+	.DATA.L	_imgp_base_vslot_ret2_104fcb4e
 	.SECTION	FP_105d45a8, CONST, LOCATE=0x105d45a8
-	.DATA.L	_return_0_stub_104fcb52
+	.DATA.L	_imgp_base_vslot_ret0_104fcb52
 	.SECTION	FP_105d45b0, CONST, LOCATE=0x105d45b0
-	.DATA.L	_return_0_stub_104fcb56
+	.DATA.L	_imgp_base_vslot_ret0_104fcb56
 	.SECTION	FP_105d45b8, CONST, LOCATE=0x105d45b8
-	.DATA.L	_return_0_stub_104fcb5a
+	.DATA.L	_imgp_base_vslot_ret0_104fcb5a
 	.SECTION	FP_105d45c0, CONST, LOCATE=0x105d45c0
-	.DATA.L	_return_0_stub_104fcb5e
+	.DATA.L	_imgp_base_vslot_ret0_104fcb5e
 	.SECTION	FP_105d45c8, CONST, LOCATE=0x105d45c8
-	.DATA.L	_return_0_stub_104fcb62
+	.DATA.L	_imgp_base_vslot_ret0_104fcb62
 	.SECTION	FP_105d45d0, CONST, LOCATE=0x105d45d0
-	.DATA.L	_return_0_stub_104fcb66
+	.DATA.L	_imgp_base_vslot_ret0_104fcb66
 	.SECTION	FP_105d45d8, CONST, LOCATE=0x105d45d8
-	.DATA.L	_return_0_stub_104fcb6a
+	.DATA.L	_imgp_base_vslot_ret0_104fcb6a
 	.SECTION	FP_105d45e0, CONST, LOCATE=0x105d45e0
-	.DATA.L	_return_0_stub_104fcb6e
+	.DATA.L	_imgp_base_vslot_ret0_104fcb6e
 	.SECTION	FP_105d45e8, CONST, LOCATE=0x105d45e8
-	.DATA.L	_return_0_stub_104fcb72
+	.DATA.L	_imgp_base_vslot_ret0_104fcb72
 	.SECTION	FP_105d45f0, CONST, LOCATE=0x105d45f0
-	.DATA.L	_return_0_stub_104fcb76
+	.DATA.L	_imgp_base_vslot_ret0_104fcb76
 	.SECTION	FP_105d45f8, CONST, LOCATE=0x105d45f8
-	.DATA.L	_return_1_stub_104fcb7a
+	.DATA.L	_imgp_base_vslot_ret1_104fcb7a
 	.SECTION	FP_105d4600, CONST, LOCATE=0x105d4600
-	.DATA.L	_return_0_stub_104fcb7e
+	.DATA.L	_imgp_base_vslot_ret0_104fcb7e
 	.SECTION	FP_105d4608, CONST, LOCATE=0x105d4608
-	.DATA.L	_return_0_stub_104fcb82
+	.DATA.L	_imgp_base_vslot_ret0_104fcb82
 	.SECTION	FP_105d4610, CONST, LOCATE=0x105d4610
-	.DATA.L	_return_0_stub_104fcb86
+	.DATA.L	_imgp_base_vslot_ret0_104fcb86
 	.SECTION	FP_105d4618, CONST, LOCATE=0x105d4618
-	.DATA.L	_return_0_stub_104fcb8a
+	.DATA.L	_imgp_base_vslot_ret0_104fcb8a
 	.SECTION	FP_105d4620, CONST, LOCATE=0x105d4620
-	.DATA.L	_return_0_stub_104fcb8e
+	.DATA.L	_imgp_base_vslot_ret0_104fcb8e
 	.SECTION	FP_105d4628, CONST, LOCATE=0x105d4628
-	.DATA.L	_return_0_stub_104fcb92
+	.DATA.L	_imgp_base_vslot_ret0_104fcb92
 	.SECTION	FP_105d4630, CONST, LOCATE=0x105d4630
-	.DATA.L	_return_0_stub_104fcb96
+	.DATA.L	_imgp_base_vslot_ret0_104fcb96
 	.SECTION	FP_105d4638, CONST, LOCATE=0x105d4638
-	.DATA.L	_return_0_stub_104fcb9a
+	.DATA.L	_imgp_base_vslot_ret0_104fcb9a
 	.SECTION	FP_105d4640, CONST, LOCATE=0x105d4640
-	.DATA.L	_return_0_stub_104fcb9e
+	.DATA.L	_imgp_base_vslot_ret0_104fcb9e
 	.SECTION	FP_105d4648, CONST, LOCATE=0x105d4648
-	.DATA.L	_return_0_stub_104fcba2
+	.DATA.L	_imgp_base_vslot_ret0_104fcba2
 	.SECTION	FP_105d4650, CONST, LOCATE=0x105d4650
-	.DATA.L	_return_0_stub_104fcba6
+	.DATA.L	_imgp_base_vslot_ret0_104fcba6
 	.SECTION	FP_105d4658, CONST, LOCATE=0x105d4658
-	.DATA.L	_return_0_stub_104fcbaa
+	.DATA.L	_imgp_base_vslot_ret0_104fcbaa
 	.SECTION	FP_105d4660, CONST, LOCATE=0x105d4660
-	.DATA.L	_return_0_stub_104fcbae
+	.DATA.L	_imgp_base_vslot_ret0_104fcbae
 	.SECTION	FP_105d4668, CONST, LOCATE=0x105d4668
-	.DATA.L	_return_0_stub_104fcbb2
+	.DATA.L	_imgp_base_vslot_ret0_104fcbb2
 	.SECTION	FP_105d4670, CONST, LOCATE=0x105d4670
-	.DATA.L	_return_0_stub_104fcbb6
+	.DATA.L	_imgp_base_vslot_ret0_104fcbb6
 	.SECTION	FP_105d4678, CONST, LOCATE=0x105d4678
-	.DATA.L	_return_0_stub_104fcbba
+	.DATA.L	_imgp_base_vslot_ret0_104fcbba
 	.SECTION	FP_105d4680, CONST, LOCATE=0x105d4680
-	.DATA.L	_return_0_stub_104fcbbe
+	.DATA.L	_imgp_base_vslot_ret0_104fcbbe
 	.SECTION	FP_105d4688, CONST, LOCATE=0x105d4688
-	.DATA.L	_return_1_stub_104fcbc2
+	.DATA.L	_imgp_base_vslot_ret1_104fcbc2
 	.SECTION	FP_105d4690, CONST, LOCATE=0x105d4690
-	.DATA.L	_return_0_stub_104fcbc6
+	.DATA.L	_imgp_base_vslot_ret0_104fcbc6
 	.SECTION	FP_105d4698, CONST, LOCATE=0x105d4698
-	.DATA.L	_return_1_stub_104fcbca
+	.DATA.L	_imgp_base_vslot_ret1_104fcbca
 	.SECTION	FP_105d46a0, CONST, LOCATE=0x105d46a0
-	.DATA.L	_return_0_stub_104fcbce
+	.DATA.L	_imgp_base_vslot_ret0_104fcbce
 	.SECTION	FP_105d46a8, CONST, LOCATE=0x105d46a8
-	.DATA.L	_return_0_stub_104fcbd2
+	.DATA.L	_imgp_base_vslot_ret0_104fcbd2
 	.SECTION	FP_105d46b0, CONST, LOCATE=0x105d46b0
-	.DATA.L	_return_1_stub_104fcbd6
+	.DATA.L	_imgp_base_vslot_ret1_104fcbd6
 	.SECTION	FP_105d46b8, CONST, LOCATE=0x105d46b8
-	.DATA.L	_return_0_stub_104fcbda
+	.DATA.L	_imgp_base_vslot_ret0_104fcbda
 	.SECTION	FP_105d46c0, CONST, LOCATE=0x105d46c0
-	.DATA.L	_return_0_stub_104fcbde
+	.DATA.L	_imgp_base_vslot_ret0_104fcbde
 	.SECTION	FP_105d46c8, CONST, LOCATE=0x105d46c8
-	.DATA.L	_return_0_stub_104fcbe2
+	.DATA.L	_imgp_base_vslot_ret0_104fcbe2
 	.SECTION	FP_105d46d0, CONST, LOCATE=0x105d46d0
-	.DATA.L	_return_0_stub_104fcbe6
+	.DATA.L	_imgp_base_vslot_ret0_104fcbe6
 	.SECTION	FP_105d46d8, CONST, LOCATE=0x105d46d8
-	.DATA.L	_return_0_stub_104fcbea
+	.DATA.L	_imgp_base_vslot_ret0_104fcbea
 	.SECTION	FP_105d46e0, CONST, LOCATE=0x105d46e0
-	.DATA.L	_return_0_stub_104fcbee
+	.DATA.L	_imgp_base_vslot_ret0_104fcbee
 	.SECTION	FP_105d46e8, CONST, LOCATE=0x105d46e8
-	.DATA.L	_return_0_stub_104fcbf2
+	.DATA.L	_imgp_base_vslot_ret0_104fcbf2
 	.SECTION	FP_105d46f0, CONST, LOCATE=0x105d46f0
-	.DATA.L	_return_0_stub_104fcbf6
+	.DATA.L	_imgp_base_vslot_ret0_104fcbf6
 	.SECTION	FP_105d46f8, CONST, LOCATE=0x105d46f8
-	.DATA.L	_return_0_stub_104fcbfa
+	.DATA.L	_imgp_base_vslot_ret0_104fcbfa
 	.SECTION	FP_105d4700, CONST, LOCATE=0x105d4700
-	.DATA.L	_return_0_stub_104fcbfe
+	.DATA.L	_imgp_base_vslot_ret0_104fcbfe
 	.SECTION	FP_105d4708, CONST, LOCATE=0x105d4708
-	.DATA.L	_return_0_stub_104fcc02
+	.DATA.L	_imgp_base_vslot_ret0_104fcc02
 	.SECTION	FP_105d4710, CONST, LOCATE=0x105d4710
-	.DATA.L	_return_0_stub_104fcc06
+	.DATA.L	_imgp_base_vslot_ret0_104fcc06
 	.SECTION	FP_105d4718, CONST, LOCATE=0x105d4718
-	.DATA.L	_return_0_stub_104fcc0a
+	.DATA.L	_imgp_base_vslot_ret0_104fcc0a
 	.SECTION	FP_105d4720, CONST, LOCATE=0x105d4720
-	.DATA.L	_return_0_stub_104fcc0e
+	.DATA.L	_imgp_base_vslot_ret0_104fcc0e
 	.SECTION	FP_105d4728, CONST, LOCATE=0x105d4728
-	.DATA.L	_return_0_stub_104fcc12
+	.DATA.L	_imgp_base_vslot_ret0_104fcc12
 	.SECTION	FP_105d4730, CONST, LOCATE=0x105d4730
-	.DATA.L	_return_0_stub_104fcc16
+	.DATA.L	_imgp_base_vslot_ret0_104fcc16
 	.SECTION	FP_105d4738, CONST, LOCATE=0x105d4738
-	.DATA.L	_return_0_stub_104fcc1a
+	.DATA.L	_imgp_base_vslot_ret0_104fcc1a
 	.SECTION	FP_105d4740, CONST, LOCATE=0x105d4740
-	.DATA.L	_return_0_stub_104fcc1e
+	.DATA.L	_imgp_base_vslot_ret0_104fcc1e
 	.SECTION	FP_105d4748, CONST, LOCATE=0x105d4748
-	.DATA.L	_return_0_stub_104fcc22
+	.DATA.L	_imgp_base_vslot_ret0_104fcc22
 	.SECTION	FP_105d4750, CONST, LOCATE=0x105d4750
-	.DATA.L	_return_0_stub_104fcc26
+	.DATA.L	_imgp_base_vslot_ret0_104fcc26
 	.SECTION	FP_105d4758, CONST, LOCATE=0x105d4758
-	.DATA.L	_return_0_stub_104fcc2a
+	.DATA.L	_imgp_base_vslot_ret0_104fcc2a
 	.SECTION	FP_105d4760, CONST, LOCATE=0x105d4760
-	.DATA.L	_return_0_stub_104fcc2e
+	.DATA.L	_imgp_base_vslot_ret0_104fcc2e
 	.SECTION	FP_105d4768, CONST, LOCATE=0x105d4768
-	.DATA.L	_return_0_stub_104fcc32
+	.DATA.L	_imgp_base_vslot_ret0_104fcc32
 	.SECTION	FP_105d4770, CONST, LOCATE=0x105d4770
-	.DATA.L	_return_0_stub_104fcc36
+	.DATA.L	_imgp_base_vslot_ret0_104fcc36
 	.SECTION	FP_105d4778, CONST, LOCATE=0x105d4778
-	.DATA.L	_return_0_stub_104fcc3a
+	.DATA.L	_imgp_base_vslot_ret0_104fcc3a
 	.SECTION	FP_105d4780, CONST, LOCATE=0x105d4780
-	.DATA.L	_return_0_stub_104fcc3e
+	.DATA.L	_imgp_base_vslot_ret0_104fcc3e
 	.SECTION	FP_105d4788, CONST, LOCATE=0x105d4788
-	.DATA.L	_return_1_stub_104fcc42
+	.DATA.L	_imgp_base_vslot_ret1_104fcc42
 	.SECTION	FP_105d4790, CONST, LOCATE=0x105d4790
-	.DATA.L	_return_0_stub_104fcc46
+	.DATA.L	_imgp_base_vslot_ret0_104fcc46
 	.SECTION	FP_105d4798, CONST, LOCATE=0x105d4798
-	.DATA.L	_return_0_stub_104fcc4a
+	.DATA.L	_imgp_base_vslot_ret0_104fcc4a
 	.SECTION	FP_105d47a0, CONST, LOCATE=0x105d47a0
-	.DATA.L	_return_0_stub_104fcc4e
+	.DATA.L	_imgp_base_vslot_ret0_104fcc4e
 	.SECTION	FP_105d47a8, CONST, LOCATE=0x105d47a8
-	.DATA.L	_return_0_stub_104fcc52
+	.DATA.L	_imgp_base_vslot_ret0_104fcc52
 	.SECTION	FP_105d47b0, CONST, LOCATE=0x105d47b0
-	.DATA.L	_return_0_stub_104fcc56
+	.DATA.L	_imgp_base_vslot_ret0_104fcc56
 	.SECTION	FP_105d47b8, CONST, LOCATE=0x105d47b8
-	.DATA.L	_return_0_stub_104fcc5a
+	.DATA.L	_imgp_base_vslot_ret0_104fcc5a
 	.SECTION	FP_105d47c0, CONST, LOCATE=0x105d47c0
-	.DATA.L	_return_1_stub_104fcc5e
+	.DATA.L	_imgp_base_vslot_ret1_104fcc5e
 	.SECTION	FP_105d47c8, CONST, LOCATE=0x105d47c8
-	.DATA.L	_return_0_stub_104fcc62
+	.DATA.L	_imgp_base_vslot_ret0_104fcc62
 	.SECTION	FP_105d47d0, CONST, LOCATE=0x105d47d0
-	.DATA.L	_return_0_stub_104fcc66
+	.DATA.L	_imgp_base_vslot_ret0_104fcc66
 	.SECTION	FP_105d47f8, CONST, LOCATE=0x105d47f8
 	.DATA.L	_empty_stub_104fcda0
 	.SECTION	FP_105d4800, CONST, LOCATE=0x105d4800
