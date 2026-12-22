@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "multi_timer_ch_driver.h"
 #include "rtos_event_flag.h"
 #include "irq_driver_base.h"
 #include "service_registry.h"
@@ -1863,8 +1864,8 @@ void toggle_state_machine(void *param_1,int param_2)
       gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x44)));
     }
     else {
-      call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),0);
-      call_helper_if_flag_set_1043ee5c(*(uint32_t *)((int)param_1 + 100),0);
+      multi_timer_ch_driver_pin_out_write_func((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 0);
+      multi_timer_ch_driver_pin_out_write_data((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 0);
     }
   }
   else if (*(char *)((int)param_1 + 0x7c) == '\0') {
@@ -1882,11 +1883,11 @@ void toggle_state_machine(void *param_1,int param_2)
     }
     else {
       *(uint32_t *)((int)param_1 + 0x70) = 0;
-      clear_gpio_pin_bits(*(void **)((int)param_1 + 100));
-      call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),1);
-      call_helper_if_flag_set_1043ee5c(*(uint32_t *)((int)param_1 + 100),0);
-      call_helper_with_two_twos((char *)(*(uint32_t *)((int)param_1 + 100)));
-      apply_range_swap_if_inverted(*(void **)((int)param_1 + 100),0,0x457,0x30a);
+      multi_timer_ch_driver_reset_regs((MultiTimerChDriver *)(*(void **)((int)param_1 + 100)));
+      multi_timer_ch_driver_pin_out_write_func((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 1);
+      multi_timer_ch_driver_pin_out_write_data((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 0);
+      multi_timer_ch_driver_enable_output((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)));
+      multi_timer_ch_driver_start_pwm((MultiTimerChDriver *)(*(void **)((int)param_1 + 100)), 0, 0x457, 0x30a);
       puVar2 = (uint32_t *)((int)param_1 + 0x74);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
@@ -1895,8 +1896,8 @@ void toggle_state_machine(void *param_1,int param_2)
       rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[5].fn)(*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[5].adj);
-      call_single_helper_1043ed1e(*(uint32_t *)((int)param_1 + 100));
-      apply_range_swap_if_inverted(*(void **)((int)param_1 + 100),0,0x457,999);
+      multi_timer_ch_driver_stop_alias((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)));
+      multi_timer_ch_driver_start_pwm((MultiTimerChDriver *)(*(void **)((int)param_1 + 100)), 0, 0x457, 999);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[8].fn)
@@ -1904,10 +1905,10 @@ void toggle_state_machine(void *param_1,int param_2)
       rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
       iVar1 = *(int *)(*(int *)((int)param_1 + 0x6c) + 4);
       (((vtbl_entry*)(iVar1))[5].fn)(*(int *)((int)param_1 + 0x6c) + (int)((vtbl_entry*)(iVar1))[5].adj);
-      call_single_helper_1043ed1e(*(uint32_t *)((int)param_1 + 100));
-      call_helper_with_zero_and_two_1043ed7c((char *)(*(uint32_t *)((int)param_1 + 100)));
-      call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),0);
-      call_helper_if_flag_set_1043ee5c(*(uint32_t *)((int)param_1 + 100),1);
+      multi_timer_ch_driver_stop_alias((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)));
+      multi_timer_ch_driver_disable_output((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)));
+      multi_timer_ch_driver_pin_out_write_func((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 0);
+      multi_timer_ch_driver_pin_out_write_data((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 1);
     }
     console_trace_enter_noop(0);
     check_kernel_call_success_10459fea(0x1);
@@ -2702,10 +2703,10 @@ void release_subobject_triplets(void *param_1)
     gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x44)));
   }
   else {
-    call_helper_with_zero_and_two_1043ed7c((char *)(*(uint32_t *)((int)param_1 + 100)));
-    call_helper_if_flag_set_1043ee88(*(uint32_t *)((int)param_1 + 100),1);
-    call_helper_if_offset_0x14_set(*(uint32_t *)((int)param_1 + 100),1);
-    call_helper_if_flag_set_1043ee5c(*(uint32_t *)((int)param_1 + 100),0);
+    multi_timer_ch_driver_disable_output((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)));
+    multi_timer_ch_driver_pin_out_write_func((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 1);
+    multi_timer_ch_driver_pin_out_write_dir((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 1);
+    multi_timer_ch_driver_pin_out_write_data((MultiTimerChDriver *)(uintptr_t)(*(uint32_t *)((int)param_1 + 100)), 0);
   }
   gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x48)));
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x48)));

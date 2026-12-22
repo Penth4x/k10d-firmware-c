@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "multi_timer_ch_driver.h"
 #include "rtos_mutex.h"
 #include "object_base.h"
 #include "multi_timer_subsys_mgr.h"
@@ -61,7 +62,7 @@ uint32_t multi_timer_subsys_mgr_init_channels(MultiTimerSubsysMgr *self)
         rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&self->locks[g]), 1, 0x1f);
     }
     registry = (void *)service_registry_get_instance();
-    alloc_and_zero_struct_1043ef7a(cfg);
+    multi_timer_ch_config_new((MultiTimerChConfig *)(void *)cfg);
     cfg[19] = service_registry_lookup(registry, 0x0dU);
 
     for (g = 0U; g < 3U; g++) {
@@ -99,7 +100,7 @@ uint32_t multi_timer_subsys_mgr_init_channels(MultiTimerSubsysMgr *self)
             cfg[16] = 0x90U + idx;
             cfg[17] = 0x31U + idx;
 
-            drv = (ServiceBase *)(void *)cls_105a09fc_new((cls_105a09fc *)0, cfg);
+            drv = (ServiceBase *)(void *)multi_timer_ch_driver_new((MultiTimerChDriver *)0, (const MultiTimerChConfig *)(const void *)cfg);
             self->channels[idx] = drv;
             if (drv != (ServiceBase *)0) {
                 ret = drv_vcall_init(drv);
@@ -107,7 +108,7 @@ uint32_t multi_timer_subsys_mgr_init_channels(MultiTimerSubsysMgr *self)
         }
     }
 
-    free_heap_block_if_flagged_1043efe4(cfg, 2U);
+    multi_timer_ch_config_delete((MultiTimerChConfig *)(void *)cfg, 2U);
     return ret;
 }
 

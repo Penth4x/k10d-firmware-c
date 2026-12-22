@@ -3521,11 +3521,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a09fc_delete
+	.DATA.L	_multi_timer_ch_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1043eb78
+	.DATA.L	_multi_timer_ch_driver_is_ready
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_mode_handler_1043eb7c
+	.DATA.L	_multi_timer_ch_driver_init
 	.SECTION	VT_105a0a54, CONST, LOCATE=0x105a0a54
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3545,9 +3545,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_serial_dev2_driver_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043fafc
+	.DATA.L	_multi_timer_ch_vslot_ret1_1043fafc
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_1043fb00
+	.DATA.L	_multi_timer_ch_vslot_ret1_1043fb00
 	.SECTION	VT_105a0adc, CONST, LOCATE=0x105a0adc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

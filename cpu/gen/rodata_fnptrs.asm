@@ -8018,19 +8018,19 @@
 	.SECTION	FP_105a09cc, CONST, LOCATE=0x105a09cc
 	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a0a20, CONST, LOCATE=0x105a0a20
-	.DATA.L	_empty_stub_1043ebd2
+	.DATA.L	_multi_timer_ch_driver_vslot_noop_1043ebd2
 	.SECTION	FP_105a0a28, CONST, LOCATE=0x105a0a28
-	.DATA.L	_call_two_helpers_with_offset
+	.DATA.L	_multi_timer_ch_driver_handle_irq
 	.SECTION	FP_105a0a38, CONST, LOCATE=0x105a0a38
-	.DATA.L	_cls_105a09fc_delete
+	.DATA.L	_multi_timer_ch_driver_delete
 	.SECTION	FP_105a0a40, CONST, LOCATE=0x105a0a40
-	.DATA.L	_call_two_helpers_with_offset
+	.DATA.L	_multi_timer_ch_driver_handle_irq
 	.SECTION	FP_105a0a48, CONST, LOCATE=0x105a0a48
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0a50, CONST, LOCATE=0x105a0a50
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a0aa8, CONST, LOCATE=0x105a0aa8
-	.DATA.L	_empty_stub_1043fb04
+	.DATA.L	_multi_timer_ch_vslot_noop_1043fb04
 	.SECTION	FP_105a0ab0, CONST, LOCATE=0x105a0ab0
 	.DATA.L	_serial_dev2_driver_on_irq
 	.SECTION	FP_105a0ac0, CONST, LOCATE=0x105a0ac0
