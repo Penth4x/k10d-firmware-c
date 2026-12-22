@@ -8415,51 +8415,51 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4e10_delete
+	.DATA.L	_prime_huff_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_helpers_1050353e
+	.DATA.L	_prime_huff_client_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1050356e
+	.DATA.L	_prime_huff_client_start
 	.SECTION	VT_105d4e80, CONST, LOCATE=0x105d4e80
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4e80_delete
+	.DATA.L	_prime_huff_sched_delete
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_event_to_object_10503af6
+	.DATA.L	_prime_huff_sched_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10503b4e
+	.DATA.L	_prime_huff_sched_start
 	.SECTION	VT_105d4ed8, CONST, LOCATE=0x105d4ed8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4ed8_delete
+	.DATA.L	_prime_rescon_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_subfields_10504082
+	.DATA.L	_prime_rescon_client_init
 	.DATA.L	0x00000000
-	.DATA.L	_send_message_id_13
+	.DATA.L	_prime_rescon_client_start
 	.SECTION	VT_105d4f74, CONST, LOCATE=0x105d4f74
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d4f74_delete
+	.DATA.L	_prime_rescon_sched_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_from_lookup_table
+	.DATA.L	_prime_rescon_sched_init
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot3_init
+	.DATA.L	_prime_rescon_sched_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_on_nested_object_10504fb0
+	.DATA.L	_prime_rescon_sched_stop
 	.DATA.L	0x00000000
-	.DATA.L	_rescon_done_to_events
+	.DATA.L	_prime_rescon_sched_on_irq
 	.SECTION	VT_105d5094, CONST, LOCATE=0x105d5094
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d5094_delete
+	.DATA.L	_prime_imgpb_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_helpers_10506104
+	.DATA.L	_prime_imgpb_client_init
 	.DATA.L	0x00000000
-	.DATA.L	_get_and_set_value_0x15
+	.DATA.L	_prime_imgpb_client_start
 	.SECTION	VT_105d5104, CONST, LOCATE=0x105d5104
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

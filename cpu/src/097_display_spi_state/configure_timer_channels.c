@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_pipeline_clients.h"
 #include "prime_ccd_dma_driver.h"
 #include "ae_ev_offset_control_ops.h"
 

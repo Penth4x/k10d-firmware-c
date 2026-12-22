@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_pipeline_clients.h"
 #include "imgp_engine_scheduler.h"
 #include "prime_sys_irq_driver.h"
 #include "prime_isp_sub_20cc_driver.h"
@@ -115,10 +116,10 @@ void aeev_allocate_and_configure_buffer_regions(int param_1, int param_2, uint32
     _cfg_48.uStack_26 = _cfg_48.uStack_2a;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
     iVar8 = param_1 + 4;
-    build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+    prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
     uVar4 = uVar1 >> 1;
     _cfg_48.uStack_2e = 0;
     _cfg_48.uStack_34 = 0x200;
@@ -134,17 +135,17 @@ void aeev_allocate_and_configure_buffer_regions(int param_1, int param_2, uint32
     _cfg_48.uStack_28 = _cfg_48.uStack_2a;
     _cfg_48.uStack_26 = _cfg_48.uStack_2a;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+    prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
     _cfg_48.pvStack_44 = (void *)uVar7;
     _cfg_48.pvStack_38 = (void *)((int)pvVar9 + 0x120000);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+    prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
     iStack_a8 = 2;
     iStack_ac = 0x800;
     do {
@@ -186,10 +187,10 @@ void aeev_allocate_and_configure_buffer_regions(int param_1, int param_2, uint32
     _cfg_48.uStack_28 = _cfg_48.uStack_2e;
     _cfg_48.uStack_26 = _cfg_48.uStack_2e;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+    prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
     _cfg_48.uStack_40 = 0x200;
     _cfg_48.uStack_2e = 0;
     _cfg_48.pvStack_44 = (void *)((int)pvVar9 + 0xc0000);
@@ -204,17 +205,17 @@ void aeev_allocate_and_configure_buffer_regions(int param_1, int param_2, uint32
     _cfg_48.uStack_28 = _cfg_48.uStack_2e;
     _cfg_48.uStack_26 = _cfg_48.uStack_2e;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+    prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
     _cfg_48.pvStack_44 = (void *)((int)pvVar9 + 0x120000);
     _cfg_48.pvStack_38 = (void *)uVar7;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+    prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar10), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar10), 1);
-    configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
     pvVar11 = (void *)get_system_heap();
     mempool_release_block(pvVar11,pvVar9);
   }
@@ -450,10 +451,10 @@ void aeev_allocate_and_init_buffer_struct_104f711e(int param_1, int param_2, uin
     _cfg_5c.uStack_c = 0;
     _cfg_5c.pvStack_50 = pvVar3;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar5), 1);
-    build_and_send_param_struct_10505a10((int)(*(uint32_t *)(param_1 + 0x28)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_5c.uStack_5c));
+    prime_rescon_sched_start_filter_b((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_5c.uStack_5c));
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar5), 1, (uint32_t *)(void *)(&_cfg_5c.uStack_c), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar5), 1);
-    configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),0);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),0);
     _cfg_5c.uStack_14 = 0;
     _cfg_5c.uStack_12 = 0;
     _cfg_5c.uStack_10 = 0;
@@ -650,10 +651,10 @@ void aeev_build_and_send_event_packet_104f87d0(int param_1,int param_2,void *par
   _cfg_74.uStack_c = 0;
   _cfg_74.pvStack_2c = param_3;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  build_and_send_structured_packet((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(uint32_t *)(&_cfg_74.uStack_74));
+  prime_rescon_sched_start_packed((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(uint32_t *)(&_cfg_74.uStack_74));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_74.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+  prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
   return;
 }
 
@@ -1046,10 +1047,10 @@ void aeev_copy_struct_and_dispatch(int param_1,int *param_2)
   _cfg_38.iStack_10 = param_2[10];
   puVar1 = (uint32_t *)(param_1 + 0x2c);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  build_and_send_param_struct_1050584a((int)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_38.uStack_38));
+  prime_rescon_sched_start_filter_a((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_38.uStack_38));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_38.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),1);
+  prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),1);
   return;
 }
 
@@ -1119,10 +1120,10 @@ void aeev_copy_struct_and_dispatch_event(int param_1,int *param_2)
   _cfg_44.iStack_10 = param_2[0xd];
   puVar1 = (uint32_t *)(param_1 + 0x2c);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  build_and_send_param_struct_10505a10((int)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_44.uStack_44));
+  prime_rescon_sched_start_filter_b((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_44.uStack_44));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_44.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),1);
+  prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),1);
   return;
 }
 
@@ -1739,10 +1740,10 @@ void aeev_init_event_queue_struct_104f84b4(int param_1,uint32_t param_2,uint32_t
   _cfg_74.uStack_6c = param_3;
   _cfg_74.uStack_68 = param_4;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  build_and_send_structured_packet((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(uint32_t *)(&_cfg_74.uStack_74));
+  prime_rescon_sched_start_packed((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(uint32_t *)(&_cfg_74.uStack_74));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_74.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+  prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
   return;
 }
 
@@ -1871,10 +1872,10 @@ void aeev_init_event_queue_struct_104f8648(int param_1,void *param_2,void *param
   _cfg_74.pvStack_6c = param_3;
   _cfg_74.pvStack_68 = param_4;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  build_and_send_structured_packet((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(uint32_t *)(&_cfg_74.uStack_74));
+  prime_rescon_sched_start_packed((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(uint32_t *)(&_cfg_74.uStack_74));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_74.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+  prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
   return;
 }
 
@@ -1926,10 +1927,10 @@ void aeev_init_event_struct_and_dispatch_104f827a(int param_1,void *param_2,void
   _cfg_38.uStack_28 = param_4;
   _cfg_38.uStack_26 = param_4;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  build_and_send_param_struct_1050584a((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_38.uStack_38));
+  prime_rescon_sched_start_filter_a((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_38.uStack_38));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_38.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+  prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
   return;
 }
 
@@ -2003,10 +2004,10 @@ void aeev_init_event_struct_and_dispatch_104f8314(int param_1,uint32_t param_2,v
   _cfg_44.uStack_34 = param_4;
   _cfg_44.uStack_32 = param_4;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  build_and_send_param_struct_10505a10((int)(*(uint32_t *)(param_1 + 0x28)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_44.uStack_44));
+  prime_rescon_sched_start_filter_b((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_44.uStack_44));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_44.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),0);
+  prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),0);
   return;
 }
 
@@ -2482,10 +2483,10 @@ void aeev_process_sensor_buffer_blocks(int param_1, int param_2, uint32_t param_
       _cfg_48.uStack_26 = _cfg_48.uStack_2a;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
       iVar8 = param_1 + 4;
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       uVar4 = uVar1 >> 1;
       _cfg_48.uStack_2e = 0;
       _cfg_48.uStack_34 = 0x200;
@@ -2501,17 +2502,17 @@ void aeev_process_sensor_buffer_blocks(int param_1, int param_2, uint32_t param_
       _cfg_48.uStack_28 = _cfg_48.uStack_2a;
       _cfg_48.uStack_26 = _cfg_48.uStack_2a;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       _cfg_48.pvStack_44 = (void *)uVar7;
       _cfg_48.pvStack_38 = (void *)((int)pvVar10 + 0x120000);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       iStack_a8 = 2;
       iStack_ac = 0x800;
       do {
@@ -2555,10 +2556,10 @@ void aeev_process_sensor_buffer_blocks(int param_1, int param_2, uint32_t param_
       _cfg_48.uStack_28 = _cfg_48.uStack_2e;
       _cfg_48.uStack_26 = _cfg_48.uStack_2e;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       _cfg_48.uStack_40 = 0x200;
       _cfg_48.uStack_2e = 0;
       _cfg_48.pvStack_44 = (void *)((int)pvVar10 + 0xc0000);
@@ -2573,17 +2574,17 @@ void aeev_process_sensor_buffer_blocks(int param_1, int param_2, uint32_t param_
       _cfg_48.uStack_28 = _cfg_48.uStack_2e;
       _cfg_48.uStack_26 = _cfg_48.uStack_2e;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       _cfg_48.pvStack_44 = (void *)((int)pvVar10 + 0x120000);
       _cfg_48.pvStack_38 = (void *)uVar7;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_48.uStack_48));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar13), 1, (uint32_t *)(void *)(&_cfg_48.uStack_c), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar13), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       pvVar12 = (void *)get_system_heap();
       mempool_release_block(pvVar12,pvVar10);
       pvVar10 = (void *)get_system_heap();

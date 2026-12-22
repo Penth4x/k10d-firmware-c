@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_pipeline_clients.h"
 #include "imgp_engine_scheduler.h"
 #include "async_listener_slot.h"
 #include "ae_ev_offset_control_ops.h"
@@ -2183,10 +2184,10 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         _cfg_b4.uStack_7a = *(uint16_t *)(puVar7 + 2);
         puVar2 = &param_1->field_0x2c;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        build_sensor_readout_params(param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_9c);
+        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_9c);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        configure_timer_channel_state(param_1->field_0x28,1);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1);
         bVar1 = true;
       }
       if ((bVar1) || (*piVar6 != *piVar5)) {
@@ -2244,18 +2245,18 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         }
         puVar2 = &param_1->field_0x2c;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        build_sensor_readout_params(param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_48);
+        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_48);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        configure_timer_channel_state(param_1->field_0x28,1);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1);
         _cfg_b4.iStack_44 = piVar6[3];
         _cfg_b4.iStack_38 = piVar5[3];
         _cfg_b4.uStack_26 = *(uint16_t *)(puVar7 + 3);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        build_sensor_readout_params(param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_48);
+        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_48);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        configure_timer_channel_state(param_1->field_0x28,1);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1);
       }
       else {
         _cfg_b4.iStack_60 = piVar6[2];
@@ -3735,7 +3736,7 @@ int process_exposure_parameter_update(int param_1,int *param_2)
     _cfg_90.uStack_10 = *(uint16_t *)((int)param_2 + 10);
     puVar3 = (uint32_t *)(param_1 + 0x28);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
-    build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
+    prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
     if (*(char *)(param_2 + 4) != '\0') {
       bVar6 = *piVar5 == 2;
       bVar7 = *piVar4 != 2;
@@ -3797,23 +3798,23 @@ int process_exposure_parameter_update(int param_1,int *param_2)
         _cfg_90.uStack_10 = (uint16_t)_cfg_90.uStack_8c;
         puVar2 = (uint32_t *)(param_1 + 0x28);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-        build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
+        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 2, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-        configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),1);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),1);
         _cfg_90.iStack_44 = piVar5[3];
         _cfg_90.iStack_38 = piVar4[3];
         _cfg_90.uStack_26 = *(uint16_t *)(param_2 + 0xc);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-        build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
+        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 2, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-        configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),1);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),1);
       }
     }
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
-    configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),0);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),0);
   }
   return iStack_a4;
 }

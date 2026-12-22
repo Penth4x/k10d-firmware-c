@@ -12650,73 +12650,73 @@
 	.SECTION	FP_105d4dbc, CONST, LOCATE=0x105d4dbc
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4e34, CONST, LOCATE=0x105d4e34
-	.DATA.L	_empty_stub_10503572
+	.DATA.L	_prime_huff_client_stop_noop
 	.SECTION	FP_105d4e3c, CONST, LOCATE=0x105d4e3c
-	.DATA.L	_set_flag_if_param_is_0x20001
+	.DATA.L	_prime_huff_client_on_event
 	.SECTION	FP_105d4e44, CONST, LOCATE=0x105d4e44
-	.DATA.L	_dispatch_event_by_type_10503594
+	.DATA.L	_prime_huff_client_dispatch
 	.SECTION	FP_105d4e54, CONST, LOCATE=0x105d4e54
-	.DATA.L	_cls_105d4e10_delete
+	.DATA.L	_prime_huff_client_delete
 	.SECTION	FP_105d4e5c, CONST, LOCATE=0x105d4e5c
-	.DATA.L	_set_flag_if_param_is_0x20001
+	.DATA.L	_prime_huff_client_on_event
 	.SECTION	FP_105d4e6c, CONST, LOCATE=0x105d4e6c
-	.DATA.L	_cls_105d4e10_delete
+	.DATA.L	_prime_huff_client_delete
 	.SECTION	FP_105d4e74, CONST, LOCATE=0x105d4e74
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4e7c, CONST, LOCATE=0x105d4e7c
-	.DATA.L	_dispatch_event_by_type_10503594
+	.DATA.L	_prime_huff_client_dispatch
 	.SECTION	FP_105d4ea4, CONST, LOCATE=0x105d4ea4
-	.DATA.L	_empty_stub_10503b52
+	.DATA.L	_prime_huff_sched_stop_noop
 	.SECTION	FP_105d4eac, CONST, LOCATE=0x105d4eac
-	.DATA.L	_call_helper_and_write_result
+	.DATA.L	_prime_huff_sched_on_irq
 	.SECTION	FP_105d4ebc, CONST, LOCATE=0x105d4ebc
-	.DATA.L	_cls_105d4e80_delete
+	.DATA.L	_prime_huff_sched_delete
 	.SECTION	FP_105d4ec4, CONST, LOCATE=0x105d4ec4
-	.DATA.L	_call_helper_and_write_result
+	.DATA.L	_prime_huff_sched_on_irq
 	.SECTION	FP_105d4ecc, CONST, LOCATE=0x105d4ecc
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4ed4, CONST, LOCATE=0x105d4ed4
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d4efc, CONST, LOCATE=0x105d4efc
-	.DATA.L	_empty_stub_105040ce
+	.DATA.L	_prime_rescon_client_stop_noop
 	.SECTION	FP_105d4f04, CONST, LOCATE=0x105d4f04
-	.DATA.L	_set_flag_on_param_one
+	.DATA.L	_prime_rescon_client_on_event
 	.SECTION	FP_105d4f0c, CONST, LOCATE=0x105d4f0c
-	.DATA.L	_dispatch_event_by_type_1050411a
+	.DATA.L	_prime_rescon_client_dispatch
 	.SECTION	FP_105d4f1c, CONST, LOCATE=0x105d4f1c
-	.DATA.L	_cls_105d4ed8_delete
+	.DATA.L	_prime_rescon_client_delete
 	.SECTION	FP_105d4f24, CONST, LOCATE=0x105d4f24
-	.DATA.L	_set_flag_on_param_one
+	.DATA.L	_prime_rescon_client_on_event
 	.SECTION	FP_105d4f34, CONST, LOCATE=0x105d4f34
-	.DATA.L	_cls_105d4ed8_delete
+	.DATA.L	_prime_rescon_client_delete
 	.SECTION	FP_105d4f3c, CONST, LOCATE=0x105d4f3c
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d4f44, CONST, LOCATE=0x105d4f44
-	.DATA.L	_dispatch_event_by_type_1050411a
+	.DATA.L	_prime_rescon_client_dispatch
 	.SECTION	FP_105d4fb0, CONST, LOCATE=0x105d4fb0
-	.DATA.L	_cls_105d4f74_delete
+	.DATA.L	_prime_rescon_sched_delete
 	.SECTION	FP_105d4fb8, CONST, LOCATE=0x105d4fb8
-	.DATA.L	_rescon_done_to_events
+	.DATA.L	_prime_rescon_sched_on_irq
 	.SECTION	FP_105d4fc0, CONST, LOCATE=0x105d4fc0
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4fc8, CONST, LOCATE=0x105d4fc8
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d50b8, CONST, LOCATE=0x105d50b8
-	.DATA.L	_empty_stub_10506150
+	.DATA.L	_prime_imgpb_client_stop_noop
 	.SECTION	FP_105d50c0, CONST, LOCATE=0x105d50c0
-	.DATA.L	_set_flag_if_param2_is_0x400002
+	.DATA.L	_prime_imgpb_client_on_event
 	.SECTION	FP_105d50c8, CONST, LOCATE=0x105d50c8
-	.DATA.L	_dispatch_b00001_event
+	.DATA.L	_prime_imgpb_client_dispatch
 	.SECTION	FP_105d50d8, CONST, LOCATE=0x105d50d8
-	.DATA.L	_cls_105d5094_delete
+	.DATA.L	_prime_imgpb_client_delete
 	.SECTION	FP_105d50e0, CONST, LOCATE=0x105d50e0
-	.DATA.L	_set_flag_if_param2_is_0x400002
+	.DATA.L	_prime_imgpb_client_on_event
 	.SECTION	FP_105d50f0, CONST, LOCATE=0x105d50f0
-	.DATA.L	_cls_105d5094_delete
+	.DATA.L	_prime_imgpb_client_delete
 	.SECTION	FP_105d50f8, CONST, LOCATE=0x105d50f8
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d5100, CONST, LOCATE=0x105d5100
-	.DATA.L	_dispatch_b00001_event
+	.DATA.L	_prime_imgpb_client_dispatch
 	.SECTION	FP_105d5128, CONST, LOCATE=0x105d5128
 	.DATA.L	_empty_stub_10506afc
 	.SECTION	FP_105d5130, CONST, LOCATE=0x105d5130

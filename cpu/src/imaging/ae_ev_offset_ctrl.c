@@ -1,10 +1,11 @@
-/* Target #142 Phase A: AeEvOffsetCtrl (266_ae_ev_offset_control) verbatim consolidation (77 -> 1).
+/* Target #183 Phase B: PrimePipelineClients (5 PRIME sched/client classes + 22 CCD DMA helpers; 77 fns).
  * 0x10501e12..0x10506174 consolidated from cpu/src/266_ae_ev_offset_control/.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
 #include "imgp_engine_scheduler.h"
+#include "prime_pipeline_clients.h"
 #include "prime_isp_sub_2820_driver.h"
 #include "event_dispatcher_ops.h"
 #include "prime_isp_sub_28b4_driver.h"
@@ -1193,7 +1194,7 @@ void release_three_resource_groups(int param_1)
   return;
 }
 
-/* @k10d cls_105d4e10_new @ 0x10503458
+/* @k10d prime_huff_client_new @ 0x10503458
  * name: verified (structural evidence: heap_alloc(0x30) when NULL; stores vtable 0x105d4e10; returns param_1)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1203,24 +1204,24 @@ void release_three_resource_groups(int param_1)
  *   VERIFIED: heap_alloc(0x30) when NULL; stores vtable 0x105d4e10; returns param_1
  * @end */
 
-uint32_t * cls_105d4e10_new(uint32_t *param_1)
-
+PrimeHuffCodecClient *prime_huff_client_new(PrimeHuffCodecClient *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x30), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
-    rtos_msg_task_new((RtosMsgTask *)((param_1 + 2)));
-    *param_1 = 0x105d4e10/*ROM*/;
-    param_1[1] = 0x105d4e48/*ROM*/;
-    param_1[6] = 0x105d4e60/*ROM*/;
-    param_1[9] = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 10))));
+  if ((self != (PrimeHuffCodecClient *)0x0) ||
+     (self = (PrimeHuffCodecClient *)heap_alloc((void *)sizeof(PrimeHuffCodecClient)),
+      self != (PrimeHuffCodecClient *)0x0)) {
+    subsystem_base_new(&self->base);
+    state_listener_base_new(&self->listener);
+    rtos_msg_task_new(&self->task);
+    self->base.vtable = 0x105d4e10/*ROM*/;
+    self->listener.vtable = 0x105d4e48/*ROM*/;
+    self->task.task.vtable = 0x105d4e60/*ROM*/;
+    self->sched = (PrimeHuffCodecSched *)0x0;
+    rtos_event_flag_new(&self->event_flag);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d4e10_delete @ 0x105034ca
+/* @k10d prime_huff_client_delete @ 0x105034ca
  * name: verified (structural evidence: stores vtable 0x105d4e10 to *this; heap_free(this) under (param_2 & 1))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1230,25 +1231,24 @@ uint32_t * cls_105d4e10_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d4e10 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105d4e10_delete(cls_105d4e10 *param_1,uint param_2)
-
+void prime_huff_client_delete(PrimeHuffCodecClient *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d4e10 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d4e10/*ROM*/);
-    param_1->field_0x4 = 0x105d4e48/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d4e60/*ROM*/);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x28), 2);
-    rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeHuffCodecClient *)0x0) {
+    self->base.vtable = 0x105d4e10/*ROM*/;
+    self->listener.vtable = 0x105d4e48/*ROM*/;
+    self->task.task.vtable = 0x105d4e60/*ROM*/;
+    rtos_event_flag_delete(&self->event_flag, 2);
+    rtos_msg_task_delete(&self->task, 0);
+    state_listener_base_delete(&self->listener, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d init_object_with_two_helpers_1050353e @ 0x1050353e
+/* @k10d prime_huff_client_init @ 0x1050353e
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1262,15 +1262,14 @@ void cls_105d4e10_delete(cls_105d4e10 *param_1,uint param_2)
  *   initializing two object fields.
  * @end */
 
-uint32_t init_object_with_two_helpers_1050353e(cls_105d4e10 *param_1)
-
+uint32_t prime_huff_client_init(PrimeHuffCodecClient *self)
 {
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x28), 0);
-  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xf,0x1000,4);
+  rtos_event_flag_create_auto(&self->event_flag, 0);
+  rtos_task_alloc_and_create(&self->task.task, 0xf, 0x1000, 4);
   return 1;
 }
 
-/* @k10d return_true_stub_1050356e @ 0x1050356e
+/* @k10d prime_huff_client_start @ 0x1050356e
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1281,47 +1280,46 @@ uint32_t init_object_with_two_helpers_1050353e(cls_105d4e10 *param_1)
  *   memory accesses or state modifications occur.
  * @end */
 
-uint32_t return_true_stub_1050356e(void)
+uint32_t prime_huff_client_start(void)
 
 {
   return 1;
 }
 
-/* @k10d empty_stub_10503572 @ 0x10503572
+/* @k10d prime_huff_client_stop_noop @ 0x10503572
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
  * unit: 266_ae_ev_offset_control (address-natural: after return_true_stub_1050356e 0x1050356e)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10503572(uint32_t param_1)
+uint32_t prime_huff_client_stop_noop(uint32_t self_raw)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self_raw;
 }
 
-/* @k10d set_flag_if_param_is_0x20001 @ 0x10503574
+/* @k10d prime_huff_client_on_event @ 0x10503574
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-uint32_t set_flag_if_param_is_0x20001(cls_105d4e10 *param_1,int param_2)
-
+uint32_t prime_huff_client_on_event(PrimeHuffCodecClient *self, int event_id)
 {
-  if (param_2 == 0x20001) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x28), 0x1);
+  if (event_id == 0x20001) {
+    rtos_event_flag_set(&self->event_flag, 0x1);
   }
   return 0;
 }
 
-/* @k10d dispatch_event_by_type_10503594 @ 0x10503594
+/* @k10d prime_huff_client_dispatch @ 0x10503594
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
  *   Dispatches an event object based on its type field, calling virtual handlers and
  *   updating state fields.
  * summary:
- *   Checks the type field at param_2[2] (1, 2, or 3) to determine the action. For types 1
+ *   Checks the type field at msg[2] (1, 2, or 3) to determine the action. For types 1
  *   and 2, it initializes a local structure, calls helper functions to update state, and
  *   writes results back to the event object. For all types, it invokes a virtual method
  *   (slot 2) on the event object with the type as an argument. The function uses a mutex-
@@ -1332,7 +1330,7 @@ uint32_t set_flag_if_param_is_0x20001(cls_105d4e10 *param_1,int param_2)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
+void prime_huff_client_dispatch(PrimeHuffCodecClient *self, int *msg)
 
 {
   struct {
@@ -1423,13 +1421,13 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
   } _cfg_b4;
   int iVar1;
   uint32_t uVar2;
-  uint32_t *puVar3;
+  RtosEventFlag *eflg;
   uint16_t *puVar4;
-  if (param_2 != (int *)0x0) {
-    iVar1 = param_2[2];
+  if (msg != (int *)0x0) {
+    iVar1 = msg[2];
     if (iVar1 == 1) {
-      puVar4 = (uint16_t *)param_2[1];
-      alloc_and_zero_struct_1050398a(&_cfg_b4.uStack_b4);
+      puVar4 = (uint16_t *)msg[1];
+      prime_huff_job_cfg_new(&_cfg_b4.uStack_b4);
       _cfg_b4.uStack_70 = 0;
       _cfg_b4.uStack_6c = 0;
       _cfg_b4.uStack_68 = 0;
@@ -1439,12 +1437,12 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
       _cfg_b4.uStack_80 = puVar4[0x1a];
       _cfg_b4.uStack_7e = puVar4[0x1b];
       _cfg_b4.uStack_7c = *(uint32_t *)(puVar4 + 0x1c);
-      puVar3 = &param_1->field_0x28;
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
-      configure_device_from_params_10503b80(param_1->field_0x24,(int)&param_1->field_0x4,&_cfg_b4.uStack_b4);
-      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
-      call_two_helpers_on_struct_10503d44(param_1->field_0x24);
+      eflg = &self->event_flag;
+      rtos_event_flag_clear(eflg, 1);
+      prime_huff_sched_start_encode(self->sched, &self->listener, &_cfg_b4.uStack_b4);
+      rtos_event_flag_wait_or(eflg, 1, &_cfg_b4.uStack_c, _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear(eflg, 1);
+      prime_huff_sched_stop(self->sched);
       *puVar4 = _cfg_b4.uStack_b4;
       puVar4[1] = _cfg_b4.uStack_b2;
       puVar4[2] = _cfg_b4.uStack_b0;
@@ -1477,9 +1475,9 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
       *(uint8_t *)(puVar4 + 0x18) = _cfg_b4.uStack_84;
       *(uint8_t *)((int)puVar4 + 0x31) = _cfg_b4.uStack_83;
       *(uint8_t *)(puVar4 + 0x19) = _cfg_b4.uStack_82;
-      uVar2 = call_subroutine_at_offset_c(param_1->field_0x24);
+      uVar2 = prime_huff_sched_get_out_bytes(self->sched);
       *(uint32_t *)(puVar4 + 0x22) = uVar2;
-      iVar1 = clamp_status_to_range(param_1->field_0x24);
+      iVar1 = prime_huff_sched_get_status(self->sched);
       if (iVar1 == 0) {
         uVar2 = 0;
       }
@@ -1496,13 +1494,13 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
         }
       }
       *(uint32_t *)(puVar4 + 0x24) = uVar2;
-      iVar1 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar1))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar1))[2].adj,1,param_2[3]);
-      free_if_flag_set_10503a22(&_cfg_b4.uStack_b4,2);
+      iVar1 = *(int *)*msg;
+      (((vtbl_entry*)(iVar1))[2].fn)(*msg + (int)((vtbl_entry*)(iVar1))[2].adj,1,msg[3]);
+      prime_huff_job_cfg_delete(&_cfg_b4.uStack_b4,2);
     }
     else if (iVar1 == 2) {
-      puVar4 = (uint16_t *)param_2[1];
-      alloc_and_zero_struct_1050398a(&_cfg_b4.uStack_60);
+      puVar4 = (uint16_t *)msg[1];
+      prime_huff_job_cfg_new(&_cfg_b4.uStack_60);
       _cfg_b4.uStack_1c = 0;
       _cfg_b4.uStack_18 = 0;
       _cfg_b4.uStack_14 = 0;
@@ -1544,15 +1542,15 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
       _cfg_b4.uStack_30 = *(uint8_t *)(puVar4 + 0x18);
       _cfg_b4.uStack_2f = *(uint8_t *)((int)puVar4 + 0x31);
       _cfg_b4.uStack_2e = *(uint8_t *)(puVar4 + 0x19);
-      puVar3 = &param_1->field_0x28;
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
-      configure_device_from_params_10503c40(param_1->field_0x24,(int)&param_1->field_0x4,&_cfg_b4.uStack_60);
-      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
-      call_two_helpers_on_struct_10503d44(param_1->field_0x24);
-      uVar2 = call_subroutine_at_offset_c(param_1->field_0x24);
+      eflg = &self->event_flag;
+      rtos_event_flag_clear(eflg, 1);
+      prime_huff_sched_start_decode(self->sched, &self->listener, &_cfg_b4.uStack_60);
+      rtos_event_flag_wait_or(eflg, 1, &_cfg_b4.uStack_c, _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear(eflg, 1);
+      prime_huff_sched_stop(self->sched);
+      uVar2 = prime_huff_sched_get_out_bytes(self->sched);
       *(uint32_t *)(puVar4 + 0x22) = uVar2;
-      iVar1 = clamp_status_to_range(param_1->field_0x24);
+      iVar1 = prime_huff_sched_get_status(self->sched);
       if (iVar1 == 0) {
         uVar2 = 0;
       }
@@ -1569,24 +1567,24 @@ void dispatch_event_by_type_10503594(cls_105d4e10 *param_1,int *param_2)
         }
       }
       *(uint32_t *)(puVar4 + 0x24) = uVar2;
-      iVar1 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar1))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar1))[2].adj,2,param_2[3]);
-      free_if_flag_set_10503a22(&_cfg_b4.uStack_60,2);
+      iVar1 = *(int *)*msg;
+      (((vtbl_entry*)(iVar1))[2].fn)(*msg + (int)((vtbl_entry*)(iVar1))[2].adj,2,msg[3]);
+      prime_huff_job_cfg_delete(&_cfg_b4.uStack_60,2);
     }
     else if (iVar1 == 3) {
-      iVar1 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar1))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar1))[2].adj,3,param_2[3]);
+      iVar1 = *(int *)*msg;
+      (((vtbl_entry*)(iVar1))[2].fn)(*msg + (int)((vtbl_entry*)(iVar1))[2].adj,3,msg[3]);
     }
   }
   return;
 }
 
-/* @k10d alloc_and_zero_struct_1050398a @ 0x1050398a
+/* @k10d prime_huff_job_cfg_new @ 0x1050398a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-void alloc_and_zero_struct_1050398a(uint16_t *param_1)
+void prime_huff_job_cfg_new(uint16_t *param_1)
 
 {
   if ((param_1 != (uint16_t *)0x0) ||
@@ -1627,12 +1625,12 @@ void alloc_and_zero_struct_1050398a(uint16_t *param_1)
   return;
 }
 
-/* @k10d free_if_flag_set_10503a22 @ 0x10503a22
+/* @k10d prime_huff_job_cfg_delete @ 0x10503a22
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-void free_if_flag_set_10503a22(void *param_1,uint param_2)
+void prime_huff_job_cfg_delete(void *param_1, uint32_t param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {
@@ -1641,7 +1639,7 @@ void free_if_flag_set_10503a22(void *param_1,uint param_2)
   return;
 }
 
-/* @k10d cls_105d4e80_new @ 0x10503a3a
+/* @k10d prime_huff_sched_new @ 0x10503a3a
  * name: verified (structural evidence: heap_alloc(0x2c) when NULL; stores vtable 0x105d4e80; returns param_1)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1651,23 +1649,23 @@ void free_if_flag_set_10503a22(void *param_1,uint param_2)
  *   VERIFIED: heap_alloc(0x2c) when NULL; stores vtable 0x105d4e80; returns param_1
  * @end */
 
-uint32_t * cls_105d4e80_new(uint32_t *param_1)
-
+PrimeHuffCodecSched *prime_huff_sched_new(PrimeHuffCodecSched *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x2c), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    irq_source_slot_new((IrqSourceSlot *)((param_1 + 1)));
-    *param_1 = 0x105d4e80/*ROM*/;
-    param_1[1] = 0x105d4eb0/*ROM*/;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)((param_1 + 5)));
+  if ((self != (PrimeHuffCodecSched *)0x0) ||
+     (self = (PrimeHuffCodecSched *)heap_alloc((void *)sizeof(PrimeHuffCodecSched)),
+      self != (PrimeHuffCodecSched *)0x0)) {
+    subsystem_base_new(&self->base);
+    irq_source_slot_new(&self->irq_slot);
+    self->base.vtable = 0x105d4e80/*ROM*/;
+    self->irq_slot.vtable = 0x105d4eb0/*ROM*/;
+    self->drv = (PrimeIspSub27a8Driver *)0x0;
+    self->irq_mux = (void *)0x0;
+    async_listener_slot_new(&self->slot);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d4e80_delete @ 0x10503a9a
+/* @k10d prime_huff_sched_delete @ 0x10503a9a
  * name: verified (structural evidence: stores vtable 0x105d4e80 to *this; heap_free(this) under (param_2 & 1))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1677,25 +1675,22 @@ uint32_t * cls_105d4e80_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d4e80 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-/* WARNING: Struct "cls_105d4e80": ignoring multiple overlapping fields */
-
-void cls_105d4e80_delete(cls_105d4e80 *param_1,uint param_2)
-
+void prime_huff_sched_delete(PrimeHuffCodecSched *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d4e80 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d4e80/*ROM*/);
-    ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)((void *)0x105d4eb0/*ROM*/);
-    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x14,2);
-    irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x4,0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeHuffCodecSched *)0x0) {
+    self->base.vtable = 0x105d4e80/*ROM*/;
+    self->irq_slot.vtable = 0x105d4eb0/*ROM*/;
+    async_listener_slot_delete(&self->slot, 2);
+    irq_source_slot_delete(&self->irq_slot, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d dispatch_event_to_object_10503af6 @ 0x10503af6
+/* @k10d prime_huff_sched_init @ 0x10503af6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1708,50 +1703,46 @@ void cls_105d4e80_delete(cls_105d4e80 *param_1,uint param_2)
  *   forward_three_args_to_helper_10459edc with a pointer to offset 0x18 and returns 1.
  * @end */
 
-/* WARNING: Struct "cls_105d4e80": ignoring multiple overlapping fields */
-
-uint32_t dispatch_event_to_object_10503af6(cls_105d4e80 *param_1)
-
+uint32_t prime_huff_sched_init(PrimeHuffCodecSched *self)
 {
-  void *pvVar1;
-  void *puVar2;
-  int iVar3;
-  
-  pvVar1 = (void *)service_registry_get_instance();
-  puVar2 = (void *)service_registry_lookup(pvVar1,0xca);
-  ((uint32_t *)&(param_1->field_0x4))[2] = (uint32_t)(puVar2);
-  puVar2 = (void *)(((uint32_t *)&(param_1->field_0x4))[3]);
-  iVar3 = *(int *)((char*)puVar2 + 4);
-  (((vtbl_entry*)(iVar3))[3].fn)((char*)puVar2 + ((vtbl_entry*)(iVar3))[3].adj + 4,&param_1->field_0x4,0x80000013/*SDRAM*/);
-  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x14))[1]), 1, 1);
+  void *reg;
+  void *mux;
+  int vtbl;
+
+  reg = (void *)service_registry_get_instance();
+  self->drv = (PrimeIspSub27a8Driver *)(uintptr_t)service_registry_lookup(reg, 0xca);
+  mux = self->irq_mux;
+  vtbl = *(int *)((char *)mux + 4);
+  (((vtbl_entry *)(vtbl))[3].fn)((char *)mux + ((vtbl_entry *)(vtbl))[3].adj + 4, &self->irq_slot, 0x80000013/*SDRAM*/);
+  rtos_semaphore_create_auto(&self->slot.sem, 1, 1);
   return 1;
 }
 
-/* @k10d return_constant_one_10503b4e @ 0x10503b4e
+/* @k10d prime_huff_sched_start @ 0x10503b4e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-uint32_t return_constant_one_10503b4e(void)
+uint32_t prime_huff_sched_start(void)
 
 {
   return 1;
 }
 
-/* @k10d empty_stub_10503b52 @ 0x10503b52
+/* @k10d prime_huff_sched_stop_noop @ 0x10503b52
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
  * unit: 266_ae_ev_offset_control (address-natural: after return_constant_one_10503b4e 0x10503b4e)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10503b52(uint32_t param_1)
+uint32_t prime_huff_sched_stop_noop(uint32_t self_raw)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self_raw;
 }
 
-/* @k10d call_helper_and_write_result @ 0x10503b54
+/* @k10d prime_huff_sched_on_irq @ 0x10503b54
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1764,67 +1755,62 @@ uint32_t empty_stub_10503b52(uint32_t param_1)
  *   not determinable from the provided information.
  * @end */
 
-/* WARNING: Struct "cls_105d4e80": ignoring multiple overlapping fields */
-
-uint32_t call_helper_and_write_result(cls_105d4e80 *param_1,int param_2)
-
+uint32_t prime_huff_sched_on_irq(PrimeHuffCodecSched *self, int irq_id)
 {
-  uint32_t uVar1;
-  
-  if (param_2 == -0x7fffffed) {
-    uVar1 = clamp_status_to_range((int)param_1);
-    async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x14,0x20001,uVar1);
+  uint32_t status;
+
+  if (irq_id == -0x7fffffed) {
+    status = prime_huff_sched_get_status(self);
+    async_listener_slot_notify(&self->slot, 0x20001, status);
   }
   return 0;
 }
 
-/* @k10d configure_device_from_params_10503b80 @ 0x10503b80
+/* @k10d prime_huff_sched_start_encode @ 0x10503b80
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-void configure_device_from_params_10503b80(int param_1,int param_2,void *param_3)
-
+void prime_huff_sched_start_encode(PrimeHuffCodecSched *self, void *listener, void *cfg)
 {
-  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),(void *)param_2);
-  prime_isp_sub27a8_set_reset((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
-  prime_isp_sub27a8_set_reset((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
-  prime_isp_sub27a8_set_direction((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
-  prime_isp_sub27a8_set_width((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x34)));
-  prime_isp_sub27a8_set_height((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x36)));
-  prime_isp_sub27a8_set_src_addr((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x38)));
-  prime_isp_sub27a8_set_dst_addr((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x3c)));
-  prime_isp_sub27a8_set_max_bytes((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x40)));
-  populate_param_block_and_call_driver(param_1,param_3,*(uint8_t *)((int)param_3 + 0x50));
-  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7fffffed,1);
-  prime_isp_sub27a8_set_mode_bits((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short)(1));
+  async_listener_slot_attach(&self->slot, listener);
+  prime_isp_sub27a8_set_reset(self->drv, 1);
+  prime_isp_sub27a8_set_reset(self->drv, 0);
+  prime_isp_sub27a8_set_direction(self->drv, 1);
+  prime_isp_sub27a8_set_width(self->drv, *(uint16_t *)((char *)cfg + 0x34));
+  prime_isp_sub27a8_set_height(self->drv, *(uint16_t *)((char *)cfg + 0x36));
+  prime_isp_sub27a8_set_src_addr(self->drv, *(uint32_t *)((char *)cfg + 0x38));
+  prime_isp_sub27a8_set_dst_addr(self->drv, *(uint32_t *)((char *)cfg + 0x3c));
+  prime_isp_sub27a8_set_max_bytes(self->drv, *(uint32_t *)((char *)cfg + 0x40));
+  prime_huff_sched_load_tables(self, (uint16_t *)cfg, *(uint8_t *)((char *)cfg + 0x50));
+  aeev_set_irq_enable_bit((int)(uintptr_t)self->irq_mux, -0x7fffffed, 1);
+  prime_isp_sub27a8_set_mode_bits(self->drv, (short)1);
   return;
 }
 
-/* @k10d configure_device_from_params_10503c40 @ 0x10503c40
+/* @k10d prime_huff_sched_start_decode @ 0x10503c40
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-void configure_device_from_params_10503c40(int param_1,int param_2,void *param_3)
-
+void prime_huff_sched_start_decode(PrimeHuffCodecSched *self, void *listener, void *cfg)
 {
-  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),(void *)param_2);
-  prime_isp_sub27a8_set_reset((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
-  prime_isp_sub27a8_set_reset((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
-  prime_isp_sub27a8_set_direction((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
-  prime_isp_sub27a8_set_width((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x34)));
-  prime_isp_sub27a8_set_height((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*(uint16_t *)((int)param_3 + 0x36)));
-  prime_isp_sub27a8_set_src_addr((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x38)));
-  prime_isp_sub27a8_set_dst_addr((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x3c)));
-  prime_isp_sub27a8_set_max_bytes((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (uint)(*(uint32_t *)((int)param_3 + 0x40)));
-  populate_param_block_and_call_driver(param_1,param_3,*(uint8_t *)((int)param_3 + 0x50));
-  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7fffffed,1);
-  prime_isp_sub27a8_set_mode_bits((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short)(1));
+  async_listener_slot_attach(&self->slot, listener);
+  prime_isp_sub27a8_set_reset(self->drv, 1);
+  prime_isp_sub27a8_set_reset(self->drv, 0);
+  prime_isp_sub27a8_set_direction(self->drv, 0);
+  prime_isp_sub27a8_set_width(self->drv, *(uint16_t *)((char *)cfg + 0x34));
+  prime_isp_sub27a8_set_height(self->drv, *(uint16_t *)((char *)cfg + 0x36));
+  prime_isp_sub27a8_set_src_addr(self->drv, *(uint32_t *)((char *)cfg + 0x38));
+  prime_isp_sub27a8_set_dst_addr(self->drv, *(uint32_t *)((char *)cfg + 0x3c));
+  prime_isp_sub27a8_set_max_bytes(self->drv, *(uint32_t *)((char *)cfg + 0x40));
+  prime_huff_sched_load_tables(self, (uint16_t *)cfg, *(uint8_t *)((char *)cfg + 0x50));
+  aeev_set_irq_enable_bit((int)(uintptr_t)self->irq_mux, -0x7fffffed, 1);
+  prime_isp_sub27a8_set_mode_bits(self->drv, (short)1);
   return;
 }
 
-/* @k10d call_subroutine_at_offset_c @ 0x10503d00
+/* @k10d prime_huff_sched_get_out_bytes @ 0x10503d00
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1835,16 +1821,12 @@ void configure_device_from_params_10503c40(int param_1,int param_2,void *param_3
  *   are visible in the pseudocode.
  * @end */
 
-uint32_t call_subroutine_at_offset_c(int param_1)
-
+uint32_t prime_huff_sched_get_out_bytes(PrimeHuffCodecSched *self)
 {
-  uint32_t uVar1;
-  
-  uVar1 = prime_isp_sub27a8_get_out_bytes((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
-  return uVar1;
+  return prime_isp_sub27a8_get_out_bytes(self->drv);
 }
 
-/* @k10d clamp_status_to_range @ 0x10503d12
+/* @k10d prime_huff_sched_get_status @ 0x10503d12
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1856,13 +1838,12 @@ uint32_t call_subroutine_at_offset_c(int param_1)
  *   caller context is unknown, so the specific camera subsystem is not determinable.
  * @end */
 
-uint32_t clamp_status_to_range(int param_1)
-
+uint32_t prime_huff_sched_get_status(PrimeHuffCodecSched *self)
 {
   int iVar1;
   uint32_t uVar2;
-  
-  iVar1 = prime_isp_sub27a8_get_status((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
+
+  iVar1 = prime_isp_sub27a8_get_status(self->drv);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
@@ -1881,7 +1862,7 @@ uint32_t clamp_status_to_range(int param_1)
   return uVar2;
 }
 
-/* @k10d call_two_helpers_on_struct_10503d44 @ 0x10503d44
+/* @k10d prime_huff_sched_stop @ 0x10503d44
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1895,15 +1876,14 @@ uint32_t clamp_status_to_range(int param_1)
  *   layout are not provided, so the subsystem cannot be determined.
  * @end */
 
-void call_two_helpers_on_struct_10503d44(int param_1)
-
+void prime_huff_sched_stop(PrimeHuffCodecSched *self)
 {
-  prime_isp_sub27a8_set_mode_bits((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short)(0));
-  async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
+  prime_isp_sub27a8_set_mode_bits(self->drv, (short)0);
+  async_listener_slot_detach(&self->slot);
   return;
 }
 
-/* @k10d populate_param_block_and_call_driver @ 0x10503d6a
+/* @k10d prime_huff_sched_load_tables @ 0x10503d6a
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -1917,7 +1897,7 @@ void call_two_helpers_on_struct_10503d44(int param_1)
  *   an object pointer from param_1 and the populated parameter block.
  * @end */
 
-void populate_param_block_and_call_driver(int param_1,ushort *param_2,int param_3)
+void prime_huff_sched_load_tables(PrimeHuffCodecSched *self, uint16_t *param_2, int param_3)
 
 {
   struct {
@@ -2025,12 +2005,12 @@ void populate_param_block_and_call_driver(int param_1,ushort *param_2,int param_
   if (0x3ff < *param_2) {
     *param_2 = 0;
   }
-  prime_isp_sub27a8_set_table_cfg((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (ushort)(*param_2));
-  prime_isp_sub27a8_set_huff_table((PrimeIspSub27a8Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short *)(&_cfg_3c.uStack_3c));
+  prime_isp_sub27a8_set_table_cfg(self->drv, *param_2);
+  prime_isp_sub27a8_set_huff_table(self->drv, (short *)(&_cfg_3c.uStack_3c));
   return;
 }
 
-/* @k10d cls_105d4ed8_new @ 0x10503f98
+/* @k10d prime_rescon_client_new @ 0x10503f98
  * name: verified (structural evidence: heap_alloc(0x34) when NULL; stores vtable 0x105d4ed8; returns param_1)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2040,25 +2020,25 @@ void populate_param_block_and_call_driver(int param_1,ushort *param_2,int param_
  *   VERIFIED: heap_alloc(0x34) when NULL; stores vtable 0x105d4ed8; returns param_1
  * @end */
 
-uint32_t * cls_105d4ed8_new(uint32_t *param_1)
-
+PrimeResconClient *prime_rescon_client_new(PrimeResconClient *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x34), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
-    rtos_msg_task_new((RtosMsgTask *)((param_1 + 2)));
-    *param_1 = 0x105d4ed8/*ROM*/;
-    param_1[1] = 0x105d4f10/*ROM*/;
-    param_1[6] = 0x105d4f28/*ROM*/;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 0xb))));
+  if ((self != (PrimeResconClient *)0x0) ||
+     (self = (PrimeResconClient *)heap_alloc((void *)sizeof(PrimeResconClient)),
+      self != (PrimeResconClient *)0x0)) {
+    subsystem_base_new(&self->base);
+    state_listener_base_new(&self->listener);
+    rtos_msg_task_new(&self->task);
+    self->base.vtable = 0x105d4ed8/*ROM*/;
+    self->listener.vtable = 0x105d4f10/*ROM*/;
+    self->task.task.vtable = 0x105d4f28/*ROM*/;
+    self->rescon_sched = (PrimeResconSched *)0x0;
+    self->imgp_sched = (ImgpEngineScheduler *)0x0;
+    rtos_event_flag_new(&self->event_flag);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d4ed8_delete @ 0x1050400e
+/* @k10d prime_rescon_client_delete @ 0x1050400e
  * name: verified (structural evidence: stores vtable 0x105d4ed8 to *this; heap_free(this) under (param_2 & 1))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2068,25 +2048,24 @@ uint32_t * cls_105d4ed8_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d4ed8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105d4ed8_delete(cls_105d4ed8 *param_1,uint param_2)
-
+void prime_rescon_client_delete(PrimeResconClient *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d4ed8 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d4ed8/*ROM*/);
-    param_1->field_0x4 = 0x105d4f10/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d4f28/*ROM*/);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x2c), 2);
-    rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeResconClient *)0x0) {
+    self->base.vtable = 0x105d4ed8/*ROM*/;
+    self->listener.vtable = 0x105d4f10/*ROM*/;
+    self->task.task.vtable = 0x105d4f28/*ROM*/;
+    rtos_event_flag_delete(&self->event_flag, 2);
+    rtos_msg_task_delete(&self->task, 0);
+    state_listener_base_delete(&self->listener, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d init_object_subfields_10504082 @ 0x10504082
+/* @k10d prime_rescon_client_init @ 0x10504082
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2099,15 +2078,14 @@ void cls_105d4ed8_delete(cls_105d4ed8 *param_1,uint param_2)
  *   callees and the object fields are not determinable from the provided information.
  * @end */
 
-uint32_t init_object_subfields_10504082(cls_105d4ed8 *param_1)
-
+uint32_t prime_rescon_client_init(PrimeResconClient *self)
 {
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x2c), 0);
-  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xf,0x1000,4);
+  rtos_event_flag_create_auto(&self->event_flag, 0);
+  rtos_task_alloc_and_create(&self->task.task, 0xf, 0x1000, 4);
   return 1;
 }
 
-/* @k10d send_message_id_13 @ 0x105040b2
+/* @k10d prime_rescon_client_start @ 0x105040b2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2119,7 +2097,7 @@ uint32_t init_object_subfields_10504082(cls_105d4ed8 *param_1)
  *   unnamed callees.
  * @end */
 
-uint32_t send_message_id_13(void)
+uint32_t prime_rescon_client_start(void)
 
 {
   void *pvVar1;
@@ -2129,20 +2107,20 @@ uint32_t send_message_id_13(void)
   return 1;
 }
 
-/* @k10d empty_stub_105040ce @ 0x105040ce
+/* @k10d prime_rescon_client_stop_noop @ 0x105040ce
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
  * unit: 266_ae_ev_offset_control (address-natural: after send_message_id_13 0x105040b2)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_105040ce(uint32_t param_1)
+uint32_t prime_rescon_client_stop_noop(uint32_t self_raw)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self_raw;
 }
 
-/* @k10d set_flag_on_param_one @ 0x105040d0
+/* @k10d prime_rescon_client_on_event @ 0x105040d0
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2154,26 +2132,26 @@ uint32_t empty_stub_105040ce(uint32_t param_1)
  *   of the flag or the object structure is not determinable from the pseudocode alone.
  * @end */
 
-uint32_t set_flag_on_param_one(cls_105d4ed8 *param_1,int param_2)
+uint32_t prime_rescon_client_on_event(PrimeResconClient *self, int event_id)
 {
   uint32_t bit;
 
-  if (param_2 == 0x300001) bit = 1;
-  else if (param_2 == 0x300002) bit = 2;
-  else if (param_2 == 0x400001) bit = 4;
+  if (event_id == 0x300001) bit = 1;
+  else if (event_id == 0x300002) bit = 2;
+  else if (event_id == 0x400001) bit = 4;
   else return 0;
-  rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x2c), bit);
+  rtos_event_flag_set(&self->event_flag, bit);
   return 0;
 }
 
-/* @k10d dispatch_event_by_type_1050411a @ 0x1050411a
+/* @k10d prime_rescon_client_dispatch @ 0x1050411a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
  *   Dispatches an event object based on its type field, calling type-specific handlers and
  *   notifying the source.
  * summary:
- *   The function checks param_2[2] for values 0x700001 through 0x700004 and executes a
+ *   The function checks msg[2] for values 0x700001 through 0x700004 and executes a
  *   corresponding block of code. For 0x700003, it performs a complex sequence involving
  *   multiple helper calls (build_and_send_two_param_blocks_105044a6,
  *   send_three_mmio_blocks_10504ad2, compute_centered_range_bounds) and virtual method
@@ -2185,7 +2163,7 @@ uint32_t set_flag_on_param_one(cls_105d4ed8 *param_1,int param_2)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
+void prime_rescon_client_dispatch(PrimeResconClient *self, int *msg)
 
 {
   struct {
@@ -2220,9 +2198,9 @@ void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
   int *piVar11;
   uint32_t auStack_58[1];   /* grown: written through an alias up to +4 */
   piVar11 = (int *)auStack_58;
-  if (param_2 != (int *)0x0) {
-    if (param_2[2] == 0x700003) {
-      puVar6 = (uint32_t *)param_2[1];
+  if (msg != (int *)0x0) {
+    if (msg[2] == 0x700003) {
+      puVar6 = (uint32_t *)msg[1];
       piVar8 = (int *)*puVar6;
       piVar9 = (int *)puVar6[1];
       piVar7 = (int *)puVar6[2];
@@ -2231,15 +2209,15 @@ void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
       update_camera_state_flags(pvVar4,0xd,1);
       if (*(char *)(puVar6 + 4) != '\0') {
         *(uint8_t *)((int)piVar11 + 3) = 1;
-        build_and_send_two_param_blocks_105044a6((int)param_1,piVar8,piVar9,0,*(uint8_t *)((int)piVar11 + 3));
+        prime_rescon_client_run_dual_split(self,piVar8,piVar9,0,*(uint8_t *)((int)piVar11 + 3));
       }
-      iVar3 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x700004,param_2[3]);
+      iVar3 = *(int *)*msg;
+      (((vtbl_entry*)(iVar3))[2].fn)(*msg + (int)((vtbl_entry*)(iVar3))[2].adj,0x700004,msg[3]);
       pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
       update_camera_state_flags(pvVar4,0xd,2);
       if (*(char *)((int)puVar6 + 0x11) != '\0') {
         *(uint16_t *)((int)piVar11 + 2) = 0x80;
-        send_three_mmio_blocks_10504ad2((int)param_1,(int)piVar7,4,0x80,*(uint16_t *)((int)piVar11 + 2));
+        prime_rescon_client_run_fill_3ch(self,(int)piVar7,4,0x80,*(uint16_t *)((int)piVar11 + 2));
         _cfg_30.iStack_2c = 0;
         _cfg_30.iStack_28 = 0;
         _cfg_30.iStack_24 = 0;
@@ -2267,11 +2245,11 @@ void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
           piVar5 = piVar9;
         }
         *(uint8_t *)((int)piVar11 + 3) = 1;
-        build_and_send_two_param_blocks_105044a6((int)param_1,piVar5,&_cfg_30.iStack_30,0,*(uint8_t *)((int)piVar11 + 3));
-        send_three_parameter_blocks((int)param_1,&_cfg_30.iStack_30,(int)&_cfg_30.iStack_30);
+        prime_rescon_client_run_dual_split(self,piVar5,&_cfg_30.iStack_30,0,*(uint8_t *)((int)piVar11 + 3));
+        prime_rescon_client_run_triple(self,&_cfg_30.iStack_30,(int)&_cfg_30.iStack_30);
       }
-      iVar3 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x700005,param_2[3]);
+      iVar3 = *(int *)*msg;
+      (((vtbl_entry*)(iVar3))[2].fn)(*msg + (int)((vtbl_entry*)(iVar3))[2].adj,0x700005,msg[3]);
       pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
       update_camera_state_flags(pvVar4,0xd,3);
       if (*(char *)((int)puVar6 + 0x12) != '\0') {
@@ -2286,47 +2264,46 @@ void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
           *(uint8_t *)((int)piVar11 + 3) = 1;
           piVar8 = piVar7;
         }
-        build_and_send_two_param_blocks_105044a6((int)param_1,piVar8,piVar10,0,*(uint8_t *)((int)piVar11 + 3));
+        prime_rescon_client_run_dual_split(self,piVar8,piVar10,0,*(uint8_t *)((int)piVar11 + 3));
         pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
         update_camera_state_flags(pvVar4,0xd,4);
         if (*(char *)(puVar6 + 6) != '\0') {
-          build_and_send_command_packet_10504730((int)param_1,piVar10,puVar6[5]);
+          prime_rescon_client_run_single(self,piVar10,puVar6[5]);
         }
       }
       if (*(char *)(puVar6 + 8) != '\0') {
-        send_three_mmio_blocks_10504c18((int)(param_1),(int)(puVar6[2]),(int)(puVar6[7]));
+        prime_rescon_client_run_blit_3ch(self,(int)(puVar6[2]),(int)(puVar6[7]));
       }
-      iVar3 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x700003,param_2[3]);
+      iVar3 = *(int *)*msg;
+      (((vtbl_entry*)(iVar3))[2].fn)(*msg + (int)((vtbl_entry*)(iVar3))[2].adj,0x700003,msg[3]);
       pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
       update_camera_state_flags(pvVar4,0xd,0);
     }
-    else if (param_2[2] == 0x700001) {
-      iVar3 = param_2[1];
-      puVar6 = &param_1->field_0x2c;
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
-      build_sensor_readout_params((int)(param_1->field_0x24),(int)(0),(void *)(&param_1->field_0x4),(int *)(iVar3));
-      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar6), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
-      configure_timer_channel_state(param_1->field_0x24,0);
-      iVar3 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x700001,param_2[3]);
+    else if (msg[2] == 0x700001) {
+      iVar3 = msg[1];
+      rtos_event_flag_clear(&self->event_flag, 1);
+      prime_rescon_sched_start_resize(self->rescon_sched, 0, &self->listener, (int *)iVar3);
+      rtos_event_flag_wait_or(&self->event_flag, 1, &_cfg_11.uStack_10, _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear(&self->event_flag, 1);
+      prime_rescon_sched_stop_ch(self->rescon_sched, 0);
+      iVar3 = *(int *)*msg;
+      (((vtbl_entry*)(iVar3))[2].fn)(*msg + (int)((vtbl_entry*)(iVar3))[2].adj,0x700001,msg[3]);
     }
-    else if (param_2[2] == 0x700002) {
-      build_and_send_two_param_blocks_105044a6((int)param_1,*(int **)param_2[1],(int *)((uint32_t *)param_2[1])[1],0,0);
-      iVar3 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x700002,param_2[3]);
+    else if (msg[2] == 0x700002) {
+      prime_rescon_client_run_dual_split(self,*(int **)msg[1],(int *)((uint32_t *)msg[1])[1],0,0);
+      iVar3 = *(int *)*msg;
+      (((vtbl_entry*)(iVar3))[2].fn)(*msg + (int)((vtbl_entry*)(iVar3))[2].adj,0x700002,msg[3]);
     }
-    else if (param_2[2] == 0x700004) {
-      build_and_send_command_packet_10504730((int)param_1,*(void **)param_2[1],((uint32_t *)param_2[1])[1]);
-      iVar3 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar3))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar3))[2].adj,0x700006,param_2[3]);
+    else if (msg[2] == 0x700004) {
+      prime_rescon_client_run_single(self,*(void **)msg[1],((uint32_t *)msg[1])[1]);
+      iVar3 = *(int *)*msg;
+      (((vtbl_entry*)(iVar3))[2].fn)(*msg + (int)((vtbl_entry*)(iVar3))[2].adj,0x700006,msg[3]);
     }
   }
   return;
 }
 
-/* @k10d build_and_send_two_param_blocks_105044a6 @ 0x105044a6
+/* @k10d prime_rescon_client_run_dual_split @ 0x105044a6
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2343,7 +2320,7 @@ void dispatch_event_by_type_1050411a(cls_105d4ed8 *param_1,int *param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void build_and_send_two_param_blocks_105044a6(int param_1,int *param_2,int *param_3,int param_4,uint8_t param_5)
+void prime_rescon_client_run_dual_split(PrimeResconClient *self, int *param_2, int *param_3, int param_4, uint8_t param_5)
 
 {
   struct {
@@ -2399,8 +2376,8 @@ void build_and_send_two_param_blocks_105044a6(int param_1,int *param_2,int *para
     uint16_t uStack_10;
     uint32_t uStack_c;
   } _cfg_84;
-  int iVar1;
-  uint32_t *puVar2;
+  StateListenerBase *listener;
+  RtosEventFlag *eflg;
   _cfg_84.uStack_5c = 0;
   _cfg_84.uStack_58 = 0;
   _cfg_84.uStack_57 = 0;
@@ -2480,33 +2457,33 @@ void build_and_send_two_param_blocks_105044a6(int param_1,int *param_2,int *para
   }
   _cfg_84.uStack_26 = 0x80;
   _cfg_84.uStack_24 = param_5;
-  puVar2 = (uint32_t *)(param_1 + 0x2c);
+  eflg = &self->event_flag;
   _cfg_84.uStack_23 = 0;
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 3);
-  iVar1 = param_1 + 4;
-  build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(void *)(iVar1),(int *)(&_cfg_84.uStack_84));
-  build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(void *)(iVar1),(int *)(&_cfg_84.uStack_48));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 2, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),1);
+  rtos_event_flag_clear(eflg, 3);
+  listener = &self->listener;
+  prime_rescon_sched_start_resize(self->rescon_sched, 0, listener, (int *)&_cfg_84.uStack_84);
+  prime_rescon_sched_start_resize(self->rescon_sched, 1, listener, (int *)&_cfg_84.uStack_48);
+  rtos_event_flag_wait_or(eflg, 2, &_cfg_84.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 2);
+  prime_rescon_sched_stop_ch(self->rescon_sched, 1);
   _cfg_84.iStack_44 = param_2[3];
   _cfg_84.iStack_38 = param_3[3];
-  build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(void *)(iVar1),(int *)(&_cfg_84.uStack_48));
-  rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar2), 3, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 3);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),0);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),1);
+  prime_rescon_sched_start_resize(self->rescon_sched, 1, listener, (int *)&_cfg_84.uStack_48);
+  rtos_event_flag_wait_and(eflg, 3, &_cfg_84.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 3);
+  prime_rescon_sched_stop_ch(self->rescon_sched, 0);
+  prime_rescon_sched_stop_ch(self->rescon_sched, 1);
   return;
 }
 
-/* @k10d build_and_send_command_packet_10504730 @ 0x10504730
+/* @k10d prime_rescon_client_run_single @ 0x10504730
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void build_and_send_command_packet_10504730(int param_1,void *param_2,uint32_t param_3)
+void prime_rescon_client_run_single(PrimeResconClient *self, void *param_2, uint32_t param_3)
 
 {
   struct {
@@ -2552,7 +2529,7 @@ void build_and_send_command_packet_10504730(int param_1,void *param_2,uint32_t p
     uint32_t uStack_10;
     uint32_t uStack_c;
   } _cfg_74;
-  uint32_t *puVar1;
+  RtosEventFlag *eflg;
   uint16_t auStack_8c[12];
   _cfg_74.uStack_64 = 0;
   _cfg_74.uStack_5c = 0;
@@ -2601,22 +2578,22 @@ void build_and_send_command_packet_10504730(int param_1,void *param_2,uint32_t p
   auStack_8c[10] = 0;
   auStack_8c[11] = 0xfe3a;
   _cfg_74.puStack_2c = &auStack_8c[0];
-  puVar1 = (uint32_t *)(param_1 + 0x2c);
+  eflg = &self->event_flag;
   _cfg_74.uStack_3c = 0;
   _cfg_74.uStack_3a = 0;
   _cfg_74.uStack_38 = 0;
   _cfg_74.uStack_36 = 0;
   _cfg_74.uStack_c = 0;
   _cfg_74.uStack_60 = param_3;
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  build_and_send_structured_packet((int)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(char *)(param_1 + 4),(uint32_t *)(&_cfg_74.uStack_74));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_74.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),0);
+  rtos_event_flag_clear(eflg, 1);
+  prime_rescon_sched_start_packed(self->rescon_sched, 0, &self->listener, &_cfg_74.uStack_74);
+  rtos_event_flag_wait_or(eflg, 1, &_cfg_74.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 1);
+  prime_rescon_sched_stop_ch(self->rescon_sched, 0);
   return;
 }
 
-/* @k10d send_three_parameter_blocks @ 0x105048c4
+/* @k10d prime_rescon_client_run_triple @ 0x105048c4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2632,7 +2609,7 @@ void build_and_send_command_packet_10504730(int param_1,void *param_2,uint32_t p
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void send_three_parameter_blocks(int param_1,void *param_2,int param_3)
+void prime_rescon_client_run_triple(PrimeResconClient *self, void *param_2, int param_3)
 
 {
   struct {
@@ -2653,8 +2630,8 @@ void send_three_parameter_blocks(int param_1,void *param_2,int param_3)
     uint32_t uStack_10;
     uint32_t uStack_c;
   } _cfg_38;
-  int iVar1;
-  uint32_t *puVar2;
+  StateListenerBase *listener;
+  RtosEventFlag *eflg;
   uint16_t auStack_4a[9];
   _cfg_38.uStack_12 = 0;
   _cfg_38.uStack_38 = 0;
@@ -2679,15 +2656,15 @@ void send_three_parameter_blocks(int param_1,void *param_2,int param_3)
   _cfg_38.uStack_1e = *(uint16_t *)(param_3 + 0x16);
   _cfg_38.uStack_1c = *(uint16_t *)(param_3 + 0x16);
   _cfg_38.puStack_18 = &auStack_4a[0];
-  puVar2 = (uint32_t *)(param_1 + 0x2c);
+  eflg = &self->event_flag;
   _cfg_38.uStack_14 = 0;
   _cfg_38.uStack_c = 0;
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-  iVar1 = param_1 + 4;
-  build_and_send_param_struct_1050584a((int)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(void *)(iVar1),(int *)(&_cfg_38.uStack_38));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_38.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),0);
+  rtos_event_flag_clear(eflg, 1);
+  listener = &self->listener;
+  prime_rescon_sched_start_filter_a(self->rescon_sched, 0, listener, (int *)&_cfg_38.uStack_38);
+  rtos_event_flag_wait_or(eflg, 1, &_cfg_38.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 1);
+  prime_rescon_sched_stop_ch(self->rescon_sched, 0);
   _cfg_38.uStack_34 = *(uint32_t *)((int)param_2 + 8);
   _cfg_38.uStack_30 = (uint16_t)((int)(uint)*(ushort *)((int)param_2 + 0x14) >> 1);
   _cfg_38.uStack_2c = *(uint32_t *)(param_3 + 8);
@@ -2698,22 +2675,22 @@ void send_three_parameter_blocks(int param_1,void *param_2,int param_3)
   _cfg_38.uStack_20 = *(uint16_t *)((int)param_2 + 0x18);
   _cfg_38.uStack_1e = (uint16_t)((int)(uint)*(ushort *)(param_3 + 0x16) >> 1);
   _cfg_38.uStack_1c = *(uint16_t *)(param_3 + 0x16);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-  build_and_send_param_struct_1050584a((int)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(void *)(iVar1),(int *)(&_cfg_38.uStack_38));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_38.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),0);
+  rtos_event_flag_clear(eflg, 1);
+  prime_rescon_sched_start_filter_a(self->rescon_sched, 0, listener, (int *)&_cfg_38.uStack_38);
+  rtos_event_flag_wait_or(eflg, 1, &_cfg_38.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 1);
+  prime_rescon_sched_stop_ch(self->rescon_sched, 0);
   _cfg_38.uStack_34 = *(uint32_t *)((int)param_2 + 0xc);
   _cfg_38.uStack_2c = *(uint32_t *)(param_3 + 0xc);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-  build_and_send_param_struct_1050584a((int)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(void *)(iVar1),(int *)(&_cfg_38.uStack_38));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_38.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-  configure_timer_channel_state(*(uint32_t *)(param_1 + 0x24),0);
+  rtos_event_flag_clear(eflg, 1);
+  prime_rescon_sched_start_filter_a(self->rescon_sched, 0, listener, (int *)&_cfg_38.uStack_38);
+  rtos_event_flag_wait_or(eflg, 1, &_cfg_38.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 1);
+  prime_rescon_sched_stop_ch(self->rescon_sched, 0);
   return;
 }
 
-/* @k10d send_three_mmio_blocks_10504ad2 @ 0x10504ad2
+/* @k10d prime_rescon_client_run_fill_3ch @ 0x10504ad2
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2729,7 +2706,7 @@ void send_three_parameter_blocks(int param_1,void *param_2,int param_3)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void send_three_mmio_blocks_10504ad2(int param_1,int param_2,uint16_t param_3,uint16_t param_4,uint16_t param_5)
+void prime_rescon_client_run_fill_3ch(PrimeResconClient *self, int param_2, uint16_t param_3, uint16_t param_4, uint16_t param_5)
 
 {
   struct {
@@ -2742,40 +2719,40 @@ void send_three_mmio_blocks_10504ad2(int param_1,int param_2,uint16_t param_3,ui
     uint16_t uStack_e;
     uint32_t uStack_c;
   } _cfg_1c;
-  int iVar1;
-  uint32_t *puVar2;
+  StateListenerBase *listener;
+  RtosEventFlag *eflg;
   _cfg_1c.uStack_12 = 0;
   _cfg_1c.uStack_10 = 0;
   _cfg_1c.uStack_18 = *(uint16_t *)(param_2 + 0x10);
   _cfg_1c.uStack_14 = *(uint16_t *)(param_2 + 0x14);
   _cfg_1c.uStack_1c = *(uint32_t *)(param_2 + 4);
   _cfg_1c.uStack_16 = *(uint16_t *)(param_2 + 0x12);
-  puVar2 = (uint32_t *)(param_1 + 0x2c);
+  eflg = &self->event_flag;
   _cfg_1c.uStack_e = param_3;
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  iVar1 = param_1 + 4;
-  imgp_sched_a_fill_start((ImgpEngineScheduler *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x28))),(void *)(iVar1),(uint32_t *)(&_cfg_1c.uStack_1c));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 4, (uint32_t *)(void *)(&_cfg_1c.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
+  rtos_event_flag_clear(eflg, 4);
+  listener = &self->listener;
+  imgp_sched_a_fill_start(self->imgp_sched, listener, &_cfg_1c.uStack_1c);
+  rtos_event_flag_wait_or(eflg, 4, &_cfg_1c.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 4);
+  imgp_sched_a_stop(self->imgp_sched);
   _cfg_1c.uStack_18 = (uint16_t)((int)(uint)*(ushort *)(param_2 + 0x10) >> 1);
   _cfg_1c.uStack_14 = (uint16_t)((int)(uint)*(ushort *)(param_2 + 0x14) >> 1);
   _cfg_1c.uStack_1c = *(uint32_t *)(param_2 + 8);
   _cfg_1c.uStack_e = param_4;
-  imgp_sched_a_fill_start((ImgpEngineScheduler *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x28))),(void *)(iVar1),(uint32_t *)(&_cfg_1c.uStack_1c));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 4, (uint32_t *)(void *)(&_cfg_1c.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
+  imgp_sched_a_fill_start(self->imgp_sched, listener, &_cfg_1c.uStack_1c);
+  rtos_event_flag_wait_or(eflg, 4, &_cfg_1c.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 4);
+  imgp_sched_a_stop(self->imgp_sched);
   _cfg_1c.uStack_1c = *(uint32_t *)(param_2 + 0xc);
   _cfg_1c.uStack_e = param_5;
-  imgp_sched_a_fill_start((ImgpEngineScheduler *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x28))),(void *)(iVar1),(uint32_t *)(&_cfg_1c.uStack_1c));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 4, (uint32_t *)(void *)(&_cfg_1c.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
+  imgp_sched_a_fill_start(self->imgp_sched, listener, &_cfg_1c.uStack_1c);
+  rtos_event_flag_wait_or(eflg, 4, &_cfg_1c.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 4);
+  imgp_sched_a_stop(self->imgp_sched);
   return;
 }
 
-/* @k10d send_three_mmio_blocks_10504c18 @ 0x10504c18
+/* @k10d prime_rescon_client_run_blit_3ch @ 0x10504c18
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2792,7 +2769,7 @@ void send_three_mmio_blocks_10504ad2(int param_1,int param_2,uint16_t param_3,ui
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void send_three_mmio_blocks_10504c18(int param_1,int param_2,int param_3)
+void prime_rescon_client_run_blit_3ch(PrimeResconClient *self, int param_2, int param_3)
 
 {
   struct {
@@ -2824,8 +2801,8 @@ void send_three_mmio_blocks_10504c18(int param_1,int param_2,int param_3)
     uint32_t uStack_10;
     uint32_t uStack_c;
   } _cfg_50;
-  int iVar1;
-  uint32_t *puVar2;
+  StateListenerBase *listener;
+  RtosEventFlag *eflg;
   _cfg_50.uStack_40 = 0;
   _cfg_50.uStack_3e = 0;
   _cfg_50.uStack_3c = 0;
@@ -2836,13 +2813,13 @@ void send_three_mmio_blocks_10504c18(int param_1,int param_2,int param_3)
   _cfg_50.uStack_46 = *(uint16_t *)(param_3 + 0x12);
   _cfg_50.uStack_44 = *(uint16_t *)(param_2 + 0x14);
   _cfg_50.uStack_42 = *(uint16_t *)(param_3 + 0x14);
-  puVar2 = (uint32_t *)(param_1 + 0x2c);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  iVar1 = param_1 + 4;
-  imgp_sched_a_blit_start((ImgpEngineScheduler *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x28))),(void *)(iVar1),(uint32_t *)(&_cfg_50.uStack_50));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 4, (uint32_t *)(void *)(&_cfg_50.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
+  eflg = &self->event_flag;
+  rtos_event_flag_clear(eflg, 4);
+  listener = &self->listener;
+  imgp_sched_a_blit_start(self->imgp_sched, listener, &_cfg_50.uStack_50);
+  rtos_event_flag_wait_or(eflg, 4, &_cfg_50.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 4);
+  imgp_sched_a_stop(self->imgp_sched);
   _cfg_50.uStack_38 = 1;
   _cfg_50.uStack_34 = *(uint32_t *)(param_2 + 8);
   _cfg_50.uStack_30 = *(uint32_t *)(param_3 + 8);
@@ -2859,22 +2836,22 @@ void send_three_mmio_blocks_10504c18(int param_1,int param_2,int param_3)
   _cfg_50.uStack_18 = 0x20;
   _cfg_50.uStack_14 = 0xffffffff;
   _cfg_50.uStack_10 = 0xaaaaaaaa;
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  imgp_sched_a_start((ImgpEngineScheduler *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x28))),(void *)(iVar1),(uint32_t *)(&_cfg_50.uStack_38));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 4, (uint32_t *)(void *)(&_cfg_50.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
+  rtos_event_flag_clear(eflg, 4);
+  imgp_sched_a_start(self->imgp_sched, listener, &_cfg_50.uStack_38);
+  rtos_event_flag_wait_or(eflg, 4, &_cfg_50.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 4);
+  imgp_sched_a_stop(self->imgp_sched);
   _cfg_50.uStack_34 = *(uint32_t *)(param_2 + 0xc);
   _cfg_50.uStack_30 = *(uint32_t *)(param_3 + 0xc);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  imgp_sched_a_start((ImgpEngineScheduler *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x28))),(void *)(iVar1),(uint32_t *)(&_cfg_50.uStack_38));
-  rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 4, (uint32_t *)(void *)(&_cfg_50.uStack_c), _DAT_105a2af0/*ROM*/);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-  imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
+  rtos_event_flag_clear(eflg, 4);
+  imgp_sched_a_start(self->imgp_sched, listener, &_cfg_50.uStack_38);
+  rtos_event_flag_wait_or(eflg, 4, &_cfg_50.uStack_c, _DAT_105a2af0/*ROM*/);
+  rtos_event_flag_clear(eflg, 4);
+  imgp_sched_a_stop(self->imgp_sched);
   return;
 }
 
-/* @k10d cls_105d4f74_new @ 0x10504df6
+/* @k10d prime_rescon_sched_new @ 0x10504df6
  * name: verified (structural evidence: heap_alloc(0x50) when NULL; stores vtable 0x105d4f74; returns param_1)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2884,27 +2861,27 @@ void send_three_mmio_blocks_10504c18(int param_1,int param_2,int param_3)
  *   VERIFIED: heap_alloc(0x50) when NULL; stores vtable 0x105d4f74; returns param_1
  * @end */
 
-uint32_t * cls_105d4f74_new(uint32_t *param_1)
-
+PrimeResconSched *prime_rescon_sched_new(PrimeResconSched *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x50), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    irq_source_slot_new((IrqSourceSlot *)((param_1 + 1)));
-    *param_1 = 0x105d4f74/*ROM*/;
-    param_1[1] = 0x105d4fa4/*ROM*/;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
-    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)((param_1 + 8)));
-    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)((param_1 + 0xe)));
+  if ((self != (PrimeResconSched *)0x0) ||
+     (self = (PrimeResconSched *)heap_alloc((void *)sizeof(PrimeResconSched)),
+      self != (PrimeResconSched *)0x0)) {
+    subsystem_base_new(&self->base);
+    irq_source_slot_new(&self->irq_slot);
+    self->base.vtable = 0x105d4f74/*ROM*/;
+    self->irq_slot.vtable = 0x105d4fa4/*ROM*/;
+    self->drv_2820_a = (PrimeIspSub2820Driver *)0x0;
+    self->drv_28b4_a = (PrimeIspSub28b4Driver *)0x0;
+    self->drv_2820_b = (PrimeIspSub2820Driver *)0x0;
+    self->drv_28b4_b = (PrimeIspSub28b4Driver *)0x0;
+    self->irq_mux = (void *)0x0;
+    async_listener_slot_new(&self->slot_a);
+    async_listener_slot_new(&self->slot_b);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d4f74_delete @ 0x10504e6e
+/* @k10d prime_rescon_sched_delete @ 0x10504e6e
  * name: verified (structural evidence: stores vtable 0x105d4f74 to *this; heap_free(this) under (param_2 & 1))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2914,26 +2891,23 @@ uint32_t * cls_105d4f74_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d4f74 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-/* WARNING: Struct "cls_105d4f74": ignoring multiple overlapping fields */
-
-void cls_105d4f74_delete(cls_105d4f74 *param_1,uint param_2)
-
+void prime_rescon_sched_delete(PrimeResconSched *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d4f74 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d4f74/*ROM*/);
-    ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)((void *)0x105d4fa4/*ROM*/);
-    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x38,2);
-    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x20,2);
-    irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x4,0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeResconSched *)0x0) {
+    self->base.vtable = 0x105d4f74/*ROM*/;
+    self->irq_slot.vtable = 0x105d4fa4/*ROM*/;
+    async_listener_slot_delete(&self->slot_b, 2);
+    async_listener_slot_delete(&self->slot_a, 2);
+    irq_source_slot_delete(&self->irq_slot, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d initialize_object_from_lookup_table @ 0x10504ed8
+/* @k10d prime_rescon_sched_init @ 0x10504ed8
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2947,39 +2921,28 @@ void cls_105d4f74_delete(cls_105d4f74 *param_1,uint param_2)
  *   specific camera subsystem is not identifiable from the provided callees or constants.
  * @end */
 
-/* WARNING: Struct "cls_105d4f74": ignoring multiple overlapping fields */
-
-uint32_t initialize_object_from_lookup_table(cls_105d4f74 *param_1)
-
+uint32_t prime_rescon_sched_init(PrimeResconSched *self)
 {
-  void *pvVar1;
-  void *puVar2;
-  uint32_t uVar3;
-  int iVar4;
-  
-  pvVar1 = (void *)service_registry_get_instance();
-  puVar2 = (void *)service_registry_lookup(pvVar1,0xc3);
-  ((uint32_t *)&(param_1->field_0x4))[2] = (uint32_t)(puVar2);
-  puVar2 = (void *)service_registry_lookup(pvVar1,0xc4);
-  ((uint32_t *)&(param_1->field_0x4))[3] = (uint32_t)(puVar2);
-  uVar3 = service_registry_lookup(pvVar1,0xc5);
-  param_1->field_0x14 = uVar3;
-  uVar3 = service_registry_lookup(pvVar1,0xc6);
-  param_1->field_0x18 = uVar3;
-  iVar4 = *(int *)(param_1->field_0x1c + 4);
-  (((vtbl_entry*)(iVar4))[3].fn)
-            (param_1->field_0x1c + 4 + (int)((vtbl_entry*)(iVar4))[3].adj,&param_1->field_0x4,0x80000011/*SDRAM*/)
-  ;
-  iVar4 = *(int *)(param_1->field_0x1c + 4);
-  (((vtbl_entry*)(iVar4))[3].fn)
-            (param_1->field_0x1c + 4 + (int)((vtbl_entry*)(iVar4))[3].adj,&param_1->field_0x4,0x80000012/*SDRAM*/)
-  ;
-  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x20))[1]), 1, 1);
-  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x38))[1]), 1, 1);
+  void *reg;
+  int vtbl;
+
+  reg = (void *)service_registry_get_instance();
+  self->drv_2820_a = (PrimeIspSub2820Driver *)(uintptr_t)service_registry_lookup(reg, 0xc3);
+  self->drv_28b4_a = (PrimeIspSub28b4Driver *)(uintptr_t)service_registry_lookup(reg, 0xc4);
+  self->drv_2820_b = (PrimeIspSub2820Driver *)(uintptr_t)service_registry_lookup(reg, 0xc5);
+  self->drv_28b4_b = (PrimeIspSub28b4Driver *)(uintptr_t)service_registry_lookup(reg, 0xc6);
+  vtbl = *(int *)((char *)self->irq_mux + 4);
+  (((vtbl_entry *)(vtbl))[3].fn)
+            ((char *)self->irq_mux + 4 + (int)((vtbl_entry *)(vtbl))[3].adj, &self->irq_slot, 0x80000011/*SDRAM*/);
+  vtbl = *(int *)((char *)self->irq_mux + 4);
+  (((vtbl_entry *)(vtbl))[3].fn)
+            ((char *)self->irq_mux + 4 + (int)((vtbl_entry *)(vtbl))[3].adj, &self->irq_slot, 0x80000012/*SDRAM*/);
+  rtos_semaphore_create_auto(&self->slot_a.sem, 1, 1);
+  rtos_semaphore_create_auto(&self->slot_b.sem, 1, 1);
   return 1;
 }
 
-/* @k10d virtual_slot3_init @ 0x10504f94
+/* @k10d prime_rescon_sched_start @ 0x10504f94
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -2993,7 +2956,7 @@ uint32_t initialize_object_from_lookup_table(cls_105d4f74 *param_1)
  *   behavior is described mechanically.
  * @end */
 
-uint32_t virtual_slot3_init(void)
+uint32_t prime_rescon_sched_start(void)
 
 {
   void *pvVar1;
@@ -3003,25 +2966,22 @@ uint32_t virtual_slot3_init(void)
   return 1;
 }
 
-/* @k10d invoke_virtual_slot_4_on_nested_object_10504fb0 @ 0x10504fb0
+/* @k10d prime_rescon_sched_stop @ 0x10504fb0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-/* WARNING: Struct "cls_105d4f74": ignoring multiple overlapping fields */
-
-void invoke_virtual_slot_4_on_nested_object_10504fb0(cls_105d4f74 *param_1)
-
+void prime_rescon_sched_stop(PrimeResconSched *self)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)(param_1->field_0x1c + 4);
-  (((vtbl_entry*)(iVar1))[4].fn)
-            (param_1->field_0x1c + 4 + (int)((vtbl_entry*)(iVar1))[4].adj,&param_1->field_0x4);
+  int vtbl;
+
+  vtbl = *(int *)((char *)self->irq_mux + 4);
+  (((vtbl_entry *)(vtbl))[4].fn)
+            ((char *)self->irq_mux + 4 + (int)((vtbl_entry *)(vtbl))[4].adj, &self->irq_slot);
   return;
 }
 
-/* @k10d rescon_done_to_events @ 0x10504fd4
+/* @k10d prime_rescon_sched_on_irq @ 0x10504fd4
  * name: verified (structural evidence: d313: decompile; runtime 4 calls with the model, waking task 14)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -3031,28 +2991,25 @@ void invoke_virtual_slot_4_on_nested_object_10504fb0(cls_105d4f74 *param_1)
  *   VERIFIED: d313: decompile; runtime 4 calls with the model, waking task 14
  * @end */
 
-/* WARNING: Struct "cls_105d4f74": ignoring multiple overlapping fields */
-
-uint32_t rescon_done_to_events(cls_105d4f74 *param_1,int param_2,uint param_3)
-
+uint32_t prime_rescon_sched_on_irq(PrimeResconSched *self, int irq_id, uint32_t status_bits)
 {
-  if (param_2 == -0x7fffffef) {
-    if ((param_3 & 0x8000) != 0) {
-      async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)(void *)&param_1->field_0x20,0x300001,0);
+  if (irq_id == -0x7fffffef) {
+    if ((status_bits & 0x8000U) != 0U) {
+      async_listener_slot_notify(&self->slot_a, 0x300001, 0);
     }
   }
-  else if ((param_2 == -0x7fffffee) && ((param_3 & 0x8000) != 0)) {
-    async_listener_slot_notify((AsyncListenerSlot *)(void *)&param_1->field_0x38,0x300002,0);
+  else if ((irq_id == -0x7fffffee) && ((status_bits & 0x8000U) != 0U)) {
+    async_listener_slot_notify(&self->slot_b, 0x300002, 0);
   }
   return 0;
 }
 
-/* @k10d configure_sensor_readout_params_10505030 @ 0x10505030
+/* @k10d prime_rescon_sched_program_ch @ 0x10505030
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-void configure_sensor_readout_params_10505030(int param_1,int param_2,void *param_3,uint32_t *param_4)
+void prime_rescon_sched_program_ch(PrimeResconSched *self, int ch, void *listener, uint32_t *param_4)
 
 {
   ushort uVar1;
@@ -3061,8 +3018,8 @@ void configure_sensor_readout_params_10505030(int param_1,int param_2,void *para
   int iVar4;
   int iVar5;
   int iVar6;
-  int iVar7;
-  uint32_t uVar8;
+  PrimeIspSub2820Driver *drv2820;
+  PrimeIspSub28b4Driver *drv28b4;
   int iVar9;
   uint32_t uVar10;
   int iVar11;
@@ -3072,8 +3029,8 @@ void configure_sensor_readout_params_10505030(int param_1,int param_2,void *para
   
   
   puVar13_h = (uint16_t *)auStack_2c;
-  iVar7 = read_struct_field_by_flag_10506006(param_1,param_2);
-  uVar8 = read_struct_field_by_flag_10506012(param_1,param_2);
+  drv2820 = prime_rescon_sched_get_drv_2820(self, ch);
+  drv28b4 = prime_rescon_sched_get_drv_28b4(self, ch);
   uVar10 = 2;
   iVar12 = 0;
   switch(*param_4) {
@@ -3169,33 +3126,33 @@ LAB_105050e8:
   }
   iVar12 = 6;
 switchD_1050506e_default:
-  prime_isp_sub2820_set_mode_bits((PrimeIspSub2820Driver *)(uintptr_t)iVar7,uVar10);
-  prime_isp_sub28b4_set_mode_bits((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),iVar12);
-  prime_isp_sub2820_set_ctrl_bit0((PrimeIspSub2820Driver *)(uintptr_t)iVar7,*(uint8_t *)(param_4 + 1));
-  prime_isp_sub2820_set_stride_dim0((PrimeIspSub2820Driver *)(uintptr_t)iVar7,*(uint16_t *)((int)param_4 + 10),*(uint16_t *)(param_4 + 3));
-  prime_isp_sub2820_set_stride_dim1((PrimeIspSub2820Driver *)(uintptr_t)iVar7,*(uint16_t *)((int)param_4 + 6),*(uint16_t *)(param_4 + 2));
-  prime_isp_sub2820_set_addr0_lo((PrimeIspSub2820Driver *)(uintptr_t)iVar7,param_4[8]);
-  prime_isp_sub2820_set_addr1_lo((PrimeIspSub2820Driver *)(uintptr_t)iVar7,param_4[9]);
-  prime_isp_sub2820_set_addr2_lo((PrimeIspSub2820Driver *)(uintptr_t)iVar7,param_4[10]);
-  prime_isp_sub2820_set_addr3_lo((PrimeIspSub2820Driver *)(uintptr_t)iVar7,param_4[0xb]);
-  prime_isp_sub2820_set_addr0_hi((PrimeIspSub2820Driver *)(uintptr_t)iVar7,param_4[4]);
-  prime_isp_sub2820_set_addr1_hi((PrimeIspSub2820Driver *)(uintptr_t)iVar7,param_4[5]);
-  prime_isp_sub2820_set_addr2_hi((PrimeIspSub2820Driver *)(uintptr_t)iVar7,param_4[6]);
-  prime_isp_sub2820_set_addr3_hi((PrimeIspSub2820Driver *)(uintptr_t)iVar7,param_4[7]);
-  prime_isp_sub28b4_set_ctrl_bit5((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),0);
-  prime_isp_sub28b4_set_reg_02((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x32));
-  prime_isp_sub28b4_set_reg_04((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0xc));
-  prime_isp_sub28b4_set_reg_06((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x36));
-  prime_isp_sub28b4_set_reg_08((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0xd));
-  prime_isp_sub28b4_set_reg_0a((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x3a));
-  prime_isp_sub28b4_set_reg_0c((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0xe));
-  prime_isp_sub28b4_set_ch0_mode_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint8_t *)(param_4 + 0xf),*(uint16_t *)(param_4 + 0x10));
-  prime_isp_sub28b4_set_ch1_mode_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint8_t *)((int)param_4 + 0x3d),*(uint16_t *)((int)param_4 + 0x42));
-  prime_isp_sub28b4_set_ch2_mode_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint8_t *)((int)param_4 + 0x3e),*(uint16_t *)(param_4 + 0x11));
-  prime_isp_sub28b4_set_ch3_mode_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint8_t *)((int)param_4 + 0x3f),*(uint16_t *)((int)param_4 + 0x46));
+  prime_isp_sub2820_set_mode_bits(drv2820,uVar10);
+  prime_isp_sub28b4_set_mode_bits(drv28b4,iVar12);
+  prime_isp_sub2820_set_ctrl_bit0(drv2820,*(uint8_t *)(param_4 + 1));
+  prime_isp_sub2820_set_stride_dim0(drv2820,*(uint16_t *)((int)param_4 + 10),*(uint16_t *)(param_4 + 3));
+  prime_isp_sub2820_set_stride_dim1(drv2820,*(uint16_t *)((int)param_4 + 6),*(uint16_t *)(param_4 + 2));
+  prime_isp_sub2820_set_addr0_lo(drv2820,param_4[8]);
+  prime_isp_sub2820_set_addr1_lo(drv2820,param_4[9]);
+  prime_isp_sub2820_set_addr2_lo(drv2820,param_4[10]);
+  prime_isp_sub2820_set_addr3_lo(drv2820,param_4[0xb]);
+  prime_isp_sub2820_set_addr0_hi(drv2820,param_4[4]);
+  prime_isp_sub2820_set_addr1_hi(drv2820,param_4[5]);
+  prime_isp_sub2820_set_addr2_hi(drv2820,param_4[6]);
+  prime_isp_sub2820_set_addr3_hi(drv2820,param_4[7]);
+  prime_isp_sub28b4_set_ctrl_bit5(drv28b4,0);
+  prime_isp_sub28b4_set_reg_02(drv28b4,*(uint16_t *)((int)param_4 + 0x32));
+  prime_isp_sub28b4_set_reg_04(drv28b4,*(uint16_t *)(param_4 + 0xc));
+  prime_isp_sub28b4_set_reg_06(drv28b4,*(uint16_t *)((int)param_4 + 0x36));
+  prime_isp_sub28b4_set_reg_08(drv28b4,*(uint16_t *)(param_4 + 0xd));
+  prime_isp_sub28b4_set_reg_0a(drv28b4,*(uint16_t *)((int)param_4 + 0x3a));
+  prime_isp_sub28b4_set_reg_0c(drv28b4,*(uint16_t *)(param_4 + 0xe));
+  prime_isp_sub28b4_set_ch0_mode_16(drv28b4,*(uint8_t *)(param_4 + 0xf),*(uint16_t *)(param_4 + 0x10));
+  prime_isp_sub28b4_set_ch1_mode_16(drv28b4,*(uint8_t *)((int)param_4 + 0x3d),*(uint16_t *)((int)param_4 + 0x42));
+  prime_isp_sub28b4_set_ch2_mode_16(drv28b4,*(uint8_t *)((int)param_4 + 0x3e),*(uint16_t *)(param_4 + 0x11));
+  prime_isp_sub28b4_set_ch3_mode_16(drv28b4,*(uint8_t *)((int)param_4 + 0x3f),*(uint16_t *)((int)param_4 + 0x46));
   iVar11 = param_4[0x12];
   if (iVar11 != 0) {
-    iVar9 = prime_isp_sub28b4_lut_addr_400((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8));
+    iVar9 = prime_isp_sub28b4_lut_addr_400(drv28b4);
     iVar4 = 0;
     iVar6 = 0x3f;
     do {
@@ -3210,7 +3167,7 @@ switchD_1050506e_default:
   }
   iVar11 = param_4[0x13];
   if (iVar11 != 0) {
-    iVar9 = prime_isp_sub28b4_lut_addr_500((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8));
+    iVar9 = prime_isp_sub28b4_lut_addr_500(drv28b4);
     iVar4 = 0;
     iVar6 = 0x3f;
     do {
@@ -3225,7 +3182,7 @@ switchD_1050506e_default:
   }
   iVar11 = param_4[0x14];
   if (iVar11 != 0) {
-    iVar9 = prime_isp_sub28b4_lut_addr_600((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8));
+    iVar9 = prime_isp_sub28b4_lut_addr_600(drv28b4);
     iVar4 = 0;
     iVar6 = 0x3f;
     do {
@@ -3240,7 +3197,7 @@ switchD_1050506e_default:
   }
   iVar11 = param_4[0x15];
   if (iVar11 != 0) {
-    iVar9 = prime_isp_sub28b4_lut_addr_700((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8));
+    iVar9 = prime_isp_sub28b4_lut_addr_700(drv28b4);
     iVar4 = 0;
     iVar6 = 0x3f;
     do {
@@ -3253,43 +3210,43 @@ switchD_1050506e_default:
       *(uint8_t *)(iVar5 + iVar9) = *(uint8_t *)(iVar5 + iVar11);
     } while (-1 < iVar6);
   }
-  prime_isp_sub28b4_set_reg_28((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0x16));
-  prime_isp_sub28b4_set_reg_20((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x5a));
-  prime_isp_sub28b4_set_reg_22((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0x17));
-  prime_isp_sub28b4_set_reg_24((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x5e));
-  prime_isp_sub28b4_set_reg_26((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0x18));
-  prime_isp_sub28b4_set_pair_30((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x62),*(uint16_t *)(param_4 + 0x19));
-  prime_isp_sub28b4_set_pair_34((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x66),*(uint16_t *)(param_4 + 0x1a));
-  prime_isp_sub28b4_set_reg_58((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x6a));
+  prime_isp_sub28b4_set_reg_28(drv28b4,*(uint16_t *)(param_4 + 0x16));
+  prime_isp_sub28b4_set_reg_20(drv28b4,*(uint16_t *)((int)param_4 + 0x5a));
+  prime_isp_sub28b4_set_reg_22(drv28b4,*(uint16_t *)(param_4 + 0x17));
+  prime_isp_sub28b4_set_reg_24(drv28b4,*(uint16_t *)((int)param_4 + 0x5e));
+  prime_isp_sub28b4_set_reg_26(drv28b4,*(uint16_t *)(param_4 + 0x18));
+  prime_isp_sub28b4_set_pair_30(drv28b4,*(uint16_t *)((int)param_4 + 0x62),*(uint16_t *)(param_4 + 0x19));
+  prime_isp_sub28b4_set_pair_34(drv28b4,*(uint16_t *)((int)param_4 + 0x66),*(uint16_t *)(param_4 + 0x1a));
+  prime_isp_sub28b4_set_reg_58(drv28b4,*(uint16_t *)((int)param_4 + 0x6a));
   uVar1 = *(ushort *)(param_4 + 0x1b);
   uVar2 = *(ushort *)((int)param_4 + 0x6e);
   uVar3 = *(ushort *)(param_4 + 0x1c);
   puVar13_h[1] = *(uint16_t *)((int)param_4 + 0x72);
-  prime_isp_sub2820_set_plane_sel((PrimeIspSub2820Driver *)(uintptr_t)iVar7,uVar1,uVar2,uVar3,puVar13_h[1]);
+  prime_isp_sub2820_set_plane_sel(drv2820,uVar1,uVar2,uVar3,puVar13_h[1]);
   /* stock: jump table 0x105d5034 indexed by iVar12 - 2; every case then joins the common tail */
   if (param_4[0x1d] != 0) {
     switch (iVar12) {
     case 2:
     case 4:
     case 5:
-      prime_isp_sub28b4_set_matrix_9((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),(ushort *)param_4[0x1d]);
+      prime_isp_sub28b4_set_matrix_9(drv28b4,(ushort *)param_4[0x1d]);
       break;
     case 6:
-      prime_isp_sub28b4_set_matrix_12((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),(ushort *)param_4[0x1d]);
+      prime_isp_sub28b4_set_matrix_12(drv28b4,(ushort *)param_4[0x1d]);
       break;
     case 3:
     case 7:
-      prime_isp_sub28b4_set_matrix_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),(ushort *)param_4[0x1d]);
+      prime_isp_sub28b4_set_matrix_16(drv28b4,(ushort *)param_4[0x1d]);
       break;
     default:
       break;
     }
   }
-  set_object_mode_flags((int)(param_1),(int)(param_2),(uint32_t)(param_3));
+  prime_rescon_sched_arm_ch(self, ch, listener);
   return;
 }
 
-/* @k10d build_sensor_readout_params @ 0x10505428
+/* @k10d prime_rescon_sched_start_resize @ 0x10505428
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -3305,7 +3262,7 @@ switchD_1050506e_default:
  *   configuration.
  * @end */
 
-void build_sensor_readout_params(int param_1,int param_2,void *param_3,int *param_4)
+void prime_rescon_sched_start_resize(PrimeResconSched *self, int ch, void *listener, int *param_4)
 
 {
   struct {
@@ -3366,14 +3323,14 @@ void build_sensor_readout_params(int param_1,int param_2,void *param_3,int *para
   uint uVar7;
   uint uStack_90;
   uint uStack_8c;
-  if (param_2 == 0) {
-    async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x20),param_3);
+  if (ch == 0) {
+    async_listener_slot_attach(&self->slot_a, listener);
     pvVar5 = (void *)get_or_init_singleton_object_1051d40e();
     uVar6 = read_bounded_array_element_1051d696(pvVar5,4);
     uVar6 = uVar6 | 1;
   }
   else {
-    async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x38),param_3);
+    async_listener_slot_attach(&self->slot_b, listener);
     pvVar5 = (void *)get_or_init_singleton_object_1051d40e();
     uVar6 = read_bounded_array_element_1051d696(pvVar5,4);
     uVar6 = uVar6 | 2;
@@ -3525,11 +3482,11 @@ void build_sensor_readout_params(int param_1,int param_2,void *param_3,int *para
   _cfg_80.uStack_10 = 0;
   _cfg_80.uStack_e = 0;
   _cfg_80.uStack_c = 0;
-  configure_sensor_readout_params_10505030(param_1,param_2,param_3,&_cfg_80.uStack_80);
+  prime_rescon_sched_program_ch(self, ch, listener, &_cfg_80.uStack_80);
   return;
 }
 
-/* @k10d build_and_send_param_struct_1050584a @ 0x1050584a
+/* @k10d prime_rescon_sched_start_filter_a @ 0x1050584a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -3543,7 +3500,7 @@ void build_sensor_readout_params(int param_1,int param_2,void *param_3,int *para
  *   configure_sensor_readout_params_10505030 along with the original parameters.
  * @end */
 
-void build_and_send_param_struct_1050584a(int param_1,int param_2,void *param_3,int *param_4)
+void prime_rescon_sched_start_filter_a(PrimeResconSched *self, int ch, void *listener, int *param_4)
 
 {
   struct {
@@ -3596,14 +3553,14 @@ void build_and_send_param_struct_1050584a(int param_1,int param_2,void *param_3,
     int iStack_c;
   } _cfg_80;
   ushort uVar1;
-  int iVar2;
-  if (param_2 == 0) {
-    iVar2 = 0x20;
+  AsyncListenerSlot *slot;
+  if (ch == 0) {
+    slot = &self->slot_a;
   }
   else {
-    iVar2 = 0x38;
+    slot = &self->slot_b;
   }
-  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(iVar2 + param_1),param_3);
+  async_listener_slot_attach(slot, listener);
   if (*param_4 == 0) {
     _cfg_80.uStack_80 = 3;
   }
@@ -3673,11 +3630,11 @@ void build_and_send_param_struct_1050584a(int param_1,int param_2,void *param_3,
   _cfg_80.uStack_10 = 0;
   _cfg_80.uStack_e = 0;
   _cfg_80.iStack_c = param_4[8];
-  configure_sensor_readout_params_10505030(param_1,param_2,param_3,&_cfg_80.uStack_80);
+  prime_rescon_sched_program_ch(self, ch, listener, &_cfg_80.uStack_80);
   return;
 }
 
-/* @k10d build_and_send_param_struct_10505a10 @ 0x10505a10
+/* @k10d prime_rescon_sched_start_filter_b @ 0x10505a10
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -3694,7 +3651,7 @@ void build_and_send_param_struct_1050584a(int param_1,int param_2,void *param_3,
  *   the mechanical operations alone.
  * @end */
 
-void build_and_send_param_struct_10505a10(int param_1,int param_2,void *param_3,int *param_4)
+void prime_rescon_sched_start_filter_b(PrimeResconSched *self, int ch, void *listener, int *param_4)
 
 {
   struct {
@@ -3747,14 +3704,14 @@ void build_and_send_param_struct_10505a10(int param_1,int param_2,void *param_3,
     int iStack_c;
   } _cfg_80;
   ushort uVar1;
-  int iVar2;
-  if (param_2 == 0) {
-    iVar2 = 0x20;
+  AsyncListenerSlot *slot;
+  if (ch == 0) {
+    slot = &self->slot_a;
   }
   else {
-    iVar2 = 0x38;
+    slot = &self->slot_b;
   }
-  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(iVar2 + param_1),param_3);
+  async_listener_slot_attach(slot, listener);
   if (*param_4 == 0) {
     _cfg_80.uStack_80 = 4;
   }
@@ -3818,11 +3775,11 @@ void build_and_send_param_struct_10505a10(int param_1,int param_2,void *param_3,
   _cfg_80.uStack_10 = 0;
   _cfg_80.uStack_e = 0;
   _cfg_80.iStack_c = param_4[8];
-  configure_sensor_readout_params_10505030(param_1,param_2,param_3,&_cfg_80.uStack_80);
+  prime_rescon_sched_program_ch(self, ch, listener, &_cfg_80.uStack_80);
   return;
 }
 
-/* @k10d build_and_send_structured_packet @ 0x10505be0
+/* @k10d prime_rescon_sched_start_packed @ 0x10505be0
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -3836,7 +3793,7 @@ void build_and_send_param_struct_10505a10(int param_1,int param_2,void *param_3,
  *   the constructed buffer.
  * @end */
 
-void build_and_send_structured_packet(int param_1,int param_2,void *param_3,uint32_t *param_4)
+void prime_rescon_sched_start_packed(PrimeResconSched *self, int ch, void *listener, uint32_t *param_4)
 
 {
   struct {
@@ -3889,14 +3846,14 @@ void build_and_send_structured_packet(int param_1,int param_2,void *param_3,uint
     uint32_t uStack_c;
   } _cfg_80;
   ushort uVar1;
-  int iVar2;
-  if (param_2 == 0) {
-    iVar2 = 0x20;
+  AsyncListenerSlot *slot;
+  if (ch == 0) {
+    slot = &self->slot_a;
   }
   else {
-    iVar2 = 0x38;
+    slot = &self->slot_b;
   }
-  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(iVar2 + param_1),param_3);
+  async_listener_slot_attach(slot, listener);
   _cfg_80.uStack_80 = 2;
   switch(*param_4) {
   case 0:
@@ -4009,11 +3966,11 @@ void build_and_send_structured_packet(int param_1,int param_2,void *param_3,uint
   _cfg_80.uStack_10 = *(uint16_t *)(param_4 + 0x11);
   _cfg_80.uStack_e = *(uint16_t *)((int)param_4 + 0x46);
   _cfg_80.uStack_c = param_4[0x12];
-  configure_sensor_readout_params_10505030(param_1,param_2,param_3,&_cfg_80.uStack_80);
+  prime_rescon_sched_program_ch(self, ch, listener, &_cfg_80.uStack_80);
   return;
 }
 
-/* @k10d configure_timer_channel_state @ 0x10505ed8
+/* @k10d prime_rescon_sched_stop_ch @ 0x10505ed8
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -4030,36 +3987,35 @@ void build_and_send_structured_packet(int param_1,int param_2,void *param_3,uint
  *   by 0x20 or 0x38.
  * @end */
 
-void configure_timer_channel_state(int param_1,int param_2)
-
+void prime_rescon_sched_stop_ch(PrimeResconSched *self, int ch)
 {
   void *pvVar1;
-  uint uVar2;
-  int iVar3;
-  
-  if (param_2 == 0) {
-    aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x1c),-0x7fffffef,0x8000);
-    prime_isp_sub2820_set_run((PrimeIspSub2820Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0);
-    prime_isp_sub28b4_set_ctrl_bit3((PrimeIspSub28b4Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10)),0);
+  uint32_t uVar2;
+  AsyncListenerSlot *slot;
+
+  if (ch == 0) {
+    aeev_set_irq_mask_by_channel((int)(uintptr_t)self->irq_mux, -0x7fffffef, 0x8000);
+    prime_isp_sub2820_set_run(self->drv_2820_a, 0);
+    prime_isp_sub28b4_set_ctrl_bit3(self->drv_28b4_a, 0);
     pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
-    uVar2 = read_bounded_array_element_1051d696(pvVar1,4);
-    update_camera_state_flags(pvVar1,4,uVar2 & 0xfffffffe);
-    iVar3 = 0x20;
+    uVar2 = read_bounded_array_element_1051d696(pvVar1, 4);
+    update_camera_state_flags(pvVar1, 4, uVar2 & 0xfffffffeU);
+    slot = &self->slot_a;
   }
   else {
-    aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x1c),-0x7fffffee,0x8000);
-    prime_isp_sub2820_set_run((PrimeIspSub2820Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)),0);
-    prime_isp_sub28b4_set_ctrl_bit3((PrimeIspSub28b4Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x18)),0);
+    aeev_set_irq_mask_by_channel((int)(uintptr_t)self->irq_mux, -0x7fffffee, 0x8000);
+    prime_isp_sub2820_set_run(self->drv_2820_b, 0);
+    prime_isp_sub28b4_set_ctrl_bit3(self->drv_28b4_b, 0);
     pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
-    uVar2 = read_bounded_array_element_1051d696(pvVar1,4);
-    update_camera_state_flags(pvVar1,4,uVar2 & 0xfffffffd);
-    iVar3 = 0x38;
+    uVar2 = read_bounded_array_element_1051d696(pvVar1, 4);
+    update_camera_state_flags(pvVar1, 4, uVar2 & 0xfffffffdU);
+    slot = &self->slot_b;
   }
-  async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(iVar3 + param_1));
+  async_listener_slot_detach(slot);
   return;
 }
 
-/* @k10d set_object_mode_flags @ 0x10505fa4
+/* @k10d prime_rescon_sched_arm_ch @ 0x10505fa4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -4074,43 +4030,39 @@ void configure_timer_channel_state(int param_1,int param_2)
  *   set_flag_bit_in_word. The callees appear to be generic flag or state setters.
  * @end */
 
-void set_object_mode_flags(int param_1, int param_2, uint32_t param_x2)
-
+void prime_rescon_sched_arm_ch(PrimeResconSched *self, int ch, void *listener)
 {
-  int iVar1;
-  
-  if (param_2 == 0) {
-    aeev_set_irq_enable_bit(*(int *)(param_1 + 0x1c),-0x7fffffef,0x8000);
-    prime_isp_sub2820_set_run((PrimeIspSub2820Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),1);
-    iVar1 = 0x10;
+  PrimeIspSub28b4Driver *drv_28b4;
+  (void)listener;
+
+  if (ch == 0) {
+    aeev_set_irq_enable_bit((int)(uintptr_t)self->irq_mux, -0x7fffffef, 0x8000);
+    prime_isp_sub2820_set_run(self->drv_2820_a, 1);
+    drv_28b4 = self->drv_28b4_a;
   }
   else {
-    aeev_set_irq_enable_bit(*(int *)(param_1 + 0x1c),-0x7fffffee,0x8000);
-    prime_isp_sub2820_set_run((PrimeIspSub2820Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)),1);
-    iVar1 = 0x18;
+    aeev_set_irq_enable_bit((int)(uintptr_t)self->irq_mux, -0x7fffffee, 0x8000);
+    prime_isp_sub2820_set_run(self->drv_2820_b, 1);
+    drv_28b4 = self->drv_28b4_b;
   }
-  prime_isp_sub28b4_set_ctrl_bit3((PrimeIspSub28b4Driver *)(uintptr_t)(*(uint32_t *)(iVar1 + param_1)),1);
+  prime_isp_sub28b4_set_ctrl_bit3(drv_28b4, 1);
   return;
 }
 
-/* @k10d read_struct_field_by_flag_10506006 @ 0x10506006
+/* @k10d prime_rescon_sched_get_drv_2820 @ 0x10506006
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-uint32_t read_struct_field_by_flag_10506006(int param_1,int param_2)
-
+PrimeIspSub2820Driver *prime_rescon_sched_get_drv_2820(PrimeResconSched *self, int ch)
 {
-  int iVar1;
-  
-  iVar1 = 0xc;
-  if (param_2 != 0) {
-    iVar1 = 0x14;
+  if (ch != 0) {
+    return self->drv_2820_b;
   }
-  return *(uint32_t *)(iVar1 + param_1);
+  return self->drv_2820_a;
 }
 
-/* @k10d read_struct_field_by_flag_10506012 @ 0x10506012
+/* @k10d prime_rescon_sched_get_drv_28b4 @ 0x10506012
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -4122,19 +4074,15 @@ uint32_t read_struct_field_by_flag_10506006(int param_1,int param_2)
  *   are present.
  * @end */
 
-uint32_t read_struct_field_by_flag_10506012(int param_1,int param_2)
-
+PrimeIspSub28b4Driver *prime_rescon_sched_get_drv_28b4(PrimeResconSched *self, int ch)
 {
-  int iVar1;
-  
-  iVar1 = 0x10;
-  if (param_2 != 0) {
-    iVar1 = 0x18;
+  if (ch != 0) {
+    return self->drv_28b4_b;
   }
-  return *(uint32_t *)(iVar1 + param_1);
+  return self->drv_28b4_a;
 }
 
-/* @k10d cls_105d5094_new @ 0x1050601e
+/* @k10d prime_imgpb_client_new @ 0x1050601e
  * name: verified (structural evidence: heap_alloc(0x30) when NULL; stores vtable 0x105d5094; returns param_1)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -4144,24 +4092,24 @@ uint32_t read_struct_field_by_flag_10506012(int param_1,int param_2)
  *   VERIFIED: heap_alloc(0x30) when NULL; stores vtable 0x105d5094; returns param_1
  * @end */
 
-uint32_t * cls_105d5094_new(uint32_t *param_1)
-
+PrimeImgpBClient *prime_imgpb_client_new(PrimeImgpBClient *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x30), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
-    rtos_msg_task_new((RtosMsgTask *)((param_1 + 2)));
-    *param_1 = 0x105d5094/*ROM*/;
-    param_1[1] = 0x105d50cc/*ROM*/;
-    param_1[6] = 0x105d50e4/*ROM*/;
-    param_1[9] = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 10))));
+  if ((self != (PrimeImgpBClient *)0x0) ||
+     (self = (PrimeImgpBClient *)heap_alloc((void *)sizeof(PrimeImgpBClient)),
+      self != (PrimeImgpBClient *)0x0)) {
+    subsystem_base_new(&self->base);
+    state_listener_base_new(&self->listener);
+    rtos_msg_task_new(&self->task);
+    self->base.vtable = 0x105d5094/*ROM*/;
+    self->listener.vtable = 0x105d50cc/*ROM*/;
+    self->task.task.vtable = 0x105d50e4/*ROM*/;
+    self->imgp_sched = (ImgpEngineScheduler *)0x0;
+    rtos_event_flag_new(&self->event_flag);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d5094_delete @ 0x10506090
+/* @k10d prime_imgpb_client_delete @ 0x10506090
  * name: verified (structural evidence: stores vtable 0x105d5094 to *this; heap_free(this) under (param_2 & 1))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -4171,25 +4119,24 @@ uint32_t * cls_105d5094_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d5094 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105d5094_delete(cls_105d5094 *param_1,uint param_2)
-
+void prime_imgpb_client_delete(PrimeImgpBClient *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d5094 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d5094/*ROM*/);
-    param_1->field_0x4 = 0x105d50cc/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d50e4/*ROM*/);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x28), 2);
-    rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeImgpBClient *)0x0) {
+    self->base.vtable = 0x105d5094/*ROM*/;
+    self->listener.vtable = 0x105d50cc/*ROM*/;
+    self->task.task.vtable = 0x105d50e4/*ROM*/;
+    rtos_event_flag_delete(&self->event_flag, 2);
+    rtos_msg_task_delete(&self->task, 0);
+    state_listener_base_delete(&self->listener, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d init_object_with_two_helpers_10506104 @ 0x10506104
+/* @k10d prime_imgpb_client_init @ 0x10506104
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -4203,15 +4150,14 @@ void cls_105d5094_delete(cls_105d5094 *param_1,uint param_2)
  *   the function is named for its mechanical behavior of initializing object fields.
  * @end */
 
-uint32_t init_object_with_two_helpers_10506104(cls_105d5094 *param_1)
-
+uint32_t prime_imgpb_client_init(PrimeImgpBClient *self)
 {
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x28), 0);
-  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xf,0x1000,4);
+  rtos_event_flag_create_auto(&self->event_flag, 0);
+  rtos_task_alloc_and_create(&self->task.task, 0xf, 0x1000, 4);
   return 1;
 }
 
-/* @k10d get_and_set_value_0x15 @ 0x10506134
+/* @k10d prime_imgpb_client_start @ 0x10506134
  * name: model (proposed by the local model from the decompile, confidence 0.30)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -4224,7 +4170,7 @@ uint32_t init_object_with_two_helpers_10506104(cls_105d5094 *param_1)
  *   available information.
  * @end */
 
-uint32_t get_and_set_value_0x15(void)
+uint32_t prime_imgpb_client_start(void)
 
 {
   void *pvVar1;
@@ -4234,34 +4180,33 @@ uint32_t get_and_set_value_0x15(void)
   return 1;
 }
 
-/* @k10d empty_stub_10506150 @ 0x10506150
+/* @k10d prime_imgpb_client_stop_noop @ 0x10506150
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
  * unit: 266_ae_ev_offset_control (address-natural: after get_and_set_value_0x15 0x10506134)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10506150(uint32_t param_1)
+uint32_t prime_imgpb_client_stop_noop(uint32_t self_raw)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self_raw;
 }
 
-/* @k10d set_flag_if_param2_is_0x400002 @ 0x10506152
+/* @k10d prime_imgpb_client_on_event @ 0x10506152
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-uint32_t set_flag_if_param2_is_0x400002(cls_105d5094 *param_1,int param_2)
-
+uint32_t prime_imgpb_client_on_event(PrimeImgpBClient *self, int event_id)
 {
-  if (param_2 == 0x400002) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x28), 0x1);
+  if (event_id == 0x400002) {
+    rtos_event_flag_set(&self->event_flag, 0x1);
   }
   return 0;
 }
 
-/* @k10d dispatch_b00001_event @ 0x10506174
+/* @k10d prime_imgpb_client_dispatch @ 0x10506174
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 266_ae_ev_offset_control (unit names are model-proposed)
  * purpose:
@@ -4272,8 +4217,8 @@ uint32_t set_flag_if_param2_is_0x400002(cls_105d5094 *param_1,int param_2)
  *   calls update_camera_state_flags with arguments 0x15 and 1, then performs a complex
  *   sequence of operations involving eventflag_clr_flg, imgp_b_program_and_start,
  *   eventflag_wai_flg, and imgp_b_start_and_notify. It manipulates local stack variables
- *   based on values from pointers in param_2. Finally, it invokes a virtual function (slot
- *   2) on the object pointed to by param_2[0] with the event ID and param_2[3]. If the
+ *   based on values from pointers in msg. Finally, it invokes a virtual function (slot
+ *   2) on the object pointed to by msg[0] with the event ID and msg[3]. If the
  *   event ID does not match, it calls update_camera_state_flags with 0x15 and 0.
  * @end */
 
@@ -4281,7 +4226,7 @@ uint32_t set_flag_if_param2_is_0x400002(cls_105d5094 *param_1,int param_2)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_b00001_event(cls_105d5094 *param_1,uint32_t *param_2)
+void prime_imgpb_client_dispatch(PrimeImgpBClient *self, uint32_t *msg)
 
 {
   struct {
@@ -4300,16 +4245,16 @@ void dispatch_b00001_event(cls_105d5094 *param_1,uint32_t *param_2)
   } _cfg_28;
   int iVar1;
   void *pvVar2;
-  uint32_t *puVar3;
+  StateListenerBase *listener;
   int *piVar4;
   int *piVar5;
-  uint32_t *puVar6;
+  RtosEventFlag *eflg;
   int *piVar7;
-  if (param_2 != (uint32_t *)0x0) {
-    if (param_2[2] == 0xb00001) {
+  if (msg != (uint32_t *)0x0) {
+    if (msg[2] == 0xb00001) {
       pvVar2 = (void *)get_or_init_singleton_object_1051d40e();
       update_camera_state_flags(pvVar2,0x15,1);
-      piVar7 = (int *)param_2[1];
+      piVar7 = (int *)msg[1];
       piVar4 = (int *)piVar7[1];
       piVar5 = (int *)piVar7[2];
       _cfg_28.uStack_28 = 0;
@@ -4328,18 +4273,18 @@ void dispatch_b00001_event(cls_105d5094 *param_1,uint32_t *param_2)
       _cfg_28.uStack_1c = *(uint16_t *)(piVar4 + 4);
       _cfg_28.uStack_1a = *(uint16_t *)((int)piVar4 + 0x12);
       _cfg_28.uStack_18 = *(uint16_t *)(piVar4 + 5);
-      puVar6 = &param_1->field_0x28;
+      eflg = &self->event_flag;
       _cfg_28.uStack_16 = *(uint16_t *)(piVar5 + 5);
       _cfg_28.uStack_14 = *(uint16_t *)((int)piVar4 + 0x16);
       _cfg_28.uStack_12 = *(uint16_t *)(piVar4 + 6);
       _cfg_28.uStack_10 = *(uint16_t *)((int)piVar5 + 0x16);
       _cfg_28.uStack_e = *(uint16_t *)(piVar5 + 6);
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
-      puVar3 = &param_1->field_0x4;
-      imgp_sched_b_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),puVar3,&_cfg_28.uStack_28);
-      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar6), 1, (uint32_t *)(void *)(&_cfg_28.uStack_c), _DAT_105a2af0/*ROM*/);
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
-      imgp_sched_b_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
+      rtos_event_flag_clear(eflg, 1);
+      listener = &self->listener;
+      imgp_sched_b_start(self->imgp_sched, listener, &_cfg_28.uStack_28);
+      rtos_event_flag_wait_or(eflg, 1, &_cfg_28.uStack_c, _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear(eflg, 1);
+      imgp_sched_b_stop(self->imgp_sched);
       iVar1 = *piVar7;
       if (iVar1 == 2) {
         _cfg_28.uStack_28 = 0xc;
@@ -4391,20 +4336,20 @@ void dispatch_b00001_event(cls_105d5094 *param_1,uint32_t *param_2)
       else {
         _cfg_28.uStack_e = (uint16_t)((int)(uint)*(ushort *)(piVar5 + 6) >> 1);
       }
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
-      imgp_sched_b_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),puVar3,&_cfg_28.uStack_28);
-      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar6), 1, (uint32_t *)(void *)(&_cfg_28.uStack_c), _DAT_105a2af0/*ROM*/);
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
-      imgp_sched_b_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
+      rtos_event_flag_clear(eflg, 1);
+      imgp_sched_b_start(self->imgp_sched, listener, &_cfg_28.uStack_28);
+      rtos_event_flag_wait_or(eflg, 1, &_cfg_28.uStack_c, _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear(eflg, 1);
+      imgp_sched_b_stop(self->imgp_sched);
       _cfg_28.iStack_24 = piVar4[3];
       _cfg_28.iStack_20 = piVar5[3];
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
-      imgp_sched_b_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),puVar3,&_cfg_28.uStack_28);
-      rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar6), 1, (uint32_t *)(void *)(&_cfg_28.uStack_c), _DAT_105a2af0/*ROM*/);
-      rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar6), 1);
-      imgp_sched_b_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
-      iVar1 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar1))[2].fn)((int)*param_2 + (int)((vtbl_entry*)(iVar1))[2].adj,0xb00001,param_2[3])
+      rtos_event_flag_clear(eflg, 1);
+      imgp_sched_b_start(self->imgp_sched, listener, &_cfg_28.uStack_28);
+      rtos_event_flag_wait_or(eflg, 1, &_cfg_28.uStack_c, _DAT_105a2af0/*ROM*/);
+      rtos_event_flag_clear(eflg, 1);
+      imgp_sched_b_stop(self->imgp_sched);
+      iVar1 = *(int *)*msg;
+      (((vtbl_entry*)(iVar1))[2].fn)((int)*msg + (int)((vtbl_entry*)(iVar1))[2].adj,0xb00001,msg[3])
       ;
     }
     pvVar2 = (void *)get_or_init_singleton_object_1051d40e();

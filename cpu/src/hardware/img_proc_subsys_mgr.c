@@ -6,6 +6,7 @@
 #include "object_base.h"
 #include "imgp_client.h"
 #include "imgp_engine_scheduler.h"
+#include "prime_pipeline_clients.h"
 #include "img_proc_subsys_mgr.h"
 #include "capture_sequence_ctrl.h"
 #include "img_proc_aux_subsys_mgr.h"
@@ -245,7 +246,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x2c);
     M_PTR(self, 0x38U) = obj;
     if (obj != (void *)0) {
-        cls_105d4e80_new(obj);
+        prime_huff_sched_new((PrimeHuffCodecSched *)obj);
         *(void **)((uint8_t *)obj + 0x10) = M_PTR(self, 0x14U);
         subobj_vcall_init(M_PTR(self, 0x38U), 0U);
     }
@@ -253,7 +254,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x50);
     M_PTR(self, 0x40U) = obj;
     if (obj != (void *)0) {
-        cls_105d4f74_new((uint32_t *)obj);
+        prime_rescon_sched_new((PrimeResconSched *)obj);
         *(void **)((uint8_t *)obj + 0x1c) = M_PTR(self, 0x14U);
         subobj_vcall_init(M_PTR(self, 0x40U), 0U);
     }
@@ -313,7 +314,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x34);
     M_PTR(self, 0x3cU) = obj;
     if (obj != (void *)0) {
-        cls_105d4ed8_new(obj);
+        prime_rescon_client_new((PrimeResconClient *)obj);
         *(void **)((uint8_t *)obj + 0x24) = M_PTR(self, 0x40U);
         *(void **)((uint8_t *)M_PTR(self, 0x3cU) + 0x28) = M_PTR(self, 0x1cU);
         subobj_vcall_init(M_PTR(self, 0x3cU), 0U);
@@ -362,7 +363,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x30);
     M_PTR(self, 0x34U) = obj;
     if (obj != (void *)0) {
-        cls_105d4e10_new(obj);
+        prime_huff_client_new((PrimeHuffCodecClient *)obj);
         *(void **)((uint8_t *)obj + 0x24) = M_PTR(self, 0x38U);
         subobj_vcall_init(M_PTR(self, 0x34U), 0U);
     }
@@ -370,7 +371,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x30);
     M_PTR(self, 0x44U) = obj;
     if (obj != (void *)0) {
-        cls_105d5094_new((uint32_t *)obj);
+        prime_imgpb_client_new((PrimeImgpBClient *)obj);
         *(void **)((uint8_t *)obj + 0x24) = M_PTR(self, 0x1cU);
         subobj_vcall_init(M_PTR(self, 0x44U), 0U);
     }

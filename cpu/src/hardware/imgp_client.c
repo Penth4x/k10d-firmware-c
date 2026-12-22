@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "imgp_engine_scheduler.h"
+#include "prime_pipeline_clients.h"
 #include "imgp_client.h"
 
 /* @k10d imgp_client_new @ 0x104fcc6a
@@ -731,11 +732,11 @@ void imgp_client_submit_isp_packet_job(ImgpClient *self, uint32_t *req)
     _cfg_74.uStack_14 = req[0x18];
     _cfg_74.uStack_10 = req[0x19];
     rtos_event_flag_clear(&self->done_flag, 1U);
-    build_and_send_structured_packet((int)self->isp_packet_engine, 1, (char *)&self->listener,
+    prime_rescon_sched_start_packed((PrimeResconSched *)(uintptr_t)self->isp_packet_engine, 1, (char *)&self->listener,
                                      &_cfg_74.uStack_74);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_74.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    configure_timer_channel_state((uint32_t)self->isp_packet_engine, 1);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)self->isp_packet_engine, 1);
 }
 
 /* @k10d imgp_client_submit_a_status_job @ 0x104fdbb8

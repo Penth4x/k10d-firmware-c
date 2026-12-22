@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_pipeline_clients.h"
 
 void query_four_virtual_properties(void *param_1)
 

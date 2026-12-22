@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_pipeline_clients.h"
 
 void build_and_send_two_property_packets(void *param_1,int param_2,uint32_t *param_3)
 

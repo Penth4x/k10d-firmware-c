@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_pipeline_clients.h"
 
 void build_capture_status_packet_10420374(void *param_1,int param_2,int param_3)
 

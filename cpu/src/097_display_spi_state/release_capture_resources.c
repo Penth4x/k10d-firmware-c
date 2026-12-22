@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_pipeline_clients.h"
 #include "prime_ccd_dma_driver.h"
 
 void release_capture_resources(void *param_1)

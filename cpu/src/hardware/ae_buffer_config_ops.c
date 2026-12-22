@@ -3,6 +3,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_pipeline_clients.h"
 #include "imgp_engine_scheduler.h"
 #include "ae_buffer_config_ops.h"
 #include "ae_ev_offset_control_ops.h"
@@ -323,10 +324,10 @@ void aebuf_allocate_and_configure_image_buffers(int param_1,void *param_2,int pa
       _cfg_84.uStack_50 = _cfg_84.uStack_56;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
       iVar4 = param_1 + 4;
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar4),(int *)(&_cfg_84.uStack_84));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar4),(int *)(&_cfg_84.uStack_84));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar9), 1, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       auStack_116[0] = 0x1c;
       auStack_116[1] = 0x1c;
       auStack_116[2] = 0x1c;
@@ -386,10 +387,10 @@ void aebuf_allocate_and_configure_image_buffers(int param_1,void *param_2,int pa
       _cfg_84.uStack_1b = _cfg_84.uStack_24;
       _cfg_84.uStack_14 = _cfg_84.uStack_1a;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar4),(int *)(&_cfg_84.uStack_48));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar4),(int *)(&_cfg_84.uStack_48));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar9), 1, (uint32_t *)(void *)(&_cfg_84.uStack_c), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar9), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       if (param_3 == 0) {
         uVar10 = 0x5c;
         uVar11 = 0x24;
@@ -1111,10 +1112,10 @@ LAB_104f5298:
       _cfg_cc.uStack_9f = _cfg_cc.uStack_a0;
       _cfg_cc.uStack_98 = _cfg_cc.uStack_9e;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_cc.auStack_cc[0]));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_cc.auStack_cc[0]));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       auStack_186[12] = 0x1c;
       auStack_186[13] = 0x1c;
       auStack_186[14] = 0x1c;
@@ -1228,10 +1229,10 @@ LAB_104f5298:
       _cfg_90.pvStack_80 = pvVar10;
       _cfg_90.uStack_58 = _cfg_90.uStack_5a;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
-      build_sensor_readout_params((int)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_90.uStack_90));
+      prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(int)(1),(void *)(iVar8),(int *)(&_cfg_90.uStack_90));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
-      configure_timer_channel_state(*(uint32_t *)(param_1 + 0x28),1);
+      prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),1);
       if (param_3 == 0) {
         _cfg_54.uStack_34 = 0x4c;
         _cfg_54.uStack_32 = 0x34;
