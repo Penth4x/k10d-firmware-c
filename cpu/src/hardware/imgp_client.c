@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "imgp_engine_scheduler.h"
 #include "imgp_client.h"
 
 /* @k10d imgp_client_new @ 0x104fcc6a
@@ -212,11 +213,11 @@ void imgp_client_submit_three_b_jobs(ImgpClient *self, int32_t *req)
     _cfg_1c.uStack_10 = *(uint16_t *)(plane_desc + 6);
     _cfg_1c.uStack_e  = *(uint16_t *)(req + 1);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_b_program_and_start_104fe680((int)self->imgp_scheduler, (void *)&self->listener,
+    imgp_sched_a_fill_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (void *)&self->listener,
                                       (uint32_t *)&_cfg_1c.iStack_1c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_1c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_a_stop_and_reset((uint32_t)self->imgp_scheduler);
+    imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 
     _cfg_1c.iStack_1c = plane_desc[2];
     _cfg_1c.uStack_18 = (uint16_t)((int)(uint)*(ushort *)(plane_desc + 4) >> 1);
@@ -234,20 +235,20 @@ void imgp_client_submit_three_b_jobs(ImgpClient *self, int32_t *req)
     }
     _cfg_1c.uStack_e = *(uint16_t *)((uintptr_t)req + 6);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_b_program_and_start_104fe680((int)self->imgp_scheduler, (void *)&self->listener,
+    imgp_sched_a_fill_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (void *)&self->listener,
                                       (uint32_t *)&_cfg_1c.iStack_1c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_1c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_a_stop_and_reset((uint32_t)self->imgp_scheduler);
+    imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 
     _cfg_1c.iStack_1c = plane_desc[3];
     _cfg_1c.uStack_e  = *(uint16_t *)(req + 2);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_b_program_and_start_104fe680((int)self->imgp_scheduler, (void *)&self->listener,
+    imgp_sched_a_fill_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (void *)&self->listener,
                                       (uint32_t *)&_cfg_1c.iStack_1c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_1c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_a_stop_and_reset((uint32_t)self->imgp_scheduler);
+    imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 }
 
 /* @k10d imgp_client_submit_a_job @ 0x104fd2c8
@@ -323,16 +324,16 @@ void imgp_client_submit_a_job(ImgpClient *self, int32_t *req)
     _cfg_38.iStack_14 = req[9];
     _cfg_38.iStack_10 = req[10];
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_a_program_and_start_104fe526((int)self->imgp_scheduler, (char *)&self->listener,
+    imgp_sched_a_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                       &_cfg_38.uStack_38);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_38.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
     if ((*req == 2) || (*req == 3)) {
-        uVar2 = get_field_at_offset_c_104fe502((int)self->imgp_scheduler);
+        uVar2 = imgp_sched_a_get_opt((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler));
         *(short *)(req + 0xc) = (short)uVar2;
         puVar4 = (uint32_t *)(uintptr_t)req[0xb];
         if (puVar4 != (uint32_t *)0) {
-            puVar3 = (uint32_t *)(uintptr_t)get_field_at_offset_c_104fe514((int)self->imgp_scheduler);
+            puVar3 = (uint32_t *)(uintptr_t)imgp_sched_a_get_lut_base((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler));
             iVar1 = 0x3f;
             do {
                 *puVar4   = *puVar3;
@@ -345,7 +346,7 @@ void imgp_client_submit_a_job(ImgpClient *self, int32_t *req)
             } while (-1 < iVar1);
         }
     }
-    imgp_a_stop_and_reset((uint32_t)self->imgp_scheduler);
+    imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 }
 
 /* @k10d imgp_client_submit_c_job @ 0x104fd45a
@@ -379,11 +380,11 @@ void imgp_client_submit_c_job(ImgpClient *self, uint32_t *req)
     _cfg_24.uStack_10 = *(uint16_t *)(req + 5);
     _cfg_24.uStack_e  = *(uint16_t *)((uintptr_t)req + 0x16);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_program_and_start_104fe5ce((int)self->imgp_scheduler, (char *)&self->listener,
+    imgp_sched_a_blit_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                       &_cfg_24.uStack_24);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_24.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_a_stop_and_reset((uint32_t)self->imgp_scheduler);
+    imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 }
 
 /* @k10d imgp_client_submit_b_job @ 0x104fd514
@@ -411,11 +412,11 @@ void imgp_client_submit_b_job(ImgpClient *self, uint32_t *req)
     _cfg_1c.uStack_10 = *(uint16_t *)(req + 3);
     _cfg_1c.uStack_e  = *(uint16_t *)((uintptr_t)req + 0xe);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_b_program_and_start_104fe680((int)self->imgp_scheduler, (char *)&self->listener,
+    imgp_sched_a_fill_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                       &_cfg_1c.uStack_1c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_1c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_a_stop_and_reset((uint32_t)self->imgp_scheduler);
+    imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 }
 
 /* @k10d imgp_client_submit_c_split_job @ 0x104fd5b6
@@ -513,7 +514,7 @@ void imgp_client_submit_c_split_job(ImgpClient *self, uint32_t *req)
         _cfg_50.uStack_17 = *(uint8_t *)((uintptr_t)req + 0x39);
         _cfg_50.uStack_14 = req[0xf];
         rtos_event_flag_clear(&self->done_flag, 0x1U);
-        imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (char *)&self->listener,
+        imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                           (int *)&_cfg_50.uStack_50);
         rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_50.uStack_10, _DAT_105a2af0/*ROM*/);
     } else {
@@ -541,11 +542,11 @@ void imgp_client_submit_c_split_job(ImgpClient *self, uint32_t *req)
         _cfg_50.uStack_17 = *(uint8_t *)((uintptr_t)req + 0x39);
         _cfg_50.uStack_14 = req[0xf];
         rtos_event_flag_clear(&self->done_flag, 1U);
-        imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (char *)&self->listener,
+        imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                           (int *)&_cfg_50.uStack_50);
         rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_50.uStack_c, _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear(&self->done_flag, 1U);
-        imgp_c_start_and_ack((uint32_t)self->imgp_scheduler);
+        imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 
         _cfg_50.uStack_4c = *(uint16_t *)(req + 1);
         _cfg_50.uStack_4a = (uint16_t)((int)(uint)*(ushort *)((uintptr_t)req + 6) >> 1);
@@ -575,12 +576,12 @@ void imgp_client_submit_c_split_job(ImgpClient *self, uint32_t *req)
         _cfg_50.uStack_17 = *(uint8_t *)((uintptr_t)req + 0x39);
         _cfg_50.uStack_14 = req[0xf];
         rtos_event_flag_clear(&self->done_flag, 1U);
-        imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (char *)&self->listener,
+        imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                           (int *)&_cfg_50.uStack_50);
         rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_50.uStack_c, _DAT_105a2af0/*ROM*/);
     }
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_start_and_ack((uint32_t)self->imgp_scheduler);
+    imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 }
 
 /* @k10d imgp_client_submit_isp_packet_job @ 0x104fd968
@@ -784,15 +785,15 @@ void imgp_client_submit_a_status_job(ImgpClient *self, uint32_t *req)
     _cfg_38.uStack_14 = req[6];
     _cfg_38.uStack_10 = req[7];
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_a_program_and_start_104fe526((int)self->imgp_scheduler, (char *)&self->listener,
+    imgp_sched_a_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                       &_cfg_38.uStack_38);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_38.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    uVar2 = get_field_at_offset_c_104fe502((int)self->imgp_scheduler);
+    uVar2 = imgp_sched_a_get_opt((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler));
     *(short *)(req + 4) = (short)uVar2;
     puVar4 = (uint32_t *)(uintptr_t)req[3];
     if (puVar4 != (uint32_t *)0) {
-        puVar3 = (uint32_t *)(uintptr_t)get_field_at_offset_c_104fe514((int)self->imgp_scheduler);
+        puVar3 = (uint32_t *)(uintptr_t)imgp_sched_a_get_lut_base((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler));
         iVar1 = 0x3f;
         do {
             *puVar4   = *puVar3;
@@ -804,7 +805,7 @@ void imgp_client_submit_a_status_job(ImgpClient *self, uint32_t *req)
             puVar3    = puVar3 + 4;
         } while (-1 < iVar1);
     }
-    imgp_a_stop_and_reset((uint32_t)self->imgp_scheduler);
+    imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 }
 
 /* @k10d imgp_client_submit_optional_pair @ 0x104fdcc8
@@ -890,11 +891,11 @@ void imgp_client_run_two_pass_c_job(ImgpClient *self, uintptr_t req_raw)
     _cfg_4c.uStack_3c  = uVar2;
     _cfg_4c.uStack_34  = uVar3;
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (char *)&self->listener,
+    imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                       (int *)&_cfg_4c.uStack_4c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_4c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_start_and_ack((uint32_t)self->imgp_scheduler);
+    imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 
     _cfg_4c.uStack_4c = 1U;
     _cfg_4c.uStack_48 = *(uint16_t *)(req_raw + 4);
@@ -919,11 +920,11 @@ void imgp_client_run_two_pass_c_job(ImgpClient *self, uintptr_t req_raw)
     _cfg_4c.uStack_38 = uVar3;
     _cfg_4c.uStack_34 = uVar4;
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (char *)&self->listener,
+    imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (char *)&self->listener,
                                       (int *)&_cfg_4c.uStack_4c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_4c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_start_and_ack((uint32_t)self->imgp_scheduler);
+    imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 }
 
 /* @k10d imgp_client_run_four_pass_c_job @ 0x104fdea6
@@ -995,31 +996,31 @@ void imgp_client_run_four_pass_c_job(ImgpClient *self, uintptr_t req_raw)
     _cfg_4c.iStack_3c  = (int32_t)uVar1;
     _cfg_4c.iStack_34  = iVar2 + 0x40;
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (void *)&self->listener,
+    imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (void *)&self->listener,
                                       (int *)&_cfg_4c.uStack_4c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_4c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_start_and_ack((uint32_t)self->imgp_scheduler);
+    imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 
     _cfg_4c.iStack_38 = 0;
     _cfg_4c.iStack_3c = iVar2 + 0x40;
     _cfg_4c.iStack_34 = iVar2 + 0x20;
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (void *)&self->listener,
+    imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (void *)&self->listener,
                                       (int *)&_cfg_4c.uStack_4c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_4c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_start_and_ack((uint32_t)self->imgp_scheduler);
+    imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 
     _cfg_4c.iStack_38 = 0;
     _cfg_4c.iStack_3c = iVar2 + 0x20;
     _cfg_4c.iStack_34 = iVar2;
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (void *)&self->listener,
+    imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (void *)&self->listener,
                                       (int *)&_cfg_4c.uStack_4c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_4c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_start_and_ack((uint32_t)self->imgp_scheduler);
+    imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 
     _cfg_4c.uStack_4c = 1U;
     _cfg_4c.uStack_48 = *(uint16_t *)(req_raw + 4);
@@ -1044,9 +1045,9 @@ void imgp_client_run_four_pass_c_job(ImgpClient *self, uintptr_t req_raw)
     _cfg_4c.iStack_34 = (int32_t)uVar3;
     _cfg_4c.uStack_16 = _cfg_4c.uStack_18;
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_program_and_start_104fe976((int)self->imgp_scheduler, (void *)&self->listener,
+    imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)self->imgp_scheduler), (void *)&self->listener,
                                       (int *)&_cfg_4c.uStack_4c);
     rtos_event_flag_wait_or(&self->done_flag, 1U, &_cfg_4c.uStack_c, _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear(&self->done_flag, 1U);
-    imgp_c_start_and_ack((uint32_t)self->imgp_scheduler);
+    imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)((uint32_t)self->imgp_scheduler));
 }

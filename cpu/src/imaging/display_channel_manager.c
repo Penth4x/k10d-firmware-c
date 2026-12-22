@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "imgp_engine_scheduler.h"
 #include "async_listener_slot.h"
 #include "ae_ev_offset_control_ops.h"
 #include "prime_resize_dma_driver.h"
@@ -2148,10 +2149,10 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         _cfg_b4.uStack_9e = *(uint16_t *)(piVar5 + 6);
         puVar2 = &param_1->field_0x2c;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        imgp_c_program_and_start_104fe5ce(param_1->field_0x24,&param_1->field_0x4,&_cfg_b4.iStack_b4);
+        imgp_sched_a_blit_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),&param_1->field_0x4,&_cfg_b4.iStack_b4);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        imgp_a_stop_and_reset(param_1->field_0x24);
+        imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
         bVar1 = false;
       }
       else {
@@ -2284,17 +2285,17 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         }
         puVar7 = &param_1->field_0x2c;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
-        imgp_c_program_and_start_104fe5ce(param_1->field_0x24,&param_1->field_0x4,&_cfg_b4.iStack_60);
+        imgp_sched_a_blit_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),&param_1->field_0x4,&_cfg_b4.iStack_60);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
-        imgp_a_stop_and_reset(param_1->field_0x24);
+        imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
         _cfg_b4.iStack_60 = piVar6[3];
         _cfg_b4.iStack_5c = piVar5[3];
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
-        imgp_c_program_and_start_104fe5ce(param_1->field_0x24,&param_1->field_0x4,&_cfg_b4.iStack_60);
+        imgp_sched_a_blit_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),&param_1->field_0x4,&_cfg_b4.iStack_60);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
-        imgp_a_stop_and_reset(param_1->field_0x24);
+        imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
       }
       iVar8 = *(int *)*param_2;
       (((vtbl_entry*)(iVar8))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar8))[2].adj,0x900001,param_2[3]);

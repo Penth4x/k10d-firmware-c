@@ -5,6 +5,7 @@
 #include "rgb_pipeline_controller.h"
 #include "object_base.h"
 #include "imgp_client.h"
+#include "imgp_engine_scheduler.h"
 #include "img_proc_subsys_mgr.h"
 #include "capture_sequence_ctrl.h"
 #include "img_proc_aux_subsys_mgr.h"
@@ -178,11 +179,11 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
         subobj_vcall_init(M_PTR(self, 0x10U), 0U);
     }
 
-    obj = heap_alloc((void *)0x90);
+    obj = heap_alloc((void *)sizeof(ImgpEngineScheduler));
     M_PTR(self, 0x1cU) = obj;
     if (obj != (void *)0) {
-        cls_105d48e4_new(obj);
-        *(void **)((uint8_t *)obj + 0x18) = M_PTR(self, 0x14U);
+        ImgpEngineScheduler *sched = imgp_sched_new((ImgpEngineScheduler *)obj);
+        sched->irq_ctrl = (uintptr_t)M_PTR(self, 0x14U);
         subobj_vcall_init(M_PTR(self, 0x1cU), 0U);
     }
 

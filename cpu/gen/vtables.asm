@@ -8357,15 +8357,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d48e4_delete
+	.DATA.L	_imgp_sched_delete
 	.DATA.L	0x00000000
-	.DATA.L	_imgp_b_program_and_start_104fe252
+	.DATA.L	_imgp_sched_init
 	.DATA.L	0x00000000
-	.DATA.L	_imgp_set_mode
+	.DATA.L	_imgp_sched_start
 	.DATA.L	0x00000000
-	.DATA.L	_imgp_notify_completion
+	.DATA.L	_imgp_sched_stop
 	.DATA.L	0x00000000
-	.DATA.L	_imgp_done_to_events
+	.DATA.L	_imgp_sched_on_irq
 	.SECTION	VT_105d49dc, CONST, LOCATE=0x105d49dc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

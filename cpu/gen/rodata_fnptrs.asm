@@ -12582,9 +12582,9 @@
 	.SECTION	FP_105d4840, CONST, LOCATE=0x105d4840
 	.DATA.L	_imgp_client_dispatch_event
 	.SECTION	FP_105d4920, CONST, LOCATE=0x105d4920
-	.DATA.L	_cls_105d48e4_delete
+	.DATA.L	_imgp_sched_delete
 	.SECTION	FP_105d4928, CONST, LOCATE=0x105d4928
-	.DATA.L	_imgp_done_to_events
+	.DATA.L	_imgp_sched_on_irq
 	.SECTION	FP_105d4930, CONST, LOCATE=0x105d4930
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d4938, CONST, LOCATE=0x105d4938

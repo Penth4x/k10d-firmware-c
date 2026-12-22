@@ -3,6 +3,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "imgp_engine_scheduler.h"
 #include "ae_buffer_config_ops.h"
 #include "ae_ev_offset_control_ops.h"
 
@@ -1271,10 +1272,10 @@ LAB_104f5298:
       _cfg_54.pvStack_3c = pvVar13;
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
       iVar9 = param_1 + 4;
-      imgp_c_program_and_start_104fe976((int)(*(uint32_t *)(param_1 + 0x24)),(void *)(iVar9),(int *)(&_cfg_54.uStack_54));
+      imgp_sched_c_start((ImgpEngineScheduler *)(uintptr_t)((int)(*(uint32_t *)(param_1 + 0x24))),(void *)(iVar9),(int *)(&_cfg_54.uStack_54));
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar15), 1, (uint32_t *)(void *)(&_cfg_11.uStack_10), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar15), 1);
-      imgp_c_start_and_ack(*(uint32_t *)(param_1 + 0x24));
+      imgp_sched_c_stop((ImgpEngineScheduler *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)));
       _cfg_15c.uStack_15c = 1;
       _cfg_15c.uStack_14c = _cfg_11.uStack_c;
       _cfg_15c.uStack_14a = _cfg_11.uStack_a;

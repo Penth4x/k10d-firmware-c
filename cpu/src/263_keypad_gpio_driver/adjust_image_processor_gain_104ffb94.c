@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "imgp_engine_scheduler.h"
 
 #include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -98,7 +99,7 @@ LAB_104ffce4:
       goto LAB_104ffd24;
     }
     if (iVar4 == 0) {
-      compute_image_processor_gain(*(uint32_t *)(param_1 + 0x34),param_3[1],uVar3,&_cfg_40.uStack_c);
+      jpeg_quality_ctrl_fit_poly_or_table(*(uint32_t *)(param_1 + 0x34),param_3[1],uVar3,&_cfg_40.uStack_c);
     }
     iVar4 = iVar4 + 1;
     if (1 < iVar4) {
@@ -106,10 +107,10 @@ LAB_104ffd24:
       if (*(char *)(param_1 + 0x2c) == '\0') {
         if (uVar3 * 100 < (uint)(param_3[1] * 0x46) / 100) {
           _cfg_40.uStack_c = 0x251c;
-          binary_search_lookup_table(*(uint32_t *)(param_1 + 0x34),param_3[1],uStack_6c,&_cfg_40.uStack_c);
+          jpeg_quality_ctrl_fit_under_table(*(uint32_t *)(param_1 + 0x34),param_3[1],uStack_6c,&_cfg_40.uStack_c);
         }
         else {
-          adjust_iso_sensitivity_value(*(uint32_t *)(param_1 + 0x34),param_3[1],uVar3,&_cfg_40.uStack_c);
+          jpeg_quality_ctrl_step_adjust(*(uint32_t *)(param_1 + 0x34),param_3[1],uVar3,&_cfg_40.uStack_c);
         }
       }
       *(uint8_t *)(param_1 + 0x2c) = 0;
