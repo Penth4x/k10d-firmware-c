@@ -267,4 +267,13 @@ void empty_stub_function_1050d044(uint32_t param_x0, uint32_t param_x1, uint32_t
 void wait_for_flag_then_cleanup(int param_1);
 uint32_t dispatch_event_via_virtual_slot_1050d12e(int param_1,void *param_2,int param_3);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_t param_4,uint param_5,char param_6,
+                 char param_7,uint param_8);
+uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint32_t param_4,uint *param_5,
+                 uint32_t param_6,uint *param_7);
+void initialize_sensor_readout_buffer(int param_1,uint32_t param_2,uint16_t param_3,uint16_t param_4,
+                 uint16_t param_5);
+
 #endif /* K10D_DISPLAY_CHANNEL_MANAGER_H */

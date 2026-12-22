@@ -26,4 +26,14 @@ uint32_t top_lcd_subsystem_noop(uint32_t param_1);
 TopLcdSubsystem *top_lcd_subsystem_new(TopLcdSubsystem *self);
 void top_lcd_subsystem_delete(TopLcdSubsystem *self, uint param_2);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t get_or_init_singleton_104aa272(void);
+void init_two_child_objects(cls_105b6e2c *param_1);
+uint32_t invoke_virtual_slot_3_on_children_104aa31c(cls_105b6e2c *param_1);
+void release_two_member_objects_104aa366(cls_105b6e2c *param_1);
+uint32_t empty_virtual_slot5_104aa3e4(uint32_t param_1);
+cls_1059e380 * cls_105b6e2c_new(cls_105b6e2c *obj);
+void cls_105b6e2c_delete(cls_105b6e2c *param_1,uint param_2);
+
 #endif /* K10D_TOP_LCD_SUBSYSTEM_H */

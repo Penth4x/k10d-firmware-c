@@ -71,4 +71,27 @@ void top_lcd_ctrl_on_timer(TopLcdCtrl *self);
 void top_lcd_ctrl_set_bitfield(TopLcdCtrl *self, int param_2, int param_3);
 int top_lcd_ctrl_get_bitfield(TopLcdCtrl *self, int param_2);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t * cls_105b6d94_new(uint32_t *param_1);
+void cls_105b6d94_delete(cls_105b6d94 *param_1,uint param_2);
+uint32_t initialize_object_from_context(cls_105b6d94 *param_1);
+uint32_t return_true_constant_104a9e7e(void);
+uint32_t dispatch_event_to_object_slots(cls_105b6d94 *param_1,int param_2,uint32_t param_3);
+uint32_t write_field_at_offset_104a9fbe(void *param_1,int param_2,uint32_t param_3);
+void finalize_object_with_count(int param_1);
+void call_helper_with_offset_pointer_104aa00e(int param_1);
+uint8_t get_flag_if_count_positive(int param_1);
+void call_two_helpers_with_flag(uint32_t param_1,uint8_t param_2,int param_3);
+void call_helper_with_constant_three_104aa08c(uint32_t param_1,uint8_t param_2);
+uint32_t call_subroutine_with_arg3(uint32_t param_1);
+void write_three_values_to_target_104aa0a4(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4);
+void set_two_bit_flags(uint32_t param_1,int param_2);
+void write_two_words_to_channel(uint32_t param_1,uint param_2,uint param_3);
+void read_two_16bit_values(uint32_t param_1,ushort *param_2,ushort *param_3);
+void forward_three_struct_fields(int param_1);
+void set_flag_and_invoke_virtual_slot_104aa1f4(cls_105b6d94 *param_1);
+void set_bitfield_in_table_entry(int param_1,int param_2,int param_3);
+int extract_bitfield_from_table(int param_1,int param_2);
+
 #endif /* K10D_TOP_LCD_CTRL_H */

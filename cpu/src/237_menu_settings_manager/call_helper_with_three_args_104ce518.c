@@ -11,6 +11,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 
 uint call_helper_with_three_args_104ce518(int r4_in,int r5_in,uint32_t r6_in)
 

@@ -43,4 +43,21 @@ uint32_t battery_monitor_get_grip_level(BatteryMonitor *self);
 uint32_t battery_monitor_get_power_source(BatteryMonitor *self);
 int battery_monitor_poll_sync(BatteryMonitor *self);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t * cls_105b6e5c_new(uint32_t *param_1);
+void cls_105b6e5c_delete(cls_105b6e5c *param_1,uint param_2);
+uint32_t init_object_with_heap_buffer_104aa552(cls_105b6e5c *param_1);
+uint32_t return_one_stub_104aa5be(void);
+uint32_t handle_event_0x90001(cls_105b6e5c *param_1,int param_2);
+uint32_t handle_event_0x1020002(cls_105b6e5c *param_1,int param_2);
+uint32_t set_field_at_offset_0x14_104aa6e2(void *param_1,uint32_t param_2);
+void store_byte_at_offset_0x18(int param_1,uint8_t param_2);
+uint8_t read_byte_at_offset_0x18_104aa6f0(int param_1);
+uint32_t dispatch_class_state_two_or_three(int param_1);
+uint32_t query_class_property_value(int param_1);
+uint32_t query_class_state_value_104aa7c2(int param_1);
+uint32_t query_class_state_value_104aa82c(int param_1);
+int send_command_and_wait_ack(int param_1);
+
 #endif /* K10D_BATTERY_MONITOR_H */

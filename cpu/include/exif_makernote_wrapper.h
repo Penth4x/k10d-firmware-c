@@ -30,4 +30,11 @@ bool exif_makernote_wrapper_write_ifd(ExifMakerNoteWrapper *self, int *param_2, 
 uint16_t exif_makernote_wrapper_get_header_size(ExifMakerNoteWrapper *self);
 void exif_makernote_wrapper_init_statics(void);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+bool query_and_log_object_state(int param_1,int *param_2);
+bool virtual_call_with_offset_adjust(void *param_1,int *param_2,void *param_3);
+uint16_t read_two_bytes_from_heap_offset(int param_1);
+void store_result_in_global_104a93ba(void);
+
 #endif /* K10D_EXIF_MAKERNOTE_WRAPPER_H */

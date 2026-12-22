@@ -41,4 +41,26 @@ uint exif_mn_tag_factory_create_tag_040x(ExifMakerNoteTagFactory *self, int para
 ExifMakerNoteTagFactory *exif_mn_tag_factory_new(ExifMakerNoteTagFactory *self);
 void exif_mn_tag_factory_delete(ExifMakerNoteTagFactory *self, uint param_2);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+uint32_t get_or_create_singleton_object_104a93d0(void);
+uint32_t store_two_values_into_object(cls_105b6ac8 *param_1);
+uint32_t dispatch_by_range_id(cls_105b6ac8 *param_1,int param_2);
+uint32_t virtual_slot3_forward_to_base(uint32_t param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
+            uint32_t param_5);
+uint dispatch_class_constructor_by_index(uint32_t param_1,uint32_t param_2);
+uint dispatch_class_constructor_by_id_104a95be(uint32_t param_1,uint32_t param_2);
+uint dispatch_class_constructor_by_id_104a9644(uint32_t param_1,uint32_t param_2);
+uint dispatch_keycode_to_class_ctor(uint32_t param_1,uint32_t param_2);
+uint dispatch_class_constructor(uint32_t param_1,uint32_t param_2);
+uint dispatch_key_code_to_class(uint32_t param_1,uint32_t param_2);
+uint query_class_105b6a30_state(uint32_t param_1,int param_2);
+uint dispatch_event_to_class_constructor_104a9860(uint32_t param_1,uint32_t param_2);
+uint dispatch_event_to_class_constructor_104a992e(uint32_t param_1,uint32_t param_2);
+uint32_t dispatch_class_constructor_by_id_104a9a14(uint32_t param_1,int param_2);
+uint query_class_105b6a30_status(uint32_t param_1,int param_2);
+uint dispatch_class_105b6a30_ctor(int param_1,int param_2);
+cls_105b6a50 * cls_105b6ac8_new(cls_105b6ac8 *param_1);
+void cls_105b6ac8_delete(cls_105b6ac8 *param_1,uint param_2);
+
 #endif /* K10D_EXIF_MN_TAG_FACTORY_H */

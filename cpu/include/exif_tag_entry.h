@@ -46,4 +46,30 @@ bool exif_tag_entry_is_external(ExifTagEntry *self);
 void exif_tag_entry_alloc_ext_buf(ExifTagEntry *self, void *param_2);
 void exif_tag_entry_init_statics(void);
 
+
+/* Remaining module declarations moved verbatim from cpu/include/funcs.h */
+uint16_t * construct_object_with_vtable(uint16_t *param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
+            uint32_t param_5);
+void release_object_and_free_payload(void *param_1,uint param_2);
+void write_byte_to_struct_offset_104a8be2(int param_1,int param_2,uint8_t param_3);
+void write_word_to_dynamic_array(int param_1,int param_2,uint16_t param_3);
+void write_to_dynamic_array(int param_1,int param_2,uint32_t param_3);
+void copy_bytes_to_struct_field(int param_1,void *param_2,uint32_t param_3);
+uint8_t read_byte_from_struct_offset_104a8c54(int param_1,int param_2);
+uint16_t read_u16_from_struct_array(int param_1,int param_2);
+uint32_t read_table_entry_by_index(void *param_1,int param_2);
+int compute_weighted_value(int param_1);
+void clear_or_reset_object_field(int param_1);
+uint32_t dispatch_three_virtual_writes(int param_1,int *param_2,int param_3);
+uint32_t dispatch_three_virtual_calls_104a8d94(int param_1,int *param_2,int param_3);
+uint32_t get_pool2_block(void *param_1);
+void release_mempool_block_104a8e60(void *param_1);
+void get_block_from_pool_two(void *param_1);
+void release_mempool_block_104a8e92(void *param_1);
+uint32_t dispatch_virtual_by_type(int param_1,int *param_2,uint32_t param_3,uint32_t param_4);
+uint32_t dispatch_virtual_method_by_type(int param_1,int *param_2,uint32_t param_3,uint32_t param_4);
+bool check_product_exceeds_threshold(void *param_1);
+void allocate_and_init_buffer_104a906e(void *param_1,void *param_2);
+void initialize_heap_pointers(void);
+
 #endif /* K10D_EXIF_TAG_ENTRY_H */
