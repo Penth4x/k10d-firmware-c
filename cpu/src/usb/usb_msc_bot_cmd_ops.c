@@ -4,7 +4,7 @@
 #include "funcs.h"
 #include "usb_msc_bot_cmd_ops.h"
 
-/* @k10d usbot_invoke_virtual_update_callback @ 0x1053621c
+/* @k10d usbot_dispatch_sysparam_record @ 0x1053621c
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * purpose:
@@ -19,7 +19,7 @@
  * @end */
 #include "sys_param_mgr.h"
 
-void usbot_invoke_virtual_update_callback(int param_1)
+void usbot_dispatch_sysparam_record(int param_1)
 
 {
   int iVar1;
@@ -32,7 +32,7 @@ void usbot_invoke_virtual_update_callback(int param_1)
   return;
 }
 
-/* @k10d usbot_select_lens_fw_update_entry @ 0x10536256
+/* @k10d usbot_dispatch_cdb_command @ 0x10536256
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * purpose:
@@ -40,7 +40,7 @@ void usbot_invoke_virtual_update_callback(int param_1)
  *   with the selected data.
  * summary:
  *   The function calls parse_usb_sysparam_record to retrieve data into a stack buffer, then
- *   uses usbot_find_byte_in_buffer_105363a6 to get an index. It checks if this index and a second
+ *   uses usbot_find_byte_in_buffer to get an index. It checks if this index and a second
  *   usbot_value(uStack_34) are within bounds defined by param_1[5] and param_1[0xb]. If valid,
  *   it fetches entries from tables pointed to by param_1[7] and param_1[10]; otherwise, it
  *   uses fallback values from param_1[8] or param_1[9]. Finally, it calls
@@ -50,7 +50,7 @@ void usbot_invoke_virtual_update_callback(int param_1)
 #include "sys_param_mgr.h"
 #include "scsi_cdb_base.h"
 
-int usbot_select_lens_fw_update_entry(uint32_t *param_1,int param_2)
+int usbot_dispatch_cdb_command(uint32_t *param_1,int param_2)
 
 {
   byte bVar2;
@@ -71,7 +71,7 @@ int usbot_select_lens_fw_update_entry(uint32_t *param_1,int param_2)
   } frame_;
   puVar5 = (uint32_t *)local_54;
   parse_usb_sysparam_record(frame_.auStack_38,(int *)param_1[4],param_2);
-  bVar2 = usbot_find_byte_in_buffer_105363a6(param_1,(uint)*frame_.pbStack_28);
+  bVar2 = usbot_find_byte_in_buffer(param_1,(uint)*frame_.pbStack_28);
   uVar4 = 0;
   if (((uint)bVar2 < (uint)*(byte *)(param_1 + 5)) && (frame_.uStack_34 < *(byte *)(param_1 + 0xb))) {
     param_1[2] = *(uint32_t *)(param_1[7] + (uint)bVar2 * 4);
@@ -90,7 +90,7 @@ int usbot_select_lens_fw_update_entry(uint32_t *param_1,int param_2)
   return scsi_cdb_base_dispatch((ScsiCdbBase *)(uintptr_t)(iVar1),frame_.pbStack_28,frame_.iStack_24,uVar3,*puVar5,puVar5[1]);
 }
 
-/* @k10d usbot_call_helper_with_field8 @ 0x105362e4
+/* @k10d usbot_on_data_done @ 0x105362e4
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * purpose:
@@ -104,13 +104,13 @@ int usbot_select_lens_fw_update_entry(uint32_t *param_1,int param_2)
  * @end */
 #include "scsi_cdb_base.h"
 
-uint32_t usbot_call_helper_with_field8(int param_1,int r5_in)
+uint32_t usbot_on_data_done(int param_1,int r5_in)
 
 {
   return scsi_cdb_base_on_data_done((ScsiCdbBase *)(uintptr_t)(*(int *)(param_1 + 8)),r5_in);
 }
 
-/* @k10d usbot_send_lens_fw_update_packet @ 0x105362f6
+/* @k10d usbot_store_and_dispatch_sysparam @ 0x105362f6
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * purpose:
@@ -123,7 +123,7 @@ uint32_t usbot_call_helper_with_field8(int param_1,int r5_in)
  * @end */
 #include "sys_param_mgr.h"
 
-void usbot_send_lens_fw_update_packet(int param_1)
+void usbot_store_and_dispatch_sysparam(int param_1)
 
 {
   int iVar1;
@@ -138,7 +138,7 @@ void usbot_send_lens_fw_update_packet(int param_1)
   return;
 }
 
-/* @k10d usbot_destroy_lens_update_objects @ 0x10536344
+/* @k10d usbot_cleanup_cdb_objects @ 0x10536344
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * purpose:
@@ -152,7 +152,7 @@ void usbot_send_lens_fw_update_packet(int param_1)
  *   routine for a collection of lens firmware update objects.
  * @end */
 
-void usbot_destroy_lens_update_objects(int param_1)
+void usbot_cleanup_cdb_objects(int param_1)
 
 {
   int iVar1;
@@ -176,12 +176,12 @@ void usbot_destroy_lens_update_objects(int param_1)
   return;
 }
 
-/* @k10d usbot_find_byte_in_buffer_105363a6 @ 0x105363a6
+/* @k10d usbot_find_byte_in_buffer @ 0x105363a6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
 
-__attribute__((noinline)) byte usbot_find_byte_in_buffer_105363a6(void *param_1,uint param_2)
+__attribute__((noinline)) byte usbot_find_byte_in_buffer(void *param_1,uint param_2)
 
 {
   byte bVar1;
