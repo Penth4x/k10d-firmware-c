@@ -19,6 +19,7 @@
 #include "dcf_settings_proxy.h"
 #include "fat_drive_desc.h"
 #include "fat_geom_req.h"
+#include "settings_core_ops_d.h"
 
 void submit_request_and_handle_result(int param_1)
 

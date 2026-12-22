@@ -26,6 +26,7 @@
 #include "rtc_clock_mgr.h"
 #include "rtc_clock.h"
 #include "imaging_ctx_ops.h"
+#include "settings_core_ops_d.h"
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */

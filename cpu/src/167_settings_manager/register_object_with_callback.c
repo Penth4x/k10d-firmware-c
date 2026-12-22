@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fat_drive_desc.h"
+#include "settings_core_ops_d.h"
 
 void register_object_with_callback(int param_1)
 

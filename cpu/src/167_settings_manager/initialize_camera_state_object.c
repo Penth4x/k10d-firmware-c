@@ -21,6 +21,7 @@
 #include "settings_core_ops_a.h"
 #include "settings_core_ops_b.h"
 #include "settings_core_ops_c.h"
+#include "settings_core_ops_d.h"
 
 uint32_t initialize_camera_state_object(void *param_1)
 

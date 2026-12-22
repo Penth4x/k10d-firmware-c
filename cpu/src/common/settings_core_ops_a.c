@@ -20,6 +20,7 @@
 #include "dcf_ext_registry.h"
 #include "settings_core_ops_b.h"
 #include "settings_core_ops_c.h"
+#include "settings_core_ops_d.h"
 
 /* @k10d FUN_104732da @ 0x104732da
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 8 bytes)

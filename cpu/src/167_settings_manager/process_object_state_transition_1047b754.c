@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fat_drive_desc.h"
+#include "settings_core_ops_d.h"
 
 void process_object_state_transition_1047b754(int param_1)
 

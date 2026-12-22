@@ -21,6 +21,7 @@
 #include "settings_mgr_168.h"
 #include "dcf_settings_proxy.h"
 #include "fat_drive_desc.h"
+#include "settings_core_ops_d.h"
 
 void process_event_queue_entry_1047b4d8(int param_1)
 

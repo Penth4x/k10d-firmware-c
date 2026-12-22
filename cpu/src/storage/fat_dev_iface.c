@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fat_dev_iface.h"
+#include "settings_core_ops_d.h"
 
 /* @k10d fat_dev_iface_new @ 0x1047dffa
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105aae4c; returns param_1)

@@ -13,6 +13,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fat_drive_desc.h"
+#include "settings_core_ops_d.h"
 
 void clear_flag_if_two_checks_pass_1047b49a(int param_1)
 

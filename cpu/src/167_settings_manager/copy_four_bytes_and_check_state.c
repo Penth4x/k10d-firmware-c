@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "settings_mgr_168.h"
 #include "fat_drive_desc.h"
+#include "settings_core_ops_d.h"
 
 /* Refresh the current request's 4-byte value pair through the object at +0x50, and if its first
  * halfword changed, reconfigure for the new value (stock 0x1047b59c: the old pair is copied to a frame
