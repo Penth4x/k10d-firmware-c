@@ -54,20 +54,38 @@ run() {
         fi
     fi
 
+    # First come, first served: every waiter files a ticket (its start time in ns + pid) and only
+    # the SLOTS oldest live tickets may compete for a free slot -- strictly in order for one
+    # slot, and N free slots still fill at once.  Without this, whichever poller happened to
+    # look first after a release won, and some gates waited far longer than later ones.
+    local qdir="${PREFIX}_queue.d"
+    mkdir -p "$qdir" 2>/dev/null
+    local ticket; ticket="$qdir/$(date +%s%N).$$"
+    : > "$ticket" || exit 2
+    trap 'rm -f "$ticket"' EXIT
     local waited=0
     while :; do
-        local i
-        for ((i = 0; i < SLOTS; i++)); do
-            local p; p="$(slot_path "$i")"
-            exec {fd}>>"$p" || exit 2
-            if flock -n "$fd"; then
-                echo "[gate-slot] slot $i/$SLOTS ($p) after ${waited}s: $*" >&2
-                "$@"
-                exit $?          # the lock fds close with the shell
-            fi
-            exec {fd}>&-
+        local pos=-1 k=0 f
+        for f in $(ls "$qdir" 2>/dev/null | sort); do
+            if [ ! -d "/proc/${f##*.}" ]; then rm -f "$qdir/$f"; continue; fi   # its waiter is gone
+            [ "$f" = "${ticket##*/}" ] && { pos=$k; break; }
+            k=$((k + 1))
         done
-        sleep 2; waited=$((waited + 2))
+        if [ "$pos" -ge 0 ] && [ "$pos" -lt "$SLOTS" ]; then
+            local i
+            for ((i = 0; i < SLOTS; i++)); do
+                local p; p="$(slot_path "$i")"
+                exec {fd}>>"$p" || exit 2
+                if flock -n "$fd"; then
+                    rm -f "$ticket"; trap - EXIT
+                    echo "[gate-slot] slot $i/$SLOTS ($p) after ${waited}s: $*" >&2
+                    "$@"
+                    exit $?          # the lock fds close with the shell
+                fi
+                exec {fd}>&-
+            done
+        fi
+        sleep 1; waited=$((waited + 1))
     done
 }
 
@@ -114,6 +132,19 @@ EOF
     wait
     echo "self-test: duplicate label -> exit $rc (expect 75)"
     [ "$rc" -eq 75 ] || { echo "self-test FAIL"; exit 1; }
+
+    # first come, first served: 1 slot held by an old-style job, 5 waiters filed 0.4 s apart
+    # must start in filing order; a stale ticket of a dead waiter must not block the queue
+    : > "$t/order"
+    mkdir -p "${K10D_GATE_LOCK}_queue.d"; : > "${K10D_GATE_LOCK}_queue.d/0000000000000000001.999999999"
+    ( K10D_GATE_SLOTS=1 flock "$K10D_GATE_LOCK.lock" sleep 1 ) &
+    sleep 0.2
+    for k in 1 2 3 4 5; do K10D_GATE_SLOTS=1 GATE_OUTDIR="$t/fifo$k" "$0" bash -c "echo $k >> '$t/order'; sleep 0.3" 2>/dev/null & sleep 0.4; done
+    wait
+    local order; order="$(tr '\n' ' ' < "$t/order")"
+    echo "self-test: start order '$order' (expect '1 2 3 4 5 ') past a stale ticket"
+    [ "$order" = "1 2 3 4 5 " ] || { echo "self-test FAIL (order)"; exit 1; }
+    [ -z "$(ls "${K10D_GATE_LOCK}_queue.d")" ] || { echo "self-test FAIL (tickets left: $(ls "${K10D_GATE_LOCK}_queue.d"))"; exit 1; }
     echo "self-test PASS"
 }
 
