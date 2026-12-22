@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sensor_readout_ctrl.h"
 
 #include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -76,9 +77,9 @@ void build_and_send_struct(int param_1,uint32_t *param_2)
   _cfg_58.uStack_e = *(uint16_t *)((int)param_2 + 0x36);
   puVar1 = (uint32_t *)(param_1 + 0x38);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  configure_sensor_readout_params_104f3de0((int)(*(uint32_t *)(param_1 + 0x24)),(char *)(param_1 + 4),(uint32_t *)(&_cfg_58.uStack_58));
+  prime_sensor_readout_ctrl_start_readout((PrimeSensorReadoutCtrl *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(char *)(param_1 + 4),(uint32_t *)(&_cfg_58.uStack_58));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_58.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  initialize_object_fields_104f4184(*(uint32_t *)(param_1 + 0x24));
+  prime_sensor_readout_ctrl_stop_readout((PrimeSensorReadoutCtrl *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)));
   return;
 }

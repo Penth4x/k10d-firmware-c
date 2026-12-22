@@ -12328,9 +12328,9 @@
 	.SECTION	FP_105c3a30, CONST, LOCATE=0x105c3a30
 	.DATA.L	_free_object_if_flag_set_104f3aae
 	.SECTION	FP_105c3a70, CONST, LOCATE=0x105c3a70
-	.DATA.L	_cls_105c3a34_delete
+	.DATA.L	_prime_sensor_readout_ctrl_delete
 	.SECTION	FP_105c3a78, CONST, LOCATE=0x105c3a78
-	.DATA.L	_set_two_flags_on_object_104f3d8e
+	.DATA.L	_prime_sensor_readout_ctrl_on_irq
 	.SECTION	FP_105c3a80, CONST, LOCATE=0x105c3a80
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105c3a88, CONST, LOCATE=0x105c3a88

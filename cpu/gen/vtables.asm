@@ -8195,15 +8195,15 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105c3a34_delete
+	.DATA.L	_prime_sensor_readout_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_state_104f3c7c
+	.DATA.L	_prime_sensor_readout_ctrl_init
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_object_subsystems_104f3ce6
+	.DATA.L	_prime_sensor_readout_ctrl_reset_hw
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_on_nested_object_104f3d6a
+	.DATA.L	_prime_sensor_readout_ctrl_unregister_irq
 	.DATA.L	0x00000000
-	.DATA.L	_set_two_flags_on_object_104f3d8e
+	.DATA.L	_prime_sensor_readout_ctrl_on_irq
 	.SECTION	VT_105d3f20, CONST, LOCATE=0x105d3f20
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

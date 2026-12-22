@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_sensor_readout_ctrl.h"
 
 cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)
 
@@ -276,7 +277,7 @@ cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)
     param_1->field_0x874 = 0;
     param_1->field_0x878 = 0;
     param_1->field_0x87c = 0;
-    init_timing_parameter_block(&param_1->field_0x880);
+    prime_sensor_timing_block_init(&param_1->field_0x880);
     param_1->field_0x8c4 = 0;
     param_1->field_0x8c5 = 0;
     param_1->field_0x8c8 = 0;
