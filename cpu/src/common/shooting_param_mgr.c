@@ -12,6 +12,7 @@
 #include "settings_snapshot.h"
 #include "scsi_cmd_base.h"
 #include "scsi_cdb_base.h"
+#include "shooting_telemetry_ops.h"
 
 /* @k10d cls_105d74ac_new @ 0x10521418
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105d74ac; returns param_1)

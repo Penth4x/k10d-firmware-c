@@ -13,6 +13,7 @@
 #include "aligned_pool_buf.h"
 #include "rtos_heap_pool.h"
 #include "img_proc_subsys_mgr.h"
+#include "shooting_telemetry_ops.h"
 
 /* @k10d resample_histogram_to_bars_1052c3a4 @ 0x1052c3a4
  * name: verified (structural evidence: reads 256 int bins (param_2[0..0xff]), interpolates to param_7 outputs, scales by param_6/param_3, clamps to min(0xff,param_6); callers pass bins at 0x8001acbc/b0bc/b4bc/b8bc with 0x4b000 (640*480))

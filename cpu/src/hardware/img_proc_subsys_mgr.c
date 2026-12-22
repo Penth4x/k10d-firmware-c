@@ -24,6 +24,7 @@
 #include "ae_ev_offset_control_ops.h"
 #include "keypad_gpio_driver_ops.h"
 #include "shooting_sensor_cfg_ops.h"
+#include "shooting_telemetry_ops.h"
 
 /* Member index helper: stock field_0xNN -> members[(0xNN - 4) / 4]. */
 #define M_IDX(off) (((off) - 4U) >> 2)
