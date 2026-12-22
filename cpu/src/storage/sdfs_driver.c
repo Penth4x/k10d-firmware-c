@@ -191,7 +191,7 @@ bool sdfs_driver_start(void)
 {
   int iVar1;
   
-  iVar1 = fatfs_allocate_lens_fw_buffer_10541184();
+  iVar1 = fatfs_mount();
   return iVar1 == 0;
 }
 
@@ -339,7 +339,7 @@ bool sdfs_driver_read(SdFsDriver *self,uint32_t param_2,uint32_t param_3,int par
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = fatfs_write_data_blocks_to_device((uint32_t)(param_2), (int)(param_3), (uint)(param_4 * param_5), (int *)(&uStack_c));
+  iVar1 = fatfs_read((uint32_t)(param_2), (int)(param_3), (uint)(param_4 * param_5), (int *)(&uStack_c));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -355,7 +355,7 @@ bool sdfs_driver_write(SdFsDriver *self,uint32_t param_2,uint32_t param_3,uint32
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = fatfs_write_data_to_connected_device((uint32_t)(param_2), (void *)(param_3), (uint)(param_4), (int *)(&uStack_c));
+  iVar1 = fatfs_write((uint32_t)(param_2), (void *)(param_3), (uint)(param_4), (int *)(&uStack_c));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -385,7 +385,7 @@ bool sdfs_driver_remove(SdFsDriver *self,char *param_2)
 {
   int iVar1;
   
-  iVar1 = fatfs_run_seven_step_state_sequence_105406f4(param_2);
+  iVar1 = fatfs_unlink(param_2);
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -443,7 +443,7 @@ bool sdfs_driver_rename(SdFsDriver *self,uint32_t param_2,uint32_t param_3)
 {
   int iVar1;
   
-  iVar1 = fatfs_process_two_buffer_transfer((uint32_t)(param_2), (uint32_t)(param_3));
+  iVar1 = fatfs_rename((uint32_t)(param_2), (uint32_t)(param_3));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -758,7 +758,7 @@ bool sdfs_driver_opendir(SdFsDriver *self,void *param_2,uint32_t *param_3)
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = fatfs_execute_lens_operation((uint32_t)(param_2), (int)(&uStack_c));
+  iVar1 = fatfs_opendir((uint32_t)(param_2), (int)(&uStack_c));
   self->last_err = iVar1;
   *param_3 = uStack_c;
   return iVar1 == 0;
@@ -987,7 +987,7 @@ bool sdfs_driver_raw_flush_vol(SdFsDriver *self,void *param_2)
 {
   int iVar1;
   
-  iVar1 = fatfs_run_two_step_helper(param_2);
+  iVar1 = fatfs_sync(param_2);
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -1001,7 +1001,7 @@ bool sdfs_driver_raw_set_cwd(SdFsDriver *self,void *param_2,uint32_t param_3)
 {
   int iVar1;
   
-  iVar1 = fatfs_write_buffer_to_device(param_2,param_3);
+  iVar1 = fatfs_raw_set_cwd(param_2,param_3);
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -1015,7 +1015,7 @@ bool sdfs_driver_raw_get_cwd(SdFsDriver *self,uint32_t param_2,uint32_t param_3)
 {
   int iVar1;
   
-  iVar1 = fatfs_set_lens_update_state((void *)(param_2), (int)(param_3));
+  iVar1 = fatfs_raw_get_cwd((void *)(param_2), (int)(param_3));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
