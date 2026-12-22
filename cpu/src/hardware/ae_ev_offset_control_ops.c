@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 #include "prime_pipeline_clients.h"
 #include "display_channel_manager.h"
 #include "imgp_engine_scheduler.h"

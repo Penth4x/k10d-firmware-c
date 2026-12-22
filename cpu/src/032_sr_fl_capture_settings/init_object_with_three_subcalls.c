@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 
 void init_object_with_three_subcalls(cls_10558104 *param_1)
 

@@ -20,6 +20,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "settings_mgr_288.h"
 #include "cpucom_ae_info.h"
 
 void populate_viewfinder_overlay_struct(int param_1,int param_2)

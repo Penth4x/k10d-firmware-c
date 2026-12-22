@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_handle_mgr.h"
 #include "rtos_msg_task.h"
 
 void allocate_and_init_struct_with_params_1047ae5a(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)

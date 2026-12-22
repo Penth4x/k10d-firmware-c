@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 #include "prime_b2y_lut_driver.h"
 
 void apply_wb_gain_matrix(cls_105c29f8 *param_1,int param_2,int *param_3)

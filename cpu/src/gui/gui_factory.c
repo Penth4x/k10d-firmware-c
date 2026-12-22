@@ -55,6 +55,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_init_241.h"
+#include "settings_handle_mgr.h"
 #include "ae_param_mgr.h"
 #include "gui_bounds.h"
 #include "gui_size.h"

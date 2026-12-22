@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_168.h"
+#include "settings_handle_mgr.h"
 #include "dcf_reply_buf.h"
 
 void dispatch_event_handler(void *param_1,void *param_2)

@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_display_buffer.h"
+#include "settings_mgr_288.h"
 
 /* WARNING: Instruction at (ram,0x104ee3fa) overlaps instruction at (ram,0x104ee3f8)
     */

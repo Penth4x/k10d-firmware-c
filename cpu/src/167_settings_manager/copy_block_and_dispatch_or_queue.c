@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_168.h"
+#include "settings_handle_mgr.h"
 #include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 #include "dcf_reply_buf.h"

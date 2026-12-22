@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "capture_state_mgr_276.h"
+#include "settings_mgr_275.h"
 #include "mode_state_ctrl_107.h"
 #include "rtos_heap_pool.h"
 #include "rtos_event_flag.h"

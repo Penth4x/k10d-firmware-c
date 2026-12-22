@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_record_helpers.h"
 #include "mode_state_ops.h"
 
 /* @k10d clamp_index_to_range_10434fca @ 0x10434fca

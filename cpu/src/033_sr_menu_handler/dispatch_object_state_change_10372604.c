@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 
 bool dispatch_object_state_change_10372604(void *obj,int state_flag)
 

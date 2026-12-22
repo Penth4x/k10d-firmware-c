@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_framework_238.h"
 #include "object_base.h"
 #include "exif_file_mgr.h"
 #include "exif_file_task.h"

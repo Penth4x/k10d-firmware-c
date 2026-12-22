@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_handle_mgr.h"
 
 bool invoke_callback_if_param2_nonzero(int param_1,int param_2)
 

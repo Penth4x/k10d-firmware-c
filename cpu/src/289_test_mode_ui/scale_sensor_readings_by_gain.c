@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 
 void scale_sensor_readings_by_gain(cls_105fa760 *param_1,void *param_2,void *param_3)
 

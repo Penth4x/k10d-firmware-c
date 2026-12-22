@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 #include "cpucom_ae_info.h"
 
 void populate_struct_from_params_and_table(int param_1)

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_record_helpers.h"
 
 uint32_t initialize_object_field_with_value(uint32_t param_1,uint32_t *param_2,int param_3)
 

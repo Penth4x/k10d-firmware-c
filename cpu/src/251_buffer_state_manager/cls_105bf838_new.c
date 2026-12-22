@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_handle_mgr.h"
 
 int cls_105bf838_new(cls_105bf838 *param_1)
 

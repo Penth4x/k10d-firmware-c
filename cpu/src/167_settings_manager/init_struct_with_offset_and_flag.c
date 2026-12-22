@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_handle_mgr.h"
 #include "rtos_msg_task.h"
 
 void init_struct_with_offset_and_flag(int param_1,uint32_t param_2)

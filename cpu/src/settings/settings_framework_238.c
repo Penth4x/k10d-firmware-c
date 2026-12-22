@@ -2,6 +2,8 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_settings_mgr_242.h"
+#include "settings_handle_mgr.h"
+#include "settings_framework_238.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_msg_task.h"

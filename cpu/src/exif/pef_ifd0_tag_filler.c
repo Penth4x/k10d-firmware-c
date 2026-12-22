@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_275.h"
 #include "exif_tag_entry.h"
 #include "exif_image_slot_table.h"
 #include "pef_ifd0_tag_filler.h"

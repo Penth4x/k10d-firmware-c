@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 #include "display_settings_init.h"
 
 /* @k10d compute_exposure_ratio_table @ 0x1052e9de

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_handle_mgr.h"
 #include "nv_settings_block_base.h"
 #include "gui_histogram_base.h"
 #include "gui_size.h"

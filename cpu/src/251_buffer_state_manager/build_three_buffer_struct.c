@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_275.h"
 #include "camera_model_info.h"
 #include "rom_product_info.h"
 

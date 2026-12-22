@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 #include "display_channel_manager.h"
 #include "gui_size.h"
 #include "playback_image_catalog.h"

@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_display_buffer.h"
+#include "settings_mgr_288.h"
 
 void compute_wb_gain_from_meter(int param_1,ushort *param_2,int param_3,int param_4,ushort *param_5)
 

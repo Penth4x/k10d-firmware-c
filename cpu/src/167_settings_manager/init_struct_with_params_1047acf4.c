@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_handle_mgr.h"
 #include "rtos_msg_task.h"
 
 void init_struct_with_params_1047acf4(int param_1,uint32_t param_2,uint32_t param_3)

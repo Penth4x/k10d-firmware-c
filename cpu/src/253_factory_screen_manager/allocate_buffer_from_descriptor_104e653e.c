@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_handle_mgr.h"
 
 uint32_t allocate_buffer_from_descriptor_104e653e(int param_1,int param_2)
 

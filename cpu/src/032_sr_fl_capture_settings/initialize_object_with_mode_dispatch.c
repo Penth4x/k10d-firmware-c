@@ -20,6 +20,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 
 cls_10558104 * initialize_object_with_mode_dispatch(cls_10558104 *param_1)
 

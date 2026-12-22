@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 
 cls_10557c88 * cls_10558104_new(cls_10558104 *obj)
 

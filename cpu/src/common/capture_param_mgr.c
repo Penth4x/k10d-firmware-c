@@ -6,6 +6,7 @@
 #include "funcs.h"
 #include "event_queue_mgr_285.h"
 #include "nv_settings_blocks_b.h"
+#include "settings_mgr_288.h"
 #include "settings_pair_mgr.h"
 #include "mode_state_ctrl_107.h"
 #include "capture_param_mgr.h"

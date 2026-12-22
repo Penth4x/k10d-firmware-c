@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_275.h"
 #include "camera_model_info.h"
 #include "object_base.h"
 #include "usb_device_facade.h"

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_init_241.h"
 #include "gui_size.h"
 #include "gui_rect.h"
 #include "gui_leaf.h"

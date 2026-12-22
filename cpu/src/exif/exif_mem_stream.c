@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_init_241.h"
 #include "exif_mem_stream.h"
 
 /* @k10d cls_105b68e8_new @ 0x104a7420

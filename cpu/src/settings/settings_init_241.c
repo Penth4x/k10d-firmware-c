@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_init_241.h"
+#include "settings_framework_238.h"
 #include "gui_rect.h"
 #include "exif_tag_entry.h"
 #include "exif_ifd_table.h"

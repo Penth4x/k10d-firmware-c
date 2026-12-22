@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_record_helpers.h"
 #include "irq_driver_base.h"
 
 /* @k10d store_byte_at_offset_0xc_1043555a @ 0x1043555a

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_288.h"
 
 void cls_10558104_delete(cls_10558104 *param_1,uint param_2)
 

@@ -7,6 +7,7 @@
 #include "nv_settings_blocks_a.h"
 #include "nv_settings_blocks_b.h"
 #include "nv_settings_blocks_c.h"
+#include "settings_handle_mgr.h"
 #include "mode_state_ctrl_107.h"
 #include "object_base.h"
 #include "nv_settings_mgr.h"
