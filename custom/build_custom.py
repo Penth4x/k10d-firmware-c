@@ -57,7 +57,7 @@ CUSTOM_CFLAGS = [
     "-std=gnu99", "-ffreestanding", "-funsigned-char", "-fleading-underscore",
     "-fno-strict-aliasing", "-Wno-attributes",
     "-DLV_CONF_INCLUDE_SIMPLE",
-    "-I", "custom/include", "-I", "custom", "-I", "third_party/lvgl", "-I", "third_party/lua",
+    "-I", "custom/include", "-I", "custom", "-I", "custom-out", "-I", "third_party/lvgl", "-I", "third_party/lua",
 ]
 FAST_DISPLAY_CFLAGS = [f if f != "-Os" else "-O2" for f in CUSTOM_CFLAGS]
 
@@ -145,17 +145,51 @@ def main():
         rel = src.relative_to(REPO / "third_party/lvgl/src")
         obj = OUT / "lvgl" / rel.with_suffix(".o")
         custom_objs.append(obj)
-        jobs.append(([CC] + CUSTOM_CFLAGS + ["-c", "-o", str(obj), str(src)], obj, src))
+        # Compile hot LVGL rasterizer & core render loop with -O2 for FR30 speed!
+        # (lv_draw_sw_blend.c hits a GCC FR30 reload constraint at -O2; its hot inner loops
+        #  live in lv_draw_sw_blend_to_rgb565.c which compiles cleanly at -O2!)
+        hot_lvgl = rel.parts[0] in ("draw", "core") and src.name != "lv_draw_sw_blend.c"
+        flags = FAST_DISPLAY_CFLAGS if hot_lvgl else CUSTOM_CFLAGS
+        jobs.append(([CC] + flags + ["-c", "-o", str(obj), str(src)], obj, src))
+
+    # Generate custom-out/builtin_lua.inc from modular custom/lua/*.lua sources
+    lua_dir = REPO / "custom/lua"
+    lua_srcs = sorted(lua_dir.glob("*.lua"))
+    assert lua_srcs, "No custom/lua/*.lua files found!"
+    builtin_inc = OUT / "builtin_lua.inc"
+    lua_parts = []
+    for lp in lua_srcs:
+        lua_parts.append(f"-- === {lp.name} ===\n")
+        lua_parts.append(lp.read_text())
+        if not lua_parts[-1].endswith("\n"):
+            lua_parts.append("\n")
+    lua_blob = "".join(lua_parts).encode("utf-8") + b"\x00"
+    inc_lines = [
+        f"/* Auto-generated from {len(lua_srcs)} files in custom/lua/*.lua ({len(lua_blob) - 1} B). Do not edit directly. */",
+        "static const char K10D_STOCK_MENUS_LUA[] = {",
+    ]
+    for off in range(0, len(lua_blob), 16):
+        row = ", ".join(str(b) for b in lua_blob[off:off + 16])
+        inc_lines.append(f"  {row},")
+    inc_lines.append("};")
+    new_inc_txt = "\n".join(inc_lines) + "\n"
+    if not builtin_inc.exists() or builtin_inc.read_text() != new_inc_txt:
+        builtin_inc.write_text(new_inc_txt)
+        # Touch k10d_lua_ui.o out of date when builtin_lua.inc changes
+        ui_o = OUT / "custom/k10d_lua_ui.o"
+        if ui_o.exists():
+            ui_o.unlink()
 
     for src in [
         REPO / "custom/k10d_libc_shim.c",
         REPO / "custom/k10d_lvgl_display.c",
+        REPO / "custom/k10d_prime_media.c",
         REPO / "custom/k10d_usb.c",
         REPO / "custom/k10d_lua_ui.c",
     ]:
         obj = OUT / "custom" / src.with_suffix(".o").name
         custom_objs.append(obj)
-        flags = FAST_DISPLAY_CFLAGS if src.name == "k10d_lvgl_display.c" else CUSTOM_CFLAGS
+        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c") else CUSTOM_CFLAGS
         jobs.append(([CC] + flags + ["-c", "-o", str(obj), str(src)], obj, src))
 
     setjmp_s = REPO / "custom/fr30_setjmp.S"

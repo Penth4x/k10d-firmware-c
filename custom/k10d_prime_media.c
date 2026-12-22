@@ -1,0 +1,601 @@
+/*
+ * Pentax K10D Real Milbeaut M-4 Hardware Capture, JPEG Codec (0x40030000),
+ * and Standard DCF/EXIF Media Pipeline.
+ *
+ * Drives the real Milbeaut M-4 hardware register blocks:
+ *   - 0x400D0000: 2-field CCD Deinterlace -> 12-bit packed RGGB RAW (3936x2624)
+ *   - 0x40100000 / 0x40128000: B2Y Bayer->YCbCr 4:2:2 Develop (honors live
+ *     3x3 Film Recipe CCM at 0x40100402..0x40100412 & WB gains at 0x40100140)
+ *   - 0x40030000: Hardware JPEG Codec (AnalyzeMarker / Decode -> Layer A 4:2:0 / Encode)
+ *
+ * All SDRAM scratch regions live cleanly in the middle of pool[0] (243 MB image pool):
+ *   0x88000000 (16 MB): 12-bit packed RAW (3936 x 2624 x 3/2 = 15.49 MB)
+ *   0x89000000 (10 MB): Planar YCbCr422 Y  plane (3872 x 2592)
+ *   0x89A00000 ( 5 MB): Planar YCbCr422 Cb plane (1936 x 2592)
+ *   0x89F00000 ( 5 MB): Planar YCbCr422 Cr plane (1936 x 2592)
+ *   0x8A800000 ( 4 MB): Hardware JPEG encoder raw output
+ *   0x8AC00000 ( 4 MB): Packaged EXIF JPEG ready for DCF write
+ *   0x8B000000 ( 8 MB): Playback JPEG input buffer
+ */
+#include "k10d_prime_media.h"
+#include <stddef.h>
+#include <string.h>
+
+#define K10D_LAYER_A_BASE    0x8fa7ac00U
+#define K10D_FB_CB_OFF       0x4b000U
+#define K10D_FB_CR_OFF       0x5dc00U
+
+#define K10D_CAP_RAW_BUF     0x88000000U
+#define K10D_CAP_Y_BUF       0x89000000U
+#define K10D_CAP_CB_BUF      0x89a00000U
+#define K10D_CAP_CR_BUF      0x89f00000U
+#define K10D_CAP_JPG_RAW     0x8a800000U
+#define K10D_CAP_JPG_FINAL   0x8ac00000U
+#define K10D_PLAY_JPG_BUF    0x8b000000U
+
+#define K10D_JPG_MAX_BYTES   (4U * 1024U * 1024U)
+#define K10D_PLAY_MAX_BYTES  (8U * 1024U * 1024U)
+
+/* Volatile MMIO helpers (big-endian FR30 bus) */
+static inline void mmio_wr8(uint32_t addr, uint8_t v) {
+    *(volatile uint8_t *)(uintptr_t)addr = v;
+}
+static inline uint8_t mmio_rd8(uint32_t addr) {
+    return *(volatile uint8_t *)(uintptr_t)addr;
+}
+static inline void mmio_wr16(uint32_t addr, uint16_t v) {
+    *(volatile uint16_t *)(uintptr_t)addr = v;
+}
+static inline uint16_t mmio_rd16(uint32_t addr) {
+    return *(volatile uint16_t *)(uintptr_t)addr;
+}
+static inline void mmio_wr32(uint32_t addr, uint32_t v) {
+    *(volatile uint32_t *)(uintptr_t)addr = v;
+}
+
+/* FR30/MB91683 ICR priority 0x1f = masked (disabled) */
+#define K10D_ICR_B2Y    0x00000452U  /* vec 34: B2Y develop */
+#define K10D_ICR_JPEG   0x00000456U  /* vec 38: PRIME JPEG codec */
+#define K10D_ICR_DEINT  0x0000045aU  /* vec 42: CCD deinterlace */
+
+extern void k10d_layer_a_normalize_hist(const uint32_t bins[16], uint8_t hist16[16]);
+
+/* Standard Annex K JPEG luminance & chrominance quantization tables */
+static const uint8_t k_qtable_luma[64] = {
+    16, 11, 10, 16, 24, 40, 51, 61,
+    12, 12, 14, 19, 26, 58, 60, 55,
+    14, 13, 16, 24, 40, 57, 69, 56,
+    14, 17, 22, 29, 51, 87, 80, 62,
+    18, 22, 37, 56, 68,109,103, 77,
+    24, 35, 55, 64, 81,104,113, 92,
+    49, 64, 78, 87,103,121,120,101,
+    72, 92, 95, 98,112,100,103, 99
+};
+
+static const uint8_t k_qtable_chroma[64] = {
+    17, 18, 24, 47, 99, 99, 99, 99,
+    18, 21, 26, 66, 99, 99, 99, 99,
+    24, 26, 56, 99, 99, 99, 99, 99,
+    47, 66, 99, 99, 99, 99, 99, 99,
+    99, 99, 99, 99, 99, 99, 99, 99,
+    99, 99, 99, 99, 99, 99, 99, 99,
+    99, 99, 99, 99, 99, 99, 99, 99,
+    99, 99, 99, 99, 99, 99, 99, 99
+};
+
+static void load_jpeg_quant_tables(uint8_t quality_idx) {
+    /* Scale factor: 0=*** (q~90 -> 20%), 1=** (q~80 -> 40%), 2=* (q~68 -> 75%) */
+    uint32_t scale = (quality_idx == 0U) ? 20U : (quality_idx == 1U) ? 40U : 75U;
+    for (uint32_t i = 0; i < 64U; i++) {
+        uint32_t ql = ((uint32_t)k_qtable_luma[i] * scale + 50U) / 100U;
+        uint32_t qc = ((uint32_t)k_qtable_chroma[i] * scale + 50U) / 100U;
+        if (ql < 1U) ql = 1U; else if (ql > 255U) ql = 255U;
+        if (qc < 1U) qc = 1U; else if (qc > 255U) qc = 255U;
+        mmio_wr8(0x40030100U + i, (uint8_t)ql);
+        mmio_wr8(0x40030140U + i, (uint8_t)qc);
+    }
+}
+
+/* Compute 16-bin luma histogram directly from Layer A (0x8FA7AC00) */
+void k10d_layer_a_compute_luma_hist(uint8_t hist16[16]) {
+    const uint8_t *ya = (const uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    uint32_t bins[16];
+    memset(bins, 0, sizeof(bins));
+    /* Sample every 2nd row x every 2nd pixel (320x240 = 76800 samples, super fast) */
+    for (int y = 0; y < 480; y += 2) {
+        const uint8_t *row = ya + (size_t)y * 640U;
+        for (int x = 0; x < 640; x += 2) {
+            bins[row[x] >> 4]++;
+        }
+    }
+    k10d_layer_a_normalize_hist(bins, hist16);
+}
+
+/* ---- Standard EXIF 2.21 APP1 Parser (MM big-endian and II little-endian) ---- */
+static uint16_t rd_u16_e(const uint8_t *p, int le) {
+    return le ? (uint16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8))
+              : (uint16_t)(((uint16_t)p[0] << 8) | (uint16_t)p[1]);
+}
+static uint32_t rd_u32_e(const uint8_t *p, int le) {
+    return le ? ((uint32_t)p[0] | ((uint32_t)p[1] << 8) |
+                 ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24))
+              : (((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
+                 ((uint32_t)p[2] << 8) | (uint32_t)p[3]);
+}
+
+static void copy_exif_str(char *dst, size_t dst_sz, const uint8_t *tiff, uint32_t tiff_len,
+                          uint32_t cnt, uint32_t val_off, const uint8_t *val_inline) {
+    if (dst_sz == 0) return;
+    const uint8_t *src = NULL;
+    if (cnt <= 4U) {
+        src = val_inline;
+    } else if (val_off < tiff_len) {
+        if (cnt > tiff_len - val_off) cnt = tiff_len - val_off;
+        src = tiff + val_off;
+    }
+    if (!src) return;
+    size_t n = (cnt < dst_sz - 1U) ? (size_t)cnt : (dst_sz - 1U);
+    size_t j = 0;
+    for (size_t i = 0; i < n; i++) {
+        uint8_t c = src[i];
+        if (c == 0) break;
+        if (c >= 0x20 && c < 0x7f) dst[j++] = (char)c;
+    }
+    while (j > 0 && dst[j - 1] == ' ') j--;
+    dst[j] = '\0';
+}
+
+static void parse_ifd(const uint8_t *tiff, uint32_t tiff_len, uint32_t ifd_off,
+                      int le, k10d_exif_info_t *out, uint32_t *exif_ifd_out) {
+    if (ifd_off + 2U > tiff_len) return;
+    uint16_t n = rd_u16_e(tiff + ifd_off, le);
+    if (n > 128U) n = 128U;
+    uint32_t pos = ifd_off + 2U;
+    for (uint16_t i = 0; i < n && pos + 12U <= tiff_len; i++, pos += 12U) {
+        uint16_t tag  = rd_u16_e(tiff + pos, le);
+        uint16_t type = rd_u16_e(tiff + pos + 2U, le);
+        uint32_t cnt  = rd_u32_e(tiff + pos + 4U, le);
+        uint32_t val  = rd_u32_e(tiff + pos + 8U, le);
+        const uint8_t *vin = tiff + pos + 8U;
+        if (tag == 0x010eU && type == 2U) {
+            copy_exif_str(out->description, sizeof(out->description), tiff, tiff_len, cnt, val, vin);
+        } else if (tag == 0x010fU && type == 2U) {
+            copy_exif_str(out->make, sizeof(out->make), tiff, tiff_len, cnt, val, vin);
+        } else if (tag == 0x0110U && type == 2U) {
+            copy_exif_str(out->model, sizeof(out->model), tiff, tiff_len, cnt, val, vin);
+        } else if (tag == 0x0131U && type == 2U) {
+            copy_exif_str(out->software, sizeof(out->software), tiff, tiff_len, cnt, val, vin);
+        } else if ((tag == 0x0132U || tag == 0x9003U) && type == 2U) {
+            if (out->datetime[0] == '\0' || tag == 0x9003U)
+                copy_exif_str(out->datetime, sizeof(out->datetime), tiff, tiff_len, cnt, val, vin);
+        } else if (tag == 0x8769U && exif_ifd_out) {
+            *exif_ifd_out = val;
+        } else if (tag == 0x829aU && type == 5U && val + 8U <= tiff_len) {
+            out->exp_num = rd_u32_e(tiff + val, le);
+            out->exp_den = rd_u32_e(tiff + val + 4U, le);
+        } else if (tag == 0x829dU && type == 5U && val + 8U <= tiff_len) {
+            out->fnum_num = rd_u32_e(tiff + val, le);
+            out->fnum_den = rd_u32_e(tiff + val + 4U, le);
+        } else if (tag == 0x8827U && type == 3U) {
+            out->iso = rd_u16_e(vin, le);
+        } else if (tag == 0x920aU && type == 5U && val + 8U <= tiff_len) {
+            out->focal_num = rd_u32_e(tiff + val, le);
+            out->focal_den = rd_u32_e(tiff + val + 4U, le);
+        }
+    }
+}
+
+void k10d_exif_parse(const uint8_t *jpg, uint32_t len, k10d_exif_info_t *out) {
+    memset(out, 0, sizeof(*out));
+    if (!jpg || len < 4U || jpg[0] != 0xffU || jpg[1] != 0xd8U) return;
+    uint32_t off = 2U;
+    for (int seg = 0; seg < 64 && off + 4U < len; seg++) {
+        while (off < len && jpg[off] != 0xffU) off++;
+        while (off < len && jpg[off] == 0xffU) off++;
+        if (off >= len) break;
+        uint8_t m = jpg[off++];
+        if (m == 0xd9U || m == 0xdaU) break;
+        if (m >= 0xd0U && m <= 0xd8U) continue;
+        if (off + 2U > len) break;
+        uint16_t slen = (uint16_t)(((uint16_t)jpg[off] << 8) | jpg[off + 1U]);
+        if (slen < 2U || off + slen > len) break;
+        const uint8_t *sp = jpg + off + 2U;
+        uint32_t pay = (uint32_t)slen - 2U;
+        if (m >= 0xc0U && m <= 0xc3U && pay >= 9U) {
+            out->height = (uint16_t)(((uint16_t)sp[1] << 8) | sp[2]);
+            out->width  = (uint16_t)(((uint16_t)sp[3] << 8) | sp[4]);
+            uint8_t sf  = sp[7];
+            out->subsampling = (sf == 0x11U) ? 0U : (sf == 0x21U) ? 1U : (sf == 0x22U) ? 2U : 1U;
+        } else if (m == 0xe1U && pay > 14U &&
+                   sp[0] == 'E' && sp[1] == 'x' && sp[2] == 'i' &&
+                   sp[3] == 'f' && sp[4] == 0 && sp[5] == 0) {
+            const uint8_t *tiff = sp + 6U;
+            uint32_t tlen = pay - 6U;
+            int le = (tiff[0] == 'I' && tiff[1] == 'I');
+            int be = (tiff[0] == 'M' && tiff[1] == 'M');
+            if ((le || be) && rd_u16_e(tiff + 2U, le) == 0x002aU) {
+                out->has_exif = 1;
+                uint32_t ifd0 = rd_u32_e(tiff + 4U, le);
+                uint32_t exif_ifd = 0;
+                parse_ifd(tiff, tlen, ifd0, le, out, &exif_ifd);
+                if (exif_ifd) parse_ifd(tiff, tlen, exif_ifd, le, out, NULL);
+            }
+        }
+        off += slen;
+    }
+}
+
+/* ---- Standard EXIF 2.21 APP1 Builder (Big-Endian 'MM') ---- */
+static void wr_be16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)(v >> 8); p[1] = (uint8_t)v; }
+static void wr_be32(uint8_t *p, uint32_t v) {
+    p[0] = (uint8_t)(v >> 24); p[1] = (uint8_t)(v >> 16);
+    p[2] = (uint8_t)(v >> 8);  p[3] = (uint8_t)v;
+}
+
+typedef struct {
+    uint8_t *tiff;
+    uint32_t data_pos;
+} exif_wr_t;
+
+static uint32_t exif_add_ascii(exif_wr_t *w, const char *s, uint32_t *cnt_out) {
+    uint32_t n = (uint32_t)strlen(s) + 1U;
+    *cnt_out = n;
+    uint32_t off = w->data_pos;
+    memcpy(w->tiff + off, s, n);
+    w->data_pos += (n + 1U) & ~1U;
+    return off;
+}
+static uint32_t exif_add_rat(exif_wr_t *w, uint32_t num, uint32_t den) {
+    uint32_t off = w->data_pos;
+    wr_be32(w->tiff + off, num);
+    wr_be32(w->tiff + off + 4U, den ? den : 1U);
+    w->data_pos += 8U;
+    return off;
+}
+static void exif_entry(uint8_t *e, uint16_t tag, uint16_t type, uint32_t cnt, uint32_t val) {
+    wr_be16(e, tag);
+    wr_be16(e + 2U, type);
+    wr_be32(e + 4U, cnt);
+    wr_be32(e + 8U, val);
+}
+
+/* Package raw hardware JPEG (starting with FF D8) with a standard EXIF 2.21 APP1 header. */
+static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
+                                       const k10d_capture_params_t *p,
+                                       uint8_t *dst_buf) {
+    if (raw_len < 4U || raw_jpg[0] != 0xffU || raw_jpg[1] != 0xd8U) return 0;
+
+    uint8_t app1[512];
+    memset(app1, 0, sizeof(app1));
+    app1[0] = 0xffU; app1[1] = 0xe1U;
+    /* [2..3] = APP1 length filled at end */
+    memcpy(app1 + 4U, "Exif\0\0", 6U);
+    uint8_t *tiff = app1 + 10U;
+    tiff[0] = 'M'; tiff[1] = 'M';
+    wr_be16(tiff + 2U, 0x002aU);
+    wr_be32(tiff + 4U, 8U); /* IFD0 at offset 8 */
+
+    /* IFD0: 7 entries = 2 + 7*12 + 4 = 90 bytes -> ends at 8 + 90 = 98 */
+    const uint32_t ifd0_off = 8U;
+    const uint32_t exif_off = 98U;
+    /* ExifIFD: 7 entries = 2 + 7*12 + 4 = 90 bytes -> ends at 98 + 90 = 188 */
+    exif_wr_t w;
+    w.tiff = tiff;
+    w.data_pos = 188U;
+
+    const char *desc = (p->description && p->description[0]) ? p->description : "K10D PentH4X";
+    const char *dt   = (p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
+    uint32_t c_desc, c_make, c_model, c_sw, c_dt;
+    uint32_t o_desc  = exif_add_ascii(&w, desc, &c_desc);
+    uint32_t o_make  = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
+    uint32_t o_model = exif_add_ascii(&w, "PENTAX K10D", &c_model);
+    uint32_t o_sw    = exif_add_ascii(&w, "K10D PentH4X 1.31 Lua/LVGL", &c_sw);
+    uint32_t o_dt    = exif_add_ascii(&w, dt, &c_dt);
+    uint32_t o_exp   = exif_add_rat(&w, p->exp_num ? p->exp_num : 1U, p->exp_den ? p->exp_den : 250U);
+    uint32_t o_fnum  = exif_add_rat(&w, p->fnum_num ? p->fnum_num : 28U, p->fnum_den ? p->fnum_den : 10U);
+    uint32_t o_focal = exif_add_rat(&w, p->focal_mm ? p->focal_mm * 10U : 580U, 10U);
+
+    uint8_t *e = tiff + ifd0_off;
+    wr_be16(e, 7U); e += 2U;
+    exif_entry(e, 0x010eU, 2U, c_desc,  o_desc);  e += 12U;
+    exif_entry(e, 0x010fU, 2U, c_make,  o_make);  e += 12U;
+    exif_entry(e, 0x0110U, 2U, c_model, o_model); e += 12U;
+    exif_entry(e, 0x0112U, 3U, 1U,      1U << 16);e += 12U; /* Orientation = 1 (Normal) */
+    exif_entry(e, 0x0131U, 2U, c_sw,    o_sw);    e += 12U;
+    exif_entry(e, 0x0132U, 2U, c_dt,    o_dt);    e += 12U;
+    exif_entry(e, 0x8769U, 4U, 1U,      exif_off);e += 12U;
+    wr_be32(e, 0U); /* next IFD = 0 */
+
+    e = tiff + exif_off;
+    wr_be16(e, 7U); e += 2U;
+    exif_entry(e, 0x829aU, 5U, 1U, o_exp);  e += 12U;
+    exif_entry(e, 0x829dU, 5U, 1U, o_fnum); e += 12U;
+    exif_entry(e, 0x8827U, 3U, 1U, ((uint32_t)(p->iso ? p->iso : 200U)) << 16); e += 12U;
+    exif_entry(e, 0x9000U, 7U, 4U, 0x30323231U); e += 12U; /* ExifVersion "0221" */
+    exif_entry(e, 0x9003U, 2U, c_dt, o_dt); e += 12U;
+    exif_entry(e, 0x920aU, 5U, 1U, o_focal);e += 12U;
+    exif_entry(e, 0xa001U, 3U, 1U, 1U << 16); e += 12U; /* ColorSpace = sRGB */
+    wr_be32(e, 0U);
+
+    uint32_t app1_len = 2U + 6U + w.data_pos; /* length field includes its own 2 bytes */
+    wr_be16(app1 + 2U, (uint16_t)app1_len);
+    uint32_t app1_total = 2U + app1_len;
+
+    /* Copy SOI (FF D8) + APP1 + rest of hardware JPEG bitstream */
+    dst_buf[0] = 0xffU; dst_buf[1] = 0xd8U;
+    memcpy(dst_buf + 2U, app1, app1_total);
+    memcpy(dst_buf + 2U + app1_total, raw_jpg + 2U, raw_len - 2U);
+    return raw_len + app1_total;
+}
+
+/* ---- Bounded Hardware Completion Polls ---- */
+static int wait_u16_mask(uint32_t addr, uint16_t mask, uint32_t max_iters) {
+    for (uint32_t i = 0; i < max_iters; i++) {
+        uint16_t v = mmio_rd16(addr);
+        if ((v & mask) != 0U && v != 0xffffU) return 1;
+    }
+    return 0;
+}
+
+static int wait_u8_mask(uint32_t addr, uint8_t mask, uint32_t max_iters) {
+    for (uint32_t i = 0; i < max_iters; i++) {
+        uint8_t v = mmio_rd8(addr);
+        if ((v & mask) != 0U && v != 0xffU) return 1;
+    }
+    return 0;
+}
+
+/* ---- Hardware JPEG Decode (0x40030000) -> Layer A (640x480 YCbCr 4:2:0) ---- */
+int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
+                                      k10d_exif_info_t *info_out,
+                                      uint8_t hist16_out[16]) {
+    if (!jpg || jpg_len < 4U || jpg_len > K10D_PLAY_MAX_BYTES) return 0;
+    if (jpg[0] != 0xffU || jpg[1] != 0xd8U) return 0;
+
+    uint8_t *sdram_jpg = (uint8_t *)(uintptr_t)K10D_PLAY_JPG_BUF;
+    if (jpg != sdram_jpg) {
+        memcpy(sdram_jpg, jpg, jpg_len);
+    }
+
+    k10d_exif_info_t info;
+    k10d_exif_parse(sdram_jpg, jpg_len, &info);
+
+    uint16_t lim_blocks = (uint16_t)((jpg_len + 511U) >> 9);
+    if (lim_blocks == 0U) lim_blocks = 1U;
+
+    /* Mask JPEG ICR during polled DMA so stock IRQ38 handler doesn't race status clear */
+    uint8_t saved_icr = mmio_rd8(K10D_ICR_JPEG);
+    mmio_wr8(K10D_ICR_JPEG, 0x1fU);
+
+    /* Hardware JPEG Decode directly to Layer A (640x480 planar YCbCr 4:2:0) */
+    uint8_t sub = info.subsampling & 0x07U;
+    mmio_wr8(0x4003000fU, 0x00U);       /* W0C clear status */
+    mmio_wr16(0x40030402U, 0x00ffU);    /* W1C clear DMA status, IRQs masked */
+    mmio_wr8(0x4003000eU, 0x00U);       /* full decode (not AnalyzeMarker) */
+    mmio_wr8(0x40030000U, (uint8_t)(0x08U | sub));
+    mmio_wr8(0x40030012U, 0x02U);       /* 4:2:0 planar output matching Layer A! */
+    mmio_wr16(0x40030f04U, 640U);       /* dma_w */
+    mmio_wr16(0x40030f06U, 480U);       /* dma_h */
+    mmio_wr16(0x40030f02U, 640U);       /* y_stride */
+    mmio_wr16(0x40030f08U, 320U);       /* c_stride */
+    mmio_wr32(0x40030f10U, K10D_LAYER_A_BASE);
+    mmio_wr32(0x40030f14U, K10D_LAYER_A_BASE + K10D_FB_CB_OFF);
+    mmio_wr32(0x40030f18U, K10D_LAYER_A_BASE + K10D_FB_CR_OFF);
+    mmio_wr32(0x40030f28U, K10D_PLAY_JPG_BUF);
+    mmio_wr16(0x40030f24U, lim_blocks);
+    mmio_wr8(0x40030001U, 0x01U);       /* Start hardware JPEG decode */
+
+    int ok = wait_u8_mask(0x4003000fU, 0x40U, 200000U);
+    mmio_wr8(0x4003000fU, 0x00U);
+    mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr8(K10D_ICR_JPEG, saved_icr);
+    if (!ok) return 0;
+
+    if (info_out) *info_out = info;
+    if (hist16_out) k10d_layer_a_compute_luma_hist(hist16_out);
+    return 1;
+}
+
+/* ---- Full Milbeaut M-4 Hardware Capture: Deint -> B2Y (Live CCM) -> JPEG Encode ---- */
+int k10d_prime_capture_jpeg(const k10d_capture_params_t *p,
+                            const uint8_t **out_buf, uint32_t *out_len,
+                            const char **err_out) {
+    /* Mask Deint/B2Y/JPEG ICRs during polled hardware pipeline so stock ISRs don't race clears */
+    uint8_t sv_deint = mmio_rd8(K10D_ICR_DEINT);
+    uint8_t sv_b2y   = mmio_rd8(K10D_ICR_B2Y);
+    uint8_t sv_jpg   = mmio_rd8(K10D_ICR_JPEG);
+    mmio_wr8(K10D_ICR_DEINT, 0x1fU);
+    mmio_wr8(K10D_ICR_B2Y,   0x1fU);
+    mmio_wr8(K10D_ICR_JPEG,  0x1fU);
+
+    /* 1. CCD 2-Field Deinterlace (0x400D0000): 3936 x 2624 12-bit packed Bayer RAW */
+    const uint32_t raw_w = 3936U;
+    const uint32_t raw_h_half = 1312U;
+    const uint32_t raw_stride = (raw_w * 3U) / 2U; /* 5904 B/line */
+
+    mmio_wr16(0x400d0004U, 0x8000U);    /* enable deint completion */
+    mmio_wr16(0x400d0020U, (uint16_t)raw_w);
+    mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
+
+    /* Field 0 (even rows) */
+    mmio_wr16(0x400d0006U, 0x8000U);    /* W1C status */
+    mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF);
+    mmio_wr32(0x400d0028U, K10D_CAP_RAW_BUF + raw_stride * 2U);
+    mmio_wr16(0x400d0002U, 0x0001U);    /* start field 0 */
+    if (!wait_u16_mask(0x400d0006U, 0x8000U, 200000U)) {
+        mmio_wr16(0x400d0006U, 0x8000U);
+        mmio_wr8(K10D_ICR_DEINT, sv_deint);
+        mmio_wr8(K10D_ICR_B2Y,   sv_b2y);
+        mmio_wr8(K10D_ICR_JPEG,  sv_jpg);
+        if (err_out) *err_out = "PRIME deint inactive (enable FRN_CAP_MODEL=1)";
+        return 0;
+    }
+
+    /* Field 1 (odd rows) */
+    mmio_wr16(0x400d0006U, 0x8000U);
+    mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF + raw_stride);
+    mmio_wr32(0x400d0028U, K10D_CAP_RAW_BUF + raw_stride * 3U);
+    mmio_wr16(0x400d0002U, 0x0001U);    /* start field 1 */
+    if (!wait_u16_mask(0x400d0006U, 0x8000U, 200000U)) {
+        mmio_wr16(0x400d0006U, 0x8000U);
+        mmio_wr8(K10D_ICR_DEINT, sv_deint);
+        mmio_wr8(K10D_ICR_B2Y,   sv_b2y);
+        mmio_wr8(K10D_ICR_JPEG,  sv_jpg);
+        if (err_out) *err_out = "PRIME deint field 1 timeout";
+        return 0;
+    }
+    mmio_wr16(0x400d0006U, 0x8000U);
+
+    /* 2. B2Y Bayer -> Planar YCbCr 4:2:2 Develop (0x40100000 / 0x40128000)
+     *    Honors active WB setting + live 3x3 Film Recipe CCM at 0x40100402..0x40100412! */
+    static const uint16_t wb_table[6][2] = {
+        { 0x01a4U, 0x0120U }, /* 0: AWB (Daylight balanced for K10D CCD) */
+        { 0x01a4U, 0x0120U }, /* 1: Daylight */
+        { 0x01c8U, 0x0104U }, /* 2: Shade (warmer) */
+        { 0x01b8U, 0x0110U }, /* 3: Cloudy */
+        { 0x0140U, 0x0180U }, /* 4: Tungsten (cooler R, boosted B) */
+        { 0x0184U, 0x0148U }, /* 5: Fluorescent */
+    };
+    uint8_t wbi = (p->wb_mode < 6U) ? p->wb_mode : 0U;
+    mmio_wr16(0x40100140U, wb_table[wbi][0]); /* WB R */
+    mmio_wr16(0x40100142U, wb_table[wbi][1]); /* WB B */
+    mmio_wr16(0x40100144U, 0x0100U);          /* WB Gr */
+    mmio_wr16(0x40100146U, 0x0100U);          /* WB Gb */
+
+    const uint16_t b2y_w = 3872U;
+    const uint16_t b2y_h = 2592U;
+    mmio_wr16(0x40128002U, 0x0100U);          /* enable B2Y completion */
+    mmio_wr16(0x40128004U, 0x0100U);          /* W1C status */
+    mmio_wr32(0x40128104U, K10D_CAP_RAW_BUF);
+    mmio_wr16(0x4012810aU, (uint16_t)raw_stride);
+    mmio_wr16(0x4012810eU, 16U);              /* y_start */
+    mmio_wr16(0x40128110U, (uint16_t)(16U + b2y_h)); /* y_end = 2608 */
+    mmio_wr16(0x40128210U, b2y_w);
+    mmio_wr32(0x40128204U, K10D_CAP_Y_BUF);
+    mmio_wr32(0x40128208U, K10D_CAP_CB_BUF);
+    mmio_wr32(0x4012820cU, K10D_CAP_CR_BUF);
+    mmio_wr16(0x40128100U, 0x4000U);          /* start B2Y develop */
+    if (!wait_u16_mask(0x40128004U, 0x0100U, 200000U)) {
+        mmio_wr16(0x40128004U, 0x0100U);
+        mmio_wr8(K10D_ICR_DEINT, sv_deint);
+        mmio_wr8(K10D_ICR_B2Y,   sv_b2y);
+        mmio_wr8(K10D_ICR_JPEG,  sv_jpg);
+        if (err_out) *err_out = "PRIME B2Y develop timeout";
+        return 0;
+    }
+    mmio_wr16(0x40128004U, 0x0100U);
+
+    /* 3. Hardware JPEG Encode (0x40030000): supports 10MP / 6MP / 2MP + Quality! */
+    uint16_t ew = (p->out_w >= 640U && p->out_w <= b2y_w) ? p->out_w : b2y_w;
+    uint16_t eh = (p->out_h >= 480U && p->out_h <= b2y_h) ? p->out_h : b2y_h;
+
+    load_jpeg_quant_tables(p->quality_idx);
+    mmio_wr8(0x4003000fU, 0x00U);
+    mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr8(0x4003000eU, 0x00U);
+    mmio_wr8(0x40030000U, 0x01U);       /* Encode mode, YCbCr 4:2:2 */
+    mmio_wr16(0x40030f04U, b2y_w);      /* dma_w */
+    mmio_wr16(0x40030f06U, b2y_h);      /* dma_h */
+    mmio_wr16(0x40030f02U, b2y_w);      /* y_stride */
+    mmio_wr16(0x40030f08U, b2y_w >> 1); /* c_stride */
+    /* FR30 requires byte writes for odd-addressed big-endian regs 0x40030007 (H) and 0x40030009 (W) */
+    mmio_wr8(0x40030007U, (uint8_t)(eh >> 8));
+    mmio_wr8(0x40030008U, (uint8_t)(eh & 0xffU));
+    mmio_wr8(0x40030009U, (uint8_t)(ew >> 8));
+    mmio_wr8(0x4003000aU, (uint8_t)(ew & 0xffU));
+    mmio_wr32(0x40030f10U, K10D_CAP_Y_BUF);
+    mmio_wr32(0x40030f14U, K10D_CAP_CB_BUF);
+    mmio_wr32(0x40030f18U, K10D_CAP_CR_BUF);
+    mmio_wr32(0x40030f28U, K10D_CAP_JPG_RAW);
+    mmio_wr16(0x40030f24U, (uint16_t)(K10D_JPG_MAX_BYTES >> 9));
+    mmio_wr8(0x40030001U, 0x01U);       /* start hardware JPEG encode */
+
+    int jpg_ok = wait_u16_mask(0x40030402U, 0x0080U, 200000U);
+    mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr8(0x4003000fU, 0x00U);
+    mmio_wr8(K10D_ICR_DEINT, sv_deint);
+    mmio_wr8(K10D_ICR_B2Y,   sv_b2y);
+    mmio_wr8(K10D_ICR_JPEG,  sv_jpg);
+    if (!jpg_ok) {
+        if (err_out) *err_out = "PRIME JPEG encode timeout";
+        return 0;
+    }
+
+    uint32_t raw_sz = ((uint32_t)mmio_rd8(0x4003000bU) << 16) |
+                      ((uint32_t)mmio_rd8(0x4003000cU) << 8)  |
+                      (uint32_t)mmio_rd8(0x4003000dU);
+    if (raw_sz < 128U || raw_sz > K10D_JPG_MAX_BYTES - 1024U) {
+        if (err_out) *err_out = "PRIME JPEG bad byte count";
+        return 0;
+    }
+
+    uint32_t final_sz = package_jpeg_with_exif((const uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW,
+                                               raw_sz, p,
+                                               (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL);
+    if (final_sz == 0U) {
+        if (err_out) *err_out = "EXIF JPEG packaging failed";
+        return 0;
+    }
+
+    *out_buf = (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    *out_len = final_sz;
+    return 1;
+}
+
+/* ---- Encode Hardware Layer A (640x480 YCbCr420) -> Standard EXIF JPEG ---- */
+int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
+                                   const uint8_t **out_buf, uint32_t *out_len,
+                                   const char **err_out) {
+    uint8_t sv_jpg = mmio_rd8(K10D_ICR_JPEG);
+    mmio_wr8(K10D_ICR_JPEG, 0x1fU);
+    load_jpeg_quant_tables(p ? p->quality_idx : 0U);
+    mmio_wr8(0x4003000fU, 0x00U);
+    mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr8(0x4003000eU, 0x00U);
+    mmio_wr8(0x40030000U, 0x02U);       /* Encode mode, YCbCr 4:2:0 (matches Layer A!) */
+    mmio_wr16(0x40030f04U, 640U);
+    mmio_wr16(0x40030f06U, 480U);
+    mmio_wr16(0x40030f02U, 640U);
+    mmio_wr16(0x40030f08U, 320U);
+    mmio_wr8(0x40030007U, (uint8_t)(480U >> 8));
+    mmio_wr8(0x40030008U, (uint8_t)(480U & 0xffU));
+    mmio_wr8(0x40030009U, (uint8_t)(640U >> 8));
+    mmio_wr8(0x4003000aU, (uint8_t)(640U & 0xffU));
+    mmio_wr32(0x40030f10U, K10D_LAYER_A_BASE);
+    mmio_wr32(0x40030f14U, K10D_LAYER_A_BASE + K10D_FB_CB_OFF);
+    mmio_wr32(0x40030f18U, K10D_LAYER_A_BASE + K10D_FB_CR_OFF);
+    mmio_wr32(0x40030f28U, K10D_CAP_JPG_RAW);
+    mmio_wr16(0x40030f24U, (uint16_t)(K10D_JPG_MAX_BYTES >> 9));
+    mmio_wr8(0x40030001U, 0x01U);
+
+    int ok = wait_u16_mask(0x40030402U, 0x0080U, 200000U);
+    mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr8(0x4003000fU, 0x00U);
+    mmio_wr8(K10D_ICR_JPEG, sv_jpg);
+    if (!ok) {
+        if (err_out) *err_out = "PRIME JPEG encode inactive (need FRN_CAP_MODEL=1)";
+        return 0;
+    }
+
+    uint32_t raw_sz = ((uint32_t)mmio_rd8(0x4003000bU) << 16) |
+                      ((uint32_t)mmio_rd8(0x4003000cU) << 8)  |
+                      (uint32_t)mmio_rd8(0x4003000dU);
+    if (raw_sz < 128U || raw_sz > K10D_JPG_MAX_BYTES - 1024U) {
+        if (err_out) *err_out = "PRIME JPEG bad byte count";
+        return 0;
+    }
+
+    k10d_capture_params_t def;
+    memset(&def, 0, sizeof(def));
+    const k10d_capture_params_t *pp = p ? p : &def;
+    uint32_t final_sz = package_jpeg_with_exif((const uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW,
+                                               raw_sz, pp,
+                                               (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL);
+    if (final_sz == 0U) {
+        if (err_out) *err_out = "EXIF packaging failed";
+        return 0;
+    }
+    *out_buf = (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    *out_len = final_sz;
+    return 1;
+}

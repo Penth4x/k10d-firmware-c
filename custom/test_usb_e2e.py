@@ -169,7 +169,8 @@ def main():
                FRN_USB_SOCK=sock_path,
                FRN_USB_LOG="1",
                FRN_SD=sd_path,
-               FRN_COMPANION="1")
+               FRN_COMPANION="1",
+               FRN_CAP_MODEL="1")
     qemu = subprocess.Popen(
         [QEMU, "-M", "k10d", "-display", "none", "-bios", FW],
         env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE
@@ -212,7 +213,9 @@ def main():
             ('print("CAL_OK", cam.calendar_days_in_month(2024,2), cam.calendar_days_in_month(2025,2), cam.calendar_is_leap(2000), cam.calendar_is_leap(1900))\n', "CAL_OK\t29\t28\ttrue\tfalse"),
             ('print("EV_OK", cam.ev_code_to_tenths(0x10), cam.ev_code_to_tenths(0xf0), cam.ev_code_to_tenths(0x00), cam.ev_index_to_code(0))\n', "EV_OK\t-20\t20\t0\t240"),
             ('local ok,ts=cam.rtc_set(2026,2,31,14,35,50); local rt=cam.rtc_table(); print("RTC_OK", ok, ts, rt.year, rt.month, rt.day)\n', "RTC_OK\ttrue\t2026-02-28 14:35:50\t2026\t2\t28"),
-            ('local af=cam.af_info(); local ln=cam.lens_info(); local sb=cam.strobe_info(); local sr=cam.sr_info(); local sd=cam.sd_info(); print("HW_OK", af.pint_um~=nil, af.pint_shift_um~=nil, #ln.fields, #sb.fields, #sr.fields, sd.mounted, sd.total_kb>0)\n', "HW_OK\ttrue\ttrue\t12\t12\t10\ttrue\ttrue"),
+            ('local af=cam.af_info(); local ln=cam.lens_info(); local sb=cam.strobe_info(); local sr=cam.sr_info(); local sd=cam.sd_info(); print("HW_OK", af.pint_um~=nil, af.pint_shift_um~=nil, #ln.fields, #sb.fields, #sr.fields, sd.mounted, sd.total_kb>0, sd.label)\n', "HW_OK\ttrue\ttrue\t12\t12\t10\ttrue\ttrue\tPENTH4X"),
+            ('cam.setting_set(0x52, 2); local sv=cam.settings_save(); local sy=cam.sync_companion(); print("CFG_OK", cam.setting_get(0x52), sv, sy)\n', "CFG_OK\t2\ttrue\ttrue"),
+            ('local ok,p,sz,w,h=cam.capture_jpeg({iso=400,exp_num=1,exp_den=500,fnum_x10=28,focal_mm=58,desc="E2E_TEST"}); local ex=cam.jpeg_exif(p); local dok,dsz,dh,dex=cam.load_jpeg_layer_a(p); print("CAP_OK", ok, p, sz>1000, w, h, ex.model, ex.iso, dok, #cam.list_dcim()>=1)\n', "CAP_OK\ttrue\tC:\\DCIM\\100PENTX\\IMGP0001.JPG\ttrue\t1824\t1216\tPENTAX K10D\t400\ttrue\ttrue"),
             ('local ms=cam.uptime_ms(); print("UP_OK", ms>=0)\n', "UP_OK\ttrue"),
         ]:
             host.bulk_out(cmd.encode())

@@ -21,6 +21,7 @@
 #include "lauxlib.h"
 #include "lualib.h"
 #include "lvgl.h"
+#include "k10d_prime_media.h"
 #include "k10d_usb.h"
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
@@ -40,12 +41,22 @@ extern uint32_t      check_kernel_call_success_10459fea(uint32_t ms); /* REALOS 
 extern char         *camera_model_info_get_model_name(uint32_t unused);
 extern uint16_t      camera_model_info_get_fw_major(void);
 
-/* CameraSettingsMgr + CameraSettingsStore (cleaned) */
+/* CameraSettingsMgr + CameraSettingsStore + NvSettingsSubsystem + CpucomCamCtrl (cleaned) */
 extern uint32_t      camera_settings_mgr_get_instance(void);
 extern bool          camera_settings_store_is_dirty(void *store);
 extern void          settings_refresh_working_copy(void *store);
 extern uint32_t      setting_get(void *store, int id);
 extern void          setting_set(void *store, int id, uint32_t val);
+extern uint32_t      nv_settings_subsystem_get_instance(void);
+extern uint32_t      nv_settings_mgr_save_block0(void *mgr);
+extern uint32_t      nv_settings_mgr_save_block1(void *mgr);
+extern uint32_t      cpucom_cam_ctrl_mgr_instance(void);
+extern int           cpucom_cam_ctrl_disp06_settings(void *cam_ctrl, int store);
+extern uint32_t      cpucom_cam_ctrl_query_ae_info(void *cam_ctrl);
+extern uint32_t      storage_subsystem_get_instance(void);
+extern uint32_t      format_service_format_drive(void *fmt_svc, uint32_t drive_key);
+extern int           sdfs_locked_unmount(void *sd_fs, const void *drive);
+extern int           fatfs_format_drive(void *drive_name, char *label_out); /* reads FAT volume label */
 
 /* CpucomChannelMgr + CpucomStatusChannel + CpucomButtonStatus/BodyStatus/SrStatus/AeInfo/AfInfo (cleaned) */
 extern uint32_t      cpucom_channel_mgr_get_instance(void);
@@ -151,6 +162,7 @@ extern uint32_t      sdfs_locked_find_first(void *sd_fs, void *dir_path, char *p
 extern uint32_t      sdfs_locked_find_next(void *sd_fs, void *find_ctx);
 extern void          sdfs_locked_find_close(void *sd_fs, void *find_ctx);
 extern uint32_t      sdfs_locked_write(void *sd_fs, uint32_t handle, uint32_t buf, uint32_t size);
+extern uint32_t      sdfs_locked_mkdir(void *sd_fs, uint32_t path_ptr);
 
 typedef struct {
     uint16_t year;
@@ -671,6 +683,385 @@ static int l_cam_layer_a_redevelop(lua_State *L) {
     return 1;
 }
 
+static void push_exif_table(lua_State *L, const k10d_exif_info_t *ex) {
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)ex->width);       lua_setfield(L, -2, "width");
+    lua_pushinteger(L, (lua_Integer)ex->height);      lua_setfield(L, -2, "height");
+    lua_pushinteger(L, (lua_Integer)ex->subsampling); lua_setfield(L, -2, "subsampling");
+    lua_pushboolean(L, ex->has_exif ? 1 : 0);         lua_setfield(L, -2, "has_exif");
+    lua_pushinteger(L, (lua_Integer)ex->iso);         lua_setfield(L, -2, "iso");
+    lua_pushinteger(L, (lua_Integer)ex->exp_num);     lua_setfield(L, -2, "exp_num");
+    lua_pushinteger(L, (lua_Integer)ex->exp_den);     lua_setfield(L, -2, "exp_den");
+    lua_pushinteger(L, (lua_Integer)ex->fnum_num);    lua_setfield(L, -2, "fnum_num");
+    lua_pushinteger(L, (lua_Integer)ex->fnum_den);    lua_setfield(L, -2, "fnum_den");
+    lua_pushinteger(L, (lua_Integer)ex->focal_num);   lua_setfield(L, -2, "focal_num");
+    lua_pushinteger(L, (lua_Integer)ex->focal_den);   lua_setfield(L, -2, "focal_den");
+    lua_pushstring(L, ex->make);                      lua_setfield(L, -2, "make");
+    lua_pushstring(L, ex->model);                     lua_setfield(L, -2, "model");
+    lua_pushstring(L, ex->software);                  lua_setfield(L, -2, "software");
+    lua_pushstring(L, ex->datetime);                  lua_setfield(L, -2, "datetime");
+    lua_pushstring(L, ex->description);               lua_setfield(L, -2, "description");
+}
+
+static int parse_imgp_num(const char *nm) {
+    if ((nm[0] == 'I' || nm[0] == 'i') && (nm[1] == 'M' || nm[1] == 'm') &&
+        (nm[2] == 'G' || nm[2] == 'g') && (nm[3] == 'P' || nm[3] == 'p')) {
+        int v = 0;
+        for (int i = 4; i < 8; i++) {
+            if (nm[i] < '0' || nm[i] > '9') return 0;
+            v = v * 10 + (nm[i] - '0');
+        }
+        return v;
+    }
+    return 0;
+}
+
+static void ensure_dcim_dirs_and_next_path(void *sd_fs, char *path_out, size_t path_sz) {
+    char d1[16] = "C:\\DCIM";
+    char d2[24] = "C:\\DCIM\\100PENTX";
+    sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d1);
+    sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d2);
+
+    int max_n = 0;
+    char pat[8] = "*.JPG";
+    k10d_sd_find_ctx_t ctx;
+    memset(&ctx, 0, sizeof(ctx));
+    sd_file_info_new(&ctx.info);
+    if (sdfs_locked_find_first(sd_fs, d2, pat, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
+        do {
+            char nm[14];
+            memcpy(nm, ctx.info.name, 13);
+            nm[13] = '\0';
+            int n = parse_imgp_num(nm);
+            if (n > max_n) max_n = n;
+        } while (sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+        sdfs_locked_find_close(sd_fs, &ctx);
+    }
+    int next_n = (max_n >= 9999) ? 9999 : (max_n + 1);
+    snprintf(path_out, path_sz, "C:\\DCIM\\100PENTX\\IMGP%04d.JPG", next_n);
+}
+
+static int write_buf_to_sdfs(void *sd_fs, const char *path, const uint8_t *data, uint32_t len) {
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
+    uint32_t off = 0;
+    int ok = 1;
+    while (off < len) {
+        uint32_t chunk = len - off;
+        if (chunk > 32768U) chunk = 32768U;
+        if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)(data + off), chunk) == 0U) {
+            ok = 0;
+            break;
+        }
+        off += chunk;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    return ok;
+}
+
+static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
+                                         k10d_capture_params_t *cp,
+                                         char dt_buf[24], char desc_buf[64]) {
+    memset(cp, 0, sizeof(*cp));
+    /* Resolution & Quality & WB from real CameraSettingsStore */
+    void *store = get_settings_store();
+    uint32_t sz_idx = store ? setting_get(store, 0x52) : 0U;
+    uint32_t q_idx  = store ? setting_get(store, 0x53) : 0U;
+    uint32_t wb_idx = store ? setting_get(store, 0x10) : 0U;
+    static const uint16_t res_w[3] = { 3872U, 3008U, 1824U };
+    static const uint16_t res_h[3] = { 2592U, 2000U, 1216U };
+    if (sz_idx > 2U) sz_idx = 0U;
+    cp->out_w = res_w[sz_idx];
+    cp->out_h = res_h[sz_idx];
+    cp->quality_idx = (uint8_t)(q_idx <= 2U ? q_idx : 0U);
+    cp->wb_mode     = (uint8_t)(wb_idx <= 5U ? wb_idx : 0U);
+    cp->iso = 200U;
+    cp->exp_num = 1U; cp->exp_den = 250U;
+    cp->fnum_num = 28U; cp->fnum_den = 10U;
+    cp->focal_mm = 58U;
+
+    /* Real hardware RTC timestamp formatted as EXIF "YYYY:MM:DD HH:MM:SS" */
+    k10d_date_t dt;
+    memset(&dt, 0, sizeof(dt));
+    void *rmgr = rtc_clock_mgr_get_instance();
+    void *clk  = rmgr ? *(void **)((uintptr_t)rmgr + 0x04U) : NULL;
+    if (clk) rtc_clock_get_local_time(clk, &dt);
+    snprintf(dt_buf, 24, "%04u:%02u:%02u %02u:%02u:%02u",
+             (unsigned)(dt.year ? dt.year : 2026),
+             (unsigned)(dt.month ? dt.month : 1),
+             (unsigned)(dt.day ? dt.day : 1),
+             (unsigned)dt.hour, (unsigned)dt.minute, (unsigned)dt.second);
+    cp->datetime = dt_buf;
+    snprintf(desc_buf, 64, "K10D PentH4X");
+    cp->description = desc_buf;
+
+    if (lua_istable(L, arg_idx)) {
+        lua_getfield(L, arg_idx, "w");
+        if (lua_isinteger(L, -1)) cp->out_w = (uint16_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "h");
+        if (lua_isinteger(L, -1)) cp->out_h = (uint16_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "iso");
+        if (lua_isinteger(L, -1)) cp->iso = (uint16_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "exp_num");
+        if (lua_isinteger(L, -1)) cp->exp_num = (uint32_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "exp_den");
+        if (lua_isinteger(L, -1)) cp->exp_den = (uint32_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "fnum_x10");
+        if (lua_isinteger(L, -1)) { cp->fnum_num = (uint32_t)lua_tointeger(L, -1); cp->fnum_den = 10U; }
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "focal_mm");
+        if (lua_isinteger(L, -1)) cp->focal_mm = (uint32_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "desc");
+        if (lua_isstring(L, -1)) snprintf(desc_buf, 64, "%s", lua_tostring(L, -1));
+        lua_pop(L, 1);
+    }
+}
+
+/* Real Milbeaut M-4 Hardware Capture:
+ * CCD Deinterlace -> B2Y (live WB + live Film Recipe CCM) -> Hardware JPEG Encode ->
+ * EXIF 2.21 APP1 -> C:\DCIM\100PENTX\IMGPxxxx.JPG + hardware quick-review decode to Layer A! */
+static int l_cam_capture_jpeg(lua_State *L) {
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0);
+        lua_pushnil(L);
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        lua_pushstring(L, "SD subsystem unavailable");
+        return 6;
+    }
+    ensure_sd_mounted(sd_fs);
+
+    k10d_capture_params_t cp;
+    char dt_buf[24], desc_buf[64];
+    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf);
+
+    /* Turn on SD/capture activity LED during hardware pipeline + SD write */
+    uint32_t reg = service_registry_get_instance();
+    void *led = reg ? (void *)(uintptr_t)service_registry_lookup((void *)(uintptr_t)reg, 0xcdU) : NULL;
+    if (led) sd_activity_led_driver_on(led);
+
+    const uint8_t *jpg_buf = NULL;
+    uint32_t jpg_len = 0;
+    const char *err = NULL;
+    if (!k10d_prime_capture_jpeg(&cp, &jpg_buf, &jpg_len, &err)) {
+        if (led) sd_activity_led_driver_off(led);
+        lua_pushboolean(L, 0);
+        lua_pushnil(L);
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        lua_pushstring(L, err ? err : "PRIME capture failed");
+        return 6;
+    }
+
+    char path[48];
+    ensure_dcim_dirs_and_next_path(sd_fs, path, sizeof(path));
+    int wok = write_buf_to_sdfs(sd_fs, path, jpg_buf, jpg_len);
+    if (led) sd_activity_led_driver_off(led);
+    if (!wok) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, path);
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        lua_pushstring(L, "SD write failed");
+        return 6;
+    }
+
+    /* Hardware-decode freshly captured JPEG directly into Layer A for instant review */
+    k10d_exif_info_t ex;
+    uint8_t hist16[16];
+    k10d_prime_decode_jpeg_to_layer_a(jpg_buf, jpg_len, &ex, hist16);
+
+    lua_pushboolean(L, 1);
+    lua_pushstring(L, path);
+    lua_pushinteger(L, (lua_Integer)jpg_len);
+    lua_pushinteger(L, (lua_Integer)cp.out_w);
+    lua_pushinteger(L, (lua_Integer)cp.out_h);
+    lua_pushnil(L);
+    return 6;
+}
+
+/* Encode current Hardware Layer A (640x480 YCbCr420) via PRIME JPEG codec -> C:\DCIM\100PENTX\IMGPxxxx.JPG */
+static int l_cam_save_layer_a_jpeg(lua_State *L) {
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0); lua_pushnil(L); lua_pushinteger(L, 0);
+        lua_pushstring(L, "SD unavailable");
+        return 4;
+    }
+    ensure_sd_mounted(sd_fs);
+    k10d_capture_params_t cp;
+    char dt_buf[24], desc_buf[64];
+    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf);
+    cp.out_w = 640U; cp.out_h = 480U;
+
+    const uint8_t *jpg_buf = NULL;
+    uint32_t jpg_len = 0;
+    const char *err = NULL;
+    if (!k10d_prime_encode_layer_a_jpeg(&cp, &jpg_buf, &jpg_len, &err)) {
+        lua_pushboolean(L, 0); lua_pushnil(L); lua_pushinteger(L, 0);
+        lua_pushstring(L, err ? err : "JPEG encode failed");
+        return 4;
+    }
+
+    char path[48];
+    ensure_dcim_dirs_and_next_path(sd_fs, path, sizeof(path));
+    if (!write_buf_to_sdfs(sd_fs, path, jpg_buf, jpg_len)) {
+        lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
+        lua_pushstring(L, "SD write failed");
+        return 4;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushstring(L, path);
+    lua_pushinteger(L, (lua_Integer)jpg_len);
+    lua_pushnil(L);
+    return 4;
+}
+
+/* Read any real .JPG off the SD card into SDRAM and hardware-decode via 0x40030000 -> Layer A!
+ * Returns (ok, file_size, hist16, exif_table, err). */
+static int l_cam_load_jpeg_layer_a(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
+        lua_pushstring(L, "SD unavailable");
+        return 5;
+    }
+    ensure_sd_mounted(sd_fs);
+
+    k10d_sd_info_t st;
+    memset(&st, 0, sizeof(st));
+    sd_file_info_new(&st);
+    if (sdfs_locked_stat(sd_fs, path, &st) == 0 || st.file_size < 64U || st.file_size > (8U * 1024U * 1024U)) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
+        lua_pushstring(L, "JPEG file not found or too large");
+        return 5;
+    }
+    uint32_t fsz = st.file_size;
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
+        lua_pushstring(L, "Failed to open JPEG");
+        return 5;
+    }
+
+    uint8_t *dst = (uint8_t *)(uintptr_t)0x8b000000U; /* K10D_PLAY_JPG_BUF */
+    uint32_t off = 0;
+    int rok = 1;
+    while (off < fsz) {
+        uint32_t chunk = fsz - off;
+        if (chunk > 32768U) chunk = 32768U;
+        if (k10d_sdfs_read(sd_fs, handle, dst + off, chunk) == 0) {
+            rok = 0;
+            break;
+        }
+        off += chunk;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (!rok) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
+        lua_pushstring(L, "SD read failed");
+        return 5;
+    }
+
+    k10d_exif_info_t ex;
+    uint8_t hist16[16];
+    memset(hist16, 0, sizeof(hist16));
+    if (!k10d_prime_decode_jpeg_to_layer_a(dst, fsz, &ex, hist16)) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, (lua_Integer)fsz); lua_pushnil(L);
+        k10d_exif_parse(dst, fsz, &ex);
+        push_exif_table(L, &ex);
+        lua_pushstring(L, "PRIME JPEG decode inactive (need FRN_CAP_MODEL=1)");
+        return 5;
+    }
+
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)fsz);
+    lua_createtable(L, 16, 0);
+    for (int i = 0; i < 16; i++) {
+        lua_pushinteger(L, (lua_Integer)hist16[i]);
+        lua_rawseti(L, -2, i + 1);
+    }
+    push_exif_table(L, &ex);
+    lua_pushnil(L);
+    return 5;
+}
+
+/* Fast EXIF header reader (reads up to first 16 KB of a JPEG on SD). */
+static int l_cam_jpeg_exif(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushnil(L); return 1; }
+    ensure_sd_mounted(sd_fs);
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) { lua_pushnil(L); return 1; }
+    uint8_t *hdr = (uint8_t *)(uintptr_t)0x8b7f0000U; /* top 64 KB of play scratch */
+    uint32_t got = 0;
+    for (int k = 0; k < 4; k++) {
+        if (k10d_sdfs_read(sd_fs, handle, hdr + got, 4096U) == 0) break;
+        got += 4096U;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (got < 16U) { lua_pushnil(L); return 1; }
+    k10d_exif_info_t ex;
+    k10d_exif_parse(hdr, got, &ex);
+    push_exif_table(L, &ex);
+    return 1;
+}
+
+/* Scan C:\DCIM\100PENTX\*.JPG, C:\*.JPG, and legacy C:\*.BMP on the SD card. */
+static int l_cam_list_dcim(lua_State *L) {
+    lua_newtable(L);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return 1;
+    ensure_sd_mounted(sd_fs);
+
+    static const struct { const char *dir; const char *pfx; const char *pat; const char *kind; } scans[3] = {
+        { "C:\\DCIM\\100PENTX", "C:\\DCIM\\100PENTX\\", "*.JPG", "jpg" },
+        { "C:\\",               "C:\\",                 "*.JPG", "jpg" },
+        { "C:\\",               "C:\\",                 "*.BMP", "bmp" },
+    };
+    int idx = 1;
+    for (int s = 0; s < 3; s++) {
+        char dir_b[32], pat_b[12];
+        snprintf(dir_b, sizeof(dir_b), "%s", scans[s].dir);
+        snprintf(pat_b, sizeof(pat_b), "%s", scans[s].pat);
+        k10d_sd_find_ctx_t ctx;
+        memset(&ctx, 0, sizeof(ctx));
+        sd_file_info_new(&ctx.info);
+        if (sdfs_locked_find_first(sd_fs, dir_b, pat_b, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
+            do {
+                char nm[14];
+                memcpy(nm, ctx.info.name, 13);
+                nm[13] = '\0';
+                if (nm[0] == '\0' || nm[0] == '.') continue;
+                /* Skip boot SPLASH.BMP from photo gallery */
+                if (strcmp(nm, "SPLASH.BMP") == 0) continue;
+                char full[64];
+                snprintf(full, sizeof(full), "%s%s", scans[s].pfx, nm);
+                lua_newtable(L);
+                lua_pushstring(L, full);                  lua_setfield(L, -2, "path");
+                lua_pushstring(L, nm);                    lua_setfield(L, -2, "name");
+                lua_pushinteger(L, (lua_Integer)ctx.info.file_size); lua_setfield(L, -2, "size");
+                lua_pushstring(L, scans[s].kind);         lua_setfield(L, -2, "kind");
+                lua_rawseti(L, -2, idx++);
+            } while (idx <= 64 && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+            sdfs_locked_find_close(sd_fs, &ctx);
+        }
+    }
+    return 1;
+}
+
 static int l_cam_list_dir(lua_State *L) {
     const char *dir = luaL_optstring(L, 1, "C:");
     const char *pat = luaL_optstring(L, 2, "*.*");
@@ -737,6 +1128,8 @@ static int l_cam_sd_info(lua_State *L) {
     void *sd_fs = get_sdfs();
     int mounted = 0;
     uint32_t free_kb = 0U, total_kb = 0U, cluster_b = 0U;
+    char label[16];
+    label[0] = '\0';
     if (sd_fs) {
         ensure_sd_mounted(sd_fs);
         static char drv[] = "C";
@@ -748,11 +1141,60 @@ static int l_cam_sd_info(lua_State *L) {
             free_kb  = (ckb > 0U) ? (info[2] * ckb) : ((info[2] * info[0]) >> 10);
             total_kb = (ckb > 0U) ? (info[1] * ckb) : ((info[1] * info[0]) >> 10);
         }
+        if (mounted) {
+            if (fatfs_format_drive(drv, label) < 0) label[0] = '\0';
+        }
     }
     lua_pushboolean(L, mounted);                  lua_setfield(L, -2, "mounted");
     lua_pushinteger(L, (lua_Integer)free_kb);     lua_setfield(L, -2, "free_kb");
     lua_pushinteger(L, (lua_Integer)total_kb);    lua_setfield(L, -2, "total_kb");
     lua_pushinteger(L, (lua_Integer)cluster_b);   lua_setfield(L, -2, "cluster_bytes");
+    lua_pushstring(L, label);                     lua_setfield(L, -2, "label");
+    return 1;
+}
+
+static int l_cam_settings_save(lua_State *L) {
+    uint32_t sub = nv_settings_subsystem_get_instance();
+    void *mgr = sub ? *(void **)(uintptr_t)(sub + 0x04U) : NULL;
+    if (!mgr) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    uint32_t ok0 = nv_settings_mgr_save_block0(mgr);
+    uint32_t ok1 = nv_settings_mgr_save_block1(mgr);
+    lua_pushboolean(L, (ok0 != 0U || ok1 != 0U) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_sync_companion(lua_State *L) {
+    uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
+    void *ctrl = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    void *store = get_settings_store();
+    if (!ctrl || !store) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    int rc = cpucom_cam_ctrl_disp06_settings(ctrl, (int)(uintptr_t)store);
+    lua_pushboolean(L, rc != 0);
+    return 1;
+}
+
+static int l_cam_format_sd(lua_State *L) {
+    uint32_t st_sub = storage_subsystem_get_instance();
+    void *fmt_svc = st_sub ? *(void **)(uintptr_t)(st_sub + 0x10U) : NULL;
+    void *sd_fs = get_sdfs();
+    if (!fmt_svc || !sd_fs) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    static char drv[] = "C";
+    set_sd_activity_led(1);
+    (void)sdfs_locked_unmount(sd_fs, drv);
+    uint32_t ok = format_service_format_drive(fmt_svc, (uint32_t)(uintptr_t)drv);
+    g_sd_mount_tried = 0;
+    ensure_sd_mounted(sd_fs);
+    set_sd_activity_led(0);
+    lua_pushboolean(L, ok != 0U);
     return 1;
 }
 
@@ -1283,9 +1725,9 @@ static int l_cam_prime_eval_ccm(lua_State *L) {
         uint16_t raw = *(volatile uint16_t *)(uintptr_t)(0x40100402U + (uint32_t)(i * 2)) & 0xfffU;
         m[i] = (raw & 0x800U) ? (int32_t)(raw | 0xfffff000U) : (int32_t)raw;
     }
-    int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 10;
-    int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 10;
-    int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 10;
+    int32_t ro = (m[0] * r + m[1] * g + m[2] * b) >> 8;
+    int32_t go = (m[3] * r + m[4] * g + m[5] * b) >> 8;
+    int32_t bo = (m[6] * r + m[7] * g + m[8] * b) >> 8;
     if (ro < 0) ro = 0; else if (ro > 255) ro = 255;
     if (go < 0) go = 0; else if (go > 255) go = 255;
     if (bo < 0) bo = 0; else if (bo > 255) bo = 255;
@@ -1423,7 +1865,11 @@ static int l_ui_bar(lua_State *L) {
     lv_bar_set_range(bar, 0, 100);
     lv_bar_set_value(bar, val, LV_ANIM_OFF);
     lv_obj_set_style_bg_color(bar, lv_color_hex(0x2A2D34), LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_radius(bar, 4, LV_PART_MAIN);
     lv_obj_set_style_bg_color(bar, lv_color_hex(col), LV_PART_INDICATOR);
+    lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_INDICATOR);
+    lv_obj_set_style_radius(bar, 4, LV_PART_INDICATOR);
     lua_pushlightuserdata(L, bar);
     return 1;
 }
@@ -1520,6 +1966,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"override_status",   l_cam_override_status},
     {"setting_get",       l_cam_setting_get},
     {"setting_set",       l_cam_setting_set},
+    {"settings_save",     l_cam_settings_save},
+    {"sync_companion",    l_cam_sync_companion},
+    {"format_sd",         l_cam_format_sd},
     {"read_sd_file",      l_cam_read_sd_file},
     {"write_sd_file",     l_cam_write_sd_file},
     {"append_sd_file",    l_cam_append_sd_file},
@@ -1550,6 +1999,11 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"layer_a_preview",   l_cam_layer_a_preview},
     {"capture_bmp",       l_cam_capture_bmp},
     {"load_bmp_layer_a",  l_cam_load_bmp_layer_a},
+    {"capture_jpeg",      l_cam_capture_jpeg},
+    {"save_layer_a_jpeg", l_cam_save_layer_a_jpeg},
+    {"load_jpeg_layer_a", l_cam_load_jpeg_layer_a},
+    {"jpeg_exif",         l_cam_jpeg_exif},
+    {"list_dcim",         l_cam_list_dcim},
     {"layer_a_rgb_stats", l_cam_layer_a_rgb_stats},
     {"layer_a_redevelop", l_cam_layer_a_redevelop},
     {"rtc_now",           l_cam_rtc_now},
@@ -1588,1311 +2042,8 @@ static const luaL_Reg k10d_ui_lib[] = {
  *   - Shooting Info screen (toggle with MENU / INFO)
  *   - Wired to live CameraSettingsStore + live K10D keypad & e-dials!
  */
-static const char K10D_STOCK_MENUS_LUA[] =
-"local screen = 'splash'\n"
-"local splash_step = 1\n"
-"local splash_has_bmp = false\n"
-"local tab_idx = 1\n"
-"local row_idx = 1\n"
-"local built_screen = nil\n"
-"local menu_built_tab = 0\n"
-"local menu_rows_ui = {}\n"
-"local m42_rows_ui = {}\n"
-"local fn_cards_ui = {}\n"
-"local lab_ui = nil\n"
-"local lut_ui = nil\n"
-"local info_ui = nil\n"
-"local shots_ui = nil\n"
-"local splash_lbl_ui = nil\n"
-"local splash_bar_ui = nil\n"
-"local _raw_clear = ui.clear\n"
-"ui.clear = function() built_screen = nil; _raw_clear() end\n"
-"\n"
-"local tabs = {\n"
-"  {\n"
-"    name = 'Rec Mode', short = 'REC', accent = 0xD93829,\n"
-"    items = {\n"
-"      { name = 'File Format',         sid = 0x51, vals = {'JPEG', 'RAW', 'RAW+JPEG'}, idx = 3, offset = 0 },\n"
-"      { name = 'RAW File Format',     sid = 0x5b, vals = {'PEF', 'DNG'}, idx = 2, offset = 0 },\n"
-"      { name = 'Recorded Pixels',     sid = 0x53, vals = {'10M (3872x2592)', '6M', '2M'}, idx = 1, offset = 0 },\n"
-"      { name = 'Quality Level',       sid = 0x52, vals = {'*** Best', '** Better', '* Good'}, idx = 1, offset = 0 },\n"
-"      { name = 'Color Space',         sid = 0x54, vals = {'sRGB', 'AdobeRGB'}, idx = 1, offset = 0 },\n"
-"      { name = 'Image Tone',          vals = {'Bright', 'Natural'}, idx = 2 },\n"
-"      { name = 'Digital Preview',     action = 'preview', vals = {'Open Layer A ->'}, idx = 1 },\n"
-"    }\n"
-"  },\n"
-"  {\n"
-"    name = 'Playback', short = 'PLAY', accent = 0x2E8B57,\n"
-"    items = {\n"
-"      { name = 'Shot Log Viewer',     action = 'shots', vals = {'Open ->'}, idx = 1 },\n"
-"      { name = 'Instant Review',      vals = {'Off', '1 sec', '3 sec', '5 sec'}, idx = 3 },\n"
-"      { name = 'Histogram Display',   vals = {'Off', 'Brightness', 'RGB'}, idx = 2 },\n"
-"      { name = 'Bright/Dark Area',    vals = {'Off', 'On'}, idx = 2 },\n"
-"      { name = 'Auto Image Rotation', vals = {'Off', 'On'}, idx = 2 },\n"
-"      { name = 'Slideshow Interval',  vals = {'3 sec', '5 sec', '10 sec'}, idx = 1 },\n"
-"      { name = 'Quick Zoom',          vals = {'Off', '4x', '8x', '12x'}, idx = 2 },\n"
-"    }\n"
-"  },\n"
-"  {\n"
-"    name = 'Set-up', short = 'SETUP', accent = 0xD49B2A,\n"
-"    items = {\n"
-"      { name = 'LCD Brightness',      sid = 0x98, vals = {'-7','-6','-5','-4','-3','-2','-1','0','+1','+2','+3','+4','+5','+6','+7'}, idx = 8, offset = 0 },\n"
-"      { name = 'USB Connection',      usb = true, vals = {'CDC Serial (REPL)', 'Mass Storage (SD)', 'Off'}, idx = 1 },\n"
-"      { name = 'Language',            vals = {'English','Deutsch','Francais','Japanese'}, idx = 1 },\n"
-"      { name = 'Video Out',           sid = 0xaa, vals = {'NTSC', 'PAL'}, idx = 1 },\n"
-"      { name = 'Beep',                vals = {'Off', 'On'}, idx = 2 },\n"
-"      { name = 'Auto Power Off',      vals = {'1 min', '3 min', '5 min', 'Off'}, idx = 2 },\n"
-"      { name = 'Format SD Card',      vals = {'Ready'}, idx = 1 },\n"
-"    }\n"
-"  },\n"
-"  {\n"
-"    name = 'Custom Setting', short = 'CUSTOM', accent = 0x3A7BD5,\n"
-"    items = {\n"
-"      { name = 'EV Steps',            vals = {'1/2 EV', '1/3 EV'}, idx = 2 },\n"
-"      { name = 'Sensitivity Steps',   vals = {'1 EV', 'As EV Steps'}, idx = 2 },\n"
-"      { name = 'Using Aperture Ring', sid = 0xd2, vals = {'Prohibited', 'Permitted'}, idx = 2, offset = 0 },\n"
-"      { name = 'Focus Confirm (MF)',  vals = {'Off', 'On (SAFOX)'}, idx = 2 },\n"
-"      { name = 'Catch-in Focus',      vals = {'Off', 'On'}, idx = 1 },\n"
-"      { name = 'SR Focal Length',     vals = {'35mm','50mm','58mm','85mm','135mm'}, idx = 3 },\n"
-"      { name = 'RAW Button Action',   vals = {'M42 Lens Menu', 'SD Lua Browser', 'HW Diagnostics', 'Fn Quick Menu'}, idx = 1 },\n"
-"    }\n"
-"  }\n"
-"}\n"
-"\n"
-"local function get_item_idx(it)\n"
-"  if it.usb then\n"
-"    local m = cam.usb_mode()\n"
-"    if m == 'cdc' then return 1 elseif m == 'msc' then return 2 else return 3 end\n"
-"  end\n"
-"  if it.sid then\n"
-"    local raw = cam.setting_get(it.sid)\n"
-"    local v = (raw - (it.offset or 0)) + 1\n"
-"    if v >= 1 and v <= #it.vals then return v end\n"
-"  end\n"
-"  return it.idx\n"
-"end\n"
-"\n"
-"local function step_item(it, delta)\n"
-"  local n = #it.vals\n"
-"  local cur = get_item_idx(it)\n"
-"  local nxt = ((cur - 1 + delta) % n) + 1\n"
-"  it.idx = nxt\n"
-"  if it.usb then\n"
-"    cam.usb_mode(nxt == 1 and 'cdc' or (nxt == 2 and 'msc' or 'off'))\n"
-"    return\n"
-"  end\n"
-"  if it.sid then\n"
-"    local val = (nxt - 1) + (it.offset or 0)\n"
-"    cam.setting_set(it.sid, val)\n"
-"    if it.sid == 0x98 then cam.set_lcd_brightness(val) end\n"
-"  end\n"
-"end\n"
-"\n"
-"local function draw_menu()\n"
-"  local t = tabs[tab_idx]\n"
-"  if built_screen == 'menu' and menu_built_tab == tab_idx then\n"
-"    -- Fast dirty-rect update: touch ONLY changed row widgets (no full-screen repaint!)\n"
-"    for i, it in ipairs(t.items) do\n"
-"      local rw = menu_rows_ui[i]\n"
-"      local sel = (i == row_idx)\n"
-"      local val = it.vals[get_item_idx(it)] or '?'\n"
-"      local vtxt = sel and ('< ' .. val .. ' >') or val\n"
-"      if rw.sel ~= sel then\n"
-"        local bg = sel and 0xC97A10 or ((i % 2 == 0) and 0x1D212A or 0x181B22)\n"
-"        local bd = sel and 0xFFD27D or 0x2A303C\n"
-"        ui.set_box(rw.box, bg, bd, sel and 2 or 1)\n"
-"        ui.set_color(rw.nlbl, sel and 0x101216 or 0xECEFF4)\n"
-"        ui.set_color(rw.vlbl, sel and 0xFFFFFF or 0xF5C76B)\n"
-"        rw.sel = sel\n"
-"      end\n"
-"      if rw.vtxt ~= vtxt then\n"
-"        ui.set_text(rw.vlbl, vtxt)\n"
-"        rw.vtxt = vtxt\n"
-"      end\n"
-"    end\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x101216)\n"
-"  -- Top K10D 4-tab bar\n"
-"  for i, tb in ipairs(tabs) do\n"
-"    local x = 14 + (i - 1) * 154\n"
-"    local active = (i == tab_idx)\n"
-"    local bg = active and tb.accent or 0x22262E\n"
-"    local bd = active and 0xFFFFFF or 0x3A404D\n"
-"    ui.box(x, 12, 148, 44, bg, bd, 6, active and 2 or 1)\n"
-"    ui.label(tb.name, x + 12, 24, active and 0xFFFFFF or 0xB8C0CC, 16)\n"
-"  end\n"
-"  -- Main menu body panel\n"
-"  ui.box(14, 62, 612, 356, 0x181B22, t.accent, 6, 2)\n"
-"  menu_rows_ui = {}\n"
-"  for i, it in ipairs(t.items) do\n"
-"    local y = 74 + (i - 1) * 48\n"
-"    local sel = (i == row_idx)\n"
-"    local bg = sel and 0xC97A10 or ((i % 2 == 0) and 0x1D212A or 0x181B22)\n"
-"    local bd = sel and 0xFFD27D or 0x2A303C\n"
-"    local bx = ui.box(24, y, 592, 42, bg, bd, 5, sel and 2 or 1)\n"
-"    local nl = ui.label(it.name, 38, y + 11, sel and 0x101216 or 0xECEFF4, 16)\n"
-"    local val = it.vals[get_item_idx(it)] or '?'\n"
-"    local vtxt = sel and ('< ' .. val .. ' >') or val\n"
-"    local vl = ui.label(vtxt, 382, y + 11, sel and 0xFFFFFF or 0xF5C76B, 16)\n"
-"    menu_rows_ui[i] = { box = bx, nlbl = nl, vlbl = vl, sel = sel, vtxt = vtxt }\n"
-"  end\n"
-"  -- Bottom Pentax K10D key legend bar\n"
-"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label(cam.model() .. ' FW ' .. cam.fw_version() .. '  |  L/R: Tab   U/D: Select   OK: Change   MENU: Info', 26, 438, 0xD0D7E2, 14)\n"
-"  built_screen = 'menu'\n"
-"  menu_built_tab = tab_idx\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local fn_items = {\n"
-"  up    = { title = 'Drive Mode',    vals = {'Single', 'Continuous', 'Self-Timer 12s', 'Self-Timer 2s', 'Auto Bracket'}, idx = 1 },\n"
-"  down  = { title = 'White Balance', vals = {'AWB', 'Daylight', 'Shade', 'Cloudy', 'Tungsten', 'Manual K'}, idx = 1 },\n"
-"  left  = { title = 'Flash Mode',    vals = {'Auto', 'Flash On', 'Slow Sync', 'Wireless', 'Off'}, idx = 5 },\n"
-"  right = { title = 'ISO Speed',     vals = {'ISO 100', 'ISO 200', 'ISO 400', 'ISO 800', 'ISO 1600'}, idx = 2 },\n"
-"}\n"
-"local fn_sel = 'right'\n"
-"\n"
-"local function draw_fn()\n"
-"  local layout = {\n"
-"    { key = 'up',    x = 180, y = 84,  w = 280, h = 92, tag = '[UP]' },\n"
-"    { key = 'left',  x = 20,  y = 194, w = 280, h = 92, tag = '[LEFT]' },\n"
-"    { key = 'right', x = 340, y = 194, w = 280, h = 92, tag = '[RIGHT]' },\n"
-"    { key = 'down',  x = 180, y = 304, w = 280, h = 92, tag = '[DOWN]' },\n"
-"  }\n"
-"  if built_screen == 'fn' then\n"
-"    for _, b in ipairs(layout) do\n"
-"      local it = fn_items[b.key]\n"
-"      local uiw = fn_cards_ui[b.key]\n"
-"      local sel = (fn_sel == b.key)\n"
-"      local v = it.vals[it.idx]\n"
-"      local vtxt = sel and ('< ' .. v .. ' >') or v\n"
-"      if uiw.sel ~= sel then\n"
-"        ui.set_box(uiw.box, sel and 0xC97A10 or 0x1B212C, sel and 0xFFD27D or 0x3A4354, sel and 3 or 1)\n"
-"        ui.set_color(uiw.tlbl, sel and 0x101216 or 0x9AA5B4)\n"
-"        ui.set_color(uiw.vlbl, sel and 0xFFFFFF or 0xF5C76B)\n"
-"        uiw.sel = sel\n"
-"      end\n"
-"      if uiw.vtxt ~= vtxt then\n"
-"        ui.set_text(uiw.vlbl, vtxt)\n"
-"        uiw.vtxt = vtxt\n"
-"      end\n"
-"    end\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x0E1218)\n"
-"  ui.box(14, 14, 612, 50, 0x1A202C, 0xD49B2A, 6, 2)\n"
-"  ui.label(cam.model() .. '  Fn MENU', 28, 26, 0xFFFFFF, 20)\n"
-"  ui.label('4-Way: Pick  |  E-Dial/OK: Change', 378, 30, 0xF5C76B, 14)\n"
-"  fn_cards_ui = {}\n"
-"  for _, b in ipairs(layout) do\n"
-"    local it = fn_items[b.key]\n"
-"    local sel = (fn_sel == b.key)\n"
-"    local bx = ui.box(b.x, b.y, b.w, b.h, sel and 0xC97A10 or 0x1B212C, sel and 0xFFD27D or 0x3A4354, 8, sel and 3 or 1)\n"
-"    local tl = ui.label(b.tag .. ' ' .. it.title, b.x + 14, b.y + 14, sel and 0x101216 or 0x9AA5B4, 14)\n"
-"    local v = it.vals[it.idx]\n"
-"    local vtxt = sel and ('< ' .. v .. ' >') or v\n"
-"    local vl = ui.label(vtxt, b.x + 14, b.y + 44, sel and 0xFFFFFF or 0xF5C76B, 20)\n"
-"    fn_cards_ui[b.key] = { box = bx, tlbl = tl, vlbl = vl, sel = sel, vtxt = vtxt }\n"
-"  end\n"
-"  ui.box(14, 424, 612, 44, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('OK / E-Dial: Step Value   |   Fn / INFO: Shooting Info   |   MENU: Main Menu', 26, 437, 0xD0D7E2, 14)\n"
-"  built_screen = 'fn'\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local m42_lenses = {\n"
-"  { name = 'Helios 44-2 58mm f/2.0',    fl = '58mm', stops = {'1.4','2.0','2.8','4.0','5.6','8.0','11','16'}, min_i = 2, stop_i = 3 },\n"
-"  { name = 'Yashica ML 50mm f/1.4',     fl = '50mm', stops = {'1.4','2.0','2.8','4.0','5.6','8.0','11','16'}, min_i = 1, stop_i = 1 },\n"
-"  { name = 'Super-Takumar 55mm f/1.8',  fl = '55mm', stops = {'1.8','2.8','4.0','5.6','8.0','11','16'},       min_i = 1, stop_i = 2 },\n"
-"  { name = 'SMC Takumar 35mm f/2.0',    fl = '35mm', stops = {'2.0','2.8','4.0','5.6','8.0','11','16'},       min_i = 1, stop_i = 2 },\n"
-"  { name = 'Jupiter-9 85mm f/2.0',      fl = '85mm', stops = {'2.0','2.8','4.0','5.6','8.0','11','16'},       min_i = 1, stop_i = 2 },\n"
-"  { name = 'Super-Takumar 135mm f/2.5', fl = '135mm',stops = {'2.5','4.0','5.6','8.0','11','16','22'},        min_i = 1, stop_i = 2 },\n"
-"}\n"
-"local m42_idx = 1\n"
-"local ev_steps = 0 -- in 1/3 EV (-6..+6 => -2.0..+2.0)\n"
-"local ev_labels = {'-2.0','-1.7','-1.3','-1.0','-0.7','-0.3','0.0','+0.3','+0.7','+1.0','+1.3','+1.7','+2.0'}\n"
-"local mf_locked = false\n"
-"local tv_table = {'1/4000','1/2000','1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8','1/4','1/2','1s'}\n"
-"\n"
-"local function load_m42_state()\n"
-"  local txt = cam.read_sd_file('C:\\\\M42LENS.TXT')\n"
-"  if not txt then return end\n"
-"  cam.setting_set(0xd2, 1)\n"
-"  for i, l in ipairs(m42_lenses) do\n"
-"    if string.find(txt, l.name, 1, true) then\n"
-"      m42_idx = i\n"
-"      for si, st in ipairs(l.stops) do\n"
-"        if string.find(txt, '@ F' .. st .. ' ', 1, true) then l.stop_i = si; break end\n"
-"      end\n"
-"      break\n"
-"    end\n"
-"  end\n"
-"end\n"
-"\n"
-"local function save_m42_state()\n"
-"  local l = m42_lenses[m42_idx]\n"
-"  cam.setting_set(0xd2, 1)\n"
-"  cam.write_sd_file('C:\\\\M42LENS.TXT', l.name .. ' @ F' .. l.stops[l.stop_i] .. ' (' .. l.fl .. ')\\n')\n"
-"end\n"
-"\n"
-"local function draw_m42_menu()\n"
-"  if built_screen == 'm42' then\n"
-"    for i, l in ipairs(m42_lenses) do\n"
-"      local rw = m42_rows_ui[i]\n"
-"      local sel = (i == m42_idx)\n"
-"      local ftxt = 'F ' .. l.stops[l.stop_i] .. '  (' .. l.fl .. ')'\n"
-"      if rw.sel ~= sel then\n"
-"        ui.set_box(rw.box, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, sel and 2 or 1)\n"
-"        ui.set_color(rw.nlbl, sel and 0x101216 or 0xECEFF4)\n"
-"        ui.set_color(rw.flbl, sel and 0xFFFFFF or 0x88C0D0)\n"
-"        rw.sel = sel\n"
-"      end\n"
-"      if rw.ftxt ~= ftxt then\n"
-"        ui.set_text(rw.flbl, ftxt)\n"
-"        rw.ftxt = ftxt\n"
-"      end\n"
-"    end\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x0D1117)\n"
-"  ui.box(14, 14, 612, 52, 0x1A202C, 0xD49B2A, 6, 2)\n"
-"  ui.label('M42 / MANUAL LENS PROFILES', 28, 28, 0xFFFFFF, 20)\n"
-"  ui.label('SR + Av Metering', 462, 32, 0xF5C76B, 14)\n"
-"  ui.box(14, 76, 612, 340, 0x161B24, 0x3A404D, 6, 2)\n"
-"  m42_rows_ui = {}\n"
-"  for i, l in ipairs(m42_lenses) do\n"
-"    local y = 88 + (i - 1) * 52\n"
-"    local sel = (i == m42_idx)\n"
-"    local ftxt = 'F ' .. l.stops[l.stop_i] .. '  (' .. l.fl .. ')'\n"
-"    local bx = ui.box(26, y, 588, 44, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, 5, sel and 2 or 1)\n"
-"    local nl = ui.label(l.name, 40, y + 12, sel and 0x101216 or 0xECEFF4, 16)\n"
-"    local fl = ui.label(ftxt, 440, y + 12, sel and 0xFFFFFF or 0x88C0D0, 16)\n"
-"    m42_rows_ui[i] = { box = bx, nlbl = nl, flbl = fl, sel = sel, ftxt = ftxt }\n"
-"  end\n"
-"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('U/D: Pick Lens  |  Front Dial: F-Stop  |  OK: Activate & Save to SD', 26, 438, 0xD0D7E2, 14)\n"
-"  built_screen = 'm42'\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local recipes = {\n"
-"  { name = 'Stock Neutral',    tag = 'STD',  con = '0',  sat = '0',  desq = '1.00x', c1 = 0xD9534F, c2 = 0x5CB85C, c3 = 0x428BCA, desc = 'Balanced sRGB CCM',       desc2 = 'Linear tone curve',\n"
-"    ccm = {0x400,0x000,0x000, 0x000,0x400,0x000, 0x000,0x000,0x400}, chr = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100} },\n"
-"  { name = 'Kodachrome 64',    tag = 'K64',  con = '+2', sat = '+1', desq = '1.00x', c1 = 0xE05A2B, c2 = 0xD4A23A, c3 = 0x2C6B8A, desc = 'Warm amber/red slide',    desc2 = 'Deep shadow contrast',\n"
-"    ccm = {0x480,0x040,0xfc0, 0x020,0x3f0,0xfe0, 0xfd0,0x010,0x420}, chr = {0x120,0x010,0x000, 0x000,0x110,0x000, 0x000,0x000,0x118} },\n"
-"  { name = 'Tri-X 400 B&W',    tag = 'BW',   con = '+3', sat = '-4', desq = '1.00x', c1 = 0xE5E5E5, c2 = 0x8C8C8C, c3 = 0x333333, desc = 'High-contrast mono',      desc2 = 'Red filter R55/G35/B10',\n"
-"    ccm = {0x233,0x166,0x066, 0x233,0x166,0x066, 0x233,0x166,0x066}, chr = {0x140,0x000,0x000, 0x000,0x000,0x000, 0x000,0x000,0x000} },\n"
-"  { name = 'Portra 400',       tag = 'P400', con = '-1', sat = '0',  desq = '1.00x', c1 = 0xE89B74, c2 = 0xC8B48A, c3 = 0x6F9BB8, desc = 'Soft highlight rolloff',  desc2 = 'Warm natural skin tones',\n"
-"    ccm = {0x430,0x020,0xff0, 0x010,0x400,0xff0, 0xff0,0x020,0x3d0}, chr = {0x0f0,0x008,0x000, 0x000,0x0f8,0x000, 0x000,0x000,0x0f0} },\n"
-"  { name = 'CineStill 800T',   tag = '800T', con = '+1', sat = '+1', desq = '1.33x', c1 = 0xE24A3B, c2 = 0x3BA3A8, c3 = 0x1E4B7A, desc = 'Tungsten cool shadows',   desc2 = 'Anamorphic 1.33x mode',\n"
-"    ccm = {0x3c0,0x020,0x020, 0xff0,0x410,0x020, 0xfe0,0x030,0x490}, chr = {0x110,0x000,0x000, 0x000,0x120,0x010, 0x000,0x000,0x130} },\n"
-"  { name = 'Velvia 50',        tag = 'V50',  con = '+2', sat = '+3', desq = '1.00x', c1 = 0xD92B6B, c2 = 0x28A745, c3 = 0x1D5FD6, desc = 'Vivid landscape slide',   desc2 = 'Rich greens & deep blues',\n"
-"    ccm = {0x4c0,0xfa0,0xfa0, 0xfb0,0x4a0,0xfb0, 0xfa0,0xfb0,0x4b0}, chr = {0x138,0x000,0x000, 0x000,0x150,0x000, 0x000,0x000,0x148} },\n"
-"  { name = 'Custom SD LUT',    tag = 'CUST', con = 'SD', sat = 'SD', desq = '1.00x', c1 = 0xA855F7, c2 = 0x38BDF8, c3 = 0xF59E0B, desc = 'Loaded from C:\\\\CUSTOM.LUT', desc2 = 'Edit live in Custom CCM Lab',\n"
-"    ccm = {0x400,0x000,0x000, 0x000,0x400,0x000, 0x000,0x000,0x400}, chr = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100} },\n"
-"}\n"
-"local recipe_idx = 1\n"
-"local redev_idx = 3\n"
-"local lab = { r = 0, g = 0, b = 0, warm = 0, desq_i = 1 }\n"
-"local lab_desq = {'1.00x', '1.33x', '1.50x', '1.80x', '2.00x'}\n"
-"local lab_row = 1\n"
-"local lab_msg = ''\n"
-"\n"
-"local function lab_build_ccm()\n"
-"  local rr = 0x400 + lab.r * 0x30 + lab.warm * 0x20\n"
-"  local gg = 0x400 + lab.g * 0x30\n"
-"  local bb = 0x400 + lab.b * 0x30 - lab.warm * 0x20\n"
-"  if rr < 0x100 then rr = 0x100 elseif rr > 0x700 then rr = 0x700 end\n"
-"  if gg < 0x100 then gg = 0x100 elseif gg > 0x700 then gg = 0x700 end\n"
-"  if bb < 0x100 then bb = 0x100 elseif bb > 0x700 then bb = 0x700 end\n"
-"  return { rr, 0, 0, 0, gg, 0, 0, 0, bb }\n"
-"end\n"
-"\n"
-"local function sync_custom_recipe()\n"
-"  local m = lab_build_ccm()\n"
-"  recipes[7].ccm = m\n"
-"  recipes[7].desq = lab_desq[lab.desq_i]\n"
-"  recipes[7].desc = string.format('SD LUT R:%+d G:%+d B:%+d W:%+d', lab.r, lab.g, lab.b, lab.warm)\n"
-"  recipes[7].desc2 = string.format('CCM %03X/%03X/%03X %s', m[1], m[5], m[9], lab_desq[lab.desq_i])\n"
-"end\n"
-"\n"
-"local function load_lab_lut()\n"
-"  local txt = cam.read_sd_file('C:\\\\CUSTOM.LUT')\n"
-"  if not txt then sync_custom_recipe(); return end\n"
-"  local rr, gg, bb, ww, dq = string.match(txt, 'r=([%-]?%d+)%s+g=([%-]?%d+)%s+b=([%-]?%d+)%s+warm=([%-]?%d+)%s+desq=([%d%.x]+)')\n"
-"  if rr then\n"
-"    lab.r = tonumber(rr) or 0\n"
-"    lab.g = tonumber(gg) or 0\n"
-"    lab.b = tonumber(bb) or 0\n"
-"    lab.warm = tonumber(ww) or 0\n"
-"    for i, s in ipairs(lab_desq) do\n"
-"      if s == dq then lab.desq_i = i; break end\n"
-"    end\n"
-"  end\n"
-"  sync_custom_recipe()\n"
-"end\n"
-"\n"
-"local function apply_lab_hw()\n"
-"  sync_custom_recipe()\n"
-"  cam.prime_set_ccm(1, lab_build_ccm())\n"
-"  cam.prime_set_chroma(true, {0x100,0,0, 0,0x100,0, 0,0,0x100})\n"
-"end\n"
-"\n"
-"local function save_lab_lut()\n"
-"  sync_custom_recipe()\n"
-"  local m = lab_build_ccm()\n"
-"  local s = string.format('LAB r=%d g=%d b=%d warm=%d desq=%s CCM=%03X,%03X,%03X\\n', lab.r, lab.g, lab.b, lab.warm, lab_desq[lab.desq_i], m[1], m[5], m[9])\n"
-"  cam.write_sd_file('C:\\\\CUSTOM.LUT', s)\n"
-"  lab_msg = string.format('Saved C:\\\\CUSTOM.LUT (CCM %03X/%03X/%03X)', m[1], m[5], m[9])\n"
-"end\n"
-"\n"
-"local function draw_lab()\n"
-"  local rows = {\n"
-"    { name = 'Red Gain',   val = string.format('%+d', lab.r),    bar = 50 + lab.r * 12,    col = 0xEF4444 },\n"
-"    { name = 'Green Gain', val = string.format('%+d', lab.g),    bar = 50 + lab.g * 12,    col = 0x22C55E },\n"
-"    { name = 'Blue Gain',  val = string.format('%+d', lab.b),    bar = 50 + lab.b * 12,    col = 0x3B82F6 },\n"
-"    { name = 'Warmth R/B', val = string.format('%+d', lab.warm), bar = 50 + lab.warm * 12, col = 0xF59E0B },\n"
-"    { name = 'De-Squeeze', val = lab_desq[lab.desq_i],           bar = lab.desq_i * 20,    col = 0xA855F7 },\n"
-"  }\n"
-"  local cc = {{0xc2,0x96,0x82},{0x62,0x7a,0x9d},{0x57,0x6c,0x43},{0xaf,0x36,0x3c},{0xe7,0xc7,0x1f},{0x38,0x3d,0x96}}\n"
-"  local c0 = cam.mmio_read16(0x40100402) or 0\n"
-"  local c4 = cam.mmio_read16(0x4010040a) or 0\n"
-"  local c8 = cam.mmio_read16(0x40100412) or 0\n"
-"  if built_screen == 'lab' and lab_ui then\n"
-"    for i, r in ipairs(rows) do\n"
-"      local rw = lab_ui.rows[i]\n"
-"      local sel = (i == lab_row)\n"
-"      if rw.sel ~= sel then\n"
-"        ui.set_box(rw.box, sel and 0x2B2142 or 0x1C222E, sel and 0xC084FC or 0x2D3442, sel and 2 or 1)\n"
-"        ui.set_color(rw.nlbl, sel and 0xFFFFFF or 0xD0D7E2)\n"
-"        ui.set_color(rw.vlbl, sel and 0xF5C76B or 0x88C0D0)\n"
-"        rw.sel = sel\n"
-"      end\n"
-"      if rw.val ~= r.val then ui.set_text(rw.vlbl, r.val); rw.val = r.val end\n"
-"      if rw.bar_v ~= r.bar then ui.set_bar(rw.bar, r.bar); rw.bar_v = r.bar end\n"
-"    end\n"
-"    if lab_ui.msg ~= lab_msg then ui.set_text(lab_ui.msg_lbl, lab_msg); lab_ui.msg = lab_msg end\n"
-"    if lab_ui.c0 ~= c0 or lab_ui.c4 ~= c4 or lab_ui.c8 ~= c8 then\n"
-"      for pi, p in ipairs(cc) do\n"
-"        local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])\n"
-"        ui.set_box(lab_ui.out_sw[pi], out_c, 0xFFFFFF, 1)\n"
-"      end\n"
-"      ui.set_text(lab_ui.r_lbl, string.format('R Gain: 0x%03X', c0))\n"
-"      ui.set_text(lab_ui.g_lbl, string.format('G Gain: 0x%03X', c4))\n"
-"      ui.set_text(lab_ui.b_lbl, string.format('B Gain: 0x%03X', c8))\n"
-"      lab_ui.c0 = c0; lab_ui.c4 = c4; lab_ui.c8 = c8\n"
-"    end\n"
-"    local dtxt = 'Anamorphic: ' .. lab_desq[lab.desq_i]\n"
-"    if lab_ui.dtxt ~= dtxt then ui.set_text(lab_ui.d_lbl, dtxt); lab_ui.dtxt = dtxt end\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x0B0F17)\n"
-"  ui.box(14, 14, 612, 50, 0x1A202C, 0xA855F7, 6, 2)\n"
-"  ui.label('CUSTOM CCM LAB (LIVE PRIME HW)', 28, 27, 0xFFFFFF, 20)\n"
-"  ui.label('0x40100402', 524, 31, 0xC084FC, 14)\n"
-"  ui.box(14, 74, 356, 342, 0x151B26, 0x3A404D, 6, 2)\n"
-"  lab_ui = { rows = {}, out_sw = {}, c0 = c0, c4 = c4, c8 = c8, msg = lab_msg }\n"
-"  for i, r in ipairs(rows) do\n"
-"    local y = 86 + (i - 1) * 58\n"
-"    local sel = (i == lab_row)\n"
-"    local bx = ui.box(24, y, 336, 50, sel and 0x2B2142 or 0x1C222E, sel and 0xC084FC or 0x2D3442, 5, sel and 2 or 1)\n"
-"    local nl = ui.label(r.name, 34, y + 6, sel and 0xFFFFFF or 0xD0D7E2, 14)\n"
-"    local vl = ui.label(r.val, 290, y + 6, sel and 0xF5C76B or 0x88C0D0, 14)\n"
-"    local br = ui.bar(34, y + 28, 314, 12, r.bar, r.col)\n"
-"    lab_ui.rows[i] = { box = bx, nlbl = nl, vlbl = vl, bar = br, sel = sel, val = r.val, bar_v = r.bar }\n"
-"  end\n"
-"  lab_ui.msg_lbl = ui.label(lab_msg, 24, 386, 0x7ED321, 14)\n"
-"  ui.box(382, 74, 244, 342, 0x151B26, 0xA855F7, 6, 2)\n"
-"  ui.label('Live MMIO Output', 396, 90, 0xFFFFFF, 16)\n"
-"  for pi, p in ipairs(cc) do\n"
-"    local px = 396 + (pi - 1) * 36\n"
-"    local src_c = (p[1] << 16) | (p[2] << 8) | p[3]\n"
-"    local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])\n"
-"    ui.box(px, 124, 32, 30, src_c, 0x4C566A, 3, 1)\n"
-"    lab_ui.out_sw[pi] = ui.box(px, 160, 32, 36, out_c, 0xFFFFFF, 3, 1)\n"
-"  end\n"
-"  lab_ui.r_lbl = ui.label(string.format('R Gain: 0x%03X', c0), 396, 218, 0xEF4444, 16)\n"
-"  lab_ui.g_lbl = ui.label(string.format('G Gain: 0x%03X', c4), 396, 248, 0x22C55E, 16)\n"
-"  lab_ui.b_lbl = ui.label(string.format('B Gain: 0x%03X', c8), 396, 278, 0x3B82F6, 16)\n"
-"  lab_ui.dtxt = 'Anamorphic: ' .. lab_desq[lab.desq_i]\n"
-"  lab_ui.d_lbl = ui.label(lab_ui.dtxt, 396, 314, 0xF5C76B, 14)\n"
-"  ui.label('OK -> C:\\\\CUSTOM.LUT', 396, 376, 0x7ED321, 14)\n"
-"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('U/D: Param | L/R or Dial: Tune Live CCM | OK: Export LUT | MENU: Back', 26, 438, 0xD0D7E2, 14)\n"
-"  built_screen = 'lab'\n"
-"  ui.render()\n"
-"end\n"
-"local shot_count = 0\n"
-"local last_shot_msg = ''\n"
-"local shot_lines = {}\n"
-"local shot_sel = 1\n"
-"local photo_path = ''\n"
-"local photo_info = ''\n"
-"local photo_bytes = 0\n"
-"local photo_hist = nil\n"
-"local photo_rgb = nil\n"
-"local photo_view_mode = 1 -- 1=EXIF+Luma, 2=RGB 3-Ch Parade+Stats, 3=Clean Fullscreen\n"
-"local photo_dev_msg = ''\n"
-"\n"
-"local function load_shot_log()\n"
-"  shot_lines = {}\n"
-"  local txt = cam.read_sd_file('C:\\\\SHOTLOG.TXT')\n"
-"  if not txt then return end\n"
-"  for ln in string.gmatch(txt, '[^\\r\\n]+') do\n"
-"    if string.sub(ln, 1, 1) == '#' then\n"
-"      shot_lines[#shot_lines + 1] = ln\n"
-"    end\n"
-"  end\n"
-"  if #shot_lines > shot_count then shot_count = #shot_lines end\n"
-"  if #shot_lines > 0 then shot_sel = #shot_lines else shot_sel = 1 end\n"
-"end\n"
-"\n"
-"local function open_shot_photo(idx)\n"
-"  if #shot_lines == 0 then return false end\n"
-"  if idx < 1 then idx = 1 elseif idx > #shot_lines then idx = #shot_lines end\n"
-"  shot_sel = idx\n"
-"  local ln = shot_lines[idx]\n"
-"  local fname = string.match(ln, '(K10D_%d+%.BMP)')\n"
-"  if not fname then\n"
-"    local num = tonumber(string.match(ln, '^#(%d+)')) or idx\n"
-"    fname = string.format('K10D_%03d.BMP', num)\n"
-"  end\n"
-"  local full = 'C:\\\\' .. fname\n"
-"  local ok, fsz, h = cam.load_bmp_layer_a(full)\n"
-"  if ok then\n"
-"    photo_path = full\n"
-"    photo_info = ln\n"
-"    photo_bytes = fsz or 0\n"
-"    photo_hist = h\n"
-"    photo_rgb = cam.layer_a_rgb_stats()\n"
-"    photo_dev_msg = ''\n"
-"    screen = 'photo'\n"
-"    return true\n"
-"  end\n"
-"  return false\n"
-"end\n"
-"\n"
-"local function draw_photo_view()\n"
-"  ui.clear()\n"
-"  ui.set_bg(0xFF00FF) -- 0xF81F -> 4-bit alpha 0x0 showing real SD .BMP decoded in Layer A!\n"
-"  if photo_view_mode == 3 then\n"
-"    -- Clean borderless fullscreen playback (ZERO HUD over Hardware Layer A!)\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.box(0, 0, 640, 44, 0x080810, 0x2E8B57, 0, 1)\n"
-"  ui.label(photo_view_mode == 2 and 'SD PLAYBACK [RGB PARADE]' or 'SD PLAYBACK [BMP -> LAYER A]', 16, 12, 0x7ED321, 16)\n"
-"  ui.label(string.format('%s (%d KB)', photo_path, (photo_bytes // 1024)), 340, 12, 0xF5C76B, 16)\n"
-"  if photo_view_mode == 2 and photo_rgb then\n"
-"    -- Frosted-glass 3-Channel R / G / B Histogram + Exposure Telemetry panel\n"
-"    ui.box(446, 56, 182, 238, 0x080810, 0x38BDF8, 0, 1)\n"
-"    ui.label('RGB HISTOGRAM [BMP]', 456, 62, 0x38BDF8, 14)\n"
-"    local chs = {\n"
-"      { lbl = 'R', arr = photo_rgb.r, col = 0xEF4444, y0 = 114 },\n"
-"      { lbl = 'G', arr = photo_rgb.g, col = 0x22C55E, y0 = 158 },\n"
-"      { lbl = 'B', arr = photo_rgb.b, col = 0x3B82F6, y0 = 202 },\n"
-"    }\n"
-"    for _, ch in ipairs(chs) do\n"
-"      ui.label(ch.lbl, 454, ch.y0 - 20, ch.col, 14)\n"
-"      for i = 1, 16 do\n"
-"        local h = ch.arr[i] or 0\n"
-"        if h > 0 then ui.box(472 + (i - 1) * 9, ch.y0 - h, 7, h, ch.col, ch.col, 0, 0) end\n"
-"      end\n"
-"    end\n"
-"    ui.label(string.format('Mean Y: %d / 255', photo_rgb.mean_y or 0), 456, 214, 0xECEFF4, 14)\n"
-"    ui.label(string.format('Hi-Clip: %d%%  Shad: %d%%', photo_rgb.clip_pct or 0, photo_rgb.shad_pct or 0), 456, 238, 0xF5C76B, 14)\n"
-"    ui.label('G: Re-Dev -> ' .. recipes[redev_idx].tag, 456, 264, 0x7ED321, 14)\n"
-"  else\n"
-"    -- Live 16-bin Luma Histogram computed directly from decoded SD .BMP pixels\n"
-"    ui.box(464, 356, 164, 60, 0x080810, 0x2E8B57, 0, 1)\n"
-"    ui.label('LUMA HIST [BMP]', 470, 360, 0x7ED321, 14)\n"
-"    if photo_hist then\n"
-"      for i = 1, 16 do\n"
-"        local h = photo_hist[i] or 0\n"
-"        if h > 0 then\n"
-"          local bcol = (i >= 14) and 0xF5C76B or ((i <= 3) and 0x60A5FA or 0xE2E8F0)\n"
-"          ui.box(470 + (i - 1) * 9, 412 - h, 7, h, bcol, bcol, 0, 0)\n"
-"        end\n"
-"      end\n"
-"    end\n"
-"  end\n"
-"  ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)\n"
-"  if photo_dev_msg ~= '' then\n"
-"    ui.label(photo_dev_msg, 16, 434, 0x00FF88, 14)\n"
-"  else\n"
-"    ui.label(string.sub(photo_info, 1, 74), 16, 434, 0xFFFFFF, 14)\n"
-"  end\n"
-"  ui.label('U/D: RGB/Full | L/R: Photo | Dial: ' .. recipes[redev_idx].tag .. ' | G: Re-Dev | OK: Back', 16, 456, 0x9AA5B4, 14)\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local function draw_shots()\n"
-"  if built_screen == 'shots' and shots_ui and shots_ui.n == #shot_lines and #shot_lines > 0 then\n"
-"    for _, rw in ipairs(shots_ui.rows) do\n"
-"      local sel = (rw.idx == shot_sel)\n"
-"      if rw.sel ~= sel then\n"
-"        ui.set_box(rw.box, sel and 0x1F2D24 or 0x1C222E, sel and 0x7ED321 or 0x2D3442, sel and 2 or 1)\n"
-"        if rw.l1 then ui.set_color(rw.l1, sel and 0x7ED321 or 0xF5C76B) end\n"
-"        rw.sel = sel\n"
-"      end\n"
-"    end\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x0B0F17)\n"
-"  ui.box(14, 14, 612, 50, 0x1A202C, 0x2E8B57, 6, 2)\n"
-"  ui.label('SHOT LOG & SD BMP PLAYBACK', 28, 27, 0xFFFFFF, 20)\n"
-"  ui.label(tostring(#shot_lines) .. ' shots', 524, 31, 0x7ED321, 14)\n"
-"  ui.box(14, 74, 612, 342, 0x151B26, 0x3A404D, 6, 2)\n"
-"  shots_ui = { n = #shot_lines, rows = {} }\n"
-"  if #shot_lines == 0 then\n"
-"    ui.label('No shots logged yet (press Spacebar on Info or Live Preview).', 32, 112, 0xF5C76B, 16)\n"
-"  else\n"
-"    local start_i = math.max(1, #shot_lines - 5)\n"
-"    local row = 0\n"
-"    for i = #shot_lines, start_i, -1 do\n"
-"      local y = 86 + row * 53\n"
-"      local ln = shot_lines[i]\n"
-"      local sel = (i == shot_sel)\n"
-"      local p1, p2, p3 = string.match(ln, '^([^|]+)|([^|]+)|(.+)$')\n"
-"      local bx = ui.box(24, y, 592, 46, sel and 0x1F2D24 or 0x1C222E, sel and 0x7ED321 or 0x2D3442, 5, sel and 2 or 1)\n"
-"      local l1 = nil\n"
-"      if p1 and p2 and p3 then\n"
-"        l1 = ui.label(p1 .. '  ' .. p3, 34, y + 6, sel and 0x7ED321 or 0xF5C76B, 14)\n"
-"        ui.label(p2, 34, y + 24, 0xECEFF4, 14)\n"
-"      else\n"
-"        ui.label(string.sub(ln, 1, 70), 34, y + 14, 0xECEFF4, 14)\n"
-"      end\n"
-"      shots_ui.rows[#shots_ui.rows + 1] = { idx = i, box = bx, l1 = l1, sel = sel }\n"
-"      row = row + 1\n"
-"    end\n"
-"  end\n"
-"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('U/D: Select  |  OK: View BMP on Layer A  |  MENU: Back', 26, 438, 0xD0D7E2, 14)\n"
-"  built_screen = 'shots'\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local function apply_recipe_hw()\n"
-"  local r = recipes[recipe_idx]\n"
-"  cam.prime_set_ccm(1, r.ccm)\n"
-"  cam.prime_set_chroma(true, r.chr)\n"
-"end\n"
-"\n"
-"local function load_recipe_state()\n"
-"  local txt = cam.read_sd_file('C:\\\\RECIPE.TXT')\n"
-"  if txt then\n"
-"    for i, r in ipairs(recipes) do\n"
-"      if string.find(txt, r.name, 1, true) then recipe_idx = i; break end\n"
-"    end\n"
-"  end\n"
-"  apply_recipe_hw()\n"
-"end\n"
-"\n"
-"local function save_recipe_state()\n"
-"  local r = recipes[recipe_idx]\n"
-"  apply_recipe_hw()\n"
-"  cam.write_sd_file('C:\\\\RECIPE.TXT', r.name .. ' [' .. r.tag .. '] desq=' .. r.desq .. '\\n')\n"
-"end\n"
-"\n"
-"local function draw_lut_menu()\n"
-"  local cc = {{0xc2,0x96,0x82},{0x62,0x7a,0x9d},{0x57,0x6c,0x43},{0xaf,0x36,0x3c},{0xe7,0xc7,0x1f},{0x38,0x3d,0x96}}\n"
-"  local cur = recipes[recipe_idx]\n"
-"  if built_screen == 'lut' and lut_ui then\n"
-"    for i, r in ipairs(recipes) do\n"
-"      local rw = lut_ui.rows[i]\n"
-"      local sel = (i == recipe_idx)\n"
-"      if rw.sel ~= sel then\n"
-"        ui.set_box(rw.box, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, sel and 2 or 1)\n"
-"        ui.set_color(rw.nlbl, sel and 0x101216 or 0xECEFF4)\n"
-"        ui.set_color(rw.tlbl, sel and 0xFFFFFF or 0x88C0D0)\n"
-"        rw.sel = sel\n"
-"      end\n"
-"    end\n"
-"    ui.set_box(lut_ui.card, 0x161B24, cur.c1, 2)\n"
-"    ui.set_text(lut_ui.name_lbl, cur.name)\n"
-"    for pi, p in ipairs(cc) do\n"
-"      local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])\n"
-"      ui.set_box(lut_ui.out_sw[pi], out_c, 0xFFFFFF, 1)\n"
-"    end\n"
-"    ui.set_text(lut_ui.con_lbl, 'Contrast:    ' .. cur.con)\n"
-"    ui.set_text(lut_ui.sat_lbl, 'Saturation:  ' .. cur.sat)\n"
-"    ui.set_text(lut_ui.desq_lbl, 'De-Squeeze:  ' .. cur.desq)\n"
-"    ui.set_text(lut_ui.desc_lbl, cur.desc)\n"
-"    ui.set_text(lut_ui.desc2_lbl, cur.desc2)\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x0D1117)\n"
-"  ui.box(14, 14, 612, 50, 0x1A202C, 0xE05A2B, 6, 2)\n"
-"  ui.label('FILM RECIPES & COLOR LUTS', 28, 27, 0xFFFFFF, 20)\n"
-"  ui.label('PRIME 0x40104000', 462, 31, 0xF5C76B, 14)\n"
-"  ui.box(14, 74, 340, 342, 0x161B24, 0x3A404D, 6, 2)\n"
-"  lut_ui = { rows = {}, out_sw = {} }\n"
-"  for i, r in ipairs(recipes) do\n"
-"    local y = 82 + (i - 1) * 46\n"
-"    local sel = (i == recipe_idx)\n"
-"    local bx = ui.box(24, y, 320, 40, sel and 0xC97A10 or 0x1E2430, sel and 0xFFD27D or 0x2D3442, 5, sel and 2 or 1)\n"
-"    local nl = ui.label(r.name, 36, y + 10, sel and 0x101216 or 0xECEFF4, 16)\n"
-"    local tl = ui.label(r.tag, 286, y + 12, sel and 0xFFFFFF or 0x88C0D0, 14)\n"
-"    lut_ui.rows[i] = { box = bx, nlbl = nl, tlbl = tl, sel = sel }\n"
-"  end\n"
-"  lut_ui.card = ui.box(366, 74, 260, 342, 0x161B24, cur.c1, 6, 2)\n"
-"  lut_ui.name_lbl = ui.label(cur.name, 382, 88, 0xFFFFFF, 20)\n"
-"  ui.label('Live PRIME CCM Preview (MMIO)', 382, 118, 0x9AA5B4, 14)\n"
-"  for pi, p in ipairs(cc) do\n"
-"    local px = 382 + (pi - 1) * 38\n"
-"    local src_c = (p[1] << 16) | (p[2] << 8) | p[3]\n"
-"    local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])\n"
-"    ui.box(px, 140, 34, 26, src_c, 0x4C566A, 3, 1)\n"
-"    lut_ui.out_sw[pi] = ui.box(px, 170, 34, 30, out_c, 0xFFFFFF, 3, 1)\n"
-"  end\n"
-"  lut_ui.con_lbl = ui.label('Contrast:    ' .. cur.con, 382, 212, 0xECEFF4, 16)\n"
-"  lut_ui.sat_lbl = ui.label('Saturation:  ' .. cur.sat, 382, 240, 0xECEFF4, 16)\n"
-"  lut_ui.desq_lbl = ui.label('De-Squeeze:  ' .. cur.desq, 382, 268, 0xF5C76B, 16)\n"
-"  lut_ui.desc_lbl = ui.label(cur.desc, 382, 304, 0x88C0D0, 14)\n"
-"  lut_ui.desc2_lbl = ui.label(cur.desc2, 382, 326, 0x88C0D0, 14)\n"
-"  ui.label('HW 0x40100402 Live + SD Save', 382, 378, 0x7ED321, 14)\n"
-"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('U/D: Pick | RIGHT: Custom CCM Lab | OK: Save SD | MENU: Back', 26, 438, 0xD0D7E2, 14)\n"
-"  built_screen = 'lut'\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local function draw_info()\n"
-"  local tel = cam.telemetry()\n"
-"  local lens = m42_lenses[m42_idx]\n"
-"  local f_str = lens.stops[lens.stop_i]\n"
-"  local tv_i = 2 + lens.stop_i + (fn_items.right.idx - 2) + (ev_steps // 3)\n"
-"  if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end\n"
-"  local tv_txt = tv_table[tv_i]\n"
-"  local f_txt = 'F ' .. f_str\n"
-"  local iso_txt = fn_items.right.vals[fn_items.right.idx]\n"
-"  local ev_txt = 'EV Comp ' .. (ev_labels[ev_steps + 7] or '0.0') .. '  WB: ' .. fn_items.down.vals[fn_items.down.idx]\n"
-"  local bar_v = 50 + ev_steps * 8\n"
-"  if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end\n"
-"  local mf_txt = mf_locked and 'SAFOX FOCUS LOCK [OK]' or ('AF-Pt: ' .. (tel.af_point or 'Center') .. ' | MF Confirm')\n"
-"  local drv_txt = 'Drive:  ' .. fn_items.up.vals[fn_items.up.idx]\n"
-"  local shot_txt = (last_shot_msg ~= '') and last_shot_msg or 'Live Hardware: Front=F-Stop | Rear=EV | S=HalfPress | SPC=Shutter'\n"
-"  local shot_col = (last_shot_msg ~= '') and 0x00FF88 or 0x9AA5B4\n"
-"  if built_screen == 'info' and info_ui then\n"
-"    if info_ui.mf ~= mf_locked then\n"
-"      ui.set_box(info_ui.exp_box, 0x161B24, mf_locked and 0x7ED321 or 0x3A404D, 2)\n"
-"      ui.set_color(info_ui.mf_lbl, mf_locked and 0x00FF88 or 0x7ED321)\n"
-"      info_ui.mf = mf_locked\n"
-"    end\n"
-"    if info_ui.tv ~= tv_txt then ui.set_text(info_ui.tv_lbl, tv_txt); info_ui.tv = tv_txt end\n"
-"    if info_ui.f ~= f_txt then ui.set_text(info_ui.f_lbl, f_txt); info_ui.f = f_txt end\n"
-"    if info_ui.iso ~= iso_txt then ui.set_text(info_ui.iso_lbl, iso_txt); info_ui.iso = iso_txt end\n"
-"    if info_ui.ev ~= ev_txt then ui.set_text(info_ui.ev_lbl, ev_txt); info_ui.ev = ev_txt end\n"
-"    if info_ui.bar_v ~= bar_v then ui.set_bar(info_ui.ev_bar, bar_v); info_ui.bar_v = bar_v end\n"
-"    if info_ui.mf_txt ~= mf_txt then ui.set_text(info_ui.mf_lbl, mf_txt); info_ui.mf_txt = mf_txt end\n"
-"    if info_ui.drv ~= drv_txt then ui.set_text(info_ui.drv_lbl, drv_txt); info_ui.drv = drv_txt end\n"
-"    if info_ui.shot ~= shot_txt then\n"
-"      ui.set_text(info_ui.shot_lbl, shot_txt)\n"
-"      ui.set_color(info_ui.shot_lbl, shot_col)\n"
-"      info_ui.shot = shot_txt\n"
-"    end\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x0D1117)\n"
-"  ui.box(14, 14, 612, 54, 0x1A202C, 0xD49B2A, 6, 2)\n"
-"  ui.label(cam.model() .. '   SHOOTING INFO   [Av]', 28, 28, 0xFFFFFF, 20)\n"
-"  ui.label('FW ' .. cam.fw_version() .. ' Lua/LVGL', 440, 32, 0xF5C76B, 14)\n"
-"  -- Exposure readout block (Front Dial = Manual F-stop, Rear Dial = EV Comp)\n"
-"  local exp_bx = ui.box(14, 78, 360, 178, 0x161B24, mf_locked and 0x7ED321 or 0x3A404D, 6, 2)\n"
-"  local tv_l = ui.label(tv_txt, 34, 96, 0xFFFFFF, 20)\n"
-"  local f_l = ui.label(f_txt, 150, 96, 0xF5C76B, 20)\n"
-"  local iso_l = ui.label(iso_txt, 250, 96, 0x88C0D0, 20)\n"
-"  local ev_l = ui.label(ev_txt, 34, 140, 0xB8C0CC, 14)\n"
-"  local ev_b = ui.bar(34, 168, 316, 18, bar_v, 0xF5A623)\n"
-"  ui.label('-2      -1       0      +1      +2', 34, 194, 0x9AA5B4, 14)\n"
-"  local mf_l = ui.label(mf_txt, 34, 222, mf_locked and 0x00FF88 or 0x7ED321, 14)\n"
-"  -- Status badges right column (live Companion CPU + M42 Lens + settings!)\n"
-"  ui.box(386, 78, 240, 178, 0x161B24, 0x3A404D, 6, 2)\n"
-"  local ff = tabs[1].items[1].vals[get_item_idx(tabs[1].items[1])]\n"
-"  local cs = tabs[1].items[5].vals[get_item_idx(tabs[1].items[5])]\n"
-"  ui.label('Format: ' .. ff, 400, 94, 0xECEFF4, 16)\n"
-"  local drv_l = ui.label(drv_txt, 400, 122, 0xECEFF4, 14)\n"
-"  ui.label('Meter:  ' .. (tel.metering or 'Multi'), 400, 148, 0xF5C76B, 14)\n"
-"  ui.label('SR:     ' .. (tel.sr_switch and 'ON' or 'OFF') .. ' (' .. lens.fl .. ')', 400, 174, 0x88C0D0, 14)\n"
-"  ui.label('Color:  ' .. recipes[recipe_idx].tag .. ' (' .. cs .. ')', 400, 200, 0xD0D7E2, 14)\n"
-"  local us = cam.usb_stats()\n"
-"  local usb_tag = (us.mode == 'off') and 'OFF' or (string.upper(us.mode) .. (us.configured and ' [HOST]' or ' [WAIT]'))\n"
-"  ui.label('USB:    ' .. usb_tag, 400, 226, us.configured and 0x7ED321 or 0x9AA5B4, 14)\n"
-"  -- (Top LCD sync available via cam.top_lcd(icon, count) once companion enters shooting mode)\n"
-"  -- Bottom quick status strip\n"
-"  ui.box(14, 268, 612, 148, 0x161B24, 0x3A404D, 6, 1)\n"
-"  ui.label('Lens: ' .. lens.name .. '  [Front Dial = F-Stop | RAW = Lens Menu]', 28, 282, 0xF5C76B, 14)\n"
-"  local fkb, tkb = cam.sd_free_kb()\n"
-"  local sd_str = (tkb > 0) and (tostring(fkb) .. '/' .. tostring(tkb) .. ' KB free') or 'No SD Card'\n"
-"  ui.label('SD: ' .. sd_str .. '  |  RTC: ' .. cam.rtc_now(), 28, 310, 0x88C0D0, 14)\n"
-"  ui.label('LCD (0x98): ' .. tostring(cam.setting_get(0x98)) .. ' | ApRing (0xD2): ' .. tostring(cam.setting_get(0xd2)) .. ' | Fmt (0x51): ' .. tostring(cam.setting_get(0x51)), 28, 338, 0xECEFF4, 14)\n"
-"  local shot_l = ui.label(shot_txt, 28, 376, shot_col, 14)\n"
-"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('MENU: Main | Fn: Quick | RAW: M42 | PRV: Film LUT | GREEN: SD', 26, 438, 0xD0D7E2, 14)\n"
-"  info_ui = { exp_box = exp_bx, tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l, ev_bar = ev_b, mf_lbl = mf_l, drv_lbl = drv_l, shot_lbl = shot_l, mf = mf_locked, tv = tv_txt, f = f_txt, iso = iso_txt, ev = ev_txt, bar_v = bar_v, mf_txt = mf_txt, drv = drv_txt, shot = shot_txt }\n"
-"  built_screen = 'info'\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local sd_files = {}\n"
-"local sd_idx = 1\n"
-"local sd_msg = ''\n"
-"local function scan_sd_scripts()\n"
-"  sd_files = {}\n"
-"  local roots = { {'C:\\\\', 'C:\\\\', '*.LUA'}, {'C:\\\\LUA', 'C:\\\\LUA\\\\', '*.LUA'} }\n"
-"  for _, r in ipairs(roots) do\n"
-"    local list = cam.list_dir(r[1], r[3], false)\n"
-"    for _, f in ipairs(list) do\n"
-"      sd_files[#sd_files + 1] = { path = r[2] .. f.name, name = f.name, size = f.size }\n"
-"    end\n"
-"  end\n"
-"  if sd_idx > #sd_files then sd_idx = 1 end\n"
-"end\n"
-"\n"
-"local function draw_sd_browser()\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x0D1117)\n"
-"  ui.box(14, 14, 612, 52, 0x1A202C, 0x2E8B57, 6, 2)\n"
-"  ui.label('SD CARD LUA SCRIPTS', 28, 28, 0xFFFFFF, 20)\n"
-"  local fkb, tkb = cam.sd_free_kb()\n"
-"  ui.label((tkb > 0) and (tostring(fkb) .. ' KB free') or 'No SD', 470, 32, 0x7ED321, 14)\n"
-"  ui.box(14, 78, 612, 336, 0x161B24, 0x3A404D, 6, 2)\n"
-"  if #sd_files == 0 then\n"
-"    ui.label('No *.LUA scripts found on C:\\\\ or C:\\\\LUA', 36, 110, 0xF5C76B, 16)\n"
-"    ui.label('Drop any MENU.LUA onto SD card to override or extend menus.', 36, 146, 0x9AA5B4, 14)\n"
-"  else\n"
-"    for i = 1, math.min(#sd_files, 6) do\n"
-"      local f = sd_files[i]\n"
-"      local y = 92 + (i - 1) * 50\n"
-"      local sel = (i == sd_idx)\n"
-"      ui.box(26, y, 588, 42, sel and 0x2E8B57 or 0x1E2430, sel and 0xFFFFFF or 0x2D3442, 4, sel and 2 or 1)\n"
-"      ui.label(f.path, 40, y + 11, sel and 0xFFFFFF or 0xE5E9F0, 16)\n"
-"      ui.label(tostring(f.size) .. ' B', 480, y + 12, sel and 0xFFFFFF or 0x88C0D0, 14)\n"
-"    end\n"
-"  end\n"
-"  if sd_msg ~= '' then\n"
-"    ui.label(sd_msg, 28, 390, 0xF5A623, 14)\n"
-"  end\n"
-"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('U/D: Select   |   OK: Run Script   |   MENU: Back to Main Menu', 26, 438, 0xD0D7E2, 14)\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local function draw_diag()\n"
-"  ui.clear()\n"
-"  ui.set_bg(0x0B0F17)\n"
-"  ui.box(14, 14, 612, 50, 0x1A202C, 0x38BDF8, 6, 2)\n"
-"  ui.label('K10D HW TELEMETRY', 28, 27, 0xFFFFFF, 20)\n"
-"  ui.label('Live MMIO + CPUCOM', 448, 31, 0x38BDF8, 14)\n"
-"  local tel = cam.telemetry()\n"
-"  local ae  = cam.ae_info()\n"
-"  local af  = cam.af_info()\n"
-"  ui.box(14, 74, 612, 112, 0x151B26, 0x3A404D, 6, 1)\n"
-"  ui.label('COMPANION CPU PACKETS (A/B/C/D/R/Y)', 28, 86, 0xF5C76B, 14)\n"
-"  ui.label('AE (Pkt C): TvD=' .. tostring(ae.tvd) .. '  AvD=' .. tostring(ae.avd) .. '  SvD=' .. tostring(ae.svd) .. '  XvD=' .. tostring(ae.xvd), 28, 112, 0xECEFF4, 16)\n"
-"  ui.label('AF (Pkt D/V/W): pint=' .. tostring(af.pint_um) .. 'um  shift=' .. tostring(af.pint_shift_um) .. 'um  SR=' .. tostring(tel.sr_status), 28, 144, 0x88C0D0, 16)\n"
-"  ui.box(14, 198, 612, 134, 0x151B26, 0x3A404D, 6, 1)\n"
-"  ui.label('MILBEAUT M-4 / PRIME LIVE MMIO REGISTERS', 28, 210, 0x7ED321, 14)\n"
-"  local r_ccm0 = cam.mmio_read16(0x40100402) or 0\n"
-"  local r_ccm4 = cam.mmio_read16(0x4010040a) or 0\n"
-"  local r_ccm8 = cam.mmio_read16(0x40100412) or 0\n"
-"  local r_chr0 = cam.mmio_read16(0x40100b02) or 0\n"
-"  local di     = cam.display_info()\n"
-"  local hs     = cam.hw_sensors()\n"
-"  local mi     = cam.mem_info()\n"
-"  ui.label(string.format('PRIME CCM [R,G,B]: 0x%03X / 0x%03X / 0x%03X  |  Chr: 0x%03X', r_ccm0, r_ccm4, r_ccm8, r_chr0), 28, 238, 0xECEFF4, 16)\n"
-"  ui.label(string.format('LayerB FB: 0x%08X  |  LayerA: 0x%08X', di.layer_b or 0, di.layer_a or 0), 28, 270, 0xECEFF4, 16)\n"
-"  ui.label(string.format('LensID: 0x%02X (%s) | Act: %d | Temp: %dC | D2=%d', hs.lens_id or 0, (hs.lens_id or 0) == 0 and 'M42' or 'K', hs.shutter_cnt or 0, hs.temp_c or 0, cam.setting_get(0xd2)), 28, 300, 0xF5C76B, 14)\n"
-"  ui.box(14, 344, 612, 70, 0x151B26, 0x3A404D, 6, 1)\n"
-"  local us = cam.usb_stats()\n"
-"  ui.label(string.format('USB 2.0 HDC: %s (%s) | RX:%d TX:%d | MSC R:%d W:%d | REPL:%d', string.upper(us.mode), us.configured and 'HOST' or 'WAIT', us.rx or 0, us.tx or 0, us.msc_reads or 0, us.msc_writes or 0, us.cdc_cmds or 0), 28, 356, us.configured and 0x7ED321 or 0x88C0D0, 14)\n"
-"  ui.label(string.format('MEM: Lua %dKB | Heap %d/%dKB (pool %dKB) | RTOS %d pools', mi.lua_kb or 0, (mi.heap_cur or 0)//1024, (mi.heap_peak or 0)//1024, (mi.sys_heap_bytes or 0)//1024, mi.rtos_pools or 0), 28, 382, 0x9AA5B4, 14)\n"
-"  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
-"  ui.label('AEL / DISP: Close   |   MENU: Main Menu   |   INFO: Shooting Info', 26, 438, 0xD0D7E2, 14)\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local prev_assist_idx = 1\n"
-"local prev_assist_names = { 'CLEAN', 'PEAKING [RED]', 'ZEBRAS [90%+]' }\n"
-"local prev_aspect_names = { '4:3 FULL', '1.33x 16:9', '1.50x CINE', '1.80x 2.40:1', '2.00x SCOPE' }\n"
-"local prev_matte_y      = { 44, 60, 80, 106, 120 }\n"
-"local prev_zoom2x       = false\n"
-"local drive_mode        = 1 -- 1=SINGLE, 2=AEB3 (-1/0/+1 EV), 3=TL3 (3-Frame Timelapse)\n"
-"local drive_tags        = { '', 'AEB3 ', 'TL3 ' }\n"
-"\n"
-"local function draw_preview()\n"
-"  local hist = cam.layer_a_preview(prev_assist_idx - 1, lab.desq_i - 1, ev_steps, prev_zoom2x)\n"
-"  ui.clear()\n"
-"  ui.set_bg(0xFF00FF) -- 0xF81F -> 4-bit hardware alpha 0x0 (transparent Layer A viewport!)\n"
-"  local lens = m42_lenses[m42_idx]\n"
-"  local r = recipes[recipe_idx]\n"
-"  local tv_i = 2 + lens.stop_i + (fn_items.right.idx - 2) + (ev_steps // 3)\n"
-"  if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end\n"
-"  local ev_str = (ev_labels[ev_steps + 7] or '0.0') .. 'EV'\n"
-"  -- Top frosted-glass HUD bar (0x080810 -> RGB565 0x0842 -> 4-bit alpha 0xB!)\n"
-"  ui.box(0, 0, 640, 44, 0x080810, 0xD49B2A, 0, 1)\n"
-"  ui.label(prev_zoom2x and 'MF LOUPE [2.0x]' or 'LIVE PREVIEW [A+B]', 16, 12, prev_zoom2x and 0x00FF88 or 0xFFFFFF, 16)\n"
-"  local acol = (prev_assist_idx == 2) and 0xFF4D4D or ((prev_assist_idx == 3) and 0xF5C76B or 0x34D399)\n"
-"  ui.label(prev_assist_names[prev_assist_idx], 208, 12, acol, 16)\n"
-"  local dcol = (drive_mode == 2) and 0x38BDF8 or ((drive_mode == 3) and 0x00FF88 or 0xF5C76B)\n"
-"  ui.label((drive_tags[drive_mode] or '') .. 'CCM:' .. r.tag .. ' ' .. ev_str, 412, 12, dcol, 16)\n"
-"  -- Dynamic cinema frame-guide bars & aspect badge synced with Anamorphic De-Squeeze\n"
-"  local gy = prev_matte_y[lab.desq_i] or 100\n"
-"  if lab.desq_i > 1 then\n"
-"    ui.box(0, gy, 640, 2, 0xF5C76B, 0xF5C76B, 0, 0)\n"
-"    ui.box(0, 480 - gy - 2, 640, 2, 0xF5C76B, 0xF5C76B, 0, 0)\n"
-"  end\n"
-"  ui.box(10, gy + 5, 132, 22, 0x080810, 0xF5C76B, 0, 1)\n"
-"  ui.label(prev_aspect_names[lab.desq_i], 16, gy + 8, 0xF5C76B, 14)\n"
-"  -- Picture-in-Picture 2x Loupe crop minimap when 2x MF Loupe is active\n"
-"  if prev_zoom2x then\n"
-"    ui.box(10, gy + 32, 84, 60, 0x080810, 0x9AA5B4, 0, 1)\n"
-"    ui.box(31, gy + 45, 42, 30, 0x080810, 0x00FF88, 0, 2)\n"
-"    ui.label('2x', 44, gy + 52, 0x00FF88, 14)\n"
-"  end\n"
-"  -- Center SAFOX MF focus confirmation bracket\n"
-"  ui.box(296, 216, 48, 48, 0xFF00FF, mf_locked and 0x00FF88 or 0xF5C76B, 0, 2)\n"
-"  -- Live 16-bin Layer A Luma Histogram (frosted-glass bottom-right overlay)\n"
-"  ui.box(464, 356, 164, 60, 0x080810, 0x64748B, 0, 1)\n"
-"  ui.label('LUMA HIST [A]', 472, 360, 0x9AA5B4, 14)\n"
-"  if hist then\n"
-"    for i = 1, 16 do\n"
-"      local h = hist[i] or 0\n"
-"      if h > 0 then\n"
-"        local bcol = (i >= 14) and 0xF5C76B or ((i <= 3) and 0x60A5FA or 0xE2E8F0)\n"
-"        ui.box(470 + (i - 1) * 9, 412 - h, 7, h, bcol, bcol, 0, 0)\n"
-"      end\n"
-"    end\n"
-"  end\n"
-"  -- Bottom frosted-glass exposure telemetry strip\n"
-"  ui.box(0, 424, 640, 56, 0x080810, 0x3A404D, 0, 1)\n"
-"  ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. fn_items.right.vals[fn_items.right.idx] .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, 0xFFFFFF, 16)\n"
-"  if last_shot_msg ~= '' then\n"
-"    ui.label(last_shot_msg, 16, 456, 0x00FF88, 14)\n"
-"  else\n"
-"    ui.label('S:2x Loupe | L/R:Peak/Zeb | OK:Desq | G:Drive | SPC:Shoot', 16, 456, 0x9AA5B4, 14)\n"
-"  end\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"local function draw_splash()\n"
-"  local pct = math.min(100, splash_step * 25)\n"
-"  local stages = {\n"
-"    'Init Milbeaut M-4 PRIME & Companion CPU...',\n"
-"    'Mounting FAT SD Card & Loading Profiles...',\n"
-"    'Applying PRIME 3x3 CCM Hardware LUT...',\n"
-"    'Ready - Press any key to continue'\n"
-"  }\n"
-"  local stxt = stages[splash_step] or stages[4]\n"
-"  if built_screen == 'splash' and splash_lbl_ui and splash_bar_ui then\n"
-"    ui.set_text(splash_lbl_ui, stxt)\n"
-"    ui.set_bar(splash_bar_ui, pct)\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.clear()\n"
-"  if splash_has_bmp then\n"
-"    ui.set_bg(0xFF00FF) -- 0xF81F -> transparent alpha over C:\\SPLASH.BMP on Layer A!\n"
-"    ui.box(0, 0, 640, 44, 0x080810, 0xD49B2A, 0, 1)\n"
-"    ui.label('PENTH4X   |   FREE YOUR PERSPECTIVES', 16, 12, 0xFFFFFF, 16)\n"
-"    ui.label('C:\\\\SPLASH.BMP', 500, 12, 0xF5C76B, 14)\n"
-"    ui.box(0, 412, 640, 68, 0x080810, 0x3A404D, 0, 1)\n"
-"    splash_lbl_ui = ui.label(stxt, 24, 422, 0xD0D7E2, 14)\n"
-"    splash_bar_ui = ui.bar(24, 448, 592, 12, pct, 0xF5A623)\n"
-"    built_screen = 'splash'\n"
-"    ui.render()\n"
-"    return\n"
-"  end\n"
-"  ui.set_bg(0x070A0F)\n"
-"  -- Outer studio frame with subtle gold corner accents\n"
-"  ui.box(16, 16, 608, 448, 0x0E131C, 0x263042, 10, 2)\n"
-"  ui.box(16, 16, 28, 3, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  ui.box(16, 16, 3, 28, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  ui.box(596, 16, 28, 3, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  ui.box(621, 16, 3, 28, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  ui.box(16, 461, 28, 3, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  ui.box(16, 436, 3, 28, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  ui.box(596, 461, 28, 3, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  ui.box(621, 436, 3, 28, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  -- Geometric Pentax DSLR Pentaprism + Lens Mount Emblem\n"
-"  ui.box(276, 44, 88, 22, 0x1A2230, 0xD49B2A, 4, 2)\n"
-"  ui.box(242, 62, 156, 88, 0x151C28, 0xD49B2A, 10, 2)\n"
-"  ui.box(254, 72, 20, 8, 0xF5A623, 0xF5A623, 2, 0)\n"
-"  ui.box(366, 72, 18, 10, 0x2E8B57, 0x7ED321, 2, 1)\n"
-"  ui.box(286, 72, 68, 68, 0x0B0F17, 0xF5C76B, 34, 3)\n"
-"  ui.box(298, 84, 44, 44, 0x142238, 0x38BDF8, 22, 2)\n"
-"  ui.box(310, 96, 20, 20, 0x091322, 0x7ED321, 10, 2)\n"
-"  ui.box(316, 102, 8, 8, 0xF5C76B, 0xF5C76B, 4, 0)\n"
-"  -- Title & Branding (mathematically centered!)\n"
-"  ui.label_center('P  E  N  T  H  4  X', 164, 0xFFFFFF, 20)\n"
-"  ui.label_center('FREE YOUR PERSPECTIVES', 196, 0xF5C76B, 16)\n"
-"  ui.box(160, 226, 320, 2, 0xD49B2A, 0xD49B2A, 0, 0)\n"
-"  -- Live Boot Telemetry Card\n"
-"  local lens = m42_lenses[m42_idx]\n"
-"  local fkb, tkb = cam.sd_free_kb()\n"
-"  local sd_str = (tkb > 0) and (tostring(fkb) .. ' / ' .. tostring(tkb) .. ' KB free') or 'No SD Card'\n"
-"  ui.box(64, 244, 512, 120, 0x131924, 0x2D3748, 8, 1)\n"
-"  ui.label('K10D Open FW ' .. cam.fw_version() .. '  |  FR30 / PRIME  |  LVGL 9 + Lua 5.4', 84, 258, 0xE5E9F0, 14)\n"
-"  ui.label('Lens: ' .. lens.name .. ' @ F' .. lens.stops[lens.stop_i] .. '   |   LUT: ' .. recipes[recipe_idx].name, 84, 286, 0x88C0D0, 14)\n"
-"  ui.label('SD: ' .. sd_str .. '   |   ' .. tostring(#shot_lines) .. ' shots logged', 84, 314, 0x7ED321, 14)\n"
-"  ui.label('Drop C:\\\\SPLASH.BMP or C:\\\\LUA\\\\MENU.LUA on SD to customize', 84, 340, 0x64748B, 14)\n"
-"  -- Animated Boot Progress Bar\n"
-"  splash_lbl_ui = ui.label(stxt, 64, 380, 0xD0D7E2, 14)\n"
-"  splash_bar_ui = ui.bar(64, 406, 512, 14, pct, 0xF5A623)\n"
-"  ui.label_center('Any key to skip  |  M: Menu  I: Info  D: Preview  Backspace: Photos', 432, 0x9AA5B4, 14)\n"
-"  built_screen = 'splash'\n"
-"  ui.render()\n"
-"end\n"
-"\n"
-"function on_draw()\n"
-"  if screen == 'splash' then draw_splash()\n"
-"  elseif screen == 'info' then draw_info()\n"
-"  elseif screen == 'fn' then draw_fn()\n"
-"  elseif screen == 'sd' then draw_sd_browser()\n"
-"  elseif screen == 'm42' then draw_m42_menu()\n"
-"  elseif screen == 'lut' then draw_lut_menu()\n"
-"  elseif screen == 'lab' then draw_lab()\n"
-"  elseif screen == 'shots' then draw_shots()\n"
-"  elseif screen == 'photo' then draw_photo_view()\n"
-"  elseif screen == 'preview' then draw_preview()\n"
-"  elseif screen == 'diag' then draw_diag()\n"
-"  else draw_menu() end\n"
-"end\n"
-"\n"
-"local function capture_single_frame(cap_ev)\n"
-"  shot_count = shot_count + 1\n"
-"  local lens = m42_lenses[m42_idx]\n"
-"  local f_str = lens.stops[lens.stop_i]\n"
-"  local tv_i = 2 + lens.stop_i + (fn_items.right.idx - 2) + (cap_ev // 3)\n"
-"  if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end\n"
-"  local c0 = cam.mmio_read16(0x40100402) or 0\n"
-"  local c4 = cam.mmio_read16(0x4010040a) or 0\n"
-"  local c8 = cam.mmio_read16(0x40100412) or 0\n"
-"  cam.layer_a_preview(0, lab.desq_i - 1, cap_ev, false)\n"
-"  local bname = string.format('K10D_%03d.BMP', shot_count)\n"
-"  local bpath = 'C:\\\\' .. bname\n"
-"  local bok, bsz = cam.capture_bmp(bpath)\n"
-"  local ev_tag = (ev_labels[cap_ev + 7] or '0.0') .. 'EV'\n"
-"  local rec = string.format('#%04d %s | %s F%s %s %s %s | %s %s CCM=%03X/%03X/%03X\\n',\n"
-"    shot_count, cam.rtc_now(), lens.name, f_str, tv_table[tv_i], fn_items.right.vals[fn_items.right.idx],\n"
-"    ev_tag, recipes[recipe_idx].tag, bok and bname or 'LOG', c0, c4, c8)\n"
-"  cam.append_sd_file('C:\\\\SHOTLOG.TXT', rec)\n"
-"  return bok, bpath, bsz, c0, c4, c8\n"
-"end\n"
-"\n"
-"local function trigger_shutter_capture()\n"
-"  if drive_mode == 2 then\n"
-"    local s0 = shot_count + 1\n"
-"    capture_single_frame(math.max(-6, ev_steps - 3))\n"
-"    capture_single_frame(ev_steps)\n"
-"    capture_single_frame(math.min(6, ev_steps + 3))\n"
-"    last_shot_msg = string.format('AEB 3-SHOT SAVED: K10D_%03d..%03d.BMP (-1/0/+1 EV)', s0, shot_count)\n"
-"    return\n"
-"  elseif drive_mode == 3 then\n"
-"    local s0 = shot_count + 1\n"
-"    capture_single_frame(math.max(-6, ev_steps - 2))\n"
-"    capture_single_frame(ev_steps)\n"
-"    capture_single_frame(math.min(6, ev_steps + 2))\n"
-"    last_shot_msg = string.format('TIMELAPSE 3x SAVED: K10D_%03d..%03d.BMP (Interval Sequence)', s0, shot_count)\n"
-"    return\n"
-"  end\n"
-"  local bok, bpath, bsz, c0, c4, c8 = capture_single_frame(ev_steps)\n"
-"  if bok then\n"
-"    last_shot_msg = string.format('CAPTURED %s (%d KB) -> FAT SD [CCM %03X/%03X/%03X]', bpath, (bsz // 1024), c0, c4, c8)\n"
-"  else\n"
-"    last_shot_msg = string.format('SHUTTER #%04d LOGGED -> C:\\\\SHOTLOG.TXT (CCM %03X/%03X/%03X)', shot_count, c0, c4, c8)\n"
-"  end\n"
-"end\n"
-"\n"
-"function on_tick()\n"
-"  -- Splash dismisses immediately when boot init finishes; no artificial wait ticks.\n"
-"end\n"
-"\n"
-"function on_input(ev)\n"
-"  if screen == 'splash' then\n"
-"    screen = ev.menu and 'menu' or 'info'\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if ev.shutter_full then\n"
-"    trigger_shutter_capture()\n"
-"    if screen ~= 'preview' then screen = 'info' end\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if ev.prv then\n"
-"    screen = (screen == 'lut') and 'info' or 'lut'\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if ev.disp then\n"
-"    screen = (screen == 'preview') and 'info' or 'preview'\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if ev.ael then\n"
-"    screen = (screen == 'diag') and 'info' or 'diag'\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if ev.erase then\n"
-"    if screen == 'shots' or screen == 'photo' then screen = 'info' else load_shot_log(); screen = 'shots' end\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if screen == 'preview' then\n"
-"    if ev.menu or ev.info then screen = 'info'; on_draw(); return end\n"
-"    if ev.right then prev_assist_idx = (prev_assist_idx % #prev_assist_names) + 1; on_draw(); return end\n"
-"    if ev.left  then prev_assist_idx = ((prev_assist_idx - 2) % #prev_assist_names) + 1; on_draw(); return end\n"
-"    if ev.ok    then lab.desq_i = (lab.desq_i % #lab_desq) + 1; on_draw(); return end\n"
-"    if ev.down  then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
-"    if ev.up    then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
-"    if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then\n"
-"      local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1\n"
-"      ev_steps = math.max(-6, math.min(6, ev_steps + d))\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    if ev.green then drive_mode = (drive_mode % 3) + 1; on_draw(); return end\n"
-"    if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end\n"
-"    if ev.shutter_full then trigger_shutter_capture(); on_draw(); return end\n"
-"    return\n"
-"  end\n"
-"  if screen == 'lut' then\n"
-"    if ev.menu or ev.info then screen = 'info'; on_draw(); return end\n"
-"    if ev.right then lab_msg = ''; apply_lab_hw(); screen = 'lab'; on_draw(); return end\n"
-"    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
-"    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end\n"
-"    if ev.ok then save_recipe_state(); screen = 'info'; on_draw(); return end\n"
-"    return\n"
-"  end\n"
-"  if screen == 'lab' then\n"
-"    if ev.menu or ev.info then screen = 'lut'; apply_recipe_hw(); on_draw(); return end\n"
-"    if ev.down then lab_row = (lab_row % 5) + 1; on_draw(); return end\n"
-"    if ev.up   then lab_row = ((lab_row - 2) % 5) + 1; on_draw(); return end\n"
-"    if ev.right or ev.left or (ev.front_dial and ev.front_dial ~= 0) then\n"
-"      local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1\n"
-"      if lab_row == 1 then lab.r = math.max(-4, math.min(4, lab.r + d))\n"
-"      elseif lab_row == 2 then lab.g = math.max(-4, math.min(4, lab.g + d))\n"
-"      elseif lab_row == 3 then lab.b = math.max(-4, math.min(4, lab.b + d))\n"
-"      elseif lab_row == 4 then lab.warm = math.max(-4, math.min(4, lab.warm + d))\n"
-"      elseif lab_row == 5 then lab.desq_i = ((lab.desq_i - 1 + d) % #lab_desq) + 1 end\n"
-"      apply_lab_hw()\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    if ev.ok then save_lab_lut(); on_draw(); return end\n"
-"    return\n"
-"  end\n"
-"  if screen == 'photo' then\n"
-"    if ev.menu or ev.info or ev.ok then load_shot_log(); screen = 'shots'; on_draw(); return end\n"
-"    if ev.up   then photo_view_mode = (photo_view_mode % 3) + 1; on_draw(); return end\n"
-"    if ev.down then photo_view_mode = ((photo_view_mode - 2) % 3) + 1; on_draw(); return end\n"
-"    if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then\n"
-"      local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1\n"
-"      redev_idx = ((redev_idx - 1 + d) % #recipes) + 1\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    if ev.green then\n"
-"      -- Authentic Pentax In-Camera PRIME CCM Re-Development with selected recipe -> saves new .BMP to SD!\n"
-"      local rr = recipes[redev_idx]\n"
-"      cam.prime_set_ccm(1, rr.ccm)\n"
-"      photo_hist = cam.layer_a_redevelop()\n"
-"      photo_rgb  = cam.layer_a_rgb_stats()\n"
-"      shot_count = shot_count + 1\n"
-"      local bname = string.format('K10D_%03d.BMP', shot_count)\n"
-"      local bpath = 'C:\\\\' .. bname\n"
-"      local bok, bsz = cam.capture_bmp(bpath)\n"
-"      if bok then\n"
-"        photo_path = bpath\n"
-"        photo_bytes = bsz or 0\n"
-"        local rec = string.format('#%04d %s | IN-CAM RE-DEV %s | %s %s CCM=%03X/%03X/%03X\\n',\n"
-"          shot_count, cam.rtc_now(), rr.name, rr.tag, bname, rr.ccm[1], rr.ccm[5], rr.ccm[9])\n"
-"        cam.append_sd_file('C:\\\\SHOTLOG.TXT', rec)\n"
-"        photo_dev_msg = string.format('RE-DEV -> %s (%d KB) [%s PRIME CCM]', bpath, (photo_bytes // 1024), rr.name)\n"
-"      end\n"
-"      apply_recipe_hw()\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    if ev.left  and shot_sel > 1 then open_shot_photo(shot_sel - 1); on_draw(); return end\n"
-"    if ev.right and shot_sel < #shot_lines then open_shot_photo(shot_sel + 1); on_draw(); return end\n"
-"    return\n"
-"  end\n"
-"  if screen == 'shots' then\n"
-"    if ev.menu or ev.info then screen = 'info'; on_draw(); return end\n"
-"    if ev.down and shot_sel > 1 then shot_sel = shot_sel - 1; on_draw(); return end\n"
-"    if ev.up   and shot_sel < #shot_lines then shot_sel = shot_sel + 1; on_draw(); return end\n"
-"    if ev.ok or ev.right then\n"
-"      if open_shot_photo(shot_sel) then on_draw(); return end\n"
-"    end\n"
-"    return\n"
-"  end\n"
-"  if ev.raw then\n"
-"    local act = get_item_idx(tabs[4].items[7])\n"
-"    local target = (act == 2) and 'sd' or ((act == 3) and 'diag' or ((act == 4) and 'fn' or 'm42'))\n"
-"    if target == 'sd' then scan_sd_scripts(); sd_msg = '' end\n"
-"    screen = (screen == target) and 'info' or target\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if screen == 'm42' then\n"
-"    if ev.menu or ev.info then screen = 'info'; on_draw(); return end\n"
-"    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then m42_idx = (m42_idx % #m42_lenses) + 1; on_draw(); return end\n"
-"    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then m42_idx = ((m42_idx - 2) % #m42_lenses) + 1; on_draw(); return end\n"
-"    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then\n"
-"      local l = m42_lenses[m42_idx]\n"
-"      local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1\n"
-"      l.stop_i = l.stop_i + d\n"
-"      if l.stop_i < l.min_i then l.stop_i = l.min_i elseif l.stop_i > #l.stops then l.stop_i = #l.stops end\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    if ev.ok then save_m42_state(); screen = 'info'; on_draw(); return end\n"
-"    return\n"
-"  end\n"
-"  if ev.green then\n"
-"    scan_sd_scripts()\n"
-"    sd_msg = ''\n"
-"    screen = (screen == 'sd') and 'menu' or 'sd'\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if screen == 'sd' then\n"
-"    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end\n"
-"    if #sd_files > 0 then\n"
-"      if ev.down or (ev.rear_dial and ev.rear_dial > 0) then sd_idx = (sd_idx % #sd_files) + 1; on_draw(); return end\n"
-"      if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then sd_idx = ((sd_idx - 2) % #sd_files) + 1; on_draw(); return end\n"
-"      if ev.ok then\n"
-"        local ok, err = cam.run_sd_script(sd_files[sd_idx].path)\n"
-"        if not ok then sd_msg = 'ERR: ' .. tostring(err); on_draw() end\n"
-"        return\n"
-"      end\n"
-"    end\n"
-"    return\n"
-"  end\n"
-"  if ev.fn then\n"
-"    screen = (screen == 'fn') and 'info' or 'fn'\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if ev.menu then\n"
-"    screen = (screen == 'menu') and 'info' or 'menu'\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if ev.info then\n"
-"    screen = (screen == 'info') and 'menu' or 'info'\n"
-"    on_draw()\n"
-"    return\n"
-"  end\n"
-"  if screen == 'info' then\n"
-"    if ev.green then drive_mode = (drive_mode % 3) + 1; on_draw(); return end\n"
-"    if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end\n"
-"    if ev.shutter_full then\n"
-"      trigger_shutter_capture()\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    if ev.front_dial and ev.front_dial ~= 0 then\n"
-"      local l = m42_lenses[m42_idx]\n"
-"      local d = (ev.front_dial < 0) and -1 or 1\n"
-"      l.stop_i = l.stop_i + d\n"
-"      if l.stop_i < l.min_i then l.stop_i = l.min_i elseif l.stop_i > #l.stops then l.stop_i = #l.stops end\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    if ev.rear_dial and ev.rear_dial ~= 0 then\n"
-"      local d = (ev.rear_dial < 0) and -1 or 1\n"
-"      ev_steps = ev_steps + d\n"
-"      if ev_steps < -6 then ev_steps = -6 elseif ev_steps > 6 then ev_steps = 6 end\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    if ev.lever then on_draw(); return end\n"
-"  end\n"
-"  if screen == 'fn' then\n"
-"    if ev.up    then fn_sel = 'up';    on_draw(); return end\n"
-"    if ev.down  then fn_sel = 'down';  on_draw(); return end\n"
-"    if ev.left  then fn_sel = 'left';  on_draw(); return end\n"
-"    if ev.right then fn_sel = 'right'; on_draw(); return end\n"
-"    if ev.ok or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then\n"
-"      local it = fn_items[fn_sel]\n"
-"      local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1\n"
-"      it.idx = ((it.idx - 1 + d) % #it.vals) + 1\n"
-"      on_draw()\n"
-"    end\n"
-"    return\n"
-"  end\n"
-"  if screen ~= 'menu' then return end\n"
-"  local items = tabs[tab_idx].items\n"
-"  if ev.down or (ev.rear_dial and ev.rear_dial > 0) then\n"
-"    row_idx = (row_idx % #items) + 1\n"
-"    on_draw()\n"
-"  elseif ev.up or (ev.rear_dial and ev.rear_dial < 0) then\n"
-"    row_idx = ((row_idx - 2) % #items) + 1\n"
-"    on_draw()\n"
-"  elseif ev.right then\n"
-"    tab_idx = (tab_idx % #tabs) + 1\n"
-"    row_idx = 1\n"
-"    on_draw()\n"
-"  elseif ev.left then\n"
-"    tab_idx = ((tab_idx - 2) % #tabs) + 1\n"
-"    row_idx = 1\n"
-"    on_draw()\n"
-"  elseif ev.ok or (ev.front_dial and ev.front_dial ~= 0) then\n"
-"    if items[row_idx].action == 'shots' then\n"
-"      load_shot_log()\n"
-"      screen = 'shots'\n"
-"      on_draw()\n"
-"      return\n"
-"    elseif items[row_idx].action == 'preview' then\n"
-"      screen = 'preview'\n"
-"      on_draw()\n"
-"      return\n"
-"    end\n"
-"    local d = (ev.front_dial and ev.front_dial < 0) and -1 or 1\n"
-"    step_item(items[row_idx], d)\n"
-"    on_draw()\n"
-"  end\n"
-"end\n"
-"\n"
-"function ui_goto(scr, t, r)\n"
-"  if scr then screen = scr end\n"
-"  if t and t >= 1 and t <= #tabs then tab_idx = t end\n"
-"  if r and r >= 1 and r <= #tabs[tab_idx].items then row_idx = r end\n"
-"  ui.clear()\n"
-"  on_draw()\n"
-"  return screen\n"
-"end\n"
-"\n"
-"-- Show boot splash ONLY while real SD/profile/LUT initialization is running, then dismiss immediately when ready!\n"
-"if cam.load_bmp_layer_a('C:\\\\SPLASH.BMP') then splash_has_bmp = true end\n"
-"splash_step = 1; draw_splash()\n"
-"load_m42_state()\n"
-"splash_step = 2; draw_splash()\n"
-"load_lab_lut()\n"
-"load_recipe_state()\n"
-"splash_step = 3; draw_splash()\n"
-"load_shot_log()\n"
-"screen = 'info'\n"
-"on_draw()\n";
+/* Built-in Lua UI auto-generated from custom/lua/*.lua by custom/build_custom.py */
+#include "builtin_lua.inc"
 
 static char *read_sd_override_script(size_t *out_len, const char **used_path) {
     static const char *const paths[2] = { "C:\\LUA\\MENU.LUA", "C:\\MENU.LUA" };
