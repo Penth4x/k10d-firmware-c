@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "prime_isp_sub_2524_driver.h"
 #include "ae_ev_offset_control_ops.h"
 #include "prime_jpeg_codec_driver.h"
 #include "async_listener_slot.h"
@@ -674,11 +675,11 @@ void configure_object_via_pointer_table(int param_1,void *param_2,uint8_t *param
 
 {
   async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),param_2);
-  FUN_104537f0((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
-  FUN_104537f0((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
-  FUN_104538e2((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(param_3[1]));
-  FUN_104538a2((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(param_3[2]));
-  FUN_1045385e((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (int)(*param_3));
+  prime_isp_sub2524_set_reset((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(1));
+  prime_isp_sub2524_set_reset((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(0));
+  prime_isp_sub2524_set_ctrl_bit0_inv((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(param_3[1]));
+  prime_isp_sub2524_set_ctrl_bit1_inv((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(param_3[2]));
+  prime_isp_sub2524_set_ctrl_bit8_inv((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (int)(*param_3));
   return;
 }
 
@@ -693,29 +694,29 @@ void collect_fourteen_property_values(int param_1,uint8_t *param_2)
   uint8_t uVar2;
   uint16_t uVar1;
   
-  uVar2 = FUN_10453922((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar2 = prime_isp_sub2524_get_stat0_hi((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   *param_2 = uVar2;
-  uVar2 = FUN_10453936((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar2 = prime_isp_sub2524_get_stat0_lo((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   param_2[1] = uVar2;
-  uVar2 = FUN_10453946((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar2 = prime_isp_sub2524_get_stat1_hi((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   param_2[2] = uVar2;
-  uVar2 = FUN_1045395a((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar2 = prime_isp_sub2524_get_stat1_lo((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   param_2[3] = uVar2;
-  uVar2 = FUN_1045396a((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar2 = prime_isp_sub2524_get_stat2_hi((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   param_2[4] = uVar2;
-  uVar2 = FUN_1045397e((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar2 = prime_isp_sub2524_get_stat2_lo((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   param_2[5] = uVar2;
-  uVar2 = FUN_1045398e((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar2 = prime_isp_sub2524_get_stat3_hi((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   param_2[6] = uVar2;
-  uVar2 = FUN_104539a2((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar2 = prime_isp_sub2524_get_stat3_lo((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   param_2[7] = uVar2;
-  uVar1 = FUN_104539b2((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar1 = prime_isp_sub2524_get_val0((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   *(uint16_t *)(param_2 + 8) = uVar1;
-  uVar1 = FUN_104539c4((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar1 = prime_isp_sub2524_get_val1((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   *(uint16_t *)(param_2 + 10) = uVar1;
-  uVar1 = FUN_104539d6((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar1 = prime_isp_sub2524_get_val2((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   *(uint16_t *)(param_2 + 0xc) = uVar1;
-  uVar1 = FUN_104539e8((uint32_t)(*(uint32_t *)(param_1 + 0xc)));
+  uVar1 = prime_isp_sub2524_get_val3((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)));
   *(uint16_t *)(param_2 + 0xe) = uVar1;
   return;
 }
@@ -735,7 +736,7 @@ void collect_fourteen_property_values(int param_1,uint8_t *param_2)
 void invoke_callback_and_process_field(int param_1)
 
 {
-  FUN_1045381c((uint32_t)(*(uint32_t *)(param_1 + 0xc)), (short)(2));
+  prime_isp_sub2524_set_mode_bits((PrimeIspSub2524Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)), (short)(2));
   async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
   return;
 }

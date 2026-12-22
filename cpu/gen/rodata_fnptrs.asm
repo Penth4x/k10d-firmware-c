@@ -8358,13 +8358,13 @@
 	.SECTION	FP_105a24a4, CONST, LOCATE=0x105a24a4
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a2548, CONST, LOCATE=0x105a2548
-	.DATA.L	_empty_stub_104537de
+	.DATA.L	_prime_isp_sub2524_vslot4_noop
 	.SECTION	FP_105a2550, CONST, LOCATE=0x105a2550
-	.DATA.L	_call_virtual_slot_two_on_member_104537e0
+	.DATA.L	_prime_isp_sub2524_dispatch_irq
 	.SECTION	FP_105a2560, CONST, LOCATE=0x105a2560
-	.DATA.L	_cls_105a2524_delete
+	.DATA.L	_prime_isp_sub2524_delete
 	.SECTION	FP_105a2568, CONST, LOCATE=0x105a2568
-	.DATA.L	_call_virtual_slot_two_on_member_104537e0
+	.DATA.L	_prime_isp_sub2524_dispatch_irq
 	.SECTION	FP_105a2570, CONST, LOCATE=0x105a2570
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a2578, CONST, LOCATE=0x105a2578

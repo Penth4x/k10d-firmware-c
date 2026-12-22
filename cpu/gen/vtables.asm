@@ -4070,11 +4070,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2524_delete
+	.DATA.L	_prime_isp_sub2524_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_one_stub_104537d6
+	.DATA.L	_prime_isp_sub2524_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_104537da
+	.DATA.L	_prime_isp_sub2524_vslot3_ok
 	.SECTION	VT_105a2728, CONST, LOCATE=0x105a2728
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
