@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_param_mgr.h"
 
 void initialize_object_subsystem_104eb5da(int param_1)
 

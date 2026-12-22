@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "shooting_param_mgr.h"
 
 void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t param_3)
 

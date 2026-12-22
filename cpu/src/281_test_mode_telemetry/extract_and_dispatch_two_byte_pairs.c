@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_param_mgr.h"
 #include "scsi_cdb_base.h"
 
 uint32_t extract_and_dispatch_two_byte_pairs(int *param_1,void *param_2)

@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_param_mgr.h"
 
 uint32_t initialize_class_instance(int *param_1, uint32_t param_x1)
 

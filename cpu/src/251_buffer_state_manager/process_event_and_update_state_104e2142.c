@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_param_mgr.h"
 
 uint32_t process_event_and_update_state_104e2142(cls_105be63c *param_1)
 

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_param_mgr.h"
 #include "scsi_cdb_base.h"
 #include "scsi_cmd_base.h"
 

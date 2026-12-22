@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sr_calibration.h"
+#include "shooting_param_mgr.h"
 
 /* WARNING: Struct "cls_105bb314": ignoring overlapping field "field_0x8" */
 /* WARNING: Struct "cls_105bb0ec": ignoring overlapping field "field_0x8" */

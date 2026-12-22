@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_param_mgr.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_task.h"

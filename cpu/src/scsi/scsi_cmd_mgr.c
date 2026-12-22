@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "shooting_param_mgr.h"
 #include "scsi_start_stop_cmd.h"
 #include "scsi_test_unit_ready_cmd.h"
 #include "scsi_verify_cmd.h"
