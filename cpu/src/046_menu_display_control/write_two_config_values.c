@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sr_calibration.h"
 
 void write_two_config_values(uint32_t param_x0)
 

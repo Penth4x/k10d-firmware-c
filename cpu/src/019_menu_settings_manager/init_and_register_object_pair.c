@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sr_calibration.h"
 #include "gui_size.h"
 
 void init_and_register_object_pair(void)

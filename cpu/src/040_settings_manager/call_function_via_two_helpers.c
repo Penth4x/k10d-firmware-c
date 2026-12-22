@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sr_calibration.h"
 
 void call_function_via_two_helpers(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 

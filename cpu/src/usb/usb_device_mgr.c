@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sr_calibration.h"
 #include "capture_param_mgr.h"
 #include "rtos_task.h"
 #include "usb_mode_config.h"

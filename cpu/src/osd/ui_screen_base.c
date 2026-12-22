@@ -7,6 +7,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_queue_mgr_285.h"
+#include "sr_calibration.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"

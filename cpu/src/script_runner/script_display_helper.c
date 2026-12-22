@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sr_calibration.h"
 #include "exif_gui_font_ops.h"
 #include "osd_display_driver.h"
 #include "osd_blitter.h"

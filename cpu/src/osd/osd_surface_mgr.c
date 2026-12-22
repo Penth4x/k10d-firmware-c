@@ -8,6 +8,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sr_calibration.h"
 #include "osd_triple_buffer.h"
 #include "osd_surface_mgr.h"
 

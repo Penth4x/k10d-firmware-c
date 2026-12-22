@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "sr_calibration.h"
 #include "irq_driver_base.h"
 #include "usb_dma_channel.h"
 #include "usb_ep_cmd_reg.h"

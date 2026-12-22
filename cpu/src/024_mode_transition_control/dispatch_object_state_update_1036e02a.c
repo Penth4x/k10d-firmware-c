@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sr_calibration.h"
 #include "ui_screen_base.h"
 
 void dispatch_object_state_update_1036e02a(cls_10557ecc *mode_ctrl, int state_flag)

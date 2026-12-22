@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sr_calibration.h"
 #include "rtos_event_flag.h"
 #include "ui_screen_base.h"
 #include "async_listener_slot.h"

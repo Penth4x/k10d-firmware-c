@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "capture_state_mgr_276.h"
+#include "sr_calibration.h"
 #include "usb_config_desc.h"
 #include "usb_dev_qual_desc.h"
 #include "usb_device_desc.h"
