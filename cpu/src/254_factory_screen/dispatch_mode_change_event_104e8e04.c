@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 
 #include "rtos_event_flag.h"
 #include "ae_register_writer_ops.h"

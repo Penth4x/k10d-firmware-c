@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 
 void store_param_and_call_virtual_slot(int param_1,uint32_t param_2)
 

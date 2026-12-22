@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 #include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "rtos_msg_task.h"

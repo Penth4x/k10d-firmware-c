@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 #include "syscall_traps.h"
 #include "cpucom_ae_info.h"
 #include "irq_driver_base.h"
@@ -2706,300 +2707,237 @@ uint32_t return_0_stub_10513228(void)
   return 0;
 }
 
-/* @k10d allocate_and_init_seven_entry_array @ 0x1051322c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_new @ 0x1051322c
+ * name: verified (CaptureRingPool ctor: heap_alloc(0x161d4), 40x 0x8d8 entries + RtosMutex @+0x161cc)
+ * unit: imaging
  * @end */
-
-int allocate_and_init_seven_entry_array(void *param_1)
-
+CaptureRingPool *capture_ring_pool_new(CaptureRingPool *self)
 {
   int iVar1;
   int iVar2;
   int iVar3;
-  
-  if ((param_1 != 0) || (param_1 = (void *)heap_alloc((void *)0x161d4), param_1 != 0)) {
-    get_lens_fw_update_status((void *)param_1, 0x28, 0x8d8, (vec_ctor_fn)cls_1059e4d0_new);
-    *(uint32_t *)((int)param_1 + 0x161c0) = 0;
-    *(uint32_t *)((int)param_1 + 0x161c4) = 0;
-    *(uint32_t *)((int)param_1 + 0x161c8) = 0;
-    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)((int)param_1 + 0x161cc)));
-    rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)((int)param_1 + 0x161cc)), 1, 0x1f);
+
+  if ((self != (CaptureRingPool *)0x0) ||
+     (self = (CaptureRingPool *)heap_alloc((void *)sizeof(CaptureRingPool)),
+      self != (CaptureRingPool *)0x0)) {
+    get_lens_fw_update_status((void *)self->entries, 0x28, 0x8d8, (vec_ctor_fn)cls_1059e4d0_new);
+    self->head_idx = 0;
+    self->tail_idx = 0;
+    self->last_linked = (void *)0x0;
+    rtos_mutex_new(&self->mutex);
+    rtos_mutex_create_auto(&self->mutex, 1, 0x1f);
     iVar2 = 0;
     iVar3 = 7;
     iVar1 = 0;
     do {
-      *(int *)((int)param_1 + iVar1 + 4) = iVar2;
-      *(int *)((int)param_1 + iVar1 + 0x8dc) = iVar2 + 1;
-      *(int *)((int)param_1 + iVar1 + 0x11b4) = iVar2 + 2;
-      *(int *)((int)param_1 + iVar1 + 0x1a8c) = iVar2 + 3;
-      *(int *)((int)param_1 + iVar1 + 0x2364) = iVar2 + 4;
+      *(int *)((char *)self + iVar1 + 4) = iVar2;
+      *(int *)((char *)self + iVar1 + 0x8dc) = iVar2 + 1;
+      *(int *)((char *)self + iVar1 + 0x11b4) = iVar2 + 2;
+      *(int *)((char *)self + iVar1 + 0x1a8c) = iVar2 + 3;
+      *(int *)((char *)self + iVar1 + 0x2364) = iVar2 + 4;
       iVar2 = iVar2 + 5;
       iVar1 = iVar1 + 0x2c38;
       iVar3 = iVar3 + -1;
     } while (-1 < iVar3);
   }
-  return (int)param_1;
+  return self;
 }
 
-/* @k10d destroy_member_and_free_object @ 0x105132dc
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Destroys a nested object member at a fixed offset and frees the owning heap block when
- *   the flag bit is set.
- * summary:
- *   Called as virtual slot 4 of cls_105d6450 and from its deleting destructor. It invokes
- *   virtual slot 1 of cls_105a2be0 on the member at param_1+0x161cc, clears two stack
- *   words, calls lens_fw_update_teardown, and then calls heap_free(param_1) if param_2 bit
- *   0 is set. The behavior matches a C++ member-destruction step in a deleting destructor.
+/* @k10d capture_ring_pool_delete @ 0x105132dc
+ * name: verified (CaptureRingPool deleting dtor: destroy RtosMutex + 40x entries, heap_free if flags&1)
+ * unit: imaging
  * @end */
-
-void destroy_member_and_free_object(int param_1,uint param_2)
-
+void capture_ring_pool_delete(CaptureRingPool *self, uint32_t flags)
 {
   uint32_t *puVar1;
   uint32_t auStack_14[2];
-  
+
   puVar1 = (uint32_t *)auStack_14;
-  if (param_1 != 0) {
-    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)((char *)(param_1 + 0x161cc)), 2);
+  if (self != (CaptureRingPool *)0x0) {
+    rtos_mutex_delete(&self->mutex, 2);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown((int)param_1,0x28,0x8d8,(void *)destroy_ui_screen_object,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    lens_fw_update_teardown((int)(uintptr_t)self, 0x28, 0x8d8, (void *)destroy_ui_screen_object, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d link_object_into_list_1051332e @ 0x1051332e
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_mark_ready @ 0x1051332e
+ * name: verified (CaptureRingPool: mark entry state=2 under mutex, recording last_linked if state==1)
+ * unit: imaging
  * @end */
-
-void link_object_into_list_1051332e(int param_1,int param_2)
-
+void capture_ring_pool_mark_ready(CaptureRingPool *self, void *entry)
 {
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
-  if (*(int *)(param_2 + 0x1c) == 1) {
-    *(int *)(param_1 + 0x161c8) = param_2;
+  rtos_mutex_lock(&self->mutex);
+  if (*(int *)((char *)entry + 0x1c) == 1) {
+    self->last_linked = entry;
   }
-  *(uint32_t *)(param_2 + 0x1c) = 2;
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  *(uint32_t *)((char *)entry + 0x1c) = 2;
+  rtos_mutex_unlock(&self->mutex);
   return;
 }
 
-/* @k10d collect_active_entries @ 0x1051336a
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_claim_ready @ 0x1051336a
+ * name: verified (CaptureRingPool: transition state 2->3 and collect up to max_count-1 entry ptrs)
+ * unit: imaging
  * @end */
-
-int collect_active_entries(int param_1,int param_2,int param_3)
-
+int capture_ring_pool_claim_ready(CaptureRingPool *self, void **out_entries, int max_count)
 {
   int iVar1;
   int iVar2;
   int iVar3;
   uint32_t uStack_18;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+
+  rtos_mutex_lock(&self->mutex);
   uStack_18 = 0;
   iVar2 = 0;
   iVar3 = 0;
   do {
-    iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-    if (*(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) == 2) {
-      iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-      *(uint32_t *)(iVar1 * 0x8d8 + param_1 + 0x1c) = 3;
-      iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-      *(int *)(param_2 + iVar3) = iVar1 * 0x8d8 + param_1;
+    iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+    if (*(int *)(self->entries[iVar1] + 0x1c) == 2) {
+      iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+      *(uint32_t *)(self->entries[iVar1] + 0x1c) = 3;
+      iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+      *(void **)((char *)out_entries + iVar3) = (void *)self->entries[iVar1];
       iVar3 = iVar3 + 4;
       uStack_18 = uStack_18 + 1;
-      if ((param_3 + -1) * 4 <= iVar3) break;
+      if ((max_count + -1) * 4 <= iVar3) break;
     }
     iVar2 = iVar2 + 1;
   } while (iVar2 < 0x28);
-  *(uint32_t *)(param_2 + uStack_18 * 4) = 0;
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
-  return uStack_18;
+  out_entries[uStack_18] = (void *)0x0;
+  rtos_mutex_unlock(&self->mutex);
+  return (int)uStack_18;
 }
 
-/* @k10d alloc_first_ring_entry @ 0x10513404
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Allocates the first entry in a ring buffer structure if the count is zero, updating the
- *   head pointer.
- * summary:
- *   The function locks a mutex at param_1+0x161cc. It calculates the base address of a ring
- *   buffer using a count at param_1+0x161c4 and a stride of 0x8d8. If the buffer's status
- *   field (offset 0x1c) is zero, it sets it to 1, stores param_2 in the first slot, and
- *   updates the count via clamp_index_to_range_10513b14. It then unlocks the mutex and
- *   returns a pointer to the allocated entry or NULL.
+/* @k10d capture_ring_pool_alloc_tail @ 0x10513404
+ * name: verified (CaptureRingPool: allocate tail_idx slot if free, set state=1 and advance tail_idx)
+ * unit: imaging
  * @end */
-
-uint32_t * alloc_first_ring_entry(int param_1,uint32_t param_2)
-
+uint32_t *capture_ring_pool_alloc_tail(CaptureRingPool *self, uint32_t tag)
 {
-  int iVar1;
-  uint32_t uVar2;
+  uint8_t *slot;
+  int next_idx;
   uint32_t *puVar3;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
-  iVar1 = *(int *)(param_1 + 0x161c4) * 0x8d8 + param_1;
+
+  rtos_mutex_lock(&self->mutex);
+  slot = self->entries[self->tail_idx];
   puVar3 = (uint32_t *)0x0;
-  if (*(int *)(iVar1 + 0x1c) == 0) {
-    *(uint32_t *)(iVar1 + 0x1c) = 1;
-    puVar3 = (uint32_t *)(*(int *)(param_1 + 0x161c4) * 0x8d8 + param_1);
-    *puVar3 = param_2;
-    uVar2 = clamp_index_to_range_10513b14(param_1,*(uint32_t *)(param_1 + 0x161c4));
-    *(uint32_t *)(param_1 + 0x161c4) = uVar2;
+  if (*(int *)(slot + 0x1c) == 0) {
+    *(uint32_t *)(slot + 0x1c) = 1;
+    puVar3 = (uint32_t *)self->entries[self->tail_idx];
+    *puVar3 = tag;
+    next_idx = capture_ring_pool_next_index(self, self->tail_idx);
+    self->tail_idx = next_idx;
   }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_unlock(&self->mutex);
   return puVar3;
 }
 
-/* @k10d allocate_entry_in_fixed_pool @ 0x10513468
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Finds the first free slot in a 40-entry array and initializes it with a given value.
- * summary:
- *   The function iterates through up to 0x28 (40) entries in a structure at param_1. It
- *   uses clamp_index_to_range_10513af8 to access entry fields, checking if the status field
- *   (offset 0x1c) is 0. If a free slot is found, it sets the status to 1, writes param_2 to
- *   the entry's base address, and updates a counter at param_1 + 0x161c4 if the index
- *   matches the current count. It wraps the operation with calls to
- *   call_kernel_with_short_id and check_kernel_call_success_10459d88, likely for locking or
- *   synchronization.
+/* @k10d capture_ring_pool_alloc_any @ 0x10513468
+ * name: verified (CaptureRingPool: scan from head_idx for first free slot, set state=1)
+ * unit: imaging
  * @end */
-
-uint32_t * allocate_entry_in_fixed_pool(int param_1,uint32_t param_2)
-
+uint32_t *capture_ring_pool_alloc_any(CaptureRingPool *self, uint32_t tag)
 {
   int iVar1;
-  uint32_t uVar2;
+  int next_idx;
   int iVar3;
   uint32_t *puVar4;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+
+  rtos_mutex_lock(&self->mutex);
   puVar4 = (uint32_t *)0x0;
   iVar3 = 0;
   do {
-    iVar1 = clamp_index_to_range_10513af8(param_1,iVar3);
-    if (*(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) == 0) {
-      iVar1 = clamp_index_to_range_10513af8(param_1,iVar3);
-      *(uint32_t *)(iVar1 * 0x8d8 + param_1 + 0x1c) = 1;
-      iVar1 = clamp_index_to_range_10513af8(param_1,iVar3);
-      puVar4 = (uint32_t *)(iVar1 * 0x8d8 + param_1);
-      *puVar4 = param_2;
-      iVar3 = clamp_index_to_range_10513af8(param_1,iVar3);
-      if (iVar3 == *(int *)(param_1 + 0x161c4)) {
-        uVar2 = clamp_index_to_range_10513b14(param_1, *(int *)(param_1 + 0x161c4));
-        *(uint32_t *)(param_1 + 0x161c4) = uVar2;
+    iVar1 = capture_ring_pool_index_from_head(self, iVar3);
+    if (*(int *)(self->entries[iVar1] + 0x1c) == 0) {
+      iVar1 = capture_ring_pool_index_from_head(self, iVar3);
+      *(uint32_t *)(self->entries[iVar1] + 0x1c) = 1;
+      iVar1 = capture_ring_pool_index_from_head(self, iVar3);
+      puVar4 = (uint32_t *)self->entries[iVar1];
+      *puVar4 = tag;
+      iVar3 = capture_ring_pool_index_from_head(self, iVar3);
+      if (iVar3 == self->tail_idx) {
+        next_idx = capture_ring_pool_next_index(self, self->tail_idx);
+        self->tail_idx = next_idx;
       }
       break;
     }
     iVar3 = iVar3 + 1;
   } while (iVar3 < 0x28);
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_unlock(&self->mutex);
   return puVar4;
 }
 
-/* @k10d remove_node_from_list @ 0x105134fc
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Removes a node from a doubly-linked list and coalesces adjacent free nodes.
- * summary:
- *   The function acquires a lock (call_kernel_with_short_id) on a structure at
- *   param_1+0x161cc. It unlinks param_2 from the list if it is the head, calls
- *   test_mode_state_init on the node, and clears a field at offset 0x1c (likely a 'free' or
- *   'valid' flag). It then walks the list using clamp_index_to_range_10513b14 (next) and
- *   clamp_index_to_range_10513b22 (prev) to find adjacent nodes with the same flag value
- *   (0) and merges them by updating the list pointers. Finally, it releases the lock
- *   (check_kernel_call_success_10459d88). The stride 0x8d8 suggests a large object size for
- *   the list elements.
+/* @k10d capture_ring_pool_release @ 0x105134fc
+ * name: verified (CaptureRingPool: release entry, reset state=0, coalesce head_idx/tail_idx)
+ * unit: imaging
  * @end */
-
-void remove_node_from_list(int param_1,uint32_t *param_2)
-
+void capture_ring_pool_release(CaptureRingPool *self, uint32_t *entry)
 {
   int iVar1;
   int iVar2;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
-  if (param_2 == *(uint32_t **)(param_1 + 0x161c8)) {
-    *(uint32_t *)(param_1 + 0x161c8) = 0;
+
+  rtos_mutex_lock(&self->mutex);
+  if ((void *)entry == self->last_linked) {
+    self->last_linked = (void *)0x0;
   }
-  test_mode_state_init(param_2);
-  param_2[7] = 0;
-  iVar1 = *(int *)(param_1 + 0x161c0);
-  iVar2 = *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c);
+  test_mode_state_init(entry);
+  entry[7] = 0;
+  iVar1 = self->head_idx;
+  iVar2 = *(int *)(self->entries[iVar1] + 0x1c);
   while (iVar2 == 0) {
-    iVar1 = clamp_index_to_range_10513b14(param_1,iVar1);
-    *(int *)(param_1 + 0x161c0) = iVar1;
-    if (iVar1 == *(int *)(param_1 + 0x161c4)) break;
-    iVar2 = *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c);
+    iVar1 = capture_ring_pool_next_index(self, iVar1);
+    self->head_idx = iVar1;
+    if (iVar1 == self->tail_idx) break;
+    iVar2 = *(int *)(self->entries[iVar1] + 0x1c);
   }
-  iVar1 = clamp_index_to_range_10513b22(param_1,*(int *)(param_1 + 0x161c4));
-  iVar2 = *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c);
+  iVar1 = capture_ring_pool_prev_index(self, self->tail_idx);
+  iVar2 = *(int *)(self->entries[iVar1] + 0x1c);
   while (iVar2 == 0) {
-    *(int *)(param_1 + 0x161c4) = iVar1;
-    iVar1 = clamp_index_to_range_10513b22(param_1,iVar1);
-    if (*(int *)(param_1 + 0x161c0) == *(int *)(param_1 + 0x161c4)) break;
-    iVar2 = *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c);
+    self->tail_idx = iVar1;
+    iVar1 = capture_ring_pool_prev_index(self, iVar1);
+    if (self->head_idx == self->tail_idx) break;
+    iVar2 = *(int *)(self->entries[iVar1] + 0x1c);
   }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_unlock(&self->mutex);
   return;
 }
 
-/* @k10d set_param2_offset_1c_to_four @ 0x105135dc
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Calls two helpers on a param_1 sub-object and writes the constant 4 to param_2+0x1c.
- * summary:
- *   The function invokes call_kernel_with_short_id and check_kernel_call_success_10459d88
- *   with a pointer to param_1+0x161cc, then stores the value 4 at offset 0x1c of the
- *   param_2 structure. The specific roles of the two callees and the meaning of the stored
- *   value are not determinable from the provided pseudocode and unknown callee names.
+/* @k10d capture_ring_pool_mark_done @ 0x105135dc
+ * name: verified (CaptureRingPool: mark entry state=4 under mutex)
+ * unit: imaging
  * @end */
-
-void set_param2_offset_1c_to_four(int param_1,void *param_2)
-
+void capture_ring_pool_mark_done(CaptureRingPool *self, void *entry)
 {
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
-  *(uint32_t *)((int)param_2 + 0x1c) = 4;
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_lock(&self->mutex);
+  *(uint32_t *)((char *)entry + 0x1c) = 4;
+  rtos_mutex_unlock(&self->mutex);
   return;
 }
 
-/* @k10d FUN_10513608 @ 0x10513608
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 80 bytes)
- * unit: 272_telemetry_cluster_d (address-natural: after set_param2_offset_1c_to_four 0x105135dc)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d capture_ring_pool_get_all_ptrs @ 0x10513608
+ * name: verified (CaptureRingPool: write all 40 entry base pointers into out_40)
+ * unit: imaging
  * @end */
-void FUN_10513608(int param_1,int param_2)
-
+void capture_ring_pool_get_all_ptrs(CaptureRingPool *self, void **out_40)
 {
   int iVar1;
   int iVar2;
   int iVar3;
-  
+
   iVar3 = 7;
   iVar2 = 0;
   iVar1 = 0;
   do {
-    *(int *)(iVar2 + param_2) = param_1 + iVar1;
-    *(int *)(iVar2 + 4 + param_2) = param_1 + iVar1 + 0x8d8;
-    *(int *)(iVar2 + 8 + param_2) = param_1 + iVar1 + 0x11b0;
-    *(int *)(iVar2 + 0xc + param_2) = param_1 + iVar1 + 0x1a88;
-    *(int *)(param_2 + iVar2 + 0x10) = param_1 + iVar1 + 0x2360;
+    *(void **)((char *)out_40 + iVar2) = (void *)((char *)self + iVar1);
+    *(void **)((char *)out_40 + iVar2 + 4) = (void *)((char *)self + iVar1 + 0x8d8);
+    *(void **)((char *)out_40 + iVar2 + 8) = (void *)((char *)self + iVar1 + 0x11b0);
+    *(void **)((char *)out_40 + iVar2 + 0xc) = (void *)((char *)self + iVar1 + 0x1a88);
+    *(void **)((char *)out_40 + iVar2 + 0x10) = (void *)((char *)self + iVar1 + 0x2360);
     iVar1 = iVar1 + 0x2c38;
     iVar3 = iVar3 + -1;
     iVar2 = iVar2 + 0x14;
@@ -3007,406 +2945,330 @@ void FUN_10513608(int param_1,int param_2)
   return;
 }
 
-/* @k10d count_seven_entries_with_value_two @ 0x10513658
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_count_ready @ 0x10513658
+ * name: verified (CaptureRingPool: count entries with state==2)
+ * unit: imaging
  * @end */
-
-int count_seven_entries_with_value_two(int param_1)
-
+int capture_ring_pool_count_ready(CaptureRingPool *self)
 {
   int iVar1;
   int iVar2;
   int iVar3;
-  
+
   iVar3 = 0;
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_lock(&self->mutex);
   iVar2 = 7;
   iVar1 = 0;
   do {
-    if (*(int *)(param_1 + iVar1 + 0x1c) == 2) {
+    if (*(int *)((char *)self + iVar1 + 0x1c) == 2) {
       iVar3 = iVar3 + 1;
     }
-    if (*(int *)(param_1 + iVar1 + 0x8f4) == 2) {
+    if (*(int *)((char *)self + iVar1 + 0x8f4) == 2) {
       iVar3 = iVar3 + 1;
     }
-    if (*(int *)(param_1 + iVar1 + 0x11cc) == 2) {
+    if (*(int *)((char *)self + iVar1 + 0x11cc) == 2) {
       iVar3 = iVar3 + 1;
     }
-    if (*(int *)(param_1 + iVar1 + 0x1aa4) == 2) {
+    if (*(int *)((char *)self + iVar1 + 0x1aa4) == 2) {
       iVar3 = iVar3 + 1;
     }
-    if (*(int *)(param_1 + iVar1 + 0x237c) == 2) {
+    if (*(int *)((char *)self + iVar1 + 0x237c) == 2) {
       iVar3 = iVar3 + 1;
     }
     iVar2 = iVar2 + -1;
     iVar1 = iVar1 + 0x2c38;
   } while (-1 < iVar2);
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_unlock(&self->mutex);
   return iVar3;
 }
 
-/* @k10d count_active_entries_in_seven_slots_105136e0 @ 0x105136e0
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_count_in_flight @ 0x105136e0
+ * name: verified (CaptureRingPool: count entries with state 2 or 3)
+ * unit: imaging
  * @end */
-
-int count_active_entries_in_seven_slots_105136e0(int param_1)
-
+int capture_ring_pool_count_in_flight(CaptureRingPool *self)
 {
   int iVar1;
   int iVar2;
   int iVar3;
   int iVar4;
-  
+
   iVar4 = 0;
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_lock(&self->mutex);
   iVar3 = 7;
   iVar1 = 0;
   do {
-    iVar2 = *(int *)(param_1 + iVar1 + 0x1c);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x1c);
     if ((iVar2 == 2) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
-    iVar2 = *(int *)(param_1 + iVar1 + 0x8f4);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x8f4);
     if ((iVar2 == 2) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
-    iVar2 = *(int *)(param_1 + iVar1 + 0x11cc);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x11cc);
     if ((iVar2 == 2) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
-    iVar2 = *(int *)(param_1 + iVar1 + 0x1aa4);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x1aa4);
     if ((iVar2 == 2) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
-    iVar2 = *(int *)(param_1 + iVar1 + 0x237c);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x237c);
     if ((iVar2 == 2) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
     iVar3 = iVar3 + -1;
     iVar1 = iVar1 + 0x2c38;
   } while (-1 < iVar3);
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_unlock(&self->mutex);
   return iVar4;
 }
 
-/* @k10d collect_matching_entries_1051377c @ 0x1051377c
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Iterates 40 items, filtering those with status 2 or 3, and writes their pointers to an
- *   output array.
- * summary:
- *   The function calls call_kernel_with_short_id on a sub-object at offset 0x161cc, likely
- *   to lock or prepare the data structure. It loops 40 times (0x28), using
- *   clamp_index_to_range_10513af8 to retrieve an index for each iteration. It checks if the
- *   integer at offset 0x1c of the item (calculated as index * 0x8d8 + base) is 2 or 3. If
- *   so, it stores the item's base address in the output buffer (param_2) and increments a
- *   count. The loop terminates early if the count reaches param_3. Finally, it null-
- *   terminates the output array and calls check_kernel_call_success_10459d88, likely to
- *   unlock or finalize the structure.
+/* @k10d capture_ring_pool_list_in_flight @ 0x1051377c
+ * name: verified (CaptureRingPool: collect pointers to entries with state 2 or 3)
+ * unit: imaging
  * @end */
-
-void collect_matching_entries_1051377c(int param_1,int param_2,int param_3)
-
+void capture_ring_pool_list_in_flight(CaptureRingPool *self, void **out_entries, int max_count)
 {
   int iVar1;
   int iVar2;
   int iVar3;
   uint32_t uStack_18;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+
+  rtos_mutex_lock(&self->mutex);
   uStack_18 = 0;
   iVar2 = 0;
   iVar3 = 0;
   do {
-    iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-    if ((*(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) == 2) ||
-       (iVar1 = clamp_index_to_range_10513af8(param_1,iVar2), *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) == 3)) {
-      iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-      *(int *)(param_2 + iVar3) = iVar1 * 0x8d8 + param_1;
+    iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+    if ((*(int *)(self->entries[iVar1] + 0x1c) == 2) ||
+       (iVar1 = capture_ring_pool_index_from_head(self, iVar2), *(int *)(self->entries[iVar1] + 0x1c) == 3)) {
+      iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+      *(void **)((char *)out_entries + iVar3) = (void *)self->entries[iVar1];
       iVar3 = iVar3 + 4;
       uStack_18 = uStack_18 + 1;
-      if ((param_3 + -1) * 4 <= iVar3) break;
+      if ((max_count + -1) * 4 <= iVar3) break;
     }
     iVar2 = iVar2 + 1;
   } while (iVar2 < 0x28);
-  *(uint32_t *)(param_2 + uStack_18 * 4) = 0;
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  out_entries[uStack_18] = (void *)0x0;
+  rtos_mutex_unlock(&self->mutex);
   return;
 }
 
-/* @k10d count_entries_with_value_four @ 0x10513816
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Counts how many of 35 fields at fixed offsets within 7 records equal the value 4.
- * summary:
- *   The function iterates over 7 records, each 0x2c38 bytes apart, starting at param_1. For
- *   each record it checks five specific offsets (0x1c, 0x8f4, 0x11cc, 0x1aa4, 0x237c) and
- *   increments a counter if the 32-bit value at that offset is 4. It calls
- *   call_kernel_with_short_id and check_kernel_call_success_10459d88 on a pointer at
- *   param_1 + 0x161cc before and after the loop, respectively. The total count is returned
- *   in r4.
+/* @k10d capture_ring_pool_count_done @ 0x10513816
+ * name: verified (CaptureRingPool: count entries with state==4)
+ * unit: imaging
  * @end */
-
-int count_entries_with_value_four(int param_1)
-
+int capture_ring_pool_count_done(CaptureRingPool *self)
 {
   int iVar1;
   int iVar2;
   int iVar3;
-  
+
   iVar3 = 0;
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_lock(&self->mutex);
   iVar2 = 7;
   iVar1 = 0;
   do {
-    if (*(int *)(param_1 + iVar1 + 0x1c) == 4) {
+    if (*(int *)((char *)self + iVar1 + 0x1c) == 4) {
       iVar3 = iVar3 + 1;
     }
-    if (*(int *)(param_1 + iVar1 + 0x8f4) == 4) {
+    if (*(int *)((char *)self + iVar1 + 0x8f4) == 4) {
       iVar3 = iVar3 + 1;
     }
-    if (*(int *)(param_1 + iVar1 + 0x11cc) == 4) {
+    if (*(int *)((char *)self + iVar1 + 0x11cc) == 4) {
       iVar3 = iVar3 + 1;
     }
-    if (*(int *)(param_1 + iVar1 + 0x1aa4) == 4) {
+    if (*(int *)((char *)self + iVar1 + 0x1aa4) == 4) {
       iVar3 = iVar3 + 1;
     }
-    if (*(int *)(param_1 + iVar1 + 0x237c) == 4) {
+    if (*(int *)((char *)self + iVar1 + 0x237c) == 4) {
       iVar3 = iVar3 + 1;
     }
     iVar2 = iVar2 + -1;
     iVar1 = iVar1 + 0x2c38;
   } while (-1 < iVar2);
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_unlock(&self->mutex);
   return iVar3;
 }
 
-/* @k10d collect_matching_entries_1051389e @ 0x1051389e
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Iterates 40 entries, copying pointers to those with a status value of 4 into an output
- *   array until the limit is reached.
- * summary:
- *   The function calls call_kernel_with_short_id on a sub-object at offset 0x161cc, likely
- *   to lock or prepare the data. It loops 0x28 (40) times, using
- *   clamp_index_to_range_10513af8 to retrieve an index for each iteration. If the entry at
- *   that index has a value of 4 at offset 0x1c, the function calculates the base address of
- *   the entry (index * 0x8d8 + param_1) and stores it in param_2. It stops early if param_3
- *   entries have been collected. Finally, it null-terminates the output array and calls
- *   check_kernel_call_success_10459d88, likely to unlock or finalize the sub-object.
+/* @k10d capture_ring_pool_list_done @ 0x1051389e
+ * name: verified (CaptureRingPool: collect pointers to entries with state==4)
+ * unit: imaging
  * @end */
-
-void collect_matching_entries_1051389e(int param_1,int param_2,int param_3)
-
+void capture_ring_pool_list_done(CaptureRingPool *self, void **out_entries, int max_count)
 {
   int iVar1;
   int iVar2;
   int iVar3;
   uint32_t uStack_18;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+
+  rtos_mutex_lock(&self->mutex);
   uStack_18 = 0;
   iVar2 = 0;
   iVar3 = 0;
   do {
-    iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-    if (*(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) == 4) {
-      iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-      *(int *)(param_2 + iVar3) = iVar1 * 0x8d8 + param_1;
+    iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+    if (*(int *)(self->entries[iVar1] + 0x1c) == 4) {
+      iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+      *(void **)((char *)out_entries + iVar3) = (void *)self->entries[iVar1];
       iVar3 = iVar3 + 4;
       uStack_18 = uStack_18 + 1;
-      if ((param_3 + -1) * 4 <= iVar3) break;
+      if ((max_count + -1) * 4 <= iVar3) break;
     }
     iVar2 = iVar2 + 1;
   } while (iVar2 < 0x28);
-  *(uint32_t *)(param_2 + uStack_18 * 4) = 0;
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  out_entries[uStack_18] = (void *)0x0;
+  rtos_mutex_unlock(&self->mutex);
   return;
 }
 
-/* @k10d count_active_entries_in_seven_slots_10513924 @ 0x10513924
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_count_busy @ 0x10513924
+ * name: verified (CaptureRingPool: count entries with state 2, 3, or 4)
+ * unit: imaging
  * @end */
-
-int count_active_entries_in_seven_slots_10513924(int param_1)
-
+int capture_ring_pool_count_busy(CaptureRingPool *self)
 {
   int iVar1;
   int iVar2;
   int iVar3;
   int iVar4;
-  
+
   iVar4 = 0;
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_lock(&self->mutex);
   iVar3 = 7;
   iVar1 = 0;
   do {
-    iVar2 = *(int *)(param_1 + iVar1 + 0x1c);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x1c);
     if (((iVar2 == 4) || (iVar2 == 2)) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
-    iVar2 = *(int *)(param_1 + iVar1 + 0x8f4);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x8f4);
     if (((iVar2 == 4) || (iVar2 == 2)) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
-    iVar2 = *(int *)(param_1 + iVar1 + 0x11cc);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x11cc);
     if (((iVar2 == 4) || (iVar2 == 2)) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
-    iVar2 = *(int *)(param_1 + iVar1 + 0x1aa4);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x1aa4);
     if (((iVar2 == 4) || (iVar2 == 2)) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
-    iVar2 = *(int *)(param_1 + iVar1 + 0x237c);
+    iVar2 = *(int *)((char *)self + iVar1 + 0x237c);
     if (((iVar2 == 4) || (iVar2 == 2)) || (iVar2 == 3)) {
       iVar4 = iVar4 + 1;
     }
     iVar3 = iVar3 + -1;
     iVar1 = iVar1 + 0x2c38;
   } while (-1 < iVar3);
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  rtos_mutex_unlock(&self->mutex);
   return iVar4;
 }
 
-/* @k10d collect_matching_entries_105139d4 @ 0x105139d4
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Iterates 40 items, filtering by a status field value of 2, 3, or 4, and stores pointers
- *   to matching items in an output array.
- * summary:
- *   The function calls call_kernel_with_short_id on a sub-object at offset 0x161cc of
- *   param_1, likely to lock or prepare the data structure. It then loops 40 times (0x28),
- *   using clamp_index_to_range_10513af8 to retrieve an index for each iteration. It checks
- *   an integer field at offset 0x1c of the item (calculated as index * 0x8d8 + base) to see
- *   if it equals 2, 3, or 4. If it matches, the pointer to the item is written to the
- *   output array (param_2), and the count is incremented. The loop stops early if the
- *   maximum count (param_3) is reached. Finally, it writes a null terminator to the output
- *   array and calls check_kernel_call_success_10459d88, likely to unlock or finalize the
- *   structure.
+/* @k10d capture_ring_pool_list_busy @ 0x105139d4
+ * name: verified (CaptureRingPool: collect pointers to entries with state 2, 3, or 4)
+ * unit: imaging
  * @end */
-
-void collect_matching_entries_105139d4(int param_1,int param_2,int param_3)
-
+void capture_ring_pool_list_busy(CaptureRingPool *self, void **out_entries, int max_count)
 {
   int iVar1;
   int iVar2;
   int iVar3;
   uint32_t uStack_18;
-  
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+
+  rtos_mutex_lock(&self->mutex);
   uStack_18 = 0;
   iVar2 = 0;
   iVar3 = 0;
   do {
-    iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-    if (((*(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) == 4) ||
-        (iVar1 = clamp_index_to_range_10513af8(param_1,iVar2), *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) == 2)) ||
-       (iVar1 = clamp_index_to_range_10513af8(param_1,iVar2), *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) == 3)) {
-      iVar1 = clamp_index_to_range_10513af8(param_1,iVar2);
-      *(int *)(param_2 + iVar3) = iVar1 * 0x8d8 + param_1;
+    iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+    if (((*(int *)(self->entries[iVar1] + 0x1c) == 4) ||
+        (iVar1 = capture_ring_pool_index_from_head(self, iVar2), *(int *)(self->entries[iVar1] + 0x1c) == 2)) ||
+       (iVar1 = capture_ring_pool_index_from_head(self, iVar2), *(int *)(self->entries[iVar1] + 0x1c) == 3)) {
+      iVar1 = capture_ring_pool_index_from_head(self, iVar2);
+      *(void **)((char *)out_entries + iVar3) = (void *)self->entries[iVar1];
       iVar3 = iVar3 + 4;
       uStack_18 = uStack_18 + 1;
-      if ((param_3 + -1) * 4 <= iVar3) break;
+      if ((max_count + -1) * 4 <= iVar3) break;
     }
     iVar2 = iVar2 + 1;
   } while (iVar2 < 0x28);
-  *(uint32_t *)(param_2 + uStack_18 * 4) = 0;
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  out_entries[uStack_18] = (void *)0x0;
+  rtos_mutex_unlock(&self->mutex);
   return;
 }
 
-/* @k10d find_entry_with_status_two_or_three @ 0x10513a82
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
- * purpose:
- *   Scans up to 40 array entries for one whose status field equals 2 or 3, returning the
- *   index or 0.
- * summary:
- *   Calls call_kernel_with_short_id on a pointer derived from param_1, then loops iVar2
- *   from 0 to 39. For each index it calls clamp_index_to_range_10513af8(param_1, iVar2) to
- *   get an entry index, then reads the int at (entry_index * 0x8d8 + param_1 + 0x1c) and
- *   checks if it is 2 or 3. If found, it calls check_kernel_call_success_10459d88 on the
- *   same derived pointer and returns the loop counter iVar2. If no match is found after 40
- *   iterations, it also calls check_kernel_call_success_10459d88 and returns 0. The 0x8d8
- *   stride suggests a large struct array.
+/* @k10d capture_ring_pool_find_first_in_flight @ 0x10513a82
+ * name: verified (CaptureRingPool: return first entry pointer with state 2 or 3, or NULL)
+ * unit: imaging
  * @end */
-
-int find_entry_with_status_two_or_three(int param_1)
-
+void *capture_ring_pool_find_first_in_flight(CaptureRingPool *self)
 {
   int iVar1;
   int iVar2;
-  int iVar3;
-  
-  iVar3 = 0;
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
+  void *res;
+
+  res = (void *)0x0;
+  rtos_mutex_lock(&self->mutex);
   iVar2 = 0;
-  while ((iVar1 = clamp_index_to_range_10513af8(param_1,iVar2), *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) != 2 &&
-         (iVar1 = clamp_index_to_range_10513af8(param_1,iVar2), *(int *)(iVar1 * 0x8d8 + param_1 + 0x1c) != 3))) {
+  while ((iVar1 = capture_ring_pool_index_from_head(self, iVar2), *(int *)(self->entries[iVar1] + 0x1c) != 2 &&
+         (iVar1 = capture_ring_pool_index_from_head(self, iVar2), *(int *)(self->entries[iVar1] + 0x1c) != 3))) {
     iVar2 = iVar2 + 1;
     if (0x27 < iVar2) {
 LAB_10513ae4:
-      rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x161cc)));
-      return iVar3;
+      rtos_mutex_unlock(&self->mutex);
+      return res;
     }
   }
-  iVar2 = clamp_index_to_range_10513af8(param_1,iVar2);
-  iVar3 = iVar2 * 0x8d8 + param_1;
+  iVar2 = capture_ring_pool_index_from_head(self, iVar2);
+  res = (void *)self->entries[iVar2];
   goto LAB_10513ae4;
 }
 
-/* @k10d clamp_index_to_range_10513af8 @ 0x10513af8
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_index_from_head @ 0x10513af8
+ * name: verified (CaptureRingPool: modular ring index (head_idx + offset) mod 40, or -1 if offset >= 40)
+ * unit: imaging
  * @end */
-
-int clamp_index_to_range_10513af8(int param_1,int param_2)
-
+int capture_ring_pool_index_from_head(CaptureRingPool *self, int offset)
 {
   int iVar1;
-  
+
   iVar1 = -1;
-  if ((param_2 < 0x28) && (iVar1 = *(int *)(param_1 + 0x161c0) + param_2, 0x27 < iVar1)) {
+  if ((offset < 0x28) && (iVar1 = self->head_idx + offset, 0x27 < iVar1)) {
     iVar1 = iVar1 + -0x28;
   }
   return iVar1;
 }
 
-/* @k10d clamp_index_to_range_10513b14 @ 0x10513b14
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_next_index @ 0x10513b14
+ * name: verified (CaptureRingPool: (idx + 1) mod 40)
+ * unit: imaging
  * @end */
-
-int clamp_index_to_range_10513b14(uint32_t param_1,int param_2)
-
+int capture_ring_pool_next_index(CaptureRingPool *self, int idx)
 {
   int iVar1;
-  
-  iVar1 = param_2 + 1;
+  (void)self;
+
+  iVar1 = idx + 1;
   if (0x27 < iVar1) {
-    iVar1 = param_2 + -0x27;
+    iVar1 = idx + -0x27;
   }
   return iVar1;
 }
 
-/* @k10d clamp_index_to_range_10513b22 @ 0x10513b22
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 272_telemetry_cluster_d (unit names are model-proposed)
+/* @k10d capture_ring_pool_prev_index @ 0x10513b22
+ * name: verified (CaptureRingPool: (idx - 1) mod 40)
+ * unit: imaging
  * @end */
-
-int clamp_index_to_range_10513b22(uint32_t param_1,int param_2)
-
+int capture_ring_pool_prev_index(CaptureRingPool *self, int idx)
 {
   int iVar1;
-  
-  iVar1 = param_2 + -1;
+  (void)self;
+
+  iVar1 = idx + -1;
   if (iVar1 < 0) {
     iVar1 = 0x27;
   }

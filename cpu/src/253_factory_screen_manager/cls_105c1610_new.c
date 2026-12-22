@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 #include "rtos_event_flag.h"
 #include "object_base.h"
 #include "rtos_msg_task.h"

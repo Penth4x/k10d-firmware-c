@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 
 void test_item_dispatch_capture(int param_1,uint32_t param_2, uint32_t param_3)
 {

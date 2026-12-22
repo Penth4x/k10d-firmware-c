@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 #include "syscall_traps.h"
 #include "ae_register_writer_ops.h"
 #include "ae_ev_offset_control_ops.h"
@@ -292,7 +293,7 @@ void arw_call_two_helpers_on_object_10514cfa(int param_1,int r5_in)
 
 {
   
-  link_object_into_list_1051332e(*(int *)(param_1 + 0x58),r5_in);
+  capture_ring_pool_mark_ready((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x58)), (void *)(uintptr_t)r5_in);
   arw_set_flag_at_offset_0x34c(param_1);
   return;
 }
@@ -357,7 +358,7 @@ uint32_t arw_check_mode_flag_or_byte(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = count_active_entries_in_seven_slots_105136e0(*(uint32_t *)(param_1 + 0x58));
+  iVar1 = capture_ring_pool_count_in_flight((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)));
   if ((iVar1 != 0) || (uVar2 = 0, *(char *)(param_1 + 0x29f) == '\0')) {
     uVar2 = 1;
   }
@@ -546,9 +547,9 @@ void arw_dispatch_event_queue_items(cls_105d624c *param_1)
         iVar4 = iVar4 + -1;
         iVar14 = iVar14 + 0x14;
       } while (-1 < iVar4);
-      uStack_34 = collect_active_entries((int)(param_1->field_0x58),(int)(&param_1->field_0x1f8),(int)(0x28));
+      uStack_34 = capture_ring_pool_claim_ready((CaptureRingPool *)(uintptr_t)(param_1->field_0x58), (void **)(&param_1->field_0x1f8), 0x28);
       uVar13 = *(uint32_t *)(param_1->field_0x58 + 0x161c8);
-      iVar4 = find_entry_with_status_two_or_three((int)param_1->field_0x58);
+      iVar4 = (int)(uintptr_t)capture_ring_pool_find_first_in_flight((CaptureRingPool *)(uintptr_t)param_1->field_0x58);
       rtos_mutex_unlock((RtosMutex *)(void *)&param_1->field_0x344);
       if ((uStack_34 != 0) && (param_1->field_0x29f != '\0')) {
         param_1->field_0x29f = '\0';
@@ -603,7 +604,7 @@ void arw_dispatch_event_queue_items(cls_105d624c *param_1)
         do {
           iVar11 = *(int *)((int)&param_1->field_0x1f8 + iVar14);
           if (iVar4 != iVar11) {
-            link_object_into_list_1051332e(param_1->field_0x58,iVar11);
+            capture_ring_pool_mark_ready((CaptureRingPool *)(uintptr_t)param_1->field_0x58, (void *)(uintptr_t)iVar11);
           }
           iVar14 = iVar14 + 4;
           uVar2 = uStack_28 - 1;
@@ -715,7 +716,7 @@ LAB_105146f6:
                 arw_check_and_dispatch_event_10515eac((int)param_1,piVar12);
                 break;
               case 0x19:
-                set_param2_offset_1c_to_four(param_1->field_0x58,piVar12);
+                capture_ring_pool_mark_done((CaptureRingPool *)(uintptr_t)param_1->field_0x58, (void *)piVar12);
                 iVar4 = *(int *)*piVar12;
                 (((vtbl_entry*)(iVar4))[2].fn)
                           (*piVar12 + (int)((vtbl_entry*)(iVar4))[2].adj,0xf0000a,piVar12);
@@ -780,9 +781,9 @@ LAB_10514ad0:
               release_object_if_allocated_1051655c((int)(param_1));
             }
             param_1->field_0x74 = (uint32_t)((int *)0x0);
-            iVar4 = count_active_entries_in_seven_slots_105136e0(param_1->field_0x58);
-            iVar14 = count_seven_entries_with_value_two(param_1->field_0x58);
-            count_entries_with_value_four(param_1->field_0x58);
+            iVar4 = capture_ring_pool_count_in_flight((CaptureRingPool *)(uintptr_t)param_1->field_0x58);
+            iVar14 = capture_ring_pool_count_ready((CaptureRingPool *)(uintptr_t)param_1->field_0x58);
+            capture_ring_pool_count_done((CaptureRingPool *)(uintptr_t)param_1->field_0x58);
             if (iVar14 != 0) {
               arw_set_flag_at_offset_0x34c((int)(param_1));
             }
@@ -791,9 +792,9 @@ LAB_10514ad0:
                         ((int)((vtbl_entry*)(*piVar3))[2].adj + (int)piVar3,0xf00003,piVar12);
             }
             if ((iVar4 != 0) && (iVar14 == 0)) {
-              iVar11 = count_active_entries_in_seven_slots_105136e0(param_1->field_0x58);
+              iVar11 = capture_ring_pool_count_in_flight((CaptureRingPool *)(uintptr_t)param_1->field_0x58);
               iVar14 = heap_alloc_2((iVar11 + 1) * 4);
-              collect_matching_entries_1051377c(param_1->field_0x58,iVar14,iVar11 + 1);
+              capture_ring_pool_list_in_flight((CaptureRingPool *)(uintptr_t)param_1->field_0x58, (void **)(uintptr_t)iVar14, iVar11 + 1);
               if ((0 < iVar11) && (iVar11 = iVar11 + -3, 2 < iVar11)) {
                 do {
                   iVar11 = iVar11 + -3;
@@ -821,7 +822,7 @@ LAB_10514ad0:
           }
           if (param_1->field_0x74 == (uint32_t)(piVar12)) goto LAB_105146f6;
 LAB_1051474a:
-          link_object_into_list_1051332e(param_1->field_0x58,(int)piVar12);
+          capture_ring_pool_mark_ready((CaptureRingPool *)(uintptr_t)param_1->field_0x58, (void *)piVar12);
         }
       } while (iStack_18 < (int)(uStack_34 << 2));
     }
@@ -1041,7 +1042,7 @@ void arw_empty_stub_10516398(void)
 void arw_forward_param_to_callee_10515fbc(int param_1,void *param_2)
 
 {
-  remove_node_from_list(*(int *)(param_1 + 0x58),param_2);
+  capture_ring_pool_release((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x58)), (uint32_t *)param_2);
   return;
 }
 
@@ -1344,13 +1345,13 @@ uint32_t arw_init_three_buffer_pools(int param_1,uint8_t *param_2,void *param_3)
   uint32_t uStack_14;
   int iStack_10;
   
-  iVar4 = count_active_entries_in_seven_slots_105136e0(*(uint32_t *)(param_1 + 0x58));
+  iVar4 = capture_ring_pool_count_in_flight((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)));
   while (iVar4 != 0) {
     check_kernel_call_success_10459fea(0x1);
-    iVar4 = count_active_entries_in_seven_slots_105136e0(*(uint32_t *)(param_1 + 0x58));
+    iVar4 = capture_ring_pool_count_in_flight((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)));
   }
   piVar5 = (int *)heap_alloc_2(0xa4);
-  FUN_10513608((int)(*(uint32_t *)(param_1 + 0x58)), (int)(piVar5));
+  capture_ring_pool_get_all_ptrs((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)), (void **)piVar5);
   iStack_24 = 7;
   iVar4 = 0;
   do {

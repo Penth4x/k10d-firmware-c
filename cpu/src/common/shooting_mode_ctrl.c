@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 #include "playback_disp_state_ctrl.h"
 #include "ae_register_writer_ops.h"
 #include "object_base.h"
@@ -681,7 +682,7 @@ uint8_t smc_check_status(ShootingModeCtrl *param_1)
   uint8_t uVar1;
   int iVar2;
   
-  iVar2 = count_active_entries_in_seven_slots_105136e0(param_1->field_0x54);
+  iVar2 = capture_ring_pool_count_in_flight((CaptureRingPool *)(uintptr_t)param_1->field_0x54);
   uVar1 = 0;
   if (iVar2 == 0) {
     iVar2 = get_setting_by_mode_flag_104f147e(*(uint32_t *)&param_1->field_0x5c,0);
@@ -2768,7 +2769,7 @@ uint32_t smc_allocate_and_init_subobject_1041792e(int param_1)
     *(uint32_t *)(param_1 + 0x84) = *(uint32_t *)(param_1 + 0x14f8);
   }
   if (*(int *)(param_1 + 0x84) == 0) {
-    uVar1 = (uintptr_t)(alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x54),param_1 + 0x40));
+    uVar1 = (uintptr_t)(capture_ring_pool_alloc_tail((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x54)),param_1 + 0x40));
     *(uint32_t *)(param_1 + 0x84) = uVar1;
   }
   if (*(int *)(param_1 + 0x84) == 0) {
@@ -3774,7 +3775,7 @@ void smc_release_mode_event_resources(int param_1,uint32_t *param_2)
       (((vtbl_entry*)(param_2[0x235]))[7].fn)((int)((vtbl_entry*)(param_2[0x235]))[7].adj + (int)param_2,0);
     }
     rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
-    remove_node_from_list(*(int *)(param_1 + 0x54),param_2);
+    capture_ring_pool_release((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x54)),param_2);
   }
   return;
 }
@@ -3922,7 +3923,7 @@ void smc_wait_for_event_and_update_setting(int param_1)
   check_kernel_call_success_10459fea(0xfa);
   arw_process_entry_list_until_sentinel((int)(*(uint32_t *)(param_1 + 0x50)),(char *)(*(uint32_t *)(param_1 + 0x14f8)));
   while( true ) {
-    iVar1 = (uintptr_t)(alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x54),param_1 + 0x40));
+    iVar1 = (uintptr_t)(capture_ring_pool_alloc_tail((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x54)),param_1 + 0x40));
     *(int *)(param_1 + 0x84) = iVar1;
     if (iVar1 != 0) break;
     check_kernel_call_success_10459fea(0xa);
@@ -4234,7 +4235,7 @@ void smc_init_object_and_wait_for_idle(int param_1)
   iVar3 = 0;
   do {
     piVar5 = (int *)(param_1 + 0x1588 + iVar3);
-    iVar4 = (uintptr_t)(alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x54),param_1 + 0x40));
+    iVar4 = (uintptr_t)(capture_ring_pool_alloc_tail((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x54)),param_1 + 0x40));
     *piVar5 = iVar4;
     if (iVar4 == 0) break;
     iVar3 = iVar3 + 8;
@@ -4336,15 +4337,15 @@ void smc_release_object_resources_10419108(int param_1)
     iVar5 = param_1 + 0x1588;
     piVar1 = (int *)(iVar5 + iVar3);
     if ((*(char *)(piVar1 + 1) != '\0') && (*piVar1 != 0)) {
-      remove_node_from_list(*(int *)(param_1 + 0x54),(uint32_t *)*piVar1);
+      capture_ring_pool_release((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x54)),(uint32_t *)*piVar1);
     }
     piVar1 = (int *)(iVar5 + iVar3 + 8);
     if ((*(char *)(piVar1 + 1) != '\0') && (*piVar1 != 0)) {
-      remove_node_from_list(*(int *)(param_1 + 0x54),(uint32_t *)*piVar1);
+      capture_ring_pool_release((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x54)),(uint32_t *)*piVar1);
     }
     piVar1 = (int *)(iVar5 + iVar3 + 0x10);
     if ((*(char *)(piVar1 + 1) != '\0') && (*piVar1 != 0)) {
-      remove_node_from_list(*(int *)(param_1 + 0x54),(uint32_t *)*piVar1);
+      capture_ring_pool_release((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x54)),(uint32_t *)*piVar1);
     }
     iVar6 = iVar6 + -1;
     iVar3 = iVar3 + 0x18;

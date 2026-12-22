@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 
 void init_struct_offsets_with_helper(int param_1,uint32_t param_2)
 

@@ -4,6 +4,7 @@
 #include "object_base.h"
 #include "img_proc_subsys_mgr.h"
 #include "img_pipeline_subsys_mgr.h"
+#include "ae_metering_sensor_ops.h"
 #include "rtos_task.h"
 
 static inline void obj_vcall_slot2(void *obj)
@@ -63,7 +64,7 @@ void img_pipeline_subsys_mgr_init(ImgPipelineSubsysMgr *self)
 
     pool = heap_alloc((void *)0x161d4);
     if (pool != (void *)0) {
-        allocate_and_init_seven_entry_array(pool);
+        capture_ring_pool_new((CaptureRingPool *)pool);
     }
     self->buf_pool = pool;
 
@@ -137,7 +138,7 @@ void img_pipeline_subsys_mgr_stop(ImgPipelineSubsysMgr *self)
     }
     self->pipeline_ctrl = (void *)0;
 
-    destroy_member_and_free_object((uint32_t)(uintptr_t)self->buf_pool, 3U);
+    capture_ring_pool_delete((CaptureRingPool *)self->buf_pool, 3U);
     self->buf_pool = (void *)0;
 
     if (self->capture_ctrl != (void *)0) {
@@ -185,7 +186,7 @@ void img_pipeline_subsys_mgr_delete(ImgPipelineSubsysMgr *self, uint32_t flags)
         if (self->pipeline_ctrl != (void *)0) {
             obj_vcall_delete(self->pipeline_ctrl, 3U);
         }
-        destroy_member_and_free_object((uint32_t)(uintptr_t)self->buf_pool, 3U);
+        capture_ring_pool_delete((CaptureRingPool *)self->buf_pool, 3U);
         object_base_delete((ObjectBase *)(void *)(&self->vtable), 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);

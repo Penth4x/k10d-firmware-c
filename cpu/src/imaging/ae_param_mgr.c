@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "ae_metering_sensor_ops.h"
 #include "rtos_mutex.h"
 #include "tiff_header_reader.h"
 #include "rtos_heap_pool.h"
@@ -258,9 +259,9 @@ void accumulate_lens_data_values(int param_1,int param_2)
     rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x344)));
   }
   iVar6 = 0;
-  iVar4 = count_active_entries_in_seven_slots_105136e0(*(uint32_t *)(param_1 + 0x58));
+  iVar4 = capture_ring_pool_count_in_flight((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)));
   iVar5 = heap_alloc_2((iVar4 + 1) * 4);
-  collect_matching_entries_1051377c(*(uint32_t *)(param_1 + 0x58),iVar5,iVar4 + 1);
+  capture_ring_pool_list_in_flight((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)), (void **)(uintptr_t)iVar5, iVar4 + 1);
   *(uint32_t *)(param_1 + 0x324) = 0;
   iVar2 = 0;
   if (0 < iVar4) {
@@ -5025,7 +5026,7 @@ bool process_event_queue_and_check_status(int param_1,int param_2)
       iVar5 = iVar5 + 4;
     } while (iVar5 < param_2 * 4);
   }
-  iVar5 = count_active_entries_in_seven_slots_105136e0(*(uint32_t *)(param_1 + 0x58));
+  iVar5 = capture_ring_pool_count_in_flight((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x58)));
   if (iVar5 == 0) {
     *(uint8_t *)(param_1 + 0x29f) = 1;
     invoke_dual_object_slot2(param_1,0xf00001,0);
@@ -5331,7 +5332,7 @@ void release_object_if_allocated_1051655c(int param_1)
 
 {
   if (*(void **)(param_1 + 700) != 0) {
-    set_param2_offset_1c_to_four(*(int *)(param_1 + 0x58),*(void **)(param_1 + 700));
+    capture_ring_pool_mark_done((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x58)), *(void **)(param_1 + 700));
     set_two_flags_and_call_helper((char *)(param_1 + 0x2b8));
   }
   return;

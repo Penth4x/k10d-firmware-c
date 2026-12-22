@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_pipeline_clients.h"
+#include "ae_metering_sensor_ops.h"
 #include "imgp_engine_scheduler.h"
 #include "async_listener_slot.h"
 #include "ae_ev_offset_control_ops.h"
@@ -4917,7 +4918,7 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
   uint8_t uStack_9;
   
   rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  puVar1 = (uint32_t *)alloc_first_ring_entry(*(uint32_t *)(param_1 + 0x2c),param_1 + 4);
+  puVar1 = (uint32_t *)capture_ring_pool_alloc_tail((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)),param_1 + 4);
   if (puVar1 == (uint32_t *)0x0) {
     bVar10 = false;
     goto LAB_1050d02a;
@@ -5239,7 +5240,7 @@ LAB_1050cf78:
     }
   }
   if (bVar10) {
-    remove_node_from_list(*(int *)(param_1 + 0x2c),puVar1);
+    capture_ring_pool_release((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x2c)),puVar1);
     bVar10 = false;
   }
   else {
