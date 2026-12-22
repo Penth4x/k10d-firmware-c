@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "usb_desc_base.h"
 #include "usb_config_desc.h"
+#include "usb_desc_helpers.h"
 
 /* @k10d cls_105b7dfc_new @ 0x104b05c0
  * name: verified (structural evidence: heap_alloc(0xc) when NULL; stores vtable 0x105b7dfc; returns param_1)

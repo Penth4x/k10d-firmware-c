@@ -10,6 +10,7 @@
 #include "usb_interface_desc.h"
 #include "usb_desc_util.h"
 #include "usb_desc_mgr.h"
+#include "usb_desc_helpers.h"
 
 /* @k10d read_first_byte_104b0a4e @ 0x104b0a4e
  * name: unnamed (no name assigned (model abstained or not yet seen))
