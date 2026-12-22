@@ -12,6 +12,7 @@
  *   reset_struct_and_call_helper on the object before returning the pointer.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

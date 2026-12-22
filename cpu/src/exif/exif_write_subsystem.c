@@ -2,6 +2,7 @@
  * exif_write_subsystem.c — ExifWriteSubsystem (cls_105b6424, 0x3c bytes: EXIF/TIFF/PEF/DNG writer subsystem singleton @0x80049020), 15 functions (Unit 206)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ae_param_mgr.h"

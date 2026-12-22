@@ -3,6 +3,7 @@
  * unit: 085_sr_settings_menu (unit names are model-proposed)
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

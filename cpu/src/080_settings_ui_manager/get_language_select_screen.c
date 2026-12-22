@@ -11,6 +11,7 @@
  *   for the first-run language-select screen (id 0x10001).
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

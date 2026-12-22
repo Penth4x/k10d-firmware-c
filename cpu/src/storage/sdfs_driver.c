@@ -2,6 +2,7 @@
  * sdfs_driver.c — SdFsDriver (vtable 0x105aafd8, 59 functions, Units 171-173)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "fatfs_chunk_ops.h"
 #include "fatfs_transfer_ops.h"
 #include "globals.h"

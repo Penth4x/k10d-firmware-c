@@ -13,6 +13,7 @@
  *   fw_ver_screen_stop_timeout  @ 0x10486efe
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_alarm.h"

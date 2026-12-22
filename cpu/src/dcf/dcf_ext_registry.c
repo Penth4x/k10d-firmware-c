@@ -2,6 +2,7 @@
  * dcf_ext_registry.c — DcfExtRegistry (vtable 0x105aae0c, 0x1c bytes, singleton 0x80048814: 3-char DCF file extension registry), 10 functions (Unit 169)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

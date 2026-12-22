@@ -2,6 +2,7 @@
  * af_pint_disp_screen.c — AfPintDispScreen (vtable 0x105b2ed8, 8 methods, Unit 180)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_event_flag.h"

@@ -9,6 +9,7 @@
  *   screen_mgr_holder_diag_stack   @ 0x1046bf5e
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

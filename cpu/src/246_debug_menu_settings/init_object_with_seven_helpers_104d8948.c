@@ -13,6 +13,7 @@
  *   initialize_struct_with_subobjects on the object. Returns the object pointer.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

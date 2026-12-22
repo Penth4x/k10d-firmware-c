@@ -2,6 +2,7 @@
  * 0x10506c36..0x1050d12e consolidated from cpu/src/269_display_channel_manager/.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "event_queue_mgr_285.h"

@@ -2,6 +2,7 @@
  * storage_subsystem.c — StorageSubsystem (vtable 0x105ab50c, 0x18 bytes, singleton 0x104816ee: owns SdFsLocked, FormatService, DriveMountTable, UsbHostChannel), 7 functions (Unit 176)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

@@ -3,6 +3,7 @@
  * Completes 100% typing of cpu/src/hardware/.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"

@@ -6,6 +6,7 @@
  *   first call: constructs the event handler list and links it into the global chain.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "osd_triple_buffer.h"

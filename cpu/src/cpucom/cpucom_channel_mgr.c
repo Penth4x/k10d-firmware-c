@@ -10,6 +10,7 @@
  *   cpucom_channel_mgr_delete           @ 0x1045dcc6
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

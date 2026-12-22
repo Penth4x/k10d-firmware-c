@@ -8,6 +8,7 @@
  *   VERIFIED: heap_alloc(0x18) when NULL; stores vtable 0x105626c8; returns param_1
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_mutex.h"

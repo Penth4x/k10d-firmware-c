@@ -2,6 +2,7 @@
  * 0x10534bc6..0x10536214 consolidated from cpu/src/293_system_parameter_manager/.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"

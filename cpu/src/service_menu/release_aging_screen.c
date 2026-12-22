@@ -2,6 +2,7 @@
  * release_aging_screen.c — ReleaseAgingScreen (cls_105b3928, 8 methods, Units 184-185)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_event_flag.h"

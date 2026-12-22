@@ -3,6 +3,7 @@
  * unit: 246_debug_menu_settings (unit names are model-proposed)
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

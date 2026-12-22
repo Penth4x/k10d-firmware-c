@@ -23,6 +23,7 @@
  *   gpio_input_item_2d                 @ 0x1046be50
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

@@ -2,6 +2,7 @@
  * dcf_host_handler_mgr.c — DcfHostHandlerMgr (vtable 0x105aabd0, 0x08 bytes, singleton 0x800487f8: owns DcfHostHandler), 7 functions (Unit 168)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

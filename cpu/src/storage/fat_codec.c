@@ -2,6 +2,7 @@
  * fat_codec.c — FatCodec (singleton 0x80048834: FAT date/time + fs-type label tables), 5 functions (Unit 170)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "calendar_date.h"

@@ -11,6 +11,7 @@
  *   for the screen whose code uses the manual focal-length list.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

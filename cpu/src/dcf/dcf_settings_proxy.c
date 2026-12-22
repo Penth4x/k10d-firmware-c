@@ -2,6 +2,7 @@
  * dcf_settings_proxy.c — DcfSettingsProxy (vtable 0x105ab808, 0x08 bytes, singleton 0x80048870: DCF adapter onto CameraSettingsStore), 17 functions (Unit 177)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

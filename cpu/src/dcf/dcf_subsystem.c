@@ -2,6 +2,7 @@
  * dcf_subsystem.c — DcfSubsystem (vtable 0x105aadb0, 0x0c bytes, singleton 0x80048804: DCF/media subsystem manager), 7 functions (Unit 169)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

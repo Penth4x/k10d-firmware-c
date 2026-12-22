@@ -2,6 +2,7 @@
  * ura2_menu_screen.c — Ura2MenuScreen (vtable 0x105b34ec, 16 methods, Unit 184)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "camera_model_info.h"

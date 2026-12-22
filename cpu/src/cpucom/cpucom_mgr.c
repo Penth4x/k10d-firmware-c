@@ -2,6 +2,7 @@
  * cpucom_mgr.c — CpucomMgr singleton (vtable 0x105a7db4, 0x1c bytes, 7 methods)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_mutex.h"

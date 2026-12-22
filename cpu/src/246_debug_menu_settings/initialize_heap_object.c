@@ -12,6 +12,7 @@
  *   constructor for class cls_105ba0cc.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

@@ -1,5 +1,6 @@
 /* Target #162 Phase A: AeParamMgr274 (274_ae_param_manager) verbatim consolidation (184 -> 1). */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "capture_state_mgr_276.h"

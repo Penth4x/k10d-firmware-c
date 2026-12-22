@@ -2,6 +2,7 @@
  * konami_seq.c — KonamiState state machine (cls_105b3830 + 6 states, 28 methods, Unit 184)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "konami_seq.h"

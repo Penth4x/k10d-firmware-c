@@ -2,6 +2,7 @@
  * tiff_byte_order_util.c — TiffByteOrderUtil (singleton matching TIFF "MM"/"II" byte-order markers @0x105b5ad6/d8), 5 functions (Unit 205)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "tiff_byte_order_util.h"

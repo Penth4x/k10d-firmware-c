@@ -4,6 +4,7 @@
  * Sorted by ROM VA. Verbatim headers preserved.
  * ────────────────────────────────────────────────────────────────────── */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "event_queue_mgr_285.h"

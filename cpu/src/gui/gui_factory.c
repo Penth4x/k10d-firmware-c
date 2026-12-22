@@ -53,6 +53,7 @@
  *   gui_factory_delete                       @ 0x10496838
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "settings_init_241.h"

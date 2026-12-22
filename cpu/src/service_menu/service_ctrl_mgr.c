@@ -2,6 +2,7 @@
  * service_ctrl_mgr.c — ServiceCtrlMgr (vtable 0x105a97bc, 7 methods, Unit 163)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

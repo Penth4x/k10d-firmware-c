@@ -12,6 +12,7 @@
  *   lens_com_check_screen_run_test     @ 0x104870fa
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_event_flag.h"

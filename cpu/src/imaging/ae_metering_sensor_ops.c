@@ -2,6 +2,7 @@
  * 0x10511a36..0x10513e8c consolidated from cpu/src/272_telemetry_cluster_d/.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"

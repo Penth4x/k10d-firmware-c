@@ -2,6 +2,7 @@
  * 0x10521418..0x10522684 consolidated from cpu/src/280_settings_manager/.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"

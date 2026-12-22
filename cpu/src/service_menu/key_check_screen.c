@@ -2,6 +2,7 @@
  * key_check_screen.c — KeyCheckScreen (vtable 0x105b3ae4, 11 methods, Unit 187)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_channel_mgr.h"

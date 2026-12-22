@@ -11,6 +11,7 @@
  *   0x80059dc0 regardless of whether initialization occurred.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

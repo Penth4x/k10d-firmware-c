@@ -2,6 +2,7 @@
  * factory_test_host_mgr.c — FactoryTestHostMgr (vtable 0x105aa2f4, 7 methods, Unit 166)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

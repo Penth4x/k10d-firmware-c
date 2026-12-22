@@ -2,6 +2,7 @@
  * fw_update_mgr.c — FwUpdateMgr singleton (vtable 0x105a8994, 0x08 bytes, 6 methods)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

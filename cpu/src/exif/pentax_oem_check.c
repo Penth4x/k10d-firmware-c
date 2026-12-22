@@ -2,6 +2,7 @@
  * pentax_oem_check.c — PentaxOemCheck (0x01 bytes: singleton checking if camera Make string is "PENTAX Corporation" @0x105b60c8), 4 functions (Unit 205)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "camera_model_info.h"

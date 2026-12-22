@@ -2,6 +2,7 @@
  * makernote_sig_matcher.c — MakernoteSigMatcher (singleton matching Pentax "AOC\0" MakerNote header @0x105b5ac4), 5 functions (Unit 205)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "camera_model_info.h"

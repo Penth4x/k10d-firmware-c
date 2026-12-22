@@ -2,6 +2,7 @@
  * media_root_mgr.c — MediaRootMgr (vtable 0x105ab7d8, 0x14 bytes, singleton 0x10482f6e: top-level storage/DCF/USB/EXIF subsystem coordinator), 7 functions (Unit 176)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

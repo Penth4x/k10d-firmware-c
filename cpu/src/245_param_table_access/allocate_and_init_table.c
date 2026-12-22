@@ -11,6 +11,7 @@
  *   Finally, it calls initialize_struct_with_ff on the allocated block.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

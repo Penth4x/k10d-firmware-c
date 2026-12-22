@@ -2,6 +2,7 @@
  * pef_tiff_packer.c — PefTiffPacker (cls_105b5d3c, 0x5c bytes: Pentax PEF 3-segment TIFF+preview+RAW output packer), 14 functions (Unit 205)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "exif_mem_stream.h"

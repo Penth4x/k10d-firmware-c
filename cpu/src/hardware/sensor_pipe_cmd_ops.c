@@ -4,6 +4,7 @@
  * VA range: 0x104c2bda..0x104c406c.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sensor_pipe_cmd_ops.h"

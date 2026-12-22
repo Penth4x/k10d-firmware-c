@@ -14,6 +14,7 @@
  *   lens_rom_editor_clear_exec_armed @ 0x1051ff7c
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ae_settings_mgr_277.h"

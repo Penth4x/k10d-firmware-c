@@ -2,6 +2,7 @@
  * camera_settings_mgr.c — CameraSettingsMgr (vtable 0x105ab92c, 0x28 bytes, singleton 0x80048908: owns 8 CameraSettingsStore instances + brand check), 6 functions (Unit 177)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "camera_model_info.h"

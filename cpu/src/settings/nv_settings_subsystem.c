@@ -2,6 +2,7 @@
  * nv_settings_subsystem.c — NvSettingsSubsystem (vtable 0x105ab8d4, 0x08 bytes, singleton 0x800488fc: owns NvSettingsMgr & registers 32 static NV blocks), 7 functions (Unit 177)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "nv_settings_blocks_a.h"

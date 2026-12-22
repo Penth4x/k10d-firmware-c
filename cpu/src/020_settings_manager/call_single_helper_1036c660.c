@@ -9,6 +9,7 @@
  *   side effects are visible beyond those of the called function.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sensor_pipe_cmd_ops.h"

@@ -4,6 +4,7 @@
  * VA range: 0x1040e732..0x10425f3a.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "capture_seq_ops.h"

@@ -2,6 +2,7 @@
  * service_menu_mgr.c — ServiceMenuMgr singleton (vtable 0x105b2d48, 7 methods, Unit 180)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

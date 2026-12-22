@@ -3,6 +3,7 @@
  * consolidated from cpu/src/126_companion_spi_driver/.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sd_csd_reg.h"

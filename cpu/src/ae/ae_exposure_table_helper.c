@@ -2,6 +2,7 @@
  * Consolidated from cpu/src/127_rtos_kernel_services/.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "runtime_lib_ops.h"

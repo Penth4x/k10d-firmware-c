@@ -14,6 +14,7 @@
  *   modset_tokenise          @ 0x10487418
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "cpucom_dispatch_139.h"

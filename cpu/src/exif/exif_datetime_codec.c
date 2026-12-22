@@ -2,6 +2,7 @@
  * exif_datetime_codec.c — ExifDatetimeCodec (singleton parsing & formatting EXIF "YYYY:MM:DD HH:MM:SS" timestamps), 5 functions (Unit 205)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "settings_pair_mgr.h"

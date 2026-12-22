@@ -12,6 +12,7 @@
  *   si_all_on_screen_run_test     @ 0x1048a904
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_event_flag.h"

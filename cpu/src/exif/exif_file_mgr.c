@@ -1,5 +1,6 @@
 /* ExifFileMgr (cls_105b57ac, 11 methods in Unit 204). */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ae_param_mgr.h"

@@ -2,6 +2,7 @@
  * settings_dispatcher_mgr.c — SettingsDispatcherMgr singleton (vtable 0x105a8e3c, 0x08 B, 7 methods)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "object_base.h"

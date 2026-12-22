@@ -4,6 +4,7 @@
  * VA range: 0x1050d244..0x105119dc.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ae_metering_pipe_ops.h"

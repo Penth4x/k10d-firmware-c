@@ -14,6 +14,7 @@
  *   body_eeprom_editor_clear_exec_armed @ 0x1048a71a
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "svc_screen_base.h"

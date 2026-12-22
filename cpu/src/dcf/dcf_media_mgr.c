@@ -2,6 +2,7 @@
  * dcf_media_mgr.c — DcfMediaMgr (vtable 0x105aa9dc, 0x08 bytes, singleton 0x800487ec: owns SD/DCF media handler cls_105aa8bc), 7 functions (Unit 168)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_168.h"

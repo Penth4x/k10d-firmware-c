@@ -10,6 +10,7 @@
  *   language_screen_on_event to obtain the second first-run screen object.
  * @end */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 

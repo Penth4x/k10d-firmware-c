@@ -2,6 +2,7 @@
  * 0x1044c064..0x1044ce88.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "prime_mem_ctrl_4005.h"

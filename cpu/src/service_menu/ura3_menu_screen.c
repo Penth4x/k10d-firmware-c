@@ -2,6 +2,7 @@
  * ura3_menu_screen.c — Ura3MenuScreen (vtable 0x105b3658, 10 methods, Unit 184)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "ae_settings_mgr_277.h"

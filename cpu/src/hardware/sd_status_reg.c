@@ -1,5 +1,6 @@
 /* SdStatusReg (65-byte ACMD13 SD Status register value class, 7 methods) */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sd_status_reg.h"

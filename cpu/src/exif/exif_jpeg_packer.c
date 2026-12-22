@@ -2,6 +2,7 @@
  * exif_jpeg_packer.c — ExifJpegPacker (cls_105b5bd0, 0x64 bytes: JPEG SOI+APP1 header & 2-segment output packer), 17 functions (Unit 205)
  * --------------------------------------------------------------------------- */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "exif_mem_stream.h"

@@ -3,6 +3,7 @@
  * 0x104467a6..0x1044742e — completes 100% typing of cpu/src/storage/.
  */
 #include "frv_intrinsics.h"
+#include "runtime_list_ops.h"
 #include "globals.h"
 #include "funcs.h"
 #include "sd_card_csd_base.h"
