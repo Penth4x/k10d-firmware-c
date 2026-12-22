@@ -5,6 +5,8 @@
 #ifndef UI_EVENT_TASK_H
 #define UI_EVENT_TASK_H
 
+#include "structs.h"
+
 #include <stddef.h>
 #include <stdint.h>
 #include "frv_intrinsics.h"

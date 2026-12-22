@@ -4,6 +4,8 @@
 #ifndef K10D_SENSOR_CONFIG_MGR_H
 #define K10D_SENSOR_CONFIG_MGR_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 bool apply_param_state_to_object(int param_1,uint32_t param_2,uint32_t *param_3);

@@ -4,6 +4,8 @@
 #include "funcs.h"
 #include "hw_boot_init.h"
 #include "rtos_kernel_ops.h"
+#include "uitron.h"
+#include "syscall_traps.h"
 
 /* @k10d rtos_FUN_1000d486 @ 0x1000d486
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 18 bytes)
@@ -111,7 +113,6 @@ void rtos_act_tsk_framewrite(int param_1,uint32_t param_2)
  *   the status word. Returns 0 on success, 0xffffffee for out-of-bounds, or 0xffffffd6 for
  *   null entry.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_activate_timeout_queue_entry(int entry_index)
 
@@ -428,7 +429,6 @@ uint32_t rtos_call_kernel_service_with_param(void *service_arg)
  *   and returns 0 on success, or error codes 0xffffffee (invalid index) and 0xffffffd6
  *   (invalid state).
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_cancel_timeout_queue_entry(int entry_index)
 
@@ -555,7 +555,6 @@ bool rtos_check_kernel_flag_zero(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * @end */
-#include "uitron.h"
 
 /* reached by a tail jump from check_task_state_transition (asm), which leaves the start argument in r5;
  * stock keeps it in r9 and passes it to cre_tsk_insert_setup */
@@ -602,7 +601,6 @@ void rtos_clear_flag_and_call_empty(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_clear_task_flag_bits(int param_1,uint param_2)
 
@@ -808,7 +806,6 @@ void rtos_cre_tsk(short param_1)
  *   empty. The source module is identified as rtos_kernel, and the logic matches a standard
  *   circular queue dequeue operation.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_dequeue_timeout_queue_entry(int slot_index, int *out_entry_ptr)
 {
@@ -987,7 +984,6 @@ void rtos_ena_dsp(void)
  *   and returns 0 on success. This behavior is consistent with a µITRON/REALOS kernel
  *   service for querying task status.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_get_task_state_by_id(int param_1,short *param_2)
 
@@ -1028,7 +1024,6 @@ uint32_t rtos_get_task_state_by_id(int param_1,short *param_2)
  *   an error (0xffffffd6). If -1, treats the timeout as 0. Otherwise, copies the timeout
  *   value to the output pointer and returns 0.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_get_task_timeout_value(int task_id, short *timeout_out)
 
@@ -1082,7 +1077,6 @@ uint32_t rtos_get_task_timeout_value(int task_id, short *timeout_out)
  *   success. The module context suggests this is part of the RTOS kernel's timeout queue
  *   management.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_get_timeout_queue_entry(int index, short *out_entry)
 {
@@ -1126,7 +1120,6 @@ uint32_t rtos_get_timeout_queue_entry(int index, short *out_entry)
  *   kernel notification or accounting routine) before returning 0. Returns 0xffffffee
  *   (invalid index) or 0xffffffef (invalid pointer/misalignment) on error.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_heap_pool_free_block(int param_1,int *param_2)
 
@@ -1531,7 +1524,6 @@ void rtos_insert_into_timeout_queue_1000fc60(short param_1,short param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_insert_into_timeout_queue_10010c18(int param_1,int *param_2)
 
@@ -1860,7 +1852,6 @@ void rtos_kernel_sched_setup(void)
  *   VERIFIED: d313: disassembly (same sem table 0x10011d14; waiter head -1 -> count path,
  *   else dequeue via 0x1001166c)
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_kernel_sig_sem(int sem_index)
 
@@ -2060,7 +2051,6 @@ void rtos_remove_node_from_queue(int tcb_array_base, uint32_t tcb_index, int req
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_remove_node_from_timeout_queue_1000e46c(int node_index)
 {
@@ -2363,7 +2353,6 @@ void rtos_setup_task_stack(int param_1,uint32_t param_2)
  *   service routine, but the specific subsystem role is not determinable from the
  *   pseudocode alone.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_store_value_in_kernel_table_slot(int entry_index, uint32_t value_to_store)
 
@@ -2440,7 +2429,6 @@ void rtos_svc_raise_dicr_thunk(void)
  *   Finally, it enters an infinite loop, consistent with a task termination handler in a
  *   µITRON/REALOS kernel context.
  * @end */
-#include "syscall_traps.h"
 
 void rtos_task_exit_stub(void)
 {
@@ -2604,7 +2592,6 @@ void rtos_update_timeout_queue_entry(short param_1,short param_2)
  *   event. Returns 0 on success or specific error codes (0xffffffee, 0xffffffd7,
  *   0xffffffef, 0xfffffff5) on failure.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_validate_and_dispatch_event(int param_1,ushort *param_2)
 
@@ -2649,7 +2636,6 @@ uint32_t rtos_validate_and_dispatch_event(int param_1,ushort *param_2)
  *   initialize_task_control_block, or cre_tsk_insert_setup based on a flag bit. Returns
  *   specific error codes (0xffffffee, 0xffffffef, etc.) for various validation failures.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_validate_and_dispatch_task_request(int task_index, ushort *req)
 
@@ -2713,7 +2699,6 @@ uint32_t rtos_validate_and_dispatch_task_request(int task_index, ushort *req)
  *   insert_into_timeout_queue_10011644 and sets it to its own address (a self-referential
  *   lock). Returns 0 on success.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_validate_and_lock_task_slot(int task_index)
 
@@ -2758,7 +2743,6 @@ uint32_t rtos_validate_and_lock_task_slot(int task_index)
  *   with the original arguments. Returns specific error codes (0xffffffee, 0xffffffef,
  *   0xffffffd7, 0xfffffff5) for various validation failures.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_validate_and_store_task_param(int task_index, ushort *flags_and_value)
 {
@@ -2805,7 +2789,6 @@ uint32_t rtos_validate_and_store_task_param(int task_index, ushort *flags_and_va
  *   identified as rtos_kernel, and the error codes match standard µITRON/REALOS kernel
  *   service return values.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_validate_task_id_and_flag(int param_1,ushort *param_2)
 
@@ -2843,7 +2826,6 @@ uint32_t rtos_validate_task_id_and_flag(int param_1,ushort *param_2)
  *   param_1*0xe is -2, it calls initialize_queue_node. Returns 0 on success or negative
  *   error codes (0xffffffee, 0xffffffef, 0xffffffd7, 0xfffffff5) on failure.
  * @end */
-#include "uitron.h"
 
 uint32_t rtos_validate_task_request(int task_id, ushort *req_flags)
 {

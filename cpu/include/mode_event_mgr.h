@@ -4,6 +4,8 @@
 #ifndef K10D_MODE_EVENT_MGR_H
 #define K10D_MODE_EVENT_MGR_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void set_flag_at_offset_0x84_10430ea0(int param_1);

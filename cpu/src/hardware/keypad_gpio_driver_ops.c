@@ -5,6 +5,12 @@
 #include "settings_entry_mgr_264.h"
 #include "sensor_sync_ctx.h"
 #include "keypad_gpio_driver_ops.h"
+#include "rtos_event_flag.h"
+#include "imgp_engine_scheduler.h"
+#include "irq_driver_base.h"
+#include "object_base.h"
+#include "rtos_msg_task.h"
+#include "rtos_task.h"
 
 /* @k10d kp_FUN_104fff0a @ 0x104fff0a
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 88 bytes)
@@ -65,7 +71,6 @@ uint32_t kp_FUN_104fff0a(uint32_t param_1,uint param_2,uint param_3,int param_4,
  *   configuration once more.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void kp_adjust_image_processor_gain_104ff85c(int param_1,uint32_t *param_2)
@@ -220,9 +225,7 @@ else {
  *   the condition is satisfied or the value reaches a minimum of 100. This behavior is
  *   consistent with an automatic gain or exposure adjustment loop for the image pipeline.
  * @end */
-#include "imgp_engine_scheduler.h"
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void kp_adjust_image_processor_gain_104ffb94(int param_1,int param_2,uint32_t *param_3)
@@ -372,7 +375,6 @@ else {
  * summary:
  *   VERIFIED: stores vtable 0x105d439c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-#include "irq_driver_base.h"
 
 void kp_cls_105d439c_delete(cls_1059e2e0 *param_1,uint param_2)
 
@@ -420,9 +422,6 @@ void kp_cls_105d4534_delete(int param_1,uint param_2)
  * summary:
  *   VERIFIED: stores vtable 0x105d49dc to *this; heap_free(this) under (param_2 & 1)
  * @end */
-#include "object_base.h"
-#include "rtos_event_flag.h"
-#include "rtos_msg_task.h"
 
 void kp_cls_105d49dc_delete(cls_105d49dc *param_1,uint param_2)
 
@@ -451,9 +450,6 @@ void kp_cls_105d49dc_delete(cls_105d49dc *param_1,uint param_2)
  * summary:
  *   VERIFIED: heap_alloc(0x44) when NULL; stores vtable 0x105d49dc; returns param_1
  * @end */
-#include "object_base.h"
-#include "rtos_event_flag.h"
-#include "rtos_msg_task.h"
 
 uint32_t * kp_cls_105d49dc_new(uint32_t *param_1)
 
@@ -492,7 +488,6 @@ uint32_t * kp_cls_105d49dc_new(uint32_t *param_1)
  *   drives the image processor block.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Instruction at (ram,0x104ff4b2) overlaps instruction at (ram,0x104ff4b0)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
@@ -675,8 +670,6 @@ uint32_t kp_empty_stub_104ff422(uint32_t param_1)
  *   which appears to set up a DMA or memory transfer configuration for the image processor
  *   engine. The function returns 1, indicating successful initialization.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_task.h"
 
 uint32_t kp_init_image_processor_channel(cls_105d49dc *param_1)
 
@@ -717,7 +710,6 @@ uint32_t kp_return_true_stub_104ff41e(void)
  *   0x3c to signal a change. It returns 0 on success or if the command is unrecognized.
  * @end */
 
-#include "rtos_event_flag.h"
 uint32_t kp_set_image_processor_param(cls_105d49dc *param_1,int param_2,uint32_t param_3)
 
 {

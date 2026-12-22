@@ -40,7 +40,6 @@ void efs_call_helper_with_offset_and_flag_104279d4(int param_1)
  *   eventflag_wai_flg is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-#include "rtos_event_flag.h"
 void efs_call_helper_with_zero_flag_104279f0(int param_1)
 
 {
@@ -64,7 +63,6 @@ void efs_call_helper_with_zero_flag_104279f0(int param_1)
  *   not determinable from the provided information.
  * @end */
 
-#include "rtos_event_flag.h"
 void efs_call_helper_with_zeroed_stack_arg(int param_1)
 
 {
@@ -132,7 +130,6 @@ void efs_call_two_unnamed_helpers_10427a84(uint32_t param_1, uint32_t param_x1)
  *   determinable from the provided context.
  * @end */
 
-#include "rtos_event_flag.h"
 uint32_t efs_check_and_clear_event_flag(void *param_1)
 
 {
@@ -171,7 +168,6 @@ uint32_t efs_check_and_clear_event_flag(void *param_1)
  *   passed as param_1.
  * @end */
 
-#include "rtos_event_flag.h"
 uint efs_check_flag_at_offset_eight(int param_1)
 
 {
@@ -195,7 +191,6 @@ uint efs_check_flag_at_offset_eight(int param_1)
  *   specific meaning of the flag is not determinable from the provided context.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t efs_check_flag_in_struct_field(int param_1)
@@ -220,7 +215,6 @@ uint32_t efs_check_flag_in_struct_field(int param_1)
  * unit: 106_event_flag_sync (unit names are model-proposed)
  * @end */
 
-#include "rtos_event_flag.h"
 void efs_dispatch_virtual_slot_two_and_set_flag(int param_1,uint32_t param_2)
 
 {
@@ -290,7 +284,6 @@ uint32_t efs_empty_stub_10427c74(uint32_t param_1)
  * unit: 106_event_flag_sync (unit names are model-proposed)
  * @end */
 
-#include "rtos_event_flag.h"
 void efs_init_object_with_id_and_flag(uint32_t *param_1,uint32_t param_2)
 
 {
@@ -313,7 +306,6 @@ void efs_init_object_with_id_and_flag(uint32_t *param_1,uint32_t param_2)
  *   so the operation is described mechanically as object initialization.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void efs_init_object_with_two_ids_10427bba(void *param_1)
@@ -342,7 +334,6 @@ void efs_init_object_with_two_ids_10427bba(void *param_1)
  *   from the code alone.
  * @end */
 
-#include "rtos_event_flag.h"
 void efs_invoke_virtual_slots_3_and_4(int param_1)
 
 {
@@ -366,7 +357,6 @@ void efs_invoke_virtual_slots_3_and_4(int param_1)
  *   from the provided code.
  * @end */
 
-#include "rtos_event_flag.h"
 void efs_set_flag_at_offset_eight_10427ba8(void *param_1)
 
 {
@@ -379,7 +369,6 @@ void efs_set_flag_at_offset_eight_10427ba8(void *param_1)
  * unit: 106_event_flag_sync (unit names are model-proposed)
  * @end */
 
-#include "rtos_event_flag.h"
 void efs_set_flag_at_offset_eight_10427c02(void *param_1)
 
 {
@@ -400,7 +389,6 @@ void efs_set_flag_at_offset_eight_10427c02(void *param_1)
  *   the object pointed to by param_1.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void efs_write_four_bytes_to_param_offset(int param_1)

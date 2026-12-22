@@ -4,6 +4,8 @@
 #ifndef K10D_SR_CALIBRATION_H
 #define K10D_SR_CALIBRATION_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 uint32_t initialize_twai_semaphore(int param_1);

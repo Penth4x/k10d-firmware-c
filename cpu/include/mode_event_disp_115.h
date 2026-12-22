@@ -4,6 +4,8 @@
 #ifndef K10D_MODE_EVENT_DISP_115_H
 #define K10D_MODE_EVENT_DISP_115_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void initialize_object_state_10430446(cls_1059f088 *obj);

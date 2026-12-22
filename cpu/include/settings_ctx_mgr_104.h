@@ -4,6 +4,8 @@
 #ifndef K10D_SETTINGS_CTX_MGR_104_H
 #define K10D_SETTINGS_CTX_MGR_104_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 int cls_1059e298_new(cls_1059e298 *param_1);

@@ -4,6 +4,8 @@
 #ifndef K10D_MODE_CTX_MGR_114_H
 #define K10D_MODE_CTX_MGR_114_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void process_mode_transition_event_1042f7f0(int param_1,int *param_2);

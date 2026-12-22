@@ -4,6 +4,8 @@
 #ifndef K10D_PARAM_EVENT_HANDLER_101_H
 #define K10D_PARAM_EVENT_HANDLER_101_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 cls_1059dec8 * set_mode_and_timeout_value_10425f40(cls_1059dec8 *param_1,int param_2);

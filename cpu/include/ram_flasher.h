@@ -1,6 +1,8 @@
 /* ram_flasher.h -- the RAM-run update flasher (cpu/src/000_ram_flasher, section FLASHER). */
 #ifndef RAM_FLASHER_H
 #define RAM_FLASHER_H
+
+#include "frv_intrinsics.h"
 undefined4 ramflash_8000044a(int param_1,int param_2,uint param_3);
 bool ramflash_8000046e(undefined4 param_1);
 undefined4 ramflash_8000048e(int param_1,int param_2,uint param_3);

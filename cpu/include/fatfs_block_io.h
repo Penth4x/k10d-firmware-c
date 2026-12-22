@@ -1,6 +1,8 @@
 #ifndef K10D_FATFS_BLOCK_IO_H
 #define K10D_FATFS_BLOCK_IO_H
 
+#include "frv_intrinsics.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

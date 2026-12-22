@@ -4,6 +4,8 @@
 #ifndef K10D_SHOOTING_PARAM_MGR_H
 #define K10D_SHOOTING_PARAM_MGR_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void cls_105d74ac_new(cls_105d74ac *param_1);

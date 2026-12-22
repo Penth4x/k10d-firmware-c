@@ -7,6 +7,8 @@
 #ifndef SDFS_DRIVER_H
 #define SDFS_DRIVER_H
 
+#include "structs.h"
+
 #include <stddef.h>
 #include <stdint.h>
 #include "frv_intrinsics.h"

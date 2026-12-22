@@ -4,6 +4,8 @@
 #ifndef K10D_SETTINGS_ENTRY_INIT_239_H
 #define K10D_SETTINGS_ENTRY_INIT_239_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void cls_105b9714_new(cls_105b9714 *param_1);

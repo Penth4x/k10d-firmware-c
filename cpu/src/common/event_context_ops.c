@@ -24,6 +24,8 @@
 #include "rtos_alarm.h"
 #include "mode_event_ops.h"
 #include "event_state_router.h"
+#include "top_lcd_ctrl.h"
+#include "key_record.h"
 
 void ec_call_two_helpers_on_struct_10433030(int param_1)
 
@@ -47,10 +49,6 @@ void ec_call_two_helpers_on_struct_10433030(int param_1)
  *   pointer from offset 0x34 and returns 0. Otherwise, it returns the result of
  *   get_flag_if_count_positive.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "top_lcd_ctrl.h"
 
 uint32_t ec_check_and_release_object(int param_1,void *param_2,int *param_3,int *param_4)
 
@@ -77,9 +75,6 @@ uint32_t ec_check_and_release_object(int param_1,void *param_2,int *param_3,int 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 void ec_clear_struct_field_at_0x3c(void *param_1)
 
@@ -92,9 +87,6 @@ void ec_clear_struct_field_at_0x3c(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint32_t ec_empty_stub_function_10433096(uint32_t param_x0, uint32_t param_x1)
 {
@@ -118,10 +110,6 @@ uint32_t ec_empty_stub_function_10433096(uint32_t param_x0, uint32_t param_x1)
  *   This value is passed to ecm_store_value_at_offset_0x3c, and the function cleans up the
  *   temporary object before returning.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "key_record.h"
 
 void ec_evaluate_status_and_dispatch_result(void *param_1)
 
@@ -205,9 +193,6 @@ LAB_10432f66:
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint8_t ec_read_byte_at_offset_0x40(void *param_1)
 
@@ -226,9 +211,6 @@ uint8_t ec_read_byte_at_offset_0x40(void *param_1)
  *   functions in the 0x1043xxxx range, likely as a simple accessor for a data structure or
  *   queue head.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint32_t ec_read_first_word_10433098(uint32_t *param_1)
 
@@ -240,9 +222,6 @@ uint32_t ec_read_first_word_10433098(uint32_t *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 void ec_set_byte_at_offset_0xc(void *param_1,uint8_t param_2)
 
@@ -255,11 +234,7 @@ void ec_set_byte_at_offset_0xc(void *param_1,uint8_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
-#include "rtos_event_flag.h"
 void ec_set_flag_at_offset_0x84_10433056(int param_1)
 
 {
@@ -271,11 +246,7 @@ void ec_set_flag_at_offset_0x84_10433056(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void ec_set_flag_at_offset_0x84_10433076(int param_1)
@@ -297,11 +268,6 @@ void ec_set_flag_at_offset_0x84_10433076(int param_1)
  *   the address of the field at offset 0x24 and param_2, likely storing the value into that
  *   field. The specific subsystem is unknown as the callees are not named.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "rtos_event_flag.h"
-#include "rtos_alarm.h"
 
 void ec_set_object_field_and_flag(int param_1,int param_2)
 
@@ -315,9 +281,6 @@ void ec_set_object_field_and_flag(int param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 void ec_store_byte_at_offset_0x40(void *param_1,uint8_t param_2)
 
@@ -330,9 +293,6 @@ void ec_store_byte_at_offset_0x40(void *param_1,uint8_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 void ec_store_value_at_offset_eight_104330a6(void *param_1,uint32_t param_2)
 
@@ -345,9 +305,6 @@ void ec_store_value_at_offset_eight_104330a6(void *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 void ec_store_value_to_pointer_1043309c(uint32_t *param_1,uint32_t param_2)
 
@@ -360,9 +317,6 @@ void ec_store_value_to_pointer_1043309c(uint32_t *param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 118_event_context_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 void ec_write_field_at_offset_four_104330a0(void *param_1,uint32_t param_2)
 

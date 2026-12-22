@@ -5,6 +5,9 @@
 #include "fatfs_table_ops.h"
 #include "fatfs_dirent_ops.h"
 #include "fatfs_ctx_ops.h"
+#include "sdfs_driver.h"
+#include "path_str_utils.h"
+#include "fatfs_dir_ops.h"
 
 /* @k10d reset_lens_update_context @ 0x1053e552
  * name: model (proposed by the local model from the decompile, confidence 0.65)
@@ -67,7 +70,6 @@ void __attribute__((noinline, noipa)) free_lens_fw_update_context(uint32_t *para
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "sdfs_driver.h"
 
 void __attribute__((noinline, noipa)) free_linked_list_nodes(void *param_1)
 
@@ -235,7 +237,6 @@ void iterate_flagged_table_entries(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "path_str_utils.h"
 /* WARNING: Type propagation algorithm not settling */
 
 int insert_list_node_by_name(int param_1,int param_2,char *param_3)
@@ -368,8 +369,6 @@ LAB_1053e884:
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "sdfs_driver.h"
-#include "fatfs_dir_ops.h"
 
 int __attribute__((noinline, noipa)) parse_and_link_header_records(void *param_1,char *param_2,int param_3,uint param_4,int *param_5,int *param_6)
 

@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "config_mgr_ops.h"
+#include "calendar_date.h"
 
 /* @k10d FUN_104c284c @ 0x104c284c
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
@@ -131,7 +132,6 @@ void cm_copy_string_with_offset(int param_1,char *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 228_config_manager (unit names are model-proposed)
  * @end */
-#include "calendar_date.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -269,7 +269,6 @@ void cm_write_byte_to_struct_offset_104c27c8(int param_1,int param_2,uint8_t par
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 228_config_manager (unit names are model-proposed)
  * @end */
-#include "calendar_date.h"
 
 void cm_write_field_at_offset_0x1cc(int param_1,uint16_t *param_2)
 
@@ -289,7 +288,6 @@ void cm_write_field_at_offset_0x1cc(int param_1,uint16_t *param_2)
  *   and the value. The specific role of the struct or the field is not determinable from
  *   the provided pseudocode and unknown callee.
  * @end */
-#include "calendar_date.h"
 
 void cm_write_field_at_offset_0x20(int param_1,uint16_t *param_2)
 

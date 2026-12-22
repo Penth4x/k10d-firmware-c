@@ -4,6 +4,8 @@
 #ifndef K10D_CPUCOM_DISPATCH_139_H
 #define K10D_CPUCOM_DISPATCH_139_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 uint32_t override_parent_slot2(void *param_1);

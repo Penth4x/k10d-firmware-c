@@ -4,6 +4,8 @@
 #ifndef K10D_EVENT_DISPLAY_BUFFER_H
 #define K10D_EVENT_DISPLAY_BUFFER_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void cls_105f9250_delete(cls_105f9250 *param_1,uint param_2);

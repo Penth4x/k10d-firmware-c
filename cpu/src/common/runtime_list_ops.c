@@ -19,6 +19,7 @@
  *   destination buffer.
  * @end */
 #include "runtime_lib_ops.h"
+#include "settings_pair_mgr.h"
 
 /* WARNING: Instruction at (ram,0x1054615a) overlaps instruction at (ram,0x10546158)
     */
@@ -786,7 +787,6 @@ void prepend_to_singly_linked_list(uint32_t *new_node)
  *   roles are unknown. The source module is lens_firmware_update, but the function's own
  *   code does not reveal specific lens-update behavior.
  * @end */
-#include "settings_pair_mgr.h"
 
 void __attribute__((noinline, noipa)) call_two_unnamed_helpers_105470e8(void)
 
@@ -841,8 +841,6 @@ void __attribute__((noinline, noipa)) iterate_lens_fw_update_entries(void)
  *   to idle. The module context suggests a firmware update, but the function itself only
  *   manages generic state transitions.
  * @end */
-#include "settings_pair_mgr.h"
-#include "runtime_lib_ops.h"
 
 uint32_t __attribute__((noinline, noipa)) poll_transfer_state(int *param_1)
 
@@ -911,7 +909,6 @@ uint32_t __attribute__((noinline, noipa)) poll_transfer_state(int *param_1)
  *   to free the combined region. This behavior is characteristic of a memory allocator's
  *   free-list management, specifically the coalescing of adjacent free blocks.
  * @end */
-#include "settings_pair_mgr.h"
 
 /* WARNING: Instruction at (ram,0x10547308) overlaps instruction at (ram,0x10547306)
     */

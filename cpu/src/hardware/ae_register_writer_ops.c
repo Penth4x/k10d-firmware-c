@@ -11,6 +11,12 @@
 #include "ae_register_writer_ops.h"
 #include "ae_ev_offset_control_ops.h"
 #include "ae_metering_pipe_ops.h"
+#include "rtos_msg_task.h"
+#include "rtos_event_flag.h"
+#include "rtos_mutex.h"
+#include "rtos_cyclic.h"
+#include "rtos_task.h"
+#include "rtos_heap_pool.h"
 
 /* @k10d FUN_10514cd4 @ 0x10514cd4
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 10 bytes)
@@ -73,7 +79,6 @@ uint32_t arw_FUN_10514e9c(int param_1)
  *   at offset 0x8d4 to process the data. Finally, it calls rtos_msg_task_send to transmit
  *   the command.
  * @end */
-#include "rtos_msg_task.h"
 
 /* AE module register-command writer: reads AE-RAM A (state+0xb0), param table
    [ae_mod+0x20]+0xa0+2i, emits cmd 0xa00005 via 0x10459abe. [ae_mod+0x8d4]=composite state ptr. */
@@ -115,7 +120,6 @@ void arw_ae_reg_writer_a(int param_1,void *param_2)
  *   and values to offsets 0x10, 0x8, 0xc, and 0x14 of param_2. Finally, it calls
  *   rtos_msg_task_send with a value derived from param_1.
  * @end */
-#include "rtos_msg_task.h"
 
 /* AE register writer for AE-RAM B slot (state+0xb8), cmd field 0x7f4. */
 
@@ -148,8 +152,6 @@ void arw_ae_reg_writer_b(int param_1,void *param_2)
  *   Finally, it stores this mask at param_1 + 0x33c or param_1 + 0x340 depending on
  *   param_2, and calls a virtual method on a local object.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -374,8 +376,6 @@ uint32_t arw_check_mode_flag_or_byte(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 273_ae_register_writer (unit names are model-proposed)
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_mutex.h"
 
 /* WARNING: Struct "cls_105d624c": ignoring overlapping field "field_0x14" */
 
@@ -498,10 +498,6 @@ void arw_dispatch_event_or_fallback(int param_1,int *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 273_ae_register_writer (unit names are model-proposed)
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_mutex.h"
-#include "rtos_msg_task.h"
-#include "rtos_cyclic.h"
 
 /* WARNING: Instruction at (ram,0x10514782) overlaps instruction at (ram,0x10514780)
     */
@@ -849,7 +845,6 @@ LAB_1051474a:
  *   and 0x14 of param_2, setting a state value of 0x10e0001 and linking the node to itself.
  *   Finally, it calls rtos_msg_task_send with a pointer derived from param_1.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_dispatch_event_via_vtable_10515690(int param_1,void *param_2)
 
@@ -877,7 +872,6 @@ void arw_dispatch_event_via_vtable_10515690(int param_1,void *param_2)
  *   0x8, 0xc, and 0x14 of param_2, appearing to link it into a list or update state.
  *   Finally, it calls rtos_msg_task_send with a value derived from param_1.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_dispatch_event_via_vtable_105159bc(int param_1,void *param_2)
 
@@ -908,7 +902,6 @@ void arw_dispatch_event_via_vtable_105159bc(int param_1,void *param_2)
  *   rtos_msg_task_send with a pointer derived from param_1. The specific camera subsystem
  *   is not identifiable from the provided context.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_dispatch_event_with_flags(int param_1,void *param_2)
 
@@ -941,7 +934,6 @@ void arw_dispatch_event_with_flags(int param_1,void *param_2)
  *   (0-4). Finally, it initializes several fields in param_2 (offsets 0x8, 0x10, 0xc, 0x14)
  *   and calls rtos_msg_task_send with a value derived from param_1.
  * @end */
-#include "rtos_msg_task.h"
 
 /* The slot-32 handler (build_event_record_and_dispatch) takes a FIFTH argument, a byte on the stack: stock
  * stores it with `stb r0,@(3,r15)` before every call -- 1 for state 4, else 0 (0x10515c1a..0x10515cd8).
@@ -1120,7 +1112,6 @@ uint32_t arw_get_value_if_flag_set_10514eb4(int param_1)
  *   self-pointer at 0x14. Finally, it calls rtos_msg_task_send with a value derived from
  *   param_1.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_init_object_and_call_virtual(int param_1,void *param_2)
 
@@ -1150,7 +1141,6 @@ void arw_init_object_and_call_virtual(int param_1,void *param_2)
  *   to offset 0xc, and a self-pointer at offset 0x14. Finally, it calls rtos_msg_task_send
  *   with an argument derived from param_1+0x44.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_init_object_and_dispatch_virtual(int param_1,void *param_2)
 
@@ -1180,10 +1170,6 @@ void arw_init_object_and_dispatch_virtual(int param_1,void *param_2)
  *   not named, so their specific roles are unknown, but the pattern suggests a standard
  *   object initialization routine.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_mutex.h"
-#include "rtos_task.h"
-#include "rtos_cyclic.h"
 
 /* WARNING: Struct "cls_105d624c": ignoring overlapping field "field_0x14" */
 
@@ -1211,7 +1197,6 @@ uint32_t arw_init_object_with_four_helpers_10513fda(cls_105d624c *param_1)
  *   offsets 0x10, 0x8, 0xc, and 0x14 of param_2, and finally calls rtos_msg_task_send with
  *   an argument derived from param_1+0x3c.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_init_object_with_vcall_and_state(int param_1,void *param_2)
 
@@ -1241,7 +1226,6 @@ void arw_init_object_with_vcall_and_state(int param_1,void *param_2)
  *   0x14 of the object, copying data from param_1 and the object's own memory. Finally, it
  *   calls rtos_msg_task_send with a value derived from param_1.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_init_object_with_virtual_call_10515968(int param_1,void *param_2)
 
@@ -1268,7 +1252,6 @@ void arw_init_object_with_virtual_call_10515968(int param_1,void *param_2)
  *   0x14 of param_2, copying data from param_1 and another field of param_2. Finally, it
  *   calls rtos_msg_task_send with a value derived from param_1.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_init_object_with_virtual_call_10515eea(int param_1,void *param_2)
 
@@ -1297,7 +1280,6 @@ void arw_init_object_with_virtual_call_10515eea(int param_1,void *param_2)
  *   derived from param_1+0x40. The role of the specific subsystem is not determinable from
  *   the pseudocode alone.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_init_object_with_vtable_call(int param_1,void *param_2)
 
@@ -1327,8 +1309,6 @@ void arw_init_object_with_vtable_call(int param_1,void *param_2)
  *   three specific pool structures (at offsets 0x78, 0xf8, 0x178) and sets a flag if all
  *   succeed.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x1051516e) overlaps instruction at (ram,0x1051516c)
     */
@@ -1519,7 +1499,6 @@ uint32_t arw_init_three_buffer_pools(int param_1,uint8_t *param_2,void *param_3)
  *   and virtual call pattern suggest this is initializing a node in a linked list or event
  *   queue.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_initialize_event_node(int param_1,void *param_2)
 
@@ -1550,7 +1529,6 @@ void arw_initialize_event_node(int param_1,void *param_2)
  *   from param_1 + 0x44. The role of the specific event or subsystem is not determinable
  *   from the provided context.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_initialize_event_node_and_dispatch(int param_1,void *param_2)
 
@@ -1579,7 +1557,6 @@ void arw_initialize_event_node_and_dispatch(int param_1,void *param_2)
  *   it calls rtos_msg_task_send with an argument derived from param_1+0x54. The specific
  *   role of the event or the callee is not determinable from the provided context.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_initialize_event_object(int param_1,void *param_2)
 
@@ -1607,8 +1584,6 @@ void arw_initialize_event_object(int param_1,void *param_2)
  *   values from param_1, and passes it along with other parameters to
  *   compute_clamped_division_value.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_msg_task.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -1764,7 +1739,6 @@ void arw_process_event_if_type_three(int param_1,void *param_2)
  *   from offset 0x828. It then sets offset 0xc to the determined value, sets offset 0x14 to
  *   param_2, and calls rtos_msg_task_send with a pointer derived from param_1 + 0x54 + 8.
  * @end */
-#include "rtos_msg_task.h"
 
 void arw_queue_event_with_state(int param_1,void *param_2)
 
@@ -1867,7 +1841,6 @@ uint32_t arw_read_field_at_offset_248(int param_1)
  *   from the case index. Finally, for cases 4-14, it calls invoke_dual_object_slot2 with a
  *   constant 0xf0000b and the case index.
  * @end */
-#include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x10515fe2) overlaps instruction at (ram,0x10515fe0)
     */
@@ -2069,7 +2042,6 @@ uint32_t arw_return_1_stub_105143bc(void)
  *   provided code and callees.
  * @end */
 
-#include "rtos_event_flag.h"
 void arw_set_flag_and_call_helper_10514d72(int param_1,int param_2)
 
 {
@@ -2088,7 +2060,6 @@ void arw_set_flag_and_call_helper_10514d72(int param_1,int param_2)
  * unit: 273_ae_register_writer (unit names are model-proposed)
  * @end */
 
-#include "rtos_event_flag.h"
 void arw_set_flag_at_offset_0x34c(int param_1)
 
 {
@@ -2153,8 +2124,6 @@ uint32_t arw_set_two_flags_and_call_helper_twice(cls_105d624c *param_1,int param
  *   value from offset 0x7ec (or 0) into offset 0xc, sets offset 0x14 to param_2, and
  *   finally calls rtos_msg_task_send with a pointer derived from param_1+0x48.
  * @end */
-#include "rtos_msg_task.h"
-#include "ae_ev_offset_control_ops.h"
 
 void arw_update_object_state_and_notify_1051576a(int param_1,void *param_2)
 

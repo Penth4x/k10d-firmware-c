@@ -8,6 +8,8 @@
 #ifndef FACTORY_TEST_HOST_H
 #define FACTORY_TEST_HOST_H
 
+#include "structs.h"
+
 #include <stddef.h>
 #include <stdint.h>
 #include "frv_intrinsics.h"

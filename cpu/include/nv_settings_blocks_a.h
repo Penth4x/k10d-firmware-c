@@ -4,6 +4,8 @@
 #ifndef K10D_NV_SETTINGS_BLOCKS_A_H
 #define K10D_NV_SETTINGS_BLOCKS_A_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 cls_105ab830 * cls_1059f5fc_new(cls_1059f5fc *this);

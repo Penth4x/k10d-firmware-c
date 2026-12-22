@@ -17,6 +17,12 @@
 #include "fatfs_transfer_ops.h"
 #include "fatfs_dirent_ops.h"
 #include "fatfs_ctx_ops.h"
+#include "fatfs_node_ops.h"
+#include "runtime_lib_ops.h"
+#include "sdfs_node_pool.h"
+#include "sdfs_driver.h"
+#include "fatfs_block_io.h"
+#include "fatfs_table_ops.h"
 int write_data_in_blocks(int param_1,int param_2,uint32_t *param_3,int *param_4)
 
 {
@@ -104,7 +110,6 @@ int write_data_in_blocks(int param_1,int param_2,uint32_t *param_3,int *param_4)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_media_io.h"
 int write_2d_region_with_padding(int param_1,int param_2,int param_3,uint32_t *param_4,int *param_5)
 
 {
@@ -223,7 +228,6 @@ int write_2d_region_with_padding(int param_1,int param_2,int param_3,uint32_t *p
  *   write_via_virtual_interface to handle padding or termination if required. The total
  *   bytes written are returned in param_5.
  * @end */
-#include "fatfs_media_io.h"
 
 int __attribute__((noinline, noipa)) write_buffered_data_block(int param_1,int param_2,int param_3,void *param_4,int *param_5,char param_6)
 
@@ -287,7 +291,6 @@ int __attribute__((noinline, noipa)) write_buffered_data_block(int param_1,int p
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "fatfs_media_io.h"
 
 int __attribute__((noinline, noipa)) write_data_block_with_offset(void *param_1,int param_2,uint param_3)
 
@@ -335,7 +338,6 @@ int __attribute__((noinline, noipa)) write_data_block_with_offset(void *param_1,
  *   uVar1), is passed to transfer_buffer_with_alignment, which likely handles the actual
  *   data transfer or memory copy for the lens firmware update.
  * @end */
-#include "fatfs_node_ops.h"
 
 int __attribute__((noinline, noipa)) compute_lens_fw_block_offset_10542e98(int param_1,int param_2,int param_3,int param_4,uint param_5,int param_6)
 
@@ -372,7 +374,6 @@ int __attribute__((noinline, noipa)) compute_lens_fw_block_offset_10542e98(int p
  *   result is passed to unsigned_divide along with the element size, and the final value is
  *   stored in param_4. The module context is lens firmware update.
  * @end */
-#include "fatfs_media_io.h"
 
 int __attribute__((noinline, noipa)) compute_lens_fw_offset(void *param_1,void *param_2,int *param_3,uint *param_4)
 
@@ -606,7 +607,6 @@ int calculate_lens_fw_transfer_bounds(int param_1,int *param_2,uint32_t *param_3
  *   and dispatch_lens_update_step for cleanup or state checks. The specific domain (lens
  *   firmware) is not verifiable from the code alone.
  * @end */
-#include "fatfs_node_ops.h"
 
 int __attribute__((noinline, noipa)) iterate_context_blocks(void *param_1,int param_2,int *param_3,int *param_4)
 
@@ -679,7 +679,6 @@ code_r0x1054342a:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_transfer_ops.h"
 int transfer_buffer_block(void *param_1,uint param_2,uint param_3,uint *param_4,uint *param_5)
 
 {
@@ -753,8 +752,6 @@ int transfer_buffer_block(void *param_1,uint param_2,uint param_3,uint *param_4,
  *   the current position and remaining bytes. Error codes like -6 trigger specific recovery
  *   paths involving merge_lens_fw_block_entry and dispatch_lens_update_step.
  * @end */
-#include "fatfs_node_ops.h"
-#include "runtime_lib_ops.h"
 
 /* WARNING: Instruction at (ram,0x105436e0) overlaps instruction at (ram,0x105436de)
     */
@@ -961,8 +958,6 @@ uint32_t validate_lens_fw_params(int param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_node_ops.h"
-#include "sdfs_node_pool.h"
 int validate_and_dispatch_lens_state(uint32_t param_1)
 
 {
@@ -1006,7 +1001,6 @@ int validate_and_dispatch_lens_state(uint32_t param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "sdfs_node_pool.h"
 int check_lens_fw_update_ready(uint32_t param_1)
 
 {
@@ -1044,9 +1038,6 @@ int check_lens_fw_update_ready(uint32_t param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_node_ops.h"
-#include "sdfs_driver.h"
-#include "fatfs_block_io.h"
 /* WARNING: Instruction at (ram,0x10543da0) overlaps instruction at (ram,0x10543d9e)
     */
 
@@ -1242,8 +1233,6 @@ LAB_10543efa:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_table_ops.h"
-#include "fatfs_block_io.h"
 int process_data_with_retry_flag(void *param_1)
 
 {
@@ -1281,8 +1270,6 @@ int process_data_with_retry_flag(void *param_1)
  *   global pointer followed by clearing it is consistent with releasing or finalizing an
  *   allocated update state. The specific roles of the three callees are unknown.
  * @end */
-#include "fatfs_media_io.h"
-#include "sdfs_driver.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -1300,7 +1287,6 @@ void release_lens_update_context_105441b6(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "fatfs_media_io.h"
 
 uint32_t call_function_at_0x1053e4f4(void)
 

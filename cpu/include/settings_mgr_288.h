@@ -4,6 +4,8 @@
 #ifndef K10D_SETTINGS_MGR_288_H
 #define K10D_SETTINGS_MGR_288_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void resample_histogram_to_bars_1052c3a4(void *param_1,int *param_2,uint param_3,uint32_t param_4,uint8_t *param_5,

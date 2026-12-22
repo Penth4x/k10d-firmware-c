@@ -4,6 +4,11 @@
 #include "funcs.h"
 #include "fatfs_dir_ops.h"
 #include "fatfs_dirent_ops.h"
+#include "fatfs_media_io.h"
+#include "path_str_utils.h"
+#include "sdfs_driver.h"
+#include "fatfs_node_ops.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d process_buffered_data_block @ 0x1053ac22
  * name: model (proposed by the local model from the decompile, confidence 0.85)
@@ -140,8 +145,6 @@ int send_two_word_command_pair(void *param_1,int param_2,uint param_3)
  *   is part of a firmware loading sequence, but the function itself performs generic file
  *   path resolution and reading.
  * @end */
-#include "fatfs_media_io.h"
-#include "path_str_utils.h"
 
 /* WARNING: Instruction at (ram,0x1053af30) overlaps instruction at (ram,0x1053af2e)
     */
@@ -296,7 +299,6 @@ LAB_1053b098:
  *   returns 0; otherwise returns the callee's value. The module context is lens firmware
  *   update.
  * @end */
-#include "path_str_utils.h"
 
 int __attribute__((noinline, noipa)) init_lens_update_context_1053b0ae(void *param_1,void *param_2)
 
@@ -430,7 +432,6 @@ uint32_t validate_lens_fw_update_params(int param_1,void *param_2)
  *   0 on success or -12 (0xfffffff4) on allocation failure, freeing any partially allocated
  *   buffers.
  * @end */
-#include "sdfs_driver.h"
 
 uint32_t __attribute__((noinline, noipa)) allocate_lens_update_buffers_1053b1e4(int param_1,uint *param_2)
 
@@ -508,8 +509,6 @@ uint32_t __attribute__((noinline, noipa)) allocate_lens_update_buffers_1053b1e4(
  *   finalize the setup. On failure, it frees the allocated blocks and returns an error
  *   code.
  * @end */
-#include "fatfs_media_io.h"
-#include "sdfs_driver.h"
 
 int allocate_lens_update_buffers_1053b310(int param_1,uint *param_2)
 
@@ -587,7 +586,6 @@ int allocate_lens_update_buffers_1053b310(int param_1,uint *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "fatfs_node_ops.h"
 
 uint32_t __attribute__((noinline, noipa)) scan_lens_fw_update_blocks(int param_1,int param_2)
 
@@ -774,7 +772,6 @@ uint32_t pack_lens_fw_crc_table(uint32_t param_1,void *param_2,uint *param_3)
  *   stored in *param_5. The module context suggests lens firmware update, but the function
  *   itself only performs chunked buffer transfer.
  * @end */
-#include "runtime_lib_ops.h"
 
 int transfer_buffer_in_chunks_1053b78e(int param_1,void *param_2,uint param_3,int param_4,uint *param_5)
 
@@ -834,7 +831,6 @@ uint32_t write_packed_nibble_to_buffer(uint32_t param_1,void *param_2,uint param
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_node_ops.h"
 uint32_t strip_matching_pairs_from_buffer(int param_1,int param_2)
 
 {
@@ -919,7 +915,6 @@ uint32_t strip_matching_pairs_from_buffer(int param_1,int param_2)
  *   param_2 holds allocated resources for a lens-related operation, but the specific
  *   firmware loading role is not confirmed by the code itself.
  * @end */
-#include "sdfs_driver.h"
 
 int init_lens_update_context_1053b932(int param_1,uint *param_2)
 
@@ -948,8 +943,6 @@ int init_lens_update_context_1053b932(int param_1,uint *param_2)
  *   insert_lens_fw_block when a run of zeros is detected or completed. It returns specific
  *   error codes if the underlying write operation fails.
  * @end */
-#include "fatfs_media_io.h"
-#include "fatfs_node_ops.h"
 
 uint32_t __attribute__((noinline, noipa)) write_buffer_in_chunks_1053b988(int param_1,uint *param_2)
 
@@ -1077,7 +1070,6 @@ uint32_t __attribute__((noinline, noipa)) write_buffer_in_chunks_1053b988(int pa
  *   param_2[6]) and a state field in param_1. The loop continues until the target block
  *   (param_4) is reached or the maximum block count (param_1+0x4c) is exceeded.
  * @end */
-#include "fatfs_node_ops.h"
 
 int process_sequential_data_blocks(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5)
 
@@ -1176,7 +1168,6 @@ int process_sequential_data_blocks(void *param_1,uint *param_2,uint param_3,uint
  *   offset determined by the callee allocate_lens_fw_segment. The loop continues until the
  *   entire block is processed or an error occurs.
  * @end */
-#include "fatfs_node_ops.h"
 
 int transmit_data_block_with_progress(void *param_1,uint *param_2,uint *param_3)
 
@@ -1258,7 +1249,6 @@ LAB_1053be3e:
  *   param_4[2]; otherwise, it returns error -0x390. The specific role (e.g., firmware
  *   header vs. generic table) is not determinable from the code alone.
  * @end */
-#include "fatfs_node_ops.h"
 
 int validate_segmented_data_table(void *param_1,uint *param_2,uint param_3,uint *param_4)
 

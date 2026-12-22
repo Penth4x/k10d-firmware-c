@@ -4,6 +4,8 @@
 #ifndef K10D_SETTINGS_HANDLE_MGR_H
 #define K10D_SETTINGS_HANDLE_MGR_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 uint32_t check_magic_word_pair(int *magic_block);

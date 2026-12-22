@@ -1,6 +1,8 @@
 #ifndef K10D_SDHC_CORE_IO_H
 #define K10D_SDHC_CORE_IO_H
 
+#include "frv_intrinsics.h"
+
 #include <stdint.h>
 
 /*

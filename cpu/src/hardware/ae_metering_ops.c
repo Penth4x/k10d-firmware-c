@@ -16,6 +16,11 @@
 #include "sensor_pipe_cmd_ops.h"
 #include "sensor_pipe_buf_ops.h"
 #include "shooting_mode_ctx_ops.h"
+#include "aligned_pool_buf.h"
+#include "playback_viewport.h"
+#include "playback_image_catalog.h"
+#include "camera_settings_store.h"
+#include "camera_settings_mgr.h"
 
 uint32_t am_build_and_send_command_packet_104ca462(int param_1,int param_2,int param_3,int param_4)
 
@@ -145,7 +150,6 @@ uint32_t am_build_and_send_command_packet_104ca462(int param_1,int param_2,int p
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 235_settings_menu (unit names are model-proposed)
  * @end */
-#include "gui_size.h"
 
 int am_build_and_send_event_packet_104c9df2(int param_1,int param_2,uint32_t *param_3,uint32_t param_4,uint16_t param_5,
                 uint32_t param_6,uint32_t param_7)
@@ -230,7 +234,6 @@ int am_build_and_send_event_packet_104c9df2(int param_1,int param_2,uint32_t *pa
  *   compute_centered_range_bounds. The specific camera subsystem is not identifiable from
  *   the available callee names.
  * @end */
-#include "gui_size.h"
 
 void am_build_pair_comparison_record(int param_1,void *param_2,int param_3)
 
@@ -311,7 +314,6 @@ void am_build_pair_comparison_record(int param_1,void *param_2,int param_3)
  *   compute final parameters stored at offsets 0x104 and 0x108. The logic strongly suggests
  *   handling image orientation or sensor readout direction adjustments.
  * @end */
-#include "gui_size.h"
 
 void am_compute_orientation_adjustment(int param_1)
 
@@ -408,8 +410,6 @@ LAB_104c9cd0:
  *   and returned, with 3 indicating a specific condition (possibly under/over-exposure or
  *   error) and 0 indicating success/neutral.
  * @end */
-#include "gui_size.h"
-#include "aligned_pool_buf.h"
 
 uint32_t am_evaluate_exposure_conditions(int param_1)
 
@@ -580,7 +580,6 @@ code_r0x104c9b64:
  *   stores the result in param_4+0x210. The use of 16-bit sensor reads and ratio
  *   calculations suggests AE metering logic.
  * @end */
-#include "gui_size.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
@@ -745,8 +744,6 @@ int am_process_ae_metering_update(int param_1,void *param_2,int param_3,int para
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 235_settings_menu (unit names are model-proposed)
  * @end */
-#include "gui_size.h"
-#include "playback_viewport.h"
 
 int am_process_sensor_readout_request_104ca646(int param_1,void *param_2,int param_3,int param_4,int param_5)
 
@@ -903,7 +900,6 @@ int am_process_sensor_readout_request_104ca646(int param_1,void *param_2,int par
  *   a temporary object (cls_105b9458) and updates fields in param_1 (offsets 0x214, 0x219)
  *   based on the outcome.
  * @end */
-#include "gui_size.h"
 
 uint32_t am_process_two_point_pair(int param_1,uint8_t *param_2,uint32_t *param_3,int param_4,int param_5)
 
@@ -1059,10 +1055,6 @@ code_r0x104ca2ce:
  *   or 1. If param_5 is non-zero, it calls read_struct_field_at_index_104c2890 with a
  *   pointer from param_1+0xd8 and argument 6.
  * @end */
-#include "playback_image_catalog.h"
-#include "camera_settings_store.h"
-#include "camera_settings_mgr.h"
-#include "runtime_lib_ops.h"
 
 uint32_t am_query_setting_status_code(int param_1,int param_2,int param_3,int param_4,int param_5)
 

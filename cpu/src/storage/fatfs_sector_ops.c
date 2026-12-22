@@ -4,6 +4,11 @@
 #include "funcs.h"
 #include "fatfs_sector_ops.h"
 #include "fatfs_dir_ops.h"
+#include "fatfs_node_ops.h"
+#include "fatfs_media_io.h"
+#include "sdfs_driver.h"
+#include "fatfs_transfer_ops.h"
+#include "runtime_lib_ops.h"
 
 /* @k10d loop_transfer_data_chunks @ 0x1053bf8c
  * name: model (proposed by the local model from the decompile, confidence 0.80)
@@ -49,7 +54,6 @@ int __attribute__((noinline, noipa)) loop_transfer_data_chunks(int param_1,uint 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "fatfs_node_ops.h"
 
 int write_swapped_word_to_buffer(void *param_1,uint *param_2,uint param_3,uint param_4)
 
@@ -92,8 +96,6 @@ int write_swapped_word_to_buffer(void *param_1,uint *param_2,uint param_3,uint p
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_media_io.h"
-#include "fatfs_node_ops.h"
 /* WARNING: Instruction at (ram,0x1053c1e0) overlaps instruction at (ram,0x1053c1de)
     */
 
@@ -298,7 +300,6 @@ int process_lens_firmware_blocks(void *param_1,uint *param_2)
  *   code. The specific role of the subroutines is not determinable from the pseudocode
  *   alone.
  * @end */
-#include "sdfs_driver.h"
 
 int __attribute__((noinline, noipa)) run_sequential_subroutine_chain(int param_1,uint *param_2)
 
@@ -351,8 +352,6 @@ int __attribute__((noinline, noipa)) run_sequential_subroutine_chain(int param_1
  *   offset and length of each contiguous non-zero run. It returns 0 on success or specific
  *   error codes (0xfffffffa, 0xfffffc7b) if the transfer call fails.
  * @end */
-#include "fatfs_media_io.h"
-#include "fatfs_node_ops.h"
 
 /* WARNING: Instruction at (ram,0x1053c534) overlaps instruction at (ram,0x1053c532)
     */
@@ -479,7 +478,6 @@ uint32_t __attribute__((noinline, noipa)) fetch_and_scan_buffer_segments(int par
  *   'lens_firmware_update' suggests this is part of a firmware update process, but the
  *   function itself only handles data transfer and byte-swapping.
  * @end */
-#include "fatfs_node_ops.h"
 
 int __attribute__((noinline, noipa)) write_swapped_data_range(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5)
 
@@ -583,7 +581,6 @@ int __attribute__((noinline, noipa)) write_swapped_data_range(void *param_1,uint
  *   in param_2[1] and returns an error code if allocate_lens_fw_segment fails. The specific
  *   data being written (indices vs firmware) is not determinable from the code alone.
  * @end */
-#include "fatfs_node_ops.h"
 
 int __attribute__((noinline, noipa)) fill_buffer_with_byte_swapped_indices(void *param_1,uint *param_2,uint *param_3)
 
@@ -664,7 +661,6 @@ LAB_1053c9d0:
  *   specified in the object at param_1 (offsets 0x4c-0x50), returning an error code if
  *   invalid or storing the result in param_4.
  * @end */
-#include "fatfs_node_ops.h"
 
 int __attribute__((noinline, noipa)) process_data_block_sequence(void *param_1,uint *param_2,uint param_3,uint *param_4)
 
@@ -788,7 +784,6 @@ int __attribute__((noinline, noipa)) transfer_data_in_chunks_1053cb50(int param_
  *   it to the calculated address, adjusting a counter in param_2 if a flag in the local
  *   structure is not set.
  * @end */
-#include "fatfs_node_ops.h"
 
 int store_swapped_word_at_offset(void *param_1,uint *param_2,uint param_3,uint param_4)
 
@@ -831,8 +826,6 @@ int store_swapped_word_at_offset(void *param_1,uint *param_2,uint param_3,uint p
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_media_io.h"
-#include "fatfs_node_ops.h"
 /* WARNING: Instruction at (ram,0x1053cdba) overlaps instruction at (ram,0x1053cdb8)
     */
 
@@ -1041,7 +1034,6 @@ int process_block_buffer_with_gaps(void *param_1,uint *param_2)
  *   firmware update process, but the specific target (lens) is not confirmed by the code
  *   itself.
  * @end */
-#include "fatfs_media_io.h"
 
 int send_swapped_word_to_device(int param_1,void *param_2)
 
@@ -1086,7 +1078,6 @@ int send_swapped_word_to_device(int param_1,void *param_2)
  *   context; otherwise, the buffer is freed via fatfs_pool_free. This fits the
  *   'lens_firmware_update' module context.
  * @end */
-#include "sdfs_driver.h"
 
 int allocate_lens_update_buffer_1053d014(void *param_1)
 
@@ -1137,7 +1128,6 @@ int allocate_lens_update_buffer_1053d014(void *param_1)
  *   nulls the pointer at offset 0x68. This pattern is consistent with a destructor or
  *   cleanup routine for a lens firmware update state structure.
  * @end */
-#include "sdfs_driver.h"
 
 uint32_t release_lens_update_context_1053d0ac(int param_1)
 
@@ -1217,8 +1207,6 @@ int dispatch_lens_fw_update_step_1053d138(void *param_1,uint param_2,uint param_
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_transfer_ops.h"
-#include "fatfs_node_ops.h"
 /* WARNING: Instruction at (ram,0x1053d1e6) overlaps instruction at (ram,0x1053d1e4)
     */
 
@@ -1296,7 +1284,6 @@ int dispatch_lens_fw_update_step_1053d1f0(int param_1,void *param_2)
  *   decode_packed_nibble_value) depending on whether the state is 4, 2, or 1, respectively.
  *   Returns -0x321 if the state is unrecognized.
  * @end */
-#include "runtime_lib_ops.h"
 
 int dispatch_lens_fw_update(int param_1,int param_2,void *param_3)
 

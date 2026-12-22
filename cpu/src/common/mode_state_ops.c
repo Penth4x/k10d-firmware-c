@@ -6,6 +6,8 @@
 #include "display_sync_init_125.h"
 #include "mode_state_ops.h"
 #include "event_state_router.h"
+#include "cpucom_body_status.h"
+#include "cpucom_status_channel.h"
 
 /* @k10d clamp_index_to_range_10434fca @ 0x10434fca
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -139,8 +141,6 @@ uint32_t mso_select_pointer_by_index(uint32_t param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 123_menu_state_init (unit names are model-proposed)
  * @end */
-#include "cpucom_body_status.h"
-#include "cpucom_status_channel.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

@@ -1,6 +1,8 @@
 #ifndef K10D_SDFS_NODE_POOL_H
 #define K10D_SDFS_NODE_POOL_H
 
+#include "frv_intrinsics.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

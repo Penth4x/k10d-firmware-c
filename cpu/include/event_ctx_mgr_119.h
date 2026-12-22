@@ -4,6 +4,8 @@
 #ifndef K10D_EVENT_CTX_MGR_119_H
 #define K10D_EVENT_CTX_MGR_119_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void cls_1059f170_new(cls_1059f170 *param_1);

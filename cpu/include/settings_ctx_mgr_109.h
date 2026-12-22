@@ -4,6 +4,8 @@
 #ifndef K10D_SETTINGS_CTX_MGR_109_H
 #define K10D_SETTINGS_CTX_MGR_109_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 uint32_t read_two_values_from_object_1042d8a4(int param_1,int *param_2);

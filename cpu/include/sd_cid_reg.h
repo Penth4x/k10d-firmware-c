@@ -1,6 +1,9 @@
 #ifndef K10D_SD_CID_REG_H
 #define K10D_SD_CID_REG_H
 
+#include "frv_intrinsics.h"
+#include "structs.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

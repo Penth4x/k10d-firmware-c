@@ -1,6 +1,9 @@
 #ifndef K10D_SYS_BUF_STATE_OPS_B_H
 #define K10D_SYS_BUF_STATE_OPS_B_H
 
+#include "frv_intrinsics.h"
+#include "structs.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

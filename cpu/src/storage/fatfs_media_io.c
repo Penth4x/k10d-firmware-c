@@ -4,6 +4,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_media_io.h"
+#include "sdfs_driver.h"
 
 /* @k10d write_data_via_virtual_interface @ 0x1053df1a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
@@ -352,7 +353,6 @@ uint32_t send_two_channel_block(int param_1,int param_2,int param_3,int param_4)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "sdfs_driver.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -385,7 +385,6 @@ uint32_t allocate_lens_fw_update_buffer(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "sdfs_driver.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -485,7 +484,6 @@ int __attribute__((noinline, noipa)) init_lens_update_context_1053e40a(uint32_t 
  *   Returns 0 on success with the slot pointer in param_1, or an error code if the table is
  *   full or invalid.
  * @end */
-#include "sdfs_driver.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -542,7 +540,6 @@ int __attribute__((noinline, noipa)) allocate_lens_update_slot(int *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "sdfs_driver.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t find_and_activate_lens_fw_entry(void)

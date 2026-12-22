@@ -4,6 +4,8 @@
 #ifndef K10D_EVENT_HANDLER_STATE_282_H
 #define K10D_EVENT_HANDLER_STATE_282_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void serialize_state_to_buffer(uint32_t param_1,int param_2);

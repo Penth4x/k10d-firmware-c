@@ -4,6 +4,8 @@
 #ifndef K10D_AE_SETTINGS_MGR_277_H
 #define K10D_AE_SETTINGS_MGR_277_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void call_subroutine_with_offset_field_1051d2c8(int param_1, uint32_t);

@@ -5,6 +5,27 @@
 #include "funcs.h"
 #include "display_channel_manager.h"
 #include "console_uart_driver_ops.h"
+#include "gui_text_label_widget.h"
+#include "gui_factory.h"
+#include "ui_screen_base.h"
+#include "gui_container.h"
+#include "shooting_mode_ctx_ops.h"
+#include "shooting_ctrl_ops_a.h"
+#include "shooting_ctrl_ops_b.h"
+#include "object_base.h"
+#include "menu_state_iface.h"
+#include "rtos_event_flag.h"
+#include "rtos_alarm.h"
+#include "camera_settings_mgr.h"
+#include "gui_component.h"
+#include "gui_box.h"
+#include "gui_point.h"
+#include "gui_glyph_text.h"
+#include "rtos_task.h"
+#include "gui_decorator.h"
+#include "gui_item.h"
+#include "gui_size.h"
+#include "console_uart.h"
 
 /* @k10d FUN_103b6408 @ 0x103b6408
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 14 bytes)
@@ -39,13 +60,6 @@ uint32_t cuart_FUN_103b8a7a(int param_1,int param_2,uint32_t param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 051_console_uart_driver (unit names are model-proposed)
  * @end */
-#include "gui_text_label_widget.h"
-#include "gui_factory.h"
-#include "ui_screen_base.h"
-#include "gui_container.h"
-#include "shooting_mode_ctx_ops.h"
-#include "shooting_ctrl_ops_a.h"
-#include "shooting_ctrl_ops_b.h"
 
 void cuart_build_object_tree_with_18_nodes(cls_1056ac8c *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -216,7 +230,6 @@ uint32_t cuart_check_state_and_dispatch_event(cls_1056ac8c *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 051_console_uart_driver (unit names are model-proposed)
  * @end */
-#include "ui_screen_base.h"
 
 uint32_t cuart_clear_flag_and_invoke_virtual_103b7586(cls_10566724 *param_1,int param_2)
 
@@ -237,7 +250,6 @@ uint32_t cuart_clear_flag_and_invoke_virtual_103b7586(cls_10566724 *param_1,int 
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 051_console_uart_driver (unit names are model-proposed)
  * @end */
-#include "ui_screen_base.h"
 
 void cuart_clear_flag_and_invoke_virtual_slot(int param_1)
 
@@ -263,9 +275,6 @@ void cuart_clear_flag_and_invoke_virtual_slot(int param_1)
  * summary:
  *   VERIFIED: stores vtable 0x10566724 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-#include "object_base.h"
-#include "menu_state_iface.h"
-#include "ui_screen_base.h"
 
 void cuart_cls_10566724_delete(cls_10566724 *param_1,uint param_2)
 
@@ -294,7 +303,6 @@ void cuart_cls_10566724_delete(cls_10566724 *param_1,uint param_2)
  *   VERIFIED: heap_alloc(0x60) when NULL; stores vtable 0x10566724; returns param_1
  * @end */
 
-#include "object_base.h"
 uint32_t * cuart_cls_10566724_new(cls_10566724 *_self_p1)
 
 {
@@ -325,8 +333,6 @@ uint32_t * cuart_cls_10566724_new(cls_10566724 *_self_p1)
  * summary:
  *   VERIFIED: stores vtable 0x1056ac8c to *this; heap_free(this) under (param_2 & 1)
  * @end */
-#include "menu_state_iface.h"
-#include "ui_screen_base.h"
 
 void cuart_cls_1056ac8c_delete(cls_1056ac8c *param_1,uint param_2)
 
@@ -422,8 +428,6 @@ cls_1056b154 * cuart_cls_1056b154_new(cls_1056b154 *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x10594c54 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_alarm.h"
 
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
 
@@ -457,8 +461,6 @@ void cuart_cls_10594c54_delete(cls_10594c54 *param_1,uint param_2)
  * summary:
  *   VERIFIED: heap_alloc(0x6c) when NULL; stores vtable 0x10594c54; returns param_1
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_alarm.h"
 
 /* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
 
@@ -501,7 +503,6 @@ cls_1059e128 * cuart_cls_10594c54_new(cls_10594c54 *param_1)
  *   and the meaning of the copied value are not determinable from the available
  *   information.
  * @end */
-#include "camera_settings_mgr.h"
 
 uint32_t cuart_copy_word_from_helper(cls_10594c54 *param_1)
 
@@ -527,10 +528,6 @@ uint32_t cuart_copy_word_from_helper(cls_10594c54 *param_1)
  *   0x198. Finally, it calls ui_screen_set_event_ctx to associate the first object
  *   with the main object.
  * @end */
-#include "gui_factory.h"
-#include "gui_component.h"
-#include "ui_screen_base.h"
-#include "gui_container.h"
 
 void cuart_create_and_register_ten_objects(cls_1056b154 *param_1,uint32_t param_2,void *param_3,void *param_4)
 
@@ -692,8 +689,6 @@ LAB_103b68c6:
  *   also manipulates an object at param_1+8 via ui_screen_request_sync_code4 and
  *   ui_screen_dispatch_state_update.
  * @end */
-#include "gui_box.h"
-#include "ui_screen_base.h"
 
 void cuart_dispatch_event_with_status(int param_1,uint8_t param_2)
 
@@ -740,7 +735,6 @@ void cuart_dispatch_event_with_status(int param_1,uint8_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 051_console_uart_driver (unit names are model-proposed)
  * @end */
-#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x103b6622) overlaps instruction at (ram,0x103b6620)
     */
@@ -873,7 +867,6 @@ LAB_103b6764:
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 051_console_uart_driver (unit names are model-proposed)
  * @end */
-#include "ui_screen_base.h"
 
 void cuart_dispatch_mode_change_event_103b8432(cls_1056ac8c *param_1)
 
@@ -906,7 +899,6 @@ void cuart_dispatch_mode_change_event_103b8432(cls_1056ac8c *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 051_console_uart_driver (unit names are model-proposed)
  * @end */
-#include "ui_screen_base.h"
 
 /* WARNING: Instruction at (ram,0x103b7f56) overlaps instruction at (ram,0x103b7f54)
     */
@@ -1363,8 +1355,6 @@ uint32_t cuart_dispatch_state_transition_103b6492(cls_10566724 *param_1,int para
  *   method, suggesting it is updating a graphical element or status indicator in the
  *   viewfinder.
  * @end */
-#include "gui_point.h"
-#include "ui_screen_base.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -1461,8 +1451,6 @@ void cuart_dispatch_virtual_event_with_flag(int param_1)
  *   passes it to gui_glyph_text_draw before invoking slot 2 with argument 1. The specific subsystem
  *   is not identifiable from the provided callees.
  * @end */
-#include "ui_screen_base.h"
-#include "gui_glyph_text.h"
 
 void cuart_dispatch_virtual_slot_two_103b6fe0(void *param_1)
 
@@ -1548,7 +1536,6 @@ uint32_t cuart_empty_stub_103b8a74(uint32_t param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 051_console_uart_driver (unit names are model-proposed)
  * @end */
-#include "ui_screen_base.h"
 
 void cuart_init_object_and_call_helpers(cls_10566724 *param_1)
 
@@ -1574,9 +1561,6 @@ void cuart_init_object_and_call_helpers(cls_10566724 *param_1)
  *   on the field at offset 0x40. It returns 1. The specific roles of the callees are
  *   unknown, but the pattern suggests initialization or configuration of object members.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_task.h"
-#include "rtos_alarm.h"
 
 uint32_t cuart_init_object_subfields_103b8a18(cls_10594c54 *param_1)
 
@@ -1601,7 +1585,6 @@ uint32_t cuart_init_object_subfields_103b8a18(cls_10594c54 *param_1)
  *   0x56, and uses virtual calls to configure additional state based on these flags and the
  *   result of get_field_at_offset_0x28.
  * @end */
-#include "ui_screen_base.h"
 
 void cuart_initialize_ui_menu_item(cls_10566724 *param_1,uint param_2)
 
@@ -1682,13 +1665,6 @@ void cuart_initialize_ui_menu_item(cls_10566724 *param_1,uint param_2)
  *   and sets specific states via call_helper_and_set_flag_104b7726. Finally, it attaches
  *   the root object to param_1 and invokes virtual methods on several top-level nodes.
  * @end */
-#include "gui_text_label_widget.h"
-#include "gui_box.h"
-#include "gui_decorator.h"
-#include "gui_item.h"
-#include "gui_factory.h"
-#include "ui_screen_base.h"
-#include "gui_container.h"
 
 void cuart_instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint32_t param_3,void *param_4)
 
@@ -2115,7 +2091,6 @@ void cuart_instantiate_object_graph(cls_10566724 *param_1,uint32_t param_2,uint3
  *   get_setting_by_mode_flag_104f08ac are unnamed, so the specific subsystem is not
  *   determinable from the code alone.
  * @end */
-#include "ui_screen_base.h"
 
 void cuart_invoke_virtual_slot_two_103b70ce(void *param_1,int param_2)
 
@@ -2170,7 +2145,6 @@ void cuart_invoke_virtual_slot_two_103b70ce(void *param_1,int param_2)
  *   and the target object is unknown, so the operation is described mechanically as a
  *   double virtual dispatch.
  * @end */
-#include "ui_screen_base.h"
 
 void cuart_invoke_virtual_slot_two_with_flags(int param_1, int param_2)
 
@@ -2208,8 +2182,6 @@ void cuart_invoke_virtual_slot_two_with_flags(int param_1, int param_2)
  *   of the callees are unknown, so the function acts as a conditional gate for retrieving a
  *   value.
  * @end */
-#include "gui_component.h"
-#include "ui_screen_base.h"
 
 uint32_t cuart_register_menu_item_if_enabled_103b69aa(int param_1)
 
@@ -2236,8 +2208,6 @@ uint32_t cuart_register_menu_item_if_enabled_103b69aa(int param_1)
  *   gui_glyph_text_draw. Finally, it performs three virtual calls (slot 2) on the objects returned
  *   by menu_item_register, likely releasing references or decrementing counts.
  * @end */
-#include "ui_screen_base.h"
-#include "gui_glyph_text.h"
 
 void cuart_register_menu_item_with_label_103b85e0(void *param_1)
 
@@ -2282,9 +2252,6 @@ void cuart_register_menu_item_with_label_103b85e0(void *param_1)
  *   free_heap_if_flagged_1045c402. The structure suggests updating two distinct UI regions
  *   or viewports, possibly for a split-screen or dual-status display.
  * @end */
-#include "gui_size.h"
-#include "gui_point.h"
-#include "ui_screen_base.h"
 
 void cuart_render_dual_viewport_panels(void *param_1)
 
@@ -2437,8 +2404,6 @@ uint32_t cuart_return_1_stub_103b8a8a(void)
  *   passes it to gui_glyph_text_draw, and sets the state to 1. Finally, it sets the main object's
  *   state to 1.
  * @end */
-#include "ui_screen_base.h"
-#include "gui_glyph_text.h"
 
 void cuart_set_object_and_three_substates(void *param_1,int param_2)
 
@@ -2506,8 +2471,6 @@ void cuart_set_object_and_three_substates(void *param_1,int param_2)
  *   Stock calls it from t28 (dispatch_state_transition_1039ed80) when the camera finds no card;
  *   the screen is then drawn by t2 through ui_screen_request_sync_set_active / ui_request_dispatch.
  * @end */
-#include "ui_screen_base.h"
-#include "console_uart.h"
 
 /* WARNING: Instruction at (ram,0x103b7bea) overlaps instruction at (ram,0x103b7be8)
     */

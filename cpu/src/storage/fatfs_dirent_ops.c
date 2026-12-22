@@ -17,6 +17,12 @@
  *   argument reordering and delegation.
  * @end */
 #include "fatfs_dir_ops.h"
+#include "fatfs_media_io.h"
+#include "fatfs_transfer_ops.h"
+#include "fatfs_sector_ops.h"
+#include "sdfs_driver.h"
+#include "runtime_lib_ops.h"
+#include "path_str_utils.h"
 
 uint32_t __attribute__((noinline, noipa)) forward_lens_update_request(void *param_1,int param_2,void *param_3)
 
@@ -40,7 +46,6 @@ uint32_t __attribute__((noinline, noipa)) forward_lens_update_request(void *para
  *   operation, passing a calculated offset based on param_2 and the base address at offset
  *   0x34 of param_1. Maps a return code of -5 from the callee to -0x387.
  * @end */
-#include "fatfs_media_io.h"
 
 int __attribute__((noinline, noipa)) validate_and_dispatch_lens_write(void *param_1,uint param_2,uint32_t *param_3,uint32_t *param_4)
 
@@ -79,8 +84,6 @@ int __attribute__((noinline, noipa)) validate_and_dispatch_lens_write(void *para
  *   finalize the operation and updates the output pointer param_4 with the new offset. The
  *   specific device or data type is not identifiable from the code alone.
  * @end */
-#include "fatfs_transfer_ops.h"
-#include "fatfs_sector_ops.h"
 
 int __attribute__((noinline, noipa)) write_block_with_offset_check(void *param_1,uint param_2,int param_3,int *param_4,uint32_t *param_5,
                 uint *param_6)
@@ -127,7 +130,6 @@ int __attribute__((noinline, noipa)) write_block_with_offset_check(void *param_1
  *   error code or success (0) with updated offsets in param_3. The specific subsystem is
  *   not identifiable from the code alone.
  * @end */
-#include "fatfs_dir_ops.h"
 
 /* WARNING: Instruction at (ram,0x105398a8) overlaps instruction at (ram,0x105398a6)
     */
@@ -587,7 +589,6 @@ LAB_10539e00:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_dir_ops.h"
 /* WARNING: Instruction at (ram,0x1053a096) overlaps instruction at (ram,0x1053a094)
     */
 
@@ -1046,7 +1047,6 @@ LAB_1053a646:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "sdfs_driver.h"
 int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
 
 {
@@ -1094,7 +1094,6 @@ int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3)
  *   compute_byte_checksum, and checks a flag at offset 0x1a. Returns 0 on success or a
  *   negative error code with the failing index in param_3.
  * @end */
-#include "runtime_lib_ops.h"
 
 uint32_t __attribute__((noinline, noipa)) validate_block_sequence(void *param_1,uint param_2,uint *param_3)
 
@@ -1165,7 +1164,6 @@ uint32_t __attribute__((noinline, noipa)) validate_block_sequence(void *param_1,
  *   (param_1) into the packet. Sets specific flag bits (0x08 and 0x10) in the packet's
  *   status byte based on bits 0 and 1 of a control word in the source structure.
  * @end */
-#include "path_str_utils.h"
 
 void build_lens_update_packet_1053a8a4(int param_1,void *param_2)
 
@@ -1218,7 +1216,6 @@ void build_lens_update_packet_1053a8a4(int param_1,void *param_2)
  *   context 'lens_firmware_update' and the byte-swapping behavior strongly suggest this is
  *   preparing lens data for communication with the lens CPU.
  * @end */
-#include "path_str_utils.h"
 
 void __attribute__((noinline, noipa)) swap_lens_info_fields(void *param_1,uint param_2,void *param_3)
 
@@ -1278,7 +1275,6 @@ void __attribute__((noinline, noipa)) swap_lens_info_fields(void *param_1,uint p
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "runtime_lib_ops.h"
 void __attribute__((noinline, noipa)) extract_lens_fw_header_fields(int param_1,int param_2,void *param_3)
 
 {

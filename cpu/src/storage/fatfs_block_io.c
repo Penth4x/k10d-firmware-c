@@ -22,6 +22,8 @@
 #include "sdfs_node_pool.h"
 #include "fatfs_dirent_ops.h"
 #include "fatfs_ctx_ops.h"
+#include "sdfs_driver.h"
+#include "runtime_lib_ops.h"
 int fatfs_opendir(uint32_t param_1,int param_2)
 
 {
@@ -109,8 +111,6 @@ int fatfs_opendir(uint32_t param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
-#include "sdfs_node_pool.h"
 /* WARNING: Removing unreachable block (ram,0x1054042a) */
 
 int fatfs_read(uint32_t param_1,int param_2,uint param_3,int *param_4)
@@ -291,7 +291,6 @@ LAB_10540650:
  *   any step, it invokes decrement_lens_update_step and try_primary_then_fallback_loader
  *   for cleanup. The specific subsystem is not identifiable from the pseudocode alone.
  * @end */
-#include "funcs.h"
 
 int fatfs_unlink(char *param_1)
 
@@ -390,8 +389,6 @@ int fatfs_unlink(char *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
-#include "sdfs_driver.h"
 int fatfs_rename(uint32_t param_1,uint32_t param_2)
 
 {
@@ -636,7 +633,6 @@ LAB_10540d26:
  *   allocate_and_link_event_node_105382e4 and decrement_lens_update_step for resource
  *   setup/teardown. Returns 0 on success or negative error codes.
  * @end */
-#include "funcs.h"
 
 int fatfs_raw_set_cwd(void *param_1,uint param_2)
 
@@ -680,7 +676,6 @@ int fatfs_raw_set_cwd(void *param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
 /* WARNING: Removing unreachable block (ram,0x105410f0) */
 
 int fatfs_raw_get_cwd(void *param_1,int param_2)
@@ -745,8 +740,6 @@ int fatfs_raw_get_cwd(void *param_1,int param_2)
  *   it calls fill_byte_array to initialize the buffer (likely zeroing it) and returns 0.
  *   This is part of the lens firmware update module.
  * @end */
-#include "funcs.h"
-#include "sdfs_driver.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -783,7 +776,6 @@ int fatfs_mount(void)
  *   finalize. The module context suggests lens-related operations, but the specific
  *   'firmware' role is not verifiable from the code alone.
  * @end */
-#include "funcs.h"
 
 int fatfs_process_buffer_with_status_check(char *param_1,void *param_2)
 
@@ -857,7 +849,6 @@ int fatfs_process_buffer_with_status_check(char *param_1,void *param_2)
  *   No strings or verified callee names in this function indicate a specific camera
  *   subsystem.
  * @end */
-#include "funcs.h"
 
 int fatfs_sync(void *param_1)
 
@@ -886,7 +877,6 @@ int fatfs_sync(void *param_1)
  *   callees are unnamed, so the specific subsystem is not determinable from this function
  *   alone.
  * @end */
-#include "funcs.h"
 
 int fatfs_start_update_if_flag_clear(void *param_1)
 
@@ -920,9 +910,6 @@ int fatfs_start_update_if_flag_clear(void *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
-#include "sdfs_node_pool.h"
-#include "sdfs_driver.h"
 /* WARNING: Instruction at (ram,0x10541c1c) overlaps instruction at (ram,0x10541c1a)
     */
 
@@ -1255,9 +1242,6 @@ LAB_10542112:
  *   state (dispatch_lens_fw_update_step_1053d138) and frees the buffer
  *   (fatfs_pool_free).
  * @end */
-#include "funcs.h"
-#include "sdfs_driver.h"
-#include "runtime_lib_ops.h"
 
 int fatfs_transfer_data_blocks_with_checksum(int param_1,uint param_2,uint param_3,void *param_4,int *param_5)
 

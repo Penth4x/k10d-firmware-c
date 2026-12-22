@@ -4,6 +4,8 @@
 #ifndef K10D_EVENT_QUEUE_MGR_285_H
 #define K10D_EVENT_QUEUE_MGR_285_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 uint compute_and_dispatch_metering_zone(int param_1,int param_2,int param_3,int param_4,int param_5,short param_6,

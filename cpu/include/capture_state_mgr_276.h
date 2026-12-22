@@ -4,6 +4,8 @@
 #ifndef K10D_CAPTURE_STATE_MGR_276_H
 #define K10D_CAPTURE_STATE_MGR_276_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void copy_struct_field_at_offset(int param_1,int param_2);

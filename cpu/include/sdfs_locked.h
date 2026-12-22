@@ -7,6 +7,8 @@
 #ifndef SDFS_LOCKED_H
 #define SDFS_LOCKED_H
 
+#include "structs.h"
+
 #include <stddef.h>
 #include <stdint.h>
 #include "frv_intrinsics.h"

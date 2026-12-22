@@ -8,6 +8,13 @@
 #include "fatfs_dir_ops.h"
 #include "fatfs_dirent_ops.h"
 #include "fatfs_ctx_ops.h"
+#include "sdfs_node_pool.h"
+#include "fatfs_table_ops.h"
+#include "fatfs_node_ops.h"
+#include "fatfs_block_io.h"
+#include "sdfs_driver.h"
+#include "runtime_lib_ops.h"
+#include "fatfs_media_io.h"
 
 /* @k10d check_lens_update_status @ 0x10540162
  * name: unnamed (no name assigned (model abstained or not yet seen))
@@ -38,7 +45,6 @@ uint32_t check_lens_update_status(void *param_1,void *param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "sdfs_node_pool.h"
 int validate_and_dispatch_update_request(uint32_t param_1,int param_2)
 
 {
@@ -266,9 +272,6 @@ int run_seven_step_operation_sequence(char *param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_table_ops.h"
-#include "fatfs_node_ops.h"
-#include "sdfs_node_pool.h"
 int populate_lens_info_struct(void *param_1,uint32_t *param_2)
 
 {
@@ -336,8 +339,6 @@ int populate_lens_info_struct(void *param_1,uint32_t *param_2)
  *   module context.
  * note: unreferenced in stock (no call, no ldi:32, no 32-bit pointer anywhere in the image)
  * @end */
-#include "sdfs_node_pool.h"
-#include "fatfs_block_io.h"
 
 int dispatch_lens_fw_update_step_10541460(uint32_t param_1)
 
@@ -364,8 +365,6 @@ int dispatch_lens_fw_update_step_10541460(uint32_t param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "fatfs_node_ops.h"
-#include "sdfs_driver.h"
 int write_data_block_to_device(uint32_t param_1,uint param_2,uint *param_3)
 
 {
@@ -625,8 +624,6 @@ code_r0x10541a40:
  *   codes, it retries up to two times. It updates progress pointers in param_5 and param_6
  *   and calls dispatch_lens_fw_update_step_1053d138 on failure to reset state.
  * @end */
-#include "fatfs_node_ops.h"
-#include "runtime_lib_ops.h"
 
 /* WARNING: Instruction at (ram,0x10542200) overlaps instruction at (ram,0x105421fe)
     */
@@ -774,8 +771,6 @@ code_r0x10542506:
  *   and returns 0; on failure, it calls clear_lens_update_entry for cleanup and returns the
  *   error code.
  * @end */
-#include "fatfs_node_ops.h"
-#include "runtime_lib_ops.h"
 
 int __attribute__((noinline, noipa)) transmit_data_block_with_retry(void *param_1,int param_2,uint param_3,int *param_4)
 
@@ -846,7 +841,6 @@ LAB_1054262a:
  *   specific flag bit is set, it calls send_two_word_command_pair. The buffer is freed via
  *   fatfs_pool_free upon exit.
  * @end */
-#include "sdfs_driver.h"
 
 int fetch_and_verify_buffer_entry(void *param_1,uint param_2,uint param_3,uint *param_4)
 
@@ -925,7 +919,6 @@ LAB_1054274c:
  *   The buffer is freed via fatfs_pool_free on exit. No firmware-specific
  *   strings or verified names appear in this function itself.
  * @end */
-#include "sdfs_driver.h"
 
 int write_matching_entry_field(void *param_1,int param_2,uint param_3,uint param_4)
 
@@ -995,7 +988,6 @@ LAB_1054283c:
  *   pointer in param_1+0x6c, and calls clear_lens_fw_update_info to initialize the update
  *   state. Returns 0 on success or -12 (0xfffffff4) on allocation failure.
  * @end */
-#include "sdfs_driver.h"
 
 uint32_t allocate_lens_update_context(void *param_1)
 
@@ -1041,7 +1033,6 @@ uint32_t allocate_lens_update_context(void *param_1)
  *   Finally, it nulls out the pointer at offset 0x6c to prevent double-free. The module
  *   context indicates this is part of the lens firmware update process.
  * @end */
-#include "sdfs_driver.h"
 
 uint32_t free_lens_fw_update_buffers(void *param_1)
 
@@ -1093,7 +1084,6 @@ void __attribute__((noinline, noipa)) clear_lens_fw_update_info(int param_1)
  *   Finally, it stores the descriptor pointer in *param_3 and returns 0, or -999 if the
  *   index is invalid.
  * @end */
-#include "fatfs_media_io.h"
 
 int __attribute__((noinline, noipa)) lens_fw_get_block_ptr(void *param_1,uint param_2,int *param_3)
 

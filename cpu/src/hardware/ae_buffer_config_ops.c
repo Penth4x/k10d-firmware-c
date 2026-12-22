@@ -28,6 +28,8 @@
  *   via mempool_release_block.
  * @end */
 #include "rtos_heap_pool.h"
+#include "rtos_event_flag.h"
+#include "rtos_msg_task.h"
 
 void aebuf_allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
 
@@ -104,9 +106,6 @@ void aebuf_allocate_and_configure_buffer_104f6c38(int param_1,int *param_2)
  *   the allocated buffers. Finally, it releases both memory blocks and calls a virtual
  *   method on a class instance.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_heap_pool.h"
-#include "rtos_msg_task.h"
 
 /* WARNING: Instruction at (ram,0x104f6312) overlaps instruction at (ram,0x104f6310)
     */
@@ -480,7 +479,6 @@ void aebuf_allocate_and_configure_image_buffers(int param_1,void *param_2,int pa
  *   releases all three blocks via mempool_release_block. On allocation failure, it releases
  *   any blocks that were successfully obtained.
  * @end */
-#include "rtos_heap_pool.h"
 
 void aebuf_allocate_and_dispatch_three_blocks(int param_1,int param_2,int param_3)
 
@@ -682,10 +680,6 @@ void aebuf_compute_scaled_pair_and_call(int param_1,int param_2,uint param_3)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 260_ae_ev_offset_config (unit names are model-proposed)
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_heap_pool.h"
-#include "rtos_msg_task.h"
-#include "ae_ev_offset_control_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

@@ -6,6 +6,7 @@
 #include "fatfs_node_ops.h"
 #include "fatfs_sector_ops.h"
 #include "fatfs_dir_ops.h"
+#include "sdfs_driver.h"
 
 /* @k10d dispatch_lens_update_step @ 0x1053d32c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
@@ -60,7 +61,6 @@ int dispatch_lens_update_step(int param_1,uint param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "sdfs_driver.h"
 int read_data_into_buffer(int param_1,int param_2)
 
 {
@@ -766,7 +766,6 @@ int process_block_range(void *param_1)
  *   passed in param_1. Returns 0 on success or -12 (0xfffffff4) on allocation failure. The
  *   module context indicates this is part of the lens firmware update process.
  * @end */
-#include "sdfs_driver.h"
 
 uint32_t allocate_lens_update_buffer_1053dc86(void *ctx)
 
@@ -798,7 +797,6 @@ uint32_t allocate_lens_update_buffer_1053dc86(void *ctx)
  *   held by the lens firmware update module. The specific nature of the resource at 0x70 is
  *   not revealed by the callee name.
  * @end */
-#include "sdfs_driver.h"
 
 uint32_t release_lens_update_resource(void *ctx)
 

@@ -4,6 +4,8 @@
 #ifndef K10D_MODULE_SETTINGS_MGR_243_H
 #define K10D_MODULE_SETTINGS_MGR_243_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 uint32_t thunk_FUN_104d105a_104d0e00(void);

@@ -22,6 +22,9 @@
 #include "path_str_utils.h"
 #include "fatfs_dirent_ops.h"
 #include "fatfs_ctx_ops.h"
+#include "sdfs_node_pool.h"
+#include "fatfs_block_io.h"
+#include "sdfs_driver.h"
 int __attribute__((noinline)) fatfs_sync_handle(char *param_1)
 
 {
@@ -84,8 +87,6 @@ int __attribute__((noinline)) fatfs_sync_handle(char *param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
-#include "sdfs_node_pool.h"
 int fatfs_stat_handle(uint32_t param_1,int param_2)
 
 {
@@ -146,8 +147,6 @@ int fatfs_stat_handle(uint32_t param_1,int param_2)
  *   the output pointer and returns 0. The specific subsystem or data type is not
  *   determinable from the pseudocode alone.
  * @end */
-#include "funcs.h"
-#include "fatfs_block_io.h"
 
 int __attribute__((noinline)) fatfs_get_attr(char *param_1,uint8_t *param_2)
 
@@ -181,8 +180,6 @@ int __attribute__((noinline)) fatfs_get_attr(char *param_1,uint8_t *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
-#include "path_str_utils.h"
 int __attribute__((noinline)) fatfs_truncate(void *param_1,uint8_t *param_2,int param_3)
 
 {
@@ -229,7 +226,6 @@ int __attribute__((noinline)) fatfs_truncate(void *param_1,uint8_t *param_2,int 
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
 int fatfs_unmount_vol(void *param_1)
 
 {
@@ -263,7 +259,6 @@ int fatfs_unmount_vol(void *param_1)
  *   pointer at 0x1053db52 with the local structure and param_4. Returns a pair of pointers
  *   or error codes.
  * @end */
-#include "funcs.h"
 
 int fatfs_get_free_space(void *param_1,uint32_t *param_2,int *param_3,int param_4)
 
@@ -307,7 +302,6 @@ int fatfs_get_free_space(void *param_1,uint32_t *param_2,int *param_3,int param_
  *   count_string_bytes. Error codes -2 and -0x32a result in an empty string and success
  *   return.
  * @end */
-#include "funcs.h"
 
 /* WARNING: Removing unreachable block (ram,0x1053f5f0) */
 /* WARNING: Removing unreachable block (ram,0x1053f660) */
@@ -368,8 +362,6 @@ int fatfs_format_drive(void *param_1,char *param_2)
  *   it calls process_block_range to finalize the operation. On success, it updates the
  *   state to 0x01; on failure, it calls init_lens_update_context_10537c34 to clean up.
  * @end */
-#include "funcs.h"
-#include "path_str_utils.h"
 
 int __attribute__((noinline)) fatfs_mount_drive_slot(char *name_str, void *payload_src, int record_word)
 
@@ -409,8 +401,6 @@ int __attribute__((noinline)) fatfs_mount_drive_slot(char *name_str, void *paylo
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
-#include "sdfs_node_pool.h"
 /* WARNING: Removing unreachable block (ram,0x1053f790) */
 
 int __attribute__((noinline)) fatfs_seek(uint32_t param_1,uint param_2,ushort param_3,int *param_4)
@@ -504,8 +494,6 @@ LAB_1053f8c8:
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
-#include "sdfs_driver.h"
 int fatfs_mkdir(uint32_t param_1, uint32_t param_x1)
 
 {
@@ -625,7 +613,6 @@ int fatfs_mkdir(uint32_t param_1, uint32_t param_x1)
  *   returns the block ID in *param_5. It also writes byte-swapped values to the 0x80014a00
  *   region, likely updating status indicators.
  * @end */
-#include "funcs.h"
 
 int __attribute__((noinline)) fatfs_send_lens_command_block(void *param_1,int param_2,int param_3,uint param_4,uint *param_5)
 
@@ -716,9 +703,6 @@ int __attribute__((noinline)) fatfs_send_lens_command_block(void *param_1,int pa
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "funcs.h"
-#include "sdfs_node_pool.h"
-#include "sdfs_driver.h"
 /* WARNING: Instruction at (ram,0x1053fdc0) overlaps instruction at (ram,0x1053fdbe)
     */
 

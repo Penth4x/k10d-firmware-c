@@ -4,6 +4,8 @@
 #ifndef K10D_SETTINGS_MGR_275_H
 #define K10D_SETTINGS_MGR_275_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void compute_and_dispatch_pixel_offset(cls_105d6afc *param_1, uint32_t, uint32_t);

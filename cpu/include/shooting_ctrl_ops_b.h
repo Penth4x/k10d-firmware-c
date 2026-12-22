@@ -1,6 +1,8 @@
 #ifndef K10D_SHOOTING_CTRL_OPS_B_H
 #define K10D_SHOOTING_CTRL_OPS_B_H
 
+#include "frv_intrinsics.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

@@ -2,6 +2,8 @@
 #ifndef K10D_AE_EXPOSURE_TABLE_HELPER_H
 #define K10D_AE_EXPOSURE_TABLE_HELPER_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 /* Remaining module declarations moved verbatim from cpu/include/funcs.h */

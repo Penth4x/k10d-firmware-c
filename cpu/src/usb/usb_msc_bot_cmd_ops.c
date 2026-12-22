@@ -18,6 +18,7 @@
  *   process, likely triggering a specific update step or status notification.
  * @end */
 #include "sys_param_mgr.h"
+#include "scsi_cdb_base.h"
 
 void usbot_dispatch_sysparam_record(int param_1)
 
@@ -47,8 +48,6 @@ void usbot_dispatch_sysparam_record(int param_1)
  *   init_object_with_buffer_and_callback_104af018 with the selected entry and other
  *   parameters from the object.
  * @end */
-#include "sys_param_mgr.h"
-#include "scsi_cdb_base.h"
 
 int usbot_dispatch_cdb_command(uint32_t *param_1,int param_2)
 
@@ -102,7 +101,6 @@ int usbot_dispatch_cdb_command(uint32_t *param_1,int param_2)
  *   r4. The caller is check_and_handle_status in the lens_firmware_update module, but the
  *   callee's role is unknown, so the specific lens-update operation cannot be determined.
  * @end */
-#include "scsi_cdb_base.h"
 
 uint32_t usbot_on_data_done(int param_1,int r5_in)
 
@@ -121,7 +119,6 @@ uint32_t usbot_on_data_done(int param_1,int r5_in)
  *   virtual slot 2 of the object at param_1+0xc, passing the constructed packet data. This
  *   fits the lens_firmware_update module context.
  * @end */
-#include "sys_param_mgr.h"
 
 void usbot_store_and_dispatch_sysparam(int param_1)
 

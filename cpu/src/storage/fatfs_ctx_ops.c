@@ -17,6 +17,9 @@
  *   unnamed, so the specific subsystem role is not determinable from this code alone.
  * @end */
 #include "fatfs_node_ops.h"
+#include "sdfs_driver.h"
+#include "sdfs_node_pool.h"
+#include "fatfs_dir_ops.h"
 
 int try_primary_then_fallback_loader(void *param_1)
 
@@ -42,7 +45,6 @@ int try_primary_then_fallback_loader(void *param_1)
  *   param_1. Returns 0 on success or -12 (0xfffffff4) on allocation failure. The module
  *   context indicates this is part of the lens firmware update subsystem.
  * @end */
-#include "sdfs_driver.h"
 
 uint32_t alloc_lens_fw_update_ctx(void *param_1)
 
@@ -73,8 +75,6 @@ uint32_t alloc_lens_fw_update_ctx(void *param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "sdfs_node_pool.h"
-#include "sdfs_driver.h"
 
 uint32_t free_lens_update_lists(void *param_1)
 
@@ -120,7 +120,6 @@ uint32_t free_lens_update_lists(void *param_1)
  *   0x18, and the node's offset 0x08. On success, it sets the node's flag to 1. The loop
  *   continues until the list is empty or an error is returned.
  * @end */
-#include "fatfs_dir_ops.h"
 
 int __attribute__((noinline, noipa)) process_unhandled_list_entries(void *param_1)
 
@@ -158,7 +157,6 @@ int __attribute__((noinline, noipa)) process_unhandled_list_entries(void *param_
  *   increments a specific 16-bit counter within the node based on the event type (param_2),
  *   which ranges from 1 to 0x1e.
  * @end */
-#include "sdfs_driver.h"
 
 /* WARNING: Instruction at (ram,0x10538476) overlaps instruction at (ram,0x10538474)
     */
@@ -442,8 +440,6 @@ uint32_t FUN_105385ea(int param_1,int param_2,int *param_3,int *param_4)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 294_runtime_lib_fatfs_lens_update (unit names are model-proposed)
  * @end */
-#include "sdfs_node_pool.h"
-#include "sdfs_driver.h"
 
 /* WARNING: Instruction at (ram,0x10538770) overlaps instruction at (ram,0x1053876e)
     */

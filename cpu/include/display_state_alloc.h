@@ -5,6 +5,8 @@
 #ifndef K10D_DISPLAY_STATE_ALLOC_H
 #define K10D_DISPLAY_STATE_ALLOC_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 _Static_assert(sizeof(cls_105f9250) == 0x254, "cls_105f9250 size matches ctor 0x10527b78");

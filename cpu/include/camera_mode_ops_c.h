@@ -1,6 +1,9 @@
 #ifndef K10D_CAMERA_MODE_OPS_C_H
 #define K10D_CAMERA_MODE_OPS_C_H
 
+#include "frv_intrinsics.h"
+#include "structs.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

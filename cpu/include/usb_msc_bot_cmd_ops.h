@@ -1,6 +1,8 @@
 #ifndef K10D_USB_MSC_BOT_CMD_OPS_H
 #define K10D_USB_MSC_BOT_CMD_OPS_H
 
+#include "frv_intrinsics.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

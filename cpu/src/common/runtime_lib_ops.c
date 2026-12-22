@@ -4,6 +4,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "runtime_lib_ops.h"
+#include "path_str_utils.h"
 
 /* @k10d rt_abs_int @ 0x10546eaa
  * name: model (proposed by the local model from the decompile, confidence 0.95)
@@ -676,7 +677,6 @@ uint32_t rt_validate_ascii_char(int param_1)
  *   but the specific role of this string manipulation is unclear without more context on
  *   the buffer contents.
  * @end */
-#include "path_str_utils.h"
 
 void rt_append_dot_to_buffer(void *param_1,void *param_2)
 

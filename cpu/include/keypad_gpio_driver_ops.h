@@ -1,6 +1,9 @@
 #ifndef K10D_KEYPAD_GPIO_DRIVER_OPS_H
 #define K10D_KEYPAD_GPIO_DRIVER_OPS_H
 
+#include "frv_intrinsics.h"
+#include "structs.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

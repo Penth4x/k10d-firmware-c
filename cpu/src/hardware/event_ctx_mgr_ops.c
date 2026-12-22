@@ -12,6 +12,12 @@
 #include "event_ctx_mgr_ops.h"
 #include "mode_event_ops.h"
 #include "event_state_router.h"
+#include "rtos_event_flag.h"
+#include "rtos_semaphore.h"
+#include "event_context_ops.h"
+#include "top_lcd_ctrl.h"
+#include "img_pipeline_subsys_mgr.h"
+#include "key_record.h"
 
 /* @k10d FUN_10432dce @ 0x10432dce
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 14 bytes)
@@ -52,7 +58,6 @@ uint32_t ecm_FUN_10432df0(int param_1)
  *   field at offset 0x7c is not determinable from the provided context.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 bool ecm_check_bit2_of_field_at_offset_0x7c(void *param_1)
@@ -80,7 +85,6 @@ bool ecm_check_bit2_of_field_at_offset_0x7c(void *param_1)
  *   returns false, otherwise it returns the result of the first call.
  * @end */
 
-#include "rtos_event_flag.h"
 bool ecm_check_buffer_flag_bit6(void *param_1,int param_2)
 
 {
@@ -133,7 +137,6 @@ uint32_t ecm_check_two_byte_flags_clear(int param_1)
  *   returns 0; in all other cases it returns 1. The specific roles of the two callee
  *   functions and the object fields are not determinable from the provided information.
  * @end */
-#include "rtos_semaphore.h"
 
 uint32_t ecm_check_two_conditions_on_object(void *param_1)
 
@@ -164,7 +167,6 @@ uint32_t ecm_check_two_conditions_on_object(void *param_1)
  *   param_1; if this fails, destroys the sub-objects and frees the memory. Returns the
  *   semaphore acquisition status.
  * @end */
-#include "rtos_semaphore.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -215,7 +217,6 @@ int ecm_clone_object_with_sem_guard(int param_1,void *param_2)
  *   ec_set_byte_at_offset_0xc). Finally, it stores a pointer to param_1+0x20 at param_2+0x28.
  *   The specific camera subsystem is not identifiable from the available callee names.
  * @end */
-#include "event_context_ops.h"
 
 void ecm_copy_five_values_between_objects(int param_1,void *param_2)
 
@@ -255,8 +256,6 @@ void ecm_copy_five_values_between_objects(int param_1,void *param_2)
  *   semaphore upon completion. The specific data being copied is not identifiable from the
  *   pseudocode alone.
  * @end */
-#include "rtos_semaphore.h"
-#include "event_context_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -354,9 +353,6 @@ uint32_t ecm_dispatch_param_three_action(int param_1,void *param_2,int param_3)
  *   it sets it to 1 and calls set_flg_obj on param_1+0x7c. Finally, it signals the
  *   semaphore. The structure suggests an event or data queue update with synchronization.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_semaphore.h"
-#include "event_context_ops.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -409,7 +405,6 @@ void ecm_ec_event_enqueue(int param_1,int param_2)
  *   from the pseudocode alone.
  * @end */
 
-#include "rtos_event_flag.h"
 void ecm_ec_post_evt_0x10(int param_1)
 
 {
@@ -421,7 +416,6 @@ void ecm_ec_post_evt_0x10(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 117_event_context_manager (unit names are model-proposed)
  * @end */
-#include "top_lcd_ctrl.h"
 
 void ecm_execute_power_off_sequence_1043274e(void *param_1)
 
@@ -450,7 +444,6 @@ void ecm_execute_power_off_sequence_1043274e(void *param_1)
  *   enters an infinite loop calling check_kernel_call_success_10459fea(500) and
  *   forward_three_struct_fields, likely to put the system into a low-power state.
  * @end */
-#include "top_lcd_ctrl.h"
 
 uint32_t ecm_execute_power_off_sequence_10432a9c(void *param_1,int param_2)
 
@@ -520,7 +513,6 @@ uint32_t ecm_execute_power_off_sequence_10432a9c(void *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 117_event_context_manager (unit names are model-proposed)
  * @end */
-#include "img_pipeline_subsys_mgr.h"
 
 void ecm_invoke_virtual_method_with_id(uint32_t param_x0)
 
@@ -544,7 +536,6 @@ void ecm_invoke_virtual_method_with_id(uint32_t param_x0)
  *   VERIFIED: d313: flag_setters.py (r5=0x200 on obj+0x7c); runs when 'B' is injected
  * @end */
 
-#include "rtos_event_flag.h"
 void ecm_mode_ctrl_on_status_b(int param_1)
 
 {
@@ -562,7 +553,6 @@ void ecm_mode_ctrl_on_status_b(int param_1)
  *   after the model sends 'H'
  * @end */
 
-#include "rtos_event_flag.h"
 void ecm_mode_ctrl_on_status_h_10432030(int param_1)
 
 {
@@ -585,9 +575,6 @@ void ecm_mode_ctrl_on_status_h_10432030(int param_1)
  *   calls set_flg_obj and clone_object_with_sem_guard. The caller mode_ctrl_on_event
  *   identifies this as the handler for event 0xa0009 ('H' status).
  * @end */
-#include "rtos_event_flag.h"
-#include "top_lcd_ctrl.h"
-#include "event_context_ops.h"
 
 void ecm_mode_ctrl_on_status_h_104329b0(int param_1,void *param_2)
 
@@ -632,8 +619,6 @@ void ecm_mode_ctrl_on_status_h_104329b0(int param_1,void *param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 117_event_context_manager (unit names are model-proposed)
  * @end */
-#include "img_pipeline_subsys_mgr.h"
-#include "key_record.h"
 
 uint32_t ecm_poll_event_until_clear(void *param_1,int param_2)
 
@@ -688,10 +673,6 @@ uint32_t ecm_poll_event_until_clear(void *param_1,int param_2)
  *   and other display functions. Finally, it cleans up the temporary objects and unlocks
  *   the mode control.
  * @end */
-#include "rtos_event_flag.h"
-#include "top_lcd_ctrl.h"
-#include "key_record.h"
-#include "event_context_ops.h"
 
 /* WARNING: Instruction at (ram,0x1043225c) overlaps instruction at (ram,0x1043225a)
     */
@@ -925,7 +906,6 @@ code_r0x104326a8:
  *   eventflag_wai_flg and the specific status register at offset 0x7c are unknown.
  * @end */
 
-#include "rtos_event_flag.h"
 bool ecm_query_status_flag_0x400(void *param_1,int param_2)
 
 {
@@ -973,7 +953,6 @@ void ecm_set_flag_and_call_two_helpers_10432c64(int param_1)
  *   acts as a simple conditional setter for a field within a structure or memory block.
  * @end */
 
-#include "rtos_event_flag.h"
 void ecm_set_flag_at_offset_0x7c_1043209a(void *param_1,int param_2)
 
 {
@@ -1037,7 +1016,6 @@ void ecm_store_value_at_offset_0x3c(void *param_1,uint32_t param_2)
  * unit: 117_event_context_manager (unit names are model-proposed)
  * @end */
 
-#include "rtos_event_flag.h"
 bool ecm_wait_for_flag_and_clear(void *param_1,int param_2)
 
 {
@@ -1060,7 +1038,6 @@ bool ecm_wait_for_flag_and_clear(void *param_1,int param_2)
  * unit: 117_event_context_manager (unit names are model-proposed)
  * @end */
 
-#include "rtos_event_flag.h"
 bool ecm_wait_for_flag_then_clear_10431fa6(void *param_1,int param_2)
 
 {

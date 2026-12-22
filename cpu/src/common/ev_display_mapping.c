@@ -80,9 +80,6 @@ uint32_t ev_map_code_to_value(uint32_t unused_first, uint32_t input_code)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint32_t ev_map_index_to_offset_1045a954(uint32_t unused,int enabled,uint32_t index)
 
@@ -129,9 +126,6 @@ uint32_t ev_map_index_to_offset_1045a954(uint32_t unused,int enabled,uint32_t in
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint ev_lookup_or_compute_index(uint32_t first_param,uint expected_field_a,uint expected_field_b,uint table_stride_mode,byte max_index)
 
@@ -247,9 +241,6 @@ uint ev_lookup_or_compute_index(uint32_t first_param,uint expected_field_a,uint 
  *   add_two_64_bit_integers, normalize_fixed_point_value_105448ac) to compute a fallback
  *   value, which is then clamped to the range 0-127 and adjusted based on param_4.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint ev_find_exposure_value_index(uint32_t unused_arg, short ev_num, int ev_den, uint table_mode)
 
@@ -338,9 +329,6 @@ uint ev_find_exposure_value_index(uint32_t unused_arg, short ev_num, int ev_den,
  *   the global data block starting at 0x105a4676. It ignores param_1 entirely. The role of
  *   the data table is unknown, and no callees are present to provide context.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint8_t ev_read_byte_from_rodata_table(uint32_t unused,int table_index)
 
@@ -353,9 +341,6 @@ uint8_t ev_read_byte_from_rodata_table(uint32_t unused,int table_index)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint ev_lookup_aperture_value_index(uint32_t aperture_code, uint numerator, int denominator,
                                  uint table_id, char direct_return_flag, byte direct_return_value)
@@ -482,9 +467,6 @@ uint ev_lookup_aperture_value_index(uint32_t aperture_code, uint numerator, int 
  *   lower 4 bits of an intermediate value (normalize_fixed_point_value_105448ac) if the
  *   result is in the range [0x20, 0x40).
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint ev_map_keycode_to_index(uint32_t unused_first_arg,uint raw_keycode)
 
@@ -545,9 +527,6 @@ uint ev_map_keycode_to_index(uint32_t unused_first_arg,uint raw_keycode)
  *   value. The specific role of the helper is unknown, so the operation is described
  *   mechanically as a complement calculation.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint ev_compute_complement_of_helper_result(uint32_t arg1, short arg2, int arg3, uint arg4)
 {
@@ -565,9 +544,6 @@ uint ev_compute_complement_of_helper_result(uint32_t arg1, short arg2, int arg3,
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 uint32_t ev_return_3_stub_1045b05a(void)
 
 {
@@ -579,9 +555,6 @@ uint32_t ev_return_3_stub_1045b05a(void)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint32_t ev_map_index_to_code_value(uint32_t unused_ctx, uint32_t ev_index)
 
@@ -642,9 +615,6 @@ uint32_t ev_map_index_to_code_value(uint32_t unused_ctx, uint32_t ev_index)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 uint32_t ev_FUN_1045b0aa(uint32_t param_1,uint32_t param_2)
 
 {
@@ -711,9 +681,6 @@ uint32_t ev_FUN_1045b0aa(uint32_t param_1,uint32_t param_2)
  *   parameter is unused. Without context on what these codes represent, the specific domain
  *   role is unclear.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint32_t ev_map_event_code_to_value(uint32_t unused_event_context, uint32_t event_code)
 
@@ -762,9 +729,6 @@ uint32_t ev_map_event_code_to_value(uint32_t unused_event_context, uint32_t even
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint32_t ev_map_mode_code_to_index_1045b126(uint32_t ignored_current_index, uint32_t mode_code)
 {
@@ -828,9 +792,6 @@ uint32_t ev_map_mode_code_to_index_1045b126(uint32_t ignored_current_index, uint
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 uint32_t ev_FUN_1045b164(uint32_t param_1,uint32_t param_2)
 
 {
@@ -867,9 +828,6 @@ uint32_t ev_FUN_1045b164(uint32_t param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint ev_quantize_exposure_value(uint32_t unused_arg,uint ev_num,uint ev_den,uint ev_mode)
 
@@ -972,9 +930,6 @@ uint ev_quantize_exposure_value(uint32_t unused_arg,uint ev_num,uint ev_den,uint
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 uint32_t ev_FUN_1045b18e(uint32_t param_1,uint32_t param_2)
 
 {
@@ -1015,9 +970,6 @@ uint32_t ev_FUN_1045b18e(uint32_t param_1,uint32_t param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint8_t ev_read_byte_from_table_1045b3a0(uint32_t unused_arg,int byte_index)
 {
@@ -1030,9 +982,6 @@ uint8_t ev_read_byte_from_table_1045b3a0(uint32_t unused_arg,int byte_index)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint32_t ev_map_mode_index_to_code_1045b3aa(uint32_t unused_first_arg,
                                          uint32_t mode_index,
@@ -1082,10 +1031,6 @@ uint32_t ev_map_mode_index_to_code_1045b3aa(uint32_t unused_first_arg,
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 128_ev_display_mapping (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "runtime_lib_ops.h"
 
 uint32_t ev_map_mode_code_to_index_1045b3e8(uint32_t mode_code, uint32_t mode_code_lo, uint32_t sub_mode_code)
 

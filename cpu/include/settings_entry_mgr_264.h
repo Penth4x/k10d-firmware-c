@@ -4,6 +4,8 @@
 #ifndef K10D_SETTINGS_ENTRY_MGR_264_H
 #define K10D_SETTINGS_ENTRY_MGR_264_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 uint32_t * cls_105d4c70_new(uint32_t *param_1);

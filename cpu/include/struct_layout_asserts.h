@@ -1,6 +1,9 @@
 /* Layout asserts for Batch 2a struct width fixes (all 9 structs). */
 #ifndef STRUCT_LAYOUT_ASSERTS_H
 #define STRUCT_LAYOUT_ASSERTS_H
+
+#include "frv_intrinsics.h"
+#include "structs.h"
 #include <stddef.h>
 
 _Static_assert(sizeof(cls_10558104) == 0x700, "sizeof(cls_10558104)");

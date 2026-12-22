@@ -1,6 +1,9 @@
 #ifndef K10D_AE_EV_OFFSET_CONTROL_OPS_H
 #define K10D_AE_EV_OFFSET_CONTROL_OPS_H
 
+#include "frv_intrinsics.h"
+#include "structs.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

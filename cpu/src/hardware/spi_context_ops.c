@@ -20,6 +20,7 @@
  * @end */
 
 #include "rtos_event_flag.h"
+#include "cpucom_poll_timeout.h"
 /* WARNING: Struct "cls_105d5104": ignoring multiple overlapping fields */
 
 uint32_t spc_dispatch_event_to_subobject(cls_105d5104 *param_1,int param_2,uint32_t param_3)
@@ -107,7 +108,6 @@ uint32_t spc_empty_stub_10506c34(uint32_t param_x0)
  *   cleanup or deinitialization routine for a component embedded within a larger structure.
  *   No camera-specific subsystem is identifiable from the available information.
  * @end */
-#include "cpucom_poll_timeout.h"
 
 void spc_release_object_at_offset_0x18_10506bda(int param_1)
 
@@ -122,7 +122,6 @@ void spc_release_object_at_offset_0x18_10506bda(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 268_spi_context_manager (unit names are model-proposed)
  * @end */
-#include "cpucom_poll_timeout.h"
 
 void spc_release_object_at_offset_0x18_10506c0c(int param_1)
 
@@ -135,7 +134,6 @@ void spc_release_object_at_offset_0x18_10506c0c(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 268_spi_context_manager (unit names are model-proposed)
  * @end */
-#include "cpucom_poll_timeout.h"
 
 void spc_release_object_at_offset_0x18_10506c1e(int param_1)
 
@@ -148,7 +146,6 @@ void spc_release_object_at_offset_0x18_10506c1e(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 268_spi_context_manager (unit names are model-proposed)
  * @end */
-#include "cpucom_poll_timeout.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

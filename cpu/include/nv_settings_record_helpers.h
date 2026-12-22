@@ -4,6 +4,8 @@
 #ifndef K10D_NV_SETTINGS_RECORD_HELPERS_H
 #define K10D_NV_SETTINGS_RECORD_HELPERS_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void store_byte_at_offset_0xc_1043555a(int param_1,uint8_t param_2);

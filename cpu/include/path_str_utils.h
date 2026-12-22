@@ -8,6 +8,8 @@
 #ifndef K10D_PATH_STR_UTILS_H
 #define K10D_PATH_STR_UTILS_H
 
+#include "frv_intrinsics.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

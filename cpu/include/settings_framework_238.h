@@ -4,6 +4,8 @@
 #ifndef K10D_SETTINGS_FRAMEWORK_238_H
 #define K10D_SETTINGS_FRAMEWORK_238_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void cls_105b9664_new(cls_105b9664 *param_1,uint32_t param_2);

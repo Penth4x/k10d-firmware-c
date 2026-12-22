@@ -28,6 +28,17 @@
  * @end */
 #include "rtos_event_flag.h"
 #include "rtos_heap_pool.h"
+#include "async_listener_slot.h"
+#include "object_base.h"
+#include "irq_dispatcher.h"
+#include "rtos_msg_task.h"
+#include "rtos_mutex.h"
+#include "ext_irq_pin_driver.h"
+#include "asic_irq_regs.h"
+#include "asic_irq_handlers.h"
+#include "service_registry.h"
+#include "rtos_task.h"
+#include "rtos_semaphore.h"
 
 /* WARNING: Instruction at (ram,0x104f6d4e) overlaps instruction at (ram,0x104f6d4c)
     */
@@ -229,7 +240,6 @@ void aeev_allocate_and_configure_buffer_regions(int param_1, int param_2, uint32
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 261_ae_ev_offset_control (unit names are model-proposed)
  * @end */
-#include "rtos_heap_pool.h"
 
 void aeev_allocate_and_configure_three_buffers_104f7774(int param_1,int param_2,int param_3)
 
@@ -368,8 +378,6 @@ void aeev_allocate_and_configure_three_buffers_104f7774(int param_1,int param_2,
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 261_ae_ev_offset_control (unit names are model-proposed)
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_heap_pool.h"
 
 /* WARNING: Instruction at (ram,0x104f715a) overlaps instruction at (ram,0x104f7158)
     */
@@ -493,7 +501,6 @@ void aeev_allocate_and_init_buffer_struct_104f711e(int param_1, int param_2, uin
  *   message or event for an RTOS queue or IPC mechanism.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_build_and_send_event_packet_104f83ee(int param_1,uint32_t param_2,uint16_t param_3,uint16_t param_4,int param_5,
@@ -561,7 +568,6 @@ void aeev_build_and_send_event_packet_104f83ee(int param_1,uint32_t param_2,uint
  *   packet and submitting it to a system handler or queue.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_build_and_send_event_packet_104f87d0(int param_1,int param_2,void *param_3)
@@ -675,7 +681,6 @@ void aeev_build_and_send_event_packet_104f87d0(int param_1,int param_2,void *par
  *   available callee names.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_build_and_send_param_block(int param_1,uint32_t *param_2)
@@ -776,7 +781,6 @@ void aeev_call_function_with_offset_0x10c(int param_1)
  *   unconditionally. The role of the callee and the specific meaning of the magic values
  *   are not determinable from the provided context.
  * @end */
-#include "async_listener_slot.h"
 
 /* WARNING: Struct "cls_105d40b0": ignoring multiple overlapping fields */
 
@@ -821,9 +825,6 @@ uint32_t aeev_call_helper_with_two_args_104f8d1a(void)
  * summary:
  *   VERIFIED: stores vtable 0x105d40b0 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-#include "object_base.h"
-#include "irq_dispatcher.h"
-#include "async_listener_slot.h"
 
 /* WARNING: Struct "cls_105d40b0": ignoring multiple overlapping fields */
 
@@ -852,9 +853,6 @@ void aeev_cls_105d40b0_delete(cls_105d40b0 *param_1,uint param_2)
  * summary:
  *   VERIFIED: heap_alloc(0x2c) when NULL; stores vtable 0x105d40b0; returns param_1
  * @end */
-#include "object_base.h"
-#include "irq_dispatcher.h"
-#include "async_listener_slot.h"
 
 uint32_t * aeev_cls_105d40b0_new(uint32_t *param_1)
 
@@ -881,9 +879,6 @@ uint32_t * aeev_cls_105d40b0_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105d4108 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-#include "object_base.h"
-#include "rtos_event_flag.h"
-#include "rtos_msg_task.h"
 
 void aeev_cls_105d4108_delete(cls_105d4108 *param_1,uint param_2)
 
@@ -912,9 +907,6 @@ void aeev_cls_105d4108_delete(cls_105d4108 *param_1,uint param_2)
  * summary:
  *   VERIFIED: heap_alloc(0x34) when NULL; stores vtable 0x105d4108; returns param_1
  * @end */
-#include "object_base.h"
-#include "rtos_event_flag.h"
-#include "rtos_msg_task.h"
 
 uint32_t * aeev_cls_105d4108_new(uint32_t *param_1)
 
@@ -943,9 +935,6 @@ uint32_t * aeev_cls_105d4108_new(uint32_t *param_1)
  * summary:
  *   VERIFIED: stores vtable 0x105d4190 to *this; heap_free(this) under (param_2 & 1)
  * @end */
-#include "object_base.h"
-#include "rtos_mutex.h"
-#include "irq_dispatcher.h"
 
 void aeev_cls_105d4190_delete(cls_105d4190 *param_1,uint param_2)
 
@@ -972,9 +961,6 @@ void aeev_cls_105d4190_delete(cls_105d4190 *param_1,uint param_2)
  * summary:
  *   VERIFIED: heap_alloc(0x120) when NULL; stores vtable 0x105d4190; returns param_1
  * @end */
-#include "object_base.h"
-#include "rtos_mutex.h"
-#include "irq_dispatcher.h"
 
 uint32_t * aeev_cls_105d4190_new(uint32_t *param_1)
 
@@ -1008,7 +994,6 @@ uint32_t * aeev_cls_105d4190_new(uint32_t *param_1)
  *   or event dispatch operation.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_copy_struct_and_dispatch(int param_1,int *param_2)
@@ -1071,7 +1056,6 @@ void aeev_copy_struct_and_dispatch(int param_1,int *param_2)
  *   helpers and the data structure are not identifiable from the provided context.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_copy_struct_and_dispatch_event(int param_1,int *param_2)
@@ -1145,7 +1129,6 @@ void aeev_copy_struct_and_dispatch_event(int param_1,int *param_2)
  *   and the use of distinct integer identifiers suggest a cleanup or deactivation routine
  *   for a pair of related components.
  * @end */
-#include "ext_irq_pin_driver.h"
 
 uint32_t aeev_deactivate_dual_object_pair(cls_105d4190 *param_1)
 
@@ -1191,7 +1174,6 @@ uint32_t aeev_deactivate_dual_object_pair(cls_105d4190 *param_1)
  *   image processor (PRIME) and resource controllers. The return value is the result of the
  *   selected callee, often a boolean status.
  * @end */
-#include "asic_irq_regs.h"
 
 /* WARNING: Instruction at (ram,0x104f9dfc) overlaps instruction at (ram,0x104f9dfa)
     */
@@ -1475,7 +1457,6 @@ void aeev_filter_3x3_pixels_by_threshold(uint32_t param_1,int param_2,int param_
  *   VERIFIED: d313: decompile switch; vector n -> source n-16 (vec31 src 0xf, vec35 0x13,
  *   vec39/40 0x17/0x18, vec41 0x19)
  * @end */
-#include "asic_irq_handlers.h"
 
 uint32_t aeev_hw_irq_source_demux(cls_105d4190 *param_1,uint32_t param_2)
 
@@ -1547,7 +1528,6 @@ uint32_t aeev_hw_irq_source_demux(cls_105d4190 *param_1,uint32_t param_2)
  *   eventflag_wai_flg and imgp_c_start_and_ack, likely for cleanup or status updates.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_init_and_start_image_pipeline(int param_1,uint32_t param_2,void *param_3,uint32_t param_4,uint16_t param_5
@@ -1635,7 +1615,6 @@ void aeev_init_and_start_image_pipeline(int param_1,uint32_t param_2,void *param
  *   event queue, given the REALOS context.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_init_event_queue_struct_104f84b4(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
@@ -1766,7 +1745,6 @@ void aeev_init_event_queue_struct_104f84b4(int param_1,uint32_t param_2,uint32_t
  *   or event structure, given the REALOS context.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_init_event_queue_struct_104f8648(int param_1,void *param_2,void *param_3,void *param_4,uint32_t param_5, uint32_t param_6,uint32_t param_7,ushort param_8,uint16_t param_9, int param_10,int param_11,int param_12,uint16_t *param_13)
@@ -1887,7 +1865,6 @@ void aeev_init_event_queue_struct_104f8648(int param_1,void *param_2,void *param
  * unit: 261_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_init_event_struct_and_dispatch_104f827a(int param_1,void *param_2,void *param_3,uint16_t param_4,uint16_t param_5, uint32_t param_6)
@@ -1952,7 +1929,6 @@ void aeev_init_event_struct_and_dispatch_104f827a(int param_1,void *param_2,void
  *   event creation or state initialization followed by notification or processing.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_init_event_struct_and_dispatch_104f8314(int param_1,uint32_t param_2,void *param_3,uint16_t param_4,uint16_t param_5
@@ -2029,9 +2005,6 @@ void aeev_init_event_struct_and_dispatch_104f8314(int param_1,uint32_t param_2,v
  *   0x12-0x1f, passing the address of param_1+4 as the third argument. Returns 1 on
  *   success.
  * @end */
-#include "rtos_mutex.h"
-#include "irq_dispatcher.h"
-#include "service_registry.h"
 
 uint32_t aeev_init_object_from_config(cls_105d4190 *param_1)
 
@@ -2078,7 +2051,6 @@ uint32_t aeev_init_object_from_config(cls_105d4190 *param_1)
  *   set_irq_enable_bit with the field at offset 0x10 and the constants -0x7fffffeb
  *   (0x80000005) and 0. The specific roles of the callees and the object are unknown.
  * @end */
-#include "async_listener_slot.h"
 
 void aeev_init_object_with_two_fields(int param_1,void *param_2)
 
@@ -2099,8 +2071,6 @@ void aeev_init_object_with_two_fields(int param_1,void *param_2)
  *   at offset 8 with arguments 0xf, 0x1000, and 4. It returns 1. The specific roles of the
  *   callees and the object class are not determinable from the provided information.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_task.h"
 
 uint32_t aeev_init_object_with_two_helpers_104f8cea(cls_105d4108 *param_1)
 
@@ -2122,7 +2092,6 @@ uint32_t aeev_init_object_with_two_helpers_104f8cea(cls_105d4108 *param_1)
  *   roles of the callees and the object are not determinable from the provided pseudocode
  *   and brief.
  * @end */
-#include "async_listener_slot.h"
 
 void aeev_init_object_with_two_ids_104f8bd4(int param_1)
 
@@ -2146,8 +2115,6 @@ void aeev_init_object_with_two_ids_104f8bd4(int param_1)
  *   constant 0x80000015. Finally, it calls forward_three_args_to_helper_10459edc with
  *   param_1 + 0x18 and returns 1.
  * @end */
-#include "rtos_semaphore.h"
-#include "service_registry.h"
 
 /* WARNING: Struct "cls_105d40b0": ignoring multiple overlapping fields */
 
@@ -2390,8 +2357,6 @@ void aeev_issue_sequential_channel_commands(void *param_1,int param_2)
  *   suggesting a pixel or line-by-line processing step. Finally, it releases the allocated
  *   memory blocks.
  * @end */
-#include "rtos_event_flag.h"
-#include "rtos_heap_pool.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -2620,7 +2585,6 @@ void aeev_process_sensor_buffer_blocks(int param_1, int param_2, uint32_t param_
  *   at offset 0x24, possibly to finalize or notify the registration.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_register_event_handler_104f80dc(int param_1,void *param_2,uint32_t param_3,uint16_t param_4,uint16_t param_5
@@ -2690,7 +2654,6 @@ uint32_t aeev_return_1_stub_104f8b54(void)
  *   through the same pipeline.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_send_three_payload_blocks(int param_1,void *param_2,void *param_3,void *param_4,uint32_t param_5,
@@ -2771,7 +2734,6 @@ void aeev_send_three_payload_blocks(int param_1,void *param_2,void *param_3,void
  *   uses param_4. The specific subsystem is not identifiable from the provided callees.
  * @end */
 
-#include "rtos_event_flag.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void aeev_send_two_param_updates(int param_1,int *param_2,uint16_t param_3,uint16_t param_4)
@@ -2820,7 +2782,6 @@ void aeev_send_two_param_updates(int param_1,int *param_2,uint16_t param_3,uint1
  * unit: 261_ae_ev_offset_control (unit names are model-proposed)
  * @end */
 
-#include "rtos_event_flag.h"
 uint32_t aeev_set_flag_on_two_event_codes(cls_105d4108 *param_1,int param_2)
 
 {
@@ -2834,8 +2795,6 @@ uint32_t aeev_set_flag_on_two_event_codes(cls_105d4108 *param_1,int param_2)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 261_ae_ev_offset_control (unit names are model-proposed)
  * @end */
-#include "asic_irq_regs.h"
-#include "rtos_mutex.h"
 
 void aeev_set_irq_enable_bit(int param_1,int param_2,uint param_3)
 
@@ -2991,8 +2950,6 @@ void aeev_set_irq_enable_bit(int param_1,int param_2,uint param_3)
  *   before returning. The pattern of read-modify-write on interrupt masks suggests this is
  *   a low-level IRQ control routine.
  * @end */
-#include "asic_irq_regs.h"
-#include "rtos_mutex.h"
 
 void aeev_set_irq_mask_by_channel(int param_1,int param_2,uint param_3)
 

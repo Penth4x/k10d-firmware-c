@@ -4,6 +4,8 @@
 #ifndef K10D_EVENT_SETTINGS_MGR_242_H
 #define K10D_EVENT_SETTINGS_MGR_242_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 uint32_t get_or_create_singleton_object_104cfcea(void);

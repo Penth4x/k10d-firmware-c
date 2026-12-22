@@ -4,6 +4,8 @@
 #ifndef K10D_SYS_PARAM_MGR_H
 #define K10D_SYS_PARAM_MGR_H
 
+#include "frv_intrinsics.h"
+
 #include "structs.h"
 
 void FUN_105361fc(int param_1,uint8_t param_2,uint32_t param_3,uint32_t param_4);

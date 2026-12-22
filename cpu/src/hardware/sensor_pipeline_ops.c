@@ -33,6 +33,10 @@
 #include "sensor_pipe_cmd_ops.h"
 #include "sensor_pipe_buf_ops.h"
 #include "imaging_ctx_ops.h"
+#include "gui_size.h"
+#include "aligned_pool_buf.h"
+#include "rtos_event_flag.h"
+#include "playback_viewport.h"
 
 void sp_check_and_set_flag_0x214_104cb468(int param_1)
 
@@ -49,10 +53,6 @@ void sp_check_and_set_flag_0x214_104cb468(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 236_ae_settings_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 void sp_check_and_set_flag_0x214_104cb49e(int param_1)
 
@@ -69,10 +69,6 @@ void sp_check_and_set_flag_0x214_104cb49e(int param_1)
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 236_ae_settings_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 void sp_check_and_set_flag_0x214_104cb55e(int param_1)
 
@@ -99,10 +95,6 @@ void sp_check_and_set_flag_0x214_104cb55e(int param_1)
  *   0xc000a is written to param_1+0x210. The specific subsystem role is not determinable
  *   from the pseudocode alone.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 void sp_check_flag_and_call_helper_104cb608(int param_1)
 
@@ -150,11 +142,6 @@ void sp_check_flag_and_call_helper_104cb608(int param_1)
  *   and param_2. Finally, it calls free_heap_if_flagged_1045c402 to clean up the local
  *   structure and returns the result of build_and_send_command_packet_104c33c2.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "gui_size.h"
-#include "aligned_pool_buf.h"
 
 uint32_t sp_compute_three_channel_metric(int param_1,int param_2,int *param_3,int *param_4,int *param_5)
 
@@ -235,10 +222,6 @@ uint32_t sp_compute_three_channel_metric(int param_1,int param_2,int *param_3,in
  *   peripheral (likely the PRIME DSP or OSDC) via the pointer at param_1+0x94. It concludes
  *   by writing the constant 0xc000c to param_1+0x210.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 /* WARNING: Instruction at (ram,0x104cbeea) overlaps instruction at (ram,0x104cbee8)
     */
@@ -419,10 +402,6 @@ LAB_104cbf30:
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 236_ae_settings_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 /* WARNING: Instruction at (ram,0x104cbaf6) overlaps instruction at (ram,0x104cbaf4)
     */
@@ -640,11 +619,6 @@ LAB_104cbb36:
  *   am_query_setting_status_code, am_evaluate_exposure_conditions, playback_catalog_load_image_metadata)
  *   and finally invokes a virtual method on each of the seven allocated objects.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
-#include "aligned_pool_buf.h"
 
 void sp_init_object_with_seven_allocs(int param_1)
 
@@ -801,11 +775,6 @@ void sp_init_object_with_seven_allocs(int param_1)
  *   0xc000d and 0xb. It exits the loop when bit 0x2000000 is set. Finally, it writes a
  *   result code (0, 1, or 2) to param_1+0x214 and a constant 0xc000d to param_1+0x210.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "rtos_event_flag.h"
-#include "playback_image_catalog.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -869,11 +838,6 @@ LAB_104cc04c:
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 236_ae_settings_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "rtos_event_flag.h"
-#include "playback_image_catalog.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -934,11 +898,6 @@ LAB_104cc280:
  *   bit 0x1000000 is set. Finally, it writes a status code (0, 1, or 2) to offset 0x214 and
  *   0xc000e to offset 0x210.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "rtos_event_flag.h"
-#include "playback_image_catalog.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -1012,11 +971,6 @@ LAB_104cc174:
  *   2) to offset 0x214 and a constant 0xc0010 to offset 0x210. The specific subsystem is
  *   not identifiable from the provided callees.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "rtos_event_flag.h"
-#include "playback_image_catalog.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -1095,9 +1049,6 @@ LAB_104cc3c6:
  *   before finally calling copy_large_struct and clearing the flag at 0x210 of the
  *   destination. It manages a temporary object on the stack (cls_105b9458).
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 void sp_process_buffer_state_transition_104cc440(int param_1)
 
@@ -1181,11 +1132,6 @@ LAB_104cc594:
  *   param_1+0x210/0x214 and calls compare_two_structs_by_mode. Finally, it cleans up the
  *   local objects.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "gui_size.h"
-#include "playback_viewport.h"
 
 /* WARNING: Type propagation algorithm not settling */
 
@@ -1319,11 +1265,6 @@ code_r0x104cb3be:
  *   am_process_sensor_readout_request_104ca646. Finally, it stores a status code (0, 1, or 3)
  *   at param_1+0x214 and cleans up allocated resources.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "gui_size.h"
-#include "playback_viewport.h"
 
 void sp_process_sensor_readout_request_104cc5aa(int param_1)
 
@@ -1461,12 +1402,6 @@ LAB_104cc8a6:
  *   playback_catalog_queue_op_param and playback_catalog_finish_op, which appear to manage
  *   sensor or AFE state.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "rtos_event_flag.h"
-#include "playback_image_catalog.h"
-#include "aligned_pool_buf.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -1560,10 +1495,6 @@ int sp_process_sensor_readout_status(int param_1)
  *   potentially falling back to register_two_pointers_with_flags. It sets a status flag at
  *   param_1+0x219 based on the result.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "gui_size.h"
 
 uint32_t sp_process_two_point_event(int param_1,uint32_t *param_2,uint8_t *param_3,void *param_4)
 
@@ -1758,10 +1689,6 @@ code_r0x104cadf0:
  *   object. The specific roles of these fields and the helper function are not determinable
  *   from the provided context.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 void sp_set_object_flags_and_call_helper(int param_1)
 
@@ -1786,9 +1713,6 @@ void sp_set_object_flags_and_call_helper(int param_1)
  *   2 and returns 0. No specific camera subsystem is identifiable from the generic object
  *   manipulation.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
 
 uint32_t sp_set_object_state_and_notify(int param_1,int param_2,uint32_t param_3,uint32_t param_4)
 
@@ -1827,10 +1751,6 @@ uint32_t sp_set_object_state_and_notify(int param_1,int param_2,uint32_t param_3
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 236_ae_settings_manager (unit names are model-proposed)
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 void sp_set_status_code_and_flag(int param_1)
 
@@ -1866,10 +1786,6 @@ void sp_set_status_code_and_flag(int param_1)
  *   offset 0x210. The specific role of the helper and the meaning of the constant are not
  *   determinable from the provided information.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 void sp_store_query_result_and_flag(int param_1)
 
@@ -1895,10 +1811,6 @@ void sp_store_query_result_and_flag(int param_1)
  *   0x214 of the same object. Immediately after, the constant 0xc0006 is written to offset
  *   0x210. The caller is dispatch_pending_event_flags_104c4ca8.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 void sp_store_value_and_constant_in_struct(int param_1)
 
@@ -1923,10 +1835,6 @@ void sp_store_value_and_constant_in_struct(int param_1)
  *   writes the constant 0xc0009 to offset 0x210. The specific role of the object or the
  *   helper function is not determinable from the provided context.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
 
 void sp_store_value_at_offset_0x214(int param_1)
 
@@ -1951,12 +1859,6 @@ void sp_store_value_at_offset_0x214(int param_1)
  *   zero, it sets a flag at offset 0x214 to 1, otherwise 0. It stores the result pointer at
  *   offset 0x78 and writes the constant 0xc0008 to offset 0x210.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "playback_image_catalog.h"
-#include "ae_metering_ops.h"
-#include "runtime_lib_ops.h"
 
 void sp_update_object_state_flags_104cb594(int param_1)
 

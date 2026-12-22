@@ -1,6 +1,9 @@
 #ifndef K10D_SETTINGS_CORE_OPS_D_H
 #define K10D_SETTINGS_CORE_OPS_D_H
 
+#include "frv_intrinsics.h"
+#include "structs.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 

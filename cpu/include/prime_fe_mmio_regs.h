@@ -8,6 +8,8 @@
 #ifndef K10D_PRIME_FE_MMIO_REGS_H
 #define K10D_PRIME_FE_MMIO_REGS_H
 
+#include "frv_intrinsics.h"
+
 #include <stdint.h>
 
 /* PrimeFeMmioRegs (9 functions, consolidated from 127_rtos_kernel_services) */
