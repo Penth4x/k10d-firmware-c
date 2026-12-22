@@ -17,6 +17,7 @@
 #include "sd_file_info.h"
 #include "sdfs_driver.h"
 #include "fatfs_block_io.h"
+#include "fatfs_file_ops.h"
 
 /* @k10d fatfs_get_rtc_timestamp @ 0x1047f97e
  * name: model (proposed by the local model from the decompile, confidence 0.90)
@@ -303,7 +304,7 @@ bool sdfs_driver_open(SdFsDriver *self,uint32_t param_2,uint32_t param_3,int *pa
   int iVar2;
   
   uVar1 = sdfs_driver_map_open_mode(self,param_3);
-  iVar2 = run_lens_update_sequence_1053fcb4((uint32_t)(param_2), (uint)(uVar1), (uint)(0x20));
+  iVar2 = fatfs_run_lens_update_sequence_1053fcb4((uint32_t)(param_2), (uint)(uVar1), (uint)(0x20));
   if (iVar2 < 1) {
     self->last_err = iVar2;
   }
@@ -371,7 +372,7 @@ bool sdfs_driver_seek(SdFsDriver *self,uint32_t param_2,uint32_t param_3,uint16_
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = validate_lens_fw_update_offset((uint32_t)(param_2), (uint)(param_3), (ushort)(param_4), (int *)(&uStack_c));
+  iVar1 = fatfs_validate_lens_fw_update_offset((uint32_t)(param_2), (uint)(param_3), (ushort)(param_4), (int *)(&uStack_c));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -409,7 +410,7 @@ uint32_t sdfs_driver_mkdir(SdFsDriver *self,uint32_t param_2)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = run_lens_update_sequence_1053f8de((uint32_t)(param_2), (uint32_t)(0x1ff));
+  iVar1 = fatfs_run_lens_update_sequence_1053f8de((uint32_t)(param_2), (uint32_t)(0x1ff));
   self->last_err = iVar1;
   if ((iVar1 == 0) || (iVar1 == -0x11)) {
     uVar2 = 1;
@@ -459,7 +460,7 @@ bool sdfs_driver_get_attr(SdFsDriver *self,void *param_2,uint *param_3)
   byte bStack_9;
   
   bStack_9 = 0;
-  uVar1 = read_byte_via_helper(param_2,&bStack_9);
+  uVar1 = fatfs_read_byte_via_helper(param_2,&bStack_9);
   self->last_err = uVar1;
   *param_3 = (uint)bStack_9;
   return self->last_err == 0;
@@ -636,7 +637,7 @@ bool sdfs_driver_get_free_space(SdFsDriver *self,uint32_t param_2,void *param_3,
 {
   int iVar1;
   
-  iVar1 = (int)init_context_and_dispatch((void *)param_2,(uint32_t *)param_3,(int *)param_4,(int)param_5);
+  iVar1 = (int)fatfs_init_context_and_dispatch((void *)param_2,(uint32_t *)param_3,(int *)param_4,(int)param_5);
   self->last_err = iVar1;
   if ((iVar1 == 0) && (1 < *param_5)) {
     *param_5 = *param_5 - 1;
@@ -651,7 +652,7 @@ bool sdfs_driver_get_free_space(SdFsDriver *self,uint32_t param_2,void *param_3,
  *   Calls a helper with two args, stores the result at offset 4 of the first struct, and
  *   returns whether it was zero.
  * summary:
- *   Invokes get_lens_info_string(param_2, param_3) and writes the returned integer into
+ *   Invokes fatfs_get_lens_info_string(param_2, param_3) and writes the returned integer into
  *   *(param_1 + 4). Returns true if the helper returned 0, false otherwise. The role of
  *   get_lens_info_string is unknown, so the camera subsystem cannot be determined.
  * @end */
@@ -660,7 +661,7 @@ bool sdfs_driver_format_drive(SdFsDriver *self,void *param_2,char *param_3)
 {
   int iVar1;
   
-  iVar1 = get_lens_info_string(param_2,param_3);
+  iVar1 = fatfs_get_lens_info_string(param_2,param_3);
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -973,7 +974,7 @@ bool sdfs_driver_raw_unmount_vol(SdFsDriver *self,uint32_t param_2)
 {
   int iVar1;
   
-  iVar1 = lens_fw_update_step_1053f500((void *)(param_2));
+  iVar1 = fatfs_lens_fw_update_step_1053f500((void *)(param_2));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -1043,7 +1044,7 @@ bool sdfs_driver_raw_stat_handle(SdFsDriver *self,uint32_t param_2,void *param_3
 {
   int iVar1;
   
-  iVar1 = validate_and_copy_lens_object_fields((uint32_t)(param_2), (int)(param_3));
+  iVar1 = fatfs_validate_and_copy_lens_object_fields((uint32_t)(param_2), (int)(param_3));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -1077,7 +1078,7 @@ bool sdfs_driver_raw_sync_handle(SdFsDriver *self,uint32_t param_2)
 {
   int iVar1;
   
-  iVar1 = process_lens_update_entry((char *)(param_2));
+  iVar1 = fatfs_process_lens_update_entry((char *)(param_2));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -1091,7 +1092,7 @@ bool sdfs_driver_raw_truncate(SdFsDriver *self,uint32_t param_2,uint32_t param_3
 {
   int iVar1;
   
-  iVar1 = init_context_and_dispatch_callback((void *)(param_2), (uint8_t *)(param_3), (int)(param_4));
+  iVar1 = fatfs_init_context_and_dispatch_callback((void *)(param_2), (uint8_t *)(param_3), (int)(param_4));
   self->last_err = iVar1;
   return iVar1 == 0;
 }
@@ -1148,7 +1149,7 @@ bool sdfs_driver_mount_drive_slot(SdFsDriver *self, void *entry_key)
       le_word = mbr_part_get_le32((MbrPart *)(uintptr_t)(zero_buf), le_buf);
       *(uint32_t *)(vret + 4) = le_word;
     }
-    vret = process_buffer_state_transition_1053f676(entry_key,(char *)&self->read_cb,vret);
+    vret = fatfs_process_buffer_state_transition_1053f676(entry_key,(char *)&self->read_cb,vret);
     self->last_err = vret;
     mbr_part_delete((MbrPart *)(uintptr_t)(zero_buf), 2);
     mbr_sector_delete((MbrSector *)(uintptr_t)(&sub_obj), 2);
