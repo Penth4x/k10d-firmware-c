@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_a.h"
 
 int call_helper_with_field_0x1c(int param_1,char *r5_in)
 

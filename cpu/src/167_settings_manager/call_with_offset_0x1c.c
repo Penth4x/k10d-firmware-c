@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_a.h"
 
 uint32_t call_with_offset_0x1c(int param_1)
 

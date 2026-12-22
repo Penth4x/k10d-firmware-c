@@ -17,6 +17,7 @@
 #include "capture_state_mgr_276.h"
 #include "mode_state_ctrl_107.h"
 #include "fat_drive_desc.h"
+#include "settings_core_ops_a.h"
 
 void build_and_send_status_packet_1047b38a(int param_1)
 

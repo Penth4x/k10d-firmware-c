@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "dcf_reply_buf.h"
+#include "settings_core_ops_a.h"
 
 uint32_t link_object_into_list_10477ee6(int param_1,int param_2)
 

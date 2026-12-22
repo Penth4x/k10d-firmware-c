@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_a.h"
 
 int increment_two_counters_on_nonzero_check(int param_1, uint32_t param_2, uint32_t param_3)
 

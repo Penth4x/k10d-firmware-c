@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "storage_subsystem.h"
 #include "sdfs_locked.h"
+#include "settings_core_ops_a.h"
 
 uint32_t initialize_camera_state_object(void *param_1)
 

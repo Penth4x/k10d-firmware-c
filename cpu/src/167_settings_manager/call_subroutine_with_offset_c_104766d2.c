@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_a.h"
 
 void call_subroutine_with_offset_c_104766d2(int param_1, uint32_t param_x1)
 {

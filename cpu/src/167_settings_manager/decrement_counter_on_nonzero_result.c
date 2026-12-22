@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_a.h"
 
 int decrement_counter_on_nonzero_result(int param_1, uint32_t param_2)
 
