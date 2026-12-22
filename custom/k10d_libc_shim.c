@@ -454,12 +454,26 @@ extern void *heap_alloc(void *size);
 extern void  heap_free(void *ptr);
 
 static int k10d_stderr_dummy;
+static uint32_t g_heap_cur_bytes;
+static uint32_t g_heap_peak_bytes;
+static uint32_t g_heap_allocs;
+static uint32_t g_heap_frees;
 FILE *stdin;
 FILE *stderr;
 FILE *stdout;
 
 extern uint8_t __custom_bss_start[];
 extern uint8_t __custom_bss_end[];
+
+void k10d_heap_get_stats(uint32_t *cur, uint32_t *peak,
+                         uint32_t *allocs, uint32_t *frees,
+                         uint32_t *bss_bytes) {
+    if (cur)       *cur       = g_heap_cur_bytes;
+    if (peak)      *peak      = g_heap_peak_bytes;
+    if (allocs)    *allocs    = g_heap_allocs;
+    if (frees)     *frees     = g_heap_frees;
+    if (bss_bytes) *bss_bytes = (uint32_t)(uintptr_t)(__custom_bss_end - __custom_bss_start);
+}
 
 void k10d_libc_shim_init(void) {
     /* Zero custom SDRAM .bss segment before any LVGL/Lua static globals are read */
@@ -479,12 +493,24 @@ void *malloc(size_t n) {
     if (!hdr) return NULL;
     hdr[0] = (uint32_t)n;
     hdr[1] = 0x4B313044u; /* 'K10D' */
+    g_heap_allocs++;
+    g_heap_cur_bytes += (uint32_t)n;
+    if (g_heap_cur_bytes > g_heap_peak_bytes) {
+        g_heap_peak_bytes = g_heap_cur_bytes;
+    }
     return (void *)(hdr + 2);
 }
 
 void free(void *p) {
     if (!p) return;
     uint32_t *hdr = ((uint32_t *)p) - 2;
+    if (hdr[1] == 0x4B313044u) {
+        uint32_t sz = hdr[0];
+        hdr[1] = 0xDEAD4B31u;
+        g_heap_frees++;
+        if (g_heap_cur_bytes >= sz) g_heap_cur_bytes -= sz;
+        else g_heap_cur_bytes = 0;
+    }
     heap_free((void *)hdr);
 }
 

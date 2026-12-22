@@ -163,9 +163,9 @@ def main():
     custom_objs.append(setjmp_o)
     jobs.append(([CC] + CUSTOM_CFLAGS + ["-c", "-o", str(setjmp_o), str(setjmp_s)], setjmp_o, setjmp_s))
 
-    print(f"Compiling {len(jobs)} objects (-j 8)...")
+    print(f"Compiling {len(jobs)} objects (-j 6)...")
     fails = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
         for ok, err in ex.map(run_job, jobs):
             if not ok:
                 fails.append(err)

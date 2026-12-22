@@ -204,9 +204,16 @@ def main():
         for cmd, expect in [
             ("!help\n", "K10D PentH4X USB CDC-ACM Commands"),
             ("!info\n", "PENTAX K10D PentH4X"),
+            ("!mem\n", "RTOS="),
             ("=1+2*21\n", "43"),
             ("=cam.model()\n", "PENTAX K10D"),
             ('print("REPL_OK", cam.usb_mode(), cam.usb_stats().configured)\n', "REPL_OK\tcdc\ttrue"),
+            ('local m=cam.mem_info(); print("MEM_OK", m.lua_kb>0, m.heap_cur>0, m.sys_heap_bytes==4194304, m.rtos_pools==7, m.rtos_total_bytes>0)\n', "MEM_OK\ttrue\ttrue\ttrue\ttrue\ttrue"),
+            ('print("CAL_OK", cam.calendar_days_in_month(2024,2), cam.calendar_days_in_month(2025,2), cam.calendar_is_leap(2000), cam.calendar_is_leap(1900))\n', "CAL_OK\t29\t28\ttrue\tfalse"),
+            ('print("EV_OK", cam.ev_code_to_tenths(0x10), cam.ev_code_to_tenths(0xf0), cam.ev_code_to_tenths(0x00), cam.ev_index_to_code(0))\n', "EV_OK\t-20\t20\t0\t240"),
+            ('local ok,ts=cam.rtc_set(2026,2,31,14,35,50); local rt=cam.rtc_table(); print("RTC_OK", ok, ts, rt.year, rt.month, rt.day)\n', "RTC_OK\ttrue\t2026-02-28 14:35:50\t2026\t2\t28"),
+            ('local af=cam.af_info(); local ln=cam.lens_info(); local sb=cam.strobe_info(); local sr=cam.sr_info(); local sd=cam.sd_info(); print("HW_OK", af.pint_um~=nil, af.pint_shift_um~=nil, #ln.fields, #sb.fields, #sr.fields, sd.mounted, sd.total_kb>0)\n', "HW_OK\ttrue\ttrue\t12\t12\t10\ttrue\ttrue"),
+            ('local ms=cam.uptime_ms(); print("UP_OK", ms>=0)\n', "UP_OK\ttrue"),
         ]:
             host.bulk_out(cmd.encode())
             resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()

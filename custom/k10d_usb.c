@@ -951,6 +951,7 @@ static void cdc_exec_line(lua_State *L, const char *line)
         static const char k_help[] =
             "K10D PentH4X USB CDC-ACM Commands:\r\n"
             "  !info                 Device/SD/USB counters\r\n"
+            "  !mem                  Live Lua/Heap/RTOS SDRAM pool telemetry\r\n"
             "  !ls [dir]             List SD directory (default C:\\)\r\n"
             "  !cat <path>           Read SD file\r\n"
             "  !put <path> <bytes>   Upload raw bytes to SD file\r\n"
@@ -970,6 +971,38 @@ static void cdc_exec_line(lua_State *L, const char *line)
                          (unsigned)(usb_sd_sector_count() / 2048u),
                          (unsigned)g_u.rx_pkts, (unsigned)g_u.tx_pkts, (unsigned)g_u.cdc_cmds);
         if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!mem") == 0) {
+        if (!L) {
+            k10d_usb_cdc_write("ERR: Lua state not ready\r\n", 26u);
+            cdc_flush_tx();
+            return;
+        }
+        lua_getglobal(L, "cam");
+        lua_getfield(L, -1, "mem_info");
+        if (lua_pcall(L, 0, 1, 0) == LUA_OK && lua_istable(L, -1)) {
+            lua_getfield(L, -1, "lua_kb");           unsigned lua_kb    = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            lua_getfield(L, -1, "heap_cur");         unsigned h_cur     = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            lua_getfield(L, -1, "heap_peak");        unsigned h_peak    = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            lua_getfield(L, -1, "heap_allocs");      unsigned h_allocs  = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            lua_getfield(L, -1, "heap_frees");       unsigned h_frees   = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            lua_getfield(L, -1, "custom_bss");       unsigned bss_b     = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            lua_getfield(L, -1, "rtos_pools");       unsigned r_pools   = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            lua_getfield(L, -1, "sys_heap_bytes");   unsigned sys_hb    = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            lua_getfield(L, -1, "rtos_total_bytes"); unsigned r_bytes   = (unsigned)lua_tointeger(L, -1); lua_pop(L, 1);
+            char buf[256];
+            int n = snprintf(buf, sizeof(buf),
+                             "MEM: Lua=%uKB | Heap=%u/%uKB (peak=%uKB, live=%u blks) | BSS=%uB | RTOS=%u pools (%uKB)\r\n",
+                             lua_kb, h_cur / 1024u, sys_hb / 1024u, h_peak / 1024u,
+                             (h_allocs >= h_frees) ? (h_allocs - h_frees) : 0u,
+                             bss_b, r_pools, r_bytes / 1024u);
+            if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+        } else {
+            k10d_usb_cdc_write("ERR: cam.mem_info failed\r\n", 26u);
+        }
+        lua_pop(L, 2);
         cdc_flush_tx();
         return;
     }

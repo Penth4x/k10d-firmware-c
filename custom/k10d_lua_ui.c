@@ -25,9 +25,13 @@
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
+extern void          k10d_heap_get_stats(uint32_t *cur, uint32_t *peak,
+                                         uint32_t *allocs, uint32_t *frees,
+                                         uint32_t *bss_bytes);
 extern lv_display_t *k10d_lvgl_display_init(void);
 extern void          k10d_lvgl_mark_full_redraw(void);
 extern void         *heap_alloc(void *size);
+extern void         *get_system_heap(void); /* RtosHeapPool * (cpu/include/rtos_heap_pool.h) */
 extern int           __trap_allocate_kernel_task_slot_1000dac0(void *tcb);
 extern int           __trap_check_task_state_transition(int task_id, uint32_t exinf);
 extern uint32_t      check_kernel_call_success_10459fea(uint32_t ms); /* REALOS dly_tsk(ms) */
@@ -62,7 +66,26 @@ extern uint8_t       cpucom_ae_get_svd(void *self);
 extern uint8_t       cpucom_ae_get_xvd(void *self);
 extern uint8_t       cpucom_ae_get_aeb_xvd(void *self);
 extern void         *cpucom_af_info_new(void *self);
+extern int           cpucom_af_info_get_field(void *self, int field_idx);
 extern void         *cpucom_af_pint_pkt_new(void *self);
+extern int           cpucom_af_pint_pkt_get_field(void *self, int index);
+extern void         *cpucom_pint_shift_pkt_new(void *self);
+extern int           cpucom_pint_shift_pkt_get_field(void *self);
+extern uint8_t       cpucom_sr_status_get_field(void *self, int field_idx);
+extern bool          cpucom_sr_status_has_field(void *self, int field_idx);
+extern void          cpucom_status_get_pkt_w(void *status_ch, void *dst_pkt);
+extern void          cpucom_status_get_pkt_gi(void *status_ch, void *dst_pkt);
+extern int           cpucom_lens_info_get_field(void *self, int field_idx);
+extern void         *cpucom_strobe_info_new(void *self);
+extern int           cpucom_strobe_info_get_field(void *self, int field_idx);
+
+/* CalendarDate + EvDisplayMapping (cleaned & unit-tested in Stage 2) */
+extern void          calendar_date_new(void *date, uint32_t year, uint32_t month, uint32_t day,
+                                       uint8_t weekday, uint8_t hour, uint8_t minute, uint8_t second);
+extern uint8_t       calendar_days_in_month(void *self, unsigned int year, int month);
+extern uint32_t      calendar_is_leap_year(void *self, unsigned int year);
+extern uint32_t      ev_map_code_to_value(uint32_t unused_first, uint32_t input_code);
+extern uint32_t      ev_map_index_to_code_value(uint32_t unused_ctx, uint32_t ev_index);
 
 /* CpucomBattChannel + CpucomBattInfo (cleaned) */
 extern void          cpucom_batt_get_info(void *batt_ch, void *dst_pkt);
@@ -75,6 +98,9 @@ extern uint8_t       cpucom_batt_get_kind(void *self);
 /* RtcClockMgr + RtcClock + TopLcdSubsystem + TopLcdCtrl + BatteryMonitor (cleaned) */
 extern void         *rtc_clock_mgr_get_instance(void);
 extern void          rtc_clock_get_local_time(void *clk, void *date_out);
+extern void          rtc_clock_set_local_time(void *clk, void *date_in);
+extern uint32_t      rtc_clock_get_unix_sec(void *clk, void *sec_out);
+extern void          rtc_clock_get_sys_ms_fwd(void *clk, uint16_t *out_ms);
 extern void         *top_lcd_subsystem_get_instance(void);
 extern void          top_lcd_subsystem_init(void *sub);
 extern void          top_lcd_ctrl_set_backlight(void *top_lcd, uint8_t mode, int enable);
@@ -180,6 +206,28 @@ typedef struct {
     uint32_t vtable;
     uint8_t  data[4];
 } k10d_af_pint_t;
+
+typedef struct {
+    uint32_t vtable;
+    uint8_t  data[2];
+    uint8_t  pad[2];
+} k10d_pint_shift_t;
+
+typedef struct {
+    uint8_t  in_use;
+    uint8_t  flags;
+    uint8_t  pad_02[2];
+    uint32_t start;
+    uint32_t end;
+    int32_t  pool_id;
+    uint32_t size;
+} k10d_rtos_pool_slot_t;
+
+typedef struct {
+    k10d_rtos_pool_slot_t slots[7];
+    int32_t               active_count;
+} k10d_rtos_heap_pool_t;
+_Static_assert(sizeof(k10d_rtos_heap_pool_t) == 0x90, "k10d_rtos_heap_pool_t ABI size");
 
 typedef struct {
     char     name[13];
@@ -684,6 +732,74 @@ static int l_cam_sd_free_kb(lua_State *L) {
     return 2;
 }
 
+static int l_cam_sd_info(lua_State *L) {
+    lua_newtable(L);
+    void *sd_fs = get_sdfs();
+    int mounted = 0;
+    uint32_t free_kb = 0U, total_kb = 0U, cluster_b = 0U;
+    if (sd_fs) {
+        ensure_sd_mounted(sd_fs);
+        static char drv[] = "C";
+        mounted = sdfs_locked_is_mounted(sd_fs, drv) ? 1 : 0;
+        uint32_t info[3] = {0, 0, 0};
+        if (sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
+            cluster_b = info[0];
+            uint32_t ckb = info[0] >> 10;
+            free_kb  = (ckb > 0U) ? (info[2] * ckb) : ((info[2] * info[0]) >> 10);
+            total_kb = (ckb > 0U) ? (info[1] * ckb) : ((info[1] * info[0]) >> 10);
+        }
+    }
+    lua_pushboolean(L, mounted);                  lua_setfield(L, -2, "mounted");
+    lua_pushinteger(L, (lua_Integer)free_kb);     lua_setfield(L, -2, "free_kb");
+    lua_pushinteger(L, (lua_Integer)total_kb);    lua_setfield(L, -2, "total_kb");
+    lua_pushinteger(L, (lua_Integer)cluster_b);   lua_setfield(L, -2, "cluster_bytes");
+    return 1;
+}
+
+static int l_cam_mem_info(lua_State *L) {
+    int lua_kb = lua_gc(L, LUA_GCCOUNT);
+    int lua_rem = lua_gc(L, LUA_GCCOUNTB);
+    uint32_t h_cur = 0U, h_peak = 0U, h_allocs = 0U, h_frees = 0U, bss_b = 0U;
+    k10d_heap_get_stats(&h_cur, &h_peak, &h_allocs, &h_frees, &bss_b);
+
+    k10d_rtos_heap_pool_t *hp = (k10d_rtos_heap_pool_t *)get_system_heap();
+    int32_t active = hp ? hp->active_count : 0;
+    uint32_t total_rtos = 0U;
+
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)lua_kb);                     lua_setfield(L, -2, "lua_kb");
+    lua_pushinteger(L, (lua_Integer)(lua_kb * 1024 + lua_rem));  lua_setfield(L, -2, "lua_bytes");
+    lua_pushinteger(L, (lua_Integer)h_cur);                      lua_setfield(L, -2, "heap_cur");
+    lua_pushinteger(L, (lua_Integer)h_peak);                     lua_setfield(L, -2, "heap_peak");
+    lua_pushinteger(L, (lua_Integer)h_allocs);                   lua_setfield(L, -2, "heap_allocs");
+    lua_pushinteger(L, (lua_Integer)h_frees);                    lua_setfield(L, -2, "heap_frees");
+    lua_pushinteger(L, (lua_Integer)bss_b);                      lua_setfield(L, -2, "custom_bss");
+    lua_pushinteger(L, (lua_Integer)active);                     lua_setfield(L, -2, "rtos_pools");
+
+    lua_createtable(L, 7, 0);
+    int idx = 1;
+    if (hp) {
+        for (int i = 0; i < 7; i++) {
+            const k10d_rtos_pool_slot_t *sl = &hp->slots[i];
+            if (sl->in_use) {
+                total_rtos += sl->size;
+                lua_newtable(L);
+                lua_pushinteger(L, (lua_Integer)sl->pool_id); lua_setfield(L, -2, "id");
+                lua_pushinteger(L, (lua_Integer)sl->start);   lua_setfield(L, -2, "start");
+                lua_pushinteger(L, (lua_Integer)sl->end);     lua_setfield(L, -2, "end_addr");
+                lua_pushinteger(L, (lua_Integer)sl->size);    lua_setfield(L, -2, "size");
+                lua_pushboolean(L, 1);                        lua_setfield(L, -2, "in_use");
+                lua_rawseti(L, -2, idx++);
+            }
+        }
+    }
+    lua_setfield(L, -2, "pools");
+    lua_pushinteger(L, (lua_Integer)total_rtos); lua_setfield(L, -2, "rtos_total_bytes");
+    lua_pushinteger(L, (lua_Integer)(hp && hp->slots[3].in_use ? hp->slots[3].size : 0U));
+    lua_setfield(L, -2, "sys_heap_bytes");
+    return 1;
+}
+
 static const char K10D_STOCK_MENUS_LUA[];
 
 static int l_cam_reload_default_ui(lua_State *L) {
@@ -822,6 +938,103 @@ static int l_cam_rtc_now(lua_State *L) {
     return 1;
 }
 
+static int l_cam_rtc_table(lua_State *L) {
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    k10d_date_t d;
+    memset(&d, 0, sizeof(d));
+    int32_t unix_sec = 0;
+    if (clk) {
+        rtc_clock_get_local_time(clk, &d);
+        rtc_clock_get_unix_sec(clk, &unix_sec);
+    }
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)d.year);     lua_setfield(L, -2, "year");
+    lua_pushinteger(L, (lua_Integer)d.month);    lua_setfield(L, -2, "month");
+    lua_pushinteger(L, (lua_Integer)d.day);      lua_setfield(L, -2, "day");
+    lua_pushinteger(L, (lua_Integer)d.weekday);  lua_setfield(L, -2, "weekday");
+    lua_pushinteger(L, (lua_Integer)d.hour);     lua_setfield(L, -2, "hour");
+    lua_pushinteger(L, (lua_Integer)d.minute);   lua_setfield(L, -2, "minute");
+    lua_pushinteger(L, (lua_Integer)d.second);   lua_setfield(L, -2, "second");
+    lua_pushinteger(L, (lua_Integer)unix_sec);   lua_setfield(L, -2, "unix_sec");
+    return 1;
+}
+
+static int l_cam_rtc_set(lua_State *L) {
+    uint32_t y  = (uint32_t)luaL_checkinteger(L, 1);
+    int      mo = (int)luaL_checkinteger(L, 2);
+    int      da = (int)luaL_checkinteger(L, 3);
+    int      ho = (int)luaL_optinteger(L, 4, 0);
+    int      mi = (int)luaL_optinteger(L, 5, 0);
+    int      se = (int)luaL_optinteger(L, 6, 0);
+    if (y < 2000U) y = 2000U; else if (y > 2099U) y = 2099U;
+    if (mo < 1) mo = 1; else if (mo > 12) mo = 12;
+    uint8_t max_d = calendar_days_in_month(NULL, (unsigned int)y, mo);
+    if (max_d == 0U) max_d = 31U;
+    if (da < 1) da = 1; else if (da > (int)max_d) da = (int)max_d;
+    if (ho < 0) ho = 0; else if (ho > 23) ho = 23;
+    if (mi < 0) mi = 0; else if (mi > 59) mi = 59;
+    if (se < 0) se = 0; else if (se > 59) se = 59;
+
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!clk) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    k10d_date_t d;
+    memset(&d, 0, sizeof(d));
+    calendar_date_new(&d, y, (uint32_t)mo, (uint32_t)da, 0U, (uint8_t)ho, (uint8_t)mi, (uint8_t)se);
+    rtc_clock_set_local_time(clk, &d);
+    char buf[32];
+    snprintf(buf, sizeof(buf), "%04u-%02d-%02d %02d:%02d:%02d", (unsigned)y, mo, da, ho, mi, se);
+    lua_pushboolean(L, 1);
+    lua_pushstring(L, buf);
+    return 2;
+}
+
+static int l_cam_uptime_ms(lua_State *L) {
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    struct {
+        uint16_t hi16;
+        uint16_t pad;
+        uint32_t lo32;
+    } ms48 = { 0U, 0U, 0U };
+    if (clk) {
+        rtc_clock_get_sys_ms_fwd(clk, &ms48.hi16);
+    }
+    lua_pushinteger(L, (lua_Integer)ms48.lo32);
+    lua_pushinteger(L, (lua_Integer)ms48.hi16);
+    return 2;
+}
+
+static int l_cam_calendar_days_in_month(lua_State *L) {
+    unsigned int y = (unsigned int)luaL_checkinteger(L, 1);
+    int m = (int)luaL_checkinteger(L, 2);
+    lua_pushinteger(L, (lua_Integer)calendar_days_in_month(NULL, y, m));
+    return 1;
+}
+
+static int l_cam_calendar_is_leap(lua_State *L) {
+    unsigned int y = (unsigned int)luaL_checkinteger(L, 1);
+    lua_pushboolean(L, calendar_is_leap_year(NULL, y) != 0U);
+    return 1;
+}
+
+static int l_cam_ev_code_to_tenths(lua_State *L) {
+    uint32_t code = (uint32_t)luaL_checkinteger(L, 1);
+    int32_t tenths = (int32_t)ev_map_code_to_value(0U, code);
+    lua_pushinteger(L, (lua_Integer)tenths);
+    return 1;
+}
+
+static int l_cam_ev_index_to_code(lua_State *L) {
+    uint32_t idx = (uint32_t)luaL_checkinteger(L, 1);
+    lua_pushinteger(L, (lua_Integer)ev_map_index_to_code_value(0U, idx));
+    return 1;
+}
+
 static int l_cam_battery(lua_State *L) {
     uint32_t mgr = cpucom_channel_mgr_get_instance();
     void *batt_ch = mgr ? *(void **)(uintptr_t)(mgr + 0x24U) : NULL;
@@ -922,15 +1135,91 @@ static int l_cam_af_info(lua_State *L) {
     memset(&af, 0, sizeof(af));
     cpucom_af_info_new(&af);
     cpucom_status_get_pkt_d(st, &af);
+    /* Packet 'V' = CpucomAfPintPkt (ICCD PINT [um] + OBJ DIST [mm]) */
     k10d_af_pint_t pint;
     memset(&pint, 0, sizeof(pint));
     cpucom_af_pint_pkt_new(&pint);
-    cpucom_status_get_pkt_r(st, &pint);
-    lua_pushinteger(L, (int)af.data[0]);   lua_setfield(L, -2, "af0");
-    lua_pushinteger(L, (int)af.data[1]);   lua_setfield(L, -2, "af1");
-    lua_pushinteger(L, (int)af.data[2]);   lua_setfield(L, -2, "af2");
-    lua_pushinteger(L, (int)pint.data[0]); lua_setfield(L, -2, "pint0");
-    lua_pushinteger(L, (int)pint.data[1]); lua_setfield(L, -2, "pint1");
+    cpucom_status_get_pkt_v(st, &pint);
+    /* Packet 'W' = CpucomPintShiftPkt (AF PINT SHIFT [signed um]) */
+    k10d_pint_shift_t shift;
+    memset(&shift, 0, sizeof(shift));
+    cpucom_pint_shift_pkt_new(&shift);
+    cpucom_status_get_pkt_w(st, &shift);
+    lua_pushinteger(L, (int)af.data[0]);                           lua_setfield(L, -2, "af0");
+    lua_pushinteger(L, (int)af.data[1]);                           lua_setfield(L, -2, "af1");
+    lua_pushinteger(L, (int)af.data[2]);                           lua_setfield(L, -2, "af2");
+    lua_pushinteger(L, (int)pint.data[0]);                         lua_setfield(L, -2, "pint0");
+    lua_pushinteger(L, (int)pint.data[1]);                         lua_setfield(L, -2, "pint1");
+    lua_pushinteger(L, cpucom_af_pint_pkt_get_field(&pint, 0));    lua_setfield(L, -2, "pint_um");
+    lua_pushinteger(L, cpucom_af_pint_pkt_get_field(&pint, 1));    lua_setfield(L, -2, "obj_dist_mm");
+    lua_pushinteger(L, cpucom_pint_shift_pkt_get_field(&shift));   lua_setfield(L, -2, "pint_shift_um");
+    lua_pushinteger(L, cpucom_af_info_get_field(&af, 0));          lua_setfield(L, -2, "af_mask0");
+    lua_pushinteger(L, cpucom_af_info_get_field(&af, 3));          lua_setfield(L, -2, "af_mask1");
+    lua_pushinteger(L, cpucom_af_info_get_field(&af, 8));          lua_setfield(L, -2, "af_word8");
+    return 1;
+}
+
+static int l_cam_lens_info(lua_State *L) {
+    lua_newtable(L);
+    void *st = get_status_channel();
+    if (!st) return 1;
+    struct { uint32_t vt; uint8_t d[72]; } ln;
+    memset(&ln, 0, sizeof(ln));
+    cpucom_lens_info_new(&ln);
+    cpucom_status_get_pkt_fh(st, &ln);
+    lua_pushinteger(L, (int)ln.d[0]);                       lua_setfield(L, -2, "lens_id");
+    lua_pushboolean(L, ln.d[0] != 0U);                      lua_setfield(L, -2, "has_lens");
+    lua_pushinteger(L, cpucom_lens_info_get_field(&ln, 8)); lua_setfield(L, -2, "word8");
+    lua_createtable(L, 12, 0);
+    for (int i = 0; i < 12; i++) {
+        lua_pushinteger(L, cpucom_lens_info_get_field(&ln, i));
+        lua_rawseti(L, -2, i + 1);
+    }
+    lua_setfield(L, -2, "fields");
+    return 1;
+}
+
+static int l_cam_strobe_info(lua_State *L) {
+    lua_newtable(L);
+    void *st = get_status_channel();
+    if (!st) return 1;
+    struct { uint32_t vt; uint8_t d[28]; } sb;
+    memset(&sb, 0, sizeof(sb));
+    cpucom_strobe_info_new(&sb);
+    cpucom_status_get_pkt_gi(st, &sb);
+    lua_pushinteger(L, (int)sb.d[0]);                         lua_setfield(L, -2, "raw0");
+    lua_pushinteger(L, (int)sb.d[1]);                         lua_setfield(L, -2, "raw1");
+    lua_pushinteger(L, cpucom_strobe_info_get_field(&sb, 12)); lua_setfield(L, -2, "word12");
+    lua_pushinteger(L, cpucom_strobe_info_get_field(&sb, 13)); lua_setfield(L, -2, "word13");
+    lua_createtable(L, 12, 0);
+    for (int i = 0; i < 12; i++) {
+        lua_pushinteger(L, cpucom_strobe_info_get_field(&sb, i));
+        lua_rawseti(L, -2, i + 1);
+    }
+    lua_setfield(L, -2, "fields");
+    return 1;
+}
+
+static int l_cam_sr_info(lua_State *L) {
+    lua_newtable(L);
+    void *st = get_status_channel();
+    if (!st) return 1;
+    k10d_sr_pkt_t sr;
+    memset(&sr, 0, sizeof(sr));
+    cpucom_sr_status_new(&sr);
+    cpucom_status_get_pkt_y(st, &sr);
+    lua_pushinteger(L, (int)sr.data[0]);                  lua_setfield(L, -2, "status");
+    lua_pushinteger(L, (int)sr.data[0]);                  lua_setfield(L, -2, "raw0");
+    lua_pushinteger(L, (int)sr.data[1]);                  lua_setfield(L, -2, "raw1");
+    lua_pushinteger(L, (int)sr.data[2]);                  lua_setfield(L, -2, "raw2");
+    lua_pushinteger(L, (int)sr.data[3]);                  lua_setfield(L, -2, "raw3");
+    lua_pushboolean(L, cpucom_sr_status_has_field(&sr, 0)); lua_setfield(L, -2, "ready");
+    lua_createtable(L, 10, 0);
+    for (int i = 0; i < 10; i++) {
+        lua_pushinteger(L, (int)cpucom_sr_status_get_field(&sr, i));
+        lua_rawseti(L, -2, i + 1);
+    }
+    lua_setfield(L, -2, "fields");
     return 1;
 }
 
@@ -1036,7 +1325,7 @@ static int l_cam_hw_sensors(lua_State *L) {
     struct { uint32_t vt; uint8_t d[4]; } rc;
     memset(&rc, 0, sizeof(rc));
     cpucom_release_count_new(&rc);
-    cpucom_status_get_pkt_v(st, &rc);
+    cpucom_status_get_pkt_r(st, &rc); /* Packet 'R' = CpucomReleaseCount */
     struct { uint32_t vt; uint8_t d[72]; } ln;
     memset(&ln, 0, sizeof(ln));
     cpucom_lens_info_new(&ln);
@@ -1236,12 +1525,19 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"append_sd_file",    l_cam_append_sd_file},
     {"list_dir",          l_cam_list_dir},
     {"sd_free_kb",        l_cam_sd_free_kb},
+    {"sd_info",           l_cam_sd_info},
+    {"mem_info",          l_cam_mem_info},
     {"run_sd_script",     l_cam_run_sd_script},
     {"reload_default_ui", l_cam_reload_default_ui},
     {"poll_input",        l_cam_poll_input},
     {"telemetry",         l_cam_telemetry},
     {"ae_info",           l_cam_ae_info},
     {"af_info",           l_cam_af_info},
+    {"lens_info",         l_cam_lens_info},
+    {"strobe_info",       l_cam_strobe_info},
+    {"sr_info",           l_cam_sr_info},
+    {"ev_code_to_tenths", l_cam_ev_code_to_tenths},
+    {"ev_index_to_code",  l_cam_ev_index_to_code},
     {"mmio_read16",       l_cam_mmio_read16},
     {"mmio_read32",       l_cam_mmio_read32},
     {"prime_set_ccm",     l_cam_prime_set_ccm},
@@ -1257,6 +1553,11 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"layer_a_rgb_stats", l_cam_layer_a_rgb_stats},
     {"layer_a_redevelop", l_cam_layer_a_redevelop},
     {"rtc_now",           l_cam_rtc_now},
+    {"rtc_table",         l_cam_rtc_table},
+    {"rtc_set",           l_cam_rtc_set},
+    {"uptime_ms",         l_cam_uptime_ms},
+    {"calendar_days_in_month", l_cam_calendar_days_in_month},
+    {"calendar_is_leap",  l_cam_calendar_is_leap},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
     {"usb_mode",          l_cam_usb_mode},
@@ -2104,7 +2405,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  ui.box(14, 74, 612, 112, 0x151B26, 0x3A404D, 6, 1)\n"
 "  ui.label('COMPANION CPU PACKETS (A/B/C/D/R/Y)', 28, 86, 0xF5C76B, 14)\n"
 "  ui.label('AE (Pkt C): TvD=' .. tostring(ae.tvd) .. '  AvD=' .. tostring(ae.avd) .. '  SvD=' .. tostring(ae.svd) .. '  XvD=' .. tostring(ae.xvd), 28, 112, 0xECEFF4, 16)\n"
-"  ui.label('AF (Pkt D/R): af0=' .. tostring(af.af0) .. ' af1=' .. tostring(af.af1) .. '  pint=' .. tostring(af.pint0) .. '/' .. tostring(af.pint1) .. '  SR=' .. tostring(tel.sr_status), 28, 144, 0x88C0D0, 16)\n"
+"  ui.label('AF (Pkt D/V/W): pint=' .. tostring(af.pint_um) .. 'um  shift=' .. tostring(af.pint_shift_um) .. 'um  SR=' .. tostring(tel.sr_status), 28, 144, 0x88C0D0, 16)\n"
 "  ui.box(14, 198, 612, 134, 0x151B26, 0x3A404D, 6, 1)\n"
 "  ui.label('MILBEAUT M-4 / PRIME LIVE MMIO REGISTERS', 28, 210, 0x7ED321, 14)\n"
 "  local r_ccm0 = cam.mmio_read16(0x40100402) or 0\n"
@@ -2113,13 +2414,14 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  local r_chr0 = cam.mmio_read16(0x40100b02) or 0\n"
 "  local di     = cam.display_info()\n"
 "  local hs     = cam.hw_sensors()\n"
+"  local mi     = cam.mem_info()\n"
 "  ui.label(string.format('PRIME CCM [R,G,B]: 0x%03X / 0x%03X / 0x%03X  |  Chr: 0x%03X', r_ccm0, r_ccm4, r_ccm8, r_chr0), 28, 238, 0xECEFF4, 16)\n"
 "  ui.label(string.format('LayerB FB: 0x%08X  |  LayerA: 0x%08X', di.layer_b or 0, di.layer_a or 0), 28, 270, 0xECEFF4, 16)\n"
 "  ui.label(string.format('LensID: 0x%02X (%s) | Act: %d | Temp: %dC | D2=%d', hs.lens_id or 0, (hs.lens_id or 0) == 0 and 'M42' or 'K', hs.shutter_cnt or 0, hs.temp_c or 0, cam.setting_get(0xd2)), 28, 300, 0xF5C76B, 14)\n"
 "  ui.box(14, 344, 612, 70, 0x151B26, 0x3A404D, 6, 1)\n"
 "  local us = cam.usb_stats()\n"
 "  ui.label(string.format('USB 2.0 HDC: %s (%s) | RX:%d TX:%d | MSC R:%d W:%d | REPL:%d', string.upper(us.mode), us.configured and 'HOST' or 'WAIT', us.rx or 0, us.tx or 0, us.msc_reads or 0, us.msc_writes or 0, us.cdc_cmds or 0), 28, 356, us.configured and 0x7ED321 or 0x88C0D0, 14)\n"
-"  ui.label('RAW Key -> ' .. tabs[4].items[7].vals[get_item_idx(tabs[4].items[7])] .. '  |  Override: SD:/LUA/MENU.LUA', 28, 382, 0x9AA5B4, 14)\n"
+"  ui.label(string.format('MEM: Lua %dKB | Heap %d/%dKB (pool %dKB) | RTOS %d pools', mi.lua_kb or 0, (mi.heap_cur or 0)//1024, (mi.heap_peak or 0)//1024, (mi.sys_heap_bytes or 0)//1024, mi.rtos_pools or 0), 28, 382, 0x9AA5B4, 14)\n"
 "  ui.box(14, 426, 612, 42, 0x1D212A, 0x3A404D, 6, 1)\n"
 "  ui.label('AEL / DISP: Close   |   MENU: Main Menu   |   INFO: Shooting Info', 26, 438, 0xD0D7E2, 14)\n"
 "  ui.render()\n"
@@ -2318,15 +2620,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "end\n"
 "\n"
 "function on_tick()\n"
-"  if screen == 'splash' then\n"
-"    if splash_step < 4 then\n"
-"      splash_step = splash_step + 1\n"
-"      on_draw()\n"
-"    else\n"
-"      screen = 'info'\n"
-"      on_draw()\n"
-"    end\n"
-"  end\n"
+"  -- Splash dismisses immediately when boot init finishes; no artificial wait ticks.\n"
 "end\n"
 "\n"
 "function on_input(ev)\n"
@@ -2588,11 +2882,16 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  return screen\n"
 "end\n"
 "\n"
+"-- Show boot splash ONLY while real SD/profile/LUT initialization is running, then dismiss immediately when ready!\n"
+"if cam.load_bmp_layer_a('C:\\\\SPLASH.BMP') then splash_has_bmp = true end\n"
+"splash_step = 1; draw_splash()\n"
 "load_m42_state()\n"
+"splash_step = 2; draw_splash()\n"
 "load_lab_lut()\n"
 "load_recipe_state()\n"
+"splash_step = 3; draw_splash()\n"
 "load_shot_log()\n"
-"if cam.load_bmp_layer_a('C:\\\\SPLASH.BMP') then splash_has_bmp = true end\n"
+"screen = 'info'\n"
 "on_draw()\n";
 
 static char *read_sd_override_script(size_t *out_len, const char **used_path) {

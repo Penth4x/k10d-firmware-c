@@ -251,6 +251,7 @@ def main():
     g.add_argument("--port", help="Real K10D CDC-ACM serial device (e.g. /dev/ttyACM0)")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("info")
+    sub.add_parser("mem")
     sp_ls = sub.add_parser("ls")
     sp_ls.add_argument("dir", nargs="?", default="C:\\")
     sp_cat = sub.add_parser("cat")
@@ -273,6 +274,9 @@ def main():
     try:
         if args.cmd == "info":
             print(cmd_single(tr, "!info"))
+            return 0
+        if args.cmd == "mem":
+            print(cmd_single(tr, "!mem"))
             return 0
         if args.cmd == "ls":
             return cmd_ls(tr, args.dir)
