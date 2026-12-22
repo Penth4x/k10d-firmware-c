@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_a.h"
 
 int * insert_node_into_array(int param_1,int param_2,int param_3)
 

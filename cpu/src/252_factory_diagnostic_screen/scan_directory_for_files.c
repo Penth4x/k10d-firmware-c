@@ -17,6 +17,7 @@
 #include "dcf_ext_registry.h"
 #include "sdfs_locked.h"
 #include "sd_file_info.h"
+#include "state_buf_ops_a.h"
 
 uint32_t scan_directory_for_files(void *param_1,int param_2,int *param_3)
 

@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_handle_mgr.h"
+#include "state_buf_ops_a.h"
 
 int cls_105c1150_new(cls_105c1150 *param_1)
 

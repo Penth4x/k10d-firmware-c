@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_a.h"
 
 void process_pending_event_list(void *param_1,int param_2,uint param_3,int param_4)
 

@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_a.h"
 
 void cls_105c1150_delete(cls_105c1150 *param_1,uint param_2)
 

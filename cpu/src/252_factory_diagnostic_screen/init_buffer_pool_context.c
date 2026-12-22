@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_heap_pool.h"
+#include "state_buf_ops_a.h"
 
 bool init_buffer_pool_context(int *param_1)
 

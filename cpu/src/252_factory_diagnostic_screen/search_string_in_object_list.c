@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_a.h"
 
 uint32_t search_string_in_object_list(int param_1,char *param_2)
 

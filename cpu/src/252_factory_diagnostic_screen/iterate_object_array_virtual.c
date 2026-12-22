@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_a.h"
 
 uint32_t iterate_object_array_virtual(int param_1,uint32_t param_2,uint32_t param_3,int *param_4)
 

@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_heap_pool.h"
+#include "state_buf_ops_a.h"
 
 void release_struct_resources(int param_1)
 

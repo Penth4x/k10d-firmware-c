@@ -18,6 +18,7 @@
 #include "sys_param_mgr.h"
 #include "shooting_param_mgr.h"
 #include "sys_buf_state_ops_a.h"
+#include "state_buf_ops_a.h"
 
 void initialize_object_subsystems_104eb426(int param_1,uint32_t param_2,uint32_t param_3)
 

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_a.h"
 
 uint32_t call_slot_handler_if_index_valid(int param_1,uint param_2,uint32_t param_3)
 

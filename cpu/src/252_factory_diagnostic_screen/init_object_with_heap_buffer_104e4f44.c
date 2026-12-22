@@ -17,6 +17,7 @@
 #include "exif_subsystem_facade.h"
 #include "storage_subsystem.h"
 #include "sdfs_locked.h"
+#include "state_buf_ops_a.h"
 
 void init_object_with_heap_buffer_104e4f44(void *param_1)
 

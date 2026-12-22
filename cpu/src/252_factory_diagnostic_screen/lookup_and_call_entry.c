@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_a.h"
 
 uint32_t lookup_and_call_entry(int param_1,uint param_2,void *param_3)
 

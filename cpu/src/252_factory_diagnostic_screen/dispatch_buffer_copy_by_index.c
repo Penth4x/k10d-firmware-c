@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "state_buf_ops_a.h"
 
 uint32_t dispatch_buffer_copy_by_index(int param_1,uint param_2,int param_3,int param_4,int param_5)
 
