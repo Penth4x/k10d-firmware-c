@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "nv_settings_blocks_a.h"
 #include "multi_timer_ch_driver.h"
 #include "rtos_event_flag.h"
 #include "irq_driver_base.h"

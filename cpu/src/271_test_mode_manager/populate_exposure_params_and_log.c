@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sys_param_mgr.h"
+#include "nv_settings_blocks_a.h"
 #include "mode_state_ctrl_107.h"
 #include "display_settings_init.h"
 #include "settings_buf_mgr_259.h"

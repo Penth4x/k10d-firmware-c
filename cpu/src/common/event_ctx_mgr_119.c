@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_blocks_a.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
 #include "rtos_mutex.h"

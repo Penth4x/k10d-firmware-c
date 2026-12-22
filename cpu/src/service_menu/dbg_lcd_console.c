@@ -4,6 +4,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_blocks_a.h"
+#include "nv_settings_blocks_b.h"
 #include "gpio_pin_driver.h"
 #include "rtos_heap_pool.h"
 #include "nv_settings_mgr.h"

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_blocks_a.h"
 #include "nv_settings_block_base.h"
 
 /* @k10d cls_1059f5fc_new @ 0x10435714

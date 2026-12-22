@@ -1,6 +1,8 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_blocks_a.h"
+#include "nv_settings_blocks_b.h"
 #include "settings_pair_mgr.h"
 #include "mode_state_ctrl_107.h"
 #include "exif_tag_filler_base.h"

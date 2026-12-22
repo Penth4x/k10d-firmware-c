@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "nv_settings_blocks_a.h"
 #include "exif_gui_font_ops.h"
 #include "dma_channel_driver.h"
 #include "nor_flash_ops.h"
