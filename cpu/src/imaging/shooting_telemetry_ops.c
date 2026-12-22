@@ -49,6 +49,7 @@
 #include "cpucom_cam_ctrl.h"
 #include "settings_buf_mgr_259.h"
 #include "ae_metering_pipe_ops.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* @k10d construct_large_camera_object @ 0x10506452
  * name: unnamed (no name assigned (model abstained or not yet seen))

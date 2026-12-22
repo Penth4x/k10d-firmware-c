@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* WARNING: Instruction at (ram,0x103c8d10) overlaps instruction at (ram,0x103c8d0e)
     */

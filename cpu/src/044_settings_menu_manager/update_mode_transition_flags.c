@@ -8,6 +8,7 @@
 #include "console_uart_driver_ops.h"
 #include "shooting_sensor_cfg_ops.h"
 #include "shooting_ctrl_ops_a.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* WARNING: Instruction at (ram,0x1039f89e) overlaps instruction at (ram,0x1039f89c)
     */

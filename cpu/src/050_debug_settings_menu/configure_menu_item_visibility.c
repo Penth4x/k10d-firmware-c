@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void configure_menu_item_visibility(void *param_1)
 

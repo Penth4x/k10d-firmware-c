@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_ctrl_ops_b.h"
 
 void format_and_render_menu_item_103b1afc(void *param_1)
 

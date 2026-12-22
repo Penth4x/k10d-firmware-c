@@ -18,6 +18,7 @@
 #include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
 #include "camera_settings_mgr.h"
+#include "shooting_ctrl_ops_b.h"
 
 uint32_t collect_exposure_settings(void)
 

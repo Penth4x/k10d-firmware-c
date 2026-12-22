@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "img_proc_subsys_mgr.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void set_flag_and_dispatch_state(cls_105983cc *param_1,uint16_t param_2)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_event_on_state_match(cls_10564c80 *param_1)
 

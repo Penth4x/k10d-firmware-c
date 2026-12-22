@@ -8,6 +8,7 @@
 #include "gui_component.h"
 #include "ui_screen_base.h"
 #include "shooting_sensor_cfg_ops.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* WARNING: Instruction at (ram,0x103a65f0) overlaps instruction at (ram,0x103a65ee)
     */

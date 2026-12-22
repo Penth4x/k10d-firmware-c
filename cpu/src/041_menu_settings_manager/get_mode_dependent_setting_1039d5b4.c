@@ -15,6 +15,7 @@
 #include "funcs.h"
 #include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
+#include "shooting_ctrl_ops_b.h"
 
 uint32_t get_mode_dependent_setting_1039d5b4(int *param_1,int param_2)
 

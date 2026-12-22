@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "console_uart.h"
+#include "shooting_ctrl_ops_b.h"
 
 void check_and_dispatch_state_change_103ac0ee(int *param_1)
 

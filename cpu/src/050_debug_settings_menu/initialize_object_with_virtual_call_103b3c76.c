@@ -20,6 +20,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void initialize_object_with_virtual_call_103b3c76(cls_10566478 *param_1)
 

@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_state_transition_103ac18e(void *param_1)
 

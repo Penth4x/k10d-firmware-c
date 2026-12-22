@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "shooting_ctrl_ops_a.h"
+#include "shooting_ctrl_ops_b.h"
 
 void reset_object_and_notify_slot(int param_1)
 

@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void initialize_menu_item_context_103a0d50(cls_1056482c *param_1)
 

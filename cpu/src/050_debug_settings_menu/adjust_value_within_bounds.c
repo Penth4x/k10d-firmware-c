@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* WARNING: Instruction at (ram,0x103b4480) overlaps instruction at (ram,0x103b447e)
     */

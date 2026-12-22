@@ -16,6 +16,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void toggle_virtual_state_based_on_flag_103ac544(void *param_1)
 

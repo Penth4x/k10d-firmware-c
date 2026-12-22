@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void set_menu_item_state_by_query(void *param_1)
 

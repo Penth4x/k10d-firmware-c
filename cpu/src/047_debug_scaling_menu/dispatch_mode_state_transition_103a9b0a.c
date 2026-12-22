@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "console_uart.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_mode_state_transition_103a9b0a(void *param_1,int param_2)
 

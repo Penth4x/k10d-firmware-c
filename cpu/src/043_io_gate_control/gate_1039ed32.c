@@ -18,6 +18,7 @@
 
 #include "rtos_event_flag.h"
 #include "console_uart_driver_ops.h"
+#include "shooting_ctrl_ops_b.h"
 /* WARNING: Instruction at (ram,0x1039eb7e) overlaps instruction at (ram,0x1039eb7c)
     */
 

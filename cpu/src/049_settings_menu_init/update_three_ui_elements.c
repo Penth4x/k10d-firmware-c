@@ -20,6 +20,7 @@
 #include "funcs.h"
 #include "gui_point.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void update_three_ui_elements(void *param_1)
 

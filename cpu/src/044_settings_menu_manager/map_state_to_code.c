@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_b.h"
 
 uint32_t map_state_to_code(cls_1056482c *param_1)
 

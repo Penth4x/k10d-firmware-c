@@ -38,6 +38,7 @@
 #include "display_channel_manager.h"
 #include "syscall_traps.h"
 #include "prime_sensor_readout_ctrl.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* @k10d check_mode_flag_condition @ 0x104f2902
  * name: model (proposed by the local model from the decompile, confidence 0.85)

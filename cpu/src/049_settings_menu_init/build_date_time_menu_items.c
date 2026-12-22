@@ -21,6 +21,7 @@
 #include "rtc_clock.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 

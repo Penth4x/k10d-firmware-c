@@ -6,6 +6,7 @@
 #include "img_proc_subsys_mgr.h"
 #include "key_event_decoder.h"
 #include "key_record.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* @k10d key_event_decoder_new @ 0x10496978
  * name: verified (structural evidence: heap_alloc(0x44) when NULL; stores vtable 0x105b5410; returns self)

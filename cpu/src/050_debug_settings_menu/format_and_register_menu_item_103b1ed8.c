@@ -18,6 +18,7 @@
 #include "ae_exposure_table_helper.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_ctrl_ops_b.h"
 
 void format_and_register_menu_item_103b1ed8(void *param_1,uint32_t param_2,void *param_3,void *param_4)
 

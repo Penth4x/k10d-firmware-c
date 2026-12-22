@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "shooting_ctrl_ops_b.h"
 void init_object_with_flag_and_state(cls_10564150 *param_1,uint32_t param_2)
 
 {

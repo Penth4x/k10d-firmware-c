@@ -14,6 +14,7 @@
 #include "cpucom_body_status.h"
 #include "cpucom_ae_info.h"
 #include "cpucom_status_channel.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* @k10d store_param_and_call_helper @ 0x104efd0c
  * name: model (proposed by the local model from the decompile, confidence 0.90)

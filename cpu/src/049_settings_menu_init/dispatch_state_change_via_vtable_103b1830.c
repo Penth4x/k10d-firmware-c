@@ -14,6 +14,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_state_change_via_vtable_103b1830(void *param_1)
 

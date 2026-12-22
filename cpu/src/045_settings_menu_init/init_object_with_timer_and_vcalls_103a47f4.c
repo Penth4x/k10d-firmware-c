@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "console_uart.h"
+#include "shooting_ctrl_ops_b.h"
 
 void init_object_with_timer_and_vcalls_103a47f4(cls_10564c80 *param_1)
 

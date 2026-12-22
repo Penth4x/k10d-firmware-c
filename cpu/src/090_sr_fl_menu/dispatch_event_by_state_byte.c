@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_event_by_state_byte(cls_105992d4 *param_1)
 

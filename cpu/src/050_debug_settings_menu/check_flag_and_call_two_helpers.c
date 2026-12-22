@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_b.h"
 
 void check_flag_and_call_two_helpers(void *param_1)
 

@@ -16,6 +16,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_object_state_update_103b0ac2(void *param_1)
 

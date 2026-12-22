@@ -17,6 +17,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_virtual_event_with_index(cls_1056482c *param_1,uint32_t param_2)
 

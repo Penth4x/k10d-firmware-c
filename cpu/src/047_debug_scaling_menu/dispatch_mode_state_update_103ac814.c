@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_mode_state_update_103ac814(void *param_1)
 

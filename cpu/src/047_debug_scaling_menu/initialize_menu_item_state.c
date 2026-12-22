@@ -22,6 +22,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "console_uart.h"
+#include "shooting_ctrl_ops_b.h"
 
 void initialize_menu_item_state(cls_10565468 *param_1,uint param_2)
 

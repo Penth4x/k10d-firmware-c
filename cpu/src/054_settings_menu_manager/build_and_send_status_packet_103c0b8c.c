@@ -9,6 +9,7 @@
 #include "ae_exposure_table_helper.h"
 #include "settings_pair_mgr.h"
 #include "img_proc_subsys_mgr.h"
+#include "shooting_ctrl_ops_b.h"
 
 uint build_and_send_status_packet_103c0b8c(int param_1,int param_2,int param_3,int param_4)
 

@@ -23,6 +23,7 @@
 #include "rtos_alarm.h"
 #include "ui_screen_base.h"
 #include "console_uart.h"
+#include "shooting_ctrl_ops_b.h"
 
 void initialize_menu_item_context_103abd22(cls_10565770 *param_1,uint param_2)
 

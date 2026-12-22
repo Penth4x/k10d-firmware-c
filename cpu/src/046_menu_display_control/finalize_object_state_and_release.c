@@ -7,6 +7,7 @@
 #include "funcs.h"
 #include "sr_calibration.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void finalize_object_state_and_release(void *param_1)
 

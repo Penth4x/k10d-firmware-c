@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "shooting_ctrl_ops_b.h"
 /* WARNING: Instruction at (ram,0x1039e5a6) overlaps instruction at (ram,0x1039e5a4)
     */
 

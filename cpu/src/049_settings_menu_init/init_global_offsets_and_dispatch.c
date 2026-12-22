@@ -18,6 +18,7 @@
 #include "funcs.h"
 #include "gui_point.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void init_global_offsets_and_dispatch(void *param_1)
 

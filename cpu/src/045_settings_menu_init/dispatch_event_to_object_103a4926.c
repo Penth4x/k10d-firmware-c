@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_ctrl_ops_b.h"
 
 void dispatch_event_to_object_103a4926(cls_10564c80 *param_1,int param_2,uint32_t param_3)
 

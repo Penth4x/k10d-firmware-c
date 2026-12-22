@@ -26,6 +26,7 @@
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 #include "settings_snapshot.h"
+#include "shooting_ctrl_ops_b.h"
 
 /* WARNING: Instruction at (ram,0x104e812c) overlaps instruction at (ram,0x104e812a)
     */

@@ -14,6 +14,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "gui_glyph_text.h"
+#include "shooting_ctrl_ops_b.h"
 
 void format_and_register_menu_item_103b22a2(void *param_1,uint32_t param_2,uint param_3,uint param_4)
 

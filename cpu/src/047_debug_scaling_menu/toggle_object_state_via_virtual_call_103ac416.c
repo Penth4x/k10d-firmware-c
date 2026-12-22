@@ -17,6 +17,7 @@
 #include "funcs.h"
 #include "ui_screen_base.h"
 #include "console_uart.h"
+#include "shooting_ctrl_ops_b.h"
 
 void toggle_object_state_via_virtual_call_103ac416(void *param_1)
 

@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ui_screen_base.h"
+#include "shooting_ctrl_ops_b.h"
 
 void deactivate_mode_context_103a7c22(void *param_1)
 
