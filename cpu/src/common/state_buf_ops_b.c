@@ -15,6 +15,7 @@
 #include "storage_subsystem.h"
 #include "sd_file_info.h"
 #include "dcf_ext_registry.h"
+#include "event_node_ops_a.h"
 
 /* @k10d init_buffer_pool_context @ 0x104e452e
  * name: unnamed (no name assigned (model abstained or not yet seen))

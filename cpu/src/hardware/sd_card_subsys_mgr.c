@@ -11,6 +11,7 @@
 #include "irq_driver_base.h"
 #include "service_registry.h"
 #include "sdhc_controller_driver.h"
+#include "event_node_ops_a.h"
 
 typedef struct SdSlotRomDesc {
     int32_t  bus_svc_id;   /* +0x00 */

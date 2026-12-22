@@ -19,6 +19,7 @@
 #include "camera_settings_mgr.h"
 #include "shooting_ctrl_ops_b.h"
 #include "state_buf_ops_b.h"
+#include "event_node_ops_a.h"
 
 /* @k10d copy_field_and_clear_offset @ 0x104e1578
  * name: model (proposed by the local model from the decompile, confidence 0.90)
