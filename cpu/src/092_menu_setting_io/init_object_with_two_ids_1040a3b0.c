@@ -12,6 +12,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_buf_ops.h"
 
 void init_object_with_two_ids_1040a3b0(int param_1)
 

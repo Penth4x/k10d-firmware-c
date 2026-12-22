@@ -17,6 +17,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t allocate_and_init_buffer_1036bd76(void *param_1,uint32_t param_2,void *param_3)

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_buf_ops.h"
 
 void clear_flag_and_call_subroutine_1040a3d2(int param_1)
 

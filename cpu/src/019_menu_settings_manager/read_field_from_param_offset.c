@@ -16,6 +16,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t read_field_from_param_offset(cls_10557c88_hdr *_self_p1)

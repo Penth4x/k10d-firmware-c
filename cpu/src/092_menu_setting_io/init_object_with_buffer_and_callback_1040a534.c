@@ -17,6 +17,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t init_object_with_buffer_and_callback_1040a534(int param_1,void *param_2,uint32_t param_3)

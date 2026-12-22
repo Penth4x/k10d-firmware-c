@@ -17,6 +17,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t process_buffer_and_return_field(cls_105576e0 *event_obj, uint32_t init_param)

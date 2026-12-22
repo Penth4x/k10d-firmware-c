@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "sensor_pipe_buf_ops.h"
 
 void set_flag_and_call_two_helpers_1040ad90(int param_1)
 

@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 uint32_t dispatch_event_and_return_offset(cls_10557c88_hdr *_self_p1, void *result_ptr, uint32_t dispatch_mode)
 {
   uint32_t *event_obj = (uint32_t *)(void *)_self_p1;

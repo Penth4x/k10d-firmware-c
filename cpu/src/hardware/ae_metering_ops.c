@@ -14,6 +14,7 @@
  * @end */
 #include "gui_size.h"
 #include "sensor_pipe_cmd_ops.h"
+#include "sensor_pipe_buf_ops.h"
 
 uint32_t am_build_and_send_command_packet_104ca462(int param_1,int param_2,int param_3,int param_4)
 

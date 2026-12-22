@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 void init_struct_with_0x2000_flag(cls_10557fec *obj, uint32_t flag)
 {
     /* 32-bit store at offset 0xc (within the struct's pad region) */

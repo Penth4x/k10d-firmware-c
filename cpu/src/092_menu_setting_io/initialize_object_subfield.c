@@ -18,6 +18,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t initialize_object_subfield(void *param_1,uint32_t param_2,uint32_t param_3)

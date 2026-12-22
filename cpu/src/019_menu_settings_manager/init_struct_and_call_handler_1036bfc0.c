@@ -16,6 +16,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_struct_and_call_handler_1036bfc0(cls_105579a8 *mode_mgr, uint16_t obj_id, uint8_t sub_id, uint8_t setting_val)

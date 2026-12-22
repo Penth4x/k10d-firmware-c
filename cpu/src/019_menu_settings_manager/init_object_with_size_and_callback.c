@@ -7,6 +7,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void init_object_with_size_and_callback(cls_10558104 *obj, uint32_t size)

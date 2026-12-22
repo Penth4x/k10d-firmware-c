@@ -26,6 +26,7 @@
 #include "config_mgr_ops.h"
 #include "runtime_lib_ops.h"
 #include "sensor_pipe_cmd_ops.h"
+#include "sensor_pipe_buf_ops.h"
 
 void process_sensor_readout_event_104ccbe0(int param_1)
 

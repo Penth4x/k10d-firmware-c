@@ -20,6 +20,7 @@
 #include "playback_viewport.h"
 #include "runtime_lib_ops.h"
 #include "sensor_pipe_cmd_ops.h"
+#include "sensor_pipe_buf_ops.h"
 
 /* WARNING: Type propagation algorithm not settling */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */

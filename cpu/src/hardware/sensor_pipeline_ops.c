@@ -31,6 +31,7 @@
 #include "funcs.h"
 #include "playback_image_catalog.h"
 #include "sensor_pipe_cmd_ops.h"
+#include "sensor_pipe_buf_ops.h"
 
 void sp_check_and_set_flag_0x214_104cb468(int param_1)
 

@@ -16,6 +16,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 void init_struct_and_notify_1036bf0e(cls_105575b0 *obj, uint32_t id_lo, uint32_t id_ptr)
 
 {

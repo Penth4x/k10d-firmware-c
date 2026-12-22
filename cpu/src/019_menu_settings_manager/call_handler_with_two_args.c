@@ -15,6 +15,7 @@
 #include "funcs.h"
 
 #include "rtos_event_flag.h"
+#include "sensor_pipe_buf_ops.h"
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint32_t call_handler_with_two_args(void *param_1,int param_2,uint32_t param_3,int param_4,int param_5)
