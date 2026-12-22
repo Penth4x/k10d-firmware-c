@@ -57,15 +57,15 @@ run() {
     fi
 
     # First come, first served: every waiter files a ticket (its start time in ns + pid) and only
-    # the SLOTS oldest live tickets may compete for a free slot -- strictly in order for one
-    # slot, and N free slots still fill at once.  Without this, whichever poller happened to
-    # look first after a release won, and some gates waited far longer than later ones.
+    # the oldest live ticket may take a slot.  It polls every 0.2s, so N free slots fill in about
+    # 0.2s x N.  When the SLOTS oldest tickets all competed, whichever polled first after a release
+    # won, and a gate could be passed over release after release (46 and 55 minute waits).
     local qdir="${PREFIX}_queue.d"
     mkdir -p "$qdir" 2>/dev/null
     local ticket; ticket="$qdir/$(date +%s%N).$$"
     : > "$ticket" || exit 2
     trap 'rm -f "$ticket"' EXIT
-    local waited=0
+    local t0; t0=$(date +%s)
     while :; do
         local pos=-1 k=0 f
         for f in $(ls "$qdir" 2>/dev/null | sort); do
@@ -73,21 +73,21 @@ run() {
             [ "$f" = "${ticket##*/}" ] && { pos=$k; break; }
             k=$((k + 1))
         done
-        if [ "$pos" -ge 0 ] && [ "$pos" -lt "$SLOTS" ]; then
+        if [ "$pos" -eq 0 ]; then
             local i
             for ((i = 0; i < SLOTS; i++)); do
                 local p; p="$(slot_path "$i")"
                 exec {fd}>>"$p" || exit 2
                 if flock -n "$fd"; then
                     rm -f "$ticket"; trap - EXIT
-                    echo "[gate-slot] slot $i/$SLOTS ($p) after ${waited}s: $*" >&2
+                    echo "[gate-slot] slot $i/$SLOTS ($p) after $(( $(date +%s) - t0 ))s: $*" >&2
                     "$@"
                     exit $?          # the lock fds close with the shell
                 fi
                 exec {fd}>&-
             done
         fi
-        sleep 1; waited=$((waited + 1))
+        sleep 0.2
     done
 }
 
@@ -147,6 +147,21 @@ EOF
     echo "self-test: start order '$order' (expect '1 2 3 4 5 ') past a stale ticket"
     [ "$order" = "1 2 3 4 5 " ] || { echo "self-test FAIL (order)"; exit 1; }
     [ -z "$(ls "${K10D_GATE_LOCK}_queue.d")" ] || { echo "self-test FAIL (tickets left: $(ls "${K10D_GATE_LOCK}_queue.d"))"; exit 1; }
+    # with several slots, releases must still go to the oldest waiter (not whichever polled first)
+    : > "$t/order3"
+    for i in 0 1 2; do   # the test's own locks: slot_path uses the real PREFIX
+        if [ "$i" -eq 0 ]; then l="$K10D_GATE_LOCK.lock"; else l="${K10D_GATE_LOCK}_$i.lock"; fi
+        ( flock "$l" sleep $((1 + i)) ) &
+    done
+    sleep 0.2
+    for k in 1 2 3 4 5 6 7 8; do
+        K10D_GATE_SLOTS=3 GATE_OUTDIR="$t/multi$k" "$0" bash -c "echo $k >> '$t/order3'; sleep 0.7" 2>/dev/null &
+        sleep 0.15
+    done
+    wait
+    order="$(tr '\n' ' ' < "$t/order3")"
+    echo "self-test: start order '$order' (expect '1 2 3 4 5 6 7 8 ') with 3 slots"
+    [ "$order" = "1 2 3 4 5 6 7 8 " ] || { echo "self-test FAIL (multi-slot order)"; exit 1; }
     echo "self-test PASS"
 }
 
