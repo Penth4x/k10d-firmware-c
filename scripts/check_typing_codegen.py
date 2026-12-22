@@ -87,7 +87,9 @@ def signature(code):
         op = x.split()[0].replace(':d', '')
         consts.update(re.findall(r'(?<![:r\w])-?0x[0-9a-f]+\b', x))
         if re.match(r'(ld|lduh|ldub|st|sth|stb)$', op):
-            if not re.search(r'r1[45]\b', x): ops.append(op)
+            # stack-frame traffic: anything via r15 (sp) and r14 displacement slots; a plain @r14 is GCC using
+            # r14 as an ordinary register and stays in
+            if not (re.search(r'\br15\b', x) or re.search(r'@\(r14,', x)): ops.append(op)
         elif op.startswith(('call', 'jmp', 'ret', 'b')):
             ops.append(op)
         elif op.startswith(('mul', 'div', 'ext', 'lsl', 'lsr', 'asr', 'and', 'or', 'eor', 'sub', 'cmp')):
