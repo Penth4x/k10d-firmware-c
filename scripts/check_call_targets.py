@@ -339,6 +339,9 @@ def _is_shared_epilogue(data: bytes, va: int, base: int = 0x10000000) -> bool:
         return False
     if _is_fr30_prologue(data[off], data[off + 1]):
         return False
+    # Sret leaf prologue: `st r4,@-r15; enter #u` (e.g. 0x1045c290)
+    if data[off] == 0x17 and data[off + 1] == 0x04 and off + 4 <= len(data) and data[off + 2] == 0x0F:
+        return False
     # Follow one optional unconditional bra/bra:d (0xE0 / 0xF0)
     hi, lo = data[off], data[off + 1]
     if hi in (0xE0, 0xF0):
@@ -348,11 +351,18 @@ def _is_shared_epilogue(data: bytes, va: int, base: int = 0x10000000) -> bool:
             return False
         if _is_fr30_prologue(data[off], data[off + 1]):
             return False
-    # Scan up to 16 bytes for frame-teardown ops (`leave` 0x9F 0x90 or `ldm0/1` 0x8C/0x8D)
+    # Scan up to 16 bytes for frame-teardown ops (`leave` 0x9F 0x90 or `ldm0/1` 0x8C/0x8D),
+    # stepping properly over 6-byte ldi:32 (0x9F 0x8r) and 4-byte ldi:20 (0x9B) immediates.
     scan_end = min(off + 16, len(data))
     q = off
     while q + 2 <= scan_end:
         qh, ql = data[q], data[q + 1]
+        if qh == 0x9F and (ql & 0xF0) == 0x80:
+            q += 6
+            continue
+        if qh == 0x9B:
+            q += 4
+            continue
         if (qh == 0x9F and ql == 0x90) or qh in (0x8C, 0x8D):
             return True
         if qh == 0x97 and ql == 0x20:
@@ -1051,7 +1061,27 @@ def run_self_test(repo: Path):
     spill_refs = _scan_ldi32_fn_refs(bytes(spill_rom), 0x1044F9F2, 0x0C, {0x104BD000}, base=0x1044F9F2, call_regs=spill_uregs)
     assert spill_refs == {0x104BD000}, f"spilled-pointer guard failed to catch 0x104bd000: {spill_refs}"
 
-    print("check_call_targets --self-test: PASS (20/20: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard + spilled-pointer ld widening guard)")
+    # 21. Shared-epilogue decoder & call-site guard:
+    #     (a) sret leaf prologue (`st r4,@-r15; enter 4; ...; leave; addsp 4; ret`, 0x1045c290)
+    #         is NOT a shared epilogue;
+    #     (b) `ldi:32 0x10428ca0, r12` (imm low halfword 0x8ca0, 0x10428b80) must step +6
+    #         and NOT misparse immediate byte 0x8c as `ldm0`;
+    #     (c) a real non-prologue shared epilogue (`ldm1; leave; ld @r15+,rp; ret`) still returns True.
+    ep21 = bytearray(0x40)
+    ep21[0x00:0x14] = bytes([
+        0x17, 0x04, 0x0F, 0x01, 0xC0, 0x8D, 0xA5, 0xCD,
+        0x00, 0x5C, 0x10, 0x4C, 0xE3, 0xFC, 0x9F, 0x90, 0xA3, 0x01, 0x97, 0x20,
+    ])
+    ep21[0x14:0x24] = bytes([
+        0xA8, 0x07, 0xE3, 0x10, 0xA4, 0x06, 0xED, 0x04,
+        0x9F, 0x8C, 0x10, 0x42, 0x8C, 0xA0, 0x9F, 0x0C,
+    ])
+    ep21[0x24:0x2C] = bytes([0x8D, 0x0F, 0x9F, 0x90, 0x07, 0x81, 0x97, 0x20])
+    assert not _is_shared_epilogue(bytes(ep21), 0x1045C290, base=0x1045C290), "sret leaf falsely flagged as shared epilogue"
+    assert not _is_shared_epilogue(bytes(ep21), 0x1045C290 + 0x14, base=0x1045C290), "ldi:32 imm 0x8ca0 falsely flagged as ldm0"
+    assert _is_shared_epilogue(bytes(ep21), 0x1045C290 + 0x24, base=0x1045C290), "real shared epilogue missed"
+
+    print("check_call_targets --self-test: PASS (21/21: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B/10B jump-thunk & 4B out-of-range bra:d arm & shared-epilogue guards + bare-ret bra epilogue guard + non-terminated fall-through/bcc-to-end continuation guard + register-scoped ldi32 fallback guard + spilled-pointer ld widening guard + shared-epilogue ldi32-step & call-site guard)")
     return 0
 
 
@@ -1217,7 +1247,9 @@ def main():
         for ipc, tgt, _, _ in S[n]:
             if tgt is None:
                 continue
-            if _is_uncond_branch_site(stock_bytes, ipc) and _is_bare_ret_epilogue(stock_bytes, tgt):
+            if _is_uncond_branch_site(stock_bytes, ipc) and (
+                _is_bare_ret_epilogue(stock_bytes, tgt) or _is_shared_epilogue(stock_bytes, tgt)
+            ):
                 continue
             sd.add(tgt)
         s_uregs = _unresolved_call_regs(stock_bytes, S[n])
@@ -1225,7 +1257,7 @@ def main():
             sd |= _scan_ldi32_fn_refs(stock_bytes, stock_at[n][0], s_len[n], known_stock_vas, call_regs=s_uregs)
         s_direct[n] = {
             v for v in sd
-            if v not in runtime_stock_vas and not _is_shared_epilogue(stock_bytes, v)
+            if v not in runtime_stock_vas
         }
 
         cd = {tgt for _, tgt, _, _ in C[n] if tgt is not None}
