@@ -20,6 +20,7 @@
 #include "sdfs_locked.h"
 #include "settings_core_ops_a.h"
 #include "settings_core_ops_b.h"
+#include "settings_core_ops_c.h"
 
 uint32_t initialize_camera_state_object(void *param_1)
 

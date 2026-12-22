@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_c.h"
 
 uint32_t call_with_offset_c_field_10477e7a(int param_1, uint32_t param_2, uint32_t param_3)
 

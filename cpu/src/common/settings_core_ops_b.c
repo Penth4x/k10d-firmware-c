@@ -19,6 +19,7 @@
 #include "rom_product_info.h"
 #include "settings_pair_mgr.h"
 #include "dcf_settings_proxy.h"
+#include "settings_core_ops_c.h"
 
 /* @k10d dispatch_three_way_on_param2 @ 0x10474dfa
  * name: model (proposed by the local model from the decompile, confidence 0.95)

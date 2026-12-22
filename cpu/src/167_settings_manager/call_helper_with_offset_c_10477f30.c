@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_c.h"
 
 uint32_t call_helper_with_offset_c_10477f30(int param_1, uint32_t param_2)
 

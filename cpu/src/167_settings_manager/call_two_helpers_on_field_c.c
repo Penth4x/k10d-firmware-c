@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_c.h"
 
 void call_two_helpers_on_field_c(int param_1)
 

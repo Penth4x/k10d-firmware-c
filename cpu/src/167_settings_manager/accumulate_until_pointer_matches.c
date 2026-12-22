@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_core_ops_c.h"
 
 int accumulate_until_pointer_matches(int param_1)
 
