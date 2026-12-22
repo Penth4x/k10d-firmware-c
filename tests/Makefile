@@ -14,8 +14,11 @@ FR30_CC        := $(FR30_TOOLCHAIN)/bin/fr30-elf-gcc
 FR30_OBJCOPY   := $(FR30_TOOLCHAIN)/bin/fr30-elf-objcopy
 # Single source of truth: derive target compiler flags directly from Makefile.gnu
 # and compile against the REAL firmware headers (gnu-compat/include + cpu/include, no host_include).
-FR30_CFLAGS    := $(shell $(MAKE) --no-print-directory -C $(ROOT) -f Makefile.gnu print-cflags) \
-                  -I$(ROOT)/gnu-compat/include -I$(ROOT)/cpu/include
+FW_CFLAGS      := $(shell $(MAKE) --no-print-directory -C $(ROOT) -f Makefile.gnu print-cflags 2>/dev/null)
+ifeq ($(filter -fno-ivopts,$(FW_CFLAGS)),)
+$(error Failed to derive firmware CFLAGS from $(ROOT)/Makefile.gnu print-cflags (got: '$(FW_CFLAGS)'))
+endif
+FR30_CFLAGS    := $(FW_CFLAGS) -I$(ROOT)/gnu-compat/include -I$(ROOT)/cpu/include
 
 FR30_SRCS := fr30/crt0.S fr30/test_fr30_main.c \
              $(ROOT)/gnu-compat/libgcc_shim.c \
