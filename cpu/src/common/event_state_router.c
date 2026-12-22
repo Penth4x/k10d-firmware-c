@@ -19,6 +19,7 @@
 #include "rtos_event_flag.h"
 #include "service_registry.h"
 #include "mode_event_ops.h"
+#include "imaging_ctx_ops.h"
 
 /* @k10d link_first_entry_in_list @ 0x1042f67c
  * name: unnamed (no name assigned (model abstained or not yet seen))
