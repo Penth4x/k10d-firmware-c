@@ -4,6 +4,7 @@
 #include "rtos_mutex.h"
 #include "object_base.h"
 #include "irq_mux_subsys_mgr.h"
+#include "imaging_irq_mux_drivers.h"
 #include "multi_timer_irq_mux.h"
 #include "service_registry.h"
 #include "reload_timer_irq_mux.h"
@@ -119,33 +120,33 @@ uint32_t irq_mux_subsys_mgr_init_drivers(IrqMuxSubsysMgr *self)
         drv_vcall_init(&self->mux_dispatchers[1]->base);
     }
     {
-        cls_105a07cc *m2 = (cls_105a07cc *)heap_alloc((void *)0x10c);
-        if (m2 != (cls_105a07cc *)0) {
-            cls_105a07cc_new(m2);
+        ImagingIrqMux48Driver *m2 = (ImagingIrqMux48Driver *)heap_alloc((void *)sizeof(ImagingIrqMux48Driver));
+        if (m2 != (ImagingIrqMux48Driver *)0) {
+            imaging_irq_mux48_new(m2);
         }
-        mux = (IrqMuxDriverBase *)(void *)m2;
+        mux = (m2 != (ImagingIrqMux48Driver *)0) ? &m2->base : (IrqMuxDriverBase *)0;
         self->mux_dispatchers[2] = mux;
         irq_mux_driver_base_register_service(mux, 0x0e);
         irq_mux_driver_base_bind_irq(self->mux_dispatchers[2], 0x20);
         drv_vcall_init(&self->mux_dispatchers[2]->base);
     }
     {
-        cls_105a0774 *m3 = (cls_105a0774 *)heap_alloc((void *)0x10c);
-        if (m3 != (cls_105a0774 *)0) {
-            cls_105a0774_new(m3);
+        ImagingIrqMux49Driver *m3 = (ImagingIrqMux49Driver *)heap_alloc((void *)sizeof(ImagingIrqMux49Driver));
+        if (m3 != (ImagingIrqMux49Driver *)0) {
+            imaging_irq_mux49_new(m3);
         }
-        mux = (IrqMuxDriverBase *)(void *)m3;
+        mux = (m3 != (ImagingIrqMux49Driver *)0) ? &m3->base : (IrqMuxDriverBase *)0;
         self->mux_dispatchers[3] = mux;
         irq_mux_driver_base_register_service(mux, 0x0f);
         irq_mux_driver_base_bind_irq(self->mux_dispatchers[3], 0x23);
         drv_vcall_init(&self->mux_dispatchers[3]->base);
     }
     {
-        cls_105a0978 *m4 = (cls_105a0978 *)heap_alloc((void *)0x10c);
-        if (m4 != (cls_105a0978 *)0) {
-            cls_105a0978_new(m4);
+        ImagingIrqMux50Driver *m4 = (ImagingIrqMux50Driver *)heap_alloc((void *)sizeof(ImagingIrqMux50Driver));
+        if (m4 != (ImagingIrqMux50Driver *)0) {
+            imaging_irq_mux50_new(m4);
         }
-        mux = (IrqMuxDriverBase *)(void *)m4;
+        mux = (m4 != (ImagingIrqMux50Driver *)0) ? &m4->base : (IrqMuxDriverBase *)0;
         self->mux_dispatchers[4] = mux;
         irq_mux_driver_base_register_service(mux, 0x10);
         irq_mux_driver_base_bind_irq(self->mux_dispatchers[4], 0x22);

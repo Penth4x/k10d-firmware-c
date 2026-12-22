@@ -7936,23 +7936,23 @@
 	.SECTION	FP_105a0798, CONST, LOCATE=0x105a0798
 	.DATA.L	_empty_stub_1043cf9e
 	.SECTION	FP_105a07a0, CONST, LOCATE=0x105a07a0
-	.DATA.L	_dispatch_status_bit_handlers
+	.DATA.L	_imaging_irq_mux49_isr
 	.SECTION	FP_105a07b0, CONST, LOCATE=0x105a07b0
-	.DATA.L	_cls_105a0774_delete
+	.DATA.L	_imaging_irq_mux49_delete
 	.SECTION	FP_105a07b8, CONST, LOCATE=0x105a07b8
-	.DATA.L	_dispatch_status_bit_handlers
+	.DATA.L	_imaging_irq_mux49_isr
 	.SECTION	FP_105a07c0, CONST, LOCATE=0x105a07c0
 	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a07c8, CONST, LOCATE=0x105a07c8
 	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a07f0, CONST, LOCATE=0x105a07f0
-	.DATA.L	_empty_stub_1043d2fe
+	.DATA.L	_imaging_irq_mux48_vslot4_noop
 	.SECTION	FP_105a07f8, CONST, LOCATE=0x105a07f8
-	.DATA.L	_imaging_isr_vec48
+	.DATA.L	_imaging_irq_mux48_isr
 	.SECTION	FP_105a0808, CONST, LOCATE=0x105a0808
-	.DATA.L	_cls_105a07cc_delete
+	.DATA.L	_imaging_irq_mux48_delete
 	.SECTION	FP_105a0810, CONST, LOCATE=0x105a0810
-	.DATA.L	_imaging_isr_vec48
+	.DATA.L	_imaging_irq_mux48_isr
 	.SECTION	FP_105a0818, CONST, LOCATE=0x105a0818
 	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a0820, CONST, LOCATE=0x105a0820
@@ -8006,13 +8006,13 @@
 	.SECTION	FP_105a0974, CONST, LOCATE=0x105a0974
 	.DATA.L	_irq_dispatcher_remove_listener
 	.SECTION	FP_105a099c, CONST, LOCATE=0x105a099c
-	.DATA.L	_empty_stub_1043e832
+	.DATA.L	_imaging_irq_mux50_vslot4_noop
 	.SECTION	FP_105a09a4, CONST, LOCATE=0x105a09a4
-	.DATA.L	_imaging_isr_vec50
+	.DATA.L	_imaging_irq_mux50_isr
 	.SECTION	FP_105a09b4, CONST, LOCATE=0x105a09b4
-	.DATA.L	_cls_105a0978_delete
+	.DATA.L	_imaging_irq_mux50_delete
 	.SECTION	FP_105a09bc, CONST, LOCATE=0x105a09bc
-	.DATA.L	_imaging_isr_vec50
+	.DATA.L	_imaging_irq_mux50_isr
 	.SECTION	FP_105a09c4, CONST, LOCATE=0x105a09c4
 	.DATA.L	_irq_dispatcher_add_listener
 	.SECTION	FP_105a09cc, CONST, LOCATE=0x105a09cc

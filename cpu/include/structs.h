@@ -5586,20 +5586,6 @@ typedef struct cls_105a071c {
   uint8_t _tail[0x4];
 } cls_105a071c;
 
-typedef struct cls_105a0774 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t _tail[0x4];
-} cls_105a0774;
-
-typedef struct cls_105a07cc {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t _tail[0x4];
-} cls_105a07cc;
-
 typedef struct cls_105a0828 {
   uint32_t field_0x0;
   uint32_t field_0x4;
@@ -5650,13 +5636,6 @@ typedef struct cls_105a0920 {
   uint8_t _pad_0xc[0x100];
   uint32_t field_0x10c;
 } cls_105a0920;
-
-typedef struct cls_105a0978 {
-  uint8_t _pad_0x0[0x4];
-  uint32_t field_0x4;
-  uint32_t field_0x8;
-  uint8_t _tail[0x104];
-} cls_105a0978;
 
 typedef struct cls_105a09fc {
   union {

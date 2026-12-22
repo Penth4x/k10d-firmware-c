@@ -3463,7 +3463,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0774_delete
+	.DATA.L	_imaging_irq_mux49_delete
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_1043cf96
 	.DATA.L	0x00000000
@@ -3472,11 +3472,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a07cc_delete
+	.DATA.L	_imaging_irq_mux48_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1043d2f6
+	.DATA.L	_imaging_irq_mux48_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_constant_1043d2fa
+	.DATA.L	_imaging_irq_mux48_vslot3_ok
 	.SECTION	VT_105a0828, CONST, LOCATE=0x105a0828
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -3512,11 +3512,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0978_delete
+	.DATA.L	_imaging_irq_mux50_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043e82a
+	.DATA.L	_imaging_irq_mux50_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_1043e82e
+	.DATA.L	_imaging_irq_mux50_vslot3_ok
 	.SECTION	VT_105a09fc, CONST, LOCATE=0x105a09fc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -7,6 +7,7 @@
 #include "object_base.h"
 #include "gpio_pin_driver.h"
 #include "sd_card_subsys_mgr.h"
+#include "imaging_irq_mux_drivers.h"
 #include "irq_driver_base.h"
 #include "service_registry.h"
 #include "sdhc_controller_driver.h"
@@ -132,7 +133,7 @@ void sd_card_subsys_mgr_launch(SdCardSubsysMgr *self)
     if (self->slots[1] != (ServiceBase *)0) {
         drv_vcall_slot11(self->slots[1], 1U);
     }
-    clear_bit23_at_0x6b000004((int)(uintptr_t)self->irq_mux);
+    imaging_irq_mux48_unmask_sd_irq((uint32_t)(uintptr_t)self->irq_mux);
 }
 
 /* @k10d initialize_camera_mode_context_10446ad4 @ 0x10446ad4
