@@ -209,6 +209,15 @@ def _extend_stock_extent(data: bytes, sva: int, init_len: int, sorted_vas: list,
     """
     end = sva + init_len
     cap = sva + 0x2000
+    # Unconditional 8-byte `ldi:32 #imm, rN; jmp @rN` jump thunk at sva+0
+    # (e.g. Ghidra-split switch-case return thunks 0x104d0b1c/0x104d0b6c jumping
+    # to shared epilogue 0x104d105a): control leaves unconditionally at sva+8 and
+    # NEVER falls through into adjacent switch cases [sva+8, imm).
+    off0 = sva - base
+    if 0 <= off0 and off0 + 8 <= len(data):
+        hi0, lo0 = data[off0], data[off0 + 1]
+        if hi0 == 0x9F and (lo0 & 0xF0) == 0x80 and data[off0 + 6] == 0x97 and data[off0 + 7] == (lo0 & 0x0F):
+            return 8
     while True:
         off = sva - base
         eoff = min(end - base, len(data))
@@ -241,6 +250,37 @@ def _extend_stock_extent(data: bytes, sva: int, init_len: int, sorted_vas: list,
     return end - sva
 
 
+def _is_shared_epilogue(data: bytes, va: int, base: int = 0x10000000) -> bool:
+    """Return True iff `va` in `data` is a non-prologue shared frame-teardown
+    epilogue (e.g. 0x104d105a: `bra:d +10; ldi:8 0,r8` -> `mov r8,r4; addsp 16;
+    ldm1; leave; ld @r15+,rp; ret`), which cannot be called standalone."""
+    off = va - base
+    if off < 0 or off + 2 > len(data):
+        return False
+    if _is_fr30_prologue(data[off], data[off + 1]):
+        return False
+    # Follow one optional unconditional bra/bra:d (0xE0 / 0xF0)
+    hi, lo = data[off], data[off + 1]
+    if hi in (0xE0, 0xF0):
+        disp = lo if lo < 128 else lo - 256
+        off = off + 2 + disp * 2
+        if off < 0 or off + 2 > len(data):
+            return False
+        if _is_fr30_prologue(data[off], data[off + 1]):
+            return False
+    # Scan up to 16 bytes for frame-teardown ops (`leave` 0x9F 0x90 or `ldm0/1` 0x8C/0x8D)
+    scan_end = min(off + 16, len(data))
+    q = off
+    while q + 2 <= scan_end:
+        qh, ql = data[q], data[q + 1]
+        if (qh == 0x9F and ql == 0x90) or qh in (0x8C, 0x8D):
+            return True
+        if qh == 0x97 and ql == 0x20:
+            break
+        q += 2
+    return False
+
+
 def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set, base: int = 0x10000000):
     """Scan FR30 instruction stream in [start, start+length) for ldi:32 #fn_va, rN
     and PC-relative call/call:d to known function entry addresses. Resolves GCC -Os
@@ -257,7 +297,14 @@ def _scan_ldi32_fn_refs(data: bytes, start: int, length: int, known_vas: set, ba
         if hi == 0x9F and (lo & 0xF0) == 0x80 and p + 6 <= end:
             imm = struct.unpack(">I", data[p + 2:p + 6])[0]
             if imm in known_vas and not (start <= imm < start + length):
-                out.add(imm)
+                # Skip intra-function `ldi:32 #epilogue, rN; jmp/jmp:d @rN` to a
+                # non-prologue shared frame-teardown epilogue (never a real call).
+                is_epilogue_jmp = False
+                if p + 8 <= end and data[p + 6] in (0x97, 0x9F) and data[p + 7] == (lo & 0x0F):
+                    if _is_shared_epilogue(data, imm, base=base):
+                        is_epilogue_jmp = True
+                if not is_epilogue_jmp:
+                    out.add(imm)
             p += 6
         elif hi == 0x9B and p + 4 <= end:
             p += 4
@@ -704,7 +751,31 @@ def run_self_test(repo: Path):
     sret_real = _filter_tsv_interior_ghosts(sret_ranges, {0x10520D1A, 0x10520D1C, 0x10520D6C}, bytes(sret_rom), base=0x10520D1A)
     assert 0x10520D1C in sret_real, f"real entry wrongly filtered: {sret_real}"
 
-    print("check_call_targets --self-test: PASS (14/14: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control)")
+    # 15. Unconditional 8-byte jump-thunk & shared frame-teardown epilogue guard
+    #     (modeled on 0x104d0b6c `ldi:32 0x104d105a,r12; jmp @r12` inside
+    #      dispatch_settings_ui_command): must cap extent at 8 bytes, ignore
+    #     intra-function jmp to frame-teardown epilogue (`bra:d -> ldm1/leave/ret`),
+    #     and STILL report genuine tail-calls to real prologue functions.
+    th_rom = bytearray(0x90)
+    # At +0x00 (0x104d0b6c): ldi:32 0x104d0bc0, r12; jmp @r12
+    th_rom[0x00:0x08] = bytes([0x9F, 0x8C, 0x10, 0x4D, 0x0B, 0xC0, 0x97, 0x0C])
+    # At +0x10 (unrelated next switch case): ldi:32 0x1046c7dc, r12; call @r12
+    th_rom[0x10:0x18] = bytes([0x9F, 0x8C, 0x10, 0x46, 0xC7, 0xDC, 0x97, 0x1C])
+    # At +0x54 (0x104d0bc0): bra:d +6 -> +0x5c (`ldm1; leave; ret`)
+    th_rom[0x54:0x58] = bytes([0xF0, 0x03, 0xC0, 0x08])
+    th_rom[0x5C:0x64] = bytes([0x8B, 0x84, 0x8D, 0x0F, 0x9F, 0x90, 0x97, 0x20])
+    # At +0x70 (0x104d0bdc): real prologue function (`st rp,@-r15`)
+    th_rom[0x70:0x74] = bytes([0x17, 0x81, 0x97, 0x20])
+    # At +0x78 (0x104d0be4): genuine tail-call thunk `ldi:32 0x104d0bdc, r12; jmp @r12`
+    th_rom[0x78:0x80] = bytes([0x9F, 0x8C, 0x10, 0x4D, 0x0B, 0xDC, 0x97, 0x0C])
+    th_svas = [0x104D0B6C, 0x104D0BC0, 0x104D0BDC, 0x104D0BE4]
+    th_ext = _extend_stock_extent(bytes(th_rom), 0x104D0B6C, 0x54, th_svas, base=0x104D0B6C)
+    assert th_ext == 8, f"8B jump thunk extent expected 8, got 0x{th_ext:x}"
+    assert _scan_ldi32_fn_refs(bytes(th_rom), 0x104D0B6C, th_ext, {0x1046C7DC, 0x104D0BC0}, base=0x104D0B6C) == set()
+    # Negative control: genuine tail-call to real prologue fn 0x104d0bdc MUST still be reported
+    assert _scan_ldi32_fn_refs(bytes(th_rom), 0x104D0BE4, 8, {0x104D0BDC}, base=0x104D0B6C) == {0x104D0BDC}
+
+    print("check_call_targets --self-test: PASS (15/15: multi-func #include-line-0 enum + BAD 002cb5cf8 2/2 + GOOD 97130afde 0/2 + same-TU -Os inline + __trap_* symmetry + partial-inline w/ BAD controls + switch-epilogue extent w/ prologue guard + asm/ISR boundary guard + soft-int runtime helper dual-gate + __abi_body back-map + TSV interior-ghost boundary guard + soft-float runtime helper dual-gate + closed TSV end_va extent bound + sret-prologue split ghost guard w/ missed-mismatch control + 8B jump-thunk & shared-epilogue guard)")
     return 0
 
 
@@ -869,7 +940,10 @@ def main():
         sd = {tgt for _, tgt, _, _ in S[n] if tgt is not None}
         if any(tgt is None for _, tgt, _, _ in S[n]):
             sd |= _scan_ldi32_fn_refs(stock_bytes, stock_at[n][0], s_len[n], known_stock_vas)
-        s_direct[n] = {v for v in sd if v not in runtime_stock_vas}
+        s_direct[n] = {
+            v for v in sd
+            if v not in runtime_stock_vas and not _is_shared_epilogue(stock_bytes, v)
+        }
 
         cd = {tgt for _, tgt, _, _ in C[n] if tgt is not None}
         if any(tgt is None for _, tgt, _, _ in C[n]):
