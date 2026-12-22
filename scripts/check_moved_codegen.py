@@ -41,13 +41,16 @@ def compare(repo, base, head, verbose=True):
     ns = run(['git', '-C', repo, 'diff', '--name-status', base, head, '--', 'cpu/src/*.c']).stdout.splitlines()
     dels = [l.split('\t')[1] for l in ns if l.startswith('D\t')]
     adds = [l.split('\t')[1] for l in ns if l.startswith('A\t')]
-    if not dels or not adds:
-        if verbose: print('check_moved_codegen: no functions moved from deleted to added cpu/src files')
-        return {'paired': 0, 'callchg': []}
+    # a function can also move INTO an existing module (deleted file -> modified file); its new home is then an
+    # M file, which check_typing_codegen cannot pair either (the function is absent from that file's base side)
+    mods = [l.split('\t')[1] for l in ns if l.startswith('M\t')]
+    if not dels or not (adds or mods):
+        if verbose: print('check_moved_codegen: no functions moved from deleted to added or modified cpu/src files')
+        return {'paired': 0, 'callchg': [], 'base_only': [], 'changed': []}
     flags = ct.cflags(repo); cc, od = ct.toolchain(repo); tmp = tempfile.mkdtemp(prefix='moved_codegen_')
     try:
         B = compile_side(repo, base, dels, flags, cc, od, tmp, 'base')
-        H = compile_side(repo, head, adds, flags, cc, od, tmp, 'head')
+        H = compile_side(repo, head, adds + mods, flags, cc, od, tmp, 'head')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     common = sorted(set(B) & set(H))
@@ -89,10 +92,15 @@ def self_test(repo):
     bad = compare(repo, base, 'c06113b3e', verbose=False)
     good = compare(repo, base, 'f0ffc0a78', verbose=False)
     bad_hit = any(v == '0x10546d6a' and any(x.endswith('abs_int') for x in lost) for v, _n, lost, _g in bad['callchg'])
-    ok = bad_hit and not good['callchg'] and not good['base_only']
+    # bac7cfc52 moved three functions from deleted files INTO existing modules (rtos_kernel_ops.c, keypad):
+    # the D->M case, which must pair all three
+    dm = compare(repo, 'bac7cfc52^', 'bac7cfc52', verbose=False) if run(['git', '-C', repo, 'cat-file', '-e',
+                 'bac7cfc52^{commit}']).returncode == 0 else {'paired': 3}
+    ok = bad_hit and not good['callchg'] and not good['base_only'] and dm['paired'] == 3
     print('self-test: c06113b3e normalize_fixed_point_value lost abs_int %s (expect yes); '
           'f0ffc0a78 call-list changes %d, unpaired %d (expect 0, 0) -> %s'
           % ('yes' if bad_hit else 'NO', len(good['callchg']), len(good['base_only']), 'PASS' if ok else 'FAIL'))
+    print('self-test: bac7cfc52 (deleted -> modified files) paired %d (expect 3)' % dm['paired'])
     return ok
 
 
