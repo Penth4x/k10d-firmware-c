@@ -10,6 +10,7 @@
 #include "event_ctx_subsys_mgr.h"
 #include "cpucom_pkt_n.h"
 #include "cpucom_status_at_pkt.h"
+#include "io_ctrl_helpers.h"
 
 /* @k10d set_flag_on_event_10008 @ 0x1042e246
  * name: verified (CpucomOsdDiagHandler StateListener callback: sets event_flag bit 0 on event 0x10008)

@@ -15,6 +15,7 @@
 #include "screen_manager.h"
 #include "rtos_task.h"
 #include "event_state_router.h"
+#include "io_ctrl_helpers.h"
 
 static inline void obj_vcall_slot2(void *obj)
 {
