@@ -13,6 +13,8 @@
 
 #include <stdint.h>
 
+#ifdef LV_DRAW_SW_BLEND_PRIVATE_H
+
 static inline uint16_t k10d_rgb565_mix_fast(uint32_t fg32, uint16_t bg, uint8_t m)
 {
     uint32_t m5 = (uint32_t)((m + 4U) >> 3);
@@ -90,5 +92,7 @@ static inline lv_result_t k10d_fr30_color_blend_mask_rgb565(lv_draw_sw_blend_fil
 }
 
 #define LV_DRAW_SW_COLOR_BLEND_TO_RGB565_WITH_MASK(dsc) k10d_fr30_color_blend_mask_rgb565(dsc)
+
+#endif /* LV_DRAW_SW_BLEND_PRIVATE_H */
 
 #endif /* K10D_LVGL_BLEND_FR30_H */
