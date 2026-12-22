@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_buf_mgr_259.h"
 
 void dispatch_four_virtual_queries(int param_1)
 

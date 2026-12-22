@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_state_ctrl_107.h"
+#include "settings_buf_mgr_259.h"
 #include "ae_metering_sensor_ops.h"
 
 /* WARNING: Instruction at (ram,0x1050e3f0) overlaps instruction at (ram,0x1050e3ee)

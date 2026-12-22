@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_buf_mgr_259.h"
 #include "media_root_mgr.h"
 
 void init_buffer_struct_with_offsets(int param_1,uint32_t *param_2)

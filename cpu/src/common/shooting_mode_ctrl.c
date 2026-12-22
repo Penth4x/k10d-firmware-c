@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "mode_state_ctrl_107.h"
+#include "settings_buf_mgr_259.h"
 #include "ae_metering_sensor_ops.h"
 #include "display_channel_manager.h"
 #include "playback_disp_state_ctrl.h"

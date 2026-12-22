@@ -8208,9 +8208,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d3f20_delete
+	.DATA.L	_prime_buf_pool_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_fields_and_buffer
+	.DATA.L	_prime_buf_pool_client_init
 	.DATA.L	0x00000000
 	.DATA.L	_call_helper_with_constant_22
 	.SECTION	VT_105d40b0, CONST, LOCATE=0x105d40b0

@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_buf_mgr_259.h"
 #include "cpucom_release_count.h"
 #include "cpucom_ae_info.h"
 #include "cpucom_batt_info.h"

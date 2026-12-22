@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_buf_mgr_259.h"
 
 /* WARNING: Instruction at (ram,0x10525d78) overlaps instruction at (ram,0x10525d76)
     */

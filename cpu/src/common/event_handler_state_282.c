@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_buf_mgr_259.h"
 #include "object_base.h"
 #include "img_proc_subsys_mgr.h"
 

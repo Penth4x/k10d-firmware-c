@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_buf_mgr_259.h"
 #include "rtos_heap_pool.h"
 #include "object_base.h"
 #include "rtos_event_flag.h"
@@ -149,63 +150,49 @@ uint32_t call_helper_with_constant_22(void)
   return 1;
 }
 
-/* @k10d cls_105d3f20_delete @ 0x104f4cbc
- * name: verified (structural evidence: stores vtable 0x105d3f20 to *this; heap_free(this) under (param_2 & 1))
- * unit: 259_settings_buffer_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_105d3f20 (vtable 0x105d3f20): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x105d3f20 to *this; heap_free(this) under (param_2 & 1)
+/* @k10d prime_buf_pool_client_delete @ 0x104f4cbc
+ * name: verified (PrimeBufPoolClient deleting destructor, vtables 0x105d3f20/3f58/3f70)
+ * unit: settings_buf_mgr_259
  * @end */
-
-void cls_105d3f20_delete(cls_105d3f20 *param_1,uint param_2)
-
+void prime_buf_pool_client_delete(PrimeBufPoolClient *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d3f20 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d3f20/*ROM*/);
-    param_1->field_0x4 = 0x105d3f58/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d3f70/*ROM*/);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x38), 2);
-    rtos_msg_task_delete((RtosMsgTask *)&param_1->field_0x8,0);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if (self != (PrimeBufPoolClient *)0) {
+        self->subsys_base.vtable = 0x105d3f20U/*ROM*/;
+        self->listener_base.vtable = 0x105d3f58U/*ROM*/;
+        self->msg_task.task.vtable = 0x105d3f70U/*ROM*/;
+        rtos_event_flag_delete(&self->event_flag, 2U);
+        rtos_msg_task_delete(&self->msg_task, 0U);
+        state_listener_base_delete(&self->listener_base, 0U);
+        subsystem_base_delete(&self->subsys_base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
     }
-  }
-  return;
 }
 
-/* @k10d cls_105d3f20_new @ 0x104f4c3a
- * name: verified (structural evidence: heap_alloc(0x40) when NULL; stores vtable 0x105d3f20; returns param_1)
- * unit: 259_settings_buffer_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_105d3f20 (vtable 0x105d3f20, 0x40 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x40) when NULL; stores vtable 0x105d3f20; returns param_1
+/* @k10d prime_buf_pool_client_new @ 0x104f4c3a
+ * name: verified (PrimeBufPoolClient constructor, 0x40 bytes, vtables 0x105d3f20/3f58/3f70)
+ * unit: settings_buf_mgr_259
  * @end */
-
-uint32_t * cls_105d3f20_new(uint32_t *param_1)
-
+PrimeBufPoolClient *prime_buf_pool_client_new(PrimeBufPoolClient *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x40), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
-    rtos_msg_task_new((RtosMsgTask *)((param_1 + 2)));
-    *param_1 = 0x105d3f20/*ROM*/;
-    param_1[1] = 0x105d3f58/*ROM*/;
-    param_1[6] = 0x105d3f70/*ROM*/;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    param_1[0xb] = 0;
-    param_1[0xc] = 0;
-    param_1[0xd] = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 0xe))));
-  }
-  return param_1;
+    if ((self != (PrimeBufPoolClient *)0) ||
+        (self = (PrimeBufPoolClient *)heap_alloc((void *)sizeof(PrimeBufPoolClient)),
+         self != (PrimeBufPoolClient *)0)) {
+        subsystem_base_new(&self->subsys_base);
+        state_listener_base_new(&self->listener_base);
+        rtos_msg_task_new(&self->msg_task);
+        self->subsys_base.vtable = 0x105d3f20U/*ROM*/;
+        self->listener_base.vtable = 0x105d3f58U/*ROM*/;
+        self->msg_task.task.vtable = 0x105d3f70U/*ROM*/;
+        self->field_24 = 0U;
+        self->field_28 = 0U;
+        self->field_2c = 0U;
+        self->field_30 = 0U;
+        self->field_34 = 0U;
+        rtos_event_flag_new(&self->event_flag);
+    }
+    return self;
 }
 
 /* @k10d compute_indexed_difference @ 0x104f4af8
@@ -331,99 +318,88 @@ void copy_stream_bytes_into_struct(int param_1,void *param_2,int param_3,void *p
   return;
 }
 
-/* @k10d dispatch_event_by_type_104f4e0c @ 0x104f4e0c
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 259_settings_buffer_manager (unit names are model-proposed)
- * purpose:
- *   Dispatches an event to a type-specific handler based on a switch statement, then
- *   invokes a virtual callback.
- * summary:
- *   The function checks if the event type (param_2[2]) is 0x1100001. If so, it acquires a
- *   lock (update_camera_state_flags with 1), switches on the event subtype (param_2[1][0])
- *   to call one of 12 different handler functions, and then calls a virtual method (slot 2)
- *   on the object pointed to by param_2[0]. Finally, it releases the lock
- *   (update_camera_state_flags with 0).
+/* @k10d prime_buf_pool_client_on_msg @ 0x104f4e0c
+ * name: verified (PrimeBufPoolClient msg handler: dispatch event 0x1100001 across 12 aebuf/aeev ops)
+ * unit: settings_buf_mgr_259
  * @end */
-
-/* WARNING: Instruction at (ram,0x104f4e1e) overlaps instruction at (ram,0x104f4e1c)
-    */
-
-void dispatch_event_by_type_104f4e0c(cls_105d3f20 *param_1,int *param_2, uint32_t param_3)
+void prime_buf_pool_client_on_msg(PrimeBufPoolClient *self, int *msg, uint32_t param_3)
 {
-  uint32_t *puVar1;
-  void *pvVar2;
-  int *piVar3;
-  
-  if (param_2 == (int *)0x0) {
-    return;
-  }
-  if (param_2[2] != 0x1100001) goto code_r0x104f4f7e;
-  pvVar2 = (void *)get_or_init_singleton_object_1051d40e();
-  update_camera_state_flags(pvVar2,0x16,1);
-  puVar1 = (uint32_t *)param_2[1];
-  switch(*puVar1) {
-  case 0:
-    if (puVar1[1] == 0) {
-      aebuf_call_helper_with_128_128((int)(param_1),(int *)(puVar1[2]));
-      piVar3 = (int *)*param_2;
+    uint32_t *payload;
+    void *mgr;
+    int *sender;
+
+    (void)param_3;
+    if (msg == (int *)0) {
+        return;
     }
-    else {
-      aebuf_allocate_and_dispatch_three_blocks((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
-      piVar3 = (int *)*param_2;
+    if (msg[2] != 0x1100001) {
+        goto done_clear_flag;
     }
-    break;
-  case 1:
-    aebuf_select_pair_by_two_flags((int)(param_1),(int *)(puVar1[2]),(uint)(puVar1[1]));
-    piVar3 = (int *)*param_2;
-    break;
-  case 2:
-    aebuf_compute_scaled_pair_and_call((int)(param_1),(int)(puVar1[2]),(uint)(puVar1[1]));
-    piVar3 = (int *)*param_2;
-    break;
-  case 3:
-    aeev_allocate_and_configure_three_buffers_104f7774((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
-    piVar3 = (int *)*param_2;
-    break;
-  case 4:
-    aebuf_configure_image_pipeline_buffers((int)(param_1),(uint32_t *)(puVar1[2]),(int)(puVar1[1]));
-    piVar3 = (int *)*param_2;
-    break;
-  case 5:
-    aebuf_allocate_and_configure_buffer_104f6c38((int)param_1,(int *)puVar1[2]);
-    piVar3 = (int *)*param_2;
-    break;
-  case 6:
-    aebuf_allocate_and_dispatch_three_blocks((int)(param_1),(int)(puVar1[2]),(int)(puVar1[1]));
-    piVar3 = (int *)*param_2;
-    break;
-  case 7:
-    aebuf_mark_invalid_pixel_pairs((uint32_t)(param_1),(int *)puVar1[2]);
-    piVar3 = (int *)*param_2;
-    break;
-  case 8:
-    aeev_process_sensor_buffer_blocks((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
-    goto code_r0x104f4f60;
-  case 9:
-    aeev_allocate_and_configure_buffer_regions((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
-    piVar3 = (int *)*param_2;
-    break;
-  case 10:
-    aebuf_median_smooth_image_rows((uint32_t)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
-    piVar3 = (int *)*param_2;
-    break;
-  case 0xb:
-    aeev_allocate_and_init_buffer_struct_104f711e((int)(param_1),(int)(puVar1[2]),(uint32_t)(puVar1[1]));
-    piVar3 = (int *)*param_2;
-    break;
-  default:
-code_r0x104f4f60:
-    piVar3 = (int *)*param_2;
-  }
-  (((vtbl_entry*)(*piVar3))[2].fn)((int)piVar3 + (int)((vtbl_entry*)(*piVar3))[2].adj,0x1100001,param_2[3]);
-code_r0x104f4f7e:
-  pvVar2 = (void *)get_or_init_singleton_object_1051d40e();
-  update_camera_state_flags(pvVar2,0x16,0);
-  return;
+    mgr = (void *)get_or_init_singleton_object_1051d40e();
+    update_camera_state_flags(mgr, 0x16, 1);
+    payload = (uint32_t *)(uintptr_t)msg[1];
+    switch (*payload) {
+    case 0:
+        if (payload[1] == 0U) {
+            aebuf_call_helper_with_128_128((int)(uintptr_t)self, (int *)(uintptr_t)payload[2]);
+            sender = (int *)(uintptr_t)*msg;
+        } else {
+            aebuf_allocate_and_dispatch_three_blocks((int)(uintptr_t)self, (int)payload[2], (int)payload[1]);
+            sender = (int *)(uintptr_t)*msg;
+        }
+        break;
+    case 1:
+        aebuf_select_pair_by_two_flags((int)(uintptr_t)self, (int *)(uintptr_t)payload[2], (uint)payload[1]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 2:
+        aebuf_compute_scaled_pair_and_call((int)(uintptr_t)self, (int)payload[2], (uint)payload[1]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 3:
+        aeev_allocate_and_configure_three_buffers_104f7774((int)(uintptr_t)self, (int)payload[2], (int)payload[1]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 4:
+        aebuf_configure_image_pipeline_buffers((int)(uintptr_t)self, (uint32_t *)(uintptr_t)payload[2], (int)payload[1]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 5:
+        aebuf_allocate_and_configure_buffer_104f6c38((int)(uintptr_t)self, (int *)(uintptr_t)payload[2]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 6:
+        aebuf_allocate_and_dispatch_three_blocks((int)(uintptr_t)self, (int)payload[2], (int)payload[1]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 7:
+        aebuf_mark_invalid_pixel_pairs((uint32_t)(uintptr_t)self, (int *)(uintptr_t)payload[2]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 8:
+        aeev_process_sensor_buffer_blocks((int)(uintptr_t)self, (int)payload[2], payload[1]);
+        goto reply_sender;
+    case 9:
+        aeev_allocate_and_configure_buffer_regions((int)(uintptr_t)self, (int)payload[2], payload[1]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 10:
+        aebuf_median_smooth_image_rows((uint32_t)(uintptr_t)self, (int)payload[2], payload[1]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    case 0xb:
+        aeev_allocate_and_init_buffer_struct_104f711e((int)(uintptr_t)self, (int)payload[2], payload[1]);
+        sender = (int *)(uintptr_t)*msg;
+        break;
+    default:
+    reply_sender:
+        sender = (int *)(uintptr_t)*msg;
+    }
+    (((vtbl_entry *)(uintptr_t)*sender)[2].fn)(
+        (int)(uintptr_t)sender + (int)((vtbl_entry *)(uintptr_t)*sender)[2].adj, 0x1100001, msg[3]);
+done_clear_flag:
+    mgr = (void *)get_or_init_singleton_object_1051d40e();
+    update_camera_state_flags(mgr, 0x16, 0);
 }
 
 /* @k10d empty_stub_104f4d7c @ 0x104f4d7c
@@ -439,26 +415,15 @@ uint32_t empty_stub_104f4d7c(uint32_t param_1)
   return (uint32_t)param_1;
 }
 
-/* @k10d init_object_fields_and_buffer @ 0x104f4d30
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 259_settings_buffer_manager (unit names are model-proposed)
- * purpose:
- *   Initializes a field at offset 0x38 and a buffer at offset 8 within the object.
- * summary:
- *   This function takes an object pointer (param_1) and performs two initialization steps.
- *   It calls wait_flg_obj on the field at offset 0x38 with a zero argument, likely clearing
- *   or resetting it. It then calls rtos_task_alloc_and_create on the field at offset 8 with
- *   parameters 0xf, 0x1000, and 4, which appears to initialize a buffer or array of 15
- *   elements with a size of 4096 and a type/flag of 4. The function returns 1, indicating
- *   success.
+/* @k10d prime_buf_pool_client_init @ 0x104f4d30
+ * name: verified (PrimeBufPoolClient vslot 2: create event flag and start prio 0xf task)
+ * unit: settings_buf_mgr_259
  * @end */
-
-uint32_t init_object_fields_and_buffer(cls_105d3f20 *param_1)
-
+uint32_t prime_buf_pool_client_init(PrimeBufPoolClient *self)
 {
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x38), 0);
-  rtos_task_alloc_and_create((RtosTask *)&param_1->field_0x8,0xf,0x1000,4);
-  return 1;
+    rtos_event_flag_create_auto(&self->event_flag, 0U);
+    rtos_task_alloc_and_create(&self->msg_task.task, 0xf, 0x1000, 4);
+    return 1U;
 }
 
 /* @k10d parse_and_store_buffered_records @ 0x104f499c
@@ -657,25 +622,16 @@ void release_heap_backed_struct(int param_1,uint param_2)
   return;
 }
 
-/* @k10d set_flag_for_event_ids @ 0x104f4d7e
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 259_settings_buffer_manager (unit names are model-proposed)
- * purpose:
- *   Sets a flag at offset 0x38 of an object if the event ID matches one of eight specific
- *   values.
- * summary:
- *   Checks param_2 against a hardcoded list of eight event identifiers (0x400001, 0x400003,
- *   0x300002, 0x300001, 0x1010000, 0x1130001, 0x900001). If a match is found, it calls
- *   set_flg_obj on the pointer at param_1 + 0x38. Returns 0 unconditionally.
+/* @k10d prime_buf_pool_client_on_event @ 0x104f4d7e
+ * name: verified (PrimeBufPoolClient event listener: signal event_flag on 7 capture/state events)
+ * unit: settings_buf_mgr_259
  * @end */
-
-uint32_t set_flag_for_event_ids(cls_105d3f20 *param_1,int param_2)
-
+uint32_t prime_buf_pool_client_on_event(PrimeBufPoolClient *self, int event_id)
 {
-  if ((((param_2 == 0x400001) || (param_2 == 0x400003)) || (param_2 == 0x300002)) ||
-     (((param_2 == 0x300001 || (param_2 == 0x1010000)) ||
-      ((param_2 == 0x1130001 || (param_2 == 0x900001)))))) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x38), 0x1);
-  }
-  return 0;
+    if ((((event_id == 0x400001) || (event_id == 0x400003)) || (event_id == 0x300002)) ||
+        (((event_id == 0x300001 || (event_id == 0x1010000)) ||
+         ((event_id == 0x1130001 || (event_id == 0x900001)))))) {
+        rtos_event_flag_set(&self->event_flag, 1U);
+    }
+    return 0U;
 }

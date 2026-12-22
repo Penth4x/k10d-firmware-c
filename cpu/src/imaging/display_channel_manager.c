@@ -7,6 +7,7 @@
 #include "mode_state_ctrl_107.h"
 #include "capture_param_mgr.h"
 #include "display_settings_init.h"
+#include "settings_buf_mgr_259.h"
 #include "prime_pipeline_clients.h"
 #include "ae_metering_sensor_ops.h"
 #include "imgp_engine_scheduler.h"

@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "capture_param_mgr.h"
 #include "sensor_sync_ctx.h"
+#include "settings_buf_mgr_259.h"
 #include "prime_sensor_readout_ctrl.h"
 #include "rgb_pipeline_controller.h"
 #include "object_base.h"
@@ -400,7 +401,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x40);
     M_PTR(self, 0x68U) = obj;
     if (obj != (void *)0) {
-        cls_105d3f20_new((uint32_t *)obj);
+        prime_buf_pool_client_new((PrimeBufPoolClient *)obj);
         *(void **)((uint8_t *)obj + 0x24) = M_PTR(self, 0x1cU);
         *(void **)((uint8_t *)M_PTR(self, 0x68U) + 0x28) = M_PTR(self, 0x40U);
         *(void **)((uint8_t *)M_PTR(self, 0x68U) + 0x2c) = M_PTR(self, 0x60U);

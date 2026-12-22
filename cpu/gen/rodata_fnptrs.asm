@@ -12338,19 +12338,19 @@
 	.SECTION	FP_105d3f44, CONST, LOCATE=0x105d3f44
 	.DATA.L	_empty_stub_104f4d7c
 	.SECTION	FP_105d3f4c, CONST, LOCATE=0x105d3f4c
-	.DATA.L	_set_flag_for_event_ids
+	.DATA.L	_prime_buf_pool_client_on_event
 	.SECTION	FP_105d3f54, CONST, LOCATE=0x105d3f54
-	.DATA.L	_dispatch_event_by_type_104f4e0c
+	.DATA.L	_prime_buf_pool_client_on_msg
 	.SECTION	FP_105d3f64, CONST, LOCATE=0x105d3f64
-	.DATA.L	_cls_105d3f20_delete
+	.DATA.L	_prime_buf_pool_client_delete
 	.SECTION	FP_105d3f6c, CONST, LOCATE=0x105d3f6c
-	.DATA.L	_set_flag_for_event_ids
+	.DATA.L	_prime_buf_pool_client_on_event
 	.SECTION	FP_105d3f7c, CONST, LOCATE=0x105d3f7c
-	.DATA.L	_cls_105d3f20_delete
+	.DATA.L	_prime_buf_pool_client_delete
 	.SECTION	FP_105d3f84, CONST, LOCATE=0x105d3f84
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d3f8c, CONST, LOCATE=0x105d3f8c
-	.DATA.L	_dispatch_event_by_type_104f4e0c
+	.DATA.L	_prime_buf_pool_client_on_msg
 	.SECTION	FP_105d40cc, CONST, LOCATE=0x105d40cc
 	.DATA.L	_aeev_return_1_stub_104f8b54
 	.SECTION	FP_105d40d4, CONST, LOCATE=0x105d40d4
