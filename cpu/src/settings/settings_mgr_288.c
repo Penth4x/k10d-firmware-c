@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 #include "usb_pipe_base.h"
 #include "usb_xfer_buf.h"
 #include "usb_buf_util.h"

@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 #include "object_base.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
@@ -211,7 +212,7 @@ void nv_settings_subsystem_delete(NvSettingsSubsystem *self, uint flags)
 void nv_settings_subsystem_init_blocks(void)
 
 {
-  cls_1059e508_new((cls_1059e508 *)0x8004887c/*SDRAM*/);
+  nv_main_settings_block_new((NvMainSettingsBlock *)0x8004887c/*SDRAM*/);
   prepend_to_singly_linked_list((uint32_t *)(0x8001008c/*SDRAM*/));
   cls_105d7168_new((cls_105d7168 *)0x80048880/*SDRAM*/);
   prepend_to_singly_linked_list((uint32_t *)(0x8001009c/*SDRAM*/));

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 
 /* WARNING: Instruction at (ram,0x1050fe26) overlaps instruction at (ram,0x1050fe24)
     */

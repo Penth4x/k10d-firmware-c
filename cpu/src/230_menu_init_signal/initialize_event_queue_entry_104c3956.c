@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 #include "rtos_event_flag.h"
 #include "rtos_msg_task.h"
 

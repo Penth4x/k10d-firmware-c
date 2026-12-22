@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 
 void initialize_sram_block_10429a28(uint32_t param_1,int param_2)
 

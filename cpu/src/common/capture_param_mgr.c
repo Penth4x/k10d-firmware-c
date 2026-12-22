@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_pair_mgr.h"
+#include "mode_state_ctrl_107.h"
 #include "object_base.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"

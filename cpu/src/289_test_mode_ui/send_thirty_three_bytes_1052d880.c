@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 
 void send_thirty_three_bytes_1052d880(int param_1,int param_2)
 

@@ -364,7 +364,7 @@
 	.SECTION	DP_1001dd7c, CONST, LOCATE=0x1001dd7c
 	.DATA.L	_nv_settings_subsystem_delete
 	.SECTION	DP_1001dd8c, CONST, LOCATE=0x1001dd8c
-	.DATA.L	_cls_1059e508_delete
+	.DATA.L	_nv_main_settings_block_delete
 	.SECTION	DP_1001dd9c, CONST, LOCATE=0x1001dd9c
 	.DATA.L	_cls_105d7168_delete
 	.SECTION	DP_1001ddac, CONST, LOCATE=0x1001ddac

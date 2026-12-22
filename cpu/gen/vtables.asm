@@ -2995,9 +2995,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059e508_delete
+	.DATA.L	_nv_main_settings_block_delete
 	.DATA.L	0x00000000
-	.DATA.L	_validate_settings_block
+	.DATA.L	_nv_main_settings_block_validate
 	.SECTION	VT_1059e5b8, CONST, LOCATE=0x1059e5b8
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

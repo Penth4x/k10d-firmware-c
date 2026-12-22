@@ -5058,12 +5058,6 @@ typedef struct cls_1059e4d0 {
 } cls_1059e4d0;
 
 
-typedef struct cls_1059e508 {
-  union { cls_105ab830 base_105ab830; uint32_t field_0x0; };
-} cls_1059e508;
-_Static_assert(offsetof(cls_1059e508, base_105ab830) == 0x0, "cls_1059e508.base_105ab830 offset");
-_Static_assert(sizeof(cls_1059e508) == 0x4, "cls_1059e508 size");
-
 typedef struct cls_1059e5b8 {
   union { cls_1059e87c base_1059e87c; struct { uint32_t field_0x0; uint8_t _pad_0x4[0x4]; }; };
   union { cls_1059e478 base_1059e478; uint32_t field_0x8; };

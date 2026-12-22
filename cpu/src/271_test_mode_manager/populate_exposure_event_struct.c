@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 #include "cpucom_ae_info.h"
 
 /* WARNING: Instruction at (ram,0x1051073c) overlaps instruction at (ram,0x1051073a)

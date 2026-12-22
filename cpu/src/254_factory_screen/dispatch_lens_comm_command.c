@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 #include "shooting_mode_ctrl.h"
 #include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"

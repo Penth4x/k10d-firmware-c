@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 #include "nv_settings_block_base.h"
 
 /* @k10d virtual_destructor_free_10428222 @ 0x10428222
@@ -2139,60 +2140,43 @@ uint32_t FUN_1042984e(int param_1,int param_2,int param_3)
   return 0x80;
 }
 
-/* @k10d cls_1059e508_new @ 0x10429898
- * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x1059e508; returns param_1)
- * unit: 107_settings_manager (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1059e508 (vtable 0x1059e508, 0x4 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x1059e508; returns param_1
+/* @k10d nv_main_settings_block_new @ 0x10429898
+ * name: verified (NvMainSettingsBlock constructor, 0x04 bytes, vtable 0x1059e508)
+ * unit: mode_state_ctrl_107
  * @end */
-
-cls_105ab830 * cls_1059e508_new(cls_1059e508 *this)
-
+NvSettingsBlockBase *nv_main_settings_block_new(NvMainSettingsBlock *self)
 {
-  if ((this != NULL) ||
-     (this = (cls_1059e508 *)heap_alloc((void *)4), this != NULL)) {
-    nv_settings_block_base_new((NvSettingsBlockBase *)this);
-    ((cls_105ab830 *)this)->field_0x0 = (uint32_t)&DAT_1059e508/*ROM*/;
-  }
-  return (cls_105ab830 *)this;
-}
-
-/* @k10d cls_1059e508_delete @ 0x104298cc
- * name: verified (structural evidence: stores vtable 0x1059e508 to *this; heap_free(this) under (param_2 & 1))
- * unit: 107_settings_manager (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1059e508 (vtable 0x1059e508): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1059e508 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1059e508_delete(cls_1059e508 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_1059e508 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)(&DAT_1059e508/*ROM*/);
-    nv_settings_block_base_delete((NvSettingsBlockBase *)&param_1->base_105ab830, 0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if ((self != (NvMainSettingsBlock *)0) ||
+        (self = (NvMainSettingsBlock *)heap_alloc((void *)sizeof(NvMainSettingsBlock)),
+         self != (NvMainSettingsBlock *)0)) {
+        nv_settings_block_base_new(&self->base);
+        self->base.vtable = (uint32_t)(uintptr_t)&DAT_1059e508/*ROM*/;
     }
-  }
-  return;
+    return (self != (NvMainSettingsBlock *)0) ? &self->base : (NvSettingsBlockBase *)0;
 }
 
-/* @k10d validate_settings_block @ 0x10429902
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 107_settings_manager (unit names are model-proposed)
+/* @k10d nv_main_settings_block_delete @ 0x104298cc
+ * name: verified (NvMainSettingsBlock deleting destructor, vtable 0x1059e508)
+ * unit: mode_state_ctrl_107
  * @end */
-
-void validate_settings_block(void)
-
+void nv_main_settings_block_delete(NvMainSettingsBlock *self, uint32_t flags)
 {
-  settings_block_valid((int *)(0x10004000/*ROM*/));
-  return;
+    if (self != (NvMainSettingsBlock *)0) {
+        self->base.vtable = (uint32_t)(uintptr_t)&DAT_1059e508/*ROM*/;
+        nv_settings_block_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* @k10d nv_main_settings_block_validate @ 0x10429902
+ * name: verified (NvMainSettingsBlock vslot 2: validate ROM settings block @ 0x10004000)
+ * unit: mode_state_ctrl_107
+ * @end */
+void nv_main_settings_block_validate(void)
+{
+    settings_block_valid((int *)0x10004000/*ROM*/);
 }
 
 /* @k10d FUN_10429916 @ 0x10429916

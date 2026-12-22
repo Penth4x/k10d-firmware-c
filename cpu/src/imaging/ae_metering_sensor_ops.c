@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_param_mgr.h"
+#include "mode_state_ctrl_107.h"
 #include "ae_metering_sensor_ops.h"
 #include "syscall_traps.h"
 #include "cpucom_ae_info.h"

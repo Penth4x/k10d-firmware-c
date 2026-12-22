@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 #include "img_proc_subsys_mgr.h"
 
 /* WARNING: Instruction at (ram,0x1052335e) overlaps instruction at (ram,0x1052335c)

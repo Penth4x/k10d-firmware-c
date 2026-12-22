@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_state_ctrl_107.h"
 #include "serial_ch_b94_driver.h"
 #include "svc_screen_base.h"
 #include "irq_dispatcher.h"
