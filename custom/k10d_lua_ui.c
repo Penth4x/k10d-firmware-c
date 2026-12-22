@@ -21,6 +21,7 @@
 #include "lauxlib.h"
 #include "lualib.h"
 #include "lvgl.h"
+#include "k10d_usb.h"
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
@@ -1186,6 +1187,44 @@ static int l_ui_render(lua_State *L) {
     return 0;
 }
 
+static int l_cam_usb_mode(lua_State *L) {
+    if (lua_gettop(L) >= 1 && lua_isstring(L, 1)) {
+        const char *m = lua_tostring(L, 1);
+        if (strcmp(m, "msc") == 0) k10d_usb_set_mode(K10D_USB_MODE_MSC);
+        else if (strcmp(m, "cdc") == 0) k10d_usb_set_mode(K10D_USB_MODE_CDC);
+        else if (strcmp(m, "off") == 0) k10d_usb_set_mode(K10D_USB_MODE_OFF);
+    }
+    k10d_usb_mode_t cur = k10d_usb_get_mode();
+    lua_pushstring(L, cur == K10D_USB_MODE_MSC ? "msc" :
+                      (cur == K10D_USB_MODE_CDC ? "cdc" : "off"));
+    return 1;
+}
+
+static int l_cam_usb_stats(lua_State *L) {
+    uint32_t rx = 0, tx = 0, rd = 0, wr = 0, cmds = 0;
+    k10d_usb_get_stats(&rx, &tx, &rd, &wr, &cmds);
+    k10d_usb_mode_t cur = k10d_usb_get_mode();
+    lua_newtable(L);
+    lua_pushstring(L, cur == K10D_USB_MODE_MSC ? "msc" :
+                      (cur == K10D_USB_MODE_CDC ? "cdc" : "off"));
+    lua_setfield(L, -2, "mode");
+    lua_pushboolean(L, k10d_usb_is_configured());
+    lua_setfield(L, -2, "configured");
+    lua_pushinteger(L, (lua_Integer)rx);   lua_setfield(L, -2, "rx");
+    lua_pushinteger(L, (lua_Integer)tx);   lua_setfield(L, -2, "tx");
+    lua_pushinteger(L, (lua_Integer)rd);   lua_setfield(L, -2, "msc_reads");
+    lua_pushinteger(L, (lua_Integer)wr);   lua_setfield(L, -2, "msc_writes");
+    lua_pushinteger(L, (lua_Integer)cmds); lua_setfield(L, -2, "cdc_cmds");
+    return 1;
+}
+
+static int l_cam_usb_cdc_write(lua_State *L) {
+    size_t len = 0;
+    const char *s = luaL_checklstring(L, 1, &len);
+    k10d_usb_cdc_write(s, len);
+    return 0;
+}
+
 static const luaL_Reg k10d_cam_lib[] = {
     {"model",             l_cam_model},
     {"fw_version",        l_cam_fw_version},
@@ -1220,6 +1259,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"rtc_now",           l_cam_rtc_now},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
+    {"usb_mode",          l_cam_usb_mode},
+    {"usb_stats",         l_cam_usb_stats},
+    {"usb_cdc_write",     l_cam_usb_cdc_write},
     {"sleep",             l_cam_sleep},
     {NULL, NULL}
 };
@@ -1294,6 +1336,7 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "    name = 'Set-up', short = 'SETUP', accent = 0xD49B2A,\n"
 "    items = {\n"
 "      { name = 'LCD Brightness',      sid = 0x98, vals = {'-7','-6','-5','-4','-3','-2','-1','0','+1','+2','+3','+4','+5','+6','+7'}, idx = 8, offset = 0 },\n"
+"      { name = 'USB Connection',      usb = true, vals = {'CDC Serial (REPL)', 'Mass Storage (SD)', 'Off'}, idx = 1 },\n"
 "      { name = 'Language',            vals = {'English','Deutsch','Francais','Japanese'}, idx = 1 },\n"
 "      { name = 'Video Out',           sid = 0xaa, vals = {'NTSC', 'PAL'}, idx = 1 },\n"
 "      { name = 'Text Size',           vals = {'Standard', 'Large'}, idx = 1 },\n"
@@ -1317,6 +1360,10 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "}\n"
 "\n"
 "local function get_item_idx(it)\n"
+"  if it.usb then\n"
+"    local m = cam.usb_mode()\n"
+"    if m == 'cdc' then return 1 elseif m == 'msc' then return 2 else return 3 end\n"
+"  end\n"
 "  if it.sid then\n"
 "    local raw = cam.setting_get(it.sid)\n"
 "    local v = (raw - (it.offset or 0)) + 1\n"
@@ -1330,6 +1377,10 @@ static const char K10D_STOCK_MENUS_LUA[] =
 "  local cur = get_item_idx(it)\n"
 "  local nxt = ((cur - 1 + delta) % n) + 1\n"
 "  it.idx = nxt\n"
+"  if it.usb then\n"
+"    cam.usb_mode(nxt == 1 and 'cdc' or (nxt == 2 and 'msc' or 'off'))\n"
+"    return\n"
+"  end\n"
 "  if it.sid then\n"
 "    local val = (nxt - 1) + (it.offset or 0)\n"
 "    cam.setting_set(it.sid, val)\n"
@@ -2566,6 +2617,10 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     luaL_newlib(L, k10d_ui_lib);
     lua_setglobal(L, "ui");
 
+    /* Start MB86S02 USB 2.0 HDC in CDC-ACM Virtual Serial (Lua REPL) mode;
+     * switchable at runtime to USB Mass Storage (BOT+SCSI) via !mode msc or cam.usb_mode("msc") */
+    k10d_usb_init(K10D_USB_MODE_CDC);
+
     /* Try SD:/LUA/MENU.LUA or SD:/MENU.LUA override (with automatic lua_pcall fallback to built-in UI) */
     int loaded_sd = 0;
     int sd_probe_tries = 0;
@@ -2602,10 +2657,11 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
         }
     }
 
-    /* Live interactive RTOS event loop: poll Companion CPU Packet 'A' at ~200 Hz (5 ms) */
+    /* Live interactive RTOS event loop: poll Companion CPU Packet 'A' + MB86S02 USB at ~200 Hz (5 ms) */
     uint32_t ui_tick_div = 0;
     for (;;) {
         check_kernel_call_success_10459fea(5);
+        k10d_usb_poll(L);
         ui_tick_div++;
         if (ui_tick_div >= 24U) {
             ui_tick_div = 0;

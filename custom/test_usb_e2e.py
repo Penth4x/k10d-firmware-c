@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""End-to-end live QEMU verification of Pentax K10D MB86S02 USB 2.0 HDC:
+  1. Boots custom/lvgl-lua-poc firmware under qemu-frn-usb with FRN_USB_SOCK + FRN_SD (real 4MB FAT16 SD card)
+  2. Enumerates USB CDC-ACM Virtual Serial (VID 0x0A17 / PID 0x006E):
+       - BUS_RESET -> GET_DESCRIPTOR(Device, Config 67B, Strings) -> SET_ADDRESS(7) -> SET_CONFIGURATION(1)
+       - CDC SET_LINE_CODING (115200 8N1, 7B EP0 OUT data stage!) -> GET_LINE_CODING -> SET_CONTROL_LINE_STATE
+       - Live Lua 5.4 REPL over EP2 Bulk OUT / EP1 Bulk IN:
+           * `!info`
+           * `=1+2*21` -> `42`
+           * `=cam.model()` -> `PENTAX K10D`
+           * `print("usb_ok", cam.usb_mode(), cam.usb_stats().configured)`
+  3. Live runtime mode switch (`!mode msc`) -> re-enumerates as USB Mass Storage (VID 0x0A17 / PID 0x006D):
+       - BUS_RESET -> GET_DESCRIPTOR(Device, Config 32B, Product String) -> SET_ADDRESS(8) -> SET_CONFIGURATION(1)
+       - MSC GET_MAX_LUN (0)
+       - SCSI TEST UNIT READY (0x00)
+       - SCSI INQUIRY (0x12) -> "PENTAX  K10D PentH4X    1.00"
+       - SCSI READ CAPACITY (10) (0x25) -> verifies real SD card sector count & 512B block size
+       - SCSI READ (10) (0x28) LBA 0 -> verifies exact byte-for-byte match against SD image MBR/boot sector (0x55AA!)
+       - SCSI WRITE (10) (0x2A) LBA 64 -> writes unique 512B magic pattern over USB Bulk OUT
+       - SCSI READ (10) (0x28) LBA 64 -> reads back over USB Bulk IN AND verifies on-disk SD image file bytes match!
+"""
+import os
+import pathlib
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+
+MSG_BUS_RESET = 0x01
+MSG_SETUP     = 0x02
+MSG_BULK_OUT  = 0x03
+MSG_EP0_OUT   = 0x04
+
+MSG_CONNECT   = 0x81
+MSG_EP0_IN    = 0x82
+MSG_BULK_IN   = 0x83
+MSG_INT_IN    = 0x84
+MSG_STALL     = 0x85
+
+QEMU = "/home/memorai/qemu-frn-usb/build/qemu-system-frn"
+FW   = "/home/memorai/k10d-worktrees/lvgl-lua-poc/custom-out/k10d_custom_lvgl_lua.BIN"
+
+
+class UsbHost:
+    def __init__(self, sock_path: str):
+        self.s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        self.s.settimeout(15.0)
+        for _ in range(100):
+            if os.path.exists(sock_path):
+                try:
+                    self.s.connect(sock_path)
+                    return
+                except OSError:
+                    pass
+            time.sleep(0.05)
+        raise RuntimeError(f"Could not connect to {sock_path}")
+
+    def close(self):
+        self.s.close()
+
+    def send_msg(self, mtype: int, ep: int, payload: bytes = b""):
+        hdr = struct.pack("<BBH", mtype, ep, len(payload))
+        self.s.sendall(hdr + payload)
+
+    def _recv_exact(self, n: int) -> bytes:
+        buf = bytearray()
+        while len(buf) < n:
+            chunk = self.s.recv(n - len(buf))
+            if not chunk:
+                raise EOFError("USB socket closed")
+            buf.extend(chunk)
+        return bytes(buf)
+
+    def recv_msg(self):
+        hdr = self._recv_exact(4)
+        mtype, ep, length = struct.unpack("<BBH", hdr)
+        payload = self._recv_exact(length) if length else b""
+        return mtype, ep, payload
+
+    def recv_expect(self, expected_type: int):
+        while True:
+            t, ep, pay = self.recv_msg()
+            if t == MSG_CONNECT:
+                print(f"  [host] device D+ pull-up CONNECT (speed={pay[0] if pay else 0})")
+                continue
+            if t != expected_type:
+                raise AssertionError(f"Expected msg 0x{expected_type:02x}, got 0x{t:02x} ep={ep} len={len(pay)}")
+            return pay
+
+    def bus_reset(self):
+        self.send_msg(MSG_BUS_RESET, 0)
+
+    def ctrl_in(self, bmReqType: int, bRequest: int, wValue: int, wIndex: int, wLength: int) -> bytes:
+        setup = struct.pack("<BBHHH", bmReqType, bRequest, wValue, wIndex, wLength)
+        self.send_msg(MSG_SETUP, 0, setup)
+        out = bytearray()
+        while len(out) < wLength:
+            pkt = self.recv_expect(MSG_EP0_IN)
+            out.extend(pkt)
+            if len(pkt) < 64:
+                break
+        return bytes(out)
+
+    def ctrl_out(self, bmReqType: int, bRequest: int, wValue: int, wIndex: int, data: bytes = b""):
+        setup = struct.pack("<BBHHH", bmReqType, bRequest, wValue, wIndex, len(data))
+        self.send_msg(MSG_SETUP, 0, setup)
+        if data:
+            self.send_msg(MSG_EP0_OUT, 0, data)
+        zlp = self.recv_expect(MSG_EP0_IN)
+        assert zlp == b"", f"Expected ZLP on ctrl_out status stage, got {len(zlp)} bytes"
+
+    def bulk_out(self, data: bytes):
+        for off in range(0, len(data), 512):
+            self.send_msg(MSG_BULK_OUT, 2, data[off:off + 512])
+
+    def bulk_in_pkt(self) -> bytes:
+        return self.recv_expect(MSG_BULK_IN)
+
+    def bulk_in_exact(self, n: int) -> bytes:
+        buf = bytearray()
+        while len(buf) < n:
+            buf.extend(self.bulk_in_pkt())
+        return bytes(buf)
+
+    def scsi_cmd(self, tag: int, cdb: bytes, data_len: int, dir_in: bool, out_data: bytes = b""):
+        flags = 0x80 if dir_in else 0x00
+        cdb_pad = cdb.ljust(16, b"\x00")
+        cbw = struct.pack("<4sIIBBB", b"USBC", tag, data_len, flags, 0, len(cdb)) + cdb_pad
+        assert len(cbw) == 31
+        self.bulk_out(cbw)
+        in_data = b""
+        if not dir_in and out_data:
+            self.bulk_out(out_data)
+        elif dir_in and data_len > 0:
+            in_data = self.bulk_in_exact(data_len)
+        csw = self.bulk_in_pkt()
+        assert len(csw) == 13, f"Bad CSW len {len(csw)}"
+        sig, rtag, residue, status = struct.unpack("<4sIIB", csw)
+        assert sig == b"USBS", f"Bad CSW sig {sig!r}"
+        assert rtag == tag, f"CSW tag mismatch {rtag:#x} != {tag:#x}"
+        return status, residue, in_data
+
+
+def make_test_sd(path: str):
+    # 4 MiB SD image with recognizable MBR boot signature + FAT16 label at LBA 0
+    size = 4 * 1024 * 1024
+    img = bytearray(size)
+    # Minimal FAT16 BPB at LBA 0 so K10D SDFS recognizes it cleanly
+    img[0:3] = b"\xeb\x3c\x90"
+    img[3:11] = b"PENTH4X "
+    struct.pack_into("<HBHBHHBHHHII", img, 11,
+                     512, 8, 1, 2, 512, 8192, 0xF8, 8, 32, 64, 0, 0)
+    img[510:512] = b"\x55\xAA"
+    # Distinct test marker at LBA 0 offset 0x100
+    img[0x100:0x110] = b"K10D_SD_LBA0_OK!"
+    pathlib.Path(path).write_bytes(img)
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix="k10d_usb_e2e_")
+    sock_path = os.path.join(tmp, "usb.sock")
+    sd_path = os.path.join(tmp, "sd.img")
+    make_test_sd(sd_path)
+
+    env = dict(os.environ,
+               FRN_USB_SOCK=sock_path,
+               FRN_USB_LOG="1",
+               FRN_SD=sd_path,
+               FRN_COMPANION="1")
+    qemu = subprocess.Popen(
+        [QEMU, "-M", "k10d", "-display", "none", "-bios", FW],
+        env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE
+    )
+    try:
+        print("=== 1. Connecting virtual USB host to QEMU MB86S02 HDC ===")
+        host = UsbHost(sock_path)
+        # Wait for firmware D+ pull-up MSG_CONNECT
+        t, ep, pay = host.recv_msg()
+        assert t == MSG_CONNECT, f"Expected MSG_CONNECT, got 0x{t:02x}"
+        print(f"  PASS: Firmware connected MB86S02 HDC (speed={'HS' if pay[0]==2 else 'FS'})")
+
+        print("\n=== 2. Enumerating USB CDC-ACM Virtual Serial (VID=0x0A17 PID=0x006E) ===")
+        host.bus_reset()
+        dev = host.ctrl_in(0x80, 0x06, 0x0100, 0, 18)
+        vid, pid = struct.unpack_from("<HH", dev, 8)
+        assert (vid, pid) == (0x0A17, 0x006E), f"Bad CDC VID/PID {vid:#x}/{pid:#x}"
+        cfg = host.ctrl_in(0x80, 0x06, 0x0200, 0, 67)
+        assert len(cfg) == 67 and cfg[1] == 0x02
+        prod = host.ctrl_in(0x80, 0x06, 0x0302, 0x0409, 64)[2:].decode("utf-16le")
+        host.ctrl_out(0x00, 0x05, 7, 0)       # SET_ADDRESS(7)
+        host.ctrl_out(0x00, 0x09, 1, 0)       # SET_CONFIGURATION(1)
+        # CDC SET_LINE_CODING (115200 8N1) + GET_LINE_CODING + SET_CONTROL_LINE_STATE
+        lc = struct.pack("<IBBB", 115200, 0, 0, 8)
+        host.ctrl_out(0x21, 0x20, 0, 0, lc)
+        lc_rd = host.ctrl_in(0xA1, 0x21, 0, 0, 7)
+        assert lc_rd == lc, f"Line coding mismatch: {lc_rd!r} != {lc!r}"
+        host.ctrl_out(0x21, 0x22, 0x0003, 0)  # DTR+RTS
+        print(f"  PASS: Enumerated CDC-ACM VID={vid:#06x} PID={pid:#06x} Product={prod!r} (115200 8N1)")
+
+        print("\n=== 3. Testing Live Lua 5.4 REPL over USB CDC-ACM (EP2 OUT / EP1 IN) ===")
+        for cmd, expect in [
+            ("!info\n", "PENTAX K10D PentH4X"),
+            ("=1+2*21\n", "43"),
+            ("=cam.model()\n", "PENTAX K10D"),
+            ('print("REPL_OK", cam.usb_mode(), cam.usb_stats().configured)\n', "REPL_OK\tcdc\ttrue"),
+        ]:
+            host.bulk_out(cmd.encode())
+            resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+            print(f"  CDC> {cmd.strip()}  =>  {resp}")
+            assert expect in resp, f"Expected {expect!r} in {resp!r}"
+        print("  PASS: Live Lua 5.4 REPL over USB CDC-ACM verified!")
+
+        print("\n=== 4. Live Mode Switch (!mode msc) & USB Mass Storage Enumeration (VID=0x0A17 PID=0x006D) ===")
+        host.bulk_out(b"!mode msc\n")
+        resp = host.bulk_in_pkt().decode().strip()
+        print(f"  CDC> !mode msc  =>  {resp}")
+        assert "MSC" in resp
+        time.sleep(0.15)
+        host.bus_reset()
+        dev2 = host.ctrl_in(0x80, 0x06, 0x0100, 0, 18)
+        vid2, pid2 = struct.unpack_from("<HH", dev2, 8)
+        assert (vid2, pid2) == (0x0A17, 0x006D), f"Bad MSC VID/PID {vid2:#x}/{pid2:#x}"
+        cfg2 = host.ctrl_in(0x80, 0x06, 0x0200, 0, 32)
+        assert len(cfg2) == 32 and cfg2[14] == 0x08 and cfg2[15] == 0x06 and cfg2[16] == 0x50
+        prod2 = host.ctrl_in(0x80, 0x06, 0x0302, 0x0409, 64)[2:].decode("utf-16le")
+        host.ctrl_out(0x00, 0x05, 8, 0)
+        host.ctrl_out(0x00, 0x09, 1, 0)
+        max_lun = host.ctrl_in(0xA1, 0xFE, 0, 0, 1)
+        assert max_lun == b"\x00"
+        print(f"  PASS: Enumerated USB MSC BOT VID={vid2:#06x} PID={pid2:#06x} Product={prod2!r} MaxLUN=0")
+
+        print("\n=== 5. Testing SCSI BOT Transactions Against Live K10D SD Card ===")
+        st, _, inq = host.scsi_cmd(1, struct.pack(">BBBBBB", 0x12, 0, 0, 0, 36, 0), 36, True)
+        assert st == 0 and b"PENTAX" in inq and b"PentH4X" in inq
+        print(f"  SCSI INQUIRY: {inq[8:36].decode('ascii')!r}")
+
+        st, _, _ = host.scsi_cmd(2, b"\x00" * 6, 0, True)
+        print(f"  SCSI TEST UNIT READY: status={st}")
+
+        st, _, cap = host.scsi_cmd(3, b"\x25" + b"\x00" * 9, 8, True)
+        last_lba, blk_sz = struct.unpack(">II", cap)
+        print(f"  SCSI READ CAPACITY(10): status={st} sectors={last_lba+1} block_size={blk_sz}")
+        assert st == 0 and blk_sz == 512 and last_lba + 1 >= 8000
+
+        # READ(10) LBA 0 -> verify MBR boot signature & marker (10-byte CDB: op, flags, lba[4], grp, len[2], ctrl)
+        st, _, sec0 = host.scsi_cmd(4, struct.pack(">BBIBHB", 0x28, 0, 0, 0, 1, 0), 512, True)
+        assert st == 0 and sec0[510:512] == b"\x55\xAA" and sec0[0x100:0x110] == b"K10D_SD_LBA0_OK!"
+        print("  PASS: SCSI READ(10) LBA 0 matched SD card MBR & marker byte-for-byte!")
+
+        # WRITE(10) LBA 64 -> write unique 512B pattern over USB MSC, verify READ(10) AND host SD image!
+        pattern = (b"PENTH4X_USB_MSC_WRITE10_VERIFIED!" * 16)[:512]
+        st, _, _ = host.scsi_cmd(5, struct.pack(">BBIBHB", 0x2A, 0, 64, 0, 1, 0), 512, False, pattern)
+        assert st == 0, f"SCSI WRITE(10) failed status={st}"
+        st, _, rd64 = host.scsi_cmd(6, struct.pack(">BBIBHB", 0x28, 0, 64, 0, 1, 0), 512, True)
+        assert st == 0 and rd64 == pattern, "SCSI READ(10) readback mismatch!"
+        disk_sec64 = pathlib.Path(sd_path).read_bytes()[64 * 512:65 * 512]
+        assert disk_sec64 == pattern, "Host SD image on disk did not receive USB WRITE(10)!"
+        print("  PASS: SCSI WRITE(10) + READ(10) LBA 64 verified byte-for-byte on BOTH USB & SD image!")
+
+        host.close()
+        print("\n=== ALL USB CDC-ACM + USB MSC END-TO-END TESTS PASSED 100%! ===")
+        return 0
+    finally:
+        qemu.terminate()
+        try:
+            _, err = qemu.communicate(timeout=3)
+            for ln in err.decode("utf-8", errors="replace").splitlines():
+                if "[usb]" in ln or "[sd]" in ln:
+                    print("  QEMU:", ln)
+        except Exception:
+            qemu.kill()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

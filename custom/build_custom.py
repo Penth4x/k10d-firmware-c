@@ -150,6 +150,7 @@ def main():
     for src in [
         REPO / "custom/k10d_libc_shim.c",
         REPO / "custom/k10d_lvgl_display.c",
+        REPO / "custom/k10d_usb.c",
         REPO / "custom/k10d_lua_ui.c",
     ]:
         obj = OUT / "custom" / src.with_suffix(".o").name

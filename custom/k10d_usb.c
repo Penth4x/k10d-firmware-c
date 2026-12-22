@@ -1,0 +1,994 @@
+/*
+ * Pentax K10D Native Dual-Mode USB 2.0 Driver for Fujitsu MB86S02 HDC (0x68000000).
+ *
+ * Supports runtime-switchable:
+ *   1. USB CDC-ACM Virtual Serial (/dev/ttyACM0, VID 0x0A17 / PID 0x006E):
+ *      - Live interactive PUC Lua 5.4 REPL over USB Bulk OUT (EP2) / Bulk IN (EP1)
+ *      - Built-in !info, !mode msc, !mode cdc commands
+ *   2. USB Mass Storage Bulk-Only Transport (BOT + SCSI, VID 0x0A17 / PID 0x006D):
+ *      - Raw 512-byte sector READ(10) / WRITE(10) / READ_CAPACITY(10) / INQUIRY
+ *        backed directly by the K10D SD card media_drv (ServiceRegistry 0xA1)
+ *        with real green SD activity LED feedback (ServiceRegistry 0xCD)
+ *
+ * Hardware register layout & bit semantics match stock cpu/src/usb/ + ROM tables
+ * 0x105b8cac..0x105b8d34 (works on both real K10D hardware and QEMU FRN_USB_SOCK).
+ */
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <string.h>
+#include <stdio.h>
+#include "lua.h"
+#include "lauxlib.h"
+#include "k10d_usb.h"
+
+/* K10D cleaned hardware services */
+extern uint32_t service_registry_get_instance(void);
+extern uint32_t service_registry_lookup(void *reg, uint32_t svc_id);
+extern void     sd_activity_led_driver_on(void *led);
+extern void     sd_activity_led_driver_off(void *led);
+
+typedef struct {
+    int16_t adj;
+    int16_t pad;
+    int32_t (*fn)(void *, ...);
+} usb_vtbl_entry_t;
+
+/* ===== MB86S02 USB 2.0 HDC MMIO Registers (0x68000000) ===== */
+#define USB_REG32(off)  (*(volatile uint32_t *)(uintptr_t)(0x68000000u + (off)))
+#define USB_REG8(off)   (*(volatile uint8_t  *)(uintptr_t)(0x68000000u + (off)))
+
+#define USB_CONF        0x000u
+#define USB_MODE        0x004u
+#define USB_INTS        0x008u
+#define USB_EPINTEN     0x00Cu
+#define USB_EPINTS      0x010u
+#define USB_EP0_CMD     0x070u
+#define USB_EP1_CMD     0x078u
+#define USB_EP2_CMD     0x080u
+#define USB_EP3_CMD     0x088u
+#define USB_F0_ADDR     0x0F0u
+#define USB_EP0_CTRL    0x100u
+#define USB_EP0_STAT    0x104u
+#define USB_EP1_CTRL    0x108u
+#define USB_EP1_STAT    0x10Cu
+#define USB_EP2_CTRL    0x110u
+#define USB_EP2_STAT    0x114u
+#define USB_EP3_CTRL    0x118u
+#define USB_EP3_STAT    0x11Cu
+#define USB_EP0_IN_FIFO 0x180u
+#define USB_EP1_IN_FIFO 0x184u
+#define USB_EP3_IN_FIFO 0x18Cu
+#define USB_EP0_OUT_FIFO 0x1C0u
+#define USB_EP2_OUT_FIFO 0x1C8u
+#define USB_EPBUF0      0x200u
+
+/* EPBUF speed tables (from stock ROM 0x105b71ac) */
+static const uint32_t k_epbuf_fs[5] = {
+    0x01200120u, 0x02000000u, 0x020000D1u, 0x020000C2u, 0x020000F3u
+};
+static const uint32_t k_epbuf_hs[5] = {
+    0x01200120u, 0x02000000u, 0x100000D1u, 0x100000C2u, 0x020000F3u
+};
+
+/* ===== USB Standard Descriptors ===== */
+
+/* --- CDC-ACM Device Descriptor (18 B) --- */
+static const uint8_t k_cdc_dev_desc[18] = {
+    18, 0x01,             /* bLength, DEVICE */
+    0x00, 0x02,           /* bcdUSB 2.00 */
+    0x02, 0x00, 0x00,     /* bDeviceClass=CDC (0x02), SubClass=0, Proto=0 */
+    64,                   /* bMaxPacketSize0 */
+    0x17, 0x0A,           /* idVendor  = 0x0A17 (Pentax) */
+    0x6E, 0x00,           /* idProduct = 0x006E (PentH4X CDC-ACM) */
+    0x00, 0x01,           /* bcdDevice = 1.00 */
+    1, 2, 3,              /* iManufacturer, iProduct, iSerialNumber */
+    1                     /* bNumConfigurations */
+};
+
+/* --- CDC-ACM Config Descriptor (67 B): IF0 Comm(EP3 Int IN 0x83) + IF1 Data(EP1 Bulk IN 0x81, EP2 Bulk OUT 0x02) --- */
+static const uint8_t k_cdc_cfg_desc[67] = {
+    /* Config (9) */
+    9, 0x02, 67, 0, 2, 1, 0, 0xC0, 50,
+    /* IF 0: CDC Comm (9) */
+    9, 0x04, 0, 0, 1, 0x02, 0x02, 0x01, 0,
+    /* CDC Header Functional (5) */
+    5, 0x24, 0x00, 0x10, 0x01,
+    /* CDC Call Management (5) */
+    5, 0x24, 0x01, 0x00, 0x01,
+    /* CDC ACM Functional (4) */
+    4, 0x24, 0x02, 0x02,
+    /* CDC Union Functional (5): Master IF0, Slave IF1 */
+    5, 0x24, 0x06, 0x00, 0x01,
+    /* EP3 Interrupt IN 0x83 (7) */
+    7, 0x05, 0x83, 0x03, 64, 0, 16,
+    /* IF 1: CDC Data (9) */
+    9, 0x04, 1, 0, 2, 0x0A, 0x00, 0x00, 0,
+    /* EP1 Bulk IN 0x81 (7) */
+    7, 0x05, 0x81, 0x02, 0x00, 0x02, 0,
+    /* EP2 Bulk OUT 0x02 (7) */
+    7, 0x05, 0x02, 0x02, 0x00, 0x02, 0,
+};
+
+/* --- MSC BOT Device Descriptor (18 B) --- */
+static const uint8_t k_msc_dev_desc[18] = {
+    18, 0x01,
+    0x00, 0x02,
+    0x00, 0x00, 0x00,     /* Class per interface */
+    64,
+    0x17, 0x0A,           /* idVendor  = 0x0A17 (Pentax) */
+    0x6D, 0x00,           /* idProduct = 0x006D (PentH4X Mass Storage) */
+    0x00, 0x01,
+    1, 2, 3,
+    1
+};
+
+/* --- MSC BOT Config Descriptor (32 B): IF0 MSC/SCSI/BOT + EP1 Bulk IN 0x81 + EP2 Bulk OUT 0x02 --- */
+static const uint8_t k_msc_cfg_desc[32] = {
+    /* Config (9) */
+    9, 0x02, 32, 0, 1, 1, 0, 0xC0, 50,
+    /* IF 0: Mass Storage / SCSI transparent / Bulk-Only (9) */
+    9, 0x04, 0, 0, 2, 0x08, 0x06, 0x50, 0,
+    /* EP1 Bulk IN 0x81 (7) */
+    7, 0x05, 0x81, 0x02, 0x00, 0x02, 0,
+    /* EP2 Bulk OUT 0x02 (7) */
+    7, 0x05, 0x02, 0x02, 0x00, 0x02, 0,
+};
+
+static const uint8_t k_dev_qual_desc[10] = {
+    10, 0x06, 0x00, 0x02, 0x00, 0x00, 0x00, 64, 1, 0
+};
+
+/* ===== Driver State ===== */
+typedef enum {
+    MSC_STAGE_CBW = 0,
+    MSC_STAGE_DATA_OUT = 1,
+} msc_stage_t;
+
+static struct {
+    k10d_usb_mode_t mode;
+    uint8_t  configured;
+    uint8_t  dev_addr;
+    uint8_t  speed;           /* 1=FS, 2=HS */
+    uint16_t bulk_mps;        /* 64 or 512 */
+
+    /* EP0 OUT pending class data stage (e.g. CDC SET_LINE_CODING 7B) */
+    uint8_t  ep0_expect_out;
+    uint8_t  ep0_out_req;
+    uint8_t  cdc_line_coding[7];
+    uint16_t cdc_ctrl_line_state;
+
+    /* CDC-ACM line accumulator & TX staging */
+    char     cdc_rx_line[512];
+    uint16_t cdc_rx_pos;
+    char     cdc_tx_buf[2048];
+    uint16_t cdc_tx_len;
+    uint8_t  cdc_pending_mode_switch;
+    k10d_usb_mode_t cdc_next_mode;
+
+    /* MSC BOT state */
+    msc_stage_t msc_stage;
+    uint32_t msc_tag;
+    uint32_t msc_write_lba;
+    uint32_t msc_write_blocks_rem;
+    uint32_t msc_write_buf_pos;
+    uint8_t  msc_sector_buf[512];
+    uint8_t  msc_sense_key;
+    uint8_t  msc_asc;
+    uint8_t  msc_ascq;
+
+    /* Counters */
+    uint32_t rx_pkts;
+    uint32_t tx_pkts;
+    uint32_t msc_reads;
+    uint32_t msc_writes;
+    uint32_t cdc_cmds;
+} g_u;
+
+/* ===== Low-Level MB86S02 FIFO & Endpoint Helpers ===== */
+
+static void usb_fifo_write(uint32_t fifo_off, const uint8_t *buf, uint32_t len)
+{
+    uint32_t i = 0;
+    while (i + 4u <= len) {
+        uint32_t w = ((uint32_t)buf[i] << 24) | ((uint32_t)buf[i + 1] << 16) |
+                     ((uint32_t)buf[i + 2] << 8) | (uint32_t)buf[i + 3];
+        USB_REG32(fifo_off) = w;
+        i += 4u;
+    }
+    while (i < len) {
+        USB_REG8(fifo_off + (i & 3u)) = buf[i];
+        i++;
+    }
+}
+
+static void usb_fifo_read(uint32_t fifo_off, uint8_t *dst, uint32_t len)
+{
+    uint32_t i = 0;
+    while (i + 4u <= len) {
+        uint32_t w = USB_REG32(fifo_off);
+        dst[i]     = (uint8_t)(w >> 24);
+        dst[i + 1] = (uint8_t)(w >> 16);
+        dst[i + 2] = (uint8_t)(w >> 8);
+        dst[i + 3] = (uint8_t)(w & 0xFFu);
+        i += 4u;
+    }
+    if (i < len) {
+        uint32_t w = USB_REG32(fifo_off);
+        uint32_t shift = 24;
+        while (i < len) {
+            dst[i++] = (uint8_t)((w >> shift) & 0xFFu);
+            shift -= 8;
+        }
+    }
+}
+
+static void usb_ep0_send(const uint8_t *data, uint32_t len)
+{
+    uint32_t off = 0;
+    if (len == 0u) {
+        USB_REG32(USB_EP0_STAT) = 0x04u; /* ZLP */
+        g_u.tx_pkts++;
+        return;
+    }
+    while (off < len) {
+        uint32_t chunk = len - off;
+        if (chunk > 64u) chunk = 64u;
+        usb_fifo_write(USB_EP0_IN_FIFO, data + off, chunk);
+        USB_REG32(USB_EP0_STAT) = 0x04u;
+        g_u.tx_pkts++;
+        off += chunk;
+    }
+}
+
+static void usb_ep0_stall(void)
+{
+    USB_REG32(USB_EP0_CTRL) = USB_REG32(USB_EP0_CTRL) | 0x02u;
+}
+
+static void usb_ep1_send(const uint8_t *data, uint32_t len)
+{
+    uint32_t mps = g_u.bulk_mps ? g_u.bulk_mps : 512u;
+    uint32_t off = 0;
+    if (len == 0u) {
+        USB_REG32(USB_EP1_STAT) = 0x08u;
+        g_u.tx_pkts++;
+        return;
+    }
+    while (off < len) {
+        uint32_t chunk = len - off;
+        if (chunk > mps) chunk = mps;
+        usb_fifo_write(USB_EP1_IN_FIFO, data + off, chunk);
+        USB_REG32(USB_EP1_STAT) = 0x08u;
+        g_u.tx_pkts++;
+        off += chunk;
+    }
+}
+
+static void usb_apply_epbuf(uint8_t speed)
+{
+    const uint32_t *tbl = (speed == 1u) ? k_epbuf_fs : k_epbuf_hs;
+    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00010000u;
+    for (int i = 0; i < 5; i++) {
+        USB_REG32(USB_EPBUF0 + (uint32_t)(i * 4)) = tbl[i];
+    }
+    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) & ~0x00010000u;
+    g_u.speed = speed;
+    g_u.bulk_mps = (speed == 1u) ? 64u : 512u;
+}
+
+static void usb_hdc_disconnect(void)
+{
+    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) | 0x00004020u;
+    g_u.configured = 0;
+    g_u.dev_addr = 0;
+    g_u.ep0_expect_out = 0;
+    g_u.msc_stage = MSC_STAGE_CBW;
+}
+
+static void usb_hdc_connect(void)
+{
+    /* Exact MB86S02 connect sequence from usb_hdc_ctrl_connect */
+    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00004000u;
+    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00000008u;
+    for (int i = 0; i < 10000; i++) {
+        if ((USB_REG32(USB_CONF) & 0x00000008u) == 0u) break;
+    }
+    for (int i = 0; i < 10000; i++) {
+        if ((USB_REG32(USB_INTS) & 0x00008000u) == 0u) break;
+    }
+    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00000003u; /* HS capable */
+    usb_apply_epbuf(2u);
+    USB_REG32(USB_EP0_CTRL) = 0x01u;
+    USB_REG32(USB_EP1_CTRL) = 0x01u;
+    USB_REG32(USB_EP2_CTRL) = 0x01u;
+    USB_REG32(USB_EP3_CTRL) = 0x01u;
+    USB_REG32(USB_MODE) = (USB_REG32(USB_MODE) & 0xE7FFFFFFu) & ~0x00000020u; /* D+ pull-up ON */
+    USB_REG32(USB_EPINTEN) = USB_REG32(USB_EPINTEN) & ~0x0000000Fu;
+    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00000004u;
+}
+
+/* ===== Raw SD Card Block Backend (ServiceRegistry 0xA1 / 0xCD) ===== */
+
+static void *usb_get_media_drv(void)
+{
+    void *reg = (void *)(uintptr_t)service_registry_get_instance();
+    if (!reg) return NULL;
+    return (void *)(uintptr_t)service_registry_lookup(reg, 0xA1u);
+}
+
+static void *usb_get_sd_led(void)
+{
+    void *reg = (void *)(uintptr_t)service_registry_get_instance();
+    if (!reg) return NULL;
+    return (void *)(uintptr_t)service_registry_lookup(reg, 0xCDu);
+}
+
+static uint32_t usb_sd_sector_count(void)
+{
+    void *drv = usb_get_media_drv();
+    if (!drv) return 0u;
+    return *(const uint32_t *)((const uint8_t *)drv + 0x14);
+}
+
+static int usb_sd_read_sector(uint32_t lba, uint8_t *buf)
+{
+    void *drv = usb_get_media_drv();
+    void *led = usb_get_sd_led();
+    if (!drv) return 0;
+    const usb_vtbl_entry_t *vt = *(const usb_vtbl_entry_t *const *)((const uint8_t *)drv + 4);
+    if (led) sd_activity_led_driver_on(led);
+    int ok = (int)vt[7].fn((uint8_t *)drv + vt[7].adj, lba, 1u, buf);
+    if (led) sd_activity_led_driver_off(led);
+    if (ok) g_u.msc_reads++;
+    return ok;
+}
+
+static int usb_sd_write_sector(uint32_t lba, const uint8_t *buf)
+{
+    void *drv = usb_get_media_drv();
+    void *led = usb_get_sd_led();
+    if (!drv) return 0;
+    const usb_vtbl_entry_t *vt = *(const usb_vtbl_entry_t *const *)((const uint8_t *)drv + 4);
+    if (led) sd_activity_led_driver_on(led);
+    int ok = (int)vt[6].fn((uint8_t *)drv + vt[6].adj, lba, 1u, (uint32_t)(uintptr_t)buf);
+    if (led) sd_activity_led_driver_off(led);
+    if (ok) g_u.msc_writes++;
+    return ok;
+}
+
+/* ===== USB Standard & Class Control Request Handler (EP0) ===== */
+
+static void usb_send_string_desc(uint8_t idx, uint16_t wlen)
+{
+    uint8_t buf[64];
+    uint32_t len = 0;
+    if (idx == 0u) {
+        buf[0] = 4; buf[1] = 0x03; buf[2] = 0x09; buf[3] = 0x04;
+        len = 4;
+    } else {
+        const char *s = "PENTAX";
+        if (idx == 1u) s = "PENTAX / PentH4X";
+        else if (idx == 2u) s = (g_u.mode == K10D_USB_MODE_MSC)
+                                ? "K10D PentH4X MSC"
+                                : "K10D PentH4X CDC";
+        else if (idx == 3u) s = "K10D-0001";
+        uint32_t slen = (uint32_t)strlen(s);
+        if (slen > 30u) slen = 30u;
+        len = 2u + slen * 2u;
+        buf[0] = (uint8_t)len;
+        buf[1] = 0x03;
+        for (uint32_t i = 0; i < slen; i++) {
+            buf[2u + i * 2u]     = (uint8_t)s[i];
+            buf[2u + i * 2u + 1] = 0x00;
+        }
+    }
+    if (len > wlen) len = wlen;
+    usb_ep0_send(buf, len);
+}
+
+static void usb_handle_setup(const uint8_t s[8])
+{
+    uint8_t  bmReqType = s[0];
+    uint8_t  bRequest  = s[1];
+    uint16_t wValue    = (uint16_t)s[2] | ((uint16_t)s[3] << 8);
+    uint16_t wLength   = (uint16_t)s[6] | ((uint16_t)s[7] << 8);
+    uint8_t  reqType   = (bmReqType >> 5) & 0x03u;
+
+    g_u.rx_pkts++;
+
+    if (reqType == 0u) {
+        /* Standard USB Device/Interface/Endpoint Requests */
+        switch (bRequest) {
+        case 0x00u: { /* GET_STATUS */
+            uint8_t st[2] = { (bmReqType == 0x80u) ? 0x01u : 0x00u, 0x00u };
+            usb_ep0_send(st, wLength < 2u ? wLength : 2u);
+            return;
+        }
+        case 0x01u: /* CLEAR_FEATURE */
+        case 0x03u: /* SET_FEATURE */
+        case 0x0Bu: /* SET_INTERFACE */
+            usb_ep0_send(NULL, 0u);
+            return;
+        case 0x05u: /* SET_ADDRESS */
+            g_u.dev_addr = (uint8_t)(wValue & 0x7Fu);
+            USB_REG32(USB_F0_ADDR) = (uint32_t)g_u.dev_addr | 0x80u;
+            usb_ep0_send(NULL, 0u);
+            return;
+        case 0x06u: { /* GET_DESCRIPTOR */
+            uint8_t dtype = (uint8_t)(wValue >> 8);
+            uint8_t didx  = (uint8_t)(wValue & 0xFFu);
+            if (dtype == 0x01u) {
+                const uint8_t *d = (g_u.mode == K10D_USB_MODE_MSC) ? k_msc_dev_desc : k_cdc_dev_desc;
+                uint32_t n = 18u;
+                if (n > wLength) n = wLength;
+                usb_ep0_send(d, n);
+                return;
+            }
+            if (dtype == 0x02u) {
+                const uint8_t *c = (g_u.mode == K10D_USB_MODE_MSC) ? k_msc_cfg_desc : k_cdc_cfg_desc;
+                uint32_t n = (g_u.mode == K10D_USB_MODE_MSC) ? sizeof(k_msc_cfg_desc) : sizeof(k_cdc_cfg_desc);
+                if (n > wLength) n = wLength;
+                usb_ep0_send(c, n);
+                return;
+            }
+            if (dtype == 0x03u) {
+                usb_send_string_desc(didx, wLength);
+                return;
+            }
+            if (dtype == 0x06u) {
+                uint32_t n = sizeof(k_dev_qual_desc);
+                if (n > wLength) n = wLength;
+                usb_ep0_send(k_dev_qual_desc, n);
+                return;
+            }
+            usb_ep0_stall();
+            return;
+        }
+        case 0x08u: { /* GET_CONFIGURATION */
+            uint8_t cfg = g_u.configured;
+            usb_ep0_send(&cfg, wLength < 1u ? wLength : 1u);
+            return;
+        }
+        case 0x09u: /* SET_CONFIGURATION */
+            g_u.configured = (uint8_t)(wValue & 0xFFu);
+            g_u.msc_stage = MSC_STAGE_CBW;
+            usb_ep0_send(NULL, 0u);
+            return;
+        case 0x0Au: { /* GET_INTERFACE */
+            uint8_t alt = 0;
+            usb_ep0_send(&alt, wLength < 1u ? wLength : 1u);
+            return;
+        }
+        default:
+            usb_ep0_stall();
+            return;
+        }
+    } else if (reqType == 1u) {
+        /* Class-Specific Requests (CDC-ACM or MSC BOT) */
+        if (g_u.mode == K10D_USB_MODE_CDC) {
+            if (bRequest == 0x20u) { /* SET_LINE_CODING (7B OUT data stage) */
+                if (wLength > 0u) {
+                    g_u.ep0_expect_out = 1u;
+                    g_u.ep0_out_req = 0x20u;
+                } else {
+                    usb_ep0_send(NULL, 0u);
+                }
+                return;
+            }
+            if (bRequest == 0x21u) { /* GET_LINE_CODING */
+                uint32_t n = 7u;
+                if (n > wLength) n = wLength;
+                usb_ep0_send(g_u.cdc_line_coding, n);
+                return;
+            }
+            if (bRequest == 0x22u || bRequest == 0x23u) { /* SET_CONTROL_LINE_STATE / SEND_BREAK */
+                if (bRequest == 0x22u) g_u.cdc_ctrl_line_state = wValue;
+                usb_ep0_send(NULL, 0u);
+                return;
+            }
+        } else if (g_u.mode == K10D_USB_MODE_MSC) {
+            if (bRequest == 0xFFu) { /* BULK-ONLY MASS STORAGE RESET */
+                g_u.msc_stage = MSC_STAGE_CBW;
+                usb_ep0_send(NULL, 0u);
+                return;
+            }
+            if (bRequest == 0xFEu) { /* GET_MAX_LUN -> 0 (1 LUN) */
+                uint8_t max_lun = 0;
+                usb_ep0_send(&max_lun, wLength < 1u ? wLength : 1u);
+                return;
+            }
+        }
+        usb_ep0_stall();
+    } else {
+        usb_ep0_stall();
+    }
+}
+
+/* ===== USB Mass Storage BOT + SCSI Engine ===== */
+
+static void msc_send_csw(uint32_t tag, uint32_t residue, uint8_t status)
+{
+    uint8_t csw[13];
+    csw[0] = 'U'; csw[1] = 'S'; csw[2] = 'B'; csw[3] = 'S';
+    csw[4] = (uint8_t)(tag & 0xFFu);
+    csw[5] = (uint8_t)((tag >> 8) & 0xFFu);
+    csw[6] = (uint8_t)((tag >> 16) & 0xFFu);
+    csw[7] = (uint8_t)((tag >> 24) & 0xFFu);
+    csw[8]  = (uint8_t)(residue & 0xFFu);
+    csw[9]  = (uint8_t)((residue >> 8) & 0xFFu);
+    csw[10] = (uint8_t)((residue >> 16) & 0xFFu);
+    csw[11] = (uint8_t)((residue >> 24) & 0xFFu);
+    csw[12] = status;
+    usb_ep1_send(csw, 13u);
+}
+
+static uint32_t be32(const uint8_t *p)
+{
+    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
+           ((uint32_t)p[2] << 8) | (uint32_t)p[3];
+}
+
+static uint16_t be16(const uint8_t *p)
+{
+    return (uint16_t)(((uint16_t)p[0] << 8) | (uint16_t)p[1]);
+}
+
+static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
+{
+    if (g_u.msc_stage == MSC_STAGE_DATA_OUT) {
+        uint32_t off = 0;
+        while (off < len && g_u.msc_write_blocks_rem > 0u) {
+            uint32_t take = 512u - g_u.msc_write_buf_pos;
+            if (take > len - off) take = len - off;
+            memcpy(g_u.msc_sector_buf + g_u.msc_write_buf_pos, pkt + off, take);
+            g_u.msc_write_buf_pos += take;
+            off += take;
+            if (g_u.msc_write_buf_pos >= 512u) {
+                int ok = usb_sd_write_sector(g_u.msc_write_lba, g_u.msc_sector_buf);
+                g_u.msc_write_lba++;
+                g_u.msc_write_blocks_rem--;
+                g_u.msc_write_buf_pos = 0;
+                if (!ok) {
+                    g_u.msc_sense_key = 0x03u; /* MEDIUM ERROR */
+                    g_u.msc_asc = 0x0Cu;
+                    g_u.msc_stage = MSC_STAGE_CBW;
+                    msc_send_csw(g_u.msc_tag, g_u.msc_write_blocks_rem * 512u, 1u);
+                    return;
+                }
+            }
+        }
+        if (g_u.msc_write_blocks_rem == 0u) {
+            g_u.msc_stage = MSC_STAGE_CBW;
+            msc_send_csw(g_u.msc_tag, 0u, 0u);
+        }
+        return;
+    }
+
+    /* CBW stage: 31 bytes starting with "USBC" */
+    if (len < 31u || pkt[0] != 'U' || pkt[1] != 'S' || pkt[2] != 'B' || pkt[3] != 'C') {
+        USB_REG32(USB_EP1_CTRL) = USB_REG32(USB_EP1_CTRL) | 0x02u;
+        return;
+    }
+    uint32_t tag = (uint32_t)pkt[4] | ((uint32_t)pkt[5] << 8) |
+                   ((uint32_t)pkt[6] << 16) | ((uint32_t)pkt[7] << 24);
+    uint32_t data_len = (uint32_t)pkt[8] | ((uint32_t)pkt[9] << 8) |
+                        ((uint32_t)pkt[10] << 16) | ((uint32_t)pkt[11] << 24);
+    const uint8_t *cdb = pkt + 15;
+    uint8_t op = cdb[0];
+
+    g_u.msc_tag = tag;
+
+    switch (op) {
+    case 0x00u: /* TEST UNIT READY */
+    case 0x1Eu: /* PREVENT ALLOW MEDIUM REMOVAL */
+    case 0x2Fu: /* VERIFY (10) */
+        if (usb_sd_sector_count() == 0u && op == 0x00u) {
+            g_u.msc_sense_key = 0x02u; /* NOT READY */
+            g_u.msc_asc = 0x3Au;       /* MEDIUM NOT PRESENT */
+            msc_send_csw(tag, 0u, 1u);
+        } else {
+            g_u.msc_sense_key = 0x00u; g_u.msc_asc = 0x00u;
+            msc_send_csw(tag, 0u, 0u);
+        }
+        return;
+
+    case 0x03u: { /* REQUEST SENSE */
+        uint8_t sense[18];
+        memset(sense, 0, sizeof(sense));
+        sense[0] = 0x70u;
+        sense[2] = g_u.msc_sense_key;
+        sense[7] = 10u;
+        sense[12] = g_u.msc_asc;
+        sense[13] = g_u.msc_ascq;
+        uint32_t n = data_len < 18u ? data_len : 18u;
+        usb_ep1_send(sense, n);
+        msc_send_csw(tag, data_len - n, 0u);
+        g_u.msc_sense_key = 0u; g_u.msc_asc = 0u; g_u.msc_ascq = 0u;
+        return;
+    }
+
+    case 0x12u: { /* INQUIRY */
+        static const uint8_t inq[36] = {
+            0x00, 0x80, 0x02, 0x02, 31, 0, 0, 0,
+            'P','E','N','T','A','X',' ',' ',
+            'K','1','0','D',' ','P','e','n','t','H','4','X',' ',' ',' ',' ',
+            '1','.','0','0'
+        };
+        uint32_t n = data_len < 36u ? data_len : 36u;
+        usb_ep1_send(inq, n);
+        msc_send_csw(tag, data_len - n, 0u);
+        return;
+    }
+
+    case 0x1Au: { /* MODE SENSE (6) */
+        uint8_t ms[4] = { 0x03u, 0x00u, 0x00u, 0x00u };
+        uint32_t n = data_len < 4u ? data_len : 4u;
+        usb_ep1_send(ms, n);
+        msc_send_csw(tag, data_len - n, 0u);
+        return;
+    }
+
+    case 0x5Au: { /* MODE SENSE (10) */
+        uint8_t ms[8] = { 0x00u, 0x06u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u };
+        uint32_t n = data_len < 8u ? data_len : 8u;
+        usb_ep1_send(ms, n);
+        msc_send_csw(tag, data_len - n, 0u);
+        return;
+    }
+
+    case 0x23u: { /* READ FORMAT CAPACITIES */
+        uint32_t cnt = usb_sd_sector_count();
+        uint8_t cap[12] = {
+            0, 0, 0, 8,
+            (uint8_t)(cnt >> 24), (uint8_t)(cnt >> 16), (uint8_t)(cnt >> 8), (uint8_t)cnt,
+            0x02, 0x00, 0x02, 0x00 /* formatted, 512 bytes/sector */
+        };
+        uint32_t n = data_len < 12u ? data_len : 12u;
+        usb_ep1_send(cap, n);
+        msc_send_csw(tag, data_len - n, 0u);
+        return;
+    }
+
+    case 0x25u: { /* READ CAPACITY (10) */
+        uint32_t cnt = usb_sd_sector_count();
+        uint32_t last_lba = cnt ? (cnt - 1u) : 0u;
+        uint8_t cap[8] = {
+            (uint8_t)(last_lba >> 24), (uint8_t)(last_lba >> 16),
+            (uint8_t)(last_lba >> 8),  (uint8_t)last_lba,
+            0x00, 0x00, 0x02, 0x00 /* 512 B block size */
+        };
+        uint32_t n = data_len < 8u ? data_len : 8u;
+        usb_ep1_send(cap, n);
+        msc_send_csw(tag, data_len - n, 0u);
+        return;
+    }
+
+    case 0x28u: { /* READ (10) */
+        uint32_t lba = be32(cdb + 2);
+        uint32_t blocks = be16(cdb + 7);
+        uint32_t total = usb_sd_sector_count();
+        if (blocks == 0u) {
+            msc_send_csw(tag, 0u, 0u);
+            return;
+        }
+        if (lba + blocks > total) {
+            g_u.msc_sense_key = 0x05u; g_u.msc_asc = 0x21u; /* LBA OUT OF RANGE */
+            msc_send_csw(tag, data_len, 1u);
+            return;
+        }
+        for (uint32_t b = 0; b < blocks; b++) {
+            if (!usb_sd_read_sector(lba + b, g_u.msc_sector_buf)) {
+                g_u.msc_sense_key = 0x03u; g_u.msc_asc = 0x11u; /* UNRECOVERED READ ERROR */
+                msc_send_csw(tag, (blocks - b) * 512u, 1u);
+                return;
+            }
+            usb_ep1_send(g_u.msc_sector_buf, 512u);
+        }
+        msc_send_csw(tag, 0u, 0u);
+        return;
+    }
+
+    case 0x2Au: { /* WRITE (10) */
+        uint32_t lba = be32(cdb + 2);
+        uint32_t blocks = be16(cdb + 7);
+        uint32_t total = usb_sd_sector_count();
+        if (blocks == 0u) {
+            msc_send_csw(tag, 0u, 0u);
+            return;
+        }
+        if (lba + blocks > total) {
+            g_u.msc_sense_key = 0x05u; g_u.msc_asc = 0x21u;
+            msc_send_csw(tag, data_len, 1u);
+            return;
+        }
+        g_u.msc_write_lba = lba;
+        g_u.msc_write_blocks_rem = blocks;
+        g_u.msc_write_buf_pos = 0;
+        g_u.msc_stage = MSC_STAGE_DATA_OUT;
+        return;
+    }
+
+    default:
+        g_u.msc_sense_key = 0x05u; /* ILLEGAL REQUEST */
+        g_u.msc_asc = 0x20u;       /* INVALID COMMAND */
+        msc_send_csw(tag, data_len, 1u);
+        return;
+    }
+}
+
+/* ===== USB CDC-ACM Virtual Serial & Live Lua 5.4 REPL ===== */
+
+void k10d_usb_cdc_write(const char *data, size_t len)
+{
+    if (!data || len == 0u) return;
+    if (g_u.cdc_tx_len + len >= sizeof(g_u.cdc_tx_buf)) {
+        len = sizeof(g_u.cdc_tx_buf) - 1u - g_u.cdc_tx_len;
+    }
+    if (len > 0u) {
+        memcpy(g_u.cdc_tx_buf + g_u.cdc_tx_len, data, len);
+        g_u.cdc_tx_len += (uint16_t)len;
+    }
+}
+
+static void cdc_flush_tx(void)
+{
+    if (g_u.cdc_tx_len > 0u) {
+        usb_ep1_send((const uint8_t *)g_u.cdc_tx_buf, g_u.cdc_tx_len);
+        g_u.cdc_tx_len = 0;
+    }
+}
+
+static int l_usb_cdc_print(lua_State *L)
+{
+    int n = lua_gettop(L);
+    for (int i = 1; i <= n; i++) {
+        size_t slen = 0;
+        const char *s = luaL_tolstring(L, i, &slen);
+        if (i > 1) k10d_usb_cdc_write("\t", 1u);
+        if (s && slen > 0u) k10d_usb_cdc_write(s, slen);
+        lua_pop(L, 1);
+    }
+    k10d_usb_cdc_write("\r\n", 2u);
+    return 0;
+}
+
+static void cdc_exec_line(lua_State *L, const char *line)
+{
+    g_u.cdc_cmds++;
+    while (*line == ' ' || *line == '\t') line++;
+    if (*line == '\0') {
+        k10d_usb_cdc_write("lua> ", 5u);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!info") == 0) {
+        char buf[192];
+        int n = snprintf(buf, sizeof(buf),
+                         "PENTAX K10D PentH4X | USB=CDC-ACM | SD=%u sectors (%u MB) | rx=%u tx=%u cmds=%u\r\n",
+                         (unsigned)usb_sd_sector_count(),
+                         (unsigned)(usb_sd_sector_count() / 2048u),
+                         (unsigned)g_u.rx_pkts, (unsigned)g_u.tx_pkts, (unsigned)g_u.cdc_cmds);
+        if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!mode msc") == 0) {
+        k10d_usb_cdc_write("OK: switching USB to MSC\r\n", 26u);
+        cdc_flush_tx();
+        g_u.cdc_pending_mode_switch = 1u;
+        g_u.cdc_next_mode = K10D_USB_MODE_MSC;
+        return;
+    }
+    if (strcmp(line, "!mode cdc") == 0) {
+        k10d_usb_cdc_write("OK: USB mode is CDC\r\n", 21u);
+        cdc_flush_tx();
+        return;
+    }
+    if (!L) {
+        k10d_usb_cdc_write("ERR: Lua state not ready\r\n", 26u);
+        cdc_flush_tx();
+        return;
+    }
+
+    /* Temporarily route global print() to USB CDC output */
+    lua_getglobal(L, "print");
+    int saved_print_idx = lua_gettop(L);
+    lua_pushcfunction(L, l_usb_cdc_print);
+    lua_setglobal(L, "print");
+
+    /* Support '=expr' expression shorthand as well as arbitrary Lua chunks */
+    char expr_buf[544];
+    const char *chunk = line;
+    if (line[0] == '=') {
+        snprintf(expr_buf, sizeof(expr_buf), "return %s", line + 1);
+        chunk = expr_buf;
+    }
+
+    int top_before = lua_gettop(L);
+    int rc = luaL_loadbuffer(L, chunk, strlen(chunk), "=usb_repl");
+    if (rc == LUA_OK) {
+        rc = lua_pcall(L, 0, LUA_MULTRET, 0);
+    }
+    if (rc != LUA_OK) {
+        const char *err = lua_tostring(L, -1);
+        k10d_usb_cdc_write("ERR: ", 5u);
+        if (err) k10d_usb_cdc_write(err, strlen(err));
+        k10d_usb_cdc_write("\r\n", 2u);
+        lua_pop(L, 1);
+    } else {
+        int nret = lua_gettop(L) - top_before;
+        if (nret > 0) {
+            for (int i = 1; i <= nret; i++) {
+                size_t slen = 0;
+                const char *s = luaL_tolstring(L, top_before + i, &slen);
+                if (i > 1) k10d_usb_cdc_write("\t", 1u);
+                if (s && slen > 0u) k10d_usb_cdc_write(s, slen);
+                lua_pop(L, 1);
+            }
+            k10d_usb_cdc_write("\r\n", 2u);
+            lua_settop(L, top_before);
+        } else if (g_u.cdc_tx_len == 0u) {
+            k10d_usb_cdc_write("OK\r\n", 4u);
+        }
+    }
+
+    /* Restore original print() */
+    lua_pushvalue(L, saved_print_idx);
+    lua_setglobal(L, "print");
+    lua_settop(L, saved_print_idx - 1);
+
+    cdc_flush_tx();
+}
+
+static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
+{
+    for (uint32_t i = 0; i < len; i++) {
+        char c = (char)pkt[i];
+        if (c == '\r' || c == '\n') {
+            if (g_u.cdc_rx_pos > 0u) {
+                g_u.cdc_rx_line[g_u.cdc_rx_pos] = '\0';
+                g_u.cdc_rx_pos = 0;
+                cdc_exec_line(L, g_u.cdc_rx_line);
+            }
+        } else if (g_u.cdc_rx_pos + 1u < sizeof(g_u.cdc_rx_line)) {
+            g_u.cdc_rx_line[g_u.cdc_rx_pos++] = c;
+        }
+    }
+}
+
+/* ===== Public API ===== */
+
+void k10d_usb_init(k10d_usb_mode_t initial_mode)
+{
+    /* Take exclusive ownership of MB86S02 HDC (0x68000000) from stock usb_hdc_ctrl:
+     * unbind stock IRQ 0x1D slot in the global IRQ table (0x8001de28 + 0x1D*4). */
+    *(volatile uint32_t *)(uintptr_t)(0x8001DE28u + 0x1Du * 4u) = 0u;
+
+    memset(&g_u, 0, sizeof(g_u));
+    /* Default CDC line coding: 115200 8N1 */
+    g_u.cdc_line_coding[0] = 0x00;
+    g_u.cdc_line_coding[1] = 0xC2;
+    g_u.cdc_line_coding[2] = 0x01;
+    g_u.cdc_line_coding[3] = 0x00;
+    g_u.cdc_line_coding[4] = 0x00; /* 1 stop bit */
+    g_u.cdc_line_coding[5] = 0x00; /* No parity */
+    g_u.cdc_line_coding[6] = 0x08; /* 8 data bits */
+    k10d_usb_set_mode(initial_mode);
+}
+
+void k10d_usb_set_mode(k10d_usb_mode_t mode)
+{
+    usb_hdc_disconnect();
+    g_u.mode = mode;
+    g_u.cdc_rx_pos = 0;
+    g_u.cdc_tx_len = 0;
+    g_u.cdc_pending_mode_switch = 0;
+    if (mode != K10D_USB_MODE_OFF) {
+        usb_hdc_connect();
+    }
+}
+
+k10d_usb_mode_t k10d_usb_get_mode(void)
+{
+    return g_u.mode;
+}
+
+int k10d_usb_is_configured(void)
+{
+    return (int)g_u.configured;
+}
+
+void k10d_usb_get_stats(uint32_t *rx_pkts, uint32_t *tx_pkts,
+                        uint32_t *msc_reads, uint32_t *msc_writes,
+                        uint32_t *cdc_cmds)
+{
+    if (rx_pkts)    *rx_pkts    = g_u.rx_pkts;
+    if (tx_pkts)    *tx_pkts    = g_u.tx_pkts;
+    if (msc_reads)  *msc_reads  = g_u.msc_reads;
+    if (msc_writes) *msc_writes = g_u.msc_writes;
+    if (cdc_cmds)   *cdc_cmds   = g_u.cdc_cmds;
+}
+
+void k10d_usb_poll(void *lua_state)
+{
+    if (g_u.mode == K10D_USB_MODE_OFF) return;
+
+    lua_State *L = (lua_State *)lua_state;
+
+    /* Process up to 16 pending USB events per tick for snappy MSC/REPL throughput */
+    for (int iter = 0; iter < 16; iter++) {
+        uint32_t ints = USB_REG32(USB_INTS);
+        int did_work = 0;
+
+        /* 1. Bus Reset (INTS bit 28, W0C) */
+        if (ints & 0x10000000u) {
+            USB_REG32(USB_INTS) = ints & ~0x10000000u & 0x18000000u;
+            uint8_t sp = ((ints & 0x00030000u) == 0x00010000u) ? 1u : 2u;
+            usb_apply_epbuf(sp);
+            g_u.configured = 0;
+            g_u.dev_addr = 0;
+            g_u.ep0_expect_out = 0;
+            g_u.msc_stage = MSC_STAGE_CBW;
+            did_work = 1;
+        }
+
+        /* 2. SETUP packet arrived on EP0 (INTS bit 27) */
+        if (ints & 0x08000000u) {
+            USB_REG32(USB_INTS) = ints & ~0x08000000u & 0x18000000u;
+            uint32_t ep0_st = USB_REG32(USB_EP0_STAT);
+            if (ep0_st & 0x10u) {
+                uint8_t setup[8];
+                uint32_t n = USB_REG32(USB_EP0_CMD) & 0x7Fu;
+                if (n > 8u) n = 8u;
+                memset(setup, 0, sizeof(setup));
+                usb_fifo_read(USB_EP0_OUT_FIFO, setup, n);
+                USB_REG32(USB_EP0_STAT) = 0x10u; /* release EP0 OUT */
+                usb_handle_setup(setup);
+            }
+            did_work = 1;
+        }
+
+        /* 3. EP0 OUT data stage (e.g. CDC SET_LINE_CODING 7B) */
+        uint32_t ep0_st = USB_REG32(USB_EP0_STAT);
+        if ((ep0_st & 0x10u) && g_u.ep0_expect_out) {
+            uint8_t buf[64];
+            uint32_t n = USB_REG32(USB_EP0_CMD) & 0x7Fu;
+            if (n > sizeof(buf)) n = sizeof(buf);
+            usb_fifo_read(USB_EP0_OUT_FIFO, buf, n);
+            USB_REG32(USB_EP0_STAT) = 0x10u;
+            if (g_u.ep0_out_req == 0x20u && n >= 7u) {
+                memcpy(g_u.cdc_line_coding, buf, 7u);
+            }
+            g_u.ep0_expect_out = 0;
+            usb_ep0_send(NULL, 0u); /* Status Stage ZLP */
+            did_work = 1;
+        }
+
+        /* 4. EP2 Bulk OUT packet (host -> device: MSC CBW/DATA or CDC REPL input) */
+        uint32_t ep2_st = USB_REG32(USB_EP2_STAT);
+        if (ep2_st & 0x08u) {
+            uint8_t pkt[512];
+            uint32_t n = USB_REG32(USB_EP2_CMD) & 0x7FFu;
+            if (n > sizeof(pkt)) n = sizeof(pkt);
+            usb_fifo_read(USB_EP2_OUT_FIFO, pkt, n);
+            USB_REG32(USB_EP2_STAT) = 0x08u; /* release EP2 OUT */
+            g_u.rx_pkts++;
+            if (g_u.mode == K10D_USB_MODE_MSC) {
+                msc_handle_bulk_out(pkt, n);
+            } else if (g_u.mode == K10D_USB_MODE_CDC) {
+                cdc_handle_bulk_out(L, pkt, n);
+            }
+            did_work = 1;
+        }
+
+        if (g_u.cdc_pending_mode_switch) {
+            k10d_usb_mode_t nxt = g_u.cdc_next_mode;
+            g_u.cdc_pending_mode_switch = 0;
+            k10d_usb_set_mode(nxt);
+            break;
+        }
+
+        if (!did_work) break;
+    }
+}
