@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "object_base.h"
 #include "exif_mn_tag_factory.h"
 #include "exif_ifd_tag_factory.h"
@@ -122,13 +123,13 @@ uint32_t exif_subsystem_facade_init_factories(void)
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)exif_mn_tag_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_create_singleton_object_10533e2c();
+  piVar2 = (int *)(uint32_t)(uintptr_t)exif_root_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_init_ram_object_10533a6c();
+  piVar2 = (int *)(uint32_t)(uintptr_t)exif_interop_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_create_singleton_object_10533898();
+  piVar2 = (int *)(void *)exif_dng_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
-  piVar2 = (int *)get_or_create_singleton_object_10533ca8();
+  piVar2 = (int *)(uint32_t)(uintptr_t)exif_std_factory_get_instance();
   uVar3 = (((vtbl_entry*)(*piVar2))[2].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[2].adj,0);
   piVar2 = (int *)get_or_create_singleton_object_10516ff2();
   iVar5 = *piVar2;
@@ -147,22 +148,22 @@ uint32_t exif_subsystem_facade_init_factories(void)
   sVar1 = *(short *)(iVar5 + 0x40);
   uVar4 = (uint32_t)(uintptr_t)exif_ifd_tag_factory_get_instance();
   (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0xa005,uVar4);
-  piVar2 = (int *)get_or_create_singleton_object_10533e2c();
+  piVar2 = (int *)(uint32_t)(uintptr_t)exif_root_factory_get_instance();
   iVar5 = *piVar2;
   sVar1 = *(short *)(iVar5 + 0x40);
-  uVar4 = get_or_init_ram_object_10533a6c();
+  uVar4 = (uint32_t)(uintptr_t)exif_interop_factory_get_instance();
   (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0x8769,uVar4);
-  piVar2 = (int *)get_or_create_singleton_object_10533e2c();
+  piVar2 = (int *)(uint32_t)(uintptr_t)exif_root_factory_get_instance();
   (((vtbl_entry*)(*piVar2))[8].fn)((int)piVar2 + (int)((vtbl_entry*)(*piVar2))[8].adj,0x8825,0);
-  piVar2 = (int *)get_or_create_singleton_object_10533e2c();
+  piVar2 = (int *)(uint32_t)(uintptr_t)exif_root_factory_get_instance();
   iVar5 = *piVar2;
   sVar1 = *(short *)(iVar5 + 0x40);
-  uVar4 = get_or_create_singleton_object_10533e2c();
+  uVar4 = (uint32_t)(uintptr_t)exif_root_factory_get_instance();
   (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0x14a,uVar4);
-  piVar2 = (int *)get_or_init_ram_object_10533a6c();
+  piVar2 = (int *)(uint32_t)(uintptr_t)exif_interop_factory_get_instance();
   iVar5 = *piVar2;
   sVar1 = *(short *)(iVar5 + 0x40);
-  uVar4 = get_or_init_ram_object_10533a6c();
+  uVar4 = (uint32_t)(uintptr_t)exif_interop_factory_get_instance();
   (((vtbl_entry*)(iVar5))[8].fn)((int)piVar2 + (int)sVar1,0xa005,uVar4);
   return uVar3;
 }

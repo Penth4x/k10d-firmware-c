@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "gui_decorator.h"
 #include "gui_item.h"
 #include "gui_factory.h"
@@ -137,9 +138,9 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar11 = 0;
   iVar14 = 1;
   do {
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_128 + iVar11), *(uint32_t *)((int)frame_.auStack_140 + iVar11));
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_128 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_140 + iVar11 + 4));
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_128 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_140 + iVar11 + 8));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_128 + iVar11)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_140 + iVar11)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_128 + iVar11 + 4)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_140 + iVar11 + 4)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_128 + iVar11 + 8)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_140 + iVar11 + 8)));
     iVar14 = iVar14 + -1;
     iVar11 = iVar11 + 0xc;
   } while (-1 < iVar14);
@@ -176,9 +177,9 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   frame_.iStack_184 = 1;
   iVar11 = 0;
   do {
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_f8 + iVar11), *(uint32_t *)((int)frame_.auStack_110 + iVar11));
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_f8 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_110 + iVar11 + 4));
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_f8 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_110 + iVar11 + 8));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_f8 + iVar11)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_110 + iVar11)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_f8 + iVar11 + 4)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_110 + iVar11 + 4)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_f8 + iVar11 + 8)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_110 + iVar11 + 8)));
     iVar11 = iVar11 + 0xc;
     frame_.iStack_184 = frame_.iStack_184 + -1;
   } while (-1 < frame_.iStack_184);
@@ -231,9 +232,9 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   iVar14 = 1;
   iVar11 = 0;
   do {
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_b0 + iVar11),*(uint32_t *)((int)frame_.auStack_c8 + iVar11) );
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_b0 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_c8 + iVar11 + 4));
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_b0 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_c8 + iVar11 + 8));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_b0 + iVar11)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_c8 + iVar11)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_b0 + iVar11 + 4)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_c8 + iVar11 + 4)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_b0 + iVar11 + 8)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_c8 + iVar11 + 8)));
     iVar14 = iVar14 + -1;
     iVar11 = iVar11 + 0xc;
   } while (-1 < iVar14);
@@ -272,9 +273,9 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   frame_.iStack_1e0 = 1;
   iVar11 = 0;
   do {
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_80 + iVar11),*(uint32_t *)((int)frame_.auStack_98 + iVar11) );
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_80 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_98 + iVar11 + 4));
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_80 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_98 + iVar11 + 8));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_80 + iVar11)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_98 + iVar11)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_80 + iVar11 + 4)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_98 + iVar11 + 4)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_80 + iVar11 + 8)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_98 + iVar11 + 8)));
     iVar11 = iVar11 + 0xc;
     frame_.iStack_1e0 = frame_.iStack_1e0 + -1;
   } while (-1 < frame_.iStack_1e0);
@@ -327,9 +328,9 @@ void build_viewfinder_overlay_grid(cls_10558e74 *param_1,uint32_t param_2,void *
   frame_.iStack_200 = 1;
   iVar11 = 0;
   do {
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_38 + iVar11),*(uint32_t *)((int)frame_.auStack_50 + iVar11) );
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_38 + iVar11 + 4), *(uint32_t *)((int)frame_.auStack_50 + iVar11 + 4));
-    write_field_at_offset_0x10(*(uint32_t *)((int)frame_.auStack_38 + iVar11 + 8), *(uint32_t *)((int)frame_.auStack_50 + iVar11 + 8));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_38 + iVar11)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_50 + iVar11)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_38 + iVar11 + 4)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_50 + iVar11 + 4)));
+    gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_38 + iVar11 + 8)), (void *)(uintptr_t)(*(uint32_t *)((int)frame_.auStack_50 + iVar11 + 8)));
     iVar11 = iVar11 + 0xc;
     frame_.iStack_200 = frame_.iStack_200 + -1;
   } while (-1 < frame_.iStack_200);

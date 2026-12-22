@@ -9271,43 +9271,43 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1061e380_delete
+	.DATA.L	_exif_dng_factory_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_result_at_offset_four_105338ca
+	.DATA.L	_exif_dng_factory_init
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_event_via_vtable_chain
+	.DATA.L	_exif_dng_factory_create_tag
 	.SECTION	VT_1061e3d0, CONST, LOCATE=0x1061e3d0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1061e3d0_delete
+	.DATA.L	_exif_interop_factory_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10533a9e
+	.DATA.L	_exif_interop_factory_init
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot_three_10533aa2
+	.DATA.L	_exif_interop_factory_create_tag
 	.SECTION	VT_1061e420, CONST, LOCATE=0x1061e420
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1061e420_delete
+	.DATA.L	_exif_std_factory_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_constant_10533cda
+	.DATA.L	_exif_std_factory_init
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_if_flag_set_10533cde
+	.DATA.L	_exif_std_factory_create_tag
 	.SECTION	VT_1061e470, CONST, LOCATE=0x1061e470
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1061e470_delete
+	.DATA.L	_exif_root_factory_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_10533e5e
+	.DATA.L	_exif_root_factory_init
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_slot5_or_init
+	.DATA.L	_exif_root_factory_create_tag
 	.SECTION	VT_1061e4c0, CONST, LOCATE=0x1061e4c0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_forward_virtual_call_via_member
+	.DATA.L	_gui_spacer_proxy_set_visible
 	.DATA.L	0x00000000
 	.DATA.L	_gui_component_set_pos
 	.SECTION	VT_106210ec, CONST, LOCATE=0x106210ec

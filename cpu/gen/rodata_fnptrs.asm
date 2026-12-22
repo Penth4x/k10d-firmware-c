@@ -13788,53 +13788,53 @@
 	.SECTION	FP_1061e280, CONST, LOCATE=0x1061e280
 	.DATA.L	_return_0_stub_10532034
 	.SECTION	FP_1061e3a4, CONST, LOCATE=0x1061e3a4
-	.DATA.L	_return_0_stub_1053398c
+	.DATA.L	_exif_dng_factory_vslot4_zero
 	.SECTION	FP_1061e3ac, CONST, LOCATE=0x1061e3ac
-	.DATA.L	_invoke_virtual_slot_11_10533990
+	.DATA.L	_exif_dng_factory_vslot5_fwd
 	.SECTION	FP_1061e3b4, CONST, LOCATE=0x1061e3b4
-	.DATA.L	_FUN_105339aa
+	.DATA.L	_exif_dng_factory_is_dng_private
 	.SECTION	FP_1061e3bc, CONST, LOCATE=0x1061e3bc
-	.DATA.L	_invoke_virtual_slot_seven_105339b8
+	.DATA.L	_exif_dng_factory_vslot7_fwd
 	.SECTION	FP_1061e3c4, CONST, LOCATE=0x1061e3c4
-	.DATA.L	_return_0_stub_105339f4
+	.DATA.L	_exif_dng_factory_vslot8_zero
 	.SECTION	FP_1061e3cc, CONST, LOCATE=0x1061e3cc
-	.DATA.L	_invoke_virtual_slot_if_param2_not_330_105339d2
+	.DATA.L	_exif_dng_factory_vslot9_fwd
 	.SECTION	FP_1061e3f4, CONST, LOCATE=0x1061e3f4
-	.DATA.L	_return_0_stub_10533b3a
+	.DATA.L	_exif_interop_factory_vslot4_zero
 	.SECTION	FP_1061e3fc, CONST, LOCATE=0x1061e3fc
-	.DATA.L	_FUN_10533b3e
+	.DATA.L	_exif_interop_factory_is_interop_ifd
 	.SECTION	FP_1061e404, CONST, LOCATE=0x1061e404
-	.DATA.L	_FUN_10533b4c
+	.DATA.L	_exif_interop_factory_is_makernote
 	.SECTION	FP_1061e40c, CONST, LOCATE=0x1061e40c
-	.DATA.L	_FUN_10533b5a
+	.DATA.L	_exif_interop_factory_get_subifd_idx
 	.SECTION	FP_1061e414, CONST, LOCATE=0x1061e414
-	.DATA.L	_handle_message_0xa005_10533b6a
+	.DATA.L	_exif_interop_factory_set_subifd
 	.SECTION	FP_1061e41c, CONST, LOCATE=0x1061e41c
-	.DATA.L	_FUN_10533b7e
+	.DATA.L	_exif_interop_factory_get_subifd
 	.SECTION	FP_1061e444, CONST, LOCATE=0x1061e444
-	.DATA.L	_return_0_stub_10533d12
+	.DATA.L	_exif_std_factory_vslot4_zero
 	.SECTION	FP_1061e44c, CONST, LOCATE=0x1061e44c
-	.DATA.L	_return_0_stub_10533d16
+	.DATA.L	_exif_std_factory_vslot5_zero
 	.SECTION	FP_1061e454, CONST, LOCATE=0x1061e454
-	.DATA.L	_return_0_stub_10533d1a
+	.DATA.L	_exif_std_factory_vslot6_zero
 	.SECTION	FP_1061e45c, CONST, LOCATE=0x1061e45c
-	.DATA.L	_return_0xffffffff_stub_10533d1e
+	.DATA.L	_exif_std_factory_vslot7_neg1
 	.SECTION	FP_1061e464, CONST, LOCATE=0x1061e464
-	.DATA.L	_return_0_stub_10533d24
+	.DATA.L	_exif_std_factory_vslot8_zero
 	.SECTION	FP_1061e46c, CONST, LOCATE=0x1061e46c
-	.DATA.L	_return_0_stub_10533d28
+	.DATA.L	_exif_std_factory_vslot9_zero
 	.SECTION	FP_1061e494, CONST, LOCATE=0x1061e494
-	.DATA.L	_return_0_stub_10533ecc
+	.DATA.L	_exif_root_factory_vslot4_zero
 	.SECTION	FP_1061e49c, CONST, LOCATE=0x1061e49c
-	.DATA.L	_FUN_10533ed0
+	.DATA.L	_exif_root_factory_is_subifd_tag
 	.SECTION	FP_1061e4a4, CONST, LOCATE=0x1061e4a4
-	.DATA.L	_return_0_stub_10533ef0
+	.DATA.L	_exif_root_factory_vslot6_zero
 	.SECTION	FP_1061e4ac, CONST, LOCATE=0x1061e4ac
-	.DATA.L	_FUN_10533ef4
+	.DATA.L	_exif_root_factory_get_subifd_idx
 	.SECTION	FP_1061e4b4, CONST, LOCATE=0x1061e4b4
-	.DATA.L	_set_pointer_by_type_id_10533f1e
+	.DATA.L	_exif_root_factory_set_subifd
 	.SECTION	FP_1061e4bc, CONST, LOCATE=0x1061e4bc
-	.DATA.L	_FUN_10533f4e
+	.DATA.L	_exif_root_factory_get_subifd
 	.SECTION	FP_1061e4dc, CONST, LOCATE=0x1061e4dc
 	.DATA.L	_gui_component_get_pos
 	.SECTION	FP_1061e4e4, CONST, LOCATE=0x1061e4e4
@@ -13842,15 +13842,15 @@
 	.SECTION	FP_1061e4ec, CONST, LOCATE=0x1061e4ec
 	.DATA.L	_gui_component_get_bounds_b
 	.SECTION	FP_1061e4f4, CONST, LOCATE=0x1061e4f4
-	.DATA.L	_cls_1061e4c0_delete
+	.DATA.L	_gui_spacer_proxy_delete
 	.SECTION	FP_1061e4fc, CONST, LOCATE=0x1061e4fc
 	.DATA.L	_gui_leaf_noop_slot7
 	.SECTION	FP_1061e504, CONST, LOCATE=0x1061e504
-	.DATA.L	_invoke_virtual_slot_8_on_nested_object
+	.DATA.L	_gui_spacer_proxy_vslot8_fwd
 	.SECTION	FP_1061e50c, CONST, LOCATE=0x1061e50c
-	.DATA.L	_dispatch_object_state_change_10534156
+	.DATA.L	_gui_spacer_proxy_draw
 	.SECTION	FP_1061e514, CONST, LOCATE=0x1061e514
-	.DATA.L	_invoke_virtual_then_call_helper_105341d4
+	.DATA.L	_gui_spacer_proxy_render
 	.SECTION	FP_1061e51c, CONST, LOCATE=0x1061e51c
 	.DATA.L	_gui_component_noop_slot11
 	.SECTION	FP_1061e524, CONST, LOCATE=0x1061e524
@@ -13866,21 +13866,21 @@
 	.SECTION	FP_1061e54c, CONST, LOCATE=0x1061e54c
 	.DATA.L	_gui_component_get_id
 	.SECTION	FP_1061e554, CONST, LOCATE=0x1061e554
-	.DATA.L	_invoke_virtual_slot_if_flag_set_1053426c
+	.DATA.L	_gui_spacer_proxy_bind_drawable_fwd
 	.SECTION	FP_1061e55c, CONST, LOCATE=0x1061e55c
 	.DATA.L	_gui_leaf_noop_slot19
 	.SECTION	FP_1061e564, CONST, LOCATE=0x1061e564
 	.DATA.L	_gui_component_stub_false
 	.SECTION	FP_1061e56c, CONST, LOCATE=0x1061e56c
-	.DATA.L	_invoke_virtual_method_on_nested_object_10534202
+	.DATA.L	_gui_spacer_proxy_set_dirty
 	.SECTION	FP_1061e574, CONST, LOCATE=0x1061e574
-	.DATA.L	_invoke_virtual_method_if_flag_clear_105342ce
+	.DATA.L	_gui_spacer_proxy_flush_if_clean
 	.SECTION	FP_1061e57c, CONST, LOCATE=0x1061e57c
 	.DATA.L	_gui_component_noop_slot23
 	.SECTION	FP_1061e584, CONST, LOCATE=0x1061e584
 	.DATA.L	_gui_component_noop_slot24
 	.SECTION	FP_1061e58c, CONST, LOCATE=0x1061e58c
-	.DATA.L	_dispatch_virtual_if_flag_clear
+	.DATA.L	_gui_spacer_proxy_match_id_fwd
 	.SECTION	FP_1061e594, CONST, LOCATE=0x1061e594
 	.DATA.L	_gui_leaf_stub_false_c
 	.SECTION	FP_1061e59c, CONST, LOCATE=0x1061e59c

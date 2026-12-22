@@ -12,6 +12,7 @@
 #define GUI_FACTORY_H
 
 #include "gui_component.h"
+#include "exif_gui_font_ops.h"
 
 typedef struct GuiComponentFactory {
   uint32_t     osd_ctx;      /* +0x00: OSD singleton (from get_or_init_singleton_10491684) */
@@ -54,7 +55,7 @@ int gui_factory_build_custom_leaf(GuiComponentFactory *self, uint32_t field_val,
 cls_105b44b4 *gui_factory_new_container(GuiComponentFactory *self);
 cls_105b47b4 *gui_factory_new_focus_container(GuiComponentFactory *self);
 cls_105b4ad4 *gui_factory_new_decorator(GuiComponentFactory *self);
-cls_1061e4c0 *gui_factory_new_spacer(GuiComponentFactory *self);
+GuiSpacerProxy *gui_factory_new_spacer(GuiComponentFactory *self);
 
 /* Drawable-to-component wrappers */
 int gui_factory_wrap_item(GuiComponentFactory *self, uint32_t drawable_ptr);

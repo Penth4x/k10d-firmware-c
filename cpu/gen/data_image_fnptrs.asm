@@ -728,15 +728,15 @@
 	.SECTION	DP_1002257c, CONST, LOCATE=0x1002257c
 	.DATA.L	_free_heap_if_flag_set_10530a2c
 	.SECTION	DP_10022590, CONST, LOCATE=0x10022590
-	.DATA.L	_cls_1061e380_delete
+	.DATA.L	_exif_dng_factory_delete
 	.SECTION	DP_100225a4, CONST, LOCATE=0x100225a4
-	.DATA.L	_cls_1061e3d0_delete
+	.DATA.L	_exif_interop_factory_delete
 	.SECTION	DP_100225b8, CONST, LOCATE=0x100225b8
-	.DATA.L	_cls_1061e420_delete
+	.DATA.L	_exif_std_factory_delete
 	.SECTION	DP_100225cc, CONST, LOCATE=0x100225cc
-	.DATA.L	_cls_1061e470_delete
+	.DATA.L	_exif_root_factory_delete
 	.SECTION	DP_100225e0, CONST, LOCATE=0x100225e0
-	.DATA.L	_free_heap_if_flag_set_105343ac
+	.DATA.L	_key_event_pair_store_delete
 	.SECTION	DP_100225f4, CONST, LOCATE=0x100225f4
 	.DATA.L	_free_sysparam_store_if_owned
 	.SECTION	DP_10022608, CONST, LOCATE=0x10022608

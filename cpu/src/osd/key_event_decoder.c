@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "img_proc_subsys_mgr.h"
 #include "key_event_decoder.h"
 #include "key_record.h"
@@ -164,7 +165,7 @@ bool key_event_decoder_is_newly_pressed(KeyEventDecoder *self,int param_2)
       return false;
     }
     iRam80010534 = 0;
-    uVar2 = get_or_init_sram_block_105342fe();
+    uVar2 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
     uVar4 = 0x1a;
   }
   else {
@@ -193,10 +194,10 @@ bool key_event_decoder_is_newly_pressed(KeyEventDecoder *self,int param_2)
       return false;
     }
     iRam80010544 = 0;
-    uVar2 = get_or_init_sram_block_105342fe();
+    uVar2 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
     uVar4 = 0xb;
   }
-  write_field_by_id((uint32_t *)(uVar2),(int)(uVar4),(uint32_t)(1));
+  key_event_pair_store_set((KeyEventPairStore *)(uintptr_t)(uVar2),(int)(uVar4),(uint32_t)(1));
   return iVar3 != 0xffff;
 }
 
@@ -234,7 +235,7 @@ uint key_event_decoder_is_newly_released(KeyEventDecoder *self,int param_2)
       return 0;
     }
     iRam80010534 = 1;
-    uVar2 = get_or_init_sram_block_105342fe();
+    uVar2 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
     uVar5 = 0x1a;
   }
   else {
@@ -263,10 +264,10 @@ uint key_event_decoder_is_newly_released(KeyEventDecoder *self,int param_2)
       return 0;
     }
     iRam80010544 = 1;
-    uVar2 = get_or_init_sram_block_105342fe();
+    uVar2 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
     uVar5 = 0xb;
   }
-  write_field_by_id((uint32_t *)(uVar2),(int)(uVar5),(uint32_t)(0));
+  key_event_pair_store_set((KeyEventPairStore *)(uintptr_t)(uVar2),(int)(uVar5),(uint32_t)(0));
   return (uint)(iVar3 != 0xffff);
 }
 
@@ -397,8 +398,8 @@ bool key_event_decoder_poll_dial_change(KeyEventDecoder *self,int param_2)
         if (_DAT_80010530/*SDRAM*/ != (uint32_t)iVar1) {
           bVar3 = _DAT_80010530/*SDRAM*/ != 0xffff;
           _DAT_80010530/*SDRAM*/ = iVar1;
-          uVar2 = get_or_init_sram_block_105342fe();
-          write_field_by_id((uint32_t *)(uVar2),(int)(0x2c),(uint32_t)(_DAT_80010530/*SDRAM*/));
+          uVar2 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
+          key_event_pair_store_set((KeyEventPairStore *)(uintptr_t)(uVar2),(int)(0x2c),(uint32_t)(_DAT_80010530/*SDRAM*/));
         }
       }
       break;
@@ -499,8 +500,8 @@ int key_event_decoder_get_dial_index(KeyEventDecoder *self,uint32_t param_2)
     iVar1 = 0;
     do {
       if (*(int *)(DAT_105b534c/*ROM*/ + iVar1) == (int)_DAT_80010518/*SDRAM*/) {
-        uVar2 = get_or_init_sram_block_105342fe();
-        write_field_by_id((uint32_t *)(uVar2),(int)(0x29),(uint32_t)(iVar3));
+        uVar2 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
+        key_event_pair_store_set((KeyEventPairStore *)(uintptr_t)(uVar2),(int)(0x29),(uint32_t)(iVar3));
         return iVar3;
       }
       iVar1 = iVar1 + 4;

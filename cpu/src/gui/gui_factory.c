@@ -845,16 +845,16 @@ cls_105b4ad4 * gui_factory_new_decorator(GuiComponentFactory *self)
  * purpose:
  *   Allocates and constructs a spacer component (0x14 bytes).
  * @end */
-cls_1061e4c0 * gui_factory_new_spacer(GuiComponentFactory *self)
+GuiSpacerProxy * gui_factory_new_spacer(GuiComponentFactory *self)
 {
-  cls_1061e4c0 *obj_ptr;
+  GuiSpacerProxy *obj_ptr;
 
-  obj_ptr = (cls_1061e4c0 *)heap_alloc((void *)0x14);
-  if (obj_ptr == (cls_1061e4c0 *)0x0) {
-    obj_ptr = (cls_1061e4c0 *)0x0;
+  obj_ptr = (GuiSpacerProxy *)heap_alloc((void *)sizeof(GuiSpacerProxy));
+  if (obj_ptr == (GuiSpacerProxy *)0) {
+    obj_ptr = (GuiSpacerProxy *)0;
   }
   else {
-    cls_1061e4c0_new(obj_ptr);
+    gui_spacer_proxy_new(obj_ptr);
   }
   return obj_ptr;
 }

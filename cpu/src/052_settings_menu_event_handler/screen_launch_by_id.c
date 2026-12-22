@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "camera_settings_store.h"
@@ -30,8 +31,8 @@ void screen_launch_by_id(cls_10594c54 *param_1)
   
   uVar1 = get_or_create_singleton_object_1050b118();
   set_object_field_via_helper_1050b886(uVar1,1);
-  uVar1 = get_or_init_sram_block_105342fe();
-  iVar2 = FUN_10534358((uint32_t *)(uVar1), (int)(0x29));
+  uVar1 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
+  iVar2 = key_event_pair_store_get((KeyEventPairStore *)(uintptr_t)(uVar1), (int)(0x29));
   if (iVar2 != 0xffff) {
     iVar3 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     iVar3 = check_state_mismatch(*(uint32_t *)(iVar3 + 0x74));

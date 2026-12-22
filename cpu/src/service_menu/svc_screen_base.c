@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "service_ctrl_mgr.h"
 #include "osd_display_driver.h"
 #include "osd_blitter.h"
@@ -164,13 +165,13 @@ void svc_screen_draw_text(SvcScreenBase *self, uint32_t row, uint32_t col,
   draw_cfg = (uint32_t *)cfg_buf;
   fb_addr = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)((uint32_t)(uintptr_t)self->osd_ctx));
   if (draw_mode == '\0') {
-    target = get_or_init_sram_block_105343c4();
+    target = svc_font_blitter_get_instance();
     *draw_cfg = fb_addr;
     *(uint16_t *)((int)draw_cfg + 6) = 0x280;
     *(uint16_t *)((int)draw_cfg + 10) = 0x1e0;
     *(uint16_t *)((int)draw_cfg + 0xe) = fg_color;
     *(uint16_t *)((int)draw_cfg + 0x12) = bg_color;
-    actuator_drive(target, text, (uint16_t)col, (uint16_t)row, *draw_cfg,
+    svc_font_draw_string(target, text, (uint16_t)col, (uint16_t)row, *draw_cfg,
                    *(uint16_t *)((int)draw_cfg + 6), *(uint16_t *)((int)draw_cfg + 10),
                    *(uint16_t *)((int)draw_cfg + 0xe), *(uint16_t *)((int)draw_cfg + 0x12));
   }

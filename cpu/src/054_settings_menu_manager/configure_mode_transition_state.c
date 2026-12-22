@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "img_proc_subsys_mgr.h"
 #include "cpucom_cam_ctrl_mgr.h"
 #include "cpucom_cam_ctrl.h"
@@ -82,10 +83,10 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
     pvVar5 = (void *)(param_1->field_0x0);
   }
   iVar2 = menu_item_register((int)pvVar5,0x1020046);
-  uVar3 = get_or_init_sram_block_105342fe();
-  iVar9 = FUN_10534358((uint32_t *)(uVar3), (int)(0x2c));
-  uVar3 = get_or_init_sram_block_105342fe();
-  iVar7 = FUN_10534358((uint32_t *)(uVar3), (int)(0x1a));
+  uVar3 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
+  iVar9 = key_event_pair_store_get((KeyEventPairStore *)(uintptr_t)(uVar3), (int)(0x2c));
+  uVar3 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
+  iVar7 = key_event_pair_store_get((KeyEventPairStore *)(uintptr_t)(uVar3), (int)(0x1a));
   iVar8 = setting_get((CameraSettingsStore *)(uintptr_t)(param_1->field_0x8),0xd2);
   if (((iVar8 == 1) && (((iVar9 == 0 || (iVar9 == 1)) || (iVar9 == 2)))) ||
      ((iVar9 == 2 && (iVar7 == 1)))) {

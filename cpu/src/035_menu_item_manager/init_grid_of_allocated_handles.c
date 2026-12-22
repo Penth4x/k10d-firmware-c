@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "gui_decorator.h"
 #include "gui_item.h"
 #include "gui_factory.h"
@@ -136,7 +137,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x88) {
     do {
-      write_field_at_offset_0x10(*(uint32_t *)(puVar17 + -0x120),*(uint32_t *)(puVar17 + -0x144));
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)(puVar17 + -0x120)), (void *)(uintptr_t)(*(uint32_t *)(puVar17 + -0x144)));
       iVar16 = iVar16 + 1;
       puVar17 = puVar17 + 4;
     } while (iVar16 < (int)param_1->field_0x88);
@@ -190,7 +191,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   puVar17 = puVar20;
   if (0 < (int)param_1->field_0x88) {
     do {
-      write_field_at_offset_0x10(*(uint32_t *)(puVar17 + -0xb4),*(uint32_t *)(puVar17 + -0xd8));
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)(puVar17 + -0xb4)), (void *)(uintptr_t)(*(uint32_t *)(puVar17 + -0xd8)));
       iVar16 = iVar16 + 1;
       puVar17 = puVar17 + 4;
     } while (iVar16 < (int)param_1->field_0x88);
@@ -229,7 +230,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
   frame_.puStack_1ac = puVar20;
   if (0 < (int)param_1->field_0x88) {
     do {
-      write_field_at_offset_0x10(*(uint32_t *)(frame_.puStack_1ac + -0x6c),*(uint32_t *)(frame_.puStack_1ac + -0x90));
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)(frame_.puStack_1ac + -0x6c)), (void *)(uintptr_t)(*(uint32_t *)(frame_.puStack_1ac + -0x90)));
       iVar16 = iVar16 + 1;
       frame_.puStack_1ac = frame_.puStack_1ac + 4;
     } while (iVar16 < (int)param_1->field_0x88);

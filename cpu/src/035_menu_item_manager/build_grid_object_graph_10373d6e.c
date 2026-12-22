@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "gui_text_label_widget.h"
 #include "gui_decorator.h"
 #include "gui_item.h"
@@ -168,7 +169,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   if (0 < (int)param_1->field_0x68) {
     piVar25 = frame_.aiStack_1c8;
     do {
-      write_field_at_offset_0x10(piVar25[-0x70],piVar25[-0x80]);
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(piVar25[-0x70]), (void *)(uintptr_t)(piVar25[-0x80]));
       iVar22 = iVar22 + 1;
       piVar25 = piVar25 + 1;
     } while (iVar22 < (int)param_1->field_0x68);
@@ -222,7 +223,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   if (0 < (int)param_1->field_0x68) {
     puVar23 = frame_.auStack_108;
     do {
-      write_field_at_offset_0x10(puVar23[-0x70],puVar23[-0x80]);
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(puVar23[-0x70]), (void *)(uintptr_t)(puVar23[-0x80]));
       iVar22 = iVar22 + 1;
       puVar23 = puVar23 + 1;
     } while (iVar22 < (int)param_1->field_0x68);
@@ -258,7 +259,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   if (0 < (int)param_1->field_0x68) {
     puVar23 = frame_.auStack_88;
     do {
-      write_field_at_offset_0x10(puVar23[-0x70],puVar23[-0x80]);
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(puVar23[-0x70]), (void *)(uintptr_t)(puVar23[-0x80]));
       puVar23 = puVar23 + 1;
       iVar22 = iVar22 + 1;
     } while (iVar22 < (int)param_1->field_0x68);
@@ -354,7 +355,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   puVar28 = puVar26;
   if (0 < (int)param_1->field_0x68) {
     do {
-      write_field_at_offset_0x10(*(uint32_t *)(puVar28 + -0xc0),*(uint32_t *)(puVar28 + -0x180));
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)(puVar28 + -0xc0)), (void *)(uintptr_t)(*(uint32_t *)(puVar28 + -0x180)));
       iVar22 = iVar22 + 1;
       puVar28 = puVar28 + 4;
     } while (iVar22 < (int)param_1->field_0x68);
@@ -375,7 +376,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   puVar28 = puVar26;
   if (0 < (int)param_1->field_0x68) {
     do {
-      write_field_at_offset_0x10(*(uint32_t *)(puVar28 + -0x80),*(uint32_t *)(puVar28 + -0x140));
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)(puVar28 + -0x80)), (void *)(uintptr_t)(*(uint32_t *)(puVar28 + -0x140)));
       iVar22 = iVar22 + 1;
       puVar28 = puVar28 + 4;
     } while (iVar22 < (int)param_1->field_0x68);
@@ -396,7 +397,7 @@ void build_grid_object_graph_10373d6e(cls_10558568 *param_1,uint32_t param_2,voi
   puVar28 = puVar26;
   if (0 < (int)param_1->field_0x68) {
     do {
-      write_field_at_offset_0x10(*(uint32_t *)(puVar28 + -0x40),*(uint32_t *)(puVar28 + -0x100));
+      gui_spacer_proxy_set_child((GuiSpacerProxy *)(uintptr_t)(*(uint32_t *)(puVar28 + -0x40)), (void *)(uintptr_t)(*(uint32_t *)(puVar28 + -0x100)));
       iVar22 = iVar22 + 1;
       puVar28 = puVar28 + 4;
     } while (iVar22 < (int)param_1->field_0x68);

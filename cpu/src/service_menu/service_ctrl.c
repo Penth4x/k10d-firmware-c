@@ -75,6 +75,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "dma_channel_driver.h"
 #include "nor_flash_ops.h"
 #include "camera_model_info.h"
@@ -2542,8 +2543,8 @@ void svc_ctrl_draw_text_line(ServiceCtrl *self, uint32_t row, uint32_t col, byte
   uint32_t renderer;
 
   fb_addr = osd_display_driver_get_layer_b_fb((OsdDisplayDriver *)(uintptr_t)self->sr_state_mgr);
-  renderer = get_or_init_sram_block_105343c4();
-  actuator_drive(renderer, text, (uint16_t)col, (uint16_t)row, fb_addr,
+  renderer = svc_font_blitter_get_instance();
+  svc_font_draw_string(renderer, text, (uint16_t)col, (uint16_t)row, fb_addr,
                  0x280, 0x1e0, fg_color, bg_color);
   return;
 }

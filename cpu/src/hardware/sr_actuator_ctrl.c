@@ -1,10 +1,11 @@
-/* SrActuatorCtrl (292_sr_actuator_control) — Phase-A consolidation (67 -> 1)
- * Pentax K10D Shake Reduction (SR) actuator control classes & drivers.
- * Every @k10d provenance block and function body is preserved verbatim.
+/* Target #182 Phase B: ExifTagFactories (cls_1061e380/3d0/420/470), GuiSpacerProxy (cls_1061e4c0),
+ * KeyEventPairStore (0x8005b13c), and Service Menu 24x48 Bitmap Font Blitter (67 functions).
+ * Completes 100% typing of cpu/src/hardware/.
  */
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "exif_subifd_tag_entry.h"
 #include "exif_tag_entry.h"
 #include "exif_tag_factory_base.h"
@@ -12,825 +13,1022 @@
 #include "gui_drawable.h"
 #include "gui_leaf.h"
 
-/* @k10d FUN_105339aa @ 0x105339aa
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 14 bytes)
- * unit: 292_sr_actuator_control (address-natural: after invoke_virtual_slot_11_10533990 0x10533990)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
+/* =========================================================================
+ * ExifDngPrivateFactory (cls_1061e380, 0x08 B, SDRAM singleton 0x8005b108)
+ * ========================================================================= */
+
+/* @k10d get_or_create_singleton_object_10533898 @ 0x10533898
+ * name: verified (ExifDngPrivateFactory singleton accessor at SDRAM 0x8005b108)
+ * unit: hardware
  * @end */
-bool FUN_105339aa(uint32_t param_1,int param_2)
-
+ExifDngPrivateFactory *exif_dng_factory_get_instance(void)
 {
-  return param_2 == 0xc634;
-}
-
-/* @k10d FUN_10533b3e @ 0x10533b3e
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 14 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_virtual_slot_three_10533aa2 0x10533aa2)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-bool FUN_10533b3e(uint32_t param_1,int param_2)
-
-{
-  return param_2 == 0xa005;
-}
-
-/* @k10d FUN_10533b4c @ 0x10533b4c
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 14 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_virtual_slot_three_10533aa2 0x10533aa2)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-bool FUN_10533b4c(uint32_t param_1,int param_2)
-
-{
-  return param_2 == 0x927c;
-}
-
-/* @k10d FUN_10533b5a @ 0x10533b5a
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 16 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_virtual_slot_three_10533aa2 0x10533aa2)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t FUN_10533b5a(uint32_t param_1,int param_2)
-
-{
-  uint32_t uVar1;
-  
-  uVar1 = 2;
-  if (param_2 != 0xa005) {
-    uVar1 = 0xffffffff;
-  }
-  return uVar1;
-}
-
-/* @k10d FUN_10533b7e @ 0x10533b7e
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 18 bytes)
- * unit: 292_sr_actuator_control (address-natural: after handle_message_0xa005_10533b6a 0x10533b6a)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t FUN_10533b7e(int param_1,int param_2)
-
-{
-  uint32_t uVar1;
-  
-  if (param_2 == 0xa005) {
-    uVar1 = *(uint32_t *)(param_1 + 4);
-  }
-  else {
-    uVar1 = 0;
-  }
-  return uVar1;
-}
-
-/* @k10d FUN_10533ed0 @ 0x10533ed0
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 32 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_virtual_slot5_or_init 0x10533e62)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t FUN_10533ed0(uint32_t param_1,int param_2)
-
-{
-  uint32_t uVar1;
-  
-  uVar1 = 0;
-  if (((param_2 == 0x14a) || (param_2 == 0x8769)) || (param_2 == 0x8825)) {
-    uVar1 = 1;
-  }
-  return uVar1;
-}
-
-/* @k10d FUN_10533ef4 @ 0x10533ef4
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 42 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_virtual_slot5_or_init 0x10533e62)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t FUN_10533ef4(uint32_t param_1,int param_2)
-
-{
-  uint32_t uVar1;
-  
-  uVar1 = 0xffffffff;
-  if (param_2 == 0x14a) {
-    uVar1 = 0;
-  }
-  else if (param_2 == 0x8769) {
-    uVar1 = 1;
-  }
-  else if (param_2 == 0x8825) {
-    uVar1 = 3;
-  }
-  return uVar1;
-}
-
-/* @k10d FUN_10533f4e @ 0x10533f4e
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 44 bytes)
- * unit: 292_sr_actuator_control (address-natural: after set_pointer_by_type_id_10533f1e 0x10533f1e)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t FUN_10533f4e(int param_1,int param_2)
-
-{
-  int iVar1;
-  
-  if (param_2 == 0x14a) {
-    iVar1 = 4;
-  }
-  else if (param_2 == 0x8769) {
-    iVar1 = 8;
-  }
-  else {
-    if (param_2 != 0x8825) {
-      return 0;
+    if (iRam8005b110 == 0) {
+        iRam8005b110 = 1;
+        exif_dng_factory_new((ExifDngPrivateFactory *)0x8005b108/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x80014890/*SDRAM*/);
     }
-    iVar1 = 0xc;
-  }
-  return *(uint32_t *)(iVar1 + param_1);
+    return (ExifDngPrivateFactory *)0x8005b108/*SDRAM*/;
 }
 
-/* @k10d FUN_10534358 @ 0x10534358
- * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 44 bytes)
- * unit: 292_sr_actuator_control (address-natural: after write_field_by_id 0x10534330)
- * purpose:
- *   Reached from the candidate only through indirect calls; recovered to C so the original code region
- *   is no longer executed.
+/* @k10d store_result_at_offset_four_105338ca @ 0x105338ca
+ * name: verified (ExifDngPrivateFactory vslot[2]: bind sub_factory from 0x10516ff2)
+ * unit: hardware
  * @end */
-uint32_t FUN_10534358(uint32_t *param_1,int param_2)
-
+uint32_t exif_dng_factory_init(ExifDngPrivateFactory *self)
 {
-  uint32_t uVar1;
-  int iVar2;
-  
-  if (param_2 == 0x2c) {
-    uVar1 = *param_1;
-  }
-  else {
-    if (param_2 == 0x1a) {
-      iVar2 = 4;
-    }
-    else if (param_2 == 0x29) {
-      iVar2 = 8;
-    }
-    else {
-      if (param_2 != 0xb) {
-        return 0;
-      }
-      iVar2 = 0xc;
-    }
-    uVar1 = *(uint32_t *)(iVar2 + (int)param_1);
-  }
-  return uVar1;
-}
-
-/* @k10d actuator_drive @ 0x105343f6
- * name: earlier (carried from an earlier Ghidra session, not re-verified; the model, reading only this decompile, proposed iterate_char_table_and_call_helper)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Iterates a null-terminated byte string, and for each printable ASCII character
- *   (0x20-0x86) calls a helper with a table lookup and advancing offsets.
- * summary:
- *   The function loops through the byte array pointed to by param_2 until a null byte is
- *   found. For each byte in the range 0x20 to 0x86, it performs a table lookup in
- *   DAT_1061e5a8, stores five parameters into a local stack buffer, and calls
- *   expand_bayer_macro_to_rgb with the result and incrementing offsets (param_3 * 0x18 and
- *   param_4 * 0x30). The prior note suggesting this is an actuator drive function is not
- *   supported by the code, which is a generic string/table iteration routine.
- * @end */
-
-/* Actuator drive (DMA path target of svc_ctrl_draw_text_line). */
-
-void actuator_drive
-               (uint32_t param_1,byte *param_2,short param_3,short param_4,int param_5,
-               uint16_t param_6,uint16_t param_7,uint16_t param_8,uint16_t param_9)
-
-{
-  byte bVar1;
-  uint uVar2;
-  int iVar3;
-  uint uVar4;
-  int *piVar5;
-  int local_34 [5];
-  
-  piVar5 = local_34;
-  uVar4 = (uint)(ushort)param_3 * 0x18 & 0xffff;
-  bVar1 = *param_2;
-  while (uVar2 = (uint)bVar1, uVar2 != 0) {
-    if ((0x1f < uVar2) && (uVar2 < 0x87)) {
-      iVar3 = *(int *)(DAT_1061e5a8 + (uVar2 - 0x20) * 4);
-      *piVar5 = param_5;
-      *(uint16_t *)((int)piVar5 + 6) = param_6;
-      *(uint16_t *)((int)piVar5 + 10) = param_7;
-      *(uint16_t *)((int)piVar5 + 0xe) = param_8;
-      *(uint16_t *)((int)piVar5 + 0x12) = param_9;
-      expand_bayer_macro_to_rgb(param_1,DAT_1061e744 + iVar3,uVar4,(uint)(ushort)param_4 * 0x30 & 0xffff,*piVar5
-                   ,*(ushort *)((int)piVar5 + 6),*(ushort *)((int)piVar5 + 10),
-                   *(ushort *)((int)piVar5 + 0xe),*(ushort *)((int)piVar5 + 0x12));
-      uVar4 = uVar4 + 0x18 & 0xffff;
-    }
-    param_2 = param_2 + 1;
-    bVar1 = *param_2;
-  }
-  return;
-}
-
-/* @k10d call_helper_if_flag_set_10533cde @ 0x10533cde
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Calls construct_object_with_vtable with the given parameters only if
- *   validate_event_code returns non-zero.
- * summary:
- *   The function first calls validate_event_code and checks its return value. If non-zero,
- *   it stores param_5 on the stack and invokes construct_object_with_vtable (a
- *   constructor/destructor body for cls_105b6a30) with 0x0, param_2, param_3, param_4, and
- *   param_5. It is virtual slot 3 of cls_1061e420. No camera-specific behavior is evident
- *   from the code alone.
- * @end */
-
-void call_helper_if_flag_set_10533cde(uint32_t param_1,uint16_t param_2,uint16_t param_3,uint32_t param_4,
-                 uint32_t param_5)
-
-{
-  int iVar1;
-  uint32_t *puVar2;
-  uint32_t auStack_18[1];
-  
-  puVar2 = (uint32_t *)auStack_18;
-  iVar1 = validate_event_code((uint32_t)param_1, (uint32_t)param_2);
-  if (iVar1 != 0) {
-    *puVar2 = param_5;
-    exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),param_2,param_3,param_4,*puVar2);
-  }
-  return;
-}
-
-/* @k10d check_event_code_validity @ 0x10533f7a
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Returns 1 if param_2 matches one of a hardcoded set of event codes, else 0.
- * summary:
- *   The function performs a series of comparisons against param_2 to see if it equals one
- *   of several specific hex values (0xfe, 0x100-0x103, 0x106, 0x10f-0x112, 0x115-0x117,
- *   0x11c, 0x131, 0x14a, 0x201, 0x202, 0x8769). It returns 1 if a match is found, otherwise
- *   0. It is called as a virtual method (slot 3) of class cls_1061e470, suggesting it acts
- *   as a predicate or filter for event/message codes within an object-oriented framework.
- *   No other callees are present.
- * @end */
-
-uint32_t check_event_code_validity(void *param_1,int param_2)
-
-{
-  if (param_2 != 0x112) {
-    if (param_2 < 0x113) {
-      if (param_2 != 0x103) {
-        if (param_2 < 0x104) {
-          if ((((param_2 != 0xfe) && (param_2 != 0x100)) && (param_2 != 0x101)) &&
-             (param_2 != 0x102)) {
-            return 0;
-          }
-        }
-        else if (((param_2 != 0x106) && (param_2 != 0x10f)) &&
-                ((param_2 != 0x110 && (param_2 != 0x111)))) {
-          return 0;
-        }
-      }
-    }
-    else if (param_2 != 0x131) {
-      if (param_2 < 0x132) {
-        if (((param_2 != 0x115) && (param_2 != 0x116)) && ((param_2 != 0x117 && (param_2 != 0x11c)))
-           ) {
-          return 0;
-        }
-      }
-      else if ((((param_2 != 0x14a) && (param_2 != 0x201)) && (param_2 != 0x202)) &&
-              (param_2 != 0x8769)) {
-        return 0;
-      }
-    }
-  }
-  return 1;
-}
-
-/* @k10d check_event_id_allowed @ 0x10533b90
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-uint32_t check_event_id_allowed(void *param_1,int param_2)
-
-{
-  if (param_2 != 0x9208) {
-    if (param_2 < 0x9209) {
-      if (param_2 != 0x8827) {
-        if (param_2 < 0x8828) {
-          if ((((param_2 != 1) && (param_2 != 2)) && (param_2 != 0x829a)) && (param_2 != 0x829d)) {
-            return 0;
-          }
-        }
-        else if (((param_2 != 0x9000) && (param_2 != 0x9003)) &&
-                ((param_2 != 0x9204 && (param_2 != 0x9207)))) {
-          return 0;
-        }
-      }
-    }
-    else if (param_2 != 0xa003) {
-      if (param_2 < 0xa004) {
-        if (((param_2 != 0x9209) && (param_2 != 0x920a)) &&
-           ((param_2 != 0xa001 && (param_2 != 0xa002)))) {
-          return 0;
-        }
-      }
-      else if ((((param_2 != 0xa005) && (param_2 != 0xa408)) && (param_2 != 0xa409)) &&
-              (param_2 != 0xa40a)) {
-        return 0;
-      }
-    }
-  }
-  return 1;
-}
-
-/* @k10d cls_1061e380_delete @ 0x10533a36
- * name: verified (structural evidence: stores vtable 0x1061e380 to *this; heap_free(this) under (param_2 & 1))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e380 (vtable 0x1061e380): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e380 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1061e380_delete(cls_1061e380 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_1061e380 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e380);
-    exif_tag_factory_base_delete((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
-    }
-  }
-  return;
-}
-
-/* @k10d cls_1061e380_new @ 0x105339fc
- * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x1061e380; returns param_1)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e380 (vtable 0x1061e380, 0x8 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x1061e380; returns param_1
- * @end */
-
-cls_105b6a50 * cls_1061e380_new(cls_1061e380 *param_1)
-
-{
-  if ((param_1 != (cls_1061e380 *)0x0) ||
-     (param_1 = (cls_1061e380 *)heap_alloc((void *)8), param_1 != (cls_1061e380 *)0x0)) {
-    exif_tag_factory_base_new((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50));
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e380);
-    param_1->field_0x4 = (uintptr_t)((void *)0x0);
-  }
-  return (param_1 != (cls_1061e380 *)0x0) ? &param_1->base_105b6a50 : (cls_105b6a50 *)0x0;
-}
-
-/* @k10d cls_1061e3d0_delete @ 0x10533c72
- * name: verified (structural evidence: stores vtable 0x1061e3d0 to *this; heap_free(this) under (param_2 & 1))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e3d0 (vtable 0x1061e3d0): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e3d0 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1061e3d0_delete(cls_1061e3d0 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_1061e3d0 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e3d0);
-    exif_tag_factory_base_delete((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
-    }
-  }
-  return;
-}
-
-/* @k10d cls_1061e3d0_new @ 0x10533c38
- * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x1061e3d0; returns param_1)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e3d0 (vtable 0x1061e3d0, 0x8 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x1061e3d0; returns param_1
- * @end */
-
-cls_105b6a50 * cls_1061e3d0_new(cls_1061e3d0 *param_1)
-
-{
-  if ((param_1 != (cls_1061e3d0 *)0x0) ||
-     (param_1 = (cls_1061e3d0 *)heap_alloc((void *)8), param_1 != (cls_1061e3d0 *)0x0)) {
-    exif_tag_factory_base_new((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50));
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e3d0);
-    param_1->field_0x4 = (uintptr_t)((void *)0x0);
-  }
-  return (param_1 != (cls_1061e3d0 *)0x0) ? &param_1->base_105b6a50 : (cls_105b6a50 *)0x0;
-}
-
-/* @k10d cls_1061e420_delete @ 0x10533df6
- * name: verified (structural evidence: stores vtable 0x1061e420 to *this; heap_free(this) under (param_2 & 1))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e420 (vtable 0x1061e420): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e420 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1061e420_delete(cls_1061e420 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_1061e420 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e420);
-    exif_tag_factory_base_delete((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
-    }
-  }
-  return;
-}
-
-/* @k10d cls_1061e420_new @ 0x10533dc2
- * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x1061e420; returns param_1)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e420 (vtable 0x1061e420, 0x4 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x1061e420; returns param_1
- * @end */
-
-cls_105b6a50 * cls_1061e420_new(cls_1061e420 *param_1)
-
-{
-  if ((param_1 != (cls_1061e420 *)0x0) ||
-     (param_1 = (cls_1061e420 *)heap_alloc((void *)4), (cls_105b6a50 *)param_1 != (cls_105b6a50 *)0x0)) {
-    exif_tag_factory_base_new((ExifTagFactoryBase *)(uintptr_t)((cls_105b6a50 *)param_1));
-    ((cls_105b6a50 *)param_1)->field_0x0 = (uintptr_t)((void *)0x1061e420);
-  }
-  return (cls_105b6a50 *)param_1;
-}
-
-/* @k10d cls_1061e470_delete @ 0x1053406a
- * name: verified (structural evidence: stores vtable 0x1061e470 to *this; heap_free(this) under (param_2 & 1))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e470 (vtable 0x1061e470): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e470 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1061e470_delete(cls_1061e470 *param_1,uint param_2)
-
-{
-  if (param_1 != (cls_1061e470 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e470);
-    exif_tag_factory_base_delete((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
-    }
-  }
-  return;
-}
-
-/* @k10d cls_1061e470_new @ 0x10534028
- * name: verified (structural evidence: heap_alloc(0x10) when NULL; stores vtable 0x1061e470; returns param_1)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e470 (vtable 0x1061e470, 0x10 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x10) when NULL; stores vtable 0x1061e470; returns param_1
- * @end */
-
-cls_105b6a50 * cls_1061e470_new(cls_1061e470 *param_1)
-
-{
-  if ((param_1 != (cls_1061e470 *)0x0) ||
-     (param_1 = (cls_1061e470 *)heap_alloc((void *)0x10), param_1 != (cls_1061e470 *)0x0)) {
-    exif_tag_factory_base_new((ExifTagFactoryBase *)(uintptr_t)(&param_1->base_105b6a50));
-    param_1->field_0x0 = (uintptr_t)((void *)0x1061e470);
-    param_1->field_0x4 = (uintptr_t)((void *)0x0);
-    param_1->field_0x8 = (uintptr_t)((void *)0x0);
-    param_1->field_0xc = (uintptr_t)((void *)0x0);
-  }
-  return (param_1 != (cls_1061e470 *)0x0) ? &param_1->base_105b6a50 : (cls_105b6a50 *)0x0;
-}
-
-/* @k10d cls_1061e4c0_delete @ 0x105340e2
- * name: verified (structural evidence: stores vtable 0x1061e4c0 to *this; heap_free(this) under (param_2 & 1))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Deleting destructor of class cls_1061e4c0 (vtable 0x1061e4c0): resets the vtable,
- *   destroys members/base, frees the object when flags&1.
- * summary:
- *   VERIFIED: stores vtable 0x1061e4c0 to *this; heap_free(this) under (param_2 & 1)
- * @end */
-
-void cls_1061e4c0_delete(cls_1061e4c0 *param_1,uint param_2)
-
-{
-  int iVar1;
-  
-  if (param_1 != (cls_1061e4c0 *)0x0) {
-    param_1->field_0xc = (uintptr_t)(&DAT_1061e4c0);
-    iVar1 = param_1->field_0x10;
-    if (iVar1 != 0) {
-      (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[6].fn)
-                (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[6].adj + iVar1,3);
-    }
-    gui_leaf_delete((GuiLeaf *)(void *)(param_1),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
-    }
-  }
-  return;
-}
-
-/* @k10d cls_1061e4c0_new @ 0x105340a6
- * name: verified (structural evidence: heap_alloc(0x14) when NULL; stores vtable 0x1061e4c0; returns param_1)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Constructor of class cls_1061e4c0 (vtable 0x1061e4c0, 0x14 bytes): heap-allocates the
- *   object when this is NULL, initialises it, returns it.
- * summary:
- *   VERIFIED: heap_alloc(0x14) when NULL; stores vtable 0x1061e4c0; returns param_1
- * @end */
-
-cls_105b49ec * cls_1061e4c0_new(cls_1061e4c0 *param_1)
-
-{
-  if ((param_1 != (cls_1061e4c0 *)0x0) ||
-     (param_1 = (cls_1061e4c0 *)heap_alloc((void *)0x14), (cls_105b49ec *)param_1 != (cls_105b49ec *)0x0)) {
-    gui_leaf_new((GuiLeaf *)(void *)(param_1));
-    ((cls_105b49ec *)param_1)->field_0xc = (uint32_t)&DAT_1061e4c0;
-    ((cls_105b49ec *)param_1)->field_0x10 = 0;
-  }
-  return (cls_105b49ec *)param_1;
+    self->sub_factory = (void *)(uintptr_t)get_or_create_singleton_object_10516ff2();
+    return 1U;
 }
 
 /* @k10d dispatch_event_via_vtable_chain @ 0x105338e4
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Dispatches an event by trying virtual slots 5 and 6 on the object, then a helper, then
- *   a nested object's virtual slot 2, falling back to three different constructors.
- * summary:
- *   The function first calls virtual slot 5 (offset 0x2c) on param_1. If that returns 0, it
- *   calls virtual slot 6 (offset 0x34) with param_2. If that also returns 0, it calls
- *   return_zero_stub_105339f8. If that returns 0, it dereferences param_1[1] to get a
- *   nested object and calls its virtual slot 2 (offset 0x1c) with param_2, param_3, and
- *   param_4. If any of the first three checks returns non-zero, or if
- *   return_zero_stub_105339f8 returns non-zero, it calls one of three different
- *   constructor/destructor bodies (construct_object_with_vtable,
- *   construct_cls_105fa778_object, or construct_cls_105b6d0c) with the event parameters.
- *   param_5 is stored on the stack before each fallback call.
+ * name: verified (ExifDngPrivateFactory vslot[3]: create SubIFD, DNGPrivate, ExifTag, or delegate)
+ * unit: hardware
  * @end */
-
-void dispatch_event_via_vtable_chain(cls_1061e380 *param_1,uint32_t param_2,uint32_t param_3,int param_4,
-                 uint32_t param_5)
-
+void exif_dng_factory_create_tag(ExifDngPrivateFactory *self,
+                                 uint32_t tag_id,
+                                 uint32_t tag_type,
+                                 int count,
+                                 uint32_t val)
 {
-  short sVar1;
-  code *pcVar2;
-  int iVar3;
-  int *piVar4;
-  uint32_t *puVar5;
-  uint32_t auStack_1c[1];
-  
-  puVar5 = (uint32_t *)auStack_1c;
-  iVar3 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
-  if (iVar3 == 0) {
-    iVar3 = (((vtbl_entry*)(param_1->field_0x0))[6].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[6].adj,param_2
-                      );
-    if (iVar3 == 0) {
-      iVar3 = return_zero_stub_105339f8((uint32_t)(param_1),param_2);
-      if (iVar3 == 0) {
-        piVar4 = (int *)param_1->field_0x4;
-        iVar3 = *piVar4;
-        sVar1 = *(short *)(iVar3 + 0x18);
-        pcVar2 = *(code **)(iVar3 + 0x1c);
-        *puVar5 = param_5;
-        (*pcVar2)((void *)((int)piVar4 + (int)sVar1),param_2,param_3,param_4,*puVar5);
-      }
-      else {
-        *puVar5 = param_5;
-        exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar5);
-      }
+    const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->base.vtable;
+    int match;
+    uint32_t auStack_1c[1];
+
+    match = vt[5].fn((int)(uintptr_t)self + (int)vt[5].adj, tag_id, tag_type, count);
+    if (match == 0) {
+        match = vt[6].fn((int)(uintptr_t)self + (int)vt[6].adj, tag_id);
+        if (match == 0) {
+            match = (int)exif_dng_factory_is_direct_tag((uint32_t)(uintptr_t)self, tag_id);
+            if (match == 0) {
+                const vtbl_entry *sub_vt = *(const vtbl_entry *const *)self->sub_factory;
+                auStack_1c[0] = val;
+                sub_vt[3].fn((void *)((int)(uintptr_t)self->sub_factory + (int)sub_vt[3].adj),
+                             tag_id, tag_type, count, auStack_1c[0]);
+            } else {
+                auStack_1c[0] = val;
+                exif_tag_entry_new((ExifTagEntry *)0, (uint16_t)tag_id, (uint16_t)tag_type, (uint32_t)count, auStack_1c[0]);
+            }
+        } else {
+            auStack_1c[0] = val;
+            construct_cls_105fa778_object(0, tag_id, tag_type, count);
+        }
+    } else {
+        auStack_1c[0] = val;
+        exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)0, tag_id, tag_type, (uint32_t)count, auStack_1c[0]);
     }
-    else {
-      *puVar5 = param_5;
-      construct_cls_105fa778_object(0,param_2,param_3,param_4);
-    }
-  }
-  else {
-    *puVar5 = param_5;
-    exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),param_2,param_3,param_4,*puVar5);
-  }
-  return;
 }
 
-/* @k10d dispatch_object_state_change_10534156 @ 0x10534156
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Checks a flag at offset 9 and dispatches to a virtual method on an associated object or
- *   the object itself.
- * summary:
- *   The function branches on the byte at param_1 + 9. If zero, it retrieves a pointer from
- *   param_1 + 0x10 and calls a virtual method (slot 9) on the object at that pointer's
- *   offset 0xc. If non-zero, it calls gui_component_is_visible, and if successful, calls a
- *   virtual method (slot 18) on the object at param_1 + 0x10 + 0xc, followed by
- *   gui_drawable_bind_surface. Finally, it calls a virtual method (slot 21) on the
- *   object at param_1 + 0xc with argument 0. The return value is 0 in the non-zero branch,
- *   otherwise undefined.
+/* @k10d return_0_stub_1053398c @ 0x1053398c
+ * name: verified (ExifDngPrivateFactory vslot[4]: returns 0)
+ * unit: hardware
  * @end */
-
-uint32_t dispatch_object_state_change_10534156(cls_1061e4c0 *param_1)
-
+uint32_t exif_dng_factory_vslot4_zero(void)
 {
-  int iVar1;
-  uint32_t uVar2;
-  
-  if (param_1->field_0x9 == '\0') {
-    iVar1 = *(int *)(param_1->field_0x10 + 0xc);
-    uVar2 = (((vtbl_entry*)(iVar1))[9].fn)(param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[9].adj);
-  }
-  else {
-    iVar1 = gui_component_is_visible((GuiComponent *)(uintptr_t)(param_1));
-    if ((iVar1 != 0) && (iVar1 = param_1->field_0x10, iVar1 != 0)) {
-      uVar2 = (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].adj + iVar1);
-      gui_drawable_bind_surface((GuiDrawable *)(uintptr_t)(uVar2));
-    }
-    (((vtbl_entry*)(param_1->field_0xc))[21].fn)
-              ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0xc))[21].adj,0);
-    uVar2 = 0;
-  }
-  return uVar2;
+    return 0U;
 }
 
-/* @k10d dispatch_virtual_if_flag_clear @ 0x10534238
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
+/* @k10d invoke_virtual_slot_11_10533990 @ 0x10533990
+ * name: verified (ExifDngPrivateFactory vslot[5]: forward to sub_factory vslot[5])
+ * unit: hardware
  * @end */
-
-void dispatch_virtual_if_flag_clear(cls_1061e4c0 *param_1,uint32_t param_2)
-
+void exif_dng_factory_vslot5_fwd(ExifDngPrivateFactory *self)
 {
-  int iVar1;
-  
-  iVar1 = (int)(uintptr_t)gui_component_match_id((GuiComponent *)(uintptr_t)param_1, (int)param_2);
-  if (iVar1 == 0) {
-    iVar1 = *(int *)(param_1->field_0x10 + 0xc);
-    (((vtbl_entry*)(iVar1))[25].fn)(param_1->field_0x10 + (int)*(short *)(iVar1 + 200),param_2);
-  }
-  return;
+    const vtbl_entry *vt = *(const vtbl_entry *const *)self->sub_factory;
+    vt[5].fn((void *)((int)(uintptr_t)self->sub_factory + (int)vt[5].adj));
 }
 
-/* @k10d dispatch_virtual_slot5_or_init @ 0x10533e62
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Calls virtual slot 5 of param_1; if result is zero, initializes cls_105b6a30, else
- *   initializes cls_105b6d0c.
- * summary:
- *   Invokes virtual method slot 5 (offset 0x2c) on the object in param_1. If the return
- *   value is 0, it calls check_event_code_validity and, if that succeeds, constructs a
- *   cls_105b6a30 object via construct_object_with_vtable. Otherwise, it directly constructs
- *   a cls_105b6d0c object via construct_cls_105b6d0c. Returns the result of the constructor
- *   call.
+/* @k10d FUN_105339aa @ 0x105339aa
+ * name: verified (ExifDngPrivateFactory vslot[6]: true iff tag_id == 0xc634 DNGPrivateData)
+ * unit: hardware
  * @end */
-
-uint dispatch_virtual_slot5_or_init(cls_1061e470 *param_1,int param_2,uint32_t param_3,int param_4,
-                 uint32_t param_5)
-
+bool exif_dng_factory_is_dng_private(uint32_t self_raw, int tag_id)
 {
-  int iVar1;
-  uint uVar3;
-  uint32_t *puVar4;
-  uint32_t auStack_20[1];
-  
-  puVar4 = (uint32_t *)auStack_20;
-  uVar3 = 0;
-  iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
-  if (iVar1 == 0) {
-    iVar1 = check_event_code_validity(param_1,param_2);
-    if (iVar1 != 0) {
-      *puVar4 = param_5;
-      uVar3 = (uint)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar4);
+    (void)self_raw;
+    return tag_id == 0xc634;
+}
+
+/* @k10d invoke_virtual_slot_seven_105339b8 @ 0x105339b8
+ * name: verified (ExifDngPrivateFactory vslot[7]: forward to sub_factory vslot[7])
+ * unit: hardware
+ * @end */
+void exif_dng_factory_vslot7_fwd(ExifDngPrivateFactory *self)
+{
+    const vtbl_entry *vt = *(const vtbl_entry *const *)self->sub_factory;
+    vt[7].fn((void *)((int)(uintptr_t)self->sub_factory + (int)vt[7].adj));
+}
+
+/* @k10d invoke_virtual_slot_if_param2_not_330_105339d2 @ 0x105339d2
+ * name: verified (ExifDngPrivateFactory vslot[9]: forward to sub_factory vslot[9] unless tag 0x14a)
+ * unit: hardware
+ * @end */
+void exif_dng_factory_vslot9_fwd(ExifDngPrivateFactory *self, int tag_id)
+{
+    if (tag_id != 0x14a) {
+        const vtbl_entry *vt = *(const vtbl_entry *const *)self->sub_factory;
+        vt[9].fn((void *)((int)(uintptr_t)self->sub_factory + (int)vt[9].adj), tag_id);
     }
-  }
-  else {
-    *puVar4 = param_5;
-    uVar3 = (uintptr_t)exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),param_2,param_3,param_4,*puVar4);
-  }
-  return uVar3;
+}
+
+/* @k10d return_0_stub_105339f4 @ 0x105339f4
+ * name: verified (ExifDngPrivateFactory vslot[8]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_dng_factory_vslot8_zero(void)
+{
+    return 0U;
+}
+
+/* @k10d return_zero_stub_105339f8 @ 0x105339f8
+ * name: verified (ExifDngPrivateFactory helper: always returns 0; noipa preserves call site)
+ * unit: hardware
+ * @end */
+__attribute__((noipa))
+uint32_t exif_dng_factory_is_direct_tag(uint32_t self_raw, uint32_t tag_id)
+{
+    (void)self_raw;
+    (void)tag_id;
+    return 0U;
+}
+
+/* @k10d cls_1061e380_new @ 0x105339fc
+ * name: verified (ExifDngPrivateFactory constructor: heap_alloc(0x08), vtable 0x1061e380)
+ * unit: hardware
+ * @end */
+ExifTagFactoryBase *exif_dng_factory_new(ExifDngPrivateFactory *self)
+{
+    if ((self != (ExifDngPrivateFactory *)0) ||
+        (self = (ExifDngPrivateFactory *)heap_alloc((void *)sizeof(ExifDngPrivateFactory)),
+         self != (ExifDngPrivateFactory *)0)) {
+        exif_tag_factory_base_new(&self->base);
+        self->base.vtable = 0x1061e380U;
+        self->sub_factory = (void *)0;
+    }
+    return (self != (ExifDngPrivateFactory *)0) ? &self->base : (ExifTagFactoryBase *)0;
+}
+
+/* @k10d cls_1061e380_delete @ 0x10533a36
+ * name: verified (ExifDngPrivateFactory deleting destructor, vtable 0x1061e380)
+ * unit: hardware
+ * @end */
+void exif_dng_factory_delete(ExifDngPrivateFactory *self, uint32_t flags)
+{
+    if (self != (ExifDngPrivateFactory *)0) {
+        self->base.vtable = 0x1061e380U;
+        exif_tag_factory_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* =========================================================================
+ * ExifInteropMakerFactory (cls_1061e3d0, 0x08 B, SDRAM singleton 0x8005b114)
+ * ========================================================================= */
+
+/* @k10d get_or_init_ram_object_10533a6c @ 0x10533a6c
+ * name: verified (ExifInteropMakerFactory singleton accessor at SDRAM 0x8005b114)
+ * unit: hardware
+ * @end */
+ExifInteropMakerFactory *exif_interop_factory_get_instance(void)
+{
+    if (iRam8005b11c == 0) {
+        iRam8005b11c = 1;
+        exif_interop_factory_new((ExifInteropMakerFactory *)0x8005b114/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x800148a4/*SDRAM*/);
+    }
+    return (ExifInteropMakerFactory *)0x8005b114/*SDRAM*/;
+}
+
+/* @k10d return_true_stub_10533a9e @ 0x10533a9e
+ * name: verified (ExifInteropMakerFactory vslot[2]: init returning 1)
+ * unit: hardware
+ * @end */
+uint32_t exif_interop_factory_init(void)
+{
+    return 1U;
 }
 
 /* @k10d dispatch_virtual_slot_three_10533aa2 @ 0x10533aa2
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Invokes virtual slots 5 and 6 of the object, then branches to one of three helper
- *   functions based on their return values.
- * summary:
- *   This function is virtual slot 3 of class cls_1061e3d0. It first calls virtual slot 5
- *   (offset 0x2c) on the object. If that returns 0, it calls virtual slot 6 (offset 0x34)
- *   with param_2. Depending on the results of these calls and check_event_id_allowed, it
- *   dispatches to one of three other functions (construct_object_with_vtable,
- *   construct_cls_105fa778_object, or construct_cls_105b6d0c), passing param_2 through
- *   param_5. The return value is the result of the final helper call.
+ * name: verified (ExifInteropMakerFactory vslot[3]: create SubIFD, MakerNote, or ExifTag)
+ * unit: hardware
  * @end */
-
-uint dispatch_virtual_slot_three_10533aa2(cls_1061e3d0 *param_1,int param_2,uint32_t param_3,int param_4,
-                 uint32_t param_5)
-
+uint32_t exif_interop_factory_create_tag(ExifInteropMakerFactory *self,
+                                         int tag_id,
+                                         uint32_t tag_type,
+                                         int count,
+                                         uint32_t val)
 {
-  int iVar1;
-  uint uVar3;
-  uint32_t *puVar4;
-  uint32_t auStack_20[1];
-  
-  puVar4 = (uint32_t *)auStack_20;
-  uVar3 = 0;
-  iVar1 = (((vtbl_entry*)(param_1->field_0x0))[5].fn)
-                    ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[5].adj,param_2,param_3,param_4);
-  if (iVar1 == 0) {
-    iVar1 = (((vtbl_entry*)(param_1->field_0x0))[6].fn)
-                      ((int)&param_1->field_0x0 + (int)((vtbl_entry*)(param_1->field_0x0))[6].adj,param_2
-                      );
-    if (iVar1 == 0) {
-      iVar1 = check_event_id_allowed(param_1,param_2);
-      if (iVar1 != 0) {
-        *puVar4 = param_5;
-        uVar3 = (uint)exif_tag_entry_new((ExifTagEntry *)(uintptr_t)((uint16_t *)0x0),(short)param_2,(short)param_3,param_4,*puVar4);
-      }
+    const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->base.vtable;
+    int match;
+    uint32_t ret = 0U;
+    uint32_t auStack_20[1];
+
+    match = vt[5].fn((int)(uintptr_t)self + (int)vt[5].adj, tag_id, tag_type, count);
+    if (match == 0) {
+        match = vt[6].fn((int)(uintptr_t)self + (int)vt[6].adj, tag_id);
+        if (match == 0) {
+            match = (int)exif_interop_factory_is_valid_tag(self, tag_id);
+            if (match != 0) {
+                auStack_20[0] = val;
+                ret = (uint32_t)(uintptr_t)exif_tag_entry_new((ExifTagEntry *)0, (uint16_t)tag_id, (uint16_t)tag_type, (uint32_t)count, auStack_20[0]);
+            }
+        } else {
+            auStack_20[0] = val;
+            ret = construct_cls_105fa778_object(0, (uint32_t)tag_id, tag_type, count);
+        }
+    } else {
+        auStack_20[0] = val;
+        ret = (uint32_t)(uintptr_t)exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)0, (uint32_t)tag_id, tag_type, (uint32_t)count, auStack_20[0]);
     }
-    else {
-      *puVar4 = param_5;
-      uVar3 = construct_cls_105fa778_object(0,param_2,param_3,param_4);
+    return ret;
+}
+
+/* @k10d return_0_stub_10533b3a @ 0x10533b3a
+ * name: verified (ExifInteropMakerFactory vslot[4]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_interop_factory_vslot4_zero(void)
+{
+    return 0U;
+}
+
+/* @k10d FUN_10533b3e @ 0x10533b3e
+ * name: verified (ExifInteropMakerFactory vslot[5]: true iff tag_id == 0xa005 InteropIFD)
+ * unit: hardware
+ * @end */
+bool exif_interop_factory_is_interop_ifd(uint32_t self_raw, int tag_id)
+{
+    (void)self_raw;
+    return tag_id == 0xa005;
+}
+
+/* @k10d FUN_10533b4c @ 0x10533b4c
+ * name: verified (ExifInteropMakerFactory vslot[6]: true iff tag_id == 0x927c MakerNote)
+ * unit: hardware
+ * @end */
+bool exif_interop_factory_is_makernote(uint32_t self_raw, int tag_id)
+{
+    (void)self_raw;
+    return tag_id == 0x927c;
+}
+
+/* @k10d FUN_10533b5a @ 0x10533b5a
+ * name: verified (ExifInteropMakerFactory vslot[7]: returns 2 for 0xa005 else -1)
+ * unit: hardware
+ * @end */
+uint32_t exif_interop_factory_get_subifd_idx(uint32_t self_raw, int tag_id)
+{
+    (void)self_raw;
+    return (tag_id == 0xa005) ? 2U : 0xffffffffU;
+}
+
+/* @k10d handle_message_0xa005_10533b6a @ 0x10533b6a
+ * name: verified (ExifInteropMakerFactory vslot[8]: bind interop_ifd for tag 0xa005)
+ * unit: hardware
+ * @end */
+bool exif_interop_factory_set_subifd(ExifInteropMakerFactory *self, int tag_id, void *ifd)
+{
+    if (tag_id == 0xa005) {
+        self->interop_ifd = ifd;
     }
-  }
-  else {
-    *puVar4 = param_5;
-    uVar3 = (uintptr_t)exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)(uintptr_t)(0),param_2,param_3,param_4,*puVar4);
-  }
-  return uVar3;
+    return tag_id == 0xa005;
+}
+
+/* @k10d FUN_10533b7e @ 0x10533b7e
+ * name: verified (ExifInteropMakerFactory vslot[9]: get interop_ifd for tag 0xa005)
+ * unit: hardware
+ * @end */
+uint32_t exif_interop_factory_get_subifd(ExifInteropMakerFactory *self, int tag_id)
+{
+    if (tag_id == 0xa005) {
+        return (uint32_t)(uintptr_t)self->interop_ifd;
+    }
+    return 0U;
+}
+
+/* @k10d check_event_id_allowed @ 0x10533b90
+ * name: verified (ExifInteropMakerFactory: EXIF SubIFD allowed tag whitelist)
+ * unit: hardware
+ * @end */
+uint32_t exif_interop_factory_is_valid_tag(void *self, int tag_id)
+{
+    (void)self;
+    if (tag_id != 0x9208) {
+        if (tag_id < 0x9209) {
+            if (tag_id != 0x8827) {
+                if (tag_id < 0x8828) {
+                    if ((tag_id != 1) && (tag_id != 2) && (tag_id != 0x829a) && (tag_id != 0x829d)) {
+                        return 0U;
+                    }
+                } else if ((tag_id != 0x9000) && (tag_id != 0x9003) &&
+                           (tag_id != 0x9204) && (tag_id != 0x9207)) {
+                    return 0U;
+                }
+            }
+        } else if (tag_id != 0xa003) {
+            if (tag_id < 0xa004) {
+                if ((tag_id != 0x9209) && (tag_id != 0x920a) &&
+                    (tag_id != 0xa001) && (tag_id != 0xa002)) {
+                    return 0U;
+                }
+            } else if ((tag_id != 0xa005) && (tag_id != 0xa408) &&
+                       (tag_id != 0xa409) && (tag_id != 0xa40a)) {
+                return 0U;
+            }
+        }
+    }
+    return 1U;
+}
+
+/* @k10d cls_1061e3d0_new @ 0x10533c38
+ * name: verified (ExifInteropMakerFactory constructor: heap_alloc(0x08), vtable 0x1061e3d0)
+ * unit: hardware
+ * @end */
+ExifTagFactoryBase *exif_interop_factory_new(ExifInteropMakerFactory *self)
+{
+    if ((self != (ExifInteropMakerFactory *)0) ||
+        (self = (ExifInteropMakerFactory *)heap_alloc((void *)sizeof(ExifInteropMakerFactory)),
+         self != (ExifInteropMakerFactory *)0)) {
+        exif_tag_factory_base_new(&self->base);
+        self->base.vtable = 0x1061e3d0U;
+        self->interop_ifd = (void *)0;
+    }
+    return (self != (ExifInteropMakerFactory *)0) ? &self->base : (ExifTagFactoryBase *)0;
+}
+
+/* @k10d cls_1061e3d0_delete @ 0x10533c72
+ * name: verified (ExifInteropMakerFactory deleting destructor, vtable 0x1061e3d0)
+ * unit: hardware
+ * @end */
+void exif_interop_factory_delete(ExifInteropMakerFactory *self, uint32_t flags)
+{
+    if (self != (ExifInteropMakerFactory *)0) {
+        self->base.vtable = 0x1061e3d0U;
+        exif_tag_factory_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* =========================================================================
+ * ExifStdTagFactory (cls_1061e420, 0x04 B, SDRAM singleton 0x8005b120)
+ * ========================================================================= */
+
+/* @k10d get_or_create_singleton_object_10533ca8 @ 0x10533ca8
+ * name: verified (ExifStdTagFactory singleton accessor at SDRAM 0x8005b120)
+ * unit: hardware
+ * @end */
+ExifStdTagFactory *exif_std_factory_get_instance(void)
+{
+    if (iRam8005b124 == 0) {
+        iRam8005b124 = 1;
+        exif_std_factory_new((ExifStdTagFactory *)0x8005b120/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x800148b8/*SDRAM*/);
+    }
+    return (ExifStdTagFactory *)0x8005b120/*SDRAM*/;
+}
+
+/* @k10d return_true_constant_10533cda @ 0x10533cda
+ * name: verified (ExifStdTagFactory vslot[2]: init returning 1)
+ * unit: hardware
+ * @end */
+uint32_t exif_std_factory_init(void)
+{
+    return 1U;
+}
+
+/* @k10d call_helper_if_flag_set_10533cde @ 0x10533cde
+ * name: verified (ExifStdTagFactory vslot[3]: create ExifTagEntry if tag_id valid)
+ * unit: hardware
+ * @end */
+void exif_std_factory_create_tag(uint32_t self_raw,
+                                 uint16_t tag_id,
+                                 uint16_t tag_type,
+                                 uint32_t count,
+                                 uint32_t val)
+{
+    uint32_t auStack_18[1];
+
+    if (exif_std_factory_is_valid_tag(self_raw, (int)(uint32_t)tag_id) != 0U) {
+        auStack_18[0] = val;
+        exif_tag_entry_new((ExifTagEntry *)0, tag_id, tag_type, count, auStack_18[0]);
+    }
+}
+
+/* @k10d return_0_stub_10533d12 @ 0x10533d12
+ * name: verified (ExifStdTagFactory vslot[4]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_std_factory_vslot4_zero(void) { return 0U; }
+
+/* @k10d return_0_stub_10533d16 @ 0x10533d16
+ * name: verified (ExifStdTagFactory vslot[5]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_std_factory_vslot5_zero(void) { return 0U; }
+
+/* @k10d return_0_stub_10533d1a @ 0x10533d1a
+ * name: verified (ExifStdTagFactory vslot[6]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_std_factory_vslot6_zero(void) { return 0U; }
+
+/* @k10d return_0xffffffff_stub_10533d1e @ 0x10533d1e
+ * name: verified (ExifStdTagFactory vslot[7]: returns -1)
+ * unit: hardware
+ * @end */
+uint32_t exif_std_factory_vslot7_neg1(void) { return 0xffffffffU; }
+
+/* @k10d return_0_stub_10533d24 @ 0x10533d24
+ * name: verified (ExifStdTagFactory vslot[8]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_std_factory_vslot8_zero(void) { return 0U; }
+
+/* @k10d return_0_stub_10533d28 @ 0x10533d28
+ * name: verified (ExifStdTagFactory vslot[9]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_std_factory_vslot9_zero(void) { return 0U; }
+
+/* @k10d validate_event_code @ 0x10533d2c
+ * name: verified (ExifStdTagFactory: Pentax MakerNote allowed tag whitelist)
+ * unit: hardware
+ * @end */
+uint32_t exif_std_factory_is_valid_tag(uint32_t self_raw, int tag_id)
+{
+    (void)self_raw;
+    if (tag_id != 0x20) {
+        if (tag_id < 0x21) {
+            if (tag_id != 0xc) {
+                if (tag_id < 0xd) {
+                    if ((tag_id != 2) && (tag_id != 3) && (tag_id != 4) && (tag_id != 8)) {
+                        return 0U;
+                    }
+                } else if (tag_id != 0x18) {
+                    if (tag_id < 0x19) {
+                        if ((tag_id != 0xd) && (tag_id != 0xe)) {
+                            return 0U;
+                        }
+                    } else if ((tag_id != 0x19) && (tag_id != 0x1f)) {
+                        return 0U;
+                    }
+                }
+            }
+        } else if (tag_id != 0x3e) {
+            if (tag_id < 0x3f) {
+                if ((tag_id != 0x21) && (tag_id != 0x33) && (tag_id != 0x34) && (tag_id != 0x37)) {
+                    return 0U;
+                }
+            } else if (tag_id != 0x4f) {
+                if (tag_id < 0x50) {
+                    if ((tag_id != 0x3f) && (tag_id != 0x4d)) {
+                        return 0U;
+                    }
+                } else if ((tag_id != 0x50) && (tag_id != 0x222)) {
+                    return 0U;
+                }
+            }
+        }
+    }
+    return 1U;
+}
+
+/* @k10d cls_1061e420_new @ 0x10533dc2
+ * name: verified (ExifStdTagFactory constructor: heap_alloc(0x04), vtable 0x1061e420)
+ * unit: hardware
+ * @end */
+ExifTagFactoryBase *exif_std_factory_new(ExifStdTagFactory *self)
+{
+    if ((self != (ExifStdTagFactory *)0) ||
+        (self = (ExifStdTagFactory *)heap_alloc((void *)sizeof(ExifStdTagFactory)),
+         self != (ExifStdTagFactory *)0)) {
+        exif_tag_factory_base_new(&self->base);
+        self->base.vtable = 0x1061e420U;
+    }
+    return (self != (ExifStdTagFactory *)0) ? &self->base : (ExifTagFactoryBase *)0;
+}
+
+/* @k10d cls_1061e420_delete @ 0x10533df6
+ * name: verified (ExifStdTagFactory deleting destructor, vtable 0x1061e420)
+ * unit: hardware
+ * @end */
+void exif_std_factory_delete(ExifStdTagFactory *self, uint32_t flags)
+{
+    if (self != (ExifStdTagFactory *)0) {
+        self->base.vtable = 0x1061e420U;
+        exif_tag_factory_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* =========================================================================
+ * ExifRootIfdFactory (cls_1061e470, 0x10 B, SDRAM singleton 0x8005b128)
+ * ========================================================================= */
+
+/* @k10d get_or_create_singleton_object_10533e2c @ 0x10533e2c
+ * name: verified (ExifRootIfdFactory singleton accessor at SDRAM 0x8005b128)
+ * unit: hardware
+ * @end */
+ExifRootIfdFactory *exif_root_factory_get_instance(void)
+{
+    if (iRam8005b138 == 0) {
+        iRam8005b138 = 1;
+        exif_root_factory_new((ExifRootIfdFactory *)0x8005b128/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x800148cc/*SDRAM*/);
+    }
+    return (ExifRootIfdFactory *)0x8005b128/*SDRAM*/;
+}
+
+/* @k10d return_true_stub_10533e5e @ 0x10533e5e
+ * name: verified (ExifRootIfdFactory vslot[2]: init returning 1)
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_init(void)
+{
+    return 1U;
+}
+
+/* @k10d dispatch_virtual_slot5_or_init @ 0x10533e62
+ * name: verified (ExifRootIfdFactory vslot[3]: create SubIFD or TIFF/IFD0 ExifTagEntry)
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_create_tag(ExifRootIfdFactory *self,
+                                      int tag_id,
+                                      uint32_t tag_type,
+                                      int count,
+                                      uint32_t val)
+{
+    const vtbl_entry *vt = (const vtbl_entry *)(uintptr_t)self->base.vtable;
+    int match;
+    uint32_t ret = 0U;
+    uint32_t auStack_20[1];
+
+    match = vt[5].fn((int)(uintptr_t)self + (int)vt[5].adj, tag_id, tag_type, count);
+    if (match == 0) {
+        match = (int)exif_root_factory_is_valid_tag(self, tag_id);
+        if (match != 0) {
+            auStack_20[0] = val;
+            ret = (uint32_t)(uintptr_t)exif_tag_entry_new((ExifTagEntry *)0, (uint16_t)tag_id, (uint16_t)tag_type, (uint32_t)count, auStack_20[0]);
+        }
+    } else {
+        auStack_20[0] = val;
+        ret = (uint32_t)(uintptr_t)exif_subifd_tag_entry_new((ExifSubIfdTagEntry *)0, (uint32_t)tag_id, tag_type, (uint32_t)count, auStack_20[0]);
+    }
+    return ret;
+}
+
+/* @k10d return_0_stub_10533ecc @ 0x10533ecc
+ * name: verified (ExifRootIfdFactory vslot[4]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_vslot4_zero(void)
+{
+    return 0U;
+}
+
+/* @k10d FUN_10533ed0 @ 0x10533ed0
+ * name: verified (ExifRootIfdFactory vslot[5]: true iff tag_id in {0x14a, 0x8769, 0x8825})
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_is_subifd_tag(uint32_t self_raw, int tag_id)
+{
+    (void)self_raw;
+    if ((tag_id == 0x14a) || (tag_id == 0x8769) || (tag_id == 0x8825)) {
+        return 1U;
+    }
+    return 0U;
+}
+
+/* @k10d return_0_stub_10533ef0 @ 0x10533ef0
+ * name: verified (ExifRootIfdFactory vslot[6]: returns 0)
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_vslot6_zero(void)
+{
+    return 0U;
+}
+
+/* @k10d FUN_10533ef4 @ 0x10533ef4
+ * name: verified (ExifRootIfdFactory vslot[7]: map SubIFD tag 0x14a->0, 0x8769->1, 0x8825->3, else -1)
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_get_subifd_idx(uint32_t self_raw, int tag_id)
+{
+    (void)self_raw;
+    if (tag_id == 0x14a) {
+        return 0U;
+    }
+    if (tag_id == 0x8769) {
+        return 1U;
+    }
+    if (tag_id == 0x8825) {
+        return 3U;
+    }
+    return 0xffffffffU;
+}
+
+/* @k10d set_pointer_by_type_id_10533f1e @ 0x10533f1e
+ * name: verified (ExifRootIfdFactory vslot[8]: bind sub_ifd/exif_ifd/gps_ifd by tag)
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_set_subifd(ExifRootIfdFactory *self, int tag_id, void *ifd)
+{
+    if (tag_id == 0x14a) {
+        self->sub_ifd = ifd;
+        return 1U;
+    }
+    if (tag_id == 0x8769) {
+        self->exif_ifd = ifd;
+        return 1U;
+    }
+    if (tag_id == 0x8825) {
+        self->gps_ifd = ifd;
+        return 1U;
+    }
+    return 0U;
+}
+
+/* @k10d FUN_10533f4e @ 0x10533f4e
+ * name: verified (ExifRootIfdFactory vslot[9]: get sub_ifd/exif_ifd/gps_ifd by tag)
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_get_subifd(ExifRootIfdFactory *self, int tag_id)
+{
+    if (tag_id == 0x14a) {
+        return (uint32_t)(uintptr_t)self->sub_ifd;
+    }
+    if (tag_id == 0x8769) {
+        return (uint32_t)(uintptr_t)self->exif_ifd;
+    }
+    if (tag_id == 0x8825) {
+        return (uint32_t)(uintptr_t)self->gps_ifd;
+    }
+    return 0U;
+}
+
+/* @k10d check_event_code_validity @ 0x10533f7a
+ * name: verified (ExifRootIfdFactory: TIFF IFD0 allowed tag whitelist)
+ * unit: hardware
+ * @end */
+uint32_t exif_root_factory_is_valid_tag(void *self, int tag_id)
+{
+    (void)self;
+    if (tag_id != 0x112) {
+        if (tag_id < 0x113) {
+            if (tag_id != 0x103) {
+                if (tag_id < 0x104) {
+                    if ((tag_id != 0xfe) && (tag_id != 0x100) && (tag_id != 0x101) && (tag_id != 0x102)) {
+                        return 0U;
+                    }
+                } else if ((tag_id != 0x106) && (tag_id != 0x10f) &&
+                           (tag_id != 0x110) && (tag_id != 0x111)) {
+                    return 0U;
+                }
+            }
+        } else if (tag_id != 0x131) {
+            if (tag_id < 0x132) {
+                if ((tag_id != 0x115) && (tag_id != 0x116) && (tag_id != 0x117) && (tag_id != 0x11c)) {
+                    return 0U;
+                }
+            } else if ((tag_id != 0x14a) && (tag_id != 0x201) && (tag_id != 0x202) && (tag_id != 0x8769)) {
+                return 0U;
+            }
+        }
+    }
+    return 1U;
+}
+
+/* @k10d cls_1061e470_new @ 0x10534028
+ * name: verified (ExifRootIfdFactory constructor: heap_alloc(0x10), vtable 0x1061e470)
+ * unit: hardware
+ * @end */
+ExifTagFactoryBase *exif_root_factory_new(ExifRootIfdFactory *self)
+{
+    if ((self != (ExifRootIfdFactory *)0) ||
+        (self = (ExifRootIfdFactory *)heap_alloc((void *)sizeof(ExifRootIfdFactory)),
+         self != (ExifRootIfdFactory *)0)) {
+        exif_tag_factory_base_new(&self->base);
+        self->base.vtable = 0x1061e470U;
+        self->sub_ifd = (void *)0;
+        self->exif_ifd = (void *)0;
+        self->gps_ifd = (void *)0;
+    }
+    return (self != (ExifRootIfdFactory *)0) ? &self->base : (ExifTagFactoryBase *)0;
+}
+
+/* @k10d cls_1061e470_delete @ 0x1053406a
+ * name: verified (ExifRootIfdFactory deleting destructor, vtable 0x1061e470)
+ * unit: hardware
+ * @end */
+void exif_root_factory_delete(ExifRootIfdFactory *self, uint32_t flags)
+{
+    if (self != (ExifRootIfdFactory *)0) {
+        self->base.vtable = 0x1061e470U;
+        exif_tag_factory_base_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* =========================================================================
+ * GuiSpacerProxy (cls_1061e4c0, 0x14 B, GuiLeaf + child ptr)
+ * ========================================================================= */
+
+/* @k10d write_field_at_offset_0x10 @ 0x105340a0
+ * name: verified (GuiSpacerProxy: bind child GuiComponent pointer at +0x10)
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_set_child(GuiSpacerProxy *self, void *child)
+{
+    self->child = child;
+}
+
+/* @k10d cls_1061e4c0_new @ 0x105340a6
+ * name: verified (GuiSpacerProxy constructor: heap_alloc(0x14), vtable 0x1061e4c0)
+ * unit: hardware
+ * @end */
+GuiSpacerProxy *gui_spacer_proxy_new(GuiSpacerProxy *self)
+{
+    if ((self != (GuiSpacerProxy *)0) ||
+        (self = (GuiSpacerProxy *)heap_alloc((void *)sizeof(GuiSpacerProxy)),
+         self != (GuiSpacerProxy *)0)) {
+        gui_leaf_new(&self->base);
+        self->base.vtable = (const vtbl_entry *)(void *)&DAT_1061e4c0;
+        self->child = (void *)0;
+    }
+    return self;
+}
+
+/* @k10d cls_1061e4c0_delete @ 0x105340e2
+ * name: verified (GuiSpacerProxy deleting destructor, destroys child via vslot[6])
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_delete(GuiSpacerProxy *self, uint32_t flags)
+{
+    if (self != (GuiSpacerProxy *)0) {
+        self->base.vtable = (const vtbl_entry *)(void *)&DAT_1061e4c0;
+        if (self->child != (void *)0) {
+            const vtbl_entry *cvt = ((GuiComponent *)self->child)->vtable;
+            cvt[6].fn((int)(uintptr_t)self->child + (int)cvt[6].adj, 3);
+        }
+        gui_leaf_delete(&self->base, 0U);
+        if ((flags & 1U) != 0U) {
+            heap_free((void *)self);
+        }
+    }
+}
+
+/* @k10d invoke_virtual_slot_8_on_nested_object @ 0x10534138
+ * name: verified (GuiSpacerProxy: forward vslot[8] to child)
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_vslot8_fwd(GuiSpacerProxy *self)
+{
+    const vtbl_entry *cvt = ((GuiComponent *)self->child)->vtable;
+    cvt[8].fn((int)(uintptr_t)self->child + (int)cvt[8].adj);
+}
+
+/* @k10d dispatch_object_state_change_10534156 @ 0x10534156
+ * name: verified (GuiSpacerProxy: draw if clean via child vslot[9], else bind child surface & clear dirty)
+ * unit: hardware
+ * @end */
+uint32_t gui_spacer_proxy_draw(GuiSpacerProxy *self)
+{
+    if (self->base.dirty == 0U) {
+        const vtbl_entry *cvt = ((GuiComponent *)self->child)->vtable;
+        return cvt[9].fn((int)(uintptr_t)self->child + (int)cvt[9].adj);
+    }
+    if ((gui_component_is_visible(&self->base) != 0) && (self->child != (void *)0)) {
+        const vtbl_entry *cvt = ((GuiComponent *)self->child)->vtable;
+        uint32_t drw = cvt[18].fn((int)(uintptr_t)self->child + (int)cvt[18].adj);
+        gui_drawable_bind_surface((GuiDrawable *)(uintptr_t)drw);
+    }
+    self->base.vtable[21].fn((int)(uintptr_t)self + (int)self->base.vtable[21].adj, 0);
+    return 0U;
+}
+
+/* @k10d invoke_virtual_then_call_helper_105341d4 @ 0x105341d4
+ * name: verified (GuiSpacerProxy: forward vslot[10] to child then gui_leaf_render)
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_render(GuiSpacerProxy *self)
+{
+    const vtbl_entry *cvt = ((GuiComponent *)self->child)->vtable;
+    cvt[10].fn((int)(uintptr_t)self->child + (int)cvt[10].adj);
+    gui_leaf_render(&self->base);
+}
+
+/* @k10d invoke_virtual_method_on_nested_object_10534202 @ 0x10534202
+ * name: verified (GuiSpacerProxy: set dirty on self and forward vslot[21] to child)
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_set_dirty(GuiSpacerProxy *self, uint32_t dirty)
+{
+    const vtbl_entry *cvt;
+    gui_component_set_dirty(&self->base, (uint8_t)dirty);
+    cvt = ((GuiComponent *)self->child)->vtable;
+    cvt[21].fn((int)(uintptr_t)self->child + (int)cvt[21].adj, dirty);
+}
+
+/* @k10d dispatch_virtual_if_flag_clear @ 0x10534238
+ * name: verified (GuiSpacerProxy: match component ID, else forward vslot[25] to child)
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_match_id_fwd(GuiSpacerProxy *self, uint32_t id)
+{
+    if (gui_component_match_id(&self->base, (int)id) == (GuiComponent *)0) {
+        const vtbl_entry *cvt = ((GuiComponent *)self->child)->vtable;
+        cvt[25].fn((int)(uintptr_t)self->child + (int)cvt[25].adj, id);
+    }
+}
+
+/* @k10d invoke_virtual_slot_if_flag_set_1053426c @ 0x1053426c
+ * name: verified (GuiSpacerProxy: if no own drawable and child non-NULL, invoke child vslot[18])
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_bind_drawable_fwd(GuiSpacerProxy *self)
+{
+    if ((gui_component_get_drawable(&self->base) == (void *)0) && (self->child != (void *)0)) {
+        const vtbl_entry *cvt = ((GuiComponent *)self->child)->vtable;
+        cvt[18].fn((int)(uintptr_t)self->child + (int)cvt[18].adj);
+    }
+}
+
+/* @k10d forward_virtual_call_via_member @ 0x105342a0
+ * name: verified (GuiSpacerProxy: set visible on self and forward vslot[1] to child)
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_set_visible(GuiSpacerProxy *self, uint32_t visible)
+{
+    const vtbl_entry *cvt;
+    gui_leaf_set_visible(&self->base, (uint8_t)visible);
+    cvt = ((GuiComponent *)self->child)->vtable;
+    cvt[1].fn((int)(uintptr_t)self->child + (int)cvt[1].adj, visible);
+}
+
+/* @k10d invoke_virtual_method_if_flag_clear_105342ce @ 0x105342ce
+ * name: verified (GuiSpacerProxy: if clean, forward vslot[22] to child)
+ * unit: hardware
+ * @end */
+void gui_spacer_proxy_flush_if_clean(GuiSpacerProxy *self)
+{
+    if (gui_component_is_dirty(&self->base) == 0U) {
+        const vtbl_entry *cvt = ((GuiComponent *)self->child)->vtable;
+        cvt[22].fn((int)(uintptr_t)self->child + (int)cvt[22].adj);
+    }
+}
+
+/* =========================================================================
+ * KeyEventPairStore (0x10 B, SDRAM singleton 0x8005b13c)
+ * ========================================================================= */
+
+/* @k10d get_or_init_sram_block_105342fe @ 0x105342fe
+ * name: verified (KeyEventPairStore singleton accessor at SDRAM 0x8005b13c)
+ * unit: hardware
+ * @end */
+KeyEventPairStore *key_event_pair_store_get_instance(void)
+{
+    if (_DAT_8005b14c/*SDRAM*/ == 0U) {
+        _DAT_8005b14c/*SDRAM*/ = 1U;
+        key_event_pair_store_new((KeyEventPairStore *)0x8005b13c/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x800148e0/*SDRAM*/);
+    }
+    return (KeyEventPairStore *)0x8005b13c/*SDRAM*/;
+}
+
+/* @k10d write_field_by_id @ 0x10534330
+ * name: verified (KeyEventPairStore: store word by key ID 0x2c/0x1a/0x29/0x0b)
+ * unit: hardware
+ * @end */
+void key_event_pair_store_set(KeyEventPairStore *self, int key_id, uint32_t val)
+{
+    if (key_id == 0x2c) {
+        self->field_2c = val;
+    } else if (key_id == 0x1a) {
+        self->field_1a = val;
+    } else if (key_id == 0x29) {
+        self->field_29 = val;
+    } else if (key_id == 0x0b) {
+        self->field_0b = val;
+    }
+}
+
+/* @k10d FUN_10534358 @ 0x10534358
+ * name: verified (KeyEventPairStore: read word by key ID 0x2c/0x1a/0x29/0x0b, else 0)
+ * unit: hardware
+ * @end */
+uint32_t key_event_pair_store_get(KeyEventPairStore *self, int key_id)
+{
+    if (key_id == 0x2c) {
+        return self->field_2c;
+    }
+    if (key_id == 0x1a) {
+        return self->field_1a;
+    }
+    if (key_id == 0x29) {
+        return self->field_29;
+    }
+    if (key_id == 0x0b) {
+        return self->field_0b;
+    }
+    return 0U;
+}
+
+/* @k10d init_two_word_pair_struct @ 0x10534384
+ * name: verified (KeyEventPairStore constructor: heap_alloc(0x10), init fields 0..2)
+ * unit: hardware
+ * @end */
+void key_event_pair_store_new(KeyEventPairStore *self)
+{
+    if ((self != (KeyEventPairStore *)0) ||
+        (self = (KeyEventPairStore *)heap_alloc((void *)sizeof(KeyEventPairStore)),
+         self != (KeyEventPairStore *)0)) {
+        self->field_2c = 0xffffU;
+        self->field_1a = 0U;
+        self->field_29 = 0xffffU;
+    }
+}
+
+/* @k10d free_heap_if_flag_set_105343ac @ 0x105343ac
+ * name: verified (KeyEventPairStore deleting destructor)
+ * unit: hardware
+ * @end */
+void key_event_pair_store_delete(KeyEventPairStore *self, uint32_t flags)
+{
+    if ((self != (KeyEventPairStore *)0) && ((flags & 1U) != 0U)) {
+        heap_free((void *)self);
+    }
+}
+
+/* =========================================================================
+ * Service Menu 24x48 Bitmap Font Blitter (0x105343c4..0x1053447c)
+ * ========================================================================= */
+
+/* @k10d get_or_init_sram_block_105343c4 @ 0x105343c4
+ * name: verified (Service menu bitmap font blitter singleton at SDRAM 0x8005b150)
+ * unit: hardware
+ * @end */
+uint32_t svc_font_blitter_get_instance(void)
+{
+    if (_DAT_8005b154/*SDRAM*/ == 0U) {
+        _DAT_8005b154/*SDRAM*/ = 1U;
+        alloc_sysparam_store_if_null(0x8005b150/*SDRAM*/);
+        prepend_to_singly_linked_list((void *)0x800148f4/*SDRAM*/);
+    }
+    return 0x8005b150/*SDRAM*/;
+}
+
+/* @k10d actuator_drive @ 0x105343f6
+ * name: verified (Service menu string renderer: iterates ASCII 0x20..0x86 and blits 24x48 glyphs)
+ * unit: hardware
+ * @end */
+void svc_font_draw_string(uint32_t blitter, byte *text, short col, short row, int fb_addr,
+                          uint16_t fb_width, uint16_t fb_height, uint16_t fg_color, uint16_t bg_color)
+{
+    byte ch;
+    uint32_t ch_u;
+    int glyph_off;
+    uint32_t x_px;
+    int *piVar5;
+    int local_34[5];
+
+    piVar5 = local_34;
+    x_px = ((uint32_t)(uint16_t)col * 0x18U) & 0xffffU;
+    ch = *text;
+    while ((ch_u = (uint32_t)ch) != 0U) {
+        if ((0x1fU < ch_u) && (ch_u < 0x87U)) {
+            glyph_off = *(int *)(DAT_1061e5a8 + (ch_u - 0x20U) * 4U);
+            *piVar5 = fb_addr;
+            *(uint16_t *)((int)(uintptr_t)piVar5 + 6) = fb_width;
+            *(uint16_t *)((int)(uintptr_t)piVar5 + 10) = fb_height;
+            *(uint16_t *)((int)(uintptr_t)piVar5 + 0xe) = fg_color;
+            *(uint16_t *)((int)(uintptr_t)piVar5 + 0x12) = bg_color;
+            svc_font_draw_glyph_24x48(blitter, DAT_1061e744 + glyph_off, (int)x_px,
+                                      ((uint32_t)(uint16_t)row * 0x30U) & 0xffffU,
+                                      *piVar5,
+                                      *(uint16_t *)((int)(uintptr_t)piVar5 + 6),
+                                      *(uint16_t *)((int)(uintptr_t)piVar5 + 10),
+                                      *(uint16_t *)((int)(uintptr_t)piVar5 + 0xe),
+                                      *(uint16_t *)((int)(uintptr_t)piVar5 + 0x12));
+            x_px = (x_px + 0x18U) & 0xffffU;
+        }
+        text = text + 1;
+        ch = *text;
+    }
 }
 
 /* @k10d expand_bayer_macro_to_rgb @ 0x1053447c
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Decodes a 48x48 Bayer macro pattern into RGB and YCrCb pixel data in SDRAM.
- * summary:
- *   The function processes a 48x48 block of Bayer-encoded data (param_2) by first expanding
- *   it into a 576-byte intermediate buffer using a switch statement that handles specific
- *   macro codes (e.g., 0x33, 0xc0, 0xff). It then uses lookup tables (DAT_105984dc) to
- *   convert the expanded data into RGB values and writes them to a destination buffer
- *   (param_5) with a stride of param_6. Finally, it computes YCrCb values from the RGB data
- *   and writes them to a second destination buffer. The use of 48x48 blocks and Bayer-
- *   specific expansion codes strongly suggests this is part of the image pipeline, likely
- *   for demosaicing or preview generation.
+ * name: verified (Service menu 24x48 RLE monochrome glyph blitter to YCbCr + alpha planes)
+ * unit: hardware
  * @end */
-
-/* WARNING: Instruction at (ram,0x10534594) overlaps instruction at (ram,0x10534592)
-    */
-
-void expand_bayer_macro_to_rgb(uint32_t param_1,byte *param_2,int param_3,uint param_4,int param_5,
-                 ushort param_6,ushort param_7,ushort param_8,ushort param_9)
-
+void svc_font_draw_glyph_24x48(uint32_t param_1, byte *param_2, int param_3, uint32_t param_4, int param_5,
+                               uint16_t param_6, uint16_t param_7, uint16_t param_8, uint16_t param_9)
 {
   byte bVar1;
   uint8_t uVar2;
@@ -1505,669 +1703,4 @@ LAB_10534b80:
     return;
   }
   goto code_r0x105349c0;
-}
-
-/* @k10d forward_virtual_call_via_member @ 0x105342a0
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Calls a shared virtual helper then forwards param_2 to a virtual method of a member
- *   object.
- * summary:
- *   The function first calls gui_leaf_set_visible with the object pointer and the
- *   low byte of param_2. It then dereferences the member pointer at offset 0x10 to get a
- *   sub-object, reads its vtable, and invokes virtual slot 1 (offset 0xc) on that sub-
- *   object, passing the adjusted this pointer and the full param_2. This is a standard C++
- *   virtual call forwarding pattern.
- * @end */
-
-void forward_virtual_call_via_member(void *param_1,uint32_t param_2)
-
-{
-  int iVar1;
-  
-  gui_leaf_set_visible(param_1,(char)param_2);
-  iVar1 = *(int *)(*(int *)((int)param_1 + 0x10) + 0xc);
-  (((vtbl_entry*)(iVar1))[1].fn)(*(int *)((int)param_1 + 0x10) + (int)*(short *)(iVar1 + 8),param_2);
-  return;
-}
-
-/* @k10d free_heap_if_flag_set_105343ac @ 0x105343ac
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void free_heap_if_flag_set_105343ac(int param_1,uint param_2)
-
-{
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)(param_1));
-  }
-  return;
-}
-
-/* @k10d get_or_create_singleton_object_10533898 @ 0x10533898
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void * get_or_create_singleton_object_10533898(void)
-
-{
-  if (iRam8005b110 == 0) {
-    iRam8005b110 = 1;
-    cls_1061e380_new((cls_1061e380 *)0x8005b108/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x80014890/*SDRAM*/);
-  }
-  return (void *)0x8005b108/*SDRAM*/;
-}
-
-/* @k10d get_or_create_singleton_object_10533ca8 @ 0x10533ca8
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-uint32_t get_or_create_singleton_object_10533ca8(void)
-
-{
-  if (iRam8005b124 == 0) {
-    iRam8005b124 = 1;
-    cls_1061e420_new((cls_1061e420 *)0x8005b120/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x800148b8/*SDRAM*/);
-  }
-  return 0x8005b120/*SDRAM*/;
-}
-
-/* @k10d get_or_create_singleton_object_10533e2c @ 0x10533e2c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-uint32_t get_or_create_singleton_object_10533e2c(void)
-
-{
-  if (iRam8005b138 == 0) {
-    iRam8005b138 = 1;
-    cls_1061e470_new((cls_1061e470 *)0x8005b128/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x800148cc/*SDRAM*/);
-  }
-  return 0x8005b128/*SDRAM*/;
-}
-
-/* @k10d get_or_init_ram_object_10533a6c @ 0x10533a6c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-uint32_t get_or_init_ram_object_10533a6c(void)
-
-{
-  if (iRam8005b11c == 0) {
-    iRam8005b11c = 1;
-    cls_1061e3d0_new((cls_1061e3d0 *)0x8005b114/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x800148a4/*SDRAM*/);
-  }
-  return 0x8005b114/*SDRAM*/;
-}
-
-/* @k10d get_or_init_sram_block_105342fe @ 0x105342fe
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint32_t get_or_init_sram_block_105342fe(void)
-
-{
-  if (_DAT_8005b14c/*SDRAM*/ == 0) {
-    _DAT_8005b14c/*SDRAM*/ = 1;
-    init_two_word_pair_struct((void *)0x8005b13c/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x800148e0/*SDRAM*/);
-  }
-  return 0x8005b13c/*SDRAM*/;
-}
-
-/* @k10d get_or_init_sram_block_105343c4 @ 0x105343c4
- * name: model (proposed by the local model from the decompile, confidence 0.60)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Returns a pointer to a fixed SDRAM block, initializing it once on first call.
- * summary:
- *   Checks the flag at 0x8005b154; if zero, sets it to 1 and calls two unnamed initializers
- *   (alloc_sysparam_store_if_null and prepend_to_singly_linked_list) with SDRAM addresses.
- *   Always returns the constant pointer 0x8005b150. The callees' roles are unknown, so the
- *   specific subsystem cannot be determined.
- * @end */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint32_t get_or_init_sram_block_105343c4(void)
-
-{
-  if (_DAT_8005b154/*SDRAM*/ == 0) {
-    _DAT_8005b154/*SDRAM*/ = 1;
-    alloc_sysparam_store_if_null(0x8005b150/*SDRAM*/);
-    prepend_to_singly_linked_list((void *)0x800148f4/*SDRAM*/);
-  }
-  return 0x8005b150/*SDRAM*/;
-}
-
-/* @k10d handle_message_0xa005_10533b6a @ 0x10533b6a
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Checks if param_2 equals 0xa005 and if so stores param_3 at offset 4 of param_1.
- * summary:
- *   The function performs a simple comparison of the integer parameter param_2 against the
- *   constant 0xa005. If the values match, it writes the pointer param_3 to the memory
- *   location at offset 4 of the object pointed to by param_1. It returns true if the
- *   condition is met, false otherwise. No other side effects or callees are present.
- * @end */
-
-bool handle_message_0xa005_10533b6a(cls_1061e3d0 *param_1,int param_2,void *param_3)
-
-{
-  if (param_2 == 0xa005) {
-    *(void **)((char *)param_1 + 4) = param_3;
-  }
-  return param_2 == 0xa005;
-}
-
-/* @k10d init_two_word_pair_struct @ 0x10534384
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Initializes a 16-byte heap-allocated struct with two 0xffff words and two zero words.
- * summary:
- *   If param_1 is NULL, allocates 0x10 bytes via heap_alloc. Sets the first and third
- *   32-bit words to 0xffff and the second and fourth to 0. The caller receives the pointer
- *   in r4 (return value), which Ghidra types as void. No camera-specific subsystem is
- *   indicated by the data pattern or callees.
- * @end */
-
-void init_two_word_pair_struct(uint32_t *param_1)
-
-{
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x10), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0xffff;
-    param_1[1] = 0;
-    param_1[2] = 0xffff;
-  }
-  return;
-}
-
-/* @k10d invoke_virtual_method_if_flag_clear_105342ce @ 0x105342ce
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void invoke_virtual_method_if_flag_clear_105342ce(cls_1061e4c0 *param_1)
-
-{
-  int iVar1;
-  
-  iVar1 = gui_component_is_dirty((GuiComponent *)(uintptr_t)param_1);
-  if (iVar1 == 0) {
-    iVar1 = *(int *)(param_1->field_0x10 + 0xc);
-    (((vtbl_entry*)(iVar1))[22].fn)(param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[22].adj);
-  }
-  return;
-}
-
-/* @k10d invoke_virtual_method_on_nested_object_10534202 @ 0x10534202
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void invoke_virtual_method_on_nested_object_10534202(cls_1061e4c0 *param_1,uint32_t param_2)
-
-{
-  int iVar1;
-  
-  gui_component_set_dirty((GuiComponent *)(uintptr_t)param_1, (uint8_t)param_2);
-  iVar1 = *(int *)(param_1->field_0x10 + 0xc);
-  (((vtbl_entry*)(iVar1))[21].fn)(param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[21].adj,param_2);
-  return;
-}
-
-/* @k10d invoke_virtual_slot_11_10533990 @ 0x10533990
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void invoke_virtual_slot_11_10533990(cls_1061e380 *param_1)
-
-{
-  int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar1))[5].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[5].adj));
-  return;
-}
-
-/* @k10d invoke_virtual_slot_8_on_nested_object @ 0x10534138
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void invoke_virtual_slot_8_on_nested_object(cls_1061e4c0 *param_1)
-
-{
-  int iVar1;
-  
-  iVar1 = *(int *)(param_1->field_0x10 + 0xc);
-  (((vtbl_entry*)(iVar1))[8].fn)(param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[8].adj);
-  return;
-}
-
-/* @k10d invoke_virtual_slot_if_flag_set_1053426c @ 0x1053426c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void invoke_virtual_slot_if_flag_set_1053426c(cls_1061e4c0 *param_1)
-
-{
-  int iVar1;
-  
-  iVar1 = gui_component_get_drawable((GuiComponent *)(void *)param_1);
-  if ((iVar1 == 0) && (iVar1 = param_1->field_0x10, iVar1 != 0)) {
-    (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[18].adj + iVar1);
-  }
-  return;
-}
-
-/* @k10d invoke_virtual_slot_if_param2_not_330_105339d2 @ 0x105339d2
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void invoke_virtual_slot_if_param2_not_330_105339d2(cls_1061e380 *param_1,int param_2)
-
-{
-  int iVar1;
-  
-  if (param_2 != 0x14a) {
-    iVar1 = *(int *)param_1->field_0x4;
-    (((vtbl_entry*)(iVar1))[9].fn)
-              ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[9].adj),param_2);
-  }
-  return;
-}
-
-/* @k10d invoke_virtual_slot_seven_105339b8 @ 0x105339b8
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void invoke_virtual_slot_seven_105339b8(cls_1061e380 *param_1)
-
-{
-  int iVar1;
-  
-  iVar1 = *(int *)param_1->field_0x4;
-  (((vtbl_entry*)(iVar1))[7].fn)
-            ((void *)((int)param_1->field_0x4 + (int)((vtbl_entry*)(iVar1))[7].adj));
-  return;
-}
-
-/* @k10d invoke_virtual_then_call_helper_105341d4 @ 0x105341d4
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void invoke_virtual_then_call_helper_105341d4(cls_1061e4c0 *param_1)
-
-{
-  int iVar1;
-  
-  iVar1 = *(int *)(param_1->field_0x10 + 0xc);
-  (((vtbl_entry*)(iVar1))[10].fn)(param_1->field_0x10 + (int)((vtbl_entry*)(iVar1))[10].adj);
-  gui_leaf_render((GuiLeaf *)(void *)(param_1));
-  return;
-}
-
-/* @k10d return_0_stub_1053398c @ 0x1053398c
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_event_via_vtable_chain 0x105338e4)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_1053398c(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_105339f4 @ 0x105339f4
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after invoke_virtual_slot_if_param2_not_330_105339d2 0x105339d2)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_105339f4(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_10533b3a @ 0x10533b3a
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_virtual_slot_three_10533aa2 0x10533aa2)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_10533b3a(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_10533d12 @ 0x10533d12
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after call_helper_if_flag_set_10533cde 0x10533cde)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_10533d12(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_10533d16 @ 0x10533d16
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after call_helper_if_flag_set_10533cde 0x10533cde)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_10533d16(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_10533d1a @ 0x10533d1a
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after call_helper_if_flag_set_10533cde 0x10533cde)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_10533d1a(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_10533d24 @ 0x10533d24
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after call_helper_if_flag_set_10533cde 0x10533cde)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_10533d24(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_10533d28 @ 0x10533d28
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after call_helper_if_flag_set_10533cde 0x10533cde)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_10533d28(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_10533ecc @ 0x10533ecc
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_virtual_slot5_or_init 0x10533e62)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_10533ecc(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0_stub_10533ef0 @ 0x10533ef0
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 292_sr_actuator_control (address-natural: after dispatch_virtual_slot5_or_init 0x10533e62)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0_stub_10533ef0(void)
-
-{
-  return 0;
-}
-
-/* @k10d return_0xffffffff_stub_10533d1e @ 0x10533d1e
- * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 6 bytes)
- * unit: 292_sr_actuator_control (address-natural: after call_helper_if_flag_set_10533cde 0x10533cde)
- * purpose:
- *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
- *   is no longer executed.
- * @end */
-uint32_t return_0xffffffff_stub_10533d1e(void)
-
-{
-  return 0xffffffff;
-}
-
-/* @k10d return_true_constant_10533cda @ 0x10533cda
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-uint32_t return_true_constant_10533cda(void)
-
-{
-  return 1;
-}
-
-/* @k10d return_true_stub_10533a9e @ 0x10533a9e
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1.
- * summary:
- *   This function is a virtual method (slot 2) of class cls_1061e3d0. It contains no logic,
- *   memory access, or calls, simply returning 1. It likely serves as a default or no-op
- *   implementation for an interface method.
- * @end */
-
-uint32_t return_true_stub_10533a9e(void)
-
-{
-  return 1;
-}
-
-/* @k10d return_true_stub_10533e5e @ 0x10533e5e
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Returns the constant value 1.
- * summary:
- *   This function is a trivial stub that returns 1. It is virtual method slot 2 of class
- *   cls_1061e470, which derives from cls_105b6a50. No other logic or side effects are
- *   present.
- * @end */
-
-uint32_t return_true_stub_10533e5e(void)
-
-{
-  return 1;
-}
-
-/* @k10d return_zero_stub_105339f8 @ 0x105339f8
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-__attribute__((noipa))
-uint32_t return_zero_stub_105339f8(uint32_t param_x0, uint32_t param_x1)
-
-{
-  return 0;
-}
-
-/* @k10d set_pointer_by_type_id_10533f1e @ 0x10533f1e
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-uint32_t set_pointer_by_type_id_10533f1e(cls_1061e470 *param_1,int param_2,void *param_3)
-
-{
-  int iVar1;
-  
-  if (param_2 == 0x14a) {
-    iVar1 = 4;
-  }
-  else if (param_2 == 0x8769) {
-    iVar1 = 8;
-  }
-  else {
-    if (param_2 != 0x8825) {
-      return 0;
-    }
-    iVar1 = 0xc;
-  }
-  *(void **)((int)&param_1->field_0x0 + iVar1) = param_3;
-  return 1;
-}
-
-/* @k10d store_result_at_offset_four_105338ca @ 0x105338ca
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * purpose:
- *   Calls get_or_create_singleton_object_10516ff2 and stores its return value at offset 4
- *   of the object, returning 1.
- * summary:
- *   This is virtual slot 2 of cls_1061e380. It invokes the single callee
- *   get_or_create_singleton_object_10516ff2, writes the returned 32-bit value into the
- *   second word (offset +4) of the object pointed to by param_1, and returns the constant
- *   1. The role of get_or_create_singleton_object_10516ff2 is unknown, so the stored
- *   value's meaning is undetermined.
- * @end */
-
-uint32_t store_result_at_offset_four_105338ca(cls_1061e380 *param_1)
-
-{
-  void *puVar1;
-  
-  puVar1 = (void *)get_or_create_singleton_object_10516ff2();
-  param_1->field_0x4 = (uint32_t)puVar1;
-  return 1;
-}
-
-/* @k10d validate_event_code @ 0x10533d2c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-uint32_t validate_event_code(uint32_t param_1,int param_2)
-
-{
-  if (param_2 != 0x20) {
-    if (param_2 < 0x21) {
-      if (param_2 != 0xc) {
-        if (param_2 < 0xd) {
-          if ((((param_2 != 2) && (param_2 != 3)) && (param_2 != 4)) && (param_2 != 8)) {
-            return 0;
-          }
-        }
-        else if (param_2 != 0x18) {
-          if (param_2 < 0x19) {
-            if ((param_2 != 0xd) && (param_2 != 0xe)) {
-              return 0;
-            }
-          }
-          else if ((param_2 != 0x19) && (param_2 != 0x1f)) {
-            return 0;
-          }
-        }
-      }
-    }
-    else if (param_2 != 0x3e) {
-      if (param_2 < 0x3f) {
-        if ((((param_2 != 0x21) && (param_2 != 0x33)) && (param_2 != 0x34)) && (param_2 != 0x37)) {
-          return 0;
-        }
-      }
-      else if (param_2 != 0x4f) {
-        if (param_2 < 0x50) {
-          if ((param_2 != 0x3f) && (param_2 != 0x4d)) {
-            return 0;
-          }
-        }
-        else if ((param_2 != 0x50) && (param_2 != 0x222)) {
-          return 0;
-        }
-      }
-    }
-  }
-  return 1;
-}
-
-/* @k10d write_field_at_offset_0x10 @ 0x105340a0
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void write_field_at_offset_0x10(int param_1,uint32_t param_2)
-
-{
-  *(uint32_t *)(param_1 + 0x10) = param_2;
-  return;
-}
-
-/* @k10d write_field_by_id @ 0x10534330
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 292_sr_actuator_control (unit names are model-proposed)
- * @end */
-
-void write_field_by_id(uint32_t *param_1,int param_2,uint32_t param_3)
-
-{
-  int iVar1;
-  
-  if (param_2 == 0x2c) {
-    *param_1 = param_3;
-  }
-  else {
-    if (param_2 == 0x1a) {
-      iVar1 = 4;
-    }
-    else if (param_2 == 0x29) {
-      iVar1 = 8;
-    }
-    else {
-      if (param_2 != 0xb) {
-        return;
-      }
-      iVar1 = 0xc;
-    }
-    *(uint32_t *)(iVar1 + (int)param_1) = param_3;
-  }
-  return;
 }

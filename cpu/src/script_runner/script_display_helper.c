@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "exif_gui_font_ops.h"
 #include "osd_display_driver.h"
 #include "osd_blitter.h"
 #include "script_display_helper.h"
@@ -143,7 +144,7 @@ void script_display_helper_draw_text(ScriptDisplayHelper *self, uint32_t row, ui
     *(uint16_t *)((int)puVar3 + 10) = 0x1e0;
     *(uint16_t *)((int)puVar3 + 0xe) = fg;
     *(uint16_t *)((int)puVar3 + 0x12) = bg;
-    actuator_drive(uVar2, text, (uint16_t)col, (uint16_t)row, *puVar3,
+    svc_font_draw_string(uVar2, text, (uint16_t)col, (uint16_t)row, *puVar3,
                    *(uint16_t *)((int)puVar3 + 6), *(uint16_t *)((int)puVar3 + 10),
                    *(uint16_t *)((int)puVar3 + 0xe), *(uint16_t *)((int)puVar3 + 0x12));
   }
@@ -313,7 +314,7 @@ ScriptDisplayHelper *script_display_helper_new(ScriptDisplayHelper *self)
     self->osd_driver = (OsdDisplayDriver *)0x0;
     iVar1 = osd_blitter_get_sensor();
     self->osd_driver = *(OsdDisplayDriver **)(iVar1 + 4);
-    uVar2 = get_or_init_sram_block_105343c4();
+    uVar2 = svc_font_blitter_get_instance();
     self->text_renderer = (void *)(uintptr_t)uVar2;
   }
   return self;
