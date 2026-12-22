@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_state_mgr_276.h"
 #include "calendar_date.h"
 #include "dcf_settings_proxy.h"
 #include "rtc_clock_mgr.h"

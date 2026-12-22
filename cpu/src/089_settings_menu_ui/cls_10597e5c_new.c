@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_state_mgr_276.h"
 
 #include "object_base.h"
 cls_10597e5c * cls_10597e5c_new(cls_10597e5c *param_1)

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_state_mgr_276.h"
 #include "mode_state_ctrl_107.h"
 #include "fat_drive_desc.h"
 

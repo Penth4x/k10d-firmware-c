@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "settings_mgr_168.h"
+#include "capture_state_mgr_276.h"
 #include "calendar_date.h"
 #include "dcf_settings_proxy.h"
 #include "fat_drive_desc.h"

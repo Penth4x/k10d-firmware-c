@@ -4,6 +4,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_state_mgr_276.h"
 #include "ae_param_mgr.h"
 #include "exif_mn_tag_factory.h"
 #include "exif_subifd_tag_entry.h"

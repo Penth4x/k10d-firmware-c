@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_state_mgr_276.h"
 
 uint32_t *
 allocate_pixel_buffer_struct(uint32_t *param_1,short param_2,ushort param_3,int param_4,uint16_t *param_5)

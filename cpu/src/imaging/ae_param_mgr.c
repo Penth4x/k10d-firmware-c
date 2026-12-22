@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "capture_state_mgr_276.h"
 #include "ae_param_mgr.h"
 #include "ae_settings_calc_driver.h"
 #include "ae_metering_sensor_ops.h"
