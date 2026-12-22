@@ -16,6 +16,7 @@
 #include "fatfs_transfer_ops.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_sector_ops.h"
 
 int write_block_with_offset_check(void *param_1,uint param_2,int param_3,int *param_4,uint32_t *param_5,
                 uint *param_6)

@@ -16,6 +16,7 @@
 #include "fatfs_transfer_ops.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_sector_ops.h"
 #include "fatfs_node_ops.h"
 #include "runtime_lib_ops.h"
 

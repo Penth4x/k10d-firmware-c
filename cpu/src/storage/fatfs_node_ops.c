@@ -4,6 +4,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_node_ops.h"
+#include "fatfs_sector_ops.h"
 
 /* @k10d dispatch_lens_update_step @ 0x1053d32c
  * name: model (proposed by the local model from the decompile, confidence 0.85)

@@ -15,6 +15,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "sdfs_driver.h"
+#include "fatfs_sector_ops.h"
 
 int init_struct_and_dispatch(int param_1,void *param_2)
 

@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "fatfs_chunk_ops.h"
+#include "fatfs_sector_ops.h"
 
 /* @k10d write_data_in_blocks @ 0x105429e0
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 328 bytes)

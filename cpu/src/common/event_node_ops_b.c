@@ -34,6 +34,7 @@
 #include "object_base.h"
 #include "rtos_msg_task.h"
 #include "rtos_task.h"
+#include "fatfs_sector_ops.h"
 
 /* @k10d copy_nine_words_to_object_104e687a @ 0x104e687a
  * name: unnamed (no name assigned (model abstained or not yet seen))

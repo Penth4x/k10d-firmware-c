@@ -3607,24 +3607,6 @@ uint32_t write_buffer_in_chunks_1053b988(int param_1,uint *param_2);
 int process_sequential_data_blocks(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5);
 int transmit_data_block_with_progress(void *param_1,uint *param_2,uint *param_3);
 int validate_segmented_data_table(void *param_1,uint *param_2,uint param_3,uint *param_4);
-int loop_transfer_data_chunks(int param_1,uint *param_2,uint param_3,int param_4,uint *param_5);
-int write_swapped_word_to_buffer(void *param_1,uint *param_2,uint param_3,uint param_4);
-int run_sequential_subroutine_chain(int param_1,uint *param_2);
-uint32_t fetch_and_scan_buffer_segments(int param_1,uint *param_2);
-int write_swapped_data_range(void *param_1,uint *param_2,uint param_3,uint param_4,uint param_5);
-int fill_buffer_with_byte_swapped_indices(void *param_1,uint *param_2,uint *param_3);
-int process_data_block_sequence(void *param_1,uint *param_2,uint param_3,uint *param_4);
-int transfer_data_in_chunks_1053cb50(int param_1,void *param_2,uint param_3,int param_4,uint *param_5);
-int store_swapped_word_at_offset(void *param_1,uint *param_2,uint param_3,uint param_4);
-int send_swapped_word_to_device(int param_1,void *param_2);
-int allocate_lens_update_buffer_1053d014(void *param_1);
-uint32_t release_lens_update_context_1053d0ac(int param_1);
-uint32_t dispatch_lens_fw_update_step_1053d0fa(void *param_1,uint *param_2);
-int dispatch_lens_fw_update_step_1053d138(void *param_1,uint param_2,uint param_3,uint param_4);
-int dispatch_lens_fw_update_step_1053d1f0(int param_1,void *param_2);
-int dispatch_lens_fw_update(int param_1,int param_2,void *param_3);
-int dispatch_lens_fw_update_step_1053d2bc(int param_1,uint param_2,int param_3,uint *param_4);
-uint32_t dispatch_by_mode_field_1053dc22(int param_1);
 int init_param_struct_and_dispatch_1054019a(int param_1,void *param_2);
 ulonglong compare_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
 ulonglong add_two_64_bit_integers(uint param_1,uint param_2,uint param_3,uint param_4);
@@ -3645,6 +3627,7 @@ uint unsigned_divide(uint dividend, uint divisor);
 uint64_t compute_lens_fw_crc32(uint param_1);
 int compute_log2_index(uint param_1);
 uint compute_modulo_10544c28(uint dividend, uint divisor);
+uint32_t dispatch_by_mode_field_1053dc22(int param_1);
 /* Stock linked Softune's lib911 (scripts/data/lib911_in_stock.tsv); the decompiled names below are its
    string/memory/conversion routines, so they call the C library directly: fcc links lib911 (the same
    code stock runs), gcc its own libc. Casts keep each call site's old types. */
@@ -4869,8 +4852,6 @@ int build_lens_fw_update_packet(void *param_1,int *param_2,void *param_3);
 uint32_t strip_matching_pairs_from_buffer(int param_1,int param_2);
 /* recovered from the original code region (add_recovered_functions.py) */
 int iterate_0x20_byte_records(void *param_1,uint param_2);
-int loop_process_param_blocks(void *param_1,uint param_2);
-/* recovered from the original code region (add_recovered_functions.py) */
 void FUN_100081e6(void);
 void FUN_100081f2(uint16_t *param_1);
 void FUN_10008214(uint16_t *param_1,uint16_t param_2);
@@ -5654,8 +5635,6 @@ void FUN_104e031a(int *param_1,int param_2);
 uint32_t FUN_105385ea(int param_1,int param_2,int *param_3,int *param_4);
 int iterate_32byte_records(void *param_1,int param_2,uint32_t param_3);
 int process_32_byte_record_stream_10539f70(void *param_1,uint param_2,uint *param_3);
-int process_lens_firmware_blocks(void *param_1,uint *param_2);
-int process_block_buffer_with_gaps(void *param_1,uint *param_2);
 #define FUN_1054534e(d, s, n) ((void)strncpy((char *)(d), (const char *)(s), (size_t)(n)))
 /* recovered from the original code region (add_recovered_functions.py) */
 void extract_lens_fw_header_fields(int param_1,int param_2,void *param_3);

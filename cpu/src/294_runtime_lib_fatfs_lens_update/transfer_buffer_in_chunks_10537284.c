@@ -16,6 +16,7 @@
 #include "fatfs_transfer_ops.h"
 #include "globals.h"
 #include "funcs.h"
+#include "fatfs_sector_ops.h"
 
 int transfer_buffer_in_chunks_10537284(void *param_1,uint param_2,uint32_t *param_3)
 
