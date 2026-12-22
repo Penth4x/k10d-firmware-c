@@ -16,6 +16,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_168.h"
 #include "fat_drive_desc.h"
 
 /* Refresh the current request's 4-byte value pair through the object at +0x50, and if its first

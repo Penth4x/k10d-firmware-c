@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_168.h"
 #include "fat_drive_desc.h"
 
 void process_object_state_change_1047b99e(int param_1, uint32_t param_2, uint32_t param_3)

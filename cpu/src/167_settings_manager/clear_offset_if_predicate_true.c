@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_168.h"
 
 void clear_offset_if_predicate_true(void *param_1)
 

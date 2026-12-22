@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_168.h"
 
 #include "rtos_event_flag.h"
 void init_object_with_flag_and_zero(void *param_1)

@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_168.h"
 
 uint32_t dispatch_command_by_type_1047abb6(int param_1,int param_2,void *param_3)
 

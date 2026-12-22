@@ -18,6 +18,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "settings_mgr_168.h"
 #include "dcf_settings_proxy.h"
 #include "fat_drive_desc.h"
 
