@@ -631,7 +631,7 @@ def _fdiff_anchor_spec(text):
         name, _, floor = a.partition(':')
         spec[name] = int(floor) if floor else None
     return spec
-FDIFF_ANCHORS = _fdiff_anchor_spec(os.environ.get('ETR_FDIFF_ANCHORS', 'irq24'))
+FDIFF_ANCHORS = _fdiff_anchor_spec(os.environ.get('ETR_FDIFF_ANCHORS', 'irq24,t0:200'))
 FDIFF_MIN_CALLS = 100        # a percentage anchor this short is too small to judge
 FDIFF_MIN_ALIGNED = 0.95
 
