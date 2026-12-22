@@ -19,6 +19,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "rtos_alarm.h"
+#include "capture_seq_ops.h"
 
 void dispatch_mode_by_state_id(int param_1)
 

@@ -17,6 +17,7 @@
 #include "ae_ev_offset_control_ops.h"
 #include "capture_sequence_ctrl.h"
 #include "runtime_lib_ops.h"
+#include "capture_seq_ops.h"
 
 /* @k10d cls_1059d1d8_new @ 0x1041b970
  * name: verified (structural evidence: heap_alloc(0xf8) when NULL; stores vtable 0x1059d1d8; returns param_1)

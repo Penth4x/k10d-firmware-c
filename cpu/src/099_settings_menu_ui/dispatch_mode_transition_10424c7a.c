@@ -6,6 +6,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "camera_settings_store.h"
+#include "capture_seq_ops.h"
 
 /* WARNING: Instruction at (ram,0x10424d24) overlaps instruction at (ram,0x10424d22)
     */
