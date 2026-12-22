@@ -8473,57 +8473,57 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d518c_delete
+	.DATA.L	_prime_resize_dma_sched_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_event_id
+	.DATA.L	_prime_resize_dma_sched_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10506dfe
+	.DATA.L	_prime_resize_dma_sched_start
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_on_nested_object_10506e02
+	.DATA.L	_prime_resize_dma_sched_stop
 	.DATA.L	0x00000000
-	.DATA.L	_conditionally_call_helper_with_magic_guard
+	.DATA.L	_prime_resize_dma_sched_on_irq
 	.SECTION	VT_105d51fc, CONST, LOCATE=0x105d51fc
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d51fc_delete
+	.DATA.L	_prime_media_write_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_three_pools
+	.DATA.L	_prime_media_write_client_init
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_constant_args_105073ee
+	.DATA.L	_prime_media_write_client_start
 	.DATA.L	0x00000000
-	.DATA.L	_release_three_heap_blocks
+	.DATA.L	_prime_media_write_client_stop
 	.DATA.L	0x00000000
-	.DATA.L	_set_status_flag_by_code
+	.DATA.L	_prime_media_write_client_on_event
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_event_by_type_105076d8
+	.DATA.L	_prime_media_write_client_dispatch
 	.SECTION	VT_105d5300, CONST, LOCATE=0x105d5300
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d5300_delete
+	.DATA.L	_prime_jpeg_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_helpers_10508d34
+	.DATA.L	_prime_jpeg_client_init
 	.DATA.L	0x00000000
-	.DATA.L	_FUN_10508d64
+	.DATA.L	_prime_jpeg_client_start
 	.SECTION	VT_105d5370, CONST, LOCATE=0x105d5370
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d5370_delete
+	.DATA.L	_prime_disp_timing_cfg_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_offset_from_helper
+	.DATA.L	_prime_disp_timing_cfg_init
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_resource
+	.DATA.L	_prime_disp_timing_cfg_start
 	.SECTION	VT_105d5398, CONST, LOCATE=0x105d5398
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d5398_delete
+	.DATA.L	_prime_grid_dma_helper_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_105095e8
+	.DATA.L	_prime_grid_dma_helper_init
 	.DATA.L	0x00000000
-	.DATA.L	_return_true_stub_105095ec
+	.DATA.L	_prime_grid_dma_helper_start
 	.SECTION	VT_105d5428, CONST, LOCATE=0x105d5428
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -8537,11 +8537,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105d5470_delete
+	.DATA.L	_prime_raw_dev_client_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_helpers_1050a9e2
+	.DATA.L	_prime_raw_dev_client_init
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot3_set_flag_19
+	.DATA.L	_prime_raw_dev_client_start
 	.SECTION	VT_105d54e0, CONST, LOCATE=0x105d54e0
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 
 uint32_t wait_for_flag_or_timeout(int param_1)
 

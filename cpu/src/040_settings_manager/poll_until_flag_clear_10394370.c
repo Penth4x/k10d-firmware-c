@@ -19,6 +19,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 
 uint32_t poll_until_flag_clear_10394370(int param_1)
 

@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "exif_gui_font_ops.h"
 #include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"

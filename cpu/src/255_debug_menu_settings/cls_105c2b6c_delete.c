@@ -10,6 +10,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 
 #include "object_base.h"
 void cls_105c2b6c_delete(cls_105c2b6c *param_1,uint param_2)

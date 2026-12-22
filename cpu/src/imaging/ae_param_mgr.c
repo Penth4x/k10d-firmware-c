@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_metering_sensor_ops.h"
+#include "display_channel_manager.h"
 #include "rtos_mutex.h"
 #include "tiff_header_reader.h"
 #include "rtos_heap_pool.h"

@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "key_event_decoder.h"
 #include "object_base.h"
 #include "osd_blitter.h"

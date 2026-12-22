@@ -15,6 +15,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "battery_monitor.h"
 #include "top_lcd_subsystem.h"
 

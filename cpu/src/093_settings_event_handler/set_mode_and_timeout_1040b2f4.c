@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "cpucom_cam_ctrl_mgr.h"
 
 /* WARNING: Instruction at (ram,0x1040b3a0) overlaps instruction at (ram,0x1040b39e)

@@ -7,6 +7,7 @@
 #include "prime_pipeline_clients.h"
 #include "ae_metering_sensor_ops.h"
 #include "imgp_engine_scheduler.h"
+#include "display_channel_manager.h"
 #include "async_listener_slot.h"
 #include "ae_ev_offset_control_ops.h"
 #include "prime_resize_dma_driver.h"
@@ -130,7 +131,7 @@ uint32_t query_object_property_slot3(int param_1)
   return uVar1;
 }
 
-/* @k10d cls_105d518c_new @ 0x10506cea
+/* @k10d prime_resize_dma_sched_new @ 0x10506cea
  * name: verified (structural evidence: heap_alloc(0x2c) when NULL; stores vtable 0x105d518c; returns param_1)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -140,23 +141,23 @@ uint32_t query_object_property_slot3(int param_1)
  *   VERIFIED: heap_alloc(0x2c) when NULL; stores vtable 0x105d518c; returns param_1
  * @end */
 
-uint32_t * cls_105d518c_new(uint32_t *param_1)
-
+PrimeResizeDmaSched *prime_resize_dma_sched_new(PrimeResizeDmaSched *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x2c), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    irq_source_slot_new((IrqSourceSlot *)((param_1 + 1)));
-    *param_1 = 0x105d518c/*ROM*/;
-    param_1[1] = 0x105d51bc/*ROM*/;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    async_listener_slot_new((AsyncListenerSlot *)(AsyncListenerSlot *)((param_1 + 5)));
+  if ((self != (PrimeResizeDmaSched *)0x0) ||
+     (self = (PrimeResizeDmaSched *)heap_alloc((void *)sizeof(PrimeResizeDmaSched)),
+      self != (PrimeResizeDmaSched *)0x0)) {
+    subsystem_base_new(&self->base);
+    irq_source_slot_new(&self->irq_slot);
+    self->base.vtable = 0x105d518c/*ROM*/;
+    self->irq_slot.vtable = 0x105d51bc/*ROM*/;
+    self->drv = (PrimeResizeDmaDriver *)0x0;
+    self->irq_mux = (void *)0x0;
+    async_listener_slot_new(&self->slot);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d518c_delete @ 0x10506d4a
+/* @k10d prime_resize_dma_sched_delete @ 0x10506d4a
  * name: verified (structural evidence: stores vtable 0x105d518c to *this; heap_free(this) under (param_2 & 1))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -166,25 +167,22 @@ uint32_t * cls_105d518c_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d518c to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-/* WARNING: Struct "cls_105d518c": ignoring multiple overlapping fields */
-
-void cls_105d518c_delete(cls_105d518c *param_1,uint param_2)
-
+void prime_resize_dma_sched_delete(PrimeResizeDmaSched *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d518c *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d518c/*ROM*/);
-    ((uint32_t *)&(param_1->field_0x4))[0] = (uint32_t)((void *)0x105d51bc/*ROM*/);
-    async_listener_slot_delete((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x14,2);
-    irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x4,0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeResizeDmaSched *)0x0) {
+    self->base.vtable = 0x105d518c/*ROM*/;
+    self->irq_slot.vtable = 0x105d51bc/*ROM*/;
+    async_listener_slot_delete(&self->slot, 2);
+    irq_source_slot_delete(&self->irq_slot, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d init_object_with_event_id @ 0x10506da6
+/* @k10d prime_resize_dma_sched_init @ 0x10506da6
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -199,56 +197,49 @@ void cls_105d518c_delete(cls_105d518c *param_1,uint param_2)
  *   1s, returning 1.
  * @end */
 
-/* WARNING: Struct "cls_105d518c": ignoring multiple overlapping fields */
-
-uint32_t init_object_with_event_id(cls_105d518c *param_1)
-
+uint32_t prime_resize_dma_sched_init(PrimeResizeDmaSched *self)
 {
-  void *pvVar1;
-  void *puVar2;
-  int iVar3;
-  
-  pvVar1 = (void *)service_registry_get_instance();
-  puVar2 = (void *)service_registry_lookup(pvVar1,199);
-  ((uint32_t *)&(param_1->field_0x4))[2] = (uint32_t)(puVar2);
-  puVar2 = (void *)(((uint32_t *)&(param_1->field_0x4))[3]);
-  iVar3 = *(int *)((char*)puVar2 + 4);
-  (((vtbl_entry*)(iVar3))[3].fn)((char*)puVar2 + ((vtbl_entry*)(iVar3))[3].adj + 4,&param_1->field_0x4,0x8000000d/*SDRAM*/);
-  rtos_semaphore_create_auto((RtosSemaphore *)(void *)(uintptr_t)(&((uint32_t *)&(param_1->field_0x14))[1]), 1, 1);
+  void *reg;
+  void *mux;
+  int vtbl;
+
+  reg = (void *)service_registry_get_instance();
+  self->drv = (PrimeResizeDmaDriver *)(uintptr_t)service_registry_lookup(reg, 199);
+  mux = self->irq_mux;
+  vtbl = *(int *)((char *)mux + 4);
+  (((vtbl_entry *)(vtbl))[3].fn)((char *)mux + ((vtbl_entry *)(vtbl))[3].adj + 4, &self->irq_slot, 0x8000000d/*SDRAM*/);
+  rtos_semaphore_create_auto(&self->slot.sem, 1, 1);
   return 1;
 }
 
-/* @k10d return_constant_one_10506dfe @ 0x10506dfe
+/* @k10d prime_resize_dma_sched_start @ 0x10506dfe
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-uint32_t return_constant_one_10506dfe(void)
+uint32_t prime_resize_dma_sched_start(void)
 
 {
   return 1;
 }
 
-/* @k10d invoke_virtual_slot_4_on_nested_object_10506e02 @ 0x10506e02
+/* @k10d prime_resize_dma_sched_stop @ 0x10506e02
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-/* WARNING: Struct "cls_105d518c": ignoring multiple overlapping fields */
-
-void invoke_virtual_slot_4_on_nested_object_10506e02(cls_105d518c *param_1)
-
+void prime_resize_dma_sched_stop(PrimeResizeDmaSched *self)
 {
-  int iVar1;
-  void *puVar2;
-  
-  puVar2 = (void *)(((uint32_t *)&(param_1->field_0x4))[3]);
-  iVar1 = *(int *)((char*)puVar2 + 4);
-  (((vtbl_entry*)(iVar1))[4].fn)((char*)puVar2 + ((vtbl_entry*)(iVar1))[4].adj + 4,&param_1->field_0x4);
+  int vtbl;
+  void *mux;
+
+  mux = self->irq_mux;
+  vtbl = *(int *)((char *)mux + 4);
+  (((vtbl_entry *)(vtbl))[4].fn)((char *)mux + ((vtbl_entry *)(vtbl))[4].adj + 4, &self->irq_slot);
   return;
 }
 
-/* @k10d conditionally_call_helper_with_magic_guard @ 0x10506e26
+/* @k10d prime_resize_dma_sched_on_irq @ 0x10506e26
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -262,18 +253,15 @@ void invoke_virtual_slot_4_on_nested_object_10506e02(cls_105d518c *param_1)
  *   not determinable from the provided context.
  * @end */
 
-/* WARNING: Struct "cls_105d518c": ignoring multiple overlapping fields */
-
-uint32_t conditionally_call_helper_with_magic_guard(cls_105d518c *param_1,int param_2,uint param_3)
-
+uint32_t prime_resize_dma_sched_on_irq(PrimeResizeDmaSched *self, int irq_id, uint32_t status_bits)
 {
-  if ((param_2 == -0x7ffffff3) && ((param_3 & 0x8000000d/*SDRAM*/) != 0)) {
-    async_listener_slot_notify((AsyncListenerSlot *)(AsyncListenerSlot *)&param_1->field_0x14,0x1010000,0);
+  if ((irq_id == -0x7ffffff3) && ((status_bits & 0x8000000dU/*SDRAM*/) != 0U)) {
+    async_listener_slot_notify(&self->slot, 0x1010000, 0);
   }
   return 0;
 }
 
-/* @k10d apply_param_struct_to_object @ 0x10506e52
+/* @k10d prime_resize_dma_sched_start_job @ 0x10506e52
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -294,13 +282,12 @@ uint32_t conditionally_call_helper_with_magic_guard(cls_105d518c *param_1,int pa
  *   not identifiable from the code alone.
  * @end */
 
-void apply_param_struct_to_object(int param_1,void *param_2,int *param_3)
-
+void prime_resize_dma_sched_start_job(PrimeResizeDmaSched *self, void *listener, int *param_3)
 {
   int iVar1;
   uint32_t uVar2;
-  
-  async_listener_slot_attach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14),param_2);
+
+  async_listener_slot_attach(&self->slot, listener);
   switch(*param_3) {
   case 0:
     uVar2 = 0x800;
@@ -323,13 +310,13 @@ void apply_param_struct_to_object(int param_1,void *param_2,int *param_3)
   default:
     goto switchD_10506e76_default;
   }
-  prime_resize_dma_set_mode_bits((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(uint16_t)uVar2);
+  prime_resize_dma_set_mode_bits(self->drv,(uint16_t)uVar2);
 switchD_10506e76_default:
   iVar1 = param_3[1];
   if (iVar1 == 0) {
     uVar2 = 0;
 LAB_10506ede:
-    prime_resize_dma_set_channel_bits((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(uint16_t)uVar2);
+    prime_resize_dma_set_channel_bits(self->drv,(uint16_t)uVar2);
   }
   else {
     if (iVar1 == 1) {
@@ -345,13 +332,13 @@ LAB_10506ede:
       goto LAB_10506ede;
     }
   }
-  prime_resize_dma_set_mode_flag_bit14((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint8_t *)(param_3 + 2));
-  prime_resize_dma_set_src_width((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)(param_3 + 3));
-  prime_resize_dma_set_src_height((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)((int)param_3 + 0xe));
-  prime_resize_dma_set_src_stride((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)((int)param_3 + 10));
-  prime_resize_dma_set_src_addr((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(uint32_t)param_3[4]);
-  prime_resize_dma_set_dst_stride((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),*(uint16_t *)(param_3 + 5));
-  prime_resize_dma_set_dst_addr((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(uint32_t)param_3[6]);
+  prime_resize_dma_set_mode_flag_bit14(self->drv,*(uint8_t *)(param_3 + 2));
+  prime_resize_dma_set_src_width(self->drv,*(uint16_t *)(param_3 + 3));
+  prime_resize_dma_set_src_height(self->drv,*(uint16_t *)((int)param_3 + 0xe));
+  prime_resize_dma_set_src_stride(self->drv,*(uint16_t *)((int)param_3 + 10));
+  prime_resize_dma_set_src_addr(self->drv,(uint32_t)param_3[4]);
+  prime_resize_dma_set_dst_stride(self->drv,*(uint16_t *)(param_3 + 5));
+  prime_resize_dma_set_dst_addr(self->drv,(uint32_t)param_3[6]);
   iVar1 = param_3[1];
   uVar2 = 0;
   if (iVar1 == 0) {
@@ -378,19 +365,19 @@ LAB_10506ede:
 LAB_10506f8a:
   if ((iVar1 != 0) && (iVar1 != 1)) {
     if (iVar1 != 5) {
-      prime_resize_dma_write_lut_a((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[7]);
-      prime_resize_dma_write_lut_b((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[8]);
+      prime_resize_dma_write_lut_a(self->drv,(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[7]);
+      prime_resize_dma_write_lut_b(self->drv,(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[8]);
     }
     if (*param_3 != 4) {
-      prime_resize_dma_write_lut_c((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[9]);
+      prime_resize_dma_write_lut_c(self->drv,(int32_t)uVar2,(const uint16_t *)(uintptr_t)param_3[9]);
     }
   }
-  aeev_set_irq_enable_bit(*(int *)(param_1 + 0x10),-0x7ffffff3,0);
-  prime_resize_dma_set_run((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),1);
+  aeev_set_irq_enable_bit((int)(uintptr_t)self->irq_mux, -0x7ffffff3, 0);
+  prime_resize_dma_set_run(self->drv, 1);
   return;
 }
 
-/* @k10d reset_object_three_fields @ 0x10506ffa
+/* @k10d prime_resize_dma_sched_stop_job @ 0x10506ffa
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -404,12 +391,11 @@ LAB_10506f8a:
  *   these helpers and the struct are unknown.
  * @end */
 
-void reset_object_three_fields(int param_1)
-
+void prime_resize_dma_sched_stop_job(PrimeResizeDmaSched *self)
 {
-  aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x10),-0x7ffffff3,1);
-  prime_resize_dma_set_run((PrimeResizeDmaDriver *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),0);
-  async_listener_slot_detach((AsyncListenerSlot *)(AsyncListenerSlot *)(param_1 + 0x14));
+  aeev_set_irq_mask_by_channel((int)(uintptr_t)self->irq_mux, -0x7ffffff3, 1);
+  prime_resize_dma_set_run(self->drv, 0);
+  async_listener_slot_detach(&self->slot);
   return;
 }
 
@@ -510,7 +496,7 @@ bool check_struct_has_nonzero_bytes(int param_1)
          *(char *)(param_1 + 5) == '\0'))));
 }
 
-/* @k10d cls_105d51fc_new @ 0x10507150
+/* @k10d prime_media_write_client_new @ 0x10507150
  * name: verified (structural evidence: heap_alloc(0x330) when NULL; stores vtable 0x105d51fc; returns param_1)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -520,40 +506,40 @@ bool check_struct_has_nonzero_bytes(int param_1)
  *   VERIFIED: heap_alloc(0x330) when NULL; stores vtable 0x105d51fc; returns param_1
  * @end */
 
-uint32_t * cls_105d51fc_new(uint32_t *param_1)
-
+PrimeMediaWriteClient *prime_media_write_client_new(PrimeMediaWriteClient *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x330), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
-    rtos_msg_task_new((RtosMsgTask *)(param_1 + 2));
-    *param_1 = 0x105d51fc/*ROM*/;
-    param_1[1] = 0x105d5234/*ROM*/;
-    param_1[6] = 0x105d524c/*ROM*/;
-    get_lens_fw_update_status((char *)param_1 + 0x24, 2, 0x34, (vec_ctor_fn)alloc_and_zero_struct_10508a50);
-    param_1[0x23] = 0;
-    param_1[0x24] = 0;
-    dcf_file_info_new((DcfFileInfo *)(param_1 + 0x25));
-    fat_dev_ctx_new((FatDevCtx *)(uintptr_t)((cls_105aae7c *)(param_1 + 0x71)));
-    exif_image_slot_table_new((ExifImageSlotTable *)(uintptr_t)(param_1 + 0xb9));
-    param_1[0xbf] = 0;
-    param_1[0xc0] = 0;
-    param_1[0xc1] = 0;
-    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(param_1 + 0xc2)));
-    param_1[0xc4] = 0;
-    param_1[0xc5] = 0;
-    param_1[0xc6] = 0;
-    *(uint8_t *)(param_1 + 199) = 0;
-    *(uint8_t *)((int)param_1 + 0x31d) = 0;
-    param_1[200] = 0;
-    param_1[0xc9] = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0xca)));
+  if ((self != (PrimeMediaWriteClient *)0x0) ||
+     (self = (PrimeMediaWriteClient *)heap_alloc((void *)sizeof(PrimeMediaWriteClient)),
+      self != (PrimeMediaWriteClient *)0x0)) {
+    subsystem_base_new(&self->base);
+    state_listener_base_new(&self->listener);
+    rtos_msg_task_new(&self->task);
+    self->base.vtable = 0x105d51fc/*ROM*/;
+    self->listener.vtable = 0x105d5234/*ROM*/;
+    self->task.task.vtable = 0x105d524c/*ROM*/;
+    get_lens_fw_update_status((void *)self->slot_bufs, 2, 0x34, (vec_ctor_fn)alloc_and_zero_struct_10508a50);
+    self->active_slot = 0;
+    self->field_0x90 = 0;
+    dcf_file_info_new(&self->dcf_info);
+    fat_dev_ctx_new(&self->fat_ctx);
+    exif_image_slot_table_new(&self->exif_table);
+    self->media_svc_a = (void *)0x0;
+    self->media_svc_b = (void *)0x0;
+    self->media_svc_c = (void *)0x0;
+    rtos_mutex_new(&self->mutex);
+    self->pool_buf_a = (void *)0x0;
+    self->pool_buf_b = (void *)0x0;
+    self->pool_buf_c = (void *)0x0;
+    self->flag_31c = 0;
+    self->flag_31d = 0;
+    self->field_0x320 = 0;
+    self->field_0x324 = 0;
+    rtos_event_flag_new(&self->event_flag);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d51fc_delete @ 0x10507246
+/* @k10d prime_media_write_client_delete @ 0x10507246
  * name: verified (structural evidence: stores vtable 0x105d51fc to *this; heap_free(this) under (param_2 & 1))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -563,36 +549,35 @@ uint32_t * cls_105d51fc_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d51fc to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105d51fc_delete(cls_105d51fc *param_1,uint param_2)
-
+void prime_media_write_client_delete(PrimeMediaWriteClient *self, uint32_t flags)
 {
   uint32_t *puVar1;
   uint32_t auStack_14[2];
-  
+
   puVar1 = (uint32_t *)auStack_14;
-  if (param_1 != (cls_105d51fc *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d51fc/*ROM*/);
-    param_1->field_0x4 = 0x105d5234/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d524c/*ROM*/);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x328), 2);
-    rtos_mutex_delete((RtosMutex *)(void *)&param_1->field_0x308, 2);
-    exif_image_slot_table_delete((ExifImageSlotTable *)(uintptr_t)(&param_1->field_0x2e4),2);
-    fat_dev_ctx_delete((FatDevCtx *)(uintptr_t)((cls_105aae7c *)&param_1->field_0x1c4), 2);
-    dcf_file_info_delete((DcfFileInfo *)&param_1->field_0x94,2);
+  if (self != (PrimeMediaWriteClient *)0x0) {
+    self->base.vtable = 0x105d51fc/*ROM*/;
+    self->listener.vtable = 0x105d5234/*ROM*/;
+    self->task.task.vtable = 0x105d524c/*ROM*/;
+    rtos_event_flag_delete(&self->event_flag, 2);
+    rtos_mutex_delete(&self->mutex, 2);
+    exif_image_slot_table_delete(&self->exif_table, 2);
+    fat_dev_ctx_delete(&self->fat_ctx, 2);
+    dcf_file_info_delete(&self->dcf_info, 2);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown(0x24 + (uint32_t)param_1,0x2,0x34,(void *)free_object_if_flag_set_10508ac0,0);
-    rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    lens_fw_update_teardown((int)(uintptr_t)self->slot_bufs, 0x2, 0x34, (void *)free_object_if_flag_set_10508ac0, 0);
+    rtos_msg_task_delete(&self->task, 0);
+    state_listener_base_delete(&self->listener, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d init_object_with_three_pools @ 0x1050731a
+/* @k10d prime_media_write_client_init @ 0x1050731a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -607,35 +592,34 @@ void cls_105d51fc_delete(cls_105d51fc *param_1,uint param_2)
  *   The specific camera subsystem is not identifiable from the provided callees.
  * @end */
 
-uint32_t init_object_with_three_pools(cls_105d51fc *param_1)
-
+uint32_t prime_media_write_client_init(PrimeMediaWriteClient *self)
 {
   void *pvVar1;
   void *pvVar2;
   uint32_t uVar3;
   uint8_t uStack_9;
-  
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x328), 0);
-  rtos_mutex_create_auto((RtosMutex *)(void *)&param_1->field_0x308, 1, 0x1f);
+
+  rtos_event_flag_create_auto(&self->event_flag, 0);
+  rtos_mutex_create_auto(&self->mutex, 1, 0x1f);
   pvVar1 = (void *)get_system_heap();
   pvVar2 = (void *)return_constant_0x33((uint32_t)(&uStack_9));
-  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1,pvVar2,0);
-  param_1->field_0x310 = uVar3;
+  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1, pvVar2, 0);
+  self->pool_buf_a = (void *)(uintptr_t)uVar3;
   pvVar1 = (void *)get_system_heap();
   pvVar2 = (void *)return_constant_0x5468((uint32_t)(&uStack_9));
-  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1,pvVar2,0);
-  param_1->field_0x314 = uVar3;
+  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1, pvVar2, 0);
+  self->pool_buf_b = (void *)(uintptr_t)uVar3;
   pvVar1 = (void *)get_system_heap();
   pvVar2 = (void *)call_subroutine_and_return_0x2026((uint32_t)(&uStack_9));
-  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1,pvVar2,0);
-  param_1->field_0x318 = uVar3;
-  param_1->field_0x24 = 0;
-  param_1->field_0x58 = 1;
-  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xe,0x1000,4);
+  uVar3 = mempool_get_block((RtosHeapPool *)pvVar1, pvVar2, 0);
+  self->pool_buf_c = (void *)(uintptr_t)uVar3;
+  *(uint32_t *)&self->slot_bufs[0][0] = 0;
+  *(uint32_t *)&self->slot_bufs[1][0] = 1;
+  rtos_task_alloc_and_create(&self->task.task, 0xe, 0x1000, 4);
   return 1;
 }
 
-/* @k10d call_helper_with_constant_args_105073ee @ 0x105073ee
+/* @k10d prime_media_write_client_start @ 0x105073ee
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -648,7 +632,7 @@ uint32_t init_object_with_three_pools(cls_105d51fc *param_1)
  *   pseudocode alone.
  * @end */
 
-uint32_t call_helper_with_constant_args_105073ee(void)
+uint32_t prime_media_write_client_start(void)
 
 {
   void *pvVar1;
@@ -658,26 +642,25 @@ uint32_t call_helper_with_constant_args_105073ee(void)
   return 1;
 }
 
-/* @k10d release_three_heap_blocks @ 0x1050740a
+/* @k10d prime_media_write_client_stop @ 0x1050740a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-void release_three_heap_blocks(cls_105d51fc *param_1)
-
+void prime_media_write_client_stop(PrimeMediaWriteClient *self)
 {
   void *pvVar1;
-  
+
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1,(char*)(param_1) ->field_0x310);
+  mempool_release_block(pvVar1, (char *)self->pool_buf_a);
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1,(char*)(param_1) ->field_0x314);
+  mempool_release_block(pvVar1, (char *)self->pool_buf_b);
   pvVar1 = (void *)get_system_heap();
-  mempool_release_block(pvVar1,(char*)(param_1) ->field_0x318);
+  mempool_release_block(pvVar1, (char *)self->pool_buf_c);
   return;
 }
 
-/* @k10d set_status_flag_by_code @ 0x10507458
+/* @k10d prime_media_write_client_on_event @ 0x10507458
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -692,24 +675,21 @@ void release_three_heap_blocks(cls_105d51fc *param_1)
  *   0x328.
  * @end */
 
-uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
-
+uint32_t prime_media_write_client_on_event(PrimeMediaWriteClient *self, int event_id, int *payload)
 {
   uint32_t *status;
   uint32_t bit;
   int iVar3;
 
-  iVar3 = dispatch_mode_update_request_10507fb0((int)(param_1),(int *)(param_3));
+  iVar3 = dispatch_mode_update_request_10507fb0((int)(uintptr_t)self, payload);
   status = (uint32_t *)0x0;
-  if ((int)param_1->field_0x8c < 2) {
-    status = &param_1->field_0x24 + param_1->field_0x8c * 0xd;
+  if ((int)self->active_slot < 2) {
+    status = (uint32_t *)&self->slot_bufs[self->active_slot][0];
   }
   if ((iVar3 == 0) && (status != (uint32_t *)0x0)) {
     status[0xc] = 0;
   }
-  /* stock: every case jumps into one shared tail with its own bit in r5 (set in the branch delay
-     slot), whether or not the request succeeded; an unknown code returns without raising a flag */
-  switch (param_2) {
+  switch (event_id) {
   case 0x10000: bit = 0x01; break;
   case 0x10002: bit = 0x02; break;
   case 0x10003: bit = 0x04; break;
@@ -722,11 +702,11 @@ uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
   if ((iVar3 != 0) && (status != (uint32_t *)0x0)) {
     status[0xc] |= bit;
   }
-  rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x328), bit);
+  rtos_event_flag_set(&self->event_flag, bit);
   return 0;
 }
 
-/* @k10d dispatch_event_by_type_105076d8 @ 0x105076d8
+/* @k10d prime_media_write_client_dispatch @ 0x105076d8
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -744,20 +724,19 @@ uint32_t set_status_flag_by_code(cls_105d51fc *param_1,int param_2,int *param_3)
 /* WARNING: Instruction at (ram,0x10507704) overlaps instruction at (ram,0x10507702)
     */
 
-void dispatch_event_by_type_105076d8(cls_105d51fc *param_1,int *param_2)
-
+void prime_media_write_client_dispatch(PrimeMediaWriteClient *self, int *param_2)
 {
   bool bVar1;
   bool bVar2;
   void *pvVar3;
   int iVar4;
   int iVar5;
-  
-  if ((param_1->field_0x31c == '\0') && (param_1->field_0x31d == '\0')) {
+
+  if ((self->flag_31c == 0) && (self->flag_31d == 0)) {
     if (param_2[2] == 0x800001) {
       iVar5 = param_2[1];
       if (iVar5 != 0) {
-        process_four_parameter_blocks((int)(param_1),(int *)(iVar5));
+        process_four_parameter_blocks((int)(uintptr_t)self,(int *)(iVar5));
         if ((*(char *)(iVar5 + 8) == '\0') && (*(char *)(iVar5 + 9) == '\0')) {
           bVar1 = false;
         }
@@ -771,10 +750,10 @@ void dispatch_event_by_type_105076d8(cls_105d51fc *param_1,int *param_2)
           bVar2 = true;
         }
         if (bVar1) {
-          init_entry_and_dispatch((int)(param_1),(int)(0));
+          init_entry_and_dispatch((int)(uintptr_t)self,(int)(0));
         }
         if (bVar2) {
-          init_entry_and_dispatch((int)(param_1),(int)(1));
+          init_entry_and_dispatch((int)(uintptr_t)self,(int)(1));
         }
       }
       iVar5 = *(int *)*param_2;
@@ -783,7 +762,7 @@ void dispatch_event_by_type_105076d8(cls_105d51fc *param_1,int *param_2)
     else {
       if (param_2[2] == 0x800002) {
         if (param_2[1] != 0) {
-          invoke_object_method_chain((int)(param_1),(uint32_t *)param_2[1]);
+          invoke_object_method_chain((int)(uintptr_t)self,(uint32_t *)param_2[1]);
         }
         iVar5 = *(int *)*param_2;
         (((vtbl_entry*)(iVar5))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar5))[2].adj,0x800002,param_2[3]);
@@ -793,15 +772,15 @@ void dispatch_event_by_type_105076d8(cls_105d51fc *param_1,int *param_2)
         if (param_2[2] != 0x800004) {
           return;
         }
-        iVar4 = update_subobject_state((int)(param_1),(int)(param_2[1]));
-        init_entry_and_dispatch((int)(param_1),(int)(param_2[1]));
+        iVar4 = update_subobject_state((int)(uintptr_t)self,(int)(param_2[1]));
+        init_entry_and_dispatch((int)(uintptr_t)self,(int)(param_2[1]));
         iVar5 = *(int *)*param_2;
         (((vtbl_entry*)(iVar5))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar5))[2].adj,0x800004,iVar4 != 0);
         return;
       }
       pvVar3 = (void *)get_or_init_singleton_object_1051d40e();
       update_camera_state_flags(pvVar3,0xf,3);
-      init_entry_and_dispatch((int)(param_1),(int)(param_2[1]));
+      init_entry_and_dispatch((int)(uintptr_t)self,(int)(param_2[1]));
       iVar5 = *(int *)*param_2;
       (((vtbl_entry*)(iVar5))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar5))[2].adj,0x800003,0);
     }
@@ -1905,7 +1884,7 @@ void zero_initialize_0x30_struct(uint32_t *param_1)
   return;
 }
 
-/* @k10d cls_105d5300_new @ 0x10508c4a
+/* @k10d prime_jpeg_client_new @ 0x10508c4a
  * name: verified (structural evidence: heap_alloc(0x34) when NULL; stores vtable 0x105d5300; returns param_1)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -1915,25 +1894,25 @@ void zero_initialize_0x30_struct(uint32_t *param_1)
  *   VERIFIED: heap_alloc(0x34) when NULL; stores vtable 0x105d5300; returns param_1
  * @end */
 
-uint32_t * cls_105d5300_new(uint32_t *param_1)
-
+PrimeJpegCodecClient *prime_jpeg_client_new(PrimeJpegCodecClient *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x34), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
-    rtos_msg_task_new((RtosMsgTask *)((param_1 + 2)));
-    *param_1 = 0x105d5300/*ROM*/;
-    param_1[1] = 0x105d5338/*ROM*/;
-    param_1[6] = 0x105d5350/*ROM*/;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 0xb))));
+  if ((self != (PrimeJpegCodecClient *)0x0) ||
+     (self = (PrimeJpegCodecClient *)heap_alloc((void *)sizeof(PrimeJpegCodecClient)),
+      self != (PrimeJpegCodecClient *)0x0)) {
+    subsystem_base_new(&self->base);
+    state_listener_base_new(&self->listener);
+    rtos_msg_task_new(&self->task);
+    self->base.vtable = 0x105d5300/*ROM*/;
+    self->listener.vtable = 0x105d5338/*ROM*/;
+    self->task.task.vtable = 0x105d5350/*ROM*/;
+    self->imgp_sched = (ImgpEngineScheduler *)0x0;
+    self->rescon_sched = (void *)0x0;
+    rtos_event_flag_new(&self->event_flag);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d5300_delete @ 0x10508cc0
+/* @k10d prime_jpeg_client_delete @ 0x10508cc0
  * name: verified (structural evidence: stores vtable 0x105d5300 to *this; heap_free(this) under (param_2 & 1))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -1943,25 +1922,24 @@ uint32_t * cls_105d5300_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d5300 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105d5300_delete(cls_105d5300 *param_1,uint param_2)
-
+void prime_jpeg_client_delete(PrimeJpegCodecClient *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d5300 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d5300/*ROM*/);
-    param_1->field_0x4 = 0x105d5338/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d5350/*ROM*/);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x2c), 2);
-    rtos_msg_task_delete((RtosMsgTask *)(&param_1->base_105a2b50),0);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeJpegCodecClient *)0x0) {
+    self->base.vtable = 0x105d5300/*ROM*/;
+    self->listener.vtable = 0x105d5338/*ROM*/;
+    self->task.task.vtable = 0x105d5350/*ROM*/;
+    rtos_event_flag_delete(&self->event_flag, 2);
+    rtos_msg_task_delete(&self->task, 0);
+    state_listener_base_delete(&self->listener, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d init_object_with_two_helpers_10508d34 @ 0x10508d34
+/* @k10d prime_jpeg_client_init @ 0x10508d34
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -1974,20 +1952,19 @@ void cls_105d5300_delete(cls_105d5300 *param_1,uint param_2)
  *   named, so the specific subsystem is unknown.
  * @end */
 
-uint32_t init_object_with_two_helpers_10508d34(cls_105d5300 *param_1)
-
+uint32_t prime_jpeg_client_init(PrimeJpegCodecClient *self)
 {
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x2c), 0);
-  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2b50.base_105a2c1c),0xf,0x1000,4);
+  rtos_event_flag_create_auto(&self->event_flag, 0);
+  rtos_task_alloc_and_create(&self->task.task, 0xf, 0x1000, 4);
   return 1;
 }
 
-/* @k10d FUN_10508d64 @ 0x10508d64
+/* @k10d prime_jpeg_client_start @ 0x10508d64
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-uint32_t FUN_10508d64(void)
+uint32_t prime_jpeg_client_start(void)
 
 {
   void *pvVar1;
@@ -1997,37 +1974,36 @@ uint32_t FUN_10508d64(void)
   return 1;
 }
 
-/* @k10d empty_stub_10508d80 @ 0x10508d80
+/* @k10d prime_jpeg_client_stop_noop @ 0x10508d80
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
  * unit: 269_display_channel_manager (address-natural: after FUN_10508d64 0x10508d64)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10508d80(uint32_t param_1)
+uint32_t prime_jpeg_client_stop_noop(uint32_t self_raw)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self_raw;
 }
 
-/* @k10d set_flag_on_two_event_ids_10508d82 @ 0x10508d82
+/* @k10d prime_jpeg_client_on_event @ 0x10508d82
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-uint32_t set_flag_on_two_event_ids_10508d82(cls_105d5300 *param_1,int param_2)
-
+uint32_t prime_jpeg_client_on_event(PrimeJpegCodecClient *self, int event_id)
 {
-  if (param_2 == 0x400001) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x2c), 0x1);
+  if (event_id == 0x400001) {
+    rtos_event_flag_set(&self->event_flag, 0x1);
   }
-  if (param_2 == 0x300002) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x2c), 0x1);
+  if (event_id == 0x300002) {
+    rtos_event_flag_set(&self->event_flag, 0x1);
   }
   return 0;
 }
 
-/* @k10d dispatch_event_900001 @ 0x10508dc2
+/* @k10d prime_jpeg_client_dispatch @ 0x10508dc2
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2046,7 +2022,7 @@ uint32_t set_flag_on_two_event_ids_10508d82(cls_105d5300 *param_1,int param_2)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
+void prime_jpeg_client_dispatch(PrimeJpegCodecClient *self, int *param_2)
 
 {
   struct {
@@ -2149,12 +2125,12 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         _cfg_b4.uStack_a2 = *(uint16_t *)(piVar6 + 6);
         _cfg_b4.uStack_a0 = *(uint16_t *)((int)piVar5 + 0x16);
         _cfg_b4.uStack_9e = *(uint16_t *)(piVar5 + 6);
-        puVar2 = &param_1->field_0x2c;
+        puVar2 = (uint32_t *)&self->event_flag;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        imgp_sched_a_blit_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),&param_1->field_0x4,&_cfg_b4.iStack_b4);
+        imgp_sched_a_blit_start(self->imgp_sched,&self->listener,&_cfg_b4.iStack_b4);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
+        imgp_sched_a_stop(self->imgp_sched);
         bVar1 = false;
       }
       else {
@@ -2183,12 +2159,12 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         _cfg_b4.uStack_7e = *(uint16_t *)((int)piVar5 + 0x16);
         _cfg_b4.uStack_7c = *(uint16_t *)(piVar5 + 6);
         _cfg_b4.uStack_7a = *(uint16_t *)(puVar7 + 2);
-        puVar2 = &param_1->field_0x2c;
+        puVar2 = (uint32_t *)&self->event_flag;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_9c);
+        prime_rescon_sched_start_resize((PrimeResconSched *)self->rescon_sched,1,&self->listener,&_cfg_b4.uStack_9c);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)self->rescon_sched,1);
         bVar1 = true;
       }
       if ((bVar1) || (*piVar6 != *piVar5)) {
@@ -2244,20 +2220,20 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         if ((*piVar6 == 2) && ((*(ushort *)(piVar6 + 6) & 1) != 0)) {
           _cfg_b4.uStack_1b = 1;
         }
-        puVar2 = &param_1->field_0x2c;
+        puVar2 = (uint32_t *)&self->event_flag;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_48);
+        prime_rescon_sched_start_resize((PrimeResconSched *)self->rescon_sched,1,&self->listener,&_cfg_b4.uStack_48);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)self->rescon_sched,1);
         _cfg_b4.iStack_44 = piVar6[3];
         _cfg_b4.iStack_38 = piVar5[3];
         _cfg_b4.uStack_26 = *(uint16_t *)(puVar7 + 3);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1,&param_1->field_0x4,&_cfg_b4.uStack_48);
+        prime_rescon_sched_start_resize((PrimeResconSched *)self->rescon_sched,1,&self->listener,&_cfg_b4.uStack_48);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)param_1->field_0x28,1);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)self->rescon_sched,1);
       }
       else {
         _cfg_b4.iStack_60 = piVar6[2];
@@ -2285,19 +2261,19 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
         else {
           _cfg_b4.uStack_4a = (uint16_t)((int)(uint)*(ushort *)(piVar5 + 6) >> 1);
         }
-        puVar7 = &param_1->field_0x2c;
+        puVar7 = (uint32_t *)&self->event_flag;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
-        imgp_sched_a_blit_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),&param_1->field_0x4,&_cfg_b4.iStack_60);
+        imgp_sched_a_blit_start(self->imgp_sched,&self->listener,&_cfg_b4.iStack_60);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
-        imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
+        imgp_sched_a_stop(self->imgp_sched);
         _cfg_b4.iStack_60 = piVar6[3];
         _cfg_b4.iStack_5c = piVar5[3];
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
-        imgp_sched_a_blit_start((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24),&param_1->field_0x4,&_cfg_b4.iStack_60);
+        imgp_sched_a_blit_start(self->imgp_sched,&self->listener,&_cfg_b4.iStack_60);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 1, (uint32_t *)(void *)(&_cfg_b4.uStack_c), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 1);
-        imgp_sched_a_stop((ImgpEngineScheduler *)(uintptr_t)(param_1->field_0x24));
+        imgp_sched_a_stop(self->imgp_sched);
       }
       iVar8 = *(int *)*param_2;
       (((vtbl_entry*)(iVar8))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar8))[2].adj,0x900001,param_2[3]);
@@ -2309,7 +2285,7 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
   return;
 }
 
-/* @k10d cls_105d5370_new @ 0x1050936e
+/* @k10d prime_disp_timing_cfg_new @ 0x1050936e
  * name: verified (structural evidence: heap_alloc(0x1c) when NULL; stores vtable 0x105d5370; returns param_1)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2319,30 +2295,30 @@ void dispatch_event_900001(cls_105d5300 *param_1,int *param_2)
  *   VERIFIED: heap_alloc(0x1c) when NULL; stores vtable 0x105d5370; returns param_1
  * @end */
 
-uint32_t * cls_105d5370_new(uint32_t *param_1)
-
+PrimeDispTimingCfg *prime_disp_timing_cfg_new(PrimeDispTimingCfg *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x1c), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    *param_1 = 0x105d5370/*ROM*/;
-    *(uint8_t *)(param_1 + 1) = 0;
-    *(uint8_t *)((int)param_1 + 5) = 0;
-    *(uint8_t *)((int)param_1 + 6) = 0;
-    *(uint16_t *)(param_1 + 2) = 0;
-    *(uint16_t *)((int)param_1 + 10) = 0;
-    *(uint16_t *)(param_1 + 3) = 0;
-    *(uint16_t *)((int)param_1 + 0xe) = 0;
-    *(uint16_t *)(param_1 + 4) = 0;
-    *(uint8_t *)((int)param_1 + 0x12) = 1;
-    *(uint16_t *)(param_1 + 5) = 0;
-    *(uint16_t *)((int)param_1 + 0x16) = 0;
-    param_1[6] = 0;
+  if ((self != (PrimeDispTimingCfg *)0x0) ||
+     (self = (PrimeDispTimingCfg *)heap_alloc((void *)sizeof(PrimeDispTimingCfg)),
+      self != (PrimeDispTimingCfg *)0x0)) {
+    subsystem_base_new(&self->base);
+    self->base.vtable = 0x105d5370/*ROM*/;
+    self->cfg_b0 = 0;
+    self->cfg_b1 = 0;
+    self->cfg_b2 = 0;
+    self->cfg_h0 = 0;
+    self->cfg_h1 = 0;
+    self->cfg_h2 = 0;
+    self->cfg_h3 = 0;
+    self->cfg_h4 = 0;
+    self->active_flag = 1;
+    self->cfg_h5 = 0;
+    self->cfg_h6 = 0;
+    self->ccd_ch_regs = (void *)0x0;
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d5370_delete @ 0x105093dc
+/* @k10d prime_disp_timing_cfg_delete @ 0x105093dc
  * name: verified (structural evidence: stores vtable 0x105d5370 to *this; heap_free(this) under (param_2 & 1))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2352,20 +2328,19 @@ uint32_t * cls_105d5370_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d5370 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105d5370_delete(cls_105d5370 *param_1,uint param_2)
-
+void prime_disp_timing_cfg_delete(PrimeDispTimingCfg *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d5370 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d5370/*ROM*/);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeDispTimingCfg *)0x0) {
+    self->base.vtable = 0x105d5370/*ROM*/;
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d store_offset_from_helper @ 0x10509412
+/* @k10d prime_disp_timing_cfg_init @ 0x10509412
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2380,19 +2355,18 @@ void cls_105d5370_delete(cls_105d5370 *param_1,uint param_2)
  *   described mechanically.
  * @end */
 
-uint32_t store_offset_from_helper(cls_105d5370 *param_1)
-
+uint32_t prime_disp_timing_cfg_init(PrimeDispTimingCfg *self)
 {
-  void *pvVar1;
-  int iVar2;
-  
-  pvVar1 = (void *)service_registry_get_instance();
-  iVar2 = service_registry_lookup(pvVar1,0xc1);
-  param_1->field_0x18 = iVar2 + 0x14;
+  void *reg;
+  int base;
+
+  reg = (void *)service_registry_get_instance();
+  base = service_registry_lookup(reg, 0xc1);
+  self->ccd_ch_regs = (void *)(uintptr_t)(base + 0x14);
   return 1;
 }
 
-/* @k10d release_object_resource @ 0x1050943a
+/* @k10d prime_disp_timing_cfg_start @ 0x1050943a
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2406,33 +2380,32 @@ uint32_t store_offset_from_helper(cls_105d5370 *param_1)
  *   performing final cleanup or deallocation. The function always returns 1.
  * @end */
 
-uint32_t release_object_resource(cls_105d5370 *param_1)
-
+uint32_t prime_disp_timing_cfg_start(PrimeDispTimingCfg *self)
 {
-  int iVar1;
-  
-  iVar1 = prime_ccd_ch_op_4562((void *)param_1->field_0x18);
-  if (iVar1 != 0) {
-    set_bit15_of_first_word((uint32_t *)(param_1->field_0x18),0);
+  int active;
+
+  active = prime_ccd_ch_op_4562(self->ccd_ch_regs);
+  if (active != 0) {
+    set_bit15_of_first_word((uint32_t *)self->ccd_ch_regs, 0);
   }
-  prime_ccd_ch_reg_110_4cc8((void *)param_1->field_0x18,0,0);
+  prime_ccd_ch_reg_110_4cc8(self->ccd_ch_regs, 0, 0);
   return 1;
 }
 
-/* @k10d empty_stub_10509476 @ 0x10509476
+/* @k10d prime_disp_timing_cfg_stop_noop @ 0x10509476
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
  * unit: 269_display_channel_manager (address-natural: after release_object_resource 0x1050943a)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10509476(uint32_t param_1)
+uint32_t prime_disp_timing_cfg_stop_noop(uint32_t self_raw)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self_raw;
 }
 
-/* @k10d call_helper_when_second_arg_zero @ 0x10509478
+/* @k10d prime_disp_timing_cfg_apply_if_zero @ 0x10509478
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2443,16 +2416,15 @@ uint32_t empty_stub_10509476(uint32_t param_1)
  *   effects. The role of the callee is unknown.
  * @end */
 
-void call_helper_when_second_arg_zero(int param_1,int param_2)
-
+void prime_disp_timing_cfg_apply_if_zero(PrimeDispTimingCfg *self, int flag)
 {
-  if (param_2 == 0) {
-    write_twelve_bytes_to_mmio_block(param_1,(char *)(param_1 + 4));
+  if (flag == 0) {
+    prime_disp_timing_cfg_write_regs(self, &self->cfg_b0);
   }
   return;
 }
 
-/* @k10d call_helper_with_offset_0x18_10509488 @ 0x10509488
+/* @k10d prime_disp_timing_cfg_enable @ 0x10509488
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2465,14 +2437,13 @@ void call_helper_when_second_arg_zero(int param_1,int param_2)
  *   determined.
  * @end */
 
-void call_helper_with_offset_0x18_10509488(int param_1)
-
+void prime_disp_timing_cfg_enable(PrimeDispTimingCfg *self)
 {
-  prime_ccd_ch_reg_110_4cc8((int *)(*(uint32_t *)(param_1 + 0x18)),1,0);
+  prime_ccd_ch_reg_110_4cc8((int *)self->ccd_ch_regs, 1, 0);
   return;
 }
 
-/* @k10d call_helper_with_offset_0x18_1050949e @ 0x1050949e
+/* @k10d prime_disp_timing_cfg_disable @ 0x1050949e
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2485,37 +2456,35 @@ void call_helper_with_offset_0x18_10509488(int param_1)
  *   pseudocode.
  * @end */
 
-void call_helper_with_offset_0x18_1050949e(int param_1,uint32_t param_2)
-
+void prime_disp_timing_cfg_disable(PrimeDispTimingCfg *self, uint32_t arg)
 {
-  prime_ccd_ch_reg_110_4cc8((int *)(*(uint32_t *)(param_1 + 0x18)),(int)(0),(int)(param_2));
+  prime_ccd_ch_reg_110_4cc8((int *)self->ccd_ch_regs, 0, (int)arg);
   return;
 }
 
-/* @k10d write_twelve_bytes_to_mmio_block @ 0x105094b4
+/* @k10d prime_disp_timing_cfg_write_regs @ 0x105094b4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-void write_twelve_bytes_to_mmio_block(int param_1,uint8_t *param_2)
-
+void prime_disp_timing_cfg_write_regs(PrimeDispTimingCfg *self, uint8_t *param_2)
 {
-  prime_ccd_ch_reg_110_4d22((int *)(*(uint32_t *)(param_1 + 0x18)), (int)(*param_2));
-  prime_ccd_ch_reg_110_4daa((int *)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[1]));
-  prime_ccd_ch_reg_110_4dee((int *)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[2]));
-  prime_ccd_ch_reg_110_4e32((int *)(*(uint32_t *)(param_1 + 0x18)), (int)(0));
-  prime_ccd_ch_reg_112_4ea2((int *)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 4)));
-  prime_ccd_ch_reg_114_4ec4((int *)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 6)));
-  prime_ccd_ch_reg_116_4ee6((int *)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 8)));
-  prime_ccd_ch_reg_118_4f08((int *)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 10)));
-  prime_ccd_ch_reg_110_4e76((int *)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 0xc)));
-  prime_ccd_ch_reg_110_4d66((int *)(*(uint32_t *)(param_1 + 0x18)), (int)(param_2[0xe]));
-  prime_ccd_ch_reg_11a_4f2a((int *)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 0x10)));
-  prime_ccd_ch_reg_11c_4f4c((int *)(*(uint32_t *)(param_1 + 0x18)), (ushort)(*(uint16_t *)(param_2 + 0x12)));
+  prime_ccd_ch_reg_110_4d22((int *)self->ccd_ch_regs, (int)(*param_2));
+  prime_ccd_ch_reg_110_4daa((int *)self->ccd_ch_regs, (int)(param_2[1]));
+  prime_ccd_ch_reg_110_4dee((int *)self->ccd_ch_regs, (int)(param_2[2]));
+  prime_ccd_ch_reg_110_4e32((int *)self->ccd_ch_regs, 0);
+  prime_ccd_ch_reg_112_4ea2((int *)self->ccd_ch_regs, (ushort)(*(uint16_t *)(param_2 + 4)));
+  prime_ccd_ch_reg_114_4ec4((int *)self->ccd_ch_regs, (ushort)(*(uint16_t *)(param_2 + 6)));
+  prime_ccd_ch_reg_116_4ee6((int *)self->ccd_ch_regs, (ushort)(*(uint16_t *)(param_2 + 8)));
+  prime_ccd_ch_reg_118_4f08((int *)self->ccd_ch_regs, (ushort)(*(uint16_t *)(param_2 + 10)));
+  prime_ccd_ch_reg_110_4e76((int *)self->ccd_ch_regs, (ushort)(*(uint16_t *)(param_2 + 0xc)));
+  prime_ccd_ch_reg_110_4d66((int *)self->ccd_ch_regs, (int)(param_2[0xe]));
+  prime_ccd_ch_reg_11a_4f2a((int *)self->ccd_ch_regs, (ushort)(*(uint16_t *)(param_2 + 0x10)));
+  prime_ccd_ch_reg_11c_4f4c((int *)self->ccd_ch_regs, (ushort)(*(uint16_t *)(param_2 + 0x12)));
   return;
 }
 
-/* @k10d cls_105d5398_new @ 0x1050957e
+/* @k10d prime_grid_dma_helper_new @ 0x1050957e
  * name: verified (structural evidence: heap_alloc(0x4) when NULL; stores vtable 0x105d5398; returns param_1)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2525,18 +2494,18 @@ void write_twelve_bytes_to_mmio_block(int param_1,uint8_t *param_2)
  *   VERIFIED: heap_alloc(0x4) when NULL; stores vtable 0x105d5398; returns param_1
  * @end */
 
-uint32_t * cls_105d5398_new(uint32_t *param_1)
-
+PrimeGridDmaHelper *prime_grid_dma_helper_new(PrimeGridDmaHelper *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)4), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    *param_1 = 0x105d5398/*ROM*/;
+  if ((self != (PrimeGridDmaHelper *)0x0) ||
+     (self = (PrimeGridDmaHelper *)heap_alloc((void *)sizeof(PrimeGridDmaHelper)),
+      self != (PrimeGridDmaHelper *)0x0)) {
+    subsystem_base_new(&self->base);
+    self->base.vtable = 0x105d5398/*ROM*/;
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d5398_delete @ 0x105095b2
+/* @k10d prime_grid_dma_helper_delete @ 0x105095b2
  * name: verified (structural evidence: stores vtable 0x105d5398 to *this; heap_free(this) under (param_2 & 1))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2546,31 +2515,30 @@ uint32_t * cls_105d5398_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d5398 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105d5398_delete(cls_105d5398 *param_1,uint param_2)
-
+void prime_grid_dma_helper_delete(PrimeGridDmaHelper *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d5398 *)0x0) {
-    param_1->field_0x0 = (uint32_t)0x105d5398/*ROM*/;
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeGridDmaHelper *)0x0) {
+    self->base.vtable = 0x105d5398/*ROM*/;
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d return_constant_one_105095e8 @ 0x105095e8
+/* @k10d prime_grid_dma_helper_init @ 0x105095e8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-uint32_t return_constant_one_105095e8(void)
+uint32_t prime_grid_dma_helper_init(void)
 
 {
   return 1;
 }
 
-/* @k10d return_true_stub_105095ec @ 0x105095ec
+/* @k10d prime_grid_dma_helper_start @ 0x105095ec
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -2581,23 +2549,23 @@ uint32_t return_constant_one_105095e8(void)
  *   not determinable from the code alone.
  * @end */
 
-uint32_t return_true_stub_105095ec(void)
+uint32_t prime_grid_dma_helper_start(void)
 
 {
   return 1;
 }
 
-/* @k10d empty_stub_105095f0 @ 0x105095f0
+/* @k10d prime_grid_dma_helper_stop_noop @ 0x105095f0
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
  * unit: 269_display_channel_manager (address-natural: after return_true_stub_105095ec 0x105095ec)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_105095f0(uint32_t param_1)
+uint32_t prime_grid_dma_helper_stop_noop(uint32_t self_raw)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self_raw;
 }
 
 /* @k10d FUN_105095f2 @ 0x105095f2
@@ -3353,7 +3321,7 @@ void reset_six_config_slots(cls_105d5428 *param_1)
   return;
 }
 
-/* @k10d cls_105d5470_new @ 0x1050a8fc
+/* @k10d prime_raw_dev_client_new @ 0x1050a8fc
  * name: verified (structural evidence: heap_alloc(0x30) when NULL; stores vtable 0x105d5470; returns param_1)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -3363,24 +3331,24 @@ void reset_six_config_slots(cls_105d5428 *param_1)
  *   VERIFIED: heap_alloc(0x30) when NULL; stores vtable 0x105d5470; returns param_1
  * @end */
 
-uint32_t * cls_105d5470_new(uint32_t *param_1)
-
+PrimeRawDevClient *prime_raw_dev_client_new(PrimeRawDevClient *self)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x30), param_1 != (uint32_t *)0x0)) {
-    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 1));
-    rtos_msg_task_new((RtosMsgTask *)((param_1 + 2)));
-    *param_1 = 0x105d5470/*ROM*/;
-    param_1[1] = 0x105d54a8/*ROM*/;
-    param_1[6] = 0x105d54c0/*ROM*/;
-    param_1[9] = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)((param_1 + 10))));
+  if ((self != (PrimeRawDevClient *)0x0) ||
+     (self = (PrimeRawDevClient *)heap_alloc((void *)sizeof(PrimeRawDevClient)),
+      self != (PrimeRawDevClient *)0x0)) {
+    subsystem_base_new(&self->base);
+    state_listener_base_new(&self->listener);
+    rtos_msg_task_new(&self->task);
+    self->base.vtable = 0x105d5470/*ROM*/;
+    self->listener.vtable = 0x105d54a8/*ROM*/;
+    self->task.task.vtable = 0x105d54c0/*ROM*/;
+    self->rescon_sched = (void *)0x0;
+    rtos_event_flag_new(&self->event_flag);
   }
-  return param_1;
+  return self;
 }
 
-/* @k10d cls_105d5470_delete @ 0x1050a96e
+/* @k10d prime_raw_dev_client_delete @ 0x1050a96e
  * name: verified (structural evidence: stores vtable 0x105d5470 to *this; heap_free(this) under (param_2 & 1))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -3390,25 +3358,24 @@ uint32_t * cls_105d5470_new(uint32_t *param_1)
  *   VERIFIED: stores vtable 0x105d5470 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105d5470_delete(cls_105d5470 *param_1,uint param_2)
-
+void prime_raw_dev_client_delete(PrimeRawDevClient *self, uint32_t flags)
 {
-  if (param_1 != (cls_105d5470 *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x105d5470/*ROM*/);
-    param_1->field_0x4 = 0x105d54a8/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[4] = (uint32_t)((void *)0x105d54c0/*ROM*/);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x28), 2);
-    rtos_msg_task_delete((RtosMsgTask *)&param_1->field_0x8,0);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (PrimeRawDevClient *)0x0) {
+    self->base.vtable = 0x105d5470/*ROM*/;
+    self->listener.vtable = 0x105d54a8/*ROM*/;
+    self->task.task.vtable = 0x105d54c0/*ROM*/;
+    rtos_event_flag_delete(&self->event_flag, 2);
+    rtos_msg_task_delete(&self->task, 0);
+    state_listener_base_delete(&self->listener, 0);
+    subsystem_base_delete(&self->base, 0);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
 }
 
-/* @k10d init_object_with_two_helpers_1050a9e2 @ 0x1050a9e2
+/* @k10d prime_raw_dev_client_init @ 0x1050a9e2
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -3422,20 +3389,19 @@ void cls_105d5470_delete(cls_105d5470 *param_1,uint param_2)
  *   information.
  * @end */
 
-uint32_t init_object_with_two_helpers_1050a9e2(cls_105d5470 *param_1)
-
+uint32_t prime_raw_dev_client_init(PrimeRawDevClient *self)
 {
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x28), 0);
-  rtos_task_alloc_and_create((RtosTask *)&param_1->field_0x8,0x10,0x1000,4);
+  rtos_event_flag_create_auto(&self->event_flag, 0);
+  rtos_task_alloc_and_create(&self->task.task, 0x10, 0x1000, 4);
   return 1;
 }
 
-/* @k10d virtual_slot3_set_flag_19 @ 0x1050aa12
+/* @k10d prime_raw_dev_client_start @ 0x1050aa12
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-uint32_t virtual_slot3_set_flag_19(void)
+uint32_t prime_raw_dev_client_start(void)
 
 {
   void *pvVar1;
@@ -3445,37 +3411,36 @@ uint32_t virtual_slot3_set_flag_19(void)
   return 1;
 }
 
-/* @k10d empty_stub_1050aa2e @ 0x1050aa2e
+/* @k10d prime_raw_dev_client_stop_noop @ 0x1050aa2e
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
  * unit: 269_display_channel_manager (address-natural: after virtual_slot3_set_flag_19 0x1050aa12)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1050aa2e(uint32_t param_1)
+uint32_t prime_raw_dev_client_stop_noop(uint32_t self_raw)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
-  return (uint32_t)param_1;
+  return self_raw;
 }
 
-/* @k10d set_flag_on_two_event_ids_1050aa30 @ 0x1050aa30
+/* @k10d prime_raw_dev_client_on_event @ 0x1050aa30
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-uint32_t set_flag_on_two_event_ids_1050aa30(cls_105d5470 *param_1,int param_2)
-
+uint32_t prime_raw_dev_client_on_event(PrimeRawDevClient *self, int event_id)
 {
-  if (param_2 == 0x300001) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x28), 0x1);
+  if (event_id == 0x300001) {
+    rtos_event_flag_set(&self->event_flag, 0x1);
   }
-  if (param_2 == 0x300002) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((void *)&param_1->field_0x28), 0x2);
+  if (event_id == 0x300002) {
+    rtos_event_flag_set(&self->event_flag, 0x2);
   }
   return 0;
 }
 
-/* @k10d dispatch_virtual_event_with_guard @ 0x1050aa70
+/* @k10d prime_raw_dev_client_dispatch @ 0x1050aa70
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * purpose:
@@ -3492,22 +3457,21 @@ uint32_t set_flag_on_two_event_ids_1050aa30(cls_105d5470 *param_1,int param_2)
  *   callees.
  * @end */
 
-void dispatch_virtual_event_with_guard(cls_105d5470 *param_1,int *param_2)
-
+void prime_raw_dev_client_dispatch(PrimeRawDevClient *self, int *param_2)
 {
   void *pvVar1;
   int iVar2;
-  
+
   if (param_2 != (int *)0x0) {
     if (param_2[2] == 0x1130001) {
       pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
-      update_camera_state_flags(pvVar1,0x13,1);
-      process_exposure_parameter_update((int)(param_1),(int *)(param_2[1]));
+      update_camera_state_flags(pvVar1, 0x13, 1);
+      process_exposure_parameter_update((int)(uintptr_t)self, (int *)(param_2[1]));
       iVar2 = *(int *)*param_2;
-      (((vtbl_entry*)(iVar2))[2].fn)(*param_2 + (int)((vtbl_entry*)(iVar2))[2].adj,0x1130001,param_2[3]);
+      (((vtbl_entry *)(iVar2))[2].fn)(*param_2 + (int)((vtbl_entry *)(iVar2))[2].adj, 0x1130001, param_2[3]);
     }
     pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
-    update_camera_state_flags(pvVar1,0x13,0);
+    update_camera_state_flags(pvVar1, 0x13, 0);
   }
   return;
 }

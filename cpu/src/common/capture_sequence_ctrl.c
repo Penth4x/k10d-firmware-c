@@ -2,6 +2,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_pipeline_clients.h"
+#include "display_channel_manager.h"
 #include "playback_disp_state_ctrl.h"
 #include "spi_context_ops.h"
 #include "prime_ccd_dma_driver.h"

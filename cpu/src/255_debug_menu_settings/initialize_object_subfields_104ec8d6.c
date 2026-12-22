@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 
 uint32_t initialize_object_subfields_104ec8d6(cls_105c2b6c *param_1,uint32_t param_2)
 

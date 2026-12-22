@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "playback_disp_state_ctrl.h"
 #include "spi_context_ops.h"
 #include "object_base.h"

@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "ui_screen_base.h"
 
 void configure_menu_items_by_mode(void *param_1)

@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 
 uint32_t invoke_subobject_slot_two(cls_105c2b6c *param_1,uint32_t param_2)
 

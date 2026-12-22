@@ -11,6 +11,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_metering_sensor_ops.h"
+#include "display_channel_manager.h"
 #include "prime_sensor_readout_ctrl.h"
 
 cls_1059e4d0 * cls_1059e4d0_new(cls_1059e4d0 *param_1)

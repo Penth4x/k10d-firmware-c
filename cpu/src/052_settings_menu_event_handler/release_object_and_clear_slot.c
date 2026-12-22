@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "rtos_alarm.h"
 
 void release_object_and_clear_slot(cls_10594c54 *param_1)

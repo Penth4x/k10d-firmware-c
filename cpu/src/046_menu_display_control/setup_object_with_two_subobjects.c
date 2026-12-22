@@ -17,6 +17,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "gui_box.h"
 
 /* WARNING: Instruction at (ram,0x103a6cfc) overlaps instruction at (ram,0x103a6cfa)

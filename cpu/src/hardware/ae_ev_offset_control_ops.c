@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "prime_pipeline_clients.h"
+#include "display_channel_manager.h"
 #include "imgp_engine_scheduler.h"
 #include "prime_sys_irq_driver.h"
 #include "prime_isp_sub_20cc_driver.h"
@@ -536,10 +537,10 @@ void aeev_build_and_send_event_packet_104f83ee(int param_1,uint32_t param_2,uint
   _cfg_34.uStack_20 = param_3;
   _cfg_34.uStack_1c = param_2;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  apply_param_struct_to_object((int)(*(uint32_t *)(param_1 + 0x2c)),(char *)(param_1 + 4),(int *)(&_cfg_34.uStack_34));
+  prime_resize_dma_sched_start_job((PrimeResizeDmaSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)),(char *)(param_1 + 4),(int *)(&_cfg_34.uStack_34));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)(&_cfg_34.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  reset_object_three_fields(*(uint32_t *)(param_1 + 0x2c));
+  prime_resize_dma_sched_stop_job((PrimeResizeDmaSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)));
   return;
 }
 
@@ -741,10 +742,10 @@ void aeev_build_and_send_param_block(int param_1,uint32_t *param_2)
   _cfg_34.uStack_10 = param_2[9];
   puVar2 = (uint32_t *)(param_1 + 0x2c);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-  apply_param_struct_to_object((int)(*(uint32_t *)(param_1 + 0x28)),(char *)(param_1 + 4),(int *)(&_cfg_34.uStack_34));
+  prime_resize_dma_sched_start_job((PrimeResizeDmaSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)),(char *)(param_1 + 4),(int *)(&_cfg_34.uStack_34));
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 1, (uint32_t *)(void *)(&_cfg_34.uStack_c), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 1);
-  reset_object_three_fields(*(uint32_t *)(param_1 + 0x28));
+  prime_resize_dma_sched_stop_job((PrimeResizeDmaSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x28)));
   return;
 }
 

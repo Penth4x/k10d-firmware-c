@@ -12740,43 +12740,43 @@
 	.SECTION	FP_105d5188, CONST, LOCATE=0x105d5188
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d51c8, CONST, LOCATE=0x105d51c8
-	.DATA.L	_cls_105d518c_delete
+	.DATA.L	_prime_resize_dma_sched_delete
 	.SECTION	FP_105d51d0, CONST, LOCATE=0x105d51d0
-	.DATA.L	_conditionally_call_helper_with_magic_guard
+	.DATA.L	_prime_resize_dma_sched_on_irq
 	.SECTION	FP_105d51d8, CONST, LOCATE=0x105d51d8
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d51e0, CONST, LOCATE=0x105d51e0
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105d5240, CONST, LOCATE=0x105d5240
-	.DATA.L	_cls_105d51fc_delete
+	.DATA.L	_prime_media_write_client_delete
 	.SECTION	FP_105d5248, CONST, LOCATE=0x105d5248
-	.DATA.L	_set_status_flag_by_code
+	.DATA.L	_prime_media_write_client_on_event
 	.SECTION	FP_105d5258, CONST, LOCATE=0x105d5258
-	.DATA.L	_cls_105d51fc_delete
+	.DATA.L	_prime_media_write_client_delete
 	.SECTION	FP_105d5260, CONST, LOCATE=0x105d5260
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d5268, CONST, LOCATE=0x105d5268
-	.DATA.L	_dispatch_event_by_type_105076d8
+	.DATA.L	_prime_media_write_client_dispatch
 	.SECTION	FP_105d5324, CONST, LOCATE=0x105d5324
-	.DATA.L	_empty_stub_10508d80
+	.DATA.L	_prime_jpeg_client_stop_noop
 	.SECTION	FP_105d532c, CONST, LOCATE=0x105d532c
-	.DATA.L	_set_flag_on_two_event_ids_10508d82
+	.DATA.L	_prime_jpeg_client_on_event
 	.SECTION	FP_105d5334, CONST, LOCATE=0x105d5334
-	.DATA.L	_dispatch_event_900001
+	.DATA.L	_prime_jpeg_client_dispatch
 	.SECTION	FP_105d5344, CONST, LOCATE=0x105d5344
-	.DATA.L	_cls_105d5300_delete
+	.DATA.L	_prime_jpeg_client_delete
 	.SECTION	FP_105d534c, CONST, LOCATE=0x105d534c
-	.DATA.L	_set_flag_on_two_event_ids_10508d82
+	.DATA.L	_prime_jpeg_client_on_event
 	.SECTION	FP_105d535c, CONST, LOCATE=0x105d535c
-	.DATA.L	_cls_105d5300_delete
+	.DATA.L	_prime_jpeg_client_delete
 	.SECTION	FP_105d5364, CONST, LOCATE=0x105d5364
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d536c, CONST, LOCATE=0x105d536c
-	.DATA.L	_dispatch_event_900001
+	.DATA.L	_prime_jpeg_client_dispatch
 	.SECTION	FP_105d5394, CONST, LOCATE=0x105d5394
-	.DATA.L	_empty_stub_10509476
+	.DATA.L	_prime_disp_timing_cfg_stop_noop
 	.SECTION	FP_105d53bc, CONST, LOCATE=0x105d53bc
-	.DATA.L	_empty_stub_105095f0
+	.DATA.L	_prime_grid_dma_helper_stop_noop
 	.SECTION	FP_105d544c, CONST, LOCATE=0x105d544c
 	.DATA.L	_empty_stub_1050a888
 	.SECTION	FP_105d5454, CONST, LOCATE=0x105d5454
@@ -12786,21 +12786,21 @@
 	.SECTION	FP_105d546c, CONST, LOCATE=0x105d546c
 	.DATA.L	_reset_six_config_slots
 	.SECTION	FP_105d5494, CONST, LOCATE=0x105d5494
-	.DATA.L	_empty_stub_1050aa2e
+	.DATA.L	_prime_raw_dev_client_stop_noop
 	.SECTION	FP_105d549c, CONST, LOCATE=0x105d549c
-	.DATA.L	_set_flag_on_two_event_ids_1050aa30
+	.DATA.L	_prime_raw_dev_client_on_event
 	.SECTION	FP_105d54a4, CONST, LOCATE=0x105d54a4
-	.DATA.L	_dispatch_virtual_event_with_guard
+	.DATA.L	_prime_raw_dev_client_dispatch
 	.SECTION	FP_105d54b4, CONST, LOCATE=0x105d54b4
-	.DATA.L	_cls_105d5470_delete
+	.DATA.L	_prime_raw_dev_client_delete
 	.SECTION	FP_105d54bc, CONST, LOCATE=0x105d54bc
-	.DATA.L	_set_flag_on_two_event_ids_1050aa30
+	.DATA.L	_prime_raw_dev_client_on_event
 	.SECTION	FP_105d54cc, CONST, LOCATE=0x105d54cc
-	.DATA.L	_cls_105d5470_delete
+	.DATA.L	_prime_raw_dev_client_delete
 	.SECTION	FP_105d54d4, CONST, LOCATE=0x105d54d4
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d54dc, CONST, LOCATE=0x105d54dc
-	.DATA.L	_dispatch_virtual_event_with_guard
+	.DATA.L	_prime_raw_dev_client_dispatch
 	.SECTION	FP_105d54f4, CONST, LOCATE=0x105d54f4
 	.DATA.L	_cls_105d54e0_advance_offsets
 	.SECTION	FP_105d55b8, CONST, LOCATE=0x105d55b8

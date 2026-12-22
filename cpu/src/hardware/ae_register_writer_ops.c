@@ -3,6 +3,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "ae_metering_sensor_ops.h"
+#include "display_channel_manager.h"
 #include "syscall_traps.h"
 #include "ae_register_writer_ops.h"
 #include "ae_ev_offset_control_ops.h"

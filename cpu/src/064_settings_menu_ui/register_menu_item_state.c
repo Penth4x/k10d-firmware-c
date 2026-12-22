@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "ui_screen_base.h"
 
 void register_menu_item_state(cls_105959b0 *param_1,uint16_t param_2)

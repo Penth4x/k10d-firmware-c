@@ -7,6 +7,7 @@
 #include "imgp_client.h"
 #include "imgp_engine_scheduler.h"
 #include "prime_pipeline_clients.h"
+#include "display_channel_manager.h"
 #include "img_proc_subsys_mgr.h"
 #include "capture_sequence_ctrl.h"
 #include "img_proc_aux_subsys_mgr.h"
@@ -217,7 +218,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x1c);
     M_PTR(self, 0x58U) = obj;
     if (obj != (void *)0) {
-        cls_105d5370_new((int *)obj);
+        prime_disp_timing_cfg_new((PrimeDispTimingCfg *)obj);
         subobj_vcall_init(obj, 0U);
     }
 
@@ -262,14 +263,14 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x04);
     M_PTR(self, 0x5cU) = obj;
     if (obj != (void *)0) {
-        cls_105d5398_new((int *)obj);
+        prime_grid_dma_helper_new((PrimeGridDmaHelper *)obj);
         subobj_vcall_init(obj, 0U);
     }
 
     obj = heap_alloc((void *)0x2c);
     M_PTR(self, 0x60U) = obj;
     if (obj != (void *)0) {
-        cls_105d518c_new((uint32_t *)obj);
+        prime_resize_dma_sched_new((PrimeResizeDmaSched *)obj);
         *(void **)((uint8_t *)obj + 0x10) = M_PTR(self, 0x14U);
         subobj_vcall_init(M_PTR(self, 0x60U), 0U);
     }
@@ -332,7 +333,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     M_PTR(self, 0x4cU) = obj;
     if (obj != (void *)0) {
         uintptr_t mrm;
-        cls_105d51fc_new((uint32_t *)obj);
+        prime_media_write_client_new((PrimeMediaWriteClient *)obj);
         mrm = (uintptr_t)media_root_mgr_get_instance();
         *(uint32_t *)((uint8_t *)obj + 0x300) = *(uint32_t *)(mrm + 0x0c);
         mrm = (uintptr_t)media_root_mgr_get_instance();
@@ -379,7 +380,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x34);
     M_PTR(self, 0x50U) = obj;
     if (obj != (void *)0) {
-        cls_105d5300_new((uint32_t *)obj);
+        prime_jpeg_client_new((PrimeJpegCodecClient *)obj);
         *(void **)((uint8_t *)obj + 0x24) = M_PTR(self, 0x1cU);
         *(void **)((uint8_t *)M_PTR(self, 0x50U) + 0x28) = M_PTR(self, 0x40U);
         subobj_vcall_init(M_PTR(self, 0x50U), 0U);
@@ -388,7 +389,7 @@ void img_proc_subsys_mgr_init(ImgProcSubsysMgr *self, uint32_t mode_arg)
     obj = heap_alloc((void *)0x30);
     M_PTR(self, 0x54U) = obj;
     if (obj != (void *)0) {
-        cls_105d5470_new((uint32_t *)obj);
+        prime_raw_dev_client_new((PrimeRawDevClient *)obj);
         *(void **)((uint8_t *)obj + 0x24) = M_PTR(self, 0x40U);
         subobj_vcall_init(M_PTR(self, 0x54U), 0U);
     }

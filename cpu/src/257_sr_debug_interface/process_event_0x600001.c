@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "display_channel_manager.h"
 #include "syscall_traps.h"
 
 /* WARNING: Instruction at (ram,0x104f375c) overlaps instruction at (ram,0x104f375a)
