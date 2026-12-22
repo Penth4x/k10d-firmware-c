@@ -1,3 +1,81 @@
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "object_base.h"
+#include "img_proc_subsys_mgr.h"
+
+/* @k10d cls_105d8c08_delete @ 0x10526366
+ * name: verified (structural evidence: stores vtable 0x105d8c08 to *this; heap_free(this) under (param_2 & 1))
+ * unit: 282_event_handler_state (unit names are model-proposed)
+ * purpose:
+ *   Deleting destructor of class cls_105d8c08 (vtable 0x105d8c08): resets the vtable,
+ *   destroys members/base, frees the object when flags&1.
+ * summary:
+ *   VERIFIED: stores vtable 0x105d8c08 to *this; heap_free(this) under (param_2 & 1)
+ * @end */
+
+void cls_105d8c08_delete(cls_105d8c08 *param_1,uint param_2)
+
+{
+  if (param_1 != (cls_105d8c08 *)0x0) {
+    param_1->field_0x0 = (uint)(uintptr_t)&DAT_105d8c08/*ROM*/;
+    subsystem_base_delete((SubsystemBase *)(void *)(uintptr_t)(&param_1->base_1059e4e0),0);
+    if ((param_2 & 1) != 0) {
+      heap_free((void *)param_1);
+    }
+  }
+  return;
+}
+
+/* @k10d cls_105d8c08_new @ 0x1052632c
+ * name: verified (structural evidence: heap_alloc(0x8) when NULL; stores vtable 0x105d8c08; returns param_1)
+ * unit: 282_event_handler_state (unit names are model-proposed)
+ * purpose:
+ *   Constructor of class cls_105d8c08 (vtable 0x105d8c08, 0x8 bytes): heap-allocates the
+ *   object when this is NULL, initialises it, returns it.
+ * summary:
+ *   VERIFIED: heap_alloc(0x8) when NULL; stores vtable 0x105d8c08; returns param_1
+ * @end */
+
+uint32_t * cls_105d8c08_new(uint32_t *param_1)
+
+{
+  if ((param_1 != (uint32_t *)0x0) ||
+     (param_1 = (uint32_t *)heap_alloc((void *)8), param_1 != (uint32_t *)0x0)) {
+    subsystem_base_new((SubsystemBase *)(void *)(uintptr_t)(param_1));
+    *param_1 = (uint32_t)&DAT_105d8c08/*ROM*/;
+    *(uint8_t *)(param_1 + 1) = 0;
+  }
+  return param_1;
+}
+
+/* @k10d delete_object_if_flag_set_1052639c @ 0x1052639c
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 282_event_handler_state (unit names are model-proposed)
+ * @end */
+
+void delete_object_if_flag_set_1052639c(uint32_t *param_1,uint param_2)
+
+{
+  if ((param_1 != (uint32_t *)0x0) && (*param_1 = 0x105d9168/*ROM*/, (param_2 & 1) != 0)) {
+    heap_free((void *)param_1);
+  }
+  return;
+}
+
+/* @k10d empty_stub_105263bc @ 0x105263bc
+ * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
+ * unit: 282_event_handler_state (address-natural: after delete_object_if_flag_set_1052639c 0x1052639c)
+ * purpose:
+ *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
+ *   is no longer executed.
+ * @end */
+void empty_stub_105263bc(void)
+
+{
+  return;
+}
+
 /* @k10d serialize_state_to_buffer @ 0x10525f8c
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * unit: 282_event_handler_state (unit names are model-proposed)
@@ -13,10 +91,6 @@
  *   subsystem (display, logging, etc.) is not determinable from the provided callees or
  *   code.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "img_proc_subsys_mgr.h"
 
 void serialize_state_to_buffer(uint32_t param_1,int param_2)
 
