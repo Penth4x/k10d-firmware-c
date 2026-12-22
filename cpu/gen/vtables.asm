@@ -4115,11 +4115,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2928_delete
+	.DATA.L	_prime_imgp_b_delete
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2928_vslot2_stub
+	.DATA.L	_prime_imgp_b_vslot2_ok
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a2928_vslot3_stub
+	.DATA.L	_prime_imgp_b_vslot3_ok
 	.SECTION	VT_105a29b4, CONST, LOCATE=0x105a29b4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

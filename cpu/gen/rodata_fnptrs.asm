@@ -8418,13 +8418,13 @@
 	.SECTION	FP_105a2908, CONST, LOCATE=0x105a2908
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_105a294c, CONST, LOCATE=0x105a294c
-	.DATA.L	_empty_stub_104581da
+	.DATA.L	_prime_imgp_b_vslot4_noop
 	.SECTION	FP_105a2954, CONST, LOCATE=0x105a2954
-	.DATA.L	_call_virtual_slot_two_on_member_104581dc
+	.DATA.L	_prime_imgp_b_dispatch_irq
 	.SECTION	FP_105a2964, CONST, LOCATE=0x105a2964
-	.DATA.L	_cls_105a2928_delete
+	.DATA.L	_prime_imgp_b_delete
 	.SECTION	FP_105a296c, CONST, LOCATE=0x105a296c
-	.DATA.L	_call_virtual_slot_two_on_member_104581dc
+	.DATA.L	_prime_imgp_b_dispatch_irq
 	.SECTION	FP_105a2974, CONST, LOCATE=0x105a2974
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a297c, CONST, LOCATE=0x105a297c
