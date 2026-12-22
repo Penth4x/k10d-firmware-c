@@ -5,6 +5,7 @@
 #include "globals.h"
 #include "funcs.h"
 #include "event_dispatcher_ops.h"
+#include "prime_isp_sub_28b4_driver.h"
 #include "ae_ev_offset_control_ops.h"
 #include "prime_ccd_dma_driver.h"
 #include "object_base.h"
@@ -3166,7 +3167,7 @@ LAB_105050e8:
   iVar12 = 6;
 switchD_1050506e_default:
   set_bits_in_object_field(iVar7,uVar10);
-  set_object_flag_bits_10457874(uVar8,iVar12);
+  prime_isp_sub28b4_set_mode_bits((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),iVar12);
   set_flag_bit_in_object_field_1045757c(iVar7,*(uint8_t *)(param_4 + 1));
   write_masked_ushort_pair_to_object(iVar7,*(uint16_t *)((int)param_4 + 10),*(uint16_t *)(param_4 + 3));
   write_masked_values_to_object(iVar7,*(uint16_t *)((int)param_4 + 6),*(uint16_t *)(param_4 + 2));
@@ -3178,20 +3179,20 @@ switchD_1050506e_default:
   write_masked_value_to_object_field_104576b2(iVar7,param_4[5]);
   write_masked_value_to_object_field_104576c6(iVar7,param_4[6]);
   write_masked_word_to_heap_offset(iVar7,param_4[7]);
-  set_bit5_in_word_at_offset_0x10(uVar8,0);
-  write_masked_value_to_object_field_1045790e(uVar8,*(uint16_t *)((int)param_4 + 0x32));
-  write_masked_word_to_struct(uVar8,*(uint16_t *)(param_4 + 0xc));
-  write_masked_value_to_struct_field_10457952(uVar8,*(uint16_t *)((int)param_4 + 0x36));
-  write_masked_word_to_object_field_10457974(uVar8,*(uint16_t *)(param_4 + 0xd));
-  write_masked_word_to_object_field_10457996(uVar8,*(uint16_t *)((int)param_4 + 0x3a));
-  write_masked_word_to_object_field_104579b8(uVar8,*(uint16_t *)(param_4 + 0xe));
-  update_object_flag_bits_104579da(uVar8,*(uint8_t *)(param_4 + 0xf),*(uint16_t *)(param_4 + 0x10));
-  update_object_flag_bits_10457a18(uVar8,*(uint8_t *)((int)param_4 + 0x3d),*(uint16_t *)((int)param_4 + 0x42));
-  update_object_flag_bits_10457a56(uVar8,*(uint8_t *)((int)param_4 + 0x3e),*(uint16_t *)(param_4 + 0x11));
-  update_object_flag_bits_10457a90(uVar8,*(uint8_t *)((int)param_4 + 0x3f),*(uint16_t *)((int)param_4 + 0x46));
+  prime_isp_sub28b4_set_ctrl_bit5((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),0);
+  prime_isp_sub28b4_set_reg_02((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x32));
+  prime_isp_sub28b4_set_reg_04((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0xc));
+  prime_isp_sub28b4_set_reg_06((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x36));
+  prime_isp_sub28b4_set_reg_08((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0xd));
+  prime_isp_sub28b4_set_reg_0a((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x3a));
+  prime_isp_sub28b4_set_reg_0c((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0xe));
+  prime_isp_sub28b4_set_ch0_mode_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint8_t *)(param_4 + 0xf),*(uint16_t *)(param_4 + 0x10));
+  prime_isp_sub28b4_set_ch1_mode_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint8_t *)((int)param_4 + 0x3d),*(uint16_t *)((int)param_4 + 0x42));
+  prime_isp_sub28b4_set_ch2_mode_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint8_t *)((int)param_4 + 0x3e),*(uint16_t *)(param_4 + 0x11));
+  prime_isp_sub28b4_set_ch3_mode_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint8_t *)((int)param_4 + 0x3f),*(uint16_t *)((int)param_4 + 0x46));
   iVar11 = param_4[0x12];
   if (iVar11 != 0) {
-    iVar9 = get_offset_from_struct(uVar8);
+    iVar9 = prime_isp_sub28b4_lut_addr_400((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8));
     iVar4 = 0;
     iVar6 = 0x3f;
     do {
@@ -3206,7 +3207,7 @@ switchD_1050506e_default:
   }
   iVar11 = param_4[0x13];
   if (iVar11 != 0) {
-    iVar9 = get_heap_block_size(uVar8);
+    iVar9 = prime_isp_sub28b4_lut_addr_500((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8));
     iVar4 = 0;
     iVar6 = 0x3f;
     do {
@@ -3221,7 +3222,7 @@ switchD_1050506e_default:
   }
   iVar11 = param_4[0x14];
   if (iVar11 != 0) {
-    iVar9 = get_offset_from_object(uVar8);
+    iVar9 = prime_isp_sub28b4_lut_addr_600((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8));
     iVar4 = 0;
     iVar6 = 0x3f;
     do {
@@ -3236,7 +3237,7 @@ switchD_1050506e_default:
   }
   iVar11 = param_4[0x15];
   if (iVar11 != 0) {
-    iVar9 = read_field_at_offset_0x10_10458144(uVar8);
+    iVar9 = prime_isp_sub28b4_lut_addr_700((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8));
     iVar4 = 0;
     iVar6 = 0x3f;
     do {
@@ -3249,14 +3250,14 @@ switchD_1050506e_default:
       *(uint8_t *)(iVar5 + iVar9) = *(uint8_t *)(iVar5 + iVar11);
     } while (-1 < iVar6);
   }
-  write_low_nibble_to_object_field(uVar8,*(uint16_t *)(param_4 + 0x16));
-  write_low_byte_to_struct_field(uVar8,*(uint16_t *)((int)param_4 + 0x5a));
-  write_byte_to_object_field_10457b80(uVar8,*(uint16_t *)(param_4 + 0x17));
-  write_low_byte_to_object_field(uVar8,*(uint16_t *)((int)param_4 + 0x5e));
-  write_byte_to_object_offset(uVar8,*(uint16_t *)(param_4 + 0x18));
-  write_two_bytes_to_object_offset_10457bec(uVar8,*(uint16_t *)((int)param_4 + 0x62),*(uint16_t *)(param_4 + 0x19));
-  write_two_masked_words_to_struct(uVar8,*(uint16_t *)((int)param_4 + 0x66),*(uint16_t *)(param_4 + 0x1a));
-  write_byte_to_subobject_offset_0x58(uVar8,*(uint16_t *)((int)param_4 + 0x6a));
+  prime_isp_sub28b4_set_reg_28((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0x16));
+  prime_isp_sub28b4_set_reg_20((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x5a));
+  prime_isp_sub28b4_set_reg_22((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0x17));
+  prime_isp_sub28b4_set_reg_24((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x5e));
+  prime_isp_sub28b4_set_reg_26((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)(param_4 + 0x18));
+  prime_isp_sub28b4_set_pair_30((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x62),*(uint16_t *)(param_4 + 0x19));
+  prime_isp_sub28b4_set_pair_34((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x66),*(uint16_t *)(param_4 + 0x1a));
+  prime_isp_sub28b4_set_reg_58((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),*(uint16_t *)((int)param_4 + 0x6a));
   uVar1 = *(ushort *)(param_4 + 0x1b);
   uVar2 = *(ushort *)((int)param_4 + 0x6e);
   uVar3 = *(ushort *)(param_4 + 0x1c);
@@ -3268,14 +3269,14 @@ switchD_1050506e_default:
     case 2:
     case 4:
     case 5:
-      store_nine_masked_words(uVar8,(ushort *)param_4[0x1d]);
+      prime_isp_sub28b4_set_matrix_9((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),(ushort *)param_4[0x1d]);
       break;
     case 6:
-      store_twelve_masked_words(uVar8,(ushort *)param_4[0x1d]);
+      prime_isp_sub28b4_set_matrix_12((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),(ushort *)param_4[0x1d]);
       break;
     case 3:
     case 7:
-      copy_sixteen_masked_words(uVar8,(ushort *)param_4[0x1d]);
+      prime_isp_sub28b4_set_matrix_16((PrimeIspSub28b4Driver *)(uintptr_t)(uVar8),(ushort *)param_4[0x1d]);
       break;
     default:
       break;
@@ -4036,7 +4037,7 @@ void configure_timer_channel_state(int param_1,int param_2)
   if (param_2 == 0) {
     aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x1c),-0x7fffffef,0x8000);
     set_flag_bit_in_object_field_10457502(*(uint32_t *)(param_1 + 0xc),0);
-    set_flag_bit_in_word(*(uint32_t *)(param_1 + 0x10),0);
+    prime_isp_sub28b4_set_ctrl_bit3((PrimeIspSub28b4Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10)),0);
     pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
     uVar2 = read_bounded_array_element_1051d696(pvVar1,4);
     update_camera_state_flags(pvVar1,4,uVar2 & 0xfffffffe);
@@ -4045,7 +4046,7 @@ void configure_timer_channel_state(int param_1,int param_2)
   else {
     aeev_set_irq_mask_by_channel(*(int *)(param_1 + 0x1c),-0x7fffffee,0x8000);
     set_flag_bit_in_object_field_10457502(*(uint32_t *)(param_1 + 0x14),0);
-    set_flag_bit_in_word(*(uint32_t *)(param_1 + 0x18),0);
+    prime_isp_sub28b4_set_ctrl_bit3((PrimeIspSub28b4Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x18)),0);
     pvVar1 = (void *)get_or_init_singleton_object_1051d40e();
     uVar2 = read_bounded_array_element_1051d696(pvVar1,4);
     update_camera_state_flags(pvVar1,4,uVar2 & 0xfffffffd);
@@ -4085,7 +4086,7 @@ void set_object_mode_flags(int param_1, int param_2, uint32_t param_x2)
     set_flag_bit_in_object_field_10457502(*(uint32_t *)(param_1 + 0x14),1);
     iVar1 = 0x18;
   }
-  set_flag_bit_in_word(*(uint32_t *)(iVar1 + param_1),1);
+  prime_isp_sub28b4_set_ctrl_bit3((PrimeIspSub28b4Driver *)(uintptr_t)(*(uint32_t *)(iVar1 + param_1)),1);
   return;
 }
 

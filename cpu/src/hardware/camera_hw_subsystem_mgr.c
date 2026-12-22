@@ -4,6 +4,7 @@
 #include "apex_mode_ctrl.h"
 #include "prime_imgp_c_driver.h"
 #include "prime_resize_dma_driver.h"
+#include "prime_isp_sub_28b4_driver.h"
 #include "prime_ccd_dma_driver.h"
 #include "prime_jpeg_codec_driver.h"
 #include "img_engine_400d_driver.h"
@@ -68,9 +69,9 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
     PrimeCcdDmaDriver *d9;
     cls_105a27a8 *d10;
     cls_105a2820 *d11;
-    cls_105a28b4 *d12;
+    PrimeIspSub28b4Driver *d12;
     cls_105a2820 *d13;
-    cls_105a28b4 *d14;
+    PrimeIspSub28b4Driver *d14;
     cls_105a2928 *d15;
     PrimeResizeDmaDriver *d16;
     cls_105a2a34 *d17;
@@ -194,11 +195,11 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
         service_base_vcall_init(self->drivers[11]);
     }
 
-    d12 = (cls_105a28b4 *)heap_alloc((void *)0x14);
+    d12 = (PrimeIspSub28b4Driver *)heap_alloc((void *)sizeof(PrimeIspSub28b4Driver));
     self->drivers[12] = (ServiceBase *)(void *)d12;
-    if (d12 != (cls_105a28b4 *)0) {
-        cls_105a28b4_new(d12);
-        d12->field_0x10 = 0x40020000U;
+    if (d12 != (PrimeIspSub28b4Driver *)0) {
+        prime_isp_sub28b4_new(d12);
+        d12->regs = 0x40020000U;
         irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)self->drivers[12], 0xc4);
         service_base_vcall_init(self->drivers[12]);
     }
@@ -212,11 +213,11 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
         service_base_vcall_init(self->drivers[13]);
     }
 
-    d14 = (cls_105a28b4 *)heap_alloc((void *)0x14);
+    d14 = (PrimeIspSub28b4Driver *)heap_alloc((void *)sizeof(PrimeIspSub28b4Driver));
     self->drivers[14] = (ServiceBase *)(void *)d14;
-    if (d14 != (cls_105a28b4 *)0) {
-        cls_105a28b4_new(d14);
-        d14->field_0x10 = 0x400f0000U;
+    if (d14 != (PrimeIspSub28b4Driver *)0) {
+        prime_isp_sub28b4_new(d14);
+        d14->regs = 0x400f0000U;
         irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)self->drivers[14], 0xc6);
         service_base_vcall_init(self->drivers[14]);
     }

@@ -4106,11 +4106,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a28b4_delete
+	.DATA.L	_prime_isp_sub28b4_delete
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1045780a
+	.DATA.L	_prime_isp_sub28b4_vslot2_ret1
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot3_check_and_reset
+	.DATA.L	_prime_isp_sub28b4_vslot3_stop_if_running
 	.SECTION	VT_105a2928, CONST, LOCATE=0x105a2928
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
