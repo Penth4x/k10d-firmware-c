@@ -3,6 +3,7 @@
 #include "funcs.h"
 #include "ae_settings_calc_driver.h"
 #include "settings_pair_mgr.h"
+#include "capture_session_mgr.h"
 #include "playback_image_catalog.h"
 #include "calendar_date.h"
 #include "config_mgr_ops.h"
