@@ -2749,18 +2749,18 @@ void invoke_fourteen_helpers_on_subobject(void *param_1)
 {
   spi_port_driver_reset_regs(*(SpiPortDriver **)((int)param_1 + 0x30));
   spi_port_driver_pin0_set_data(*(SpiPortDriver **)((int)param_1 + 0x30));
-  invoke_object_method_at_offset_0x18_10440820(*(void **)((int)param_1 + 0x30));
+  spi_port_driver_pin2_set_data((SpiPortDriver *)(*(void **)((int)param_1 + 0x30)));
   spi_port_driver_pin0_set_periph_mode(*(SpiPortDriver **)((int)param_1 + 0x30));
-  call_helper_on_field_0x18_104407ea(*(void **)((int)param_1 + 0x30));
-  call_subobject_method_at_offset_0x14_10440736(*(void **)((int)param_1 + 0x30));
+  spi_port_driver_pin2_set_periph_mode((SpiPortDriver *)(*(void **)((int)param_1 + 0x30)));
+  spi_port_driver_pin1_set_periph_mode((SpiPortDriver *)(*(void **)((int)param_1 + 0x30)));
   spi_port_driver_configure_mode(*(SpiPortDriver **)((int)param_1 + 0x30),0xc);
   spi_port_driver_set_ctrl_bit2(*(SpiPortDriver **)((int)param_1 + 0x30));
   spi_port_driver_set_bit_order(*(SpiPortDriver **)((int)param_1 + 0x30),0x20);
   spi_port_driver_enable_clock(*(SpiPortDriver **)((int)param_1 + 0x30));
   spi_port_driver_enable_baud(*(SpiPortDriver **)((int)param_1 + 0x30));
-  invoke_object_method_at_offset_0x10_10440712(*(void **)((int)param_1 + 0x30));
-  invoke_object_method_at_offset_0x14(*(void **)((int)param_1 + 0x30));
-  invoke_object_method_at_offset_0x18_1044087a(*(void **)((int)param_1 + 0x30));
+  spi_port_driver_pin0_set_output((SpiPortDriver *)(*(void **)((int)param_1 + 0x30)));
+  spi_port_driver_pin1_set_input((SpiPortDriver *)(*(void **)((int)param_1 + 0x30)));
+  spi_port_driver_pin2_set_output((SpiPortDriver *)(*(void **)((int)param_1 + 0x30)));
   return;
 }
 

@@ -1,13 +1,20 @@
-/* Target #105 Phase A: SerialDev2Driver (cls_105a0a84) verbatim consolidation (64 -> 1).
- * 0x1043fb06..0x10440ca5 (FR30 Serial Channel 2 / dev2 UART bus driver)
- * consolidated from cpu/src/126_companion_spi_driver/.
+/* Target #105 Phase B: SerialDev2Driver (cls_105a0a84, 0x44 B, 38 methods).
+
+ * 0x1043fb06..0x1044014c — Two-wire / I2C serial peripheral controller (0x5c005000).
+
+ * Trailing 3 stubs (0x10440c9c..0x10440ca4) belong to cls_105a0b94 and are kept verbatim.
+
  */
+
 #include "frv_intrinsics.h"
+
 #include "globals.h"
+
 #include "funcs.h"
-#include "irq_driver_base.h"
-#include "irq_dispatcher.h"
-#include "gpio_pin_driver.h"
+
+#include "serial_dev2_driver.h"
+
+
 
 /* @k10d cls_105a0a84_new @ 0x1043fb06
  * name: verified (structural evidence: heap_alloc(0x44) when NULL; stores vtable 0x105a0a84; returns param_1)
@@ -19,42 +26,36 @@
  *   VERIFIED: heap_alloc(0x44) when NULL; stores vtable 0x105a0a84; returns param_1
  * @end */
 
-int cls_105a0a84_new(cls_105a0a84 *param_1,uint32_t *param_2)
-
+SerialDev2Driver *serial_dev2_driver_new(SerialDev2Driver *self, const SerialDev2Config *cfg)
 {
-  int iVar2;
-  
-  if ((param_1 != (cls_105a0a84 *)0x0) ||
-     (param_1 = (cls_105a0a84 *)heap_alloc((void *)0x44), (cls_1059e2e0 *)param_1 != (cls_1059e2e0 *)0x0)) {
-    irq_source_driver_base_new((IrqSourceDriverBase *)param_1);
-    ((cls_1059e2e0 *)param_1)->field_0x4 = 0x105a0a84/*ROM*/;
-    ((uint32_t *)&((((cls_1059e2e0 *)param_1)->field_0x8)))[0] = 0x105a0ab4/*ROM*/;
-    ((cls_1059e2e0 *)param_1)->field3_0x10 = *param_2;
-    ((cls_1059e2e0 *)param_1)->field4_0x14 = param_2[1];
-    /* field5_0x18 holds a full 32-bit object pointer (read back below via *(int*)&field5_0x18
-       and used for a vtable call). The decompiler split the single word store into two 16-bit
-       halves (field5_0x18 high, field6_0x1a low); fcc's short field types then truncate it, so
-       the pointer is written as a byte and corrupted. Store the whole word as the original does
-       (stock writes a 32-bit W4 here). */
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field5_0x18 = param_2[2];
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x1c = param_2[3];
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x20 = param_2[4];
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x24 = param_2[5];
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x28 = param_2[6];
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x2c = param_2[7];
-    ((cls_1059e2e0 *)param_1)->field27_0x30 = param_2[8];
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x34 = param_2[9];
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x38 = param_2[10];
-    *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x3c = param_2[0xc];
-    *(uint8_t *)&((cls_1059e2e0 *)param_1)->field_0x40 = 0x1f;
-    irq_source_driver_base_register_service((IrqSourceDriverBase *)(&param_1->base_1059e2b8),param_2[0xb]);
-    iVar2 = *(int *)(*(int *)&((cls_1059e2e0 *)param_1)->field5_0x18 + 8);
-    (((vtbl_entry*)(iVar2))[3].fn)
-              (*(int *)&((cls_1059e2e0 *)param_1)->field5_0x18 + 8 + (int)((vtbl_entry*)(iVar2))[3].adj,
-               &((cls_1059e2e0 *)param_1)->field_0x8,
-               *(uint32_t *)&((cls_1059e2e0 *)param_1)->field_0x3c);
-  }
-  return (int)(cls_1059e2e0 *)param_1;
+    int iVar2;
+
+    if ((self != (SerialDev2Driver *)0x0) ||
+        (self = (SerialDev2Driver *)heap_alloc((void *)sizeof(SerialDev2Driver)), self != (SerialDev2Driver *)0x0)) {
+        irq_source_driver_base_new(&self->base);
+        self->base.base.vtable = 0x105a0a84/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a0ab4/*ROM*/;
+        self->pin0 = cfg->pin0;
+        self->pin1 = cfg->pin1;
+        self->irq_mux = cfg->irq_mux;
+        self->ctrl_reg = cfg->ctrl_reg;
+        self->status_reg = cfg->status_reg;
+        self->reg_24 = cfg->reg_24;
+        self->reg_28 = cfg->reg_28;
+        self->reg_2c = cfg->reg_2c;
+        self->reg_30 = cfg->reg_30;
+        self->data_reg = cfg->data_reg;
+        self->clock_ctrl_reg = cfg->clock_ctrl_reg;
+        self->irq_channel = cfg->irq_channel;
+        self->clock_div = 0x1f;
+        irq_source_driver_base_register_service(&self->base, (int32_t)cfg->service_id);
+        iVar2 = (int)self->irq_mux->irq_mux.vtable;
+        (((vtbl_entry *)(uintptr_t)iVar2)[3].fn)(
+            (int)(uintptr_t)&self->irq_mux->irq_mux + (int)((vtbl_entry *)(uintptr_t)iVar2)[3].adj,
+            &self->base.irq_slot,
+            self->irq_channel);
+    }
+    return self;
 }
 
 /* @k10d cls_105a0a84_delete @ 0x1043fbdc
@@ -67,18 +68,17 @@ int cls_105a0a84_new(cls_105a0a84 *param_1,uint32_t *param_2)
  *   VERIFIED: stores vtable 0x105a0a84 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_105a0a84_delete(cls_105a0a84 *param_1,uint param_2)
-
+void serial_dev2_driver_delete(SerialDev2Driver *self, uint flags)
 {
-  if (param_1 != (cls_105a0a84 *)0x0) {
-    param_1->field_0x4 = 0x105a0a84/*ROM*/;
-    ((uint32_t *)&(param_1->field_0x8))[0] = 0x105a0ab4/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+    if (self != (SerialDev2Driver *)0x0) {
+        self->base.base.vtable = 0x105a0a84/*ROM*/;
+        self->base.irq_slot.vtable = 0x105a0ab4/*ROM*/;
+        irq_source_driver_base_delete(&self->base, 0);
+        if ((flags & 1) != 0) {
+            heap_free((void *)self);
+        }
     }
-  }
-  return;
+    return;
 }
 
 /* @k10d call_virtual_slot_two_and_two_helpers @ 0x1043fc1e
@@ -95,15 +95,14 @@ void cls_105a0a84_delete(cls_105a0a84 *param_1,uint param_2)
  *   helper functions, the specific subsystem role cannot be determined.
  * @end */
 
-uint32_t call_virtual_slot_two_and_two_helpers(cls_105a0a84 *param_1,uint32_t param_2)
-
+uint32_t serial_dev2_driver_on_irq(SerialDev2Driver *self, uint32_t irq_arg)
 {
-  uint32_t uVar1;
-  
-  uVar1 = irq_source_slot_dispatch((IrqSourceSlot *)&param_1->field_0x8,param_2);
-  serdev_clear_ready((uint32_t)param_1);
-  clear_high_bit_at_offset_0x1c((uint32_t)param_1);
-  return uVar1;
+    uint32_t uVar1;
+
+    uVar1 = irq_source_slot_dispatch(&self->base.irq_slot, irq_arg);
+    serial_dev2_clear_ready(self);
+    serial_dev2_clear_ctrl_bit7(self);
+    return uVar1;
 }
 
 /* @k10d initialize_struct_defaults_1043fc40 @ 0x1043fc40
@@ -119,18 +118,17 @@ uint32_t call_virtual_slot_two_and_two_helpers(cls_105a0a84 *param_1,uint32_t pa
  *   alone.
  * @end */
 
-void initialize_struct_defaults_1043fc40(int param_1)
-
+void serial_dev2_reset_regs(SerialDev2Driver *self)
 {
-  **(uint8_t **)(param_1 + 0x1c) = 0;
-  **(uint16_t **)(param_1 + 0x24) = 0;
-  **(uint16_t **)(param_1 + 0x28) = 0x3fff;
-  **(uint8_t **)(param_1 + 0x2c) = 0;
-  **(uint8_t **)(param_1 + 0x30) = 0x7f;
-  **(uint8_t **)(param_1 + 0x34) = 0;
-  **(uint8_t **)(param_1 + 0x38) = 0x1f;
-  *(uint8_t *)(param_1 + 0x40) = 0x1f;
-  return;
+    *self->ctrl_reg = 0;
+    *self->reg_24 = 0;
+    *self->reg_28 = 0x3fff;
+    *self->reg_2c = 0;
+    *self->reg_30 = 0x7f;
+    *self->data_reg = 0;
+    *self->clock_ctrl_reg = 0x1f;
+    self->clock_div = 0x1f;
+    return;
 }
 
 /* @k10d set_object_field_and_pointer @ 0x1043fc7c
@@ -147,14 +145,13 @@ void initialize_struct_defaults_1043fc40(int param_1)
  *   are not named, so their specific roles are unknown.
  * @end */
 
-void set_object_field_and_pointer(int param_1,byte param_2)
-
+void serial_dev2_set_clock_div(SerialDev2Driver *self, uint8_t div)
 {
-  call_subobject_method_1043fff2(param_1);
-  call_subobject_at_offset_0x14_10440082(param_1);
-  *(byte *)(param_1 + 0x40) = param_2 & 0x1f;
-  **(byte **)(param_1 + 0x38) = param_2 & 0x1f;
-  return;
+    serial_dev2_pin0_set_periph_mode(self);
+    serial_dev2_pin1_set_periph_mode(self);
+    self->clock_div = div & 0x1f;
+    *self->clock_ctrl_reg = div & 0x1f;
+    return;
 }
 
 /* @k10d clear_bit_3_at_offset_0x38 @ 0x1043fca4
@@ -168,11 +165,10 @@ void set_object_field_and_pointer(int param_1,byte param_2)
  *   effects or callees are present.
  * @end */
 
-void clear_bit_3_at_offset_0x38(int param_1)
-
+void serial_dev2_disable_bus(SerialDev2Driver *self)
 {
-  **(byte **)(param_1 + 0x38) = **(byte **)(param_1 + 0x38) & 0xdf;
-  return;
+    *self->clock_ctrl_reg = *self->clock_ctrl_reg & 0xdf;
+    return;
 }
 
 /* @k10d set_bit5_in_object_field @ 0x1043fcb4
@@ -187,11 +183,10 @@ void clear_bit_3_at_offset_0x38(int param_1)
  *   invoked.
  * @end */
 
-void set_bit5_in_object_field(int param_1)
-
+void serial_dev2_enable_bus(SerialDev2Driver *self)
 {
-  **(volatile byte **)(param_1 + 0x38) = **(volatile byte **)(param_1 + 0x38) | 0x20;
-  return;
+    *self->clock_ctrl_reg = *self->clock_ctrl_reg | 0x20;
+    return;
 }
 
 /* @k10d dev2_send @ 0x1043fcd4
@@ -207,11 +202,10 @@ void set_bit5_in_object_field(int param_1)
  *   pseudocode alone.
  * @end */
 
-void dev2_send(int param_1,uint8_t param_2)
-
+void serial_dev2_send(SerialDev2Driver *self, uint8_t data)
 {
-  **(volatile uint8_t **)(param_1 + 0x34) = param_2;
-  return;
+    *self->data_reg = data;
+    return;
 }
 
 /* @k10d serdev_clear_ready @ 0x1043fd14
@@ -226,11 +220,10 @@ void dev2_send(int param_1,uint8_t param_2)
  *   not determinable from the provided pseudocode and caller addresses alone.
  * @end */
 
-void serdev_clear_ready(int param_1)
-
+void serial_dev2_clear_ready(SerialDev2Driver *self)
 {
-  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) & 0xfe;
-  return;
+    *self->ctrl_reg = *self->ctrl_reg & 0xfe;
+    return;
 }
 
 /* @k10d dev2_ready @ 0x1043fd24
@@ -246,10 +239,9 @@ void serdev_clear_ready(int param_1)
  *   address.
  * @end */
 
-bool dev2_ready(int param_1)
-
+bool serial_dev2_ready(const SerialDev2Driver *self)
 {
-  return (**(volatile byte **)(param_1 + 0x1c) & 1) != 0;
+    return (*self->ctrl_reg & 1) != 0;
 }
 
 /* @k10d clear_high_bit_at_offset_0x1c @ 0x1043fd66
@@ -257,11 +249,10 @@ bool dev2_ready(int param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void clear_high_bit_at_offset_0x1c(int param_1)
-
+void serial_dev2_clear_ctrl_bit7(SerialDev2Driver *self)
 {
-  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) & 0x7f;
-  return;
+    *self->ctrl_reg = *self->ctrl_reg & 0x7f;
+    return;
 }
 
 /* @k10d test_bit7_of_offset_0x1c @ 0x1043fd78
@@ -269,21 +260,19 @@ void clear_high_bit_at_offset_0x1c(int param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-bool test_bit7_of_offset_0x1c(int param_1)
-
+bool serial_dev2_is_ctrl_bit7_set(const SerialDev2Driver *self)
 {
-  return (**(byte **)(param_1 + 0x1c) & 0x80) != 0;
+    return (*self->ctrl_reg & 0x80) != 0;
 }
 
 /* @k10d FUN_1043fd8a @ 0x1043fd8a
  * unit: 126_companion_spi_driver (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
 
-void FUN_1043fd8a(int param_1)
-
+void serial_dev2_set_ctrl_bit5(SerialDev2Driver *self)
 {
-  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) | 0x20;
-  return;
+    *self->ctrl_reg = *self->ctrl_reg | 0x20;
+    return;
 }
 
 /* @k10d set_bit4_in_object_field @ 0x1043fd98
@@ -291,11 +280,10 @@ void FUN_1043fd8a(int param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void set_bit4_in_object_field(int param_1)
-
+void serial_dev2_set_ctrl_bit4(SerialDev2Driver *self)
 {
-  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) | 0x10;
-  return;
+    *self->ctrl_reg = *self->ctrl_reg | 0x10;
+    return;
 }
 
 /* @k10d clear_bit_at_offset_0x1c @ 0x1043fda6
@@ -311,11 +299,10 @@ void set_bit4_in_object_field(int param_1)
  *   called.
  * @end */
 
-void clear_bit_at_offset_0x1c(int param_1)
-
+void serial_dev2_clear_ctrl_bit4(SerialDev2Driver *self)
 {
-  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) & 0xef;
-  return;
+    *self->ctrl_reg = *self->ctrl_reg & 0xef;
+    return;
 }
 
 /* @k10d set_bit3_in_object_field @ 0x1043fddc
@@ -323,22 +310,20 @@ void clear_bit_at_offset_0x1c(int param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void set_bit3_in_object_field(int param_1)
-
+void serial_dev2_set_ctrl_bit3(SerialDev2Driver *self)
 {
-  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) | 8;
-  return;
+    *self->ctrl_reg = *self->ctrl_reg | 8;
+    return;
 }
 
 /* @k10d FUN_1043fdea @ 0x1043fdea
  * unit: 126_companion_spi_driver (recovered via Ghidra decompile; stock-exec leak target; cleaned via clean.apply_all)
  * @end */
 
-void FUN_1043fdea(int param_1)
-
+void serial_dev2_clear_ctrl_bit3(SerialDev2Driver *self)
 {
-  **(volatile byte **)(param_1 + 0x1c) = **(volatile byte **)(param_1 + 0x1c) & 0xf7;
-  return;
+    *self->ctrl_reg = *self->ctrl_reg & 0xf7;
+    return;
 }
 
 /* @k10d check_flag_bit7_at_offset_0x20 @ 0x1043fe3c
@@ -346,10 +331,9 @@ void FUN_1043fdea(int param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-bool check_flag_bit7_at_offset_0x20(int param_1)
-
+bool serial_dev2_is_status_bit7_set(const SerialDev2Driver *self)
 {
-  return (**(byte **)(param_1 + 0x20) & 0x80) != 0;
+    return (*self->status_reg & 0x80) != 0;
 }
 
 /* @k10d check_flag_bit5_at_offset_0x20 @ 0x1043fe60
@@ -357,10 +341,9 @@ bool check_flag_bit7_at_offset_0x20(int param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-bool check_flag_bit5_at_offset_0x20(int param_1)
-
+bool serial_dev2_is_status_bit5_set(const SerialDev2Driver *self)
 {
-  return (**(byte **)(param_1 + 0x20) & 0x20) != 0;
+    return (*self->status_reg & 0x20) != 0;
 }
 
 /* @k10d check_flag_at_offset_0x20 @ 0x1043fe72
@@ -375,10 +358,9 @@ bool check_flag_bit5_at_offset_0x20(int param_1)
  *   determinable from the pseudocode alone.
  * @end */
 
-bool check_flag_at_offset_0x20(int param_1)
-
+bool serial_dev2_is_status_bit4_set(const SerialDev2Driver *self)
 {
-  return (**(byte **)(param_1 + 0x20) & 0x10) != 0;
+    return (*self->status_reg & 0x10) != 0;
 }
 
 /* @k10d call_helper_on_field_0x10_1043ffe0 @ 0x1043ffe0
@@ -393,11 +375,10 @@ bool check_flag_at_offset_0x20(int param_1)
  *   the callee and the object layout are unknown.
  * @end */
 
-void call_helper_on_field_0x10_1043ffe0(int param_1)
-
+void serial_dev2_pin0_set_gpio_mode(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x10)));
-  return;
+    gpio_pin_driver_set_gpio_mode(self->pin0);
+    return;
 }
 
 /* @k10d call_subobject_method_1043fff2 @ 0x1043fff2
@@ -412,11 +393,10 @@ void call_helper_on_field_0x10_1043ffe0(int param_1)
  *   other side effects, flags, or memory writes are visible in the pseudocode.
  * @end */
 
-void call_subobject_method_1043fff2(int param_1)
-
+void serial_dev2_pin0_set_periph_mode(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x10)));
-  return;
+    gpio_pin_driver_set_periph_mode(self->pin0);
+    return;
 }
 
 /* @k10d call_helper_with_offset_0x10_10440004 @ 0x10440004
@@ -431,10 +411,10 @@ void call_subobject_method_1043fff2(int param_1)
  *   role of the callee and the object structure are unknown.
  * @end */
 
-void call_helper_with_offset_0x10_10440004(int param_1, uint32_t param_2)
+void serial_dev2_pin0_write_data(SerialDev2Driver *self, uint32_t level)
 {
-  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10)), (uint32_t)param_2);
-  return;
+    gpio_pin_driver_write_data(self->pin0, level);
+    return;
 }
 
 /* @k10d call_helper_on_field_at_offset_0x10 @ 0x10440016
@@ -449,11 +429,10 @@ void call_helper_with_offset_0x10_10440004(int param_1, uint32_t param_2)
  *   clear_flag_with_notify is unknown, so the camera subsystem cannot be determined.
  * @end */
 
-void call_helper_on_field_at_offset_0x10(int param_1)
-
+void serial_dev2_pin0_clear_data(SerialDev2Driver *self)
 {
-  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x10)));
-  return;
+    gpio_pin_driver_clear_data(self->pin0);
+    return;
 }
 
 /* @k10d call_subroutine_on_field_16_10440028 @ 0x10440028
@@ -469,11 +448,10 @@ void call_helper_on_field_at_offset_0x10(int param_1)
  *   the specific subsystem cannot be determined.
  * @end */
 
-void call_subroutine_on_field_16_10440028(int param_1)
-
+void serial_dev2_pin0_set_data(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x10)));
-  return;
+    gpio_pin_driver_set_data(self->pin0);
+    return;
 }
 
 /* @k10d call_helper_with_field_at_offset_0x10_1044003a @ 0x1044003a
@@ -488,10 +466,10 @@ void call_subroutine_on_field_16_10440028(int param_1)
  *   unknown, so the camera subsystem cannot be inferred.
  * @end */
 
-void call_helper_with_field_at_offset_0x10_1044003a(int param_1, uint32_t param_2)
+void serial_dev2_pin0_write_dir(SerialDev2Driver *self, uint32_t dir)
 {
-  gpio_pin_driver_write_dir((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10)), (uint32_t)param_2);
-  return;
+    gpio_pin_driver_write_dir(self->pin0, dir);
+    return;
 }
 
 /* @k10d call_subroutine_on_field_16_1044004c @ 0x1044004c
@@ -505,11 +483,10 @@ void call_helper_with_field_at_offset_0x10_1044003a(int param_1, uint32_t param_
  *   the callee and the object layout are unknown.
  * @end */
 
-void call_subroutine_on_field_16_1044004c(int param_1)
-
+void serial_dev2_pin0_set_input(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x10)));
-  return;
+    gpio_pin_driver_set_input(self->pin0);
+    return;
 }
 
 /* @k10d call_subroutine_on_field_16_1044005e @ 0x1044005e
@@ -523,11 +500,10 @@ void call_subroutine_on_field_16_1044004c(int param_1)
  *   the callee and the object layout are unknown.
  * @end */
 
-void call_subroutine_on_field_16_1044005e(int param_1)
-
+void serial_dev2_pin0_set_output(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x10)));
-  return;
+    gpio_pin_driver_set_output(self->pin0);
+    return;
 }
 
 /* @k10d call_helper_on_field_0x14_10440070 @ 0x10440070
@@ -543,11 +519,10 @@ void call_subroutine_on_field_16_1044005e(int param_1)
  *   provided information.
  * @end */
 
-void call_helper_on_field_0x14_10440070(int param_1)
-
+void serial_dev2_pin1_set_gpio_mode(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
+    gpio_pin_driver_set_gpio_mode(self->pin1);
+    return;
 }
 
 /* @k10d call_subobject_at_offset_0x14_10440082 @ 0x10440082
@@ -563,11 +538,10 @@ void call_helper_on_field_0x14_10440070(int param_1)
  *   function.
  * @end */
 
-void call_subobject_at_offset_0x14_10440082(int param_1)
-
+void serial_dev2_pin1_set_periph_mode(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
+    gpio_pin_driver_set_periph_mode(self->pin1);
+    return;
 }
 
 /* @k10d call_helper_with_offset_0x14_10440094 @ 0x10440094
@@ -582,10 +556,10 @@ void call_subobject_at_offset_0x14_10440082(int param_1)
  *   meaning of the offset are not determinable from the provided information.
  * @end */
 
-void call_helper_with_offset_0x14_10440094(int param_1, uint32_t param_2)
+void serial_dev2_pin1_write_data(SerialDev2Driver *self, uint32_t level)
 {
-  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), (uint32_t)param_2);
-  return;
+    gpio_pin_driver_write_data(self->pin1, level);
+    return;
 }
 
 /* @k10d call_helper_on_offset_0x14_104400a6 @ 0x104400a6
@@ -600,11 +574,10 @@ void call_helper_with_offset_0x14_10440094(int param_1, uint32_t param_2)
  *   clear_flag_with_notify is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_helper_on_offset_0x14_104400a6(int param_1)
-
+void serial_dev2_pin1_clear_data(SerialDev2Driver *self)
 {
-  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
+    gpio_pin_driver_clear_data(self->pin1);
+    return;
 }
 
 /* @k10d call_subobject_at_offset_0x14_104400b8 @ 0x104400b8
@@ -620,11 +593,10 @@ void call_helper_on_offset_0x14_104400a6(int param_1)
  *   set_flag_with_notify is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_subobject_at_offset_0x14_104400b8(int param_1)
-
+void serial_dev2_pin1_set_data(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
+    gpio_pin_driver_set_data(self->pin1);
+    return;
 }
 
 /* @k10d call_helper_with_offset_0x14_104400ca @ 0x104400ca
@@ -638,10 +610,10 @@ void call_subobject_at_offset_0x14_104400b8(int param_1)
  *   void. The role of the callee and the meaning of the offset are unknown.
  * @end */
 
-void call_helper_with_offset_0x14_104400ca(int param_1, uint32_t param_2)
+void serial_dev2_pin1_write_dir(SerialDev2Driver *self, uint32_t dir)
 {
-  gpio_pin_driver_write_dir((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), (uint32_t)param_2);
-  return;
+    gpio_pin_driver_write_dir(self->pin1, dir);
+    return;
 }
 
 /* @k10d call_subobject_at_offset_0x14_104400dc @ 0x104400dc
@@ -657,11 +629,10 @@ void call_helper_with_offset_0x14_104400ca(int param_1, uint32_t param_2)
  *   unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_subobject_at_offset_0x14_104400dc(int param_1)
-
+void serial_dev2_pin1_set_input(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
+    gpio_pin_driver_set_input(self->pin1);
+    return;
 }
 
 /* @k10d call_subobject_at_offset_0x14_104400ee @ 0x104400ee
@@ -677,11 +648,10 @@ void call_subobject_at_offset_0x14_104400dc(int param_1)
  *   set_flag2_with_notify is unknown, so the specific subsystem cannot be determined.
  * @end */
 
-void call_subobject_at_offset_0x14_104400ee(int param_1)
-
+void serial_dev2_pin1_set_output(SerialDev2Driver *self)
 {
-  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
+    gpio_pin_driver_set_output(self->pin1);
+    return;
 }
 
 /* @k10d alloc_and_zero_struct_10440100 @ 0x10440100
@@ -696,26 +666,18 @@ void call_subobject_at_offset_0x14_104400ee(int param_1)
  *   but the specific camera subsystem is not identifiable from the code alone.
  * @end */
 
-void alloc_and_zero_struct_10440100(uint32_t *param_1)
-
+void serial_dev2_config_new(SerialDev2Config *cfg)
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x34), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
-    param_1[9] = 0;
-    param_1[10] = 0;
-    param_1[0xb] = 0;
-    param_1[0xc] = 0;
-  }
-  return;
+    uint32_t *w = (uint32_t *)(void *)cfg;
+
+    if ((w != (uint32_t *)0x0) ||
+        (w = (uint32_t *)heap_alloc((void *)sizeof(SerialDev2Config)), w != (uint32_t *)0x0)) {
+        w[0] = 0; w[1] = 0; w[2] = 0; w[3] = 0;
+        w[4] = 0; w[5] = 0; w[6] = 0; w[7] = 0;
+        w[8] = 0; w[9] = 0; w[10] = 0; w[11] = 0;
+        w[12] = 0;
+    }
+    return;
 }
 
 /* @k10d free_if_heap_flag_set_1044014c @ 0x1044014c
@@ -723,437 +685,12 @@ void alloc_and_zero_struct_10440100(uint32_t *param_1)
  * unit: 126_companion_spi_driver (unit names are model-proposed)
  * @end */
 
-void free_if_heap_flag_set_1044014c(void *param_1,uint param_2)
-
+void serial_dev2_config_delete(SerialDev2Config *cfg, uint flags)
 {
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
-  }
-  return;
-}
-
-/* @k10d invoke_object_method_at_offset_0x10_10440712 @ 0x10440712
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Calls a function pointer stored at offset 0x10 of the object passed in param_1.
- * summary:
- *   The function dereferences param_1 + 0x10 to obtain a function pointer and invokes it
- *   with no arguments. The callee set_flag2_with_notify is not named, so the specific
- *   behavior is unknown. This is a simple trampoline or virtual-call wrapper.
- * @end */
-
-void invoke_object_method_at_offset_0x10_10440712(void *sub_obj)
-
-{
-  /* flag-object pointer stored at sub_obj + 0x10 (struct type not yet recovered) */
-  void *flag_obj = *(void **)((int)sub_obj + 0x10);
-  gpio_pin_driver_set_output((GpioPinDriver *)(void *)flag_obj);
-  return;
-}
-
-/* @k10d call_subobject_method_at_offset_0x14_10440724 @ 0x10440724
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * @end */
-
-void call_subobject_method_at_offset_0x14_10440724(void *subobj)
-
-{
-  // pointer member at offset 0x14 of the subobject, forwarded as the callee's 1st arg
-  void *flag3_target = *(void **)((int)subobj + 0x14);
-  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)flag3_target);
-  return;
-}
-
-/* @k10d call_subobject_method_at_offset_0x14_10440736 @ 0x10440736
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Dereferences a pointer at offset 0x14 of param_1 and passes it to
- *   set_flag3_with_notify.
- * summary:
- *   The function extracts a pointer from offset 0x14 of the input structure and passes it
- *   as the sole argument to set_flag3_with_notify. It acts as a thin wrapper or accessor
- *   that forwards a specific member of the object to another routine. No other side effects
- *   or state modifications are visible in the pseudocode.
- * @end */
-
-void call_subobject_method_at_offset_0x14_10440736(void *subobject)
-
-{
-  void *spi_block = *(void **)((int)subobject + 0x14);
-  gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)spi_block);
-  return;
-}
-
-/* @k10d call_subroutine_on_field_0x14_10440748 @ 0x10440748
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the 32-bit value at offset 0x14 of the object pointed to by param_1 to
- *   set_bit_in_mmio_register.
- * summary:
- *   The function dereferences param_1, reads the word at offset 0x14, and forwards it as
- *   the sole argument to set_bit_in_mmio_register. No other operations, side effects, or
- *   state modifications are visible in the pseudocode. The role of set_bit_in_mmio_register
- *   is unknown, so the camera subsystem cannot be determined.
- * @end */
-
-void call_subroutine_on_field_0x14_10440748(int param_1, uint32_t param_2)
-{
-  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), (uint32_t)param_2);
-  return;
-}
-
-/* @k10d call_helper_on_object_field_1044075a @ 0x1044075a
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the pointer stored at offset 0x14 of the given object to a single helper
- *   function.
- * summary:
- *   The function dereferences param_1 + 0x14 and passes that value as the sole argument to
- *   clear_flag_with_notify. It performs no other operations, so its behavior is entirely
- *   delegated to the callee. The role of the field at offset 0x14 and the callee are
- *   unknown.
- * @end */
-
-void call_helper_on_object_field_1044075a(int param_1)
-
-{
-  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
-}
-
-/* @k10d call_subobject_at_offset_0x14_1044076c @ 0x1044076c
- * name: model (proposed by the local model from the decompile, confidence 0.85)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Dereferences a pointer at offset 0x14 of the input object and passes it to a single-
- *   argument helper.
- * summary:
- *   The function reads the pointer stored at param_1 + 0x14 and forwards it as the sole
- *   argument to set_flag_with_notify. No other state is read or modified. The role of the
- *   sub-object and the callee is unknown, so the behavior is described mechanically.
- * @end */
-
-void call_subobject_at_offset_0x14_1044076c(int param_1)
-
-{
-  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
-}
-
-/* @k10d call_object_method_at_offset_0x14 @ 0x1044077e
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * @end */
-
-void call_object_method_at_offset_0x14(int param_1)
-
-{
-  gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
-}
-
-/* @k10d call_subroutine_on_object_field @ 0x10440790
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Invokes a single callee using the pointer stored at offset 0x14 of the object passed in
- *   param_1.
- * summary:
- *   The function dereferences param_1 + 0x14 and passes that value as the sole argument to
- *   test_flag_set. It performs no other operations, so it acts as a thin wrapper around
- *   that one call. The role of test_flag_set is unknown, so the camera subsystem cannot be
- *   inferred.
- * @end */
-
-bool call_subroutine_on_object_field(int param_1)
-
-{
-  return gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-}
-
-/* @k10d call_helper_with_offset_0x14_104407a2 @ 0x104407a2
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the value at param_1+0x14 to a single helper function.
- * summary:
- *   The function dereferences the 4-byte field at offset 0x14 of the object pointed to by
- *   param_1 and passes it as the sole argument to set_bit_in_pointer_target. No other
- *   operations, side effects, or state modifications are visible in the pseudocode. The
- *   role of the callee and the object structure are unknown.
- * @end */
-
-void call_helper_with_offset_0x14_104407a2(int param_1, uint32_t param_2)
-{
-  gpio_pin_driver_write_dir((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x14)), (uint32_t)param_2);
-  return;
-}
-
-/* @k10d invoke_object_method_at_offset_0x14 @ 0x104407b4
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Calls a function pointer stored at offset 0x14 of the object passed in param_1.
- * summary:
- *   The function dereferences param_1 + 0x14 to obtain a function pointer and invokes it
- *   with no arguments. It acts as a thin wrapper or thunk around the callee at 0x10439938.
- *   The specific role of the object or the callee is not determinable from the provided
- *   pseudocode and unknown callee name.
- * @end */
-
-void invoke_object_method_at_offset_0x14(void *parent)
-
-{
-  /* extract the sub-object pointer stored at parent+0x14 and dispatch clear_flag2 on it */
-  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)parent + 0x14)));
-}
-
-/* @k10d call_subobject_at_offset_0x14_104407c6 @ 0x104407c6
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Dereferences the pointer at offset 0x14 of the object in param_1 and passes it to
- *   set_flag2_with_notify.
- * summary:
- *   The function performs a single indirect call. It loads the pointer stored at param_1 +
- *   0x14 and passes it as the sole argument to the callee set_flag2_with_notify. No other
- *   operations, side effects, or state modifications are visible in the pseudocode.
- * @end */
-
-void call_subobject_at_offset_0x14_104407c6(int param_1)
-
-{
-  gpio_pin_driver_set_output((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x14)));
-  return;
-}
-
-/* @k10d call_subroutine_on_field_0x18_104407d8 @ 0x104407d8
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Dereferences the pointer at offset 0x18 of the input object and passes it to a single
- *   callee.
- * summary:
- *   The function takes a single object pointer, loads the pointer stored at offset 0x18,
- *   and passes that value as the sole argument to clear_flag3_with_notify. It performs no
- *   other operations and returns void. The role of the callee and the object layout are not
- *   known from the provided information.
- * @end */
-
-void call_subroutine_on_field_0x18_104407d8(void *obj)
-
-{
-  void *target = *(void **)((int)obj + 0x18);
-  gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)target);
-  return;
-}
-
-/* @k10d call_helper_on_field_0x18_104407ea @ 0x104407ea
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the pointer at offset 0x18 of param_1 to set_flag3_with_notify.
- * summary:
- *   This function dereferences param_1 at offset 0x18 and passes the resulting pointer as
- *   the sole argument to set_flag3_with_notify. It acts as a thin wrapper or thunk that
- *   forwards a specific member of a structure to a callee. No other operations or side
- *   effects are visible in the pseudocode.
- * @end */
-
-void call_helper_on_field_0x18_104407ea(void *obj)
-
-{
-  void *spi_block = *(void **)((int)obj + 0x18);
-  gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)spi_block);
-  return;
-}
-
-/* @k10d call_helper_on_field_0x18_104407fc @ 0x104407fc
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the 32-bit value at offset 0x18 of the object pointed to by param_1 to
- *   set_bit_in_mmio_register.
- * summary:
- *   This is a one-line wrapper that dereferences param_1, reads the word at offset 0x18,
- *   and forwards it as the sole argument to set_bit_in_mmio_register. No other side effects
- *   or state changes are visible in this function. The role of set_bit_in_mmio_register is
- *   unknown, so the camera subsystem cannot be determined.
- * @end */
-
-void call_helper_on_field_0x18_104407fc(int param_1, uint32_t param_2)
-{
-  gpio_pin_driver_write_data((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x18)), (uint32_t)param_2);
-  return;
-}
-
-/* @k10d call_helper_on_field_0x18_1044080e @ 0x1044080e
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the pointer stored at offset 0x18 of param_1 to clear_flag_with_notify.
- * summary:
- *   The function dereferences param_1 + 0x18 and passes that value as the sole argument to
- *   clear_flag_with_notify. It performs no other operations and returns void. The role of
- *   clear_flag_with_notify is unknown, so the specific subsystem cannot be determined.
- * @end */
-
-void call_helper_on_field_0x18_1044080e(void *obj)
-
-{
-  void *field_0x18 = *(void **)((int)obj + 0x18);
-  gpio_pin_driver_clear_data((GpioPinDriver *)(void *)field_0x18);
-  return;
-}
-
-/* @k10d invoke_object_method_at_offset_0x18_10440820 @ 0x10440820
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * @end */
-
-void invoke_object_method_at_offset_0x18_10440820(void *param_1)
-
-{
-  gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x18)));
-  return;
-}
-
-/* @k10d call_subroutine_on_field_0x18_10440832 @ 0x10440832
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the pointer stored at offset 0x18 of the object in param_1 to test_flag_clear.
- * summary:
- *   The function dereferences param_1 + 0x18 and passes that value as the sole argument to
- *   test_flag_clear. It performs no other operations, local variable manipulation, or
- *   return value handling. The role of the object and the callee is not determinable from
- *   the provided pseudocode and unknown callee name.
- * @end */
-
-void call_subroutine_on_field_0x18_10440832(int param_1)
-
-{
-  gpio_pin_driver_is_low((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)(param_1 + 0x18)));
-  return;
-}
-
-/* @k10d call_helper_on_field_0x18_10440844 @ 0x10440844
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the pointer stored at offset 0x18 of the object in param_1 to test_flag_set.
- * summary:
- *   The function dereferences param_1 + 0x18 and passes that value as the sole argument to
- *   test_flag_set. No other operations, side effects, or state changes are visible in the
- *   pseudocode. The role of test_flag_set is unknown, so the specific subsystem cannot be
- *   determined.
- * @end */
-
-void call_helper_on_field_0x18_10440844(int param_1)
-
-{
-  gpio_pin_driver_is_high((const GpioPinDriver *)(const void *)(uintptr_t)(*(void **)(param_1 + 0x18)));
-  return;
-}
-
-/* @k10d call_helper_on_field_0x18_10440856 @ 0x10440856
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the 32-bit value at offset 0x18 of the object pointed to by param_1 to
- *   set_bit_in_pointer_target.
- * summary:
- *   The function dereferences param_1, reads the word at offset 0x18, and forwards it as
- *   the sole argument to set_bit_in_pointer_target. No other operations, side effects, or
- *   state changes are visible in the pseudocode. The role of set_bit_in_pointer_target is
- *   unknown, so the camera subsystem cannot be determined.
- * @end */
-
-void call_helper_on_field_0x18_10440856(int param_1, uint32_t param_2)
-{
-  gpio_pin_driver_write_dir((GpioPinDriver *)(void *)(uintptr_t)(*(uint32_t *)(param_1 + 0x18)), (uint32_t)param_2);
-  return;
-}
-
-/* @k10d call_helper_on_field_0x18_10440868 @ 0x10440868
- * name: model (proposed by the local model from the decompile, confidence 0.95)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Passes the pointer stored at offset 0x18 of the object in param_1 to
- *   clear_flag2_with_notify.
- * summary:
- *   The function dereferences param_1 + 0x18 and passes that value as the sole argument to
- *   clear_flag2_with_notify. No other operations, side effects, or state changes are
- *   visible in the pseudocode. The role of clear_flag2_with_notify is unknown, so the
- *   specific subsystem cannot be determined.
- * @end */
-
-void call_helper_on_field_0x18_10440868(int param_1)
-
-{
-  gpio_pin_driver_set_input((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x18)));
-  return;
-}
-
-/* @k10d invoke_object_method_at_offset_0x18_1044087a @ 0x1044087a
- * name: model (proposed by the local model from the decompile, confidence 0.90)
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * purpose:
- *   Calls a function pointer stored at offset 0x18 of the object passed in param_1.
- * summary:
- *   The function dereferences param_1 + 0x18 and passes that value as an argument to
- *   set_flag2_with_notify. It acts as a thin wrapper or thunk around set_flag2_with_notify,
- *   specifically targeting a field at offset 0x18 of the input structure. No other side
- *   effects or register manipulations are visible.
- * @end */
-
-void invoke_object_method_at_offset_0x18_1044087a(void *obj)
-
-{
-    void *flag_obj = *(void **)((int)obj + 0x18);
-    gpio_pin_driver_set_output((GpioPinDriver *)(void *)flag_obj);
-}
-
-/* @k10d alloc_and_zero_struct_1044088c @ 0x1044088c
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * @end */
-
-void alloc_and_zero_struct_1044088c(uint32_t *param_1)
-
-{
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x24), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 0;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    param_1[4] = 0;
-    param_1[5] = 0;
-    param_1[6] = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
-  }
-  return;
-}
-
-/* @k10d free_heap_block_if_flagged_104408c8 @ 0x104408c8
- * name: unnamed (no name assigned (model abstained or not yet seen))
- * unit: 126_companion_spi_driver (unit names are model-proposed)
- * @end */
-
-void free_heap_block_if_flagged_104408c8(void *param_1,uint param_2)
-
-{
-  if ((param_1 != 0) && ((param_2 & 1) != 0)) {
-    heap_free((void *)param_1);
-  }
-  return;
+    if ((cfg != (SerialDev2Config *)0x0) && ((flags & 1) != 0)) {
+        heap_free((void *)cfg);
+    }
+    return;
 }
 
 /* @k10d return_true_stub_10440c9c @ 0x10440c9c
@@ -1196,4 +733,3 @@ uint32_t empty_stub_10440ca4(uint32_t param_1)
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
 }
-

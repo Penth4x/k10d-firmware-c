@@ -324,3 +324,374 @@ void spi_port_driver_pin0_set_input(SpiPortDriver *self)
 {
     gpio_pin_driver_set_input(self->pin0);
 }
+
+/* @k10d invoke_object_method_at_offset_0x10_10440712 @ 0x10440712
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Calls a function pointer stored at offset 0x10 of the object passed in param_1.
+ * summary:
+ *   The function dereferences param_1 + 0x10 to obtain a function pointer and invokes it
+ *   with no arguments. The callee set_flag2_with_notify is not named, so the specific
+ *   behavior is unknown. This is a simple trampoline or virtual-call wrapper.
+ * @end */
+
+void spi_port_driver_pin0_set_output(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_output(self->pin0);
+}
+
+/* @k10d call_subobject_method_at_offset_0x14_10440724 @ 0x10440724
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * @end */
+
+void spi_port_driver_pin1_set_gpio_mode(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_gpio_mode(self->pin1);
+}
+
+/* @k10d call_subobject_method_at_offset_0x14_10440736 @ 0x10440736
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Dereferences a pointer at offset 0x14 of param_1 and passes it to
+ *   set_flag3_with_notify.
+ * summary:
+ *   The function extracts a pointer from offset 0x14 of the input structure and passes it
+ *   as the sole argument to set_flag3_with_notify. It acts as a thin wrapper or accessor
+ *   that forwards a specific member of the object to another routine. No other side effects
+ *   or state modifications are visible in the pseudocode.
+ * @end */
+
+void spi_port_driver_pin1_set_periph_mode(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_periph_mode(self->pin1);
+}
+
+/* @k10d call_subroutine_on_field_0x14_10440748 @ 0x10440748
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the 32-bit value at offset 0x14 of the object pointed to by param_1 to
+ *   set_bit_in_mmio_register.
+ * summary:
+ *   The function dereferences param_1, reads the word at offset 0x14, and forwards it as
+ *   the sole argument to set_bit_in_mmio_register. No other operations, side effects, or
+ *   state modifications are visible in the pseudocode. The role of set_bit_in_mmio_register
+ *   is unknown, so the camera subsystem cannot be determined.
+ * @end */
+
+void spi_port_driver_pin1_write_data(SpiPortDriver *self, uint32_t level)
+{
+    gpio_pin_driver_write_data(self->pin1, level);
+}
+
+/* @k10d call_helper_on_object_field_1044075a @ 0x1044075a
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the pointer stored at offset 0x14 of the given object to a single helper
+ *   function.
+ * summary:
+ *   The function dereferences param_1 + 0x14 and passes that value as the sole argument to
+ *   clear_flag_with_notify. It performs no other operations, so its behavior is entirely
+ *   delegated to the callee. The role of the field at offset 0x14 and the callee are
+ *   unknown.
+ * @end */
+
+void spi_port_driver_pin1_clear_data(SpiPortDriver *self)
+{
+    gpio_pin_driver_clear_data(self->pin1);
+}
+
+/* @k10d call_subobject_at_offset_0x14_1044076c @ 0x1044076c
+ * name: model (proposed by the local model from the decompile, confidence 0.85)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Dereferences a pointer at offset 0x14 of the input object and passes it to a single-
+ *   argument helper.
+ * summary:
+ *   The function reads the pointer stored at param_1 + 0x14 and forwards it as the sole
+ *   argument to set_flag_with_notify. No other state is read or modified. The role of the
+ *   sub-object and the callee is unknown, so the behavior is described mechanically.
+ * @end */
+
+void spi_port_driver_pin1_set_data(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_data(self->pin1);
+}
+
+/* @k10d call_object_method_at_offset_0x14 @ 0x1044077e
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * @end */
+
+void spi_port_driver_pin1_is_low(const SpiPortDriver *self)
+{
+    gpio_pin_driver_is_low(self->pin1);
+}
+
+/* @k10d call_subroutine_on_object_field @ 0x10440790
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Invokes a single callee using the pointer stored at offset 0x14 of the object passed in
+ *   param_1.
+ * summary:
+ *   The function dereferences param_1 + 0x14 and passes that value as the sole argument to
+ *   test_flag_set. It performs no other operations, so it acts as a thin wrapper around
+ *   that one call. The role of test_flag_set is unknown, so the camera subsystem cannot be
+ *   inferred.
+ * @end */
+
+bool spi_port_driver_pin1_is_high(const SpiPortDriver *self)
+{
+    return gpio_pin_driver_is_high(self->pin1);
+}
+
+/* @k10d call_helper_with_offset_0x14_104407a2 @ 0x104407a2
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the value at param_1+0x14 to a single helper function.
+ * summary:
+ *   The function dereferences the 4-byte field at offset 0x14 of the object pointed to by
+ *   param_1 and passes it as the sole argument to set_bit_in_pointer_target. No other
+ *   operations, side effects, or state modifications are visible in the pseudocode. The
+ *   role of the callee and the object structure are unknown.
+ * @end */
+
+void spi_port_driver_pin1_write_dir(SpiPortDriver *self, uint32_t dir)
+{
+    gpio_pin_driver_write_dir(self->pin1, dir);
+}
+
+/* @k10d invoke_object_method_at_offset_0x14 @ 0x104407b4
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Calls a function pointer stored at offset 0x14 of the object passed in param_1.
+ * summary:
+ *   The function dereferences param_1 + 0x14 to obtain a function pointer and invokes it
+ *   with no arguments. It acts as a thin wrapper or thunk around the callee at 0x10439938.
+ *   The specific role of the object or the callee is not determinable from the provided
+ *   pseudocode and unknown callee name.
+ * @end */
+
+void spi_port_driver_pin1_set_input(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_input(self->pin1);
+}
+
+/* @k10d call_subobject_at_offset_0x14_104407c6 @ 0x104407c6
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Dereferences the pointer at offset 0x14 of the object in param_1 and passes it to
+ *   set_flag2_with_notify.
+ * summary:
+ *   The function performs a single indirect call. It loads the pointer stored at param_1 +
+ *   0x14 and passes it as the sole argument to the callee set_flag2_with_notify. No other
+ *   operations, side effects, or state modifications are visible in the pseudocode.
+ * @end */
+
+void spi_port_driver_pin1_set_output(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_output(self->pin1);
+}
+
+/* @k10d call_subroutine_on_field_0x18_104407d8 @ 0x104407d8
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Dereferences the pointer at offset 0x18 of the input object and passes it to a single
+ *   callee.
+ * summary:
+ *   The function takes a single object pointer, loads the pointer stored at offset 0x18,
+ *   and passes that value as the sole argument to clear_flag3_with_notify. It performs no
+ *   other operations and returns void. The role of the callee and the object layout are not
+ *   known from the provided information.
+ * @end */
+
+void spi_port_driver_pin2_set_gpio_mode(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_gpio_mode(self->pin2);
+}
+
+/* @k10d call_helper_on_field_0x18_104407ea @ 0x104407ea
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the pointer at offset 0x18 of param_1 to set_flag3_with_notify.
+ * summary:
+ *   This function dereferences param_1 at offset 0x18 and passes the resulting pointer as
+ *   the sole argument to set_flag3_with_notify. It acts as a thin wrapper or thunk that
+ *   forwards a specific member of a structure to a callee. No other operations or side
+ *   effects are visible in the pseudocode.
+ * @end */
+
+void spi_port_driver_pin2_set_periph_mode(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_periph_mode(self->pin2);
+}
+
+/* @k10d call_helper_on_field_0x18_104407fc @ 0x104407fc
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the 32-bit value at offset 0x18 of the object pointed to by param_1 to
+ *   set_bit_in_mmio_register.
+ * summary:
+ *   This is a one-line wrapper that dereferences param_1, reads the word at offset 0x18,
+ *   and forwards it as the sole argument to set_bit_in_mmio_register. No other side effects
+ *   or state changes are visible in this function. The role of set_bit_in_mmio_register is
+ *   unknown, so the camera subsystem cannot be determined.
+ * @end */
+
+void spi_port_driver_pin2_write_data(SpiPortDriver *self, uint32_t level)
+{
+    gpio_pin_driver_write_data(self->pin2, level);
+}
+
+/* @k10d call_helper_on_field_0x18_1044080e @ 0x1044080e
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the pointer stored at offset 0x18 of param_1 to clear_flag_with_notify.
+ * summary:
+ *   The function dereferences param_1 + 0x18 and passes that value as the sole argument to
+ *   clear_flag_with_notify. It performs no other operations and returns void. The role of
+ *   clear_flag_with_notify is unknown, so the specific subsystem cannot be determined.
+ * @end */
+
+void spi_port_driver_pin2_clear_data(SpiPortDriver *self)
+{
+    gpio_pin_driver_clear_data(self->pin2);
+}
+
+/* @k10d invoke_object_method_at_offset_0x18_10440820 @ 0x10440820
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * @end */
+
+void spi_port_driver_pin2_set_data(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_data(self->pin2);
+}
+
+/* @k10d call_subroutine_on_field_0x18_10440832 @ 0x10440832
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the pointer stored at offset 0x18 of the object in param_1 to test_flag_clear.
+ * summary:
+ *   The function dereferences param_1 + 0x18 and passes that value as the sole argument to
+ *   test_flag_clear. It performs no other operations, local variable manipulation, or
+ *   return value handling. The role of the object and the callee is not determinable from
+ *   the provided pseudocode and unknown callee name.
+ * @end */
+
+void spi_port_driver_pin2_is_low(const SpiPortDriver *self)
+{
+    gpio_pin_driver_is_low(self->pin2);
+}
+
+/* @k10d call_helper_on_field_0x18_10440844 @ 0x10440844
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the pointer stored at offset 0x18 of the object in param_1 to test_flag_set.
+ * summary:
+ *   The function dereferences param_1 + 0x18 and passes that value as the sole argument to
+ *   test_flag_set. No other operations, side effects, or state changes are visible in the
+ *   pseudocode. The role of test_flag_set is unknown, so the specific subsystem cannot be
+ *   determined.
+ * @end */
+
+void spi_port_driver_pin2_is_high(const SpiPortDriver *self)
+{
+    gpio_pin_driver_is_high(self->pin2);
+}
+
+/* @k10d call_helper_on_field_0x18_10440856 @ 0x10440856
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the 32-bit value at offset 0x18 of the object pointed to by param_1 to
+ *   set_bit_in_pointer_target.
+ * summary:
+ *   The function dereferences param_1, reads the word at offset 0x18, and forwards it as
+ *   the sole argument to set_bit_in_pointer_target. No other operations, side effects, or
+ *   state changes are visible in the pseudocode. The role of set_bit_in_pointer_target is
+ *   unknown, so the camera subsystem cannot be determined.
+ * @end */
+
+void spi_port_driver_pin2_write_dir(SpiPortDriver *self, uint32_t dir)
+{
+    gpio_pin_driver_write_dir(self->pin2, dir);
+}
+
+/* @k10d call_helper_on_field_0x18_10440868 @ 0x10440868
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Passes the pointer stored at offset 0x18 of the object in param_1 to
+ *   clear_flag2_with_notify.
+ * summary:
+ *   The function dereferences param_1 + 0x18 and passes that value as the sole argument to
+ *   clear_flag2_with_notify. No other operations, side effects, or state changes are
+ *   visible in the pseudocode. The role of clear_flag2_with_notify is unknown, so the
+ *   specific subsystem cannot be determined.
+ * @end */
+
+void spi_port_driver_pin2_set_input(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_input(self->pin2);
+}
+
+/* @k10d invoke_object_method_at_offset_0x18_1044087a @ 0x1044087a
+ * name: model (proposed by the local model from the decompile, confidence 0.90)
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * purpose:
+ *   Calls a function pointer stored at offset 0x18 of the object passed in param_1.
+ * summary:
+ *   The function dereferences param_1 + 0x18 and passes that value as an argument to
+ *   set_flag2_with_notify. It acts as a thin wrapper or thunk around set_flag2_with_notify,
+ *   specifically targeting a field at offset 0x18 of the input structure. No other side
+ *   effects or register manipulations are visible.
+ * @end */
+
+void spi_port_driver_pin2_set_output(SpiPortDriver *self)
+{
+    gpio_pin_driver_set_output(self->pin2);
+}
+
+/* @k10d alloc_and_zero_struct_1044088c @ 0x1044088c
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * @end */
+
+void spi_port_config_new(SpiPortConfig *cfg)
+{
+    uint32_t *w = (uint32_t *)(void *)cfg;
+
+    if ((w != (uint32_t *)0x0) ||
+        (w = (uint32_t *)heap_alloc((void *)sizeof(SpiPortConfig)), w != (uint32_t *)0x0)) {
+        w[0] = 0; w[1] = 0; w[2] = 0; w[3] = 0;
+        w[4] = 0; w[5] = 0; w[6] = 0; w[7] = 0;
+        w[8] = 0;
+    }
+}
+
+/* @k10d free_heap_block_if_flagged_104408c8 @ 0x104408c8
+ * name: unnamed (no name assigned (model abstained or not yet seen))
+ * unit: 126_companion_spi_driver (unit names are model-proposed)
+ * @end */
+
+void spi_port_config_delete(SpiPortConfig *cfg, uint32_t flags)
+{
+    if ((cfg != (SpiPortConfig *)0x0) && ((flags & 1U) != 0U)) {
+        heap_free((void *)cfg);
+    }
+}

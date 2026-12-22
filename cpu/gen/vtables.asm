@@ -3543,7 +3543,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_105a0a84_delete
+	.DATA.L	_serial_dev2_driver_delete
 	.DATA.L	0x00000000
 	.DATA.L	_return_true_stub_1043fafc
 	.DATA.L	0x00000000

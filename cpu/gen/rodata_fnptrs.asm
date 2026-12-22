@@ -8032,11 +8032,11 @@
 	.SECTION	FP_105a0aa8, CONST, LOCATE=0x105a0aa8
 	.DATA.L	_empty_stub_1043fb04
 	.SECTION	FP_105a0ab0, CONST, LOCATE=0x105a0ab0
-	.DATA.L	_call_virtual_slot_two_and_two_helpers
+	.DATA.L	_serial_dev2_driver_on_irq
 	.SECTION	FP_105a0ac0, CONST, LOCATE=0x105a0ac0
-	.DATA.L	_cls_105a0a84_delete
+	.DATA.L	_serial_dev2_driver_delete
 	.SECTION	FP_105a0ac8, CONST, LOCATE=0x105a0ac8
-	.DATA.L	_call_virtual_slot_two_and_two_helpers
+	.DATA.L	_serial_dev2_driver_on_irq
 	.SECTION	FP_105a0ad0, CONST, LOCATE=0x105a0ad0
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105a0ad8, CONST, LOCATE=0x105a0ad8

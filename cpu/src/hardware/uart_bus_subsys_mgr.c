@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_dev2_driver.h"
 #include "object_base.h"
 #include "uart_bus_subsys_mgr.h"
 #include "service_registry.h"
@@ -54,7 +55,7 @@ uint32_t uart_bus_subsys_mgr_init_driver(UartBusSubsysMgr *self)
     ServiceBase *drv;
     uint32_t ret = 0U;
 
-    alloc_and_zero_struct_10440100(cfg);
+    serial_dev2_config_new((SerialDev2Config *)(void *)cfg);
     cfg[2]  = service_registry_lookup(registry, 0x0f);
     cfg[0]  = service_registry_lookup(registry, 0x3e);
     cfg[1]  = service_registry_lookup(registry, 0x3d);
@@ -69,12 +70,12 @@ uint32_t uart_bus_subsys_mgr_init_driver(UartBusSubsysMgr *self)
     cfg[12] = 0x47U;
     cfg[11] = 0xb0U;
 
-    drv = (ServiceBase *)(void *)cls_105a0a84_new((cls_105a0a84 *)0, cfg);
+    drv = &serial_dev2_driver_new((SerialDev2Driver *)0, (const SerialDev2Config *)(const void *)cfg)->base.base;
     self->driver = drv;
     if (drv != (ServiceBase *)0) {
         ret = drv_vcall_init(drv);
     }
-    free_if_heap_flag_set_1044014c(cfg, 2U);
+    serial_dev2_config_delete((SerialDev2Config *)(void *)cfg, 2U);
     return ret;
 }
 

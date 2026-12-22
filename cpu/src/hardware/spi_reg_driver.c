@@ -2142,7 +2142,7 @@ void spi_reg_driver_begin_spi(SpiRegDriver *self, int mode)
 {
     spi_port_driver_reset_regs(self->spi_port);
     spi_port_driver_pin0_set_periph_mode(self->spi_port);
-    call_helper_on_field_0x18_104407ea((void *)self->spi_port);
+    spi_port_driver_pin2_set_periph_mode(self->spi_port);
     spi_port_driver_configure_mode(self->spi_port, mode);
     spi_port_driver_set_ctrl_bit2(self->spi_port);
     return;
@@ -2170,11 +2170,11 @@ void spi_reg_driver_end_spi(SpiRegDriver *self)
 {
     spi_port_driver_reset_regs(self->spi_port);
     spi_port_driver_pin0_set_data(self->spi_port);
-    invoke_object_method_at_offset_0x10_10440712((void *)self->spi_port);
+    spi_port_driver_pin0_set_output(self->spi_port);
     spi_port_driver_pin0_set_gpio_mode(self->spi_port);
-    invoke_object_method_at_offset_0x18_10440820((void *)self->spi_port);
-    invoke_object_method_at_offset_0x18_1044087a((void *)self->spi_port);
-    call_subroutine_on_field_0x18_104407d8((void *)self->spi_port);
+    spi_port_driver_pin2_set_data(self->spi_port);
+    spi_port_driver_pin2_set_output(self->spi_port);
+    spi_port_driver_pin2_set_gpio_mode(self->spi_port);
     return;
 }
 

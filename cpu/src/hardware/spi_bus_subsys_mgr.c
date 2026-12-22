@@ -55,7 +55,7 @@ uint32_t spi_bus_subsys_mgr_init_channels(SpiBusSubsysMgr *self)
     ServiceBase *ch;
     uint32_t ret = 0U;
 
-    alloc_and_zero_struct_1044088c(cfg);
+    spi_port_config_new((SpiPortConfig *)(void *)cfg);
     cfg[3] = service_registry_lookup(registry, 0x10);
 
     cfg[0] = service_registry_lookup(registry, 0x3c);
@@ -100,7 +100,7 @@ uint32_t spi_bus_subsys_mgr_init_channels(SpiBusSubsysMgr *self)
         ret = drv_vcall_init(ch);
     }
 
-    free_heap_block_if_flagged_104408c8(cfg, 2U);
+    spi_port_config_delete((SpiPortConfig *)(void *)cfg, 2U);
     return ret;
 }
 

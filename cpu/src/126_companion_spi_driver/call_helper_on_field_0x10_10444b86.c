@@ -13,10 +13,11 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_dev2_driver.h"
 
 void call_helper_on_field_0x10_10444b86(int param_1)
 
 {
-  initialize_struct_defaults_1043fc40(*(uint32_t *)(param_1 + 0x10));
+  serial_dev2_reset_regs((SerialDev2Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10)));
   return;
 }

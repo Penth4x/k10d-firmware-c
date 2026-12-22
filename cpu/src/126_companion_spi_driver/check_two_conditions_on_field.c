@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "serial_dev2_driver.h"
 
 uint32_t check_two_conditions_on_field(int param_1)
 
@@ -20,9 +21,9 @@ uint32_t check_two_conditions_on_field(int param_1)
   int iVar1;
   uint32_t uVar2;
   
-  iVar1 = check_flag_bit7_at_offset_0x20(*(uint32_t *)(param_1 + 0x10));
+  iVar1 = serial_dev2_is_status_bit7_set((SerialDev2Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10)));
   uVar2 = 0;
-  if ((iVar1 == 0) && (iVar1 = check_flag_bit5_at_offset_0x20(*(uint32_t *)(param_1 + 0x10)), iVar1 != 0)) {
+  if ((iVar1 == 0) && (iVar1 = serial_dev2_is_status_bit5_set((SerialDev2Driver *)(uintptr_t)(*(uint32_t *)(param_1 + 0x10))), iVar1 != 0)) {
     uVar2 = 1;
   }
   return uVar2;

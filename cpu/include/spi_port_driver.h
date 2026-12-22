@@ -96,4 +96,31 @@ void           spi_port_driver_pin0_is_high(const SpiPortDriver *self);
 void           spi_port_driver_pin0_write_dir(SpiPortDriver *self, uint32_t dir);
 void           spi_port_driver_pin0_set_input(SpiPortDriver *self);
 
+void           spi_port_driver_pin0_set_output(SpiPortDriver *self);
+
+void           spi_port_driver_pin1_set_gpio_mode(SpiPortDriver *self);
+void           spi_port_driver_pin1_set_periph_mode(SpiPortDriver *self);
+void           spi_port_driver_pin1_write_data(SpiPortDriver *self, uint32_t level);
+void           spi_port_driver_pin1_clear_data(SpiPortDriver *self);
+void           spi_port_driver_pin1_set_data(SpiPortDriver *self);
+void           spi_port_driver_pin1_is_low(const SpiPortDriver *self);
+bool           spi_port_driver_pin1_is_high(const SpiPortDriver *self);
+void           spi_port_driver_pin1_write_dir(SpiPortDriver *self, uint32_t dir);
+void           spi_port_driver_pin1_set_input(SpiPortDriver *self);
+void           spi_port_driver_pin1_set_output(SpiPortDriver *self);
+
+void           spi_port_driver_pin2_set_gpio_mode(SpiPortDriver *self);
+void           spi_port_driver_pin2_set_periph_mode(SpiPortDriver *self);
+void           spi_port_driver_pin2_write_data(SpiPortDriver *self, uint32_t level);
+void           spi_port_driver_pin2_clear_data(SpiPortDriver *self);
+void           spi_port_driver_pin2_set_data(SpiPortDriver *self);
+void           spi_port_driver_pin2_is_low(const SpiPortDriver *self);
+void           spi_port_driver_pin2_is_high(const SpiPortDriver *self);
+void           spi_port_driver_pin2_write_dir(SpiPortDriver *self, uint32_t dir);
+void           spi_port_driver_pin2_set_input(SpiPortDriver *self);
+void           spi_port_driver_pin2_set_output(SpiPortDriver *self);
+
+void           spi_port_config_new(SpiPortConfig *cfg);
+void           spi_port_config_delete(SpiPortConfig *cfg, uint32_t flags);
+
 #endif /* K10D_SPI_PORT_DRIVER_H */
