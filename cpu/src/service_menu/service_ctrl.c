@@ -116,6 +116,7 @@
 #include "service_registry.h"
 #include "console_uart.h"
 #include "reload_timer_channel.h"
+#include "camera_mode_ops_b.h"
 
 /* @k10d service_ctrl_new @ 0x1046d362
  * name: verified (structural evidence: heap_alloc(0x58) when NULL; stores vtable 0x105a9068; returns param_1)

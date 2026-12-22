@@ -17,6 +17,7 @@
 #include "usb_ctrl_dispatcher.h"
 #include "usb_device_mgr.h"
 #include "usb_desc_helpers.h"
+#include "camera_mode_ops_b.h"
 
 /* @k10d get_or_init_ram_buffer_104b172a @ 0x104b172a
  * name: model (proposed by the local model from the decompile, confidence 0.60)

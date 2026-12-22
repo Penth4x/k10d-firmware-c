@@ -14,6 +14,7 @@
 #include "cpucom_cam_ctrl_mgr.h"
 #include "svc_screen_base.h"
 #include "ura4_menu.h"
+#include "camera_mode_ops_b.h"
 
 /* @k10d ura4_menu_render_and_exec @ 0x1051f260
  * URA4 Service Menu Page 4: render menu rows + execute selected action.

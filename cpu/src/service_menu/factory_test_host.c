@@ -32,6 +32,7 @@
 #include "cpucom_cmd02_channel.h"
 #include "cpucom_channel_mgr.h"
 #include "service_registry.h"
+#include "camera_mode_ops_b.h"
 
 /* @k10d factory_test_host_new @ 0x10470edc
  * name: verified (structural evidence: heap_alloc(0x64) when NULL; stores vtable 0x105a9ac8; returns param_1)

@@ -9,6 +9,7 @@
 #include "settings_dispatcher_mgr.h"
 #include "usb_msc_session.h"
 #include "usb_task_mgr.h"
+#include "camera_mode_ops_b.h"
 
 /* @k10d get_sram_buffer_pointer @ 0x104b0288
  * name: model (proposed by the local model from the decompile, confidence 0.60)

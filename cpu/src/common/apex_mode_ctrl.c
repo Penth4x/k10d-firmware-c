@@ -15,6 +15,7 @@
 #include "nv_settings_subsystem.h"
 #include "apex_mode_ctrl.h"
 #include "capture_seq_ops.h"
+#include "camera_mode_ops_b.h"
 
 /* @k10d cls_1059be70_new @ 0x1040f6f6
  * name: verified (structural evidence: heap_alloc(0x288) when NULL; stores vtable 0x1059be70; returns param_1)
