@@ -11,6 +11,7 @@
 #include "spi_port_driver.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
+#include "apex_mode_ctrl.h"
 
 /* @k10d cls_1059be70_new @ 0x1040f6f6
  * name: verified (structural evidence: heap_alloc(0x288) when NULL; stores vtable 0x1059be70; returns param_1)
@@ -22,135 +23,111 @@
  *   VERIFIED: heap_alloc(0x288) when NULL; stores vtable 0x1059be70; returns param_1
  * @end */
 
-cls_1059be70 * cls_1059be70_new(cls_1059be70 *param_1)
-
+ApexModeCtrl *apex_mode_ctrl_new(ApexModeCtrl *self)
 {
-  int iVar1;
-  cls_1059be70 *pcVar2;
-  int iVar3;
-  
-  if ((param_1 != (cls_1059be70 *)0x0) ||
-     (param_1 = (cls_1059be70 *)heap_alloc((void *)0x288), param_1 != (cls_1059be70 *)0x0)) {
-    pcVar2 = param_1;
-    if ((param_1 != (cls_1059be70 *)0x0) ||
-       (pcVar2 = (cls_1059be70 *)heap_alloc((void *)0x10), pcVar2 != (cls_1059be70 *)0x0)) {
-      irq_source_driver_base_new((IrqSourceDriverBase *)pcVar2);
-      pcVar2->field_0x4 = 0x1059bcc8/*ROM*/;
-      pcVar2->field_0x8 = 0x1059be38/*ROM*/;
+  int i;
+
+  if ((self != (ApexModeCtrl *)0) ||
+     (self = (ApexModeCtrl *)heap_alloc((void *)0x288), self != (ApexModeCtrl *)0)) {
+    irq_source_driver_base_new(&self->base);
+    self->base.base.vtable = 0x1059be70/*ROM*/;
+    self->base.irq_slot.vtable = 0x1059bfe8/*ROM*/;
+    self->field_0x10 = 1U;
+    self->field_0x20 = 0U;
+    self->field_0x21 = 0U;
+    self->field_0x22 = 0U;
+    alloc_and_zero_struct_1040f68a(self->sub_24);
+    self->field_0x30 = 0U;
+    self->field_0x34 = 0U;
+    self->field_0x38 = 0U;
+    self->field_0x3c = 0U;
+    self->field_0x40 = 0U;
+    self->field_0x44 = 0U;
+    self->field_0x48 = 0U;
+    self->field_0x4c = 0U;
+    self->field_0x50 = 0U;
+    self->field_0x54 = 0U;
+    self->field_0x58 = 0U;
+    self->field_0x5c = 0U;
+    self->field_0x60 = 0U;
+    self->field_0x64 = 0U;
+    self->field_0x68 = 0U;
+    self->field_0x6c = 0U;
+    self->field_0x70 = 0U;
+    rtos_event_flag_new(&self->event_flag);
+    self->field_0x7c = 0U;
+    self->field_0x7d = 0U;
+    self->field_0x7e = 0U;
+    self->field_0x80 = 0U;
+    self->field_0x82 = 0U;
+    self->field_0x84 = 0U;
+    self->field_0x86 = 0U;
+    self->field_0x88 = 0U;
+    self->field_0x8a = 0U;
+    self->field_0x8c = 0U;
+    self->field_0x8e = 0U;
+    self->field_0x90 = 0U;
+    self->field_0x92 = 0U;
+    self->field_0x94 = 0U;
+    self->field_0x96 = 0U;
+    self->field_0x98 = 0U;
+    self->field_0x9a = 0x17fU;
+    self->field_0x9c = 0x17fU;
+    self->field_0x9e = 0U;
+    self->field_0x9f = 0U;
+    self->field_0xa0 = 0U;
+    self->field_0xa4 = 0U;
+    self->field_0xa8 = 0U;
+    self->field_0xaa = 0U;
+    self->field_0xac = 0U;
+    self->field_0xb0 = 0U;
+    self->field_0xb4 = 0U;
+    self->field_0xb8 = 0U;
+    self->field_0xbc = 0U;
+    self->field_0xbd = 0U;
+    self->field_0xbe = 0U;
+    self->field_0xbf = 0U;
+    self->field_0xc0 = 0U;
+    self->field_0xc1 = 0U;
+    self->field_0xc2 = 0U;
+    self->field_0xc3 = 1U;
+    self->field_0xc4 = 0U;
+    self->field_0xc5 = 1U;
+    self->field_0xc6 = 0U;
+    self->field_0xc7 = 0U;
+    self->field_0xc8 = 0x30U;
+    self->field_0xca = 0x3100U;
+    self->field_0xcc = 8U;
+    self->field_0xce = 0U;
+    self->field_0x14 = 0U;
+    self->field_0x17 = 0U;
+    self->field_0x15 = 0U;
+    self->field_0x18 = 0U;
+    self->field_0x16 = 0U;
+    self->field_0x19 = 0U;
+    self->field_0x1a = 0U;
+    self->field_0x1b = 0U;
+    self->field_0x1c = 0U;
+    self->field_0x1d = 0U;
+    self->field_0x1e = 0U;
+    self->field_0x1f = 0U;
+    for (i = 0; i < 110; i++) {
+      self->table_d0[i] = 0U;
     }
-    param_1->field_0x4 = 0x1059be70/*ROM*/;
-    param_1->field_0x8 = 0x1059bfe8/*ROM*/;
-    param_1->field_0x10 = 1;
-    param_1->field_0x20 = 0;
-    param_1->field_0x21 = 0;
-    param_1->field_0x22 = 0;
-    alloc_and_zero_struct_1040f68a(&param_1->field_0x24);
-    param_1->field_0x30 = 0;
-    param_1->field_0x34 = 0;
-    param_1->field_0x38 = 0;
-    param_1->field_0x3c = 0;
-    param_1->field_0x40 = 0;
-    param_1->field_0x44 = 0;
-    param_1->field_0x48 = 0;
-    param_1->field_0x4c = 0;
-    param_1->field_0x50 = 0;
-    param_1->field_0x54 = 0;
-    param_1->field_0x58 = 0;
-    param_1->field_0x5c = 0;
-    param_1->field_0x60 = 0;
-    param_1->field_0x64 = 0;
-    param_1->field_0x68 = 0;
-    param_1->field_0x6c = 0;
-    param_1->field_0x70 = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)&param_1->field_0x74));
-    param_1->field_0x7c = 0;
-    param_1->field_0x7d = 0;
-    param_1->field_0x7e = 0;
-    param_1->field_0x80 = 0;
-    param_1->field_0x82 = 0;
-    param_1->field_0x84 = 0;
-    param_1->field_0x86 = 0;
-    param_1->field_0x88 = 0;
-    param_1->field_0x8a = 0;
-    param_1->field_0x8c = 0;
-    param_1->field_0x8e = 0;
-    param_1->field_0x90 = 0;
-    param_1->field_0x92 = 0;
-    param_1->field_0x94 = 0;
-    param_1->field_0x96 = 0;
-    param_1->field_0x98 = 0;
-    param_1->field_0x9a = 0x17f;
-    param_1->field_0x9c = 0x17f;
-    param_1->field_0x9e = 0;
-    param_1->field_0x9f = 0;
-    param_1->field_0xa0 = 0;
-    param_1->field_0xa4 = 0;
-    param_1->field_0xa8 = 0;
-    param_1->field_0xaa = 0;
-    param_1->field_0xac = 0;
-    param_1->field_0xb0 = 0;
-    param_1->field_0xb4 = 0;
-    param_1->field_0xb8 = 0;
-    param_1->field_0xbc = 0;
-    param_1->field_0xbd = 0;
-    param_1->field_0xbe = 0;
-    param_1->field_0xbf = 0;
-    param_1->field_0xc0 = 0;
-    param_1->field_0xc1 = 0;
-    param_1->field_0xc2 = 0;
-    param_1->field_0xc3 = 1;
-    param_1->field_0xc4 = 0;
-    param_1->field_0xc5 = 1;
-    param_1->field_0xc6 = 0;
-    param_1->field_0xc7 = 0;
-    param_1->field_0xc8 = 0x30;
-    param_1->field_0xca = 0x3100;
-    param_1->field_0xcc = 8;
-    param_1->field_0xce = 0;
-    param_1->field_0x14 = 0;
-    param_1->field_0x17 = 0;
-    param_1->field_0x15 = 0;
-    param_1->field_0x18 = 0;
-    param_1->field_0x16 = 0;
-    param_1->field_0x19 = 0;
-    param_1->field_0x1a = 0;
-    param_1->field_0x1b = 0;
-    param_1->field_0x1c = 0;
-    param_1->field_0x1d = 0;
-    param_1->field_0x1e = 0;
-    param_1->field_0x1f = 0;
-    iVar1 = 0x15;
-    iVar3 = 0;
-    do {
-      *(uint32_t *)((int)&param_1->field_0xd0 + iVar3) = 0;
-      *(uint32_t *)((int)&param_1->field_0xd4 + iVar3) = 0;
-      *(uint32_t *)((int)&param_1->field_0xd8 + iVar3) = 0;
-      *(uint32_t *)((int)&param_1->field_0xdc + iVar3) = 0;
-      /* B-6b: the 5th store of this contiguous clear is offset 0xe0, NOT param_1[1]
-         (= base+0x288, the end of this 0x288-byte object). The original (0x1040f8c6)
-         resets r12=base+0xd0 each iteration while r13 grows by 4 continuously, so the
-         five stores/iteration are consecutive words 0xd0,0xd4,0xd8,0xdc,0xe0 tiling
-         0xd0..0x288 exactly. The decompiler mis-based the 5th as param_1[1], marching it
-         past the object and zeroing the next heap object's vtable pointer -> null-vtable
-         crash in a later virtual dispatch. 0xe0 = field_0xdc + 4. */
-      *(uint32_t *)((int)&param_1->field_0xdc + 4 + iVar3) = 0;
-      iVar1 = iVar1 + -1;
-      iVar3 = iVar3 + 0x14;
-    } while (-1 < iVar1);
-    param_1->field_0x7e = 0xc2b;
-    param_1->field_0x80 = 0xa3;
-    param_1->field_0x82 = 0x8c2;
-    param_1->field_0x84 = 0x9eb;
-    param_1->field_0x86 = 0x77c;
-    param_1->field_0x88 = 0xf1d;
-    param_1->field_0x8a = 0x906;
-    param_1->field_0x8c = 0x946;
-    param_1->field_0x90 = 0x946;
-    param_1->field_0x92 = 0x9c7;
-    param_1->field_0x98 = 0x6a5;
-    param_1->field_0x96 = 0x6a5;
+    self->field_0x7e = 0xc2bU;
+    self->field_0x80 = 0xa3U;
+    self->field_0x82 = 0x8c2U;
+    self->field_0x84 = 0x9ebU;
+    self->field_0x86 = 0x77cU;
+    self->field_0x88 = 0xf1dU;
+    self->field_0x8a = 0x906U;
+    self->field_0x8c = 0x946U;
+    self->field_0x90 = 0x946U;
+    self->field_0x92 = 0x9c7U;
+    self->field_0x98 = 0x6a5U;
+    self->field_0x96 = 0x6a5U;
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_1059be70_delete @ 0x1040f944
@@ -163,19 +140,18 @@ cls_1059be70 * cls_1059be70_new(cls_1059be70 *param_1)
  *   VERIFIED: stores vtable 0x1059be70 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_1059be70_delete(cls_1059be70 *param_1,uint param_2)
-
+void apex_mode_ctrl_delete(ApexModeCtrl *self, uint32_t flags)
 {
-  if (param_1 != (cls_1059be70 *)0x0) {
-    param_1->field_0x4 = 0x1059be70/*ROM*/;
-    param_1->field_0x8 = 0x1059bfe8/*ROM*/;
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1->field_0x74), 2);
-    free_heap_if_flagged_1040f6ae((int)&param_1->field_0x24,2);
-    param_1->field_0x4 = 0x1059bcc8/*ROM*/;
-    param_1->field_0x8 = 0x1059be38/*ROM*/;
-    irq_source_driver_base_delete((IrqSourceDriverBase *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  if (self != (ApexModeCtrl *)0) {
+    self->base.base.vtable = 0x1059be70/*ROM*/;
+    self->base.irq_slot.vtable = 0x1059bfe8/*ROM*/;
+    rtos_event_flag_delete(&self->event_flag, 2U);
+    free_heap_if_flagged_1040f6ae((int)(uintptr_t)self->sub_24, 2U);
+    self->base.base.vtable = 0x1059bcc8/*ROM*/;
+    self->base.irq_slot.vtable = 0x1059be38/*ROM*/;
+    irq_source_driver_base_delete(&self->base, 0U);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -198,7 +174,7 @@ void cls_1059be70_delete(cls_1059be70 *param_1,uint param_2)
  *   initializes a field at 0x74 via wait_flg_obj.
  * @end */
 
-uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
+uint32_t apex_mode_ctrl_init(ApexModeCtrl *param_1)
 
 {
   char cVar1;
@@ -250,7 +226,7 @@ uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
     uVar5 = service_registry_lookup(pvVar4,0x93);
     iVar3 = 100;
   }
-  *(uint32_t *)((int)&param_1->field_0x0 + iVar3) = uVar5;
+  *(uint32_t *)((int)&param_1->base.base.service_id + iVar3) = uVar5;
   uVar5 = service_registry_lookup(pvVar4,0x31);
   param_1->field_0x48 = uVar5;
   uVar5 = service_registry_lookup(pvVar4,0x32);
@@ -271,8 +247,8 @@ uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
   iVar3 = service_registry_lookup(pvVar4,0x8e);
   param_1->field_0x6c = iVar3;
   (((vtbl_entry*)(*(int *)(iVar3 + 8)))[3].fn)
-            (iVar3 + 8 + (int)((vtbl_entry*)(*(int *)(iVar3 + 8)))[3].adj,&param_1->field_0x8,0x2e);
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->field_0x74), 0);
+            (iVar3 + 8 + (int)((vtbl_entry*)(*(int *)(iVar3 + 8)))[3].adj,&param_1->base.irq_slot.vtable,0x2e);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->event_flag), 0);
   return 1;
 }
 
@@ -289,11 +265,11 @@ uint32_t initialize_apex_mode_state(cls_1059be70 *param_1)
  *   by the unnamed callees.
  * @end */
 
-uint32_t call_two_helpers_and_return_one_1040fb82(cls_1059be70 *param_1)
+uint32_t apex_call_two_helpers_and_return_one_1040fb82(ApexModeCtrl *param_1)
 
 {
-  release_subobject_triplets(param_1);
-  invoke_fourteen_helpers_on_subobject(param_1);
+  apex_release_subobject_triplets(param_1);
+  apex_invoke_fourteen_helpers_on_subobject(param_1);
   return 1;
 }
 
@@ -302,14 +278,14 @@ uint32_t call_two_helpers_and_return_one_1040fb82(cls_1059be70 *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void invoke_virtual_slot_4_on_nested_object_1040fba2(cls_1059be70 *param_1)
+void apex_invoke_virtual_slot_4_on_nested_object_1040fba2(ApexModeCtrl *param_1)
 
 {
   int iVar1;
   
   iVar1 = *(int *)(param_1->field_0x6c + 8);
   (((vtbl_entry*)(iVar1))[4].fn)
-            (param_1->field_0x6c + 8 + (int)((vtbl_entry*)(iVar1))[4].adj,&param_1->field_0x8);
+            (param_1->field_0x6c + 8 + (int)((vtbl_entry*)(iVar1))[4].adj,&param_1->base.irq_slot.vtable);
   return;
 }
 
@@ -321,7 +297,7 @@ void invoke_virtual_slot_4_on_nested_object_1040fba2(cls_1059be70 *param_1)
 /* WARNING: Instruction at (ram,0x1040fbda) overlaps instruction at (ram,0x1040fbd8)
     */
 
-uint32_t handle_event_0x2e(cls_1059be70 *param_1,int param_2)
+uint32_t apex_handle_event_0x2e(ApexModeCtrl *param_1,int param_2)
 
 {
   uint uVar1;
@@ -336,7 +312,7 @@ uint32_t handle_event_0x2e(cls_1059be70 *param_1,int param_2)
   if (param_1->field_0xc0 != '\0') {
     iVar4 = *(int *)(param_1->field_0x6c + 4);
     (((vtbl_entry*)(iVar4))[11].fn)(param_1->field_0x6c + (int)((vtbl_entry*)(iVar4))[11].adj);
-    rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x74), 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->event_flag), 0x1);
     return 0;
   }
   uVar1 = param_1->field_0x70;
@@ -366,7 +342,7 @@ uint32_t handle_event_0x2e(cls_1059be70 *param_1,int param_2)
       (((vtbl_entry*)(iVar4))[11].fn)(param_1->field_0x6c + (int)((vtbl_entry*)(iVar4))[11].adj);
       gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x44));
 code_r0x1040fcca:
-      rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->field_0x74), 0x1);
+      rtos_event_flag_set((RtosEventFlag *)(void *)(&param_1->event_flag), 0x1);
       goto code_r0x1040fcd8;
     }
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x44));
@@ -393,7 +369,7 @@ code_r0x1040fcd8:
  *   cls_1059be70.
  * @end */
 
-void toggle_subobject_by_flag_1040fce6(cls_1059be70 *param_1,int param_2)
+void apex_toggle_subobject_by_flag_1040fce6(ApexModeCtrl *param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -418,7 +394,7 @@ void toggle_subobject_by_flag_1040fce6(cls_1059be70 *param_1,int param_2)
  *   behavior is evident from the pseudocode alone.
  * @end */
 
-void toggle_subobject_by_flag_1040fd08(cls_1059be70 *param_1,int param_2)
+void apex_toggle_subobject_by_flag_1040fd08(ApexModeCtrl *param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -446,30 +422,30 @@ void toggle_subobject_by_flag_1040fd08(cls_1059be70 *param_1,int param_2)
  *   identified because the callee names are unknown.
  * @end */
 
-void apply_mode_parameter_set(cls_1059be70 *param_1,int param_2)
+void apex_apply_mode_parameter_set(ApexModeCtrl *param_1,int param_2)
 
 {
   if (param_2 == 0) {
-    set_two_config_values((uint32_t)(param_1),(int)(0));
-    configure_mode_parameter_table((int)(param_1),(int)(2));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x841),(int)(0),(int)(0));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x845),(int)(0),(int)(0));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x85d),(int)(param_1->field_0x9a),(int)(param_1->field_0x9c));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x867),(int)(0x14),(int)(0x14));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x84b),(int)(0x100),(int)(0x100));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x840),(int)(param_1->field_0xca),(int)(param_1->field_0xca));
-    send_nine_param_updates((int)(param_1),(uint)(param_1->field_0xac),(uint)(param_1->field_0xb4));
+    apex_set_two_config_values((uint32_t)(param_1),(int)(0));
+    apex_configure_mode_parameter_table((int)(param_1),(int)(2));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x841),(int)(0),(int)(0));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x845),(int)(0),(int)(0));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x85d),(int)(param_1->field_0x9a),(int)(param_1->field_0x9c));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x867),(int)(0x14),(int)(0x14));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x84b),(int)(0x100),(int)(0x100));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x840),(int)(param_1->field_0xca),(int)(param_1->field_0xca));
+    apex_send_nine_param_updates((int)(param_1),(uint)(param_1->field_0xac),(uint)(param_1->field_0xb4));
   }
   else if (param_2 == 1) {
-    set_two_config_values((uint32_t)(param_1),(int)(0));
-    configure_mode_parameter_table((int)(param_1),(int)(3));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x841),(int)(0),(int)(0));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x845),(int)(0),(int)(0));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x85d),(int)(param_1->field_0x9a),(int)(param_1->field_0x9c));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x867),(int)(0x14),(int)(0x14));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x84b),(int)(0x100),(int)(0x100));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x840),(int)(param_1->field_0xca),(int)(param_1->field_0xca));
-    send_nine_param_updates((int)(param_1),(uint)(param_1->field_0xb0),(uint)(param_1->field_0xb8));
+    apex_set_two_config_values((uint32_t)(param_1),(int)(0));
+    apex_configure_mode_parameter_table((int)(param_1),(int)(3));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x841),(int)(0),(int)(0));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x845),(int)(0),(int)(0));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x85d),(int)(param_1->field_0x9a),(int)(param_1->field_0x9c));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x867),(int)(0x14),(int)(0x14));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x84b),(int)(0x100),(int)(0x100));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x840),(int)(param_1->field_0xca),(int)(param_1->field_0xca));
+    apex_send_nine_param_updates((int)(param_1),(uint)(param_1->field_0xb0),(uint)(param_1->field_0xb8));
   }
   return;
 }
@@ -489,7 +465,7 @@ void apply_mode_parameter_set(cls_1059be70 *param_1,int param_2)
  *   0x861-0x86b.
  * @end */
 
-void write_object_fields_by_mode(cls_1059be70 *param_1,int param_2)
+void apex_write_object_fields_by_mode(ApexModeCtrl *param_1,int param_2)
 
 {
   uint32_t uVar1;
@@ -510,16 +486,16 @@ void write_object_fields_by_mode(cls_1059be70 *param_1,int param_2)
     uStack_c = *(uint *)(iVar2 + 0x28);
   }
   if (param_2 == 0) {
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x808),(int)(0xffff),(int)(0xffff));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x809),(int)(0xffff),(int)(0xffff));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x80a),(int)(0xffff),(int)(0xffff));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x80b),(int)(0xffff),(int)(0xffff));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x808),(int)(0xffff),(int)(0xffff));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x809),(int)(0xffff),(int)(0xffff));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x80a),(int)(0xffff),(int)(0xffff));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x80b),(int)(0xffff),(int)(0xffff));
     if (param_1->field_0xc3 != '\0') {
       if (param_1->field_0xc7 == '\0') {
-        send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x802),(int)(9),(int)(9));
+        apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x802),(int)(9),(int)(9));
       }
       else {
-        send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x802),(int)(0xb),(int)(0xb));
+        apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x802),(int)(0xb),(int)(0xb));
       }
     }
     if ((param_1->field_0xbd != '\0') && ((uVar4 != 0 || (uStack_c != 0)))) {
@@ -527,32 +503,32 @@ void write_object_fields_by_mode(cls_1059be70 *param_1,int param_2)
       iVar5 = (uVar4 & 0x1f) << 2;
       uVar4 = uStack_c >> 5 & 0xffff;
       iVar2 = (uStack_c & 0x1f) << 2;
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x861),(int)(uVar3),(int)(uVar4));
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x862),(int)(uVar3),(int)(uVar4));
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x863),(int)(uVar3),(int)(uVar4));
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x864),(int)(uVar3),(int)(uVar4));
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x868),(int)(iVar5),(int)(iVar2));
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x869),(int)(iVar5),(int)(iVar2));
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x86a),(int)(iVar5),(int)(iVar2));
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x86b),(int)(iVar5),(int)(iVar2));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x861),(int)(uVar3),(int)(uVar4));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x862),(int)(uVar3),(int)(uVar4));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x863),(int)(uVar3),(int)(uVar4));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x864),(int)(uVar3),(int)(uVar4));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x868),(int)(iVar5),(int)(iVar2));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x869),(int)(iVar5),(int)(iVar2));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x86a),(int)(iVar5),(int)(iVar2));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x86b),(int)(iVar5),(int)(iVar2));
     }
-    set_two_config_values((uint32_t)(param_1),(int)(1));
-    call_helper_with_fixed_params_1041017e((uint32_t)(param_1));
+    apex_set_two_config_values((uint32_t)(param_1),(int)(1));
+    apex_call_helper_with_fixed_params_1041017e((uint32_t)(param_1));
   }
   else if (param_2 == 1) {
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x808),(int)(0xffff),(int)(0xffff));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x809),(int)(0xffff),(int)(0xffff));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x80a),(int)(0xffff),(int)(0xffff));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x80b),(int)(0xffff),(int)(0xffff));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x808),(int)(0xffff),(int)(0xffff));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x809),(int)(0xffff),(int)(0xffff));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x80a),(int)(0xffff),(int)(0xffff));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x80b),(int)(0xffff),(int)(0xffff));
     if (param_1->field_0xc3 != '\0') {
       if (param_1->field_0xc7 == '\0') {
-        send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x802),(int)(9),(int)(9));
+        apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x802),(int)(9),(int)(9));
       }
       else {
-        send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x802),(int)(0xb),(int)(0xb));
+        apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x802),(int)(0xb),(int)(0xb));
       }
     }
-    set_two_config_values((uint32_t)(param_1),(int)(1));
+    apex_set_two_config_values((uint32_t)(param_1),(int)(1));
   }
   return;
 }
@@ -568,7 +544,7 @@ void write_object_fields_by_mode(cls_1059be70 *param_1,int param_2)
  *   1. It acts as a wrapper to set a specific state or flag identified by 0x1428.
  * @end */
 
-void set_flag_with_constant_id(cls_1059be70 *param_1,int param_2)
+void apex_set_flag_with_constant_id(ApexModeCtrl *param_1,int param_2)
 
 {
   uint32_t uVar1;
@@ -577,7 +553,7 @@ void set_flag_with_constant_id(cls_1059be70 *param_1,int param_2)
   if (param_2 == 0) {
     uVar1 = 0;
   }
-  send_two_word_pair_over_ch2((uint32_t)param_1,0x1428,uVar1,1);
+  apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1428,uVar1,1);
   return;
 }
 
@@ -595,7 +571,7 @@ void set_flag_with_constant_id(cls_1059be70 *param_1,int param_2)
  *   send_two_word_pair_over_ch2 with the object, 0x1428, 3, and 1.
  * @end */
 
-void dispatch_virtual_event_if_idle(cls_1059be70 *param_1)
+void apex_dispatch_virtual_event_if_idle(ApexModeCtrl *param_1)
 
 {
   uint8_t *puVar1;
@@ -604,12 +580,12 @@ void dispatch_virtual_event_if_idle(cls_1059be70 *param_1)
   puVar1 = (uint8_t *)get_sysparam_store_instance();
   cVar2 = read_sysparam_byte(puVar1);
   if ((cVar2 == '\0') && (param_1->field_0x9f == '\0')) {
-    (((vtbl_entry*)(param_1->field_0x4))[35].fn)
-              ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[35].adj,0xf);
-    (((vtbl_entry*)(param_1->field_0x4))[31].fn)
-              ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[31].adj);
+    (((vtbl_entry*)(param_1->base.base.vtable))[35].fn)
+              ((uint8_t *)&param_1->base.base.service_id + ((vtbl_entry*)(param_1->base.base.vtable))[35].adj,0xf);
+    (((vtbl_entry*)(param_1->base.base.vtable))[31].fn)
+              ((uint8_t *)&param_1->base.base.service_id + ((vtbl_entry*)(param_1->base.base.vtable))[31].adj);
   }
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x1428),(uint32_t)(3),(int)(1));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x1428),(uint32_t)(3),(int)(1));
   return;
 }
 
@@ -624,10 +600,10 @@ void dispatch_virtual_event_if_idle(cls_1059be70 *param_1)
  *   cls_1059be70. No other operations or side effects are visible in the pseudocode.
  * @end */
 
-void call_helper_with_fixed_params_10410168(cls_1059be70 *param_1)
+void apex_call_helper_with_fixed_params_10410168(ApexModeCtrl *param_1)
 
 {
-  send_two_word_pair_over_ch2((int)param_1,0x1428,4,1);
+  apex_send_two_word_pair_over_ch2((int)param_1,0x1428,4,1);
   return;
 }
 
@@ -642,10 +618,10 @@ void call_helper_with_fixed_params_10410168(cls_1059be70 *param_1)
  *   class cls_1059be70. No other operations or side effects are visible in this function.
  * @end */
 
-void call_helper_with_fixed_params_1041017e(uint32_t param_1)
+void apex_call_helper_with_fixed_params_1041017e(uint32_t param_1)
 
 {
-  send_two_word_pair_over_ch2(param_1,0x1428,0xb,1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1428,0xb,1);
   return;
 }
 
@@ -665,13 +641,13 @@ void call_helper_with_fixed_params_1041017e(uint32_t param_1)
  *   subsystem is clearly indicated by the callees or arguments.
  * @end */
 
-void reset_object_state_flags(cls_1059be70 *param_1)
+void apex_reset_object_state_flags(ApexModeCtrl *param_1)
 
 {
-  set_two_config_values((uint)param_1,0);
-  configure_mode_parameter_table((uint)param_1,1);
-  set_two_config_values((uint)param_1,1);
-  send_two_byte_pairs_over_ch2((uint)param_1,0x802,0,0);
+  apex_set_two_config_values((uint)param_1,0);
+  apex_configure_mode_parameter_table((uint)param_1,1);
+  apex_set_two_config_values((uint)param_1,1);
+  apex_send_two_byte_pairs_over_ch2((uint)param_1,0x802,0,0);
   return;
 }
 
@@ -687,7 +663,7 @@ void reset_object_state_flags(cls_1059be70 *param_1)
  *   method calls. It continues looping as long as the byte at offset 0xce is non-zero.
  * @end */
 
-void loop_until_flag_clear(cls_1059be70 *param_1)
+void apex_loop_until_flag_clear(ApexModeCtrl *param_1)
 
 {
   uint32_t uVar1;
@@ -698,31 +674,31 @@ void loop_until_flag_clear(cls_1059be70 *param_1)
     gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x60));
     check_kernel_call_success_10459fea(0x2);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x3c));
-    send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0),(uint32_t)(0),(int)(1));
-    write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x1400),(int)(1));
+    apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0),(uint32_t)(0),(int)(1));
+    apex_write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x1400),(int)(1));
     param_1->field_0xbc = (char)((int)(uint)(byte)param_1->field_0x1e >> 6);
     console_trace_enter_noop(0);
     param_1->field_0xbd = param_1->field_0xbc == '\x02';
     if (param_1->field_0xbd == '\0') {
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x44),(int)(0x800),(int)(0x800));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x44),(int)(0x800),(int)(0x800));
       uVar1 = 0x44;
     }
     else {
-      send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x4b),(int)(1),(int)(1));
+      apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x4b),(int)(1),(int)(1));
       uVar1 = 0x4b;
     }
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(uVar1),(int)(0),(int)(0));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0),(int)(0x8700),(int)(0x8700));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0),(int)(0),(int)(0));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x800),(int)(0x7f),(int)(0x7f));
-    send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x800),(int)(0),(int)(0));
-    init_sensor_readout_params((int)(param_1));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(uVar1),(int)(0),(int)(0));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0),(int)(0x8700),(int)(0x8700));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0),(int)(0),(int)(0));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x800),(int)(0x7f),(int)(0x7f));
+    apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x800),(int)(0),(int)(0));
+    apex_init_sensor_readout_params((int)(param_1));
     if (param_1->field_0xce != '\0') {
-      (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-                ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,0);
+      (((vtbl_entry*)(param_1->base.base.vtable))[15].fn)
+                ((uint8_t *)&param_1->base.base.service_id + ((vtbl_entry*)(param_1->base.base.vtable))[15].adj,0);
       check_kernel_call_success_10459fea(0x64);
-      (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-                ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
+      (((vtbl_entry*)(param_1->base.base.vtable))[15].fn)
+                ((uint8_t *)&param_1->base.base.service_id + ((vtbl_entry*)(param_1->base.base.vtable))[15].adj,1);
     }
   } while (param_1->field_0xce != '\0');
   return;
@@ -743,13 +719,13 @@ void loop_until_flag_clear(cls_1059be70 *param_1)
  *   information.
  * @end */
 
-void invoke_virtual_slot_twelve(cls_1059be70 *param_1)
+void apex_invoke_virtual_slot_twelve(ApexModeCtrl *param_1)
 
 {
-  invoke_fourteen_helpers_on_subobject(param_1);
-  release_subobject_triplets(param_1);
-  (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-            ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
+  apex_invoke_fourteen_helpers_on_subobject(param_1);
+  apex_release_subobject_triplets(param_1);
+  (((vtbl_entry*)(param_1->base.base.vtable))[15].fn)
+            ((uint8_t *)&param_1->base.base.service_id + ((vtbl_entry*)(param_1->base.base.vtable))[15].adj,1);
   return;
 }
 
@@ -760,7 +736,7 @@ void invoke_virtual_slot_twelve(cls_1059be70 *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10410360(int param_1,uint param_2,uint param_3)
+void apex_FUN_10410360(int param_1,uint param_2,uint param_3)
 
 {
   short sVar1;
@@ -807,7 +783,7 @@ void FUN_10410360(int param_1,uint param_2,uint param_3)
  *   send_two_byte_pairs_over_ch2 with the object, a constant 0x44, and the selected values.
  * @end */
 
-void set_mode_config_flags(cls_1059be70 *param_1,int param_2)
+void apex_set_mode_config_flags(ApexModeCtrl *param_1,int param_2)
 
 {
   uint16_t uVar1;
@@ -870,7 +846,7 @@ void set_mode_config_flags(cls_1059be70 *param_1,int param_2)
       param_1->field_0xca = param_1->field_0xca | 0x10;
     }
   }
-  send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x44),(int)(uVar4),(int)(uVar5));
+  apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x44),(int)(uVar4),(int)(uVar5));
   return;
 }
 
@@ -879,19 +855,19 @@ void set_mode_config_flags(cls_1059be70 *param_1,int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void manage_object_state_transition(cls_1059be70 *param_1,int param_2)
+void apex_manage_object_state_transition(ApexModeCtrl *param_1,int param_2)
 
 {
   if (param_2 == 0) {
     if (param_1->field_0x10 != 0) {
-      (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-                ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
-      toggle_state_machine(param_1,1);
+      (((vtbl_entry*)(param_1->base.base.vtable))[15].fn)
+                ((uint8_t *)&param_1->base.base.service_id + ((vtbl_entry*)(param_1->base.base.vtable))[15].adj,1);
+      apex_toggle_state_machine(param_1,1);
       param_1->field_0x10 = 0;
     }
   }
   else if ((param_2 == 1) && (param_1->field_0x10 != 3)) {
-    toggle_state_machine(param_1,0);
+    apex_toggle_state_machine(param_1,0);
     param_1->field_0x10 = 3;
   }
   return;
@@ -902,7 +878,7 @@ void manage_object_state_transition(cls_1059be70 *param_1,int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void store_six_values_and_notify(cls_1059be70 *param_1,uint16_t param_2,uint16_t param_3,uint16_t param_4,
+void apex_store_six_values_and_notify(ApexModeCtrl *param_1,uint16_t param_2,uint16_t param_3,uint16_t param_4,
                  uint16_t param_5,uint16_t param_6,uint16_t param_7)
 
 {
@@ -913,9 +889,9 @@ void store_six_values_and_notify(cls_1059be70 *param_1,uint16_t param_2,uint16_t
     param_1->field_0x84 = param_5;
     param_1->field_0x86 = param_6;
     param_1->field_0x88 = param_7;
-    write_three_mmio_registers_10412506((uint32_t)param_1,1);
-    send_two_word_pair_over_ch2((uint32_t)param_1,0x1402,param_1->field_0x86,1);
-    send_two_word_pair_over_ch2((uint32_t)param_1,0x1403,param_1->field_0x88,1);
+    apex_write_three_mmio_registers_10412506((uint32_t)param_1,1);
+    apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1402,param_1->field_0x86,1);
+    apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1403,param_1->field_0x88,1);
   }
   return;
 }
@@ -925,7 +901,7 @@ void store_six_values_and_notify(cls_1059be70 *param_1,uint16_t param_2,uint16_t
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void store_and_notify_seven_values(cls_1059be70 *param_1,uint32_t param_2,uint16_t param_3,uint16_t param_4,
+void apex_store_and_notify_seven_values(ApexModeCtrl *param_1,uint32_t param_2,uint16_t param_3,uint16_t param_4,
                  uint16_t param_5,uint16_t param_6,uint16_t param_7,uint16_t param_8,
                  uint16_t param_9)
 
@@ -939,12 +915,12 @@ void store_and_notify_seven_values(cls_1059be70 *param_1,uint32_t param_2,uint16
     param_1->field_0x94 = param_7;
     param_1->field_0x96 = param_9;
     param_1->field_0x98 = param_8;
-    send_two_word_pair_over_ch2((uint32_t)param_1,0x1404,param_2,1);
-    send_two_word_pair_over_ch2((uint32_t)param_1,0x1405,param_1->field_0x8c,1);
-    send_two_word_pair_over_ch2((uint32_t)param_1,0x1406,param_1->field_0x90,1);
-    send_two_word_pair_over_ch2((uint32_t)param_1,0x1407,param_1->field_0x92,1);
-    send_two_word_pair_over_ch2((uint32_t)param_1,0x1408,param_1->field_0x98,1);
-    send_two_word_pair_over_ch2((uint32_t)param_1,0x1409,param_1->field_0x96,1);
+    apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1404,param_2,1);
+    apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1405,param_1->field_0x8c,1);
+    apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1406,param_1->field_0x90,1);
+    apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1407,param_1->field_0x92,1);
+    apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1408,param_1->field_0x98,1);
+    apex_send_two_word_pair_over_ch2((uint32_t)param_1,0x1409,param_1->field_0x96,1);
   }
   return;
 }
@@ -956,7 +932,7 @@ void store_and_notify_seven_values(cls_1059be70 *param_1,uint32_t param_2,uint16
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_104106d0(int param_1,int param_2)
+uint16_t apex_FUN_104106d0(int param_1,int param_2)
 
 {
   int iVar1;
@@ -975,7 +951,7 @@ uint16_t FUN_104106d0(int param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_104106dc(int param_1,int param_2)
+uint16_t apex_FUN_104106dc(int param_1,int param_2)
 
 {
   int iVar1;
@@ -994,7 +970,7 @@ uint16_t FUN_104106dc(int param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_104106e8(int param_1,int param_2)
+uint16_t apex_FUN_104106e8(int param_1,int param_2)
 
 {
   int iVar1;
@@ -1013,7 +989,7 @@ uint16_t FUN_104106e8(int param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_104106f4(int param_1,int param_2)
+uint16_t apex_FUN_104106f4(int param_1,int param_2)
 
 {
   int iVar1;
@@ -1032,7 +1008,7 @@ uint16_t FUN_104106f4(int param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_10410700(int param_1,int param_2)
+uint16_t apex_FUN_10410700(int param_1,int param_2)
 
 {
   int iVar1;
@@ -1051,7 +1027,7 @@ uint16_t FUN_10410700(int param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_1041070c(int param_1,int param_2)
+uint16_t apex_FUN_1041070c(int param_1,int param_2)
 
 {
   int iVar1;
@@ -1070,7 +1046,7 @@ uint16_t FUN_1041070c(int param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10410718(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
+void apex_FUN_10410718(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4,
                  uint32_t param_5)
 
 {
@@ -1086,17 +1062,17 @@ void FUN_10410718(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void read_four_values_via_helper_10410730(cls_1059be70 *param_1,uint16_t *param_2,uint16_t *param_3,uint16_t *param_4,
+void apex_read_four_values_via_helper_10410730(ApexModeCtrl *param_1,uint16_t *param_2,uint16_t *param_3,uint16_t *param_4,
                  uint16_t *param_5,uint8_t param_6)
 
 {
-  write_two_byte_pair_to_ch2((uint32_t)param_1,0x808,param_6);
+  apex_write_two_byte_pair_to_ch2((uint32_t)param_1,0x808,param_6);
   *param_2 = *(uint16_t *)&param_1->field_0x1e;
-  write_two_byte_pair_to_ch2((uint32_t)param_1,0x809,param_6);
+  apex_write_two_byte_pair_to_ch2((uint32_t)param_1,0x809,param_6);
   *param_3 = *(uint16_t *)&param_1->field_0x1e;
-  write_two_byte_pair_to_ch2((uint32_t)param_1,0x80a,param_6);
+  apex_write_two_byte_pair_to_ch2((uint32_t)param_1,0x80a,param_6);
   *param_4 = *(uint16_t *)&param_1->field_0x1e;
-  write_two_byte_pair_to_ch2((uint32_t)param_1,0x80b,param_6);
+  apex_write_two_byte_pair_to_ch2((uint32_t)param_1,0x80b,param_6);
   *param_5 = *(uint16_t *)&param_1->field_0x1e;
   return;
 }
@@ -1106,17 +1082,17 @@ void read_four_values_via_helper_10410730(cls_1059be70 *param_1,uint16_t *param_
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void read_four_values_via_helper_104107e2(cls_1059be70 *param_1,uint16_t *param_2,uint16_t *param_3,uint16_t *param_4,
+void apex_read_four_values_via_helper_104107e2(ApexModeCtrl *param_1,uint16_t *param_2,uint16_t *param_3,uint16_t *param_4,
                  uint16_t *param_5,uint8_t param_6)
 
 {
-  write_two_byte_pair_to_ch2((uint32_t)param_1,0x845,param_6);
+  apex_write_two_byte_pair_to_ch2((uint32_t)param_1,0x845,param_6);
   *param_2 = *(uint16_t *)&param_1->field_0x1e;
-  write_two_byte_pair_to_ch2((uint32_t)param_1,0x846,param_6);
+  apex_write_two_byte_pair_to_ch2((uint32_t)param_1,0x846,param_6);
   *param_3 = *(uint16_t *)&param_1->field_0x1e;
-  write_two_byte_pair_to_ch2((uint32_t)param_1,0x847,param_6);
+  apex_write_two_byte_pair_to_ch2((uint32_t)param_1,0x847,param_6);
   *param_4 = *(uint16_t *)&param_1->field_0x1e;
-  write_two_byte_pair_to_ch2((uint32_t)param_1,0x848,param_6);
+  apex_write_two_byte_pair_to_ch2((uint32_t)param_1,0x848,param_6);
   *param_5 = *(uint16_t *)&param_1->field_0x1e;
   return;
 }
@@ -1128,7 +1104,7 @@ void read_four_values_via_helper_104107e2(cls_1059be70 *param_1,uint16_t *param_
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10410894(int param_1,uint8_t *param_2)
+void apex_FUN_10410894(int param_1,uint8_t *param_2)
 
 {
   *(uint8_t *)(param_1 + 0xc3) = *param_2;
@@ -1145,7 +1121,7 @@ void FUN_10410894(int param_1,uint8_t *param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void measure_and_calibrate_sensor_timing(cls_1059be70 *param_1)
+void apex_measure_and_calibrate_sensor_timing(ApexModeCtrl *param_1)
 
 {
   uint uVar1;
@@ -1173,17 +1149,17 @@ void measure_and_calibrate_sensor_timing(cls_1059be70 *param_1)
       return;
     }
   }
-  send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x808),(int)(0x8000),(int)(0x8000));
-  send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x49),(int)(0x100),(int)(0x100));
+  apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x808),(int)(0x8000),(int)(0x8000));
+  apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x49),(int)(0x100),(int)(0x100));
   param_1->field_0xce = 0;
   iVar13 = 0;
   bVar2 = false;
   bVar3 = false;
   do {
-    if ((!bVar2) && (write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x808),(int)(1)), (param_1->field_0x1e & 0x80) != 0)) {
+    if ((!bVar2) && (apex_write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x808),(int)(1)), (param_1->field_0x1e & 0x80) != 0)) {
       bVar2 = true;
     }
-    if ((!bVar3) && (write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x808),(int)(0)), (param_1->field_0x1e & 0x80) != 0)) {
+    if ((!bVar3) && (apex_write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x808),(int)(0)), (param_1->field_0x1e & 0x80) != 0)) {
       bVar3 = true;
     }
     check_kernel_call_success_10459fea(0x1);
@@ -1193,24 +1169,24 @@ void measure_and_calibrate_sensor_timing(cls_1059be70 *param_1)
       break;
     }
   } while ((!bVar2) || (!bVar3));
-  send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x49),(int)(0),(int)(0));
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x40),(int)(1));
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x25),(int)(1));
-  write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x81),(int)(1));
+  apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x49),(int)(0),(int)(0));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x40),(int)(1));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x25),(int)(1));
+  apex_write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x81),(int)(1));
   uVar4 = (uint16_t)(((uint16_t)(uint8_t)param_1->field_0x1e << 8) | (uint8_t)param_1->field_0x1f);
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x26),(int)(1));
-  write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x81),(int)(1));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x26),(int)(1));
+  apex_write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x81),(int)(1));
   uVar5 = (uint16_t)(((uint16_t)(uint8_t)param_1->field_0x1e << 8) | (uint8_t)param_1->field_0x1f);
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0),(int)(1));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0),(int)(1));
   uVar1 = CONCAT22(uVar5,uVar4);
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x40),(int)(0));
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x25),(int)(0));
-  write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x81),(int)(0));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x40),(int)(0));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x25),(int)(0));
+  apex_write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x81),(int)(0));
   uVar6 = (uint16_t)(((uint16_t)(uint8_t)param_1->field_0x1e << 8) | (uint8_t)param_1->field_0x1f);
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x26),(int)(0));
-  write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x81),(int)(0));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0x26),(int)(0));
+  apex_write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(0x81),(int)(0));
   uVar7 = (uint16_t)(((uint16_t)(uint8_t)param_1->field_0x1e << 8) | (uint8_t)param_1->field_0x1f);
-  send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0),(int)(0));
+  apex_send_two_word_pair_over_ch2((int)(param_1),(uint32_t)(0x80),(uint32_t)(0),(int)(0));
   uVar9 = CONCAT22(uVar7,uVar6);
   param_1->field_0xa0 = uVar1;
   param_1->field_0xa4 = uVar9;
@@ -1263,7 +1239,7 @@ LAB_10410b78:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10410bb0(int param_1,uint8_t param_2)
+void apex_FUN_10410bb0(int param_1,uint8_t param_2)
 
 {
   *(uint8_t *)(param_1 + 0x9e) = param_2;
@@ -1277,7 +1253,7 @@ void FUN_10410bb0(int param_1,uint8_t param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t FUN_10410bb6(int param_1)
+uint8_t apex_FUN_10410bb6(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 0x9f);
@@ -1290,7 +1266,7 @@ uint8_t FUN_10410bb6(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_10410bbc(int param_1,int param_2)
+uint32_t apex_FUN_10410bbc(int param_1,int param_2)
 
 {
   int iVar1;
@@ -1307,14 +1283,14 @@ uint32_t FUN_10410bbc(int param_1,int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void write_low_nibble_and_call_helper(cls_1059be70 *param_1,ushort param_2)
+void apex_write_low_nibble_and_call_helper(ApexModeCtrl *param_1,ushort param_2)
 
 {
   ushort uVar1;
   
   uVar1 = param_2 & 0xf | 0x200;
   param_1->field_0xcc = param_2 & 0xf;
-  send_two_byte_pairs_over_ch2((uint)param_1,0x45,uVar1,uVar1);
+  apex_send_two_byte_pairs_over_ch2((uint)param_1,0x45,uVar1,uVar1);
   return;
 }
 
@@ -1325,7 +1301,7 @@ void write_low_nibble_and_call_helper(cls_1059be70 *param_1,ushort param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint16_t FUN_10410bec(int param_1)
+uint16_t apex_FUN_10410bec(int param_1)
 
 {
   return *(uint16_t *)(param_1 + 0xcc);
@@ -1338,7 +1314,7 @@ uint16_t FUN_10410bec(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t FUN_10410bf2(int param_1)
+uint8_t apex_FUN_10410bf2(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 0xbc);
@@ -1351,7 +1327,7 @@ uint8_t FUN_10410bf2(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t FUN_10410bf8(int param_1)
+uint8_t apex_FUN_10410bf8(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 0xc1);
@@ -1364,7 +1340,7 @@ uint8_t FUN_10410bf8(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t FUN_10410bfe(int param_1)
+uint8_t apex_FUN_10410bfe(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 0xbe);
@@ -1377,7 +1353,7 @@ uint8_t FUN_10410bfe(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t FUN_10410c04(int param_1)
+uint8_t apex_FUN_10410c04(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 0xc6);
@@ -1390,7 +1366,7 @@ uint8_t FUN_10410c04(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0x3a_stub_10410c0a(void)
+uint32_t apex_return_0x3a_stub_10410c0a(void)
 
 {
   return 0x3a;
@@ -1411,16 +1387,16 @@ uint32_t return_0x3a_stub_10410c0a(void)
  *   provided callees.
  * @end */
 
-void dispatch_object_state_change_10410c0e(cls_1059be70 *param_1,int param_2)
+void apex_dispatch_object_state_change_10410c0e(ApexModeCtrl *param_1,int param_2)
 
 {
   if (param_2 != 0) {
-    release_subobject_triplets(param_1);
+    apex_release_subobject_triplets(param_1);
     check_kernel_call_success_10459fea(0x1);
-    (((vtbl_entry*)(param_1->field_0x4))[15].fn)
-              ((uint8_t *)&param_1->field_0x0 + ((vtbl_entry*)(param_1->field_0x4))[15].adj,1);
+    (((vtbl_entry*)(param_1->base.base.vtable))[15].fn)
+              ((uint8_t *)&param_1->base.base.service_id + ((vtbl_entry*)(param_1->base.base.vtable))[15].adj,1);
   }
-  toggle_state_machine(param_1,(uint)(param_2 != 0));
+  apex_toggle_state_machine(param_1,(uint)(param_2 != 0));
   return;
 }
 
@@ -1431,7 +1407,7 @@ void dispatch_object_state_change_10410c0e(cls_1059be70 *param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10410c56(uint32_t param_1)
+uint32_t apex_empty_stub_10410c56(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -1450,12 +1426,12 @@ uint32_t empty_stub_10410c56(uint32_t param_1)
  *   structure field is not determinable from the provided information.
  * @end */
 
-uint16_t call_helper_and_read_offset_30(cls_1059be70 *param_1,uint32_t param_2)
+uint16_t apex_call_helper_and_read_offset_30(ApexModeCtrl *param_1,uint32_t param_2)
 
 {
   uint16_t uVar1;
   
-  write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(param_2),(int)(1));
+  apex_write_two_byte_pair_to_ch2((int)(param_1),(uint32_t)(param_2),(int)(1));
   uVar1 = (uint16_t)(((uint16_t)(uint8_t)param_1->field_0x1e << 8) | (uint8_t)param_1->field_0x1f);
   return uVar1;
 }
@@ -1475,7 +1451,7 @@ uint16_t call_helper_and_read_offset_30(cls_1059be70 *param_1,uint32_t param_2)
  *   suggests enabling/disabling sub-components of the object.
  * @end */
 
-void toggle_object_subsystem_state(cls_1059be70 *param_1,int param_2)
+void apex_toggle_object_subsystem_state(ApexModeCtrl *param_1,int param_2)
 
 {
   if (param_2 == 0) {
@@ -1509,7 +1485,7 @@ void toggle_object_subsystem_state(cls_1059be70 *param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int FUN_10410d3c(int param_1)
+int apex_FUN_10410d3c(int param_1)
 
 {
   return param_1 + 0xd0;
@@ -1529,7 +1505,7 @@ int FUN_10410d3c(int param_1)
  *   setting up a configuration table for a subsystem.
  * @end */
 
-void configure_mode_parameter_table(int param_1,int param_2)
+void apex_configure_mode_parameter_table(int param_1,int param_2)
 
 {
   short sVar1;
@@ -1697,41 +1673,41 @@ void configure_mode_parameter_table(int param_1,int param_2)
   }
   if (param_2 == 1) {
     if (*(char *)(param_1 + 0xbd) == '\0') {
-      send_two_byte_pairs_over_ch2(param_1,0x861,0,0);
-      send_two_byte_pairs_over_ch2(param_1,0x862,0,0);
-      send_two_byte_pairs_over_ch2(param_1,0x863,0,0);
-      send_two_byte_pairs_over_ch2(param_1,0x864,0,0);
+      apex_send_two_byte_pairs_over_ch2(param_1,0x861,0,0);
+      apex_send_two_byte_pairs_over_ch2(param_1,0x862,0,0);
+      apex_send_two_byte_pairs_over_ch2(param_1,0x863,0,0);
+      apex_send_two_byte_pairs_over_ch2(param_1,0x864,0,0);
     }
-    send_two_byte_pairs_over_ch2(param_1,0x84c,6,6);
-    send_two_byte_pairs_over_ch2(param_1,0x84d,10,6);
-    send_two_byte_pairs_over_ch2(param_1,0x84e,sRam8001cfb8,sRam8001cfbc);
-    send_two_byte_pairs_over_ch2(param_1,0x84f,sRam8001cfba,sRam8001cfbe);
-    send_two_byte_pairs_over_ch2(param_1,0x854,6,6);
-    send_two_byte_pairs_over_ch2(param_1,0x850,2,2);
-    send_two_byte_pairs_over_ch2(param_1,0x851,4,4);
-    send_two_byte_pairs_over_ch2(param_1,0x852,sRam8001cfc0,sRam8001cfc4);
-    send_two_byte_pairs_over_ch2(param_1,0x853,sRam8001cfc2,sRam8001cfc6);
-    send_two_byte_pairs_over_ch2(param_1,0x859,2,2);
-    send_two_byte_pairs_over_ch2(param_1,0x855,6,6);
-    send_two_byte_pairs_over_ch2(param_1,0x856,10,10);
-    send_two_byte_pairs_over_ch2(param_1,0x857,sRam8001cfc8,sRam8001cfcc);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84c,6,6);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84d,10,6);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84e,sRam8001cfb8,sRam8001cfbc);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84f,sRam8001cfba,sRam8001cfbe);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x854,6,6);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x850,2,2);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x851,4,4);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x852,sRam8001cfc0,sRam8001cfc4);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x853,sRam8001cfc2,sRam8001cfc6);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x859,2,2);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x855,6,6);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x856,10,10);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x857,sRam8001cfc8,sRam8001cfcc);
     sVar2 = sRam8001cfca;
     sVar1 = sRam8001cfce;
   }
   else if (param_2 == 2) {
-    send_two_byte_pairs_over_ch2(param_1,0x84c,0xcc,0xcc);
-    send_two_byte_pairs_over_ch2(param_1,0x84d,0x49c,0x49c);
-    send_two_byte_pairs_over_ch2(param_1,0x84e,sRam8001cfd0,sRam8001cfd4);
-    send_two_byte_pairs_over_ch2(param_1,0x84f,sRam8001cfd2,sRam8001cfd6);
-    send_two_byte_pairs_over_ch2(param_1,0x854,10,10);
-    send_two_byte_pairs_over_ch2(param_1,0x850,200,200);
-    send_two_byte_pairs_over_ch2(param_1,0x851,0xca,0xca);
-    send_two_byte_pairs_over_ch2(param_1,0x852,sRam8001cfd8,sRam8001cfdc);
-    send_two_byte_pairs_over_ch2(param_1,0x853,sRam8001cfda,sRam8001cfde);
-    send_two_byte_pairs_over_ch2(param_1,0x859,5,5);
-    send_two_byte_pairs_over_ch2(param_1,0x855,0xcc,0xcc);
-    send_two_byte_pairs_over_ch2(param_1,0x856,0x49c,0x49c);
-    send_two_byte_pairs_over_ch2(param_1,0x857,sRam8001cfe0,sRam8001cfe4);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84c,0xcc,0xcc);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84d,0x49c,0x49c);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84e,sRam8001cfd0,sRam8001cfd4);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84f,sRam8001cfd2,sRam8001cfd6);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x854,10,10);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x850,200,200);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x851,0xca,0xca);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x852,sRam8001cfd8,sRam8001cfdc);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x853,sRam8001cfda,sRam8001cfde);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x859,5,5);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x855,0xcc,0xcc);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x856,0x49c,0x49c);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x857,sRam8001cfe0,sRam8001cfe4);
     sVar2 = sRam8001cfe2;
     sVar1 = sRam8001cfe6;
   }
@@ -1739,23 +1715,23 @@ void configure_mode_parameter_table(int param_1,int param_2)
     if (param_2 != 3) {
       return;
     }
-    send_two_byte_pairs_over_ch2(param_1,0x84c,0x6b,0x6b);
-    send_two_byte_pairs_over_ch2(param_1,0x84d,0x43b,0x43b);
-    send_two_byte_pairs_over_ch2(param_1,0x84e,sRam8001cfe8,sRam8001cfec);
-    send_two_byte_pairs_over_ch2(param_1,0x84f,sRam8001cfea,sRam8001cfee);
-    send_two_byte_pairs_over_ch2(param_1,0x854,10,10);
-    send_two_byte_pairs_over_ch2(param_1,0x850,0x67,0x67);
-    send_two_byte_pairs_over_ch2(param_1,0x851,0x69,0x69);
-    send_two_byte_pairs_over_ch2(param_1,0x852,sRam8001cff0,sRam8001cff4);
-    send_two_byte_pairs_over_ch2(param_1,0x853,sRam8001cff2,sRam8001cff6);
-    send_two_byte_pairs_over_ch2(param_1,0x859,5,5);
-    send_two_byte_pairs_over_ch2(param_1,0x855,0x6b,0x6b);
-    send_two_byte_pairs_over_ch2(param_1,0x856,0x43b,0x43b);
-    send_two_byte_pairs_over_ch2(param_1,0x857,sRam8001cff8,sRam8001cffc);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84c,0x6b,0x6b);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84d,0x43b,0x43b);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84e,sRam8001cfe8,sRam8001cfec);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x84f,sRam8001cfea,sRam8001cfee);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x854,10,10);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x850,0x67,0x67);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x851,0x69,0x69);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x852,sRam8001cff0,sRam8001cff4);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x853,sRam8001cff2,sRam8001cff6);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x859,5,5);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x855,0x6b,0x6b);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x856,0x43b,0x43b);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x857,sRam8001cff8,sRam8001cffc);
     sVar2 = sRam8001cffa;
     sVar1 = sRam8001cffe;
   }
-  send_two_byte_pairs_over_ch2(param_1,0x858,sVar2,sVar1);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x858,sVar2,sVar1);
   return;
 }
 
@@ -1771,7 +1747,7 @@ void configure_mode_parameter_table(int param_1,int param_2)
  *   modelled or the capture task hangs
  * @end */
 
-uint32_t ch2_buffer_xfer(int param_1,void *param_2,uint32_t param_3)
+uint32_t apex_ch2_buffer_xfer(int param_1,void *param_2,uint32_t param_3)
 
 {
   uint8_t uVar2;
@@ -1819,7 +1795,7 @@ uint32_t ch2_buffer_xfer(int param_1,void *param_2,uint32_t param_3)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void clear_struct_field_at_offset_0x24(int param_1)
+void apex_clear_struct_field_at_offset_0x24(int param_1)
 
 {
   init_three_field_struct((uint32_t *)(param_1 + 0x24),(void *)0x0,0);
@@ -1848,7 +1824,7 @@ void clear_struct_field_at_offset_0x24(int param_1)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void toggle_state_machine(void *param_1,int param_2)
+void apex_toggle_state_machine(void *param_1,int param_2)
 
 {
   int iVar1;
@@ -1936,7 +1912,7 @@ void toggle_state_machine(void *param_1,int param_2)
  *   param_4.
  * @end */
 
-uint32_t send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int param_3,int param_4)
+uint32_t apex_send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int param_3,int param_4)
 
 {
   uint8_t uVar1;
@@ -1954,7 +1930,7 @@ uint32_t send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int param_3,i
     puVar4 = (uint8_t *)(param_1 + 0x14);
     *puVar4 = uVar1;
     *(uint8_t *)(param_1 + 0x15) = uVar5;
-    ch2_buffer_xfer(param_1,puVar4,2);
+    apex_ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1c) = *puVar4;
     *(uint8_t *)(param_1 + 0x1d) = *(uint8_t *)(param_1 + 0x15);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
@@ -1963,7 +1939,7 @@ uint32_t send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int param_3,i
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
     *puVar4 = uVar2;
     *(char *)(param_1 + 0x15) = (char)param_3;
-    uVar3 = ch2_buffer_xfer(param_1,puVar4,2);
+    uVar3 = apex_ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1e) = *puVar4;
     *(uint8_t *)(param_1 + 0x1f) = *(uint8_t *)(param_1 + 0x15);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
@@ -1973,28 +1949,28 @@ uint32_t send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int param_3,i
     puVar4 = (uint8_t *)(param_1 + 0x14);
     *puVar4 = uVar1;
     *(uint8_t *)(param_1 + 0x15) = uVar5;
-    ch2_buffer_xfer(param_1,puVar4,2);
+    apex_ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1c) = *puVar4;
     *(uint8_t *)(param_1 + 0x1d) = *(uint8_t *)(param_1 + 0x15);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
     *puVar4 = uVar2;
     *(char *)(param_1 + 0x15) = (char)param_3;
-    ch2_buffer_xfer(param_1,puVar4,2);
+    apex_ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1e) = *puVar4;
     *(uint8_t *)(param_1 + 0x1f) = *(uint8_t *)(param_1 + 0x15);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
     *puVar4 = uVar1;
     *(uint8_t *)(param_1 + 0x15) = uVar5;
-    ch2_buffer_xfer(param_1,puVar4,2);
+    apex_ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1c) = *puVar4;
     *(uint8_t *)(param_1 + 0x1d) = *(uint8_t *)(param_1 + 0x15);
     gpio_pin_driver_set_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));
     *puVar4 = (char)((uint)param_4 >> 8);
     *(char *)(param_1 + 0x15) = (char)param_4;
-    uVar3 = ch2_buffer_xfer(param_1,puVar4,2);
+    uVar3 = apex_ch2_buffer_xfer(param_1,puVar4,2);
     *(uint8_t *)(param_1 + 0x1e) = *puVar4;
     *(uint8_t *)(param_1 + 0x1f) = *(uint8_t *)(param_1 + 0x15);
   }
@@ -2017,7 +1993,7 @@ uint32_t send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int param_3,i
  *   result of the second ch2_buffer_xfer call.
  * @end */
 
-uint32_t send_two_word_pair_over_ch2(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
+uint32_t apex_send_two_word_pair_over_ch2(int param_1,uint32_t param_2,uint32_t param_3,int param_4)
 
 {
   uint32_t uVar1;
@@ -2034,7 +2010,7 @@ uint32_t send_two_word_pair_over_ch2(int param_1,uint32_t param_2,uint32_t param
   puVar2 = (uint8_t *)(param_1 + 0x14);
   *puVar2 = (char)((uint)param_2 >> 8);
   *(char *)(param_1 + 0x15) = (char)param_2;
-  ch2_buffer_xfer(param_1,puVar2,2);
+  apex_ch2_buffer_xfer(param_1,puVar2,2);
   *(uint8_t *)(param_1 + 0x1c) = *puVar2;
   *(uint8_t *)(param_1 + 0x1d) = *(uint8_t *)(param_1 + 0x15);
   if (param_4 == 0) {
@@ -2051,7 +2027,7 @@ uint32_t send_two_word_pair_over_ch2(int param_1,uint32_t param_2,uint32_t param
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(iVar3 + param_1)));
   *puVar2 = (char)((uint)param_3 >> 8);
   *(char *)(param_1 + 0x15) = (char)param_3;
-  uVar1 = ch2_buffer_xfer(param_1,puVar2,2);
+  uVar1 = apex_ch2_buffer_xfer(param_1,puVar2,2);
   *(uint8_t *)(param_1 + 0x1e) = *puVar2;
   *(uint8_t *)(param_1 + 0x1f) = *(uint8_t *)(param_1 + 0x15);
   if (param_4 == 0) {
@@ -2069,7 +2045,7 @@ uint32_t send_two_word_pair_over_ch2(int param_1,uint32_t param_2,uint32_t param
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
+uint32_t apex_write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
 
 {
   uint32_t uVar1;
@@ -2086,7 +2062,7 @@ uint32_t write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
   pbVar2 = (byte *)(param_1 + 0x14);
   *pbVar2 = (byte)((uint)param_2 >> 8) | 0x80;
   *(char *)(param_1 + 0x15) = (char)param_2;
-  ch2_buffer_xfer(param_1,pbVar2,2);
+  apex_ch2_buffer_xfer(param_1,pbVar2,2);
   *(byte *)(param_1 + 0x1c) = *pbVar2;
   *(uint8_t *)(param_1 + 0x1d) = *(uint8_t *)(param_1 + 0x15);
   if (param_3 == 0) {
@@ -2103,7 +2079,7 @@ uint32_t write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
   gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(iVar3 + param_1)));
   *pbVar2 = 0;
   *(uint8_t *)(param_1 + 0x15) = 0;
-  uVar1 = ch2_buffer_xfer(param_1,pbVar2,2);
+  uVar1 = apex_ch2_buffer_xfer(param_1,pbVar2,2);
   *(byte *)(param_1 + 0x1e) = *pbVar2;
   *(uint8_t *)(param_1 + 0x1f) = *(uint8_t *)(param_1 + 0x15);
   if (param_3 == 0) {
@@ -2131,7 +2107,7 @@ uint32_t write_two_byte_pair_to_ch2(int param_1,uint32_t param_2,int param_3)
  *   calibration.
  * @end */
 
-void init_sensor_readout_params(int param_1)
+void apex_init_sensor_readout_params(int param_1)
 
 {
   int iVar1;
@@ -2171,9 +2147,9 @@ void init_sensor_readout_params(int param_1)
   *(uint16_t *)(param_1 + 0x98) = uVar4;
   uVar4 = FUN_10435d50((int)(uVar2));
   *(uint16_t *)(param_1 + 0x96) = uVar4;
-  send_two_byte_pairs_over_ch2(param_1,0x40,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x41,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x42,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x40,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x41,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x42,0,0);
   sVar10 = 0;
   uVar2 = get_sysparam_store_instance();
   iVar1 = get_sysparam_store_byte((void*)(uVar2),0xc);
@@ -2219,15 +2195,15 @@ void init_sensor_readout_params(int param_1)
       uStack_c = uStack_c | 0x200;
     }
   }
-  send_two_byte_pairs_over_ch2(param_1,0x44,uVar9,uStack_c);
-  send_two_word_pair_over_ch2(param_1,0x1402,*(uint16_t *)(param_1 + 0x86),1);
-  send_two_word_pair_over_ch2(param_1,0x1403,*(uint16_t *)(param_1 + 0x88),1);
-  send_two_word_pair_over_ch2(param_1,0x1404,*(uint16_t *)(param_1 + 0x8a),1);
-  send_two_word_pair_over_ch2(param_1,0x1405,*(uint16_t *)(param_1 + 0x8c),1);
-  send_two_word_pair_over_ch2(param_1,0x1406,*(uint16_t *)(param_1 + 0x90),1);
-  send_two_word_pair_over_ch2(param_1,0x1407,*(uint16_t *)(param_1 + 0x92),1);
-  send_two_word_pair_over_ch2(param_1,0x1408,*(uint16_t *)(param_1 + 0x98),1);
-  send_two_word_pair_over_ch2(param_1,0x1409,*(uint16_t *)(param_1 + 0x96),1);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x44,uVar9,uStack_c);
+  apex_send_two_word_pair_over_ch2(param_1,0x1402,*(uint16_t *)(param_1 + 0x86),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1403,*(uint16_t *)(param_1 + 0x88),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1404,*(uint16_t *)(param_1 + 0x8a),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1405,*(uint16_t *)(param_1 + 0x8c),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1406,*(uint16_t *)(param_1 + 0x90),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1407,*(uint16_t *)(param_1 + 0x92),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1408,*(uint16_t *)(param_1 + 0x98),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1409,*(uint16_t *)(param_1 + 0x96),1);
   puVar3 = (uint8_t *)get_sysparam_store_instance();
   cVar5 = read_sysparam_byte(puVar3);
   if (cVar5 == '\0') {
@@ -2240,7 +2216,7 @@ void init_sensor_readout_params(int param_1)
     iVar1 = get_sysparam_store_instance();
     (((vtbl_entry*)(iVar8))[35].fn)(sVar10 + param_1,*(uint16_t *)(iVar1 + 0x34));
   }
-  send_two_byte_pairs_over_ch2(param_1,0,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0,0,0);
   if ((*(char *)(param_1 + 0xbd) == '\0') || (uVar2 = 8, *(char *)(param_1 + 0xc6) == '\0')) {
     uVar2 = 0;
     uVar6 = 0x20;
@@ -2248,18 +2224,18 @@ void init_sensor_readout_params(int param_1)
   else {
     uVar6 = 0x28;
   }
-  send_two_byte_pairs_over_ch2(param_1,0x4a,uVar2,uVar6);
-  send_two_byte_pairs_over_ch2(param_1,0x43,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x81a,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x800,0x8000,0x8000);
-  send_two_byte_pairs_over_ch2(param_1,0x801,2,2);
-  write_two_register_values(param_1,1);
-  send_two_word_pair_over_ch2(param_1,0x1400,0,1);
-  write_three_mmio_registers_10412506(param_1,1);
-  write_pattern_values_to_object(param_1);
-  call_helper_with_fixed_params_10412270(param_1);
-  set_two_config_values(param_1,0);
-  configure_mode_parameter_table(param_1,1);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x4a,uVar2,uVar6);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x43,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x81a,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x800,0x8000,0x8000);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x801,2,2);
+  apex_write_two_register_values(param_1,1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1400,0,1);
+  apex_write_three_mmio_registers_10412506(param_1,1);
+  apex_write_pattern_values_to_object(param_1);
+  apex_call_helper_with_fixed_params_10412270(param_1);
+  apex_set_two_config_values(param_1,0);
+  apex_configure_mode_parameter_table(param_1,1);
   if (*(char *)(param_1 + 0xbd) == '\0') {
     uVar4 = 0x6100;
   }
@@ -2270,29 +2246,29 @@ void init_sensor_readout_params(int param_1)
   if (*(char *)(param_1 + 199) != '\0') {
     *(ushort *)(param_1 + 0xca) = *(ushort *)(param_1 + 0xca) | 0x10;
   }
-  send_two_byte_pairs_over_ch2(param_1,0x840,*(uint16_t *)(param_1 + 0xca),*(uint16_t *)(param_1 + 0xca));
-  send_two_byte_pairs_over_ch2(param_1,0x849,*(uint16_t *)(param_1 + 200),*(uint16_t *)(param_1 + 200));
-  send_two_byte_pairs_over_ch2(param_1,0x84a,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x841,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x842,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x843,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x844,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x845,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x846,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x847,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x848,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x85e,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x85f,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x860,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x865,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x866,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x85a,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x85b,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x85c,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x867,0,0);
-  send_two_byte_pairs_over_ch2(param_1,0x85d,*(uint16_t *)(param_1 + 0x9a),*(uint16_t *)(param_1 + 0x9c));
-  send_two_byte_pairs_over_ch2(param_1,0x818,0xf,0xf);
-  send_two_byte_pairs_over_ch2(param_1,0x818,0x1f,0x1f);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x840,*(uint16_t *)(param_1 + 0xca),*(uint16_t *)(param_1 + 0xca));
+  apex_send_two_byte_pairs_over_ch2(param_1,0x849,*(uint16_t *)(param_1 + 200),*(uint16_t *)(param_1 + 200));
+  apex_send_two_byte_pairs_over_ch2(param_1,0x84a,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x841,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x842,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x843,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x844,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x845,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x846,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x847,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x848,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x85e,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x85f,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x860,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x865,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x866,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x85a,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x85b,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x85c,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x867,0,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x85d,*(uint16_t *)(param_1 + 0x9a),*(uint16_t *)(param_1 + 0x9c));
+  apex_send_two_byte_pairs_over_ch2(param_1,0x818,0xf,0xf);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x818,0x1f,0x1f);
   puVar3 = (uint8_t *)get_sysparam_store_instance();
   cVar5 = read_sysparam_byte(puVar3);
   if (cVar5 == '\0') {
@@ -2370,10 +2346,10 @@ void init_sensor_readout_params(int param_1)
  *   no other operations and returns immediately after the call.
  * @end */
 
-void call_helper_with_fixed_params_10412270(uint32_t param_1)
+void apex_call_helper_with_fixed_params_10412270(uint32_t param_1)
 
 {
-  send_two_word_pair_over_ch2(param_1,0x1400,1,1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1400,1,1);
   return;
 }
 
@@ -2395,7 +2371,7 @@ void call_helper_with_fixed_params_10412270(uint32_t param_1)
 
 /* WARNING: Removing unreachable block (ram,0x104122a2) */
 
-void write_pattern_values_to_object(int param_1)
+void apex_write_pattern_values_to_object(int param_1)
 
 {
   int iVar1;
@@ -2409,15 +2385,15 @@ void write_pattern_values_to_object(int param_1)
     iVar1 = 0x18c;
     do {
       iVar4 = iVar1;
-      send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059b2b8/*ROM*/),1);
-      send_two_word_pair_over_ch2(param_1,sVar3 + 1,*(uint16_t *)(iVar2 + 0x1059b2ba/*ROM*/),1);
-      send_two_word_pair_over_ch2(param_1,sVar3 + 2,*(uint16_t *)(iVar2 + 0x1059b2bc/*ROM*/),1);
+      apex_send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059b2b8/*ROM*/),1);
+      apex_send_two_word_pair_over_ch2(param_1,sVar3 + 1,*(uint16_t *)(iVar2 + 0x1059b2ba/*ROM*/),1);
+      apex_send_two_word_pair_over_ch2(param_1,sVar3 + 2,*(uint16_t *)(iVar2 + 0x1059b2bc/*ROM*/),1);
       iVar2 = iVar2 + 6;
       sVar3 = sVar3 + 3;
       iVar1 = iVar4 + -3;
     } while (-1 < iVar4 + -3);
     while (iVar4 = iVar4 + -1, -1 < iVar4) {
-      send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059b2b8/*ROM*/),1);
+      apex_send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059b2b8/*ROM*/),1);
       iVar2 = iVar2 + 2;
       sVar3 = sVar3 + 1;
     }
@@ -2428,42 +2404,42 @@ void write_pattern_values_to_object(int param_1)
     iVar1 = 0x11e;
     do {
       iVar4 = iVar1;
-      send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059ba42/*ROM*/),1);
-      send_two_word_pair_over_ch2(param_1,sVar3 + 1,*(uint16_t *)(iVar2 + 0x1059ba44/*ROM*/),1);
-      send_two_word_pair_over_ch2(param_1,sVar3 + 2,*(uint16_t *)(iVar2 + 0x1059ba46/*ROM*/),1);
+      apex_send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059ba42/*ROM*/),1);
+      apex_send_two_word_pair_over_ch2(param_1,sVar3 + 1,*(uint16_t *)(iVar2 + 0x1059ba44/*ROM*/),1);
+      apex_send_two_word_pair_over_ch2(param_1,sVar3 + 2,*(uint16_t *)(iVar2 + 0x1059ba46/*ROM*/),1);
       iVar2 = iVar2 + 6;
       sVar3 = sVar3 + 3;
       iVar1 = iVar4 + -3;
     } while (-1 < iVar4 + -3);
     while (iVar4 = iVar4 + -1, -1 < iVar4) {
-      send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059ba42/*ROM*/),1);
+      apex_send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059ba42/*ROM*/),1);
       iVar2 = iVar2 + 2;
       sVar3 = sVar3 + 1;
     }
   }
-  send_two_word_pair_over_ch2(param_1,0x13ff,0,1);
-  send_two_word_pair_over_ch2(param_1,0x1429,0x1000,1);
+  apex_send_two_word_pair_over_ch2(param_1,0x13ff,0,1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1429,0x1000,1);
   sVar3 = 0x1000;
   iVar2 = 0;
   iVar1 = 0x168;
   do {
     iVar4 = iVar1;
-    send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059b76c/*ROM*/),1);
-    send_two_word_pair_over_ch2(param_1,sVar3 + 1,*(uint16_t *)(iVar2 + 0x1059b76e/*ROM*/),1);
-    send_two_word_pair_over_ch2(param_1,sVar3 + 2,*(uint16_t *)(iVar2 + 0x1059b770/*ROM*/),1);
+    apex_send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059b76c/*ROM*/),1);
+    apex_send_two_word_pair_over_ch2(param_1,sVar3 + 1,*(uint16_t *)(iVar2 + 0x1059b76e/*ROM*/),1);
+    apex_send_two_word_pair_over_ch2(param_1,sVar3 + 2,*(uint16_t *)(iVar2 + 0x1059b770/*ROM*/),1);
     iVar2 = iVar2 + 6;
     sVar3 = sVar3 + 3;
     iVar1 = iVar4 + -3;
   } while (-1 < iVar4 + -3);
   while (iVar4 = iVar4 + -1, -1 < iVar4) {
-    send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059b76c/*ROM*/),1);
+    apex_send_two_word_pair_over_ch2(param_1,sVar3,*(uint16_t *)(iVar2 + 0x1059b76c/*ROM*/),1);
     iVar2 = iVar2 + 2;
     sVar3 = sVar3 + 1;
   }
-  send_two_word_pair_over_ch2(param_1,0x11ff,0,1);
-  send_two_word_pair_over_ch2(param_1,0,0x200,1);
-  send_two_word_pair_over_ch2(param_1,0,0,1);
-  send_two_word_pair_over_ch2(param_1,0x1429,0,1);
+  apex_send_two_word_pair_over_ch2(param_1,0x11ff,0,1);
+  apex_send_two_word_pair_over_ch2(param_1,0,0x200,1);
+  apex_send_two_word_pair_over_ch2(param_1,0,0,1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1429,0,1);
   return;
 }
 
@@ -2482,20 +2458,20 @@ void write_pattern_values_to_object(int param_1)
  *   without more context on send_two_word_pair_over_ch2.
  * @end */
 
-void write_two_register_values(uint32_t param_1,int param_2)
+void apex_write_two_register_values(uint32_t param_1,int param_2)
 
 {
   uint32_t uVar1;
   
   if (param_2 == 0) {
-    send_two_word_pair_over_ch2(param_1,0x140d,0,1);
+    apex_send_two_word_pair_over_ch2(param_1,0x140d,0,1);
     uVar1 = 0;
   }
   else {
-    send_two_word_pair_over_ch2(param_1,0x140d,0x4924,0x1);
+    apex_send_two_word_pair_over_ch2(param_1,0x140d,0x4924,0x1);
     uVar1 = 0x924;
   }
-  send_two_word_pair_over_ch2(param_1,0x140e,uVar1,1);
+  apex_send_two_word_pair_over_ch2(param_1,0x140e,uVar1,1);
   return;
 }
 
@@ -2512,7 +2488,7 @@ void write_two_register_values(uint32_t param_1,int param_2)
  *   determinable from the provided context.
  * @end */
 
-void write_three_mmio_registers_10412506(int param_1,int param_2)
+void apex_write_three_mmio_registers_10412506(int param_1,int param_2)
 
 {
   uint16_t uVar1;
@@ -2531,9 +2507,9 @@ void write_three_mmio_registers_10412506(int param_1,int param_2)
     iVar4 = 0x7e;
   }
   uVar3 = *(ushort *)(iVar4 + param_1);
-  send_two_word_pair_over_ch2(param_1,0x47,uVar1,param_2);
-  send_two_word_pair_over_ch2(param_1,0x48,uVar2,param_2);
-  send_two_word_pair_over_ch2(param_1,0x46,uVar3 | 0x1000,param_2);
+  apex_send_two_word_pair_over_ch2(param_1,0x47,uVar1,param_2);
+  apex_send_two_word_pair_over_ch2(param_1,0x48,uVar2,param_2);
+  apex_send_two_word_pair_over_ch2(param_1,0x46,uVar3 | 0x1000,param_2);
   return;
 }
 
@@ -2550,17 +2526,17 @@ void write_three_mmio_registers_10412506(int param_1,int param_2)
  *   specific meaning of the IDs and the helper's role are unknown.
  * @end */
 
-void send_eight_param_updates(int param_1)
+void apex_send_eight_param_updates(int param_1)
 
 {
-  send_two_word_pair_over_ch2(param_1,0x1402,*(uint16_t *)(param_1 + 0x86),1);
-  send_two_word_pair_over_ch2(param_1,0x1403,*(uint16_t *)(param_1 + 0x88),1);
-  send_two_word_pair_over_ch2(param_1,0x1404,*(uint16_t *)(param_1 + 0x8a),1);
-  send_two_word_pair_over_ch2(param_1,0x1405,*(uint16_t *)(param_1 + 0x8c),1);
-  send_two_word_pair_over_ch2(param_1,0x1406,*(uint16_t *)(param_1 + 0x90),1);
-  send_two_word_pair_over_ch2(param_1,0x1407,*(uint16_t *)(param_1 + 0x92),1);
-  send_two_word_pair_over_ch2(param_1,0x1408,*(uint16_t *)(param_1 + 0x98),1);
-  send_two_word_pair_over_ch2(param_1,0x1409,*(uint16_t *)(param_1 + 0x96),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1402,*(uint16_t *)(param_1 + 0x86),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1403,*(uint16_t *)(param_1 + 0x88),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1404,*(uint16_t *)(param_1 + 0x8a),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1405,*(uint16_t *)(param_1 + 0x8c),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1406,*(uint16_t *)(param_1 + 0x90),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1407,*(uint16_t *)(param_1 + 0x92),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1408,*(uint16_t *)(param_1 + 0x98),1);
+  apex_send_two_word_pair_over_ch2(param_1,0x1409,*(uint16_t *)(param_1 + 0x96),1);
   return;
 }
 
@@ -2578,7 +2554,7 @@ void send_eight_param_updates(int param_1)
  *   specific subsystem is not identifiable from the available information.
  * @end */
 
-void set_four_equal_values_and_one_fixed(int param_1,uint param_2)
+void apex_set_four_equal_values_and_one_fixed(int param_1,uint param_2)
 
 {
   if (*(char *)(param_1 + 0xbd) == '\0') {
@@ -2587,13 +2563,13 @@ void set_four_equal_values_and_one_fixed(int param_1,uint param_2)
     }
     param_2 = param_2 & 0xffff;
   }
-  set_two_config_values(param_1,0);
-  send_two_byte_pairs_over_ch2(param_1,0x845,param_2,param_2);
-  send_two_byte_pairs_over_ch2(param_1,0x846,param_2,param_2);
-  send_two_byte_pairs_over_ch2(param_1,0x847,param_2,param_2);
-  send_two_byte_pairs_over_ch2(param_1,0x848,param_2,param_2);
-  send_two_byte_pairs_over_ch2(param_1,0x84b,0x200,0x200);
-  set_two_config_values(param_1,1);
+  apex_set_two_config_values(param_1,0);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x845,param_2,param_2);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x846,param_2,param_2);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x847,param_2,param_2);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x848,param_2,param_2);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x84b,0x200,0x200);
+  apex_set_two_config_values(param_1,1);
   return;
 }
 
@@ -2610,7 +2586,7 @@ void set_four_equal_values_and_one_fixed(int param_1,uint param_2)
  *   and the values 8/10/0 is not determinable from the pseudocode alone.
  * @end */
 
-void set_two_config_values(uint32_t param_1,int param_2)
+void apex_set_two_config_values(uint32_t param_1,int param_2)
 
 {
   uint32_t uVar1;
@@ -2624,7 +2600,7 @@ void set_two_config_values(uint32_t param_1,int param_2)
   else {
     uVar2 = 10;
   }
-  send_two_byte_pairs_over_ch2(param_1,0x818,uVar1,uVar2);
+  apex_send_two_byte_pairs_over_ch2(param_1,0x818,uVar1,uVar2);
   return;
 }
 
@@ -2642,7 +2618,7 @@ void set_two_config_values(uint32_t param_1,int param_2)
  *   suggesting they represent scaled dimensions or configuration values.
  * @end */
 
-void send_nine_param_updates(int param_1,uint param_2,uint param_3)
+void apex_send_nine_param_updates(int param_1,uint param_2,uint param_3)
 
 {
   uint uVar1;
@@ -2651,14 +2627,14 @@ void send_nine_param_updates(int param_1,uint param_2,uint param_3)
   if ((*(char *)(param_1 + 0xbd) != '\0') && (*(char *)(param_1 + 0xc4) != '\0')) {
     uVar1 = (param_2 ^ 0xffffffff) + 1;
     uVar2 = (param_3 ^ 0xffffffff) + 1;
-    send_two_byte_pairs_over_ch2(param_1,0x861,uVar1 >> 5 & 0xffff,uVar2 >> 5 & 0xffff);
-    send_two_byte_pairs_over_ch2(param_1,0x862,0,0);
-    send_two_byte_pairs_over_ch2(param_1,0x863,0,0);
-    send_two_byte_pairs_over_ch2(param_1,0x864,0,0);
-    send_two_byte_pairs_over_ch2(param_1,0x868,uVar1 * 4 & 0x7c,uVar2 * 4 & 0x7c);
-    send_two_byte_pairs_over_ch2(param_1,0x869,0,0);
-    send_two_byte_pairs_over_ch2(param_1,0x86a,0,0);
-    send_two_byte_pairs_over_ch2(param_1,0x86b,0,0);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x861,uVar1 >> 5 & 0xffff,uVar2 >> 5 & 0xffff);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x862,0,0);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x863,0,0);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x864,0,0);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x868,uVar1 * 4 & 0x7c,uVar2 * 4 & 0x7c);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x869,0,0);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x86a,0,0);
+    apex_send_two_byte_pairs_over_ch2(param_1,0x86b,0,0);
   }
   return;
 }
@@ -2680,7 +2656,7 @@ void send_nine_param_updates(int param_1,uint param_2,uint param_3)
  *   suggests a cleanup or state-transition routine for a group of related sub-objects.
  * @end */
 
-void release_subobject_triplets(void *param_1)
+void apex_release_subobject_triplets(void *param_1)
 
 {
   gpio_pin_driver_set_gpio_mode((GpioPinDriver *)(void *)(uintptr_t)(*(void **)((int)param_1 + 0x34)));
@@ -2745,7 +2721,7 @@ void release_subobject_triplets(void *param_1)
  *   subsystem or side effects cannot be determined from this code alone.
  * @end */
 
-void invoke_fourteen_helpers_on_subobject(void *param_1)
+void apex_invoke_fourteen_helpers_on_subobject(void *param_1)
 
 {
   spi_port_driver_reset_regs(*(SpiPortDriver **)((int)param_1 + 0x30));
@@ -2772,7 +2748,7 @@ void invoke_fourteen_helpers_on_subobject(void *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_10412a38(void)
+uint32_t apex_return_0_stub_10412a38(void)
 
 {
   return 0;
@@ -2785,7 +2761,7 @@ uint32_t return_0_stub_10412a38(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10412a3c(uint32_t param_1)
+uint32_t apex_empty_stub_10412a3c(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2798,7 +2774,7 @@ uint32_t empty_stub_10412a3c(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10412a3e(uint32_t param_1)
+uint32_t apex_empty_stub_10412a3e(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2811,7 +2787,7 @@ uint32_t empty_stub_10412a3e(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10412a40(uint32_t param_1)
+uint32_t apex_empty_stub_10412a40(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2824,7 +2800,7 @@ uint32_t empty_stub_10412a40(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10412a42(uint32_t param_1)
+uint32_t apex_empty_stub_10412a42(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2837,7 +2813,7 @@ uint32_t empty_stub_10412a42(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10412a44(uint32_t param_1)
+uint32_t apex_empty_stub_10412a44(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;

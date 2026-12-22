@@ -2246,35 +2246,35 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059be70_delete
+	.DATA.L	_apex_mode_ctrl_delete
 	.DATA.L	0x00000000
-	.DATA.L	_initialize_apex_mode_state
+	.DATA.L	_apex_mode_ctrl_init
 	.DATA.L	0x00000000
-	.DATA.L	_call_two_helpers_and_return_one_1040fb82
+	.DATA.L	_apex_call_two_helpers_and_return_one_1040fb82
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_4_on_nested_object_1040fba2
+	.DATA.L	_apex_invoke_virtual_slot_4_on_nested_object_1040fba2
 	.DATA.L	0x00000000
-	.DATA.L	_toggle_subobject_by_flag_1040fce6
+	.DATA.L	_apex_toggle_subobject_by_flag_1040fce6
 	.DATA.L	0x00000000
-	.DATA.L	_toggle_subobject_by_flag_1040fd08
+	.DATA.L	_apex_toggle_subobject_by_flag_1040fd08
 	.DATA.L	0x00000000
-	.DATA.L	_reset_object_state_flags
+	.DATA.L	_apex_reset_object_state_flags
 	.DATA.L	0x00000000
-	.DATA.L	_apply_mode_parameter_set
+	.DATA.L	_apex_apply_mode_parameter_set
 	.DATA.L	0x00000000
-	.DATA.L	_write_object_fields_by_mode
+	.DATA.L	_apex_write_object_fields_by_mode
 	.DATA.L	0x00000000
-	.DATA.L	_set_flag_with_constant_id
+	.DATA.L	_apex_set_flag_with_constant_id
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_fixed_params_10410168
+	.DATA.L	_apex_call_helper_with_fixed_params_10410168
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_virtual_event_if_idle
+	.DATA.L	_apex_dispatch_virtual_event_if_idle
 	.DATA.L	0x00000000
-	.DATA.L	_loop_until_flag_clear
+	.DATA.L	_apex_loop_until_flag_clear
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_twelve
+	.DATA.L	_apex_invoke_virtual_slot_twelve
 	.DATA.L	0x00000000
-	.DATA.L	_toggle_object_subsystem_state
+	.DATA.L	_apex_toggle_object_subsystem_state
 	.SECTION	VT_1059c10c, CONST, LOCATE=0x1059c10c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

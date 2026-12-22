@@ -5626,71 +5626,71 @@
 	.SECTION	FP_1059be6c, CONST, LOCATE=0x1059be6c
 	.DATA.L	_free_object_if_flag_set_1040f668
 	.SECTION	FP_1059bef4, CONST, LOCATE=0x1059bef4
-	.DATA.L	_FUN_10410360
+	.DATA.L	_apex_FUN_10410360
 	.SECTION	FP_1059befc, CONST, LOCATE=0x1059befc
-	.DATA.L	_set_mode_config_flags
+	.DATA.L	_apex_set_mode_config_flags
 	.SECTION	FP_1059bf04, CONST, LOCATE=0x1059bf04
-	.DATA.L	_manage_object_state_transition
+	.DATA.L	_apex_manage_object_state_transition
 	.SECTION	FP_1059bf0c, CONST, LOCATE=0x1059bf0c
-	.DATA.L	_store_six_values_and_notify
+	.DATA.L	_apex_store_six_values_and_notify
 	.SECTION	FP_1059bf14, CONST, LOCATE=0x1059bf14
-	.DATA.L	_store_and_notify_seven_values
+	.DATA.L	_apex_store_and_notify_seven_values
 	.SECTION	FP_1059bf1c, CONST, LOCATE=0x1059bf1c
-	.DATA.L	_FUN_104106d0
+	.DATA.L	_apex_FUN_104106d0
 	.SECTION	FP_1059bf24, CONST, LOCATE=0x1059bf24
-	.DATA.L	_FUN_104106dc
+	.DATA.L	_apex_FUN_104106dc
 	.SECTION	FP_1059bf2c, CONST, LOCATE=0x1059bf2c
-	.DATA.L	_FUN_104106e8
+	.DATA.L	_apex_FUN_104106e8
 	.SECTION	FP_1059bf34, CONST, LOCATE=0x1059bf34
-	.DATA.L	_FUN_104106f4
+	.DATA.L	_apex_FUN_104106f4
 	.SECTION	FP_1059bf3c, CONST, LOCATE=0x1059bf3c
-	.DATA.L	_FUN_10410700
+	.DATA.L	_apex_FUN_10410700
 	.SECTION	FP_1059bf44, CONST, LOCATE=0x1059bf44
-	.DATA.L	_FUN_1041070c
+	.DATA.L	_apex_FUN_1041070c
 	.SECTION	FP_1059bf4c, CONST, LOCATE=0x1059bf4c
-	.DATA.L	_FUN_10410718
+	.DATA.L	_apex_FUN_10410718
 	.SECTION	FP_1059bf54, CONST, LOCATE=0x1059bf54
-	.DATA.L	_read_four_values_via_helper_10410730
+	.DATA.L	_apex_read_four_values_via_helper_10410730
 	.SECTION	FP_1059bf5c, CONST, LOCATE=0x1059bf5c
-	.DATA.L	_read_four_values_via_helper_104107e2
+	.DATA.L	_apex_read_four_values_via_helper_104107e2
 	.SECTION	FP_1059bf64, CONST, LOCATE=0x1059bf64
-	.DATA.L	_FUN_10410894
+	.DATA.L	_apex_FUN_10410894
 	.SECTION	FP_1059bf6c, CONST, LOCATE=0x1059bf6c
-	.DATA.L	_measure_and_calibrate_sensor_timing
+	.DATA.L	_apex_measure_and_calibrate_sensor_timing
 	.SECTION	FP_1059bf74, CONST, LOCATE=0x1059bf74
-	.DATA.L	_FUN_10410bb0
+	.DATA.L	_apex_FUN_10410bb0
 	.SECTION	FP_1059bf7c, CONST, LOCATE=0x1059bf7c
-	.DATA.L	_FUN_10410bb6
+	.DATA.L	_apex_FUN_10410bb6
 	.SECTION	FP_1059bf84, CONST, LOCATE=0x1059bf84
-	.DATA.L	_FUN_10410bbc
+	.DATA.L	_apex_FUN_10410bbc
 	.SECTION	FP_1059bf8c, CONST, LOCATE=0x1059bf8c
-	.DATA.L	_write_low_nibble_and_call_helper
+	.DATA.L	_apex_write_low_nibble_and_call_helper
 	.SECTION	FP_1059bf94, CONST, LOCATE=0x1059bf94
-	.DATA.L	_FUN_10410bec
+	.DATA.L	_apex_FUN_10410bec
 	.SECTION	FP_1059bf9c, CONST, LOCATE=0x1059bf9c
-	.DATA.L	_FUN_10410bf2
+	.DATA.L	_apex_FUN_10410bf2
 	.SECTION	FP_1059bfa4, CONST, LOCATE=0x1059bfa4
-	.DATA.L	_FUN_10410bf8
+	.DATA.L	_apex_FUN_10410bf8
 	.SECTION	FP_1059bfac, CONST, LOCATE=0x1059bfac
-	.DATA.L	_FUN_10410bfe
+	.DATA.L	_apex_FUN_10410bfe
 	.SECTION	FP_1059bfb4, CONST, LOCATE=0x1059bfb4
-	.DATA.L	_FUN_10410c04
+	.DATA.L	_apex_FUN_10410c04
 	.SECTION	FP_1059bfbc, CONST, LOCATE=0x1059bfbc
-	.DATA.L	_return_0x3a_stub_10410c0a
+	.DATA.L	_apex_return_0x3a_stub_10410c0a
 	.SECTION	FP_1059bfc4, CONST, LOCATE=0x1059bfc4
-	.DATA.L	_dispatch_object_state_change_10410c0e
+	.DATA.L	_apex_dispatch_object_state_change_10410c0e
 	.SECTION	FP_1059bfcc, CONST, LOCATE=0x1059bfcc
-	.DATA.L	_empty_stub_10410c56
+	.DATA.L	_apex_empty_stub_10410c56
 	.SECTION	FP_1059bfd4, CONST, LOCATE=0x1059bfd4
-	.DATA.L	_call_helper_and_read_offset_30
+	.DATA.L	_apex_call_helper_and_read_offset_30
 	.SECTION	FP_1059bfdc, CONST, LOCATE=0x1059bfdc
-	.DATA.L	_FUN_10410d3c
+	.DATA.L	_apex_FUN_10410d3c
 	.SECTION	FP_1059bfe4, CONST, LOCATE=0x1059bfe4
-	.DATA.L	_handle_event_0x2e
+	.DATA.L	_apex_handle_event_0x2e
 	.SECTION	FP_1059bff4, CONST, LOCATE=0x1059bff4
-	.DATA.L	_cls_1059be70_delete
+	.DATA.L	_apex_mode_ctrl_delete
 	.SECTION	FP_1059bffc, CONST, LOCATE=0x1059bffc
-	.DATA.L	_handle_event_0x2e
+	.DATA.L	_apex_handle_event_0x2e
 	.SECTION	FP_1059c004, CONST, LOCATE=0x1059c004
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059c00c, CONST, LOCATE=0x1059c00c
@@ -5714,17 +5714,17 @@
 	.SECTION	FP_1059c170, CONST, LOCATE=0x1059c170
 	.DATA.L	_run_mode_event_loop
 	.SECTION	FP_1059c178, CONST, LOCATE=0x1059c178
-	.DATA.L	_return_0_stub_10412a38
+	.DATA.L	_apex_return_0_stub_10412a38
 	.SECTION	FP_1059c180, CONST, LOCATE=0x1059c180
-	.DATA.L	_empty_stub_10412a3c
+	.DATA.L	_apex_empty_stub_10412a3c
 	.SECTION	FP_1059c188, CONST, LOCATE=0x1059c188
-	.DATA.L	_empty_stub_10412a3e
+	.DATA.L	_apex_empty_stub_10412a3e
 	.SECTION	FP_1059c190, CONST, LOCATE=0x1059c190
-	.DATA.L	_empty_stub_10412a40
+	.DATA.L	_apex_empty_stub_10412a40
 	.SECTION	FP_1059c198, CONST, LOCATE=0x1059c198
-	.DATA.L	_empty_stub_10412a42
+	.DATA.L	_apex_empty_stub_10412a42
 	.SECTION	FP_1059c1a0, CONST, LOCATE=0x1059c1a0
-	.DATA.L	_empty_stub_10412a44
+	.DATA.L	_apex_empty_stub_10412a44
 	.SECTION	FP_1059c1a8, CONST, LOCATE=0x1059c1a8
 	.DATA.L	_return_0_stub_104130a6
 	.SECTION	FP_1059c1b0, CONST, LOCATE=0x1059c1b0
@@ -5764,17 +5764,17 @@
 	.SECTION	FP_1059c260, CONST, LOCATE=0x1059c260
 	.DATA.L	_cls_1059c10c_delete
 	.SECTION	FP_1059c268, CONST, LOCATE=0x1059c268
-	.DATA.L	_return_0_stub_10412a38
+	.DATA.L	_apex_return_0_stub_10412a38
 	.SECTION	FP_1059c270, CONST, LOCATE=0x1059c270
-	.DATA.L	_empty_stub_10412a3c
+	.DATA.L	_apex_empty_stub_10412a3c
 	.SECTION	FP_1059c278, CONST, LOCATE=0x1059c278
-	.DATA.L	_empty_stub_10412a3e
+	.DATA.L	_apex_empty_stub_10412a3e
 	.SECTION	FP_1059c280, CONST, LOCATE=0x1059c280
-	.DATA.L	_empty_stub_10412a40
+	.DATA.L	_apex_empty_stub_10412a40
 	.SECTION	FP_1059c288, CONST, LOCATE=0x1059c288
-	.DATA.L	_empty_stub_10412a42
+	.DATA.L	_apex_empty_stub_10412a42
 	.SECTION	FP_1059c290, CONST, LOCATE=0x1059c290
-	.DATA.L	_empty_stub_10412a44
+	.DATA.L	_apex_empty_stub_10412a44
 	.SECTION	FP_1059c2a0, CONST, LOCATE=0x1059c2a0
 	.DATA.L	_cls_1059c10c_delete
 	.SECTION	FP_1059c2a8, CONST, LOCATE=0x1059c2a8

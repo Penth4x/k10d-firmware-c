@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "apex_mode_ctrl.h"
 #include "prime_imgp_c_driver.h"
 #include "prime_ccd_dma_driver.h"
 #include "prime_jpeg_codec_driver.h"
@@ -251,7 +252,7 @@ void camera_hw_subsystem_mgr_init_drivers(CameraHwSubsystemMgr *self)
 
     d18 = (cls_1059be70 *)heap_alloc((void *)0x288);
     if (d18 != (cls_1059be70 *)0) {
-        cls_1059be70_new(d18);
+        apex_mode_ctrl_new((ApexModeCtrl *)(void *)d18);
     }
     self->drivers[18] = (ServiceBase *)(void *)d18;
     irq_source_driver_base_register_service((IrqSourceDriverBase *)(void *)d18, 0xb8);
