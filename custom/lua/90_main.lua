@@ -15,6 +15,7 @@ function on_draw()
   elseif screen == 'memory_cfg' then draw_memory_cfg()
   elseif screen == 'af_adjust' then draw_af_adjust()
   elseif screen == 'sr_focal' then draw_sr_focal()
+  elseif screen == 'btn_cfg' then draw_btn_cfg()
   elseif screen == 'play_filter' then draw_play_filter()
   elseif screen == 'play_palette' then draw_play_palette()
   elseif screen == 'compare_2up' then draw_compare_2up()
@@ -76,6 +77,35 @@ local function toggle_selected_protect()
   end
 end
 
+local function run_custom_action(act)
+  if not act or act == 'off' then return false end
+  if act == 'protect' then
+    toggle_selected_protect(); on_draw(); return true
+  elseif act == 'raw_dev' then
+    load_shot_log(); rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return true
+  elseif act == 'play_filter' then
+    load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return true
+  elseif act == 'compare_2up' then
+    load_shot_log(); pz.cmp_a = math.max(1, shot_sel)
+    pz.cmp_b = math.max(1, (shot_sel < #shot_lines) and (shot_sel + 1) or 1)
+    pz.cmp_side = 1; pz.cmp_key = ''; screen = 'compare_2up'; on_draw(); return true
+  elseif act == 'slideshow' then
+    load_shot_log(); pz.ss_idx = math.max(1, math.min(#shot_lines, shot_sel))
+    pz.ss_paused = false; pz.ss_tick = 0; slideshow_load_current(); screen = 'slideshow'; on_draw(); return true
+  elseif act == 'thumb_grid' then
+    load_shot_log(); screen = 'thumb_grid'; on_draw(); return true
+  elseif act == 'sr_focal' then
+    local raw_fl = (cam.setting_get(0x60) or 13) + 1
+    sr_fl.idx = math.max(1, math.min(#sr_fl.list, raw_fl))
+    sr_fl.msg = ''; screen = 'sr_focal'; on_draw(); return true
+  elseif act == 'sd' then
+    scan_sd_scripts(); sd_msg = ''; screen = 'sd'; on_draw(); return true
+  elseif act == 'lut' or act == 'm42' or act == 'diag' then
+    screen = act; on_draw(); return true
+  end
+  return false
+end
+
 function on_input(ev)
   if screen == 'splash' then
     screen = ev.menu and 'menu' or 'info'
@@ -112,7 +142,12 @@ function on_input(ev)
   end
 
   -- Authentic Pentax K10D PRV (Optical / Digital Preview lever, byte 2 bit 0x04, QEMU W):
+  -- In Playback (where PRV is unused on stock K10D), run the configured Playback PRV shortcut!
   if ev.prv then
+    if screen == 'photo' then
+      if run_custom_action(keymap_action('play_prv')) then return end
+      return
+    end
     screen = (screen == 'preview') and 'info' or 'preview'
     on_draw()
     return
@@ -205,26 +240,35 @@ function on_input(ev)
         end
       end
     end
-    -- When zoomed in (>1x): 4-way D-pad pans; OK/GREEN resets to 1x; MENU opens Playback Menu
+    -- When zoomed in (>1x): 4-way D-pad pans; Front E-Dial steps prev/next photo keeping zoom (stock K10D!); OK/GREEN resets to 1x
     if z > 1 then
       if ev.menu then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
       if ev.ok or ev.green then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); on_draw(); return end
+      if ev.front_dial and ev.front_dial ~= 0 and #shot_lines > 1 then
+        local d = (ev.front_dial < 0) and -1 or 1
+        local nxt = shot_sel + d
+        if nxt >= 1 and nxt <= #shot_lines then
+          local sv_zi, sv_px, sv_py = pz.zi, pz.px, pz.py
+          if open_shot_photo(nxt) and (photo_kind == 'jpg' or photo_kind == 'bmp') then
+            pz.zi = sv_zi; pz.px = sv_px; pz.py = sv_py
+            cam.layer_a_zoom(pz.levels[pz.zi] or 1, pz.px, pz.py)
+          end
+          on_draw()
+        end
+        return
+      end
       if ev.left  then pz.px = math.max(-100, pz.px - 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
       if ev.right then pz.px = math.min( 100, pz.px + 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
       if ev.up    then pz.py = math.max(-100, pz.py - 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
       if ev.down  then pz.py = math.min( 100, pz.py + 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
       return
     end
-    -- Authentic Pentax K10D Playback controls at 1x:
-    --   MENU: Main Menu (Playback tab)
-    --   INFO: Cycle 4 playback display overlays (Standard -> RGB -> Full EXIF -> Clean)
-    --   Fn:   Playback Mode Palette (RAW Dev / Digital Filter / Protect / Gallery)
-    --   OK:   Quick Zoom (CameraSettingsStore 0x7e: Off / 4x / 8x / 12x / 20x)
-    --   ERASE: Delete photo confirmation
-    --   L/R:  Previous / Next photo
+    -- Authentic Pentax K10D Playback controls at 1x + unused-in-playback shortcuts (RAW/AE-L/PRV):
     if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
     if ev.info then photo_view_mode = (photo_view_mode % 4) + 1; on_draw(); return end
     if ev.fn   then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
+    if ev.raw  then run_custom_action(keymap_action('play_raw')); return end
+    if ev.ael  then run_custom_action(keymap_action('play_ael')); return end
     if ev.ok then
       local qz = cam.setting_get(0x7e) or 0
       local qz_idx = { [1] = 3, [2] = 4, [3] = 5, [4] = 7 }
@@ -604,6 +648,23 @@ function on_input(ev)
     end
     return
   end
+  if screen == 'btn_cfg' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.down then keymap_cfg.row = (keymap_cfg.row % #keymap_cfg.slots) + 1; on_draw(); return end
+    if ev.up   then keymap_cfg.row = ((keymap_cfg.row - 2) % #keymap_cfg.slots) + 1; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local s = keymap_cfg.slots[keymap_cfg.row]
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      s.idx = ((s.idx - 1 + d) % #s.opts) + 1
+      keymap_cfg.msg = ''; on_draw(); return
+    end
+    if ev.green then
+      for _, s in ipairs(keymap_cfg.slots) do s.idx = s.def end
+      keymap_cfg.msg = 'Restored PentH4X unused-button defaults (OK to save)'; on_draw(); return
+    end
+    if ev.ok then save_keymap_cfg(); on_draw(); return end
+    return
+  end
   if screen == 'play_filter' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down or (ev.rear_dial and ev.rear_dial > 0) then pfilt.idx = (pfilt.idx % #pfilt.list) + 1; pfilt.msg = ''; on_draw(); return end
@@ -691,6 +752,10 @@ function on_input(ev)
       ev_steps = 0; ae_locked = false
       on_draw(); return
     end
+    if ev.erase then
+      -- ERASE is unused in Shooting mode -> run user-configurable shortcut (default: Film Recipes!)
+      run_custom_action(keymap_action('shoot_erase')); return
+    end
     if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
     if ev.front_dial and ev.front_dial ~= 0 then
       local l = m42_lenses[m42_idx]
@@ -725,6 +790,20 @@ function on_input(ev)
   -- ---- Multi-Page Main 4-Tab Menu Controls ----
   if screen ~= 'menu' then return end
   local items = tabs[tab_idx].items
+  -- Unused-in-Menu shortcuts (RAW / ERASE / AE-L / GREEN reset highlighted setting)
+  if ev.raw   then run_custom_action(keymap_action('menu_raw')); return end
+  if ev.erase then run_custom_action(keymap_action('menu_erase')); return end
+  if ev.ael   then screen = 'diag'; on_draw(); return end
+  if ev.green then
+    local it = items[row_idx]
+    if it and it.sid then
+      local def_v = (it.sid == 0x98) and 7 or 0
+      cam.setting_set(it.sid, def_v)
+      if it.sid == 0x98 then cam.set_lcd_brightness(def_v) end
+      built_screen = nil; on_draw()
+    end
+    return
+  end
   if ev.down or (ev.rear_dial and ev.rear_dial > 0) then
     row_idx = (row_idx % #items) + 1; on_draw()
   elseif ev.up or (ev.rear_dial and ev.rear_dial < 0) then
@@ -759,6 +838,8 @@ function on_input(ev)
       mem_state.msg = ''; screen = 'memory_cfg'; on_draw(); return
     elseif act == 'af_adjust' then
       af_adj.msg = ''; screen = 'af_adjust'; on_draw(); return
+    elseif act == 'btn_cfg' then
+      keymap_cfg.msg = ''; screen = 'btn_cfg'; on_draw(); return
     elseif act == 'play_filter' then
       load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return
     elseif act == 'raw_dev' then
@@ -806,6 +887,7 @@ splash_step = 1; draw_splash()
 load_m42_state()
 load_af_adj()
 load_memory_cfg()
+load_keymap_cfg()
 splash_step = 2; draw_splash()
 load_lab_lut()
 load_recipe_state()

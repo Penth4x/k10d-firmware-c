@@ -210,7 +210,7 @@ local function draw_photo_view()
     ui.box(rx, ry, rw, rh, T.sel_bg, T.white, 2, 2)
     ui.box(0, 424, 640, 56, T.frost, T.setup, 0, 1)
     ui.label(string.format('Zoom: %dx / 20x  |  Rear Dial: Zoom In/Out (Out @ 1x -> Gallery -> Folders)', z), 14, 434, T.value, 14)
-    ui.label('4-Way: Pan Frame  |  GREEN / OK: Reset 1x  |  PLAY: Exit', 14, 456, T.muted, 14)
+    ui.label('4-Way: Pan  |  Front: Prev/Next Photo  |  OK/G: 1x  |  PLAY: Exit', 14, 456, T.muted, 14)
     ui.render()
     return
   end
@@ -278,7 +278,15 @@ local function draw_photo_view()
   else
     ui.label(string.sub(photo_info, 1, 74), 14, 434, T.white, 14)
   end
-  ui.label('Rear Dial: Zoom/Grid | INFO: View | L/R: Photo | Fn: Palette | ERASE: Del', 14, 456, T.muted, 14)
+  local pr = keymap_short('play_raw')
+  local pa = keymap_short('play_ael')
+  local pp = keymap_short('play_prv')
+  local pft = 'INFO:View | Fn:Pal'
+    .. (pr and (' | RAW:' .. pr) or '')
+    .. (pa and (' | AEL:' .. pa) or '')
+    .. (pp and (' | PRV:' .. pp) or '')
+    .. ' | DEL:Del'
+  ui.label(pft, 14, 456, T.muted, 14)
   ui.render()
 end
 

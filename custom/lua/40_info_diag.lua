@@ -150,7 +150,9 @@ local function draw_info()
     #shot_lines), 26, 350, T.text, 14)
   local shot_l = ui.label(string.sub(shot_txt, 1, 74), 26, 386, shot_col, 14)
 
-  chrome.footer('MENU: Menus | Fn: Quick | PLAY: View | RAW: Format | PRV: Prev | GREEN: 0')
+  local se = keymap_short('shoot_erase')
+  local ft = 'MENU:Menu | Fn:Quick | PLAY:View | RAW:Fmt | PRV:Prev' .. (se and (' | DEL:' .. se) or ' | G:0')
+  chrome.footer(ft)
 
   info_ui = {
     exp_box = exp_bx, tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,

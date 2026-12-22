@@ -76,6 +76,7 @@ local tabs = {
       { name = 'Using Aperture Ring', sid = 0xd2, vals = {'Prohibited', 'Permitted'}, idx = 2, offset = 0 },
       { name = 'SR Focal Length',     action = 'sr_focal',  vals = {'Input mm ->'}, idx = 1 },
       { name = 'AF Micro-Adjust',     action = 'af_adjust', vals = {'Lens Trim ->'}, idx = 1 },
+      { name = 'Custom Buttons',      action = 'btn_cfg',   vals = {'Unused Keys ->'}, idx = 1 },
       { name = 'Save NV Flash',       action = 'save_nv',   vals = {'Commit ->'}, idx = 1 },
     }
   }
@@ -326,7 +327,13 @@ local function draw_menu()
     local vl = ui.label(vtxt, 356, y + 11, sel and T.white or (it.action and T.info or T.value), 16)
     menu_rows_ui[slot] = { box = bx, nlbl = nl, vlbl = vl, sel = sel, vtxt = vtxt }
   end
-  chrome.footer(tr('menu_hint'))
+  local mr = keymap_short('menu_raw')
+  local me = keymap_short('menu_erase')
+  local mft = 'L/R:Tab U/D:Row OK:Set'
+    .. (mr and (' | RAW:' .. mr) or '')
+    .. (me and (' | DEL:' .. me) or '')
+    .. ' | AEL:Diag | G:Def'
+  chrome.footer(mft)
   built_screen = 'menu'
   menu_built_tab = tab_idx
   menu_built_page = page

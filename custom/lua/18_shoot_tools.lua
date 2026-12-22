@@ -335,3 +335,82 @@ local function draw_sr_focal()
   chrome.footer('L/R or Dial: Focal Length  |  GREEN: 50mm  |  OK: Apply & Sync  |  MENU: ' .. tr('back'))
   ui.render()
 end
+
+-- ---- 8. C-Fn Custom Buttons (Repurpose Genuinely Unused Buttons per Mode, SD C:\KEYMAP.TXT) ----
+local keymap_cfg = {
+  row = 1,
+  msg = '',
+  slots = {
+    { key = 'shoot_erase', lbl = 'Shooting: ERASE',  idx = 1, def = 1,
+      opts = { 'Film Recipes', 'M42 Lenses', 'SR Focal Length', 'SD Lua Scripts', 'HW Diagnostics', 'Off' },
+      acts = { 'lut', 'm42', 'sr_focal', 'sd', 'diag', 'off' } },
+    { key = 'play_raw',    lbl = 'Playback: RAW',    idx = 1, def = 1,
+      opts = { 'RAW Develop', 'Digital Filter', 'Compare 2-Up', 'Protect Photo', 'Off' },
+      acts = { 'raw_dev', 'play_filter', 'compare_2up', 'protect', 'off' } },
+    { key = 'play_ael',    lbl = 'Playback: AE-L',   idx = 1, def = 1,
+      opts = { 'Protect Photo', 'Compare 2-Up', 'Slideshow', 'RAW Develop', 'Off' },
+      acts = { 'protect', 'compare_2up', 'slideshow', 'raw_dev', 'off' } },
+    { key = 'play_prv',    lbl = 'Playback: PRV',    idx = 1, def = 1,
+      opts = { 'Compare 2-Up', 'Digital Filter', 'Slideshow', '4-Up Gallery', 'Off' },
+      acts = { 'compare_2up', 'play_filter', 'slideshow', 'thumb_grid', 'off' } },
+    { key = 'menu_raw',    lbl = 'Menu: RAW',        idx = 1, def = 1,
+      opts = { 'M42 Lenses', 'Film Recipes', 'SR Focal Length', 'Off' },
+      acts = { 'm42', 'lut', 'sr_focal', 'off' } },
+    { key = 'menu_erase',  lbl = 'Menu: ERASE',      idx = 1, def = 1,
+      opts = { 'SD Lua Scripts', 'HW Diagnostics', 'Film Recipes', 'Off' },
+      acts = { 'sd', 'diag', 'lut', 'off' } },
+  }
+}
+
+local function keymap_action(slot_key)
+  for _, s in ipairs(keymap_cfg.slots) do
+    if s.key == slot_key then return s.acts[s.idx] or 'off' end
+  end
+  return 'off'
+end
+
+local KEYMAP_SHORT_NAMES = {
+  lut = 'LUT', m42 = 'M42', sr_focal = 'SRmm', sd = 'Lua', diag = 'Diag',
+  raw_dev = 'Dev', play_filter = 'Filt', compare_2up = '2-Up',
+  protect = 'Lock', slideshow = 'Slide', thumb_grid = 'Grid', off = nil,
+}
+
+function keymap_short(slot_key)
+  return KEYMAP_SHORT_NAMES[keymap_action(slot_key)]
+end
+
+local function load_keymap_cfg()
+  local txt = cam.read_sd_file('C:\\KEYMAP.TXT')
+  if not txt then return end
+  for _, s in ipairs(keymap_cfg.slots) do
+    local v = tonumber(string.match(txt, s.key .. '=(%d+)'))
+    if v and v >= 1 and v <= #s.opts then s.idx = v end
+  end
+end
+
+local function save_keymap_cfg()
+  local lines = {}
+  for _, s in ipairs(keymap_cfg.slots) do
+    lines[#lines + 1] = string.format('%s=%d', s.key, s.idx)
+  end
+  cam.write_sd_file('C:\\KEYMAP.TXT', table.concat(lines, '\n') .. '\n')
+  keymap_cfg.msg = 'Saved C:\\KEYMAP.TXT (unused-mode bindings active!)'
+end
+
+local function draw_btn_cfg()
+  chrome.begin()
+  chrome.header('CUSTOM BUTTONS (UNUSED KEYS)', 'C:\\KEYMAP.TXT', T.custom, T.value)
+  chrome.body(T.custom)
+  for i, s in ipairs(keymap_cfg.slots) do
+    local y = 78 + (i - 1) * 48
+    local sel = (i == keymap_cfg.row)
+    ui.box(24, y, 592, 42, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(s.lbl, 38, y + 11, sel and T.sel_fg or T.text, 16)
+    local val = s.opts[s.idx] or 'Off'
+    ui.label(sel and ('< ' .. val .. ' >') or val, 316, y + 11, sel and T.white or T.value, 16)
+  end
+  ui.box(24, 370, 592, 42, T.card, (keymap_cfg.msg ~= '') and T.ok or T.border, 5, 1)
+  ui.label((keymap_cfg.msg ~= '') and keymap_cfg.msg or 'Stock K10D bindings preserved; only mode-unused buttons are remapped.', 38, 383, (keymap_cfg.msg ~= '') and T.ok or T.info, 14)
+  chrome.footer('U/D: Slot  |  L/R/Dial: Action  |  GREEN: Defaults  |  OK: Save SD  |  MENU: ' .. tr('back'))
+  ui.render()
+end
