@@ -13,6 +13,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_event_mgr.h"
 #include "nv_settings_mgr.h"
 #include "nv_settings_subsystem.h"
 

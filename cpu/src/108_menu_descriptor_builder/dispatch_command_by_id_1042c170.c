@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "mode_event_mgr.h"
 #include "rtos_event_flag.h"
 #include "event_ctx_subsys_mgr.h"
 #include "service_ctrl_mgr.h"
