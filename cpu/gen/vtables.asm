@@ -2279,16 +2279,16 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059c10c_delete
+	.DATA.L	_smc_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_fields_and_buffers
+	.DATA.L	_smc_init
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_with_two_ids_10413058
+	.DATA.L	_smc_bind_events
 	.SECTION	VT_1059c2d4, CONST, LOCATE=0x1059c2d4
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059c2d4_delete
+	.DATA.L	_smc_cls_1059c2d4_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -2381,7 +2381,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_cls_1059c7b8_delete
+	.DATA.L	_smc_cls_1059c7b8_delete
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000

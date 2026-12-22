@@ -11,12 +11,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctrl.h"
 
 uint32_t forward_field_and_param_104e8f54(int param_1,int param_2)
 
 {
   uint32_t uVar1;
   
-  uVar1 = read_structured_field_by_index(*(int *)(param_1 + 0x38),param_2);
+  uVar1 = smc_read_field_by_index(*(int *)(param_1 + 0x38),param_2);
   return uVar1;
 }

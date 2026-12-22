@@ -14,12 +14,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctrl.h"
 
 uint32_t call_helper_with_offset_0x38_104e8f3c(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = check_three_status_flags(*(uint32_t *)(param_1 + 0x38));
+  uVar1 = smc_check_three_status_flags(*(uint32_t *)(param_1 + 0x38));
   return uVar1;
 }

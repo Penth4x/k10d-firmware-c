@@ -20,6 +20,7 @@
 #include "cpucom_camera_channel.h"
 #include "ui_mode_subsys_mgr.h"
 #include "irq_driver_base.h"
+#include "shooting_mode_ctrl.h"
 
 /* @k10d cls_1059c10c_new @ 0x10412a46
  * name: verified (structural evidence: heap_alloc(0x15d4) when NULL; stores vtable 0x1059c10c; returns param_1)
@@ -31,134 +32,104 @@
  *   VERIFIED: heap_alloc(0x15d4) when NULL; stores vtable 0x1059c10c; returns param_1
  * @end */
 
-uint32_t * cls_1059c10c_new(cls_1059c10c *_self_p1)
-
+ShootingModeCtrl *smc_new(ShootingModeCtrl *self)
 {
-  uint32_t *param_1 = (uint32_t *)(void *)_self_p1;
-  uint32_t *puVar1;
-  int iVar2;
-  int iVar3;
-  
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x15d4), param_1 != (uint32_t *)0x0)) {
-    cls_1059e128_new(param_1);
-    state_listener_base_new((StateListenerBase *)(void *)(uintptr_t)(param_1 + 0x10));
-    irq_source_slot_new((IrqSourceSlot *)(param_1 + 0x11));
-    *param_1 = 0x1059c10c/*ROM*/;
-    param_1[1] = 0x1059c1cc/*ROM*/;
-    param_1[6] = 0x1059c1ec/*ROM*/;
-    param_1[0xb] = 0x1059c21c/*ROM*/;
-    param_1[0xc] = 0x1059c234/*ROM*/;
-    param_1[0xd] = 0x1059c254/*ROM*/;
-    param_1[0x10] = 0x1059c294/*ROM*/;
-    param_1[0x11] = 0x1059c2ac/*ROM*/;
-    param_1[0x13] = 0;
-    param_1[0x14] = 0;
-    param_1[0x15] = 0;
-    param_1[0x16] = 0;
-    param_1[0x17] = 0;
-    cls_105c2050_new(param_1 + 0x18);
-    param_1[0x1f] = 0;
-    *(uint8_t *)(param_1 + 0x20) = 0;
-    param_1[0x21] = 0;
-    param_1[0x22] = 0;
-    param_1[0x23] = 0;
-    *(uint8_t *)(param_1 + 0x24) = 0;
-    *(uint8_t *)((int)param_1 + 0x91) = 0;
-    *(uint8_t *)((int)param_1 + 0x92) = 0;
-    *(uint8_t *)((int)param_1 + 0x93) = 0;
-    *(uint8_t *)(param_1 + 0x25) = 0;
-    param_1[0x26] = 0;
-    init_0x142_byte_buffer(param_1 + 0x27);
-    init_0x142_byte_buffer((char *)((int)param_1 + 0x1de));
-    init_0x142_byte_buffer(param_1 + 200);
-    init_0x142_byte_buffer((char *)((int)param_1 + 0x462));
-    init_0x142_byte_buffer(param_1 + 0x169);
-    init_0x142_byte_buffer((char *)((int)param_1 + 0x6e6));
-    init_0x142_byte_buffer(param_1 + 0x20a);
-    init_0x142_byte_buffer((char *)((int)param_1 + 0x96a));
-    init_0x142_byte_buffer(param_1 + 0x2ab);
-    init_0x142_byte_buffer((char *)((int)param_1 + 0xbee));
-    init_0x142_byte_buffer((void *)(param_1 + 0x34c));
-    init_0x142_byte_buffer((char *)((int)param_1 + 0xe72));
-    init_0x142_byte_buffer((void *)(param_1 + 0x3ed));
-    init_0x142_byte_buffer((char *)((int)param_1 + 0x10f6));
-    init_0x142_byte_buffer((void *)(param_1 + 0x48e));
-    init_0x142_byte_buffer((char *)((int)param_1 + 0x137a));
-    cls_105d54e0_new((cls_105d54e0 *)(param_1 + 0x52f));
-    param_1[0x538] = 0;
-    param_1[0x539] = 0;
-    param_1[0x53a] = 0;
-    param_1[0x53b] = 0;
-    param_1[0x53c] = 0;
-    *(uint8_t *)(param_1 + 0x53d) = 0;
-    param_1[0x53e] = 0;
-    *(uint8_t *)(param_1 + 0x53f) = 0;
-    *(uint8_t *)((int)param_1 + 0x14fd) = 0;
-    param_1[0x540] = 0;
-    param_1[0x541] = 0;
-    param_1[0x542] = 0;
-    *(uint8_t *)(param_1 + 0x543) = 0;
-    *(uint8_t *)((int)param_1 + 0x150d) = 0;
-    *(uint8_t *)((int)param_1 + 0x150e) = 0;
-    *(uint8_t *)((int)param_1 + 0x150f) = 0;
-    *(uint8_t *)(param_1 + 0x544) = 0;
-    param_1[0x545] = 0;
-    param_1[0x546] = 0;
-    *(uint8_t *)(param_1 + 0x547) = 0;
-    *(uint8_t *)((int)param_1 + 0x151d) = 0;
-    *(uint8_t *)((int)param_1 + 0x151e) = 0;
-    *(uint8_t *)((int)param_1 + 0x151f) = 0;
-    *(uint8_t *)(param_1 + 0x548) = 0;
-    *(uint8_t *)((int)param_1 + 0x1521) = 0;
-    *(uint8_t *)((int)param_1 + 0x1522) = 0;
-    param_1[0x549] = 0;
-    param_1[0x54a] = 0;
-    param_1[0x54b] = 0;
-    param_1[0x54c] = 0;
-    *(uint8_t *)(param_1 + 0x54d) = 0;
-    *(uint8_t *)((int)param_1 + 0x1535) = 0;
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x54e)));
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x550)));
-    rtos_event_flag_new((RtosEventFlag *)(void *)((cls_105a2af8 *)(param_1 + 0x552)));
-    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(param_1 + 0x554)));
-    rtos_mutex_new((RtosMutex *)(void *)(uintptr_t)((cls_105a2be0 *)(param_1 + 0x556)));
-    param_1[0x558] = 0;
-    param_1[0x559] = 0;
-    param_1[0x55a] = 0;
-    param_1[0x55b] = 0;
-    *(uint8_t *)(param_1 + 0x55c) = 0;
-    *(uint8_t *)((int)param_1 + 0x1571) = 0;
-    *(uint16_t *)((int)param_1 + 0x1572) = 0;
-    *(uint16_t *)(param_1 + 0x55d) = 0;
-    *(uint8_t *)((int)param_1 + 0x1576) = 0;
-    param_1[0x55e] = 1000;
-    param_1[0x55f] = 0x2000;
-    *(uint16_t *)(param_1 + 0x560) = 0x200;
-    *(uint8_t *)((int)param_1 + 0x1582) = 0;
-    param_1[0x561] = 0;
-    get_lens_fw_update_status((char *)param_1 + 0x1588, 9, 8, (vec_ctor_fn)alloc_and_zero_small_struct_1041a71a);
-    param_1[0x574] = 100;
-    iVar3 = 2;
-    iVar2 = 0;
-    do {
-      puVar1 = (uint32_t *)((int)param_1 + iVar2 + 0x1588);
-      *puVar1 = 0;
-      *(uint8_t *)(puVar1 + 1) = 0;
-      *(uint8_t *)((int)puVar1 + 5) = 0;
-      puVar1 = (uint32_t *)((int)param_1 + iVar2 + 0x1590);
-      *puVar1 = 0;
-      *(uint8_t *)(puVar1 + 1) = 0;
-      *(uint8_t *)((int)puVar1 + 5) = 0;
-      puVar1 = (uint32_t *)((int)param_1 + iVar2 + 0x1598);
-      *puVar1 = 0;
-      *(uint8_t *)(puVar1 + 1) = 0;
-      *(uint8_t *)((int)puVar1 + 5) = 0;
-      iVar3 = iVar3 + -1;
-      iVar2 = iVar2 + 0x18;
-    } while (-1 < iVar3);
+  int i;
+
+  if ((self != (ShootingModeCtrl *)0) ||
+     (self = (ShootingModeCtrl *)heap_alloc((void *)0x15d4), self != (ShootingModeCtrl *)0)) {
+    cls_1059e128_new((cls_1059e128 *)(void *)self);
+    state_listener_base_new(&self->state_listener);
+    irq_source_slot_new(&self->irq_slot);
+    self->vtable_0 = 0x1059c10c/*ROM*/;
+    self->vtable_4 = 0x1059c1cc/*ROM*/;
+    self->vtable_18 = 0x1059c1ec/*ROM*/;
+    self->task.vtable = 0x1059c21c/*ROM*/;
+    self->vtable_30 = 0x1059c234/*ROM*/;
+    self->vtable_34 = 0x1059c254/*ROM*/;
+    self->state_listener.vtable = 0x1059c294/*ROM*/;
+    self->irq_slot.vtable = 0x1059c2ac/*ROM*/;
+    self->field_0x4c = 0U;
+    self->field_0x50 = 0U;
+    self->field_0x54 = 0U;
+    self->field_0x58 = 0U;
+    self->field_0x5c = 0U;
+    cls_105c2050_new((uint32_t *)(void *)&self->event_router);
+    self->settings_ctx = 0U;
+    self->field_0x80 = 0U;
+    self->field_0x84 = 0U;
+    self->field_0x88 = 0U;
+    self->field_0x8c = 0U;
+    self->field_0x90 = 0U;
+    self->field_0x91 = 0U;
+    self->field_0x92 = 0U;
+    self->field_0x93 = 0U;
+    self->field_0x94 = 0U;
+    self->field_0x98 = 0U;
+    for (i = 0; i < 16; i++) {
+      init_0x142_byte_buffer(self->slot_bufs[i]);
+    }
+    cls_105d54e0_new(&self->sub_14bc);
+    self->field_0x14e0 = 0U;
+    self->field_0x14e4 = 0U;
+    self->field_0x14e8 = 0U;
+    self->field_0x14ec = 0U;
+    self->field_0x14f0 = 0U;
+    self->field_0x14f4 = 0U;
+    self->field_0x14f8 = 0U;
+    self->field_0x14fc = 0U;
+    self->field_0x14fd = 0U;
+    self->field_0x1500 = 0U;
+    self->field_0x1504 = 0U;
+    self->field_0x1508 = 0U;
+    self->field_0x150c = 0U;
+    self->field_0x150d = 0U;
+    self->field_0x150e = 0U;
+    self->field_0x150f = 0U;
+    self->field_0x1510 = 0U;
+    self->field_0x1514 = 0U;
+    self->field_0x1518 = 0U;
+    self->field_0x151c = 0U;
+    self->field_0x151d = 0U;
+    self->field_0x151e = 0U;
+    self->field_0x151f = 0U;
+    self->field_0x1520 = 0U;
+    self->field_0x1521 = 0U;
+    self->field_0x1522 = 0U;
+    self->field_0x1524 = 0U;
+    self->field_0x1528 = 0U;
+    self->field_0x152c = 0U;
+    self->field_0x1530 = 0U;
+    self->field_0x1534 = 0U;
+    self->field_0x1535 = 0U;
+    rtos_event_flag_new(&self->flag_a);
+    rtos_event_flag_new(&self->flag_b);
+    rtos_event_flag_new(&self->flag_c);
+    rtos_mutex_new(&self->mutex_a);
+    rtos_mutex_new(&self->mutex_b);
+    self->field_0x1560 = 0U;
+    self->field_0x1564 = 0U;
+    self->field_0x1568 = 0U;
+    self->field_0x156c = 0U;
+    self->field_0x1570 = 0U;
+    self->field_0x1571 = 0U;
+    self->field_0x1572 = 0U;
+    self->field_0x1574 = 0U;
+    self->field_0x1576 = 0U;
+    self->field_0x1578 = 1000U;
+    self->field_0x157c = 0x2000U;
+    self->field_0x1580 = 0x200U;
+    self->field_0x1582 = 0U;
+    self->field_0x1584 = 0U;
+    get_lens_fw_update_status(self->sub_entries, 9, 8, (vec_ctor_fn)smc_alloc_and_zero_small_struct_1041a71a);
+    self->field_0x15d0 = 100U;
+    for (i = 0; i < 9; i++) {
+      self->sub_entries[i].word0 = 0U;
+      self->sub_entries[i].flag4 = 0U;
+      self->sub_entries[i].flag5 = 0U;
+    }
   }
-  return param_1;
+  return self;
 }
 
 /* @k10d cls_1059c10c_delete @ 0x10412d92
@@ -171,51 +142,35 @@ uint32_t * cls_1059c10c_new(cls_1059c10c *_self_p1)
  *   VERIFIED: stores vtable 0x1059c10c to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-/* WARNING: Instruction at (ram,0x10412da6) overlaps instruction at (ram,0x10412da4)
-    */
-/* WARNING: Struct "cls_1059e128": ignoring overlapping field "field_0x8" */
-
-void cls_1059c10c_delete(cls_1059c10c *param_1,uint param_2)
-
+void smc_delete(ShootingModeCtrl *self, uint32_t flags)
 {
-  if (param_1 != (cls_1059c10c *)0x0) {
-    param_1->field_0x0 = (uintptr_t)((void *)0x1059c10c/*ROM*/);
-    param_1->field_0x4 = (uintptr_t)((void *)0x1059c1cc/*ROM*/);
-    param_1->field_0x18 = (uintptr_t)((void *)0x1059c1ec/*ROM*/);
-    param_1->field_0x2c = (uintptr_t)((void *)0x1059c21c/*ROM*/);
-    param_1->field_0x30 = (uintptr_t)((void *)0x1059c234/*ROM*/);
-    param_1->field_0x34 = (uintptr_t)((void *)0x1059c254/*ROM*/);
-    param_1->field_0x40 = 0x1059c294/*ROM*/;
-    param_1->field_0x44 = 0x1059c2ac/*ROM*/;
-    lens_fw_update_teardown((int)((uint32_t)param_1 + 0x1588),0x9,0x8,(void *)free_heap_if_flag_set_1041a740,0);
-    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&param_1[1].field_0x5a0), 2);
-    rtos_mutex_delete((RtosMutex *)(void *)(uintptr_t)(&param_1[1].field_0x598), 2);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1[1].field_0x590), 2);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1[1].field_0x588), 2);
-    rtos_event_flag_delete((RtosEventFlag *)(void *)(&param_1[1].field_0x580), 2);
-    cls_105d54e0_delete((cls_105d54e0 *)&param_1[1].field_0x504,2);
-    free_heap_if_flag_set_10513bb2(&param_1[1].field_0x3c2,2);
-    free_heap_if_flag_set_10513bb2(&param_1[1].field_0x280,2);
-    free_heap_if_flag_set_10513bb2(&param_1[1].field_0x13e,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0xfb4,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0xe72,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0xd30,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0xbee,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0xaac,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0x96a,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0x828,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0x6e6,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0x5a4,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0x462,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0x320,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0x1de,2);
-    free_heap_if_flag_set_10513bb2(&param_1->field_0x9c,2);
-    cls_105c2050_delete((cls_105c2050 *)&param_1->field_0x60,2);
-    irq_source_slot_delete((IrqSourceSlot *)&param_1->field_0x44,0);
-    state_listener_base_delete((StateListenerBase *)(void *)(uintptr_t)(&param_1->base_1059e478),0);
-    cls_1059e128_delete((cls_1059e128 *)param_1,0);
-    if ((param_2 & 1) != 0) {
-      heap_free((void *)param_1);
+  int i;
+
+  if (self != (ShootingModeCtrl *)0) {
+    self->vtable_0 = 0x1059c10c/*ROM*/;
+    self->vtable_4 = 0x1059c1cc/*ROM*/;
+    self->vtable_18 = 0x1059c1ec/*ROM*/;
+    self->task.vtable = 0x1059c21c/*ROM*/;
+    self->vtable_30 = 0x1059c234/*ROM*/;
+    self->vtable_34 = 0x1059c254/*ROM*/;
+    self->state_listener.vtable = 0x1059c294/*ROM*/;
+    self->irq_slot.vtable = 0x1059c2ac/*ROM*/;
+    lens_fw_update_teardown((int)(uintptr_t)self->sub_entries, 9U, 8U, (void *)smc_free_heap_if_flag_set_1041a740, 0);
+    rtos_mutex_delete(&self->mutex_b, 2U);
+    rtos_mutex_delete(&self->mutex_a, 2U);
+    rtos_event_flag_delete(&self->flag_c, 2U);
+    rtos_event_flag_delete(&self->flag_b, 2U);
+    rtos_event_flag_delete(&self->flag_a, 2U);
+    cls_105d54e0_delete(&self->sub_14bc, 2U);
+    for (i = 15; i >= 0; i--) {
+      free_heap_if_flag_set_10513bb2(self->slot_bufs[i], 2U);
+    }
+    cls_105c2050_delete(&self->event_router, 2U);
+    irq_source_slot_delete(&self->irq_slot, 0U);
+    state_listener_base_delete(&self->state_listener, 0U);
+    cls_1059e128_delete((cls_1059e128 *)(void *)self, 0U);
+    if ((flags & 1U) != 0U) {
+      heap_free((void *)self);
     }
   }
   return;
@@ -239,20 +194,20 @@ void cls_1059c10c_delete(cls_1059c10c *param_1,uint param_2)
  *   0x1e. The function returns 1.
  * @end */
 
-uint32_t init_object_fields_and_buffers(cls_1059c10c *param_1)
+uint32_t smc_init(ShootingModeCtrl *param_1)
 
 {
   int iVar1;
   
   iVar1 = camera_settings_mgr_get_instance();
-  param_1->field_0x7c = *(uint32_t *)(iVar1 + 8);
-  rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),0xc,0x2000,4);
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1[1].field_0x580), 0);
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1[1].field_0x588), 0);
-  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1[1].field_0x590), 0);
-  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&param_1[1].field_0x598), 1, 0x1f);
-  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&param_1[1].field_0x5a0), 1, 0x1f);
-  set_field_and_call_helper_1050b06c(&param_1[1].field_0x504,0x1e);
+  param_1->settings_ctx = *(uint32_t *)(iVar1 + 8);
+  rtos_task_alloc_and_create((RtosTask *)(&param_1->task),0xc,0x2000,4);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->flag_a), 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->flag_b), 0);
+  rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->flag_c), 0);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&param_1->mutex_a), 1, 0x1f);
+  rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&param_1->mutex_b), 1, 0x1f);
+  set_field_and_call_helper_1050b06c((int *)(void *)&param_1->sub_14bc,0x1e);
   return 1;
 }
 
@@ -270,17 +225,17 @@ uint32_t init_object_fields_and_buffers(cls_1059c10c *param_1)
  *   offset 0x60, passing the constant 0x130005 to the latter. It returns 1.
  * @end */
 
-uint32_t init_object_with_two_ids_10413058(cls_1059c10c *param_1)
+uint32_t smc_bind_events(ShootingModeCtrl *param_1)
 
 {
   uint32_t uVar1;
   
   uVar1 = get_or_create_singleton_object_1050b118();
-  param_1->field_0x78 = uVar1;
-  param_1->field_0x6c = (int)&param_1->field_0x4;
-  param_1->field_0x70 = (int)&param_1->field_0x40;
-  copy_fields_into_linked_object(&param_1->field_0x60);
-  dispatch_mode_event_request((cls_105c2050 *)&param_1->field_0x60,0x130005,(uint32_t)((uint8_t *)param_1 + 0x98));
+  param_1->event_router.field_0x18 = uVar1;
+  param_1->event_router.field_0xc = (int)&param_1->vtable_4;
+  param_1->event_router.field_0x10 = (int)&param_1->state_listener.vtable;
+  copy_fields_into_linked_object(&param_1->event_router);
+  dispatch_mode_event_request((cls_105c2050 *)&param_1->event_router,0x130005,(uint32_t)((uint8_t *)param_1 + 0x98));
   return 1;
 }
 
@@ -291,7 +246,7 @@ uint32_t init_object_with_two_ids_10413058(cls_1059c10c *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_104130a4(uint32_t param_1)
+uint32_t smc_empty_stub_104130a4(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -304,7 +259,7 @@ uint32_t empty_stub_104130a4(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_104130a6(void)
+uint32_t smc_return_0_stub_104130a6(void)
 
 {
   return 0;
@@ -328,7 +283,7 @@ uint32_t return_0_stub_104130a6(void)
 /* WARNING: Instruction at (ram,0x104130c2) overlaps instruction at (ram,0x104130c0)
     */
 
-uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint param_3)
+uint32_t smc_dispatch_event(ShootingModeCtrl *param_1,int param_2,uint param_3)
 
 {
   uint32_t uVar1;
@@ -340,36 +295,36 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
   }
   else if (param_2 < 0xd00011) {
     if (param_2 == 0xd00008) {
-      empty_stub_10416d0e((uint32_t)(param_1));
+      smc_empty_stub_10416d0e((uint32_t)(param_1));
       return 0;
     }
     if (param_2 < 0xd00009) {
       if (param_2 == 0xd00004) {
-        empty_stub_10416bfa((uint32_t)(param_1));
+        smc_empty_stub_10416bfa((uint32_t)(param_1));
         return 0;
       }
       if (param_2 < 0xd00005) {
         if (param_2 == 0xd00001) {
-          clear_linked_object_and_flags((int)(param_1));
+          smc_clear_linked_object_and_flags((int)(param_1));
           return 0;
         }
         if (param_2 == 0xd00002) {
-          uVar1 = configure_exposure_state((int)(param_1));
+          uVar1 = smc_configure_exposure_state((int)(param_1));
           return uVar1;
         }
         if (param_2 == 0xd00003) {
-          empty_stub_10416bf8((uint32_t)(param_1));
+          smc_empty_stub_10416bf8((uint32_t)(param_1));
           return 0;
         }
         return 0;
       }
       if (param_2 != 0xd00005) {
         if (param_2 == 0xd00006) {
-          FUN_10416bfc((int)(param_1));
+          smc_FUN_10416bfc((int)(param_1));
           return 0;
         }
         if (param_2 == 0xd00007) {
-          empty_stub_10416d0c((uint32_t)(param_1));
+          smc_empty_stub_10416d0c((uint32_t)(param_1));
           return 0;
         }
         return 0;
@@ -378,22 +333,22 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
     }
     else {
       if (param_2 == 0xd0000c) {
-        invoke_virtual_and_check_flag((int)(param_1));
+        smc_invoke_virtual_and_check_flag((int)(param_1));
         return 0;
       }
       if (0xd0000c < param_2) {
         if (param_2 == 0xd0000d) {
-          set_object_flag_and_notify((int)(param_1),(int)(0));
+          smc_set_object_flag_and_notify((int)(param_1),(int)(0));
           return 0;
         }
         if (param_2 == 0xd0000e) {
-          set_object_flag_and_notify((int)(param_1),(int)(1));
+          smc_set_object_flag_and_notify((int)(param_1),(int)(1));
           return 0;
         }
         if (param_2 != 0xd0000f) {
           return 0;
         }
-        iVar2 = check_and_dispatch_state_flags((int)(param_1));
+        iVar2 = smc_check_and_dispatch_state_flags((int)(param_1));
         if (iVar2 != 0) {
           return 1;
         }
@@ -401,16 +356,16 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
       }
       if (param_2 != 0xd00009) {
         if (param_2 == 0xd0000a) {
-          uVar1 = poll_until_flag_clear_10416cbc((int)(param_1));
+          uVar1 = smc_poll_until_flag_clear_10416cbc((int)(param_1));
           return uVar1;
         }
         if (param_2 == 0xd0000b) {
-          set_flag_and_call_helper_10416bd2((int)(param_1));
+          smc_set_flag_and_call_helper_10416bd2((int)(param_1));
           return 0;
         }
         return 0;
       }
-      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x40);
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x40);
       iVar2 = 0x1540;
     }
   }
@@ -421,7 +376,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
     if (param_2 < 0xf00009) {
       if (param_2 == 0xf00004) {
         iVar2 = 0x1538;
-        *(uint32_t *)&param_1[1].field_0x560 = *(uint32_t *)(param_3 + 0x8c8);
+        *(uint32_t *)&param_1->field_0x1518 = *(uint32_t *)(param_3 + 0x8c8);
       }
       else if (param_2 < 0xf00005) {
         if (param_2 == 0xf00001) {
@@ -438,19 +393,19 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
         }
       }
       else if (param_2 == 0xf00005) {
-        param_1[1].field_0x544 = 1;
+        param_1->field_0x14fc = 1;
         iVar2 = 0x1540;
       }
       else if (param_2 == 0xf00006) {
-        if ((*(uint *)&param_1[1].field_0x550 == param_3) && (*(int *)&param_1[1].field_0x550 != 0))
+        if ((*(uint *)&param_1->field_0x1508 == param_3) && (*(int *)&param_1->field_0x1508 != 0))
         {
           return 0;
         }
         if ((param_3 & 0x2000000) == 0) {
-          *(uint *)&param_1[1].field_0x550 = *(uint *)&param_1[1].field_0x550 | param_3;
+          *(uint *)&param_1->field_0x1508 = *(uint *)&param_1->field_0x1508 | param_3;
         }
         else {
-          *(uint32_t *)&param_1[1].field_0x550 = 0x2000000;
+          *(uint32_t *)&param_1->field_0x1508 = 0x2000000;
         }
         iVar2 = 0x1538;
       }
@@ -459,7 +414,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
           return 0;
         }
         iVar2 = 0x1538;
-        *(uint *)&param_1[1].field_0x550 = *(uint *)&param_1[1].field_0x550 | param_3;
+        *(uint *)&param_1->field_0x1508 = *(uint *)&param_1->field_0x1508 | param_3;
       }
     }
     else if (param_2 == 0x1140002) {
@@ -504,7 +459,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
   case 0xf0000b: bit = 0x4000; break;
   default: bit = 0x8000; break;          /* 0xf00006, 0xf00007 */
   }
-  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)((int)&param_1->field_0x0 + iVar2)), bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)((int)&param_1->vtable_0 + iVar2)), bit);
   return 0;
 }
 
@@ -515,7 +470,7 @@ uint32_t dispatch_event_by_id_104130aa(cls_1059c10c *param_1,int param_2,uint pa
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_10413562(void)
+uint32_t smc_return_1_stub_10413562(void)
 
 {
   return 1;
@@ -532,34 +487,34 @@ uint32_t return_1_stub_10413562(void)
  *   VERIFIED: decomp + emulator: MENU -> screen 0x10002 parked here
  * @end */
 
-uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
+uint32_t smc_mode_nav_request(ShootingModeCtrl *param_1,int param_2,int param_3)
 
 {
   int bit;
   if (param_2 != 0x130068) {
     if (param_2 < 0x130069) {
       if (param_2 == 0x50001) {
-        *(int *)&param_1[1].field_0x5a8 = param_3;
+        *(int *)&param_1->field_0x1560 = param_3;
         return 1;
       }
       if (param_2 == 0x130064) {
-        set_flag_and_toggle_state((int)(param_1),(int)(1));
+        smc_set_flag_and_toggle_state((int)(param_1),(int)(1));
         return 1;
       }
       if (param_2 == 0x130065) {
-        set_flag_and_toggle_state((int)(param_1),(int)(0));
+        smc_set_flag_and_toggle_state((int)(param_1),(int)(0));
         return 1;
       }
       if (param_2 != 0x130066) {
         return 1;
       }
-      if (param_1[1].field_0x565 != '\0') {
+      if (param_1->field_0x151d != '\0') {
         return 1;
       }
-      if (param_1[1].field_0x566 != '\0') {
+      if (param_1->field_0x151e != '\0') {
         return 1;
       }
-      *(int *)&param_1[1].field_0x570 = param_3;
+      *(int *)&param_1->field_0x1528 = param_3;
       bit = 0x200000;
     }
     else if (param_2 != 0x13006b) {
@@ -576,7 +531,7 @@ uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
       }
       else {
         if (param_2 == 0x13006d) {
-          param_1[1].field_0x569 = param_3 != 0;
+          param_1->field_0x1521 = param_3 != 0;
           return 1;
         }
         if (param_2 != 0x13006e) {
@@ -600,7 +555,7 @@ uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
       bit = 0x800000;
     }
   }
-  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), bit);
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), bit);
   return 1;
 }
 
@@ -611,7 +566,7 @@ uint32_t mode_nav_request(cls_1059c10c *param_1,int param_2,int param_3)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_104136cc(void)
+uint32_t smc_return_1_stub_104136cc(void)
 
 {
   return 1;
@@ -622,7 +577,7 @@ uint32_t return_1_stub_104136cc(void)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t poll_input_and_update_state(cls_1059c10c *param_1,int *param_2)
+uint32_t smc_poll_input(ShootingModeCtrl *param_1,int *param_2)
 
 {
   char cVar1;
@@ -633,13 +588,13 @@ uint32_t poll_input_and_update_state(cls_1059c10c *param_1,int *param_2)
   uint32_t uStack_1c;
   
   uStack_1c = 1;
-  if (*(int *)&param_1[1].field_0x5cc < 0x65) {
-    iVar3 = *(int *)&param_1[1].field_0x5cc + 1;
+  if (*(int *)&param_1->field_0x1584 < 0x65) {
+    iVar3 = *(int *)&param_1->field_0x1584 + 1;
   }
   else {
     iVar3 = 100;
   }
-  *(int *)&param_1[1].field_0x5cc = iVar3;
+  *(int *)&param_1->field_0x1584 = iVar3;
   iVar3 = (((vtbl_entry*)(*param_2))[4].fn)((int)((vtbl_entry*)(*param_2))[4].adj + (int)param_2,0x1c);
   if (iVar3 == 0) {
     if (cRam8000fb98 == '\0') {
@@ -657,35 +612,35 @@ uint32_t poll_input_and_update_state(cls_1059c10c *param_1,int *param_2)
 LAB_1041375e:
   iVar3 = (((vtbl_entry*)(*param_2))[6].fn)((int)((vtbl_entry*)(*param_2))[6].adj + (int)param_2,0x2e);
   if (iVar3 != 0) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x20000000);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x20000000);
   }
   iVar3 = (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,1);
   if ((iVar3 != 0) &&
      (iVar3 = (((vtbl_entry*)(*param_2))[3].fn)((int)((vtbl_entry*)(*param_2))[3].adj + (int)param_2,0x24),
      iVar3 != 0)) {
-    if (param_1[1].field_0x56a != '\0') {
-      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x40000000);
+    if (param_1->field_0x1522 != '\0') {
+      rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x40000000);
     }
     if ((uRam8000fb96 & 7) == 7) {
       iVar3 = FUN_104efd30((int)(*(uint32_t *)&param_1->field_0x5c));
       if (iVar3 == 0) {
-        if (param_1[1].field_0x53c != '\0') {
-          rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0xc000000);
+        if (param_1->field_0x14f4 != '\0') {
+          rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0xc000000);
         }
         else {
-          rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x4000000);
+          rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x4000000);
         }
       }
       uRam8000fb96 = 0;
       cRam8000fb98 = '\0';
     }
   }
-  if ((param_1[1].field_0x53c != '\0') &&
+  if ((param_1->field_0x14f4 != '\0') &&
      (iVar3 = query_object_property_via_temp_104f2570(*(uint32_t *)&param_1->field_0x5c), iVar3 == 0)) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x8000000);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x8000000);
   }
-  cVar1 = param_1[1].field_0x565;
-  cVar2 = param_1[1].field_0x566;
+  cVar1 = param_1->field_0x151d;
+  cVar2 = param_1->field_0x151e;
   uVar5 = 0;
   iVar3 = (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,1);
   if ((((iVar3 != 0) ||
@@ -697,20 +652,20 @@ LAB_1041375e:
      iVar3 != 0)) {
     uVar5 = 1;
   }
-  param_1[1].field_0x565 = uVar5;
+  param_1->field_0x151d = uVar5;
   uVar5 = (((vtbl_entry*)(*param_2))[2].fn)((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0);
-  param_1[1].field_0x566 = uVar5;
+  param_1->field_0x151e = uVar5;
   if (((cVar1 != '\0') || (cVar2 != '\0')) &&
-     ((param_1[1].field_0x565 == '\0' && (param_1[1].field_0x566 == '\0')))) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x80);
+     ((param_1->field_0x151d == '\0' && (param_1->field_0x151e == '\0')))) {
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x80);
   }
   iVar3 = (((vtbl_entry*)(*param_2))[5].fn)((int)((vtbl_entry*)(*param_2))[5].adj + (int)param_2,0);
-  if ((iVar3 != 0) && (param_1[1].field_0x564 != '\0')) {
-    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x1000);
+  if ((iVar3 != 0) && (param_1->field_0x151c != '\0')) {
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x1000);
   }
-  iVar3 = invoke_virtual_slot_7_104ea29c((cls_105c2050 *)&param_1->field_0x60);
+  iVar3 = invoke_virtual_slot_7_104ea29c((cls_105c2050 *)&param_1->event_router);
   if (iVar3 != 0) {
-    uStack_1c = invoke_virtual_slot_8_on_member((cls_105c2050 *)&param_1->field_0x60,(uint32_t)param_2);
+    uStack_1c = invoke_virtual_slot_8_on_member((cls_105c2050 *)&param_1->event_router,(uint32_t)param_2);
   }
   return uStack_1c;
 }
@@ -720,7 +675,7 @@ LAB_1041375e:
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint8_t check_status_flag_condition(cls_1059c10c *param_1)
+uint8_t smc_check_status(ShootingModeCtrl *param_1)
 
 {
   uint8_t uVar1;
@@ -737,7 +692,7 @@ uint8_t check_status_flag_condition(cls_1059c10c *param_1)
       uVar1 = 1;
     }
   }
-  if (param_1[1].field_0x569 == '\0') {
+  if (param_1->field_0x1521 == '\0') {
     uVar1 = 0;
   }
   return uVar1;
@@ -748,7 +703,7 @@ uint8_t check_status_flag_condition(cls_1059c10c *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t empty_noop_function_104139c4(uint32_t param_1)
+uint32_t smc_empty_noop_function_104139c4(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -759,10 +714,10 @@ uint32_t empty_noop_function_104139c4(uint32_t param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void call_helper_with_flag_one_104139c6(cls_1059c10c *param_1)
+void smc_trigger_flag_one(ShootingModeCtrl *param_1)
 
 {
-  init_system_if_flag_set((uint32_t)(param_1),(int)(1));
+  smc_init_system_if_flagged((uint32_t)(param_1),(int)(1));
   return;
 }
 
@@ -773,7 +728,7 @@ void call_helper_with_flag_one_104139c6(cls_1059c10c *param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_104139d0(uint32_t param_1)
+uint32_t smc_empty_stub_104139d0(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -794,7 +749,7 @@ uint32_t empty_stub_104139d0(uint32_t param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void run_mode_event_loop(cls_1059c10c *param_1)
+void smc_run_event_loop(ShootingModeCtrl *param_1)
 
 {
   struct {
@@ -809,33 +764,33 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   int iVar5;
   _cfg_14.uStack_14 = 0;
   arw_set_mode_state_and_notify(param_1->field_0x50,1,0);
-  *(uint *)&param_1[1].field_0x578 =
-       *(uint *)&param_1[1].field_0x578 &
-       (*(uint *)&param_1[1].field_0x578 & 0xfffffffe ^ 0xffffffff);
-  puVar1 = (void*)(&param_1[1].field_0x580);
+  *(uint *)&param_1->field_0x1530 =
+       *(uint *)&param_1->field_0x1530 &
+       (*(uint *)&param_1->field_0x1530 & 0xfffffffe ^ 0xffffffff);
+  puVar1 = (void*)(&param_1->flag_a);
   rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 0xfffffffe);
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1[1].field_0x588), 0xffffffff);
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->flag_b), 0xffffffff);
   iVar5 = *(int *)param_1->field_0x4c;
   (((vtbl_entry*)(iVar5))[8].fn)
-            ((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar5))[8].adj,&param_1->field_0x40);
-  process_mode_event_flags_10418c04((uint32_t)(param_1));
+            ((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar5))[8].adj,&param_1->state_listener.vtable);
+  smc_process_mode_event_flags_10418c04((uint32_t)(param_1));
   param_1->field_0x90 = 1;
   param_1->field_0x91 = 0;
-  param_1[1].field_0x554 = 0;
-  param_1[1].field_0x555 = 0;
-  *(uint32_t *)&param_1[1].field_0x550 = 0;
-  param_1[1].field_0x556 = 0;
-  *(uint32_t *)&param_1[1].field_0x574 = 0;
+  param_1->field_0x150c = 0;
+  param_1->field_0x150d = 0;
+  *(uint32_t *)&param_1->field_0x1508 = 0;
+  param_1->field_0x150e = 0;
+  *(uint32_t *)&param_1->field_0x152c = 0;
   param_1->field_0x92 = 0;
   param_1->field_0x93 = 0;
-  param_1[1].field_0x56a = 0;
+  param_1->field_0x1522 = 0;
   param_1->field_0x94 = 0;
-  param_1[1].field_0x57c = 0;
-  param_1[1].field_0x57d = 0;
-  param_1[1].field_0x564 = 0;
-  *(uint32_t *)&param_1[1].field_0x5cc = 0;
-  param_1[1].field_0x568 = 1;
-  param_1[1].field_0x558 = 1;
+  param_1->field_0x1534 = 0;
+  param_1->field_0x1535 = 0;
+  param_1->field_0x151c = 0;
+  *(uint32_t *)&param_1->field_0x1584 = 0;
+  param_1->field_0x1520 = 1;
+  param_1->field_0x1510 = 1;
   uVar2 = test_mode_config_singleton();
   apply_setting_pair_to_target(uVar2,0,0);
   iVar5 = check_state_mismatch(*(uint32_t *)&param_1->field_0x5c);
@@ -850,12 +805,12 @@ void run_mode_event_loop(cls_1059c10c *param_1)
   }
   iVar5 = arw_check_mode_flag_or_byte(param_1->field_0x50);
   if (iVar5 == 0) {
-    init_mode_state_and_check((uint32_t)(param_1));
+    smc_init_mode_state_and_check((uint32_t)(param_1));
   }
-  check_and_set_flag_if_zero_10417ce6((uint32_t)(param_1));
-  send_exposure_timer_command((uint32_t)(param_1));
-  dispatch_mode_event_flags((uint32_t)(param_1));
-  set_mode_state_flag((uint32_t)(param_1),1,1);
+  smc_check_and_set_flag_if_zero_10417ce6((uint32_t)(param_1));
+  smc_send_exposure_timer_command((uint32_t)(param_1));
+  smc_dispatch_mode_event_flags((uint32_t)(param_1));
+  smc_set_mode_state_flag((uint32_t)(param_1),1,1);
   if (cRam8000fb95 != '\0') {
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)puVar1), 4, (uint32_t *)(void *)(&_cfg_14.uStack_14), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 4);
@@ -863,18 +818,18 @@ void run_mode_event_loop(cls_1059c10c *param_1)
     iVar5 = *(int *)param_1->field_0x4c;
     iVar5 = (((vtbl_entry*)(iVar5))[13].fn)((int)param_1->field_0x4c + (int)((vtbl_entry*)(iVar5))[13].adj);
     if (iVar5 == 0xf) {
-      settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((char*)(param_1) ->field_0x7c));
-      iVar5 = camera_settings_store_get_field_1a((CameraSettingsStore *)(uintptr_t)(param_1->field_0x7c));
+      settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)((uintptr_t)param_1->settings_ctx));
+      iVar5 = camera_settings_store_get_field_1a((CameraSettingsStore *)(uintptr_t)(param_1->settings_ctx));
       if (iVar5 < 0x3e9) {
         uVar4 = iVar5 + 1;
       }
       else {
         uVar4 = 1000;
       }
-      camera_settings_store_set_field_1a((CameraSettingsStore *)(uintptr_t)(param_1->field_0x7c),uVar4 & 0xffff);
+      camera_settings_store_set_field_1a((CameraSettingsStore *)(uintptr_t)(param_1->settings_ctx),uVar4 & 0xffff);
     }
-    iVar5 = call_single_helper_104185ec();
-    if ((iVar5 != 0) && (iVar5 = check_virtual_slot_15_result((uint32_t)(param_1)), iVar5 != 0)) {
+    iVar5 = smc_call_single_helper_104185ec();
+    if ((iVar5 != 0) && (iVar5 = smc_check_virtual_slot_15_result((uint32_t)(param_1)), iVar5 != 0)) {
       _cfg_14.uStack_10 = 0;
       _cfg_14.uStack_c = 0;
       iVar5 = *(int *)param_1->field_0x4c;
@@ -884,133 +839,133 @@ void run_mode_event_loop(cls_1059c10c *param_1)
       _cfg_14.uStack_10 = _cfg_14.uStack_10 / 10000 << 0x10 | _cfg_14.uStack_c & 0xffff;
     }
   }
-  check_two_flags_and_write_values((uint32_t)(param_1));
-  store_word_at_offset_0x1500((uint32_t)(param_1),0);
-  store_word_at_offset_0x1504((uint32_t)(param_1),0);
+  smc_check_two_flags_and_write_values((uint32_t)(param_1));
+  smc_store_word_at_offset_0x1500((uint32_t)(param_1),0);
+  smc_store_word_at_offset_0x1504((uint32_t)(param_1),0);
   rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0x80);
   while( true ) {
     do {
-      puVar1 = (void*)(&param_1[1].field_0x580);
+      puVar1 = (void*)(&param_1->flag_a);
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0xfcf7ffff, (uint32_t *)(void *)(&_cfg_14.uStack_14), _DAT_105a2af0/*ROM*/);
       rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), _cfg_14.uStack_14 & 0xfcf7ffff);
-      *(uint *)&param_1[1].field_0x574 = _cfg_14.uStack_14;
-      if (((_cfg_14.uStack_14 & 0x20) != 0) && (iVar5 = check_and_handle_mode_transition((uint32_t)(param_1)), iVar5 == 0)) {
+      *(uint *)&param_1->field_0x152c = _cfg_14.uStack_14;
+      if (((_cfg_14.uStack_14 & 0x20) != 0) && (iVar5 = smc_check_and_handle_mode_transition((uint32_t)(param_1)), iVar5 == 0)) {
         check_kernel_call_success_10459fea(0xa);
         rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0x20);
       }
-      if (((*(uint *)&param_1[1].field_0x574 & 0x40) != 0) &&
-         (iVar5 = check_and_trigger_pending_action((uint32_t)(param_1)), iVar5 == 0)) {
+      if (((*(uint *)&param_1->field_0x152c & 0x40) != 0) &&
+         (iVar5 = smc_check_and_trigger_pending_action((uint32_t)(param_1)), iVar5 == 0)) {
         check_kernel_call_success_10459fea(0xa);
         rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0x40);
       }
-      if ((*(uint *)&param_1[1].field_0x574 & 2) != 0) {
+      if ((*(uint *)&param_1->field_0x152c & 2) != 0) {
         iVar5 = get_setting_by_mode_flag_104f147e(*(uint32_t *)&param_1->field_0x5c,0);
-        param_1[1].field_0x56a = iVar5 == 1;
-        if ((param_1->field_0x91 == '\0') || (*(int *)&param_1[1].field_0x55c == 0)) {
-          set_mode_state_flag((uint32_t)(param_1),0,0);
+        param_1->field_0x1522 = iVar5 == 1;
+        if ((param_1->field_0x91 == '\0') || (*(int *)&param_1->field_0x1514 == 0)) {
+          smc_set_mode_state_flag((uint32_t)(param_1),0,0);
         }
         else {
-          dispatch_mode_event_request((cls_105c2050 *)&param_1->field_0x60,0x130007,
-                       *(uint32_t *)&param_1[1].field_0x55c);
-          param_1[1].field_0x56a = 0;
+          dispatch_mode_event_request((cls_105c2050 *)&param_1->event_router,0x130007,
+                       *(uint32_t *)&param_1->field_0x1514);
+          param_1->field_0x1522 = 0;
         }
         iVar5 = check_status_bit1(*(uint32_t *)&param_1->field_0x5c);
         if ((iVar5 == 0) && (iVar5 = test_bit_in_object_field(*(uint32_t *)&param_1->field_0x5c), iVar5 == 0))
         {
           param_1->field_0x91 = 0;
-          *(uint *)&param_1[1].field_0x578 = *(uint *)&param_1[1].field_0x578 & 0xffffbfff;
+          *(uint *)&param_1->field_0x1530 = *(uint *)&param_1->field_0x1530 & 0xffffbfff;
         }
         else {
-          *(uint *)&param_1[1].field_0x578 = *(uint *)&param_1[1].field_0x578 | 0x10000;
+          *(uint *)&param_1->field_0x1530 = *(uint *)&param_1->field_0x1530 | 0x10000;
         }
         if (param_1->field_0x91 != '\0') {
-          *(uint *)&param_1[1].field_0x578 = *(uint *)&param_1[1].field_0x578 | 0x4000;
+          *(uint *)&param_1->field_0x1530 = *(uint *)&param_1->field_0x1530 | 0x4000;
         }
-        uVar4 = *(uint *)&param_1[1].field_0x578;
-        *(uint *)&param_1[1].field_0x578 = uVar4 & 0xfff7ffff;
-        *(uint *)&param_1[1].field_0x578 = uVar4 & 0xffe7ffff;
-        if (param_1[1].field_0x555 != '\0') {
-          param_1[1].field_0x556 = 0;
+        uVar4 = *(uint *)&param_1->field_0x1530;
+        *(uint *)&param_1->field_0x1530 = uVar4 & 0xfff7ffff;
+        *(uint *)&param_1->field_0x1530 = uVar4 & 0xffe7ffff;
+        if (param_1->field_0x150d != '\0') {
+          param_1->field_0x150e = 0;
         }
-        param_1[1].field_0x564 = 0;
-        if (param_1[1].field_0x53c == '\0') {
-          check_mode_transition_preconditions((uint32_t)(param_1),1);
+        param_1->field_0x151c = 0;
+        if (param_1->field_0x14f4 == '\0') {
+          smc_check_mode_transition_preconditions((uint32_t)(param_1),1);
         }
       }
-      if (((*(uint *)&param_1[1].field_0x574 & 4) != 0) && (param_1->field_0x94 != '\0')) {
+      if (((*(uint *)&param_1->field_0x152c & 4) != 0) && (param_1->field_0x94 != '\0')) {
         param_1->field_0x92 = 0;
-        param_1[1].field_0x56a = 0;
+        param_1->field_0x1522 = 0;
         param_1->field_0x94 = 0;
         rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)puVar1), 0x80);
-        if (param_1[1].field_0x53c != '\0') {
-          init_event_queue_and_send_msg((uint32_t)(param_1));
+        if (param_1->field_0x14f4 != '\0') {
+          smc_init_event_queue_and_send_msg((uint32_t)(param_1));
         }
         if (param_1->field_0x91 != '\0') {
-          *(uint *)&param_1[1].field_0x578 = *(uint *)&param_1[1].field_0x578 & 0xffffbfff;
+          *(uint *)&param_1->field_0x1530 = *(uint *)&param_1->field_0x1530 & 0xffffbfff;
         }
       }
-      if ((*(uint *)&param_1[1].field_0x574 & 8) != 0) {
-        param_1[1].field_0x57c = 0;
-        store_word_at_offset_0x1504((uint32_t)(param_1),2);
+      if ((*(uint *)&param_1->field_0x152c & 8) != 0) {
+        param_1->field_0x1534 = 0;
+        smc_store_word_at_offset_0x1504((uint32_t)(param_1),2);
       }
-      if ((*(uint *)&param_1[1].field_0x574 & 0x10) != 0) {
-        param_1[1].field_0x57c = 0;
-        store_word_at_offset_0x1504((uint32_t)(param_1),0);
+      if ((*(uint *)&param_1->field_0x152c & 0x10) != 0) {
+        param_1->field_0x1534 = 0;
+        smc_store_word_at_offset_0x1504((uint32_t)(param_1),0);
       }
-      if (((*(uint *)&param_1[1].field_0x574 & 8) != 0) &&
-         ((*(uint *)&param_1[1].field_0x574 & 0x10) != 0)) {
+      if (((*(uint *)&param_1->field_0x152c & 8) != 0) &&
+         ((*(uint *)&param_1->field_0x152c & 0x10) != 0)) {
         uVar2 = 2;
-        if (param_1[1].field_0x57d == '\0') {
+        if (param_1->field_0x1535 == '\0') {
           uVar2 = 0;
         }
-        store_word_at_offset_0x1504((uint32_t)(param_1),uVar2);
+        smc_store_word_at_offset_0x1504((uint32_t)(param_1),uVar2);
       }
-      if ((*(uint *)&param_1[1].field_0x574 & 0x10000) != 0) {
-        *(uint *)&param_1[1].field_0x578 = *(uint *)&param_1[1].field_0x578 | 4;
+      if ((*(uint *)&param_1->field_0x152c & 0x10000) != 0) {
+        *(uint *)&param_1->field_0x1530 = *(uint *)&param_1->field_0x1530 | 4;
       }
-      if ((*(uint *)&param_1[1].field_0x574 & 0x8000) != 0) {
-        *(uint *)&param_1[1].field_0x578 = *(uint *)&param_1[1].field_0x578 | 8;
+      if ((*(uint *)&param_1->field_0x152c & 0x8000) != 0) {
+        *(uint *)&param_1->field_0x1530 = *(uint *)&param_1->field_0x1530 | 8;
       }
-      process_mode_event_flags_1041745e((uint32_t)(param_1));
-      if (param_1[1].field_0x57c == '\0') {
-        iVar5 = *(int *)&param_1[1].field_0x54c;
+      smc_process_mode_event_flags_1041745e((uint32_t)(param_1));
+      if (param_1->field_0x1534 == '\0') {
+        iVar5 = *(int *)&param_1->field_0x1504;
         if (iVar5 == 0) {
-          process_mode_event_flags_10416f34((uint32_t)(param_1));
+          smc_process_mode_event_flags_10416f34((uint32_t)(param_1));
         }
         else if (iVar5 == 1) {
-          empty_stub_104173f8((uint32_t)(param_1));
+          smc_empty_stub_104173f8((uint32_t)(param_1));
         }
         else if (iVar5 == 2) {
-          check_mode_state_and_dispatch((uint32_t)(param_1));
+          smc_check_mode_state_and_dispatch((uint32_t)(param_1));
         }
         else if (iVar5 == 3) {
-          empty_stub_1041745c((uint32_t)(param_1));
+          smc_empty_stub_1041745c((uint32_t)(param_1));
         }
       }
-    } while ((*(uint *)&param_1[1].field_0x574 & 1) == 0);
-    *(uint *)&param_1[1].field_0x578 = *(uint *)&param_1[1].field_0x578 | 1;
-    iVar5 = check_and_init_mode_state((uint32_t)(param_1));
+    } while ((*(uint *)&param_1->field_0x152c & 1) == 0);
+    *(uint *)&param_1->field_0x1530 = *(uint *)&param_1->field_0x1530 | 1;
+    iVar5 = smc_check_and_init_mode_state((uint32_t)(param_1));
     if (iVar5 != 0) break;
     check_kernel_call_success_10459fea(0xa);
-    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x1);
+    rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x1);
   }
-  param_1[1].field_0x558 = 0;
+  param_1->field_0x1510 = 0;
   uVar2 = test_mode_config_singleton();
   apply_setting_pair_to_target(uVar2,0,0);
   playback_disp_state_ctrl_set_run_request((PlaybackDispStateCtrl *)(uintptr_t)param_1->field_0x4c, 0);
-  set_mode_state_flag((uint32_t)(param_1),0,0);
-  puVar1 = (void*)(&param_1[1].field_0x588);
+  smc_set_mode_state_flag((uint32_t)(param_1),0,0);
+  puVar1 = (void*)(&param_1->flag_b);
   rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 2);
-  invoke_virtual_slot_13_104ea3ca((cls_105c2050 *)&param_1->field_0x60);
+  invoke_virtual_slot_13_104ea3ca((cls_105c2050 *)&param_1->event_router);
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)puVar1), 2, (uint32_t *)(void *)(&_cfg_14.uStack_14), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)((void*)(puVar1)), 2);
-  if (*(int *)&param_1[1].field_0x5ac != 1) {
-    release_mode_event_resources((uint32_t)(param_1),(void*)(param_1->field_0x84));
+  if (*(int *)&param_1->field_0x1564 != 1) {
+    smc_release_mode_event_resources((uint32_t)(param_1),(void*)(param_1->field_0x84));
     param_1->field_0x84 = 0;
   }
-  param_1[1].field_0x557 = 0;
-  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1[1].field_0x580), 1);
-  *(uint32_t *)&param_1[1].field_0x578 = 0;
+  param_1->field_0x150f = 0;
+  rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->flag_a), 1);
+  *(uint32_t *)&param_1->field_0x1530 = 0;
   arw_set_mode_state_and_notify(param_1->field_0x50,0,0);
   return;
 }
@@ -1020,11 +975,11 @@ void run_mode_event_loop(cls_1059c10c *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_flag_and_init_object(cls_1059c10c *param_1)
+void smc_set_flag_and_init(ShootingModeCtrl *param_1)
 
 {
-  param_1[1].field_0x557 = 1;
-  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1[1].field_0x580), 0x1);
+  param_1->field_0x150f = 1;
+  rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)&param_1->flag_a), 0x1);
   return;
 }
 
@@ -1042,15 +997,15 @@ void set_flag_and_init_object(cls_1059c10c *param_1)
  *   initialization.
  * @end */
 
-void init_system_if_flag_set(uint32_t param_1,int param_2)
+void smc_init_system_if_flagged(uint32_t param_1,int param_2)
 
 {
   if (cRam8000fb94 != '\0') {
     initialize_sysparam_flag_if_empty((char *)get_sysparam_store_instance());
-    populate_sequential_config_tables(param_1);
-    init_object_state_once(param_1);
+    smc_populate_sequential_config_tables(param_1);
+    smc_init_object_state_once(param_1);
     if (param_2 == 0) {
-      init_mode_state_and_check(param_1);
+      smc_init_mode_state_and_check(param_1);
     }
     cRam8000fb94 = '\0';
   }
@@ -1071,7 +1026,7 @@ void init_system_if_flag_set(uint32_t param_1,int param_2)
  *   0x40 into the object at param_1 + 0x50 and calls a function at 0x10514e52.
  * @end */
 
-void init_object_state_once(int param_1)
+void smc_init_object_state_once(int param_1)
 
 {
   struct {
@@ -1168,7 +1123,7 @@ void init_object_state_once(int param_1)
 /* WARNING: Instruction at (ram,0x1041477c) overlaps instruction at (ram,0x1041477a)
     */
 
-void populate_sequential_config_tables(int param_1)
+void smc_populate_sequential_config_tables(int param_1)
 
 {
   uint32_t uVar1;
@@ -1775,7 +1730,7 @@ void populate_sequential_config_tables(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void store_word_at_offset_0x1500(int param_1,uint32_t param_2)
+void smc_store_word_at_offset_0x1500(int param_1,uint32_t param_2)
 
 {
   *(uint32_t *)(param_1 + 0x1500) = param_2;
@@ -1789,7 +1744,7 @@ void store_word_at_offset_0x1500(int param_1,uint32_t param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void clear_linked_object_and_flags(int param_1)
+void smc_clear_linked_object_and_flags(int param_1)
 
 {
   int iVar1;
@@ -1799,23 +1754,23 @@ void clear_linked_object_and_flags(int param_1)
       rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 0x20, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     }
     if (*(char *)(*(int *)(param_1 + 0x88) + 0x2e) != '\0') {
-      iVar1 = allocate_pool_block_for_object_1041819e(param_1,*(uint32_t *)(param_1 + 0x88));
+      iVar1 = smc_allocate_pool_block_for_object_1041819e(param_1,*(uint32_t *)(param_1 + 0x88));
       while (iVar1 == 0) {
         check_kernel_call_success_10459fea(0xa);
-        iVar1 = allocate_pool_block_for_object_1041819e(param_1,*(uint32_t *)(param_1 + 0x88));
+        iVar1 = smc_allocate_pool_block_for_object_1041819e(param_1,*(uint32_t *)(param_1 + 0x88));
       }
     }
     if (*(char *)(*(int *)(param_1 + 0x88) + 0x2d) != '\0') {
-      iVar1 = allocate_and_init_buffer_1041820a(param_1,*(uint32_t *)(param_1 + 0x88));
+      iVar1 = smc_allocate_and_init_buffer_1041820a(param_1,*(uint32_t *)(param_1 + 0x88));
       while (iVar1 == 0) {
         check_kernel_call_success_10459fea(0xa);
-        iVar1 = allocate_and_init_buffer_1041820a(param_1,*(uint32_t *)(param_1 + 0x88));
+        iVar1 = smc_allocate_and_init_buffer_1041820a(param_1,*(uint32_t *)(param_1 + 0x88));
       }
     }
     *(uint32_t *)(param_1 + 0x88) = 0;
   }
   *(uint8_t *)(param_1 + 0x92) = 0;
-  store_word_at_offset_0x1500(param_1,0);
+  smc_store_word_at_offset_0x1500(param_1,0);
   rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x14);
   return;
 }
@@ -1825,7 +1780,7 @@ void clear_linked_object_and_flags(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t configure_exposure_state(int param_1)
+uint32_t smc_configure_exposure_state(int param_1)
 
 {
   uint8_t *puVar1;
@@ -1842,11 +1797,11 @@ uint32_t configure_exposure_state(int param_1)
     uVar2 = get_sysparam_store_instance();
     iVar3 = get_sysparam_store_byte((uint8_t *)(uVar2),(uint32_t)(0x10));
     if (iVar3 != 0) {
-      run_test_mode_sequence(param_1);
+      smc_run_test_mode_sequence(param_1);
     }
   }
   *(uint8_t *)(param_1 + 0x92) = 1;
-  store_word_at_offset_0x1500(param_1,2);
+  smc_store_word_at_offset_0x1500(param_1,2);
   cpucom_status_at_pkt_new((CpucomStatusAtPkt *)(uintptr_t)(&cStack_10));
   iVar3 = cpucom_channel_mgr_get_instance();
   cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(*(int *)(iVar3 + 0x1c)),&cStack_10);
@@ -1978,9 +1933,9 @@ LAB_1041686c:
       *(uint8_t *)(param_1 + 0x14fd) = 0;
     }
     else {
-      initialize_settings_context(param_1);
+      smc_initialize_settings_context(param_1);
     }
-    copy_flagged_data_blocks(param_1);
+    smc_copy_flagged_data_blocks(param_1);
   }
   if (*(int *)(*(int *)(param_1 + 0x84) + 0x74) == *(int *)(*(int *)(param_1 + 0x84) + 0x70)) {
     iVar3 = *(int *)(*(int *)(param_1 + 0x84) + 0x8d4);
@@ -2009,11 +1964,11 @@ code_r0x10416bb2:
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_flag_and_call_helper_10416bd2(int param_1)
+void smc_set_flag_and_call_helper_10416bd2(int param_1)
 
 {
   *(uint8_t *)(param_1 + 0x94) = 1;
-  store_word_at_offset_0x1500(param_1,0);
+  smc_store_word_at_offset_0x1500(param_1,0);
   rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x14);
   return;
 }
@@ -2025,7 +1980,7 @@ void set_flag_and_call_helper_10416bd2(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10416bf8(uint32_t param_x0)
+uint32_t smc_empty_stub_10416bf8(uint32_t param_x0)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_x0;
@@ -2038,7 +1993,7 @@ uint32_t empty_stub_10416bf8(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10416bfa(uint32_t param_x0)
+uint32_t smc_empty_stub_10416bfa(uint32_t param_x0)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_x0;
@@ -2051,7 +2006,7 @@ uint32_t empty_stub_10416bfa(uint32_t param_x0)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10416bfc(int param_1)
+void smc_FUN_10416bfc(int param_1)
 
 {
   if (*(int *)(param_1 + 0x84) != 0) {
@@ -2078,7 +2033,7 @@ void FUN_10416bfc(int param_1)
  *   specific subsystem is not identifiable from the provided callees.
  * @end */
 
-void invoke_virtual_and_check_flag(int param_1)
+void smc_invoke_virtual_and_check_flag(int param_1)
 
 {
   int iVar1;
@@ -2108,7 +2063,7 @@ void invoke_virtual_and_check_flag(int param_1)
  *   from the shooting mode event loop.
  * @end */
 
-uint32_t check_and_handle_mode_transition(int param_1)
+uint32_t smc_check_and_handle_mode_transition(int param_1)
 
 {
   uint32_t uVar1;
@@ -2117,7 +2072,7 @@ uint32_t check_and_handle_mode_transition(int param_1)
   if (*(int *)(param_1 + 0x8c) != 0) {
     if (*(char *)(*(int *)(param_1 + 0x8c) + 0x29) == '\0') {
       if (*(int *)(param_1 + 0x88) == 0) {
-        finalize_and_clear_object_state(param_1);
+        smc_finalize_and_clear_object_state(param_1);
         *(uint8_t *)(param_1 + 0x93) = 0;
         uVar1 = 1;
       }
@@ -2143,16 +2098,16 @@ uint32_t check_and_handle_mode_transition(int param_1)
  *   non-zero. Finally, it returns the value at offset 0x7e4 of the sub-object.
  * @end */
 
-uint32_t poll_until_flag_clear_10416cbc(int param_1)
+uint32_t smc_poll_until_flag_clear_10416cbc(int param_1)
 
 {
   int iVar1;
   
   if (*(char *)(*(int *)(param_1 + 0x8c) + 0x29) != '\0') {
-    iVar1 = allocate_pool_block_for_object_1041812a(param_1,*(uint32_t *)(param_1 + 0x8c));
+    iVar1 = smc_allocate_pool_block_for_object_1041812a(param_1,*(uint32_t *)(param_1 + 0x8c));
     while (iVar1 == 0) {
       check_kernel_call_success_10459fea(0xa);
-      iVar1 = allocate_pool_block_for_object_1041812a(param_1,*(uint32_t *)(param_1 + 0x8c));
+      iVar1 = smc_allocate_pool_block_for_object_1041812a(param_1,*(uint32_t *)(param_1 + 0x8c));
     }
   }
   return *(uint32_t *)(*(int *)(param_1 + 0x8c) + 0x7e4);
@@ -2165,7 +2120,7 @@ uint32_t poll_until_flag_clear_10416cbc(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10416d0c(uint32_t param_1)
+uint32_t smc_empty_stub_10416d0c(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2178,7 +2133,7 @@ uint32_t empty_stub_10416d0c(uint32_t param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10416d0e(uint32_t param_1)
+uint32_t smc_empty_stub_10416d0e(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2198,7 +2153,7 @@ uint32_t empty_stub_10416d0e(uint32_t param_1)
  *   checks for a specific state transition or event readiness.
  * @end */
 
-uint32_t check_and_trigger_pending_action(int param_1)
+uint32_t smc_check_and_trigger_pending_action(int param_1)
 
 {
   uint32_t uVar1;
@@ -2206,7 +2161,7 @@ uint32_t check_and_trigger_pending_action(int param_1)
   uVar1 = 0;
   if (((*(int *)(param_1 + 0x8c) != 0) && (*(char *)(*(int *)(param_1 + 0x8c) + 0x29) != '\0')) &&
      (*(int *)(param_1 + 0x88) == 0)) {
-    finalize_and_clear_object_state(param_1);
+    smc_finalize_and_clear_object_state(param_1);
     *(uint8_t *)(param_1 + 0x93) = 0;
     uVar1 = 1;
   }
@@ -2227,19 +2182,19 @@ uint32_t check_and_trigger_pending_action(int param_1)
  *   specific camera subsystem is not identifiable from the pseudocode alone.
  * @end */
 
-void set_object_flag_and_notify(int param_1,int param_2)
+void smc_set_object_flag_and_notify(int param_1,int param_2)
 
 {
   int notify;
   if (param_2 == 0) {
     *(uint8_t *)(param_1 + 0x1535) = 0;
-    store_word_at_offset_0x1500(param_1,0);
+    smc_store_word_at_offset_0x1500(param_1,0);
     rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x10);
     notify = 0x80;
   }
   else {
     *(uint8_t *)(param_1 + 0x1535) = 1;
-    store_word_at_offset_0x1500(param_1,1);
+    smc_store_word_at_offset_0x1500(param_1,1);
     rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x8);
     notify = 0x40;
   }
@@ -2262,7 +2217,7 @@ void set_object_flag_and_notify(int param_1,int param_2)
  *   the object at offset 0x50 and sets the pointer at offset 0x8c to zero.
  * @end */
 
-void finalize_and_clear_object_state(int param_1)
+void smc_finalize_and_clear_object_state(int param_1)
 
 {
   ushort uVar1;
@@ -2275,8 +2230,8 @@ void finalize_and_clear_object_state(int param_1)
   (((vtbl_entry*)(iVar4))[18].fn)(*(int *)(param_1 + 0x8c) + (int)((vtbl_entry*)(iVar4))[18].adj);
   if (*(ushort *)(*(int *)(param_1 + 0x8c) + 0x690) + 1 ==
       (int)*(ushort *)(*(int *)(param_1 + 0x8c) + 0x692)) {
-    init_event_queue_and_send_msg(param_1);
-    check_mode_transition_preconditions(param_1,0);
+    smc_init_event_queue_and_send_msg(param_1);
+    smc_check_mode_transition_preconditions(param_1,0);
   }
   iVar4 = *(int *)(param_1 + 0x8c);
   uVar1 = *(ushort *)(*(int *)(*(int *)(param_1 + 0x8c) + 0x82c) + 0x5c);
@@ -2314,21 +2269,21 @@ void finalize_and_clear_object_state(int param_1)
  *   specific subsystem is not identifiable from the provided callees.
  * @end */
 
-uint32_t set_state_flag_and_notify(int param_1, int param_2)
+uint32_t smc_set_state_flag_and_notify(int param_1, int param_2)
 
 {
   uint32_t uVar1;
   uVar1 = (uint32_t)param_1;
   if (param_2 == 0) {
     if (*(int *)(param_1 + 0x1504) == 2) {
-      store_word_at_offset_0x1504(param_1,3);
+      smc_store_word_at_offset_0x1504(param_1,3);
       rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), (uint)(0x80));
       uVar1 = playback_disp_state_ctrl_set_run_request((PlaybackDispStateCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x4c)), 0);
       *(uint8_t *)(param_1 + 0x1534) = 1;
     }
   }
   else if (*(int *)(param_1 + 0x1504) == 0) {
-    store_word_at_offset_0x1504(param_1,1);
+    smc_store_word_at_offset_0x1504(param_1,1);
     rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), (uint)(0x40));
     uVar1 = playback_disp_state_ctrl_set_run_request((PlaybackDispStateCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0x4c)), 1);
     *(uint8_t *)(param_1 + 0x1534) = 1;
@@ -2341,7 +2296,7 @@ uint32_t set_state_flag_and_notify(int param_1, int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void store_word_at_offset_0x1504(int param_1,uint32_t param_2)
+void smc_store_word_at_offset_0x1504(int param_1,uint32_t param_2)
 
 {
   *(uint32_t *)(param_1 + 0x1504) = param_2;
@@ -2353,7 +2308,7 @@ void store_word_at_offset_0x1504(int param_1,uint32_t param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void process_mode_event_flags_10416f34(int param_1)
+void smc_process_mode_event_flags_10416f34(int param_1)
 
 {
   int iVar1;
@@ -2368,7 +2323,7 @@ void process_mode_event_flags_10416f34(int param_1)
   if ((((*(char *)(param_1 + 0x92) == '\0') && (*(char *)(param_1 + 0x93) == '\0')) &&
       (*(char *)(param_1 + 0x1522) == '\0')) &&
      ((*(char *)(param_1 + 0x151d) == '\0' && (*(char *)(param_1 + 0x151e) == '\0')))) {
-    set_mode_state_flag(param_1,1,0);
+    smc_set_mode_state_flag(param_1,1,0);
   }
   uVar5 = *(uint *)(param_1 + 0x1530);
   if ((uVar5 & 4) != 0) {
@@ -2377,29 +2332,29 @@ void process_mode_event_flags_10416f34(int param_1)
       set_setting_and_notify_object(*(uint32_t *)(param_1 + 0x5c),*(uint8_t *)(param_1 + 0x14fd));
       *(uint8_t *)(param_1 + 0x14fd) = 0;
     }
-    init_mode_state_and_check(param_1);
-    compute_image_size_divisor(param_1,1);
+    smc_init_mode_state_and_check(param_1);
+    smc_compute_image_size_divisor(param_1,1);
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffffb;
   }
   if ((uVar5 & 8) != 0) {
-    set_status_flags_by_condition(param_1);
+    smc_set_status_flags_by_condition(param_1);
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffff7;
   }
   if ((uVar5 & 0x20) != 0) {
-    clear_flag_and_dispatch_event(param_1);
+    smc_clear_flag_and_dispatch_event(param_1);
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xffffffdf;
   }
   if ((uVar5 & 0x40) != 0) {
-    check_and_trigger_event(param_1);
+    smc_check_and_trigger_event(param_1);
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xffffffbf;
   }
-  if ((((uVar5 & 0x100) != 0) && (iVar1 = check_flag_and_call_helper_10418b5a(param_1), iVar1 != 0)) &&
-     (iVar1 = check_state_and_dispatch_10418b7a(param_1,0), iVar1 != 0)) {
+  if ((((uVar5 & 0x100) != 0) && (iVar1 = smc_check_flag_and_call_helper_10418b5a(param_1), iVar1 != 0)) &&
+     (iVar1 = smc_check_state_and_dispatch_10418b7a(param_1,0), iVar1 != 0)) {
     *(uint8_t *)(param_1 + 0x14fd) = 0;
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffeff;
   }
-  if ((((uVar5 & 0x200) != 0) && (iVar1 = check_flag_and_call_helper_10418b5a(param_1), iVar1 != 0)) &&
-     (iVar1 = check_state_and_dispatch_10418b7a(param_1,1), iVar1 != 0)) {
+  if ((((uVar5 & 0x200) != 0) && (iVar1 = smc_check_flag_and_call_helper_10418b5a(param_1), iVar1 != 0)) &&
+     (iVar1 = smc_check_state_and_dispatch_10418b7a(param_1,1), iVar1 != 0)) {
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffdff;
   }
   if ((uVar5 & 0x400) != 0) {
@@ -2475,7 +2430,7 @@ void process_mode_event_flags_10416f34(int param_1)
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xffff7fff;
   }
   if ((uVar5 & 0x40000) != 0) {
-    cVar4 = process_sensor_readout_data(param_1,*(uint32_t *)(param_1 + 0x1578),*(int *)(param_1 + 0x157c),
+    cVar4 = smc_process_sensor_readout_data(param_1,*(uint32_t *)(param_1 + 0x1578),*(int *)(param_1 + 0x157c),
                          *(uint16_t *)(param_1 + 0x1580));
     *(char *)(param_1 + 0x1582) = cVar4;
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffbffff;
@@ -2485,14 +2440,14 @@ void process_mode_event_flags_10416f34(int param_1)
   }
   if (*(char *)(param_1 + 0x150e) != '\0') {
     *(uint8_t *)(param_1 + 0x150e) = 0;
-    set_mode_state_flag(param_1,1,0);
+    smc_set_mode_state_flag(param_1,1,0);
     check_kernel_call_success_10459fea(0x4);
-    uVar2 = classify_mode_from_flags(param_1);
+    uVar2 = smc_classify_mode_from_flags(param_1);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130003,uVar2);
     *(uint *)(param_1 + 0x1508) = *(uint *)(param_1 + 0x1508) & 0xfffeffff;
   }
-  if ((*(int *)(param_1 + 0x1530) == 0) && (iVar1 = check_and_init_object_state(param_1), iVar1 != 0)) {
-    set_state_flag_and_notify(param_1,1);
+  if ((*(int *)(param_1 + 0x1530) == 0) && (iVar1 = smc_check_and_init_object_state(param_1), iVar1 != 0)) {
+    smc_set_state_flag_and_notify(param_1,1);
   }
   else {
     check_kernel_call_success_10459fea(0xa);
@@ -2508,7 +2463,7 @@ void process_mode_event_flags_10416f34(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_104173f8(uint32_t param_1)
+uint32_t smc_empty_stub_104173f8(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2528,7 +2483,7 @@ uint32_t empty_stub_104173f8(uint32_t param_1)
  *   0. It is called from the shooting mode event loop.
  * @end */
 
-uint32_t check_mode_state_and_dispatch(int param_1)
+uint32_t smc_check_mode_state_and_dispatch(int param_1)
 
 {
   uint32_t uVar1;
@@ -2536,10 +2491,10 @@ uint32_t check_mode_state_and_dispatch(int param_1)
   if ((((*(char *)(param_1 + 0x92) == '\0') && (*(char *)(param_1 + 0x93) == '\0')) &&
       (*(char *)(param_1 + 0x1522) == '\0')) &&
      ((*(char *)(param_1 + 0x151d) == '\0' && (*(char *)(param_1 + 0x151e) == '\0')))) {
-    uVar1 = set_mode_state_flag(param_1,1,0);
+    uVar1 = smc_set_mode_state_flag(param_1,1,0);
   }
   if ((*(int *)(param_1 + 0x1500) != 2) && (*(int *)(param_1 + 0x1530) != 0)) {
-    uVar1 = set_state_flag_and_notify(param_1,0);
+    uVar1 = smc_set_state_flag_and_notify(param_1,0);
   }
   return uVar1;
 }
@@ -2551,7 +2506,7 @@ uint32_t check_mode_state_and_dispatch(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1041745c(uint32_t param_1)
+uint32_t smc_empty_stub_1041745c(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2569,7 +2524,7 @@ uint32_t empty_stub_1041745c(uint32_t param_1)
  *   id
  * @end */
 
-void process_mode_event_flags_1041745e(int param_1)
+void smc_process_mode_event_flags_1041745e(int param_1)
 
 {
   int iVar1;
@@ -2609,10 +2564,10 @@ void process_mode_event_flags_1041745e(int param_1)
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) | 0x200000;
   }
   if ((*(uint *)(param_1 + 0x152c) & 0x4000) != 0) {
-    empty_stub_10418340((uint32_t)(param_1));
+    smc_empty_stub_10418340((uint32_t)(param_1));
   }
   if ((*(uint *)(param_1 + 0x152c) & 0x2000) != 0) {
-    increment_counter_and_reset_flag(param_1);
+    smc_increment_counter_and_reset_flag(param_1);
   }
   if ((*(char *)(param_1 + 0x1522) != '\0') && (*(char *)(param_1 + 0x151d) == '\0')) {
     *(uint8_t *)(param_1 + 0x1522) = 0;
@@ -2672,20 +2627,20 @@ void process_mode_event_flags_1041745e(int param_1)
  *   if that call also succeeds, otherwise it returns 0.
  * @end */
 
-uint32_t check_and_init_object_state(int param_1)
+uint32_t smc_check_and_init_object_state(int param_1)
 
 {
   int iVar1;
   uint32_t uVar2;
   
-  compute_image_size_divisor(param_1,0);
-  send_exposure_timer_command(param_1);
-  iVar1 = toggle_state_flag_0x20000000(param_1);
+  smc_compute_image_size_divisor(param_1,0);
+  smc_send_exposure_timer_command(param_1);
+  iVar1 = smc_toggle_state_flag_0x20000000(param_1);
   uVar2 = 0;
-  if ((((iVar1 != 0) && (iVar1 = check_flag_and_call_helper_10418b5a(param_1), iVar1 != 0)) &&
+  if ((((iVar1 != 0) && (iVar1 = smc_check_flag_and_call_helper_10418b5a(param_1), iVar1 != 0)) &&
       (*(char *)(param_1 + 0x150c) == '\0')) &&
      (((*(char *)(param_1 + 0x150e) == '\0' && (*(char *)(param_1 + 0x150f) == '\0')) &&
-      (iVar1 = check_and_log_exposure_params(param_1), iVar1 != 0)))) {
+      (iVar1 = smc_check_and_log_exposure_params(param_1), iVar1 != 0)))) {
     uVar2 = 1;
   }
   return uVar2;
@@ -2706,7 +2661,7 @@ uint32_t check_and_init_object_state(int param_1)
  *   recording exposure parameters (likely EV or ISO values given the K10D context).
  * @end */
 
-uint32_t check_and_log_exposure_params(int param_1)
+uint32_t smc_check_and_log_exposure_params(int param_1)
 
 {
   int iVar1;
@@ -2717,13 +2672,13 @@ uint32_t check_and_log_exposure_params(int param_1)
       (*(int *)(param_1 + 0x14d4) == 0)) ||
      (*(int *)(param_1 + 0x14d4) <= *(int *)(param_1 + 0x14d0))) {
     if (*(int *)(param_1 + 0x1564) == 1) {
-      iVar1 = init_object_buffers_and_dispatch(param_1,0);
+      iVar1 = smc_init_object_buffers_and_dispatch(param_1,0);
     }
     else {
-      iVar1 = allocate_and_init_subobject_1041792e((uint32_t)param_1);
+      iVar1 = smc_allocate_and_init_subobject_1041792e((uint32_t)param_1);
     }
     if (iVar1 != 0) {
-      iVar1 = call_single_helper_104185ec();
+      iVar1 = smc_call_single_helper_104185ec();
       if (iVar1 != 0) {
         uVar2 = get_sysparam_store_instance();
         iVar1 = get_sysparam_store_byte((uint8_t *)(uVar2),(uint32_t)(0x18));
@@ -2749,7 +2704,7 @@ uint32_t check_and_log_exposure_params(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t check_and_dispatch_state_flags(int param_1)
+uint32_t smc_check_and_dispatch_state_flags(int param_1)
 
 {
   uint8_t *puVar1;
@@ -2765,14 +2720,14 @@ uint32_t check_and_dispatch_state_flags(int param_1)
     uVar2 = (uint32_t)(uintptr_t)get_sysparam_store_instance();
     iVar3 = get_sysparam_store_byte((void *)uVar2,0x10);
     if (iVar3 != 0) {
-      run_test_mode_sequence(param_1);
+      smc_run_test_mode_sequence(param_1);
     }
   }
   if (*(int *)(param_1 + 0x1530) == 0) {
     uVar2 = (uint32_t)(uintptr_t)get_sysparam_store_instance();
     iVar3 = get_sysparam_store_byte((void *)uVar2,3);
     if (iVar3 != 0) {
-      allocate_and_configure_buffer_1041941c(param_1);
+      smc_allocate_and_configure_buffer_1041941c(param_1);
     }
   }
   else {
@@ -2798,7 +2753,7 @@ uint32_t check_and_dispatch_state_flags(int param_1)
  *   or state management.
  * @end */
 
-uint32_t allocate_and_init_subobject_1041792e(int param_1)
+uint32_t smc_allocate_and_init_subobject_1041792e(int param_1)
 
 {
   uint32_t uVar1;
@@ -2858,7 +2813,7 @@ LAB_10417a4e:
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-int allocate_mempool_blocks(int param_1)
+int smc_allocate_mempool_blocks(int param_1)
 
 {
   int iVar1;
@@ -2965,7 +2920,7 @@ int allocate_mempool_blocks(int param_1)
  *   read_bounded_array_element_1051d696, and returns 1. Returns 0 otherwise.
  * @end */
 
-uint32_t check_and_init_mode_state(int param_1)
+uint32_t smc_check_and_init_mode_state(int param_1)
 
 {
   int iVar1;
@@ -2974,10 +2929,10 @@ uint32_t check_and_init_mode_state(int param_1)
   uint uVar4;
   
   if ((((*(char *)(param_1 + 0x92) == '\0') && (*(char *)(param_1 + 0x93) == '\0')) &&
-      (*(int *)(param_1 + 0x1500) == 0)) && (iVar1 = check_flag_and_call_helper_10418b5a(param_1), iVar1 != 0)) {
+      (*(int *)(param_1 + 0x1500) == 0)) && (iVar1 = smc_check_flag_and_call_helper_10418b5a(param_1), iVar1 != 0)) {
     if (((*(char *)(param_1 + 0x14f4) != '\0') && (*(int *)(param_1 + 0x88) == 0)) &&
        (*(int *)(param_1 + 0x8c) == 0)) {
-      reset_state_and_copy_buffer(param_1);
+      smc_reset_state_and_copy_buffer(param_1);
     }
     if ((*(int *)(param_1 + 0x88) == 0) && (*(int *)(param_1 + 0x8c) == 0)) {
       set_setting_and_notify_object(*(uint32_t *)(param_1 + 0x5c),0);
@@ -3004,14 +2959,14 @@ uint32_t check_and_init_mode_state(int param_1)
  *   callees and the object field are unknown.
  * @end */
 
-void check_and_set_flag_if_zero_10417ce6(int param_1)
+void smc_check_and_set_flag_if_zero_10417ce6(int param_1)
 
 {
   int iVar1;
   
   iVar1 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   if (iVar1 == 0) {
-    compute_image_size_divisor(param_1,1);
+    smc_compute_image_size_divisor(param_1,1);
   }
   return;
 }
@@ -3030,7 +2985,7 @@ void check_and_set_flag_if_zero_10417ce6(int param_1)
  *   (cls_1059e05c) and calls a virtual method on it.
  * @end */
 
-void compute_image_size_divisor(int param_1,uint8_t param_2)
+void smc_compute_image_size_divisor(int param_1,uint8_t param_2)
 
 {
   uint uVar1;
@@ -3162,7 +3117,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
     iVar11 = lookup_table_value_minus_offset(&cStack_10,iVar11,iVar10);
     uVar5 = iVar11 + 0x18a500;
   }
-  allocate_mempool_blocks(param_1);
+  smc_allocate_mempool_blocks(param_1);
   uVar1 = *(uint *)(param_1 + 0x14ec);
   iVar11 = *(int *)(param_1 + 0x84);
   if ((iVar11 != 0) && (*(int *)(iVar11 + 0x34) != 0)) {
@@ -3209,7 +3164,7 @@ void compute_image_size_divisor(int param_1,uint8_t param_2)
  *   apply_setting_pair_to_target) and clears the byte.
  * @end */
 
-void send_exposure_timer_command(int param_1)
+void smc_send_exposure_timer_command(int param_1)
 
 {
   void *pvVar1;
@@ -3250,12 +3205,12 @@ void send_exposure_timer_command(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_status_flags_by_condition(int param_1)
+void smc_set_status_flags_by_condition(int param_1)
 
 {
   int iVar1;
   
-  iVar1 = check_state_flag_at_offset((uint32_t)param_1);
+  iVar1 = smc_check_state_flag_at_offset((uint32_t)param_1);
   if (iVar1 != 0) {
     if ((*(uint *)(param_1 + 0x1508) & 0x10000) == 0) {
       *(uint8_t *)(param_1 + 0x150e) = 1;
@@ -3279,7 +3234,7 @@ void set_status_flags_by_condition(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t allocate_pool_block_for_object_1041812a(int param_1,int param_2)
+uint32_t smc_allocate_pool_block_for_object_1041812a(int param_1,int param_2)
 
 {
   void *pvVar1;
@@ -3309,7 +3264,7 @@ uint32_t allocate_pool_block_for_object_1041812a(int param_1,int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t allocate_pool_block_for_object_1041819e(int param_1,int param_2)
+uint32_t smc_allocate_pool_block_for_object_1041819e(int param_1,int param_2)
 
 {
   void *pvVar1;
@@ -3339,7 +3294,7 @@ uint32_t allocate_pool_block_for_object_1041819e(int param_1,int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t allocate_and_init_buffer_1041820a(int param_1,int param_2)
+uint32_t smc_allocate_and_init_buffer_1041820a(int param_1,int param_2)
 
 {
   void *pvVar1;
@@ -3369,7 +3324,7 @@ uint32_t allocate_and_init_buffer_1041820a(int param_1,int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-bool init_mode_state_and_check(int param_1)
+bool smc_init_mode_state_and_check(int param_1)
 
 {
   uint32_t uVar1;
@@ -3377,7 +3332,7 @@ bool init_mode_state_and_check(int param_1)
   
   uVar1 = arw_build_feature_flag_mask(*(uint32_t *)(param_1 + 0x50),0);
   *(uint32_t *)(param_1 + 0x1508) = uVar1;
-  iVar2 = check_state_flag_at_offset(param_1);
+  iVar2 = smc_check_state_flag_at_offset(param_1);
   return iVar2 == 0;
 }
 
@@ -3398,7 +3353,7 @@ bool init_mode_state_and_check(int param_1)
  *   specific event code (0x130006).
  * @end */
 
-void clear_flag_and_dispatch_event(int param_1)
+void smc_clear_flag_and_dispatch_event(int param_1)
 
 {
   void *pvVar1;
@@ -3414,7 +3369,7 @@ void clear_flag_and_dispatch_event(int param_1)
   *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffeffff;
   iVar4 = test_bit_in_object_field(*(uint32_t *)(param_1 + 0x5c));
   if ((iVar4 != 0) || (iVar4 = check_status_bit1(*(uint32_t *)(param_1 + 0x5c)), iVar4 != 0)) {
-    set_mode_state_flag(param_1,1,0);
+    smc_set_mode_state_flag(param_1,1,0);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130006,*(uint32_t *)(param_1 + 0x1518));
   }
   return;
@@ -3427,7 +3382,7 @@ void clear_flag_and_dispatch_event(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10418340(uint32_t param_x0)
+uint32_t smc_empty_stub_10418340(uint32_t param_x0)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_x0;
@@ -3447,7 +3402,7 @@ uint32_t empty_stub_10418340(uint32_t param_x0)
  *   0x130004. The specific roles of the callees and the object structure are unknown.
  * @end */
 
-void check_and_trigger_event(int param_1)
+void smc_check_and_trigger_event(int param_1)
 
 {
   int iVar1;
@@ -3455,7 +3410,7 @@ void check_and_trigger_event(int param_1)
   iVar1 = test_bit_in_object_field(*(uint32_t *)(param_1 + 0x5c));
   if (((iVar1 == 0) && (iVar1 = check_status_bit1(*(uint32_t *)(param_1 + 0x5c)), iVar1 == 0)) &&
      ((*(int *)(param_1 + 0x1518) == 0 || (*(int *)(param_1 + 0x1518) == 1)))) {
-    set_mode_state_flag(param_1,1,0);
+    smc_set_mode_state_flag(param_1,1,0);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130004,(uint)(*(int *)(param_1 + 0x1518) != 0));
   }
   return;
@@ -3475,7 +3430,7 @@ void check_and_trigger_event(int param_1)
  *   pointer to param_1+0x60 and constant 0x130003. Returns 1 if no state change occurred.
  * @end */
 
-uint32_t toggle_state_flag_0x20000000(int param_1)
+uint32_t smc_toggle_state_flag_0x20000000(int param_1)
 
 {
   uint32_t uVar1;
@@ -3494,7 +3449,7 @@ uint32_t toggle_state_flag_0x20000000(int param_1)
   else if (*(char *)(param_1 + 0x150c) != '\0') {
     *(uint *)(param_1 + 0x1508) = *(uint *)(param_1 + 0x1508) & 0xdfffffff;
     *(uint8_t *)(param_1 + 0x150c) = 0;
-    classify_mode_from_flags((uint32_t)param_1);
+    smc_classify_mode_from_flags((uint32_t)param_1);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130003,uVar1);
   }
   return uVar1;
@@ -3505,12 +3460,12 @@ uint32_t toggle_state_flag_0x20000000(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void set_flag_and_toggle_state(int param_1,int param_2)
+void smc_set_flag_and_toggle_state(int param_1,int param_2)
 
 {
   *(char *)(param_1 + 0x90) = (char)param_2;
   if (param_2 == 0) {
-    call_single_helper_104185ec();
+    smc_call_single_helper_104185ec();
   }
   else {
     rtos_event_flag_set((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x20000);
@@ -3535,7 +3490,7 @@ void set_flag_and_toggle_state(int param_1,int param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t set_mode_state_flag(int param_1,int param_2,int param_3)
+uint32_t smc_set_mode_state_flag(int param_1,int param_2,int param_3)
 
 {
   char cVar1;
@@ -3545,7 +3500,7 @@ uint32_t set_mode_state_flag(int param_1,int param_2,int param_3)
   iVar2 = (uint32_t)(uintptr_t)ui_mode_subsys_mgr_get_instance();
   cVar1 = *(char *)(*(int *)(iVar2 + 4) + 0x35);
   if (param_2 == 0) {
-    if (((cVar1 == '\x01') || (param_3 != 0)) && (iVar2 = call_single_helper_104185ec(), iVar2 == 0)) {
+    if (((cVar1 == '\x01') || (param_3 != 0)) && (iVar2 = smc_call_single_helper_104185ec(), iVar2 == 0)) {
       rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 8);
       dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130002,0);
       uVar3 = rtos_event_flag_wait_or((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1540)), 8, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
@@ -3578,7 +3533,7 @@ uint32_t set_mode_state_flag(int param_1,int param_2,int param_3)
  *   alone.
  * @end */
 
-uint32_t check_state_flag_at_offset(int param_1)
+uint32_t smc_check_state_flag_at_offset(int param_1)
 
 {
   uint32_t uVar1;
@@ -3608,7 +3563,7 @@ uint32_t check_state_flag_at_offset(int param_1)
  *   returned codes cannot be determined from the pseudocode alone.
  * @end */
 
-uint32_t classify_mode_from_flags(int param_1)
+uint32_t smc_classify_mode_from_flags(int param_1)
 
 {
   uint32_t uVar1;
@@ -3667,7 +3622,7 @@ uint32_t classify_mode_from_flags(int param_1)
  *   cannot be determined beyond forwarding the call.
  * @end */
 
-uint32_t call_single_helper_104185ec(void)
+uint32_t smc_call_single_helper_104185ec(void)
 
 {
   uint32_t uVar1;
@@ -3693,7 +3648,7 @@ uint32_t call_single_helper_104185ec(void)
  *   second parameter.
  * @end */
 
-void check_mode_transition_preconditions(int param_1,uint32_t param_2)
+void smc_check_mode_transition_preconditions(int param_1,uint32_t param_2)
 
 {
   int iVar1;
@@ -3761,7 +3716,7 @@ void check_mode_transition_preconditions(int param_1,uint32_t param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void increment_counter_and_reset_flag(int param_1)
+void smc_increment_counter_and_reset_flag(int param_1)
 
 {
   int iVar1;
@@ -3786,7 +3741,7 @@ void increment_counter_and_reset_flag(int param_1)
 /* WARNING: Instruction at (ram,0x10418776) overlaps instruction at (ram,0x10418774)
     */
 
-void release_mode_event_resources(int param_1,uint32_t *param_2)
+void smc_release_mode_event_resources(int param_1,uint32_t *param_2)
 
 {
   void *pvVar1;
@@ -3839,7 +3794,7 @@ void release_mode_event_resources(int param_1,uint32_t *param_2)
  *   initialization flags.
  * @end */
 
-void initialize_settings_context(int param_1)
+void smc_initialize_settings_context(int param_1)
 
 {
   void *pvVar1;
@@ -3877,7 +3832,7 @@ void initialize_settings_context(int param_1)
  *   message.
  * @end */
 
-void init_event_queue_and_send_msg(int param_1)
+void smc_init_event_queue_and_send_msg(int param_1)
 
 {
   void *pvVar1;
@@ -3900,7 +3855,7 @@ void init_event_queue_and_send_msg(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-bool check_flag_and_log_if_clear(int param_1)
+bool smc_check_flag_and_log_if_clear(int param_1)
 
 {
   bool bVar1;
@@ -3917,7 +3872,7 @@ bool check_flag_and_log_if_clear(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void reset_state_and_copy_buffer(int param_1)
+void smc_reset_state_and_copy_buffer(int param_1)
 
 {
   void *pvVar1;
@@ -3954,7 +3909,7 @@ void reset_state_and_copy_buffer(int param_1)
  *   available callee names.
  * @end */
 
-void wait_for_event_and_update_setting(int param_1)
+void smc_wait_for_event_and_update_setting(int param_1)
 
 {
   int iVar1;
@@ -3999,14 +3954,14 @@ void wait_for_event_and_update_setting(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t check_flag_and_call_helper_10418b5a(int param_1)
+uint32_t smc_check_flag_and_call_helper_10418b5a(int param_1)
 
 {
   int iVar1;
   uint32_t uVar2;
   
   uVar2 = 1;
-  if ((*(char *)(param_1 + 0x14f4) != '\0') && (iVar1 = check_flag_and_log_if_clear((uint32_t)param_1), iVar1 == 0)) {
+  if ((*(char *)(param_1 + 0x14f4) != '\0') && (iVar1 = smc_check_flag_and_log_if_clear((uint32_t)param_1), iVar1 == 0)) {
     uVar2 = 0;
   }
   return uVar2;
@@ -4027,7 +3982,7 @@ uint32_t check_flag_and_call_helper_10418b5a(int param_1)
  *   Returns 1 on success paths, 0 otherwise.
  * @end */
 
-uint32_t check_state_and_dispatch_10418b7a(int param_1,int param_2)
+uint32_t smc_check_state_and_dispatch_10418b7a(int param_1,int param_2)
 
 {
   void *pvVar1;
@@ -4046,11 +4001,11 @@ uint32_t check_state_and_dispatch_10418b7a(int param_1,int param_2)
   else if ((((*(char *)(param_1 + 0x92) == '\0') && (*(char *)(param_1 + 0x93) == '\0')) &&
            (*(int *)(param_1 + 0x88) == 0)) && (*(int *)(param_1 + 0x8c) == 0)) {
     if (param_2 == 0) {
-      reset_state_and_copy_buffer((uint32_t)param_1);
+      smc_reset_state_and_copy_buffer((uint32_t)param_1);
       uVar4 = 1;
     }
     else {
-      wait_for_event_and_update_setting((uint32_t)param_1);
+      smc_wait_for_event_and_update_setting((uint32_t)param_1);
       uVar4 = 1;
     }
   }
@@ -4065,7 +4020,7 @@ uint32_t check_state_and_dispatch_10418b7a(int param_1,int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void process_mode_event_flags_10418c04(int param_1)
+void smc_process_mode_event_flags_10418c04(int param_1)
 
 {
   rtos_event_flag_clear((RtosEventFlag *)(void *)((uint32_t *)(param_1 + 0x1538)), 0x200);
@@ -4074,13 +4029,13 @@ void process_mode_event_flags_10418c04(int param_1)
     if (*(int *)(param_1 + 0x1560) == 1) {
       *(uint8_t *)(*(int *)(param_1 + 0x50) + 0x354) = 1;
       arw_set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x50));
-      release_mode_event_resources(param_1,(uint32_t *)(*(uint32_t *)(param_1 + 0x84)));
+      smc_release_mode_event_resources(param_1,(uint32_t *)(*(uint32_t *)(param_1 + 0x84)));
       *(uint32_t *)(param_1 + 0x84) = 0;
-      init_object_and_wait_for_idle(param_1);
+      smc_init_object_and_wait_for_idle(param_1);
     }
   }
   else if (*(int *)(param_1 + 0x1560) == 0) {
-    release_object_resources_10419108(param_1);
+    smc_release_object_resources_10419108(param_1);
   }
   *(int *)(param_1 + 0x1564) = *(int *)(param_1 + 0x1560);
   *(bool *)(*(int *)(param_1 + 0x5c) + 0x48) = *(int *)(param_1 + 0x1560) == 0;
@@ -4092,7 +4047,7 @@ void process_mode_event_flags_10418c04(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t init_object_buffers_and_dispatch(int param_1, uint32_t param_x1)
+uint32_t smc_init_object_buffers_and_dispatch(int param_1, uint32_t param_x1)
 
 {
   int iVar1;
@@ -4215,7 +4170,7 @@ uint32_t init_object_buffers_and_dispatch(int param_1, uint32_t param_x1)
  *   setting param_1+0x15d0 to 100.
  * @end */
 
-void init_object_and_wait_for_idle(int param_1)
+void smc_init_object_and_wait_for_idle(int param_1)
 
 {
   struct {
@@ -4345,7 +4300,7 @@ void init_object_and_wait_for_idle(int param_1)
  *   init_object_state_once, and sets offset 0x15d0 to 100.
  * @end */
 
-void release_object_resources_10419108(int param_1)
+void smc_release_object_resources_10419108(int param_1)
 
 {
   int *piVar1;
@@ -4360,7 +4315,7 @@ void release_object_resources_10419108(int param_1)
     check_kernel_call_success_10459fea(0xa);
     iVar3 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   }
-  release_mode_entry_objects(param_1,0xffffffff,0);
+  smc_release_mode_entries(param_1,0xffffffff,0);
   if (*(int *)(param_1 + 0x1568) != 0) {
     rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x1550)));
     pvVar4 = (void *)get_system_heap();
@@ -4419,7 +4374,7 @@ void release_object_resources_10419108(int param_1)
     iVar3 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x50));
   }
   *(uint8_t *)(param_1 + 0x80) = 0;
-  init_object_state_once(param_1);
+  smc_init_object_state_once(param_1);
   *(uint32_t *)(param_1 + 0x15d0) = 100;
   return;
 }
@@ -4439,7 +4394,7 @@ void release_object_resources_10419108(int param_1)
  *   call to set_object_field_0x20.
  * @end */
 
-void copy_flagged_data_blocks(int param_1)
+void smc_copy_flagged_data_blocks(int param_1)
 
 {
   int iVar1;
@@ -4546,7 +4501,7 @@ LAB_10419346:
  *   object fields. Finally, releases the buffer using mempool_release_block.
  * @end */
 
-void allocate_and_configure_buffer_1041941c(int param_1)
+void smc_allocate_and_configure_buffer_1041941c(int param_1)
 
 {
   ushort uVar1;
@@ -4596,7 +4551,7 @@ void allocate_and_configure_buffer_1041941c(int param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void dispatch_mode_event_flags(int param_1)
+void smc_dispatch_mode_event_flags(int param_1)
 
 {
   uint32_t uVar1;
@@ -4606,7 +4561,7 @@ void dispatch_mode_event_flags(int param_1)
     if ((*(uint *)(param_1 + 0x1508) & 0x2000000) == 0) {
       *(uint *)(param_1 + 0x1508) = *(uint *)(param_1 + 0x1508) | 0x20000000;
     }
-    uVar1 = classify_mode_from_flags(param_1);
+    uVar1 = smc_classify_mode_from_flags(param_1);
     dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130003,uVar1);
   }
   dispatch_mode_event_request((cls_105c2050 *)(param_1 + 0x60),0x130009,(uint)(*(int *)(param_1 + 0x1564) == 1));
@@ -4631,7 +4586,7 @@ void dispatch_mode_event_flags(int param_1)
  *   pseudocode.
  * @end */
 
-void check_two_flags_and_write_values(int param_1)
+void smc_check_two_flags_and_write_values(int param_1)
 
 {
   uint32_t uVar1;
@@ -4673,7 +4628,7 @@ void check_two_flags_and_write_values(int param_1)
     */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16_t param_4)
+char smc_process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16_t param_4)
 
 {
   struct {
@@ -4720,7 +4675,7 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
   _cfg_5c.iStack_38 = 0;
   _cfg_5c.iStack_34 = 0;
   _cfg_5c.cStack_30 = '\0';
-  alloc_and_zero_struct_1041a95a(&_cfg_2c.uStack_2c);
+  smc_alloc_and_zero_struct_1041a95a(&_cfg_2c.uStack_2c);
   _cfg_2c.iStack_c = 0;
   _cfg_5c.auStack_5c[0] = *(uint32_t *)(iVar2 + 0x30);
   _cfg_5c.auStack_5c[1] = *(uint32_t *)(iVar2 + 0x34);
@@ -4817,7 +4772,7 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
       } while (iVar2 < 0x1580);
     }
   }
-  free_heap_block_if_flagged_1041a992(&_cfg_2c.uStack_2c,2);
+  smc_free_heap_block_if_flagged_1041a992(&_cfg_2c.uStack_2c,2);
   return cVar1;
 }
 
@@ -4837,7 +4792,7 @@ char process_sensor_readout_data(int param_1,uint32_t param_2,int param_3,uint16
  *   check_kernel_call_success_10459d88 to finalize the state.
  * @end */
 
-uint32_t wait_for_sensor_ready_and_trigger(int param_1,int param_2)
+uint32_t smc_wait_sensor_and_trigger(int param_1,int param_2)
 
 {
   char cVar1;
@@ -4912,7 +4867,7 @@ LAB_10419a4c:
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void invoke_virtual_method_on_object_10419afe(int param_1,void *param_2)
+void smc_invoke_virtual_method_on_object_10419afe(int param_1,void *param_2)
 
 {
   int iVar1;
@@ -4937,7 +4892,7 @@ void invoke_virtual_method_on_object_10419afe(int param_1,void *param_2)
  *   camera subsystem or MMIO operations are evident in the pseudocode.
  * @end */
 
-bool check_virtual_slot_15_result(int param_1)
+bool smc_check_virtual_slot_15_result(int param_1)
 
 {
   int iVar1;
@@ -4953,7 +4908,7 @@ bool check_virtual_slot_15_result(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void invoke_virtual_method_on_object_10419b48(int param_1,uint16_t param_2)
+void smc_invoke_virtual_method_on_object_10419b48(int param_1,uint16_t param_2)
 
 {
   int iVar1;
@@ -4977,7 +4932,7 @@ void invoke_virtual_method_on_object_10419b48(int param_1,uint16_t param_2)
  *   behavior is evident from the pseudocode alone.
  * @end */
 
-uint32_t invoke_virtual_slot_10_10419b66(int param_1)
+uint32_t smc_invoke_virtual_slot_10_10419b66(int param_1)
 
 {
   uint32_t uVar1;
@@ -5008,7 +4963,7 @@ uint32_t invoke_virtual_slot_10_10419b66(int param_1)
 /* WARNING: Instruction at (ram,0x10419e1e) overlaps instruction at (ram,0x10419e1c)
     */
 
-void run_test_mode_sequence(int param_1)
+void smc_run_test_mode_sequence(int param_1)
 
 {
   struct {
@@ -5030,7 +4985,7 @@ void run_test_mode_sequence(int param_1)
   if ((iVar3 != 0) && (*(char *)(*(int *)(param_1 + 0x84) + 0x8c0) != '\0')) {
     test_mode_state_reset((char *)(*(int *)(param_1 + 0x84) + 0x148));
     append_bytes_to_ring_buffer(iVar3,0x1059c7a4/*ROM*/,0);
-    invoke_virtual_method_on_object_10419afe(param_1,&_cfg_14.uStack_14);
+    smc_invoke_virtual_method_on_object_10419afe(param_1,&_cfg_14.uStack_14);
     uVar1 = reset_and_query_state();
     copy_stream_bytes_into_struct(iVar3,(void*)(uVar1),1,0);
     piVar2 = (int *)(*(int *)(param_1 + 0x84) + 0x1e4);
@@ -5046,11 +5001,11 @@ void run_test_mode_sequence(int param_1)
     iStack_18 = 1;
     do {
       iVar4 = 1;
-      invoke_virtual_method_on_object_10419b48(param_1,(uint16_t)(iStack_18));
+      smc_invoke_virtual_method_on_object_10419b48(param_1,(uint16_t)(iStack_18));
       check_kernel_call_success_10459fea(0xa);
       iStack_20 = 4;
       while( true ) {
-        invoke_virtual_method_on_object_10419afe(param_1,&_cfg_14.uStack_14);
+        smc_invoke_virtual_method_on_object_10419afe(param_1,&_cfg_14.uStack_14);
         uVar1 = reset_and_query_state();
         copy_stream_bytes_into_struct(iVar3,(void*)(uVar1),1,0);
         piVar2 = (int *)(*(int *)(param_1 + 0x84) + 0x1e4);
@@ -5063,7 +5018,7 @@ void run_test_mode_sequence(int param_1)
         copy_stream_bytes_into_struct(iVar3,(void*)(_cfg_14.uStack_10),1,0);
         copy_stream_bytes_into_struct(iVar3,(void*)(_cfg_14.uStack_c),1,0);
         append_newline_to_buffer(iVar3,0);
-        invoke_virtual_method_on_object_10419afe(param_1,&_cfg_14.uStack_14);
+        smc_invoke_virtual_method_on_object_10419afe(param_1,&_cfg_14.uStack_14);
         uVar1 = reset_and_query_state();
         copy_stream_bytes_into_struct(iVar3,(void*)(uVar1),1,0);
         piVar2 = (int *)(*(int *)(param_1 + 0x84) + 0x1e4);
@@ -5101,7 +5056,7 @@ void run_test_mode_sequence(int param_1)
  *   caller.
  * @end */
 
-int store_and_call_helper(int param_1,uint32_t param_2,int param_3,uint16_t param_4)
+int smc_store_and_call_helper(int param_1,uint32_t param_2,int param_3,uint16_t param_4)
 
 {
   char cVar1;
@@ -5110,7 +5065,7 @@ int store_and_call_helper(int param_1,uint32_t param_2,int param_3,uint16_t para
   *(int *)(param_1 + 0x157c) = param_3;
   *(uint16_t *)(param_1 + 0x1580) = param_4;
   *(uint8_t *)(param_1 + 0x1582) = 0;
-  cVar1 = process_sensor_readout_data(param_1,param_2,param_3,param_4);
+  cVar1 = smc_process_sensor_readout_data(param_1,param_2,param_3,param_4);
   *(char *)(param_1 + 0x1582) = cVar1;
   return (int)cVar1;
 }
@@ -5120,7 +5075,7 @@ int store_and_call_helper(int param_1,uint32_t param_2,int param_3,uint16_t para
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void invoke_virtual_if_flag_clear(int param_1)
+void smc_invoke_virtual_if_flag_clear(int param_1)
 
 {
   int iVar1;
@@ -5152,7 +5107,7 @@ void invoke_virtual_if_flag_clear(int param_1)
 /* WARNING: Instruction at (ram,0x10419ec2) overlaps instruction at (ram,0x10419ec0)
     */
 
-uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
+uint32_t smc_release_mode_entries(int param_1,int param_2,int param_3)
 
 {
   bool bVar1;
@@ -5382,7 +5337,7 @@ uint32_t release_mode_entry_objects(int param_1,int param_2,int param_3)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint32_t read_structured_field_by_index(int param_1,int param_2)
+uint32_t smc_read_field_by_index(int param_1,int param_2)
 
 {
   uint32_t uVar1;
@@ -5402,7 +5357,7 @@ uint32_t read_structured_field_by_index(int param_1,int param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-uint check_three_status_flags(int param_1)
+uint smc_check_three_status_flags(int param_1)
 
 {
   uint uVar1;
@@ -5441,7 +5396,7 @@ uint check_three_status_flags(int param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void copy_six_fields_from_struct(int param_1,uint32_t *param_2)
+void smc_copy_six_fields_from_struct(int param_1,uint32_t *param_2)
 
 {
   *param_2 = *(uint32_t *)(param_1 + 0x1530);
@@ -5458,7 +5413,7 @@ void copy_six_fields_from_struct(int param_1,uint32_t *param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void alloc_and_zero_small_struct_1041a71a(uint32_t *param_1)
+void smc_alloc_and_zero_small_struct_1041a71a(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
@@ -5475,7 +5430,7 @@ void alloc_and_zero_small_struct_1041a71a(uint32_t *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void free_heap_if_flag_set_1041a740(int param_1,uint param_2)
+void smc_free_heap_if_flag_set_1041a740(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {
@@ -5498,7 +5453,7 @@ void free_heap_if_flag_set_1041a740(int param_1,uint param_2)
  *   12-byte structure.
  * @end */
 
-void alloc_and_zero_12_bytes(uint32_t *param_1)
+void smc_alloc_and_zero_12_bytes(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
@@ -5515,7 +5470,7 @@ void alloc_and_zero_12_bytes(uint32_t *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void free_heap_if_flag_set_1041a77e(int param_1,uint param_2)
+void smc_free_heap_if_flag_set_1041a77e(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {
@@ -5534,7 +5489,7 @@ void free_heap_if_flag_set_1041a77e(int param_1,uint param_2)
  *   VERIFIED: stores vtable 0x1059c2d4 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_1059c2d4_delete(cls_1059e2e0 *param_1,uint param_2)
+void smc_cls_1059c2d4_delete(cls_1059e2e0 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_1059e2e0 *)0x0) {
@@ -5553,7 +5508,7 @@ void cls_1059c2d4_delete(cls_1059e2e0 *param_1,uint param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void free_object_if_flag_set_1041a7d8(int param_1,uint param_2)
+void smc_free_object_if_flag_set_1041a7d8(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (*(uint32_t *)(param_1 + 8) = 0x1059c46c/*ROM*/, (param_2 & 1) != 0)) {
@@ -5575,7 +5530,7 @@ void free_object_if_flag_set_1041a7d8(int param_1,uint param_2)
  *   before freeing a polymorphic object.
  * @end */
 
-void store_vtable_and_free_if_flagged_1041a7fa(uint32_t *param_1,uint param_2)
+void smc_store_vtable_and_free_if_flagged_1041a7fa(uint32_t *param_1,uint param_2)
 
 {
   if ((param_1 != (uint32_t *)0x0) && (*param_1 = 0x1059c47c/*ROM*/, (param_2 & 1) != 0)) {
@@ -5591,7 +5546,7 @@ void store_vtable_and_free_if_flagged_1041a7fa(uint32_t *param_1,uint param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a81a(void)
+uint32_t smc_return_0_stub_1041a81a(void)
 
 {
   return 0;
@@ -5604,7 +5559,7 @@ uint32_t return_0_stub_1041a81a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a81e(void)
+uint32_t smc_return_0_stub_1041a81e(void)
 
 {
   return 0;
@@ -5617,7 +5572,7 @@ uint32_t return_0_stub_1041a81e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a822(void)
+uint32_t smc_return_0_stub_1041a822(void)
 
 {
   return 0;
@@ -5630,7 +5585,7 @@ uint32_t return_0_stub_1041a822(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a826(void)
+uint32_t smc_return_0_stub_1041a826(void)
 
 {
   return 0;
@@ -5643,7 +5598,7 @@ uint32_t return_0_stub_1041a826(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a82a(void)
+uint32_t smc_return_0_stub_1041a82a(void)
 
 {
   return 0;
@@ -5656,7 +5611,7 @@ uint32_t return_0_stub_1041a82a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a82e(void)
+uint32_t smc_return_1_stub_1041a82e(void)
 
 {
   return 1;
@@ -5669,7 +5624,7 @@ uint32_t return_1_stub_1041a82e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a832(void)
+uint32_t smc_return_1_stub_1041a832(void)
 
 {
   return 1;
@@ -5682,7 +5637,7 @@ uint32_t return_1_stub_1041a832(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a836(void)
+uint32_t smc_return_1_stub_1041a836(void)
 
 {
   return 1;
@@ -5695,7 +5650,7 @@ uint32_t return_1_stub_1041a836(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a83a(void)
+uint32_t smc_return_1_stub_1041a83a(void)
 
 {
   return 1;
@@ -5708,7 +5663,7 @@ uint32_t return_1_stub_1041a83a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_2_stub_1041a83e(void)
+uint32_t smc_return_2_stub_1041a83e(void)
 
 {
   return 2;
@@ -5721,7 +5676,7 @@ uint32_t return_2_stub_1041a83e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a842(void)
+uint32_t smc_return_0_stub_1041a842(void)
 
 {
   return 0;
@@ -5734,7 +5689,7 @@ uint32_t return_0_stub_1041a842(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a846(void)
+uint32_t smc_return_0_stub_1041a846(void)
 
 {
   return 0;
@@ -5747,7 +5702,7 @@ uint32_t return_0_stub_1041a846(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a84a(void)
+uint32_t smc_return_0_stub_1041a84a(void)
 
 {
   return 0;
@@ -5760,7 +5715,7 @@ uint32_t return_0_stub_1041a84a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a84e(void)
+uint32_t smc_return_0_stub_1041a84e(void)
 
 {
   return 0;
@@ -5773,7 +5728,7 @@ uint32_t return_0_stub_1041a84e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a852(void)
+uint32_t smc_return_0_stub_1041a852(void)
 
 {
   return 0;
@@ -5786,7 +5741,7 @@ uint32_t return_0_stub_1041a852(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a856(void)
+uint32_t smc_return_0_stub_1041a856(void)
 
 {
   return 0;
@@ -5799,7 +5754,7 @@ uint32_t return_0_stub_1041a856(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a85a(void)
+uint32_t smc_return_0_stub_1041a85a(void)
 
 {
   return 0;
@@ -5812,7 +5767,7 @@ uint32_t return_0_stub_1041a85a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a85e(void)
+uint32_t smc_return_0_stub_1041a85e(void)
 
 {
   return 0;
@@ -5825,7 +5780,7 @@ uint32_t return_0_stub_1041a85e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a862(void)
+uint32_t smc_return_0_stub_1041a862(void)
 
 {
   return 0;
@@ -5838,7 +5793,7 @@ uint32_t return_0_stub_1041a862(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a866(void)
+uint32_t smc_return_0_stub_1041a866(void)
 
 {
   return 0;
@@ -5851,7 +5806,7 @@ uint32_t return_0_stub_1041a866(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a86a(void)
+uint32_t smc_return_1_stub_1041a86a(void)
 
 {
   return 1;
@@ -5864,7 +5819,7 @@ uint32_t return_1_stub_1041a86a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a86e(void)
+uint32_t smc_return_0_stub_1041a86e(void)
 
 {
   return 0;
@@ -5877,7 +5832,7 @@ uint32_t return_0_stub_1041a86e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a872(void)
+uint32_t smc_return_0_stub_1041a872(void)
 
 {
   return 0;
@@ -5890,7 +5845,7 @@ uint32_t return_0_stub_1041a872(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a876(void)
+uint32_t smc_return_0_stub_1041a876(void)
 
 {
   return 0;
@@ -5903,7 +5858,7 @@ uint32_t return_0_stub_1041a876(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a87a(void)
+uint32_t smc_return_0_stub_1041a87a(void)
 
 {
   return 0;
@@ -5916,7 +5871,7 @@ uint32_t return_0_stub_1041a87a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a87e(void)
+uint32_t smc_return_0_stub_1041a87e(void)
 
 {
   return 0;
@@ -5929,7 +5884,7 @@ uint32_t return_0_stub_1041a87e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a882(void)
+uint32_t smc_return_0_stub_1041a882(void)
 
 {
   return 0;
@@ -5942,7 +5897,7 @@ uint32_t return_0_stub_1041a882(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a886(void)
+uint32_t smc_return_0_stub_1041a886(void)
 
 {
   return 0;
@@ -5955,7 +5910,7 @@ uint32_t return_0_stub_1041a886(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a88a(void)
+uint32_t smc_return_0_stub_1041a88a(void)
 
 {
   return 0;
@@ -5968,7 +5923,7 @@ uint32_t return_0_stub_1041a88a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a88e(void)
+uint32_t smc_return_0_stub_1041a88e(void)
 
 {
   return 0;
@@ -5981,7 +5936,7 @@ uint32_t return_0_stub_1041a88e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a892(void)
+uint32_t smc_return_0_stub_1041a892(void)
 
 {
   return 0;
@@ -5994,7 +5949,7 @@ uint32_t return_0_stub_1041a892(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a896(void)
+uint32_t smc_return_0_stub_1041a896(void)
 
 {
   return 0;
@@ -6007,7 +5962,7 @@ uint32_t return_0_stub_1041a896(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a89a(void)
+uint32_t smc_return_0_stub_1041a89a(void)
 
 {
   return 0;
@@ -6020,7 +5975,7 @@ uint32_t return_0_stub_1041a89a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a89e(void)
+uint32_t smc_return_0_stub_1041a89e(void)
 
 {
   return 0;
@@ -6033,7 +5988,7 @@ uint32_t return_0_stub_1041a89e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8a2(void)
+uint32_t smc_return_0_stub_1041a8a2(void)
 
 {
   return 0;
@@ -6046,7 +6001,7 @@ uint32_t return_0_stub_1041a8a2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8a6(void)
+uint32_t smc_return_0_stub_1041a8a6(void)
 
 {
   return 0;
@@ -6059,7 +6014,7 @@ uint32_t return_0_stub_1041a8a6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8aa(void)
+uint32_t smc_return_0_stub_1041a8aa(void)
 
 {
   return 0;
@@ -6072,7 +6027,7 @@ uint32_t return_0_stub_1041a8aa(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8ae(void)
+uint32_t smc_return_0_stub_1041a8ae(void)
 
 {
   return 0;
@@ -6085,7 +6040,7 @@ uint32_t return_0_stub_1041a8ae(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a8b2(void)
+uint32_t smc_return_1_stub_1041a8b2(void)
 
 {
   return 1;
@@ -6098,7 +6053,7 @@ uint32_t return_1_stub_1041a8b2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8b6(void)
+uint32_t smc_return_0_stub_1041a8b6(void)
 
 {
   return 0;
@@ -6111,7 +6066,7 @@ uint32_t return_0_stub_1041a8b6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a8ba(void)
+uint32_t smc_return_1_stub_1041a8ba(void)
 
 {
   return 1;
@@ -6124,7 +6079,7 @@ uint32_t return_1_stub_1041a8ba(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8be(void)
+uint32_t smc_return_0_stub_1041a8be(void)
 
 {
   return 0;
@@ -6137,7 +6092,7 @@ uint32_t return_0_stub_1041a8be(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8c2(void)
+uint32_t smc_return_0_stub_1041a8c2(void)
 
 {
   return 0;
@@ -6150,7 +6105,7 @@ uint32_t return_0_stub_1041a8c2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a8c6(void)
+uint32_t smc_return_1_stub_1041a8c6(void)
 
 {
   return 1;
@@ -6163,7 +6118,7 @@ uint32_t return_1_stub_1041a8c6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8ca(void)
+uint32_t smc_return_0_stub_1041a8ca(void)
 
 {
   return 0;
@@ -6176,7 +6131,7 @@ uint32_t return_0_stub_1041a8ca(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8ce(void)
+uint32_t smc_return_0_stub_1041a8ce(void)
 
 {
   return 0;
@@ -6189,7 +6144,7 @@ uint32_t return_0_stub_1041a8ce(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8d2(void)
+uint32_t smc_return_0_stub_1041a8d2(void)
 
 {
   return 0;
@@ -6202,7 +6157,7 @@ uint32_t return_0_stub_1041a8d2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8d6(void)
+uint32_t smc_return_0_stub_1041a8d6(void)
 
 {
   return 0;
@@ -6215,7 +6170,7 @@ uint32_t return_0_stub_1041a8d6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8da(void)
+uint32_t smc_return_0_stub_1041a8da(void)
 
 {
   return 0;
@@ -6228,7 +6183,7 @@ uint32_t return_0_stub_1041a8da(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8de(void)
+uint32_t smc_return_0_stub_1041a8de(void)
 
 {
   return 0;
@@ -6241,7 +6196,7 @@ uint32_t return_0_stub_1041a8de(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8e2(void)
+uint32_t smc_return_0_stub_1041a8e2(void)
 
 {
   return 0;
@@ -6254,7 +6209,7 @@ uint32_t return_0_stub_1041a8e2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8e6(void)
+uint32_t smc_return_0_stub_1041a8e6(void)
 
 {
   return 0;
@@ -6267,7 +6222,7 @@ uint32_t return_0_stub_1041a8e6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8ea(void)
+uint32_t smc_return_0_stub_1041a8ea(void)
 
 {
   return 0;
@@ -6280,7 +6235,7 @@ uint32_t return_0_stub_1041a8ea(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8ee(void)
+uint32_t smc_return_0_stub_1041a8ee(void)
 
 {
   return 0;
@@ -6293,7 +6248,7 @@ uint32_t return_0_stub_1041a8ee(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8f2(void)
+uint32_t smc_return_0_stub_1041a8f2(void)
 
 {
   return 0;
@@ -6306,7 +6261,7 @@ uint32_t return_0_stub_1041a8f2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8f6(void)
+uint32_t smc_return_0_stub_1041a8f6(void)
 
 {
   return 0;
@@ -6319,7 +6274,7 @@ uint32_t return_0_stub_1041a8f6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8fa(void)
+uint32_t smc_return_0_stub_1041a8fa(void)
 
 {
   return 0;
@@ -6332,7 +6287,7 @@ uint32_t return_0_stub_1041a8fa(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a8fe(void)
+uint32_t smc_return_0_stub_1041a8fe(void)
 
 {
   return 0;
@@ -6345,7 +6300,7 @@ uint32_t return_0_stub_1041a8fe(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a902(void)
+uint32_t smc_return_0_stub_1041a902(void)
 
 {
   return 0;
@@ -6358,7 +6313,7 @@ uint32_t return_0_stub_1041a902(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a906(void)
+uint32_t smc_return_0_stub_1041a906(void)
 
 {
   return 0;
@@ -6371,7 +6326,7 @@ uint32_t return_0_stub_1041a906(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a90a(void)
+uint32_t smc_return_0_stub_1041a90a(void)
 
 {
   return 0;
@@ -6384,7 +6339,7 @@ uint32_t return_0_stub_1041a90a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a90e(void)
+uint32_t smc_return_0_stub_1041a90e(void)
 
 {
   return 0;
@@ -6397,7 +6352,7 @@ uint32_t return_0_stub_1041a90e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a912(void)
+uint32_t smc_return_0_stub_1041a912(void)
 
 {
   return 0;
@@ -6410,7 +6365,7 @@ uint32_t return_0_stub_1041a912(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a916(void)
+uint32_t smc_return_0_stub_1041a916(void)
 
 {
   return 0;
@@ -6423,7 +6378,7 @@ uint32_t return_0_stub_1041a916(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a91a(void)
+uint32_t smc_return_0_stub_1041a91a(void)
 
 {
   return 0;
@@ -6436,7 +6391,7 @@ uint32_t return_0_stub_1041a91a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a91e(void)
+uint32_t smc_return_0_stub_1041a91e(void)
 
 {
   return 0;
@@ -6449,7 +6404,7 @@ uint32_t return_0_stub_1041a91e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a922(void)
+uint32_t smc_return_0_stub_1041a922(void)
 
 {
   return 0;
@@ -6462,7 +6417,7 @@ uint32_t return_0_stub_1041a922(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a926(void)
+uint32_t smc_return_0_stub_1041a926(void)
 
 {
   return 0;
@@ -6475,7 +6430,7 @@ uint32_t return_0_stub_1041a926(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a92a(void)
+uint32_t smc_return_0_stub_1041a92a(void)
 
 {
   return 0;
@@ -6488,7 +6443,7 @@ uint32_t return_0_stub_1041a92a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a92e(void)
+uint32_t smc_return_0_stub_1041a92e(void)
 
 {
   return 0;
@@ -6501,7 +6456,7 @@ uint32_t return_0_stub_1041a92e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a932(void)
+uint32_t smc_return_1_stub_1041a932(void)
 
 {
   return 1;
@@ -6514,7 +6469,7 @@ uint32_t return_1_stub_1041a932(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a936(void)
+uint32_t smc_return_0_stub_1041a936(void)
 
 {
   return 0;
@@ -6527,7 +6482,7 @@ uint32_t return_0_stub_1041a936(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a93a(void)
+uint32_t smc_return_0_stub_1041a93a(void)
 
 {
   return 0;
@@ -6540,7 +6495,7 @@ uint32_t return_0_stub_1041a93a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a93e(void)
+uint32_t smc_return_0_stub_1041a93e(void)
 
 {
   return 0;
@@ -6553,7 +6508,7 @@ uint32_t return_0_stub_1041a93e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a942(void)
+uint32_t smc_return_0_stub_1041a942(void)
 
 {
   return 0;
@@ -6566,7 +6521,7 @@ uint32_t return_0_stub_1041a942(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a946(void)
+uint32_t smc_return_0_stub_1041a946(void)
 
 {
   return 0;
@@ -6579,7 +6534,7 @@ uint32_t return_0_stub_1041a946(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a94a(void)
+uint32_t smc_return_0_stub_1041a94a(void)
 
 {
   return 0;
@@ -6592,7 +6547,7 @@ uint32_t return_0_stub_1041a94a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041a94e(void)
+uint32_t smc_return_1_stub_1041a94e(void)
 
 {
   return 1;
@@ -6605,7 +6560,7 @@ uint32_t return_1_stub_1041a94e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a952(void)
+uint32_t smc_return_0_stub_1041a952(void)
 
 {
   return 0;
@@ -6618,7 +6573,7 @@ uint32_t return_0_stub_1041a952(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041a956(void)
+uint32_t smc_return_0_stub_1041a956(void)
 
 {
   return 0;
@@ -6638,7 +6593,7 @@ uint32_t return_0_stub_1041a956(void)
  *   handled elsewhere.
  * @end */
 
-void alloc_and_zero_struct_1041a95a(uint32_t *param_1)
+void smc_alloc_and_zero_struct_1041a95a(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
@@ -6660,7 +6615,7 @@ void alloc_and_zero_struct_1041a95a(uint32_t *param_1)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void free_heap_block_if_flagged_1041a992(void *param_1,uint param_2)
+void smc_free_heap_block_if_flagged_1041a992(void *param_1,uint param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {
@@ -6679,7 +6634,7 @@ void free_heap_block_if_flagged_1041a992(void *param_1,uint param_2)
  *   VERIFIED: stores vtable 0x1059c7b8 to *this; heap_free(this) under (param_2 & 1)
  * @end */
 
-void cls_1059c7b8_delete(cls_1059e2e0 *param_1,uint param_2)
+void smc_cls_1059c7b8_delete(cls_1059e2e0 *param_1,uint param_2)
 
 {
   if (param_1 != (cls_1059e2e0 *)0x0) {
@@ -6698,7 +6653,7 @@ void cls_1059c7b8_delete(cls_1059e2e0 *param_1,uint param_2)
  * unit: 097_display_spi_state (unit names are model-proposed)
  * @end */
 
-void free_object_if_flag_set_1041a9ec(int param_1,uint param_2)
+void smc_free_object_if_flag_set_1041a9ec(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (*(uint32_t *)(param_1 + 8) = 0x1059c950/*ROM*/, (param_2 & 1) != 0)) {
@@ -6720,7 +6675,7 @@ void free_object_if_flag_set_1041a9ec(int param_1,uint param_2)
  *   freeing a heap block. No camera-specific behavior is evident from the code or callees.
  * @end */
 
-void store_vtable_and_free_if_flagged_1041aa0e(uint32_t *param_1,uint param_2)
+void smc_store_vtable_and_free_if_flagged_1041aa0e(uint32_t *param_1,uint param_2)
 
 {
   if ((param_1 != (uint32_t *)0x0) && (*param_1 = 0x1059c960/*ROM*/, (param_2 & 1) != 0)) {
@@ -6736,7 +6691,7 @@ void store_vtable_and_free_if_flagged_1041aa0e(uint32_t *param_1,uint param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa2e(void)
+uint32_t smc_return_0_stub_1041aa2e(void)
 
 {
   return 0;
@@ -6749,7 +6704,7 @@ uint32_t return_0_stub_1041aa2e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa32(void)
+uint32_t smc_return_0_stub_1041aa32(void)
 
 {
   return 0;
@@ -6762,7 +6717,7 @@ uint32_t return_0_stub_1041aa32(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa36(void)
+uint32_t smc_return_0_stub_1041aa36(void)
 
 {
   return 0;
@@ -6775,7 +6730,7 @@ uint32_t return_0_stub_1041aa36(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa3a(void)
+uint32_t smc_return_0_stub_1041aa3a(void)
 
 {
   return 0;
@@ -6788,7 +6743,7 @@ uint32_t return_0_stub_1041aa3a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa3e(void)
+uint32_t smc_return_0_stub_1041aa3e(void)
 
 {
   return 0;
@@ -6801,7 +6756,7 @@ uint32_t return_0_stub_1041aa3e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041aa42(void)
+uint32_t smc_return_1_stub_1041aa42(void)
 
 {
   return 1;
@@ -6814,7 +6769,7 @@ uint32_t return_1_stub_1041aa42(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041aa46(void)
+uint32_t smc_return_1_stub_1041aa46(void)
 
 {
   return 1;
@@ -6827,7 +6782,7 @@ uint32_t return_1_stub_1041aa46(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041aa4a(void)
+uint32_t smc_return_1_stub_1041aa4a(void)
 
 {
   return 1;
@@ -6840,7 +6795,7 @@ uint32_t return_1_stub_1041aa4a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041aa4e(void)
+uint32_t smc_return_1_stub_1041aa4e(void)
 
 {
   return 1;
@@ -6853,7 +6808,7 @@ uint32_t return_1_stub_1041aa4e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_2_stub_1041aa52(void)
+uint32_t smc_return_2_stub_1041aa52(void)
 
 {
   return 2;
@@ -6866,7 +6821,7 @@ uint32_t return_2_stub_1041aa52(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa56(void)
+uint32_t smc_return_0_stub_1041aa56(void)
 
 {
   return 0;
@@ -6879,7 +6834,7 @@ uint32_t return_0_stub_1041aa56(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa5a(void)
+uint32_t smc_return_0_stub_1041aa5a(void)
 
 {
   return 0;
@@ -6892,7 +6847,7 @@ uint32_t return_0_stub_1041aa5a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa5e(void)
+uint32_t smc_return_0_stub_1041aa5e(void)
 
 {
   return 0;
@@ -6905,7 +6860,7 @@ uint32_t return_0_stub_1041aa5e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa62(void)
+uint32_t smc_return_0_stub_1041aa62(void)
 
 {
   return 0;
@@ -6918,7 +6873,7 @@ uint32_t return_0_stub_1041aa62(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa66(void)
+uint32_t smc_return_0_stub_1041aa66(void)
 
 {
   return 0;
@@ -6931,7 +6886,7 @@ uint32_t return_0_stub_1041aa66(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa6a(void)
+uint32_t smc_return_0_stub_1041aa6a(void)
 
 {
   return 0;
@@ -6944,7 +6899,7 @@ uint32_t return_0_stub_1041aa6a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa6e(void)
+uint32_t smc_return_0_stub_1041aa6e(void)
 
 {
   return 0;
@@ -6957,7 +6912,7 @@ uint32_t return_0_stub_1041aa6e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa72(void)
+uint32_t smc_return_0_stub_1041aa72(void)
 
 {
   return 0;
@@ -6970,7 +6925,7 @@ uint32_t return_0_stub_1041aa72(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa76(void)
+uint32_t smc_return_0_stub_1041aa76(void)
 
 {
   return 0;
@@ -6983,7 +6938,7 @@ uint32_t return_0_stub_1041aa76(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa7a(void)
+uint32_t smc_return_0_stub_1041aa7a(void)
 
 {
   return 0;
@@ -6996,7 +6951,7 @@ uint32_t return_0_stub_1041aa7a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041aa7e(void)
+uint32_t smc_return_1_stub_1041aa7e(void)
 
 {
   return 1;
@@ -7009,7 +6964,7 @@ uint32_t return_1_stub_1041aa7e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa82(void)
+uint32_t smc_return_0_stub_1041aa82(void)
 
 {
   return 0;
@@ -7022,7 +6977,7 @@ uint32_t return_0_stub_1041aa82(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa86(void)
+uint32_t smc_return_0_stub_1041aa86(void)
 
 {
   return 0;
@@ -7035,7 +6990,7 @@ uint32_t return_0_stub_1041aa86(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa8a(void)
+uint32_t smc_return_0_stub_1041aa8a(void)
 
 {
   return 0;
@@ -7048,7 +7003,7 @@ uint32_t return_0_stub_1041aa8a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa8e(void)
+uint32_t smc_return_0_stub_1041aa8e(void)
 
 {
   return 0;
@@ -7061,7 +7016,7 @@ uint32_t return_0_stub_1041aa8e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa92(void)
+uint32_t smc_return_0_stub_1041aa92(void)
 
 {
   return 0;
@@ -7074,7 +7029,7 @@ uint32_t return_0_stub_1041aa92(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa96(void)
+uint32_t smc_return_0_stub_1041aa96(void)
 
 {
   return 0;
@@ -7087,7 +7042,7 @@ uint32_t return_0_stub_1041aa96(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa9a(void)
+uint32_t smc_return_0_stub_1041aa9a(void)
 
 {
   return 0;
@@ -7100,7 +7055,7 @@ uint32_t return_0_stub_1041aa9a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aa9e(void)
+uint32_t smc_return_0_stub_1041aa9e(void)
 
 {
   return 0;
@@ -7113,7 +7068,7 @@ uint32_t return_0_stub_1041aa9e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaa2(void)
+uint32_t smc_return_0_stub_1041aaa2(void)
 
 {
   return 0;
@@ -7126,7 +7081,7 @@ uint32_t return_0_stub_1041aaa2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaa6(void)
+uint32_t smc_return_0_stub_1041aaa6(void)
 
 {
   return 0;
@@ -7139,7 +7094,7 @@ uint32_t return_0_stub_1041aaa6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaaa(void)
+uint32_t smc_return_0_stub_1041aaaa(void)
 
 {
   return 0;
@@ -7152,7 +7107,7 @@ uint32_t return_0_stub_1041aaaa(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaae(void)
+uint32_t smc_return_0_stub_1041aaae(void)
 
 {
   return 0;
@@ -7165,7 +7120,7 @@ uint32_t return_0_stub_1041aaae(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aab2(void)
+uint32_t smc_return_0_stub_1041aab2(void)
 
 {
   return 0;
@@ -7178,7 +7133,7 @@ uint32_t return_0_stub_1041aab2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aab6(void)
+uint32_t smc_return_0_stub_1041aab6(void)
 
 {
   return 0;
@@ -7191,7 +7146,7 @@ uint32_t return_0_stub_1041aab6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaba(void)
+uint32_t smc_return_0_stub_1041aaba(void)
 
 {
   return 0;
@@ -7204,7 +7159,7 @@ uint32_t return_0_stub_1041aaba(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aabe(void)
+uint32_t smc_return_0_stub_1041aabe(void)
 
 {
   return 0;
@@ -7217,7 +7172,7 @@ uint32_t return_0_stub_1041aabe(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aac2(void)
+uint32_t smc_return_0_stub_1041aac2(void)
 
 {
   return 0;
@@ -7230,7 +7185,7 @@ uint32_t return_0_stub_1041aac2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041aac6(void)
+uint32_t smc_return_1_stub_1041aac6(void)
 
 {
   return 1;
@@ -7243,7 +7198,7 @@ uint32_t return_1_stub_1041aac6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaca(void)
+uint32_t smc_return_0_stub_1041aaca(void)
 
 {
   return 0;
@@ -7256,7 +7211,7 @@ uint32_t return_0_stub_1041aaca(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041aace(void)
+uint32_t smc_return_1_stub_1041aace(void)
 
 {
   return 1;
@@ -7269,7 +7224,7 @@ uint32_t return_1_stub_1041aace(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aad2(void)
+uint32_t smc_return_0_stub_1041aad2(void)
 
 {
   return 0;
@@ -7282,7 +7237,7 @@ uint32_t return_0_stub_1041aad2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aad6(void)
+uint32_t smc_return_0_stub_1041aad6(void)
 
 {
   return 0;
@@ -7295,7 +7250,7 @@ uint32_t return_0_stub_1041aad6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041aada(void)
+uint32_t smc_return_1_stub_1041aada(void)
 
 {
   return 1;
@@ -7308,7 +7263,7 @@ uint32_t return_1_stub_1041aada(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aade(void)
+uint32_t smc_return_0_stub_1041aade(void)
 
 {
   return 0;
@@ -7321,7 +7276,7 @@ uint32_t return_0_stub_1041aade(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aae2(void)
+uint32_t smc_return_0_stub_1041aae2(void)
 
 {
   return 0;
@@ -7334,7 +7289,7 @@ uint32_t return_0_stub_1041aae2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aae6(void)
+uint32_t smc_return_0_stub_1041aae6(void)
 
 {
   return 0;
@@ -7347,7 +7302,7 @@ uint32_t return_0_stub_1041aae6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaea(void)
+uint32_t smc_return_0_stub_1041aaea(void)
 
 {
   return 0;
@@ -7360,7 +7315,7 @@ uint32_t return_0_stub_1041aaea(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaee(void)
+uint32_t smc_return_0_stub_1041aaee(void)
 
 {
   return 0;
@@ -7373,7 +7328,7 @@ uint32_t return_0_stub_1041aaee(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaf2(void)
+uint32_t smc_return_0_stub_1041aaf2(void)
 
 {
   return 0;
@@ -7386,7 +7341,7 @@ uint32_t return_0_stub_1041aaf2(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aaf6(void)
+uint32_t smc_return_0_stub_1041aaf6(void)
 
 {
   return 0;
@@ -7399,7 +7354,7 @@ uint32_t return_0_stub_1041aaf6(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aafa(void)
+uint32_t smc_return_0_stub_1041aafa(void)
 
 {
   return 0;
@@ -7412,7 +7367,7 @@ uint32_t return_0_stub_1041aafa(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041aafe(void)
+uint32_t smc_return_0_stub_1041aafe(void)
 
 {
   return 0;
@@ -7425,7 +7380,7 @@ uint32_t return_0_stub_1041aafe(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab02(void)
+uint32_t smc_return_0_stub_1041ab02(void)
 
 {
   return 0;
@@ -7438,7 +7393,7 @@ uint32_t return_0_stub_1041ab02(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab06(void)
+uint32_t smc_return_0_stub_1041ab06(void)
 
 {
   return 0;
@@ -7451,7 +7406,7 @@ uint32_t return_0_stub_1041ab06(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab0a(void)
+uint32_t smc_return_0_stub_1041ab0a(void)
 
 {
   return 0;
@@ -7464,7 +7419,7 @@ uint32_t return_0_stub_1041ab0a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab0e(void)
+uint32_t smc_return_0_stub_1041ab0e(void)
 
 {
   return 0;
@@ -7477,7 +7432,7 @@ uint32_t return_0_stub_1041ab0e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab12(void)
+uint32_t smc_return_0_stub_1041ab12(void)
 
 {
   return 0;
@@ -7490,7 +7445,7 @@ uint32_t return_0_stub_1041ab12(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab16(void)
+uint32_t smc_return_0_stub_1041ab16(void)
 
 {
   return 0;
@@ -7503,7 +7458,7 @@ uint32_t return_0_stub_1041ab16(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab1a(void)
+uint32_t smc_return_0_stub_1041ab1a(void)
 
 {
   return 0;
@@ -7516,7 +7471,7 @@ uint32_t return_0_stub_1041ab1a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab1e(void)
+uint32_t smc_return_0_stub_1041ab1e(void)
 
 {
   return 0;
@@ -7529,7 +7484,7 @@ uint32_t return_0_stub_1041ab1e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab22(void)
+uint32_t smc_return_0_stub_1041ab22(void)
 
 {
   return 0;
@@ -7542,7 +7497,7 @@ uint32_t return_0_stub_1041ab22(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab26(void)
+uint32_t smc_return_0_stub_1041ab26(void)
 
 {
   return 0;
@@ -7555,7 +7510,7 @@ uint32_t return_0_stub_1041ab26(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab2a(void)
+uint32_t smc_return_0_stub_1041ab2a(void)
 
 {
   return 0;
@@ -7568,7 +7523,7 @@ uint32_t return_0_stub_1041ab2a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab2e(void)
+uint32_t smc_return_0_stub_1041ab2e(void)
 
 {
   return 0;
@@ -7581,7 +7536,7 @@ uint32_t return_0_stub_1041ab2e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab32(void)
+uint32_t smc_return_0_stub_1041ab32(void)
 
 {
   return 0;
@@ -7594,7 +7549,7 @@ uint32_t return_0_stub_1041ab32(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab36(void)
+uint32_t smc_return_0_stub_1041ab36(void)
 
 {
   return 0;
@@ -7607,7 +7562,7 @@ uint32_t return_0_stub_1041ab36(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab3a(void)
+uint32_t smc_return_0_stub_1041ab3a(void)
 
 {
   return 0;
@@ -7620,7 +7575,7 @@ uint32_t return_0_stub_1041ab3a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab3e(void)
+uint32_t smc_return_0_stub_1041ab3e(void)
 
 {
   return 0;
@@ -7633,7 +7588,7 @@ uint32_t return_0_stub_1041ab3e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab42(void)
+uint32_t smc_return_0_stub_1041ab42(void)
 
 {
   return 0;
@@ -7646,7 +7601,7 @@ uint32_t return_0_stub_1041ab42(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041ab46(void)
+uint32_t smc_return_1_stub_1041ab46(void)
 
 {
   return 1;
@@ -7659,7 +7614,7 @@ uint32_t return_1_stub_1041ab46(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab4a(void)
+uint32_t smc_return_0_stub_1041ab4a(void)
 
 {
   return 0;
@@ -7672,7 +7627,7 @@ uint32_t return_0_stub_1041ab4a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab4e(void)
+uint32_t smc_return_0_stub_1041ab4e(void)
 
 {
   return 0;
@@ -7685,7 +7640,7 @@ uint32_t return_0_stub_1041ab4e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab52(void)
+uint32_t smc_return_0_stub_1041ab52(void)
 
 {
   return 0;
@@ -7698,7 +7653,7 @@ uint32_t return_0_stub_1041ab52(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab56(void)
+uint32_t smc_return_0_stub_1041ab56(void)
 
 {
   return 0;
@@ -7711,7 +7666,7 @@ uint32_t return_0_stub_1041ab56(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab5a(void)
+uint32_t smc_return_0_stub_1041ab5a(void)
 
 {
   return 0;
@@ -7724,7 +7679,7 @@ uint32_t return_0_stub_1041ab5a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab5e(void)
+uint32_t smc_return_0_stub_1041ab5e(void)
 
 {
   return 0;
@@ -7737,7 +7692,7 @@ uint32_t return_0_stub_1041ab5e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1041ab62(void)
+uint32_t smc_return_1_stub_1041ab62(void)
 
 {
   return 1;
@@ -7750,7 +7705,7 @@ uint32_t return_1_stub_1041ab62(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab66(void)
+uint32_t smc_return_0_stub_1041ab66(void)
 
 {
   return 0;
@@ -7763,7 +7718,7 @@ uint32_t return_0_stub_1041ab66(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_1041ab6a(void)
+uint32_t smc_return_0_stub_1041ab6a(void)
 
 {
   return 0;

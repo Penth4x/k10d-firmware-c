@@ -14,12 +14,13 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctrl.h"
 
 uint32_t call_helper_with_offset_0x38_104e8f66(int param_1)
 
 {
   uint32_t uVar1;
   
-  uVar1 = release_mode_entry_objects(*(uint32_t *)(param_1 + 0x38),0xffffffff,1);
+  uVar1 = smc_release_mode_entries(*(uint32_t *)(param_1 + 0x38),0xffffffff,1);
   return uVar1;
 }

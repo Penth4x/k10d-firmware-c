@@ -14,6 +14,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctrl.h"
 #include "rtos_event_flag.h"
 #include "img_proc_subsys_mgr.h"
 #include "rtos_msg_task.h"
@@ -69,7 +70,7 @@ uint32_t dispatch_lens_comm_command(cls_105c1610 *param_1,uint32_t param_2,int p
       }
       iVar11 = param_1->field_0x38;
       uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-      iVar11 = wait_for_sensor_ready_and_trigger(iVar11,uVar4);
+      iVar11 = smc_wait_sensor_and_trigger(iVar11,uVar4);
       if (iVar11 == 0) {
         return 0x82;
       }
@@ -331,7 +332,7 @@ LAB_104e8244:
     uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar11 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
     uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 2);
-    iVar6 = store_and_call_helper(iVar6,uVar4,iVar11,(short)uVar9);
+    iVar6 = smc_store_and_call_helper(iVar6,uVar4,iVar11,(short)uVar9);
     iVar11 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
     iVar11 = *(int *)(iVar11 + 0x78);
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0xe);
@@ -358,7 +359,7 @@ LAB_104e8244:
     *(bool *)(iVar6 + 0x1576) = iVar11 != 0;
     break;
   case '\x06':
-    invoke_virtual_method_on_object_10419afe(param_1->field_0x38,&_cfg_20.uStack_20);
+    smc_invoke_virtual_method_on_object_10419afe(param_1->field_0x38,&_cfg_20.uStack_20);
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 3);
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), _cfg_20.uStack_20, 0);
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), _cfg_20.uStack_1c, 1);
@@ -369,13 +370,13 @@ LAB_104e8244:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     iVar11 = param_1->field_0x38;
     uVar4 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    invoke_virtual_method_on_object_10419b48(iVar11,uVar4);
+    smc_invoke_virtual_method_on_object_10419b48(iVar11,uVar4);
     break;
   case '\b':
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 2);
-    uVar4 = invoke_virtual_slot_10_10419b66(param_1->field_0x38);
+    uVar4 = smc_invoke_virtual_slot_10_10419b66(param_1->field_0x38);
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), uVar4, 0);
-    iVar11 = check_virtual_slot_15_result(param_1->field_0x38);
+    iVar11 = smc_check_virtual_slot_15_result(param_1->field_0x38);
     uVar7 = (uint)(iVar11 != 0);
 LAB_104e8dbe:
     iVar11 = 1;
@@ -456,7 +457,7 @@ LAB_104e8dbe:
     auStack_38[3] = 0;
     auStack_38[4] = 0;
     uStack_24 = 0;
-    copy_six_fields_from_struct(param_1->field_0x38,&auStack_38[0]);
+    smc_copy_six_fields_from_struct(param_1->field_0x38,&auStack_38[0]);
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 6);
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), auStack_38[0], 0);
     settings_snap_set_word((SettingsSnapshot *)(uintptr_t)(param_3), auStack_38[1], 1);

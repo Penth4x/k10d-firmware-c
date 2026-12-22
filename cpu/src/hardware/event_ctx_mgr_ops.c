@@ -2,6 +2,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctrl.h"
 #include "mode_state_ops.h"
 #include "ae_register_writer_ops.h"
 #include "event_ctx_mgr_ops.h"
@@ -890,7 +891,7 @@ code_r0x104326a8:
   if (iVar2 != 2) {
     write_field_at_offset_0x5c(*(uint32_t *)((int)param_1 + 0x30),1);
     uVar4 = app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),2);
-    init_system_if_flag_set(uVar4,0);
+    smc_init_system_if_flagged(uVar4,0);
   }
   if ((((*(char *)((int)param_1 + 0x2c) == '\0') &&
        (iVar2 = check_setting_0x9e_enabled(*(uint32_t *)((int)param_1 + 0x30)), iVar2 != 0)) && (iVar1 != 1)) &&

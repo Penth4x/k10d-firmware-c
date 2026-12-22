@@ -1,6 +1,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctrl.h"
 #include "object_base.h"
 #include "img_proc_subsys_mgr.h"
 #include "mode_ctrl_subsys_mgr.h"
@@ -75,7 +76,7 @@ void mode_ctrl_subsys_mgr_init(ModeCtrlSubsysMgr *self)
     ctrl = (cls_1059c10c *)heap_alloc((void *)0x15d4);
     self->mode_ctrl = ctrl;
     if (ctrl != (cls_1059c10c *)0) {
-        cls_1059c10c_new(ctrl);
+        smc_new((ShootingModeCtrl *)(void *)ctrl);
         ctrl->field_0x4c = *(uint32_t *)(ev_disp + 0x6c);
         *(void **)((uint8_t *)self->mode_ctrl + 0x50) = pipe_mgr->pipeline_ctrl;
         *(void **)((uint8_t *)self->mode_ctrl + 0x54) = pipe_mgr->buf_pool;

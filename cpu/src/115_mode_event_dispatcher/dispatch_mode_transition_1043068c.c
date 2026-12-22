@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "shooting_mode_ctrl.h"
 #include "event_context_ops.h"
 #include "mode_state_ops.h"
 #include "event_ctx_mgr_ops.h"
@@ -36,7 +37,7 @@ uint32_t dispatch_mode_transition_1043068c(void *param_1,int *param_2)
   }
   iVar1 = check_object_state_and_invoke_slot(*(uint32_t *)((int)param_1 + 0x30),param_2);
   if (iVar1 != 0) {
-    invoke_virtual_if_flag_clear((uint32_t)app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),2));
+    smc_invoke_virtual_if_flag_clear((uint32_t)app_mode_activate(*(uint32_t *)((int)param_1 + 0x38),2));
   }
   iVar2 = ecm_check_two_conditions_on_object(param_1);
   if (iVar2 != 0) goto LAB_10430930;

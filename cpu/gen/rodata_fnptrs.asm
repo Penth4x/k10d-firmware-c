@@ -5696,23 +5696,23 @@
 	.SECTION	FP_1059c00c, CONST, LOCATE=0x1059c00c
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059c130, CONST, LOCATE=0x1059c130
-	.DATA.L	_empty_stub_104130a4
+	.DATA.L	_smc_empty_stub_104130a4
 	.SECTION	FP_1059c138, CONST, LOCATE=0x1059c138
-	.DATA.L	_return_1_stub_104136cc
+	.DATA.L	_smc_return_1_stub_104136cc
 	.SECTION	FP_1059c140, CONST, LOCATE=0x1059c140
-	.DATA.L	_poll_input_and_update_state
+	.DATA.L	_smc_poll_input
 	.SECTION	FP_1059c148, CONST, LOCATE=0x1059c148
-	.DATA.L	_check_status_flag_condition
+	.DATA.L	_smc_check_status
 	.SECTION	FP_1059c150, CONST, LOCATE=0x1059c150
 	.DATA.L	_loop_virtual_ops_on_object
 	.SECTION	FP_1059c158, CONST, LOCATE=0x1059c158
-	.DATA.L	_empty_noop_function_104139c4
+	.DATA.L	_smc_empty_noop_function_104139c4
 	.SECTION	FP_1059c160, CONST, LOCATE=0x1059c160
-	.DATA.L	_call_helper_with_flag_one_104139c6
+	.DATA.L	_smc_trigger_flag_one
 	.SECTION	FP_1059c168, CONST, LOCATE=0x1059c168
-	.DATA.L	_empty_stub_104139d0
+	.DATA.L	_smc_empty_stub_104139d0
 	.SECTION	FP_1059c170, CONST, LOCATE=0x1059c170
-	.DATA.L	_run_mode_event_loop
+	.DATA.L	_smc_run_event_loop
 	.SECTION	FP_1059c178, CONST, LOCATE=0x1059c178
 	.DATA.L	_apex_return_0_stub_10412a38
 	.SECTION	FP_1059c180, CONST, LOCATE=0x1059c180
@@ -5726,25 +5726,25 @@
 	.SECTION	FP_1059c1a0, CONST, LOCATE=0x1059c1a0
 	.DATA.L	_apex_empty_stub_10412a44
 	.SECTION	FP_1059c1a8, CONST, LOCATE=0x1059c1a8
-	.DATA.L	_return_0_stub_104130a6
+	.DATA.L	_smc_return_0_stub_104130a6
 	.SECTION	FP_1059c1b0, CONST, LOCATE=0x1059c1b0
-	.DATA.L	_dispatch_event_by_id_104130aa
+	.DATA.L	_smc_dispatch_event
 	.SECTION	FP_1059c1b8, CONST, LOCATE=0x1059c1b8
-	.DATA.L	_return_1_stub_10413562
+	.DATA.L	_smc_return_1_stub_10413562
 	.SECTION	FP_1059c1c0, CONST, LOCATE=0x1059c1c0
-	.DATA.L	_mode_nav_request
+	.DATA.L	_smc_mode_nav_request
 	.SECTION	FP_1059c1c8, CONST, LOCATE=0x1059c1c8
-	.DATA.L	_set_flag_and_init_object
+	.DATA.L	_smc_set_flag_and_init
 	.SECTION	FP_1059c1d8, CONST, LOCATE=0x1059c1d8
-	.DATA.L	_cls_1059c10c_delete
+	.DATA.L	_smc_delete
 	.SECTION	FP_1059c1e0, CONST, LOCATE=0x1059c1e0
-	.DATA.L	_return_1_stub_10413562
+	.DATA.L	_smc_return_1_stub_10413562
 	.SECTION	FP_1059c1e8, CONST, LOCATE=0x1059c1e8
-	.DATA.L	_mode_nav_request
+	.DATA.L	_smc_mode_nav_request
 	.SECTION	FP_1059c1f8, CONST, LOCATE=0x1059c1f8
-	.DATA.L	_cls_1059c10c_delete
+	.DATA.L	_smc_delete
 	.SECTION	FP_1059c200, CONST, LOCATE=0x1059c200
-	.DATA.L	_set_flag_and_init_object
+	.DATA.L	_smc_set_flag_and_init
 	.SECTION	FP_1059c208, CONST, LOCATE=0x1059c208
 	.DATA.L	_efs_empty_stub_10427c70
 	.SECTION	FP_1059c210, CONST, LOCATE=0x1059c210
@@ -5752,17 +5752,17 @@
 	.SECTION	FP_1059c218, CONST, LOCATE=0x1059c218
 	.DATA.L	_efs_empty_stub_10427c74
 	.SECTION	FP_1059c228, CONST, LOCATE=0x1059c228
-	.DATA.L	_cls_1059c10c_delete
+	.DATA.L	_smc_delete
 	.SECTION	FP_1059c230, CONST, LOCATE=0x1059c230
 	.DATA.L	_loop_virtual_ops_on_object
 	.SECTION	FP_1059c240, CONST, LOCATE=0x1059c240
-	.DATA.L	_cls_1059c10c_delete
+	.DATA.L	_smc_delete
 	.SECTION	FP_1059c248, CONST, LOCATE=0x1059c248
-	.DATA.L	_return_1_stub_104136cc
+	.DATA.L	_smc_return_1_stub_104136cc
 	.SECTION	FP_1059c250, CONST, LOCATE=0x1059c250
-	.DATA.L	_poll_input_and_update_state
+	.DATA.L	_smc_poll_input
 	.SECTION	FP_1059c260, CONST, LOCATE=0x1059c260
-	.DATA.L	_cls_1059c10c_delete
+	.DATA.L	_smc_delete
 	.SECTION	FP_1059c268, CONST, LOCATE=0x1059c268
 	.DATA.L	_apex_return_0_stub_10412a38
 	.SECTION	FP_1059c270, CONST, LOCATE=0x1059c270
@@ -5776,19 +5776,19 @@
 	.SECTION	FP_1059c290, CONST, LOCATE=0x1059c290
 	.DATA.L	_apex_empty_stub_10412a44
 	.SECTION	FP_1059c2a0, CONST, LOCATE=0x1059c2a0
-	.DATA.L	_cls_1059c10c_delete
+	.DATA.L	_smc_delete
 	.SECTION	FP_1059c2a8, CONST, LOCATE=0x1059c2a8
-	.DATA.L	_dispatch_event_by_id_104130aa
+	.DATA.L	_smc_dispatch_event
 	.SECTION	FP_1059c2b8, CONST, LOCATE=0x1059c2b8
-	.DATA.L	_cls_1059c10c_delete
+	.DATA.L	_smc_delete
 	.SECTION	FP_1059c2c0, CONST, LOCATE=0x1059c2c0
-	.DATA.L	_return_0_stub_104130a6
+	.DATA.L	_smc_return_0_stub_104130a6
 	.SECTION	FP_1059c2c8, CONST, LOCATE=0x1059c2c8
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_1059c2d0, CONST, LOCATE=0x1059c2d0
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059c450, CONST, LOCATE=0x1059c450
-	.DATA.L	_cls_1059c2d4_delete
+	.DATA.L	_smc_cls_1059c2d4_delete
 	.SECTION	FP_1059c458, CONST, LOCATE=0x1059c458
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059c460, CONST, LOCATE=0x1059c460
@@ -5796,171 +5796,171 @@
 	.SECTION	FP_1059c468, CONST, LOCATE=0x1059c468
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059c478, CONST, LOCATE=0x1059c478
-	.DATA.L	_free_object_if_flag_set_1041a7d8
+	.DATA.L	_smc_free_object_if_flag_set_1041a7d8
 	.SECTION	FP_1059c488, CONST, LOCATE=0x1059c488
-	.DATA.L	_store_vtable_and_free_if_flagged_1041a7fa
+	.DATA.L	_smc_store_vtable_and_free_if_flagged_1041a7fa
 	.SECTION	FP_1059c490, CONST, LOCATE=0x1059c490
-	.DATA.L	_return_0_stub_1041a81a
+	.DATA.L	_smc_return_0_stub_1041a81a
 	.SECTION	FP_1059c498, CONST, LOCATE=0x1059c498
-	.DATA.L	_return_0_stub_1041a81e
+	.DATA.L	_smc_return_0_stub_1041a81e
 	.SECTION	FP_1059c4a0, CONST, LOCATE=0x1059c4a0
-	.DATA.L	_return_0_stub_1041a822
+	.DATA.L	_smc_return_0_stub_1041a822
 	.SECTION	FP_1059c4a8, CONST, LOCATE=0x1059c4a8
-	.DATA.L	_return_0_stub_1041a826
+	.DATA.L	_smc_return_0_stub_1041a826
 	.SECTION	FP_1059c4b0, CONST, LOCATE=0x1059c4b0
-	.DATA.L	_return_0_stub_1041a82a
+	.DATA.L	_smc_return_0_stub_1041a82a
 	.SECTION	FP_1059c4b8, CONST, LOCATE=0x1059c4b8
-	.DATA.L	_return_1_stub_1041a82e
+	.DATA.L	_smc_return_1_stub_1041a82e
 	.SECTION	FP_1059c4c0, CONST, LOCATE=0x1059c4c0
-	.DATA.L	_return_1_stub_1041a832
+	.DATA.L	_smc_return_1_stub_1041a832
 	.SECTION	FP_1059c4c8, CONST, LOCATE=0x1059c4c8
-	.DATA.L	_return_1_stub_1041a836
+	.DATA.L	_smc_return_1_stub_1041a836
 	.SECTION	FP_1059c4d0, CONST, LOCATE=0x1059c4d0
-	.DATA.L	_return_1_stub_1041a83a
+	.DATA.L	_smc_return_1_stub_1041a83a
 	.SECTION	FP_1059c4d8, CONST, LOCATE=0x1059c4d8
-	.DATA.L	_return_2_stub_1041a83e
+	.DATA.L	_smc_return_2_stub_1041a83e
 	.SECTION	FP_1059c4e0, CONST, LOCATE=0x1059c4e0
-	.DATA.L	_return_0_stub_1041a842
+	.DATA.L	_smc_return_0_stub_1041a842
 	.SECTION	FP_1059c4e8, CONST, LOCATE=0x1059c4e8
-	.DATA.L	_return_0_stub_1041a846
+	.DATA.L	_smc_return_0_stub_1041a846
 	.SECTION	FP_1059c4f0, CONST, LOCATE=0x1059c4f0
-	.DATA.L	_return_0_stub_1041a84a
+	.DATA.L	_smc_return_0_stub_1041a84a
 	.SECTION	FP_1059c4f8, CONST, LOCATE=0x1059c4f8
-	.DATA.L	_return_0_stub_1041a84e
+	.DATA.L	_smc_return_0_stub_1041a84e
 	.SECTION	FP_1059c500, CONST, LOCATE=0x1059c500
-	.DATA.L	_return_0_stub_1041a852
+	.DATA.L	_smc_return_0_stub_1041a852
 	.SECTION	FP_1059c508, CONST, LOCATE=0x1059c508
-	.DATA.L	_return_0_stub_1041a856
+	.DATA.L	_smc_return_0_stub_1041a856
 	.SECTION	FP_1059c510, CONST, LOCATE=0x1059c510
-	.DATA.L	_return_0_stub_1041a85a
+	.DATA.L	_smc_return_0_stub_1041a85a
 	.SECTION	FP_1059c518, CONST, LOCATE=0x1059c518
-	.DATA.L	_return_0_stub_1041a85e
+	.DATA.L	_smc_return_0_stub_1041a85e
 	.SECTION	FP_1059c520, CONST, LOCATE=0x1059c520
-	.DATA.L	_return_0_stub_1041a862
+	.DATA.L	_smc_return_0_stub_1041a862
 	.SECTION	FP_1059c528, CONST, LOCATE=0x1059c528
-	.DATA.L	_return_0_stub_1041a866
+	.DATA.L	_smc_return_0_stub_1041a866
 	.SECTION	FP_1059c530, CONST, LOCATE=0x1059c530
-	.DATA.L	_return_1_stub_1041a86a
+	.DATA.L	_smc_return_1_stub_1041a86a
 	.SECTION	FP_1059c538, CONST, LOCATE=0x1059c538
-	.DATA.L	_return_0_stub_1041a86e
+	.DATA.L	_smc_return_0_stub_1041a86e
 	.SECTION	FP_1059c540, CONST, LOCATE=0x1059c540
-	.DATA.L	_return_0_stub_1041a872
+	.DATA.L	_smc_return_0_stub_1041a872
 	.SECTION	FP_1059c548, CONST, LOCATE=0x1059c548
-	.DATA.L	_return_0_stub_1041a876
+	.DATA.L	_smc_return_0_stub_1041a876
 	.SECTION	FP_1059c550, CONST, LOCATE=0x1059c550
-	.DATA.L	_return_0_stub_1041a87a
+	.DATA.L	_smc_return_0_stub_1041a87a
 	.SECTION	FP_1059c558, CONST, LOCATE=0x1059c558
-	.DATA.L	_return_0_stub_1041a87e
+	.DATA.L	_smc_return_0_stub_1041a87e
 	.SECTION	FP_1059c560, CONST, LOCATE=0x1059c560
-	.DATA.L	_return_0_stub_1041a882
+	.DATA.L	_smc_return_0_stub_1041a882
 	.SECTION	FP_1059c568, CONST, LOCATE=0x1059c568
-	.DATA.L	_return_0_stub_1041a886
+	.DATA.L	_smc_return_0_stub_1041a886
 	.SECTION	FP_1059c570, CONST, LOCATE=0x1059c570
-	.DATA.L	_return_0_stub_1041a88a
+	.DATA.L	_smc_return_0_stub_1041a88a
 	.SECTION	FP_1059c578, CONST, LOCATE=0x1059c578
-	.DATA.L	_return_0_stub_1041a88e
+	.DATA.L	_smc_return_0_stub_1041a88e
 	.SECTION	FP_1059c580, CONST, LOCATE=0x1059c580
-	.DATA.L	_return_0_stub_1041a892
+	.DATA.L	_smc_return_0_stub_1041a892
 	.SECTION	FP_1059c588, CONST, LOCATE=0x1059c588
-	.DATA.L	_return_0_stub_1041a896
+	.DATA.L	_smc_return_0_stub_1041a896
 	.SECTION	FP_1059c590, CONST, LOCATE=0x1059c590
-	.DATA.L	_return_0_stub_1041a89a
+	.DATA.L	_smc_return_0_stub_1041a89a
 	.SECTION	FP_1059c598, CONST, LOCATE=0x1059c598
-	.DATA.L	_return_0_stub_1041a89e
+	.DATA.L	_smc_return_0_stub_1041a89e
 	.SECTION	FP_1059c5a0, CONST, LOCATE=0x1059c5a0
-	.DATA.L	_return_0_stub_1041a8a2
+	.DATA.L	_smc_return_0_stub_1041a8a2
 	.SECTION	FP_1059c5a8, CONST, LOCATE=0x1059c5a8
-	.DATA.L	_return_0_stub_1041a8a6
+	.DATA.L	_smc_return_0_stub_1041a8a6
 	.SECTION	FP_1059c5b0, CONST, LOCATE=0x1059c5b0
-	.DATA.L	_return_0_stub_1041a8aa
+	.DATA.L	_smc_return_0_stub_1041a8aa
 	.SECTION	FP_1059c5b8, CONST, LOCATE=0x1059c5b8
-	.DATA.L	_return_0_stub_1041a8ae
+	.DATA.L	_smc_return_0_stub_1041a8ae
 	.SECTION	FP_1059c5c0, CONST, LOCATE=0x1059c5c0
-	.DATA.L	_return_1_stub_1041a8b2
+	.DATA.L	_smc_return_1_stub_1041a8b2
 	.SECTION	FP_1059c5c8, CONST, LOCATE=0x1059c5c8
-	.DATA.L	_return_0_stub_1041a8b6
+	.DATA.L	_smc_return_0_stub_1041a8b6
 	.SECTION	FP_1059c5d0, CONST, LOCATE=0x1059c5d0
-	.DATA.L	_return_1_stub_1041a8ba
+	.DATA.L	_smc_return_1_stub_1041a8ba
 	.SECTION	FP_1059c5d8, CONST, LOCATE=0x1059c5d8
-	.DATA.L	_return_0_stub_1041a8be
+	.DATA.L	_smc_return_0_stub_1041a8be
 	.SECTION	FP_1059c5e0, CONST, LOCATE=0x1059c5e0
-	.DATA.L	_return_0_stub_1041a8c2
+	.DATA.L	_smc_return_0_stub_1041a8c2
 	.SECTION	FP_1059c5e8, CONST, LOCATE=0x1059c5e8
-	.DATA.L	_return_1_stub_1041a8c6
+	.DATA.L	_smc_return_1_stub_1041a8c6
 	.SECTION	FP_1059c5f0, CONST, LOCATE=0x1059c5f0
-	.DATA.L	_return_0_stub_1041a8ca
+	.DATA.L	_smc_return_0_stub_1041a8ca
 	.SECTION	FP_1059c5f8, CONST, LOCATE=0x1059c5f8
-	.DATA.L	_return_0_stub_1041a8ce
+	.DATA.L	_smc_return_0_stub_1041a8ce
 	.SECTION	FP_1059c600, CONST, LOCATE=0x1059c600
-	.DATA.L	_return_0_stub_1041a8d2
+	.DATA.L	_smc_return_0_stub_1041a8d2
 	.SECTION	FP_1059c608, CONST, LOCATE=0x1059c608
-	.DATA.L	_return_0_stub_1041a8d6
+	.DATA.L	_smc_return_0_stub_1041a8d6
 	.SECTION	FP_1059c610, CONST, LOCATE=0x1059c610
-	.DATA.L	_return_0_stub_1041a8da
+	.DATA.L	_smc_return_0_stub_1041a8da
 	.SECTION	FP_1059c618, CONST, LOCATE=0x1059c618
-	.DATA.L	_return_0_stub_1041a8de
+	.DATA.L	_smc_return_0_stub_1041a8de
 	.SECTION	FP_1059c620, CONST, LOCATE=0x1059c620
-	.DATA.L	_return_0_stub_1041a8e2
+	.DATA.L	_smc_return_0_stub_1041a8e2
 	.SECTION	FP_1059c628, CONST, LOCATE=0x1059c628
-	.DATA.L	_return_0_stub_1041a8e6
+	.DATA.L	_smc_return_0_stub_1041a8e6
 	.SECTION	FP_1059c630, CONST, LOCATE=0x1059c630
-	.DATA.L	_return_0_stub_1041a8ea
+	.DATA.L	_smc_return_0_stub_1041a8ea
 	.SECTION	FP_1059c638, CONST, LOCATE=0x1059c638
-	.DATA.L	_return_0_stub_1041a8ee
+	.DATA.L	_smc_return_0_stub_1041a8ee
 	.SECTION	FP_1059c640, CONST, LOCATE=0x1059c640
-	.DATA.L	_return_0_stub_1041a8f2
+	.DATA.L	_smc_return_0_stub_1041a8f2
 	.SECTION	FP_1059c648, CONST, LOCATE=0x1059c648
-	.DATA.L	_return_0_stub_1041a8f6
+	.DATA.L	_smc_return_0_stub_1041a8f6
 	.SECTION	FP_1059c650, CONST, LOCATE=0x1059c650
-	.DATA.L	_return_0_stub_1041a8fa
+	.DATA.L	_smc_return_0_stub_1041a8fa
 	.SECTION	FP_1059c658, CONST, LOCATE=0x1059c658
-	.DATA.L	_return_0_stub_1041a8fe
+	.DATA.L	_smc_return_0_stub_1041a8fe
 	.SECTION	FP_1059c660, CONST, LOCATE=0x1059c660
-	.DATA.L	_return_0_stub_1041a902
+	.DATA.L	_smc_return_0_stub_1041a902
 	.SECTION	FP_1059c668, CONST, LOCATE=0x1059c668
-	.DATA.L	_return_0_stub_1041a906
+	.DATA.L	_smc_return_0_stub_1041a906
 	.SECTION	FP_1059c670, CONST, LOCATE=0x1059c670
-	.DATA.L	_return_0_stub_1041a90a
+	.DATA.L	_smc_return_0_stub_1041a90a
 	.SECTION	FP_1059c678, CONST, LOCATE=0x1059c678
-	.DATA.L	_return_0_stub_1041a90e
+	.DATA.L	_smc_return_0_stub_1041a90e
 	.SECTION	FP_1059c680, CONST, LOCATE=0x1059c680
-	.DATA.L	_return_0_stub_1041a912
+	.DATA.L	_smc_return_0_stub_1041a912
 	.SECTION	FP_1059c688, CONST, LOCATE=0x1059c688
-	.DATA.L	_return_0_stub_1041a916
+	.DATA.L	_smc_return_0_stub_1041a916
 	.SECTION	FP_1059c690, CONST, LOCATE=0x1059c690
-	.DATA.L	_return_0_stub_1041a91a
+	.DATA.L	_smc_return_0_stub_1041a91a
 	.SECTION	FP_1059c698, CONST, LOCATE=0x1059c698
-	.DATA.L	_return_0_stub_1041a91e
+	.DATA.L	_smc_return_0_stub_1041a91e
 	.SECTION	FP_1059c6a0, CONST, LOCATE=0x1059c6a0
-	.DATA.L	_return_0_stub_1041a922
+	.DATA.L	_smc_return_0_stub_1041a922
 	.SECTION	FP_1059c6a8, CONST, LOCATE=0x1059c6a8
-	.DATA.L	_return_0_stub_1041a926
+	.DATA.L	_smc_return_0_stub_1041a926
 	.SECTION	FP_1059c6b0, CONST, LOCATE=0x1059c6b0
-	.DATA.L	_return_0_stub_1041a92a
+	.DATA.L	_smc_return_0_stub_1041a92a
 	.SECTION	FP_1059c6b8, CONST, LOCATE=0x1059c6b8
-	.DATA.L	_return_0_stub_1041a92e
+	.DATA.L	_smc_return_0_stub_1041a92e
 	.SECTION	FP_1059c6c0, CONST, LOCATE=0x1059c6c0
-	.DATA.L	_return_1_stub_1041a932
+	.DATA.L	_smc_return_1_stub_1041a932
 	.SECTION	FP_1059c6c8, CONST, LOCATE=0x1059c6c8
-	.DATA.L	_return_0_stub_1041a936
+	.DATA.L	_smc_return_0_stub_1041a936
 	.SECTION	FP_1059c6d0, CONST, LOCATE=0x1059c6d0
-	.DATA.L	_return_0_stub_1041a93a
+	.DATA.L	_smc_return_0_stub_1041a93a
 	.SECTION	FP_1059c6d8, CONST, LOCATE=0x1059c6d8
-	.DATA.L	_return_0_stub_1041a93e
+	.DATA.L	_smc_return_0_stub_1041a93e
 	.SECTION	FP_1059c6e0, CONST, LOCATE=0x1059c6e0
-	.DATA.L	_return_0_stub_1041a942
+	.DATA.L	_smc_return_0_stub_1041a942
 	.SECTION	FP_1059c6e8, CONST, LOCATE=0x1059c6e8
-	.DATA.L	_return_0_stub_1041a946
+	.DATA.L	_smc_return_0_stub_1041a946
 	.SECTION	FP_1059c6f0, CONST, LOCATE=0x1059c6f0
-	.DATA.L	_return_0_stub_1041a94a
+	.DATA.L	_smc_return_0_stub_1041a94a
 	.SECTION	FP_1059c6f8, CONST, LOCATE=0x1059c6f8
-	.DATA.L	_return_1_stub_1041a94e
+	.DATA.L	_smc_return_1_stub_1041a94e
 	.SECTION	FP_1059c700, CONST, LOCATE=0x1059c700
-	.DATA.L	_return_0_stub_1041a952
+	.DATA.L	_smc_return_0_stub_1041a952
 	.SECTION	FP_1059c708, CONST, LOCATE=0x1059c708
-	.DATA.L	_return_0_stub_1041a956
+	.DATA.L	_smc_return_0_stub_1041a956
 	.SECTION	FP_1059c934, CONST, LOCATE=0x1059c934
-	.DATA.L	_cls_1059c7b8_delete
+	.DATA.L	_smc_cls_1059c7b8_delete
 	.SECTION	FP_1059c93c, CONST, LOCATE=0x1059c93c
 	.DATA.L	_irq_source_slot_dispatch
 	.SECTION	FP_1059c944, CONST, LOCATE=0x1059c944
@@ -5968,169 +5968,169 @@
 	.SECTION	FP_1059c94c, CONST, LOCATE=0x1059c94c
 	.DATA.L	_irq_source_slot_clear_listener
 	.SECTION	FP_1059c95c, CONST, LOCATE=0x1059c95c
-	.DATA.L	_free_object_if_flag_set_1041a9ec
+	.DATA.L	_smc_free_object_if_flag_set_1041a9ec
 	.SECTION	FP_1059c96c, CONST, LOCATE=0x1059c96c
-	.DATA.L	_store_vtable_and_free_if_flagged_1041aa0e
+	.DATA.L	_smc_store_vtable_and_free_if_flagged_1041aa0e
 	.SECTION	FP_1059c974, CONST, LOCATE=0x1059c974
-	.DATA.L	_return_0_stub_1041aa2e
+	.DATA.L	_smc_return_0_stub_1041aa2e
 	.SECTION	FP_1059c97c, CONST, LOCATE=0x1059c97c
-	.DATA.L	_return_0_stub_1041aa32
+	.DATA.L	_smc_return_0_stub_1041aa32
 	.SECTION	FP_1059c984, CONST, LOCATE=0x1059c984
-	.DATA.L	_return_0_stub_1041aa36
+	.DATA.L	_smc_return_0_stub_1041aa36
 	.SECTION	FP_1059c98c, CONST, LOCATE=0x1059c98c
-	.DATA.L	_return_0_stub_1041aa3a
+	.DATA.L	_smc_return_0_stub_1041aa3a
 	.SECTION	FP_1059c994, CONST, LOCATE=0x1059c994
-	.DATA.L	_return_0_stub_1041aa3e
+	.DATA.L	_smc_return_0_stub_1041aa3e
 	.SECTION	FP_1059c99c, CONST, LOCATE=0x1059c99c
-	.DATA.L	_return_1_stub_1041aa42
+	.DATA.L	_smc_return_1_stub_1041aa42
 	.SECTION	FP_1059c9a4, CONST, LOCATE=0x1059c9a4
-	.DATA.L	_return_1_stub_1041aa46
+	.DATA.L	_smc_return_1_stub_1041aa46
 	.SECTION	FP_1059c9ac, CONST, LOCATE=0x1059c9ac
-	.DATA.L	_return_1_stub_1041aa4a
+	.DATA.L	_smc_return_1_stub_1041aa4a
 	.SECTION	FP_1059c9b4, CONST, LOCATE=0x1059c9b4
-	.DATA.L	_return_1_stub_1041aa4e
+	.DATA.L	_smc_return_1_stub_1041aa4e
 	.SECTION	FP_1059c9bc, CONST, LOCATE=0x1059c9bc
-	.DATA.L	_return_2_stub_1041aa52
+	.DATA.L	_smc_return_2_stub_1041aa52
 	.SECTION	FP_1059c9c4, CONST, LOCATE=0x1059c9c4
-	.DATA.L	_return_0_stub_1041aa56
+	.DATA.L	_smc_return_0_stub_1041aa56
 	.SECTION	FP_1059c9cc, CONST, LOCATE=0x1059c9cc
-	.DATA.L	_return_0_stub_1041aa5a
+	.DATA.L	_smc_return_0_stub_1041aa5a
 	.SECTION	FP_1059c9d4, CONST, LOCATE=0x1059c9d4
-	.DATA.L	_return_0_stub_1041aa5e
+	.DATA.L	_smc_return_0_stub_1041aa5e
 	.SECTION	FP_1059c9dc, CONST, LOCATE=0x1059c9dc
-	.DATA.L	_return_0_stub_1041aa62
+	.DATA.L	_smc_return_0_stub_1041aa62
 	.SECTION	FP_1059c9e4, CONST, LOCATE=0x1059c9e4
-	.DATA.L	_return_0_stub_1041aa66
+	.DATA.L	_smc_return_0_stub_1041aa66
 	.SECTION	FP_1059c9ec, CONST, LOCATE=0x1059c9ec
-	.DATA.L	_return_0_stub_1041aa6a
+	.DATA.L	_smc_return_0_stub_1041aa6a
 	.SECTION	FP_1059c9f4, CONST, LOCATE=0x1059c9f4
-	.DATA.L	_return_0_stub_1041aa6e
+	.DATA.L	_smc_return_0_stub_1041aa6e
 	.SECTION	FP_1059c9fc, CONST, LOCATE=0x1059c9fc
-	.DATA.L	_return_0_stub_1041aa72
+	.DATA.L	_smc_return_0_stub_1041aa72
 	.SECTION	FP_1059ca04, CONST, LOCATE=0x1059ca04
-	.DATA.L	_return_0_stub_1041aa76
+	.DATA.L	_smc_return_0_stub_1041aa76
 	.SECTION	FP_1059ca0c, CONST, LOCATE=0x1059ca0c
-	.DATA.L	_return_0_stub_1041aa7a
+	.DATA.L	_smc_return_0_stub_1041aa7a
 	.SECTION	FP_1059ca14, CONST, LOCATE=0x1059ca14
-	.DATA.L	_return_1_stub_1041aa7e
+	.DATA.L	_smc_return_1_stub_1041aa7e
 	.SECTION	FP_1059ca1c, CONST, LOCATE=0x1059ca1c
-	.DATA.L	_return_0_stub_1041aa82
+	.DATA.L	_smc_return_0_stub_1041aa82
 	.SECTION	FP_1059ca24, CONST, LOCATE=0x1059ca24
-	.DATA.L	_return_0_stub_1041aa86
+	.DATA.L	_smc_return_0_stub_1041aa86
 	.SECTION	FP_1059ca2c, CONST, LOCATE=0x1059ca2c
-	.DATA.L	_return_0_stub_1041aa8a
+	.DATA.L	_smc_return_0_stub_1041aa8a
 	.SECTION	FP_1059ca34, CONST, LOCATE=0x1059ca34
-	.DATA.L	_return_0_stub_1041aa8e
+	.DATA.L	_smc_return_0_stub_1041aa8e
 	.SECTION	FP_1059ca3c, CONST, LOCATE=0x1059ca3c
-	.DATA.L	_return_0_stub_1041aa92
+	.DATA.L	_smc_return_0_stub_1041aa92
 	.SECTION	FP_1059ca44, CONST, LOCATE=0x1059ca44
-	.DATA.L	_return_0_stub_1041aa96
+	.DATA.L	_smc_return_0_stub_1041aa96
 	.SECTION	FP_1059ca4c, CONST, LOCATE=0x1059ca4c
-	.DATA.L	_return_0_stub_1041aa9a
+	.DATA.L	_smc_return_0_stub_1041aa9a
 	.SECTION	FP_1059ca54, CONST, LOCATE=0x1059ca54
-	.DATA.L	_return_0_stub_1041aa9e
+	.DATA.L	_smc_return_0_stub_1041aa9e
 	.SECTION	FP_1059ca5c, CONST, LOCATE=0x1059ca5c
-	.DATA.L	_return_0_stub_1041aaa2
+	.DATA.L	_smc_return_0_stub_1041aaa2
 	.SECTION	FP_1059ca64, CONST, LOCATE=0x1059ca64
-	.DATA.L	_return_0_stub_1041aaa6
+	.DATA.L	_smc_return_0_stub_1041aaa6
 	.SECTION	FP_1059ca6c, CONST, LOCATE=0x1059ca6c
-	.DATA.L	_return_0_stub_1041aaaa
+	.DATA.L	_smc_return_0_stub_1041aaaa
 	.SECTION	FP_1059ca74, CONST, LOCATE=0x1059ca74
-	.DATA.L	_return_0_stub_1041aaae
+	.DATA.L	_smc_return_0_stub_1041aaae
 	.SECTION	FP_1059ca7c, CONST, LOCATE=0x1059ca7c
-	.DATA.L	_return_0_stub_1041aab2
+	.DATA.L	_smc_return_0_stub_1041aab2
 	.SECTION	FP_1059ca84, CONST, LOCATE=0x1059ca84
-	.DATA.L	_return_0_stub_1041aab6
+	.DATA.L	_smc_return_0_stub_1041aab6
 	.SECTION	FP_1059ca8c, CONST, LOCATE=0x1059ca8c
-	.DATA.L	_return_0_stub_1041aaba
+	.DATA.L	_smc_return_0_stub_1041aaba
 	.SECTION	FP_1059ca94, CONST, LOCATE=0x1059ca94
-	.DATA.L	_return_0_stub_1041aabe
+	.DATA.L	_smc_return_0_stub_1041aabe
 	.SECTION	FP_1059ca9c, CONST, LOCATE=0x1059ca9c
-	.DATA.L	_return_0_stub_1041aac2
+	.DATA.L	_smc_return_0_stub_1041aac2
 	.SECTION	FP_1059caa4, CONST, LOCATE=0x1059caa4
-	.DATA.L	_return_1_stub_1041aac6
+	.DATA.L	_smc_return_1_stub_1041aac6
 	.SECTION	FP_1059caac, CONST, LOCATE=0x1059caac
-	.DATA.L	_return_0_stub_1041aaca
+	.DATA.L	_smc_return_0_stub_1041aaca
 	.SECTION	FP_1059cab4, CONST, LOCATE=0x1059cab4
-	.DATA.L	_return_1_stub_1041aace
+	.DATA.L	_smc_return_1_stub_1041aace
 	.SECTION	FP_1059cabc, CONST, LOCATE=0x1059cabc
-	.DATA.L	_return_0_stub_1041aad2
+	.DATA.L	_smc_return_0_stub_1041aad2
 	.SECTION	FP_1059cac4, CONST, LOCATE=0x1059cac4
-	.DATA.L	_return_0_stub_1041aad6
+	.DATA.L	_smc_return_0_stub_1041aad6
 	.SECTION	FP_1059cacc, CONST, LOCATE=0x1059cacc
-	.DATA.L	_return_1_stub_1041aada
+	.DATA.L	_smc_return_1_stub_1041aada
 	.SECTION	FP_1059cad4, CONST, LOCATE=0x1059cad4
-	.DATA.L	_return_0_stub_1041aade
+	.DATA.L	_smc_return_0_stub_1041aade
 	.SECTION	FP_1059cadc, CONST, LOCATE=0x1059cadc
-	.DATA.L	_return_0_stub_1041aae2
+	.DATA.L	_smc_return_0_stub_1041aae2
 	.SECTION	FP_1059cae4, CONST, LOCATE=0x1059cae4
-	.DATA.L	_return_0_stub_1041aae6
+	.DATA.L	_smc_return_0_stub_1041aae6
 	.SECTION	FP_1059caec, CONST, LOCATE=0x1059caec
-	.DATA.L	_return_0_stub_1041aaea
+	.DATA.L	_smc_return_0_stub_1041aaea
 	.SECTION	FP_1059caf4, CONST, LOCATE=0x1059caf4
-	.DATA.L	_return_0_stub_1041aaee
+	.DATA.L	_smc_return_0_stub_1041aaee
 	.SECTION	FP_1059cafc, CONST, LOCATE=0x1059cafc
-	.DATA.L	_return_0_stub_1041aaf2
+	.DATA.L	_smc_return_0_stub_1041aaf2
 	.SECTION	FP_1059cb04, CONST, LOCATE=0x1059cb04
-	.DATA.L	_return_0_stub_1041aaf6
+	.DATA.L	_smc_return_0_stub_1041aaf6
 	.SECTION	FP_1059cb0c, CONST, LOCATE=0x1059cb0c
-	.DATA.L	_return_0_stub_1041aafa
+	.DATA.L	_smc_return_0_stub_1041aafa
 	.SECTION	FP_1059cb14, CONST, LOCATE=0x1059cb14
-	.DATA.L	_return_0_stub_1041aafe
+	.DATA.L	_smc_return_0_stub_1041aafe
 	.SECTION	FP_1059cb1c, CONST, LOCATE=0x1059cb1c
-	.DATA.L	_return_0_stub_1041ab02
+	.DATA.L	_smc_return_0_stub_1041ab02
 	.SECTION	FP_1059cb24, CONST, LOCATE=0x1059cb24
-	.DATA.L	_return_0_stub_1041ab06
+	.DATA.L	_smc_return_0_stub_1041ab06
 	.SECTION	FP_1059cb2c, CONST, LOCATE=0x1059cb2c
-	.DATA.L	_return_0_stub_1041ab0a
+	.DATA.L	_smc_return_0_stub_1041ab0a
 	.SECTION	FP_1059cb34, CONST, LOCATE=0x1059cb34
-	.DATA.L	_return_0_stub_1041ab0e
+	.DATA.L	_smc_return_0_stub_1041ab0e
 	.SECTION	FP_1059cb3c, CONST, LOCATE=0x1059cb3c
-	.DATA.L	_return_0_stub_1041ab12
+	.DATA.L	_smc_return_0_stub_1041ab12
 	.SECTION	FP_1059cb44, CONST, LOCATE=0x1059cb44
-	.DATA.L	_return_0_stub_1041ab16
+	.DATA.L	_smc_return_0_stub_1041ab16
 	.SECTION	FP_1059cb4c, CONST, LOCATE=0x1059cb4c
-	.DATA.L	_return_0_stub_1041ab1a
+	.DATA.L	_smc_return_0_stub_1041ab1a
 	.SECTION	FP_1059cb54, CONST, LOCATE=0x1059cb54
-	.DATA.L	_return_0_stub_1041ab1e
+	.DATA.L	_smc_return_0_stub_1041ab1e
 	.SECTION	FP_1059cb5c, CONST, LOCATE=0x1059cb5c
-	.DATA.L	_return_0_stub_1041ab22
+	.DATA.L	_smc_return_0_stub_1041ab22
 	.SECTION	FP_1059cb64, CONST, LOCATE=0x1059cb64
-	.DATA.L	_return_0_stub_1041ab26
+	.DATA.L	_smc_return_0_stub_1041ab26
 	.SECTION	FP_1059cb6c, CONST, LOCATE=0x1059cb6c
-	.DATA.L	_return_0_stub_1041ab2a
+	.DATA.L	_smc_return_0_stub_1041ab2a
 	.SECTION	FP_1059cb74, CONST, LOCATE=0x1059cb74
-	.DATA.L	_return_0_stub_1041ab2e
+	.DATA.L	_smc_return_0_stub_1041ab2e
 	.SECTION	FP_1059cb7c, CONST, LOCATE=0x1059cb7c
-	.DATA.L	_return_0_stub_1041ab32
+	.DATA.L	_smc_return_0_stub_1041ab32
 	.SECTION	FP_1059cb84, CONST, LOCATE=0x1059cb84
-	.DATA.L	_return_0_stub_1041ab36
+	.DATA.L	_smc_return_0_stub_1041ab36
 	.SECTION	FP_1059cb8c, CONST, LOCATE=0x1059cb8c
-	.DATA.L	_return_0_stub_1041ab3a
+	.DATA.L	_smc_return_0_stub_1041ab3a
 	.SECTION	FP_1059cb94, CONST, LOCATE=0x1059cb94
-	.DATA.L	_return_0_stub_1041ab3e
+	.DATA.L	_smc_return_0_stub_1041ab3e
 	.SECTION	FP_1059cb9c, CONST, LOCATE=0x1059cb9c
-	.DATA.L	_return_0_stub_1041ab42
+	.DATA.L	_smc_return_0_stub_1041ab42
 	.SECTION	FP_1059cba4, CONST, LOCATE=0x1059cba4
-	.DATA.L	_return_1_stub_1041ab46
+	.DATA.L	_smc_return_1_stub_1041ab46
 	.SECTION	FP_1059cbac, CONST, LOCATE=0x1059cbac
-	.DATA.L	_return_0_stub_1041ab4a
+	.DATA.L	_smc_return_0_stub_1041ab4a
 	.SECTION	FP_1059cbb4, CONST, LOCATE=0x1059cbb4
-	.DATA.L	_return_0_stub_1041ab4e
+	.DATA.L	_smc_return_0_stub_1041ab4e
 	.SECTION	FP_1059cbbc, CONST, LOCATE=0x1059cbbc
-	.DATA.L	_return_0_stub_1041ab52
+	.DATA.L	_smc_return_0_stub_1041ab52
 	.SECTION	FP_1059cbc4, CONST, LOCATE=0x1059cbc4
-	.DATA.L	_return_0_stub_1041ab56
+	.DATA.L	_smc_return_0_stub_1041ab56
 	.SECTION	FP_1059cbcc, CONST, LOCATE=0x1059cbcc
-	.DATA.L	_return_0_stub_1041ab5a
+	.DATA.L	_smc_return_0_stub_1041ab5a
 	.SECTION	FP_1059cbd4, CONST, LOCATE=0x1059cbd4
-	.DATA.L	_return_0_stub_1041ab5e
+	.DATA.L	_smc_return_0_stub_1041ab5e
 	.SECTION	FP_1059cbdc, CONST, LOCATE=0x1059cbdc
-	.DATA.L	_return_1_stub_1041ab62
+	.DATA.L	_smc_return_1_stub_1041ab62
 	.SECTION	FP_1059cbe4, CONST, LOCATE=0x1059cbe4
-	.DATA.L	_return_0_stub_1041ab66
+	.DATA.L	_smc_return_0_stub_1041ab66
 	.SECTION	FP_1059cbec, CONST, LOCATE=0x1059cbec
-	.DATA.L	_return_0_stub_1041ab6a
+	.DATA.L	_smc_return_0_stub_1041ab6a
 	.SECTION	FP_1059cc24, CONST, LOCATE=0x1059cc24
 	.DATA.L	_playback_disp_state_ctrl_vslot_ret1_1041b00c
 	.SECTION	FP_1059cc2c, CONST, LOCATE=0x1059cc2c

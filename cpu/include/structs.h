@@ -10013,11 +10013,12 @@ typedef struct cls_105c2050 {
   uint32_t field_0xc;
   uint32_t field_0x10;
   uint32_t field_0x14;
+  uint32_t field_0x18;
 } cls_105c2050;
 _Static_assert(offsetof(cls_105c2050, base_1059e490) == 0x0, "cls_105c2050.base_1059e490 offset");
 _Static_assert(offsetof(cls_105c2050, base_1059e478) == 0x4, "cls_105c2050.base_1059e478 offset");
 _Static_assert(offsetof(cls_105c2050, base_1059e458) == 0x8, "cls_105c2050.base_1059e458 offset");
-_Static_assert(sizeof(cls_105c2050) == 0x18, "cls_105c2050 size");
+_Static_assert(sizeof(cls_105c2050) == 0x1c, "cls_105c2050 size");
 
 typedef struct cls_105c20d0 {
   uint32_t field_0x0;
