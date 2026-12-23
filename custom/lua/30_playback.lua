@@ -719,7 +719,7 @@ end
 
 -- ---- Authentic Pentax K10D In-Camera RAW -> JPEG Hardware Development (Lua-Orchestrated!) ----
 -- Loads a 12-bit .DNG/.PEF off SD -> PRIME B2Y (custom WB + Film Recipe) -> HW JPEG -> DCIM!
-local rdev = { row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, msg = '' }
+local rdev = { row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1, msg = '' }
 
 local function find_active_raw_entry()
   local e = shot_lines[shot_sel]
@@ -738,6 +738,9 @@ local function run_raw_develop()
   end
   local sz_tbl = { {3872, 2592, '10M'}, {3008, 2000, '6M'}, {1824, 1216, '2M'} }
   local res = sz_tbl[rdev.sz_i] or sz_tbl[1]
+  local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
+  local out_w = res[1]
+  local out_h = m42_cfg.desq_h(res[2], desq_idx)
   local rr  = recipes[rdev.rec_i] or recipes[1]
   local ex  = cam.raw_exif(entry.path) or {}
 
@@ -748,16 +751,21 @@ local function run_raw_develop()
   cam.prime_set_chroma(true, rr.chr)
   ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm })
   if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'B2Y ERR: ' .. tostring(err); return false end
+  if desq_idx > 0 then
+    ok, _, err = cam.prime_desqueeze(desq_idx)
+    if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'Desq ERR: ' .. tostring(err); return false end
+  end
   local raw_len
-  ok, raw_len, err = cam.prime_jpeg_encode({ w = res[1], h = res[2], quality = rdev.q_i - 1 })
+  ok, raw_len, err = cam.prime_jpeg_encode({ w = out_w, h = out_h, quality = rdev.q_i - 1 })
   if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'JPEG ERR: ' .. tostring(err); return false end
+  local dq_tag = (desq_idx > 0) and (' ' .. (lab_desq[rdev.desq_i] or '')) or ''
   local jpath, jsz
   ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
-    w = res[1], h = res[2],
+    w = out_w, h = out_h,
     iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
     fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
     focal_mm = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 58,
-    desc = 'RAW Dev: ' .. rr.name .. ' (' .. entry.name .. ')',
+    desc = string.sub('RAW Dev: ' .. rr.name .. dq_tag .. ' (' .. entry.name .. ')', 1, 63),
   })
   apply_recipe_hw()
   cam.sd_led(false)
@@ -765,7 +773,7 @@ local function run_raw_develop()
   cam.prime_decode_last_layer_a()
   load_shot_log()
   local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
-  rdev.msg = string.format('Developed %s (%s, %s) [%s]', nm, res[3], fmt_bytes(jsz), rr.name)
+  rdev.msg = string.format('Developed %s (%dx%d, %s) [%s]', nm, out_w, out_h, fmt_bytes(jsz), rr.name)
   return true
 end
 
@@ -775,28 +783,34 @@ local function draw_raw_dev()
   local src_lbl = entry and entry.name or '(no RAW)'
   chrome.header('IN-CAMERA RAW DEVELOP', src_lbl, T.pro, T.value)
   chrome.body(T.pro)
-  local sz_names = { '10M (3872x2592)', '6M (3008x2000)', '2M (1824x1216)' }
+  local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
+  local sz_names = {
+    string.format('10M (3872x%d)', m42_cfg.desq_h(2592, desq_idx)),
+    string.format('6M (3008x%d)',  m42_cfg.desq_h(2000, desq_idx)),
+    string.format('2M (1824x%d)',  m42_cfg.desq_h(1216, desq_idx)),
+  }
   local q_names  = { '*** Best', '** Better', '* Good' }
   local rows = {
     { lbl = 'Film Recipe',     val = (recipes[rdev.rec_i] or recipes[1]).name },
     { lbl = 'White Balance',   val = fn_items.left.vals[rdev.wb_i] or 'AWB' },
     { lbl = 'Output Size',     val = sz_names[rdev.sz_i] or sz_names[1] },
     { lbl = 'JPEG Quality',    val = q_names[rdev.q_i] or q_names[1] },
+    { lbl = 'Anamorphic',      val = lab_desq[rdev.desq_i] or '1.00x' },
     { lbl = 'Develop & Save',  val = 'Develop to JPEG ->' },
   }
   for i, r in ipairs(rows) do
-    local y = 80 + (i - 1) * 52
+    local y = 76 + (i - 1) * 46
     local sel = (i == rdev.row)
-    ui.box(24, y, 592, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(r.lbl, 38, y + 12, sel and T.sel_fg or T.text, 16)
-    local vtxt = (sel and i < 5) and ('< ' .. r.val .. ' >') or r.val
-    ui.label(vtxt, 268, y + 12, sel and T.white or (i == 5 and T.info or T.value), 16)
+    ui.box(24, y, 592, 40, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(r.lbl, 38, y + 10, sel and T.sel_fg or T.text, 16)
+    local vtxt = (sel and i < 6) and ('< ' .. r.val .. ' >') or r.val
+    ui.label(vtxt, 268, y + 10, sel and T.white or (i == 6 and T.info or T.value), 16)
   end
-  ui.box(24, 352, 592, 56, T.card, (rdev.msg ~= '') and T.ok or T.border_hi, 6, 1)
+  ui.box(24, 358, 592, 52, T.card, (rdev.msg ~= '') and T.ok or T.border_hi, 6, 1)
   if rdev.msg ~= '' then
-    ui.label(string.sub(rdev.msg, 1, 70), 38, 372, T.ok, 14)
+    ui.label(string.sub(rdev.msg, 1, 70), 38, 376, T.ok, 14)
   else
-    ui.label('Develops 12-bit RAW with selected recipe & WB -> saves JPEG to DCIM', 38, 372, T.info, 14)
+    ui.label('Develops 12-bit RAW with recipe, WB & desqueeze -> saves JPEG', 38, 376, T.info, 14)
   end
   chrome.footer('U/D: Setting  |  L/R/Dial: Adjust  |  OK: Develop RAW  |  MENU: ' .. tr('back'))
   ui.render()

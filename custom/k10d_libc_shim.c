@@ -228,6 +228,225 @@ float strtof(const char *nptr, char **endptr) {
 double strtod(const char *nptr, char **endptr) { return (double)strtof(nptr, endptr); }
 int abs(int x) { return x < 0 ? -x : x; }
 
+/* ---- FR30 libgcc single-precision IEEE-754 soft-float + 64-bit int div/mod ----
+ * gnu-compat/softfloat_bridge.c bridges double (df) helpers only; Lua 5.4 (LUA_32BITS)
+ * and LVGL emit single-precision (sf) and 64-bit div/mod libgcc calls. Bridge them to
+ * the stock-verified gnu-compat/runtime/ieee754_softfloat.c implementations so ZERO
+ * runtime helpers are ever stubbed! */
+extern uint32_t soft_float_add(uint32_t a, uint32_t b);
+extern uint32_t soft_float_subtract(uint32_t a, uint32_t b);
+extern uint32_t soft_float_multiply(uint32_t a, uint32_t b);
+extern uint32_t soft_float_divide(uint32_t a, uint32_t b);
+extern uint64_t soft_float_compare(uint32_t a, uint32_t b);
+extern int32_t  soft_float_to_int(uint32_t a);
+extern uint32_t soft_double_to_float(uint32_t ah, uint32_t al);
+extern uint64_t soft_int_to_double(int32_t i);
+extern uint64_t soft_uint_to_double(uint32_t u);
+extern int32_t  soft_double_compare4(uint32_t ah, uint32_t al, uint32_t bh, uint32_t bl);
+
+static inline uint32_t k10d_f32_bits(float f) { union { float f; uint32_t u; } x; x.f = f; return x.u; }
+static inline float    k10d_f32_from(uint32_t u) { union { float f; uint32_t u; } x; x.u = u; return x.f; }
+static inline uint64_t k10d_f64_bits(double d) { union { double d; uint64_t u; } x; x.d = d; return x.u; }
+static inline int k10d_is_nan_f(uint32_t u) { return ((u >> 23) & 0xffu) == 0xffu && (u & 0x7fffffu) != 0u; }
+static inline int k10d_is_nan_d(uint32_t h, uint32_t l) { return ((h >> 20) & 0x7ffu) == 0x7ffu && (((h & 0xfffffu) | l) != 0u); }
+
+float __addsf3(float a, float b) { return k10d_f32_from(soft_float_add(k10d_f32_bits(a), k10d_f32_bits(b))); }
+float __subsf3(float a, float b) { return k10d_f32_from(soft_float_subtract(k10d_f32_bits(a), k10d_f32_bits(b))); }
+float __mulsf3(float a, float b) { return k10d_f32_from(soft_float_multiply(k10d_f32_bits(a), k10d_f32_bits(b))); }
+float __divsf3(float a, float b) { return k10d_f32_from(soft_float_divide(k10d_f32_bits(a), k10d_f32_bits(b))); }
+float __truncdfsf2(double a) {
+    uint64_t u = k10d_f64_bits(a);
+    return k10d_f32_from(soft_double_to_float((uint32_t)(u >> 32), (uint32_t)u));
+}
+int __fixsfsi(float a) { return (int)soft_float_to_int(k10d_f32_bits(a)); }
+unsigned int __fixunssfsi(float a) {
+    uint32_t u = k10d_f32_bits(a);
+    if (u & 0x80000000u) return 0u;
+    int32_t exp = (int32_t)((u >> 23) & 0xffu) - 127;
+    if (exp < 0) return 0u;
+    if (exp >= 32) return 0xffffffffu;
+    uint32_t mant = ((u & 0x7fffffu) << 8) | 0x80000000u;
+    return mant >> (31 - exp);
+}
+unsigned int __fixunsdfsi(double a) {
+    uint64_t u = k10d_f64_bits(a);
+    uint32_t ah = (uint32_t)(u >> 32), al = (uint32_t)u;
+    if (ah & 0x80000000u) return 0u;
+    int32_t exp = (int32_t)((ah >> 20) & 0x7ffu) - 1023;
+    if (exp < 0) return 0u;
+    if (exp >= 32) return 0xffffffffu;
+    uint32_t mant = ((ah & 0xfffffu) << 11) | (al >> 21) | 0x80000000u;
+    return mant >> (31 - exp);
+}
+float __floatsisf(int i) {
+    uint64_t d = soft_int_to_double((int32_t)i);
+    return k10d_f32_from(soft_double_to_float((uint32_t)(d >> 32), (uint32_t)d));
+}
+float __floatunsisf(unsigned int u) {
+    uint64_t d = soft_uint_to_double((uint32_t)u);
+    return k10d_f32_from(soft_double_to_float((uint32_t)(d >> 32), (uint32_t)d));
+}
+float __floatundisf(unsigned long long u) {
+    if (u == 0ULL) return k10d_f32_from(0u);
+    int msb = 63;
+    while (msb > 0 && ((u >> msb) & 1ULL) == 0ULL) msb--;
+    uint32_t exp = (uint32_t)(msb + 127);
+    uint32_t mant;
+    if (msb <= 23) {
+        mant = ((uint32_t)(u << (23 - msb))) & 0x7fffffu;
+    } else {
+        int sh = msb - 23;
+        uint32_t q = (uint32_t)(u >> sh);
+        uint64_t rem = u & ((1ULL << sh) - 1ULL);
+        uint64_t half = 1ULL << (sh - 1);
+        if (rem > half || (rem == half && (q & 1u))) {
+            q++;
+            if (q == 0x1000000u) { q >>= 1; exp++; }
+        }
+        mant = q & 0x7fffffu;
+    }
+    return k10d_f32_from((exp << 23) | mant);
+}
+float __floatdisf(long long i) {
+    if (i >= 0) return __floatundisf((unsigned long long)i);
+    unsigned long long u = (unsigned long long)(-(i + 1LL)) + 1ULL;
+    return k10d_f32_from(k10d_f32_bits(__floatundisf(u)) | 0x80000000u);
+}
+
+int __unordsf2(float a, float b) {
+    return (k10d_is_nan_f(k10d_f32_bits(a)) || k10d_is_nan_f(k10d_f32_bits(b))) ? 1 : 0;
+}
+int __eqsf2(float a, float b) {
+    uint32_t ua = k10d_f32_bits(a), ub = k10d_f32_bits(b);
+    if (k10d_is_nan_f(ua) || k10d_is_nan_f(ub)) return 1;
+    return (int)(uint32_t)soft_float_compare(ua, ub);
+}
+int __nesf2(float a, float b) { return __eqsf2(a, b); }
+int __ltsf2(float a, float b) {
+    uint32_t ua = k10d_f32_bits(a), ub = k10d_f32_bits(b);
+    if (k10d_is_nan_f(ua) || k10d_is_nan_f(ub)) return 1;
+    return (int)(uint32_t)soft_float_compare(ua, ub);
+}
+int __lesf2(float a, float b) { return __ltsf2(a, b); }
+int __gtsf2(float a, float b) {
+    uint32_t ua = k10d_f32_bits(a), ub = k10d_f32_bits(b);
+    if (k10d_is_nan_f(ua) || k10d_is_nan_f(ub)) return -1;
+    return (int)(uint32_t)soft_float_compare(ua, ub);
+}
+int __gesf2(float a, float b) { return __gtsf2(a, b); }
+
+int __unorddf2(double a, double b) {
+    uint64_t ua = k10d_f64_bits(a), ub = k10d_f64_bits(b);
+    return (k10d_is_nan_d((uint32_t)(ua >> 32), (uint32_t)ua) ||
+            k10d_is_nan_d((uint32_t)(ub >> 32), (uint32_t)ub)) ? 1 : 0;
+}
+int __eqdf2(double a, double b) {
+    uint64_t ua = k10d_f64_bits(a), ub = k10d_f64_bits(b);
+    uint32_t ah = (uint32_t)(ua >> 32), al = (uint32_t)ua;
+    uint32_t bh = (uint32_t)(ub >> 32), bl = (uint32_t)ub;
+    if (k10d_is_nan_d(ah, al) || k10d_is_nan_d(bh, bl)) return 1;
+    return (int)soft_double_compare4(ah, al, bh, bl);
+}
+int __nedf2(double a, double b) { return __eqdf2(a, b); }
+int __ledf2(double a, double b) { return __eqdf2(a, b); }
+int __gedf2(double a, double b) {
+    uint64_t ua = k10d_f64_bits(a), ub = k10d_f64_bits(b);
+    uint32_t ah = (uint32_t)(ua >> 32), al = (uint32_t)ua;
+    uint32_t bh = (uint32_t)(ub >> 32), bl = (uint32_t)ub;
+    if (k10d_is_nan_d(ah, al) || k10d_is_nan_d(bh, bl)) return -1;
+    return (int)soft_double_compare4(ah, al, bh, bl);
+}
+
+/* Exact 64-bit shift helpers (pure 32-bit word ops so GCC never emits recursive shifts) */
+unsigned long long __ashldi3(unsigned long long a, int b) {
+    if (b <= 0) return a;
+    if (b >= 64) return 0ULL;
+    union { unsigned long long u64; struct { uint32_t hi, lo; } w; } x;
+    x.u64 = a;
+    if (b >= 32) {
+        x.w.hi = x.w.lo << (b - 32);
+        x.w.lo = 0u;
+    } else {
+        x.w.hi = (x.w.hi << b) | (x.w.lo >> (32 - b));
+        x.w.lo = x.w.lo << b;
+    }
+    return x.u64;
+}
+unsigned long long __lshrdi3(unsigned long long a, int b) {
+    if (b <= 0) return a;
+    if (b >= 64) return 0ULL;
+    union { unsigned long long u64; struct { uint32_t hi, lo; } w; } x;
+    x.u64 = a;
+    if (b >= 32) {
+        x.w.lo = x.w.hi >> (b - 32);
+        x.w.hi = 0u;
+    } else {
+        x.w.lo = (x.w.lo >> b) | (x.w.hi << (32 - b));
+        x.w.hi = x.w.hi >> b;
+    }
+    return x.u64;
+}
+long long __ashrdi3(long long a, int b) {
+    if (b <= 0) return a;
+    union { long long s64; struct { int32_t hi; uint32_t lo; } w; } x;
+    x.s64 = a;
+    if (b >= 64) {
+        x.w.hi = (x.w.hi < 0) ? -1 : 0;
+        x.w.lo = (uint32_t)x.w.hi;
+    } else if (b >= 32) {
+        x.w.lo = (uint32_t)(x.w.hi >> (b - 32));
+        x.w.hi = (x.w.hi < 0) ? -1 : 0;
+    } else {
+        x.w.lo = (x.w.lo >> b) | ((uint32_t)x.w.hi << (32 - b));
+        x.w.hi = x.w.hi >> b;
+    }
+    return x.s64;
+}
+
+static void k10d_udivmod64(uint64_t n, uint64_t d, uint64_t *q_out, uint64_t *r_out) {
+    if (d == 0ULL) {
+        if (q_out) *q_out = 0xffffffffffffffffULL;
+        if (r_out) *r_out = n;
+        return;
+    }
+    uint64_t q = 0ULL, r = 0ULL;
+    for (int i = 63; i >= 0; i--) {
+        r = (r << 1) | ((n >> i) & 1ULL);
+        if (r >= d) {
+            r -= d;
+            q |= (1ULL << i);
+        }
+    }
+    if (q_out) *q_out = q;
+    if (r_out) *r_out = r;
+}
+unsigned long long __udivdi3(unsigned long long n, unsigned long long d) {
+    uint64_t q = 0ULL;
+    k10d_udivmod64(n, d, &q, NULL);
+    return q;
+}
+unsigned long long __umoddi3(unsigned long long n, unsigned long long d) {
+    uint64_t r = 0ULL;
+    k10d_udivmod64(n, d, NULL, &r);
+    return r;
+}
+long long __divdi3(long long n, long long d) {
+    int neg = 0;
+    uint64_t un = (n < 0) ? (neg ^= 1, (uint64_t)(-(n + 1LL)) + 1ULL) : (uint64_t)n;
+    uint64_t ud = (d < 0) ? (neg ^= 1, (uint64_t)(-(d + 1LL)) + 1ULL) : (uint64_t)d;
+    uint64_t q = 0ULL;
+    k10d_udivmod64(un, ud, &q, NULL);
+    return neg ? -(long long)q : (long long)q;
+}
+long long __moddi3(long long n, long long d) {
+    int neg = (n < 0);
+    uint64_t un = neg ? ((uint64_t)(-(n + 1LL)) + 1ULL) : (uint64_t)n;
+    uint64_t ud = (d < 0) ? ((uint64_t)(-(d + 1LL)) + 1ULL) : (uint64_t)d;
+    uint64_t r = 0ULL;
+    k10d_udivmod64(un, ud, NULL, &r);
+    return neg ? -(long long)r : (long long)r;
+}
+
 /* ---- minimal float math for Lua LUA_32BITS (32-bit float lua_Number) ---- */
 float floorf(float x) {
     if (x != x) return x;

@@ -651,31 +651,12 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     return 1;
 }
 
-/* ---- Hardware JPEG Decode (0x40030000) -> Layer A (640x480 YCbCr 4:2:0) ---- */
-int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
-                                      k10d_exif_info_t *info_out,
-                                      uint8_t hist16_out[16]) {
-    if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_LAYER_A_BASE, info_out)) return 0;
-    k10d_layer_a_snapshot_orig();
-    if (hist16_out) k10d_layer_a_compute_luma_hist(hist16_out);
-    return 1;
-}
-
-void k10d_layer_a_clear_dark(void) {
-    uint8_t *base = (uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
-    memset(base, 14, K10D_FB_CB_OFF);
-    memset(base + K10D_FB_CB_OFF, 128, 0x25800U);
-}
-
-/* Hardware-decode a JPEG into K10D_PLAY_ORIG_BUF and fast-downsample into (dx,dy,dw,dh) on Layer A. */
-int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
-                                    int dx, int dy, int dw, int dh) {
-    if (!k10d_prime_ensure_buffers()) return 0;
-    if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_PLAY_ORIG_BUF, NULL)) return 0;
+/* Blit 640x480 YCbCr420 from K10D_PLAY_ORIG_BUF into a rectangle (dx,dy,dw,dh) on Layer A */
+static void layer_a_blit_from_orig_rect(int dx, int dy, int dw, int dh) {
     dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
     if (dx < 0) dx = 0;
     if (dy < 0) dy = 0;
-    if (dw < 4 || dh < 4) return 0;
+    if (dw < 4 || dh < 4) return;
     if (dx + dw > 640) dw = (640 - dx) & ~1;
     if (dy + dh > 480) dh = (480 - dy) & ~1;
 
@@ -699,9 +680,16 @@ int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
     uint32_t step_y = (480U << 16) / (uint32_t)dh;
     acc = 0U;
     for (int y = 0; y < dh; y++, acc += step_y) {
+        if ((y & 127) == 127 && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
         const uint8_t *srow = src_y + (size_t)(acc >> 16) * 640U;
         uint8_t *drow = dst_y + (size_t)(dy + y) * 640U + dx;
-        for (int x = 0; x < dw; x++) drow[x] = srow[sx_y[x]];
+        if (dw == 640 && dx == 0) {
+            memcpy(drow, srow, 640U);
+        } else {
+            for (int x = 0; x < dw; x++) drow[x] = srow[sx_y[x]];
+        }
     }
     uint32_t step_cy = (240U << 16) / (uint32_t)ch;
     acc = 0U;
@@ -711,12 +699,74 @@ int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
         const uint8_t *scr = src_cr + sy;
         uint8_t *dcb = dst_cb + (size_t)(cy + y) * 320U + cx;
         uint8_t *dcr = dst_cr + (size_t)(cy + y) * 320U + cx;
-        for (int x = 0; x < cw; x++) {
-            uint16_t sx = sx_c[x];
-            dcb[x] = scb[sx];
-            dcr[x] = scr[sx];
+        if (cw == 320 && cx == 0) {
+            memcpy(dcb, scb, 320U);
+            memcpy(dcr, scr, 320U);
+        } else {
+            for (int x = 0; x < cw; x++) {
+                uint16_t sx = sx_c[x];
+                dcb[x] = scb[sx];
+                dcr[x] = scr[sx];
+            }
         }
     }
+}
+
+/* ---- Hardware JPEG Decode (0x40030000) -> Layer A (640x480 YCbCr 4:2:0) ----
+ * Automatically letterboxes wide pixel-desqueezed anamorphic JPEGs (width/height > 1.7)
+ * to preserve true cinema aspect ratio on the 4:3 rear LCD! */
+int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
+                                      k10d_exif_info_t *info_out,
+                                      uint8_t hist16_out[16]) {
+    k10d_exif_info_t probe;
+    k10d_exif_parse(jpg, jpg_len, &probe);
+    int is_wide = (probe.width > 0U && probe.height > 0U &&
+                   (uint32_t)probe.width * 10U > (uint32_t)probe.height * 17U);
+    if (is_wide) {
+        if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_PLAY_ORIG_BUF, info_out)) return 0;
+        int dh = (int)(((uint32_t)640U * probe.height + (probe.width >> 1)) / probe.width) & ~1;
+        if (dh < 120) dh = 120;
+        if (dh > 480) dh = 480;
+        int y0 = ((480 - dh) >> 1) & ~1;
+        k10d_layer_a_clear_dark();
+        layer_a_blit_from_orig_rect(0, y0, 640, dh);
+    } else {
+        if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_LAYER_A_BASE, info_out)) return 0;
+    }
+    k10d_layer_a_snapshot_orig();
+    if (hist16_out) k10d_layer_a_compute_luma_hist(hist16_out);
+    return 1;
+}
+
+void k10d_layer_a_clear_dark(void) {
+    uint8_t *base = (uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    memset(base, 14, K10D_FB_CB_OFF);
+    memset(base + K10D_FB_CB_OFF, 128, 0x25800U);
+}
+
+/* Hardware-decode a JPEG into K10D_PLAY_ORIG_BUF and fast-downsample into (dx,dy,dw,dh) on Layer A. */
+int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
+                                    int dx, int dy, int dw, int dh) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    k10d_exif_info_t info;
+    if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_PLAY_ORIG_BUF, &info)) return 0;
+    dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
+    if (dx < 0) dx = 0;
+    if (dy < 0) dy = 0;
+    if (dw < 4 || dh < 4) return 0;
+    if (dx + dw > 640) dw = (640 - dx) & ~1;
+    if (dy + dh > 480) dh = (480 - dy) & ~1;
+
+    /* Preserve wide cinema aspect ratio inside thumbnail tiles for desqueezed shots */
+    if (info.width > 0U && info.height > 0U &&
+        (uint32_t)info.width * 10U > (uint32_t)info.height * 17U) {
+        int th = (int)(((uint32_t)dw * info.height + (info.width >> 1)) / info.width) & ~1;
+        if (th >= 24 && th < dh) {
+            dy += ((dh - th) >> 1) & ~1;
+            dh = th;
+        }
+    }
+    layer_a_blit_from_orig_rect(dx, dy, dw, dh);
     return 1;
 }
 
@@ -778,6 +828,8 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
     return 1;
 }
 
+static uint16_t g_b2y_active_h = 2592U;
+
 /* ---- Stage 2: B2Y Bayer -> Planar YCbCr 4:2:2 Develop (0x40100000 / 0x40128000) ---- */
 int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                          uint16_t *w_out, uint16_t *h_out, const char **err_out) {
@@ -834,8 +886,89 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
         if (err_out) *err_out = "PRIME B2Y develop timeout";
         return 0;
     }
+    g_b2y_active_h = b2y_h;
     if (w_out) *w_out = b2y_w;
     if (h_out) *h_out = b2y_h;
+    return 1;
+}
+
+/* ---- Stage 2b: In-Place Vertical Anamorphic Desqueeze on Planar YCbCr 4:2:2 ----
+ * Downscales Y (3872 x 2592) and Cb/Cr (1936 x 2592) strictly top-to-bottom in-place
+ * (zero extra SDRAM; since sy0 = floor(dy*src_h/dst_h) >= dy and sy0(dy+1) > dy, no
+ * source row is ever overwritten before its last use). Uses 4-pixel SWAR averaging on
+ * the 2.00x path (Prominar 8Z / B&L CinemaScope I) and 2-tap lerp on 1.33x/1.50x/1.80x. */
+static void desqueeze_plane_inplace(uint8_t *plane, uint32_t w,
+                                    uint32_t src_h, uint32_t dst_h) {
+    uint32_t words = w >> 2;
+    if (src_h == dst_h * 2U) {
+        for (uint32_t dy = 0U; dy < dst_h; dy++) {
+            if ((dy & 127U) == 127U && k10d_rtos_dispatch_legal()) {
+                check_kernel_call_success_10459fea(1U);
+            }
+            const uint32_t *s0 = (const uint32_t *)(plane + (size_t)(dy * 2U) * w);
+            const uint32_t *s1 = (const uint32_t *)(plane + (size_t)(dy * 2U + 1U) * w);
+            uint32_t *d = (uint32_t *)(plane + (size_t)dy * w);
+            for (uint32_t i = 0U; i < words; i++) {
+                uint32_t a = s0[i];
+                uint32_t b = s1[i];
+                d[i] = (a | b) - (((a ^ b) & 0xfefefefeU) >> 1);
+            }
+        }
+        return;
+    }
+    for (uint32_t dy = 0U; dy < dst_h; dy++) {
+        if ((dy & 63U) == 63U && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t pos = (dy * src_h * 256U) / dst_h;
+        uint32_t sy0 = pos >> 8;
+        uint32_t sy1 = (sy0 + 1U < src_h) ? (sy0 + 1U) : (src_h - 1U);
+        uint32_t f = pos & 0xffU;
+        uint8_t *drow = plane + (size_t)dy * w;
+        const uint8_t *s0 = plane + (size_t)sy0 * w;
+        const uint8_t *s1 = plane + (size_t)sy1 * w;
+        if (f < 16U) {
+            if (drow != s0) memcpy(drow, s0, w);
+        } else if (f >= 240U) {
+            if (drow != s1) memcpy(drow, s1, w);
+        } else if (f >= 112U && f <= 144U) {
+            const uint32_t *p0 = (const uint32_t *)s0;
+            const uint32_t *p1 = (const uint32_t *)s1;
+            uint32_t *pd = (uint32_t *)drow;
+            for (uint32_t i = 0U; i < words; i++) {
+                uint32_t a = p0[i];
+                uint32_t b = p1[i];
+                pd[i] = (a | b) - (((a ^ b) & 0xfefefefeU) >> 1);
+            }
+        } else {
+            uint32_t w0 = 256U - f;
+            for (uint32_t x = 0U; x < w; x++) {
+                drow[x] = (uint8_t)(((uint32_t)s0[x] * w0 + (uint32_t)s1[x] * f + 128U) >> 8);
+            }
+        }
+    }
+}
+
+int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,
+                                     const char **err_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (err_out) *err_out = "Pool 1 media buffer alloc failed";
+        return 0;
+    }
+    /* MCU-16 aligned vertical heights for 3872x2592 sensor output */
+    static const uint16_t desq_heights[5] = { 2592U, 1936U, 1728U, 1440U, 1296U };
+    if (desq_idx > 4U) desq_idx = 0U;
+    uint16_t dst_h = desq_heights[desq_idx];
+    if (desq_idx == 0U || dst_h >= g_b2y_active_h) {
+        if (h_out) *h_out = g_b2y_active_h;
+        return 1;
+    }
+    uint32_t src_h = g_b2y_active_h;
+    desqueeze_plane_inplace((uint8_t *)(uintptr_t)K10D_CAP_Y_BUF,  3872U, src_h, dst_h);
+    desqueeze_plane_inplace((uint8_t *)(uintptr_t)K10D_CAP_CB_BUF, 1936U, src_h, dst_h);
+    desqueeze_plane_inplace((uint8_t *)(uintptr_t)K10D_CAP_CR_BUF, 1936U, src_h, dst_h);
+    g_b2y_active_h = dst_h;
+    if (h_out) *h_out = dst_h;
     return 1;
 }
 
@@ -850,9 +983,9 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
 
     const uint16_t b2y_w = 3872U;
-    const uint16_t b2y_h = 2592U;
+    const uint16_t b2y_h = (g_b2y_active_h >= 240U && g_b2y_active_h <= 2592U) ? g_b2y_active_h : 2592U;
     uint16_t ew = (out_w >= 640U && out_w <= b2y_w) ? out_w : b2y_w;
-    uint16_t eh = (out_h >= 480U && out_h <= b2y_h) ? out_h : b2y_h;
+    uint16_t eh = (out_h >= 240U && out_h <= b2y_h) ? out_h : b2y_h;
 
     load_jpeg_quant_tables(quality_idx);
     mmio_wr8(0x4003000fU, 0x00U);
@@ -958,7 +1091,9 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     wr_be16(hdr_buf + 2U, 0x002aU);
     wr_be32(hdr_buf + 4U, 8U); /* IFD0 at offset 8 */
 
-    const uint16_t n_ifd0 = is_dng ? 30U : 20U;
+    const uint8_t desq_idx = (p && p->desq_idx <= 4U) ? p->desq_idx : 0U;
+    const uint16_t has_dscale = (is_dng && desq_idx > 0U) ? 1U : 0U;
+    const uint16_t n_ifd0 = is_dng ? (uint16_t)(30U + has_dscale) : 20U;
     const uint32_t ifd0_off = 8U;
     const uint32_t exif_off = ifd0_off + 2U + (uint32_t)n_ifd0 * 12U + 4U;
     /* ExifIFD: 6 entries = 2 + 6*12 + 4 = 78 bytes */
@@ -989,7 +1124,7 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
         w.data_pos += 6U;
     }
 
-    uint32_t o_umod = 0, o_cm1 = 0, o_asn = 0;
+    uint32_t o_umod = 0, o_cm1 = 0, o_asn = 0, o_dscale = 0;
     if (is_dng) {
         o_umod = exif_add_ascii(&w, "PENTAX K10D", &c_umod);
         /* Authentic Pentax K10D D65 ColorMatrix1 (XYZ->Cam, Adobe/dcraw table, /10000) */
@@ -1004,6 +1139,13 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
         exif_add_rat(&w, 10000U, 16400U); /* R neutral */
         exif_add_rat(&w, 10000U, 10000U); /* G neutral */
         exif_add_rat(&w, 10000U, 11250U); /* B neutral */
+        if (has_dscale) {
+            static const uint32_t dscale_num[5] = { 1U, 4U, 3U, 9U, 2U };
+            static const uint32_t dscale_den[5] = { 1U, 3U, 2U, 5U, 1U };
+            o_dscale = w.data_pos;
+            exif_add_rat(&w, dscale_num[desq_idx], dscale_den[desq_idx]); /* DefaultScaleH */
+            exif_add_rat(&w, 1U, 1U);                                     /* DefaultScaleV */
+        }
     }
 
     /* Write IFD0 in strictly ascending tag order */
@@ -1035,6 +1177,9 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
         exif_entry(e, 0xc614U, 2U, c_umod, o_umod);             e += 12U; /* UniqueCameraModel */
         exif_entry(e, 0xc61aU, 3U, 1U, 0U);                     e += 12U; /* BlackLevel = 0 */
         exif_entry(e, 0xc61dU, 4U, 1U, 4095U);                  e += 12U; /* WhiteLevel = 4095 */
+        if (has_dscale) {
+            exif_entry(e, 0xc61eU, 5U, 2U, o_dscale);           e += 12U; /* DefaultScale (anamorphic desqueeze) */
+        }
         exif_entry(e, 0xc61fU, 3U, 2U, (32U << 16) | 16U);      e += 12U; /* DefaultCropOrigin = 32,16 */
         exif_entry(e, 0xc620U, 3U, 2U, (3872U << 16) | 2592U);  e += 12U; /* DefaultCropSize = 3872x2592 */
         exif_entry(e, 0xc621U, 10U, 9U, o_cm1);                 e += 12U; /* ColorMatrix1 */

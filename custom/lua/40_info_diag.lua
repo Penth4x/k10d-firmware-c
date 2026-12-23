@@ -42,8 +42,10 @@ local function draw_info()
   local drv_i = get_item_idx(fn_items.up)
   local fl_i  = get_item_idx(fn_items.down)
   local f_str = lens.stops[lens.stop_i]
+  local bias_ev = m42_cfg.ev_bias(lens)
+  local eff_ev = math.max(-9, math.min(9, ev_steps + bias_ev))
   local live_tv = format_apex_tv(ae.tvd)
-  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (ev_steps // 3)
+  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local tv_txt = live_tv or tv_table[tv_i]
   local f_txt = 'F ' .. f_str
@@ -52,8 +54,9 @@ local function draw_info()
   if wb_fine.ba ~= 0 or wb_fine.gm ~= 0 then
     wb_tag = wb_tag .. ' ' .. fmt_signed(wb_fine.ba) .. '/' .. fmt_signed(wb_fine.gm)
   end
-  local ev_txt = 'EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. (ae_locked and ' [AE-L]' or '') .. '   WB: ' .. wb_tag
-  local bar_v = 50 + ev_steps * 8
+  local bias_tag = (bias_ev ~= 0) and (' (L' .. m42_cfg.fmt_ev(bias_ev) .. ')') or ''
+  local ev_txt = 'EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. bias_tag .. (ae_locked and ' [AE-L]' or '') .. '  WB: ' .. wb_tag
+  local bar_v = 50 + eff_ev * 8
   if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end
   local af_locked = mf_locked or ((af.af_mask0 or 0) ~= 0)
   local mf_txt = af_locked and 'SAFOX FOCUS LOCK [OK]' or ('AF-Pt: ' .. (tel.af_point or 'Center') .. '  |  MF Confirm')
@@ -122,8 +125,9 @@ local function draw_info()
   local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
   local us = cam.usb_stats()
   local usb_tag = (us.mode == 'off') and 'OFF' or (string.upper(us.mode) .. (us.configured and ' OK' or ''))
+  local ff_short = (ff == 'RAW+JPEG') and 'RAW+J' or ff
   local tiles = {
-    { lbl = 'FORMAT', val = ff .. ' ' .. px, col = T.text },
+    { lbl = 'FORMAT', val = ff_short .. ' ' .. px, col = T.text },
     { lbl = 'DRIVE',  val = drv_txt,         col = T.value, is_drv = true },
     { lbl = 'FLASH',  val = fl_txt,          col = T.text },
     { lbl = 'SR',     val = (sr_on and 'ON ' or 'OFF ') .. lens.fl, col = sr_on and T.ok or T.muted },
@@ -144,8 +148,10 @@ local function draw_info()
 
   -- Bottom Hardware Status Strip
   ui.box(12, 282, 616, 142, T.surface, T.border, 6, 1)
-  local lens_tag = ((hs.lens_id or 0) == 0) and lens.name or string.format('K-Mount Lens #%02X', hs.lens_id or 0)
-  ui.label('Lens: ' .. lens_tag .. '   |   Meter: ' .. (tel.metering or 'Multi'), 26, 294, T.value, 14)
+  local adpt = m42_cfg.adapter()
+  local adpt_s = (adpt.short ~= '') and (' + ' .. adpt.short) or ''
+  local lens_tag = (((hs.lens_id or 0) == 0) and lens.name or string.format('K-Mount Lens #%02X', hs.lens_id or 0)) .. adpt_s
+  ui.label(string.sub('Lens: ' .. lens_tag .. '  |  Meter: ' .. (tel.metering or 'Multi'), 1, 72), 26, 294, T.value, 14)
   local sd_wp = sdi.write_protected and ' [LOCK]' or ''
   local sd_str = (sdi.total_kb > 0) and (fmt_sd_pair(sdi.free_kb, sdi.total_kb) .. (sdi.label ~= '' and (' [' .. sdi.label .. ']') or '') .. sd_wp) or 'No SD Card'
   ui.label('SD: ' .. sd_str .. '   |   Time: ' .. cam.rtc_now(), 26, 322, T.info, 14)

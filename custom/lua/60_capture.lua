@@ -27,24 +27,34 @@ function capture_single_frame(cap_ev)
   local ar = auto_iso.ranges[auto_iso.idx] or auto_iso.ranges[2]
   local iso_val = iso_auto and math.max(ar.lo, math.min(ar.hi, 200)) or (tonumber(string.match(fn_items.right.vals[iso_i] or 'ISO 200', '(%d+)')) or 200)
   local iso_step = iso_auto and 2 or (iso_i - 1)
-  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (cap_ev // 3)
+  local bias_ev = m42_cfg.ev_bias(lens)
+  local eff_ev = math.max(-9, math.min(9, (cap_ev or 0) + bias_ev))
+  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local tv_str = tv_table[tv_i]
   local exp_den = tonumber(string.match(tv_str, '1/(%d+)')) or 250
 
-  local fmt_idx = cam.setting_get(0x51) or 0 -- 0=JPEG, 1=RAW, 2=RAW+JPEG
-  local raw_idx = cam.setting_get(0x5b) or 1 -- 0=PEF, 1=DNG
-  local sz_idx  = cam.setting_get(0x52) or 0
-  local q_idx   = cam.setting_get(0x53) or 0
-  local wb_idx  = (get_item_idx(fn_items.left) - 1)
-  local res     = CAP_RES_TABLE[sz_idx] or CAP_RES_TABLE[0]
-  local rec_nm  = recipes[recipe_idx].name
-  local raw_ext = (raw_idx == 0) and 'PEF' or 'DNG'
-  local desc    = string.format('%s | %s F%s', rec_nm, lens.fl or '58mm', f_str)
+  local fmt_idx  = cam.setting_get(0x51) or 0 -- 0=JPEG, 1=RAW, 2=RAW+JPEG
+  local raw_idx  = cam.setting_get(0x5b) or 1 -- 0=PEF, 1=DNG
+  local sz_idx   = cam.setting_get(0x52) or 0
+  local q_idx    = cam.setting_get(0x53) or 0
+  local wb_idx   = (get_item_idx(fn_items.left) - 1)
+  local res      = CAP_RES_TABLE[sz_idx] or CAP_RES_TABLE[0]
+  local desq_idx = math.max(0, math.min(4, (lab.desq_i or 1) - 1))
+  local out_w    = res.w
+  local out_h    = m42_cfg.desq_h(res.h, desq_idx)
+  local prev_w   = 1824
+  local prev_h   = m42_cfg.desq_h(1216, desq_idx)
+  local rec_nm   = recipes[recipe_idx].name
+  local raw_ext  = (raw_idx == 0) and 'PEF' or 'DNG'
+  local adpt     = m42_cfg.adapter()
+  local adpt_tag = (desq_idx > 0) and (' + ' .. ((adpt.short ~= '') and adpt.short or (lab_desq[lab.desq_i] or '2.00x'))) or ''
+  local desc     = string.sub(string.format('%s | %s F%s%s', rec_nm, lens.fl or '58mm', f_str, adpt_tag), 1, 63)
 
   local meta = {
-    w = res.w, h = res.h, iso = iso_val, exp_num = 1, exp_den = exp_den,
+    w = out_w, h = out_h, iso = iso_val, exp_num = 1, exp_den = exp_den,
     fnum_x10 = f_num_x10, focal_mm = focal_mm, desc = desc, ext = raw_ext,
+    desq_idx = desq_idx,
   }
 
   cam.sd_led(true)
@@ -60,18 +70,27 @@ function capture_single_frame(cap_ev)
   ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
   if not ok then
     cam.sd_led(false)
-    return false, nil, 0, res.w, res.h, err, fmt_idx, nil
+    return false, nil, 0, out_w, out_h, err, fmt_idx, nil
   end
 
-  -- Stage 3: Hardware JPEG Encode (selected size for JPEG/RAW+JPEG; crisp 1824x1216 preview for RAW-only)
-  local enc_w = (fmt_idx == 1) and 1824 or res.w
-  local enc_h = (fmt_idx == 1) and 1216 or res.h
+  -- Stage 2b: In-place vertical anamorphic desqueeze when an adapter/squeeze is active
+  if desq_idx > 0 then
+    ok, _, err = cam.prime_desqueeze(desq_idx)
+    if not ok then
+      cam.sd_led(false)
+      return false, nil, 0, out_w, out_h, err, fmt_idx, nil
+    end
+  end
+
+  -- Stage 3: Hardware JPEG Encode (selected size for JPEG/RAW+JPEG; crisp preview for RAW-only)
+  local enc_w = (fmt_idx == 1) and prev_w or out_w
+  local enc_h = (fmt_idx == 1) and prev_h or out_h
   local enc_q = (fmt_idx == 1) and 1 or q_idx
   local raw_len
   ok, raw_len, err = cam.prime_jpeg_encode({ w = enc_w, h = enc_h, quality = enc_q })
   if not ok then
     cam.sd_led(false)
-    return false, nil, 0, res.w, res.h, err, fmt_idx, nil
+    return false, nil, 0, out_w, out_h, err, fmt_idx, nil
   end
 
   local raw_path, raw_sz, frame_num = nil, 0, nil
@@ -94,26 +113,26 @@ function capture_single_frame(cap_ev)
     ok, jpg_path, jpg_sz, err = cam.prime_write_dcim_jpeg(raw_len, meta)
     if not ok then
       cam.sd_led(false)
-      return false, jpg_path, 0, res.w, res.h, err, fmt_idx, raw_path
+      return false, jpg_path, 0, out_w, out_h, err, fmt_idx, raw_path
     end
     -- Stage 5: Hardware JPEG Decode -> Layer A instant review
     cam.prime_decode_last_layer_a()
   end
   cam.sd_led(false)
 
-  local ev_tag = (ev_labels[cap_ev + 7] or '0.0') .. 'EV'
+  local ev_tag = m42_cfg.fmt_ev(eff_ev) .. 'EV'
   local saved_p = (fmt_idx == 1) and raw_path or ((fmt_idx == 2) and (raw_path .. '+' .. (string.match(jpg_path or '', '([^\\]+)$') or 'JPG')) or jpg_path)
-  local dim_str = (fmt_idx == 1) and '3936x2624 RAW' or string.format('%dx%d', res.w, res.h)
+  local dim_str = (fmt_idx == 1) and '3936x2624 RAW' or string.format('%dx%d', out_w, out_h)
   local iso_log = iso_auto and string.format('AUTO(%d)', iso_val) or string.format('ISO%d', iso_val)
-  local rec = string.format('#%04d %s | %s F%s %s %s %s | %s | %s (%s)\n',
-    shot_count, cam.rtc_now(), lens.name, f_str, tv_str, iso_log,
+  local rec = string.format('#%04d %s | %s%s F%s %s %s %s | %s | %s (%s)\n',
+    shot_count, cam.rtc_now(), lens.name, adpt_tag, f_str, tv_str, iso_log,
     ev_tag, rec_nm, tostring(saved_p), dim_str)
   cam.append_sd_file('C:\\SHOTLOG.TXT', rec)
   local out_sz = (fmt_idx == 1) and raw_sz or jpg_sz
   local out_p  = (fmt_idx == 1) and raw_path or jpg_path
   last_captured_path = out_p
   load_shot_log() -- refresh gallery count + SD free space on Status screen
-  return true, out_p, out_sz, res.w, res.h, nil, fmt_idx, raw_path
+  return true, out_p, out_sz, out_w, out_h, nil, fmt_idx, raw_path
 end
 
 function trigger_shutter_capture()

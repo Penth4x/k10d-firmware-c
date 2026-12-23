@@ -120,7 +120,7 @@ local function run_custom_action(act)
         on_draw(); return true
       end
     end
-    load_shot_log(); rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return true
+    load_shot_log(); rdev.row = 1; rdev.desq_i = lab.desq_i or 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return true
   elseif act == 'play_filter' then
     load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return true
   elseif act == 'compare_2up' then
@@ -234,7 +234,7 @@ function on_input(ev)
       if pz.pal_sel == 1 then
         local cur = shot_lines[shot_sel]
         if not (cur and (cur.kind == 'dng' or cur.kind == 'pef')) then return end
-        rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'
+        rdev.row = 1; rdev.desq_i = lab.desq_i or 1; rdev.msg = ''; screen = 'raw_dev'
       elseif pz.pal_sel == 2 then
         pfilt.msg = ''; screen = 'play_filter'
       elseif pz.pal_sel == 3 then
@@ -462,7 +462,7 @@ function on_input(ev)
     if ev.menu or ev.info then screen = 'info'; on_draw(); return end
     if ev.right then prev_assist_idx = (prev_assist_idx % #prev_assist_names) + 1; on_draw(); return end
     if ev.left  then prev_assist_idx = ((prev_assist_idx - 2) % #prev_assist_names) + 1; on_draw(); return end
-    if ev.ok    then lab.desq_i = (lab.desq_i % #lab_desq) + 1; on_draw(); return end
+    if ev.ok    then lab.desq_i = (lab.desq_i % #lab_desq) + 1; m42_cfg.sync_from_desq(); on_draw(); return end
     if ev.down  then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
     if ev.up    then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
@@ -494,7 +494,7 @@ function on_input(ev)
       elseif lab_row == 2 then lab.g = math.max(-4, math.min(4, lab.g + d))
       elseif lab_row == 3 then lab.b = math.max(-4, math.min(4, lab.b + d))
       elseif lab_row == 4 then lab.warm = math.max(-4, math.min(4, lab.warm + d))
-      elseif lab_row == 5 then lab.desq_i = ((lab.desq_i - 1 + d) % #lab_desq) + 1 end
+      elseif lab_row == 5 then lab.desq_i = ((lab.desq_i - 1 + d) % #lab_desq) + 1; m42_cfg.sync_from_desq() end
       apply_lab_hw(); on_draw(); return
     end
     if ev.ok then save_lab_lut(); on_draw(); return end
@@ -775,14 +775,15 @@ function on_input(ev)
   end
   if screen == 'raw_dev' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
-    if ev.down then rdev.row = (rdev.row % 5) + 1; on_draw(); return end
-    if ev.up   then rdev.row = ((rdev.row - 2) % 5) + 1; on_draw(); return end
+    if ev.down then rdev.row = (rdev.row % 6) + 1; on_draw(); return end
+    if ev.up   then rdev.row = ((rdev.row - 2) % 6) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       if rdev.row == 1 then rdev.rec_i = ((rdev.rec_i - 1 + d) % #recipes) + 1
       elseif rdev.row == 2 then rdev.wb_i = ((rdev.wb_i - 1 + d) % #fn_items.left.vals) + 1
       elseif rdev.row == 3 then rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1
-      elseif rdev.row == 4 then rdev.q_i  = ((rdev.q_i  - 1 + d) % 3) + 1 end
+      elseif rdev.row == 4 then rdev.q_i  = ((rdev.q_i  - 1 + d) % 3) + 1
+      elseif rdev.row == 5 then rdev.desq_i = ((rdev.desq_i - 1 + d) % #lab_desq) + 1 end
       rdev.msg = ''; on_draw(); return
     end
     if ev.ok then run_raw_develop(); on_draw(); return end
@@ -792,12 +793,42 @@ function on_input(ev)
   -- ---- M42 Lenses, SD Browser & Diagnostics (opened via Main Menu) ----
   if screen == 'm42' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
-    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then m42_idx = (m42_idx % #m42_lenses) + 1; on_draw(); return end
-    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then m42_idx = ((m42_idx - 2) % #m42_lenses) + 1; on_draw(); return end
-    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
+    if ev.down then
+      m42_cfg.row = (m42_cfg.row >= #m42_lenses) and 0 or (m42_cfg.row + 1)
+      if m42_cfg.row >= 1 then m42_idx = m42_cfg.row end
+      on_draw(); return
+    end
+    if ev.up then
+      m42_cfg.row = (m42_cfg.row <= 0) and #m42_lenses or (m42_cfg.row - 1)
+      if m42_cfg.row >= 1 then m42_idx = m42_cfg.row end
+      on_draw(); return
+    end
+    if m42_cfg.row == 0 then
+      if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+        local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+        m42_cfg.adapter_i = ((m42_cfg.adapter_i - 1 + d) % #m42_cfg.adapters) + 1
+        lab.desq_i = m42_cfg.adapter().desq_i
+        on_draw(); return
+      end
+      if ev.green then
+        m42_cfg.adapter_i = 1; lab.desq_i = 1; on_draw(); return
+      end
+    else
       local l = m42_lenses[m42_idx]
-      local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
-      l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d)); on_draw(); return
+      if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
+        local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
+        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d))
+        on_draw(); return
+      end
+      if ev.rear_dial and ev.rear_dial ~= 0 then
+        local d = (ev.rear_dial < 0) and -1 or 1
+        m42_cfg.set_ev_bias(l, d)
+        on_draw(); return
+      end
+      if ev.green then
+        m42_cfg.set_ev_bias(l, 0)
+        on_draw(); return
+      end
     end
     if ev.ok then save_m42_state(); screen = 'info'; on_draw(); return end
     return
@@ -950,6 +981,7 @@ function on_input(ev)
         or act == 'diag' or act == 'mem_stats' or act == 'af_points' or act == 'image_tone'
         or act == 'aeb_cfg' or act == 'interval_cfg' then
       if act == 'mem_stats' then mem_gc_msg = '' end
+      if act == 'm42' then m42_cfg.row = m42_idx end
       screen = act; on_draw(); return
     elseif act == 'sd' then
       scan_sd_scripts(); sd_msg = ''; screen = 'sd'; on_draw(); return
@@ -962,7 +994,7 @@ function on_input(ev)
     elseif act == 'play_filter' then
       load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return
     elseif act == 'raw_dev' then
-      load_shot_log(); rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return
+      load_shot_log(); rdev.row = 1; rdev.desq_i = lab.desq_i or 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return
     elseif act == 'datetime' then
       local rt = cam.rtc_table()
       dt_edit.year   = (rt.year and rt.year >= 2005) and rt.year or 2026

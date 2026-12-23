@@ -16,8 +16,6 @@ local recipes = {
 }
 local recipe_idx = 1
 local redev_idx = 3
-local lab = { r = 0, g = 0, b = 0, warm = 0, desq_i = 1 }
-local lab_desq = {'1.00x', '1.33x', '1.50x', '1.80x', '2.00x'}
 local lab_row = 1
 local lab_msg = ''
 

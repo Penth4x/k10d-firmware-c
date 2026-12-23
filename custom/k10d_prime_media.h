@@ -33,6 +33,8 @@ typedef struct {
     uint16_t out_h;
     uint8_t  quality_idx;  /* 0=*** (Best), 1=** (Better), 2=* (Good) */
     uint8_t  wb_mode;      /* 0=AWB, 1=Daylight, 2=Shade, 3=Cloudy, 4=Tungsten, 5=Fluor */
+    uint8_t  desq_idx;     /* 0=1.00x, 1=1.33x, 2=1.50x, 3=1.80x, 4=2.00x */
+    uint8_t  pad0;
     uint16_t iso;
     uint32_t exp_num;
     uint32_t exp_den;
@@ -63,6 +65,8 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
                            const char **err_out);
 int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                          uint16_t *w_out, uint16_t *h_out, const char **err_out);
+int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,
+                                     const char **err_out);
 int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality_idx,
                                  uint32_t *raw_len_out, const char **err_out);
 int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t *p,

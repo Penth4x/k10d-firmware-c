@@ -209,6 +209,7 @@ def main():
             ("=1+2*21\n", "43"),
             ("=cam.model()\n", "PENTAX K10D"),
             ('print("REPL_OK", cam.usb_mode(), cam.usb_stats().configured)\n', "REPL_OK\tcdc\ttrue"),
+            ('local a=tonumber("-0.7"); local b=tonumber("2.8"); local c=tonumber("-1.0"); print("FLOAT_OK", math.floor(a*3+0.5), math.floor(b*10+0.5), math.floor(c*3+0.5), a<0, b>2.5, (a+b)>2.0)\n', "FLOAT_OK\t-2\t28\t-3\ttrue\ttrue\ttrue"),
             ('local m=cam.mem_info(); print("MEM_OK", m.lua_kb>0, m.heap_cur>0, m.sys_heap_bytes==4194304, m.rtos_pools==7, m.rtos_total_bytes>0)\n', "MEM_OK\ttrue\ttrue\ttrue\ttrue\ttrue"),
             ('print("CAL_OK", cam.calendar_days_in_month(2024,2), cam.calendar_days_in_month(2025,2), cam.calendar_is_leap(2000), cam.calendar_is_leap(1900))\n', "CAL_OK\t29\t28\ttrue\tfalse"),
             ('print("EV_OK", cam.ev_code_to_tenths(0x10), cam.ev_code_to_tenths(0xf0), cam.ev_code_to_tenths(0x00), cam.ev_index_to_code(0))\n', "EV_OK\t-20\t20\t0\t240"),

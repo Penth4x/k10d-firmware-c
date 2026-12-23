@@ -141,8 +141,11 @@ def main():
         ))
 
     # Lua 5.4.7 + LVGL 9.2.2 + custom drivers
+    # Omit linit.c (we load base/table/string/math explicitly; avoids dead luaopen_io/os/package refs)
     custom_objs = []
     for src in sorted((REPO / "third_party/lua").glob("*.c")):
+        if src.name == "linit.c":
+            continue
         obj = OUT / "lua" / src.with_suffix(".o").name
         custom_objs.append(obj)
         jobs.append(([CC] + CUSTOM_CFLAGS + ["-c", "-o", str(obj), str(src)], obj, src))
@@ -252,7 +255,8 @@ def main():
     base_objs = core_objs + flasher_o_list + support_objs + custom_objs + gen_objs
     defined = set()
     undefined = set()
-    # Add linker-script absolute symbols from syms_linker.inc
+    # Add linker-script absolute symbols from syms_linker.inc + k10d-custom.lk
+    defined.update({"___custom_bss_start", "___custom_bss_end", "_ROM_FLASHER"})
     for ln in syms_inc.read_text().splitlines():
         m = re.match(r"PROVIDE\((\w+)\s*=", ln.strip())
         if not m:
@@ -273,9 +277,72 @@ def main():
             if len(parts) >= 2 and parts[0] == "U":
                 undefined.add(parts[1])
 
-    # Emit stub object for any stripped symbols referenced by kept code or vtables
+    # Strict audited allowlist of dead cross-references from kept cpu/src/ objects
+    # into stripped GUI / PTP / factory-jig subsystems. NEVER blanket-stub unknown
+    # symbols (which previously hid 18 missing libgcc float & 64-bit div/mod helpers!).
+    ALLOWED_STRIPPED_CROSSREFS = {
+        "_FUN_104df5cc", "_FUN_104dfad6", "_FUN_104e0324", "_FUN_104e032c",
+        "_alloc_and_init_seven_word_struct", "_check_and_clear_two_flags",
+        "_check_mode_transition_validity", "_clear_struct_field_at_offset_8",
+        "_cls_10559fc0_delete", "_cls_10559fc0_new", "_cls_10564150_new",
+        "_cls_105643d0_new", "_cls_105956e0_new", "_cls_105ba124_delete",
+        "_cls_105ba124_new", "_cls_105bb69c_new", "_cls_105bb920_new",
+        "_cls_105bbbb4_new", "_cls_105bc1c4_new", "_cls_105bc4d8_new",
+        "_compute_and_set_setting_value", "_compute_and_store_setting_value_104d3e0a",
+        "_compute_and_store_setting_value_104d40cc", "_compute_and_store_setting_value_104d413a",
+        "_compute_and_store_setting_value_104d41a8", "_compute_and_store_setting_value_104d4216",
+        "_compute_and_store_setting_value_104d4284", "_copy_word_from_global_104df702",
+        "_dispatch_event_0x29_via_vtable", "_dispatch_virtual_call_on_param1_104d84ca",
+        "_dispatch_virtual_slot_two_104df936", "_empty_stub_1039fe1a",
+        "_empty_stub_1040a01e", "_empty_stub_1040a020", "_empty_stub_104df724",
+        "_factory_test_host_check_pin", "_factory_test_host_new",
+        "_factory_test_host_trigger_and_wait", "_free_if_heap_flag_set_104df672",
+        "_get_or_create_singleton_object_10390eea", "_get_or_create_singleton_object_103b9478",
+        "_get_or_create_singleton_object_104df02a", "_get_or_init_singleton_object_103c74d0",
+        "_get_or_init_singleton_object_103c8200", "_get_or_init_sram_block_10409fec",
+        "_get_or_init_sram_object_103c0f94", "_get_or_init_sram_object_103c63a0",
+        "_get_or_init_static_buffer_103fe528", "_init_singleton_object_103cc008",
+        "_initialize_linked_struct_fields", "_initialize_singleton_object_103d4044",
+        "_invoke_virtual_slot_two_1039fd58", "_parse_escaped_string_width",
+        "_poll_event_queue_for_mask", "_process_event_queue_entry_103fe55a",
+        "_query_exposure_status_block", "_read_field_at_offset_four_104df156",
+        "_release_object_members", "_reset_and_select_channel_10399eb0",
+        "_reset_vtable_and_free_if_flagged_103c71c8", "_reset_vtable_and_free_if_owned_104df8f6",
+        "_return_1_stub_104df720", "_set_mode_dependent_setting_104d42f2",
+        "_set_mode_dependent_setting_104d451a", "_set_setting_by_index_and_flag",
+        "_set_setting_from_lookup", "_text_set_language", "_update_state_and_notify",
+        "_usb_ptp_data_pipe_new", "_usb_ptp_data_pipe_notify_ctrl",
+        "_usb_ptp_data_pipe_on_rx_done", "_usb_ptp_data_pipe_on_tx_done",
+        "_usb_ptp_data_pipe_prep_rx", "_usb_ptp_data_pipe_prep_tx",
+        "_usb_ptp_data_pipe_set_cb", "_usb_ptp_data_pipe_set_ep",
+        "_usb_ptp_data_pipe_stage_buf", "_usb_ptp_data_pipe_start_rx",
+        "_usb_ptp_data_pipe_start_tx", "_validate_sequence_counter",
+        "_write_exposure_settings_block", "_write_setting_from_index",
+        "_write_setting_pair_by_id", "_write_setting_pair_from_object",
+    }
+
+    # Verify ZERO undefined symbols in custom/lua/lvgl/support objects!
+    custom_undef = set()
+    for o in custom_objs + support_objs:
+        rc = subprocess.run([NM, "-u", str(o)], capture_output=True, text=True)
+        for ln in rc.stdout.splitlines():
+            parts = ln.split()
+            if len(parts) >= 2 and parts[0] == "U" and parts[1] not in defined:
+                custom_undef.add((parts[1], o.name))
+    if custom_undef:
+        print(f"ERROR: {len(custom_undef)} UNRESOLVED SYMBOL(S) IN CUSTOM/LUA/LVGL/SUPPORT OBJECTS:")
+        for sym, oname in sorted(custom_undef):
+            print(f"  {sym} (referenced by {oname})")
+        return 1
+
     missing = sorted(s for s in (undefined - defined) if s.startswith("_"))
-    print(f"Defined symbols: {len(defined)}, stripped cross-refs to stub: {len(missing)}")
+    unexpected = [s for s in missing if s not in ALLOWED_STRIPPED_CROSSREFS or s.startswith("___")]
+    if unexpected:
+        print(f"ERROR: {len(unexpected)} UNAPPROVED UNDEFINED SYMBOL(S) (refusing to auto-stub!):")
+        for sym in unexpected:
+            print(f"  {sym}")
+        return 1
+    print(f"Defined symbols: {len(defined)}, audited stripped cross-refs: {len(missing)} (0 unexpected, 0 custom/libgcc undefs)")
     stub_s = OUT / "custom/stripped_stubs.s"
     stub_o = OUT / "custom/stripped_stubs.o"
     stub_s.parent.mkdir(parents=True, exist_ok=True)

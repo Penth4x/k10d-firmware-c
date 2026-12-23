@@ -1267,6 +1267,12 @@ static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
         lua_getfield(L, arg_idx, "desc");
         if (lua_isstring(L, -1)) snprintf(desc_buf, 64, "%s", lua_tostring(L, -1));
         lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "desq_idx");
+        if (lua_isinteger(L, -1)) {
+            lua_Integer di = lua_tointeger(L, -1);
+            if (di >= 0 && di <= 4) cp->desq_idx = (uint8_t)di;
+        }
+        lua_pop(L, 1);
     }
 }
 
@@ -1308,6 +1314,22 @@ static int l_cam_prime_b2y(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)h);
     lua_pushnil(L);
     return 4;
+}
+
+static int l_cam_prime_desqueeze(lua_State *L) {
+    lua_Integer di = luaL_optinteger(L, 1, 0);
+    if (di < 0) di = 0; else if (di > 4) di = 4;
+    uint16_t h = 0U;
+    const char *err = NULL;
+    if (!k10d_prime_stage_desqueeze_ycbcr((uint8_t)di, &h, &err)) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0);
+        lua_pushstring(L, err ? err : "desqueeze failed");
+        return 3;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)h);
+    lua_pushnil(L);
+    return 3;
 }
 
 static int l_cam_prime_jpeg_encode(lua_State *L) {
@@ -3171,6 +3193,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_eval_ccm",    l_cam_prime_eval_ccm},
     {"prime_deint",       l_cam_prime_deint},
     {"prime_b2y",         l_cam_prime_b2y},
+    {"prime_desqueeze",   l_cam_prime_desqueeze},
     {"prime_jpeg_encode", l_cam_prime_jpeg_encode},
     {"prime_write_dcim_jpeg", l_cam_prime_write_dcim_jpeg},
     {"prime_write_dcim_raw",  l_cam_prime_write_dcim_raw},
