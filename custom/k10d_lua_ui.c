@@ -157,6 +157,7 @@ extern void         *sd_file_info_new(void *self);
 extern void          sd_file_info_delete(void *self, uint32_t flags);
 extern int           sdfs_locked_mount(void *sd_fs, const void *drive);
 extern int           sdfs_locked_is_mounted(void *sd_fs, const void *drive);
+extern uint32_t      sdfs_locked_is_write_protected(void *sd_fs, uint32_t drive);
 extern int           sdfs_locked_stat(void *sd_fs, const void *path, void *info_out);
 extern bool          sdfs_locked_get_free_space(void *sd_fs, uint32_t drive_name, uint32_t *out3);
 extern uint32_t      sdfs_locked_find_first(void *sd_fs, void *dir_path, char *pattern, uint32_t dirs_only, uint32_t find_ctx);
@@ -265,6 +266,7 @@ typedef struct {
 static uint8_t   g_prev_btn[9];
 static uint8_t   g_btn_inited;
 static uint8_t   g_btn_cooldown[17];
+static uint8_t   g_lever_cooldown;
 static uint16_t  g_btn_held_ticks[17];
 static uint32_t  g_stuck_mask;
 static uint32_t  g_input_glitches;
@@ -276,7 +278,7 @@ static uint8_t   g_sd_mount_tried;
 static uint32_t  g_sd_last_mount_ms;
 static char      g_sd_override_status[64];
 
-static uint32_t k10d_uptime_ms_low(void) {
+uint32_t k10d_uptime_ms_low(void) {
     uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
     void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
     struct {
@@ -304,7 +306,7 @@ static inline uint32_t k10d_read_fr30_ps(void) {
     return ps;
 }
 
-static int k10d_rtos_dispatch_legal(void) {
+int k10d_rtos_dispatch_legal(void) {
     /* Verified from REALOS dly_tsk (0x1000e4e0 -> 0x1000e758 -> stock 0x1000d3a2):
      *   - FR30 PS bits [20:16] ILM == 0x1f (not in hardware ISR)
      *   - FR30 PS bit 5 (S) == 1 (task stack, not interrupt stack)
@@ -430,13 +432,25 @@ static int k10d_sdfs_read(void *sd_fs, uint32_t handle, void *buf, uint32_t size
     return vt[7].fn((uint8_t *)sd_fs + vt[7].adj, handle, buf, size);
 }
 
+/* Verified from settings_mgr_168.c:746-749: sdfs_locked_is_write_protected returns
+ * 0 when physical SD lock slider is LOCKED (write-protected) and non-zero when writable. */
+static int sd_is_write_protected(void *sd_fs) {
+    if (!sd_fs) return 0;
+    static char drv[] = "C";
+    if (!sdfs_locked_is_mounted(sd_fs, drv)) return 0;
+    return (sdfs_locked_is_write_protected(sd_fs, (uint32_t)(uintptr_t)drv) == 0U) ? 1 : 0;
+}
+
 static void ensure_sd_mounted(void *sd_fs) {
     if (!sd_fs) return;
     static char drv[] = "C";
     /* Note: sdfs_locked_is_mounted() queries media_drv card-detect (present in slot),
-     * not whether FATFS has mounted C: yet. Reset g_sd_mount_tried when card leaves
-     * the slot, and retry mount (rate-limited to 500ms) until mount succeeds! */
+     * not whether FATFS has mounted C: yet. Unmount cleanly when card leaves slot so
+     * hot-swapped cards never see stale FAT cache, and retry mount (500ms cooldown). */
     if (!sdfs_locked_is_mounted(sd_fs, drv)) {
+        if (g_sd_mount_tried == 2U) {
+            (void)sdfs_locked_unmount(sd_fs, drv);
+        }
         g_sd_mount_tried = 0U;
         return;
     }
@@ -576,6 +590,7 @@ static int l_cam_set_file_protect(lua_State *L) {
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); return 1; }
     ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) { lua_pushboolean(L, 0); return 1; }
     char pbuf[64];
     snprintf(pbuf, sizeof(pbuf), "%s", path);
     uint32_t ok = sdfs_locked_set_attr(sd_fs, pbuf, protect ? 0x01U : 0x00U);
@@ -588,6 +603,11 @@ static int l_cam_delete_file(lua_State *L) {
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SD unavailable"); return 2; }
     ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "SD card is write-protected");
+        return 2;
+    }
     k10d_sd_info_t st;
     memset(&st, 0, sizeof(st));
     sd_file_info_new(&st);
@@ -627,6 +647,10 @@ static int l_cam_write_sd_file(lua_State *L) {
         return 1;
     }
     ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
     uint32_t handle = 0;
     /* mode 0 -> O_CREAT | O_RDWR (sdfs_driver_map_open_mode) */
     if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) {
@@ -654,6 +678,10 @@ static int l_cam_append_sd_file(lua_State *L) {
         return 1;
     }
     ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
     k10d_sd_info_t info;
     memset(&info, 0, sizeof(info));
     sd_file_info_new(&info);
@@ -797,7 +825,10 @@ static int l_cam_load_bmp_layer_a(lua_State *L) {
     uint32_t first_n = (rem > sizeof(g_bmp_io)) ? (uint32_t)sizeof(g_bmp_io) : rem;
     if (k10d_sdfs_read(sd_fs, handle, g_bmp_io, first_n) == 0 ||
         g_bmp_io[0] != 'B' || g_bmp_io[1] != 'M' ||
-        get_le32(g_bmp_io + 18) != 320U || get_le32(g_bmp_io + 22) != 240U) {
+        get_le32(g_bmp_io + 10) != 54U ||
+        get_le32(g_bmp_io + 18) != 320U || get_le32(g_bmp_io + 22) != 240U ||
+        ((uint16_t)g_bmp_io[28] | ((uint16_t)g_bmp_io[29] << 8)) != 24U ||
+        get_le32(g_bmp_io + 30) != 0U) {
         k10d_sdfs_close(sd_fs, handle);
         lua_pushboolean(L, 0);
         return 1;
@@ -811,6 +842,7 @@ static int l_cam_load_bmp_layer_a(lua_State *L) {
     memset(bins, 0, sizeof(bins));
     int ok = 1;
     for (int y = 239; ok && y >= 0; y--) {
+        if (y == 120) check_kernel_call_success_10459fea(1U);
         uint32_t off = 0;
         while (off < sizeof(g_bmp_row)) {
             if (io_pos >= io_len) {
@@ -1004,6 +1036,7 @@ static void ensure_dcim_dirs_and_next_path(void *sd_fs, char *path_out, size_t p
 }
 
 static int write_buf_to_sdfs(void *sd_fs, const char *path, const uint8_t *data, uint32_t len) {
+    if (sd_is_write_protected(sd_fs)) return 0;
     uint32_t handle = 0;
     if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
     uint32_t off = 0;
@@ -1019,12 +1052,18 @@ static int write_buf_to_sdfs(void *sd_fs, const char *path, const uint8_t *data,
         if ((off & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
     }
     k10d_sdfs_close(sd_fs, handle);
+    if (!ok) {
+        char pbuf[64];
+        snprintf(pbuf, sizeof(pbuf), "%s", path);
+        sdfs_locked_remove(sd_fs, pbuf);
+    }
     return ok;
 }
 
 static int write_two_bufs_to_sdfs(void *sd_fs, const char *path,
                                   const uint8_t *hdr, uint32_t hdr_len,
                                   const uint8_t *body, uint32_t body_len) {
+    if (sd_is_write_protected(sd_fs)) return 0;
     uint32_t handle = 0;
     if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
     int ok = 1;
@@ -1740,10 +1779,12 @@ static int l_cam_list_dir(lua_State *L) {
     int idx = 1;
     if (sdfs_locked_find_first(sd_fs, dir_buf, pat_buf, dirs_only, (uint32_t)(uintptr_t)&ctx) == 1U) {
         do {
-            lua_newtable(L);
             char nm[14];
             memcpy(nm, ctx.info.name, 13);
             nm[13] = '\0';
+            /* Skip '.' / '..' and macOS AppleDouble '._*' resource-fork junk files */
+            if (nm[0] == '\0' || nm[0] == '.') continue;
+            lua_newtable(L);
             lua_pushstring(L, nm);
             lua_setfield(L, -2, "name");
             lua_pushinteger(L, (lua_Integer)ctx.info.file_size);
@@ -1792,6 +1833,7 @@ static int l_cam_sd_info(lua_State *L) {
         ensure_sd_mounted(sd_fs);
         static char drv[] = "C";
         mounted = sdfs_locked_is_mounted(sd_fs, drv) ? 1 : 0;
+        lua_pushboolean(L, sd_is_write_protected(sd_fs)); lua_setfield(L, -2, "write_protected");
         uint32_t info[3] = {0, 0, 0};
         if (sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
             cluster_b = info[0];
@@ -2006,10 +2048,11 @@ static int l_cam_poll_input(lua_State *L) {
         return 1;
     }
 
-    /* Decrement per-button bounce lockout timers (5ms per poll tick) */
+    /* Decrement per-button & lever/mode-dial bounce lockout timers (5ms per poll tick) */
     for (int i = 0; i < 17; i++) {
         if (g_btn_cooldown[i] > 0U) g_btn_cooldown[i]--;
     }
+    if (g_lever_cooldown > 0U) g_lever_cooldown--;
 
     /* Newly pressed (active-low: was 1, now 0) + lever/dial state changes */
     uint8_t press0 = (uint8_t)(g_prev_btn[0] & (uint8_t)~pkt.data[0]);
@@ -2056,8 +2099,14 @@ static int l_cam_poll_input(lua_State *L) {
         }
     }
 
-    uint8_t lever_chg = (uint8_t)(((g_prev_btn[4] ^ pkt.data[4]) & 0x7eU) |
+    uint8_t lever_raw = (uint8_t)(((g_prev_btn[4] ^ pkt.data[4]) & 0x7eU) |
                                   ((g_prev_btn[3] ^ pkt.data[3]) & 0x60U));
+    /* Debounce oxidized K10D mode-dial & metering/AF lever contacts (50 ms lockout) */
+    uint8_t lever_chg = 0U;
+    if (lever_raw != 0U && g_lever_cooldown == 0U) {
+        lever_chg = lever_raw;
+        g_lever_cooldown = 10U;
+    }
     /* Packet 'A' bytes 7/8 carry signed per-event dial deltas (returning to 0 after each tick):
      * compute in int32_t to avoid int8 -(-128) UB, reject >16 spike glitches, clamp to [-4, +4]. */
     int32_t cur_f = (int32_t)(int8_t)pkt.data[7];
@@ -2906,10 +2955,26 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
 
     /* Live interactive RTOS event loop: poll Companion CPU Packet 'A' + MB86S02 USB at ~200 Hz (5 ms) */
     uint32_t ui_tick_div = 0;
+    uint32_t sd_hot_div = 0;
+    uint32_t gc_div = 0;
     uint32_t runtime_err_streak = 0;
     for (;;) {
         check_kernel_call_success_10459fea(5);
         k10d_usb_poll(L);
+        /* Poll SD card-detect every ~100 ms so quick card eject/hot-swap cleanly unmounts stale FAT cache */
+        if (++sd_hot_div >= 20U) {
+            sd_hot_div = 0;
+            void *sd_fs = get_sdfs();
+            if (sd_fs && g_sd_mount_tried == 2U && !sdfs_locked_is_mounted(sd_fs, "C")) {
+                (void)sdfs_locked_unmount(sd_fs, "C");
+                g_sd_mount_tried = 0U;
+            }
+        }
+        /* Periodic light incremental GC (~2 s) keeps SDRAM heap flat over hours of shooting */
+        if (++gc_div >= 400U) {
+            gc_div = 0;
+            lua_gc(L, LUA_GCSTEP, 4);
+        }
         ui_tick_div++;
         if (ui_tick_div >= 24U) {
             ui_tick_div = 0;

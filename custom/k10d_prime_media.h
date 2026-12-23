@@ -12,6 +12,8 @@ typedef struct {
     uint16_t height;
     uint8_t  subsampling;  /* 0=4:4:4, 1=4:2:2, 2=4:2:0 */
     uint8_t  has_exif;
+    uint8_t  sof_marker;   /* 0xC0=Baseline, 0xC2=Progressive, 0xC3=Lossless */
+    uint8_t  pad0;
     uint16_t iso;
     uint32_t exp_num;
     uint32_t exp_den;

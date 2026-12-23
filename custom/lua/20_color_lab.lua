@@ -44,10 +44,10 @@ local function load_lab_lut()
   if not txt then sync_custom_recipe(); return end
   local rr, gg, bb, ww, dq = string.match(txt, 'r=([%-]?%d+)%s+g=([%-]?%d+)%s+b=([%-]?%d+)%s+warm=([%-]?%d+)%s+desq=([%d%.x]+)')
   if rr then
-    lab.r = tonumber(rr) or 0
-    lab.g = tonumber(gg) or 0
-    lab.b = tonumber(bb) or 0
-    lab.warm = tonumber(ww) or 0
+    lab.r    = math.max(-50, math.min(50, tonumber(rr) or 0))
+    lab.g    = math.max(-50, math.min(50, tonumber(gg) or 0))
+    lab.b    = math.max(-50, math.min(50, tonumber(bb) or 0))
+    lab.warm = math.max(-50, math.min(50, tonumber(ww) or 0))
     for i, s in ipairs(lab_desq) do
       if s == dq then lab.desq_i = i; break end
     end

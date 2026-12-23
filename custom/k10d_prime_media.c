@@ -295,6 +295,7 @@ void k10d_exif_parse(const uint8_t *jpg, uint32_t len, k10d_exif_info_t *out) {
         const uint8_t *sp = jpg + off + 2U;
         uint32_t pay = (uint32_t)slen - 2U;
         if (m >= 0xc0U && m <= 0xc3U && pay >= 9U) {
+            out->sof_marker = m;
             out->height = (uint16_t)(((uint16_t)sp[1] << 8) | sp[2]);
             out->width  = (uint16_t)(((uint16_t)sp[3] << 8) | sp[4]);
             uint8_t sf  = sp[7];
@@ -470,6 +471,16 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
 
     k10d_exif_info_t info;
     k10d_exif_parse(sdram_jpg, jpg_len, &info);
+    /* Reject non-baseline (Progressive SOF2 / Lossless SOF3) or oversized (>8192px)
+     * JPEGs from reused SD cards before programming Milbeaut M-4 0x40030000. */
+    if (info.sof_marker != 0U && info.sof_marker != 0xc0U && info.sof_marker != 0xc1U) {
+        if (info_out) *info_out = info;
+        return 0;
+    }
+    if (info.width > 8192U || info.height > 8192U) {
+        if (info_out) *info_out = info;
+        return 0;
+    }
 
     uint16_t lim_blocks = (uint16_t)((jpg_len + 511U) >> 9);
     if (lim_blocks == 0U) lim_blocks = 1U;

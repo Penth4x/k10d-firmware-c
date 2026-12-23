@@ -23,8 +23,10 @@
 #include "lauxlib.h"
 #include "k10d_usb.h"
 
-extern int  k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget);
-extern void check_kernel_call_success_10459fea(uint32_t ms);
+extern int      k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget);
+extern int      k10d_rtos_dispatch_legal(void);
+extern uint32_t k10d_uptime_ms_low(void);
+extern void     check_kernel_call_success_10459fea(uint32_t ms);
 
 /* K10D cleaned hardware services */
 extern uint32_t service_registry_get_instance(void);
@@ -171,6 +173,7 @@ static struct {
     char     cdc_put_path[64];
     uint32_t cdc_put_total;
     uint32_t cdc_put_got;
+    uint32_t cdc_put_last_ms;
     uint8_t *cdc_put_buf;
     uint8_t  cdc_pending_mode_switch;
     k10d_usb_mode_t cdc_next_mode;
@@ -235,9 +238,16 @@ static void usb_fifo_read(uint32_t fifo_off, uint8_t *dst, uint32_t len)
 static int usb_wait_in_ready(uint32_t stat_off, uint32_t busy_mask)
 {
     /* Fast-poll for immediate transfers, then yield 1ms RTOS ticks up to 100ms
-     * so unplugging or host stall never spins CPU or starves Companion CPUCOM. */
+     * ONLY when in legal task context (spin-only bounded fallback otherwise),
+     * so unplugging or host stall never spins CPU or violates uITRON context rules. */
     for (uint32_t i = 0; i < 2048u; i++) {
         if ((USB_REG32(stat_off) & busy_mask) == 0u) return 1;
+    }
+    if (!k10d_rtos_dispatch_legal()) {
+        for (uint32_t i = 0; i < 40000u; i++) {
+            if ((USB_REG32(stat_off) & busy_mask) == 0u) return 1;
+        }
+        return 0;
     }
     for (uint32_t ms = 0; ms < 100u; ms++) {
         check_kernel_call_success_10459fea(1u);
@@ -1120,6 +1130,7 @@ static void cdc_exec_line(lua_State *L, const char *line)
         g_u.cdc_put_path[plen] = '\0';
         g_u.cdc_put_total = (uint32_t)nbytes;
         g_u.cdc_put_got = 0;
+        g_u.cdc_put_last_ms = k10d_uptime_ms_low();
         g_u.cdc_put_active = 1u;
         char rdy[64];
         int n = snprintf(rdy, sizeof(rdy), "READY %u\r\n", (unsigned)nbytes);
@@ -1204,6 +1215,7 @@ static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
             uint32_t take = (len - i) < rem ? (len - i) : rem;
             memcpy(g_u.cdc_put_buf + g_u.cdc_put_got, pkt + i, take);
             g_u.cdc_put_got += take;
+            g_u.cdc_put_last_ms = k10d_uptime_ms_low();
             i += take;
             if (g_u.cdc_put_got >= g_u.cdc_put_total) {
                 cdc_finish_put(L);
@@ -1277,9 +1289,19 @@ void k10d_usb_get_stats(uint32_t *rx_pkts, uint32_t *tx_pkts,
     if (cdc_cmds)   *cdc_cmds   = g_u.cdc_cmds;
 }
 
+/* Task-context-only poller (invoked exclusively from k10d_lua_ui_task_entry).
+ * Do NOT call from a USB ISR; usb_wait_in_ready still guards dly_tsk defensively. */
 void k10d_usb_poll(void *lua_state)
 {
     if (g_u.mode == K10D_USB_MODE_OFF) return;
+
+    /* Auto-abort a stalled !put upload if USB cable was yanked mid-transfer (10s timeout) */
+    if (g_u.cdc_put_active) {
+        uint32_t now = k10d_uptime_ms_low();
+        if ((uint32_t)(now - g_u.cdc_put_last_ms) > 10000u) {
+            cdc_put_abort();
+        }
+    }
 
     lua_State *L = (lua_State *)lua_state;
 
@@ -1293,6 +1315,7 @@ void k10d_usb_poll(void *lua_state)
             USB_REG32(USB_INTS) = ints & ~0x10000000u & 0x18000000u;
             uint8_t sp = ((ints & 0x00030000u) == 0x00010000u) ? 1u : 2u;
             usb_apply_epbuf(sp);
+            cdc_put_abort();
             g_u.configured = 0;
             g_u.dev_addr = 0;
             g_u.ep0_expect_out = 0;

@@ -216,8 +216,8 @@ local function save_memory_cfg()
   local t = {}
   for i, m in ipairs(mem_flags) do t[i] = m.on and '1' or '0' end
   local bits = table.concat(t)
-  cam.write_sd_file('C:\\MEMORY.TXT', 'flags=' .. bits .. '\n')
-  mem_state.msg = 'Saved C:\\MEMORY.TXT (flags=' .. bits .. ')'
+  local ok = cam.write_sd_file('C:\\MEMORY.TXT', 'flags=' .. bits .. '\n')
+  mem_state.msg = ok and ('Saved C:\\MEMORY.TXT (flags=' .. bits .. ')') or 'SD write failed (missing/locked/full)'
 end
 
 local function draw_memory_cfg()
@@ -251,8 +251,8 @@ end
 
 local function save_af_adj()
   local hs = cam.hw_sensors()
-  cam.write_sd_file('C:\\AFADJ.TXT', string.format('lens_id=0x%02X offset=%d\n', hs.lens_id or 0, af_adj.offset))
-  af_adj.msg = string.format('Saved C:\\AFADJ.TXT (AF Adjust %s)', fmt_signed(af_adj.offset))
+  local ok = cam.write_sd_file('C:\\AFADJ.TXT', string.format('lens_id=0x%02X offset=%d\n', hs.lens_id or 0, af_adj.offset))
+  af_adj.msg = ok and string.format('Saved C:\\AFADJ.TXT (AF Adjust %s)', fmt_signed(af_adj.offset)) or 'SD write failed (missing/locked/full)'
 end
 
 local function draw_af_adjust()
@@ -393,8 +393,8 @@ local function save_keymap_cfg()
   for _, s in ipairs(keymap_cfg.slots) do
     lines[#lines + 1] = string.format('%s=%d', s.key, s.idx)
   end
-  cam.write_sd_file('C:\\KEYMAP.TXT', table.concat(lines, '\n') .. '\n')
-  keymap_cfg.msg = 'Saved C:\\KEYMAP.TXT (unused-mode bindings active!)'
+  local ok = cam.write_sd_file('C:\\KEYMAP.TXT', table.concat(lines, '\n') .. '\n')
+  keymap_cfg.msg = ok and 'Saved C:\\KEYMAP.TXT (unused-mode bindings active!)' or 'SD write failed (missing/locked/full)'
 end
 
 local function draw_btn_cfg()

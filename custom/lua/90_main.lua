@@ -491,6 +491,16 @@ function on_input(ev)
     if ev.left or ev.right then fmt_confirm = not fmt_confirm; on_draw(); return end
     if ev.ok then
       if not fmt_confirm then screen = 'menu'; on_draw(); return end
+      local blvl, bnoload = cam.battery()
+      local sdi = cam.sd_info()
+      if blvl == 0 and bnoload and bnoload > 0 then
+        fmt_msg = 'Refused: battery critically low!'
+        fmt_confirm = false; on_draw(); return
+      end
+      if sdi and sdi.write_protected then
+        fmt_msg = 'Refused: SD card is write-protected!'
+        fmt_confirm = false; on_draw(); return
+      end
       local ok = cam.format_sd()
       fmt_msg = ok and 'SD Card formatted (FAT clean)!' or 'Format failed!'
       fmt_confirm = false; load_shot_log(); on_draw(); return
@@ -862,6 +872,11 @@ function on_input(ev)
     elseif act == 'dust_removal' then
       dust_confirm = false; dust_msg = ''; screen = 'dust_removal'; on_draw(); return
     elseif act == 'save_nv' then
+      local blvl, bnoload = cam.battery()
+      if blvl == 0 and bnoload and bnoload > 0 then
+        items[row_idx].vals = { 'Low Battery!' }
+        on_draw(); return
+      end
       local ok = cam.settings_save()
       cam.sync_companion()
       items[row_idx].vals = { ok and 'Saved OK!' or 'Save Err' }
