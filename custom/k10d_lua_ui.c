@@ -27,6 +27,7 @@
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
+extern uint32_t      k10d_stripped_stub_get_stats(uint32_t callers_out[8]);
 extern void          k10d_heap_get_stats(uint32_t *cur, uint32_t *peak,
                                          uint32_t *allocs, uint32_t *frees,
                                          uint32_t *bss_bytes);
@@ -112,8 +113,19 @@ extern uint8_t       cpucom_batt_get_kind(void *self);
 extern void         *rtc_clock_mgr_get_instance(void);
 extern void          rtc_clock_get_local_time(void *clk, void *date_out);
 extern void          rtc_clock_set_local_time(void *clk, void *date_in);
+extern void          rtc_clock_get_home_time(void *clk, uint16_t *date_out, uint32_t city_idx, uint8_t dst);
+extern void          rtc_clock_set_epoch_default(void *clk);
+extern int           rtc_clock_hw_write_time(void *clk, uint16_t *date_out);
+extern void          rtc_clock_hw_read_time(void *clk, void *date_in);
+extern int           rtc_clock_city_tz_offset_sec(void *clk, int city_idx, int dst);
 extern uint32_t      rtc_clock_get_unix_sec(void *clk, void *sec_out);
 extern void          rtc_clock_get_sys_ms_fwd(void *clk, uint16_t *out_ms);
+extern uint32_t      camera_settings_store_is_init_magic_08(void *store);
+extern void          camera_settings_store_set_init_magic_08(void *store, int val);
+extern uint32_t      first_run_flag_a_done(void *store);
+extern void          first_run_set_flag_a(void *store, int val);
+extern uint32_t      first_run_flag_b_done(void *store);
+extern void          first_run_set_flag_b(void *store, int val);
 extern void         *top_lcd_subsystem_get_instance(void);
 extern void          top_lcd_subsystem_init(void *sub);
 extern int           battery_monitor_poll_sync(void *batt_mon);
@@ -2334,8 +2346,19 @@ static int l_cam_input_health(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)g_sd_dir_truncs);      lua_setfield(L, -2, "sd_dir_truncs");
     lua_pushinteger(L, (lua_Integer)g_lua_yields);         lua_setfield(L, -2, "rtos_yields");
     lua_pushinteger(L, (lua_Integer)g_ctx_violations);     lua_setfield(L, -2, "ctx_violations");
+    uint32_t stub_callers[8];
+    uint32_t stub_hits = k10d_stripped_stub_get_stats(stub_callers);
     lua_pushboolean(L, stack_ok);                          lua_setfield(L, -2, "stack_ok");
     lua_pushboolean(L, sd_mnt);                            lua_setfield(L, -2, "sd_mounted");
+    lua_pushinteger(L, (lua_Integer)stub_hits);            lua_setfield(L, -2, "stub_hits");
+    lua_newtable(L);
+    uint32_t n_rec = (stub_hits < 8U) ? stub_hits : 8U;
+    for (uint32_t i = 0U; i < n_rec; i++) {
+        uint32_t slot = (stub_hits <= 8U) ? i : ((stub_hits - 8U + i) & 7U);
+        lua_pushinteger(L, (lua_Integer)stub_callers[slot]);
+        lua_rawseti(L, -2, (lua_Integer)(i + 1U));
+    }
+    lua_setfield(L, -2, "stub_callers");
     lua_pushstring(L, g_sd_override_status);               lua_setfield(L, -2, "override_status");
     return 1;
 }
@@ -2492,8 +2515,82 @@ static int l_cam_poll_input(lua_State *L) {
     return 1;
 }
 
+/* Hardware Ricoh R2025S I2C RTC boot-sync & telemetry state */
+static uint8_t  g_rtc_hw_status = 0U; /* 0=none, 1=hw_ok, 2=hw_cleared(VLF/err), 3=emu_stub */
+static uint8_t  g_rtc_cleared   = 0U;
+static uint32_t g_rtc_hw_writes = 0U;
+
+static const char *k10d_rtc_hw_status_str(void) {
+    if (g_rtc_hw_status == 1U) return "hw_ok";
+    if (g_rtc_hw_status == 2U) return "hw_cleared";
+    if (g_rtc_hw_status == 3U) return "emu_stub";
+    return "none";
+}
+
+static int k10d_bcd_in_range(uint8_t bcd, uint8_t lo, uint8_t hi) {
+    uint8_t hi_n = (uint8_t)(bcd >> 4);
+    uint8_t lo_n = (uint8_t)(bcd & 0x0fU);
+    if (hi_n > 9U || lo_n > 9U) return 0;
+    uint8_t v = (uint8_t)(hi_n * 10U + lo_n);
+    return (v >= lo && v <= hi) ? 1 : 0;
+}
+
+/* Read physical Ricoh R2025S over I2C at boot (matching stock check_and_update_state_flag) */
+static void k10d_rtc_boot_sync(void) {
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!clk) {
+        g_rtc_hw_status = 0U;
+        g_rtc_cleared = 0U;
+        return;
+    }
+    void *rtc_hw = *(void **)(uintptr_t)((uint8_t *)clk + 0x04U);
+    if (!rtc_hw) {
+        rtc_clock_set_epoch_default(clk);
+        g_rtc_hw_status = 0U;
+        g_rtc_cleared = 0U;
+        return;
+    }
+    k10d_date_t d;
+    memset(&d, 0, sizeof(d));
+    calendar_date_new(&d, 2006U, 1U, 1U, 0U, 0U, 0U, 0U);
+    int hw_ok = rtc_clock_hw_write_time(clk, (uint16_t *)&d);
+    /* Inspect RtcI2cDriver.rx_buf[16] (+0x24, static-asserted in serial_baud_eeprom_drivers.h)
+     * to reject unmodeled QEMU RAM echo (all 0x65 / 0x00 / 0xff) and malformed BCD bytes. */
+    const uint8_t *rx = (const uint8_t *)rtc_hw + 0x24U;
+    int all_same = 1;
+    for (int i = 1; i < 16; i++) {
+        if (rx[i] != rx[0]) { all_same = 0; break; }
+    }
+    int emu_echo = all_same && (rx[0] == 0x65U || rx[0] == 0x00U || rx[0] == 0xffU);
+    int bcd_ok = k10d_bcd_in_range(rx[2], 0U, 59U) &&
+                 k10d_bcd_in_range(rx[3], 0U, 59U) &&
+                 k10d_bcd_in_range(rx[4], 0U, 23U) &&
+                 k10d_bcd_in_range(rx[6], 1U, 31U) &&
+                 k10d_bcd_in_range((uint8_t)(rx[7] & 0x1fU), 1U, 12U) &&
+                 k10d_bcd_in_range(rx[8], 6U, 99U);
+
+    if (hw_ok != 0 && !emu_echo && bcd_ok && d.year >= 2006U && d.year <= 2099U) {
+        rtc_clock_set_local_time(clk, &d);
+        g_rtc_hw_status = 1U;
+        g_rtc_cleared = 0U;
+    } else if (emu_echo) {
+        /* Unmodeled QEMU I2C RAM (echoes last I2C addr 0x65 across rx_buf) -> stock 2006 epoch */
+        rtc_clock_set_epoch_default(clk);
+        g_rtc_hw_status = 3U;
+        g_rtc_cleared = 0U;
+    } else {
+        /* Real silicon Ricoh R2025S VLF bit (0x10) set, I2C NAK, or invalid BCD -> cleared RTC */
+        rtc_clock_set_epoch_default(clk);
+        void *store = get_settings_store();
+        if (store) camera_settings_store_set_init_magic_08(store, 0);
+        g_rtc_hw_status = 2U;
+        g_rtc_cleared = 1U;
+    }
+}
+
 static void sanitize_rtc_date(k10d_date_t *d) {
-    if (d->year < 2000U || d->year > 2099U) d->year = 2005U;
+    if (d->year < 2006U || d->year > 2099U) d->year = 2006U;
     if (d->month < 1U || d->month > 12U)    d->month = 1U;
     if (d->day < 1U || d->day > 31U)        d->day = 1U;
     if (d->hour > 23U)                      d->hour = 0U;
@@ -2529,6 +2626,7 @@ static int l_cam_rtc_table(lua_State *L) {
         rtc_clock_get_unix_sec(clk, &unix_sec);
     }
     sanitize_rtc_date(&d);
+    void *store = get_settings_store();
     lua_newtable(L);
     lua_pushinteger(L, (lua_Integer)d.year);     lua_setfield(L, -2, "year");
     lua_pushinteger(L, (lua_Integer)d.month);    lua_setfield(L, -2, "month");
@@ -2538,6 +2636,15 @@ static int l_cam_rtc_table(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)d.minute);   lua_setfield(L, -2, "minute");
     lua_pushinteger(L, (lua_Integer)d.second);   lua_setfield(L, -2, "second");
     lua_pushinteger(L, (lua_Integer)unix_sec);   lua_setfield(L, -2, "unix_sec");
+    lua_pushboolean(L, g_rtc_cleared ? 1 : 0);   lua_setfield(L, -2, "rtc_cleared");
+    lua_pushstring(L, k10d_rtc_hw_status_str()); lua_setfield(L, -2, "hw_status");
+    lua_pushinteger(L, (lua_Integer)g_rtc_hw_writes); lua_setfield(L, -2, "hw_writes");
+    lua_pushboolean(L, (store && camera_settings_store_is_init_magic_08(store)) ? 1 : 0);
+    lua_setfield(L, -2, "init_magic_08");
+    lua_pushboolean(L, (store && first_run_flag_a_done(store)) ? 1 : 0);
+    lua_setfield(L, -2, "first_run_a");
+    lua_pushboolean(L, (store && first_run_flag_b_done(store)) ? 1 : 0);
+    lua_setfield(L, -2, "first_run_b");
     return 1;
 }
 
@@ -2548,7 +2655,7 @@ static int l_cam_rtc_set(lua_State *L) {
     int      ho = (int)luaL_optinteger(L, 4, 0);
     int      mi = (int)luaL_optinteger(L, 5, 0);
     int      se = (int)luaL_optinteger(L, 6, 0);
-    if (y < 2000U) y = 2000U; else if (y > 2099U) y = 2099U;
+    if (y < 2006U) y = 2006U; else if (y > 2099U) y = 2099U;
     if (mo < 1) mo = 1; else if (mo > 12) mo = 12;
     uint8_t max_d = calendar_days_in_month(NULL, (unsigned int)y, mo);
     if (max_d == 0U) max_d = 31U;
@@ -2567,11 +2674,91 @@ static int l_cam_rtc_set(lua_State *L) {
     memset(&d, 0, sizeof(d));
     calendar_date_new(&d, y, (uint32_t)mo, (uint32_t)da, 0U, (uint8_t)ho, (uint8_t)mi, (uint8_t)se);
     rtc_clock_set_local_time(clk, &d);
+    /* Persist local time directly to physical Ricoh R2025S over I2C (clears VLF bit 0x10) */
+    if (*(void **)(uintptr_t)((uint8_t *)clk + 0x04U) != NULL) {
+        rtc_clock_hw_read_time(clk, &d);
+        g_rtc_hw_writes++;
+    }
+    void *store = get_settings_store();
+    if (store) {
+        camera_settings_store_set_init_magic_08(store, 1);
+        first_run_set_flag_a(store, 1);
+        first_run_set_flag_b(store, 1);
+    }
+    g_rtc_cleared = 0U;
+    g_rtc_hw_status = 1U;
     char buf[32];
     snprintf(buf, sizeof(buf), "%04u-%02d-%02d %02d:%02d:%02d", (unsigned)y, mo, da, ho, mi, se);
     lua_pushboolean(L, 1);
     lua_pushstring(L, buf);
     return 2;
+}
+
+/* Re-write active local time to physical Ricoh R2025S after any World Time / DST change
+ * (matches stock read_setting_and_send_packet.c so reboot recovers the same UTC unix time). */
+static int l_cam_rtc_hw_sync(lua_State *L) {
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!clk) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    k10d_date_t d;
+    memset(&d, 0, sizeof(d));
+    rtc_clock_get_local_time(clk, &d);
+    sanitize_rtc_date(&d);
+    if (*(void **)(uintptr_t)((uint8_t *)clk + 0x04U) != NULL) {
+        rtc_clock_hw_read_time(clk, &d);
+        g_rtc_hw_writes++;
+    }
+    char buf[32];
+    snprintf(buf, sizeof(buf), "%04u-%02u-%02u %02u:%02u:%02u",
+             (unsigned)d.year, (unsigned)d.month, (unsigned)d.day,
+             (unsigned)d.hour, (unsigned)d.minute, (unsigned)d.second);
+    lua_pushboolean(L, 1);
+    lua_pushstring(L, buf);
+    return 2;
+}
+
+static int l_cam_rtc_time_for_city(lua_State *L) {
+    int city = (int)luaL_checkinteger(L, 1);
+    int dst  = lua_toboolean(L, 2) ? 1 : 0;
+    if (city < 0) city = 0; else if (city > 70) city = 70;
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    k10d_date_t d;
+    memset(&d, 0, sizeof(d));
+    if (clk) {
+        rtc_clock_get_home_time(clk, (uint16_t *)&d, (uint32_t)city, (uint8_t)dst);
+    }
+    sanitize_rtc_date(&d);
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)d.year);   lua_setfield(L, -2, "year");
+    lua_pushinteger(L, (lua_Integer)d.month);  lua_setfield(L, -2, "month");
+    lua_pushinteger(L, (lua_Integer)d.day);    lua_setfield(L, -2, "day");
+    lua_pushinteger(L, (lua_Integer)d.hour);   lua_setfield(L, -2, "hour");
+    lua_pushinteger(L, (lua_Integer)d.minute); lua_setfield(L, -2, "minute");
+    lua_pushinteger(L, (lua_Integer)d.second); lua_setfield(L, -2, "second");
+    return 1;
+}
+
+static int l_cam_world_city_info(lua_State *L) {
+    int city = (int)luaL_checkinteger(L, 1);
+    if (city < 0) city = 0; else if (city > 70) city = 70;
+    /* Stock ROM 71-city English name pointer table @ 0x1001c2f4 (stride 56 B) */
+    uint32_t name_addr = *(const uint32_t *)(uintptr_t)(0x1001c2f4U + (uint32_t)city * 56U);
+    const char *name = (name_addr >= 0x10000000U && name_addr < 0x107ffff0U)
+                       ? (const char *)(uintptr_t)name_addr
+                       : "London";
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    int utc_sec = rtc_clock_city_tz_offset_sec(clk, city, 0) - 39600;
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)city);    lua_setfield(L, -2, "idx");
+    lua_pushstring(L, name);                  lua_setfield(L, -2, "name");
+    lua_pushinteger(L, (lua_Integer)utc_sec); lua_setfield(L, -2, "utc_sec");
+    lua_pushinteger(L, 71);                   lua_setfield(L, -2, "count");
+    return 1;
 }
 
 static int l_cam_uptime_ms(lua_State *L) {
@@ -3224,6 +3411,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"rtc_now",           l_cam_rtc_now},
     {"rtc_table",         l_cam_rtc_table},
     {"rtc_set",           l_cam_rtc_set},
+    {"rtc_hw_sync",       l_cam_rtc_hw_sync},
+    {"rtc_time_for_city", l_cam_rtc_time_for_city},
+    {"world_city_info",   l_cam_world_city_info},
     {"uptime_ms",         l_cam_uptime_ms},
     {"calendar_days_in_month", l_cam_calendar_days_in_month},
     {"calendar_is_leap",  l_cam_calendar_is_leap},
@@ -3319,6 +3509,7 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     (void)exinf;
 
     k10d_lvgl_display_init();
+    k10d_rtc_boot_sync();
     (void)k10d_prime_ensure_buffers();
 
     lua_State *L = lua_newstate(k10d_lua_alloc, NULL);

@@ -49,6 +49,7 @@ local tabs = {
       { name = 'Date Adjustment',     action = 'datetime',     vals = {'Set Date ->'}, idx = 1 },
       { name = 'World Time',          action = 'world_time',   vals = {'Home / Dest ->'}, idx = 1 },
       { name = 'Language',            sid = 0xa9, vals = {'English','Francais','Deutsch','Espanol','Portugues','Italiano','Japanese'}, idx = 1, offset = 0 },
+      { name = 'Initial Setup',       action = 'setup_wiz',    vals = {'Wizard ->'}, idx = 1 },
       { name = 'Beep / Sound',        sid = 0x90, vals = {'Off', 'On'}, idx = 2, offset = 0 },
       { name = 'Auto Power Off',      sid = 0x9d, vals = {'1 min', '3 min', '5 min', '10 min', '30 min', 'Off'}, idx = 2, offset = 0 },
       { name = 'Memory (Power-Off)',  action = 'memory_cfg',   vals = {'Checklist ->'}, idx = 1 },
@@ -92,17 +93,185 @@ local reset_msg = ''
 local dust_confirm = false
 local dust_msg = ''
 
-local world_cities = {
-  { code = 'NYC', name = 'New York',    utc = -5 },
-  { code = 'LAX', name = 'Los Angeles', utc = -8 },
-  { code = 'LON', name = 'London',      utc =  0 },
-  { code = 'PAR', name = 'Paris',       utc =  1 },
-  { code = 'BER', name = 'Berlin',      utc =  1 },
-  { code = 'TYO', name = 'Tokyo',       utc =  9 },
-  { code = 'SYD', name = 'Sydney',      utc = 10 },
-  { code = 'UTC', name = 'UTC / GMT',   utc =  0 },
+-- Stock-backed 71-city World Time (CameraSettingsStore 0x96, 0xa5..0xa8 + ROM 0x1001c2f4 / DAT_105a8eb0)
+local world_state = { row = 1, msg = '' }
+function world_state.fmt_utc(utc_sec, dst)
+  local s = (utc_sec or 0) + (dst and 3600 or 0)
+  local sign = (s >= 0) and '+' or '-'
+  local a = math.abs(s)
+  local h = a // 3600
+  local m = (a % 3600) // 60
+  if m == 0 then return string.format('UTC%s%d', sign, h) end
+  return string.format('UTC%s%d:%02d', sign, h, m)
+end
+function world_state.city_idx(sid, def_idx)
+  local v = cam.setting_get(sid)
+  if not v or v < 0 or v > 70 then return def_idx end
+  return v
+end
+function world_state.step_city(sid, delta)
+  local cur = world_state.city_idx(sid, 0)
+  local nxt = (cur + delta) % 71
+  cam.setting_set(sid, nxt)
+  cam.rtc_hw_sync()
+  return nxt
+end
+
+-- Cleared-RTC / First-Run Initial Setup Wizard (Language -> Hometown Timezone -> Date & Time)
+-- Packed into a single table local to respect Lua 5.4's 200-local chunk limit.
+local setup_wiz = {
+  step = 1, from_boot = false, tz_row = 1,
+  langs = {'English','Francais','Deutsch','Espanol','Portugues','Italiano','Japanese'},
+  msg = '',
 }
-local world_state = { active = 1, home_i = 1, dest_i = 6, dst = false, row = 1 }
+function setup_wiz.open(from_boot)
+  setup_wiz.step = 1
+  setup_wiz.from_boot = from_boot and true or false
+  setup_wiz.tz_row = 1
+  setup_wiz.msg = ''
+  local rt = cam.rtc_table()
+  local yr = (rt and rt.year and rt.year > 2006) and rt.year or 2026
+  dt_edit.year   = yr
+  dt_edit.month  = (rt and rt.month and rt.month >= 1 and rt.month <= 12) and rt.month or 1
+  dt_edit.day    = (rt and rt.day and rt.day >= 1 and rt.day <= 31) and rt.day or 1
+  dt_edit.hour   = (rt and rt.year and rt.year > 2006 and rt.hour) or 12
+  dt_edit.minute = (rt and rt.year and rt.year > 2006 and rt.minute) or 0
+  dt_edit.field  = 1
+  dt_edit.msg    = ''
+end
+function setup_wiz.draw()
+  chrome.begin()
+  local step_titles = { '1/3 LANG', '2/3 CITY', '3/3 CLOCK' }
+  chrome.header('INITIAL SETUP', step_titles[setup_wiz.step] or '', T.setup, T.warn)
+  chrome.body(T.setup)
+  if setup_wiz.step == 1 then
+    ui.label('Select camera display language:', 34, 82, T.info, 16)
+    local cur = (cam.setting_get(0xa9) or 0) + 1
+    if cur < 1 or cur > #setup_wiz.langs then cur = 1 end
+    for i, nm in ipairs(setup_wiz.langs) do
+      local y = 116 + (i - 1) * 40
+      local sel = (i == cur)
+      ui.box(34, y, 572, 34, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+      ui.label(nm, 52, y + 8, sel and T.white or T.text, 16)
+      if sel then ui.label('SELECTED', 488, y + 9, T.sel_fg, 14) end
+    end
+    chrome.footer('U/D/Dial: Language  |  OK: Next (Timezone)  |  MENU: Skip')
+  elseif setup_wiz.step == 2 then
+    local hc_i = world_state.city_idx(0xa5, 62)
+    local hdst = (cam.setting_get(0xa7) or 0) ~= 0
+    local hc = cam.world_city_info(hc_i)
+    ui.label('Select your hometown city & daylight saving:', 34, 86, T.info, 16)
+    local rows = {
+      { lbl = 'Hometown City', val = string.format('%s (%s)', hc.name, world_state.fmt_utc(hc.utc_sec, false)) },
+      { lbl = 'Daylight Saving', val = hdst and 'On (+1h DST)' or 'Off' },
+    }
+    for i, r in ipairs(rows) do
+      local y = 132 + (i - 1) * 68
+      local sel = (i == setup_wiz.tz_row)
+      ui.box(34, y, 572, 54, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border, 6, sel and 2 or 1)
+      ui.label(r.lbl, 50, y + 17, sel and T.sel_fg or T.text, 16)
+      ui.label(sel and ('< ' .. r.val .. ' >') or r.val, 260, y + 17, sel and T.white or T.value, 16)
+    end
+    ui.box(34, 286, 572, 82, T.card, T.border_hi, 6, 1)
+    ui.label(string.format('City #%d / 71  |  Effective Offset: %s', hc_i + 1, world_state.fmt_utc(hc.utc_sec, hdst)), 50, 304, T.text, 16)
+    ui.label('Tip: Use Front/Rear E-Dial to jump 5 cities at a time.', 50, 336, T.muted, 14)
+    chrome.footer('U/D: Row  |  L/R/Dial: Change  |  OK: Next (Date/Time)  |  MENU: Back')
+  else
+    ui.label('Set current local date & time (writes hardware RTC):', 34, 82, T.info, 16)
+    local fields = {
+      { lbl = 'YEAR',  val = string.format('%04d', dt_edit.year),   x = 34,  w = 112 },
+      { lbl = 'MONTH', val = string.format('%02d', dt_edit.month),  x = 160, w = 96 },
+      { lbl = 'DAY',   val = string.format('%02d', dt_edit.day),    x = 270, w = 96 },
+      { lbl = 'HOUR',  val = string.format('%02d', dt_edit.hour),   x = 396, w = 96 },
+      { lbl = 'MIN',   val = string.format('%02d', dt_edit.minute), x = 506, w = 96 },
+    }
+    for i, f in ipairs(fields) do
+      local sel = (i == dt_edit.field)
+      ui.label(f.lbl, f.x + 10, 126, sel and T.value or T.muted, 14)
+      ui.box(f.x, 152, f.w, 66, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 6, sel and 3 or 1)
+      ui.label(f.val, f.x + 22, 174, sel and T.white or T.text, 20)
+    end
+    local hc = cam.world_city_info(world_state.city_idx(0xa5, 62))
+    local hdst = (cam.setting_get(0xa7) or 0) ~= 0
+    local md = cam.calendar_days_in_month(dt_edit.year, dt_edit.month)
+    ui.box(34, 244, 572, 68, T.card, T.border, 6, 1)
+    ui.label(string.format('%04d-%02d has %d days  |  %s (%s)',
+      dt_edit.year, dt_edit.month, md, hc.name, world_state.fmt_utc(hc.utc_sec, hdst)), 48, 256, T.text, 14)
+    ui.label('Press OK to save your clock and finish initial setup.', 48, 282, T.ok, 14)
+    if setup_wiz.msg ~= '' then
+      ui.box(34, 326, 572, 42, T.card, T.warn, 6, 1)
+      ui.label(setup_wiz.msg, 48, 338, T.warn, 14)
+    end
+    chrome.footer('L/R: Field  |  U/D/Dial: Adjust  |  OK: Finish & Save  |  MENU: Back')
+  end
+  ui.render()
+end
+function setup_wiz.handle(ev)
+  if setup_wiz.step == 1 then
+    if ev.menu then
+      screen = setup_wiz.from_boot and 'info' or 'menu'; on_draw(); return
+    end
+    if ev.up or ev.down or ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.up or ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      local n = #setup_wiz.langs
+      local cur = (cam.setting_get(0xa9) or 0)
+      local nxt = (cur + d) % n
+      cam.setting_set(0xa9, nxt)
+      built_screen = nil
+      on_draw(); return
+    end
+    if ev.ok then setup_wiz.step = 2; on_draw(); return end
+    return
+  elseif setup_wiz.step == 2 then
+    if ev.menu then setup_wiz.step = 1; on_draw(); return end
+    if ev.up or ev.down then setup_wiz.tz_row = (setup_wiz.tz_row == 1) and 2 or 1; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local big = (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0)
+      local neg = ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)
+      local d = (neg and -1 or 1) * (big and 5 or 1)
+      if setup_wiz.tz_row == 1 then
+        world_state.step_city(0xa5, d)
+      else
+        local cur = (cam.setting_get(0xa7) or 0) ~= 0
+        cam.setting_set(0xa7, cur and 0 or 1)
+        cam.rtc_hw_sync()
+      end
+      on_draw(); return
+    end
+    if ev.ok then setup_wiz.step = 3; on_draw(); return end
+    return
+  else
+    if ev.menu then setup_wiz.step = 2; on_draw(); return end
+    if ev.right then dt_edit.field = (dt_edit.field % 5) + 1; on_draw(); return end
+    if ev.left  then dt_edit.field = ((dt_edit.field - 2) % 5) + 1; on_draw(); return end
+    if ev.up or ev.down or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.down or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      if dt_edit.field == 1 then dt_edit.year = math.max(2006, math.min(2099, dt_edit.year + d))
+      elseif dt_edit.field == 2 then dt_edit.month = ((dt_edit.month - 1 + d) % 12) + 1
+      elseif dt_edit.field == 3 then
+        local md = cam.calendar_days_in_month(dt_edit.year, dt_edit.month)
+        dt_edit.day = ((dt_edit.day - 1 + d) % md) + 1
+      elseif dt_edit.field == 4 then dt_edit.hour = (dt_edit.hour + d) % 24
+      elseif dt_edit.field == 5 then dt_edit.minute = (dt_edit.minute + d) % 60 end
+      local md = cam.calendar_days_in_month(dt_edit.year, dt_edit.month)
+      if dt_edit.day > md then dt_edit.day = md end
+      on_draw(); return
+    end
+    if ev.ok then
+      local ok = cam.rtc_set(dt_edit.year, dt_edit.month, dt_edit.day, dt_edit.hour, dt_edit.minute, 0)
+      if ok then
+        local bs = chrome.battery_status(true)
+        if bs.ok_write then cam.settings_save() end
+        screen = setup_wiz.from_boot and 'info' or 'menu'
+        built_screen = nil; on_draw(); return
+      else
+        setup_wiz.msg = 'RTC save failed - try again'
+        on_draw(); return
+      end
+    end
+    return
+  end
+end
 
 local function get_item_idx(it)
   if it.usb then
@@ -166,36 +335,48 @@ local function draw_datetime()
   ui.render()
 end
 
--- ---- World Time (Home / Destination + DST) ----
+-- ---- World Time (Stock 71-City Table + Home/Dest + Independent DST) ----
 local function draw_world_time()
   chrome.begin()
-  local hc = world_cities[world_state.home_i]
-  local dc = world_cities[world_state.dest_i]
-  local active_c = (world_state.active == 1) and hc or dc
-  local badge = active_c.code .. ' UTC' .. fmt_signed(active_c.utc + (world_state.dst and 1 or 0))
+  local dest_on = (cam.setting_get(0x96) or 0) ~= 0
+  local hc_i    = world_state.city_idx(0xa5, 62)
+  local dc_i    = world_state.city_idx(0xa6, 43)
+  local hdst    = (cam.setting_get(0xa7) or 0) ~= 0
+  local ddst    = (cam.setting_get(0xa8) or 0) ~= 0
+  local hc      = cam.world_city_info(hc_i)
+  local dc      = cam.world_city_info(dc_i)
+  local ac      = dest_on and dc or hc
+  local adst    = dest_on and ddst or hdst
+  local badge   = string.format('%s %s', ac.name, world_state.fmt_utc(ac.utc_sec, adst))
   chrome.header('WORLD TIME', badge, T.setup, T.info)
   chrome.body(T.setup)
   local rows = {
-    { lbl = 'Active Location', val = (world_state.active == 1) and 'Hometown' or 'Destination' },
-    { lbl = 'Hometown City',   val = string.format('%s (%s, UTC%s)', hc.name, hc.code, fmt_signed(hc.utc)) },
-    { lbl = 'Destination City',val = string.format('%s (%s, UTC%s)', dc.name, dc.code, fmt_signed(dc.utc)) },
-    { lbl = 'Daylight Saving', val = world_state.dst and 'On (+1h DST)' or 'Off' },
+    { lbl = 'Active Location',  val = dest_on and 'Destination' or 'Hometown' },
+    { lbl = 'Hometown City',    val = string.format('%s (%s)', hc.name, world_state.fmt_utc(hc.utc_sec, false)) },
+    { lbl = 'Hometown DST',     val = hdst and 'On (+1h DST)' or 'Off' },
+    { lbl = 'Destination City', val = string.format('%s (%s)', dc.name, world_state.fmt_utc(dc.utc_sec, false)) },
+    { lbl = 'Destination DST',  val = ddst and 'On (+1h DST)' or 'Off' },
   }
   for i, r in ipairs(rows) do
-    local y = 84 + (i - 1) * 56
+    local y = 76 + (i - 1) * 48
     local sel = (i == world_state.row)
-    ui.box(24, y, 592, 46, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(r.lbl, 38, y + 13, sel and T.sel_fg or T.text, 16)
+    ui.box(24, y, 592, 42, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(r.lbl, 38, y + 11, sel and T.sel_fg or T.text, 16)
     local vtxt = sel and ('< ' .. r.val .. ' >') or r.val
-    ui.label(vtxt, 300, y + 13, sel and T.white or T.value, 16)
+    ui.label(vtxt, 270, y + 11, sel and T.white or T.value, 16)
   end
-  local rt = cam.rtc_table()
-  local diff = dc.utc - hc.utc + (world_state.dst and 1 or 0)
-  local dh = ((rt.hour or 0) + diff) % 24
-  ui.box(24, 326, 592, 76, T.card, T.border_hi, 6, 1)
-  ui.label(string.format('Hometown Time:   %04d-%02d-%02d  %02d:%02d  (%s)', rt.year or 2026, rt.month or 1, rt.day or 1, rt.hour or 0, rt.minute or 0, hc.code), 38, 340, T.text, 14)
-  ui.label(string.format('Destination:     %04d-%02d-%02d  %02d:%02d  (%s, %sh)', rt.year or 2026, rt.month or 1, rt.day or 1, dh, rt.minute or 0, dc.code, fmt_signed(diff)), 38, 368, T.info, 14)
-  chrome.footer('U/D: Select   |   L/R/OK: Change   |   MENU: ' .. tr('back'))
+  local ht = cam.rtc_time_for_city(hc_i, hdst)
+  local dt = cam.rtc_time_for_city(dc_i, ddst)
+  ui.box(24, 326, 592, 82, T.card, T.border_hi, 6, 1)
+  ui.label(string.format('%sHometown: %04d-%02d-%02d %02d:%02d  %s (%s)',
+    (not dest_on) and '* ' or '  ',
+    ht.year or 2006, ht.month or 1, ht.day or 1, ht.hour or 0, ht.minute or 0,
+    hc.name, world_state.fmt_utc(hc.utc_sec, hdst)), 36, 340, (not dest_on) and T.white or T.text, 14)
+  ui.label(string.format('%sDest:     %04d-%02d-%02d %02d:%02d  %s (%s)',
+    dest_on and '* ' or '  ',
+    dt.year or 2006, dt.month or 1, dt.day or 1, dt.hour or 0, dt.minute or 0,
+    dc.name, world_state.fmt_utc(dc.utc_sec, ddst)), 36, 370, dest_on and T.white or T.info, 14)
+  chrome.footer('U/D: Row  |  L/R: +/-1  |  Dial: +/-5 Cities  |  MENU: ' .. tr('back'))
   ui.render()
 end
 

@@ -256,9 +256,14 @@ local function draw_diag()
     mi.lua_kb or 0, (mi.heap_cur or 0) // 1024, (mi.heap_peak or 0) // 1024, (mi.sys_heap_bytes or 0) // 1024,
     (ih.stack_ok == false) and 'WARN' or 'OK')
   ui.label(mem_st, 36, 358, T.info, 14)
-  local hlth_st = string.format('HEALTH: %s | Glitch:%d Stuck:0x%X WD:%d Recov:%d DirCap:%d',
-    ih.safe_mode and 'SAFE' or 'NORM', ih.glitches or 0, ih.stuck_mask or 0, ih.wd_timeouts or 0, ih.lua_err_recoveries or 0, ih.sd_dir_truncs or 0)
-  ui.label(hlth_st, 36, 384, ((ih.stuck_mask or 0) ~= 0 or (ih.wd_timeouts or 0) > 0 or (ih.sd_dir_truncs or 0) > 0) and T.warn or T.ok, 14)
+  local rt = cam.rtc_table() or {}
+  local sh = ih.stub_hits or 0
+  local sc = ih.stub_callers or {}
+  local stub_str = (sh > 3 and #sc > 0) and string.format('Stub:%d(0x%08X)', sh, sc[#sc] or 0) or ('Stub:' .. tostring(sh))
+  local hlth_st = string.format('HEALTH: %s | RTC:%s(W%d) | %s | WD:%d DirCap:%d',
+    ih.safe_mode and 'SAFE' or 'NORM', tostring(rt.hw_status or '?'), rt.hw_writes or 0,
+    stub_str, ih.wd_timeouts or 0, ih.sd_dir_truncs or 0)
+  ui.label(hlth_st, 36, 384, ((ih.stuck_mask or 0) ~= 0 or (ih.wd_timeouts or 0) > 0 or (ih.sd_dir_truncs or 0) > 0 or rt.rtc_cleared or sh > 3) and T.warn or T.ok, 14)
 
   chrome.footer('RIGHT: Memory Stats  |  OK / MENU: Main Menu  |  INFO: Status')
   ui.render()

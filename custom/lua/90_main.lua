@@ -35,6 +35,7 @@ function on_draw()
   elseif screen == 'mem_stats' then draw_mem_stats()
   elseif screen == 'datetime' then draw_datetime()
   elseif screen == 'world_time' then draw_world_time()
+  elseif screen == 'setup_wiz' then setup_wiz.draw()
   elseif screen == 'format_sd' then draw_format_sd()
   elseif screen == 'reset_cfg' then draw_reset_cfg()
   elseif screen == 'dust_removal' then draw_dust_removal()
@@ -539,13 +540,16 @@ function on_input(ev)
   end
 
   -- ---- Set-up System Sub-Screens ----
+  if screen == 'setup_wiz' then
+    setup_wiz.handle(ev); return
+  end
   if screen == 'datetime' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.right then dt_edit.field = (dt_edit.field % 5) + 1; on_draw(); return end
     if ev.left  then dt_edit.field = ((dt_edit.field - 2) % 5) + 1; on_draw(); return end
     if ev.up or ev.down or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.down or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
-      if dt_edit.field == 1 then dt_edit.year = math.max(2005, math.min(2099, dt_edit.year + d))
+      if dt_edit.field == 1 then dt_edit.year = math.max(2006, math.min(2099, dt_edit.year + d))
       elseif dt_edit.field == 2 then dt_edit.month = ((dt_edit.month - 1 + d) % 12) + 1
       elseif dt_edit.field == 3 then
         local md = cam.calendar_days_in_month(dt_edit.year, dt_edit.month)
@@ -558,21 +562,36 @@ function on_input(ev)
     end
     if ev.ok then
       local ok, ts = cam.rtc_set(dt_edit.year, dt_edit.month, dt_edit.day, dt_edit.hour, dt_edit.minute, 0)
-      dt_edit.msg = ok and ('Date & Time saved: ' .. tostring(ts)) or 'Date & Time save failed'
+      dt_edit.msg = ok and ('Date & Time saved to RTC: ' .. tostring(ts)) or 'Date & Time save failed'
       on_draw(); return
     end
     return
   end
   if screen == 'world_time' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
-    if ev.down then world_state.row = (world_state.row % 4) + 1; on_draw(); return end
-    if ev.up   then world_state.row = ((world_state.row - 2) % 4) + 1; on_draw(); return end
-    if ev.left or ev.right or ev.ok then
-      local d = ev.left and -1 or 1
-      if world_state.row == 1 then world_state.active = (world_state.active == 1) and 2 or 1
-      elseif world_state.row == 2 then world_state.home_i = ((world_state.home_i - 1 + d) % #world_cities) + 1
-      elseif world_state.row == 3 then world_state.dest_i = ((world_state.dest_i - 1 + d) % #world_cities) + 1
-      elseif world_state.row == 4 then world_state.dst = not world_state.dst end
+    if ev.down then world_state.row = (world_state.row % 5) + 1; on_draw(); return end
+    if ev.up   then world_state.row = ((world_state.row - 2) % 5) + 1; on_draw(); return end
+    if ev.left or ev.right or ev.ok or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local big = (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0)
+      local neg = ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)
+      local step = (neg and -1 or 1) * (big and 5 or 1)
+      if world_state.row == 1 then
+        local cur = (cam.setting_get(0x96) or 0) ~= 0
+        cam.setting_set(0x96, cur and 0 or 1)
+        cam.rtc_hw_sync()
+      elseif world_state.row == 2 then
+        world_state.step_city(0xa5, step)
+      elseif world_state.row == 3 then
+        local cur = (cam.setting_get(0xa7) or 0) ~= 0
+        cam.setting_set(0xa7, cur and 0 or 1)
+        cam.rtc_hw_sync()
+      elseif world_state.row == 4 then
+        world_state.step_city(0xa6, step)
+      elseif world_state.row == 5 then
+        local cur = (cam.setting_get(0xa8) or 0) ~= 0
+        cam.setting_set(0xa8, cur and 0 or 1)
+        cam.rtc_hw_sync()
+      end
       on_draw(); return
     end
     return
@@ -997,7 +1016,7 @@ function on_input(ev)
       load_shot_log(); rdev.row = 1; rdev.desq_i = lab.desq_i or 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return
     elseif act == 'datetime' then
       local rt = cam.rtc_table()
-      dt_edit.year   = (rt.year and rt.year >= 2005) and rt.year or 2026
+      dt_edit.year   = (rt.year and rt.year >= 2006) and rt.year or 2026
       dt_edit.month  = (rt.month and rt.month >= 1) and rt.month or 1
       dt_edit.day    = (rt.day and rt.day >= 1) and rt.day or 1
       dt_edit.hour   = rt.hour or 0
@@ -1006,6 +1025,8 @@ function on_input(ev)
       screen = 'datetime'; on_draw(); return
     elseif act == 'world_time' then
       world_state.row = 1; screen = 'world_time'; on_draw(); return
+    elseif act == 'setup_wiz' then
+      setup_wiz.open(false); screen = 'setup_wiz'; on_draw(); return
     elseif act == 'format_sd' then
       fmt_confirm = false; fmt_msg = ''; screen = 'format_sd'; on_draw(); return
     elseif act == 'reset_cfg' then
@@ -1054,5 +1075,11 @@ if not (cam.input_health and cam.input_health().safe_mode) then
 else
   splash_step = 3; draw_splash()
 end
-screen = 'info'
+local rt_boot = cam.rtc_table()
+if rt_boot and rt_boot.rtc_cleared then
+  setup_wiz.open(true)
+  screen = 'setup_wiz'
+else
+  screen = 'info'
+end
 on_draw()

@@ -349,10 +349,12 @@ def main():
     lines = [
         "\t.section .text._k10d_stripped_stub,\"ax\",@progbits",
         "\t.p2align 1",
+        "\t.extern _k10d_stripped_stub_record",
         "\t.globl _k10d_stripped_stub",
         "_k10d_stripped_stub:",
-        "\tldi:8 #0, r4",
-        "\tret",
+        "\tmov rp, r4",
+        "\tldi:32 #_k10d_stripped_stub_record, r12",
+        "\tjmp @r12",
     ]
     for sym in missing:
         lines.append(f"\t.weak {sym}")

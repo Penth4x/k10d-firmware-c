@@ -713,11 +713,66 @@ void k10d_heap_get_stats(uint32_t *cur, uint32_t *peak,
     if (bss_bytes) *bss_bytes = (uint32_t)(uintptr_t)(__custom_bss_end - __custom_bss_start);
 }
 
+/* ---- Observable stripped-stub sentinel (Ferro audit ask, d357) ----
+ * Counts every call routed to _k10d_stripped_stub and records the last 8 caller return addresses (rp)
+ * so any unexpected call into a stripped GUI/PTP/jig symbol fails loudly in Diagnostics & CI tests. */
+#define K10D_STUB_LOG_MAGIC 0x53545542U /* 'STUB' */
+
+typedef struct {
+    uint32_t magic;
+    uint32_t hits;
+    uint32_t callers[8];
+} k10d_stub_log_t;
+
+static volatile k10d_stub_log_t g_stub_log;
+
+__attribute__((noinline, noipa))
+uint32_t k10d_stripped_stub_record(uint32_t caller) {
+    if (g_stub_log.magic != K10D_STUB_LOG_MAGIC) {
+        g_stub_log.magic = K10D_STUB_LOG_MAGIC;
+        g_stub_log.hits  = 0U;
+        for (int i = 0; i < 8; i++) g_stub_log.callers[i] = 0U;
+    }
+    uint32_t idx = g_stub_log.hits;
+    g_stub_log.callers[idx & 7U] = caller;
+    g_stub_log.hits = idx + 1U;
+    return 0U;
+}
+
+uint32_t k10d_stripped_stub_get_stats(uint32_t callers_out[8]) {
+    if (g_stub_log.magic != K10D_STUB_LOG_MAGIC) {
+        if (callers_out) {
+            for (int i = 0; i < 8; i++) callers_out[i] = 0U;
+        }
+        return 0U;
+    }
+    if (callers_out) {
+        for (int i = 0; i < 8; i++) callers_out[i] = g_stub_log.callers[i];
+    }
+    return g_stub_log.hits;
+}
+
 void k10d_libc_shim_init(void) {
+    /* Preserve any pre-init _k10d_stripped_stub hits (e.g. boot static constructors @ 0x100080c2)
+     * across custom SDRAM .bss zeroing. */
+    k10d_stub_log_t saved_stub;
+    saved_stub.magic = g_stub_log.magic;
+    saved_stub.hits  = g_stub_log.hits;
+    for (int i = 0; i < 8; i++) saved_stub.callers[i] = g_stub_log.callers[i];
+
     /* Zero custom SDRAM .bss segment before any LVGL/Lua static globals are read */
     uint8_t *p = __custom_bss_start;
     while (p < __custom_bss_end) {
         *p++ = 0;
+    }
+
+    if (saved_stub.magic == K10D_STUB_LOG_MAGIC) {
+        g_stub_log.magic = K10D_STUB_LOG_MAGIC;
+        g_stub_log.hits  = saved_stub.hits;
+        for (int i = 0; i < 8; i++) g_stub_log.callers[i] = saved_stub.callers[i];
+    } else {
+        g_stub_log.magic = K10D_STUB_LOG_MAGIC;
+        g_stub_log.hits  = 0U;
     }
     stdin  = (FILE *)&k10d_stderr_dummy;
     stderr = (FILE *)&k10d_stderr_dummy;
