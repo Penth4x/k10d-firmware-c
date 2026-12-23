@@ -491,10 +491,10 @@ function on_input(ev)
     if ev.left or ev.right then fmt_confirm = not fmt_confirm; on_draw(); return end
     if ev.ok then
       if not fmt_confirm then screen = 'menu'; on_draw(); return end
-      local blvl, bnoload = cam.battery()
+      local bs = chrome.battery_status(true)
       local sdi = cam.sd_info()
-      if blvl == 0 and bnoload and bnoload > 0 then
-        fmt_msg = 'Refused: battery critically low!'
+      if not bs.ok_write then
+        fmt_msg = 'Refused: battery too low (need AC or >=Half)!'
         fmt_confirm = false; on_draw(); return
       end
       if sdi and sdi.write_protected then
@@ -872,8 +872,8 @@ function on_input(ev)
     elseif act == 'dust_removal' then
       dust_confirm = false; dust_msg = ''; screen = 'dust_removal'; on_draw(); return
     elseif act == 'save_nv' then
-      local blvl, bnoload = cam.battery()
-      if blvl == 0 and bnoload and bnoload > 0 then
+      local bs = chrome.battery_status(true)
+      if not bs.ok_write then
         items[row_idx].vals = { 'Low Battery!' }
         on_draw(); return
       end

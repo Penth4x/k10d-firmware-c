@@ -23,6 +23,7 @@
 #include "lvgl.h"
 #include "k10d_prime_media.h"
 #include "k10d_usb.h"
+#include "k10d_rtos_bridge.h"
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
@@ -35,8 +36,6 @@ extern void         *heap_alloc(void *size);
 extern void         *get_system_heap(void); /* RtosHeapPool * (cpu/include/rtos_heap_pool.h) */
 extern int           __trap_allocate_kernel_task_slot_1000dac0(void *tcb);
 extern int           __trap_check_task_state_transition(int task_id, uint32_t exinf);
-extern int           call_kernel_with_zero_arg(void);                 /* REALOS get_tid() -> current TID (0 in non-task/ISR) */
-extern uint32_t      check_kernel_call_success_10459fea(uint32_t ms); /* REALOS dly_tsk(ms) -> non-zero iff E_OK */
 
 /* CameraModelInfo (cleaned) */
 extern char         *camera_model_info_get_model_name(uint32_t unused);
@@ -115,6 +114,7 @@ extern uint32_t      rtc_clock_get_unix_sec(void *clk, void *sec_out);
 extern void          rtc_clock_get_sys_ms_fwd(void *clk, uint16_t *out_ms);
 extern void         *top_lcd_subsystem_get_instance(void);
 extern void          top_lcd_subsystem_init(void *sub);
+extern int           battery_monitor_poll_sync(void *batt_mon);
 extern void          top_lcd_ctrl_set_backlight(void *top_lcd, uint8_t mode, int enable);
 extern void          top_lcd_ctrl_set_mode_flag(void *top_lcd, uint8_t flag);
 extern void          top_lcd_ctrl_set_icon_pair(void *top_lcd, int icon);
@@ -2264,6 +2264,16 @@ static int l_cam_ev_index_to_code(lua_State *L) {
 }
 
 static int l_cam_battery(lua_State *L) {
+    int poll_now = lua_toboolean(L, 1);
+    if (poll_now && k10d_rtos_dispatch_legal()) {
+        /* Fresh synchronous companion 'P' battery poll (1 s max timeout, matching
+         * stock dispatch_mode_change_event_103d2ad8) before destructive ops. */
+        void *sub = top_lcd_subsystem_get_instance();
+        void *batt_mon = sub ? *(void **)((uint8_t *)sub + 8U) : NULL;
+        if (batt_mon) {
+            (void)battery_monitor_poll_sync(batt_mon);
+        }
+    }
     uint32_t mgr = cpucom_channel_mgr_get_instance();
     void *batt_ch = mgr ? *(void **)(uintptr_t)(mgr + 0x24U) : NULL;
     uint32_t lvl = 0U, noload = 0U, load = 0U, kind = 0U;

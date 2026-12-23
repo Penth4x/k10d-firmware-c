@@ -15,8 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "lvgl.h"
-
-extern void check_kernel_call_success_10459fea(uint32_t ms);
+#include "k10d_rtos_bridge.h"
 
 /* K10D cleaned hardware drivers (from OG master) */
 extern uint32_t osd_blitter_get_sensor(void);

@@ -18,10 +18,9 @@
  *   0x8B000000 ( 8 MB): Playback JPEG input buffer
  */
 #include "k10d_prime_media.h"
+#include "k10d_rtos_bridge.h"
 #include <stddef.h>
 #include <string.h>
-
-extern void check_kernel_call_success_10459fea(uint32_t ms);
 
 #define K10D_LAYER_A_BASE    0x8fa7ac00U
 #define K10D_FB_CB_OFF       0x4b000U

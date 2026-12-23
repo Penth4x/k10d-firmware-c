@@ -22,11 +22,9 @@
 #include "lua.h"
 #include "lauxlib.h"
 #include "k10d_usb.h"
+#include "k10d_rtos_bridge.h"
 
 extern int      k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget);
-extern int      k10d_rtos_dispatch_legal(void);
-extern uint32_t k10d_uptime_ms_low(void);
-extern void     check_kernel_call_success_10459fea(uint32_t ms);
 
 /* K10D cleaned hardware services */
 extern uint32_t service_registry_get_instance(void);

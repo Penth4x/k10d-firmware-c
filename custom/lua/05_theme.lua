@@ -147,13 +147,77 @@ function chrome.confirm_dialog(title, badge, line1, line2, detail, sel_yes, yes_
   ui.render()
 end
 
--- Unified battery meter widget (graphical battery icon + bars)
-function chrome.battery_widget(x, y, lvl)
+-- Authentic K10D battery telemetry evaluator (matches cpu/src/hardware/battery_monitor.c):
+--   kind: 2 = Body D-LI50, 3 = Grip D-BG2, 4 = AC Adapter (blvl == 0 on AC!)
+--   blvl: 4 = Full (3 bars), 3 = Half (2 bars), 2 = Low (~15-20% warning, 1 bar),
+--         1 = Empty/Depleted (auto-shutdown), 0 = unpolled or AC
+--   ok_write: AC or blvl >= 3 (refuses Low=2 and Empty=1; allows unpolled 0/0 in QEMU)
+--   ok_flash: AC or blvl >= 3 STRICT (also fails closed if telemetry is unpolled/0!)
+function chrome.eval_battery(blvl, bnoload, bkind)
+  local lv = blvl or 0
+  local ad = bnoload or 0
+  local kd = bkind or 0
+  if kd == 4 then
+    return { lvl = lv, noload = ad, kind = kd, is_ac = true, is_low = false,
+             ok_write = true, ok_flash = true, bars = 3, label = 'AC' }
+  end
+  if kd == 2 or kd == 3 then
+    if lv >= 4 then
+      return { lvl = lv, noload = ad, kind = kd, is_ac = false, is_low = false,
+               ok_write = true, ok_flash = true, bars = 3, label = 'FULL' }
+    elseif lv == 3 then
+      return { lvl = lv, noload = ad, kind = kd, is_ac = false, is_low = false,
+               ok_write = true, ok_flash = true, bars = 2, label = 'HALF' }
+    elseif lv == 2 then
+      return { lvl = lv, noload = ad, kind = kd, is_ac = false, is_low = true,
+               ok_write = false, ok_flash = false, bars = 1, label = 'LOW' }
+    elseif lv == 1 then
+      return { lvl = lv, noload = ad, kind = kd, is_ac = false, is_low = true,
+               ok_write = false, ok_flash = false, bars = 0, label = 'EMPTY' }
+    else
+      local known_dead = (ad > 0)
+      return { lvl = lv, noload = ad, kind = kd, is_ac = false, is_low = known_dead,
+               ok_write = not known_dead, ok_flash = false, bars = 0, label = known_dead and 'LOW' or 'UNK' }
+    end
+  end
+  -- kind == 0 (no companion battery packet yet, e.g. QEMU): allow non-flash writes,
+  -- but fail-closed on NOR reflashing until companion confirms AC or >= Half.
+  return { lvl = lv, noload = ad, kind = kd, is_ac = false, is_low = false,
+           ok_write = true, ok_flash = false, bars = 3, label = 'UNK' }
+end
+
+function chrome.battery_status(poll_now)
+  local blvl, bnoload, bload, bkind = cam.battery(poll_now and true or false)
+  local st = chrome.eval_battery(blvl, bnoload, bkind)
+  st.load = bload or 0
+  return st
+end
+cam.eval_battery = chrome.eval_battery
+cam.battery_status = chrome.battery_status
+
+-- Unified battery meter widget (matches K10D stock 1..4 bars + AC indicator)
+function chrome.battery_widget(x, y, lvl, kind)
   local lv = lvl or 0
-  local col = (lv >= 2) and T.ok or ((lv == 1) and T.warn or T.value)
+  local kd = kind or 0
+  if kd == 4 then
+    ui.box(x, y, 40, 18, T.bg, T.ok, 3, 1)
+    ui.label('AC', x + 9, y + 1, T.ok, 14)
+    return
+  end
+  local col, bars
+  if lv >= 4 then
+    col, bars = T.ok, 3
+  elseif lv == 3 then
+    col, bars = T.ok, 2
+  elseif lv == 2 then
+    col, bars = T.warn, 1
+  elseif lv == 1 then
+    col, bars = T.err, 0
+  else
+    col, bars = T.value, 3
+  end
   ui.box(x, y, 36, 18, T.bg, col, 3, 1)
   ui.box(x + 36, y + 5, 4, 8, col, col, 1, 0)
-  local bars = (lv >= 3) and 3 or ((lv == 2) and 2 or ((lv == 1) and 1 or 3))
   for i = 0, bars - 1 do
     ui.box(x + 3 + i * 10, y + 3, 8, 12, col, col, 1, 0)
   end

@@ -32,7 +32,8 @@ local function draw_info()
   local ae  = cam.ae_info()
   local af  = cam.af_info()
   local hs  = cam.hw_sensors()
-  local blvl, bnoload = cam.battery()
+  local blvl, bnoload, bload, bkind = cam.battery()
+  local bs = chrome.eval_battery(blvl, bnoload, bkind)
   local lens = m42_lenses[m42_idx]
   local mode_str = mode_names[tel.mode_code or 4] or 'Av'
   local iso_i = get_item_idx(fn_items.right)
@@ -88,7 +89,7 @@ local function draw_info()
   ui.box(12, 10, 616, 50, T.chrome_bg, T.setup, 6, 2)
   ui.box(14, 16, 5, 38, T.setup, T.setup, 2, 0)
   local ih = cam.input_health and cam.input_health() or {}
-  local low_batt = (blvl == 0 and bnoload and bnoload > 0)
+  local low_batt = bs.is_low
   local status_hdr = cam.model() .. '  ' .. (ih.safe_mode and 'SAFE' or (low_batt and 'LOW BATT' or tr('info')))
   ui.label(status_hdr, 28, 24, ih.safe_mode and T.warn or (low_batt and T.err or T.white), 20)
   -- Mode dial pill
@@ -96,7 +97,7 @@ local function draw_info()
   ui.label(mode_str, 302, 26, T.white, 16)
   -- Remaining shots + graphical battery + FW
   ui.label(string.format('[%03d]', est_rem), 368, 26, T.info, 16)
-  chrome.battery_widget(438, 26, blvl)
+  chrome.battery_widget(438, 26, blvl, bkind)
   ui.label('FW ' .. cam.fw_version(), 492, 27, T.value, 14)
 
   -- Left Card: Primary Exposure Triangle + Authentic -2..0..+2 Scale
