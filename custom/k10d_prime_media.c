@@ -8,36 +8,78 @@
  *     3x3 Film Recipe CCM at 0x40100402..0x40100412 & WB gains at 0x40100140)
  *   - 0x40030000: Hardware JPEG Codec (AnalyzeMarker / Decode -> Layer A 4:2:0 / Encode)
  *
- * All SDRAM scratch regions live cleanly in the middle of pool[0] (243 MB image pool):
- *   0x88000000 (16 MB): 12-bit packed RAW (3936 x 2624 x 3/2 = 15.49 MB)
- *   0x89000000 (10 MB): Planar YCbCr422 Y  plane (3872 x 2592)
- *   0x89A00000 ( 5 MB): Planar YCbCr422 Cb plane (1936 x 2592)
- *   0x89F00000 ( 5 MB): Planar YCbCr422 Cr plane (1936 x 2592)
- *   0x8A800000 ( 4 MB): Hardware JPEG encoder raw output
- *   0x8AC00000 ( 4 MB): Packaged EXIF JPEG ready for DCF write
- *   0x8B000000 ( 8 MB): Playback JPEG input buffer
+ * All SDRAM scratch regions are allocated legitimately as a single contiguous
+ * 256-byte-aligned ~52.5 MB arena from OG Pool 1 via mempool_get_block(..., 0):
+ *   +0x0000000 (16 MB): 12-bit packed RAW (3936 x 2624 x 3/2 = 15.49 MB)
+ *   +0x1000000 (10 MB): Planar YCbCr422 Y  plane (3872 x 2592)
+ *   +0x1A00000 ( 5 MB): Planar YCbCr422 Cb plane (1936 x 2592)
+ *   +0x1F00000 ( 5 MB): Planar YCbCr422 Cr plane (1936 x 2592)
+ *   +0x2400000 ( 4 MB): Hardware JPEG encoder raw output
+ *   +0x2800000 ( 4 MB): Packaged EXIF JPEG ready for DCF write
+ *   +0x2C00000 ( 8 MB): Playback JPEG input buffer (top 64 KB = header scratch)
+ *   +0x3400000 (512 KB): Clean 1x Layer A snapshot for playback zoom/pan
  */
 #include "k10d_prime_media.h"
 #include "k10d_rtos_bridge.h"
 #include <stddef.h>
 #include <string.h>
 
-#define K10D_LAYER_A_BASE    0x8fa7ac00U
+extern void    *get_system_heap(void);
+extern uint32_t mempool_get_block(void *heap, void *size, int pool_idx);
+extern uint32_t k10d_lvgl_get_layer_a_fb(void);
+
 #define K10D_FB_CB_OFF       0x4b000U
 #define K10D_FB_CR_OFF       0x5dc00U
-
-#define K10D_CAP_RAW_BUF     0x88000000U
-#define K10D_CAP_Y_BUF       0x89000000U
-#define K10D_CAP_CB_BUF      0x89a00000U
-#define K10D_CAP_CR_BUF      0x89f00000U
-#define K10D_CAP_JPG_RAW     0x8a800000U
-#define K10D_CAP_JPG_FINAL   0x8ac00000U
-#define K10D_PLAY_JPG_BUF    0x8b000000U
-#define K10D_PLAY_ORIG_BUF   0x8b800000U  /* 450 KB clean 1x Layer A snapshot for playback zoom/pan */
 #define K10D_LAYER_A_BYTES   0x70800U     /* Y (0x4b000) + Cb (0x12c00) + Cr (0x12c00) */
 
+#define K10D_PRIME_OFF_RAW       0x0000000U
+#define K10D_PRIME_OFF_Y         0x1000000U
+#define K10D_PRIME_OFF_CB        0x1a00000U
+#define K10D_PRIME_OFF_CR        0x1f00000U
+#define K10D_PRIME_OFF_JPG_RAW   0x2400000U
+#define K10D_PRIME_OFF_JPG_FINAL 0x2800000U
+#define K10D_PRIME_OFF_PLAY_JPG  0x2c00000U
+#define K10D_PRIME_OFF_PLAY_ORIG 0x3400000U
+#define K10D_PRIME_ARENA_BYTES   0x3480000U /* 52.5 MB */
+
 #define K10D_JPG_MAX_BYTES   (4U * 1024U * 1024U)
-#define K10D_PLAY_MAX_BYTES  (8U * 1024U * 1024U)
+#define K10D_PLAY_MAX_BYTES  (8U * 1024U * 1024U - 65536U)
+
+static uint32_t g_prime_arena_base = 0U;
+
+int k10d_prime_ensure_buffers(void) {
+    if (g_prime_arena_base != 0U) return 1;
+    void *hp = get_system_heap();
+    if (!hp) return 0;
+    uint32_t blk = mempool_get_block(hp, (void *)(uintptr_t)(K10D_PRIME_ARENA_BYTES + 256U), 0);
+    if (blk < 0x80100000U || blk > 0x8c000000U) return 0;
+    g_prime_arena_base = (blk + 255U) & ~255U;
+    return 1;
+}
+
+uint8_t *k10d_prime_get_play_buf(uint32_t *max_len_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (max_len_out) *max_len_out = 0U;
+        return NULL;
+    }
+    if (max_len_out) *max_len_out = K10D_PLAY_MAX_BYTES;
+    return (uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_PLAY_JPG);
+}
+
+uint8_t *k10d_prime_get_hdr_scratch(void) {
+    if (!k10d_prime_ensure_buffers()) return NULL;
+    return (uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_PLAY_JPG + K10D_PLAY_MAX_BYTES);
+}
+
+#define K10D_LAYER_A_BASE    (k10d_lvgl_get_layer_a_fb())
+#define K10D_CAP_RAW_BUF     (g_prime_arena_base + K10D_PRIME_OFF_RAW)
+#define K10D_CAP_Y_BUF       (g_prime_arena_base + K10D_PRIME_OFF_Y)
+#define K10D_CAP_CB_BUF      (g_prime_arena_base + K10D_PRIME_OFF_CB)
+#define K10D_CAP_CR_BUF      (g_prime_arena_base + K10D_PRIME_OFF_CR)
+#define K10D_CAP_JPG_RAW     (g_prime_arena_base + K10D_PRIME_OFF_JPG_RAW)
+#define K10D_CAP_JPG_FINAL   (g_prime_arena_base + K10D_PRIME_OFF_JPG_FINAL)
+#define K10D_PLAY_JPG_BUF    (g_prime_arena_base + K10D_PRIME_OFF_PLAY_JPG)
+#define K10D_PLAY_ORIG_BUF   (g_prime_arena_base + K10D_PRIME_OFF_PLAY_ORIG)
 
 /* Volatile MMIO helpers (big-endian FR30 bus) */
 static inline void mmio_wr8(uint32_t addr, uint8_t v) {
@@ -102,6 +144,7 @@ static void load_jpeg_quant_tables(uint8_t quality_idx) {
 static uint8_t g_layer_a_has_orig = 0U;
 
 void k10d_layer_a_snapshot_orig(void) {
+    if (!k10d_prime_ensure_buffers()) return;
     memcpy((void *)(uintptr_t)K10D_PLAY_ORIG_BUF,
            (const void *)(uintptr_t)K10D_LAYER_A_BASE,
            K10D_LAYER_A_BYTES);
@@ -109,6 +152,7 @@ void k10d_layer_a_snapshot_orig(void) {
 }
 
 void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y) {
+    if (!k10d_prime_ensure_buffers()) return;
     if (!g_layer_a_has_orig) k10d_layer_a_snapshot_orig();
     if (zoom <= 1) {
         memcpy((void *)(uintptr_t)K10D_LAYER_A_BASE,
@@ -553,6 +597,7 @@ static int wait_u8_mask(uint32_t addr, uint8_t mask, uint32_t timeout_ms) {
 
 static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
                                       uint32_t dst_fb, k10d_exif_info_t *info_out) {
+    if (!k10d_prime_ensure_buffers()) return 0;
     if (!jpg || jpg_len < 4U || jpg_len > K10D_PLAY_MAX_BYTES) return 0;
     if (jpg[0] != 0xffU || jpg[1] != 0xd8U) return 0;
 
@@ -625,6 +670,7 @@ void k10d_layer_a_clear_dark(void) {
 /* Hardware-decode a JPEG into K10D_PLAY_ORIG_BUF and fast-downsample into (dx,dy,dw,dh) on Layer A. */
 int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
                                     int dx, int dy, int dw, int dh) {
+    if (!k10d_prime_ensure_buffers()) return 0;
     if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_PLAY_ORIG_BUF, NULL)) return 0;
     dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
     if (dx < 0) dx = 0;
@@ -678,12 +724,17 @@ static uint32_t g_last_final_jpg_len = 0U;
 
 const uint8_t *k10d_prime_get_last_final_jpeg(uint32_t *len_out) {
     if (len_out) *len_out = g_last_final_jpg_len;
-    return (g_last_final_jpg_len > 0U) ? (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL : NULL;
+    return (g_last_final_jpg_len > 0U && g_prime_arena_base != 0U)
+        ? (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL : NULL;
 }
 
 /* ---- Stage 1: CCD 2-Field Deinterlace (0x400D0000) -> 3936x2624 12-bit packed RAW ---- */
 int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_out,
                            const char **err_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (err_out) *err_out = "Pool 1 media buffer alloc failed";
+        return 0;
+    }
     uint8_t sv_deint = mmio_rd8(K10D_ICR_DEINT);
     mmio_wr8(K10D_ICR_DEINT, 0x1fU);
 
@@ -730,6 +781,10 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
 /* ---- Stage 2: B2Y Bayer -> Planar YCbCr 4:2:2 Develop (0x40100000 / 0x40128000) ---- */
 int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                          uint16_t *w_out, uint16_t *h_out, const char **err_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (err_out) *err_out = "Pool 1 media buffer alloc failed";
+        return 0;
+    }
     uint8_t sv_b2y = mmio_rd8(K10D_ICR_B2Y);
     mmio_wr8(K10D_ICR_B2Y, 0x1fU);
 
@@ -787,6 +842,10 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
 /* ---- Stage 3: Hardware JPEG Encode (0x40030000) ---- */
 int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality_idx,
                                  uint32_t *raw_len_out, const char **err_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (err_out) *err_out = "Pool 1 media buffer alloc failed";
+        return 0;
+    }
     uint8_t sv_jpg = mmio_rd8(K10D_ICR_JPEG);
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
 
@@ -839,6 +898,10 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
 int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t *p,
                                   const uint8_t **out_buf, uint32_t *out_len,
                                   const char **err_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (err_out) *err_out = "Pool 1 media buffer alloc failed";
+        return 0;
+    }
     uint32_t final_sz = package_jpeg_with_exif((const uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW,
                                                raw_len, p,
                                                (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL);
@@ -853,16 +916,25 @@ int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t 
 }
 
 const uint8_t *k10d_prime_get_raw_buf(uint32_t *len_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (len_out) *len_out = 0U;
+        return NULL;
+    }
     if (len_out) *len_out = (3936U * 2624U * 3U) / 2U; /* 15,492,096 B */
     return (const uint8_t *)(uintptr_t)K10D_CAP_RAW_BUF;
 }
 
 uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (len_out) *len_out = 0U;
+        return NULL;
+    }
     if (len_out) *len_out = (3936U * 2624U * 3U) / 2U; /* 15,492,096 B */
     return (uint8_t *)(uintptr_t)K10D_CAP_RAW_BUF;
 }
 
 const uint8_t *k10d_prime_get_raw_jpg_buf(void) {
+    if (!k10d_prime_ensure_buffers()) return NULL;
     return (const uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW;
 }
 
@@ -1020,6 +1092,10 @@ int k10d_prime_capture_jpeg(const k10d_capture_params_t *p,
 int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
                                    const uint8_t **out_buf, uint32_t *out_len,
                                    const char **err_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (err_out) *err_out = "Pool 1 media buffer alloc failed";
+        return 0;
+    }
     uint8_t sv_jpg = mmio_rd8(K10D_ICR_JPEG);
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
     load_jpeg_quant_tables(p ? p->quality_idx : 0U);

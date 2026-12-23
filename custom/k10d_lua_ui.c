@@ -136,6 +136,8 @@ extern uint32_t      osd_display_driver_get_layer_a_fb(void *self);
 extern uint32_t      osd_display_driver_get_layer_b_fb(void *self);
 extern void          osd_display_driver_set_brightness(void *self, uint32_t level);
 extern uint32_t      k10d_lvgl_get_front_fb(void);
+extern uint32_t      k10d_lvgl_get_layer_a_fb(void);
+extern void          k10d_lvgl_display_shutdown(void);
 extern void          k10d_layer_a_render_ccm_scene(int assist_mode, int desq_idx, int ev_steps, int zoom2x, uint8_t hist16[16]);
 extern void          k10d_layer_a_read_bgr_row(int y_half, uint8_t bgr_row[320 * 3]);
 extern void          k10d_layer_a_write_bgr_row(int y_half, const uint8_t bgr_row[320 * 3], uint32_t bins[16]);
@@ -955,8 +957,12 @@ static int read_image_jpeg_from_sdfs(void *sd_fs, const char *path,
     uint32_t handle = 0;
     if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) return 0;
 
-    /* Scratch header buffer at top of 8 MB K10D_PLAY_JPG_BUF (zero stack/BSS usage!) */
-    uint8_t *hdr = (uint8_t *)(uintptr_t)0x8b7fe000U;
+    /* Scratch header buffer at top of Pool-1-allocated play buffer (zero stack/BSS usage!) */
+    uint8_t *hdr = k10d_prime_get_hdr_scratch();
+    if (!hdr) {
+        k10d_sdfs_close(sd_fs, handle);
+        return 0;
+    }
     uint32_t hdr_n = (fsz < 4096U) ? fsz : 4096U;
     if (k10d_sdfs_read(sd_fs, handle, hdr, hdr_n) == 0) {
         k10d_sdfs_close(sd_fs, handle);
@@ -1039,9 +1045,11 @@ static int l_cam_layer_a_draw_thumb(lua_State *L) {
     if (!sd_fs) { lua_pushboolean(L, 0); return 1; }
     ensure_sd_mounted(sd_fs);
 
-    uint8_t *dst = (uint8_t *)(uintptr_t)0x8b000000U;
+    uint32_t max_play = 0U;
+    uint8_t *dst = k10d_prime_get_play_buf(&max_play);
+    if (!dst || max_play == 0U) { lua_pushboolean(L, 0); return 1; }
     uint32_t jlen = 0U;
-    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, 0x7fe000U, &jlen, NULL, NULL, NULL)) {
+    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, max_play, &jlen, NULL, NULL, NULL)) {
         lua_pushboolean(L, 0);
         return 1;
     }
@@ -1478,7 +1486,12 @@ static int l_cam_prime_load_raw(lua_State *L) {
     uint32_t strip_off = 1024U, strip_len = 0U;
     (void)k10d_tiff_find_raw_strip(hdr, sizeof(hdr), &strip_off, &strip_len);
     if (strip_off > 1024U) {
-        uint8_t *skip_buf = (uint8_t *)(uintptr_t)0x8b000000U;
+        uint8_t *skip_buf = k10d_prime_get_play_buf(NULL);
+        if (!skip_buf) {
+            k10d_sdfs_close(sd_fs, handle);
+            lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Media buffer unavailable");
+            return 3;
+        }
         uint32_t skip = strip_off - 1024U;
         while (skip > 0U) {
             uint32_t ch = (skip > 32768U) ? 32768U : skip;
@@ -1659,11 +1672,17 @@ static int l_cam_load_jpeg_layer_a(lua_State *L) {
     }
     ensure_sd_mounted(sd_fs);
 
-    uint8_t *dst = (uint8_t *)(uintptr_t)0x8b000000U; /* K10D_PLAY_JPG_BUF */
+    uint32_t max_play = 0U;
+    uint8_t *dst = k10d_prime_get_play_buf(&max_play);
+    if (!dst || max_play == 0U) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
+        lua_pushstring(L, "Media buffer unavailable");
+        return 5;
+    }
     uint32_t jlen = 0U, fsz = 0U;
     k10d_exif_info_t raw_ex;
     int is_raw = 0;
-    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, 0x7fe000U, &jlen, &fsz, &raw_ex, &is_raw)) {
+    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, max_play, &jlen, &fsz, &raw_ex, &is_raw)) {
         lua_pushboolean(L, 0); lua_pushinteger(L, (lua_Integer)fsz); lua_pushnil(L);
         if (is_raw && raw_ex.has_exif) push_exif_table(L, &raw_ex);
         else lua_pushnil(L);
@@ -1703,7 +1722,8 @@ static int l_cam_jpeg_exif(lua_State *L) {
     ensure_sd_mounted(sd_fs);
     uint32_t handle = 0;
     if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) { lua_pushnil(L); return 1; }
-    uint8_t *hdr = (uint8_t *)(uintptr_t)0x8b7f0000U; /* top 64 KB of play scratch */
+    uint8_t *hdr = k10d_prime_get_hdr_scratch(); /* top 64 KB of Pool-1 play scratch */
+    if (!hdr) { k10d_sdfs_close(sd_fs, handle); lua_pushnil(L); return 1; }
     uint32_t got = 0;
     for (int k = 0; k < 4; k++) {
         if (k10d_sdfs_read(sd_fs, handle, hdr + got, 4096U) == 0) break;
@@ -2045,6 +2065,7 @@ typedef struct {
     uint32_t free_blocks;
     uint32_t unit_bytes;
     int      valid;
+    int      unlocked;
 } k10d_mpl_usage_t;
 
 static void k10d_probe_realos_mpl(uint32_t pool_id, uint32_t expected_start, k10d_mpl_usage_t *out) {
@@ -2057,6 +2078,7 @@ static void k10d_probe_realos_mpl(uint32_t pool_id, uint32_t expected_start, k10
     }
     uint32_t mpl_addr = mpl_table + 4U + (pool_id - 1U) * 0x20U;
     int locked = k10d_rtos_dispatch_legal();
+    out->unlocked = locked ? 0 : 1;
     if (locked) {
         (void)__trap_call_kernel_service_at_0x1000d3ce();
     }
@@ -2148,6 +2170,7 @@ static int l_cam_mem_info(lua_State *L) {
                 lua_pushinteger(L, (lua_Integer)sl->size);         lua_setfield(L, -2, "size");
                 lua_pushboolean(L, 1);                             lua_setfield(L, -2, "in_use");
                 lua_pushboolean(L, u.valid);                       lua_setfield(L, -2, "valid");
+                lua_pushboolean(L, u.unlocked);                    lua_setfield(L, -2, "unlocked");
                 lua_pushinteger(L, (lua_Integer)u.usable_bytes);   lua_setfield(L, -2, "usable_bytes");
                 lua_pushinteger(L, (lua_Integer)u.used_bytes);     lua_setfield(L, -2, "used_bytes");
                 lua_pushinteger(L, (lua_Integer)u.free_bytes);     lua_setfield(L, -2, "free_bytes");
@@ -2307,7 +2330,7 @@ static int l_cam_poll_input(lua_State *L) {
         g_pwr_off_sent = 0U;
     } else {
         if (g_pwr_was_on && !g_pwr_off_sent) {
-            if (++g_pwr_off_cnt >= 3U) {
+            if (++g_pwr_off_cnt >= 5U) {
                 pwr_off_fire = 1U;
                 g_pwr_off_sent = 1U;
             }
@@ -2810,13 +2833,50 @@ static int l_cam_display_info(lua_State *L) {
 }
 
 static int l_cam_set_lcd_brightness(lua_State *L) {
-    uint32_t lvl = (uint32_t)luaL_checkinteger(L, 1);
+    int32_t lvl = (int32_t)luaL_checkinteger(L, 1);
+    if (lvl < 0) lvl = 0; else if (lvl > 14) lvl = 14;
+    /* Stock osd_display_driver_init_lcd_panel maps setting 0x98 (0..14) to signed -7..+7! */
+    int32_t signed_lvl = lvl - 7;
     uint32_t blitter = osd_blitter_get_sensor();
     void *drv = blitter ? *(void **)(uintptr_t)(blitter + 4U) : NULL;
     if (drv) {
-        osd_display_driver_set_brightness(drv, lvl);
+        osd_display_driver_set_brightness(drv, (uint32_t)signed_lvl);
     }
     return 0;
+}
+
+/* Real-hardware clean power-off handshake (verified from stock ecm_execute_power_off_sequence_10432a9c):
+ *   1. Re-verify physical main power switch is OFF (Packet 'A' byte 0 bit 0x04 == 1).
+ *   2. Disconnect USB cleanly (drop D+ pull-up).
+ *   3. Power down rear LCD panel & backlight via stock osd_display_driver_disable(drv).
+ *   4. Issue stock Companion CPU power-cut packet ('p' bit 0x01 via top_lcd_ctrl_flush) in 500 ms loop. */
+static int l_cam_power_off(lua_State *L) {
+    void *st = get_status_channel();
+    if (!st) { lua_pushboolean(L, 0); return 1; }
+    k10d_btn_pkt_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    cpucom_button_status_new(&pkt);
+    cpucom_status_get_pkt_a(st, &pkt);
+    if ((pkt.data[0] & 0x04U) == 0U) {
+        /* Physical switch is ON — refuse to cut power */
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+
+    k10d_usb_set_mode(K10D_USB_MODE_OFF);
+    k10d_lvgl_display_shutdown();
+
+    uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
+    void *top_lcd = sub ? *(void **)(uintptr_t)(sub + 4U) : NULL;
+    if (top_lcd) {
+        top_lcd_ctrl_flush(top_lcd);
+        for (;;) {
+            check_kernel_call_success_10459fea(500U);
+            top_lcd_ctrl_flush(top_lcd);
+        }
+    }
+    lua_pushboolean(L, 1);
+    return 1;
 }
 
 static int l_cam_hw_sensors(lua_State *L) {
@@ -3073,6 +3133,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},
+    {"power_off",         l_cam_power_off},
     {"hw_sensors",        l_cam_hw_sensors},
     {"sd_led",            l_cam_sd_led},
     {"layer_a_preview",   l_cam_layer_a_preview},
@@ -3187,6 +3248,7 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     (void)exinf;
 
     k10d_lvgl_display_init();
+    (void)k10d_prime_ensure_buffers();
 
     lua_State *L = lua_newstate(k10d_lua_alloc, NULL);
     if (!L) {

@@ -110,6 +110,10 @@ void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y);
 void k10d_layer_a_clear_dark(void);
 int  k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
                                      int dx, int dy, int dw, int dh);
+/* Allocate/verify Pool 1 SDRAM scratch arena (~52.5 MB via OG mempool_get_block(..., 0)). */
+int      k10d_prime_ensure_buffers(void);
+uint8_t *k10d_prime_get_play_buf(uint32_t *max_len_out);
+uint8_t *k10d_prime_get_hdr_scratch(void);
 uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out);
 
 #endif /* K10D_PRIME_MEDIA_H */

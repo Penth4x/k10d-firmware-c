@@ -132,6 +132,8 @@ function on_input(ev)
       last_shot_msg = 'Power Off: Low battery - NOR write skipped'
     end
     last_shot_ttl = 30
+    -- Execute stock hardware shutdown (USB off -> LCD panel/backlight off -> Companion power cut)
+    cam.power_off()
     screen = 'info'; built_screen = nil; on_draw()
     return
   end

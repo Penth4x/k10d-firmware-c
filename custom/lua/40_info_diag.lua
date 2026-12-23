@@ -338,7 +338,8 @@ local function draw_mem_stats()
       local lbl = POOL_LABELS[pid] or ('P' .. tostring(pid))
       local ppct = pct_clamped(p.used_bytes or 0, p.usable_bytes or 1)
       ui.label(lbl, px + 8, py + 4, is_p4 and T.info or T.text, 14)
-      ui.label(fmt_bytes(p.used_bytes or 0) .. ' / ' .. fmt_bytes(p.usable_bytes or 0),
+      local pfx = p.unlocked and '~' or ''
+      ui.label(pfx .. fmt_bytes(p.used_bytes or 0) .. ' / ' .. fmt_bytes(p.usable_bytes or 0),
         px + 108, py + 4, T.value, 14)
       local sub
       if (p.free_blocks or 0) > 1 then
