@@ -150,6 +150,7 @@ void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y) {
     uint32_t step_y = ((uint32_t)ch << 16) / 480U;
     acc = (uint32_t)y0 << 16;
     for (int y = 0; y < 480; y++, acc += step_y) {
+        if (y == 160 || y == 320) check_kernel_call_success_10459fea(1U);
         const uint8_t *srow = src_y + (size_t)(acc >> 16) * 640U;
         uint8_t *drow = dst_y + (size_t)y * 640U;
         for (int x = 0; x < 640; x++) drow[x] = srow[sx_y[x]];

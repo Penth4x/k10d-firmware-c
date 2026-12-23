@@ -35,7 +35,8 @@ extern void         *heap_alloc(void *size);
 extern void         *get_system_heap(void); /* RtosHeapPool * (cpu/include/rtos_heap_pool.h) */
 extern int           __trap_allocate_kernel_task_slot_1000dac0(void *tcb);
 extern int           __trap_check_task_state_transition(int task_id, uint32_t exinf);
-extern uint32_t      check_kernel_call_success_10459fea(uint32_t ms); /* REALOS dly_tsk(ms) */
+extern int           call_kernel_with_zero_arg(void);                 /* REALOS get_tid() -> current TID (0 in non-task/ISR) */
+extern uint32_t      check_kernel_call_success_10459fea(uint32_t ms); /* REALOS dly_tsk(ms) -> non-zero iff E_OK */
 
 /* CameraModelInfo (cleaned) */
 extern char         *camera_model_info_get_model_name(uint32_t unused);
@@ -289,21 +290,87 @@ static uint32_t k10d_uptime_ms_low(void) {
     return ms48.lo32;
 }
 
+#define K10D_LUA_YIELD_QUANTUM 4096
+
+static uint32_t g_lua_slice_count;
+static uint32_t g_lua_slice_limit;
+static uint32_t g_lua_yields;
+static uint32_t g_ctx_violations;
+static int32_t  g_lua_owner_tid;
+
+static inline uint32_t k10d_read_fr30_ps(void) {
+    uint32_t ps;
+    __asm__ volatile ("mov ps, %0" : "=r"(ps));
+    return ps;
+}
+
+static int k10d_rtos_dispatch_legal(void) {
+    /* Verified from REALOS dly_tsk (0x1000e4e0 -> 0x1000e758 -> stock 0x1000d3a2):
+     *   - FR30 PS bits [20:16] ILM == 0x1f (not in hardware ISR)
+     *   - FR30 PS bit 5 (S) == 1 (task stack, not interrupt stack)
+     *   - FR30 PS bit 4 (I) == 1 (interrupts enabled, not loc_cpu)
+     *   - REALOS dispatch-disable byte *(0x6a003aa8) == 0 (not dis_dsp) */
+    uint32_t ps = k10d_read_fr30_ps();
+    if (((ps >> 16) & 0x1fU) != 0x1fU) return 0;
+    if ((ps & 0x30U) != 0x30U) return 0;
+    if (*(volatile uint8_t *)(uintptr_t)0x6a003aa8U != 0U) return 0;
+    return 1;
+}
+
 static void k10d_lua_watchdog_hook(lua_State *L, lua_Debug *ar) {
     (void)ar;
-    g_wd_timeouts++;
-    lua_sethook(L, NULL, 0, 0);
-    luaL_error(L, "watchdog: script timeout");
+    /* Assert task context with dispatch enabled and single-owner Lua task before
+     * issuing uITRON dly_tsk(1). Lua runs exclusively on k10d_lua_ui_task_entry
+     * (zero ISR/cyclic/driver callbacks); if ever violated, skip yield & abort. */
+    if (!k10d_rtos_dispatch_legal()) {
+        g_ctx_violations++;
+        lua_sethook(L, NULL, 0, 0);
+        luaL_error(L, "watchdog: non-task/locked context");
+        return;
+    }
+    int cur_tid = call_kernel_with_zero_arg(); /* verified 0x1000e9b4: REALOS get_tid() */
+    if (cur_tid <= 0 || (g_lua_owner_tid > 0 && cur_tid != g_lua_owner_tid)) {
+        g_ctx_violations++;
+        lua_sethook(L, NULL, 0, 0);
+        luaL_error(L, "watchdog: foreign task context");
+        return;
+    }
+    /* Unconditionally yield to the uITRON RTOS scheduler every 4,096 Lua VM
+     * instructions (~1-2 ms on real FR60 silicon) so Companion CPUCOM, power
+     * switch, timers, and storage tasks NEVER starve no matter what Lua runs. */
+    if (check_kernel_call_success_10459fea(1U) != 0U) {
+        g_lua_yields++;
+    } else {
+        g_ctx_violations++;
+    }
+    g_lua_slice_count++;
+    if (g_lua_slice_limit > 0U && g_lua_slice_count >= g_lua_slice_limit) {
+        g_wd_timeouts++;
+        lua_sethook(L, NULL, 0, 0);
+        luaL_error(L, "watchdog: script timeout");
+    }
 }
 
 int k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget) {
+    /* Re-entrant save/restore so nested calls (e.g. cam.run_sd_script inside
+     * on_input) preserve outer hook and slice counters cleanly. */
+    lua_Hook prev_hook  = lua_gethook(L);
+    int      prev_mask  = lua_gethookmask(L);
+    int      prev_count = lua_gethookcount(L);
+    uint32_t prev_sc    = g_lua_slice_count;
+    uint32_t prev_sl    = g_lua_slice_limit;
+
     if (instr_budget > 0) {
-        lua_sethook(L, k10d_lua_watchdog_hook, LUA_MASKCOUNT, instr_budget);
+        uint32_t slices = (uint32_t)((instr_budget + K10D_LUA_YIELD_QUANTUM - 1) / K10D_LUA_YIELD_QUANTUM);
+        if (slices < 2U) slices = 2U;
+        g_lua_slice_count = 0U;
+        g_lua_slice_limit = slices;
+        lua_sethook(L, k10d_lua_watchdog_hook, LUA_MASKCOUNT, K10D_LUA_YIELD_QUANTUM);
     }
     int rc = lua_pcall(L, nargs, nresults, 0);
-    if (instr_budget > 0) {
-        lua_sethook(L, NULL, 0, 0);
-    }
+    g_lua_slice_count = prev_sc;
+    g_lua_slice_limit = prev_sl;
+    lua_sethook(L, prev_hook, prev_mask, prev_count);
     return rc;
 }
 
@@ -949,6 +1016,7 @@ static int write_buf_to_sdfs(void *sd_fs, const char *path, const uint8_t *data,
             break;
         }
         off += chunk;
+        if ((off & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
     }
     k10d_sdfs_close(sd_fs, handle);
     return ok;
@@ -972,6 +1040,7 @@ static int write_two_bufs_to_sdfs(void *sd_fs, const char *path,
             break;
         }
         off += chunk;
+        if ((off & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
     }
     k10d_sdfs_close(sd_fs, handle);
     if (!ok) {
@@ -1252,6 +1321,7 @@ static int l_cam_prime_load_raw(lua_State *L) {
         if (chunk > 65536U) chunk = 65536U;
         if (k10d_sdfs_read(sd_fs, handle, raw_dst + off, chunk) == 0) { ok = 0; break; }
         off += chunk;
+        if ((off & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
     }
     k10d_sdfs_close(sd_fs, handle);
     if (!ok) {
@@ -1436,6 +1506,7 @@ static int l_cam_load_jpeg_layer_a(lua_State *L) {
             break;
         }
         off += chunk;
+        if ((off & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
     }
     k10d_sdfs_close(sd_fs, handle);
     if (!rok) {
@@ -1867,9 +1938,10 @@ static int l_cam_run_sd_script(lua_State *L) {
 }
 
 static int l_cam_sleep(lua_State *L) {
-    uint32_t ms = (uint32_t)luaL_optinteger(L, 1, 20);
-    if (ms < 1U) ms = 1U;
-    check_kernel_call_success_10459fea(ms);
+    int32_t ms = (int32_t)luaL_optinteger(L, 1, 20);
+    if (ms < 1) ms = 1;
+    else if (ms > 5000) ms = 5000; /* cap single sleep so scripts cannot freeze UI/USB */
+    check_kernel_call_success_10459fea((uint32_t)ms);
     return 0;
 }
 
@@ -1894,6 +1966,8 @@ static int l_cam_input_health(lua_State *L) {
     lua_pushboolean(L, g_safe_mode != 0U);                 lua_setfield(L, -2, "safe_mode");
     lua_pushinteger(L, (lua_Integer)g_lua_err_recoveries); lua_setfield(L, -2, "lua_err_recoveries");
     lua_pushinteger(L, (lua_Integer)g_wd_timeouts);        lua_setfield(L, -2, "wd_timeouts");
+    lua_pushinteger(L, (lua_Integer)g_lua_yields);         lua_setfield(L, -2, "rtos_yields");
+    lua_pushinteger(L, (lua_Integer)g_ctx_violations);     lua_setfield(L, -2, "ctx_violations");
     lua_pushboolean(L, stack_ok);                          lua_setfield(L, -2, "stack_ok");
     lua_pushboolean(L, sd_mnt);                            lua_setfield(L, -2, "sd_mounted");
     lua_pushstring(L, g_sd_override_status);               lua_setfield(L, -2, "override_status");
@@ -2941,6 +3015,7 @@ void k10d_lua_lvgl_boot_ui(void) {
 
     int tid = __trap_allocate_kernel_task_slot_1000dac0(&tcb.attr);
     if (tid > 0) {
+        g_lua_owner_tid = tid;
         __trap_check_task_state_transition((int)(short)tid, 0U);
     }
 }

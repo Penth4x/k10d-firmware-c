@@ -23,7 +23,8 @@
 #include "lauxlib.h"
 #include "k10d_usb.h"
 
-extern int k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget);
+extern int  k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget);
+extern void check_kernel_call_success_10459fea(uint32_t ms);
 
 /* K10D cleaned hardware services */
 extern uint32_t service_registry_get_instance(void);
@@ -233,32 +234,16 @@ static void usb_fifo_read(uint32_t fifo_off, uint8_t *dst, uint32_t len)
 
 static int usb_wait_in_ready(uint32_t stat_off, uint32_t busy_mask)
 {
-    /* Wait for previous packet commit to drain on real MB86S02 USB 2.0 wire;
-     * bounded so unplugging the cable mid-transfer can never hang the firmware. */
-    for (uint32_t i = 0; i < 60000u; i++) {
+    /* Fast-poll for immediate transfers, then yield 1ms RTOS ticks up to 100ms
+     * so unplugging or host stall never spins CPU or starves Companion CPUCOM. */
+    for (uint32_t i = 0; i < 2048u; i++) {
+        if ((USB_REG32(stat_off) & busy_mask) == 0u) return 1;
+    }
+    for (uint32_t ms = 0; ms < 100u; ms++) {
+        check_kernel_call_success_10459fea(1u);
         if ((USB_REG32(stat_off) & busy_mask) == 0u) return 1;
     }
     return 0;
-}
-
-static void usb_ep0_send(const uint8_t *data, uint32_t len)
-{
-    uint32_t off = 0;
-    if (len == 0u) {
-        if (!usb_wait_in_ready(USB_EP0_STAT, 0x04u)) return;
-        USB_REG32(USB_EP0_STAT) = 0x04u; /* ZLP */
-        g_u.tx_pkts++;
-        return;
-    }
-    while (off < len) {
-        uint32_t chunk = len - off;
-        if (chunk > 64u) chunk = 64u;
-        if (!usb_wait_in_ready(USB_EP0_STAT, 0x04u)) return;
-        usb_fifo_write(USB_EP0_IN_FIFO, data + off, chunk);
-        USB_REG32(USB_EP0_STAT) = 0x04u;
-        g_u.tx_pkts++;
-        off += chunk;
-    }
 }
 
 static void usb_ep0_stall(void)
@@ -266,12 +251,44 @@ static void usb_ep0_stall(void)
     USB_REG32(USB_EP0_CTRL) = USB_REG32(USB_EP0_CTRL) | 0x02u;
 }
 
+static void usb_ep0_send(const uint8_t *data, uint32_t len)
+{
+    uint32_t off = 0;
+    if (len == 0u) {
+        if (!usb_wait_in_ready(USB_EP0_STAT, 0x04u)) {
+            g_u.ep0_expect_out = 0;
+            usb_ep0_stall();
+            return;
+        }
+        USB_REG32(USB_EP0_STAT) = 0x04u; /* ZLP */
+        g_u.tx_pkts++;
+        return;
+    }
+    while (off < len) {
+        uint32_t chunk = len - off;
+        if (chunk > 64u) chunk = 64u;
+        if (!usb_wait_in_ready(USB_EP0_STAT, 0x04u)) {
+            g_u.ep0_expect_out = 0;
+            usb_ep0_stall();
+            return;
+        }
+        usb_fifo_write(USB_EP0_IN_FIFO, data + off, chunk);
+        USB_REG32(USB_EP0_STAT) = 0x04u;
+        g_u.tx_pkts++;
+        off += chunk;
+    }
+}
+
 static void usb_ep1_send(const uint8_t *data, uint32_t len)
 {
     uint32_t mps = g_u.bulk_mps ? g_u.bulk_mps : 512u;
     uint32_t off = 0;
     if (len == 0u) {
-        if (!usb_wait_in_ready(USB_EP1_STAT, 0x08u)) return;
+        if (!usb_wait_in_ready(USB_EP1_STAT, 0x08u)) {
+            USB_REG32(USB_EP1_CTRL) = USB_REG32(USB_EP1_CTRL) | 0x02u; /* STALL EP1 for clean BOT reset */
+            g_u.msc_stage = MSC_STAGE_CBW;
+            return;
+        }
         USB_REG32(USB_EP1_STAT) = 0x08u;
         g_u.tx_pkts++;
         return;
@@ -279,7 +296,11 @@ static void usb_ep1_send(const uint8_t *data, uint32_t len)
     while (off < len) {
         uint32_t chunk = len - off;
         if (chunk > mps) chunk = mps;
-        if (!usb_wait_in_ready(USB_EP1_STAT, 0x08u)) return;
+        if (!usb_wait_in_ready(USB_EP1_STAT, 0x08u)) {
+            USB_REG32(USB_EP1_CTRL) = USB_REG32(USB_EP1_CTRL) | 0x02u; /* STALL EP1 for clean BOT reset */
+            g_u.msc_stage = MSC_STAGE_CBW;
+            return;
+        }
         usb_fifo_write(USB_EP1_IN_FIFO, data + off, chunk);
         USB_REG32(USB_EP1_STAT) = 0x08u;
         g_u.tx_pkts++;
@@ -717,6 +738,7 @@ static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
                 return;
             }
             usb_ep1_send(g_u.msc_sector_buf, 512u);
+            if ((b & 15u) == 15u) check_kernel_call_success_10459fea(1u);
         }
         msc_send_csw(tag, 0u, 0u);
         return;

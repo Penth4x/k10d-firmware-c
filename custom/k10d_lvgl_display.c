@@ -16,6 +16,8 @@
 #include <string.h>
 #include "lvgl.h"
 
+extern void check_kernel_call_success_10459fea(uint32_t ms);
+
 /* K10D cleaned hardware drivers (from OG master) */
 extern uint32_t osd_blitter_get_sensor(void);
 extern void     osd_display_driver_set_mode_lcd(void *self, uint32_t layer_b_fb, uint32_t layer_a_fb);
@@ -430,6 +432,7 @@ void k10d_layer_a_redevelop_ccm(uint8_t hist16[16]) {
     memset(bins, 0, sizeof(bins));
 
     for (int hy = 0; hy < 240; hy++) {
+        if (hy == 80 || hy == 160) check_kernel_call_success_10459fea(1U);
         uint8_t *y0 = ya + (hy << 1) * K10D_LCD_W;
         uint8_t *y1 = ya + ((hy << 1) + 1) * K10D_LCD_W;
         uint8_t *cb = cba + hy * 320;
