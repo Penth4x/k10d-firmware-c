@@ -271,10 +271,10 @@ local function draw_diag()
   if hw_tools.backup_msg ~= '' then
     ui.label(hw_tools.backup_msg, 36, 394, T.value, 14)
   else
-    ui.label('Press DOWN for safe read-only NOR/PER_UNIT backup to SD (144 KB).', 36, 394, T.muted, 14)
+    ui.label('UP: Dump C:\\DIAG.TXT to SD  |  DOWN: Backup NOR/PER_UNIT (144 KB).', 36, 394, T.muted, 14)
   end
 
-  chrome.footer('LEFT: Switch Test | RIGHT: Memory | DOWN: Backup NOR | MENU: Back')
+  chrome.footer('LEFT: Switch | RIGHT: Mem | UP: Dump DIAG | DOWN: Backup NOR | MENU: Back')
   ui.render()
 end
 

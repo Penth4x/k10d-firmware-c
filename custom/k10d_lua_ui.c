@@ -3079,6 +3079,262 @@ static int l_cam_backup_per_unit(lua_State *L) {
     return 2;
 }
 
+static void diag_appendf(char *buf, size_t *pos, size_t cap, const char *fmt, ...) {
+    if (!buf || !pos || *pos + 1U >= cap) return;
+    va_list ap;
+    va_start(ap, fmt);
+    int n = vsnprintf(buf + *pos, cap - *pos, fmt, ap);
+    va_end(ap);
+    if (n > 0) {
+        size_t avail = cap - 1U - *pos;
+        *pos += ((size_t)n < avail) ? (size_t)n : avail;
+    }
+}
+
+/* Strictly read-only Day-1 hardware & runtime diagnostic snapshot -> SD file (default C:\DIAG.TXT).
+ * Avoids all FIFO data ports (SDHCI +0x20, F_USB20HDC +0x180..+0x1fc) so reading has zero HW side effects. */
+static int l_cam_dump_diag(lua_State *L) {
+    const char *path = luaL_optstring(L, 1, "C:\\DIAG.TXT");
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "SDFS unavailable");
+        return 2;
+    }
+    ensure_sd_mounted(sd_fs);
+    if (!sdfs_locked_is_mounted(sd_fs, "C")) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "No SD card mounted");
+        return 2;
+    }
+    if (sd_is_write_protected(sd_fs)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "SD card is write-protected");
+        return 2;
+    }
+
+    const size_t cap = 4096U;
+    char *buf = (char *)malloc(cap);
+    if (!buf) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "Out of memory");
+        return 2;
+    }
+    size_t pos = 0U;
+    buf[0] = '\0';
+
+    uint32_t stub_callers[8];
+    uint32_t stub_hits = k10d_stripped_stub_get_stats(stub_callers);
+    int stk_ok = (g_ui_stack_base && *g_ui_stack_base == 0x5aa55aa5U) ? 1 : 0;
+    uint32_t stk_used = 0U;
+    if (g_ui_stack_base) {
+        const uint32_t words = 32768U >> 2;
+        uint32_t first_used = words;
+        for (uint32_t i = 0U; i < words; i++) {
+            if (g_ui_stack_base[i] != 0x5aa55aa5U) { first_used = i; break; }
+        }
+        stk_used = (words - first_used) << 2;
+    }
+
+    diag_appendf(buf, &pos, cap,
+        "=== PENTAX K10D PentH4X DAY-1 DIAGNOSTIC SNAPSHOT ===\n"
+        "UPTIME_MS=%u SAFE_MODE=%u WD_TIMEOUTS=%u LUA_ERR=%u GLITCHES=%u STUCK_MASK=0x%08X CTX_VIOL=%u\n"
+        "STUB_HITS=%u CALLERS=",
+        (unsigned)k10d_uptime_ms_low(), (unsigned)g_safe_mode, (unsigned)g_wd_timeouts,
+        (unsigned)g_lua_err_recoveries, (unsigned)g_input_glitches, (unsigned)g_stuck_mask,
+        (unsigned)g_ctx_violations, (unsigned)stub_hits);
+    uint32_t n_rec = (stub_hits < 8U) ? stub_hits : 8U;
+    for (uint32_t i = 0U; i < n_rec; i++) {
+        uint32_t slot = (stub_hits <= 8U) ? i : ((stub_hits - 8U + i) & 7U);
+        diag_appendf(buf, &pos, cap, "%s0x%08X", (i ? "," : ""), (unsigned)stub_callers[slot]);
+    }
+    diag_appendf(buf, &pos, cap, "\nOVERRIDE=%s\n", g_sd_override_status);
+
+    /* Memory + REALOS pools */
+    int lua_kb = lua_gc(L, LUA_GCCOUNT);
+    int lua_rem = lua_gc(L, LUA_GCCOUNTB);
+    uint32_t h_cur = 0U, h_peak = 0U, h_allocs = 0U, h_frees = 0U, bss_b = 0U;
+    k10d_heap_get_stats(&h_cur, &h_peak, &h_allocs, &h_frees, &bss_b);
+    diag_appendf(buf, &pos, cap,
+        "MEM: LUA=%uB HEAP=%uB PEAK=%uB ALLOCS=%u FREES=%u BSS=%uB STACK=%u/32768 OK=%d\n",
+        (unsigned)(lua_kb * 1024 + lua_rem), (unsigned)h_cur, (unsigned)h_peak,
+        (unsigned)h_allocs, (unsigned)h_frees, (unsigned)bss_b, (unsigned)stk_used, stk_ok);
+    k10d_rtos_heap_pool_t *hp = (k10d_rtos_heap_pool_t *)get_system_heap();
+    if (hp) {
+        diag_appendf(buf, &pos, cap, "REALOS_POOLS: active=%d\n", (int)hp->active_count);
+        for (int i = 0; i < 7; i++) {
+            const k10d_rtos_pool_slot_t *sl = &hp->slots[i];
+            if (!sl->in_use) continue;
+            k10d_mpl_usage_t u;
+            k10d_probe_realos_mpl(sl->pool_id, sl->start, &u);
+            diag_appendf(buf, &pos, cap,
+                "  P%u: 0x%08X..0x%08X sz=%u valid=%d usable=%u used=%u free=%u max=%u frags=%u\n",
+                (unsigned)sl->pool_id, (unsigned)sl->start, (unsigned)sl->end, (unsigned)sl->size,
+                u.valid, (unsigned)u.usable_bytes, (unsigned)u.used_bytes,
+                (unsigned)u.free_bytes, (unsigned)u.max_free, (unsigned)u.free_blocks);
+        }
+    }
+
+    /* RTC */
+    uint8_t *rmgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = rmgr ? *(void **)(uintptr_t)(rmgr + 0x04U) : NULL;
+    k10d_date_t dt;
+    memset(&dt, 0, sizeof(dt));
+    int32_t unix_sec = 0;
+    if (clk) {
+        rtc_clock_get_local_time(clk, &dt);
+        rtc_clock_get_unix_sec(clk, &unix_sec);
+    }
+    sanitize_rtc_date(&dt);
+    void *store = get_settings_store();
+    diag_appendf(buf, &pos, cap,
+        "RTC: %04u-%02u-%02u %02u:%02u:%02u unix=%d hw=%s cleared=%u writes=%u init08=%d\n",
+        (unsigned)dt.year, (unsigned)dt.month, (unsigned)dt.day,
+        (unsigned)dt.hour, (unsigned)dt.minute, (unsigned)dt.second,
+        (int)unix_sec, k10d_rtc_hw_status_str(), (unsigned)g_rtc_cleared,
+        (unsigned)g_rtc_hw_writes, (store && camera_settings_store_is_init_magic_08(store)) ? 1 : 0);
+
+    /* Companion CPU packets + Battery */
+    void *st = get_status_channel();
+    k10d_btn_pkt_t btn;
+    memset(&btn, 0, sizeof(btn));
+    cpucom_button_status_new(&btn);
+    if (st) cpucom_status_get_pkt_a(st, &btn);
+    int mode_val = cpucom_button_status_get_field(&btn, 25);
+    uint32_t blvl = 0U, bnoload = 0U, bload = 0U, bkind = 0U;
+    uint32_t cmgr = cpucom_channel_mgr_get_instance();
+    void *bch = cmgr ? *(void **)(uintptr_t)(cmgr + 0x24U) : NULL;
+    if (bch) {
+        k10d_batt_pkt_t bp;
+        memset(&bp, 0, sizeof(bp));
+        cpucom_batt_info_new(&bp);
+        cpucom_batt_get_info(bch, &bp);
+        blvl = cpucom_batt_get_active_level(&bp);
+        bnoload = cpucom_batt_get_active_noload_ad(&bp);
+        bload = cpucom_batt_get_active_load_ad(&bp);
+        bkind = cpucom_batt_get_kind(&bp);
+    }
+    int temp_c = -128, lens_id = 0, mpin = 0, sr_st = 0;
+    uint32_t rc_val = 0U;
+    if (st) {
+        struct { uint32_t vt; uint8_t d[4]; } tp, rc;
+        struct { uint32_t vt; uint8_t d[72]; } ln;
+        k10d_sr_pkt_t sr;
+        memset(&tp, 0, sizeof(tp)); cpucom_temp_pkt_new(&tp); cpucom_status_get_pkt_s(st, &tp);
+        memset(&rc, 0, sizeof(rc)); cpucom_release_count_new(&rc); cpucom_status_get_pkt_r(st, &rc);
+        memset(&ln, 0, sizeof(ln)); cpucom_lens_info_new(&ln); cpucom_status_get_pkt_fh(st, &ln);
+        memset(&sr, 0, sizeof(sr)); cpucom_sr_status_new(&sr); cpucom_status_get_pkt_y(st, &sr);
+        temp_c = (int)(int8_t)tp.d[0];
+        rc_val = cpucom_release_count_get_value(&rc);
+        lens_id = (int)ln.d[0];
+        mpin = cpucom_lens_info_get_field(&ln, 9) & 0xff;
+        sr_st = (int)sr.data[0];
+    }
+    diag_appendf(buf, &pos, cap,
+        "COMPANION: PKT_A=%02X %02X %02X %02X %02X %02X %02X %02X %02X MODE=%s(0x%02X)\n"
+        "  BATT: lvl=%u noload=%u load=%u kind=%u | TEMP=%dC ACT=%u LENS=0x%02X MPIN=0x%02X SR=0x%02X\n",
+        btn.data[0], btn.data[1], btn.data[2], btn.data[3], btn.data[4],
+        btn.data[5], btn.data[6], btn.data[7], btn.data[8],
+        k10d_mode_dial_name(mode_val), (unsigned)mode_val,
+        (unsigned)blvl, (unsigned)bnoload, (unsigned)bload, (unsigned)bkind,
+        temp_c, (unsigned)rc_val, (unsigned)lens_id, (unsigned)mpin, (unsigned)sr_st);
+
+    /* Main-CPU GPIO (0x50000100..0x50000110) */
+    uint8_t gpio107 = *(const volatile uint8_t *)(uintptr_t)0x50000107U;
+    diag_appendf(buf, &pos, cap,
+        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X 110=%08X GPIO107=0x%02X(TV=%d)\n",
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000100U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000104U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000108U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x5000010CU,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000110U,
+        (unsigned)gpio107, ((gpio107 & 0x20U) == 0U) ? 1 : 0);
+
+    /* Fujitsu F_USB20HDC (0x68000000) — control/status/EPBUF only, NO FIFO reads! */
+    uint32_t urx = 0U, utx = 0U, umr = 0U, umw = 0U, ucd = 0U;
+    k10d_usb_get_stats(&urx, &utx, &umr, &umw, &ucd);
+    k10d_usb_mode_t um = k10d_usb_get_mode();
+    diag_appendf(buf, &pos, cap,
+        "F_USB20HDC: sw_mode=%s cfg=%d rx=%u tx=%u cdc=%u msc_r=%u msc_w=%u\n"
+        "  CONF=%08X MODE=%08X INTS=%08X EPINTEN=%08X EPINTS=%08X F0=%08X DMA400=%08X\n"
+        "  EP0=%08X/%08X EP1=%08X/%08X EP2=%08X/%08X EP3=%08X/%08X\n"
+        "  EPBUF=%08X,%08X,%08X,%08X,%08X\n",
+        (um == K10D_USB_MODE_CDC) ? "cdc" : ((um == K10D_USB_MODE_MSC) ? "msc" : "off"),
+        k10d_usb_is_configured(), (unsigned)urx, (unsigned)utx, (unsigned)ucd, (unsigned)umr, (unsigned)umw,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000000U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000004U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000008U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800000CU,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000010U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x680000F0U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000400U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000100U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000104U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000108U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800010CU,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000110U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000114U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000118U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800011CU,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000200U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000204U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000208U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800020CU,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000210U);
+
+    /* SDHCI (0x67000000) — skip +0x20 data port! */
+    diag_appendf(buf, &pos, cap,
+        "SDHCI: PRES=%08X HOST=%08X CLK=%08X INTST=%08X INTEN=%08X SIGEN=%08X CAP=%08X VER=%08X\n",
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000024U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000028U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6700002CU,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000030U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000034U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000038U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000040U,
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x670000FCU);
+
+    /* LCD Timing / Display / PRIME CCM */
+    diag_appendf(buf, &pos, cap,
+        "LCD_PRIME: TIM04=%04X D00=%04X D02=%04X D04=%04X D06=%04X CCM=%03X/%03X/%03X\n",
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x40040004U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x40080000U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x40080002U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x40080004U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x40080006U,
+        (unsigned)(*(const volatile uint16_t *)(uintptr_t)0x40100402U & 0xfffU),
+        (unsigned)(*(const volatile uint16_t *)(uintptr_t)0x4010040AU & 0xfffU),
+        (unsigned)(*(const volatile uint16_t *)(uintptr_t)0x40100412U & 0xfffU));
+
+    /* FR30 INTC ICR00..ICR47 (0x00000440..0x0000046F) */
+    diag_appendf(buf, &pos, cap, "FR30_ICR:");
+    for (uint32_t a = 0x00000440U; a < 0x00000470U; a += 16U) {
+        diag_appendf(buf, &pos, cap, "\n  %03X:", (unsigned)a);
+        for (uint32_t j = 0U; j < 16U; j++) {
+            diag_appendf(buf, &pos, cap, " %02X", (unsigned)*(const volatile uint8_t *)(uintptr_t)(a + j));
+        }
+    }
+    diag_appendf(buf, &pos, cap, "\n=== END DIAG ===\n");
+
+    set_sd_activity_led(1);
+    uint32_t handle = 0U;
+    int ok = 0;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) != 0) {
+        ok = (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)buf, (uint32_t)pos) != 0U) ? 1 : 0;
+        k10d_sdfs_close(sd_fs, handle);
+    }
+    set_sd_activity_led(0);
+    free(buf);
+    if (!ok) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "SD write failed");
+        return 2;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)pos);
+    return 2;
+}
+
 static int l_cam_battery(lua_State *L) {
     int poll_now = lua_toboolean(L, 1);
     if (poll_now && k10d_rtos_dispatch_legal()) {
@@ -3283,7 +3539,25 @@ static int l_cam_mmio_read16(lua_State *L) {
 
 static int l_cam_mmio_read32(lua_State *L) {
     uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
-    if (addr < 0x40000000U || addr >= 0x40200000U || (addr & 3U) != 0U) {
+    if ((addr & 3U) != 0U) {
+        lua_pushnil(L);
+        return 1;
+    }
+    /* Strictly read-only, side-effect-free MMIO allow-list (FIFO ports excluded!):
+     *   0x00000440..0x0000046C : FR30 INTC ICR00..ICR47
+     *   0x40000000..0x401FFFFC : PRIME image / LCD / JPEG / CCM / RTC
+     *   0x50000100..0x5000011C : Main-CPU GPIO ports & DDR
+     *   0x5C005000..0x5C00500C : I2C RTC master
+     *   0x67000000..0x670000FC : SDHCI (excluding +0x20 BUFFER_DATA_PORT)
+     *   0x68000000..0x68000404 : Fujitsu F_USB20HDC (excluding +0x180..+0x1FC FIFOs) */
+    int allowed =
+        (addr >= 0x00000440U && addr <= 0x0000046CU) ||
+        (addr >= 0x40000000U && addr <  0x40200000U) ||
+        (addr >= 0x50000100U && addr <= 0x5000011CU) ||
+        (addr >= 0x5C005000U && addr <= 0x5C00500CU) ||
+        (addr >= 0x67000000U && addr <= 0x670000FCU && addr != 0x67000020U) ||
+        (addr >= 0x68000000U && addr <= 0x68000404U && (addr < 0x68000180U || addr >= 0x68000200U));
+    if (!allowed) {
         lua_pushnil(L);
         return 1;
     }
@@ -3693,6 +3967,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"dust_removal",      l_cam_dust_removal},
     {"switch_state",      l_cam_switch_state},
     {"backup_per_unit",   l_cam_backup_per_unit},
+    {"dump_diag",         l_cam_dump_diag},
     {"uptime_ms",         l_cam_uptime_ms},
     {"calendar_days_in_month", l_cam_calendar_days_in_month},
     {"calendar_is_leap",  l_cam_calendar_is_leap},
@@ -3756,6 +4031,99 @@ static void k10d_load_rom_ui_safe(lua_State *L) {
         lv_timer_handler();
         lua_pop(L, 1);
     }
+}
+
+static uint8_t g_boot_lua_done = 0U;
+static char   *g_boot_log_buf  = NULL;
+static size_t  g_boot_log_len  = 0U;
+static size_t  g_boot_log_cap  = 0U;
+
+static void boot_log_write(const char *s, size_t n) {
+    if (!g_boot_log_buf || !s || n == 0U || g_boot_log_len + 1U >= g_boot_log_cap) return;
+    size_t avail = g_boot_log_cap - 1U - g_boot_log_len;
+    if (n > avail) n = avail;
+    memcpy(g_boot_log_buf + g_boot_log_len, s, n);
+    g_boot_log_len += n;
+    g_boot_log_buf[g_boot_log_len] = '\0';
+}
+
+static int l_boot_lua_print(lua_State *L) {
+    int n = lua_gettop(L);
+    for (int i = 1; i <= n; i++) {
+        size_t slen = 0;
+        const char *s = luaL_tolstring(L, i, &slen);
+        if (i > 1) boot_log_write("\t", 1U);
+        if (s && slen > 0U) boot_log_write(s, slen);
+        lua_pop(L, 1);
+    }
+    boot_log_write("\n", 1U);
+    return 0;
+}
+
+/* Guarded Day-1 SD-only lifeline: if C:\PENTH4X\BOOT.LUA exists (and not in GREEN Safe Mode),
+ * execute it ONCE after SD mounts under a 200k-instruction watchdog, capturing print() +
+ * STATUS: OK/ERR to C:\PENTH4X\BOOT.LOG. Completely silent no-op if absent. */
+static void k10d_try_run_sd_boot_lua(lua_State *L) {
+    if (g_boot_lua_done || g_safe_mode || !L) return;
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return;
+    static char drv[] = "C";
+    ensure_sd_mounted(sd_fs);
+    if (!sdfs_locked_is_mounted(sd_fs, drv)) return;
+    uint32_t sp_info[3] = {0, 0, 0};
+    if (!sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, sp_info) || sp_info[1] == 0U) return;
+
+    g_boot_lua_done = 1U;
+    size_t len = 0U;
+    char *src = read_sd_text_file("C:\\PENTH4X\\BOOT.LUA", &len);
+    if (!src || len == 0U || len > 32768U) {
+        if (src) free(src);
+        return;
+    }
+
+    g_boot_log_cap = 4096U;
+    g_boot_log_buf = (char *)malloc(g_boot_log_cap);
+    g_boot_log_len = 0U;
+    if (g_boot_log_buf) g_boot_log_buf[0] = '\0';
+
+    lua_getglobal(L, "print");
+    int saved_print_idx = lua_gettop(L);
+    lua_pushcfunction(L, l_boot_lua_print);
+    lua_setglobal(L, "print");
+
+    int st = luaL_loadbuffer(L, src, len, "C:\\PENTH4X\\BOOT.LUA");
+    free(src);
+    if (st == LUA_OK) {
+        st = k10d_lua_pcall_guarded(L, 0, 0, 200000);
+    }
+    if (st == LUA_OK) {
+        boot_log_write("STATUS: OK\n", 11U);
+    } else {
+        const char *err = lua_tostring(L, -1);
+        boot_log_write("STATUS: ERR ", 12U);
+        if (err) boot_log_write(err, strlen(err));
+        boot_log_write("\n", 1U);
+        lua_pop(L, 1);
+        g_lua_err_recoveries++;
+    }
+
+    lua_pushvalue(L, saved_print_idx);
+    lua_setglobal(L, "print");
+    lua_settop(L, saved_print_idx - 1);
+
+    if (g_boot_log_buf && g_boot_log_len > 0U && !sd_is_write_protected(sd_fs)) {
+        set_sd_activity_led(1);
+        uint32_t handle = 0U;
+        if (k10d_sdfs_open(sd_fs, "C:\\PENTH4X\\BOOT.LOG", 0, &handle) != 0) {
+            (void)sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)g_boot_log_buf, (uint32_t)g_boot_log_len);
+            k10d_sdfs_close(sd_fs, handle);
+        }
+        set_sd_activity_led(0);
+    }
+    if (g_boot_log_buf) free(g_boot_log_buf);
+    g_boot_log_buf = NULL;
+    g_boot_log_len = 0U;
+    g_boot_log_cap = 0U;
 }
 
 static void k10d_probe_boot_safe_mode(void) {
@@ -3840,22 +4208,29 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     if (!loaded_sd) {
         k10d_load_rom_ui_safe(L);
     }
+    k10d_try_run_sd_boot_lua(L);
 
-    /* Live interactive RTOS event loop: poll Companion CPU Packet 'A' + MB86S02 USB at ~200 Hz (5 ms) */
+    /* Live interactive RTOS event loop: poll Companion CPU Packet 'A' + Fujitsu F_USB20HDC at ~200 Hz (5 ms) */
     uint32_t ui_tick_div = 0;
     uint32_t sd_hot_div = 0;
+    uint32_t boot_lua_checks = 0;
     uint32_t gc_div = 0;
     uint32_t runtime_err_streak = 0;
     for (;;) {
         check_kernel_call_success_10459fea(5);
         k10d_usb_poll(L);
-        /* Poll SD card-detect every ~100 ms so quick card eject/hot-swap cleanly unmounts stale FAT cache */
+        /* Poll SD card-detect every ~100 ms so quick card eject/hot-swap cleanly unmounts stale FAT cache,
+         * and give slow real-silicon SD cards up to ~5 s after boot to mount for one-shot BOOT.LUA. */
         if (++sd_hot_div >= 20U) {
             sd_hot_div = 0;
             void *sd_fs = get_sdfs();
             if (sd_fs && g_sd_mount_tried == 2U && !sdfs_locked_is_mounted(sd_fs, "C")) {
                 (void)sdfs_locked_unmount(sd_fs, "C");
                 g_sd_mount_tried = 0U;
+            }
+            if (!g_boot_lua_done && !g_safe_mode && boot_lua_checks < 50U) {
+                boot_lua_checks++;
+                k10d_try_run_sd_boot_lua(L);
             }
         }
         /* Periodic light incremental GC (~2 s) keeps SDRAM heap flat over hours of shooting */
@@ -3888,26 +4263,31 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
                 lua_pop(L, 1);
             }
         }
-        /* Hot-load C:\LUA\MENU.LUA or C:\MENU.LUA once SD card finishes mounting after boot */
-        if (!loaded_sd && !g_safe_mode && sd_probe_tries < 60) {
+        /* Hot-load C:\LUA\MENU.LUA / C:\MENU.LUA and one-shot C:\PENTH4X\BOOT.LUA once SD mounts */
+        if ((!loaded_sd || !g_boot_lua_done) && !g_safe_mode && sd_probe_tries < 60) {
             sd_probe_tries++;
             if ((sd_probe_tries & 3) == 0) {
-                size_t sd_len = 0;
-                const char *sd_path = NULL;
-                char *sd_src = read_sd_override_script(&sd_len, &sd_path);
-                if (sd_src && sd_len > 0) {
-                    if (luaL_loadbuffer(L, sd_src, sd_len, sd_path) == LUA_OK &&
-                        k10d_lua_pcall_guarded(L, 0, 0, 200000) == LUA_OK) {
-                        snprintf(g_sd_override_status, sizeof(g_sd_override_status), "ACTIVE (%s, %u B)", sd_path, (unsigned)sd_len);
-                        loaded_sd = 1;
-                    } else {
-                        const char *err = lua_tostring(L, -1);
-                        snprintf(g_sd_override_status, sizeof(g_sd_override_status), "SD ERR -> ROM fallback: %.30s", err ? err : "lua");
-                        lua_pop(L, 1);
-                        g_lua_err_recoveries++;
-                        sd_probe_tries = 100;
+                if (!g_boot_lua_done) {
+                    k10d_try_run_sd_boot_lua(L);
+                }
+                if (!loaded_sd) {
+                    size_t sd_len = 0;
+                    const char *sd_path = NULL;
+                    char *sd_src = read_sd_override_script(&sd_len, &sd_path);
+                    if (sd_src && sd_len > 0) {
+                        if (luaL_loadbuffer(L, sd_src, sd_len, sd_path) == LUA_OK &&
+                            k10d_lua_pcall_guarded(L, 0, 0, 200000) == LUA_OK) {
+                            snprintf(g_sd_override_status, sizeof(g_sd_override_status), "ACTIVE (%s, %u B)", sd_path, (unsigned)sd_len);
+                            loaded_sd = 1;
+                        } else {
+                            const char *err = lua_tostring(L, -1);
+                            snprintf(g_sd_override_status, sizeof(g_sd_override_status), "SD ERR -> ROM fallback: %.30s", err ? err : "lua");
+                            lua_pop(L, 1);
+                            g_lua_err_recoveries++;
+                            sd_probe_tries = 100;
+                        }
+                        free(sd_src);
                     }
-                    free(sd_src);
                 }
             }
         }

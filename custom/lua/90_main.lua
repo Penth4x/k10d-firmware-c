@@ -880,6 +880,22 @@ function on_input(ev)
   if screen == 'diag' then
     if ev.left  then hw_tools.ret_scr = 'diag'; screen = 'switch_test'; on_draw(); return end
     if ev.right then mem_gc_msg = ''; screen = 'mem_stats'; on_draw(); return end
+    if ev.up    then
+      local sdi = cam.sd_info()
+      if not (sdi and sdi.mounted) then
+        hw_tools.backup_msg = 'Diag Dump refused: no SD card!'
+      elseif sdi.write_protected then
+        hw_tools.backup_msg = 'Diag Dump refused: SD write-protected!'
+      else
+        local ok, res = cam.dump_diag('C:\\DIAG.TXT')
+        if ok then
+          hw_tools.backup_msg = string.format('Diag Dump OK: %d B -> C:\\DIAG.TXT', tonumber(res) or 0)
+        else
+          hw_tools.backup_msg = 'Diag Dump ERR: ' .. tostring(res)
+        end
+      end
+      on_draw(); return
+    end
     if ev.down  then
       local bs = chrome.battery_status(true)
       local sdi = cam.sd_info()

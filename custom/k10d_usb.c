@@ -1,5 +1,6 @@
 /*
- * Pentax K10D Native Dual-Mode USB 2.0 Driver for Fujitsu MB86S02 HDC (0x68000000).
+ * Pentax K10D Native Dual-Mode USB 2.0 Driver for Fujitsu F_USB20HDC (0x68000000,
+ * integrated in Milbeaut M-4 / MB91683 / Pentax PRIME SoC).
  *
  * Supports runtime-switchable:
  *   1. USB CDC-ACM Virtual Serial (/dev/ttyACM0, VID 0x0A17 / PID 0x006E):
@@ -11,7 +12,9 @@
  *        with real green SD activity LED feedback (ServiceRegistry 0xCD)
  *
  * Hardware register layout & bit semantics match stock cpu/src/usb/ + ROM tables
- * 0x105b8cac..0x105b8d34 (works on both real K10D hardware and QEMU FRN_USB_SOCK).
+ * 0x105b8cac..0x105b8d34 & 0x105b6ed4..0x105b7198 (works on both real K10D hardware
+ * and QEMU FRN_USB_SOCK). Connect/disconnect/speed/EP-reset delegate to stock's
+ * initialized UsbHdcCtrl singleton (usb_hdc_mgr_get_instance() -> hdc_ctrl).
  */
 #include <stdint.h>
 #include <stdbool.h>
@@ -32,13 +35,20 @@ extern uint32_t service_registry_lookup(void *reg, uint32_t svc_id);
 extern void     sd_activity_led_driver_on(void *led);
 extern void     sd_activity_led_driver_off(void *led);
 
+/* Stock Fujitsu F_USB20HDC HAL (initialized in Stage 1 by app_main_boot_mgr.c) */
+extern void    *usb_hdc_mgr_get_instance(void);
+extern void    *usb_hdc_mgr_get_ctrl(void *mgr);
+extern uint32_t usb_hdc_ctrl_enable_irqs(void *ctrl);
+extern uint32_t usb_hdc_ctrl_disconnect(void *ctrl);
+extern void     usb_hdc_ctrl_set_speed(void *ctrl, int speed);
+
 typedef struct {
     int16_t adj;
     int16_t pad;
     int32_t (*fn)(void *, ...);
 } usb_vtbl_entry_t;
 
-/* ===== MB86S02 USB 2.0 HDC MMIO Registers (0x68000000) ===== */
+/* ===== Fujitsu F_USB20HDC USB 2.0 MMIO Registers (0x68000000) ===== */
 #define USB_REG32(off)  (*(volatile uint32_t *)(uintptr_t)(0x68000000u + (off)))
 #define USB_REG8(off)   (*(volatile uint8_t  *)(uintptr_t)(0x68000000u + (off)))
 
@@ -67,7 +77,7 @@ typedef struct {
 #define USB_EP2_OUT_FIFO 0x1C8u
 #define USB_EPBUF0      0x200u
 
-/* MB86S02 EP CTRL/STAT bitmasks derived from stock ROM 0x105b6ed4..0x105b7198
+/* Fujitsu F_USB20HDC EP CTRL/STAT bitmasks derived from stock ROM 0x105b6ed4..0x105b7198
  * (usb_ep_ctrl_reg.c @ 0x104aa8dc, usb_ep_status_reg.c @ 0x104aac3a,
  *  usb_rx_ep.c @ 0x104ac69a, usb_tx_ep.c @ 0x104ac132, cls_106210ec @ 0x10534d84). */
 #define USB_EP0_CTRL_RSTVAL  0x00E70000u /* all EP0 sub-IRQs masked */
@@ -217,7 +227,7 @@ static struct {
     uint32_t cdc_cmds;
 } g_u;
 
-/* ===== Low-Level MB86S02 FIFO & Endpoint Helpers ===== */
+/* ===== Low-Level Fujitsu F_USB20HDC FIFO & Endpoint Helpers ===== */
 
 static void usb_fifo_write(uint32_t fifo_off, const uint8_t *buf, uint32_t len)
 {
@@ -380,8 +390,22 @@ static void usb_apply_epbuf(uint8_t speed)
     g_u.bulk_mps = (speed == 1u) ? 64u : 512u;
 }
 
+static void *usb_get_stock_ctrl(void)
+{
+    void *mgr = usb_hdc_mgr_get_instance();
+    if (!mgr) return NULL;
+    return usb_hdc_mgr_get_ctrl(mgr);
+}
+
 static void usb_hdc_disconnect(void)
 {
+    void *ctrl = usb_get_stock_ctrl();
+    if (ctrl) {
+        /* Stock usb_hdc_ctrl_disconnect() (0x104ab68e) drops D+ pull-up (MODE|=0x20),
+         * masks bus/EP IRQs via usb_hdc_ctrl_enable_irqs(), resets all 5 stock endpoint
+         * objects + DMA channel, sleeps PHY (MODE|=0x4000), and zeroes ctrl->speed. */
+        (void)usb_hdc_ctrl_disconnect(ctrl);
+    }
     USB_REG32(USB_CONF) = USB_REG32(USB_CONF) & ~0x00000004u; /* disable HDC INT pin */
     USB_REG32(USB_MODE) = USB_REG32(USB_MODE) | 0x00004020u;  /* D+ pull-up OFF + PHY sleep */
     g_u.configured = 0;
@@ -406,29 +430,42 @@ static void usb_wait_reg_clear(uint32_t reg_off, uint32_t mask, uint32_t max_ms)
 
 static void usb_hdc_connect(void)
 {
-    /* Exact MB86S02 connect sequence from stock usb_hdc_ctrl_connect (cpu/src/usb/usb_hdc_ctrl.c):
+    /* Exact Fujitsu F_USB20HDC connect sequence from stock usb_hdc_ctrl_connect (0x104ab5c8):
      *   1. Wake PHY clock (clear MODE bit 14) and issue soft-reset (CONF bit 3).
-     *   2. Wait time-bounded (up to 50 ms) for soft-reset completion.
+     *   2. Wait time-bounded (up to 50 ms) for soft-reset completion (stock spins 0xffffffff).
      *   3. Clear MODE bit 14 AGAIN after soft-reset (silicon reset can re-assert PHY sleep).
      *   4. Wait time-bounded (up to 50 ms) for PHY 480 MHz PLL lock (INTS bit 15 == 0).
-     *   5. Mask controller bus/EP IRQ masks (MODE[31:24]=0xFF, EPINTEN[3:0]=0xF) + FR30 ICR
-     *      0x460=0x1f so polled mode never storms IRQ 48, then assert CONF bit 2 (HDC enable)
-     *      and D+ pull-up (clear MODE bit 5). */
+     *   5. Select HS-capable speed (clear MODE[1:0]), delegate IRQ-mask / W0C INTS clear /
+     *      CONF b2 enable / ROM 0x105b71ac EPBUF load / 5-endpoint+DMA reset to stock's
+     *      initialized UsbHdcCtrl singleton (usb_hdc_ctrl_enable_irqs + usb_hdc_ctrl_set_speed),
+     *      re-lock polled IRQ masks (MODE[31:24]=0xFF, EPINTEN[3:0]=0xF, EP0_CTRL=RSTVAL),
+     *      then assert D+ pull-up (clear MODE bit 5) LAST. */
     USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00004000u;
     USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00000008u;
     usb_wait_reg_clear(USB_CONF, 0x00000008u, 50u);
     USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00004000u;
     usb_wait_reg_clear(USB_INTS, 0x00008000u, 50u);
-    /* Match stock usb_hdc_ctrl_enable_irqs (0x104ab4d4) + usb_hdc_ctrl_connect (0x104ab5c8):
-     * mask bus/EP IRQs, clear stale W0C bus flags, enable CONF b2, load EPBUF & reset EPs,
-     * and assert D+ pull-up (clear MODE bit 5) LAST. */
-    USB_REG32(USB_MODE) = (USB_REG32(USB_MODE) & ~0x00000003u) | 0xFF000000u; /* HS capable, bus IRQs masked */
-    USB_REG32(USB_INTS) = USB_REG32(USB_INTS) & 0x00FFFFFFu;                  /* clear stale W0C bus flags */
-    USB_REG32(USB_EPINTEN) = USB_REG32(USB_EPINTEN) | 0x0000000Fu;            /* mask EP0-EP3 IRQs (polled) */
-    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00000004u;                  /* MB86S02 HDC operational enable */
-    usb_apply_epbuf(2u);
-    usb_reset_endpoints(1);
-    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00000020u;                 /* D+ pull-up ON */
+    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00000003u; /* HS capable */
+
+    void *ctrl = usb_get_stock_ctrl();
+    if (ctrl) {
+        (void)usb_hdc_ctrl_enable_irqs(ctrl);
+        usb_hdc_ctrl_set_speed(ctrl, 2); /* ctrl->speed==0 after disconnect -> loads ROM EPBUF + resets all 5 EPs */
+        /* Re-assert polled masks (stock cls_106210ec reset clears EP0_CTRL bit 17) */
+        USB_REG32(USB_MODE) = USB_REG32(USB_MODE) | 0xFF000000u;
+        USB_REG32(USB_EPINTEN) = USB_REG32(USB_EPINTEN) | 0x0000000Fu;
+        USB_REG32(USB_EP0_CTRL) = USB_EP0_CTRL_RSTVAL;
+        g_u.speed = 2u;
+        g_u.bulk_mps = 512u;
+    } else {
+        USB_REG32(USB_MODE) = USB_REG32(USB_MODE) | 0xFF000000u;
+        USB_REG32(USB_INTS) = USB_REG32(USB_INTS) & 0x00FFFFFFu;
+        USB_REG32(USB_EPINTEN) = USB_REG32(USB_EPINTEN) | 0x0000000Fu;
+        USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00000004u;
+        usb_apply_epbuf(2u);
+        usb_reset_endpoints(1);
+    }
+    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00000020u; /* D+ pull-up ON */
 }
 
 /* ===== Raw SD Card Block Backend (ServiceRegistry 0xA1 / 0xCD) ===== */
@@ -533,7 +570,7 @@ static void usb_handle_setup(const uint8_t s[8])
         case 0x0Bu: /* SET_INTERFACE */
             usb_ep0_send(NULL, 0u);
             return;
-        case 0x05u: /* SET_ADDRESS: MB86S02 hardware latches F0_ADDR; stock sends ZLP without writing 0x680000f0 */
+        case 0x05u: /* SET_ADDRESS: F_USB20HDC hardware latches address; stock sends ZLP without writing +0xf0 */
             g_u.dev_addr = (uint8_t)(wValue & 0x7Fu);
             usb_ep0_send(NULL, 0u);
             return;
@@ -587,7 +624,7 @@ static void usb_handle_setup(const uint8_t s[8])
             return;
         }
     } else if (reqType == 1u) {
-        /* Class-Specific Requests (CDC-ACM or MSC BOT) — arriving after MB86S02 HW auto-configured */
+        /* Class-Specific Requests (CDC-ACM or MSC BOT) — arriving after F_USB20HDC HW auto-configured */
         g_u.configured = 1u;
         if (g_u.mode == K10D_USB_MODE_CDC) {
             if (bRequest == 0x20u) { /* SET_LINE_CODING (7B OUT data stage) */
@@ -1309,7 +1346,7 @@ static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
 
 void k10d_usb_init(k10d_usb_mode_t initial_mode)
 {
-    /* Take exclusive polled ownership of MB86S02 HDC (0x68000000) from stock usb_hdc_ctrl:
+    /* Take exclusive polled ownership of Fujitsu F_USB20HDC (0x68000000) from stock usb_hdc_ctrl:
      *   1. Disable HDC external INT pin (USB_CONF bit 2 = 0).
      *   2. Mask FR30 hardware ICR 0x00000460 = 0x1f (vector 48 = irq_index 0x1D, verified
      *      from stock 1.31 TBR 0x10003f3c -> 0x104912ce -> irq_dispatch_single(0x1D) and
@@ -1353,10 +1390,11 @@ k10d_usb_mode_t k10d_usb_get_mode(void)
 int k10d_usb_is_configured(void)
 {
     if (g_u.mode == K10D_USB_MODE_OFF) return 0;
-    /* Real MB86S02 silicon auto-handles SET_ADDRESS (0x05) and SET_CONFIGURATION (0x09)
-     * in hardware without raising SETUP_INT (verified from stock usb_device_mgr.c @ 0x104b1fec).
-     * Report configured when either software saw class/bulk traffic or HW latched F0 addr. */
-    return (g_u.configured != 0u) || ((USB_REG32(USB_F0_ADDR) & 0x7Fu) != 0u);
+    /* Real Fujitsu F_USB20HDC silicon auto-handles SET_ADDRESS (0x05) and SET_CONFIGURATION
+     * (0x09) in hardware without raising SETUP_INT (verified from stock usb_device_mgr.c @
+     * 0x104b1fec). Report configured strictly from observed post-configuration class requests
+     * or EP2 Bulk OUT traffic (no unverified +0xf0 readback, since stock never reads +0xf0). */
+    return (g_u.configured != 0u) ? 1 : 0;
 }
 
 void k10d_usb_get_stats(uint32_t *rx_pkts, uint32_t *tx_pkts,
