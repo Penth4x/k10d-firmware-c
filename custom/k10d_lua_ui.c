@@ -2060,6 +2060,29 @@ static int l_cam_sd_info(lua_State *L) {
     return 1;
 }
 
+/* Serialize NOR flash saves against read-only NOR backups so a backup can never
+ * read memory-mapped NOR while an erase/program command sequence is in flight. */
+static volatile uint32_t g_nor_op_busy = 0U;
+
+static int k10d_nor_op_try_lock(void) {
+    int locked = k10d_rtos_dispatch_legal();
+    if (locked) __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
+    int got = 0;
+    if (g_nor_op_busy == 0U) {
+        g_nor_op_busy = 1U;
+        got = 1;
+    }
+    if (locked) __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
+    return got;
+}
+
+static void k10d_nor_op_unlock(void) {
+    int locked = k10d_rtos_dispatch_legal();
+    if (locked) __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
+    g_nor_op_busy = 0U;
+    if (locked) __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
+}
+
 static int l_cam_settings_save(lua_State *L) {
     uint32_t sub = nv_settings_subsystem_get_instance();
     void *mgr = sub ? *(void **)(uintptr_t)(sub + 0x04U) : NULL;
@@ -2067,8 +2090,13 @@ static int l_cam_settings_save(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
+    if (!k10d_nor_op_try_lock()) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
     uint32_t rc0 = nv_settings_mgr_save_block0(mgr);
     uint32_t rc1 = nv_settings_mgr_save_block1(mgr);
+    k10d_nor_op_unlock();
     /* nor_flash_program_block returns 0 on success (3 = verify mismatch, 4 = bad range) */
     lua_pushboolean(L, (rc0 == 0U && rc1 == 0U) ? 1 : 0);
     return 1;
@@ -2947,13 +2975,14 @@ static uint32_t k10d_crc32_update(uint32_t crc, const uint8_t *buf, uint32_t len
 }
 
 /* Safe 100% READ-ONLY NOR flash backup to SD: copies unique camera calibration (PER_UNIT #1/#2),
- * NV settings block, and boot block through a 4 KB SDRAM bounce buffer with CRC32 verification.
+ * NV settings block, and boot block through a 4 KB SDRAM bounce buffer, then reads each written
+ * SD file back through the bounce buffer and verifies its IEEE CRC32 against the NOR copy.
  * Performs ZERO NOR flash or EEPROM writes! */
 static int k10d_backup_nor_region(void *sd_fs, const char *path, uint32_t nor_addr,
                                   uint32_t total_len, uint8_t *bounce, uint32_t *crc_out) {
     uint32_t handle = 0;
     if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
-    uint32_t crc = 0U;
+    uint32_t crc_nor = 0U;
     uint32_t off = 0U;
     int ok = 1;
     while (off < total_len) {
@@ -2961,7 +2990,7 @@ static int k10d_backup_nor_region(void *sd_fs, const char *path, uint32_t nor_ad
         if (chunk > 4096U) chunk = 4096U;
         const volatile uint8_t *src = (const volatile uint8_t *)(uintptr_t)(nor_addr + off);
         for (uint32_t i = 0U; i < chunk; i++) bounce[i] = src[i];
-        crc = k10d_crc32_update(crc, bounce, chunk);
+        crc_nor = k10d_crc32_update(crc_nor, bounce, chunk);
         if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)bounce, chunk) == 0U) {
             ok = 0;
             break;
@@ -2969,8 +2998,28 @@ static int k10d_backup_nor_region(void *sd_fs, const char *path, uint32_t nor_ad
         off += chunk;
     }
     k10d_sdfs_close(sd_fs, handle);
-    if (crc_out) *crc_out = crc;
-    return ok;
+    if (!ok) return 0;
+
+    /* Pass 2: Read back the written SD file and verify CRC32 matches NOR copy */
+    uint32_t rhandle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 1, &rhandle) == 0) return 0;
+    uint32_t crc_sd = 0U;
+    off = 0U;
+    while (off < total_len) {
+        uint32_t chunk = total_len - off;
+        if (chunk > 4096U) chunk = 4096U;
+        if (k10d_sdfs_read(sd_fs, rhandle, bounce, chunk) == 0) {
+            ok = 0;
+            break;
+        }
+        crc_sd = k10d_crc32_update(crc_sd, bounce, chunk);
+        off += chunk;
+    }
+    k10d_sdfs_close(sd_fs, rhandle);
+    if (!ok || crc_sd != crc_nor) return 0;
+
+    if (crc_out) *crc_out = crc_nor;
+    return 1;
 }
 
 static int l_cam_backup_per_unit(lua_State *L) {
@@ -2991,8 +3040,14 @@ static int l_cam_backup_per_unit(lua_State *L) {
         lua_pushstring(L, "SD card is write-protected");
         return 2;
     }
+    if (!k10d_nor_op_try_lock()) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "NOR busy (save in progress)");
+        return 2;
+    }
     uint8_t *bounce = (uint8_t *)malloc(4096U);
     if (!bounce) {
+        k10d_nor_op_unlock();
         lua_pushboolean(L, 0);
         lua_pushstring(L, "Out of memory");
         return 2;
@@ -3005,14 +3060,16 @@ static int l_cam_backup_per_unit(lua_State *L) {
              k10d_backup_nor_region(sd_fs, "C:\\BOOTBLK.BIN",  0x100f0000U, 0x10000U, bounce, &c_boot);
     set_sd_activity_led(0);
     free(bounce);
+    k10d_nor_op_unlock();
     if (!ok) {
         lua_pushboolean(L, 0);
-        lua_pushstring(L, "SD write failed");
+        lua_pushstring(L, "SD write or readback CRC verify failed");
         return 2;
     }
     lua_pushboolean(L, 1);
     lua_newtable(L);
     lua_pushinteger(L, (lua_Integer)(0x2000U + 0x10000U + 0x2000U + 0x10000U)); lua_setfield(L, -2, "total_bytes");
+    lua_pushboolean(L, 1);                   lua_setfield(L, -2, "verified");
     lua_pushinteger(L, (lua_Integer)c_pu1);  lua_setfield(L, -2, "crc_pu1");
     lua_pushinteger(L, (lua_Integer)c_pu2);  lua_setfield(L, -2, "crc_pu2");
     lua_pushinteger(L, (lua_Integer)c_nv);   lua_setfield(L, -2, "crc_nv");

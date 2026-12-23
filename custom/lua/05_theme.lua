@@ -129,17 +129,19 @@ function chrome.begin(bg)
 end
 
 -- Unified 50px top header bar with crisp left accent rail + optional right badge
-function chrome.header(title, badge, accent, badge_col)
+-- Returns badge label handle (if badge is non-empty) so in-place screens can update it.
+function chrome.header(title, badge, accent, badge_col, fixed_bw)
   local ac = accent or T.setup
   ui.box(12, 10, 616, 50, T.chrome_bg, ac, 6, 2)
   ui.box(14, 16, 5, 38, ac, ac, 2, 0)
   ui.label(title, 28, 24, T.white, 20)
   if badge and badge ~= '' then
-    local bw = math.min(240, math.max(96, #badge * 9 + 18))
+    local bw = fixed_bw or math.min(240, math.max(96, #badge * 9 + 18))
     local bx = 620 - bw
     ui.box(bx, 19, bw, 32, T.card, T.border_hi, 5, 1)
-    ui.label(badge, bx + 10, 27, badge_col or T.value, 14)
+    return ui.label(badge, bx + 10, 27, badge_col or T.value, 14)
   end
+  return nil
 end
 
 -- Unified 356px main content frame

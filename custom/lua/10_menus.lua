@@ -306,39 +306,90 @@ local function step_item(it, delta)
   end
 end
 
--- ---- Date & Time (Hardware RTC) ----
+-- ---- Date & Time (Hardware RTC, in-place LVGL widget reuse) ----
 local function draw_datetime()
-  chrome.begin()
-  chrome.header('DATE & TIME', cam.rtc_now(), T.setup, T.info)
-  chrome.body(T.setup)
-  local fields = {
-    { lbl = 'YEAR',  val = string.format('%04d', dt_edit.year),   x = 34,  w = 112 },
-    { lbl = 'MONTH', val = string.format('%02d', dt_edit.month),  x = 160, w = 96 },
-    { lbl = 'DAY',   val = string.format('%02d', dt_edit.day),    x = 270, w = 96 },
-    { lbl = 'HOUR',  val = string.format('%02d', dt_edit.hour),   x = 396, w = 96 },
-    { lbl = 'MIN',   val = string.format('%02d', dt_edit.minute), x = 506, w = 96 },
+  local now_str = cam.rtc_now()
+  local vals = {
+    string.format('%04d', dt_edit.year),
+    string.format('%02d', dt_edit.month),
+    string.format('%02d', dt_edit.day),
+    string.format('%02d', dt_edit.hour),
+    string.format('%02d', dt_edit.minute),
   }
-  for i, f in ipairs(fields) do
-    local sel = (i == dt_edit.field)
-    ui.label(f.lbl, f.x + 10, 118, sel and T.value or T.muted, 14)
-    ui.box(f.x, 144, f.w, 66, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 6, sel and 3 or 1)
-    ui.label(f.val, f.x + 22, 166, sel and T.white or T.text, 20)
-  end
   local md = cam.calendar_days_in_month(dt_edit.year, dt_edit.month)
   local lp = cam.calendar_is_leap(dt_edit.year) and 'Leap Year' or 'Standard Year'
-  ui.box(34, 236, 572, 46, T.card, T.border, 6, 1)
-  ui.label(string.format('%04d-%02d has %d days (%s)', dt_edit.year, dt_edit.month, md, lp), 48, 250, T.info, 16)
-  if dt_edit.msg ~= '' then
-    ui.box(34, 298, 572, 44, T.card, T.ok, 6, 1)
-    ui.label(dt_edit.msg, 48, 312, T.ok, 14)
+  local cal_txt = string.format('%04d-%02d has %d days (%s)', dt_edit.year, dt_edit.month, md, lp)
+  local msg_txt = dt_edit.msg or ''
+
+  if built_screen == 'datetime' and dt_edit.ui then
+    local u = dt_edit.ui
+    if u.badge_lbl and u.badge_txt ~= now_str then
+      ui.set_text(u.badge_lbl, now_str); u.badge_txt = now_str
+    end
+    for i = 1, 5 do
+      local f = u.fields[i]
+      local sel = (i == dt_edit.field)
+      if f.sel ~= sel then
+        ui.set_color(f.lbl, sel and T.value or T.muted)
+        ui.set_box(f.box, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, sel and 3 or 1)
+        ui.set_color(f.val, sel and T.white or T.text)
+        f.sel = sel
+      end
+      if f.vtxt ~= vals[i] then
+        ui.set_text(f.val, vals[i]); f.vtxt = vals[i]
+      end
+    end
+    if u.cal_txt ~= cal_txt then
+      ui.set_text(u.cal_lbl, cal_txt); u.cal_txt = cal_txt
+    end
+    if u.msg_txt ~= msg_txt then
+      if msg_txt ~= '' then
+        ui.set_box(u.msg_box, T.card, T.ok, 1)
+      else
+        ui.set_box(u.msg_box, T.surface, T.surface, 0)
+      end
+      ui.set_text(u.msg_lbl, msg_txt)
+      u.msg_txt = msg_txt
+    end
+    ui.render()
+    return
   end
+
+  chrome.begin()
+  local blbl = chrome.header('DATE & TIME', now_str, T.setup, T.info, 210)
+  chrome.body(T.setup)
+  local fields = {
+    { lbl = 'YEAR',  x = 34,  w = 112 },
+    { lbl = 'MONTH', x = 160, w = 96 },
+    { lbl = 'DAY',   x = 270, w = 96 },
+    { lbl = 'HOUR',  x = 396, w = 96 },
+    { lbl = 'MIN',   x = 506, w = 96 },
+  }
+  local ufields = {}
+  for i, f in ipairs(fields) do
+    local sel = (i == dt_edit.field)
+    local hl = ui.label(f.lbl, f.x + 10, 118, sel and T.value or T.muted, 14)
+    local bx = ui.box(f.x, 144, f.w, 66, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 6, sel and 3 or 1)
+    local vl = ui.label(vals[i], f.x + 22, 166, sel and T.white or T.text, 20)
+    ufields[i] = { lbl = hl, box = bx, val = vl, sel = sel, vtxt = vals[i] }
+  end
+  ui.box(34, 236, 572, 46, T.card, T.border, 6, 1)
+  local clbl = ui.label(cal_txt, 48, 250, T.info, 16)
+  local mbox = ui.box(34, 298, 572, 44, (msg_txt ~= '') and T.card or T.surface, (msg_txt ~= '') and T.ok or T.surface, 6, (msg_txt ~= '') and 1 or 0)
+  local mlbl = ui.label(msg_txt, 48, 312, T.ok, 14)
   chrome.footer('L/R: Field  |  U/D/Dial: Adjust  |  OK: Save  |  MENU: ' .. tr('back'))
+  dt_edit.ui = {
+    badge_lbl = blbl, badge_txt = now_str,
+    fields = ufields,
+    cal_lbl = clbl, cal_txt = cal_txt,
+    msg_box = mbox, msg_lbl = mlbl, msg_txt = msg_txt,
+  }
+  built_screen = 'datetime'
   ui.render()
 end
 
--- ---- World Time (Stock 71-City Table + Home/Dest + Independent DST) ----
+-- ---- World Time (Stock 71-City Table + Home/Dest + Independent DST, in-place reuse) ----
 local function draw_world_time()
-  chrome.begin()
   local dest_on = (cam.setting_get(0x96) or 0) ~= 0
   local hc_i    = world_state.city_idx(0xa5, 62)
   local dc_i    = world_state.city_idx(0xa6, 43)
@@ -350,8 +401,6 @@ local function draw_world_time()
   local adst    = hdst
   if dest_on then adst = ddst end
   local badge   = string.format('%s %s', ac.name, world_state.fmt_utc(ac.utc_sec, adst))
-  chrome.header('WORLD TIME', badge, T.setup, T.info)
-  chrome.body(T.setup)
   local rows = {
     { lbl = 'Active Location',  val = dest_on and 'Destination' or 'Hometown' },
     { lbl = 'Hometown City',    val = string.format('%s (%s)', hc.name, world_state.fmt_utc(hc.utc_sec, false)) },
@@ -359,26 +408,73 @@ local function draw_world_time()
     { lbl = 'Destination City', val = string.format('%s (%s)', dc.name, world_state.fmt_utc(dc.utc_sec, false)) },
     { lbl = 'Destination DST',  val = ddst and 'On (+1h DST)' or 'Off' },
   }
+  local ht = cam.rtc_time_for_city(hc_i, hdst)
+  local dt = cam.rtc_time_for_city(dc_i, ddst)
+  local home_txt = string.format('%sHometown: %04d-%02d-%02d %02d:%02d  %s (%s)',
+    (not dest_on) and '* ' or '  ',
+    ht.year or 2006, ht.month or 1, ht.day or 1, ht.hour or 0, ht.minute or 0,
+    hc.name, world_state.fmt_utc(hc.utc_sec, hdst))
+  local dest_txt = string.format('%sDest:     %04d-%02d-%02d %02d:%02d  %s (%s)',
+    dest_on and '* ' or '  ',
+    dt.year or 2006, dt.month or 1, dt.day or 1, dt.hour or 0, dt.minute or 0,
+    dc.name, world_state.fmt_utc(dc.utc_sec, ddst))
+
+  if built_screen == 'world_time' and world_state.ui then
+    local u = world_state.ui
+    if u.badge_lbl and u.badge_txt ~= badge then
+      ui.set_text(u.badge_lbl, badge); u.badge_txt = badge
+    end
+    for i = 1, 5 do
+      local r = rows[i]
+      local rw = u.rows[i]
+      local sel = (i == world_state.row)
+      local vtxt = sel and ('< ' .. r.val .. ' >') or r.val
+      if rw.sel ~= sel then
+        ui.set_box(rw.box, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, sel and 2 or 1)
+        ui.set_color(rw.lbl, sel and T.sel_fg or T.text)
+        ui.set_color(rw.vlbl, sel and T.white or T.value)
+        rw.sel = sel
+      end
+      if rw.vtxt ~= vtxt then
+        ui.set_text(rw.vlbl, vtxt); rw.vtxt = vtxt
+      end
+    end
+    if u.home_txt ~= home_txt then ui.set_text(u.home_lbl, home_txt); u.home_txt = home_txt end
+    if u.dest_txt ~= dest_txt then ui.set_text(u.dest_lbl, dest_txt); u.dest_txt = dest_txt end
+    if u.dest_on ~= dest_on then
+      ui.set_color(u.home_lbl, (not dest_on) and T.white or T.text)
+      ui.set_color(u.dest_lbl, dest_on and T.white or T.info)
+      u.dest_on = dest_on
+    end
+    ui.render()
+    return
+  end
+
+  chrome.begin()
+  local blbl = chrome.header('WORLD TIME', badge, T.setup, T.info, 236)
+  chrome.body(T.setup)
+  local urows = {}
   for i, r in ipairs(rows) do
     local y = 76 + (i - 1) * 48
     local sel = (i == world_state.row)
-    ui.box(24, y, 592, 42, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(r.lbl, 38, y + 11, sel and T.sel_fg or T.text, 16)
+    local bx = ui.box(24, y, 592, 42, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    local nl = ui.label(r.lbl, 38, y + 11, sel and T.sel_fg or T.text, 16)
     local vtxt = sel and ('< ' .. r.val .. ' >') or r.val
-    ui.label(vtxt, 270, y + 11, sel and T.white or T.value, 16)
+    local vl = ui.label(vtxt, 270, y + 11, sel and T.white or T.value, 16)
+    urows[i] = { box = bx, lbl = nl, vlbl = vl, sel = sel, vtxt = vtxt }
   end
-  local ht = cam.rtc_time_for_city(hc_i, hdst)
-  local dt = cam.rtc_time_for_city(dc_i, ddst)
   ui.box(24, 326, 592, 82, T.card, T.border_hi, 6, 1)
-  ui.label(string.format('%sHometown: %04d-%02d-%02d %02d:%02d  %s (%s)',
-    (not dest_on) and '* ' or '  ',
-    ht.year or 2006, ht.month or 1, ht.day or 1, ht.hour or 0, ht.minute or 0,
-    hc.name, world_state.fmt_utc(hc.utc_sec, hdst)), 36, 340, (not dest_on) and T.white or T.text, 14)
-  ui.label(string.format('%sDest:     %04d-%02d-%02d %02d:%02d  %s (%s)',
-    dest_on and '* ' or '  ',
-    dt.year or 2006, dt.month or 1, dt.day or 1, dt.hour or 0, dt.minute or 0,
-    dc.name, world_state.fmt_utc(dc.utc_sec, ddst)), 36, 370, dest_on and T.white or T.info, 14)
+  local hlbl = ui.label(home_txt, 36, 340, (not dest_on) and T.white or T.text, 14)
+  local dlbl = ui.label(dest_txt, 36, 370, dest_on and T.white or T.info, 14)
   chrome.footer('U/D: Row  |  L/R: +/-1  |  Dial: +/-5 Cities  |  MENU: ' .. tr('back'))
+  world_state.ui = {
+    badge_lbl = blbl, badge_txt = badge,
+    rows = urows,
+    home_lbl = hlbl, home_txt = home_txt,
+    dest_lbl = dlbl, dest_txt = dest_txt,
+    dest_on = dest_on,
+  }
+  built_screen = 'world_time'
   ui.render()
 end
 
@@ -750,10 +846,6 @@ local function save_m42_state()
 end
 
 local function draw_m42_menu()
-  chrome.begin()
-  chrome.header('MANUAL LENSES & ANAMORPHIC', m42_cfg.src, T.pro, T.value)
-  chrome.body(T.pro)
-
   local total = #m42_lenses
   local ps = m42_cfg.page_size
   local total_pages = math.max(1, (total + ps - 1) // ps)
@@ -761,18 +853,71 @@ local function draw_m42_menu()
   local page = ((active_lens_i - 1) // ps) + 1
   local first_i = (page - 1) * ps + 1
   local last_i = math.min(total, first_i + ps - 1)
+  local adpt = m42_cfg.adapter()
+  local adpt_sel = (m42_cfg.row == 0)
+  local atxt = adpt_sel and ('< ' .. adpt.name .. ' >') or adpt.name
+  local acol = adpt_sel and T.white or ((m42_cfg.adapter_i > 1) and T.value or T.muted)
+  local cur_l = m42_lenses[m42_idx]
+  local cur_b = m42_cfg.ev_bias(cur_l)
+  local di = math.max(0, (adpt.desq_i or 1) - 1)
+  local out_h = m42_cfg.desq_h(2592, di)
+  local sum = string.sub(string.format('%s F%s | Bias %sEV | %s -> 3872x%d',
+    cur_l.fl, cur_l.stops[cur_l.stop_i], m42_cfg.fmt_ev(cur_b),
+    (adpt.short ~= '') and adpt.short or '1.00x', out_h), 1, 68)
+
+  if built_screen == 'm42' and m42_cfg.ui and m42_cfg.ui.page == page
+      and m42_cfg.ui.total == total and m42_cfg.ui.src == m42_cfg.src then
+    local u = m42_cfg.ui
+    if u.adpt_sel ~= adpt_sel then
+      ui.set_box(u.adpt_box, adpt_sel and T.sel_bg or T.card, adpt_sel and T.sel_bd or T.pro, adpt_sel and 2 or 1)
+      ui.set_color(u.adpt_nlbl, adpt_sel and T.sel_fg or T.pro)
+      u.adpt_sel = adpt_sel
+    end
+    if u.adpt_col ~= acol then ui.set_color(u.adpt_vlbl, acol); u.adpt_col = acol end
+    if u.adpt_txt ~= atxt then ui.set_text(u.adpt_vlbl, atxt); u.adpt_txt = atxt end
+
+    for slot = 1, (last_i - first_i + 1) do
+      local i = first_i + slot - 1
+      local l = m42_lenses[i]
+      local rw = u.rows[slot]
+      local sel = (m42_cfg.row == i)
+      local is_act = (i == m42_idx)
+      local ntxt = (is_act and '* ' or '  ') .. string.sub(l.name, 1, 26)
+      local ftxt = sel and ('< F' .. l.stops[l.stop_i] .. ' >') or ('F' .. l.stops[l.stop_i])
+      local b = m42_cfg.ev_bias(l)
+      local btxt = 'EV ' .. m42_cfg.fmt_ev(b)
+      local bcol = sel and T.white or ((b ~= 0) and T.warn or T.muted)
+      if rw.sel ~= sel or rw.act ~= is_act then
+        local bg = sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt)
+        local bd = sel and T.sel_bd or (is_act and T.info or T.border)
+        ui.set_box(rw.box, bg, bd, sel and 2 or 1)
+        ui.set_color(rw.nlbl, sel and T.sel_fg or T.text)
+        ui.set_color(rw.flbl, sel and T.white or T.value)
+        rw.sel = sel; rw.act = is_act
+      end
+      if rw.ntxt ~= ntxt then ui.set_text(rw.nlbl, ntxt); rw.ntxt = ntxt end
+      if rw.ftxt ~= ftxt then ui.set_text(rw.flbl, ftxt); rw.ftxt = ftxt end
+      if rw.btxt ~= btxt then ui.set_text(rw.blbl, btxt); rw.btxt = btxt end
+      if rw.bcol ~= bcol then ui.set_color(rw.blbl, bcol); rw.bcol = bcol end
+    end
+    if u.sum_txt ~= sum then ui.set_text(u.sum_lbl, sum); u.sum_txt = sum end
+    ui.render()
+    return
+  end
+
+  chrome.begin()
+  chrome.header('MANUAL LENSES & ANAMORPHIC', m42_cfg.src, T.pro, T.value)
+  chrome.body(T.pro)
   if total_pages > 1 then chrome.scrollbar(page, total_pages, T.pro) end
   local rw_w = (total_pages > 1) and 580 or 592
 
   -- Row 0: Decoupled Anamorphic Adapter selector
-  local adpt = m42_cfg.adapter()
-  local adpt_sel = (m42_cfg.row == 0)
-  ui.box(24, 76, rw_w, 42, adpt_sel and T.sel_bg or T.card, adpt_sel and T.sel_bd or T.pro, 5, adpt_sel and 2 or 1)
-  ui.label('Anamorphic Adapter', 38, 88, adpt_sel and T.sel_fg or T.pro, 16)
-  local atxt = adpt_sel and ('< ' .. adpt.name .. ' >') or adpt.name
-  ui.label(atxt, 286, 88, adpt_sel and T.white or ((m42_cfg.adapter_i > 1) and T.value or T.muted), 16)
+  local abox = ui.box(24, 76, rw_w, 42, adpt_sel and T.sel_bg or T.card, adpt_sel and T.sel_bd or T.pro, 5, adpt_sel and 2 or 1)
+  local anlbl = ui.label('Anamorphic Adapter', 38, 88, adpt_sel and T.sel_fg or T.pro, 16)
+  local avlbl = ui.label(atxt, 286, 88, acol, 16)
 
   -- Rows 1..5: Scrollable Taking Lens catalog with F-Stop + per-stop fast-glass EV Bias
+  local urows = {}
   for slot = 1, (last_i - first_i + 1) do
     local i = first_i + slot - 1
     local l = m42_lenses[i]
@@ -781,27 +926,28 @@ local function draw_m42_menu()
     local is_act = (i == m42_idx)
     local bg = sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt)
     local bd = sel and T.sel_bd or (is_act and T.info or T.border)
-    ui.box(24, y, rw_w, 42, bg, bd, 5, sel and 2 or 1)
-    local nm = string.sub(l.name, 1, 26)
-    ui.label((is_act and '* ' or '  ') .. nm, 34, y + 11, sel and T.sel_fg or T.text, 16)
+    local bx = ui.box(24, y, rw_w, 42, bg, bd, 5, sel and 2 or 1)
+    local ntxt = (is_act and '* ' or '  ') .. string.sub(l.name, 1, 26)
+    local nl = ui.label(ntxt, 34, y + 11, sel and T.sel_fg or T.text, 16)
     local ftxt = sel and ('< F' .. l.stops[l.stop_i] .. ' >') or ('F' .. l.stops[l.stop_i])
-    ui.label(ftxt, 348, y + 11, sel and T.white or T.value, 16)
+    local fl = ui.label(ftxt, 348, y + 11, sel and T.white or T.value, 16)
     local b = m42_cfg.ev_bias(l)
     local btxt = 'EV ' .. m42_cfg.fmt_ev(b)
-    ui.label(btxt, 474, y + 12, sel and T.white or ((b ~= 0) and T.warn or T.muted), 14)
+    local bcol = sel and T.white or ((b ~= 0) and T.warn or T.muted)
+    local bl = ui.label(btxt, 474, y + 12, bcol, 14)
+    urows[slot] = { box = bx, nlbl = nl, flbl = fl, blbl = bl, sel = sel, act = is_act, ntxt = ntxt, ftxt = ftxt, btxt = btxt, bcol = bcol }
   end
 
   -- Bottom summary strip showing effective lens + bias + desqueezed output resolution
-  local cur_l = m42_lenses[m42_idx]
-  local cur_b = m42_cfg.ev_bias(cur_l)
-  local di = math.max(0, (adpt.desq_i or 1) - 1)
-  local out_h = m42_cfg.desq_h(2592, di)
-  local sum = string.format('%s F%s | Bias %sEV | %s -> 3872x%d',
-    cur_l.fl, cur_l.stops[cur_l.stop_i], m42_cfg.fmt_ev(cur_b),
-    (adpt.short ~= '') and adpt.short or '1.00x', out_h)
   ui.box(24, 372, rw_w, 38, T.card, T.border_hi, 5, 1)
-  ui.label(string.sub(sum, 1, 68), 38, 383, T.info, 14)
+  local slbl = ui.label(sum, 38, 383, T.info, 14)
 
   chrome.footer('U/D:Row | L/R:Set | Rear:EV Bias | G:Bias0 | OK:Save | MENU:' .. tr('back'))
+  m42_cfg.ui = {
+    page = page, total = total, src = m42_cfg.src,
+    adpt_box = abox, adpt_nlbl = anlbl, adpt_vlbl = avlbl, adpt_sel = adpt_sel, adpt_txt = atxt, adpt_col = acol,
+    rows = urows, sum_lbl = slbl, sum_txt = sum,
+  }
+  built_screen = 'm42'
   ui.render()
 end

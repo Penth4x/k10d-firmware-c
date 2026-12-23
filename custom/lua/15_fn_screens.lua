@@ -129,12 +129,33 @@ local function draw_wb_tune()
   ui.render()
 end
 
--- ---- Drive Mode Visual Picker ----
+-- ---- Drive Mode Visual Picker (in-place LVGL widget reuse) ----
 local function draw_drive_pick()
-  chrome.begin()
   local it = fn_items.up
   local cur = get_item_idx(it)
-  chrome.header('DRIVE MODE', it.vals[cur] or 'Single', T.rec, T.value)
+  local badge = it.vals[cur] or 'Single'
+
+  if built_screen == 'drive_pick' and fn_items.drv_ui then
+    local u = fn_items.drv_ui
+    if u.badge_lbl and u.badge_txt ~= badge then
+      ui.set_text(u.badge_lbl, badge); u.badge_txt = badge
+    end
+    for i = 1, #it.vals do
+      local rw = u.rows[i]
+      local sel = (i == cur)
+      if rw.sel ~= sel then
+        ui.set_box(rw.box, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, sel and 2 or 1)
+        ui.set_color(rw.nlbl, sel and T.sel_fg or T.text)
+        ui.set_color(rw.dlbl, sel and T.white or T.muted)
+        rw.sel = sel
+      end
+    end
+    ui.render()
+    return
+  end
+
+  chrome.begin()
+  local blbl = chrome.header('DRIVE MODE', badge, T.rec, T.value, 176)
   chrome.body(T.rec)
   local descs = {
     'Single-frame shutter release',
@@ -145,52 +166,27 @@ local function draw_drive_pick()
     'Auto Exposure Bracketing (-1 / 0 / +1 EV)',
     '3-frame intervalometer timelapse sequence',
   }
+  local urows = {}
   for i, nm in ipairs(it.vals) do
     local y = 80 + (i - 1) * 47
     local sel = (i == cur)
-    ui.box(24, y, 592, 41, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(nm, 38, y + 11, sel and T.sel_fg or T.text, 16)
-    ui.label(descs[i] or '', 238, y + 12, sel and T.white or T.muted, 14)
+    local bx = ui.box(24, y, 592, 41, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    local nl = ui.label(nm, 38, y + 11, sel and T.sel_fg or T.text, 16)
+    local dl = ui.label(descs[i] or '', 238, y + 12, sel and T.white or T.muted, 14)
+    urows[i] = { box = bx, nlbl = nl, dlbl = dl, sel = sel }
   end
   chrome.footer('U/D / Dial: Select Drive Mode   |   OK: Confirm   |   MENU: ' .. tr('back'))
+  fn_items.drv_ui = { badge_lbl = blbl, badge_txt = badge, rows = urows }
+  built_screen = 'drive_pick'
   ui.render()
 end
 
--- ---- ISO Sensitivity Visual Picker ----
+-- ---- ISO Sensitivity Visual Picker (in-place LVGL widget reuse) ----
 local function draw_iso_pick()
-  chrome.begin()
   local it = fn_items.right
   local cur = get_item_idx(it)
   local ar = auto_iso.ranges[auto_iso.idx] or auto_iso.ranges[2]
-  local step_lbl = (cam.setting_get(0xb3) == 1) and 'Step: As EV' or 'Step: 1 EV'
-  chrome.header('ISO SENSITIVITY', step_lbl, T.custom, T.info)
-  chrome.body(T.custom)
-  -- 6 horizontal ISO cards: AUTO + ISO 100..1600 (6 * 92 + 5 * 7 = 587px inside 24..616)
-  for i, nm in ipairs(it.vals) do
-    local x = 24 + (i - 1) * 99
-    local sel = (i == cur)
-    local is_auto = (i == 1)
-    ui.box(x, 96, 92, 114, sel and T.sel_bg or T.card, sel and T.sel_bd or (is_auto and T.info or T.border_hi), 8, sel and 3 or 1)
-    if is_auto then
-      ui.label('ISO', x + 30, 114, sel and T.sel_fg or T.info, 14)
-      ui.label('AUTO', x + 16, 146, sel and T.white or T.info, 20)
-    else
-      local num = string.match(nm, '(%d+)') or nm
-      ui.label('ISO', x + 30, 114, sel and T.sel_fg or T.muted, 14)
-      ui.label(num, x + ((#num >= 4) and 14 or 24), 146, sel and T.white or T.value, 20)
-    end
-  end
-  -- Authentic Pentax K10D Auto ISO Range selector strip
   local auto_on = (cur == 1)
-  ui.box(24, 224, 592, 68, T.card, auto_on and T.info or T.border, 6, auto_on and 2 or 1)
-  ui.label('AUTO ISO RANGE (UP / DOWN):', 38, 232, auto_on and T.info or T.muted, 14)
-  for ri, r in ipairs(auto_iso.ranges) do
-    local rx = 38 + (ri - 1) * 114
-    local rsel = (ri == auto_iso.idx)
-    ui.box(rx, 254, 106, 30, rsel and (auto_on and T.sel_bg or T.border_hi) or T.surface, rsel and (auto_on and T.sel_bd or T.info) or T.border, 5, rsel and 2 or 1)
-    ui.label(r.tag, rx + ((#r.tag >= 8) and 10 or 16), 261, rsel and T.white or T.muted, 14)
-  end
-  -- Noise / DR hint card
   local notes = {
     'Auto ISO (' .. ar.tag .. ') - Camera adjusts ISO automatically within range',
     'Base ISO 100 - Maximum dynamic range & lowest noise',
@@ -199,23 +195,130 @@ local function draw_iso_pick()
     'ISO 800 - Low-light handheld shooting',
     'ISO 1600 - Maximum K10D hardware analog gain',
   }
+  local sel_txt = 'Selected: ' .. fn_item_display('right')
+  local note_txt = notes[cur] or ''
+
+  if built_screen == 'iso_pick' and auto_iso.ui then
+    local u = auto_iso.ui
+    for i = 1, #it.vals do
+      local c = u.cards[i]
+      local sel = (i == cur)
+      local is_auto = (i == 1)
+      if c.sel ~= sel then
+        ui.set_box(c.box, sel and T.sel_bg or T.card, sel and T.sel_bd or (is_auto and T.info or T.border_hi), sel and 3 or 1)
+        ui.set_color(c.tlbl, sel and T.sel_fg or (is_auto and T.info or T.muted))
+        ui.set_color(c.vlbl, sel and T.white or (is_auto and T.info or T.value))
+        c.sel = sel
+      end
+    end
+    if u.auto_on ~= auto_on then
+      ui.set_box(u.range_box, T.card, auto_on and T.info or T.border, auto_on and 2 or 1)
+      ui.set_color(u.range_hdr, auto_on and T.info or T.muted)
+      u.auto_on = auto_on
+    end
+    for ri = 1, #auto_iso.ranges do
+      local rb = u.rboxes[ri]
+      local rsel = (ri == auto_iso.idx)
+      local rbg = rsel and (auto_on and T.sel_bg or T.border_hi) or T.surface
+      local rbd = rsel and (auto_on and T.sel_bd or T.info) or T.border
+      local rcol = rsel and T.white or T.muted
+      if rb.bg ~= rbg or rb.bd ~= rbd or rb.sel ~= rsel then
+        ui.set_box(rb.box, rbg, rbd, rsel and 2 or 1)
+        ui.set_color(rb.lbl, rcol)
+        rb.bg = rbg; rb.bd = rbd; rb.sel = rsel
+      end
+    end
+    if u.sel_txt ~= sel_txt then ui.set_text(u.sel_lbl, sel_txt); u.sel_txt = sel_txt end
+    if u.note_txt ~= note_txt then ui.set_text(u.note_lbl, note_txt); u.note_txt = note_txt end
+    ui.render()
+    return
+  end
+
+  chrome.begin()
+  local step_lbl = (cam.setting_get(0xb3) == 1) and 'Step: As EV' or 'Step: 1 EV'
+  chrome.header('ISO SENSITIVITY', step_lbl, T.custom, T.info)
+  chrome.body(T.custom)
+  -- 6 horizontal ISO cards: AUTO + ISO 100..1600 (6 * 92 + 5 * 7 = 587px inside 24..616)
+  local ucards = {}
+  for i, nm in ipairs(it.vals) do
+    local x = 24 + (i - 1) * 99
+    local sel = (i == cur)
+    local is_auto = (i == 1)
+    local bx = ui.box(x, 96, 92, 114, sel and T.sel_bg or T.card, sel and T.sel_bd or (is_auto and T.info or T.border_hi), 8, sel and 3 or 1)
+    local tl, vl
+    if is_auto then
+      tl = ui.label('ISO', x + 30, 114, sel and T.sel_fg or T.info, 14)
+      vl = ui.label('AUTO', x + 16, 146, sel and T.white or T.info, 20)
+    else
+      local num = string.match(nm, '(%d+)') or nm
+      tl = ui.label('ISO', x + 30, 114, sel and T.sel_fg or T.muted, 14)
+      vl = ui.label(num, x + ((#num >= 4) and 14 or 24), 146, sel and T.white or T.value, 20)
+    end
+    ucards[i] = { box = bx, tlbl = tl, vlbl = vl, sel = sel }
+  end
+  -- Authentic Pentax K10D Auto ISO Range selector strip
+  local rbox = ui.box(24, 224, 592, 68, T.card, auto_on and T.info or T.border, 6, auto_on and 2 or 1)
+  local rhdr = ui.label('AUTO ISO RANGE (UP / DOWN):', 38, 232, auto_on and T.info or T.muted, 14)
+  local urboxes = {}
+  for ri, r in ipairs(auto_iso.ranges) do
+    local rx = 38 + (ri - 1) * 114
+    local rsel = (ri == auto_iso.idx)
+    local rbg = rsel and (auto_on and T.sel_bg or T.border_hi) or T.surface
+    local rbd = rsel and (auto_on and T.sel_bd or T.info) or T.border
+    local bx = ui.box(rx, 254, 106, 30, rbg, rbd, 5, rsel and 2 or 1)
+    local lb = ui.label(r.tag, rx + ((#r.tag >= 8) and 10 or 16), 261, rsel and T.white or T.muted, 14)
+    urboxes[ri] = { box = bx, lbl = lb, bg = rbg, bd = rbd, sel = rsel }
+  end
+  -- Noise / DR hint card
   ui.box(24, 304, 592, 66, T.card, T.border, 6, 1)
-  ui.label('Selected: ' .. fn_item_display('right'), 38, 316, T.value, 16)
-  ui.label(notes[cur] or '', 38, 342, T.text, 14)
+  local slbl = ui.label(sel_txt, 38, 316, T.value, 16)
+  local nlbl = ui.label(note_txt, 38, 342, T.text, 14)
   chrome.footer('L/R / Dial: ISO (AUTO..1600)  |  U/D: Auto Range  |  OK: Apply  |  MENU: ' .. tr('back'))
+  auto_iso.ui = {
+    cards = ucards,
+    range_box = rbox, range_hdr = rhdr, rboxes = urboxes,
+    sel_lbl = slbl, sel_txt = sel_txt,
+    note_lbl = nlbl, note_txt = note_txt,
+    auto_on = auto_on,
+  }
+  built_screen = 'iso_pick'
   ui.render()
 end
 
--- ---- Flash Mode & Flash EV Picker ----
+-- ---- Flash Mode & Flash EV Picker (in-place LVGL widget reuse) ----
 local function draw_flash_pick()
-  chrome.begin()
   local it = fn_items.down
   local cur = get_item_idx(it)
   local ft = flash_ev * 5
   local fsign = (ft > 0) and '+' or ((ft < 0) and '-' or '')
   local fa = math.abs(ft)
   local fev_str = string.format('Flash EV %s%d.%d', fsign, fa // 10, fa % 10)
-  chrome.header('FLASH MODE', fev_str, T.setup, T.value)
+  local fev_line = string.format('Flash Compensation:  %s%d.%d EV  (L/R to adjust -2.0..+1.0)', fsign, fa // 10, fa % 10)
+
+  if built_screen == 'flash_pick' and fn_items.fl_ui then
+    local u = fn_items.fl_ui
+    if u.badge_lbl and u.badge_txt ~= fev_str then
+      ui.set_text(u.badge_lbl, fev_str); u.badge_txt = fev_str
+    end
+    for i = 1, #it.vals do
+      local rw = u.rows[i]
+      local sel = (i == cur)
+      if rw.sel ~= sel then
+        ui.set_box(rw.box, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, sel and 2 or 1)
+        ui.set_color(rw.nlbl, sel and T.sel_fg or T.text)
+        ui.set_color(rw.dlbl, sel and T.white or T.muted)
+        rw.sel = sel
+      end
+    end
+    if u.fev_txt ~= fev_line then
+      ui.set_text(u.fev_lbl, fev_line); u.fev_txt = fev_line
+    end
+    ui.render()
+    return
+  end
+
+  chrome.begin()
+  local blbl = chrome.header('FLASH MODE', fev_str, T.setup, T.value, 168)
   chrome.body(T.setup)
   local descs = {
     'Automatic P-TTL flash firing in low light',
@@ -224,15 +327,19 @@ local function draw_flash_pick()
     'P-TTL wireless optical controller mode',
     'Flash disabled (ambient light only)',
   }
+  local urows = {}
   for i, nm in ipairs(it.vals) do
     local y = 84 + (i - 1) * 52
     local sel = (i == cur)
-    ui.box(24, y, 592, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(nm, 38, y + 12, sel and T.sel_fg or T.text, 16)
-    ui.label(descs[i] or '', 214, y + 13, sel and T.white or T.muted, 14)
+    local bx = ui.box(24, y, 592, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    local nl = ui.label(nm, 38, y + 12, sel and T.sel_fg or T.text, 16)
+    local dl = ui.label(descs[i] or '', 214, y + 13, sel and T.white or T.muted, 14)
+    urows[i] = { box = bx, nlbl = nl, dlbl = dl, sel = sel }
   end
   ui.box(24, 356, 592, 48, T.card, T.border_hi, 6, 1)
-  ui.label('Flash Compensation:  ' .. fev_str .. ' EV  (L/R to adjust -2.0..+1.0)', 38, 372, T.info, 14)
+  local flbl = ui.label(fev_line, 38, 372, T.info, 14)
   chrome.footer('U/D: Flash Mode   |   L/R: Flash EV   |   OK: Apply   |   MENU: ' .. tr('back'))
+  fn_items.fl_ui = { badge_lbl = blbl, badge_txt = fev_str, rows = urows, fev_lbl = flbl, fev_txt = fev_line }
+  built_screen = 'flash_pick'
   ui.render()
 end

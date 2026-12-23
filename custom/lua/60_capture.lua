@@ -17,6 +17,19 @@ local last_captured_path = nil
 
 -- User-overridable hook: SD scripts can replace capture_single_frame() or add pre/post hooks!
 function capture_single_frame(cap_ev)
+  local fmt_idx  = cam.setting_get(0x51) or 0 -- 0=JPEG, 1=RAW, 2=RAW+JPEG
+  local sdi = cam.sd_info()
+  if not sdi or not sdi.mounted then
+    return false, nil, 0, 0, 0, 'No SD card inserted', fmt_idx, nil
+  end
+  if sdi.write_protected then
+    return false, nil, 0, 0, 0, 'SD card locked (write-protected)', fmt_idx, nil
+  end
+  local min_kb = (fmt_idx == 2) and 16384 or ((fmt_idx == 1) and 15360 or 512)
+  if (sdi.total_kb or 0) > 0 and (sdi.free_kb or 0) < min_kb then
+    return false, nil, 0, 0, 0, 'SD card full (insufficient free space)', fmt_idx, nil
+  end
+
   shot_count = shot_count + 1
   local lens = m42_lenses[m42_idx]
   local f_str = lens.stops[lens.stop_i]
@@ -34,7 +47,6 @@ function capture_single_frame(cap_ev)
   local tv_str = tv_table[tv_i]
   local exp_den = tonumber(string.match(tv_str, '1/(%d+)')) or 250
 
-  local fmt_idx  = cam.setting_get(0x51) or 0 -- 0=JPEG, 1=RAW, 2=RAW+JPEG
   local raw_idx  = cam.setting_get(0x5b) or 1 -- 0=PEF, 1=DNG
   local sz_idx   = cam.setting_get(0x52) or 0
   local q_idx    = cam.setting_get(0x53) or 0
