@@ -3526,9 +3526,35 @@ static int l_cam_sr_info(lua_State *L) {
     return 1;
 }
 
+/* Narrow read-only allow-list for PRIME registers that stock firmware polls in
+ * status/config loops (uncharacterised PRIME data/control ranges are denied):
+ *   0x40030000..0x4003001F : JPEG codec status/ctrl (edsp_poll_three_irq_status_words)
+ *   0x40030400..0x4003040F : JPEG IF status/ctrl (0x1045312e)
+ *   0x40030FF0..0x40030FFF : JPEG DMA IRQ mask/status (0x40030ff4/ff6)
+ *   0x40040000..0x4004000F : LCD timing status (lcd_timing_driver.c)
+ *   0x40040300..0x400403FF : LCD/OSD frame & IRQ status (asic_irq_handle_4004)
+ *   0x40080000..0x4008001F : OSD display config (osd_display_driver.c)
+ *   0x40100400..0x4010041F : PRIME B2Y CCM matrix (prime_b2y_lut.c)
+ *   0x40100B00..0x40100B1F : PRIME B2Y chroma matrix (prime_b2y_lut.c)
+ *   0x401C0100..0x401C012F : PRIME sys/RTC IRQ status/mask (prime_sys_irq_driver.c) */
+static int k10d_mmio_prime_allowed(uint32_t addr, uint32_t width) {
+    uint32_t end = addr + width;
+    if (end < addr) return 0;
+    return
+        (addr >= 0x40030000U && end <= 0x40030020U) ||
+        (addr >= 0x40030400U && end <= 0x40030410U) ||
+        (addr >= 0x40030FF0U && end <= 0x40031000U) ||
+        (addr >= 0x40040000U && end <= 0x40040010U) ||
+        (addr >= 0x40040300U && end <= 0x40040400U) ||
+        (addr >= 0x40080000U && end <= 0x40080020U) ||
+        (addr >= 0x40100400U && end <= 0x40100420U) ||
+        (addr >= 0x40100B00U && end <= 0x40100B20U) ||
+        (addr >= 0x401C0100U && end <= 0x401C0130U);
+}
+
 static int l_cam_mmio_read16(lua_State *L) {
     uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
-    if (addr < 0x40000000U || addr >= 0x40200000U || (addr & 1U) != 0U) {
+    if ((addr & 1U) != 0U || !k10d_mmio_prime_allowed(addr, 2U)) {
         lua_pushnil(L);
         return 1;
     }
@@ -3543,16 +3569,17 @@ static int l_cam_mmio_read32(lua_State *L) {
         lua_pushnil(L);
         return 1;
     }
-    /* Strictly read-only, side-effect-free MMIO allow-list (FIFO ports excluded!):
+    /* Read-only MMIO allow-list limited to stock-polled status/config ranges
+     * (FIFO/data ports and uncharacterised PRIME sub-blocks excluded):
      *   0x00000440..0x0000046C : FR30 INTC ICR00..ICR47
-     *   0x40000000..0x401FFFFC : PRIME image / LCD / JPEG / CCM / RTC
+     *   k10d_mmio_prime_allowed: stock-polled PRIME status/config sub-blocks
      *   0x50000100..0x5000011C : Main-CPU GPIO ports & DDR
      *   0x5C005000..0x5C00500C : I2C RTC master
      *   0x67000000..0x670000FC : SDHCI (excluding +0x20 BUFFER_DATA_PORT)
      *   0x68000000..0x68000404 : Fujitsu F_USB20HDC (excluding +0x180..+0x1FC FIFOs) */
     int allowed =
         (addr >= 0x00000440U && addr <= 0x0000046CU) ||
-        (addr >= 0x40000000U && addr <  0x40200000U) ||
+        k10d_mmio_prime_allowed(addr, 4U) ||
         (addr >= 0x50000100U && addr <= 0x5000011CU) ||
         (addr >= 0x5C005000U && addr <= 0x5C00500CU) ||
         (addr >= 0x67000000U && addr <= 0x670000FCU && addr != 0x67000020U) ||
