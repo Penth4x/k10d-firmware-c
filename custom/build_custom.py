@@ -76,7 +76,13 @@ def is_stripped(rel_path: str) -> bool:
 def run_job(args):
     cmd, dst, src = args
     dst.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+    dep_mtime = src.stat().st_mtime
+    if src.parent == REPO / "custom":
+        for hdr in (REPO / "custom").glob("*.h"):
+            hm = hdr.stat().st_mtime
+            if hm > dep_mtime:
+                dep_mtime = hm
+    if dst.exists() and dst.stat().st_mtime >= dep_mtime:
         return (True, "")
     r = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True)
     if r.returncode != 0:

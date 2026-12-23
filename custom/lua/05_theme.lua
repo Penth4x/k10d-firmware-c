@@ -212,7 +212,7 @@ function chrome.battery_widget(x, y, lvl, kind)
   elseif lv == 2 then
     col, bars = T.warn, 1
   elseif lv == 1 then
-    col, bars = T.err, 0
+    col, bars = T.danger, 0
   else
     col, bars = T.value, 3
   end

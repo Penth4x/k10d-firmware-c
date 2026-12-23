@@ -46,7 +46,7 @@ local tabs = {
     items = {
       { name = 'LCD Brightness',      sid = 0x98, vals = {'-7','-6','-5','-4','-3','-2','-1','0','+1','+2','+3','+4','+5','+6','+7'}, idx = 8, offset = 0 },
       { name = 'USB Connection',      usb = true, vals = {'CDC Serial (REPL)', 'Mass Storage (SD)', 'Off'}, idx = 1 },
-      { name = 'Date Adjustment',     action = 'datetime',     vals = {'Set RTC ->'}, idx = 1 },
+      { name = 'Date Adjustment',     action = 'datetime',     vals = {'Set Date ->'}, idx = 1 },
       { name = 'World Time',          action = 'world_time',   vals = {'Home / Dest ->'}, idx = 1 },
       { name = 'Language',            sid = 0xa9, vals = {'English','Francais','Deutsch','Espanol','Portugues','Italiano','Japanese'}, idx = 1, offset = 0 },
       { name = 'Beep / Sound',        sid = 0x90, vals = {'Off', 'On'}, idx = 2, offset = 0 },
@@ -54,7 +54,7 @@ local tabs = {
       { name = 'Memory (Power-Off)',  action = 'memory_cfg',   vals = {'Checklist ->'}, idx = 1 },
       { name = 'Video Out',           sid = 0xaa, vals = {'NTSC', 'PAL'}, idx = 1, offset = 0 },
       { name = 'Dust Removal',        action = 'dust_removal', vals = {'Sensor Shake ->'}, idx = 1 },
-      { name = 'Format SD Card',      action = 'format_sd',    vals = {'Format FAT ->'}, idx = 1 },
+      { name = 'Format SD Card',      action = 'format_sd',    vals = {'Format Card ->'}, idx = 1 },
       { name = 'Reset All Settings',  action = 'reset_cfg',    vals = {'Factory Reset ->'}, idx = 1 },
       { name = 'SD Lua Scripts',      action = 'sd',           vals = {'Browse C:\\ ->'}, idx = 1 },
       { name = 'Hardware Diagnostics',action = 'diag',         vals = {'MMIO / Bus ->'}, idx = 1 },
@@ -138,7 +138,7 @@ end
 -- ---- Date & Time (Hardware RTC) ----
 local function draw_datetime()
   chrome.begin()
-  chrome.header('DATE & TIME (RTC)', cam.rtc_now(), T.setup, T.info)
+  chrome.header('DATE & TIME', cam.rtc_now(), T.setup, T.info)
   chrome.body(T.setup)
   local fields = {
     { lbl = 'YEAR',  val = string.format('%04d', dt_edit.year),   x = 34,  w = 112 },
@@ -156,12 +156,12 @@ local function draw_datetime()
   local md = cam.calendar_days_in_month(dt_edit.year, dt_edit.month)
   local lp = cam.calendar_is_leap(dt_edit.year) and 'Leap Year' or 'Standard Year'
   ui.box(34, 236, 572, 46, T.card, T.border, 6, 1)
-  ui.label(string.format('CalendarDate: %04d-%02d has %d days (%s)', dt_edit.year, dt_edit.month, md, lp), 48, 250, T.info, 16)
+  ui.label(string.format('%04d-%02d has %d days (%s)', dt_edit.year, dt_edit.month, md, lp), 48, 250, T.info, 16)
   if dt_edit.msg ~= '' then
     ui.box(34, 298, 572, 44, T.card, T.ok, 6, 1)
     ui.label(dt_edit.msg, 48, 312, T.ok, 14)
   end
-  chrome.footer('L/R: Field  |  U/D/Dial: Adjust  |  OK: Write RTC  |  MENU: ' .. tr('back'))
+  chrome.footer('L/R: Field  |  U/D/Dial: Adjust  |  OK: Save  |  MENU: ' .. tr('back'))
   ui.render()
 end
 
@@ -192,8 +192,8 @@ local function draw_world_time()
   local diff = dc.utc - hc.utc + (world_state.dst and 1 or 0)
   local dh = ((rt.hour or 0) + diff) % 24
   ui.box(24, 326, 592, 76, T.card, T.border_hi, 6, 1)
-  ui.label(string.format('Hometown RTC:    %04d-%02d-%02d  %02d:%02d  (%s)', rt.year or 2026, rt.month or 1, rt.day or 1, rt.hour or 0, rt.minute or 0, hc.code), 38, 340, T.text, 14)
-  ui.label(string.format('Destination Est: %04d-%02d-%02d  %02d:%02d  (%s, %sh)', rt.year or 2026, rt.month or 1, rt.day or 1, dh, rt.minute or 0, dc.code, fmt_signed(diff)), 38, 368, T.info, 14)
+  ui.label(string.format('Hometown Time:   %04d-%02d-%02d  %02d:%02d  (%s)', rt.year or 2026, rt.month or 1, rt.day or 1, rt.hour or 0, rt.minute or 0, hc.code), 38, 340, T.text, 14)
+  ui.label(string.format('Destination:     %04d-%02d-%02d  %02d:%02d  (%s, %sh)', rt.year or 2026, rt.month or 1, rt.day or 1, dh, rt.minute or 0, dc.code, fmt_signed(diff)), 38, 368, T.info, 14)
   chrome.footer('U/D: Select   |   L/R/OK: Change   |   MENU: ' .. tr('back'))
   ui.render()
 end

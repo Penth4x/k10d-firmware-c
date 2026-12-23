@@ -127,7 +127,7 @@ function on_input(ev)
     local ir_ticks = ({ 8, 25, 42, 0 })[ir_idx] or 0
     if screen ~= 'preview' and ir_ticks > 0 and #shot_lines > 0
        and not string.match(last_shot_msg or '', 'error')
-       and open_shot_photo(#shot_lines) then
+       and open_shot_by_path(last_captured_path) then
       pz.ir_ttl = ir_ticks
     elseif screen ~= 'preview' then
       screen = 'info'
@@ -500,7 +500,7 @@ function on_input(ev)
     end
     if ev.ok then
       local ok, ts = cam.rtc_set(dt_edit.year, dt_edit.month, dt_edit.day, dt_edit.hour, dt_edit.minute, 0)
-      dt_edit.msg = ok and ('RTC updated -> ' .. tostring(ts)) or 'RTC write failed'
+      dt_edit.msg = ok and ('Date & Time saved: ' .. tostring(ts)) or 'Date & Time save failed'
       on_draw(); return
     end
     return
@@ -535,7 +535,7 @@ function on_input(ev)
         fmt_confirm = false; on_draw(); return
       end
       local ok = cam.format_sd()
-      fmt_msg = ok and 'SD Card formatted (FAT clean)!' or 'Format failed!'
+      fmt_msg = ok and 'SD Card formatted!' or 'Format failed!'
       fmt_confirm = false; load_shot_log(); on_draw(); return
     end
     return
@@ -624,7 +624,7 @@ function on_input(ev)
       on_draw(); return
     end
     if ev.ok then
-      drive_mode = 2; cam.setting_set(0x21, 5); cam.sync_companion()
+      drive_mode = 2; cam.setting_set(0x00, 5); cam.sync_companion()
       screen = 'info'; on_draw(); return
     end
     return
@@ -641,7 +641,7 @@ function on_input(ev)
       on_draw(); return
     end
     if ev.ok then
-      drive_mode = 3; cam.setting_set(0x21, 6); cam.sync_companion()
+      drive_mode = 3; cam.setting_set(0x00, 6); cam.sync_companion()
       screen = 'info'; on_draw(); return
     end
     return

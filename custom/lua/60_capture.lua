@@ -13,6 +13,7 @@ local CAP_RES_TABLE = {
   [1] = { w = 3008, h = 2000, tag = '6M'  },
   [2] = { w = 1824, h = 1216, tag = '2M'  },
 }
+local last_captured_path = nil
 
 -- User-overridable hook: SD scripts can replace capture_single_frame() or add pre/post hooks!
 function capture_single_frame(cap_ev)
@@ -101,6 +102,7 @@ function capture_single_frame(cap_ev)
   cam.append_sd_file('C:\\SHOTLOG.TXT', rec)
   local out_sz = (fmt_idx == 1) and raw_sz or jpg_sz
   local out_p  = (fmt_idx == 1) and raw_path or jpg_path
+  last_captured_path = out_p
   load_shot_log() -- refresh gallery count + SD free space on Status screen
   return true, out_p, out_sz, res.w, res.h, nil, fmt_idx, raw_path
 end

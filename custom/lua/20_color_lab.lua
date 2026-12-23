@@ -1,5 +1,5 @@
 local recipes = {
-  { name = 'Stock Neutral',    tag = 'STD',  con = '0',  sat = '0',  desq = '1.00x', c1 = 0xD9534F, c2 = 0x5CB85C, c3 = 0x428BCA, desc = 'Balanced sRGB CCM',       desc2 = 'Linear tone curve',
+  { name = 'Stock Neutral',    tag = 'STD',  con = '0',  sat = '0',  desq = '1.00x', c1 = 0xD9534F, c2 = 0x5CB85C, c3 = 0x428BCA, desc = 'Balanced sRGB color',     desc2 = 'Linear tone curve',
     ccm = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100}, chr = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100} },
   { name = 'Kodachrome 64',    tag = 'K64',  con = '+2', sat = '+1', desq = '1.00x', c1 = 0xE05A2B, c2 = 0xD4A23A, c3 = 0x2C6B8A, desc = 'Warm amber/red slide',    desc2 = 'Deep shadow contrast',
     ccm = {0x120,0x010,0xff0, 0x008,0x0fc,0xff8, 0xff4,0x004,0x108}, chr = {0x120,0x010,0x000, 0x000,0x110,0x000, 0x000,0x000,0x118} },
@@ -11,7 +11,7 @@ local recipes = {
     ccm = {0x0f0,0x008,0x008, 0xffc,0x104,0x008, 0xff8,0x00c,0x124}, chr = {0x110,0x000,0x000, 0x000,0x120,0x010, 0x000,0x000,0x130} },
   { name = 'Velvia 50',        tag = 'V50',  con = '+2', sat = '+3', desq = '1.00x', c1 = 0xD92B6B, c2 = 0x28A745, c3 = 0x1D5FD6, desc = 'Vivid landscape slide',   desc2 = 'Rich greens & deep blues',
     ccm = {0x130,0xfe8,0xfe8, 0xfec,0x128,0xfec, 0xfe8,0xfec,0x12c}, chr = {0x138,0x000,0x000, 0x000,0x150,0x000, 0x000,0x000,0x148} },
-  { name = 'Custom SD LUT',    tag = 'CUST', con = 'SD', sat = 'SD', desq = '1.00x', c1 = 0xA855F7, c2 = 0x38BDF8, c3 = 0xF59E0B, desc = 'Loaded from C:\\CUSTOM.LUT', desc2 = 'Edit live in Custom CCM Lab',
+  { name = 'Custom SD LUT',    tag = 'CUST', con = 'SD', sat = 'SD', desq = '1.00x', c1 = 0xA855F7, c2 = 0x38BDF8, c3 = 0xF59E0B, desc = 'Loaded from C:\\CUSTOM.LUT', desc2 = 'Edit live in Custom Color Lab',
     ccm = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100}, chr = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100} },
 }
 local recipe_idx = 1
@@ -36,7 +36,7 @@ local function sync_custom_recipe()
   recipes[7].ccm = m
   recipes[7].desq = lab_desq[lab.desq_i]
   recipes[7].desc = 'SD LUT R:' .. fmt_signed(lab.r) .. ' G:' .. fmt_signed(lab.g) .. ' B:' .. fmt_signed(lab.b) .. ' W:' .. fmt_signed(lab.warm)
-  recipes[7].desc2 = string.format('CCM %03X/%03X/%03X %s', m[1], m[5], m[9], lab_desq[lab.desq_i])
+  recipes[7].desc2 = string.format('R%s G%s B%s  %s', fmt_signed(lab.r), fmt_signed(lab.g), fmt_signed(lab.b), lab_desq[lab.desq_i])
 end
 
 local function load_lab_lut()
@@ -66,7 +66,7 @@ local function save_lab_lut()
   local m = lab_build_ccm()
   local s = string.format('LAB r=%d g=%d b=%d warm=%d desq=%s CCM=%03X,%03X,%03X\n', lab.r, lab.g, lab.b, lab.warm, lab_desq[lab.desq_i], m[1], m[5], m[9])
   cam.write_sd_file('C:\\CUSTOM.LUT', s)
-  lab_msg = string.format('Saved C:\\CUSTOM.LUT (CCM %03X/%03X/%03X)', m[1], m[5], m[9])
+  lab_msg = string.format('Saved C:\\CUSTOM.LUT (R%s G%s B%s)', fmt_signed(lab.r), fmt_signed(lab.g), fmt_signed(lab.b))
 end
 
 local function draw_lab()
@@ -100,9 +100,9 @@ local function draw_lab()
         local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])
         ui.set_box(lab_ui.out_sw[pi], out_c, T.white, 1)
       end
-      ui.set_text(lab_ui.r_lbl, string.format('R Gain: 0x%03X', c0))
-      ui.set_text(lab_ui.g_lbl, string.format('G Gain: 0x%03X', c4))
-      ui.set_text(lab_ui.b_lbl, string.format('B Gain: 0x%03X', c8))
+      ui.set_text(lab_ui.r_lbl, string.format('Red:   %d%%', (c0 * 100 + 128) // 256))
+      ui.set_text(lab_ui.g_lbl, string.format('Green: %d%%', (c4 * 100 + 128) // 256))
+      ui.set_text(lab_ui.b_lbl, string.format('Blue:  %d%%', (c8 * 100 + 128) // 256))
       lab_ui.c0 = c0; lab_ui.c4 = c4; lab_ui.c8 = c8
     end
     local dtxt = 'Anamorphic: ' .. lab_desq[lab.desq_i]
@@ -133,9 +133,9 @@ local function draw_lab()
     ui.box(px, 118, 32, 30, src_c, T.border_hi, 3, 1)
     lab_ui.out_sw[pi] = ui.box(px, 154, 32, 36, out_c, T.white, 3, 1)
   end
-  lab_ui.r_lbl = ui.label(string.format('R Gain: 0x%03X', c0), 394, 212, 0xEF4444, 16)
-  lab_ui.g_lbl = ui.label(string.format('G Gain: 0x%03X', c4), 394, 242, 0x22C55E, 16)
-  lab_ui.b_lbl = ui.label(string.format('B Gain: 0x%03X', c8), 394, 272, 0x3B82F6, 16)
+  lab_ui.r_lbl = ui.label(string.format('Red:   %d%%', (c0 * 100 + 128) // 256), 394, 212, 0xEF4444, 16)
+  lab_ui.g_lbl = ui.label(string.format('Green: %d%%', (c4 * 100 + 128) // 256), 394, 242, 0x22C55E, 16)
+  lab_ui.b_lbl = ui.label(string.format('Blue:  %d%%', (c8 * 100 + 128) // 256), 394, 272, 0x3B82F6, 16)
   lab_ui.dtxt = 'Anamorphic: ' .. lab_desq[lab.desq_i]
   lab_ui.d_lbl = ui.label(lab_ui.dtxt, 394, 310, T.value, 14)
   ui.label('OK -> C:\\CUSTOM.LUT', 394, 376, T.ok, 14)

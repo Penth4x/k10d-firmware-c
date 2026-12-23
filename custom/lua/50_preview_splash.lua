@@ -42,7 +42,7 @@ local function draw_preview()
   ui.box(296, 216, 48, 48, T.key_trans, mf_locked and T.ok or T.value, 0, 2)
   -- Live 16-bin Layer A Luma Histogram (frosted-glass bottom-right overlay)
   ui.box(464, 356, 164, 60, T.frost, T.border_hi, 0, 1)
-  ui.label('LUMA HIST [A]', 472, 360, T.muted, 14)
+  ui.label('HISTOGRAM', 472, 360, T.muted, 14)
   if hist then
     for i = 1, 16 do
       local h = hist[i] or 0
@@ -59,7 +59,7 @@ local function draw_preview()
   if last_shot_msg ~= '' and last_shot_ttl > 0 then
     ui.label(last_shot_msg, 16, 456, T.ok, 14)
   else
-    ui.label('S:2x Loupe | L/R:Peak/Zeb | OK:Desq | GREEN:EV 0 | PRV/MENU:Exit', 16, 456, T.muted, 14)
+    ui.label('Half-S:2x Loupe | L/R:Peak/Zeb | OK:Desq | GREEN:EV 0 | PRV/MENU:Exit', 16, 456, T.muted, 14)
   end
   ui.render()
 end
@@ -67,9 +67,9 @@ end
 local function draw_splash()
   local pct = math.min(100, splash_step * 25)
   local stages = {
-    'Init Milbeaut M-4 PRIME & Companion CPU...',
-    'Mounting FAT SD Card & Loading Profiles...',
-    'Applying PRIME 3x3 CCM Hardware LUT...',
+    'Starting Camera Hardware...',
+    'Mounting SD Card & Loading Profiles...',
+    'Loading Color Profiles & LUT...',
     'Ready - Press any key to continue'
   }
   local stxt = stages[splash_step] or stages[4]

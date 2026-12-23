@@ -128,6 +128,7 @@ local function open_shot_photo(idx)
     photo_dev_msg = err or 'JPEG decode error'
     return false
   elseif entry.kind == 'dng' or entry.kind == 'pef' then
+    cam.layer_a_clear()
     photo_path = entry.path
     photo_bytes = entry.size or 0
     photo_kind = entry.kind
@@ -163,6 +164,16 @@ local function open_shot_photo(idx)
     end
     return false
   end
+end
+
+local function open_shot_by_path(pth)
+  if pth and pth ~= '' then
+    for i, e in ipairs(shot_lines) do
+      if e.path == pth then return open_shot_photo(i) end
+    end
+  end
+  if #shot_lines > 0 then return open_shot_photo(#shot_lines) end
+  return false
 end
 
 local function enter_playback_mode()
@@ -251,7 +262,7 @@ local function draw_photo_view()
                          ex.iso or 0,
                          ((ex.focal_num or 0) > 0 and (ex.focal_den or 0) > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 0) },
       { 'Recipe/Note', (ex.description and ex.description ~= '') and ex.description or '(none)' },
-      { 'Protect',     photo_protected and 'LOCKED (FAT Read-Only - Fn Palette to unlock)' or 'Unlocked (Fn Palette to protect)' },
+      { 'Protect',     photo_protected and 'LOCKED (Protected - Fn Palette to unlock)' or 'Unlocked (Fn Palette to protect)' },
     }
     for i, r in ipairs(rows) do
       local y = 102 + (i - 1) * 36
@@ -309,8 +320,8 @@ local function draw_play_palette()
     { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
       sub = (entry and entry.protected) and 'Allow deleting' or 'Prevent deleting', accent = T.warn },
     { title = 'Slideshow',       sub = 'Auto-advance Playback',  accent = T.info },
-    { title = 'Compare 2-Up',    sub = 'Side-by-Side HW JPEG',   accent = T.custom },
-    { title = '4-Up Gallery',    sub = '2x2 HW Thumbnails',      accent = T.setup },
+    { title = 'Compare 2-Up',    sub = 'Side-by-Side Compare',   accent = T.custom },
+    { title = '4-Up Gallery',    sub = '2x2 Photo Grid',         accent = T.setup },
   }
   for i, c in ipairs(cards) do
     local col = (i - 1) % 3
@@ -434,7 +445,7 @@ local function draw_delete_photo()
   local det = string.format('File: %s   (%d KB)   %s', pth, ((entry and entry.size or photo_bytes) // 1024),
     (entry and entry.protected) and '[PROTECTED]' or '[Unlocked]')
   local l1 = (entry and entry.protected)
-    and 'This photo is PROTECTED (FAT Read-Only) and cannot be erased.'
+    and 'This photo is PROTECTED and cannot be erased.'
     or 'Permanently delete this file from the SD card?'
   local l2 = (entry and entry.protected)
     and 'Unlock via Fn Playback Palette before deleting.'
@@ -591,7 +602,7 @@ local function draw_shots()
   if photo_dev_msg ~= '' then
     ui.label(photo_dev_msg, 28, 398, T.warn, 14)
   end
-  chrome.footer('U/D: Select  |  OK: View HW JPEG  |  LEFT: 4-Up Grid  |  ERASE: Del  |  PLAY: Exit')
+  chrome.footer('U/D: Select  |  OK: View Photo  |  LEFT: 4-Up Grid  |  ERASE: Del  |  PLAY: Exit')
   built_screen = 'shots'
   shots_built_page = page
   ui.render()
@@ -662,9 +673,9 @@ local function draw_play_filter()
     ui.label(string.sub(pfilt.msg, 1, 70), 38, 378, T.ok, 14)
   else
     local f = pfilt.list[pfilt.idx]
-    ui.label(f.name .. ': ' .. f.desc .. '  |  OK: Save EXIF JPEG', 38, 378, T.info, 14)
+    ui.label(f.name .. ': ' .. f.desc .. '  |  OK: Save Copy', 38, 378, T.info, 14)
   end
-  chrome.footer('U/D: Filter  |  OK: Redevelop & Save EXIF JPEG  |  MENU: ' .. tr('back'))
+  chrome.footer('U/D: Filter  |  OK: Apply & Save JPEG  |  MENU: ' .. tr('back'))
   ui.render()
 end
 
@@ -733,7 +744,7 @@ local function draw_raw_dev()
     { lbl = 'White Balance',   val = fn_items.left.vals[rdev.wb_i] or 'AWB' },
     { lbl = 'Output Size',     val = sz_names[rdev.sz_i] or sz_names[1] },
     { lbl = 'JPEG Quality',    val = q_names[rdev.q_i] or q_names[1] },
-    { lbl = 'Develop & Save',  val = 'Run PRIME B2Y -> EXIF JPEG ->' },
+    { lbl = 'Develop & Save',  val = 'Develop to JPEG ->' },
   }
   for i, r in ipairs(rows) do
     local y = 80 + (i - 1) * 52
@@ -747,7 +758,7 @@ local function draw_raw_dev()
   if rdev.msg ~= '' then
     ui.label(string.sub(rdev.msg, 1, 70), 38, 372, T.ok, 14)
   else
-    ui.label('Lua-orchestrated: prime_load_raw -> prime_b2y -> prime_jpeg_encode -> DCIM', 38, 372, T.info, 14)
+    ui.label('Develops 12-bit RAW with selected recipe & WB -> saves JPEG to DCIM', 38, 372, T.info, 14)
   end
   chrome.footer('U/D: Setting  |  L/R/Dial: Adjust  |  OK: Develop RAW  |  MENU: ' .. tr('back'))
   ui.render()

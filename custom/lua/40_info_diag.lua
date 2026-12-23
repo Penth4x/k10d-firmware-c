@@ -92,7 +92,7 @@ local function draw_info()
   local ih = cam.input_health and cam.input_health() or {}
   local low_batt = bs.is_low
   local status_hdr = cam.model() .. '  ' .. (ih.safe_mode and 'SAFE' or (low_batt and 'LOW BATT' or tr('info')))
-  ui.label(status_hdr, 28, 24, ih.safe_mode and T.warn or (low_batt and T.err or T.white), 20)
+  ui.label(status_hdr, 28, 24, ih.safe_mode and T.warn or (low_batt and T.danger or T.white), 20)
   -- Mode dial pill
   ui.box(286, 18, 66, 34, T.sel_bg, T.sel_bd, 6, 1)
   ui.label(mode_str, 302, 26, T.white, 16)
@@ -144,11 +144,11 @@ local function draw_info()
 
   -- Bottom Hardware Status Strip
   ui.box(12, 282, 616, 142, T.surface, T.border, 6, 1)
-  local lens_tag = ((hs.lens_id or 0) == 0) and lens.name or string.format('K-Mount LensID 0x%02X', hs.lens_id or 0)
+  local lens_tag = ((hs.lens_id or 0) == 0) and lens.name or string.format('K-Mount Lens #%02X', hs.lens_id or 0)
   ui.label('Lens: ' .. lens_tag .. '   |   Meter: ' .. (tel.metering or 'Multi'), 26, 294, T.value, 14)
   local sd_wp = sdi.write_protected and ' [LOCK]' or ''
   local sd_str = (sdi.total_kb > 0) and (tostring(sdi.free_kb) .. '/' .. tostring(sdi.total_kb) .. ' KB' .. (sdi.label ~= '' and (' [' .. sdi.label .. ']') or '') .. sd_wp) or 'No SD Card'
-  ui.label('SD: ' .. sd_str .. '   |   RTC: ' .. cam.rtc_now(), 26, 322, T.info, 14)
+  ui.label('SD: ' .. sd_str .. '   |   Time: ' .. cam.rtc_now(), 26, 322, T.info, 14)
   ui.label(string.format('Custom: EV=%s | ApRing=%s | Tone=%s | Photos=%d',
     (cam.setting_get(0xb2) == 0) and '1/2' or '1/3',
     (cam.setting_get(0xd2) == 1) and 'OK' or 'Off',

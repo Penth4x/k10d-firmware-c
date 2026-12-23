@@ -4,10 +4,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-/* REALOS/uITRON kernel wrappers — exact signatures matching cpu/include/funcs.h
- * and cpu/src/rtos/rtos_kernel_misc.c:
- *   call_kernel_with_zero_arg()          -> REALOS get_tid() (0 outside task ctx)
- *   check_kernel_call_success_10459fea() -> REALOS dly_tsk(ms) == E_OK (bool)
+/* REALOS/uITRON kernel wrappers — exact signatures matching cpu/include/funcs.h:2630-2631
+ * and cpu/src/rtos/rtos_kernel_misc.c:50. (funcs.h pulls in gnu-compat/frv_intrinsics.h
+ * gnu89 typedefs that conflict with C99/LVGL/Lua headers, so custom/*.c share this single
+ * bridge header instead of hand-declaring prototypes in each .c file.)
  */
 extern int      call_kernel_with_zero_arg(void);
 extern bool     check_kernel_call_success_10459fea(uint32_t timeout_val);

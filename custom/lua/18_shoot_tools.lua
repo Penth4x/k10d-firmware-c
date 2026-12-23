@@ -131,7 +131,7 @@ local function draw_aeb_cfg()
   local rows = {
     { lbl = 'Bracket Frames', val = tostring(aeb_cfg.frames) .. ' Frames' },
     { lbl = 'EV Step Width',  val = '+/- ' .. aeb_step_labels[aeb_cfg.step_i] },
-    { lbl = 'Bracket Order',  val = aeb_orders[ord_i] .. ' (0xB4)' },
+    { lbl = 'Bracket Order',  val = aeb_orders[ord_i] },
     { lbl = 'Activate Drive', val = 'Set Drive = AEB & Shoot ->' },
   }
   for i, r in ipairs(rows) do
@@ -144,7 +144,7 @@ local function draw_aeb_cfg()
   end
   -- Visual bracket EV meter showing the exact ordered offsets 60_capture.lua will fire!
   ui.box(24, 320, 592, 86, T.card, T.border_hi, 6, 1)
-  ui.label('Planned Lua Bracket Sequence (60_capture.lua, EV):', 38, 332, T.muted, 14)
+  ui.label('Planned Bracket Sequence (EV):', 38, 332, T.muted, 14)
   local seq = aeb_build_seq()
   local parts = {}
   for _, v in ipairs(seq) do
@@ -183,7 +183,7 @@ local function draw_interval_cfg()
   local sdi = cam.sd_info()
   ui.box(24, 320, 592, 86, T.card, T.border_hi, 6, 1)
   ui.label(string.format('Total sequence duration: %d sec  |  SD Free: %d KB', total_s, sdi.free_kb or 0), 38, 336, T.text, 14)
-  ui.label('Orchestrated in Lua (custom/lua/60_capture.lua) -> C:\\DCIM\\100PENTX', 38, 366, T.info, 14)
+  ui.label('Saves sequence automatically to C:\\DCIM\\100PENTX', 38, 366, T.info, 14)
   chrome.footer('U/D: Select  |  L/R/Dial: Adjust  |  OK: Activate  |  MENU: ' .. tr('back'))
   ui.render()
 end
@@ -221,7 +221,7 @@ end
 
 local function draw_memory_cfg()
   chrome.begin()
-  chrome.header('MEMORY (POWER-OFF)', 'SD PERSIST', T.setup, T.value)
+  chrome.header('MEMORY (POWER-OFF)', 'SETTINGS', T.setup, T.value)
   chrome.body(T.setup)
   for i, m in ipairs(mem_flags) do
     local y = 78 + (i - 1) * 44
@@ -258,13 +258,13 @@ local function draw_af_adjust()
   chrome.begin()
   local af = cam.af_info()
   local hs = cam.hw_sensors()
-  local lstr = ((hs.lens_id or 0) == 0) and m42_lenses[m42_idx].name or string.format('K-Mount LensID 0x%02X', hs.lens_id or 0)
-  chrome.header('AF MICRO-ADJUST', 'SAFOX PINT', T.pro, T.value)
+  local lstr = ((hs.lens_id or 0) == 0) and m42_lenses[m42_idx].name or string.format('K-Mount Lens #%02X', hs.lens_id or 0)
+  chrome.header('AF MICRO-ADJUST', 'AF TRIM', T.pro, T.value)
   chrome.body(T.pro)
   ui.box(24, 82, 592, 74, T.card, T.border, 6, 1)
   ui.label('Active Lens: ' .. lstr, 38, 94, T.value, 16)
-  ui.label(string.format('Live SAFOX Telemetry: pint=%d um  |  pint_shift=%d um  |  mask0=0x%X',
-    af.pint_um or 0, af.pint_shift_um or 0, af.af_mask0 or 0), 38, 124, T.info, 14)
+  ui.label(string.format('Focus Shift: %d um  |  Trim Offset: %d um',
+    af.pint_um or 0, af.pint_shift_um or 0), 38, 124, T.info, 14)
 
   -- Micro-adjust scale (-10 Front Focus .. 0 .. +10 Back Focus)
   ui.box(24, 174, 592, 136, T.card, T.pro, 6, 2)
@@ -303,7 +303,7 @@ local function draw_sr_focal()
 
   local mm = sr_fl.list[sr_fl.idx] or 58
   local hs = cam.hw_sensors()
-  local lens_tag = ((hs.lens_id or 0) == 0) and (m42_lenses[m42_idx].name .. ' (Non-CPU)') or string.format('K-Mount LensID 0x%02X', hs.lens_id or 0)
+  local lens_tag = ((hs.lens_id or 0) == 0) and (m42_lenses[m42_idx].name .. ' (Non-CPU)') or string.format('K-Mount Lens #%02X', hs.lens_id or 0)
 
   ui.box(24, 82, 592, 56, T.card, T.border, 6, 1)
   ui.label('Lens: ' .. lens_tag, 38, 100, T.info, 16)
