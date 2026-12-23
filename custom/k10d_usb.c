@@ -587,7 +587,8 @@ static void usb_handle_setup(const uint8_t s[8])
             return;
         }
     } else if (reqType == 1u) {
-        /* Class-Specific Requests (CDC-ACM or MSC BOT) */
+        /* Class-Specific Requests (CDC-ACM or MSC BOT) — arriving after MB86S02 HW auto-configured */
+        g_u.configured = 1u;
         if (g_u.mode == K10D_USB_MODE_CDC) {
             if (bRequest == 0x20u) { /* SET_LINE_CODING (7B OUT data stage) */
                 if (wLength > 0u) {
@@ -1351,7 +1352,11 @@ k10d_usb_mode_t k10d_usb_get_mode(void)
 
 int k10d_usb_is_configured(void)
 {
-    return (int)g_u.configured;
+    if (g_u.mode == K10D_USB_MODE_OFF) return 0;
+    /* Real MB86S02 silicon auto-handles SET_ADDRESS (0x05) and SET_CONFIGURATION (0x09)
+     * in hardware without raising SETUP_INT (verified from stock usb_device_mgr.c @ 0x104b1fec).
+     * Report configured when either software saw class/bulk traffic or HW latched F0 addr. */
+    return (g_u.configured != 0u) || ((USB_REG32(USB_F0_ADDR) & 0x7Fu) != 0u);
 }
 
 void k10d_usb_get_stats(uint32_t *rx_pkts, uint32_t *tx_pkts,
@@ -1442,6 +1447,7 @@ void k10d_usb_poll(void *lua_state)
             if (n > sizeof(pkt)) n = sizeof(pkt);
             usb_fifo_read(USB_EP2_OUT_FIFO, pkt, n);
             USB_REG32(USB_EP2_STAT) = USB_EP2_STAT_SETMASK | USB_EP2_STAT_OUT_RDY; /* release EP2 OUT */
+            g_u.configured = 1u;
             g_u.rx_pkts++;
             if (g_u.mode == K10D_USB_MODE_MSC) {
                 msc_handle_bulk_out(pkt, n);
