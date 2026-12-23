@@ -1978,9 +1978,10 @@ static int l_cam_settings_save(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
-    uint32_t ok0 = nv_settings_mgr_save_block0(mgr);
-    uint32_t ok1 = nv_settings_mgr_save_block1(mgr);
-    lua_pushboolean(L, (ok0 != 0U || ok1 != 0U) ? 1 : 0);
+    uint32_t rc0 = nv_settings_mgr_save_block0(mgr);
+    uint32_t rc1 = nv_settings_mgr_save_block1(mgr);
+    /* nor_flash_program_block returns 0 on success (3 = verify mismatch, 4 = bad range) */
+    lua_pushboolean(L, (rc0 == 0U && rc1 == 0U) ? 1 : 0);
     return 1;
 }
 
@@ -2077,6 +2078,26 @@ static int l_cam_mem_info(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)total_rtos); lua_setfield(L, -2, "rtos_total_bytes");
     lua_pushinteger(L, (lua_Integer)(hp && hp->slots[3].in_use ? hp->slots[3].size : 0U));
     lua_setfield(L, -2, "sys_heap_bytes");
+
+    /* UI task stack high-water mark (32 KB stack pre-painted with 0x5aa55aa5U; grows down) */
+    uint32_t stk_total = 32768U;
+    uint32_t stk_used = 0U;
+    int stk_ok = 0;
+    if (g_ui_stack_base) {
+        const uint32_t words = stk_total >> 2;
+        uint32_t first_used = words;
+        for (uint32_t i = 0U; i < words; i++) {
+            if (g_ui_stack_base[i] != 0x5aa55aa5U) {
+                first_used = i;
+                break;
+            }
+        }
+        stk_used = (words - first_used) << 2;
+        stk_ok = (g_ui_stack_base[0] == 0x5aa55aa5U) ? 1 : 0;
+    }
+    lua_pushinteger(L, (lua_Integer)stk_used);  lua_setfield(L, -2, "stack_used");
+    lua_pushinteger(L, (lua_Integer)stk_total); lua_setfield(L, -2, "stack_total");
+    lua_pushboolean(L, stk_ok);                 lua_setfield(L, -2, "stack_ok");
     return 1;
 }
 
@@ -2160,6 +2181,10 @@ static uint32_t count_bits8(uint8_t v) {
     return c;
 }
 
+static uint8_t g_pwr_was_on = 0U;
+static uint8_t g_pwr_off_cnt = 0U;
+static uint8_t g_pwr_off_sent = 0U;
+
 static int l_cam_poll_input(lua_State *L) {
     void *st = get_status_channel();
     if (!st) {
@@ -2181,7 +2206,32 @@ static int l_cam_poll_input(lua_State *L) {
 
     if (!g_btn_inited) {
         memcpy(g_prev_btn, pkt.data, 9);
+        if ((pkt.data[0] & 0x04U) == 0U) g_pwr_was_on = 1U;
         g_btn_inited = 1;
+        lua_pushnil(L);
+        return 1;
+    }
+
+    /* Detect K10D main power switch OFF (Packet A byte 0 bit 0x04: 0=ON, 1=OFF; debounced 3 ticks).
+     * While main power is OFF, ignore companion switch-matrix teardown noise (e.g. byte 2 -> 0xf0). */
+    uint8_t pwr_off_fire = 0U;
+    if ((pkt.data[0] & 0x04U) == 0U) {
+        g_pwr_was_on = 1U;
+        g_pwr_off_cnt = 0U;
+        g_pwr_off_sent = 0U;
+    } else {
+        if (g_pwr_was_on && !g_pwr_off_sent) {
+            if (++g_pwr_off_cnt >= 3U) {
+                pwr_off_fire = 1U;
+                g_pwr_off_sent = 1U;
+            }
+        }
+        memcpy(g_prev_btn, pkt.data, 9);
+        if (pwr_off_fire) {
+            lua_newtable(L);
+            lua_pushboolean(L, 1); lua_setfield(L, -2, "power_off");
+            return 1;
+        }
         lua_pushnil(L);
         return 1;
     }
@@ -3208,7 +3258,9 @@ void k10d_lua_lvgl_boot_ui(void) {
     const uint32_t stk_size = 32768U;
     uint32_t *stk = (uint32_t *)heap_alloc((void *)(uintptr_t)stk_size);
     if (!stk) return;
-    *stk = 0x5aa55aa5U;
+    for (uint32_t i = 0U; i < (stk_size >> 2); i++) {
+        stk[i] = 0x5aa55aa5U;
+    }
     g_ui_stack_base = stk;
 
     struct {

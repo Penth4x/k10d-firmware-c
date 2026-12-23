@@ -214,7 +214,7 @@ end
 -- ---- Unified Hardware Telemetry Diagnostics ----
 local function draw_diag()
   chrome.begin()
-  chrome.header('K10D HW TELEMETRY', 'MMIO + CPUCOM', T.diag, T.info)
+  chrome.header('K10D HW TELEMETRY', 'MMIO + BUS', T.diag, T.info)
   chrome.body(T.diag)
   local ae = cam.ae_info()
   local af = cam.af_info()
@@ -254,6 +254,90 @@ local function draw_diag()
     ih.safe_mode and 'SAFE' or 'NORM', ih.glitches or 0, ih.stuck_mask or 0, ih.wd_timeouts or 0, ih.lua_err_recoveries or 0)
   ui.label(hlth_st, 36, 384, ((ih.stuck_mask or 0) ~= 0 or (ih.wd_timeouts or 0) > 0) and T.warn or T.ok, 14)
 
-  chrome.footer('OK / MENU: Main Menu   |   INFO: Status')
+  chrome.footer('RIGHT: Memory Stats  |  OK / MENU: Main Menu  |  INFO: Status')
+  ui.render()
+end
+
+-- ---- Live Memory & RTOS SDRAM Pool Telemetry ----
+local mem_gc_msg = ''
+
+local function pct_clamped(num, den)
+  if not den or den <= 0 then return 0 end
+  local p = (num * 100) // den
+  if p < 0 then return 0 elseif p > 100 then return 100 end
+  return p
+end
+
+local function draw_mem_stats()
+  chrome.begin()
+  local m = cam.mem_info()
+  local rtot = m.rtos_total_bytes or 0
+  chrome.header('MEMORY STATS', fmt_bytes(rtot) .. ' SDRAM', T.diag, T.info)
+  chrome.body(T.diag)
+
+  local h_cur  = m.heap_cur or 0
+  local h_peak = m.heap_peak or 0
+  local h_sys  = m.sys_heap_bytes or 0
+  local l_b    = m.lua_bytes or 0
+  local bss_b  = m.custom_bss or 0
+  local s_used = m.stack_used or 0
+  local s_tot  = m.stack_total or 32768
+  local live_blk = (m.heap_allocs or 0) - (m.heap_frees or 0)
+
+  local h_pct = pct_clamped(h_cur, h_sys)
+  local l_pct = pct_clamped(l_b, (h_cur > 0) and h_cur or 524288)
+  local s_pct = pct_clamped(s_used, s_tot)
+
+  -- Top Card: Heap, Lua VM GC, and UI Task Stack live bars
+  ui.box(24, 78, 592, 138, T.card, T.border, 6, 1)
+
+  ui.label('C / LVGL HEAP', 36, 86, T.value, 14)
+  ui.label(string.format('%s / %s  (Peak %s | BSS %s)',
+    fmt_bytes(h_cur), fmt_bytes(h_sys), fmt_bytes(h_peak), fmt_bytes(bss_b)), 162, 86, T.text, 14)
+  ui.bar(36, 106, 568, 12, h_pct, (h_pct >= 80) and T.danger or ((h_pct >= 60) and T.warn or T.ok))
+
+  ui.label('LUA 5.4 VM GC', 36, 128, T.info, 14)
+  ui.label(string.format('%s  (%d%% of C Heap | Live Blocks: %d)',
+    fmt_bytes(l_b), l_pct, live_blk), 162, 128, T.text, 14)
+  ui.bar(36, 148, 568, 12, l_pct, T.diag)
+
+  local stk_col = (m.stack_ok == false or s_pct >= 85) and T.danger or ((s_pct >= 65) and T.warn or T.ok)
+  ui.label('UI TASK STACK', 36, 170, stk_col, 14)
+  ui.label(string.format('%s / %s peak  (%d%% | Canary: %s)',
+    fmt_bytes(s_used), fmt_bytes(s_tot), s_pct, (m.stack_ok == false) and 'WARN' or 'OK'), 162, 170, T.text, 14)
+  ui.bar(36, 190, 568, 12, s_pct, stk_col)
+
+  -- Bottom Card: K10D RTOS SDRAM Pools (2-column layout for all 7 active pools + GC/Alloc summary)
+  ui.box(24, 224, 592, 192, T.card, T.border, 6, 1)
+  ui.label(string.format('K10D RTOS SDRAM POOLS (%d active  |  Total: %s)',
+    m.rtos_pools or 0, fmt_bytes(rtot)), 36, 232, T.value, 14)
+
+  local pools = m.pools or {}
+  for i = 1, 7 do
+    local p = pools[i]
+    local col_i = (i - 1) % 2
+    local row_i = (i - 1) // 2
+    local px = 36 + col_i * 290
+    local py = 256 + row_i * 38
+    ui.box(px, py, 278, 32, T.card_alt, (p and p.id == 4) and T.diag or T.border, 4, 1)
+    if p then
+      ui.label(string.format('P%d %08X..%08X', p.id or i, p.start or 0, p.end_addr or 0),
+        px + 8, py + 8, (p.id == 4) and T.info or T.text, 14)
+      ui.label(fmt_bytes(p.size or 0), px + 206, py + 8, T.value, 14)
+    else
+      ui.label(string.format('P%d  (inactive)', i - 1), px + 8, py + 8, T.muted, 14)
+    end
+  end
+
+  -- Slot 8: Alloc/Free counters or live Lua GC freed banner
+  local sx, sy = 36 + 290, 256 + 3 * 38
+  ui.box(sx, sy, 278, 32, T.card_alt, (mem_gc_msg ~= '') and T.ok or T.border, 4, 1)
+  if mem_gc_msg ~= '' then
+    ui.label(mem_gc_msg, sx + 8, sy + 8, T.ok, 14)
+  else
+    ui.label(string.format('Allocs:%d  Frees:%d', m.heap_allocs or 0, m.heap_frees or 0), sx + 8, sy + 8, T.muted, 14)
+  end
+
+  chrome.footer('OK: Refresh  |  GREEN: Run Lua GC  |  LEFT: HW Diag  |  MENU: ' .. tr('back'))
   ui.render()
 end

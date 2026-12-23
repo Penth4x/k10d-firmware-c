@@ -40,7 +40,7 @@ local T = {
 -- i18n-ready string table (keyed by CameraSettingsStore 0xA9: 0=EN, 1=FR, 2=DE, 3=ES)
 local I18N = {
   [0] = {
-    rec = 'Rec Mode', play = 'Playback', setup = 'Set-up', custom = 'Custom Setting',
+    rec = 'Rec Mode', play = 'Playback', setup = 'Set-up', custom = 'Custom',
     info = 'STATUS', fn = 'Fn QUICK MENU', cancel = 'Cancel', ok = 'OK',
     back = 'Back', save = 'Save', format = 'Format', delete = 'Delete', reset = 'Reset',
     menu_hint = 'L/R: Tab   U/D: Select   OK/Dial: Change   MENU: Status',

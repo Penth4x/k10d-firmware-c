@@ -59,7 +59,7 @@ local function draw_preview()
   if last_shot_msg ~= '' and last_shot_ttl > 0 then
     ui.label(last_shot_msg, 16, 456, T.ok, 14)
   else
-    ui.label('Half-S:2x Loupe | L/R:Peak/Zeb | OK:Desq | GREEN:EV 0 | PRV/MENU:Exit', 16, 456, T.muted, 14)
+    ui.label('Half-S:2x | SHT:Shoot | L/R:Peak/Zeb | OK:Desq | G:EV0 | PRV:Exit', 16, 456, T.muted, 14)
   end
   ui.render()
 end

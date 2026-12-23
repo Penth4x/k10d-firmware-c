@@ -32,6 +32,7 @@ function on_draw()
   elseif screen == 'delete_photo' then draw_delete_photo()
   elseif screen == 'preview' then draw_preview()
   elseif screen == 'diag' then draw_diag()
+  elseif screen == 'mem_stats' then draw_mem_stats()
   elseif screen == 'datetime' then draw_datetime()
   elseif screen == 'world_time' then draw_world_time()
   elseif screen == 'format_sd' then draw_format_sd()
@@ -122,6 +123,18 @@ local function run_custom_action(act)
 end
 
 function on_input(ev)
+  if ev.power_off then
+    local bs = chrome.battery_status(false)
+    if bs.ok_write then
+      local ok = cam.settings_save()
+      last_shot_msg = ok and 'Power Off: Settings saved to NOR flash' or 'Power Off: Save failed'
+    else
+      last_shot_msg = 'Power Off: Low battery - NOR write skipped'
+    end
+    last_shot_ttl = 30
+    screen = 'info'; built_screen = nil; on_draw()
+    return
+  end
   if screen == 'splash' then
     screen = ev.menu and 'menu' or 'info'
     on_draw()
@@ -771,7 +784,22 @@ function on_input(ev)
     return
   end
   if screen == 'diag' then
+    if ev.right then mem_gc_msg = ''; screen = 'mem_stats'; on_draw(); return end
     if ev.menu or ev.info or ev.ok then screen = 'menu'; on_draw(); return end
+    return
+  end
+  if screen == 'mem_stats' then
+    if ev.left then screen = 'diag'; on_draw(); return end
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.green then
+      local before = (cam.mem_info().lua_bytes or 0)
+      collectgarbage('collect')
+      local after = (cam.mem_info().lua_bytes or 0)
+      local freed = math.max(0, before - after)
+      mem_gc_msg = 'GC freed ' .. fmt_bytes(freed)
+      on_draw(); return
+    end
+    if ev.ok then mem_gc_msg = ''; on_draw(); return end
     return
   end
 
@@ -887,8 +915,9 @@ function on_input(ev)
       sr_fl.idx = math.max(1, math.min(#sr_fl.list, raw_fl))
       sr_fl.msg = ''; screen = 'sr_focal'; on_draw(); return
     elseif act == 'preview' or act == 'lut' or act == 'm42' or act == 'about'
-        or act == 'diag' or act == 'af_points' or act == 'image_tone'
+        or act == 'diag' or act == 'mem_stats' or act == 'af_points' or act == 'image_tone'
         or act == 'aeb_cfg' or act == 'interval_cfg' then
+      if act == 'mem_stats' then mem_gc_msg = '' end
       screen = act; on_draw(); return
     elseif act == 'sd' then
       scan_sd_scripts(); sd_msg = ''; screen = 'sd'; on_draw(); return

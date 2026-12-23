@@ -58,6 +58,7 @@ local tabs = {
       { name = 'Reset All Settings',  action = 'reset_cfg',    vals = {'Factory Reset ->'}, idx = 1 },
       { name = 'SD Lua Scripts',      action = 'sd',           vals = {'Browse C:\\ ->'}, idx = 1 },
       { name = 'Hardware Diagnostics',action = 'diag',         vals = {'MMIO / Bus ->'}, idx = 1 },
+      { name = 'Memory Stats',        action = 'mem_stats',    vals = {'RAM / Pools ->'}, idx = 1 },
       { name = 'Firmware & About',    action = 'about',        vals = {'System Info ->'}, idx = 1 },
     }
   },
@@ -243,7 +244,7 @@ local function draw_about()
   local info_rows = {
     { 'Firmware',     'K10D PentH4X ' .. cam.fw_version() .. '  (LVGL 9.2 + Lua 5.4)' },
     { 'Architecture', 'Fujitsu FR60Lite (MB91683) + Milbeaut M-4 PRIME' },
-    { 'Memory',       string.format('Lua %d KB | Heap %d/%d KB | %d RTOS pools', m.lua_kb or 0, (m.heap_cur or 0) // 1024, (m.sys_heap_bytes or 0) // 1024, m.rtos_pools or 0) },
+    { 'Memory',       string.format('Lua %s | Heap %s / %s | %d pools', fmt_bytes(m.lua_bytes or 0), fmt_bytes(m.heap_cur or 0), fmt_bytes(m.sys_heap_bytes or 0), m.rtos_pools or 0) },
     { 'Storage (SD)', (sdi.total_kb or 0) > 0 and string.format('%s  %s free', sdi.label ~= '' and sdi.label or 'FAT', fmt_sd_pair(sdi.free_kb, sdi.total_kb)) or 'No SD Card' },
     { 'Shutter Count',string.format('%d actuations  |  Body Temp: %d C', hs.shutter_count or 0, hs.temp_c or 0) },
     { 'USB 2.0 HDC',  string.format('%s (%s)  |  Uptime: %d s', string.upper(us.mode or 'off'), us.configured and 'HOST' or 'WAIT', (cam.uptime_ms() or 0) // 1000) },
@@ -304,7 +305,10 @@ local function draw_menu()
     if not active then
       ui.box(x + 2, 16, 4, 38, tb.accent, tb.accent, 2, 0)
     end
-    ui.label(tr(tb.key), x + 12, 26, active and T.white or T.muted, 16)
+    local tlbl = tr(tb.key)
+    local tsz = (#tlbl > 9) and 14 or 16
+    local ty = (tsz == 14) and 28 or 26
+    ui.label(tlbl, x + (active and 10 or 12), ty, active and T.white or T.muted, tsz)
     if active and total_pages > 1 then
       ui.label(string.format('%d/%d', page, total_pages), x + w - 34, 28, T.white, 14)
     end
