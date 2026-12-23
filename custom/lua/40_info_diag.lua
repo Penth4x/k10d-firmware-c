@@ -217,6 +217,9 @@ local function draw_sd_browser()
   ui.render()
 end
 
+-- ---- Safe Read-Only Factory SWITCH TEST & NOR Backup State (1 table local) ----
+local hw_tools = { backup_msg = '', fdl_acc = 0, rdl_acc = 0, ret_scr = 'diag' }
+
 -- ---- Unified Hardware Telemetry Diagnostics ----
 local function draw_diag()
   chrome.begin()
@@ -248,14 +251,14 @@ local function draw_diag()
   ui.label(string.format('LensID: 0x%02X (%s)  |  Act: %d  |  Temp: %s  |  D2=%d',
     hs.lens_id or 0, ((hs.lens_id or 0) == 0) and 'M42' or 'K', hs.shutter_count or 0, temp_str, cam.setting_get(0xd2) or 0), 36, 288, T.value, 14)
 
-  ui.box(24, 324, 592, 92, T.card, T.border, 6, 1)
+  ui.box(24, 320, 592, 98, T.card, T.border, 6, 1)
   local usb_st = string.format('USB 2.0 HDC: %s (%s)  |  RX:%d TX:%d  |  REPL:%d',
     string.upper(us.mode or 'off'), us.configured and 'HOST' or 'WAIT', us.rx or 0, us.tx or 0, us.cdc_cmds or 0)
-  ui.label(usb_st, 36, 332, us.configured and T.ok or T.text, 14)
+  ui.label(usb_st, 36, 326, us.configured and T.ok or T.text, 14)
   local mem_st = string.format('MEM: Lua %dKB | Heap %d/%dKB (pool %dKB) | Stk:%s',
     mi.lua_kb or 0, (mi.heap_cur or 0) // 1024, (mi.heap_peak or 0) // 1024, (mi.sys_heap_bytes or 0) // 1024,
     (ih.stack_ok == false) and 'WARN' or 'OK')
-  ui.label(mem_st, 36, 358, T.info, 14)
+  ui.label(mem_st, 36, 348, T.info, 14)
   local rt = cam.rtc_table() or {}
   local sh = ih.stub_hits or 0
   local sc = ih.stub_callers or {}
@@ -263,9 +266,84 @@ local function draw_diag()
   local hlth_st = string.format('HEALTH: %s | RTC:%s(W%d) | %s | WD:%d DirCap:%d',
     ih.safe_mode and 'SAFE' or 'NORM', tostring(rt.hw_status or '?'), rt.hw_writes or 0,
     stub_str, ih.wd_timeouts or 0, ih.sd_dir_truncs or 0)
-  ui.label(hlth_st, 36, 384, ((ih.stuck_mask or 0) ~= 0 or (ih.wd_timeouts or 0) > 0 or (ih.sd_dir_truncs or 0) > 0 or rt.rtc_cleared or sh > 3) and T.warn or T.ok, 14)
+  ui.label(hlth_st, 36, 370, ((ih.stuck_mask or 0) ~= 0 or (ih.wd_timeouts or 0) > 0 or (ih.sd_dir_truncs or 0) > 0 or rt.rtc_cleared or sh > 3) and T.warn or T.ok, 14)
 
-  chrome.footer('RIGHT: Memory Stats  |  OK / MENU: Main Menu  |  INFO: Status')
+  if hw_tools.backup_msg ~= '' then
+    ui.label(hw_tools.backup_msg, 36, 394, T.value, 14)
+  else
+    ui.label('Press DOWN for safe read-only NOR/PER_UNIT backup to SD (144 KB).', 36, 394, T.muted, 14)
+  end
+
+  chrome.footer('LEFT: Switch Test | RIGHT: Memory | DOWN: Backup NOR | MENU: Back')
+  ui.render()
+end
+
+function hw_tools.draw_switch_test()
+  local sw = cam.switch_state and cam.switch_state() or {}
+  local mp = sw.mpin or 0
+  local mpb = ''
+  for b = 7, 0, -1 do mpb = mpb .. (((mp & (1 << b)) ~= 0) and '1' or '0') end
+  local l1 = 'PKT A: ' .. tostring(sw.raw or '00 00 00 00 00 00 00 00 00')
+  local l2 = string.format('MODE:0x%02X(%s)  TILT:%s(%X)  AFMD:%X  AFAR:%X  AEMD:%X',
+    sw.mode or 0, tostring(sw.mode_name or '?'), tostring(sw.tilt_dir or '?'), sw.tilt or 0,
+    sw.afmd or 0, sw.afarea or 0, sw.aemd or 0)
+  local l3 = string.format('MPIN:0x%02X (%s)  |  FDL:%+d  RDL:%+d  |  GPIO107:0x%02X',
+    mp, mpb, hw_tools.fdl_acc, hw_tools.rdl_acc, sw.gpio107 or 0)
+
+  local btns = {
+    { 'SWS',  sw.sws },    { 'SWR',   sw.swr },     { 'AF',    sw.afstart }, { 'GREEN', sw.green },   { 'AEL',   sw.ael },
+    { 'MENU', sw.menu },   { 'INFO',  sw.info },    { 'PLAY',  sw.disp },    { 'FN',    sw.fn },      { 'RAW',   sw.raw_btn },
+    { '4W-U', sw.u },      { '4W-D',  sw.d },       { '4W-L',  sw.l },       { '4W-R',  sw.r },       { '4W-OK', sw.ok },
+    { '+/-',  sw.xvav },   { 'ERASE', sw.erase },   { 'FLPOP', sw.flpop },   { 'AEB',   sw.aeb },     { 'PRV',   sw.prv },
+    { 'SR',   sw.sr },     { 'DOOR',  sw.door },    { 'CARD',  sw.carddet }, { 'AC-IN', sw.ac },      { 'VIDEO', sw.video_cable },
+  }
+
+  -- In-place LVGL widget reuse (avoids 8 Hz widget alloc/free churn on real silicon)
+  if built_screen == 'switch_test' and hw_tools.ui then
+    local u = hw_tools.ui
+    if u.l1_t ~= l1 then ui.set_text(u.l1, l1); u.l1_t = l1 end
+    if u.l2_t ~= l2 then ui.set_text(u.l2, l2); u.l2_t = l2 end
+    if u.l3_t ~= l3 then ui.set_text(u.l3, l3); u.l3_t = l3 end
+    for idx, b in ipairs(btns) do
+      local on = b[2] and true or false
+      local c = u.cells[idx]
+      if c.on ~= on then
+        c.on = on
+        ui.set_box(c.box, on and T.sel_bg or T.card, on and T.sel_bd or T.border, on and 2 or 1)
+        ui.set_color(c.nm, on and T.sel_fg or T.muted)
+        ui.set_text(c.st, on and 'ON' or '--')
+        ui.set_color(c.st, on and T.white or T.dim)
+      end
+    end
+    ui.render()
+    return
+  end
+
+  chrome.begin()
+  chrome.header('SWITCH TEST (READ-ONLY)', 'MODE: ' .. tostring(sw.mode_name or '?'), T.diag, T.value)
+  chrome.body(T.diag)
+
+  ui.box(24, 74, 592, 74, T.card, T.border_hi, 6, 1)
+  local u = { cells = {}, l1_t = l1, l2_t = l2, l3_t = l3 }
+  u.l1 = ui.label(l1, 36, 82, T.info, 14)
+  u.l2 = ui.label(l2, 36, 104, T.text, 14)
+  u.l3 = ui.label(l3, 36, 126, T.value, 14)
+
+  for idx, b in ipairs(btns) do
+    local col = (idx - 1) % 5
+    local row = (idx - 1) // 5
+    local x = 24 + col * 120
+    local y = 158 + row * 50
+    local on = b[2] and true or false
+    local bx = ui.box(x, y, 112, 42, on and T.sel_bg or T.card, on and T.sel_bd or T.border, 5, on and 2 or 1)
+    local nm = ui.label(b[1], x + 12, y + 12, on and T.sel_fg or T.muted, 16)
+    local st = ui.label(on and 'ON' or '--', x + 76, y + 13, on and T.white or T.dim, 14)
+    u.cells[idx] = { box = bx, nm = nm, st = st, on = on }
+  end
+
+  chrome.footer('Press any button/lever/dial  |  GREEN: Zero Dials  |  MENU: Exit')
+  hw_tools.ui = u
+  built_screen = 'switch_test'
   ui.render()
 end
 

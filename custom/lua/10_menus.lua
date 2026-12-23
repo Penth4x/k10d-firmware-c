@@ -59,6 +59,7 @@ local tabs = {
       { name = 'Reset All Settings',  action = 'reset_cfg',    vals = {'Factory Reset ->'}, idx = 1 },
       { name = 'SD Lua Scripts',      action = 'sd',           vals = {'Browse C:\\ ->'}, idx = 1 },
       { name = 'Hardware Diagnostics',action = 'diag',         vals = {'MMIO / Bus ->'}, idx = 1 },
+      { name = 'Switch Test',         action = 'switch_test',  vals = {'Live Keys ->'}, idx = 1 },
       { name = 'Memory Stats',        action = 'mem_stats',    vals = {'RAM / Pools ->'}, idx = 1 },
       { name = 'Firmware & About',    action = 'about',        vals = {'System Info ->'}, idx = 1 },
     }
@@ -346,7 +347,8 @@ local function draw_world_time()
   local hc      = cam.world_city_info(hc_i)
   local dc      = cam.world_city_info(dc_i)
   local ac      = dest_on and dc or hc
-  local adst    = dest_on and ddst or hdst
+  local adst    = hdst
+  if dest_on then adst = ddst end
   local badge   = string.format('%s %s', ac.name, world_state.fmt_utc(ac.utc_sec, adst))
   chrome.header('WORLD TIME', badge, T.setup, T.info)
   chrome.body(T.setup)

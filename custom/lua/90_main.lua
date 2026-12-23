@@ -32,6 +32,7 @@ function on_draw()
   elseif screen == 'delete_photo' then draw_delete_photo()
   elseif screen == 'preview' then draw_preview()
   elseif screen == 'diag' then draw_diag()
+  elseif screen == 'switch_test' then hw_tools.draw_switch_test()
   elseif screen == 'mem_stats' then draw_mem_stats()
   elseif screen == 'datetime' then draw_datetime()
   elseif screen == 'world_time' then draw_world_time()
@@ -65,6 +66,12 @@ function on_tick()
     idle_ticks = 0
   end
   if not cam.lcd_is_on() then return end
+
+  -- Live refresh for read-only Switch Test screen so levers/doors/lens pins update immediately
+  if screen == 'switch_test' then
+    hw_tools.draw_switch_test()
+    return
+  end
 
   -- Auto-clear transient capture toast banner after ~3 seconds
   if last_shot_ttl > 0 then
@@ -634,8 +641,13 @@ function on_input(ev)
     if ev.left or ev.right then dust_confirm = not dust_confirm; on_draw(); return end
     if ev.ok then
       if not dust_confirm then screen = 'menu'; on_draw(); return end
-      cam.sync_companion()
-      dust_msg = 'SR Dust Removal cycle complete (' .. cam.rtc_now() .. ')'
+      local bs = chrome.battery_status(true)
+      if not bs.ok_write then
+        dust_msg = 'Refused: battery too low for sensor shake!'
+        dust_confirm = false; on_draw(); return
+      end
+      local ok = cam.dust_removal and cam.dust_removal()
+      dust_msg = ok and ('SR Dust Removal complete (' .. cam.rtc_now() .. ')') or 'SR Dust Removal failed (Companion NAK)'
       dust_confirm = false; on_draw(); return
     end
     return
@@ -866,9 +878,35 @@ function on_input(ev)
     return
   end
   if screen == 'diag' then
+    if ev.left  then hw_tools.ret_scr = 'diag'; screen = 'switch_test'; on_draw(); return end
     if ev.right then mem_gc_msg = ''; screen = 'mem_stats'; on_draw(); return end
-    if ev.menu or ev.info or ev.ok then screen = 'menu'; on_draw(); return end
+    if ev.down  then
+      local bs = chrome.battery_status(true)
+      local sdi = cam.sd_info()
+      if not bs.ok_write then
+        hw_tools.backup_msg = 'Backup refused: low battery!'
+      elseif sdi and sdi.write_protected then
+        hw_tools.backup_msg = 'Backup refused: SD write-protected!'
+      else
+        local ok, res = cam.backup_per_unit()
+        if ok and type(res) == 'table' then
+          hw_tools.backup_msg = string.format('NOR Backup OK: %dKB (PU1:%08X PU2:%08X)',
+            (res.total_bytes or 0) // 1024, res.crc_pu1 or 0, res.crc_pu2 or 0)
+        else
+          hw_tools.backup_msg = 'Backup ERR: ' .. tostring(res)
+        end
+      end
+      on_draw(); return
+    end
+    if ev.menu or ev.info or ev.ok then hw_tools.backup_msg = ''; screen = 'menu'; on_draw(); return end
     return
+  end
+  if screen == 'switch_test' then
+    if ev.menu then screen = hw_tools.ret_scr or 'diag'; on_draw(); return end
+    if ev.green then hw_tools.fdl_acc = 0; hw_tools.rdl_acc = 0 end
+    if ev.front_dial and ev.front_dial ~= 0 then hw_tools.fdl_acc = hw_tools.fdl_acc + ev.front_dial end
+    if ev.rear_dial and ev.rear_dial ~= 0 then hw_tools.rdl_acc = hw_tools.rdl_acc + ev.rear_dial end
+    on_draw(); return
   end
   if screen == 'mem_stats' then
     if ev.left then screen = 'diag'; on_draw(); return end
@@ -996,10 +1034,13 @@ function on_input(ev)
       local raw_fl = (cam.setting_get(0x60) or 13) + 1
       sr_fl.idx = math.max(1, math.min(#sr_fl.list, raw_fl))
       sr_fl.msg = ''; screen = 'sr_focal'; on_draw(); return
+    elseif act == 'switch_test' then
+      hw_tools.ret_scr = 'menu'; screen = 'switch_test'; on_draw(); return
     elseif act == 'preview' or act == 'lut' or act == 'm42' or act == 'about'
         or act == 'diag' or act == 'mem_stats' or act == 'af_points' or act == 'image_tone'
         or act == 'aeb_cfg' or act == 'interval_cfg' then
       if act == 'mem_stats' then mem_gc_msg = '' end
+      if act == 'diag' then hw_tools.backup_msg = '' end
       if act == 'm42' then m42_cfg.row = m42_idx end
       screen = act; on_draw(); return
     elseif act == 'sd' then

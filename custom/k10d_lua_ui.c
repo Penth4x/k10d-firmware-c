@@ -52,6 +52,8 @@ extern uint32_t      nv_settings_subsystem_get_instance(void);
 extern uint32_t      nv_settings_mgr_save_block0(void *mgr);
 extern uint32_t      nv_settings_mgr_save_block1(void *mgr);
 extern uint32_t      cpucom_cam_ctrl_mgr_instance(void);
+extern int           init_and_start_timer_object(int aux_ctrl);
+extern int           cpucom_button_status_get_field(void *self, int field_idx);
 extern int           cpucom_cam_ctrl_disp06_settings(void *cam_ctrl, int store);
 extern int           cpucom_cam_ctrl_disp1f_02_payload(void *cam_ctrl, uint32_t iso_val, int mode_flag);
 extern int           cpucom_cam_ctrl_disp1f_10_11(void *cam_ctrl, uint16_t min_iso, uint16_t max_iso, int mode_flag);
@@ -2552,23 +2554,35 @@ static void k10d_rtc_boot_sync(void) {
         return;
     }
     k10d_date_t d;
-    memset(&d, 0, sizeof(d));
-    calendar_date_new(&d, 2006U, 1U, 1U, 0U, 0U, 0U, 0U);
-    int hw_ok = rtc_clock_hw_write_time(clk, (uint16_t *)&d);
-    /* Inspect RtcI2cDriver.rx_buf[16] (+0x24, static-asserted in serial_baud_eeprom_drivers.h)
-     * to reject unmodeled QEMU RAM echo (all 0x65 / 0x00 / 0xff) and malformed BCD bytes. */
-    const uint8_t *rx = (const uint8_t *)rtc_hw + 0x24U;
-    int all_same = 1;
-    for (int i = 1; i < 16; i++) {
-        if (rx[i] != rx[0]) { all_same = 0; break; }
-    }
-    int emu_echo = all_same && (rx[0] == 0x65U || rx[0] == 0x00U || rx[0] == 0xffU);
-    int bcd_ok = k10d_bcd_in_range(rx[2], 0U, 59U) &&
+    int hw_ok = 0;
+    int emu_echo = 0;
+    int bcd_ok = 0;
+    /* Retry up to 3x on transient I2C bus NAK/noise before declaring RTC cleared */
+    for (int attempt = 0; attempt < 3; attempt++) {
+        memset(&d, 0, sizeof(d));
+        calendar_date_new(&d, 2006U, 1U, 1U, 0U, 0U, 0U, 0U);
+        hw_ok = rtc_clock_hw_write_time(clk, (uint16_t *)&d);
+        /* Inspect RtcI2cDriver.rx_buf[16] (+0x24, static-asserted in serial_baud_eeprom_drivers.h)
+         * to reject unmodeled QEMU RAM echo (all 0x65 / 0x00 / 0xff) and malformed BCD bytes. */
+        const uint8_t *rx = (const uint8_t *)rtc_hw + 0x24U;
+        int all_same = 1;
+        for (int i = 1; i < 16; i++) {
+            if (rx[i] != rx[0]) { all_same = 0; break; }
+        }
+        emu_echo = all_same && (rx[0] == 0x65U || rx[0] == 0x00U || rx[0] == 0xffU);
+        bcd_ok = k10d_bcd_in_range(rx[2], 0U, 59U) &&
                  k10d_bcd_in_range(rx[3], 0U, 59U) &&
                  k10d_bcd_in_range(rx[4], 0U, 23U) &&
                  k10d_bcd_in_range(rx[6], 1U, 31U) &&
                  k10d_bcd_in_range((uint8_t)(rx[7] & 0x1fU), 1U, 12U) &&
                  k10d_bcd_in_range(rx[8], 6U, 99U);
+        if ((hw_ok != 0 && !emu_echo && bcd_ok && d.year >= 2006U && d.year <= 2099U) || emu_echo) {
+            break;
+        }
+        if (attempt < 2) {
+            check_kernel_call_success_10459fea(10U);
+        }
+    }
 
     if (hw_ok != 0 && !emu_echo && bcd_ok && d.year >= 2006U && d.year <= 2099U) {
         rtc_clock_set_local_time(clk, &d);
@@ -2695,13 +2709,20 @@ static int l_cam_rtc_set(lua_State *L) {
 }
 
 /* Re-write active local time to physical Ricoh R2025S after any World Time / DST change
- * (matches stock read_setting_and_send_packet.c so reboot recovers the same UTC unix time). */
+ * (matches stock read_setting_and_send_packet.c so reboot recovers the same UTC unix time).
+ * Guard: while g_rtc_cleared != 0 (e.g. during Initial Setup Step 2 after a boot I2C failure),
+ * suppress hardware writes so we never overwrite a valid chip with the 2006 fallback time! */
 static int l_cam_rtc_hw_sync(lua_State *L) {
     uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
     void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
     if (!clk) {
         lua_pushboolean(L, 0);
         return 1;
+    }
+    if (g_rtc_cleared != 0U) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "rtc_cleared_deferred");
+        return 2;
     }
     k10d_date_t d;
     memset(&d, 0, sizeof(d));
@@ -2801,6 +2822,202 @@ static int l_cam_ev_index_to_code(lua_State *L) {
     uint32_t idx = (uint32_t)luaL_checkinteger(L, 1);
     lua_pushinteger(L, (lua_Integer)ev_map_index_to_code_value(0U, idx));
     return 1;
+}
+
+/* Real stock SR Dust Removal command: calls init_and_start_timer_object(CpucomCamCtrlMgr.aux_ctrl)
+ * which sends CPUCOM control command 0x7f to the Companion MCU (exact path of stock ura4_menu.c:75
+ * and Set-up -> Dust Removal). */
+static int l_cam_dust_removal(lua_State *L) {
+    uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
+    void *aux = mgr ? *(void **)(uintptr_t)(mgr + 8U) : NULL;
+    if (!aux) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    int ok = init_and_start_timer_object((int)(uintptr_t)aux);
+    lua_pushboolean(L, ok != 0);
+    return 1;
+}
+
+static const char *k10d_mode_dial_name(int v) {
+    switch (v) {
+        case 0x06: return "Av";
+        case 0x08: return "P";
+        case 0x0a: return "Green";
+        case 0x0c: return "Sv";
+        case 0x0e: return "Tv";
+        case 0x12: return "USER";
+        case 0x16: return "TAv";
+        case 0x18: return "X";
+        case 0x1c: return "B";
+        case 0x1e: return "M";
+        default:   return "?";
+    }
+}
+
+/* Safe read-only factory SWITCH TEST telemetry: decodes every physical K10D button, lever,
+ * mode dial, tilt sensor, SD door, AC detect, lens mount pins (MPIN), and GPIO 0x50000107. */
+static int l_cam_switch_state(lua_State *L) {
+    lua_newtable(L);
+    void *st = get_status_channel();
+    k10d_btn_pkt_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    cpucom_button_status_new(&pkt);
+    if (st) cpucom_status_get_pkt_a(st, &pkt);
+
+    char raw_hex[32];
+    snprintf(raw_hex, sizeof(raw_hex), "%02X %02X %02X %02X %02X %02X %02X %02X %02X",
+             pkt.data[0], pkt.data[1], pkt.data[2], pkt.data[3], pkt.data[4],
+             pkt.data[5], pkt.data[6], pkt.data[7], pkt.data[8]);
+    lua_pushstring(L, raw_hex); lua_setfield(L, -2, "raw");
+
+    /* Active-low physical buttons / switches (exact stock Packet A table @ 0x105a686c / key_check_screen.c) */
+    lua_pushboolean(L, (pkt.data[0] & 0x01U) == 0U); lua_setfield(L, -2, "sws");
+    lua_pushboolean(L, (pkt.data[0] & 0x02U) == 0U); lua_setfield(L, -2, "swr");
+    lua_pushboolean(L, (pkt.data[0] & 0x04U) != 0U); lua_setfield(L, -2, "pwr_off");
+    lua_pushboolean(L, (pkt.data[0] & 0x08U) == 0U); lua_setfield(L, -2, "afstart");
+    lua_pushboolean(L, (pkt.data[0] & 0x20U) == 0U); lua_setfield(L, -2, "carddet");
+    lua_pushboolean(L, (pkt.data[2] & 0x01U) == 0U); lua_setfield(L, -2, "ael");
+    lua_pushboolean(L, (pkt.data[2] & 0x02U) == 0U); lua_setfield(L, -2, "green");
+    lua_pushboolean(L, (pkt.data[2] & 0x04U) == 0U); lua_setfield(L, -2, "prv");
+    lua_pushboolean(L, (pkt.data[2] & 0x08U) == 0U); lua_setfield(L, -2, "door");
+    lua_pushboolean(L, (pkt.data[2] & 0x10U) == 0U); lua_setfield(L, -2, "info");
+    lua_pushboolean(L, (pkt.data[2] & 0x20U) == 0U); lua_setfield(L, -2, "disp");
+    lua_pushboolean(L, (pkt.data[2] & 0x80U) == 0U); lua_setfield(L, -2, "xvav");
+    lua_pushboolean(L, (pkt.data[3] & 0x01U) == 0U); lua_setfield(L, -2, "r");
+    lua_pushboolean(L, (pkt.data[3] & 0x02U) == 0U); lua_setfield(L, -2, "l");
+    lua_pushboolean(L, (pkt.data[3] & 0x04U) == 0U); lua_setfield(L, -2, "d");
+    lua_pushboolean(L, (pkt.data[3] & 0x08U) == 0U); lua_setfield(L, -2, "u");
+    lua_pushboolean(L, (pkt.data[3] & 0x10U) == 0U); lua_setfield(L, -2, "ok");
+    lua_pushboolean(L, (pkt.data[3] & 0x80U) == 0U); lua_setfield(L, -2, "menu");
+    lua_pushboolean(L, (pkt.data[4] & 0x01U) == 0U); lua_setfield(L, -2, "flpop");
+    lua_pushboolean(L, (pkt.data[4] & 0x80U) == 0U); lua_setfield(L, -2, "aeb");
+    lua_pushboolean(L, (pkt.data[5] & 0x01U) == 0U); lua_setfield(L, -2, "raw_btn");
+    lua_pushboolean(L, (pkt.data[5] & 0x04U) == 0U); lua_setfield(L, -2, "sr");
+    lua_pushboolean(L, (pkt.data[5] & 0x08U) == 0U); lua_setfield(L, -2, "fn");
+    lua_pushboolean(L, (pkt.data[5] & 0x40U) == 0U); lua_setfield(L, -2, "erase");
+    lua_pushboolean(L, (pkt.data[6] & 0x10U) != 0U); lua_setfield(L, -2, "ac");
+
+    /* Multi-bit levers, mode dial, tilt, e-dials via stock cpucom_button_status_get_field() */
+    int mode_val   = cpucom_button_status_get_field(&pkt, 25);
+    int tilt_raw   = cpucom_button_status_get_field(&pkt, 7);
+    int tilt_dir   = cpucom_button_status_get_field(&pkt, 8);
+    int aemd       = cpucom_button_status_get_field(&pkt, 26);
+    int afmd       = cpucom_button_status_get_field(&pkt, 32);
+    int afarea     = cpucom_button_status_get_field(&pkt, 22);
+    static const char *const k_tilt_dirs[4] = { "U", "D", "R", "L" };
+    lua_pushinteger(L, mode_val);                                         lua_setfield(L, -2, "mode");
+    lua_pushstring(L, k10d_mode_dial_name(mode_val));                     lua_setfield(L, -2, "mode_name");
+    lua_pushinteger(L, tilt_raw);                                         lua_setfield(L, -2, "tilt");
+    lua_pushstring(L, (tilt_dir >= 0 && tilt_dir < 4) ? k_tilt_dirs[tilt_dir] : "?");
+    lua_setfield(L, -2, "tilt_dir");
+    lua_pushinteger(L, aemd);                                             lua_setfield(L, -2, "aemd");
+    lua_pushinteger(L, afmd);                                             lua_setfield(L, -2, "afmd");
+    lua_pushinteger(L, afarea);                                           lua_setfield(L, -2, "afarea");
+    lua_pushinteger(L, (int)(int8_t)pkt.data[7]);                         lua_setfield(L, -2, "fdl");
+    lua_pushinteger(L, (int)(int8_t)pkt.data[8]);                         lua_setfield(L, -2, "rdl");
+
+    /* Lens mount pins (MPIN 8-bit contact mask from CpucomLensInfo field 9) */
+    int mpin = 0;
+    if (st) {
+        struct { uint32_t vt; uint8_t d[72]; } ln;
+        memset(&ln, 0, sizeof(ln));
+        cpucom_lens_info_new(&ln);
+        cpucom_status_get_pkt_fh(st, &ln);
+        mpin = cpucom_lens_info_get_field(&ln, 9) & 0xff;
+    }
+    lua_pushinteger(L, mpin); lua_setfield(L, -2, "mpin");
+
+    /* Read-only Main-CPU GPIO port 0x50000107 (bit 0x20 = video-out cable detect, active-low) */
+    uint8_t gpio107 = *(const volatile uint8_t *)(uintptr_t)0x50000107U;
+    lua_pushinteger(L, (int)gpio107);             lua_setfield(L, -2, "gpio107");
+    lua_pushboolean(L, (gpio107 & 0x20U) == 0U);  lua_setfield(L, -2, "video_cable");
+    return 1;
+}
+
+static uint32_t k10d_crc32_update(uint32_t crc, const uint8_t *buf, uint32_t len) {
+    crc = ~crc;
+    for (uint32_t i = 0U; i < len; i++) {
+        crc ^= (uint32_t)buf[i];
+        for (int b = 0; b < 8; b++) {
+            crc = (crc & 1U) ? ((crc >> 1) ^ 0xEDB88320U) : (crc >> 1);
+        }
+    }
+    return ~crc;
+}
+
+/* Safe 100% READ-ONLY NOR flash backup to SD: copies unique camera calibration (PER_UNIT #1/#2),
+ * NV settings block, and boot block through a 4 KB SDRAM bounce buffer with CRC32 verification.
+ * Performs ZERO NOR flash or EEPROM writes! */
+static int k10d_backup_nor_region(void *sd_fs, const char *path, uint32_t nor_addr,
+                                  uint32_t total_len, uint8_t *bounce, uint32_t *crc_out) {
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
+    uint32_t crc = 0U;
+    uint32_t off = 0U;
+    int ok = 1;
+    while (off < total_len) {
+        uint32_t chunk = total_len - off;
+        if (chunk > 4096U) chunk = 4096U;
+        const volatile uint8_t *src = (const volatile uint8_t *)(uintptr_t)(nor_addr + off);
+        for (uint32_t i = 0U; i < chunk; i++) bounce[i] = src[i];
+        crc = k10d_crc32_update(crc, bounce, chunk);
+        if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)bounce, chunk) == 0U) {
+            ok = 0;
+            break;
+        }
+        off += chunk;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (crc_out) *crc_out = crc;
+    return ok;
+}
+
+static int l_cam_backup_per_unit(lua_State *L) {
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "SDFS unavailable");
+        return 2;
+    }
+    ensure_sd_mounted(sd_fs);
+    if (!sdfs_locked_is_mounted(sd_fs, "C")) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "No SD card mounted");
+        return 2;
+    }
+    if (sd_is_write_protected(sd_fs)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "SD card is write-protected");
+        return 2;
+    }
+    uint8_t *bounce = (uint8_t *)malloc(4096U);
+    if (!bounce) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "Out of memory");
+        return 2;
+    }
+    set_sd_activity_led(1);
+    uint32_t c_pu1 = 0U, c_pu2 = 0U, c_nv = 0U, c_boot = 0U;
+    int ok = k10d_backup_nor_region(sd_fs, "C:\\PER_UNIT.BIN", 0x10006000U, 0x2000U, bounce, &c_pu1) &&
+             k10d_backup_nor_region(sd_fs, "C:\\PER_UNI2.BIN", 0x107e0000U, 0x10000U, bounce, &c_pu2) &&
+             k10d_backup_nor_region(sd_fs, "C:\\NV_SAVE.BIN",  0x10004000U, 0x2000U, bounce, &c_nv) &&
+             k10d_backup_nor_region(sd_fs, "C:\\BOOTBLK.BIN",  0x100f0000U, 0x10000U, bounce, &c_boot);
+    set_sd_activity_led(0);
+    free(bounce);
+    if (!ok) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "SD write failed");
+        return 2;
+    }
+    lua_pushboolean(L, 1);
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)(0x2000U + 0x10000U + 0x2000U + 0x10000U)); lua_setfield(L, -2, "total_bytes");
+    lua_pushinteger(L, (lua_Integer)c_pu1);  lua_setfield(L, -2, "crc_pu1");
+    lua_pushinteger(L, (lua_Integer)c_pu2);  lua_setfield(L, -2, "crc_pu2");
+    lua_pushinteger(L, (lua_Integer)c_nv);   lua_setfield(L, -2, "crc_nv");
+    lua_pushinteger(L, (lua_Integer)c_boot); lua_setfield(L, -2, "crc_boot");
+    return 2;
 }
 
 static int l_cam_battery(lua_State *L) {
@@ -3414,6 +3631,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"rtc_hw_sync",       l_cam_rtc_hw_sync},
     {"rtc_time_for_city", l_cam_rtc_time_for_city},
     {"world_city_info",   l_cam_world_city_info},
+    {"dust_removal",      l_cam_dust_removal},
+    {"switch_state",      l_cam_switch_state},
+    {"backup_per_unit",   l_cam_backup_per_unit},
     {"uptime_ms",         l_cam_uptime_ms},
     {"calendar_days_in_month", l_cam_calendar_days_in_month},
     {"calendar_is_leap",  l_cam_calendar_is_leap},
