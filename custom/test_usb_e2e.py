@@ -39,8 +39,8 @@ MSG_BULK_IN   = 0x83
 MSG_INT_IN    = 0x84
 MSG_STALL     = 0x85
 
-QEMU = "/home/memorai/qemu-frn-usb/build/qemu-system-frn"
-FW   = "/home/memorai/k10d-worktrees/lvgl-lua-poc/custom-out/k10d_custom_lvgl_lua.BIN"
+QEMU = os.environ.get("K10D_QEMU", "/home/memorai/qemu-frn-usb/build/qemu-system-frn")
+FW   = os.environ.get("K10D_FW", "/home/memorai/k10d-worktrees/lvgl-lua-poc/custom-out/k10d_custom_lvgl_lua.BIN")
 
 
 class UsbHost:
@@ -171,6 +171,8 @@ def main():
                FRN_SD=sd_path,
                FRN_COMPANION="1",
                FRN_CAP_MODEL="1")
+    print(f"[e2e] qemu={QEMU}", flush=True)
+    print(f"[e2e] fw={FW}", flush=True)
     qemu = subprocess.Popen(
         [QEMU, "-M", "k10d", "-display", "none", "-bios", FW],
         env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE
@@ -218,7 +220,7 @@ def main():
             ('local ih=cam.input_health(); local cs=ih.stub_callers or {}; print("STUB_OK", ih.stub_hits, string.format("0x%08x,0x%08x,0x%08x", cs[1] or 0, cs[2] or 0, cs[3] or 0))\n', "STUB_OK\t3\t0x100080c2,0x100080c2,0x100080c2"),
             ('local sw=cam.switch_state(); local ok,b=cam.backup_per_unit(); local dk=cam.dust_removal(); print("SLICE3_OK", type(sw.raw)=="string", #sw.raw==26, sw.mpin~=nil, ok, b and b.total_bytes or 0, b and b.verified, b and b.crc_pu1~=0, type(dk)=="boolean", cam.input_health().stub_hits)\n', "SLICE3_OK\ttrue\ttrue\ttrue\ttrue\t147456\ttrue\ttrue\ttrue\t3"),
             ('local c=0; local oc=ui.clear; ui.clear=function() c=c+1; return oc() end; ui_goto("world_time"); c=0; on_input({down=true}); on_input({right=true}); ui.clear=oc; print("SLICE4_UI", c)\n', "SLICE4_UI\t0"),
-            ('local osd=cam.sd_info; cam.sd_info=function() return {mounted=false} end; local ok,_,_,_,_,e=capture_single_frame(0); cam.sd_info=osd; print("SLICE4_SD", ok, e)\n', "SLICE4_SD\tfalse\tNo SD card inserted"),
+            ('local osd=cam.sd_info; cam.sd_info=function() return {mounted=false} end; local ok,_,_,_,_,e=capture_single_frame(0); cam.sd_info=osd; print("SLICE4_SD_NEG", ok, e)\n', "SLICE4_SD_NEG\tfalse\tNo SD card inserted"),
             ('local af=cam.af_info(); local ln=cam.lens_info(); local sb=cam.strobe_info(); local sr=cam.sr_info(); local sd=cam.sd_info(); print("HW_OK", af.pint_um~=nil, af.pint_shift_um~=nil, #ln.fields, #sb.fields, #sr.fields, sd.mounted, sd.total_kb>0, sd.label)\n', "HW_OK\ttrue\ttrue\t12\t12\t10\ttrue\ttrue\tPENTH4X"),
             ('cam.setting_set(0x52, 2); local sv=cam.settings_save(); local sy=cam.sync_companion(); print("CFG_OK", cam.setting_get(0x52), sv, sy)\n', "CFG_OK\t2\ttrue\ttrue"),
             ('local ok,p,sz,w,h=cam.capture_jpeg({iso=400,exp_num=1,exp_den=500,fnum_x10=28,focal_mm=58,desc="E2E_TEST"}); local ex=cam.jpeg_exif(p); local dok,dsz,dh,dex=cam.load_jpeg_layer_a(p); print("CAP_OK", ok, p, sz>1000, w, h, ex.model, ex.iso, dok, #cam.list_dcim()>=1)\n', "CAP_OK\ttrue\tC:\\DCIM\\100PENTX\\IMGP0001.JPG\ttrue\t1824\t1216\tPENTAX K10D\t400\ttrue\ttrue"),

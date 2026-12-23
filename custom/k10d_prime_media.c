@@ -141,6 +141,79 @@ static void load_jpeg_quant_tables(uint8_t quality_idx) {
     }
 }
 
+/* Load all 4 standard Annex K JPEG Huffman tables + component table selectors into
+ * Milbeaut M-4 PRIME JPEG core (matching stock initialize_white_balance_tables @ 0x105007ea
+ * and prime_jpeg_core_104536e2 @ 0x104536e2 slots 4..11). */
+static void load_jpeg_huffman_tables(void) {
+    static const uint8_t dc_luma_bits[16] = {
+        0, 1, 5, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0
+    };
+    static const uint8_t dc_luma_vals[12] = {
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+    };
+    static const uint8_t ac_luma_bits[16] = {
+        0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 0x7d
+    };
+    static const uint8_t dc_chroma_bits[16] = {
+        0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0
+    };
+    static const uint8_t ac_chroma_bits[16] = {
+        0, 2, 1, 2, 4, 4, 3, 4, 7, 5, 4, 4, 0, 1, 2, 0x77
+    };
+    for (uint32_t i = 0; i < 16U; i++) {
+        mmio_wr8(0x40030200U + i, dc_luma_bits[i]);
+        mmio_wr8(0x40030220U + i, ac_luma_bits[i]);
+        mmio_wr8(0x40030300U + i, dc_chroma_bits[i]);
+        mmio_wr8(0x40030320U + i, ac_chroma_bits[i]);
+    }
+    for (uint32_t i = 0; i < 12U; i++) {
+        mmio_wr8(0x40030210U + i, dc_luma_vals[i]);
+        mmio_wr8(0x40030310U + i, dc_luma_vals[i]);
+    }
+    /* Stock ROM standard Annex K AC Huffman value tables (162 bytes each):
+     * 0x105d4afe = AC Luma values, 0x105d4bce = AC Chroma values. */
+    const uint8_t *rom_ac_luma   = (const uint8_t *)(uintptr_t)0x105d4afeU;
+    const uint8_t *rom_ac_chroma = (const uint8_t *)(uintptr_t)0x105d4bceU;
+    for (uint32_t i = 0; i < 162U; i++) {
+        mmio_wr8(0x40030230U + i, rom_ac_luma[i]);
+        mmio_wr8(0x40030330U + i, rom_ac_chroma[i]);
+    }
+    /* Component table selection matching prime_jpeg_core_104534d2/350a/3546(0, 1, 1, 1) */
+    mmio_wr8(0x40030003U, 0x54U); /* Quant table select: Y->0, Cb->1, Cr->1, comp3->1 */
+    mmio_wr8(0x40030004U, 0xfcU); /* Huffman DC/AC select: Y->0/0, Cb->1/1, Cr->1/1 */
+}
+
+/* Milbeaut M-4 PRIME JPEG Interface (0x40030400) soft-reset & enable handshake,
+ * matching stock configure_sensor_readout_params_10500602 @ 0x10500602 and
+ * configure_and_start_sensor_readout @ 0x1050133c. */
+static void prime_jpeg_if_prepare(int is_encode) {
+    /* Pulse bit 13 reset (prime_jpeg_if_10453156 @ 0x10453156) */
+    mmio_wr16(0x40030400U, 0x2000U);
+    mmio_wr16(0x40030400U, 0x0000U);
+    for (uint32_t i = 0; i < 4096U; i++) {
+        if ((mmio_rd16(0x40030400U) & 0x2000U) == 0U) break;
+    }
+    /* Enable bit 14 and wait for hardware ready bit 15 (0xc000, prime_jpeg_if_1045312e) */
+    mmio_wr16(0x40030400U, 0x4000U);
+    for (uint32_t i = 0; i < 4096U; i++) {
+        if ((mmio_rd16(0x40030400U) & 0xc000U) == 0xc000U) break;
+    }
+    /* Direction bit 12 (prime_jpeg_if_104531a2 @ 0x104531a2): 0=encode, 1=decode */
+    uint16_t cur = mmio_rd16(0x40030400U) & 0xe83fU;
+    if (!is_encode) cur |= 0x1000U;
+    mmio_wr16(0x40030400U, cur);
+}
+
+/* Clean PRIME JPEG DMA + Core + IF teardown (matching stock toggle_pointer_field_flags @ 0x105004a4) */
+static void prime_jpeg_teardown(void) {
+    mmio_wr16(0x40030f00U, mmio_rd16(0x40030f00U) & 0x03fdU);
+    mmio_wr16(0x40030f20U, mmio_rd16(0x40030f20U) & 0x000fU);
+    mmio_wr8(0x40030001U, 0x80U);
+    mmio_wr16(0x40030400U, mmio_rd16(0x40030400U) & 0x383fU);
+    mmio_wr16(0x40030400U, 0x2000U);
+    mmio_wr16(0x40030400U, 0x0000U);
+}
+
 static uint8_t g_layer_a_has_orig = 0U;
 
 void k10d_layer_a_snapshot_orig(void) {
@@ -626,25 +699,37 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
 
     uint8_t sub = info.subsampling & 0x07U;
+    /* Stock Milbeaut M-4 JPEG decode sequence (init_object_and_dispatch_mode @ 0x10501252
+     * + configure_and_start_sensor_readout @ 0x1050133c): DMA off -> masked 30-bit addrs ->
+     * IF reset/enable (0x40030400) -> core reset -> DMA enable (0x40030f00/0f20) -> start. */
+    mmio_wr16(0x40030f00U, 0x0001U);    /* DMA disabled, bit 0=1 decode direction */
+    mmio_wr16(0x40030f20U, 0x0001U);    /* Stream DMA disabled, bit 0=1 decode */
+    mmio_wr16(0x40030f00U, (sub == 1U) ? 0x00c1U : 0x0101U); /* 4:2:2->4:2:0 or 4:2:0->4:2:0 */
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(0x4003000eU, 0x00U);
-    mmio_wr8(0x40030000U, (uint8_t)(0x08U | sub));
-    mmio_wr8(0x40030012U, 0x02U);       /* 4:2:0 planar output */
     mmio_wr16(0x40030f04U, 640U);
     mmio_wr16(0x40030f06U, 480U);
     mmio_wr16(0x40030f02U, 640U);
     mmio_wr16(0x40030f08U, 320U);
-    mmio_wr32(0x40030f10U, dst_fb);
-    mmio_wr32(0x40030f14U, dst_fb + K10D_FB_CB_OFF);
-    mmio_wr32(0x40030f18U, dst_fb + K10D_FB_CR_OFF);
-    mmio_wr32(0x40030f28U, K10D_PLAY_JPG_BUF);
-    mmio_wr16(0x40030f24U, lim_blocks);
-    mmio_wr8(0x40030001U, 0x01U);
+    mmio_wr32(0x40030f10U, dst_fb & 0x3ffffff0U);
+    mmio_wr32(0x40030f14U, (dst_fb + K10D_FB_CB_OFF) & 0x3ffffff0U);
+    mmio_wr32(0x40030f18U, (dst_fb + K10D_FB_CR_OFF) & 0x3ffffff0U);
+    mmio_wr32(0x40030f28U, K10D_PLAY_JPG_BUF & 0x3ffffff0U);
+    mmio_wr16(0x40030f24U, lim_blocks & 0x7fffU);
+    prime_jpeg_if_prepare(0);
+    mmio_wr8(0x40030001U, 0x80U);       /* Core soft-reset (prime_jpeg_core_104534a8) */
+    mmio_wr8(0x40030000U, (uint8_t)(0x88U | sub)); /* bit7=en, bit3=decode, bits2:0=sub */
+    mmio_wr8(0x40030001U, 0x04U);       /* Core clear (prime_jpeg_core_10453492) */
+    mmio_wr8(0x40030012U, 0x02U);       /* 4:2:0 planar output */
+    mmio_wr16(0x40030f00U, (mmio_rd16(0x40030f00U) & 0x03fdU) | 0x4000U); /* Enable JPEG DMA */
+    mmio_wr16(0x40030f20U, (mmio_rd16(0x40030f20U) & 0x000fU) | 0x4000U);
+    mmio_wr8(0x40030001U, 0x01U);       /* Start JPEG decode */
 
     int ok = wait_u8_mask(0x4003000fU, 0x40U, 600U);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
+    prime_jpeg_teardown();
     mmio_wr8(K10D_ICR_JPEG, saved_icr);
     if (!ok) return 0;
     if (info_out) *info_out = info;
@@ -796,10 +881,10 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
     mmio_wr16(0x400d0020U, (uint16_t)raw_w);
     mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
 
-    /* Field 0 (even rows) */
+    /* Field 0 (even rows) — 30-bit masked DMA addresses per img_engine_400d_set_reg_0024 @ 0x1044d192 */
     mmio_wr16(0x400d0006U, 0x8000U);
-    mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF);
-    mmio_wr32(0x400d0028U, K10D_CAP_RAW_BUF + raw_stride * 2U);
+    mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF & 0x3ffffff0U);
+    mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 2U) & 0x3ffffff0U);
     mmio_wr16(0x400d0002U, 0x0001U);
     if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
         mmio_wr16(0x400d0006U, 0x8000U);
@@ -810,8 +895,8 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
 
     /* Field 1 (odd rows) */
     mmio_wr16(0x400d0006U, 0x8000U);
-    mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF + raw_stride);
-    mmio_wr32(0x400d0028U, K10D_CAP_RAW_BUF + raw_stride * 3U);
+    mmio_wr32(0x400d0024U, (K10D_CAP_RAW_BUF + raw_stride) & 0x3ffffff0U);
+    mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 3U) & 0x3ffffff0U);
     mmio_wr16(0x400d0002U, 0x0001U);
     if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
         mmio_wr16(0x400d0006U, 0x8000U);
@@ -867,20 +952,27 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     const uint16_t b2y_h = 2592U;
     const uint16_t raw_stride = (3936U * 3U) / 2U;
 
+    /* 30-bit masked DMA addresses & exact stock B2Y enable order (ae_spi_transfer.c:415-417):
+     * 0x40128200=0x4000 (out DMA) -> 0x40100000=0x0040 (B2Y ISP) -> 0x40128100=0x4000 (in DMA). */
     mmio_wr16(0x40128002U, 0x0100U);
     mmio_wr16(0x40128004U, 0x0100U);
-    mmio_wr32(0x40128104U, K10D_CAP_RAW_BUF);
+    mmio_wr32(0x40128104U, K10D_CAP_RAW_BUF & 0x3fffffffU);
     mmio_wr16(0x4012810aU, raw_stride);
     mmio_wr16(0x4012810eU, 16U);
     mmio_wr16(0x40128110U, (uint16_t)(16U + b2y_h));
     mmio_wr16(0x40128210U, b2y_w);
-    mmio_wr32(0x40128204U, K10D_CAP_Y_BUF);
-    mmio_wr32(0x40128208U, K10D_CAP_CB_BUF);
-    mmio_wr32(0x4012820cU, K10D_CAP_CR_BUF);
+    mmio_wr32(0x40128204U, K10D_CAP_Y_BUF & 0x3ffffff0U);
+    mmio_wr32(0x40128208U, K10D_CAP_CB_BUF & 0x3ffffff0U);
+    mmio_wr32(0x4012820cU, K10D_CAP_CR_BUF & 0x3ffffff0U);
+    mmio_wr16(0x40128200U, 0x4000U);
+    mmio_wr16(0x40100000U, 0x0040U);
     mmio_wr16(0x40128100U, 0x4000U);
 
     int ok = wait_u16_mask(0x40128004U, 0x0100U, 1000U);
     mmio_wr16(0x40128004U, 0x0100U);
+    mmio_wr16(0x40128100U, 0x0000U);
+    mmio_wr16(0x40128200U, 0x0000U);
+    mmio_wr16(0x40100000U, 0x0000U);
     mmio_wr8(K10D_ICR_B2Y, sv_b2y);
     if (!ok) {
         if (err_out) *err_out = "PRIME B2Y develop timeout";
@@ -987,29 +1079,40 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     uint16_t ew = (out_w >= 640U && out_w <= b2y_w) ? out_w : b2y_w;
     uint16_t eh = (out_h >= 240U && out_h <= b2y_h) ? out_h : b2y_h;
 
-    load_jpeg_quant_tables(quality_idx);
+    /* Exact stock Milbeaut M-4 JPEG encode sequence (configure_sensor_readout_params_10500602 @ 0x10500602):
+     * DMA off -> masked 30-bit addrs -> IF reset/enable -> core reset -> Huffman+Quant tables -> DMA on -> start. */
+    mmio_wr16(0x40030f00U, 0x0000U);    /* DMA disabled, encode 4:2:2 */
+    mmio_wr16(0x40030f20U, 0x0000U);    /* Stream DMA disabled, encode */
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(0x4003000eU, 0x00U);
-    mmio_wr8(0x40030000U, 0x01U);
     mmio_wr16(0x40030f04U, b2y_w);
     mmio_wr16(0x40030f06U, b2y_h);
     mmio_wr16(0x40030f02U, b2y_w);
     mmio_wr16(0x40030f08U, b2y_w >> 1);
+    mmio_wr32(0x40030f10U, K10D_CAP_Y_BUF & 0x3ffffff0U);
+    mmio_wr32(0x40030f14U, K10D_CAP_CB_BUF & 0x3ffffff0U);
+    mmio_wr32(0x40030f18U, K10D_CAP_CR_BUF & 0x3ffffff0U);
+    mmio_wr32(0x40030f28U, K10D_CAP_JPG_RAW & 0x3ffffff0U);
+    mmio_wr16(0x40030f24U, (uint16_t)((K10D_JPG_MAX_BYTES >> 9) & 0x7fffU));
+    prime_jpeg_if_prepare(1);
+    mmio_wr8(0x40030001U, 0x80U);
+    mmio_wr8(0x40030001U, 0x04U);
+    mmio_wr8(0x40030000U, 0x81U);       /* bit7=en, bit3=0 encode, sub=1 (4:2:2) */
+    load_jpeg_huffman_tables();
+    load_jpeg_quant_tables(quality_idx);
     mmio_wr8(0x40030007U, (uint8_t)(eh >> 8));
     mmio_wr8(0x40030008U, (uint8_t)(eh & 0xffU));
     mmio_wr8(0x40030009U, (uint8_t)(ew >> 8));
     mmio_wr8(0x4003000aU, (uint8_t)(ew & 0xffU));
-    mmio_wr32(0x40030f10U, K10D_CAP_Y_BUF);
-    mmio_wr32(0x40030f14U, K10D_CAP_CB_BUF);
-    mmio_wr32(0x40030f18U, K10D_CAP_CR_BUF);
-    mmio_wr32(0x40030f28U, K10D_CAP_JPG_RAW);
-    mmio_wr16(0x40030f24U, (uint16_t)(K10D_JPG_MAX_BYTES >> 9));
+    mmio_wr16(0x40030f00U, 0x4000U);    /* Enable JPEG DMA (encode 4:2:2) */
+    mmio_wr16(0x40030f20U, 0x4000U);
     mmio_wr8(0x40030001U, 0x01U);
 
     int jpg_ok = wait_u16_mask(0x40030402U, 0x0080U, 1000U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(0x4003000fU, 0x00U);
+    prime_jpeg_teardown();
     mmio_wr8(K10D_ICR_JPEG, sv_jpg);
     if (!jpg_ok) {
         if (err_out) *err_out = "PRIME JPEG encode timeout";
@@ -1243,29 +1346,38 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
     }
     uint8_t sv_jpg = mmio_rd8(K10D_ICR_JPEG);
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
-    load_jpeg_quant_tables(p ? p->quality_idx : 0U);
+    mmio_wr16(0x40030f00U, 0x0100U);    /* DMA disabled, encode 4:2:0 */
+    mmio_wr16(0x40030f20U, 0x0000U);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(0x4003000eU, 0x00U);
-    mmio_wr8(0x40030000U, 0x02U);       /* Encode mode, YCbCr 4:2:0 (matches Layer A!) */
     mmio_wr16(0x40030f04U, 640U);
     mmio_wr16(0x40030f06U, 480U);
     mmio_wr16(0x40030f02U, 640U);
     mmio_wr16(0x40030f08U, 320U);
+    mmio_wr32(0x40030f10U, K10D_LAYER_A_BASE & 0x3ffffff0U);
+    mmio_wr32(0x40030f14U, (K10D_LAYER_A_BASE + K10D_FB_CB_OFF) & 0x3ffffff0U);
+    mmio_wr32(0x40030f18U, (K10D_LAYER_A_BASE + K10D_FB_CR_OFF) & 0x3ffffff0U);
+    mmio_wr32(0x40030f28U, K10D_CAP_JPG_RAW & 0x3ffffff0U);
+    mmio_wr16(0x40030f24U, (uint16_t)((K10D_JPG_MAX_BYTES >> 9) & 0x7fffU));
+    prime_jpeg_if_prepare(1);
+    mmio_wr8(0x40030001U, 0x80U);
+    mmio_wr8(0x40030001U, 0x04U);
+    mmio_wr8(0x40030000U, 0x82U);       /* bit7=en, Encode mode, YCbCr 4:2:0 (matches Layer A!) */
+    load_jpeg_huffman_tables();
+    load_jpeg_quant_tables(p ? p->quality_idx : 0U);
     mmio_wr8(0x40030007U, (uint8_t)(480U >> 8));
     mmio_wr8(0x40030008U, (uint8_t)(480U & 0xffU));
     mmio_wr8(0x40030009U, (uint8_t)(640U >> 8));
     mmio_wr8(0x4003000aU, (uint8_t)(640U & 0xffU));
-    mmio_wr32(0x40030f10U, K10D_LAYER_A_BASE);
-    mmio_wr32(0x40030f14U, K10D_LAYER_A_BASE + K10D_FB_CB_OFF);
-    mmio_wr32(0x40030f18U, K10D_LAYER_A_BASE + K10D_FB_CR_OFF);
-    mmio_wr32(0x40030f28U, K10D_CAP_JPG_RAW);
-    mmio_wr16(0x40030f24U, (uint16_t)(K10D_JPG_MAX_BYTES >> 9));
+    mmio_wr16(0x40030f00U, 0x4100U);    /* Enable JPEG DMA (encode 4:2:0) */
+    mmio_wr16(0x40030f20U, 0x4000U);
     mmio_wr8(0x40030001U, 0x01U);
 
     int ok = wait_u16_mask(0x40030402U, 0x0080U, 600U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(0x4003000fU, 0x00U);
+    prime_jpeg_teardown();
     mmio_wr8(K10D_ICR_JPEG, sv_jpg);
     if (!ok) {
         if (err_out) *err_out = "PRIME JPEG encode inactive (need FRN_CAP_MODEL=1)";

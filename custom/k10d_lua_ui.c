@@ -2597,7 +2597,9 @@ static void k10d_rtc_boot_sync(void) {
         for (int i = 1; i < 16; i++) {
             if (rx[i] != rx[0]) { all_same = 0; break; }
         }
-        emu_echo = all_same && (rx[0] == 0x65U || rx[0] == 0x00U || rx[0] == 0xffU);
+        /* Only classify as unmodeled QEMU RAM echo when I2C transaction actually ACKed (hw_ok != 0);
+         * on real silicon an I2C NACK leaves rx_buf zeroed (hw_ok == 0) and MUST retry / open wizard. */
+        emu_echo = (hw_ok != 0) && all_same && (rx[0] == 0x65U || rx[0] == 0x00U || rx[0] == 0xffU);
         bcd_ok = k10d_bcd_in_range(rx[2], 0U, 59U) &&
                  k10d_bcd_in_range(rx[3], 0U, 59U) &&
                  k10d_bcd_in_range(rx[4], 0U, 23U) &&
