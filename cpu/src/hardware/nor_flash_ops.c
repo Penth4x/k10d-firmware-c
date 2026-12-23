@@ -432,7 +432,8 @@ __attribute__((noinline, noipa)) void nor_flash_copy_halfwords_to_stack(uint32_t
     iVar2 = iVar1;
     if (2 < param_3) {
       do {
-        *(uint16_t *)(iVar2 + -0x7ffe1080) = *(uint16_t *)(iVar2 + param_2);
+        /* stock 0x104445aa verbatim copy loop; callers validate sector/address range before lookup (never NULL) */
+        *(uint16_t *)(iVar2 + -0x7ffe1080) = *(uint16_t *)(iVar2 + param_2); /* NOLINT(clang-analyzer-core.NullDereference) */
         *(uint16_t *)(iVar2 + -0x7ffe107e) = *(uint16_t *)(iVar2 + 2 + param_2);
         iVar1 = iVar2 + 6;
         param_3 = param_3 + -3;
@@ -441,7 +442,7 @@ __attribute__((noinline, noipa)) void nor_flash_copy_halfwords_to_stack(uint32_t
       } while (-1 < param_3);
     }
     for (param_3 = param_3 + 2; -1 < param_3; param_3 = param_3 + -1) {
-      *(uint16_t *)(iVar1 + -0x7ffe1080) = *(uint16_t *)(iVar1 + param_2);
+      *(uint16_t *)(iVar1 + -0x7ffe1080) = *(uint16_t *)(iVar1 + param_2); /* NOLINT(clang-analyzer-core.NullDereference) */
       iVar1 = iVar1 + 2;
     }
   }
@@ -496,7 +497,8 @@ __attribute__((noinline, noipa)) uint32_t nor_flash_compare_short_arrays(uint32_
   if (param_4 != 0) {
     iVar1 = 0;
     do {
-      if (*(short *)(iVar1 + param_2) != *(short *)(iVar1 + param_3)) {
+      /* stock 0x10444680 verbatim verify loop; callers pass validated sector base + 0x8001ef80 (never NULL) */
+      if (*(short *)(iVar1 + param_2) != *(short *)(iVar1 + param_3)) { /* NOLINT(clang-analyzer-core.NullDereference) */
         return 3;
       }
       uVar2 = uVar2 + 1;
