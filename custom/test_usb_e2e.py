@@ -269,6 +269,26 @@ def main():
         print(f"  CDC> =HELLO_FROM_USB_UPLOAD  =>  {val_out}")
         assert val_out == "PENTH4X_LIVE_SD_OK", f"Unexpected Lua global: {val_out!r}"
 
+        # Slice #6: Corrupt JPEG (>= 64B, valid SOI+SOF0, corrupt scan) hits HW 0x40030000 decode
+        # error (0x4003000f:0x20) and must abort fast (< 200ms) instead of timing out 600ms!
+        bad_jpg = (
+            b"\xff\xd8"                                         # SOI
+            b"\xff\xc0\x00\x11\x08\x00\x40\x00\x40\x03"         # SOF0 64x64, 3 comps
+            b"\x01\x21\x00\x02\x11\x01\x03\x11\x01"             # 4:2:2 sampling
+            b"\xff\xda\x00\x0c\x03\x01\x00\x02\x11\x03\x11\x00\x3f\x00"  # SOS
+            + bytes([0xaa, 0x55] * 48)                          # corrupt entropy bytes (total 131B)
+        )
+        host.bulk_out(f"!put C:\\BAD.JPG {len(bad_jpg)}\n".encode())
+        rdy2 = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        assert rdy2 == f"READY {len(bad_jpg)}", f"Bad READY for BAD.JPG: {rdy2!r}"
+        host.bulk_out(bad_jpg)
+        wrote2 = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        assert wrote2.startswith("OK: wrote "), f"Upload BAD.JPG failed: {wrote2!r}"
+        host.bulk_out(b'local t0=cam.uptime_ms(); local ok,_,_,_,err=cam.load_jpeg_layer_a("C:\\\\BAD.JPG"); local dt=cam.uptime_ms()-t0; local del=cam.delete_file("C:\\\\BAD.JPG"); print("SLICE6_BADJPG", ok, dt<200, del, dt, err)\n')
+        bad_resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        print(f"  CDC> SLICE6_BADJPG  =>  {bad_resp.splitlines()[0]}")
+        assert "SLICE6_BADJPG\tfalse\ttrue\ttrue" in bad_resp and "JPEG decode inactive" in bad_resp, f"Corrupt JPEG did not hit HW error abort: {bad_resp!r}"
+
         host.bulk_out(b"!reload\n")
         rel_out = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
         print(f"  CDC> !reload  =>  {rel_out}")

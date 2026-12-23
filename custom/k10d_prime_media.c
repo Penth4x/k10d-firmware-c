@@ -655,17 +655,17 @@ static int wait_u16_mask(uint32_t addr, uint16_t mask, uint32_t timeout_ms) {
     return 0;
 }
 
-static int wait_u8_mask(uint32_t addr, uint8_t mask, uint32_t timeout_ms) {
+static uint8_t wait_u8_mask_val(uint32_t addr, uint8_t mask, uint32_t timeout_ms) {
     for (uint32_t i = 0; i < 4096U; i++) {
         uint8_t v = mmio_rd8(addr);
-        if ((v & mask) != 0U && v != 0xffU) return 1;
+        if ((v & mask) != 0U && v != 0xffU) return v;
     }
     for (uint32_t elapsed = 0; elapsed < timeout_ms; elapsed += 2U) {
         check_kernel_call_success_10459fea(2U);
         uint8_t v = mmio_rd8(addr);
-        if ((v & mask) != 0U && v != 0xffU) return 1;
+        if ((v & mask) != 0U && v != 0xffU) return v;
     }
-    return 0;
+    return 0U;
 }
 
 static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
@@ -707,6 +707,7 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr16(0x40030f00U, (sub == 1U) ? 0x00c1U : 0x0101U); /* 4:2:2->4:2:0 or 4:2:0->4:2:0 */
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr16(0x40030ff6U, 0xe000U);    /* Clear stale stream-limit/DMA status */
     mmio_wr8(0x4003000eU, 0x00U);
     mmio_wr16(0x40030f04U, 640U);
     mmio_wr16(0x40030f06U, 480U);
@@ -726,9 +727,13 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr16(0x40030f20U, (mmio_rd16(0x40030f20U) & 0x000fU) | 0x4000U);
     mmio_wr8(0x40030001U, 0x01U);       /* Start JPEG decode */
 
-    int ok = wait_u8_mask(0x4003000fU, 0x40U, 600U);
+    /* Poll both done (0x40/0x80) and HW error (0x20 decode err, 0x04 marker err per
+     * dispatch_apex_mode_events @ 0x105001fe) so corrupt JPEGs fail immediately. */
+    uint8_t st = wait_u8_mask_val(0x4003000fU, (uint8_t)(0x40U | 0x80U | 0x20U | 0x04U), 600U);
+    int ok = ((st & (0x40U | 0x80U)) != 0U) && ((st & (0x20U | 0x04U)) == 0U);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr16(0x40030ff6U, 0xe000U);
     prime_jpeg_teardown();
     mmio_wr8(K10D_ICR_JPEG, saved_icr);
     if (!ok) return 0;
@@ -1085,6 +1090,7 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     mmio_wr16(0x40030f20U, 0x0000U);    /* Stream DMA disabled, encode */
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr16(0x40030ff6U, 0xe000U);    /* Clear stale stream-limit overflow bit */
     mmio_wr8(0x4003000eU, 0x00U);
     mmio_wr16(0x40030f04U, b2y_w);
     mmio_wr16(0x40030f06U, b2y_h);
@@ -1110,12 +1116,18 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     mmio_wr8(0x40030001U, 0x01U);
 
     int jpg_ok = wait_u16_mask(0x40030402U, 0x0080U, 1000U);
+    uint16_t ff6 = mmio_rd16(0x40030ff6U);
     mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr16(0x40030ff6U, 0xe000U);
     mmio_wr8(0x4003000fU, 0x00U);
     prime_jpeg_teardown();
     mmio_wr8(K10D_ICR_JPEG, sv_jpg);
     if (!jpg_ok) {
         if (err_out) *err_out = "PRIME JPEG encode timeout";
+        return 0;
+    }
+    if ((ff6 & 0x4000U) != 0U) {
+        if (err_out) *err_out = "PRIME JPEG stream buffer overflow";
         return 0;
     }
 
