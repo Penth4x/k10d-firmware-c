@@ -22,8 +22,11 @@ function capture_single_frame(cap_ev)
   local f_num_x10 = math.floor((tonumber(f_str) or 2.8) * 10 + 0.5)
   local focal_mm = tonumber(string.match(lens.fl or '58mm', '(%d+)')) or 58
   local iso_i = get_item_idx(fn_items.right)
-  local iso_val = tonumber(string.match(fn_items.right.vals[iso_i] or 'ISO 200', '(%d+)')) or 200
-  local tv_i = 2 + lens.stop_i + (iso_i - 2) + (cap_ev // 3)
+  local iso_auto = (iso_i == 1)
+  local ar = auto_iso.ranges[auto_iso.idx] or auto_iso.ranges[2]
+  local iso_val = iso_auto and math.max(ar.lo, math.min(ar.hi, 200)) or (tonumber(string.match(fn_items.right.vals[iso_i] or 'ISO 200', '(%d+)')) or 200)
+  local iso_step = iso_auto and 2 or (iso_i - 1)
+  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (cap_ev // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local tv_str = tv_table[tv_i]
   local exp_den = tonumber(string.match(tv_str, '1/(%d+)')) or 250
@@ -91,8 +94,9 @@ function capture_single_frame(cap_ev)
   local ev_tag = (ev_labels[cap_ev + 7] or '0.0') .. 'EV'
   local saved_p = (fmt_idx == 1) and raw_path or ((fmt_idx == 2) and (raw_path .. '+' .. (string.match(jpg_path or '', '([^\\]+)$') or 'JPG')) or jpg_path)
   local dim_str = (fmt_idx == 1) and '3936x2624 RAW' or string.format('%dx%d', res.w, res.h)
-  local rec = string.format('#%04d %s | %s F%s %s ISO%d %s | %s | %s (%s)\n',
-    shot_count, cam.rtc_now(), lens.name, f_str, tv_str, iso_val,
+  local iso_log = iso_auto and string.format('AUTO(%d)', iso_val) or string.format('ISO%d', iso_val)
+  local rec = string.format('#%04d %s | %s F%s %s %s %s | %s | %s (%s)\n',
+    shot_count, cam.rtc_now(), lens.name, f_str, tv_str, iso_log,
     ev_tag, rec_nm, tostring(saved_p), dim_str)
   cam.append_sd_file('C:\\SHOTLOG.TXT', rec)
   local out_sz = (fmt_idx == 1) and raw_sz or jpg_sz

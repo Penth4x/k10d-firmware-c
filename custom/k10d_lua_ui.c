@@ -52,6 +52,8 @@ extern uint32_t      nv_settings_mgr_save_block0(void *mgr);
 extern uint32_t      nv_settings_mgr_save_block1(void *mgr);
 extern uint32_t      cpucom_cam_ctrl_mgr_instance(void);
 extern int           cpucom_cam_ctrl_disp06_settings(void *cam_ctrl, int store);
+extern int           cpucom_cam_ctrl_disp1f_02_payload(void *cam_ctrl, uint32_t iso_val, int mode_flag);
+extern int           cpucom_cam_ctrl_disp1f_10_11(void *cam_ctrl, uint16_t min_iso, uint16_t max_iso, int mode_flag);
 extern uint32_t      cpucom_cam_ctrl_query_ae_info(void *cam_ctrl);
 extern uint32_t      storage_subsystem_get_instance(void);
 extern uint32_t      format_service_format_drive(void *fmt_svc, uint32_t drive_key);
@@ -1879,6 +1881,26 @@ static int l_cam_sync_companion(lua_State *L) {
     return 1;
 }
 
+/* Thin C driver: send ISO (0 = AUTO -> companion 0xFF, or 100..1600) and optional
+ * Auto ISO lower/upper range (e.g. 100, 800) directly to the companion MCU via
+ * stock CPUCOM 0x1F subcommands 0x02 / 0x10 / 0x11. */
+static int l_cam_set_iso(lua_State *L) {
+    uint32_t iso_val  = (uint32_t)luaL_optinteger(L, 1, 0);
+    uint32_t auto_min = (uint32_t)luaL_optinteger(L, 2, 0);
+    uint32_t auto_max = (uint32_t)luaL_optinteger(L, 3, 0);
+    uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
+    void *ctrl = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    int rc = 0;
+    if (ctrl && k10d_rtos_dispatch_legal()) {
+        rc = cpucom_cam_ctrl_disp1f_02_payload(ctrl, iso_val, 0);
+        if (auto_min >= 100U && auto_max >= auto_min && auto_max <= 1600U) {
+            (void)cpucom_cam_ctrl_disp1f_10_11(ctrl, (uint16_t)auto_min, (uint16_t)auto_max, 0);
+        }
+    }
+    lua_pushboolean(L, rc != 0);
+    return 1;
+}
+
 static int l_cam_format_sd(lua_State *L) {
     uint32_t st_sub = storage_subsystem_get_instance();
     void *fmt_svc = st_sub ? *(void **)(uintptr_t)(st_sub + 0x10U) : NULL;
@@ -2760,6 +2782,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"settings_save",     l_cam_settings_save},
     {"reset_settings",    l_cam_reset_settings},
     {"sync_companion",    l_cam_sync_companion},
+    {"set_iso",           l_cam_set_iso},
     {"format_sd",         l_cam_format_sd},
     {"delete_file",       l_cam_delete_file},
     {"set_file_protect",  l_cam_set_file_protect},

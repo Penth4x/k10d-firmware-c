@@ -37,16 +37,17 @@ local function draw_info()
   local lens = m42_lenses[m42_idx]
   local mode_str = mode_names[tel.mode_code or 4] or 'Av'
   local iso_i = get_item_idx(fn_items.right)
+  local iso_step = (iso_i == 1) and 2 or (iso_i - 1)
   local wb_i  = get_item_idx(fn_items.left)
   local drv_i = get_item_idx(fn_items.up)
   local fl_i  = get_item_idx(fn_items.down)
   local f_str = lens.stops[lens.stop_i]
   local live_tv = format_apex_tv(ae.tvd)
-  local tv_i = 2 + lens.stop_i + (iso_i - 2) + (ev_steps // 3)
+  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (ev_steps // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local tv_txt = live_tv or tv_table[tv_i]
   local f_txt = 'F ' .. f_str
-  local iso_txt = fn_items.right.vals[iso_i] or 'ISO 200'
+  local iso_txt = (iso_i == 1) and 'ISO AUTO' or (fn_items.right.vals[iso_i] or 'ISO 200')
   local wb_tag = fn_items.left.vals[wb_i] or 'AWB'
   if wb_fine.ba ~= 0 or wb_fine.gm ~= 0 then
     wb_tag = wb_tag .. ' ' .. fmt_signed(wb_fine.ba) .. '/' .. fmt_signed(wb_fine.gm)

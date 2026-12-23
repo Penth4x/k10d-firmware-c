@@ -94,10 +94,9 @@ local function draw_image_tone()
       ui.label(vtxt, 210, y + 18, sel and T.white or T.value, 16)
     end
   end
-  local ch0 = cam.mmio_read16(0x40100b02) or 0
   ui.box(24, 356, 592, 52, T.card, T.border_hi, 6, 1)
-  ui.label(string.format('Store 0x55=%d (%s)  |  PRIME Chroma Gain 0x40100B02 = 0x%03X',
-    cam.setting_get(0x55) or 0, tmode, ch0), 38, 374, T.info, 14)
+  ui.label(string.format('Active: %s  |  Saturation %s  |  Sharpness %s  |  Contrast %s',
+    tmode, fmt_signed(tone_cfg.sat), fmt_signed(tone_cfg.sharp), fmt_signed(tone_cfg.con)), 38, 374, T.info, 14)
   chrome.footer('U/D: Param  |  L/R/Dial: Adjust (-2..+2)  |  GREEN: Reset 0  |  OK: Apply')
   ui.render()
 end
@@ -330,9 +329,9 @@ local function draw_sr_focal()
   if sr_fl.msg ~= '' then
     ui.label(sr_fl.msg, 38, 366, T.ok, 14)
   else
-    ui.label('28 Pentax K10D SR stops (8..800mm) -> Store 0x60 + Companion Sync', 38, 366, T.text, 14)
+    ui.label('28 Pentax K10D Shake Reduction focal lengths (8mm - 800mm) for manual lenses', 38, 366, T.text, 14)
   end
-  chrome.footer('L/R or Dial: Focal Length  |  GREEN: 50mm  |  OK: Apply & Sync  |  MENU: ' .. tr('back'))
+  chrome.footer('L/R or Dial: Focal Length  |  GREEN: 50mm  |  OK: Apply  |  MENU: ' .. tr('back'))
   ui.render()
 end
 

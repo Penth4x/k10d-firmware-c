@@ -13,12 +13,13 @@ local function draw_preview()
   local lens = m42_lenses[m42_idx]
   local r = recipes[recipe_idx]
   local iso_i = get_item_idx(fn_items.right)
-  local tv_i = 2 + lens.stop_i + (iso_i - 2) + (ev_steps // 3)
+  local iso_step = (iso_i == 1) and 2 or (iso_i - 1)
+  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (ev_steps // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local ev_str = (ev_labels[ev_steps + 7] or '0.0') .. 'EV'
   -- Top frosted-glass HUD bar (T.frost -> 4-bit alpha 0xB over Layer A!)
   ui.box(0, 0, 640, 44, T.frost, T.setup, 0, 1)
-  ui.label(prev_zoom2x and 'MF LOUPE [2.0x]' or 'LIVE PREVIEW [A+B]', 16, 12, prev_zoom2x and T.ok or T.white, 16)
+  ui.label(prev_zoom2x and 'MF LOUPE [2.0x]' or 'DIGITAL PREVIEW', 16, 12, prev_zoom2x and T.ok or T.white, 16)
   local acol = (prev_assist_idx == 2) and T.danger or ((prev_assist_idx == 3) and T.value or T.ok)
   ui.label(prev_assist_names[prev_assist_idx], 208, 12, acol, 16)
   local dcol = (drive_mode == 2) and T.diag or ((drive_mode == 3) and T.ok or T.value)
@@ -53,7 +54,8 @@ local function draw_preview()
   end
   -- Bottom frosted-glass exposure telemetry strip
   ui.box(0, 424, 640, 56, T.frost, T.border, 0, 1)
-  ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. (fn_items.right.vals[iso_i] or 'ISO 200') .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, T.white, 16)
+  local iso_lbl = (iso_i == 1) and 'ISO AUTO' or (fn_items.right.vals[iso_i] or 'ISO 200')
+  ui.label(tv_table[tv_i] .. '  F ' .. lens.stops[lens.stop_i] .. '  ' .. iso_lbl .. '  ' .. ev_str .. '  ' .. lens.name, 16, 434, T.white, 16)
   if last_shot_msg ~= '' and last_shot_ttl > 0 then
     ui.label(last_shot_msg, 16, 456, T.ok, 14)
   else

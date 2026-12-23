@@ -111,7 +111,7 @@ local function draw_lab()
     return
   end
   chrome.begin()
-  chrome.header('CUSTOM CCM LAB (PRIME HW)', '0x40100402', T.pro, T.value)
+  chrome.header('CUSTOM COLOR LAB', 'CUSTOM LUT', T.pro, T.value)
   ui.box(12, 68, 358, 356, T.surface, T.border, 6, 2)
   lab_ui = { rows = {}, out_sw = {}, c0 = c0, c4 = c4, c8 = c8, msg = lab_msg }
   for i, r in ipairs(rows) do
@@ -125,7 +125,7 @@ local function draw_lab()
   end
   lab_ui.msg_lbl = ui.label(lab_msg, 24, 386, T.ok, 14)
   ui.box(380, 68, 248, 356, T.surface, T.pro, 6, 2)
-  ui.label('Live MMIO Output (Q8.8)', 394, 84, T.white, 16)
+  ui.label('Live Color Output', 394, 84, T.white, 16)
   for pi, p in ipairs(cc) do
     local px = 394 + (pi - 1) * 36
     local src_c = (p[1] << 16) | (p[2] << 8) | p[3]
@@ -139,7 +139,7 @@ local function draw_lab()
   lab_ui.dtxt = 'Anamorphic: ' .. lab_desq[lab.desq_i]
   lab_ui.d_lbl = ui.label(lab_ui.dtxt, 394, 310, T.value, 14)
   ui.label('OK -> C:\\CUSTOM.LUT', 394, 376, T.ok, 14)
-  chrome.footer('U/D: Param  |  L/R or Dial: Tune Live CCM  |  OK: Export LUT  |  MENU: ' .. tr('back'))
+  chrome.footer('U/D: Param  |  L/R or Dial: Adjust Color  |  OK: Save LUT  |  MENU: ' .. tr('back'))
   built_screen = 'lab'
   ui.render()
 end

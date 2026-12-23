@@ -49,7 +49,7 @@ local function draw_lut_menu()
     return
   end
   chrome.begin()
-  chrome.header('FILM RECIPES & COLOR LUTS', 'PRIME Q8.8', T.pro, T.value)
+  chrome.header('FILM RECIPES & COLOR LUTS', 'COLOR LOOK', T.pro, T.value)
   ui.box(12, 68, 342, 356, T.surface, T.border, 6, 2)
   lut_ui = { rows = {}, out_sw = {} }
   for i, r in ipairs(recipes) do
@@ -62,7 +62,7 @@ local function draw_lut_menu()
   end
   lut_ui.card = ui.box(364, 68, 264, 356, T.surface, cur.c1, 6, 2)
   lut_ui.name_lbl = ui.label(cur.name, 380, 84, T.white, 20)
-  ui.label('Live PRIME CCM Preview (MMIO)', 380, 114, T.muted, 14)
+  ui.label('Live Color Swatch Preview', 380, 114, T.muted, 14)
   for pi, p in ipairs(cc) do
     local px = 380 + (pi - 1) * 38
     local src_c = (p[1] << 16) | (p[2] << 8) | p[3]
@@ -75,8 +75,8 @@ local function draw_lut_menu()
   lut_ui.desq_lbl = ui.label('De-Squeeze:  ' .. cur.desq, 380, 268, T.value, 16)
   lut_ui.desc_lbl = ui.label(cur.desc, 380, 304, T.info, 14)
   lut_ui.desc2_lbl = ui.label(cur.desc2, 380, 326, T.info, 14)
-  ui.label('HW 0x40100402 Live + SD Save', 380, 382, T.ok, 14)
-  chrome.footer('U/D: Pick  |  RIGHT: Custom CCM Lab  |  OK: Save SD  |  MENU: ' .. tr('back'))
+  ui.label('Live Preview + Save to SD', 380, 382, T.ok, 14)
+  chrome.footer('U/D: Pick  |  RIGHT: Custom Color Lab  |  OK: Save SD  |  MENU: ' .. tr('back'))
   built_screen = 'lut'
   ui.render()
 end

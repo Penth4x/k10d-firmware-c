@@ -50,6 +50,14 @@ function on_tick()
       if screen == 'info' or screen == 'preview' then on_draw() end
     end
   end
+  -- Instant Review auto-return timer (Playback menu setting 0x70: Off / 1s / 3s / 5s)
+  if screen == 'photo' and pz.ir_ttl and pz.ir_ttl > 0 then
+    pz.ir_ttl = pz.ir_ttl - 1
+    if pz.ir_ttl == 0 then
+      screen = 'info'; built_screen = nil; on_draw()
+      return
+    end
+  end
   -- Playback Slideshow interval timer (CameraSettingsStore 0x7f)
   if screen == 'slideshow' and not pz.ss_paused and #shot_lines > 0 then
     pz.ss_tick = pz.ss_tick + 1
@@ -72,7 +80,7 @@ local function toggle_selected_protect()
   if cam.set_file_protect(entry.path, nxt) then
     entry.protected = nxt
     photo_protected = nxt
-    photo_dev_msg = nxt and ('LOCKED (FAT Read-Only): ' .. entry.name) or ('UNLOCKED: ' .. entry.name)
+    photo_dev_msg = nxt and ('PROTECTED: ' .. entry.name) or ('UNPROTECTED: ' .. entry.name)
     built_screen = nil
   end
 end
@@ -113,8 +121,17 @@ function on_input(ev)
     return
   end
   if ev.shutter_full then
+    pz.ir_ttl = 0
     trigger_shutter_capture()
-    if screen ~= 'preview' then screen = 'info' end
+    local ir_idx = get_item_idx(tabs[2].items[7]) -- 1=1s (K10D default), 2=3s, 3=5s, 4=Off
+    local ir_ticks = ({ 8, 25, 42, 0 })[ir_idx] or 0
+    if screen ~= 'preview' and ir_ticks > 0 and #shot_lines > 0
+       and not string.match(last_shot_msg or '', 'error')
+       and open_shot_photo(#shot_lines) then
+      pz.ir_ttl = ir_ticks
+    elseif screen ~= 'preview' then
+      screen = 'info'
+    end
     on_draw()
     return
   end
@@ -127,6 +144,7 @@ function on_input(ev)
   -- Authentic Pentax K10D [▷] Playback button (byte 2 bit 0x20, QEMU D/V):
   -- Toggles between Playback mode (latest photo) and Shooting Info!
   if ev.disp then
+    pz.ir_ttl = 0
     if screen == 'photo' or screen == 'thumb_grid' or screen == 'shots'
         or screen == 'dcim_dirs' or screen == 'play_palette'
         or screen == 'compare_2up' or screen == 'slideshow'
@@ -217,6 +235,19 @@ function on_input(ev)
 
   -- ---- Playback Photo View (Authentic K10D Rear E-Dial Zoom Hierarchy: 20x <-> 1x <-> Gallery <-> Folders) ----
   if screen == 'photo' then
+    -- Authentic Pentax K10D Instant Review interrupts:
+    --   - Half-press shutter immediately returns to shooting!
+    --   - Any playback interaction (zoom/info/delete/menu/etc.) cancels auto-return so photo stays open.
+    if pz.ir_ttl and pz.ir_ttl > 0 then
+      if ev.shutter_half then
+        pz.ir_ttl = 0; screen = 'info'; built_screen = nil; on_draw(); return
+      end
+      if ev.rear_dial or ev.front_dial or ev.menu or ev.info or ev.ok or ev.fn
+         or ev.erase or ev.left or ev.right or ev.up or ev.down
+         or ev.raw or ev.ael or ev.prv or ev.green then
+        pz.ir_ttl = 0
+      end
+    end
     local z = pz.levels[pz.zi] or 1
     -- Rear E-Dial: CW = zoom in (1x..20x), CCW = zoom out (20x..1x -> Gallery!)
     if ev.rear_dial and ev.rear_dial ~= 0 then
@@ -433,9 +464,11 @@ function on_input(ev)
     return
   end
   if screen == 'iso_pick' then
-    if ev.menu or ev.info or ev.ok then cam.sync_companion(); screen = 'fn'; on_draw(); return end
-    if ev.right or (ev.rear_dial and ev.rear_dial > 0) or (ev.front_dial and ev.front_dial > 0) then step_item(fn_items.right, 1); on_draw(); return end
-    if ev.left  or (ev.rear_dial and ev.rear_dial < 0) or (ev.front_dial and ev.front_dial < 0) then step_item(fn_items.right, -1); on_draw(); return end
+    if ev.menu or ev.info or ev.ok then apply_iso_to_hw(); cam.sync_companion(); screen = 'fn'; on_draw(); return end
+    if ev.right or (ev.rear_dial and ev.rear_dial > 0) or (ev.front_dial and ev.front_dial > 0) then step_item(fn_items.right, 1); apply_iso_to_hw(); on_draw(); return end
+    if ev.left  or (ev.rear_dial and ev.rear_dial < 0) or (ev.front_dial and ev.front_dial < 0) then step_item(fn_items.right, -1); apply_iso_to_hw(); on_draw(); return end
+    if ev.down then auto_iso.idx = (auto_iso.idx % #auto_iso.ranges) + 1; apply_iso_to_hw(); on_draw(); return end
+    if ev.up   then auto_iso.idx = ((auto_iso.idx - 2) % #auto_iso.ranges) + 1; apply_iso_to_hw(); on_draw(); return end
     return
   end
   if screen == 'flash_pick' then
@@ -514,7 +547,7 @@ function on_input(ev)
       if not reset_confirm then screen = 'menu'; on_draw(); return end
       local ok = cam.reset_settings()
       wb_fine.ba = 0; wb_fine.gm = 0; ev_steps = 0; flash_ev = 0
-      reset_msg = ok and 'Factory defaults restored & saved to NV flash!' or 'Reset failed!'
+      reset_msg = ok and 'Factory defaults restored!' or 'Reset failed!'
       reset_confirm = false; built_screen = nil; on_draw(); return
     end
     return
@@ -653,7 +686,7 @@ function on_input(ev)
       cam.setting_set(0x60, sr_fl.idx - 1)
       cam.sync_companion()
       m42_lenses[m42_idx].fl = tostring(mm) .. 'mm'
-      sr_fl.msg = string.format('Applied %dmm -> Store 0x60 & Companion Sync!', mm)
+      sr_fl.msg = string.format('Shake Reduction focal length set to %dmm', mm)
       on_draw(); return
     end
     return
@@ -792,7 +825,9 @@ function on_input(ev)
     end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
-      step_item(fn_items[fn_sel], d); cam.sync_companion(); on_draw()
+      step_item(fn_items[fn_sel], d)
+      if fn_sel == 'right' then apply_iso_to_hw() end
+      cam.sync_companion(); on_draw()
     end
     return
   end

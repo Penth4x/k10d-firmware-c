@@ -21,7 +21,7 @@ local tabs = {
       { name = 'Shake Reduction',     sid = 0x62, vals = {'Off', 'On (In-Body)'}, idx = 2, offset = 0 },
       { name = 'Film Recipes & LUT',  action = 'lut',     vals = {'Open ->'}, idx = 1 },
       { name = 'M42 Manual Lenses',   action = 'm42',     vals = {'Configure ->'}, idx = 1 },
-      { name = 'Digital Preview',     action = 'preview', vals = {'Open Layer A ->'}, idx = 1 },
+      { name = 'Digital Preview',     action = 'preview', vals = {'Open ->'}, idx = 1 },
     }
   },
   {
@@ -33,7 +33,7 @@ local tabs = {
       { name = 'RAW Develop',         action = 'raw_dev',     vals = {'Develop RAW ->'}, idx = 1 },
       { name = 'Digital Filter',      action = 'play_filter', vals = {'Apply Filter ->'}, idx = 1 },
       { name = 'Slideshow',           action = 'slideshow',   vals = {'Start ->'}, idx = 1 },
-      { name = 'Instant Review',      sid = 0x70, vals = {'Off', '1 sec', '3 sec', '5 sec'}, idx = 3, offset = 0 },
+      { name = 'Instant Review',      sid = 0x70, vals = {'1 sec', '3 sec', '5 sec', 'Off'}, idx = 1, offset = 0 },
       { name = 'Histogram Display',   sid = 0x71, vals = {'Off', 'Brightness', 'RGB'}, idx = 2, offset = 0 },
       { name = 'Bright/Dark Area',    sid = 0x72, vals = {'Off', 'On'}, idx = 2, offset = 0 },
       { name = 'Auto Image Rotation', sid = 0xc9, vals = {'Off', 'On'}, idx = 2, offset = 0 },
@@ -77,7 +77,7 @@ local tabs = {
       { name = 'SR Focal Length',     action = 'sr_focal',  vals = {'Input mm ->'}, idx = 1 },
       { name = 'AF Micro-Adjust',     action = 'af_adjust', vals = {'Lens Trim ->'}, idx = 1 },
       { name = 'Custom Buttons',      action = 'btn_cfg',   vals = {'Unused Keys ->'}, idx = 1 },
-      { name = 'Save NV Flash',       action = 'save_nv',   vals = {'Commit ->'}, idx = 1 },
+      { name = 'Save Settings',       action = 'save_nv',   vals = {'Save ->'}, idx = 1 },
     }
   }
 }
@@ -203,18 +203,18 @@ local function draw_format_sd()
   local sdi = cam.sd_info()
   local det = string.format('Volume: %s   |   Free: %d / %d KB',
     (sdi.label ~= '' and sdi.label or '(unlabeled)'), sdi.free_kb or 0, sdi.total_kb or 0)
-  chrome.confirm_dialog('FORMAT SD CARD', 'SDFS FAT',
-    'All photos and files on C:\\ will be permanently erased.',
-    'Runs K10D FormatService (unmount -> FAT format -> remount).',
+  chrome.confirm_dialog('FORMAT SD CARD', 'SD CARD',
+    'All photos and files on the SD card will be permanently erased.',
+    'Formats the card for use in this camera.',
     det, fmt_confirm, tr('format'), T.danger, fmt_msg)
 end
 
 -- ---- Reset All Settings ----
 local function draw_reset_cfg()
-  chrome.confirm_dialog('RESET ALL SETTINGS', 'NV FLASH',
-    'Restore all CameraSettingsStore values to Pentax K10D factory defaults?',
-    'Resets Rec/Playback/Set-up/Custom settings and commits to NV flash.',
-    'Clock (RTC), SD card files, and M42 profiles on SD are preserved.',
+  chrome.confirm_dialog('RESET ALL SETTINGS', 'RESET',
+    'Restore all camera settings to Pentax K10D factory defaults?',
+    'Resets Rec, Playback, Set-up, and Custom settings to defaults.',
+    'Date/time, SD card photos, and saved lens profiles are preserved.',
     reset_confirm, tr('reset'), T.warn, reset_msg)
 end
 
@@ -224,11 +224,10 @@ local function draw_dust_removal()
   local fl_idx = (cam.setting_get(0x60) or 13) + 1
   local fl_tbl = {8,10,12,15,18,20,24,28,35,40,45,50,55,58,65,75,85,100,120,135,150,200,250,300,400,500,600,800}
   local fl_mm = fl_tbl[fl_idx] or 58
-  local det = string.format('Shake Reduction Hardware: %d fields active | Focal setting: %dmm',
-    #(sr.fields or {}), fl_mm)
-  chrome.confirm_dialog('DUST REMOVAL', 'SR SENSOR',
-    'Vibrate ICX493AQA CCD Shake Reduction stage to shake off dust?',
-    'Syncs companion CPU settings and logs cleaning cycle.',
+  local det = string.format('Shake Reduction active  |  Manual lens focal length: %dmm', fl_mm)
+  chrome.confirm_dialog('DUST REMOVAL', 'SENSOR',
+    'Vibrate the image sensor to shake off loose dust?',
+    'Hold the camera steady while dust removal runs.',
     det, dust_confirm, 'Start', T.setup, dust_msg)
 end
 

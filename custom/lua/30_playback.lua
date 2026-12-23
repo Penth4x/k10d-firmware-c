@@ -26,7 +26,7 @@ local shots_built_page = 0
 -- Authentic K10D Playback Rear E-Dial Zoom Hierarchy:
 --   20x <-> 16x <-> 12x <-> 8x <-> 4x <-> 2x <-> 1x (photo) <-> Gallery (thumb_grid) <-> Folder View (dcim_dirs)
 local pz = {
-  levels = {1, 2, 4, 8, 12, 16, 20}, zi = 1, px = 0, py = 0,
+  levels = {1, 2, 4, 8, 12, 16, 20}, zi = 1, px = 0, py = 0, ir_ttl = 0,
   dir_path = nil, dir_name = 'ALL', dirs = {}, dir_sel = 1,
   thumb_page = -1, thumb_n = -1, thumb_dir = '',
   pal_sel = 1,
@@ -189,12 +189,13 @@ local function draw_photo_view()
   -- Frosted top HUD strip
   ui.box(0, 0, 640, 44, T.frost, (z > 1) and T.setup or T.play, 0, 1)
   local mode_titles = {
-    (photo_kind == 'jpg') and 'PLAYBACK [HW JPEG]' or ((photo_kind == 'dng' or photo_kind == 'pef') and ('PLAYBACK [RAW ' .. string.upper(photo_kind) .. ']') or 'PLAYBACK [BMP]'),
-    'PLAYBACK [RGB PARADE]',
-    (photo_kind == 'dng' or photo_kind == 'pef') and ('RAW ' .. string.upper(photo_kind) .. ' [EXIF SHEET]') or 'PLAYBACK [EXIF SHEET]',
+    (photo_kind == 'jpg') and 'PLAYBACK' or ((photo_kind == 'dng' or photo_kind == 'pef') and ('RAW ' .. string.upper(photo_kind)) or 'PLAYBACK [BMP]'),
+    'RGB HISTOGRAM',
+    (photo_kind == 'dng' or photo_kind == 'pef') and ('RAW ' .. string.upper(photo_kind) .. ' INFO') or 'PHOTO INFO',
   }
-  local hdr_title = (z > 1) and string.format('ZOOM %dx  (PAN %s,%s)', z, fmt_signed(pz.px), fmt_signed(pz.py)) or (mode_titles[photo_view_mode] or 'PLAYBACK')
-  ui.label(hdr_title, 14, 12, (z > 1) and T.value or T.ok, 16)
+  local hdr_title = (z > 1) and string.format('ZOOM %dx  (PAN %s,%s)', z, fmt_signed(pz.px), fmt_signed(pz.py))
+    or ((pz.ir_ttl and pz.ir_ttl > 0) and 'INSTANT REVIEW' or (mode_titles[photo_view_mode] or 'PLAYBACK'))
+  ui.label(hdr_title, 14, 12, (z > 1 or (pz.ir_ttl and pz.ir_ttl > 0)) and T.value or T.ok, 16)
   ui.label(string.format('%d/%d  %s (%d KB)%s', shot_sel, #shot_lines, short_name, (photo_bytes // 1024), lock_tag),
     284, 12, photo_protected and T.warn or T.value, 16)
 
@@ -217,7 +218,7 @@ local function draw_photo_view()
 
   if photo_view_mode == 2 and photo_rgb then
     ui.box(446, 56, 182, 238, T.frost, T.diag, 0, 1)
-    ui.label('RGB HISTOGRAM [HW]', 456, 62, T.diag, 14)
+    ui.label('RGB HISTOGRAM', 456, 62, T.diag, 14)
     local chs = {
       { lbl = 'R', arr = photo_rgb.r, col = 0xEF4444, y0 = 114 },
       { lbl = 'G', arr = photo_rgb.g, col = 0x22C55E, y0 = 158 },
@@ -260,7 +261,7 @@ local function draw_photo_view()
   else
     -- Mode 1: Compact Luma Histogram overlay
     ui.box(464, 356, 164, 60, T.frost, T.play, 0, 1)
-    ui.label('LUMA HIST [LAYER A]', 470, 360, T.ok, 14)
+    ui.label('HISTOGRAM', 470, 360, T.ok, 14)
     if photo_hist then
       for i = 1, 16 do
         local h = photo_hist[i] or 0
@@ -278,14 +279,19 @@ local function draw_photo_view()
   else
     ui.label(string.sub(photo_info, 1, 74), 14, 434, T.white, 14)
   end
-  local pr = keymap_short('play_raw')
-  local pa = keymap_short('play_ael')
-  local pp = keymap_short('play_prv')
-  local pft = 'INFO:View | Fn:Pal'
-    .. (pr and (' | RAW:' .. pr) or '')
-    .. (pa and (' | AEL:' .. pa) or '')
-    .. (pp and (' | PRV:' .. pp) or '')
-    .. ' | DEL:Del'
+  local pft
+  if pz.ir_ttl and pz.ir_ttl > 0 then
+    pft = 'Half-Shutter: Shoot | Dial: Zoom | INFO: View | DEL: Delete'
+  else
+    local pr = keymap_short('play_raw')
+    local pa = keymap_short('play_ael')
+    local pp = keymap_short('play_prv')
+    pft = 'INFO:View | Fn:Pal'
+      .. (pr and (' | RAW:' .. pr) or '')
+      .. (pa and (' | AEL:' .. pa) or '')
+      .. (pp and (' | PRV:' .. pp) or '')
+      .. ' | DEL:Del'
+  end
   ui.label(pft, 14, 456, T.muted, 14)
   ui.render()
 end
@@ -301,7 +307,7 @@ local function draw_play_palette()
     { title = 'RAW Develop',     sub = '.DNG/.PEF -> EXIF JPG',  accent = T.pro },
     { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm',     accent = T.play },
     { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
-      sub = (entry and entry.protected) and 'Clear FAT Read-Only' or 'Set FAT Read-Only', accent = T.warn },
+      sub = (entry and entry.protected) and 'Allow deleting' or 'Prevent deleting', accent = T.warn },
     { title = 'Slideshow',       sub = 'Auto-advance Playback',  accent = T.info },
     { title = 'Compare 2-Up',    sub = 'Side-by-Side HW JPEG',   accent = T.custom },
     { title = '4-Up Gallery',    sub = '2x2 HW Thumbnails',      accent = T.setup },
@@ -348,7 +354,7 @@ local function draw_compare_2up()
 
   ui.clear()
   ui.set_bg(T.bg)
-  chrome.header('COMPARE 2-UP [HW LAYER A]', string.format('A:#%d vs B:#%d', pz.cmp_a, pz.cmp_b), T.custom, T.value)
+  chrome.header('COMPARE PHOTOS', string.format('A:#%d vs B:#%d', pz.cmp_a, pz.cmp_b), T.custom, T.value)
   chrome.body(T.custom)
   local panes = {
     { tag = 'A', idx = pz.cmp_a, e = ea, x = 20,  active = (pz.cmp_side == 1) },
@@ -432,7 +438,7 @@ local function draw_delete_photo()
     or 'Permanently delete this file from the SD card?'
   local l2 = (entry and entry.protected)
     and 'Unlock via Fn Playback Palette before deleting.'
-    or 'Uses SDFS sdfs_locked_remove() directly on FAT16/32.'
+    or 'This photo will be permanently deleted from the SD card.'
   chrome.confirm_dialog('DELETE PHOTO', 'ERASE', l1, l2, det, del_confirm, tr('delete'), T.danger, del_msg)
 end
 
