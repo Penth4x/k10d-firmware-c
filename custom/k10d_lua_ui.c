@@ -2037,6 +2037,75 @@ static int l_cam_format_sd(lua_State *L) {
     return 1;
 }
 
+typedef struct {
+    uint32_t usable_bytes;
+    uint32_t used_bytes;
+    uint32_t free_bytes;
+    uint32_t max_free;
+    uint32_t free_blocks;
+    uint32_t unit_bytes;
+    int      valid;
+} k10d_mpl_usage_t;
+
+static void k10d_probe_realos_mpl(uint32_t pool_id, uint32_t expected_start, k10d_mpl_usage_t *out) {
+    memset(out, 0, sizeof(*out));
+    uint32_t mpl_table = *(const volatile uint32_t *)0x10011cf8U; /* ROM ptr -> 0x6a000448 */
+    uint16_t mpl_max   = *(const volatile uint16_t *)0x10011d3aU; /* ROM max pools = 10 */
+    if (pool_id == 0U || pool_id > (uint32_t)mpl_max ||
+        mpl_table < 0x6a000000U || mpl_table >= 0x6a010000U) {
+        return;
+    }
+    uint32_t mpl_addr = mpl_table + 4U + (pool_id - 1U) * 0x20U;
+    int locked = k10d_rtos_dispatch_legal();
+    if (locked) {
+        (void)__trap_call_kernel_service_at_0x1000d3ce();
+    }
+    const volatile uint32_t *m = (const volatile uint32_t *)(uintptr_t)mpl_addr;
+    uint32_t magic  = *(const volatile uint32_t *)(uintptr_t)(mpl_addr - 4U); /* 0xffffffff = active MPLCB */
+    uint32_t head   = m[0];
+    uint32_t usable = m[3];
+    uint32_t unit   = m[4];
+    uint32_t start  = m[5];
+    uint32_t end_u  = m[6];
+    if (magic == 0xffffffffU && start == expected_start &&
+        unit > 0U && usable > 0U && end_u > start) {
+        uint32_t max_units = usable / unit;
+        uint32_t free_units = 0U, largest_units = 0U, blks = 0U;
+        uint32_t cur = head;
+        int ok = 1;
+        while (cur != mpl_addr) {
+            if (blks >= 2048U || (cur & 3U) != 0U || cur < start || cur + 16U > end_u) {
+                ok = 0;
+                break;
+            }
+            const volatile uint32_t *node = (const volatile uint32_t *)(uintptr_t)cur;
+            uint32_t nxt  = node[0];
+            uint32_t ucnt = node[3];
+            if (ucnt > max_units || free_units + ucnt > max_units) {
+                ok = 0;
+                break;
+            }
+            free_units += ucnt;
+            if (ucnt > largest_units) largest_units = ucnt;
+            blks++;
+            cur = nxt;
+        }
+        if (ok && cur == mpl_addr) {
+            uint32_t free_b = free_units * unit;
+            out->usable_bytes = usable;
+            out->free_bytes   = free_b;
+            out->used_bytes   = (usable >= free_b) ? (usable - free_b) : 0U;
+            out->max_free     = largest_units * unit;
+            out->free_blocks  = blks;
+            out->unit_bytes   = unit;
+            out->valid        = 1;
+        }
+    }
+    if (locked) {
+        (void)__trap_call_kernel_service_at_0x1000d3e8();
+    }
+}
+
 static int l_cam_mem_info(lua_State *L) {
     int lua_kb = lua_gc(L, LUA_GCCOUNT);
     int lua_rem = lua_gc(L, LUA_GCCOUNTB);
@@ -2046,6 +2115,7 @@ static int l_cam_mem_info(lua_State *L) {
     k10d_rtos_heap_pool_t *hp = (k10d_rtos_heap_pool_t *)get_system_heap();
     int32_t active = hp ? hp->active_count : 0;
     uint32_t total_rtos = 0U;
+    uint32_t total_usable = 0U, total_used = 0U, total_free = 0U;
 
     lua_newtable(L);
     lua_pushinteger(L, (lua_Integer)lua_kb);                     lua_setfield(L, -2, "lua_kb");
@@ -2063,19 +2133,35 @@ static int l_cam_mem_info(lua_State *L) {
         for (int i = 0; i < 7; i++) {
             const k10d_rtos_pool_slot_t *sl = &hp->slots[i];
             if (sl->in_use) {
+                k10d_mpl_usage_t u;
+                k10d_probe_realos_mpl(sl->pool_id, sl->start, &u);
                 total_rtos += sl->size;
+                if (u.valid) {
+                    total_usable += u.usable_bytes;
+                    total_used   += u.used_bytes;
+                    total_free   += u.free_bytes;
+                }
                 lua_newtable(L);
-                lua_pushinteger(L, (lua_Integer)sl->pool_id); lua_setfield(L, -2, "id");
-                lua_pushinteger(L, (lua_Integer)sl->start);   lua_setfield(L, -2, "start");
-                lua_pushinteger(L, (lua_Integer)sl->end);     lua_setfield(L, -2, "end_addr");
-                lua_pushinteger(L, (lua_Integer)sl->size);    lua_setfield(L, -2, "size");
-                lua_pushboolean(L, 1);                        lua_setfield(L, -2, "in_use");
+                lua_pushinteger(L, (lua_Integer)sl->pool_id);      lua_setfield(L, -2, "id");
+                lua_pushinteger(L, (lua_Integer)sl->start);        lua_setfield(L, -2, "start");
+                lua_pushinteger(L, (lua_Integer)sl->end);          lua_setfield(L, -2, "end_addr");
+                lua_pushinteger(L, (lua_Integer)sl->size);         lua_setfield(L, -2, "size");
+                lua_pushboolean(L, 1);                             lua_setfield(L, -2, "in_use");
+                lua_pushboolean(L, u.valid);                       lua_setfield(L, -2, "valid");
+                lua_pushinteger(L, (lua_Integer)u.usable_bytes);   lua_setfield(L, -2, "usable_bytes");
+                lua_pushinteger(L, (lua_Integer)u.used_bytes);     lua_setfield(L, -2, "used_bytes");
+                lua_pushinteger(L, (lua_Integer)u.free_bytes);     lua_setfield(L, -2, "free_bytes");
+                lua_pushinteger(L, (lua_Integer)u.max_free);       lua_setfield(L, -2, "max_free");
+                lua_pushinteger(L, (lua_Integer)u.free_blocks);    lua_setfield(L, -2, "free_blocks");
                 lua_rawseti(L, -2, idx++);
             }
         }
     }
     lua_setfield(L, -2, "pools");
-    lua_pushinteger(L, (lua_Integer)total_rtos); lua_setfield(L, -2, "rtos_total_bytes");
+    lua_pushinteger(L, (lua_Integer)total_rtos);   lua_setfield(L, -2, "rtos_total_bytes");
+    lua_pushinteger(L, (lua_Integer)total_usable); lua_setfield(L, -2, "rtos_usable_bytes");
+    lua_pushinteger(L, (lua_Integer)total_used);   lua_setfield(L, -2, "rtos_used_bytes");
+    lua_pushinteger(L, (lua_Integer)total_free);   lua_setfield(L, -2, "rtos_free_bytes");
     lua_pushinteger(L, (lua_Integer)(hp && hp->slots[3].in_use ? hp->slots[3].size : 0U));
     lua_setfield(L, -2, "sys_heap_bytes");
 

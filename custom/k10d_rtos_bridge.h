@@ -11,6 +11,8 @@
  */
 extern int      call_kernel_with_zero_arg(void);
 extern bool     check_kernel_call_success_10459fea(uint32_t timeout_val);
+extern uint32_t __trap_call_kernel_service_at_0x1000d3ce(void);
+extern uint32_t __trap_call_kernel_service_at_0x1000d3e8(void);
 
 /* Shared custom/k10d_lua_ui.c RTOS dispatch-legality guard & uptime clock */
 extern int      k10d_rtos_dispatch_legal(void);
