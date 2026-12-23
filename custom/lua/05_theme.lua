@@ -82,13 +82,15 @@ local function fmt_kb(kb)
   if k < 0 then k = 0 end
   if k <= 1000 then
     return string.format('%d KB', k)
-  elseif k < 1024000 then
-    local mb10 = (k * 10 + 512) // 1024
-    return string.format('%d.%d MB', mb10 // 10, mb10 % 10)
-  else
-    local gb10 = ((k // 1024) * 10 + 512) // 1024
-    return string.format('%d.%d GB', gb10 // 10, gb10 % 10)
   end
+  if k < 1024000 then
+    local mb10 = (k * 10 + 512) // 1024
+    if mb10 < 10000 then
+      return string.format('%d.%d MB', mb10 // 10, mb10 % 10)
+    end
+  end
+  local gb10 = ((k // 1024) * 10 + 512) // 1024
+  return string.format('%d.%d GB', gb10 // 10, gb10 % 10)
 end
 
 local function fmt_bytes(b)
@@ -107,8 +109,11 @@ local function fmt_sd_pair(fkb, tkb)
   elseif t < 1024000 and f > 1000 then
     local fm10 = (f * 10 + 512) // 1024
     local tm10 = (t * 10 + 512) // 1024
-    return string.format('%d.%d / %d.%d MB', fm10 // 10, fm10 % 10, tm10 // 10, tm10 % 10)
-  elseif t >= 1024000 and f >= 1024000 then
+    if tm10 < 10000 then
+      return string.format('%d.%d / %d.%d MB', fm10 // 10, fm10 % 10, tm10 // 10, tm10 % 10)
+    end
+  end
+  if t >= 1023949 and f >= 1023949 then
     local fg10 = ((f // 1024) * 10 + 512) // 1024
     local tg10 = ((t // 1024) * 10 + 512) // 1024
     return string.format('%d.%d / %d.%d GB', fg10 // 10, fg10 % 10, tg10 // 10, tg10 % 10)

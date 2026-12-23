@@ -277,6 +277,99 @@ void k10d_tiff_parse_exif(const uint8_t *tiff, uint32_t tlen, k10d_exif_info_t *
     }
 }
 
+static int scan_ifd_for_preview(const uint8_t *tiff, uint32_t tlen, uint32_t ifd_off,
+                                int le, uint32_t *jpg_off_out, uint32_t *jpg_len_out,
+                                uint32_t *next_ifd_out, uint32_t sub_ifds[2], int *n_sub) {
+    if (ifd_off < 8U || ifd_off + 2U > tlen) return 0;
+    uint16_t cnt = rd_u16_e(tiff + ifd_off, le);
+    if (cnt > 64U) cnt = 64U;
+    uint32_t joff = 0U, jlen = 0U;
+    uint32_t pos = ifd_off + 2U;
+    for (uint16_t i = 0; i < cnt; i++, pos += 12U) {
+        if (pos + 12U > tlen) break;
+        uint16_t tag = rd_u16_e(tiff + pos, le);
+        uint16_t typ = rd_u16_e(tiff + pos + 2U, le);
+        uint32_t num = rd_u32_e(tiff + pos + 4U, le);
+        uint32_t val = (typ == 3U && num == 1U) ? (uint32_t)rd_u16_e(tiff + pos + 8U, le)
+                                                : rd_u32_e(tiff + pos + 8U, le);
+        if (tag == 0x0201U) joff = val;
+        else if (tag == 0x0202U) jlen = val;
+        else if (tag == 0x014aU && sub_ifds && n_sub) {
+            if (num == 1U) {
+                if (*n_sub < 2) sub_ifds[(*n_sub)++] = val;
+            } else if (num >= 2U && val >= 8U && val + 8U <= tlen) {
+                for (uint32_t k = 0; k < num && k < 2U && *n_sub < 2; k++)
+                    sub_ifds[(*n_sub)++] = rd_u32_e(tiff + val + k * 4U, le);
+            }
+        }
+    }
+    if (next_ifd_out) {
+        uint32_t noff_pos = ifd_off + 2U + (uint32_t)rd_u16_e(tiff + ifd_off, le) * 12U;
+        *next_ifd_out = (noff_pos + 4U <= tlen) ? rd_u32_e(tiff + noff_pos, le) : 0U;
+    }
+    if (joff >= 8U && jlen >= 128U && jlen <= (4U * 1024U * 1024U)) {
+        if (jpg_off_out) *jpg_off_out = joff;
+        if (jpg_len_out) *jpg_len_out = jlen;
+        return 1;
+    }
+    return 0;
+}
+
+int k10d_tiff_find_preview_jpeg(const uint8_t *tiff, uint32_t tlen,
+                                uint32_t *jpg_off_out, uint32_t *jpg_len_out) {
+    if (!tiff || tlen < 16U) return 0;
+    int le = (tiff[0] == 'I' && tiff[1] == 'I');
+    int be = (tiff[0] == 'M' && tiff[1] == 'M');
+    if ((!le && !be) || rd_u16_e(tiff + 2U, le) != 0x002aU) return 0;
+    uint32_t ifd = rd_u32_e(tiff + 4U, le);
+    uint32_t sub_ifds[2] = {0U, 0U};
+    int n_sub = 0;
+    for (int step = 0; step < 4 && ifd >= 8U && ifd < tlen; step++) {
+        uint32_t nxt = 0U;
+        if (scan_ifd_for_preview(tiff, tlen, ifd, le, jpg_off_out, jpg_len_out,
+                                 &nxt, (step == 0) ? sub_ifds : NULL, (step == 0) ? &n_sub : NULL))
+            return 1;
+        if (nxt == ifd) break;
+        ifd = nxt;
+    }
+    for (int s = 0; s < n_sub; s++) {
+        if (scan_ifd_for_preview(tiff, tlen, sub_ifds[s], le, jpg_off_out, jpg_len_out,
+                                 NULL, NULL, NULL))
+            return 1;
+    }
+    return 0;
+}
+
+int k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t tlen,
+                             uint32_t *strip_off_out, uint32_t *strip_len_out) {
+    if (!tiff || tlen < 16U) return 0;
+    int le = (tiff[0] == 'I' && tiff[1] == 'I');
+    int be = (tiff[0] == 'M' && tiff[1] == 'M');
+    if ((!le && !be) || rd_u16_e(tiff + 2U, le) != 0x002aU) return 0;
+    uint32_t ifd0 = rd_u32_e(tiff + 4U, le);
+    if (ifd0 < 8U || ifd0 + 2U > tlen) return 0;
+    uint16_t cnt = rd_u16_e(tiff + ifd0, le);
+    if (cnt > 64U) cnt = 64U;
+    uint32_t soff = 0U, slen = 0U;
+    uint32_t pos = ifd0 + 2U;
+    for (uint16_t i = 0; i < cnt; i++, pos += 12U) {
+        if (pos + 12U > tlen) break;
+        uint16_t tag = rd_u16_e(tiff + pos, le);
+        uint16_t typ = rd_u16_e(tiff + pos + 2U, le);
+        uint32_t num = rd_u32_e(tiff + pos + 4U, le);
+        uint32_t val = (typ == 3U && num == 1U) ? (uint32_t)rd_u16_e(tiff + pos + 8U, le)
+                                                : rd_u32_e(tiff + pos + 8U, le);
+        if (tag == 0x0111U) soff = val;
+        else if (tag == 0x0117U) slen = val;
+    }
+    if (soff >= 1024U && slen > 0U) {
+        if (strip_off_out) *strip_off_out = soff;
+        if (strip_len_out) *strip_len_out = slen;
+        return 1;
+    }
+    return 0;
+}
+
 void k10d_exif_parse(const uint8_t *jpg, uint32_t len, k10d_exif_info_t *out) {
     memset(out, 0, sizeof(*out));
     if (!jpg || len < 4U || jpg[0] != 0xffU || jpg[1] != 0xd8U) return;
@@ -769,14 +862,23 @@ uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out) {
     return (uint8_t *)(uintptr_t)K10D_CAP_RAW_BUF;
 }
 
+const uint8_t *k10d_prime_get_raw_jpg_buf(void) {
+    return (const uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW;
+}
+
 /* Build a 1024-byte Big-Endian Adobe DNG 1.1+ (or uncompressed TIFF-EP PEF) header.
- * All IFD entries are strictly sorted in ascending tag order per TIFF 6.0 / DNG spec. */
+ * All IFD entries are strictly sorted in ascending tag order per TIFF 6.0 / DNG spec.
+ * When preview_jpg_len > 0, appends IFD1 pointing to the embedded JPEG preview at
+ * offset 1024 and places the 12-bit RAW strip right after it (512-byte aligned). */
 uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
+                                     uint32_t preview_jpg_len,
+                                     uint16_t preview_w, uint16_t preview_h,
                                      uint8_t hdr_buf[1024], uint32_t *raw_bytes_out) {
     const uint32_t raw_w = 3936U;
     const uint32_t raw_h = 2624U;
     const uint32_t raw_bytes = (raw_w * raw_h * 3U) / 2U; /* 15,492,096 B */
-    const uint32_t strip_off = 1024U;
+    const uint32_t prev_padded = (preview_jpg_len > 0U) ? ((preview_jpg_len + 511U) & ~511U) : 0U;
+    const uint32_t strip_off = 1024U + prev_padded;
     if (raw_bytes_out) *raw_bytes_out = raw_bytes;
 
     memset(hdr_buf, 0, 1024U);
@@ -788,9 +890,11 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     const uint32_t ifd0_off = 8U;
     const uint32_t exif_off = ifd0_off + 2U + (uint32_t)n_ifd0 * 12U + 4U;
     /* ExifIFD: 6 entries = 2 + 6*12 + 4 = 78 bytes */
+    const uint32_t ifd1_off = exif_off + 2U + 6U * 12U + 4U;
+    /* Optional IFD1 (embedded JPEG preview): 11 entries = 2 + 11*12 + 4 = 138 bytes */
     exif_wr_t w;
     w.tiff = hdr_buf;
-    w.data_pos = exif_off + 2U + 6U * 12U + 4U;
+    w.data_pos = ifd1_off + ((preview_jpg_len > 0U) ? (2U + 11U * 12U + 4U) : 0U);
 
     const char *desc = (p && p->description && p->description[0]) ? p->description : "PENTAX K10D RAW";
     const char *dt   = (p && p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
@@ -803,6 +907,15 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     uint32_t o_exp   = exif_add_rat(&w, (p && p->exp_num) ? p->exp_num : 1U, (p && p->exp_den) ? p->exp_den : 250U);
     uint32_t o_fnum  = exif_add_rat(&w, (p && p->fnum_num) ? p->fnum_num : 28U, (p && p->fnum_den) ? p->fnum_den : 10U);
     uint32_t o_focal = exif_add_rat(&w, (p && p->focal_mm) ? p->focal_mm * 10U : 580U, 10U);
+
+    uint32_t o_bps = 0U;
+    if (preview_jpg_len > 0U) {
+        o_bps = w.data_pos;
+        wr_be16(w.tiff + o_bps,      8U);
+        wr_be16(w.tiff + o_bps + 2U, 8U);
+        wr_be16(w.tiff + o_bps + 4U, 8U);
+        w.data_pos += 6U;
+    }
 
     uint32_t o_umod = 0, o_cm1 = 0, o_asn = 0;
     if (is_dng) {
@@ -856,7 +969,7 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
         exif_entry(e, 0xc628U, 5U, 3U, o_asn);                  e += 12U; /* AsShotNeutral */
         exif_entry(e, 0xc65aU, 3U, 1U, 21U << 16);              e += 12U; /* CalibrationIlluminant1 = D65 */
     }
-    wr_be32(e, 0U); /* next IFD = 0 */
+    wr_be32(e, (preview_jpg_len > 0U) ? ifd1_off : 0U); /* next IFD = IFD1 preview (or 0) */
 
     /* Write ExifIFD (6 entries, strictly ascending) */
     e = hdr_buf + exif_off;
@@ -869,7 +982,27 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     exif_entry(e, 0x920aU, 5U, 1U, o_focal); e += 12U;
     wr_be32(e, 0U);
 
-    return strip_off;
+    /* Write IFD1 (embedded JPEG preview at offset 1024, 11 entries strictly ascending) */
+    if (preview_jpg_len > 0U) {
+        uint32_t pw = (preview_w > 0U) ? (uint32_t)preview_w : 1824U;
+        uint32_t ph = (preview_h > 0U) ? (uint32_t)preview_h : 1216U;
+        e = hdr_buf + ifd1_off;
+        wr_be16(e, 11U); e += 2U;
+        exif_entry(e, 0x00feU, 4U, 1U, 1U);                e += 12U; /* NewSubfileType = reduced-res preview */
+        exif_entry(e, 0x0100U, 4U, 1U, pw);                e += 12U; /* ImageWidth */
+        exif_entry(e, 0x0101U, 4U, 1U, ph);                e += 12U; /* ImageLength */
+        exif_entry(e, 0x0102U, 3U, 3U, o_bps);             e += 12U; /* BitsPerSample = 8,8,8 */
+        exif_entry(e, 0x0103U, 3U, 1U, 6U << 16);          e += 12U; /* Compression = JPEG (EXIF/PEF) */
+        exif_entry(e, 0x0106U, 3U, 1U, 6U << 16);          e += 12U; /* Photometric = YCbCr */
+        exif_entry(e, 0x0115U, 3U, 1U, 3U << 16);          e += 12U; /* SamplesPerPixel = 3 */
+        exif_entry(e, 0x011cU, 3U, 1U, 1U << 16);          e += 12U; /* PlanarConfiguration = Chunky */
+        exif_entry(e, 0x0201U, 4U, 1U, 1024U);             e += 12U; /* JPEGInterchangeFormat */
+        exif_entry(e, 0x0202U, 4U, 1U, preview_jpg_len);   e += 12U; /* JPEGInterchangeFormatLength */
+        exif_entry(e, 0x0212U, 3U, 2U, (2U << 16) | 1U);   e += 12U; /* YCbCrSubSampling = 2,1 (4:2:2) */
+        wr_be32(e, 0U);
+    }
+
+    return 1024U;
 }
 
 /* ---- Convenience Full Pipeline (Stages 1..4) ---- */

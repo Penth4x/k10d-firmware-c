@@ -14,6 +14,7 @@ local photo_info = ''
 local photo_exif = nil
 local photo_bytes = 0
 local photo_kind = 'jpg'
+local photo_has_img = false
 local photo_protected = false
 local photo_hist = nil
 local photo_rgb = nil
@@ -28,10 +29,10 @@ local shots_built_page = 0
 local pz = {
   levels = {1, 2, 4, 8, 12, 16, 20}, zi = 1, px = 0, py = 0, ir_ttl = 0,
   dir_path = nil, dir_name = 'ALL', dirs = {}, dir_sel = 1,
-  thumb_page = -1, thumb_n = -1, thumb_dir = '',
+  thumb_page = -1, thumb_n = -1, thumb_dir = '', thumb_ok = {},
   pal_sel = 1,
-  cmp_a = 1, cmp_b = 2, cmp_side = 1, cmp_key = '',
-  ss_paused = false, ss_tick = 0, ss_idx = 1,
+  cmp_a = 1, cmp_b = 2, cmp_side = 1, cmp_key = '', cmp_ok_a = false, cmp_ok_b = false,
+  ss_paused = false, ss_tick = 0, ss_idx = 1, ss_ok = false,
 }
 
 local function format_exif_summary(ex, fsz)
@@ -107,12 +108,13 @@ local function open_shot_photo(idx)
   if entry.kind == 'jpg' then
     local ok, fsz, h, ex, err = cam.load_jpeg_layer_a(entry.path)
     if ok then
-      if (photo_kind == 'dng' or photo_kind == 'pef') and photo_view_mode == 3 then
+      if (not photo_has_img) and photo_view_mode == 3 then
         photo_view_mode = 1
       end
       photo_path = entry.path
       photo_bytes = fsz or entry.size or 0
       photo_kind = 'jpg'
+      photo_has_img = true
       photo_protected = entry.protected
       photo_exif = ex
       local sum = format_exif_summary(ex, photo_bytes)
@@ -128,17 +130,32 @@ local function open_shot_photo(idx)
     photo_dev_msg = err or 'JPEG decode error'
     return false
   elseif entry.kind == 'dng' or entry.kind == 'pef' then
-    cam.layer_a_clear()
+    local ok, fsz, h, ex = cam.load_jpeg_layer_a(entry.path)
     photo_path = entry.path
-    photo_bytes = entry.size or 0
+    photo_bytes = (fsz and fsz > 0) and fsz or (entry.size or 0)
     photo_kind = entry.kind
     photo_protected = entry.protected
-    photo_exif = cam.raw_exif(entry.path)
-    local sum = format_exif_summary(photo_exif, photo_bytes)
-    photo_info = string.upper(entry.kind) .. ' 12-bit RAW  |  ' .. sum
-    photo_hist = nil
-    photo_rgb = nil
-    photo_view_mode = 3 -- Open straight to EXIF metadata sheet for RAW files
+    if ok then
+      if (not photo_has_img) and photo_view_mode == 3 then
+        photo_view_mode = 1
+      end
+      photo_has_img = true
+      photo_exif = ex or cam.raw_exif(entry.path)
+      local sum = format_exif_summary(photo_exif, photo_bytes)
+      local desc = (photo_exif and photo_exif.description and photo_exif.description ~= '') and (' | ' .. photo_exif.description) or ''
+      photo_info = sum .. desc
+      photo_hist = h
+      photo_rgb = cam.layer_a_rgb_stats()
+    else
+      cam.layer_a_clear()
+      photo_has_img = false
+      photo_exif = ex or cam.raw_exif(entry.path)
+      local sum = format_exif_summary(photo_exif, photo_bytes)
+      photo_info = string.upper(entry.kind) .. ' 12-bit RAW  |  ' .. sum
+      photo_hist = nil
+      photo_rgb = nil
+      photo_view_mode = 3 -- Fallback to EXIF sheet only when RAW lacks embedded preview
+    end
     photo_dev_msg = ''
     pz.zi = 1; pz.px = 0; pz.py = 0
     screen = 'photo'
@@ -146,12 +163,13 @@ local function open_shot_photo(idx)
   else
     local ok, fsz, h = cam.load_bmp_layer_a(entry.path)
     if ok then
-      if (photo_kind == 'dng' or photo_kind == 'pef') and photo_view_mode == 3 then
+      if (not photo_has_img) and photo_view_mode == 3 then
         photo_view_mode = 1
       end
       photo_path = entry.path
       photo_bytes = fsz or entry.size or 0
       photo_kind = 'bmp'
+      photo_has_img = true
       photo_protected = entry.protected
       photo_exif = nil
       photo_info = entry.name .. '  320x240 BMP'
@@ -294,7 +312,10 @@ local function draw_photo_view()
   if pz.ir_ttl and pz.ir_ttl > 0 then
     pft = 'Half-Shutter: Shoot | Dial: Zoom | INFO: View | DEL: Delete'
   else
+    local is_raw = (photo_kind == 'dng' or photo_kind == 'pef')
+    local pr_act = keymap_action('play_raw')
     local pr = keymap_short('play_raw')
+    if pr_act == 'raw_dev' and not is_raw then pr = nil end
     local pa = keymap_short('play_ael')
     local pp = keymap_short('play_prv')
     pft = 'INFO:View | Fn:Pal'
@@ -312,10 +333,11 @@ local function draw_play_palette()
   chrome.begin()
   local entry = shot_lines[shot_sel]
   local nm = entry and entry.name or '(no photo)'
+  local is_raw = entry and (entry.kind == 'dng' or entry.kind == 'pef')
   chrome.header('PLAYBACK MODE PALETTE', nm, T.play, T.value)
   chrome.body(T.play)
   local cards = {
-    { title = 'RAW Develop',     sub = '.DNG/.PEF -> EXIF JPG',  accent = T.pro },
+    { title = 'RAW Develop',     sub = is_raw and '.DNG/.PEF -> JPEG' or 'RAW files only', accent = is_raw and T.pro or T.border, disabled = not is_raw },
     { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm',     accent = T.play },
     { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
       sub = (entry and entry.protected) and 'Allow deleting' or 'Prevent deleting', accent = T.warn },
@@ -329,11 +351,12 @@ local function draw_play_palette()
     local x = 24 + col * 200
     local y = 90 + row * 158
     local sel = (i == pz.pal_sel)
-    ui.box(x, y, 190, 142, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
+    local dis = c.disabled and true or false
+    ui.box(x, y, 190, 142, (sel and not dis) and T.sel_bg or T.card, sel and (dis and T.border_hi or T.sel_bd) or T.border_hi, 8, sel and (dis and 2 or 3) or 1)
     ui.box(x + 12, y + 14, 5, 34, c.accent, c.accent, 2, 0)
-    ui.label(c.title, x + 26, y + 20, sel and T.white or T.text, 16)
-    ui.label(c.sub, x + 12, y + 68, sel and T.sel_fg or T.muted, 14)
-    if sel then ui.label('OK: Open', x + 12, y + 106, T.value, 14) end
+    ui.label(c.title, x + 26, y + 20, dis and T.muted or (sel and T.white or T.text), 16)
+    ui.label(c.sub, x + 12, y + 68, dis and T.muted or (sel and T.sel_fg or T.muted), 14)
+    if sel then ui.label(dis and 'Select a RAW file' or 'OK: Open', x + 12, y + 106, dis and T.muted or T.value, 14) end
   end
   chrome.footer('4-Way: Select  |  OK: Run  |  Fn / MENU: Back to Photo  |  PLAY: Exit')
   ui.render()
@@ -358,8 +381,8 @@ local function draw_compare_2up()
   local key = string.format('%s|%s|%d', ea.path, eb.path, total)
   if pz.cmp_key ~= key then
     cam.layer_a_clear()
-    if ea.kind == 'jpg' then cam.layer_a_draw_thumb(ea.path, 24, 86, 286, 214) end
-    if eb.kind == 'jpg' then cam.layer_a_draw_thumb(eb.path, 330, 86, 286, 214) end
+    pz.cmp_ok_a = (ea.kind == 'jpg' or ea.kind == 'dng' or ea.kind == 'pef') and cam.layer_a_draw_thumb(ea.path, 24, 86, 286, 214) or false
+    pz.cmp_ok_b = (eb.kind == 'jpg' or eb.kind == 'dng' or eb.kind == 'pef') and cam.layer_a_draw_thumb(eb.path, 330, 86, 286, 214) or false
     pz.cmp_key = key
   end
 
@@ -368,14 +391,18 @@ local function draw_compare_2up()
   chrome.header('COMPARE PHOTOS', string.format('A:#%d vs B:#%d', pz.cmp_a, pz.cmp_b), T.custom, T.value)
   chrome.body(T.custom)
   local panes = {
-    { tag = 'A', idx = pz.cmp_a, e = ea, x = 20,  active = (pz.cmp_side == 1) },
-    { tag = 'B', idx = pz.cmp_b, e = eb, x = 326, active = (pz.cmp_side == 2) },
+    { tag = 'A', idx = pz.cmp_a, e = ea, x = 20,  active = (pz.cmp_side == 1), has_img = pz.cmp_ok_a },
+    { tag = 'B', idx = pz.cmp_b, e = eb, x = 326, active = (pz.cmp_side == 2), has_img = pz.cmp_ok_b },
   }
   for _, pn in ipairs(panes) do
     local e = pn.e
     ui.box(pn.x, 82, 294, 326, pn.active and T.sel_bg or T.card, pn.active and T.sel_bd or T.border_hi, 6, pn.active and 3 or 1)
-    if e.kind == 'jpg' then
+    if pn.has_img then
       ui.box(pn.x + 4, 86, 286, 214, T.key_trans, pn.active and T.white or T.border, 0, 1)
+      if e.kind == 'dng' or e.kind == 'pef' then
+        ui.box(pn.x + 10, 92, 54, 22, T.frost, T.pro, 3, 1)
+        ui.label(string.upper(e.kind), pn.x + 18, 95, T.pro, 14)
+      end
     else
       ui.box(pn.x + 4, 86, 286, 214, T.bg, pn.active and T.white or T.border, 0, 1)
       ui.label(e.name, pn.x + 20, 146, T.value, 20)
@@ -403,11 +430,13 @@ local function slideshow_load_current()
   if #shot_lines == 0 then return end
   if pz.ss_idx < 1 then pz.ss_idx = #shot_lines elseif pz.ss_idx > #shot_lines then pz.ss_idx = 1 end
   local e = shot_lines[pz.ss_idx]
-  if e.kind == 'jpg' then
-    cam.load_jpeg_layer_a(e.path)
+  if e.kind == 'jpg' or e.kind == 'dng' or e.kind == 'pef' then
+    pz.ss_ok = cam.load_jpeg_layer_a(e.path) and true or false
+    if not pz.ss_ok then cam.layer_a_clear() end
   elseif e.kind == 'bmp' then
-    cam.load_bmp_layer_a(e.path)
+    pz.ss_ok = cam.load_bmp_layer_a(e.path) and true or false
   else
+    pz.ss_ok = false
     cam.layer_a_clear()
   end
 end
@@ -423,7 +452,7 @@ local function draw_slideshow()
   ui.label(pz.ss_paused and 'SLIDESHOW [PAUSED]' or 'SLIDESHOW [PLAYING]', 14, 10, pz.ss_paused and T.warn or T.ok, 16)
   if e then
     ui.label(string.format('%d/%d  %s', pz.ss_idx, total, e.name), 310, 10, T.value, 16)
-    if e.kind ~= 'jpg' and e.kind ~= 'bmp' then
+    if not pz.ss_ok then
       ui.box(140, 176, 360, 104, T.frost, T.pro, 8, 2)
       ui.label(e.name, 174, 198, T.value, 20)
       ui.label('12-BIT RAW [' .. string.upper(e.kind) .. '] - ' .. fmt_bytes(e.size), 174, 238, T.info, 14)
@@ -495,16 +524,17 @@ local function draw_thumb_grid()
     { x = 24,  y = 250 }, { x = 318, y = 250 },
   }
   local cur_dir = pz.dir_path or ''
-  -- Decode real JPEG thumbnails onto Layer A only when page/dir/count changes (instant arrow nav!)
+  -- Decode real JPEG thumbnails (and embedded JPEG previews inside RAWs!) onto Layer A
   if pz.thumb_page ~= page or pz.thumb_n ~= total or pz.thumb_dir ~= cur_dir then
     cam.layer_a_clear()
+    pz.thumb_ok = {}
     for slot = 1, 4 do
       local idx = first_i + slot - 1
       if idx <= total then
         local e = shot_lines[idx]
-        if e.kind == 'jpg' then
+        if e.kind == 'jpg' or e.kind == 'dng' or e.kind == 'pef' then
           local c = coords[slot]
-          cam.layer_a_draw_thumb(e.path, c.x + 4, c.y + 4, 274, 118)
+          pz.thumb_ok[slot] = cam.layer_a_draw_thumb(e.path, c.x + 4, c.y + 4, 274, 118) and true or false
         end
       end
     end
@@ -529,17 +559,21 @@ local function draw_thumb_grid()
         local c = coords[slot]
         local sel = (idx == shot_sel)
         ui.box(c.x, c.y, 282, 158, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 6, sel and 3 or 1)
-        if e.kind == 'jpg' then
-          -- Transparent alpha cutout reveals real hardware-decoded JPEG thumbnail on Layer A! (radius=0 avoids AA magenta edge)
+        if pz.thumb_ok[slot] then
+          -- Transparent alpha cutout reveals real hardware-decoded JPEG / RAW preview thumbnail on Layer A!
           ui.box(c.x + 4, c.y + 4, 274, 118, T.key_trans, sel and T.white or T.border, 0, 1)
+          if e.kind == 'dng' or e.kind == 'pef' then
+            ui.box(c.x + 10, c.y + 8, 54, 22, T.frost, T.pro, 3, 1)
+            ui.label(string.upper(e.kind), c.x + 18, c.y + 11, T.pro, 14)
+          end
           if e.protected then
             ui.box(c.x + 212, c.y + 8, 62, 22, T.frost, T.warn, 3, 1)
             ui.label('LOCK', c.x + 220, c.y + 11, T.warn, 14)
           end
           ui.label(e.name, c.x + 10, c.y + 130, sel and T.sel_fg or T.text, 14)
-          ui.label(string.format('#%02d  %s', idx, fmt_bytes(e.size)), c.x + 178, c.y + 130, sel and T.white or T.info, 14)
+          ui.label(string.format('#%02d  %s', idx, fmt_bytes(e.size)), c.x + 166, c.y + 130, sel and T.white or T.info, 14)
         else
-          -- RAW (.DNG/.PEF) or BMP metadata tile
+          -- Fallback tile for BMP or preview-less RAW
           ui.box(c.x + 4, c.y + 4, 274, 118, T.bg, sel and T.white or T.border, 4, 1)
           ui.label(e.name, c.x + 18, c.y + 24, sel and T.value or T.text, 20)
           local ktag = (e.kind == 'dng' or e.kind == 'pef') and ('12-BIT RAW [' .. string.upper(e.kind) .. ']') or string.upper(e.kind)
@@ -627,7 +661,7 @@ local function apply_play_filter()
     return false
   end
   local entry = shot_lines[shot_sel] or shot_lines[1]
-  if entry.kind == 'jpg' then
+  if entry.kind == 'jpg' or entry.kind == 'dng' or entry.kind == 'pef' then
     local ok = cam.load_jpeg_layer_a(entry.path)
     if not ok then pfilt.msg = 'Decode failed: ' .. entry.name; return false end
   elseif entry.kind == 'bmp' then

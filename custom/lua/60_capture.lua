@@ -55,8 +55,30 @@ function capture_single_frame(cap_ev)
     return false, nil, 0, 0, 0, err, fmt_idx, nil
   end
 
+  -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe
+  -- Run for JPEG, RAW+JPEG, AND RAW-only so every .DNG/.PEF embeds a real hardware JPEG preview!
+  ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
+  if not ok then
+    cam.sd_led(false)
+    return false, nil, 0, res.w, res.h, err, fmt_idx, nil
+  end
+
+  -- Stage 3: Hardware JPEG Encode (selected size for JPEG/RAW+JPEG; crisp 1824x1216 preview for RAW-only)
+  local enc_w = (fmt_idx == 1) and 1824 or res.w
+  local enc_h = (fmt_idx == 1) and 1216 or res.h
+  local enc_q = (fmt_idx == 1) and 1 or q_idx
+  local raw_len
+  ok, raw_len, err = cam.prime_jpeg_encode({ w = enc_w, h = enc_h, quality = enc_q })
+  if not ok then
+    cam.sd_led(false)
+    return false, nil, 0, res.w, res.h, err, fmt_idx, nil
+  end
+
   local raw_path, raw_sz, frame_num = nil, 0, nil
   if fmt_idx == 1 or fmt_idx == 2 then
+    meta.preview_raw_len = raw_len
+    meta.preview_w = enc_w
+    meta.preview_h = enc_h
     local rok, rp, rsz, fnum, rerr = cam.prime_write_dcim_raw(meta)
     if not rok then
       cam.sd_led(false)
@@ -67,19 +89,6 @@ function capture_single_frame(cap_ev)
 
   local jpg_path, jpg_sz = nil, 0
   if fmt_idx == 0 or fmt_idx == 2 then
-    -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe
-    ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
-    if not ok then
-      cam.sd_led(false)
-      return false, raw_path, raw_sz, res.w, res.h, err, fmt_idx, raw_path
-    end
-    -- Stage 3: Hardware JPEG Encode at selected Recorded Pixels & Quality Level
-    local raw_len
-    ok, raw_len, err = cam.prime_jpeg_encode({ w = res.w, h = res.h, quality = q_idx })
-    if not ok then
-      cam.sd_led(false)
-      return false, raw_path, raw_sz, res.w, res.h, err, fmt_idx, raw_path
-    end
     -- Stage 4: EXIF 2.21 APP1 packaging + DCF write (paired frame_num in RAW+JPEG mode!)
     meta.frame_num = frame_num
     ok, jpg_path, jpg_sz, err = cam.prime_write_dcim_jpeg(raw_len, meta)

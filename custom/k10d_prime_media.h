@@ -72,11 +72,19 @@ const uint8_t *k10d_prime_get_last_final_jpeg(uint32_t *len_out);
 
 /* Build a 1024-byte Big-Endian TIFF/DNG 1.1+ (or uncompressed TIFF-EP PEF) header
  * for the 3936x2624 12-bit packed RGGB Bayer RAW frame sitting in SDRAM after
- * k10d_prime_stage_deint(). is_dng=1 includes DNG 1.1 tags; is_dng=0 writes TIFF-EP CFA. */
+ * k10d_prime_stage_deint(). When preview_jpg_len > 0, embeds IFD1 pointing to the
+ * preview JPEG at offset 1024 and places the 12-bit RAW strip at the next 512B boundary. */
 uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
+                                     uint32_t preview_jpg_len,
+                                     uint16_t preview_w, uint16_t preview_h,
                                      uint8_t hdr_buf[1024], uint32_t *raw_bytes_out);
 const uint8_t *k10d_prime_get_raw_buf(uint32_t *len_out);
+const uint8_t *k10d_prime_get_raw_jpg_buf(void);
 void k10d_tiff_parse_exif(const uint8_t *tiff, uint32_t len, k10d_exif_info_t *out);
+int  k10d_tiff_find_preview_jpeg(const uint8_t *tiff, uint32_t len,
+                                 uint32_t *jpg_off_out, uint32_t *jpg_len_out);
+int  k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t len,
+                              uint32_t *strip_off_out, uint32_t *strip_len_out);
 
 /* Run the full Milbeaut M-4 hardware capture pipeline (convenience wrapper over stages 1..4). */
 int k10d_prime_capture_jpeg(const k10d_capture_params_t *p,

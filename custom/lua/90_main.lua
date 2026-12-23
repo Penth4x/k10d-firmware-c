@@ -90,6 +90,13 @@ local function run_custom_action(act)
   if act == 'protect' then
     toggle_selected_protect(); on_draw(); return true
   elseif act == 'raw_dev' then
+    if screen == 'photo' then
+      local cur = shot_lines[shot_sel]
+      if not (cur and (cur.kind == 'dng' or cur.kind == 'pef')) then
+        photo_dev_msg = 'RAW Develop is only available for .DNG / .PEF files'
+        on_draw(); return true
+      end
+    end
     load_shot_log(); rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return true
   elseif act == 'play_filter' then
     load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return true
@@ -180,6 +187,8 @@ function on_input(ev)
     if ev.up    then pz.pal_sel = ((pz.pal_sel - 4) % 6) + 1; on_draw(); return end
     if ev.ok then
       if pz.pal_sel == 1 then
+        local cur = shot_lines[shot_sel]
+        if not (cur and (cur.kind == 'dng' or cur.kind == 'pef')) then return end
         rdev.row = 1; rdev.msg = ''; screen = 'raw_dev'
       elseif pz.pal_sel == 2 then
         pfilt.msg = ''; screen = 'play_filter'
@@ -252,7 +261,7 @@ function on_input(ev)
     -- Rear E-Dial: CW = zoom in (1x..20x), CCW = zoom out (20x..1x -> Gallery!)
     if ev.rear_dial and ev.rear_dial ~= 0 then
       if ev.rear_dial > 0 then
-        if (photo_kind == 'jpg' or photo_kind == 'bmp') and pz.zi < #pz.levels then
+        if photo_has_img and pz.zi < #pz.levels then
           pz.zi = pz.zi + 1
           cam.layer_a_zoom(pz.levels[pz.zi], pz.px, pz.py)
           on_draw()
@@ -280,7 +289,7 @@ function on_input(ev)
         local nxt = shot_sel + d
         if nxt >= 1 and nxt <= #shot_lines then
           local sv_zi, sv_px, sv_py = pz.zi, pz.px, pz.py
-          if open_shot_photo(nxt) and (photo_kind == 'jpg' or photo_kind == 'bmp') then
+          if open_shot_photo(nxt) and photo_has_img then
             pz.zi = sv_zi; pz.px = sv_px; pz.py = sv_py
             cam.layer_a_zoom(pz.levels[pz.zi] or 1, pz.px, pz.py)
           end
@@ -297,13 +306,17 @@ function on_input(ev)
     -- Authentic Pentax K10D Playback controls at 1x + unused-in-playback shortcuts (RAW/AE-L/PRV):
     if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
     if ev.info then photo_view_mode = (photo_view_mode % 4) + 1; on_draw(); return end
-    if ev.fn   then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
+    if ev.fn   then
+      local cur = shot_lines[shot_sel]
+      pz.pal_sel = (cur and (cur.kind == 'dng' or cur.kind == 'pef')) and 1 or 2
+      screen = 'play_palette'; on_draw(); return
+    end
     if ev.raw  then run_custom_action(keymap_action('play_raw')); return end
     if ev.ael  then run_custom_action(keymap_action('play_ael')); return end
     if ev.ok then
       local qz = cam.setting_get(0x7e) or 0
       local qz_idx = { [1] = 3, [2] = 4, [3] = 5, [4] = 7 }
-      if qz >= 1 and qz <= 4 and (photo_kind == 'jpg' or photo_kind == 'bmp') then
+      if qz >= 1 and qz <= 4 and photo_has_img then
         pz.zi = qz_idx[qz] or 3; pz.px = 0; pz.py = 0
         cam.layer_a_zoom(pz.levels[pz.zi], 0, 0)
         on_draw()

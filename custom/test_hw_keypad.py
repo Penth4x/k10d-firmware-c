@@ -73,12 +73,25 @@ def check_raw_on_fat16(card_path: str):
     assert any(n.endswith(".DNG") or n.endswith(".PEF") for n, _, _ in files), f"No RAW written: {files}"
     assert not any(n.endswith(".JPG") for n, _, _ in files), f"Unexpected JPG in RAW-only mode: {files}"
     rnm, rcl, rsz = files[0]
-    assert rsz == 15493120, f"Expected 15493120 B RAW, got {rsz}"
+    assert rsz > 15493120, f"Expected RAW with embedded JPEG preview (>15493120 B), got {rsz}"
     hdr = img[data0 + (rcl - 2) * csize : data0 + (rcl - 2) * csize + 1024]
     assert hdr[:4] == b"MM\x00\x2a", f"Bad TIFF magic {hdr[:4]!r}"
     nifd = struct.unpack_from(">H", hdr, 8)[0]
     tags = [struct.unpack_from(">H", hdr, 10 + i * 12)[0] for i in range(nifd)]
     assert tags == sorted(tags), f"IFD0 tags not sorted ascending: {tags}"
+    # Verify IFD1 embedded preview JPEG pointer (0x0201 / 0x0202) and valid SOI marker!
+    ifd1_off = struct.unpack_from(">I", hdr, 10 + nifd * 12)[0]
+    assert 8 < ifd1_off < 1000, f"Expected IFD1 preview pointer in RAW header, got {ifd1_off}"
+    n1 = struct.unpack_from(">H", hdr, ifd1_off)[0]
+    ifd1_tags = {}
+    for i in range(n1):
+        t, ty, cnt, val = struct.unpack_from(">HHII", hdr, ifd1_off + 2 + i * 12)
+        ifd1_tags[t] = val
+    assert 0x0201 in ifd1_tags and 0x0202 in ifd1_tags, f"Missing preview JPEG tags in IFD1: {ifd1_tags}"
+    joff, jlen = ifd1_tags[0x0201], ifd1_tags[0x0202]
+    assert joff == 1024 and jlen >= 128, f"Bad preview JPEG offset/len: {joff}/{jlen}"
+    jhead = img[data0 + (rcl - 2) * csize + joff : data0 + (rcl - 2) * csize + joff + 2]
+    assert jhead == b"\xff\xd8", f"Expected JPEG SOI at RAW+1024, got {jhead!r}"
     return rnm, rsz, nifd
 
 

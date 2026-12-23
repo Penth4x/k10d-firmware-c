@@ -933,7 +933,102 @@ static int l_cam_layer_a_clear(lua_State *L) {
     return 0;
 }
 
-/* Hardware-decode a real DCIM .JPG into a (x, y, w, h) thumbnail tile directly on Layer A! */
+/* Shared helper: read a standalone JPEG OR the embedded preview JPEG inside a
+ * TIFF/DNG/PEF RAW file into dst (up to max_len bytes) without reading the 15 MB RAW strip!
+ * Returns 1 on success, 0 on error/no embedded preview. */
+static int read_image_jpeg_from_sdfs(void *sd_fs, const char *path,
+                                     uint8_t *dst, uint32_t max_len,
+                                     uint32_t *jpg_len_out, uint32_t *file_size_out,
+                                     k10d_exif_info_t *raw_ex_out, int *is_raw_out) {
+    if (is_raw_out) *is_raw_out = 0;
+    if (raw_ex_out) memset(raw_ex_out, 0, sizeof(*raw_ex_out));
+    k10d_sd_info_t st;
+    memset(&st, 0, sizeof(st));
+    sd_file_info_new(&st);
+    char pbuf[64];
+    snprintf(pbuf, sizeof(pbuf), "%s", path);
+    if (!sdfs_locked_stat(sd_fs, pbuf, &st)) return 0;
+    uint32_t fsz = st.file_size;
+    if (fsz < 64U || fsz > (32U * 1024U * 1024U)) return 0;
+    if (file_size_out) *file_size_out = fsz;
+
+    uint32_t handle = 0;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) return 0;
+
+    /* Scratch header buffer at top of 8 MB K10D_PLAY_JPG_BUF (zero stack/BSS usage!) */
+    uint8_t *hdr = (uint8_t *)(uintptr_t)0x8b7fe000U;
+    uint32_t hdr_n = (fsz < 4096U) ? fsz : 4096U;
+    if (k10d_sdfs_read(sd_fs, handle, hdr, hdr_n) == 0) {
+        k10d_sdfs_close(sd_fs, handle);
+        return 0;
+    }
+
+    int is_tiff = ((hdr[0] == 'M' && hdr[1] == 'M' && hdr[2] == 0x00U && hdr[3] == 0x2aU) ||
+                   (hdr[0] == 'I' && hdr[1] == 'I' && hdr[2] == 0x2aU && hdr[3] == 0x00U));
+    if (is_tiff) {
+        if (is_raw_out) *is_raw_out = 1;
+        if (raw_ex_out) k10d_tiff_parse_exif(hdr, hdr_n, raw_ex_out);
+        uint32_t joff = 0U, jlen = 0U;
+        if (!k10d_tiff_find_preview_jpeg(hdr, hdr_n, &joff, &jlen) ||
+            joff >= fsz || jlen > fsz - joff || jlen > max_len) {
+            k10d_sdfs_close(sd_fs, handle);
+            return 0;
+        }
+        uint32_t copied = 0U;
+        if (joff < hdr_n) {
+            uint32_t avail = hdr_n - joff;
+            uint32_t take = (avail < jlen) ? avail : jlen;
+            memcpy(dst, hdr + joff, take);
+            copied = take;
+        } else if (joff > hdr_n) {
+            uint32_t skip = joff - hdr_n;
+            while (skip > 0U) {
+                uint32_t ch = (skip > 32768U) ? 32768U : skip;
+                if (k10d_sdfs_read(sd_fs, handle, dst, ch) == 0) {
+                    k10d_sdfs_close(sd_fs, handle);
+                    return 0;
+                }
+                skip -= ch;
+                if ((skip & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
+            }
+        }
+        int rok = 1;
+        while (copied < jlen) {
+            uint32_t ch = jlen - copied;
+            if (ch > 32768U) ch = 32768U;
+            if (k10d_sdfs_read(sd_fs, handle, dst + copied, ch) == 0) { rok = 0; break; }
+            copied += ch;
+            if ((copied & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
+        }
+        k10d_sdfs_close(sd_fs, handle);
+        if (!rok || copied < 128U || dst[0] != 0xffU || dst[1] != 0xd8U) return 0;
+        if (jpg_len_out) *jpg_len_out = copied;
+        return 1;
+    }
+
+    /* Normal standalone JPEG */
+    if (fsz > max_len || hdr[0] != 0xffU || hdr[1] != 0xd8U) {
+        k10d_sdfs_close(sd_fs, handle);
+        return 0;
+    }
+    memcpy(dst, hdr, hdr_n);
+    uint32_t off = hdr_n;
+    int rok = 1;
+    while (off < fsz) {
+        uint32_t ch = fsz - off;
+        if (ch > 32768U) ch = 32768U;
+        if (k10d_sdfs_read(sd_fs, handle, dst + off, ch) == 0) { rok = 0; break; }
+        off += ch;
+        if ((off & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (!rok) return 0;
+    if (jpg_len_out) *jpg_len_out = fsz;
+    return 1;
+}
+
+/* Hardware-decode a real DCIM .JPG (or embedded JPEG preview inside .DNG/.PEF)
+ * into a (x, y, w, h) thumbnail tile directly on Layer A! */
 static int l_cam_layer_a_draw_thumb(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
     int dx = (int)luaL_checkinteger(L, 2);
@@ -944,29 +1039,13 @@ static int l_cam_layer_a_draw_thumb(lua_State *L) {
     if (!sd_fs) { lua_pushboolean(L, 0); return 1; }
     ensure_sd_mounted(sd_fs);
 
-    k10d_sd_info_t st;
-    memset(&st, 0, sizeof(st));
-    sd_file_info_new(&st);
-    char pbuf[64];
-    snprintf(pbuf, sizeof(pbuf), "%s", path);
-    if (!sdfs_locked_stat(sd_fs, pbuf, &st)) { lua_pushboolean(L, 0); return 1; }
-    uint32_t fsz = st.file_size;
-    if (fsz < 128U || fsz > 8U * 1024U * 1024U) { lua_pushboolean(L, 0); return 1; }
-
-    uint32_t handle = 0;
-    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) { lua_pushboolean(L, 0); return 1; }
     uint8_t *dst = (uint8_t *)(uintptr_t)0x8b000000U;
-    uint32_t off = 0;
-    int rok = 1;
-    while (off < fsz) {
-        uint32_t chunk = fsz - off;
-        if (chunk > 32768U) chunk = 32768U;
-        if (k10d_sdfs_read(sd_fs, handle, dst + off, chunk) == 0) { rok = 0; break; }
-        off += chunk;
+    uint32_t jlen = 0U;
+    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, 0x7fe000U, &jlen, NULL, NULL, NULL)) {
+        lua_pushboolean(L, 0);
+        return 1;
     }
-    k10d_sdfs_close(sd_fs, handle);
-    if (!rok) { lua_pushboolean(L, 0); return 1; }
-    int ok = k10d_prime_decode_jpeg_to_thumb(dst, fsz, dx, dy, dw, dh);
+    int ok = k10d_prime_decode_jpeg_to_thumb(dst, jlen, dx, dy, dw, dh);
     lua_pushboolean(L, ok ? 1 : 0);
     return 1;
 }
@@ -1062,15 +1141,34 @@ static int write_buf_to_sdfs(void *sd_fs, const char *path, const uint8_t *data,
     return ok;
 }
 
-static int write_two_bufs_to_sdfs(void *sd_fs, const char *path,
-                                  const uint8_t *hdr, uint32_t hdr_len,
-                                  const uint8_t *body, uint32_t body_len) {
+static int write_raw_with_preview_to_sdfs(void *sd_fs, const char *path,
+                                          const uint8_t *hdr, uint32_t hdr_len,
+                                          const uint8_t *prev, uint32_t prev_len,
+                                          const uint8_t *body, uint32_t body_len) {
     if (sd_is_write_protected(sd_fs)) return 0;
     uint32_t handle = 0;
     if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
     int ok = 1;
     if (hdr && hdr_len > 0U) {
         if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)hdr, hdr_len) == 0U) ok = 0;
+    }
+    if (ok && prev && prev_len > 0U) {
+        uint32_t poff = 0;
+        while (ok && poff < prev_len) {
+            uint32_t chunk = prev_len - poff;
+            if (chunk > 32768U) chunk = 32768U;
+            if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)(prev + poff), chunk) == 0U) {
+                ok = 0;
+                break;
+            }
+            poff += chunk;
+            if ((poff & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t pad = ((prev_len + 511U) & ~511U) - prev_len;
+        if (ok && pad > 0U) {
+            static const uint8_t zeros[512] = {0};
+            if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)zeros, pad) == 0U) ok = 0;
+        }
     }
     uint32_t off = 0;
     while (ok && off < body_len) {
@@ -1278,6 +1376,8 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
     ensure_sd_mounted(sd_fs);
 
     int is_dng = 1;
+    uint32_t prev_len = 0U;
+    uint16_t prev_w = 1824U, prev_h = 1216U;
     if (lua_istable(L, 1)) {
         lua_getfield(L, 1, "ext");
         if (lua_isstring(L, -1)) {
@@ -1285,9 +1385,27 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
             if (ext && (ext[0] == 'P' || ext[0] == 'p')) is_dng = 0;
         }
         lua_pop(L, 1);
+        lua_getfield(L, 1, "preview_raw_len");
+        if (lua_isinteger(L, -1)) {
+            lua_Integer pl = lua_tointeger(L, -1);
+            if (pl >= 128 && pl <= (2 * 1024 * 1024)) prev_len = (uint32_t)pl;
+        }
+        lua_pop(L, 1);
+        lua_getfield(L, 1, "preview_w");
+        if (lua_isinteger(L, -1)) {
+            lua_Integer pw = lua_tointeger(L, -1);
+            if (pw >= 160 && pw <= 3872) prev_w = (uint16_t)pw;
+        }
+        lua_pop(L, 1);
+        lua_getfield(L, 1, "preview_h");
+        if (lua_isinteger(L, -1)) {
+            lua_Integer ph = lua_tointeger(L, -1);
+            if (ph >= 120 && ph <= 2592) prev_h = (uint16_t)ph;
+        }
+        lua_pop(L, 1);
     }
 
-    /* Check SD free space up front (~15.2 MB needed for full 10MP 12-bit RAW) */
+    /* Check SD free space up front (~15.5 MB needed for 10MP 12-bit RAW + embedded preview) */
     char drv[4] = "C:";
     uint32_t info[3] = {0, 0, 0};
     uint32_t free_kb = 0;
@@ -1295,9 +1413,10 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
         uint32_t ckb = info[0] >> 10;
         free_kb = (ckb > 0U) ? (info[2] * ckb) : ((info[2] * info[0]) >> 10);
     }
-    if (free_kb > 0U && free_kb < 15200U) {
+    uint32_t need_kb = 15200U + ((prev_len + 1023U) >> 10);
+    if (free_kb > 0U && free_kb < need_kb) {
         lua_pushboolean(L, 0); lua_pushnil(L); lua_pushinteger(L, 0); lua_pushinteger(L, 0);
-        lua_pushstring(L, "SD FULL (RAW needs 15 MB free)");
+        lua_pushstring(L, "SD FULL (RAW needs 15.5 MB free)");
         return 5;
     }
 
@@ -1307,24 +1426,26 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
 
     uint8_t hdr[1024];
     uint32_t raw_bytes = 0;
-    uint32_t hdr_len = k10d_prime_build_raw_header(&cp, is_dng, hdr, &raw_bytes);
+    uint32_t hdr_len = k10d_prime_build_raw_header(&cp, is_dng, prev_len, prev_w, prev_h, hdr, &raw_bytes);
     uint32_t buf_len = 0;
     const uint8_t *raw_buf = k10d_prime_get_raw_buf(&buf_len);
+    const uint8_t *prev_buf = (prev_len > 0U) ? k10d_prime_get_raw_jpg_buf() : NULL;
+    uint32_t prev_padded = (prev_len > 0U) ? ((prev_len + 511U) & ~511U) : 0U;
 
     int frame_num = ensure_dcim_dirs_and_next_num(sd_fs);
     char path[48];
     snprintf(path, sizeof(path), "C:\\DCIM\\100PENTX\\IMGP%04d.%s",
              frame_num, is_dng ? "DNG" : "PEF");
 
-    if (!write_two_bufs_to_sdfs(sd_fs, path, hdr, hdr_len, raw_buf, raw_bytes)) {
+    if (!write_raw_with_preview_to_sdfs(sd_fs, path, hdr, hdr_len, prev_buf, prev_len, raw_buf, raw_bytes)) {
         lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
         lua_pushinteger(L, frame_num);
-        lua_pushstring(L, "SD write failed (RAW needs 15 MB)");
+        lua_pushstring(L, "SD write failed (RAW needs 15.5 MB)");
         return 5;
     }
     lua_pushboolean(L, 1);
     lua_pushstring(L, path);
-    lua_pushinteger(L, (lua_Integer)(hdr_len + raw_bytes));
+    lua_pushinteger(L, (lua_Integer)(hdr_len + prev_padded + raw_bytes));
     lua_pushinteger(L, frame_num);
     lua_pushnil(L);
     return 5;
@@ -1332,6 +1453,7 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
 
 /* Load a 12-bit packed RGGB Bayer RAW (.DNG / .PEF) off SD directly into K10D_CAP_RAW_BUF
  * (0x88000000) so Lua can orchestrate in-camera RAW->JPEG development via cam.prime_b2y()!
+ * Honors IFD0 StripOffsets (0x0111) so RAWs with embedded JPEG previews load seamlessly.
  * Returns (ok, raw_bytes, err). */
 static int l_cam_prime_load_raw(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
@@ -1352,6 +1474,22 @@ static int l_cam_prime_load_raw(lua_State *L) {
         k10d_sdfs_close(sd_fs, handle);
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Unsupported RAW header");
         return 3;
+    }
+    uint32_t strip_off = 1024U, strip_len = 0U;
+    (void)k10d_tiff_find_raw_strip(hdr, sizeof(hdr), &strip_off, &strip_len);
+    if (strip_off > 1024U) {
+        uint8_t *skip_buf = (uint8_t *)(uintptr_t)0x8b000000U;
+        uint32_t skip = strip_off - 1024U;
+        while (skip > 0U) {
+            uint32_t ch = (skip > 32768U) ? 32768U : skip;
+            if (k10d_sdfs_read(sd_fs, handle, skip_buf, ch) == 0) {
+                k10d_sdfs_close(sd_fs, handle);
+                lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "RAW seek failed");
+                return 3;
+            }
+            skip -= ch;
+            if ((skip & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
+        }
     }
     uint32_t raw_len = 0;
     uint8_t *raw_dst = k10d_prime_get_raw_buf_mut(&raw_len);
@@ -1508,7 +1646,8 @@ static int l_cam_save_layer_a_jpeg(lua_State *L) {
     return 4;
 }
 
-/* Read any real .JPG off the SD card into SDRAM and hardware-decode via 0x40030000 -> Layer A!
+/* Read any real .JPG (or embedded preview JPEG inside .DNG/.PEF) off the SD card into
+ * SDRAM and hardware-decode via 0x40030000 -> Layer A!
  * Returns (ok, file_size, hist16, exif_table, err). */
 static int l_cam_load_jpeg_layer_a(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
@@ -1520,52 +1659,29 @@ static int l_cam_load_jpeg_layer_a(lua_State *L) {
     }
     ensure_sd_mounted(sd_fs);
 
-    k10d_sd_info_t st;
-    memset(&st, 0, sizeof(st));
-    sd_file_info_new(&st);
-    if (sdfs_locked_stat(sd_fs, path, &st) == 0 || st.file_size < 64U || st.file_size > (8U * 1024U * 1024U)) {
-        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
-        lua_pushstring(L, "JPEG file not found or too large");
-        return 5;
-    }
-    uint32_t fsz = st.file_size;
-    uint32_t handle = 0;
-    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
-        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
-        lua_pushstring(L, "Failed to open JPEG");
-        return 5;
-    }
-
     uint8_t *dst = (uint8_t *)(uintptr_t)0x8b000000U; /* K10D_PLAY_JPG_BUF */
-    uint32_t off = 0;
-    int rok = 1;
-    while (off < fsz) {
-        uint32_t chunk = fsz - off;
-        if (chunk > 32768U) chunk = 32768U;
-        if (k10d_sdfs_read(sd_fs, handle, dst + off, chunk) == 0) {
-            rok = 0;
-            break;
-        }
-        off += chunk;
-        if ((off & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
-    }
-    k10d_sdfs_close(sd_fs, handle);
-    if (!rok) {
-        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
-        lua_pushstring(L, "SD read failed");
+    uint32_t jlen = 0U, fsz = 0U;
+    k10d_exif_info_t raw_ex;
+    int is_raw = 0;
+    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, 0x7fe000U, &jlen, &fsz, &raw_ex, &is_raw)) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, (lua_Integer)fsz); lua_pushnil(L);
+        if (is_raw && raw_ex.has_exif) push_exif_table(L, &raw_ex);
+        else lua_pushnil(L);
+        lua_pushstring(L, is_raw ? "RAW has no embedded JPEG preview" : "JPEG not found or invalid");
         return 5;
     }
 
     k10d_exif_info_t ex;
     uint8_t hist16[16];
     memset(hist16, 0, sizeof(hist16));
-    if (!k10d_prime_decode_jpeg_to_layer_a(dst, fsz, &ex, hist16)) {
+    if (!k10d_prime_decode_jpeg_to_layer_a(dst, jlen, &ex, hist16)) {
         lua_pushboolean(L, 0); lua_pushinteger(L, (lua_Integer)fsz); lua_pushnil(L);
-        k10d_exif_parse(dst, fsz, &ex);
-        push_exif_table(L, &ex);
-        lua_pushstring(L, "PRIME JPEG decode inactive (need FRN_CAP_MODEL=1)");
+        if (is_raw && raw_ex.has_exif) push_exif_table(L, &raw_ex);
+        else { k10d_exif_parse(dst, jlen, &ex); push_exif_table(L, &ex); }
+        lua_pushstring(L, "JPEG decode inactive");
         return 5;
     }
+    if (is_raw && raw_ex.has_exif) ex = raw_ex;
 
     lua_pushboolean(L, 1);
     lua_pushinteger(L, (lua_Integer)fsz);
