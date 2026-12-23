@@ -330,33 +330,52 @@ static void usb_apply_epbuf(uint8_t speed)
 
 static void usb_hdc_disconnect(void)
 {
-    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) | 0x00004020u;
+    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) & ~0x00000004u; /* disable HDC INT pin */
+    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) | 0x00004020u;  /* D+ pull-up OFF + PHY sleep */
     g_u.configured = 0;
     g_u.dev_addr = 0;
     g_u.ep0_expect_out = 0;
     g_u.msc_stage = MSC_STAGE_CBW;
 }
 
+static void usb_wait_reg_clear(uint32_t reg_off, uint32_t mask, uint32_t max_ms)
+{
+    uint32_t start = k10d_uptime_ms_low();
+    for (uint32_t tries = 0; tries < 200000u; tries++) {
+        if ((USB_REG32(reg_off) & mask) == 0u) return;
+        if ((tries & 0xffu) == 0xffu) {
+            if ((uint32_t)(k10d_uptime_ms_low() - start) >= max_ms) return;
+            if (k10d_rtos_dispatch_legal()) {
+                check_kernel_call_success_10459fea(1u);
+            }
+        }
+    }
+}
+
 static void usb_hdc_connect(void)
 {
-    /* Exact MB86S02 connect sequence from usb_hdc_ctrl_connect */
+    /* Exact MB86S02 connect sequence from stock usb_hdc_ctrl_connect (cpu/src/usb/usb_hdc_ctrl.c):
+     *   1. Wake PHY clock (clear MODE bit 14) and issue soft-reset (CONF bit 3).
+     *   2. Wait time-bounded (up to 50 ms) for soft-reset completion.
+     *   3. Clear MODE bit 14 AGAIN after soft-reset (silicon reset can re-assert PHY sleep).
+     *   4. Wait time-bounded (up to 50 ms) for PHY 480 MHz PLL lock (INTS bit 15 == 0).
+     *   5. Mask controller bus/EP IRQ masks (MODE[31:24]=0xFF, EPINTEN[3:0]=0xF) + FR30 ICR
+     *      0x460=0x1f so polled mode never storms IRQ 48, then assert CONF bit 2 (HDC enable)
+     *      and D+ pull-up (clear MODE bit 5). */
     USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00004000u;
     USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00000008u;
-    for (int i = 0; i < 10000; i++) {
-        if ((USB_REG32(USB_CONF) & 0x00000008u) == 0u) break;
-    }
-    for (int i = 0; i < 10000; i++) {
-        if ((USB_REG32(USB_INTS) & 0x00008000u) == 0u) break;
-    }
+    usb_wait_reg_clear(USB_CONF, 0x00000008u, 50u);
+    USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00004000u;
+    usb_wait_reg_clear(USB_INTS, 0x00008000u, 50u);
     USB_REG32(USB_MODE) = USB_REG32(USB_MODE) & ~0x00000003u; /* HS capable */
     usb_apply_epbuf(2u);
     USB_REG32(USB_EP0_CTRL) = 0x01u;
     USB_REG32(USB_EP1_CTRL) = 0x01u;
     USB_REG32(USB_EP2_CTRL) = 0x01u;
     USB_REG32(USB_EP3_CTRL) = 0x01u;
-    USB_REG32(USB_MODE) = (USB_REG32(USB_MODE) & 0xE7FFFFFFu) & ~0x00000020u; /* D+ pull-up ON */
-    USB_REG32(USB_EPINTEN) = USB_REG32(USB_EPINTEN) & ~0x0000000Fu;
-    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00000004u;
+    USB_REG32(USB_MODE) = (USB_REG32(USB_MODE) | 0xFF000000u) & ~0x00000020u; /* mask bus IRQs, D+ pull-up ON */
+    USB_REG32(USB_EPINTEN) = USB_REG32(USB_EPINTEN) | 0x0000000Fu;            /* mask EP0-EP3 IRQs (polled) */
+    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) | 0x00000004u;                  /* MB86S02 HDC operational enable */
 }
 
 /* ===== Raw SD Card Block Backend (ServiceRegistry 0xA1 / 0xCD) ===== */
@@ -1237,8 +1256,15 @@ static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
 
 void k10d_usb_init(k10d_usb_mode_t initial_mode)
 {
-    /* Take exclusive ownership of MB86S02 HDC (0x68000000) from stock usb_hdc_ctrl:
-     * unbind stock IRQ 0x1D slot in the global IRQ table (0x8001de28 + 0x1D*4). */
+    /* Take exclusive polled ownership of MB86S02 HDC (0x68000000) from stock usb_hdc_ctrl:
+     *   1. Disable HDC external INT pin (USB_CONF bit 2 = 0).
+     *   2. Mask FR30 hardware ICR 0x00000460 = 0x1f (vector 48 = irq_index 0x1D, verified
+     *      from stock 1.31 TBR 0x10003f3c -> 0x104912ce -> irq_dispatch_single(0x1D) and
+     *      intc_init() DAT_00000460=0x18) so real silicon can NEVER take a level-triggered
+     *      IRQ 48 storm when the software handler slot is unbound!
+     *   3. Unbind stock IRQ 0x1D slot in the global IRQ table (0x8001de28 + 0x1D*4). */
+    USB_REG32(USB_CONF) = USB_REG32(USB_CONF) & ~0x00000004u;
+    *(volatile uint8_t *)(uintptr_t)0x00000460u = 0x1fu;
     *(volatile uint32_t *)(uintptr_t)(0x8001DE28u + 0x1Du * 4u) = 0u;
 
     memset(&g_u, 0, sizeof(g_u));

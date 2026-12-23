@@ -23,6 +23,7 @@ extern void     osd_display_driver_set_mode_lcd(void *self, uint32_t layer_b_fb,
 extern void     osd_display_driver_enable_layers(void *self, uint32_t mask);
 extern void     osd_display_driver_enable(void *self);
 extern void     osd_display_driver_disable(void *self);
+extern uint8_t  osd_display_driver_is_on(void *self);
 extern uint32_t osd_display_driver_get_layer_a_fb(void *self);
 extern uint32_t osd_display_driver_get_layer_b_fb(void *self);
 extern void     osd_layer_configure_progressive_640x480(uint32_t disp_layer_drv);
@@ -67,6 +68,7 @@ static uint32_t  g_fb_base;
 static uint32_t  g_disp_layer_drv;
 static lv_display_t *g_disp;
 static uint32_t *g_rgb565_lut;
+static uint16_t  g_emerg_draw_buf[K10D_LCD_W * 4]; /* 5 KB static fallback if Pool 1 + P4 both OOM */
 static uint32_t  g_band_h1[2][K10D_NUM_BANDS];
 static uint32_t  g_band_h2[2][K10D_NUM_BANDS];
 static uint8_t   g_band_valid[2][K10D_NUM_BANDS];
@@ -129,12 +131,31 @@ uint32_t k10d_lvgl_get_layer_a_fb(void) {
     return g_layer_a_base;
 }
 
-void k10d_lvgl_display_shutdown(void) {
+int k10d_lvgl_display_is_on(void) {
     uint32_t blitter = osd_blitter_get_sensor();
     void *drv = blitter ? *(void **)(uintptr_t)(blitter + 4U) : NULL;
-    if (drv) {
+    return drv ? (osd_display_driver_is_on(drv) != 0U) : 1;
+}
+
+void k10d_lvgl_display_set_power(int on) {
+    uint32_t blitter = osd_blitter_get_sensor();
+    void *drv = blitter ? *(void **)(uintptr_t)(blitter + 4U) : NULL;
+    if (!drv) return;
+    int cur = (osd_display_driver_is_on(drv) != 0U);
+    if (on && !cur) {
+        osd_display_driver_set_mode_lcd(drv, k10d_lvgl_get_front_fb() & 0x3fffffffU, g_layer_a_base & 0x3fffffffU);
+        osd_display_driver_enable_layers(drv, 0x7fffU);
+        osd_display_driver_enable(drv);
+        memset(g_band_valid, 0, sizeof(g_band_valid));
+        g_diff_band_mask = g_double_buffered ? 0x3fffffffU : 0U;
+        g_full_redraw_pending = 1U;
+    } else if (!on && cur) {
         osd_display_driver_disable(drv);
     }
+}
+
+void k10d_lvgl_display_shutdown(void) {
+    k10d_lvgl_display_set_power(0);
 }
 
 void k10d_lvgl_mark_full_redraw(void) {
@@ -516,6 +537,19 @@ static void k10d_rounder_cb(lv_event_t *e) {
     a->y2 |= 1;
 }
 
+static inline uint32_t k10d_rgb565_to_ycbcra_slow(uint16_t px) {
+    uint32_t r = ((uint32_t)(px >> 11) << 3) | ((uint32_t)(px >> 13) & 7U);
+    uint32_t g = (((uint32_t)(px >> 5) & 0x3fU) << 2) | (((uint32_t)(px >> 9)) & 3U);
+    uint32_t b = ((uint32_t)(px & 0x1fU) << 3) | ((uint32_t)(px & 0x1fU) >> 2);
+    uint32_t yv  = (77U * r + 150U * g + 29U * b) >> 8;
+    int32_t  cb  = ((-43 * (int32_t)r - 85 * (int32_t)g + 128 * (int32_t)b) >> 8) + 128;
+    int32_t  cr  = ((128 * (int32_t)r - 107 * (int32_t)g - 21 * (int32_t)b) >> 8) + 128;
+    uint32_t cbv = (cb < 0) ? 0U : ((cb > 255) ? 255U : (uint32_t)cb);
+    uint32_t crv = (cr < 0) ? 0U : ((cr > 255) ? 255U : (uint32_t)cr);
+    uint32_t av  = (px == 0xf81fU) ? 0U : ((px == 0x0842U) ? 0x0bU : 0x0fU);
+    return (yv << 24) | (cbv << 16) | (crv << 8) | av;
+}
+
 static void k10d_flush_rows_fast(const uint16_t *src, int32_t src_stride,
                                  int32_t x1, int32_t y1, int32_t x2, int32_t y2,
                                  int32_t area_x1, int32_t area_y1) {
@@ -524,6 +558,35 @@ static void k10d_flush_rows_fast(const uint16_t *src, int32_t src_stride,
     uint8_t *cb_plane = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_CB_OFF);
     uint8_t *cr_plane = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_CR_OFF);
     uint8_t *a_plane  = (uint8_t *)(uintptr_t)(g_fb_base + K10D_FB_A_OFF);
+
+    if (!lut) {
+        for (int32_t y = y1; y <= y2; y += 2) {
+            const uint16_t *r0 = src + (y - area_y1) * src_stride;
+            const uint16_t *r1 = (y + 1 <= y2) ? (r0 + src_stride) : r0;
+            uint8_t *yd0 = y_plane + y * K10D_LCD_W;
+            uint8_t *yd1 = y_plane + (y + 1) * K10D_LCD_W;
+            uint8_t *cbd = cb_plane + (y >> 1) * (K10D_LCD_W >> 1);
+            uint8_t *crd = cr_plane + (y >> 1) * (K10D_LCD_W >> 1);
+            uint8_t *ad0 = a_plane + y * (K10D_LCD_W >> 1);
+            uint8_t *ad1 = a_plane + (y + 1) * (K10D_LCD_W >> 1);
+            for (int32_t x = x1; x <= x2; x += 2) {
+                int32_t sx = x - area_x1, hx = x >> 1;
+                uint32_t e0 = k10d_rgb565_to_ycbcra_slow(r0[sx]);
+                uint32_t e1 = k10d_rgb565_to_ycbcra_slow(r0[sx + 1]);
+                uint32_t e2 = k10d_rgb565_to_ycbcra_slow(r1[sx]);
+                uint32_t e3 = k10d_rgb565_to_ycbcra_slow(r1[sx + 1]);
+                yd0[x] = (uint8_t)(e0 >> 24); yd0[x + 1] = (uint8_t)(e1 >> 24);
+                yd1[x] = (uint8_t)(e2 >> 24); yd1[x + 1] = (uint8_t)(e3 >> 24);
+                cbd[hx] = (uint8_t)((((e0 >> 16) & 0xffU) + ((e1 >> 16) & 0xffU) +
+                                     ((e2 >> 16) & 0xffU) + ((e3 >> 16) & 0xffU)) >> 2);
+                crd[hx] = (uint8_t)((((e0 >> 8)  & 0xffU) + ((e1 >> 8)  & 0xffU) +
+                                     ((e2 >> 8)  & 0xffU) + ((e3 >> 8)  & 0xffU)) >> 2);
+                ad0[hx] = (uint8_t)(((e0 & 0xfU) << 4) | (e1 & 0xfU));
+                ad1[hx] = (uint8_t)(((e2 & 0xfU) << 4) | (e3 & 0xfU));
+            }
+        }
+        return;
+    }
 
     uint32_t cache_px = 0xffffffffU;
     uint32_t cache_y32 = 0;
@@ -748,12 +811,18 @@ lv_display_t *k10d_lvgl_display_init(void) {
         draw_buf      = (void *)(uintptr_t)((g_fb_addrs[1] + (uint32_t)fb1_bytes + 255U) & ~255U);
         g_double_buffered = 1U;
     } else {
-        /* Defensive fallback: single-buffered on stock fb0 with heap-allocated LUT + 32-line draw buf */
+        /* Defensive fallback: single-buffered on stock fb0; NULL-checked heap allocs
+         * falling back to static 640x4 emergency draw buffer & direct RGB565 conversion. */
         g_fb_addrs[1] = fb;
         g_double_buffered = 0U;
-        lut_addr = (uint32_t)(uintptr_t)malloc(lut_bytes);
+        void *lut_mem = malloc(lut_bytes);
+        lut_addr = lut_mem ? (uint32_t)(uintptr_t)lut_mem : 0U;
         draw_bytes = (size_t)K10D_LCD_W * 32U * 2U;
         draw_buf = malloc(draw_bytes);
+        if (!draw_buf) {
+            draw_buf = (void *)g_emerg_draw_buf;
+            draw_bytes = sizeof(g_emerg_draw_buf);
+        }
     }
 
     g_back_idx = 0U;

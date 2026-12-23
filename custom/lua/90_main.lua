@@ -42,7 +42,29 @@ function on_draw()
   else draw_menu() end
 end
 
+local idle_ticks = 0
+local AUTO_OFF_TICKS = { 500, 1500, 2500, 5000, 15000, 0 } -- 1m, 3m, 5m, 10m, 30m, Off (@ ~120ms/tick)
+
 function on_tick()
+  -- Auto-LCD-Off honoring Set-up -> Auto Power Off (sid 0x9d); never sleep during USB session or slideshow
+  local aoi = (cam.setting_get(0x9d) or 1) + 1
+  local lim = AUTO_OFF_TICKS[aoi] or 1500
+  if lim > 0 and screen ~= 'slideshow' and screen ~= 'splash' then
+    local us = cam.usb_stats()
+    if us and us.configured then
+      idle_ticks = 0
+    elseif cam.lcd_is_on() then
+      idle_ticks = idle_ticks + 1
+      if idle_ticks >= lim then
+        cam.set_lcd_power(false)
+        return
+      end
+    end
+  else
+    idle_ticks = 0
+  end
+  if not cam.lcd_is_on() then return end
+
   -- Auto-clear transient capture toast banner after ~3 seconds
   if last_shot_ttl > 0 then
     last_shot_ttl = last_shot_ttl - 1
@@ -123,6 +145,7 @@ local function run_custom_action(act)
 end
 
 function on_input(ev)
+  idle_ticks = 0
   if ev.power_off then
     local bs = chrome.battery_status(false)
     if bs.ok_write then
@@ -135,6 +158,13 @@ function on_input(ev)
     -- Execute stock hardware shutdown (USB off -> LCD panel/backlight off -> Companion power cut)
     cam.power_off()
     screen = 'info'; built_screen = nil; on_draw()
+    return
+  end
+  -- Wake rear LCD & backlight cleanly on any input, consuming the wake event safely
+  if not cam.lcd_is_on() then
+    cam.set_lcd_power(true)
+    built_screen = nil
+    on_draw()
     return
   end
   if screen == 'splash' then

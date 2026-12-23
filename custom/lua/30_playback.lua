@@ -78,7 +78,12 @@ end
 
 local function load_shot_log()
   shot_lines = {}
-  local dcim = pz.dir_path and cam.list_dcim(pz.dir_path) or cam.list_dcim()
+  local dcim
+  if pz.dir_path then
+    dcim = cam.list_dcim(pz.dir_path)
+  else
+    dcim = cam.list_dcim()
+  end
   if dcim and #dcim > 0 then
     for _, f in ipairs(dcim) do
       shot_lines[#shot_lines + 1] = {
