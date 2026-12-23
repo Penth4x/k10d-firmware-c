@@ -202,7 +202,7 @@ local function draw_photo_view()
     -- Authentic Pentax K10D zoom crop navigation minimap (bottom-right)
     local mw, mh = 128, 96
     local mx, my = 496, 316
-    ui.box(mx, my, mw, mh, T.frost, T.border_hi, 4, 1)
+    ui.box(mx, my, mw, mh, T.frost, T.border_hi, 0, 1)
     local rw = math.max(10, mw // z)
     local rh = math.max(8, mh // z)
     local rx = mx + ((mw - rw) * (pz.px + 100)) // 200

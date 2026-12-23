@@ -110,8 +110,10 @@ local function get_item_idx(it)
   end
   if it.sid then
     local raw = cam.setting_get(it.sid)
-    local v = (raw - (it.offset or 0)) + 1
-    if v >= 1 and v <= #it.vals then return v end
+    if raw then
+      local v = (raw - (it.offset or 0)) + 1
+      if v >= 1 and v <= #it.vals then return v end
+    end
   end
   return it.idx
 end

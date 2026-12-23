@@ -87,7 +87,9 @@ local function draw_info()
   -- Unified top status bar with Mode badge, Battery icon, and Remaining shots!
   ui.box(12, 10, 616, 50, T.chrome_bg, T.setup, 6, 2)
   ui.box(14, 16, 5, 38, T.setup, T.setup, 2, 0)
-  ui.label(cam.model() .. '  ' .. tr('info'), 28, 24, T.white, 20)
+  local ih = cam.input_health and cam.input_health() or {}
+  local status_hdr = cam.model() .. '  ' .. (ih.safe_mode and 'SAFE' or tr('info'))
+  ui.label(status_hdr, 28, 24, ih.safe_mode and T.warn or T.white, 20)
   -- Mode dial pill
   ui.box(286, 18, 66, 34, T.sel_bg, T.sel_bd, 6, 1)
   ui.label(mode_str, 302, 26, T.white, 16)
@@ -216,6 +218,7 @@ local function draw_diag()
   local di = cam.display_info()
   local us = cam.usb_stats()
   local mi = cam.mem_info()
+  local ih = cam.input_health and cam.input_health() or {}
   local c0 = cam.mmio_read16(0x40100402) or 0
   local c4 = cam.mmio_read16(0x4010040a) or 0
   local c8 = cam.mmio_read16(0x40100412) or 0
@@ -230,16 +233,22 @@ local function draw_diag()
   ui.label('MILBEAUT M-4 / PRIME LIVE MMIO REGISTERS (Q8.8)', 36, 202, T.ok, 14)
   ui.label(string.format('PRIME CCM [R,G,B]: 0x%03X / 0x%03X / 0x%03X  |  Chr: 0x%03X', c0, c4, c8, ch0), 36, 230, T.text, 16)
   ui.label(string.format('LayerB FB: 0x%08X  |  LayerA: 0x%08X', di.layer_b or 0, di.layer_a or 0), 36, 260, T.info, 16)
-  ui.label(string.format('LensID: 0x%02X (%s)  |  Act: %d  |  Temp: %dC  |  D2=%d',
-    hs.lens_id or 0, ((hs.lens_id or 0) == 0) and 'M42' or 'K', hs.shutter_count or 0, hs.temp_c or 0, cam.setting_get(0xd2)), 36, 288, T.value, 14)
+  local tc = hs.temp_c or -128
+  local temp_str = (tc > -40 and tc < 120) and (tostring(tc) .. 'C') or 'N/A'
+  ui.label(string.format('LensID: 0x%02X (%s)  |  Act: %d  |  Temp: %s  |  D2=%d',
+    hs.lens_id or 0, ((hs.lens_id or 0) == 0) and 'M42' or 'K', hs.shutter_count or 0, temp_str, cam.setting_get(0xd2) or 0), 36, 288, T.value, 14)
 
-  ui.box(24, 324, 592, 88, T.card, T.border, 6, 1)
+  ui.box(24, 324, 592, 92, T.card, T.border, 6, 1)
   local usb_st = string.format('USB 2.0 HDC: %s (%s)  |  RX:%d TX:%d  |  REPL:%d',
     string.upper(us.mode or 'off'), us.configured and 'HOST' or 'WAIT', us.rx or 0, us.tx or 0, us.cdc_cmds or 0)
-  ui.label(usb_st, 36, 336, us.configured and T.ok or T.text, 14)
-  local mem_st = string.format('MEM: Lua %dKB | Heap %d/%dKB (pool %dKB) | RTOS %d pools',
-    mi.lua_kb or 0, (mi.heap_cur or 0) // 1024, (mi.heap_peak or 0) // 1024, (mi.sys_heap_bytes or 0) // 1024, mi.rtos_pools or 0)
-  ui.label(mem_st, 36, 368, T.info, 14)
+  ui.label(usb_st, 36, 332, us.configured and T.ok or T.text, 14)
+  local mem_st = string.format('MEM: Lua %dKB | Heap %d/%dKB (pool %dKB) | Stk:%s',
+    mi.lua_kb or 0, (mi.heap_cur or 0) // 1024, (mi.heap_peak or 0) // 1024, (mi.sys_heap_bytes or 0) // 1024,
+    (ih.stack_ok == false) and 'WARN' or 'OK')
+  ui.label(mem_st, 36, 358, T.info, 14)
+  local hlth_st = string.format('HEALTH: %s | Glitch:%d Stuck:0x%X WD:%d Recov:%d',
+    ih.safe_mode and 'SAFE' or 'NORM', ih.glitches or 0, ih.stuck_mask or 0, ih.wd_timeouts or 0, ih.lua_err_recoveries or 0)
+  ui.label(hlth_st, 36, 384, ((ih.stuck_mask or 0) ~= 0 or (ih.wd_timeouts or 0) > 0) and T.warn or T.ok, 14)
 
   chrome.footer('OK / MENU: Main Menu   |   INFO: Status')
   ui.render()

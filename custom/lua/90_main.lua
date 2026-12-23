@@ -882,16 +882,21 @@ function ui_goto(scr, t, r)
 end
 
 -- Boot immediately through real SD/profile/LUT init into Status screen!
-if cam.load_bmp_layer_a('C:\\SPLASH.BMP') then splash_has_bmp = true end
-splash_step = 1; draw_splash()
-load_m42_state()
-load_af_adj()
-load_memory_cfg()
-load_keymap_cfg()
-splash_step = 2; draw_splash()
-load_lab_lut()
-load_recipe_state()
-splash_step = 3; draw_splash()
-load_shot_log()
+-- In physical Safe Mode (GREEN held at boot), skip all SD config & splash reads.
+if not (cam.input_health and cam.input_health().safe_mode) then
+  if cam.load_bmp_layer_a('C:\\SPLASH.BMP') then splash_has_bmp = true end
+  splash_step = 1; draw_splash()
+  load_m42_state()
+  load_af_adj()
+  load_memory_cfg()
+  load_keymap_cfg()
+  splash_step = 2; draw_splash()
+  load_lab_lut()
+  load_recipe_state()
+  splash_step = 3; draw_splash()
+  load_shot_log()
+else
+  splash_step = 3; draw_splash()
+end
 screen = 'info'
 on_draw()

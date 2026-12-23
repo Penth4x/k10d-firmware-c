@@ -23,6 +23,8 @@
 #include "lauxlib.h"
 #include "k10d_usb.h"
 
+extern int k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget);
+
 /* K10D cleaned hardware services */
 extern uint32_t service_registry_get_instance(void);
 extern uint32_t service_registry_lookup(void *reg, uint32_t svc_id);
@@ -229,10 +231,21 @@ static void usb_fifo_read(uint32_t fifo_off, uint8_t *dst, uint32_t len)
     }
 }
 
+static int usb_wait_in_ready(uint32_t stat_off, uint32_t busy_mask)
+{
+    /* Wait for previous packet commit to drain on real MB86S02 USB 2.0 wire;
+     * bounded so unplugging the cable mid-transfer can never hang the firmware. */
+    for (uint32_t i = 0; i < 60000u; i++) {
+        if ((USB_REG32(stat_off) & busy_mask) == 0u) return 1;
+    }
+    return 0;
+}
+
 static void usb_ep0_send(const uint8_t *data, uint32_t len)
 {
     uint32_t off = 0;
     if (len == 0u) {
+        if (!usb_wait_in_ready(USB_EP0_STAT, 0x04u)) return;
         USB_REG32(USB_EP0_STAT) = 0x04u; /* ZLP */
         g_u.tx_pkts++;
         return;
@@ -240,6 +253,7 @@ static void usb_ep0_send(const uint8_t *data, uint32_t len)
     while (off < len) {
         uint32_t chunk = len - off;
         if (chunk > 64u) chunk = 64u;
+        if (!usb_wait_in_ready(USB_EP0_STAT, 0x04u)) return;
         usb_fifo_write(USB_EP0_IN_FIFO, data + off, chunk);
         USB_REG32(USB_EP0_STAT) = 0x04u;
         g_u.tx_pkts++;
@@ -257,6 +271,7 @@ static void usb_ep1_send(const uint8_t *data, uint32_t len)
     uint32_t mps = g_u.bulk_mps ? g_u.bulk_mps : 512u;
     uint32_t off = 0;
     if (len == 0u) {
+        if (!usb_wait_in_ready(USB_EP1_STAT, 0x08u)) return;
         USB_REG32(USB_EP1_STAT) = 0x08u;
         g_u.tx_pkts++;
         return;
@@ -264,6 +279,7 @@ static void usb_ep1_send(const uint8_t *data, uint32_t len)
     while (off < len) {
         uint32_t chunk = len - off;
         if (chunk > mps) chunk = mps;
+        if (!usb_wait_in_ready(USB_EP1_STAT, 0x08u)) return;
         usb_fifo_write(USB_EP1_IN_FIFO, data + off, chunk);
         USB_REG32(USB_EP1_STAT) = 0x08u;
         g_u.tx_pkts++;
@@ -658,7 +674,13 @@ static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
 
     case 0x25u: { /* READ CAPACITY (10) */
         uint32_t cnt = usb_sd_sector_count();
-        uint32_t last_lba = cnt ? (cnt - 1u) : 0u;
+        if (cnt == 0u) {
+            g_u.msc_sense_key = 0x02u; /* NOT READY */
+            g_u.msc_asc = 0x3Au;       /* MEDIUM NOT PRESENT */
+            msc_send_csw(tag, data_len, 1u);
+            return;
+        }
+        uint32_t last_lba = cnt - 1u;
         uint8_t cap[8] = {
             (uint8_t)(last_lba >> 24), (uint8_t)(last_lba >> 16),
             (uint8_t)(last_lba >> 8),  (uint8_t)last_lba,
@@ -678,7 +700,12 @@ static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
             msc_send_csw(tag, 0u, 0u);
             return;
         }
-        if (lba + blocks > total) {
+        if (total == 0u) {
+            g_u.msc_sense_key = 0x02u; g_u.msc_asc = 0x3Au; /* MEDIUM NOT PRESENT */
+            msc_send_csw(tag, data_len, 1u);
+            return;
+        }
+        if (lba >= total || blocks > total - lba) {
             g_u.msc_sense_key = 0x05u; g_u.msc_asc = 0x21u; /* LBA OUT OF RANGE */
             msc_send_csw(tag, data_len, 1u);
             return;
@@ -703,7 +730,12 @@ static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
             msc_send_csw(tag, 0u, 0u);
             return;
         }
-        if (lba + blocks > total) {
+        if (total == 0u) {
+            g_u.msc_sense_key = 0x02u; g_u.msc_asc = 0x3Au; /* MEDIUM NOT PRESENT */
+            msc_send_csw(tag, data_len, 1u);
+            return;
+        }
+        if (lba >= total || blocks > total - lba) {
             g_u.msc_sense_key = 0x05u; g_u.msc_asc = 0x21u;
             msc_send_csw(tag, data_len, 1u);
             return;
@@ -1108,7 +1140,7 @@ static void cdc_exec_line(lua_State *L, const char *line)
     int top_before = lua_gettop(L);
     int rc = luaL_loadbuffer(L, chunk, strlen(chunk), "=usb_repl");
     if (rc == LUA_OK) {
-        rc = lua_pcall(L, 0, LUA_MULTRET, 0);
+        rc = k10d_lua_pcall_guarded(L, 0, LUA_MULTRET, 150000);
     }
     if (rc != LUA_OK) {
         const char *err = lua_tostring(L, -1);

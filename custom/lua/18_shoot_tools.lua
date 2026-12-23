@@ -97,7 +97,7 @@ local function draw_image_tone()
   local ch0 = cam.mmio_read16(0x40100b02) or 0
   ui.box(24, 356, 592, 52, T.card, T.border_hi, 6, 1)
   ui.label(string.format('Store 0x55=%d (%s)  |  PRIME Chroma Gain 0x40100B02 = 0x%03X',
-    cam.setting_get(0x55), tmode, ch0), 38, 374, T.info, 14)
+    cam.setting_get(0x55) or 0, tmode, ch0), 38, 374, T.info, 14)
   chrome.footer('U/D: Param  |  L/R/Dial: Adjust (-2..+2)  |  GREEN: Reset 0  |  OK: Apply')
   ui.render()
 end

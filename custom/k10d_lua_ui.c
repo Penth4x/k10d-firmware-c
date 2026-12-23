@@ -260,11 +260,64 @@ typedef struct {
     k10d_sd_info_t info;
 } k10d_sd_find_ctx_t;
 
-/* Track previous active-low button bytes + dial counters in custom SDRAM .bss */
-static uint8_t g_prev_btn[9];
-static uint8_t g_btn_inited;
-static uint8_t g_sd_mount_tried;
-static char    g_sd_override_status[64];
+/* Track previous active-low button bytes + resilience/watchdog state in custom SDRAM .bss */
+static uint8_t   g_prev_btn[9];
+static uint8_t   g_btn_inited;
+static uint8_t   g_btn_cooldown[17];
+static uint16_t  g_btn_held_ticks[17];
+static uint32_t  g_stuck_mask;
+static uint32_t  g_input_glitches;
+static uint32_t  g_wd_timeouts;
+static uint32_t  g_lua_err_recoveries;
+static uint8_t   g_safe_mode;
+static uint32_t *g_ui_stack_base;
+static uint8_t   g_sd_mount_tried;
+static uint32_t  g_sd_last_mount_ms;
+static char      g_sd_override_status[64];
+
+static uint32_t k10d_uptime_ms_low(void) {
+    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
+    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    struct {
+        uint16_t hi16;
+        uint16_t pad;
+        uint32_t lo32;
+    } ms48 = { 0U, 0U, 0U };
+    if (clk) {
+        rtc_clock_get_sys_ms_fwd(clk, &ms48.hi16);
+    }
+    return ms48.lo32;
+}
+
+static void k10d_lua_watchdog_hook(lua_State *L, lua_Debug *ar) {
+    (void)ar;
+    g_wd_timeouts++;
+    lua_sethook(L, NULL, 0, 0);
+    luaL_error(L, "watchdog: script timeout");
+}
+
+int k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget) {
+    if (instr_budget > 0) {
+        lua_sethook(L, k10d_lua_watchdog_hook, LUA_MASKCOUNT, instr_budget);
+    }
+    int rc = lua_pcall(L, nargs, nresults, 0);
+    if (instr_budget > 0) {
+        lua_sethook(L, NULL, 0, 0);
+    }
+    return rc;
+}
+
+static int k10d_lua_panic(lua_State *L) {
+    const char *msg = lua_tostring(L, -1);
+    snprintf(g_sd_override_status, sizeof(g_sd_override_status), "LUA PANIC: %.48s", msg ? msg : "fatal");
+    k10d_usb_cdc_write(g_sd_override_status, strlen(g_sd_override_status));
+    k10d_usb_cdc_write("\r\n", 2U);
+    for (;;) {
+        check_kernel_call_success_10459fea(50U);
+        k10d_usb_poll(NULL);
+    }
+    return 0;
+}
 
 static void *get_settings_store(void) {
     uint32_t mgr = camera_settings_mgr_get_instance();
@@ -311,10 +364,23 @@ static int k10d_sdfs_read(void *sd_fs, uint32_t handle, void *buf, uint32_t size
 }
 
 static void ensure_sd_mounted(void *sd_fs) {
-    if (sd_fs && !g_sd_mount_tried) {
-        g_sd_mount_tried = 1;
-        /* sdfs_driver_mount checks drive_mount_table_is_mounted internally; call directly like fw_updater.c:191 */
-        (void)sdfs_locked_mount(sd_fs, "C");
+    if (!sd_fs) return;
+    static char drv[] = "C";
+    /* Note: sdfs_locked_is_mounted() queries media_drv card-detect (present in slot),
+     * not whether FATFS has mounted C: yet. Reset g_sd_mount_tried when card leaves
+     * the slot, and retry mount (rate-limited to 500ms) until mount succeeds! */
+    if (!sdfs_locked_is_mounted(sd_fs, drv)) {
+        g_sd_mount_tried = 0U;
+        return;
+    }
+    if (g_sd_mount_tried == 2U) return; /* mounted OK and card still present */
+    uint32_t now = k10d_uptime_ms_low();
+    if (g_sd_mount_tried == 1U && (uint32_t)(now - g_sd_last_mount_ms) < 500U) return;
+    g_sd_last_mount_ms = now;
+    if (sdfs_locked_mount(sd_fs, drv) != 0) {
+        g_sd_mount_tried = 2U;
+    } else {
+        g_sd_mount_tried = 1U;
     }
 }
 
@@ -1766,7 +1832,9 @@ static int l_cam_mem_info(lua_State *L) {
 static const char K10D_STOCK_MENUS_LUA[];
 
 static int l_cam_reload_default_ui(lua_State *L) {
-    if (luaL_dostring(L, K10D_STOCK_MENUS_LUA) != LUA_OK) {
+    int st = luaL_loadbuffer(L, K10D_STOCK_MENUS_LUA, strlen(K10D_STOCK_MENUS_LUA), "=rom_ui");
+    if (st == LUA_OK) st = k10d_lua_pcall_guarded(L, 0, 0, 1500000);
+    if (st != LUA_OK) {
         lua_pushboolean(L, 0);
         lua_insert(L, -2);
         return 2;
@@ -1787,7 +1855,7 @@ static int l_cam_run_sd_script(lua_State *L) {
     }
     int st = luaL_loadbuffer(L, src, len, path);
     free(src);
-    if (st == LUA_OK) st = lua_pcall(L, 0, 0, 0);
+    if (st == LUA_OK) st = k10d_lua_pcall_guarded(L, 0, 0, 200000);
     if (st != LUA_OK) {
         lua_pushboolean(L, 0);
         lua_insert(L, -2);
@@ -1815,6 +1883,29 @@ static int l_cam_sleep(lua_State *L) {
  *   byte 7: front e-dial signed int8 delta
  *   byte 8: rear  e-dial signed int8 delta
  */
+static int l_cam_input_health(lua_State *L) {
+    void *sd_fs = get_sdfs();
+    static char drv[] = "C";
+    int sd_mnt = (sd_fs && sdfs_locked_is_mounted(sd_fs, drv)) ? 1 : 0;
+    int stack_ok = (g_ui_stack_base && *g_ui_stack_base == 0x5aa55aa5U) ? 1 : 0;
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)g_input_glitches);     lua_setfield(L, -2, "glitches");
+    lua_pushinteger(L, (lua_Integer)g_stuck_mask);         lua_setfield(L, -2, "stuck_mask");
+    lua_pushboolean(L, g_safe_mode != 0U);                 lua_setfield(L, -2, "safe_mode");
+    lua_pushinteger(L, (lua_Integer)g_lua_err_recoveries); lua_setfield(L, -2, "lua_err_recoveries");
+    lua_pushinteger(L, (lua_Integer)g_wd_timeouts);        lua_setfield(L, -2, "wd_timeouts");
+    lua_pushboolean(L, stack_ok);                          lua_setfield(L, -2, "stack_ok");
+    lua_pushboolean(L, sd_mnt);                            lua_setfield(L, -2, "sd_mounted");
+    lua_pushstring(L, g_sd_override_status);               lua_setfield(L, -2, "override_status");
+    return 1;
+}
+
+static uint32_t count_bits8(uint8_t v) {
+    uint32_t c = 0U;
+    while (v) { c += (v & 1U); v >>= 1; }
+    return c;
+}
+
 static int l_cam_poll_input(lua_State *L) {
     void *st = get_status_channel();
     if (!st) {
@@ -1841,49 +1932,97 @@ static int l_cam_poll_input(lua_State *L) {
         return 1;
     }
 
+    /* Decrement per-button bounce lockout timers (5ms per poll tick) */
+    for (int i = 0; i < 17; i++) {
+        if (g_btn_cooldown[i] > 0U) g_btn_cooldown[i]--;
+    }
+
     /* Newly pressed (active-low: was 1, now 0) + lever/dial state changes */
     uint8_t press0 = (uint8_t)(g_prev_btn[0] & (uint8_t)~pkt.data[0]);
     uint8_t press2 = (uint8_t)(g_prev_btn[2] & (uint8_t)~pkt.data[2]);
     uint8_t press3 = (uint8_t)(g_prev_btn[3] & (uint8_t)~pkt.data[3]);
     uint8_t press5 = (uint8_t)(g_prev_btn[5] & (uint8_t)~pkt.data[5]);
+
+    /* Reject physically impossible chords (D-pad UP+DOWN or LEFT+RIGHT simultaneously)
+     * or corrupted multi-button burst (>= 4 simultaneous new button presses in 5 ms).
+     * Do NOT overwrite g_prev_btn so the next valid packet recovers seamlessly. */
+    uint32_t new_cnt = count_bits8(press0 & 0x03U) + count_bits8(press2 & 0x37U) +
+                       count_bits8(press3 & 0x9FU) + count_bits8(press5 & 0x4DU);
+    if (((press3 & 0x0CU) == 0x0CU) || ((press3 & 0x03U) == 0x03U) || (new_cnt >= 4U)) {
+        g_input_glitches++;
+        lua_pushnil(L);
+        return 1;
+    }
+
+    /* Track continuously held buttons (>= 1000 ticks = ~5s -> stuck_mask bit) */
+    static const struct { uint8_t byte_i; uint8_t mask; const char *name; } k_btn_map[17] = {
+        { 3, 0x08, "up" },     { 3, 0x04, "down" },   { 3, 0x02, "left" },
+        { 3, 0x01, "right" },  { 3, 0x10, "ok" },     { 3, 0x80, "menu" },
+        { 2, 0x10, "info" },   { 2, 0x20, "disp" },   { 2, 0x01, "ael" },
+        { 2, 0x02, "green" },  { 2, 0x04, "prv" },    { 5, 0x08, "fn" },
+        { 5, 0x01, "raw" },    { 5, 0x04, "sr" },     { 5, 0x40, "erase" },
+        { 0, 0x01, "shutter_half" }, { 0, 0x02, "shutter_full" },
+    };
+    uint32_t fired_mask = 0U;
+    for (int i = 0; i < 17; i++) {
+        uint8_t bi = k_btn_map[i].byte_i;
+        uint8_t mk = k_btn_map[i].mask;
+        if ((pkt.data[bi] & mk) == 0U) {
+            if (g_btn_held_ticks[i] < 1000U) g_btn_held_ticks[i]++;
+            if (g_btn_held_ticks[i] >= 1000U) g_stuck_mask |= (1U << i);
+        } else {
+            g_btn_held_ticks[i] = 0U;
+            g_stuck_mask &= ~(1U << i);
+        }
+        if ((g_prev_btn[bi] & mk) != 0U && (pkt.data[bi] & mk) == 0U) {
+            if (g_btn_cooldown[i] == 0U) {
+                fired_mask |= (1U << i);
+                g_btn_cooldown[i] = 4U; /* 20 ms per-bit mechanical switch debounce lockout */
+            }
+        }
+    }
+
     uint8_t lever_chg = (uint8_t)(((g_prev_btn[4] ^ pkt.data[4]) & 0x7eU) |
                                   ((g_prev_btn[3] ^ pkt.data[3]) & 0x60U));
     /* Packet 'A' bytes 7/8 carry signed per-event dial deltas (returning to 0 after each tick):
-     * emit only on transition to non-zero (or delta change) so the return-to-0 never undoes the click! */
-    int8_t  cur_f  = (int8_t)pkt.data[7];
-    int8_t  cur_r  = (int8_t)pkt.data[8];
-    int8_t  fdial  = (cur_f != 0 && cur_f != (int8_t)g_prev_btn[7]) ? cur_f : 0;
+     * compute in int32_t to avoid int8 -(-128) UB, reject >16 spike glitches, clamp to [-4, +4]. */
+    int32_t cur_f = (int32_t)(int8_t)pkt.data[7];
+    int32_t cur_r = (int32_t)(int8_t)pkt.data[8];
+    int32_t fdial = (cur_f != 0 && cur_f != (int32_t)(int8_t)g_prev_btn[7]) ? cur_f : 0;
     /* Companion CPU reports CW rear-dial detents (']') as negative byte 8; negate so +1 = CW (Zoom In / +EV) */
-    int8_t  rdial  = (cur_r != 0 && cur_r != (int8_t)g_prev_btn[8]) ? (int8_t)(-cur_r) : 0;
+    int32_t rdial = (cur_r != 0 && cur_r != (int32_t)(int8_t)g_prev_btn[8]) ? (-cur_r) : 0;
+    if (fdial > 16 || fdial < -16) { g_input_glitches++; fdial = 0; }
+    else if (fdial > 4) fdial = 4; else if (fdial < -4) fdial = -4;
+    if (rdial > 16 || rdial < -16) { g_input_glitches++; rdial = 0; }
+    else if (rdial > 4) rdial = 4; else if (rdial < -4) rdial = -4;
+
     memcpy(g_prev_btn, pkt.data, 9);
 
-    if ((press0 | press2 | press3 | press5 | lever_chg) == 0 && fdial == 0 && rdial == 0) {
+    if (fired_mask == 0U && lever_chg == 0U && fdial == 0 && rdial == 0) {
         lua_pushnil(L);
         return 1;
     }
 
     lua_newtable(L);
-    if (press3 & 0x08) { lua_pushboolean(L, 1); lua_setfield(L, -2, "up"); }
-    if (press3 & 0x04) { lua_pushboolean(L, 1); lua_setfield(L, -2, "down"); }
-    if (press3 & 0x02) { lua_pushboolean(L, 1); lua_setfield(L, -2, "left"); }
-    if (press3 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "right"); }
-    if (press3 & 0x10) { lua_pushboolean(L, 1); lua_setfield(L, -2, "ok"); }
-    if (press3 & 0x80) { lua_pushboolean(L, 1); lua_setfield(L, -2, "menu"); }
-    if (press2 & 0x10) { lua_pushboolean(L, 1); lua_setfield(L, -2, "info"); }
-    if (press2 & 0x20) { lua_pushboolean(L, 1); lua_setfield(L, -2, "disp"); }
-    if (press2 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "ael"); }
-    if (press2 & 0x02) { lua_pushboolean(L, 1); lua_setfield(L, -2, "green"); }
-    if (press2 & 0x04) { lua_pushboolean(L, 1); lua_setfield(L, -2, "prv"); }
-    if (press5 & 0x08) { lua_pushboolean(L, 1); lua_setfield(L, -2, "fn"); }
-    if (press5 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "raw"); }
-    if (press5 & 0x04) { lua_pushboolean(L, 1); lua_setfield(L, -2, "sr"); }
-    if (press5 & 0x40) { lua_pushboolean(L, 1); lua_setfield(L, -2, "erase"); }
-    if (press0 & 0x01) { lua_pushboolean(L, 1); lua_setfield(L, -2, "shutter_half"); }
-    if (press0 & 0x02) { lua_pushboolean(L, 1); lua_setfield(L, -2, "shutter_full"); }
+    for (int i = 0; i < 17; i++) {
+        if (fired_mask & (1U << i)) {
+            lua_pushboolean(L, 1);
+            lua_setfield(L, -2, k_btn_map[i].name);
+        }
+    }
     if (lever_chg)     { lua_pushboolean(L, 1); lua_setfield(L, -2, "lever"); }
     if (fdial != 0)    { lua_pushinteger(L, fdial); lua_setfield(L, -2, "front_dial"); }
     if (rdial != 0)    { lua_pushinteger(L, rdial); lua_setfield(L, -2, "rear_dial"); }
     return 1;
+}
+
+static void sanitize_rtc_date(k10d_date_t *d) {
+    if (d->year < 2000U || d->year > 2099U) d->year = 2005U;
+    if (d->month < 1U || d->month > 12U)    d->month = 1U;
+    if (d->day < 1U || d->day > 31U)        d->day = 1U;
+    if (d->hour > 23U)                      d->hour = 0U;
+    if (d->minute > 59U)                    d->minute = 0U;
+    if (d->second > 59U)                    d->second = 0U;
 }
 
 static int l_cam_rtc_now(lua_State *L) {
@@ -1894,6 +2033,7 @@ static int l_cam_rtc_now(lua_State *L) {
     if (clk) {
         rtc_clock_get_local_time(clk, &d);
     }
+    sanitize_rtc_date(&d);
     char buf[32];
     snprintf(buf, sizeof(buf), "%04u-%02u-%02u %02u:%02u:%02u",
              (unsigned)d.year, (unsigned)d.month, (unsigned)d.day,
@@ -1912,6 +2052,7 @@ static int l_cam_rtc_table(lua_State *L) {
         rtc_clock_get_local_time(clk, &d);
         rtc_clock_get_unix_sec(clk, &unix_sec);
     }
+    sanitize_rtc_date(&d);
     lua_newtable(L);
     lua_pushinteger(L, (lua_Integer)d.year);     lua_setfield(L, -2, "year");
     lua_pushinteger(L, (lua_Integer)d.month);    lua_setfield(L, -2, "month");
@@ -2500,6 +2641,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"run_sd_script",     l_cam_run_sd_script},
     {"reload_default_ui", l_cam_reload_default_ui},
     {"poll_input",        l_cam_poll_input},
+    {"input_health",      l_cam_input_health},
     {"telemetry",         l_cam_telemetry},
     {"ae_info",           l_cam_ae_info},
     {"af_info",           l_cam_af_info},
@@ -2591,6 +2733,48 @@ static char *read_sd_override_script(size_t *out_len, const char **used_path) {
     return NULL;
 }
 
+static void k10d_load_rom_ui_safe(lua_State *L) {
+    int st = luaL_loadbuffer(L, K10D_STOCK_MENUS_LUA, strlen(K10D_STOCK_MENUS_LUA), "=rom_ui");
+    if (st == LUA_OK) st = k10d_lua_pcall_guarded(L, 0, 0, 1500000);
+    if (st != LUA_OK) {
+        const char *err = lua_tostring(L, -1);
+        lv_obj_clean(lv_screen_active());
+        lv_obj_t *lbl = lv_label_create(lv_screen_active());
+        lv_label_set_text(lbl, err ? err : "Lua ROM error");
+        lv_obj_set_pos(lbl, 20, 20);
+        lv_obj_invalidate(lv_screen_active());
+        lv_tick_inc(33);
+        lv_timer_handler();
+        lua_pop(L, 1);
+    }
+}
+
+static void k10d_probe_boot_safe_mode(void) {
+    /* Wait up to 125 ms for first Companion Packet 'A': snapshot boot button state
+     * so stuck keys never fire phantom edges, and enter Safe Mode if GREEN is held. */
+    void *st = get_status_channel();
+    if (!st) return;
+    for (int tries = 0; tries < 25; tries++) {
+        k10d_btn_pkt_t pkt;
+        memset(&pkt, 0, sizeof(pkt));
+        cpucom_button_status_new(&pkt);
+        cpucom_status_get_pkt_a(st, &pkt);
+        uint8_t any_nz = 0;
+        for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
+        if (any_nz != 0U) {
+            memcpy(g_prev_btn, pkt.data, 9);
+            g_btn_inited = 1U;
+            if ((pkt.data[2] & 0x02U) == 0U) {
+                g_safe_mode = 1U;
+                snprintf(g_sd_override_status, sizeof(g_sd_override_status),
+                         "SAFE MODE (GREEN held) -> ROM UI");
+            }
+            return;
+        }
+        check_kernel_call_success_10459fea(5U);
+    }
+}
+
 static void k10d_lua_ui_task_entry(uint32_t exinf) {
     (void)exinf;
 
@@ -2600,6 +2784,7 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     if (!L) {
         for (;;) { check_kernel_call_success_10459fea(100); }
     }
+    lua_atpanic(L, k10d_lua_panic);
 
     luaL_requiref(L, "_G", luaopen_base, 1); lua_pop(L, 1);
     luaL_requiref(L, LUA_TABLIBNAME, luaopen_table, 1); lua_pop(L, 1);
@@ -2611,48 +2796,43 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     luaL_newlib(L, k10d_ui_lib);
     lua_setglobal(L, "ui");
 
-    /* Start MB86S02 USB 2.0 HDC in CDC-ACM Virtual Serial (Lua REPL) mode;
-     * switchable at runtime to USB Mass Storage (BOT+SCSI) via !mode msc or cam.usb_mode("msc") */
-    k10d_usb_init(K10D_USB_MODE_CDC);
+    /* Snapshot boot buttons & check physical GREEN Safe Mode before running any SD Lua */
+    k10d_probe_boot_safe_mode();
 
     /* Try SD:/LUA/MENU.LUA or SD:/MENU.LUA override (with automatic lua_pcall fallback to built-in UI) */
     int loaded_sd = 0;
-    int sd_probe_tries = 0;
-    {
+    int sd_probe_tries = g_safe_mode ? 100 : 0;
+    if (!g_safe_mode) {
         size_t sd_len = 0;
         const char *sd_path = NULL;
         char *sd_src = read_sd_override_script(&sd_len, &sd_path);
         if (sd_src && sd_len > 0) {
             if (luaL_loadbuffer(L, sd_src, sd_len, sd_path) == LUA_OK &&
-                lua_pcall(L, 0, 0, 0) == LUA_OK) {
+                k10d_lua_pcall_guarded(L, 0, 0, 200000) == LUA_OK) {
                 snprintf(g_sd_override_status, sizeof(g_sd_override_status), "ACTIVE (%s, %u B)", sd_path, (unsigned)sd_len);
                 loaded_sd = 1;
             } else {
                 const char *err = lua_tostring(L, -1);
                 snprintf(g_sd_override_status, sizeof(g_sd_override_status), "SD ERR -> ROM fallback: %.30s", err ? err : "lua");
                 lua_pop(L, 1);
+                g_lua_err_recoveries++;
                 sd_probe_tries = 100; /* don't retry a broken script */
             }
             free(sd_src);
         }
     }
 
+    /* Pull USB D+ HIGH only after safe-mode probe & SD boot script check complete,
+     * so a runaway MENU.LUA can never stall host USB enumeration after CONNECT! */
+    k10d_usb_init(K10D_USB_MODE_CDC);
+
     if (!loaded_sd) {
-        if (luaL_dostring(L, K10D_STOCK_MENUS_LUA) != LUA_OK) {
-            const char *err = lua_tostring(L, -1);
-            lv_obj_clean(lv_screen_active());
-            lv_obj_t *lbl = lv_label_create(lv_screen_active());
-            lv_label_set_text(lbl, err ? err : "Lua error");
-            lv_obj_set_pos(lbl, 20, 20);
-            lv_obj_invalidate(lv_screen_active());
-            lv_tick_inc(33);
-            lv_timer_handler();
-            lua_pop(L, 1);
-        }
+        k10d_load_rom_ui_safe(L);
     }
 
     /* Live interactive RTOS event loop: poll Companion CPU Packet 'A' + MB86S02 USB at ~200 Hz (5 ms) */
     uint32_t ui_tick_div = 0;
+    uint32_t runtime_err_streak = 0;
     for (;;) {
         check_kernel_call_success_10459fea(5);
         k10d_usb_poll(L);
@@ -2661,15 +2841,28 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
             ui_tick_div = 0;
             lua_getglobal(L, "on_tick");
             if (lua_isfunction(L, -1)) {
-                if (lua_pcall(L, 0, 0, 0) != LUA_OK) {
+                uint32_t wd_before = g_wd_timeouts;
+                if (k10d_lua_pcall_guarded(L, 0, 0, 150000) != LUA_OK) {
+                    const char *err = lua_tostring(L, -1);
+                    snprintf(g_sd_override_status, sizeof(g_sd_override_status), "TICK ERR: %.44s", err ? err : "lua");
                     lua_pop(L, 1);
+                    runtime_err_streak++;
+                    if (loaded_sd && (runtime_err_streak >= 3U || g_wd_timeouts != wd_before)) {
+                        loaded_sd = 0;
+                        sd_probe_tries = 100;
+                        runtime_err_streak = 0;
+                        g_lua_err_recoveries++;
+                        k10d_load_rom_ui_safe(L);
+                    }
+                } else {
+                    runtime_err_streak = 0;
                 }
             } else {
                 lua_pop(L, 1);
             }
         }
         /* Hot-load C:\LUA\MENU.LUA or C:\MENU.LUA once SD card finishes mounting after boot */
-        if (!loaded_sd && sd_probe_tries < 60) {
+        if (!loaded_sd && !g_safe_mode && sd_probe_tries < 60) {
             sd_probe_tries++;
             if ((sd_probe_tries & 3) == 0) {
                 size_t sd_len = 0;
@@ -2677,13 +2870,14 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
                 char *sd_src = read_sd_override_script(&sd_len, &sd_path);
                 if (sd_src && sd_len > 0) {
                     if (luaL_loadbuffer(L, sd_src, sd_len, sd_path) == LUA_OK &&
-                        lua_pcall(L, 0, 0, 0) == LUA_OK) {
+                        k10d_lua_pcall_guarded(L, 0, 0, 200000) == LUA_OK) {
                         snprintf(g_sd_override_status, sizeof(g_sd_override_status), "ACTIVE (%s, %u B)", sd_path, (unsigned)sd_len);
                         loaded_sd = 1;
                     } else {
                         const char *err = lua_tostring(L, -1);
                         snprintf(g_sd_override_status, sizeof(g_sd_override_status), "SD ERR -> ROM fallback: %.30s", err ? err : "lua");
                         lua_pop(L, 1);
+                        g_lua_err_recoveries++;
                         sd_probe_tries = 100;
                     }
                     free(sd_src);
@@ -2694,10 +2888,21 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
         if (lua_isfunction(L, -1)) {
             l_cam_poll_input(L);
             if (lua_istable(L, -1)) {
-                if (lua_pcall(L, 1, 0, 0) != LUA_OK) {
+                uint32_t wd_before = g_wd_timeouts;
+                if (k10d_lua_pcall_guarded(L, 1, 0, 150000) != LUA_OK) {
                     const char *err = lua_tostring(L, -1);
                     snprintf(g_sd_override_status, sizeof(g_sd_override_status), "INPUT ERR: %.40s", err ? err : "lua");
                     lua_pop(L, 1);
+                    runtime_err_streak++;
+                    if (loaded_sd && (runtime_err_streak >= 3U || g_wd_timeouts != wd_before)) {
+                        loaded_sd = 0;
+                        sd_probe_tries = 100;
+                        runtime_err_streak = 0;
+                        g_lua_err_recoveries++;
+                        k10d_load_rom_ui_safe(L);
+                    }
+                } else {
+                    runtime_err_streak = 0;
                 }
             } else {
                 lua_pop(L, 2); /* pop nil + function */
@@ -2716,6 +2921,7 @@ void k10d_lua_lvgl_boot_ui(void) {
     uint32_t *stk = (uint32_t *)heap_alloc((void *)(uintptr_t)stk_size);
     if (!stk) return;
     *stk = 0x5aa55aa5U;
+    g_ui_stack_base = stk;
 
     struct {
         uint32_t attr;

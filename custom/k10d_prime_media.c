@@ -21,6 +21,8 @@
 #include <stddef.h>
 #include <string.h>
 
+extern void check_kernel_call_success_10459fea(uint32_t ms);
+
 #define K10D_LAYER_A_BASE    0x8fa7ac00U
 #define K10D_FB_CB_OFF       0x4b000U
 #define K10D_FB_CR_OFF       0x5dc00U
@@ -268,8 +270,11 @@ void k10d_tiff_parse_exif(const uint8_t *tiff, uint32_t tlen, k10d_exif_info_t *
     out->height = 2624U;
     uint32_t ifd0 = rd_u32_e(tiff + 4U, le);
     uint32_t exif_ifd = 0;
-    parse_ifd(tiff, tlen, ifd0, le, out, &exif_ifd);
-    if (exif_ifd) parse_ifd(tiff, tlen, exif_ifd, le, out, NULL);
+    if (ifd0 >= 8U && ifd0 < tlen) {
+        parse_ifd(tiff, tlen, ifd0, le, out, &exif_ifd);
+        if (exif_ifd >= 8U && exif_ifd < tlen && exif_ifd != ifd0)
+            parse_ifd(tiff, tlen, exif_ifd, le, out, NULL);
+    }
 }
 
 void k10d_exif_parse(const uint8_t *jpg, uint32_t len, k10d_exif_info_t *out) {
@@ -422,17 +427,30 @@ static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
     return raw_len + app1_total;
 }
 
-/* ---- Bounded Hardware Completion Polls ---- */
-static int wait_u16_mask(uint32_t addr, uint16_t mask, uint32_t max_iters) {
-    for (uint32_t i = 0; i < max_iters; i++) {
+/* ---- Hybrid Fast-Poll + Wall-Clock RTOS-Tick Hardware Completion Polls ----
+ * Fast-polls volatile MMIO for immediate QEMU/fast ops, then yields in 2 ms RTOS
+ * ticks up to timeout_ms so real 10MP silicon operations have realistic deadlines
+ * without starving Companion CPUCOM/USB tasks or hanging forever on HW faults. */
+static int wait_u16_mask(uint32_t addr, uint16_t mask, uint32_t timeout_ms) {
+    for (uint32_t i = 0; i < 4096U; i++) {
+        uint16_t v = mmio_rd16(addr);
+        if ((v & mask) != 0U && v != 0xffffU) return 1;
+    }
+    for (uint32_t elapsed = 0; elapsed < timeout_ms; elapsed += 2U) {
+        check_kernel_call_success_10459fea(2U);
         uint16_t v = mmio_rd16(addr);
         if ((v & mask) != 0U && v != 0xffffU) return 1;
     }
     return 0;
 }
 
-static int wait_u8_mask(uint32_t addr, uint8_t mask, uint32_t max_iters) {
-    for (uint32_t i = 0; i < max_iters; i++) {
+static int wait_u8_mask(uint32_t addr, uint8_t mask, uint32_t timeout_ms) {
+    for (uint32_t i = 0; i < 4096U; i++) {
+        uint8_t v = mmio_rd8(addr);
+        if ((v & mask) != 0U && v != 0xffU) return 1;
+    }
+    for (uint32_t elapsed = 0; elapsed < timeout_ms; elapsed += 2U) {
+        check_kernel_call_success_10459fea(2U);
         uint8_t v = mmio_rd8(addr);
         if ((v & mask) != 0U && v != 0xffU) return 1;
     }
@@ -475,7 +493,7 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr16(0x40030f24U, lim_blocks);
     mmio_wr8(0x40030001U, 0x01U);
 
-    int ok = wait_u8_mask(0x4003000fU, 0x40U, 200000U);
+    int ok = wait_u8_mask(0x4003000fU, 0x40U, 600U);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(K10D_ICR_JPEG, saved_icr);
@@ -578,7 +596,7 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
     mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF);
     mmio_wr32(0x400d0028U, K10D_CAP_RAW_BUF + raw_stride * 2U);
     mmio_wr16(0x400d0002U, 0x0001U);
-    if (!wait_u16_mask(0x400d0006U, 0x8000U, 200000U)) {
+    if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
         mmio_wr16(0x400d0006U, 0x8000U);
         mmio_wr8(K10D_ICR_DEINT, sv_deint);
         if (err_out) *err_out = "PRIME deint inactive (enable FRN_CAP_MODEL=1)";
@@ -590,7 +608,7 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
     mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF + raw_stride);
     mmio_wr32(0x400d0028U, K10D_CAP_RAW_BUF + raw_stride * 3U);
     mmio_wr16(0x400d0002U, 0x0001U);
-    if (!wait_u16_mask(0x400d0006U, 0x8000U, 200000U)) {
+    if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
         mmio_wr16(0x400d0006U, 0x8000U);
         mmio_wr8(K10D_ICR_DEINT, sv_deint);
         if (err_out) *err_out = "PRIME deint field 1 timeout";
@@ -650,7 +668,7 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr32(0x4012820cU, K10D_CAP_CR_BUF);
     mmio_wr16(0x40128100U, 0x4000U);
 
-    int ok = wait_u16_mask(0x40128004U, 0x0100U, 200000U);
+    int ok = wait_u16_mask(0x40128004U, 0x0100U, 1000U);
     mmio_wr16(0x40128004U, 0x0100U);
     mmio_wr8(K10D_ICR_B2Y, sv_b2y);
     if (!ok) {
@@ -693,7 +711,7 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     mmio_wr16(0x40030f24U, (uint16_t)(K10D_JPG_MAX_BYTES >> 9));
     mmio_wr8(0x40030001U, 0x01U);
 
-    int jpg_ok = wait_u16_mask(0x40030402U, 0x0080U, 200000U);
+    int jpg_ok = wait_u16_mask(0x40030402U, 0x0080U, 1000U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr8(K10D_ICR_JPEG, sv_jpg);
@@ -880,7 +898,7 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
     mmio_wr16(0x40030f24U, (uint16_t)(K10D_JPG_MAX_BYTES >> 9));
     mmio_wr8(0x40030001U, 0x01U);
 
-    int ok = wait_u16_mask(0x40030402U, 0x0080U, 200000U);
+    int ok = wait_u16_mask(0x40030402U, 0x0080U, 600U);
     mmio_wr16(0x40030402U, 0x00ffU);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr8(K10D_ICR_JPEG, sv_jpg);
