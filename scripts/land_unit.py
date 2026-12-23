@@ -12,7 +12,10 @@ Enforces the Keel+Ferro master landing invariant:
   4. Verifies fr30-elf-gcc -Werror=implicit-function-declaration on <cfile> and
      all swept files before committing.
   5. Commits with Andrew Thompson author (0 Co-authored-by trailers).
-  6. Runs check_copy_loop_oob.py, check_orphan_protos.py, check_text_sources.py.
+  6. Runs check_moved_codegen.py on the landed commit: any moved function whose call list changed, or any
+     deleted-file function left unpaired, fails the landing (the commit is undone) unless that function is
+     named in --reviewed-call-changes.  Then check_copy_loop_oob.py, check_orphan_protos.py,
+     check_text_sources.py.
   7. Cleans orphaned .o / .o.d (and any .o missing its .o.d) under gnu-out/obj/,
      runs `make -f Makefile.gnu -j 6 inplace` on master, and verifies
      check_stale_objects.py (0 stale/orphaned objects).
@@ -146,6 +149,9 @@ def main():
     ap.add_argument("--msg", help="Commit message for master")
     ap.add_argument("--jobs", type=int, default=6, help="Parallel make jobs (default 6)")
     ap.add_argument("--no-build", action="store_true", help="Skip master make inplace")
+    ap.add_argument("--reviewed-call-changes", default="",
+                    help="comma-separated moved functions whose call-list change (or unpairing) was reviewed "
+                         "against stock and accepted; any other such function fails the landing")
     args = ap.parse_args()
 
     if args.self_test:
@@ -282,6 +288,24 @@ def main():
 
     run(["git", "commit", "--author=Andrew Thompson <andrew@hijacked.us>", "-m", args.msg], cwd=repo)
     new_sha = run(["git", "rev-parse", "--short", "HEAD"], cwd=repo).stdout.strip()
+
+    # Moved-function codegen gate: a consolidation must move code, not rewrite it.  A changed call list
+    # (callee removed from the C, or a same-TU callee GCC can now fold) or an unpaired function needs an
+    # explicit review against stock before it may land.
+    mr = subprocess.run(["python3", "scripts/check_moved_codegen.py", "--base", "HEAD~1", "--head", "HEAD"],
+                        cwd=repo, text=True, capture_output=True)
+    print(mr.stdout.strip().splitlines()[-1] if mr.stdout.strip() else mr.stderr.strip())
+    reviewed = {x for x in args.reviewed_call_changes.split(",") if x}
+    flagged = re.findall(r"^\s+CALLS CHANGED \S+ (\S+):", mr.stdout, re.M) + \
+              re.findall(r"^\s+UNPAIRED \(deleted, no head anchor\) \S+ (\S+)", mr.stdout, re.M)
+    unreviewed = sorted(set(flagged) - reviewed)
+    if not mr.stdout.strip() or (mr.returncode not in (0, 1)) or unreviewed:
+        print("MOVED-CODEGEN GATE FAILED (landing undone): unreviewed call-list changes / unpaired: %s\n%s%s"
+              % (unreviewed, mr.stdout, mr.stderr), file=sys.stderr)
+        run(["git", "reset", "--hard", "HEAD~1"], cwd=repo)
+        sys.exit(1)
+    if reviewed - set(flagged):
+        print("note: --reviewed-call-changes names not flagged this time: %s" % sorted(reviewed - set(flagged)))
 
     # Fast static gates on committed master
     for script in ["scripts/check_copy_loop_oob.py", "scripts/check_orphan_protos.py", "scripts/check_text_sources.py"]:
