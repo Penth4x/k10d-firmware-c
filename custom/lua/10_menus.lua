@@ -201,8 +201,8 @@ end
 -- ---- Format SD Card ----
 local function draw_format_sd()
   local sdi = cam.sd_info()
-  local det = string.format('Volume: %s   |   Free: %d / %d KB',
-    (sdi.label ~= '' and sdi.label or '(unlabeled)'), sdi.free_kb or 0, sdi.total_kb or 0)
+  local det = string.format('Volume: %s   |   Free: %s',
+    (sdi.label ~= '' and sdi.label or '(unlabeled)'), fmt_sd_pair(sdi.free_kb, sdi.total_kb))
   chrome.confirm_dialog('FORMAT SD CARD', 'SD CARD',
     'All photos and files on the SD card will be permanently erased.',
     'Formats the card for use in this camera.',
@@ -244,7 +244,7 @@ local function draw_about()
     { 'Firmware',     'K10D PentH4X ' .. cam.fw_version() .. '  (LVGL 9.2 + Lua 5.4)' },
     { 'Architecture', 'Fujitsu FR60Lite (MB91683) + Milbeaut M-4 PRIME' },
     { 'Memory',       string.format('Lua %d KB | Heap %d/%d KB | %d RTOS pools', m.lua_kb or 0, (m.heap_cur or 0) // 1024, (m.sys_heap_bytes or 0) // 1024, m.rtos_pools or 0) },
-    { 'Storage (SD)', (sdi.total_kb or 0) > 0 and string.format('%s  %d / %d KB free', sdi.label ~= '' and sdi.label or 'FAT', sdi.free_kb or 0, sdi.total_kb or 0) or 'No SD Card' },
+    { 'Storage (SD)', (sdi.total_kb or 0) > 0 and string.format('%s  %s free', sdi.label ~= '' and sdi.label or 'FAT', fmt_sd_pair(sdi.free_kb, sdi.total_kb)) or 'No SD Card' },
     { 'Shutter Count',string.format('%d actuations  |  Body Temp: %d C', hs.shutter_count or 0, hs.temp_c or 0) },
     { 'USB 2.0 HDC',  string.format('%s (%s)  |  Uptime: %d s', string.upper(us.mode or 'off'), us.configured and 'HOST' or 'WAIT', (cam.uptime_ms() or 0) // 1000) },
   }

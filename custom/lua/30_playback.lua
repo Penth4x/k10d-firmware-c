@@ -35,7 +35,7 @@ local pz = {
 }
 
 local function format_exif_summary(ex, fsz)
-  if not ex then return string.format('%d KB', (fsz or 0) // 1024) end
+  if not ex then return fmt_bytes(fsz) end
   local parts = {}
   if (ex.width or 0) > 0 and (ex.height or 0) > 0 then
     parts[#parts + 1] = tostring(ex.width) .. 'x' .. tostring(ex.height)
@@ -207,7 +207,7 @@ local function draw_photo_view()
   local hdr_title = (z > 1) and string.format('ZOOM %dx  (PAN %s,%s)', z, fmt_signed(pz.px), fmt_signed(pz.py))
     or ((pz.ir_ttl and pz.ir_ttl > 0) and 'INSTANT REVIEW' or (mode_titles[photo_view_mode] or 'PLAYBACK'))
   ui.label(hdr_title, 14, 12, (z > 1 or (pz.ir_ttl and pz.ir_ttl > 0)) and T.value or T.ok, 16)
-  ui.label(string.format('%d/%d  %s (%d KB)%s', shot_sel, #shot_lines, short_name, (photo_bytes // 1024), lock_tag),
+  ui.label(string.format('%d/%d  %s (%s)%s', shot_sel, #shot_lines, short_name, fmt_bytes(photo_bytes), lock_tag),
     284, 12, photo_protected and T.warn or T.value, 16)
 
   if z > 1 then
@@ -383,7 +383,7 @@ local function draw_compare_2up()
     end
     ui.label(string.format('[%s] #%02d %s', pn.tag, pn.idx, e.name), pn.x + 10, 310, pn.active and T.white or T.text, 16)
     local ex = (e.kind == 'jpg') and cam.jpeg_exif(e.path) or ((e.kind == 'dng' or e.kind == 'pef') and cam.raw_exif(e.path) or nil)
-    local desc = (ex and ex.description and ex.description ~= '') and ex.description or string.format('%d KB (%s)', e.size // 1024, string.upper(e.kind))
+    local desc = (ex and ex.description and ex.description ~= '') and ex.description or string.format('%s (%s)', fmt_bytes(e.size), string.upper(e.kind))
     ui.label(string.sub(desc, 1, 32), pn.x + 10, 338, pn.active and T.sel_fg or T.info, 14)
     local exp_s = string.gsub(string.gsub(format_exif_summary(ex, e.size), '  ', ' '), ' %d%d%d%d:.*$', '')
     ui.label(string.sub(exp_s, 1, 34), pn.x + 10, 366, pn.active and T.white or T.muted, 14)
@@ -426,7 +426,7 @@ local function draw_slideshow()
     if e.kind ~= 'jpg' and e.kind ~= 'bmp' then
       ui.box(140, 176, 360, 104, T.frost, T.pro, 8, 2)
       ui.label(e.name, 174, 198, T.value, 20)
-      ui.label('12-BIT RAW [' .. string.upper(e.kind) .. '] - ' .. tostring(e.size // 1024) .. ' KB', 174, 238, T.info, 14)
+      ui.label('12-BIT RAW [' .. string.upper(e.kind) .. '] - ' .. fmt_bytes(e.size), 174, 238, T.info, 14)
     end
   else
     ui.box(120, 190, 400, 72, T.frost, T.warn, 6, 1)
@@ -442,7 +442,7 @@ end
 local function draw_delete_photo()
   local entry = shot_lines[shot_sel]
   local pth = entry and entry.path or photo_path
-  local det = string.format('File: %s   (%d KB)   %s', pth, ((entry and entry.size or photo_bytes) // 1024),
+  local det = string.format('File: %s   (%s)   %s', pth, fmt_bytes(entry and entry.size or photo_bytes),
     (entry and entry.protected) and '[PROTECTED]' or '[Unlocked]')
   local l1 = (entry and entry.protected)
     and 'This photo is PROTECTED and cannot be erased.'
@@ -537,15 +537,14 @@ local function draw_thumb_grid()
             ui.label('LOCK', c.x + 220, c.y + 11, T.warn, 14)
           end
           ui.label(e.name, c.x + 10, c.y + 130, sel and T.sel_fg or T.text, 14)
-          ui.label(string.format('#%02d  %d KB', idx, (e.size // 1024)), c.x + 178, c.y + 130, sel and T.white or T.info, 14)
+          ui.label(string.format('#%02d  %s', idx, fmt_bytes(e.size)), c.x + 178, c.y + 130, sel and T.white or T.info, 14)
         else
           -- RAW (.DNG/.PEF) or BMP metadata tile
           ui.box(c.x + 4, c.y + 4, 274, 118, T.bg, sel and T.white or T.border, 4, 1)
           ui.label(e.name, c.x + 18, c.y + 24, sel and T.value or T.text, 20)
           local ktag = (e.kind == 'dng' or e.kind == 'pef') and ('12-BIT RAW [' .. string.upper(e.kind) .. ']') or string.upper(e.kind)
           ui.label(ktag, c.x + 18, c.y + 56, T.pro, 14)
-          local sz_s = (e.size >= 1048576) and string.format('%d.%d MB', (e.size * 10 // 1048576) // 10, (e.size * 10 // 1048576) % 10)
-                       or string.format('%d KB', e.size // 1024)
+          local sz_s = fmt_bytes(e.size)
           ui.label(string.format('#%02d  %s  %s', idx, sz_s, e.protected and '[LOCK]' or ''), c.x + 18, c.y + 84, e.protected and T.warn or T.info, 14)
           ui.label((e.kind == 'dng' or e.kind == 'pef') and 'OK: View EXIF  |  Fn: Palette' or e.path, c.x + 10, c.y + 130, sel and T.sel_fg or T.muted, 14)
         end
@@ -595,7 +594,7 @@ local function draw_shots()
       local bx = ui.box(24, y, rw_w, 46, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
       local ltag = e.protected and ' [LOCK]' or ''
       local l1 = ui.label(string.format('#%02d  %s  [%s]%s', i, e.path, string.upper(e.kind), ltag), 36, y + 6, sel and T.sel_fg or T.text, 14)
-      local l2 = ui.label(string.format('%d KB  (%d bytes)', (e.size // 1024), e.size), 36, y + 24, sel and T.white or T.muted, 14)
+      local l2 = ui.label(string.format('%s  (%d bytes)', fmt_bytes(e.size), e.size), 36, y + 24, sel and T.white or T.muted, 14)
       shots_ui.rows[#shots_ui.rows + 1] = { idx = i, slot = slot, box = bx, l1 = l1, l2 = l2, sel = sel }
     end
   end
@@ -647,7 +646,7 @@ local function apply_play_filter()
   apply_recipe_hw()
   if jok then
     load_shot_log()
-    pfilt.msg = string.format('Saved %s (%d KB) [%s]', jpath, (jsz or 0) // 1024, f.name)
+    pfilt.msg = string.format('Saved %s (%s) [%s]', jpath, fmt_bytes(jsz), f.name)
     return true
   else
     pfilt.msg = 'Filter save ERR: ' .. tostring(jerr or 'JPEG encode failed')
@@ -727,7 +726,7 @@ local function run_raw_develop()
   cam.prime_decode_last_layer_a()
   load_shot_log()
   local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
-  rdev.msg = string.format('Developed %s (%s, %d KB) [%s]', nm, res[3], (jsz or 0) // 1024, rr.name)
+  rdev.msg = string.format('Developed %s (%s, %s) [%s]', nm, res[3], fmt_bytes(jsz), rr.name)
   return true
 end
 

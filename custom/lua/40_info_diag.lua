@@ -147,7 +147,7 @@ local function draw_info()
   local lens_tag = ((hs.lens_id or 0) == 0) and lens.name or string.format('K-Mount Lens #%02X', hs.lens_id or 0)
   ui.label('Lens: ' .. lens_tag .. '   |   Meter: ' .. (tel.metering or 'Multi'), 26, 294, T.value, 14)
   local sd_wp = sdi.write_protected and ' [LOCK]' or ''
-  local sd_str = (sdi.total_kb > 0) and (tostring(sdi.free_kb) .. '/' .. tostring(sdi.total_kb) .. ' KB' .. (sdi.label ~= '' and (' [' .. sdi.label .. ']') or '') .. sd_wp) or 'No SD Card'
+  local sd_str = (sdi.total_kb > 0) and (fmt_sd_pair(sdi.free_kb, sdi.total_kb) .. (sdi.label ~= '' and (' [' .. sdi.label .. ']') or '') .. sd_wp) or 'No SD Card'
   ui.label('SD: ' .. sd_str .. '   |   Time: ' .. cam.rtc_now(), 26, 322, T.info, 14)
   ui.label(string.format('Custom: EV=%s | ApRing=%s | Tone=%s | Photos=%d',
     (cam.setting_get(0xb2) == 0) and '1/2' or '1/3',
@@ -189,7 +189,7 @@ end
 local function draw_sd_browser()
   chrome.begin()
   local fkb, tkb = cam.sd_free_kb()
-  chrome.header('SD LUA SCRIPTS', (tkb > 0) and (tostring(fkb) .. ' KB free') or 'No SD', T.pro, T.ok)
+  chrome.header('SD LUA SCRIPTS', (tkb > 0) and (fmt_kb(fkb) .. ' free') or 'No SD', T.pro, T.ok)
   chrome.body(T.pro)
   if #sd_files == 0 then
     ui.label('No *.LUA scripts found on C:\\ or C:\\LUA', 34, 112, T.value, 16)

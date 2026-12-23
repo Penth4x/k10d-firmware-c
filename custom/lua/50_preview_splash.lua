@@ -119,7 +119,7 @@ local function draw_splash()
   -- Live Boot Telemetry Card
   local lens = m42_lenses[m42_idx]
   local fkb, tkb = cam.sd_free_kb()
-  local sd_str = (tkb > 0) and (tostring(fkb) .. ' / ' .. tostring(tkb) .. ' KB free') or 'No SD Card'
+  local sd_str = (tkb > 0) and (fmt_sd_pair(fkb, tkb) .. ' free') or 'No SD Card'
   ui.box(64, 244, 512, 120, T.card, T.border, 8, 1)
   ui.label('K10D Open FW ' .. cam.fw_version() .. '  |  FR60 / PRIME  |  LVGL 9 + Lua 5.4', 84, 258, T.text, 14)
   ui.label('Lens: ' .. lens.name .. ' @ F' .. lens.stops[lens.stop_i] .. '   |   LUT: ' .. recipes[recipe_idx].name, 84, 286, T.info, 14)

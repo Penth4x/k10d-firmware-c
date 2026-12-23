@@ -150,13 +150,12 @@ function trigger_shutter_capture()
   local res_tag = (CAP_RES_TABLE[sz_idx] or CAP_RES_TABLE[0]).tag
   if fmt_idx == 1 then
     local nm = string.match(tostring(raw_path), '([^\\]+)$') or tostring(raw_path)
-    local mb10 = ((sz or 0) * 10 + 524288) // 1048576
-    last_shot_msg = string.format('Saved %s (12-bit RAW, %d.%d MB)', nm, mb10 // 10, mb10 % 10)
+    last_shot_msg = string.format('Saved %s (12-bit RAW, %s)', nm, fmt_bytes(sz))
   elseif fmt_idx == 2 then
     local rnm = string.match(tostring(raw_path), '([^\\]+)$') or tostring(raw_path)
-    last_shot_msg = string.format('Saved %s + .JPG (%s, %d KB) - %s', rnm, res_tag, (sz or 0) // 1024, rec_nm)
+    last_shot_msg = string.format('Saved %s + .JPG (%s, %s) - %s', rnm, res_tag, fmt_bytes(sz), rec_nm)
   else
     local nm = string.match(tostring(path), '([^\\]+)$') or tostring(path)
-    last_shot_msg = string.format('Saved %s (%s, %d KB) - %s', nm, res_tag, (sz or 0) // 1024, rec_nm)
+    last_shot_msg = string.format('Saved %s (%s, %s) - %s', nm, res_tag, fmt_bytes(sz), rec_nm)
   end
 end

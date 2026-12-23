@@ -182,7 +182,7 @@ local function draw_interval_cfg()
   local total_s = (ivl_cfg.shots - 1) * ivl_secs[ivl_cfg.sec_i]
   local sdi = cam.sd_info()
   ui.box(24, 320, 592, 86, T.card, T.border_hi, 6, 1)
-  ui.label(string.format('Total sequence duration: %d sec  |  SD Free: %d KB', total_s, sdi.free_kb or 0), 38, 336, T.text, 14)
+  ui.label(string.format('Total sequence duration: %d sec  |  SD Free: %s', total_s, fmt_kb(sdi.free_kb)), 38, 336, T.text, 14)
   ui.label('Saves sequence automatically to C:\\DCIM\\100PENTX', 38, 366, T.info, 14)
   chrome.footer('U/D: Select  |  L/R/Dial: Adjust  |  OK: Activate  |  MENU: ' .. tr('back'))
   ui.render()
