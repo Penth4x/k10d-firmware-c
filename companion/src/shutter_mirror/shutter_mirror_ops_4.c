@@ -40,7 +40,7 @@ byte __attribute__((noinline, noipa)) sm_check_flag_and_clear_bit(int param_1)
 /* @k10d FUN_000cd86e @ 0x000cd86e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-uint32_t __attribute__((noinline, noipa)) sm_FUN(uint32_t param_1)
+uint32_t __attribute__((noinline, noipa)) sm_check_flag_and_dispatch_status(uint32_t param_1)
 
 {
   int iVar1;
@@ -82,7 +82,7 @@ int __attribute__((noinline, noipa)) sm_decrement_if_positive(void)
 /* @k10d FUN_000cd8be @ 0x000cd8be
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noinline, noipa)) sm_FUN_1(void)
+void __attribute__((noinline, noipa)) sm_accumulate_offsets_and_update_state(void)
 
 {
   short sVar1;
@@ -170,7 +170,7 @@ uint32_t __attribute__((noinline, noipa)) sm_reset_state_flags_and_call_initiali
   IO8(0x3ce15) = (IO8(0x3f4a4) & 0xf) << 2;
   IO8(0x3ce00) = IO8(0x3ce00) & 7;
   IO8(0x3ce02) = IO8(0x3ce02) & 0xfc;
-  sm_FUN_2();
+  sm_dispatch_transition_and_clear_fields();
   if ((IO8(0x3ce00) & 1) == 0) {
     set_dat_0003cd5c_to_0x7f();
   }
@@ -186,7 +186,7 @@ uint32_t __attribute__((noinline, noipa)) sm_reset_state_flags_and_call_initiali
 /* @k10d FUN_000cdaa4 @ 0x000cdaa4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-uint32_t __attribute__((noinline, noipa)) sm_FUN_2(void)
+uint32_t __attribute__((noinline, noipa)) sm_dispatch_transition_and_clear_fields(void)
 
 {
   af_safox_set_3ce62_b2();
@@ -257,7 +257,7 @@ uint32_t __attribute__((noinline, noipa)) sm_check_and_set_bit4_flag(void)
 /* @k10d FUN_000cdb3e @ 0x000cdb3e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-uint32_t __attribute__((noinline, noipa)) sm_FUN_3(void)
+uint32_t __attribute__((noinline, noipa)) sm_adjust_gain_and_update_state_flags(void)
 
 {
   short sVar1;
@@ -701,7 +701,7 @@ void __attribute__((noinline, noipa)) sm_evaluate_flags_and_dispatch_status(void
       if (iVar1 == 0) {
         iVar1 = sm_read_bits_4_to_6_of_dat_0003c037();
         if (iVar1 != 0) {
-          sm_FUN_2();
+          sm_dispatch_transition_and_clear_fields();
           sm_set_flag_bits_in_dat_0003ce00();
           if ((BITS8(0x3ce02).b7 == 0)) {
             BITS8(0x3ce08).b4 = 0;
@@ -722,7 +722,7 @@ void __attribute__((noinline, noipa)) sm_evaluate_flags_and_dispatch_status(void
 /* @k10d FUN_000ce05a @ 0x000ce05a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noinline, noipa)) sm_FUN_4(void)
+void __attribute__((noinline, noipa)) sm_reset_flags_and_process_transition(void)
 
 {
   byte bVar1;

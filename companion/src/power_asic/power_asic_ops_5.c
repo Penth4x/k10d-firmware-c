@@ -484,7 +484,7 @@ int process_frame_timing_state(void)
     }
   }
   BITS8(0x3c1ec).b3 = 0;
-  sm_FUN_1();
+  sm_accumulate_offsets_and_update_state();
   return iVar4;
 }
 

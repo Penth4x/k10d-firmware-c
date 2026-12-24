@@ -959,7 +959,7 @@ void __attribute__((noinline, noipa)) sm_process_state_transition_flags(void)
       BITS8(0x3ce01).b3 = 0;
       goto LAB_000cd5f2;
     }
-    uVar2 = sm_FUN(uVar2);
+    uVar2 = sm_check_flag_and_dispatch_status(uVar2);
   }
 LAB_000cd5f2:
   if (uVar2 != 0) {

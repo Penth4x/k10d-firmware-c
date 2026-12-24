@@ -576,7 +576,7 @@ void __attribute__((noinline, noipa)) sm_dispatch_state_machine_1(void)
       uVar1 = sm_dispatch_state_transition();
       break;
     case 2:
-      uVar1 = sm_FUN_2();
+      uVar1 = sm_dispatch_transition_and_clear_fields();
       break;
     case 3:
       uVar1 = sm_clear_flag_and_dispatch();
@@ -1106,7 +1106,7 @@ uint32_t __attribute__((noinline, noipa)) sm_dispatch_state_transition_2(void)
       uVar2 = 8;
       iVar1 = sm_extract_and_pass_nibble();
       if ((iVar1 == 0) && (((BITS8(0x3ce03).b7 != 0) || (iVar1 = sm_check_buffer_overflow_and_update_flags(), iVar1 != 0)))) {
-        uVar2 = sm_FUN_3();
+        uVar2 = sm_adjust_gain_and_update_state_flags();
       }
     }
   }

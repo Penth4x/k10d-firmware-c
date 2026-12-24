@@ -1040,7 +1040,7 @@ void __attribute__((noinline, noipa)) clear_bit_2_of_global_flag(void)
  *   is returned as a 64-bit value, likely representing the high and low parts of the float
  *   result or a double-precision intermediate.
  * @end */
-longlong __attribute__((noinline, noipa)) multiply_two_floats(uint param_1,uint param_2,uint param_3,uint param_4)
+longlong __attribute__((noinline, noipa)) multiply_doubles(uint param_1,uint param_2,uint param_3,uint param_4)
 
 {
   uint uVar1;
@@ -1427,7 +1427,7 @@ LAB_000f7b3a:
  *   multiplication by shifting exponents, multiplying mantissas, and normalizing the
  *   result. The return value is a 64-bit double-precision floating-point number.
  * @end */
-longlong __attribute__((noinline, noipa)) multiply_two_floats_1(uint param_1,uint param_2,uint param_3,uint param_4)
+longlong __attribute__((noinline, noipa)) multiply_doubles_fast(uint param_1,uint param_2,uint param_3,uint param_4)
 
 {
   uint uVar1;

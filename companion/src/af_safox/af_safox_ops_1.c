@@ -883,7 +883,7 @@ uint32_t build_structured_message_buffer(int param_1,uint param_2,uint16_t *para
     if (param_1 == 3) {
       uVar3 = 0x792;
     }
-    sm_FUN_11(param_1,uVar3 & 0xffff);
+    sm_compute_status_word_and_halt_on_bit3(param_1,uVar3 & 0xffff);
     puVar2 = (undefined2 *)read_fifo_count_and_fill_buffer(param_2 - iStack_1c,param_3);
   }
   else {

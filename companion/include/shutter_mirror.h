@@ -7,18 +7,18 @@
 
 #include <stdint.h>
 
-uint32_t sm_FUN(uint32_t param_1);
-void sm_FUN_1(void);
-uint32_t sm_FUN_10(void);
-void sm_FUN_11(int param_1, uint16_t param_2);
-uint32_t sm_FUN_2(void);
-uint32_t sm_FUN_3(void);
-void sm_FUN_4(void);
-void sm_FUN_5(void);
-void sm_FUN_6(void);
-void sm_FUN_7(void);
-void sm_FUN_8(void);
-int sm_FUN_9(int param_1,int param_2);
+uint32_t sm_check_flag_and_dispatch_status(uint32_t param_1);
+void sm_accumulate_offsets_and_update_state(void);
+uint32_t sm_dispatch_params_and_update_timer(void);
+void sm_compute_status_word_and_halt_on_bit3(int param_1, uint16_t param_2);
+uint32_t sm_dispatch_transition_and_clear_fields(void);
+uint32_t sm_adjust_gain_and_update_state_flags(void);
+void sm_reset_flags_and_process_transition(void);
+void sm_check_status_and_reset_state(void);
+void sm_accumulate_offset_and_write_cc2a(void);
+void sm_write_state_to_cc100_and_cc117(void);
+void sm_compute_state_index_and_dispatch(void);
+int sm_copy_entry_and_update_status_flags(int param_1,int param_2);
 uint sm_accumulate_and_flush_counters(uint param_1);
 void sm_accumulate_signed_offsets(void);
 void sm_adjust_and_call_subroutine(void);

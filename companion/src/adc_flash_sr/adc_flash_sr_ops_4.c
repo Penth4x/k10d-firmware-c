@@ -85,7 +85,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_transition_and_clear_flag(voi
         return;
       }
     }
-    sm_FUN_4();
+    sm_reset_flags_and_process_transition();
     afs_dispatch_state_transition();
     if (((BITS8(0x3c198).b3 == 0)) || ((BITS8(0x3c198).b2 != 0))) {
       afs_set_flag_bit3_clear_counter();

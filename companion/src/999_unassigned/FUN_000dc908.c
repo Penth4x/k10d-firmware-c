@@ -15,15 +15,15 @@ void FUN_000dc908(void)
   undefined8 uVar2;
   
   uVar1 = abs_uint_via_helper(IO32(0x3c828));
-  uVar1 = multiply_two_floats_1((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,0x40f00000,0);
+  uVar1 = multiply_doubles_fast((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,0x40f00000,0);
   uVar2 = abs_uint_via_helper(IO32(0x3c860));
-  multiply_two_floats((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,(int)((ulonglong)uVar2 >> 0x20),(int)uVar2
+  multiply_doubles((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,(int)((ulonglong)uVar2 >> 0x20),(int)uVar2
               );
   IO32(0x3c894) = normalize_fixed_point_value(__frv_reg_unset(4), __frv_reg_unset(5));
   uVar1 = abs_uint_via_helper(IO32(0x3c82c));
-  uVar1 = multiply_two_floats_1((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,0x40f00000,0);
+  uVar1 = multiply_doubles_fast((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,0x40f00000,0);
   uVar2 = abs_uint_via_helper(IO32(0x3c864));
-  multiply_two_floats((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,(int)((ulonglong)uVar2 >> 0x20),(int)uVar2
+  multiply_doubles((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,(int)((ulonglong)uVar2 >> 0x20),(int)uVar2
               );
   IO32(0x3c898) = normalize_fixed_point_value(__frv_reg_unset(4), __frv_reg_unset(5));
   return;

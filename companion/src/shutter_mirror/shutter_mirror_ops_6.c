@@ -31,7 +31,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_5(void)
   if ((IO8(0x3c335) & 0x10) != 0) {
     IO16(0x3ce40) = (ushort)IO8(0x3c3fb);
     IO8(0x3c21f) = 0x24;
-    sm_FUN_5();
+    sm_check_status_and_reset_state();
     IO8(0x3c335) = IO8(0x3c335) & 0xef;
     call_single_argument_function_000d61ee();
   }
@@ -47,7 +47,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_6(void)
   if ((IO8(0x3c335) & 0x20) != 0) {
     IO16(0x3ce40) = (ushort)IO8(0x3c3fc);
     IO8(0x3c21f) = 0x25;
-    sm_FUN_5();
+    sm_check_status_and_reset_state();
     IO8(0x3c335) = IO8(0x3c335) & 0xdf;
     FUN_000d61f8();
   }
@@ -147,7 +147,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_12(void)
 void __attribute__((noinline, noipa)) sm_status_dispatch_13(void)
 {
   if ((BITS8(0x3c334).b4 != 0)) {
-    sm_FUN_6();
+    sm_accumulate_offset_and_write_cc2a();
     IO8(0x3c334) = IO8(0x3c334) & 0xef;
     call_single_argument_wrapper_000d623e();
   }
@@ -161,7 +161,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_13(void)
 void __attribute__((noinline, noipa)) sm_status_dispatch_14(void)
 {
   if ((BITS8(0x3c334).b5 != 0)) {
-    sm_FUN_7();
+    sm_write_state_to_cc100_and_cc117();
     IO8(0x3c334) = IO8(0x3c334) & 0xdf;
     FUN_000d6248();
   }
@@ -175,7 +175,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_14(void)
 void __attribute__((noinline, noipa)) sm_status_dispatch_15(void)
 {
   if ((BITS8(0x3c334).b6 != 0)) {
-    sm_FUN_8();
+    sm_compute_state_index_and_dispatch();
     IO8(0x3c334) = IO8(0x3c334) & 0xbf;
     FUN_000d6252();
   }
@@ -382,7 +382,7 @@ int __attribute__((noinline, noipa)) sm_poll_event_and_dispatch_1(void)
     iVar3 = sm_poll_event_and_dispatch(0xf,uVar2);
   } while ((((iVar3 == 0) && ((IO8(0x3cf0b) & 8) == 0)) &&
            (((IO16(0x3cf2c) < IO16(0x3cf2a) && ((BITS8(0x3cf0e).b5 == 0))) ||
-            (iVar3 = sm_FUN_10(), iVar3 != 0)))) && (bVar1 = IO8(0x5), (bVar1 & 0x80) != 0));
+            (iVar3 = sm_dispatch_params_and_update_timer(), iVar3 != 0)))) && (bVar1 = IO8(0x5), (bVar1 & 0x80) != 0));
   iVar3 = 0;
   if (IO8(0x3ce10) == '\0') {
     IO8(0x3ce06) = IO8(0x3ce06) & 0xfe;
@@ -743,7 +743,7 @@ void __attribute__((noinline, noipa)) sm_update_timer_counter_and_flags(uint8_t 
             uVar3 = (&DAT_0003cf10)[iVar8];
           }
           (&DAT_0003cf10)[iVar8] = uVar3;
-          iStack_20 = sm_FUN_9(iStack_20,iVar8);
+          iStack_20 = sm_copy_entry_and_update_status_flags(iStack_20,iVar8);
         }
         iVar8 = iVar8 + 1;
         iVar7 = iVar7 + 2;
@@ -782,7 +782,7 @@ void __attribute__((noinline, noipa)) sm_update_timer_counter_and_flags(uint8_t 
 /* @k10d FUN_000cf6d8 @ 0x000cf6d8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-int __attribute__((noinline, noipa)) sm_FUN_9(int param_1,int param_2)
+int __attribute__((noinline, noipa)) sm_copy_entry_and_update_status_flags(int param_1,int param_2)
 
 {
   uint uVar1;
@@ -865,7 +865,7 @@ int __attribute__((noinline, noipa)) sm_copy_entry_from_indexed_table(int param_
 /* @k10d FUN_000cf824 @ 0x000cf824
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-uint32_t __attribute__((noinline, noipa)) sm_FUN_10(void)
+uint32_t __attribute__((noinline, noipa)) sm_dispatch_params_and_update_timer(void)
 
 {
   byte bVar1;
@@ -1197,7 +1197,7 @@ void __attribute__((noinline, noipa)) sm_dispatch_mode_transition(int param_1,in
     BITS8(0x3ce7e).b0 = 0;
   }
   else {
-    sm_FUN_11(param_1, __frv_reg_unset(5));
+    sm_compute_status_word_and_halt_on_bit3(param_1, __frv_reg_unset(5));
     uVar1 = IO16(0x4a);
     while (uVar6 <= uVar1) {
       uVar1 = IO16(0x4a);
@@ -1271,7 +1271,7 @@ void __attribute__((noinline, noipa)) sm_clear_two_flag_bits_on_small_param(int 
 /* @k10d FUN_000cffd2 @ 0x000cffd2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noinline, noipa)) sm_FUN_11(int param_1, uint16_t param_2)
+void __attribute__((noinline, noipa)) sm_compute_status_word_and_halt_on_bit3(int param_1, uint16_t param_2)
 
 {
   byte bVar1;

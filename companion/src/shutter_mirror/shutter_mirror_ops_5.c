@@ -53,7 +53,7 @@ void __attribute__((noinline, noipa)) sm_update_sign_flag_and_dispatch(void)
 /* @k10d FUN_000ce4da @ 0x000ce4da
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noinline, noipa)) sm_FUN_5(void)
+void __attribute__((noinline, noipa)) sm_check_status_and_reset_state(void)
 
 {
   byte bVar1;
@@ -133,7 +133,7 @@ void __attribute__((noinline, noipa)) sm_initialize_state_and_call_routines(void
   BITS8(0x401).b0 = 0;
   bVar1 = IO8(0x401);
   IO8(0x401) = bVar1 & 0xfd;
-  sm_FUN_2();
+  sm_dispatch_transition_and_clear_fields();
   BITS8(0x3ce09).b6 = 1;
   sm_clear_and_set_status_flags(IO16(0x3ce40));
   return;
@@ -165,7 +165,7 @@ void __attribute__((noinline, noipa)) sm_conditional_call_two_routines(void)
 /* @k10d FUN_000ce5e4 @ 0x000ce5e4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noinline, noipa)) sm_FUN_6(void)
+void __attribute__((noinline, noipa)) sm_accumulate_offset_and_write_cc2a(void)
 
 {
   compute_clamped_scaled_value();
@@ -179,7 +179,7 @@ void __attribute__((noinline, noipa)) sm_FUN_6(void)
 /* @k10d FUN_000ce602 @ 0x000ce602
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noinline, noipa)) sm_FUN_7(void)
+void __attribute__((noinline, noipa)) sm_write_state_to_cc100_and_cc117(void)
 
 {
   af_safox_write_3c100();
@@ -191,7 +191,7 @@ void __attribute__((noinline, noipa)) sm_FUN_7(void)
 /* @k10d FUN_000ce614 @ 0x000ce614
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noinline, noipa)) sm_FUN_8(void)
+void __attribute__((noinline, noipa)) sm_compute_state_index_and_dispatch(void)
 
 {
   compute_state_index_value();
