@@ -806,7 +806,7 @@ def _normalize_linked_func(
             if fn_start < val < fn_end and (not insn_addrs or val in insn_addrs):
                 stage1.append(("raw", f"{op} {norm_lbl(val)},{reg}"))
             elif val in code_addr_map:
-                stage1.append(("ldi_code", op, code_addr_map[val], reg))
+                stage1.append(("ldi_code", op, code_addr_map[val], reg, val))
             elif val in table_addr_map:
                 stage1.append(("raw", f"ldi {table_addr_map[val]},{reg}"))
             elif in_rodata(val):
@@ -842,7 +842,7 @@ def _normalize_linked_func(
             forms.append(("short", op, tgt))
             i += 1
         elif kind == "ldi_code" and i + 1 < n and stage1[i + 1][0] == "call_reg" and stage1[i + 1][2] == item[3]:
-            _, ldi_op, tgt, reg = item
+            _, ldi_op, tgt, reg, _raw_val = item
             _, call_op, _ = stage1[i + 1]
             canon.append(f"CALL[{call_op}] {tgt}")
             forms.append((f"long:{ldi_op}", call_op, tgt))
@@ -857,7 +857,7 @@ def _normalize_linked_func(
                 canon.append(f"{op} {tgt}")
             i += 1
         elif kind == "ldi_code" and i + 1 < n and stage1[i + 1][0] == "jmp_reg" and stage1[i + 1][2] == item[3]:
-            _, ldi_op, tgt, reg = item
+            _, ldi_op, tgt, reg, _raw_val = item
             _, jmp_op, _ = stage1[i + 1]
             canon.append(f"TAIL[{jmp_op}] {tgt}")
             forms.append((f"long:{ldi_op}", jmp_op, tgt))
@@ -866,7 +866,8 @@ def _normalize_linked_func(
             canon.append(f"{item[1]} {item[2]}")
             i += 1
         elif kind == "ldi_code":
-            canon.append(f"ldi_code {item[2]},{item[3]}")
+            _, ldi_op, tgt, reg, raw_val = item
+            canon.append(f"ldi_code {tgt},{reg} [raw:{ldi_op} 0x{raw_val:x},{reg}]")
             i += 1
         elif kind == "call_reg":
             canon.append(f"{item[1]} @{item[2]}")
@@ -964,6 +965,42 @@ def extract_linked_elf_functions_by_va(elf_paths, name_to_va, table_sym_to_va):
 
 
 _CANON_VA_RE = re.compile(r"@VA:0x([0-9a-fA-F]{8})")
+_LDI_CODE_RAW_RE = re.compile(r"^(ldi_code @VA:0x[0-9a-fA-F]{8},r\d+) \[raw:(.+)\]$")
+
+
+def _split_ldi_code_line(line):
+    m = _LDI_CODE_RAW_RE.match(line)
+    if m:
+        return m.group(1), m.group(2)
+    return line, line
+
+
+def _align_ldi_immediates(bcanon, hcanon):
+    """Prevent false-positive diffs when an unpaired ldi immediate equals a numeric constant
+    in both builds, even if a layout shift placed a function start at that address in one build.
+
+    For each paired instruction:
+      - If numeric raw forms match (e.g. 'ldi:20 0xe0000,r3' == '[raw:ldi:20 0xe0000,r3]'),
+        keep the raw numeric form on both sides (not a code-pointer diff).
+      - Otherwise strip the '[raw:...]' tag so genuine shifted function pointers compare by
+        canonical @VA symbol (equal if same @VA, diff if rewired to another symbol).
+    """
+    b_out = list(bcanon)
+    h_out = list(hcanon)
+    if len(b_out) == len(h_out):
+        for i in range(len(b_out)):
+            bsym, braw = _split_ldi_code_line(b_out[i])
+            hsym, hraw = _split_ldi_code_line(h_out[i])
+            if braw == hraw:
+                b_out[i] = braw
+                h_out[i] = hraw
+            else:
+                b_out[i] = bsym
+                h_out[i] = hsym
+    else:
+        b_out = [_split_ldi_code_line(x)[0] for x in b_out]
+        h_out = [_split_ldi_code_line(x)[0] for x in h_out]
+    return tuple(b_out), tuple(h_out)
 
 
 def _resolve_canon_va_tokens(line, va_to_name):
@@ -1020,10 +1057,11 @@ def compare_linked_elf_parity(base_linked, head_linked, allow_vas=frozenset()):
     for va in sorted(b_vas & h_vas):
         bn, bcanon, bforms = base_linked[va]
         hn, hcanon, hforms = head_linked[va]
-        if bcanon != hcanon:
-            semantic_diff.append((va, bn, hn, len(bcanon), len(hcanon)))
+        bcanon_cmp, hcanon_cmp = _align_ldi_immediates(bcanon, hcanon)
+        if bcanon_cmp != hcanon_cmp:
+            semantic_diff.append((va, bn, hn, len(bcanon_cmp), len(hcanon_cmp)))
             semantic_diff_details[va] = _summarize_linked_semantic_diff(
-                bcanon, hcanon, b_va_to_name, h_va_to_name
+                bcanon_cmp, hcanon_cmp, b_va_to_name, h_va_to_name
             )
         elif bforms != hforms:
             flips = [
@@ -2495,7 +2533,30 @@ def run_self_test():
         )
         assert "sm_call_function" not in e24_txt, f"Case 24 false positive on sm_call_function: {e24}"
 
-        print("check_companion_gate.py --self-test: PASS (24/24 known-answer cases verified)")
+        # Case 25: Check 6b unpaired ldi immediate colliding with a shifted function address
+        # (e.g. 'ldi:20 0xe0000,r3' when head happens to place a function at 0x000e0000) is NOT
+        # a semantic diff, while a genuinely changed unpaired ldi callback IS still caught.
+        ins_25 = ["ldi:20 0xe0000,r3", "ret"]
+        ins_25_bad = ["ldi:20 0xe1000,r3", "ret"]
+        c25_b, f25_b = _normalize_linked_func(ins_25, 0x000D49C6, 0x000D49D0, {}, {}, [], {0x000D49C6})
+        c25_h, f25_h = _normalize_linked_func(
+            ins_25, 0x000D49C6, 0x000D49D0, {0x000E0000: "@VA:0x000e13f0"}, {}, [], {0x000D49C6}
+        )
+        c25_bad, f25_bad = _normalize_linked_func(
+            ins_25_bad, 0x000D49C6, 0x000D49D0, {0x000E1000: "@VA:0x000e2000"}, {}, [], {0x000D49C6}
+        )
+        lrep_25_ok = compare_linked_elf_parity(
+            {0x000D49C6: ("populate_global_state", c25_b, f25_b)},
+            {0x000D49C6: ("populate_global_state", c25_h, f25_h)},
+        )
+        assert lrep_25_ok["unexpected"] == [], f"Case 25a (ldi numeric collision) false positive: {lrep_25_ok}"
+        lrep_25_bad = compare_linked_elf_parity(
+            {0x000D49C6: ("populate_global_state", c25_b, f25_b)},
+            {0x000D49C6: ("populate_global_state", c25_bad, f25_bad)},
+        )
+        assert lrep_25_bad["unexpected"] == [0x000D49C6], f"Case 25b (changed ldi imm) missed: {lrep_25_bad}"
+
+        print("check_companion_gate.py --self-test: PASS (25/25 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -2520,6 +2581,7 @@ def run_self_test():
         print(" 22. BAD failed head build + --qemu-smoke prints full FAIL list  : CAUGHT (CHECK8_NONE)")
         print(" 23. BAD Check 6b semantic diff prints resolved base->head syms  : CAUGHT (CHECK6B_CALLDIFF)")
         print(" 24. BAD Check 7a prefixed/suffixed FUN token (sm_FUN, sm_FUN_1) : CAUGHT (CHECK7A_FUN)")
+        print(" 25. GOOD Check 6b unpaired ldi imm colliding w/ shifted fn addr : PASS/CAUGHT (CHECK6B_LDI)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
