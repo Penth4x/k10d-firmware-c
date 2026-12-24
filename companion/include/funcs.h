@@ -1899,35 +1899,7 @@ void FUN_000ca47c(void);
 void FUN_000ca4d0(void);
 void FUN_000ca4ee(void);
 void FUN_000ca50c(void);
-/* handlers reached through stock code-pointer tables (d349) */
-void FUN_000f8274(int param_1);
-int FUN_000f833a(uint param_1,int param_2);
-undefined4 FUN_000f83ee(int param_1);
-undefined4 FUN_000f8422(void);
-void FUN_000f845c(void);
-void FUN_000f8480(void);
-undefined4 FUN_000f84a4(int param_1);
-undefined4 FUN_000f84e2(int param_1,int param_2,uint param_3);
-void FUN_000f8556(void);
-void FUN_000f8560(volatile unsigned short *param_1);
-void FUN_000f858e(volatile unsigned short *param_1,unsigned short param_2);
-undefined4 FUN_000f85aa(volatile unsigned short *param_1,unsigned short param_2);
-void FUN_000f85fe(void);
-void FUN_000f8646(void);
-void FUN_000f867a(int param_1);
-void FUN_000f8694(void);
-void FUN_000f869c(void);
-void FUN_000f86a4(void);
-void FUN_000f86b8(void);
-void FUN_000f86f6(void);
-void FUN_000f871c(int param_1);
-void FUN_000f8734(void);
-void FUN_000f876c(void);
-undefined4 FUN_000f87aa(int param_1,uint param_2);
-undefined4 FUN_000f8832(void);
-void FUN_000f88a6(void);
-void FUN_000f88e8(undefined2 param_1);
-void FUN_000f890c(uint param_1);
+/* RAM flasher prototypes moved to companion/include/ram_flasher_impl.h */
 void wait_timer_periods_000d571c(int n);
 void start_timer_000d5886(unsigned int v, unsigned short ctl);
 #endif

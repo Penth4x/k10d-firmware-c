@@ -39,9 +39,9 @@ else
   CODEOBJS=$(ls "$OBJ"/*.obj)
 fi
 
-# the RAM flasher (src/997_ram_flasher) is a separate program: linked on its own to RUN at FLASHER_RUN
-# (include/ram_flasher.h), its entry FUN_000f8274 first, and stored at FLASHER_LOAD by companion_image.py
-FLASHER=$(ls "$HERE/src/997_ram_flasher"/*.c 2>/dev/null | xargs -n1 basename 2>/dev/null | sed 's/\.c$//')
+# the RAM flasher (src/ram_flasher) is a separate program: linked on its own to RUN at FLASHER_RUN
+# (include/ram_flasher.h), its entry ram_flasher_main first, and stored at FLASHER_LOAD by companion_image.py
+FLASHER=$(ls "$HERE/src/ram_flasher"/*.c 2>/dev/null | xargs -n1 basename 2>/dev/null | sed 's/\.c$//')
 is_flasher(){ echo "$FLASHER" | grep -qx "$1"; }
 { echo "-cpu $CPU"; echo "-a"; echo "-e _companion_reset"
   echo "-sc INTVECT=0x000FFC00"; echo "-sc CODE=0x00100000"
@@ -58,10 +58,10 @@ test -s "$OUT/companion.mhx" || { echo "F2MS produced nothing"; exit 1; }
 FLMHX=""
 if [ -n "$FLASHER" ]; then
   FLRUN=$(awk '$2=="FLASHER_RUN"{print $3}' "$HERE/include/ram_flasher.h")
-  { echo "-cpu $CPU"; echo "-a"; echo "-e _FUN_000f8274"; echo "-sc CODE=$FLRUN"; echo "-dt"; echo "-pw 1023"
+  { echo "-cpu $CPU"; echo "-a"; echo "-e _ram_flasher_main"; echo "-sc CODE=$FLRUN"; echo "-dt"; echo "-pw 1023"
     echo "-m $(w "$OUT/flasher.map")"; echo "-o $(w "$OUT/flasher.abs")"
-    w "$OBJ/FUN_000f8274.obj"
-    for b in $FLASHER; do [ "$b" = FUN_000f8274 ] || w "$OBJ/$b.obj"; done
+    w "$OBJ/ram_flasher_main.obj"
+    for b in $FLASHER; do [ "$b" = ram_flasher_main ] || w "$OBJ/$b.obj"; done
     w "$OBJ/_gen_syms.obj"; } > "$OUT/flasher.opt"
   rm -f "$OUT/flasher.abs"
   wine "$SOFTUNE/BIN/FLNK911S.EXE" -f "$(w "$OUT/flasher.opt")" > "$OUT/flasher_link.log" 2>&1

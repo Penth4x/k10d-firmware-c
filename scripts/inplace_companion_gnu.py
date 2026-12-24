@@ -292,20 +292,22 @@ def main():
     env = dict(os.environ, TMPDIR="/dev/shm")
 
     # Gather non-flasher C sources sorted by @k10d stock address (preserves locality for call12!).
+    import k10d_headers
     c_files = []
     fl_files = []
     comp_src = os.path.join(ROOT, "companion/src")
     for root, _, files in os.walk(comp_src):
+        rel_parts = os.path.relpath(root, comp_src).split(os.sep)
+        is_flasher_dir = "997_ram_flasher" in rel_parts or "ram_flasher" in rel_parts
         for fn in files:
             if not fn.endswith(".c"):
                 continue
             p = os.path.join(root, fn)
-            if "997_ram_flasher" in root:
-                fl_files.append(p)
+            ents = k10d_headers.entries(p)
+            va = min(v for _, v in ents) if ents else 0xFFFFFF
+            if is_flasher_dir:
+                fl_files.append((va, p))
             else:
-                import k10d_headers
-                ents = k10d_headers.entries(p)
-                va = min(v for _, v in ents) if ents else 0xFFFFFF
                 c_files.append((va, p))
     c_files.sort()
     fl_files.sort()
@@ -318,20 +320,31 @@ def main():
             raise RuntimeError(f"COMPILE FAIL {src}:\n{r.stderr[:400]}")
         return dst
 
-    # Build & link companion 997_ram_flasher first so we know whether it fits in
+    # Build & link companion RAM flasher first so we know whether it fits in
     # stock's exact 0x0F8274/0x03EC00 (0x706 B) slot or needs 0x0F7800/0x03EB80.
     fl_bytes = None
     uses_stock_slot = True
     if args.stock_flasher:
         fl_run, fl_max, fl_load = 0x0003EC00, FLASHER_STOCK_SZ, FLASHER_STOCK_VA
     else:
-        fl_jobs = [(p, os.path.join(fl_dir, os.path.basename(p)[:-2] + ".o")) for p in fl_files]
+        fl_entry_sym = None
+        fl_entry_obj = None
+        fl_jobs = []
+        for _, p in fl_files:
+            o = os.path.join(fl_dir, os.path.basename(p)[:-2] + ".o")
+            fl_jobs.append((p, o))
+            for fn_info in k10d_headers.iter_c_functions(p, strict=True):
+                if fn_info.orig_va == FLASHER_STOCK_VA:
+                    assert fl_entry_sym is None, f"Duplicate 0x{FLASHER_STOCK_VA:08x} flasher entry"
+                    fl_entry_sym = fn_info.c_name
+                    fl_entry_obj = o
+        assert fl_entry_sym is not None and fl_entry_obj is not None, (
+            f"Flasher entry @k10d VA 0x{FLASHER_STOCK_VA:08x} not found in companion/src/ram_flasher"
+        )
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
             fl_objs = list(ex.map(compile_one, fl_jobs))
-        entry_objs = [o for o in fl_objs if os.path.basename(o) == "FUN_000f8274.o"]
-        other_objs = [o for o in fl_objs if os.path.basename(o) != "FUN_000f8274.o"]
-        assert len(entry_objs) == 1, "FUN_000f8274.o entry not found in 997_ram_flasher"
-        fl_ordered = entry_objs + other_objs
+        other_objs = [o for o in fl_objs if o != fl_entry_obj]
+        fl_ordered = [fl_entry_obj] + other_objs
 
         def link_flasher(run_va, max_sz):
             fl_ld = os.path.join(out_dir, "companion_flasher.ld")
@@ -339,10 +352,11 @@ def main():
                 f.write(f'INCLUDE "{syms_ld}"\n')
                 f.write(
                     f"MEMORY {{ RAM (rwx) : ORIGIN = 0x{run_va:08X}, LENGTH = 0x{max_sz:X} }}\n"
-                    "ENTRY(_FUN_000f8274)\n"
+                    f"ENTRY(_{fl_entry_sym})\n"
                     "SECTIONS {\n"
                     "  .text : {\n"
-                    f'    "{entry_objs[0]}"(.text .text.*)\n'
+                    "    KEEP(*(.text.entry))\n"
+                    f'    "{fl_entry_obj}"(.text .text.*)\n'
                     "    *(.text .text.*)\n"
                     "    *(.rodata .rodata.*)\n"
                     "  } > RAM\n"
@@ -353,6 +367,12 @@ def main():
                                capture_output=True, text=True)
             if r.returncode != 0:
                 return None, r.stderr
+            # Verify entry symbol is linked at exact run_va (offset 0 of FLASHER_RUN).
+            syms_out = subprocess.check_output([OD, "-t", fl_elf], text=True)
+            m_ent = re.search(rf"^([0-9a-f]{{8}})\s+.*\b_{re.escape(fl_entry_sym)}$", syms_out, re.M)
+            assert m_ent and int(m_ent.group(1), 16) == run_va, (
+                f"Flasher entry _{fl_entry_sym} at {m_ent.group(1) if m_ent else 'MISSING'}, expected 0x{run_va:08x}!"
+            )
             fl_bin = os.path.join(out_dir, "companion_flasher.bin")
             subprocess.run([OC, "-O", "binary", "-j", ".text", fl_elf, fl_bin], check=True)
             return open(fl_bin, "rb").read(), ""
