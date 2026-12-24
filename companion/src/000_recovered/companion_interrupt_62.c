@@ -11,10 +11,10 @@ __interrupt void companion_interrupt_62(void)
 {
   __set_il(0x10);
   compute_and_store_offset_delta();
-  process_state_transition_flags();
+  sm_process_state_transition_flags();
   adjust_value_with_threshold();
   if (!BITS8(0x3ce03).b2 && !BITS8(0x3ce05).b0) {
-    update_state_flags_and_counters_000cc7fc();
+    sm_update_state_flags_and_counters();
     if (BITS8(0x3c391).b6) {
       BITS8(0x3ce80).b6 = 1;
     }
@@ -27,7 +27,7 @@ __interrupt void companion_interrupt_62(void)
     BITS8(0x3c1ec).b0 = 0;
     if (BITS8(0x3ce01).b0 &&
         (!BITS8(0x3cf0b).b3 || BITS8(0x3ce07).b0) &&
-        FUN_000cc3f8() != 0 &&
+        sm_check_condition_and_dispatch() != 0 &&
         BITS8(0x3ce06).b0) {
       if (BITS8(0x3f280).b5) {
         BITS8(0x3cf0e).b5 = 1;

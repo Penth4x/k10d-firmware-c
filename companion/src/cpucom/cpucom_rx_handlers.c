@@ -147,7 +147,7 @@ void rx_handler_set_3c41d_b1(void)
 {
   BITS8(0x3c41d).b1 = 1;
   IO8(0x3c3ef) = IO8(0x3c284);
-  process_state_flags_and_dispatch_000cb0c6();
+  sm_process_state_flags_and_dispatch();
   if (3 < IO8(0x3c3ef)) {
     IO8(0x3c41d) = IO8(0x3c41d) & 0xfd;
   }

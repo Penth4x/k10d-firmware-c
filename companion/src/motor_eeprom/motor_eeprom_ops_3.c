@@ -676,7 +676,7 @@ void run_timed_polling_loop(void)
   }
   IO16(0x3c202) = 0;
   IO8(0x3c1eb) = IO8(0x3c1eb) & 0xe7;
-  process_state_flags_and_dispatch_000cb0c6();
+  sm_process_state_flags_and_dispatch();
   dispatch_mode_transition_000dfc72(1,0);
   me_write_3c1e2();
   IO8(0x3c1eb) = IO8(0x3c1eb) & 0xfd;

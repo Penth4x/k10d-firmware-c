@@ -484,7 +484,7 @@ LAB_000e51c8:
     }
     process_mode_transition_request();
     clear_flag_and_run_cleanup();
-    process_state_flags_and_dispatch_000cb0c6();
+    sm_process_state_flags_and_dispatch();
     dispatch_mode_transition_000dfc72(1,0);
     update_value_if_flags_set();
     process_pending_state_flags();
@@ -492,7 +492,7 @@ LAB_000e51c8:
     pa_set_f6_b7();
     iVar3 = poll_status_until_clear();
     if (iVar3 == 0) {
-      run_event_dispatch_loop();
+      sm_run_event_dispatch_loop();
     }
     BITS8(0x3c022).b1 = 0;
     iVar3 = decrement_and_check_counter();

@@ -11,7 +11,7 @@ void FUN_000cdfe8(void)
 {
   int iVar1;
   
-  iVar1 = evaluate_state_flag_condition();
+  iVar1 = sm_evaluate_state_flag_condition();
   if (-1 < iVar1) {
     if ((BITS8(0x3ce00).b6 == 0)) {
       iVar1 = read_bits_4_to_6_of_dat_0003c037();
@@ -20,7 +20,7 @@ void FUN_000cdfe8(void)
       }
     }
     else {
-      iVar1 = compute_and_dispatch_flag();
+      iVar1 = sm_compute_and_dispatch_flag();
       if (iVar1 == 0) {
         iVar1 = read_bits_4_to_6_of_dat_0003c037();
         if (iVar1 != 0) {

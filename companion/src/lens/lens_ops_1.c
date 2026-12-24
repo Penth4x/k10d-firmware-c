@@ -296,7 +296,7 @@ void lens_write_3c1ec(void)
       IO8(0x3c1ec) = IO8(0x3c1ec) & 0xfd;
     }
     if ((BITS8(0x3c02f).b0 == 0)) {
-      run_gated_polling_loop();
+      sm_run_gated_polling_loop();
     }
   }
   return;

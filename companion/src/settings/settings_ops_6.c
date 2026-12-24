@@ -32,7 +32,7 @@ uint32_t __attribute__((noinline, noipa)) check_status_and_return_code(void)
     if (iVar2 == 0) {
       BITS8(0x3ce04).b7 = 1;
     }
-    clear_status_flag_bits_000cca22();
+    sm_clear_status_flag_bits();
     IO8(0x3ce01) = IO8(0x3ce01) & 0xf8;
     uVar1 = 7;
   }
@@ -56,10 +56,10 @@ void __attribute__((noinline, noipa)) process_byte_flag_and_dispatch(void)
     check_and_update_byte_flag();
     iVar1 = call_with_low_two_bits();
     if (iVar1 == 0) {
-      FUN_000cc4cc();
+      sm_update_counter_and_flags();
       BITS8(0x3ce01).b0 = 0;
       BITS8(0x3ce04).b7 = 1;
-      process_state_flags_and_dispatch_000cc870();
+      sm_process_state_flags_and_dispatch_1();
     }
   }
   return;

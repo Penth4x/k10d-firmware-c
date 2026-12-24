@@ -164,7 +164,7 @@ uint32_t poll_status_bit_and_loop(void)
     bVar1 = IO8(0x40a);
     IO8(0x40a) = bVar1 | 1;
     clear_state_flags_and_set_bit();
-    process_state_flags_and_dispatch_000cb0c6();
+    sm_process_state_flags_and_dispatch();
     fill_four_bytes_with_pattern(0);
     dispatch_mode_transition_000dfc72(1,0);
     copy_and_mask_four_bytes();

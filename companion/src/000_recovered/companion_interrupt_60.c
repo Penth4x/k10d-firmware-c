@@ -14,14 +14,14 @@ __interrupt void companion_interrupt_60(void)
   BITS8(0xef).b7 = 0;
   if (BITS8(0x3ce03).b2) {
     if (BITS8(0x3ce01).b2) {
-      clear_flag_if_check_zero();
+      sm_clear_flag_if_check_zero();
     }
     else {
-      clear_flag_if_check_zero();
+      sm_clear_flag_if_check_zero();
       if (BITS8(0x3ce03).b5) {
-        call_with_shifted_dat_bit();
+        sm_call_with_shifted_dat_bit();
         base = IO16(0xe4);
-        IO16(0x3ce2a) = (unsigned short)(base + extract_shifted_nibble());
+        IO16(0x3ce2a) = (unsigned short)(base + sm_extract_shifted_nibble());
         IO16(0xe4) = IO16(0x3ce2a);
         BITS8(0xef).b1 = 1;
       }

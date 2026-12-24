@@ -22,7 +22,7 @@ void FUN_000cd8be(void)
   IO8(0x3ce10) = 1;
   conditional_call_gate();
   if ((IO8(0x3ce00) & 0x40) != 0) {
-    FUN_000cc6d6();
+    sm_update_state_counters();
     af_safox_write_3ce05();
     IO8(0x3ce08) = IO8(0x3ce08) | 0x10;
     IO8(0x3ce06) = IO8(0x3ce06) & 0xef | 0x40;

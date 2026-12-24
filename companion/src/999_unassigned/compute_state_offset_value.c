@@ -39,7 +39,7 @@ int compute_state_offset_value(void)
           }
         }
         if (IO16(0x3f2c8) != 0) {
-          IO16(0x3ce2c) = scale_by_fixed_point(IO16(0x3ce2c));
+          IO16(0x3ce2c) = sm_scale_by_fixed_point(IO16(0x3ce2c));
         }
         if (IO16(0x3ce2c) != 0) {
           IO8(0x3ce01) = IO8(0x3ce01) | 0x10;
@@ -52,7 +52,7 @@ int compute_state_offset_value(void)
     if (((IO16(0x3cef4) != 0) && (iVar2 == 5)) && ((IO8(0x3ce01) & 0x10) == 0)) {
       IO16(0x3ce2c) = (ushort)((int)(uint)IO16(0x3cef4) >> 1);
       if (IO16(0x3f2c8) != 0) {
-        IO16(0x3ce2c) = scale_by_fixed_point((int)(uint)IO16(0x3cef4) >> 1);
+        IO16(0x3ce2c) = sm_scale_by_fixed_point((int)(uint)IO16(0x3cef4) >> 1);
       }
       if (IO16(0x3ce2c) != 0) {
         IO8(0x3ce01) = IO8(0x3ce01) | 0x10;

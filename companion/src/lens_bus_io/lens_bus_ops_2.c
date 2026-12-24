@@ -848,7 +848,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
       }
       check_state_and_dispatch();
       dispatch_state_transition_000f01dc(0);
-      process_state_flags_and_dispatch_000cb0c6();
+      sm_process_state_flags_and_dispatch();
       dispatch_mode_transition_000dfc72(1,0);
       if (((IO8(0x3c023) & 4) == 0) && ((BITS8(0x3f50e).b0 != 0))) {
         IO8(0x3c054) = 0xff;

@@ -93,7 +93,7 @@ uint16_t run_camera_state_loop_000e4680(void)
       check_state_and_dispatch();
       pa_set_3c07f_b7();
       FUN_000f04f2();
-      process_state_flags_and_dispatch_000cb0c6();
+      sm_process_state_flags_and_dispatch();
       dispatch_mode_transition_000dfc72(1,0);
       if ((BITS8(0x3c036).b0 == 0)) {
         set_flag_and_call_helper_000db7a8();
@@ -126,7 +126,7 @@ LAB_000e4992:
         IO8(0x3c07e) = IO8(0x3c07e) & 0xdf;
       }
       clear_flag_and_run_cleanup();
-      process_state_flags_and_dispatch_000cb0c6();
+      sm_process_state_flags_and_dispatch();
       dispatch_mode_transition_000dfc72(1,0);
       dispatch_state_transition_000dfe8e();
       if (((BITS8(0x3c023).b5 != 0)) && (IO8(0x3c07e) = IO8(0x3c07e) & 0xdf, 6 < uVar3)) {

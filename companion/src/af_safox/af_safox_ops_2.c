@@ -27,7 +27,7 @@ uint32_t af_safox_set_3ce62_b0(void)
   undefined4 uVar2;
   
   uVar2 = 0x10;
-  iVar1 = compute_clamped_offset_value_000cd256();
+  iVar1 = sm_compute_clamped_offset_value();
   if ((iVar1 == 0) && (((IO8(0x3ce04) & 8) == 0 || ((IO8(0x3f2d9) & 0x20) == 0)))) {
     if ((((IO8(0x3ce04) & 8) == 0) || ((IO8(0x3f2d9) & 0x10) == 0)) && ((BITS8(0x3c036).b0 == 0))) {
       if (((BITS8(0x3c198).b1 == 0)) && (IO8(0x3ce67) == '\0')) {
@@ -147,7 +147,7 @@ uint8_t poll_status_and_clear_flags(uint32_t param_1)
   
   uVar2 = 0;
   if (((BITS8(0x3ce06).b0 == 0)) && ((IO8(0x3ce62) & 7) != 0)) {
-    while (iVar3 = poll_event_and_dispatch_000cbe84(param_1,1), uVar2 = IO8(0x3ce10), iVar3 == 0) {
+    while (iVar3 = sm_poll_event_and_dispatch(param_1,1), uVar2 = IO8(0x3ce10), iVar3 == 0) {
       __set_il(0x14);
       BITS8(0xd1).b0 = 0;
       bVar1 = IO8(0xf6);
@@ -463,7 +463,7 @@ uint8_t af_safox_set_3ce02_b7(void)
   if ((-1 < iVar6) && ((IO8(0x3ce05) & 0x40) == 0)) {
     IO16(0x3ce1a) = IO16(0x3ce1c);
     if ((IO8(0x3ce05) & 2) == 0) {
-      update_state_flags_and_offset(0xffff);
+      sm_update_state_flags_and_offset(0xffff);
       af_safox_write_3ce22();
     }
     if ((IO8(0x3ce01) & 1) != 0) {
@@ -481,14 +481,14 @@ uint8_t af_safox_set_3ce02_b7(void)
         clamp_products_and_send_command();
         BITS8(0x3ce02).b7 = 0;
         BITS8(0x3ce06).b1 = 1;
-        iVar6 = poll_event_and_dispatch_000cbe84(1,0);
+        iVar6 = sm_poll_event_and_dispatch(1,0);
         return iVar6 == 0;
       }
-      FUN_000cc5c6();
-      FUN_000cc938();
+      sm_check_flags_and_dispatch();
+      sm_write_hw_ports_and_update_flags();
       do {
       } while ((IO8(0x3ce01) & 4) != 0);
-      clear_bit1_of_dat_0003ce01();
+      sm_clear_bit1_of_dat_0003ce01();
       uVar3 = (uint)IO16(0x3ce18);
       do {
         uVar4 = (uint)IO16(0x3ce32);
@@ -810,7 +810,7 @@ void af_safox_write_3ce22(void)
   if ((BITS8(0x3ce05).b0 != 0)) {
     IO16(0x3ce22) = 0;
     if ((BITS8(0x3ce05).b1 == 0)) {
-      FUN_000cc4cc();
+      sm_update_counter_and_flags();
       IO16(0x3ce5e) = IO16(0x3ce1c);
       IO8(0x3ce05) = IO8(0x3ce05) | 0x10;
     }
@@ -820,9 +820,9 @@ void af_safox_write_3ce22(void)
       if (0 < (int)((iVar2 + iVar1) - (uint)IO16(0x3ce2c))) {
         IO8(0x3ce05) = IO8(0x3ce05) | 0x10;
       }
-      call_with_shifted_dat_bit();
+      sm_call_with_shifted_dat_bit();
     }
-    FUN_000cc938();
+    sm_write_hw_ports_and_update_flags();
   }
   return;
 }
@@ -899,8 +899,8 @@ void adjust_value_with_threshold(void)
           IO16(0x3ce30) = uVar6;
         }
         IO8(0x3ce05) = IO8(0x3ce05) & 0xef;
-        FUN_000cc5c6();
-        FUN_000cc938();
+        sm_check_flags_and_dispatch();
+        sm_write_hw_ports_and_update_flags();
         IO8(0x3ce05) = IO8(0x3ce05) | 2;
         uVar1 = IO16(0x3ce24);
       }
@@ -927,7 +927,7 @@ void clear_state_flags_and_call_initializers(void)
 {
   BITS8(0x3ce04).b7 = 0;
   BITS8(0x3ce01).b4 = 0;
-  FUN_000cd58c();
+  sm_process_transition_flags();
   af_safox_write_3ce05();
   clear_flag_bit_and_counter();
   IO16(0x3ce38) = 0;
@@ -943,7 +943,7 @@ void clear_state_flags_and_call_initializers(void)
 void af_safox_write_3ce05(void)
 
 {
-  clear_status_flag_bits_000cca22();
+  sm_clear_status_flag_bits();
   IO8(0x3ce05) = 0;
   update_nibble_and_flag_state();
   return;

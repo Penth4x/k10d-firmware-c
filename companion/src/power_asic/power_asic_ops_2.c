@@ -528,7 +528,7 @@ void pa_set_3c020_b3(void)
     poll_keypad_until_release();
     update_two_counter_deltas();
     update_camera_state_flags();
-    process_state_flags_and_dispatch_000cb0c6();
+    sm_process_state_flags_and_dispatch();
     dispatch_mode_transition_000dfc72(1,0);
     initialize_camera_state();
     increment_state_counters();

@@ -48,7 +48,7 @@ uint32_t update_status_flags_and_dispatch_000ceeac(void)
       if ((((IO8(0x3ce01) & 0x80) == 0) || ((IO8(0x3ce01) & 0x40) == 0)) &&
          ((BITS8(0x3f2d8).b7 == 0))) {
         if ((BITS8(0x3f284).b2 != 0)) {
-          uVar1 = FUN_000cd21e();
+          uVar1 = sm_compute_adjusted_offset();
         }
       }
       else {

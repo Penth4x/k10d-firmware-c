@@ -1326,7 +1326,7 @@ void pa_write_3c21e_4(void)
   byte bVar1;
   
   poll_status_bit_sequence();
-  process_state_flags_and_dispatch_000cb0c6();
+  sm_process_state_flags_and_dispatch();
   if (IO16(0x3c21e) == 0) {
     clear_state_flags_and_set_bit();
   }

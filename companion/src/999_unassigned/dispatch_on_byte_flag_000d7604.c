@@ -22,7 +22,7 @@ void dispatch_on_byte_flag_000d7604(void)
 {
   byte bVar1;
   
-  process_state_flags_and_dispatch_000cb0c6();
+  sm_process_state_flags_and_dispatch();
   if (IO8(0x3c3ef) == '\0') {
     clear_sixteen_byte_block();
   }

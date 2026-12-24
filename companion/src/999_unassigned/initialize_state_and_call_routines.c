@@ -29,6 +29,6 @@ void initialize_state_and_call_routines(void)
   IO8(0x401) = bVar1 & 0xfd;
   FUN_000cdaa4();
   BITS8(0x3ce09).b6 = 1;
-  clear_and_set_status_flags_000cb73c(IO16(0x3ce40));
+  sm_clear_and_set_status_flags(IO16(0x3ce40));
   return;
 }

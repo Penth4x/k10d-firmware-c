@@ -6,7 +6,7 @@
  * summary:
  *   The function checks the sign of _DAT_0003cc6a, negates it if negative and sets bit 3 of
  *   DAT_0003ce02, or sets bit 2 if positive. It then calls compute_state_offset_value and
- *   dispatch_state_machine_000cbc8e(0). Depending on bits in DAT_0003ce04, it either waits
+ *   sm_dispatch_state_machine_2(0). Depending on bits in DAT_0003ce04, it either waits
  *   for a condition and calls negate_value_if_flag_set, or computes a difference and calls
  *   adjust_value_if_flag_set.
  * @end */
@@ -30,7 +30,7 @@ void update_sign_flag_and_dispatch(void)
     BITS8(0x3ce02).b2 = 1;
   }
   compute_state_offset_value();
-  dispatch_state_machine_000cbc8e(0);
+  sm_dispatch_state_machine_2(0);
   if (((IO8(0x3ce04) & 0x80) == 0) && ((IO8(0x3ce04) & 8) == 0)) {
     do {
     } while ((IO8(0x3ce01) & 7) != 0);

@@ -20,11 +20,11 @@ void FUN_000ce4da(void)
     BITS8(0x3ce02).b2 = 1;
   }
   if (IO16(0x3ce40) == 0xff) {
-    clear_bit1_of_dat_0003ce01();
+    sm_clear_bit1_of_dat_0003ce01();
   }
   else {
     BITS8(0x3ce06).b3 = 1;
-    reset_two_word_state();
+    sm_reset_two_word_state();
   }
   if ((BITS8(0x3c128).b6 == 0)) {
     if ((IO8(0x3ce01) & 7) != 0) {

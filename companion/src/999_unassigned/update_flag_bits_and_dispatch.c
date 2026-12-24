@@ -32,7 +32,7 @@ void update_flag_bits_and_dispatch(void)
   }
   compute_flagged_offset_values();
   if ((BITS8(0x3c02f).b0 == 0)) {
-    update_status_flag_bits_000cb4c6();
+    sm_update_status_flag_bits();
     if ((BITS8(0x3c4d0).b0 == 0)) {
       IO8(0x3c070) = IO8(0x3c043);
       IO8(0x3c071) = -IO8(0x3c044);

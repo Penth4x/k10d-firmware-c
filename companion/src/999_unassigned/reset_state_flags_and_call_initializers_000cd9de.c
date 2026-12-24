@@ -26,7 +26,7 @@ uint32_t reset_state_flags_and_call_initializers_000cd9de(void)
   if ((BITS8(0x3c022).b0 == 0)) {
     clear_four_word_block();
     clear_four_word_globals();
-    poll_four_word_sequence();
+    sm_poll_four_word_sequence();
     clear_flag_and_call_handler_000ce7bc();
     IO16(0x3ce7a) = 0;
   }
@@ -37,8 +37,8 @@ uint32_t reset_state_flags_and_call_initializers_000cd9de(void)
   if ((IO8(0x3ce01) & 1) != 0) {
     set_dat_0003cd5c_to_0x7f();
   }
-  compute_and_dispatch_adjusted_value();
-  FUN_000cc6d6();
+  sm_compute_and_dispatch_adjusted_value();
+  sm_update_state_counters();
   clear_bit_and_dispatch_state();
   BITS8(0x3c180).b3 = 0;
   IO8(0x3ce01) = IO8(0x3ce01) & 0x7f;

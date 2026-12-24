@@ -523,7 +523,7 @@ uint32_t process_mode_transition_request(void)
         call_d5642_with_100();
       }
       if ((BITS8(0x3ce01).b0 != 0)) {
-        clear_bit1_of_dat_0003ce01();
+        sm_clear_bit1_of_dat_0003ce01();
       }
       af_safox_set_3cf09_b3();
       call_subroutine_with_0x40();
@@ -724,7 +724,7 @@ uint32_t pa_set_f6_b7(void)
       call_five_unnamed_functions();
       if (((IO8(0x3c440) != '\x11') || ((BITS8(0x3c4de).b0 != 0))) || ((BITS8(0x3c4df).b3 != 0))) {
         BITS8(0x3c1eb).b1 = 1;
-        process_state_flags_and_dispatch_000cb0c6();
+        sm_process_state_flags_and_dispatch();
         dispatch_mode_transition_000dfc72(1,0);
       }
       me_write_403();
@@ -891,7 +891,7 @@ void pa_set_3c000_b1(void)
       if ((BITS8(0x3f504).b2 != 0)) {
         poll_keypad_until_release();
       }
-      process_state_flags_and_dispatch_000cb0c6();
+      sm_process_state_flags_and_dispatch();
       dispatch_mode_transition_000dfc72(1,0);
       update_value_if_flags_set();
       if (((IO8(0x3c440) == '\x11') && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c4df).b3 == 0))) {

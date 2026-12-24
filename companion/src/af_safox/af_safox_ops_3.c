@@ -62,8 +62,8 @@ uint32_t af_safox_set_3ce05_b4(uint32_t param_1)
   if ((BITS8(0x3ce05).b0 != 0)) {
     if ((BITS8(0x3c128).b6 == 0)) {
       BITS8(0x3ce05).b4 = 0;
-      clear_status_flag_bits_000cca22();
-      clear_flag_if_check_zero();
+      sm_clear_status_flag_bits();
+      sm_clear_flag_if_check_zero();
       BITS8(0x3ce01).b0 = 0;
     }
     param_1 = 0xd;
@@ -479,7 +479,7 @@ int adjust_clamped_value(uint32_t param_x0)
   int iVar1;
   int iVar2;
   
-  iVar1 = compute_position_delta(param_x0);
+  iVar1 = sm_compute_position_delta(param_x0);
   if ((BITS8(0x3cb80).b0 == 0)) {
     iVar2 = 0;
   }

@@ -32,7 +32,7 @@ uint32_t configure_parameter_blocks(void)
   } frame_;
   piVar5 = frame_.auStack_20;
   frame_.uStack_1c = 0xe;
-  check_two_flag_conditions_000cc6f0();
+  sm_check_two_flag_conditions();
   if (IO16(0x3ce7c) != 0) {
     do {
     } while (IO16(0x3ce7c) < 0xb);

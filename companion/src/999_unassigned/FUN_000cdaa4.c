@@ -15,7 +15,7 @@ uint32_t FUN_000cdaa4(void)
   IO8(0x3ce63) = 0;
   BITS8(0x3ce62).b3 = 0;
   IO16(0x3ce2c) = 0;
-  FUN_000cd58c();
+  sm_process_transition_flags();
   IO8(0x3ce01) = IO8(0x3ce01) & 0x8a;
   IO8(0x3ce02) = IO8(0x3ce02) & 0xb3;
   dispatch_on_bit_flag();

@@ -39,7 +39,7 @@ uint32_t FUN_000cdb3e(void)
              (IO16(0x3cc6a) < IO16(0x3ce1c))) {
             IO16(0x3ce5e) = IO16(0x3cc6a);
             IO16(0x3cc6a) = (ushort)uVar5;
-            update_state_flags_and_offset(__frv_reg_unset(4));
+            sm_update_state_flags_and_offset(__frv_reg_unset(4));
             uVar6 = 6;
           }
           else {
@@ -47,7 +47,7 @@ uint32_t FUN_000cdb3e(void)
           }
         }
         else {
-          clear_bit1_of_dat_0003ce01();
+          sm_clear_bit1_of_dat_0003ce01();
           uVar6 = 5;
           IO16(0x3cc6a) = (ushort)uVar5;
         }

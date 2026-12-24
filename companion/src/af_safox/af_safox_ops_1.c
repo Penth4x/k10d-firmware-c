@@ -331,13 +331,13 @@ uint32_t af_safox_set_3ce08_b1(void)
 {
   int iVar1;
   
-  iVar1 = poll_event_and_dispatch_000cbe84(0x11,1);
+  iVar1 = sm_poll_event_and_dispatch(0x11,1);
   while( true ) {
     if (iVar1 != 0) {
       return 0;
     }
     if (IO8(0x3ce17) == '\0') break;
-    iVar1 = poll_event_and_dispatch_000cbe84(0x11,1);
+    iVar1 = sm_poll_event_and_dispatch(0x11,1);
   }
   BITS8(0x3ce08).b1 = 0;
   af_safox_set_3c180_b3(1);

@@ -21,7 +21,7 @@
 void update_camera_state_flags(void)
 
 {
-  clear_flag_bits_if_condition_met_000cb528();
+  sm_clear_flag_bits_if_condition_met();
   if (((BITS8(0x3c030).b2 == 0)) || ((BITS8(0x3c066).b0 != 0))) {
     if (((BITS8(0x3c066).b4 == 0)) || ((BITS8(0x3c066).b0 != 0))) {
       if (((IO8(0x3c4d6) & 2) == 0) && ((IO8(0x3c036) & 0x1f) >> 1 == 9)) {
@@ -48,7 +48,7 @@ void update_camera_state_flags(void)
         }
         else {
           IO8(0x3c4d6) = IO8(0x3c4d6) | 1;
-          reset_state_and_call_helpers();
+          sm_reset_state_and_call_helpers();
           process_pending_event_flags();
           update_state_variables_on_mode_change();
         }

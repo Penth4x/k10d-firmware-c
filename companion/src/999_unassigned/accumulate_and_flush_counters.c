@@ -44,7 +44,7 @@ uint accumulate_and_flush_counters(uint param_1)
       iVar2 = IO8(0x3ce21) - param_1;
       if ((((iVar2 < 1) && (iVar2 = 0, (BITS8(0x3ce06).b0 == 0))) && ((BITS8(0x3ce05).b0 == 0))) &&
          ((BITS8(0x3ce07).b3 == 0))) {
-        FUN_000cc6d6();
+        sm_update_state_counters();
       }
       IO8(0x3ce21) = (byte)iVar2;
     }

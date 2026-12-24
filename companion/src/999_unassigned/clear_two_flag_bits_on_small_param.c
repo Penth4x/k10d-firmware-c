@@ -30,7 +30,7 @@ void clear_two_flag_bits_on_small_param(int param_1,int param_2)
         uVar1 = IO16(0x4a);
       } while ((ushort)((ushort)IO8(0x3f481) + param_2) <= uVar1);
     }
-    check_two_flag_conditions_000cc6f0();
+    sm_check_two_flag_conditions();
     __set_il(0x14);
     BITS8(0xd1).b0 = 0;
     bVar2 = IO8(0xf6);

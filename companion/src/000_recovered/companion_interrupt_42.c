@@ -11,7 +11,7 @@ __interrupt void companion_interrupt_42(void)
 {
   unsigned short lim;
   __set_il(0x10);
-  clear_bit_and_toggle_flag();
+  sm_clear_bit_and_toggle_flag();
   if (BITS8(0x3ce03).b2) {
     IO16(0x3ce28) = IO16(0xd4);
     lim = (unsigned short)((unsigned short)(IO8(0x3f2ce) + IO8(0x3f2c5)) + IO16(0x3ce78));
@@ -26,19 +26,19 @@ __interrupt void companion_interrupt_42(void)
       IO16(0x5e) = 0xd12;
       BITS8(0x5f).b0 = 1;
       IO16(0x58) = 0xffff;
-      clear_bit1_of_dat_0003ce01();
+      sm_clear_bit1_of_dat_0003ce01();
     }
     else {
       if (BITS8(0x3ce01).b2 && BITS8(0x3ce03).b1) {
-        compute_clamped_delta();
+        sm_compute_clamped_delta();
       }
-      if (advance_state_machine_counter() != 0) {
-        FUN_000cc5c6();
+      if (sm_advance_state_machine_counter() != 0) {
+        sm_check_flags_and_dispatch();
         BITS8(0x3ce03).b5 = 0;
       }
-      update_buffer_state_flags();
+      sm_update_buffer_state_flags();
       BITS8(0x3ce08).b2 = 0;
-      update_byte_flags_and_counters(0);
+      sm_update_byte_flags_and_counters(0);
     }
   }
 }

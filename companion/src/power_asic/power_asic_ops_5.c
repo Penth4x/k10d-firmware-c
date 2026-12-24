@@ -191,7 +191,7 @@ byte __attribute__((noipa)) evaluate_state_transition(void)
             BITS8(0x3c030).b1 = 1;
           }
           IO8(0x3c06e) = IO8(0x3c06e) & 0xf8;
-          update_status_flag_bits_000cb4c6();
+          sm_update_status_flag_bits();
           BITS8(0xf6).b7 = 0;
           bVar3 = process_frame_timing_state();
           IO8(0x3c06e) = IO8(0x3c06e) & 0xf8 | bVar3 & 7;
@@ -424,7 +424,7 @@ int process_frame_timing_state(void)
     } while (uVar3 < 0x61);
   }
   if ((BITS8(0x3ce01).b0 != 0)) {
-    clear_bit1_of_dat_0003ce01();
+    sm_clear_bit1_of_dat_0003ce01();
   }
   af_safox_set_3cf09_b3();
   if ((BITS8(0x3c02f).b0 == 0)) {
@@ -451,7 +451,7 @@ int process_frame_timing_state(void)
       iVar4 = 2;
     }
     if ((BITS8(0x3ce01).b1 != 0)) {
-      clear_bit1_of_dat_0003ce01();
+      sm_clear_bit1_of_dat_0003ce01();
     }
     BITS8(0x3c067).b6 = 0;
   }

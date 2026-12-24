@@ -38,7 +38,7 @@ int poll_event_and_dispatch_000ceff6(void)
     if (((BITS8(0x3ce01).b0 == 0)) && (IO8(0x3f48b) <= IO16(0x3cf2c))) {
       uVar2 = 1;
     }
-    iVar3 = poll_event_and_dispatch_000cbe84(0xf,uVar2);
+    iVar3 = sm_poll_event_and_dispatch(0xf,uVar2);
   } while ((((iVar3 == 0) && ((IO8(0x3cf0b) & 8) == 0)) &&
            (((IO16(0x3cf2c) < IO16(0x3cf2a) && ((BITS8(0x3cf0e).b5 == 0))) ||
             (iVar3 = FUN_000cf824(), iVar3 != 0)))) && (bVar1 = IO8(0x5), (bVar1 & 0x80) != 0));
