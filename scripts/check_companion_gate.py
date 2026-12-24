@@ -145,7 +145,7 @@ def _path_allowed(path, allow_paths):
     return False
 
 
-def check_git_ancestry_and_scope(head_repo, master_repo=DEFAULT_MASTER_REPO, allow_paths=()):
+def check_git_ancestry_and_scope(head_repo, master_repo=DEFAULT_MASTER_REPO, allow_paths=(), allow_empty=False):
     """Verify HEAD in head_repo descends from canonical master_repo refs/heads/master,
     and all changed paths vs canonical master stay under companion/** (unless in allow_paths).
 
@@ -222,6 +222,11 @@ def check_git_ancestry_and_scope(head_repo, master_repo=DEFAULT_MASTER_REPO, all
     info["worktree_paths"] = wt_paths
 
     all_changed = sorted(set(committed) | set(wt_paths))
+    if not allow_empty and (head_sha == master_sha or not all_changed):
+        errors.append(
+            f"Empty diff vs master {master_sha[:9]} (HEAD={head_sha[:9]}, changed={len(all_changed)} path(s)): "
+            "nothing to gate (wrong --head-repo?). Pass --allow-empty for baseline/self-tests."
+        )
     disallowed = [p for p in all_changed if not _path_allowed(p, allow_paths)]
     info["disallowed_paths"] = disallowed
     if disallowed:
@@ -1579,6 +1584,7 @@ def run_full_gate(
     head_repo,
     master_repo=DEFAULT_MASTER_REPO,
     allow_paths=(),
+    allow_empty=False,
     base_build_dir=None,
     head_build_dir=None,
     jobs=6,
@@ -1598,6 +1604,7 @@ def run_full_gate(
             head_repo=head_repo,
             master_repo=master_repo,
             allow_paths=allow_paths,
+            allow_empty=allow_empty,
         )
         m_s = (g_info["master_sha"] or "UNKNOWN")[:9]
         h_s = (g_info["head_sha"] or "UNKNOWN")[:9]
@@ -2556,7 +2563,13 @@ def run_self_test():
         )
         assert lrep_25_bad["unexpected"] == [0x000D49C6], f"Case 25b (changed ldi imm) missed: {lrep_25_bad}"
 
-        print("check_companion_gate.py --self-test: PASS (25/25 known-answer cases verified)")
+        # Case 26: Check 0 hard-fails on empty diff / HEAD == master unless --allow-empty is passed
+        _, e26_bad = check_git_ancestry_and_scope(r22_m, master_repo=r22_m)
+        assert e26_bad and "Empty diff" in e26_bad[0], f"Case 26a (empty diff) missed: {e26_bad}"
+        _, e26_ok = check_git_ancestry_and_scope(r22_m, master_repo=r22_m, allow_empty=True)
+        assert e26_ok == [], f"Case 26b (--allow-empty) failed: {e26_ok}"
+
+        print("check_companion_gate.py --self-test: PASS (26/26 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -2582,6 +2595,7 @@ def run_self_test():
         print(" 23. BAD Check 6b semantic diff prints resolved base->head syms  : CAUGHT (CHECK6B_CALLDIFF)")
         print(" 24. BAD Check 7a prefixed/suffixed FUN token (sm_FUN, sm_FUN_1) : CAUGHT (CHECK7A_FUN)")
         print(" 25. GOOD Check 6b unpaired ldi imm colliding w/ shifted fn addr : PASS/CAUGHT (CHECK6B_LDI)")
+        print(" 26. BAD Check 0 empty diff / HEAD==master (PASS w/ --allow-empty): CAUGHT/PASS (CHECK0_EMPTY)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -2620,6 +2634,11 @@ def main():
         default=[],
         help="Non-companion path(s) allowed in diff vs master (repeatable or comma-separated)",
     )
+    ap.add_argument(
+        "--allow-empty",
+        action="store_true",
+        help="Allow HEAD == master / 0 changed paths (for baseline or smoke verification runs)",
+    )
     ap.add_argument("--allow-flasher-overflow", action="store_true")
     ap.add_argument("--keep-build", action="store_true")
     ap.add_argument("--qemu-smoke", action="store_true", help="Run DEF companion boot trace smoke vs base")
@@ -2650,6 +2669,7 @@ def main():
         head_repo=head_repo,
         master_repo=master_repo,
         allow_paths=allow_paths,
+        allow_empty=args.allow_empty,
         base_build_dir=args.base_build_dir,
         head_build_dir=args.head_build_dir,
         jobs=args.jobs,
