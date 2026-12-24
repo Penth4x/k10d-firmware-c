@@ -106,7 +106,7 @@ void me_set_3c4bf_b3(void)
   process_pending_state_flags();
   me_read_3c00b_2();
   FUN_000d5642(0x14);
-  FUN_000da752();
+  afs_read_ps_and_dispatch_on_flag();
   call_e31d6_with_0x1b_and_low_nibble();
   BITS8(0x3c4bf).b3 = 0;
   wait_for_status_flag();

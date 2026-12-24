@@ -185,7 +185,7 @@ void lens_check_two_state_flags(void)
   if ((((BITS8(0x3c127).b7 != 0)) && ((BITS8(0x3c114).b6 != 0))) && ((BITS8(0x3c023).b0 == 0))) {
     bVar1 = false;
     if (((BITS8(0x3c130).b7 == 0)) && ((BITS8(0x3c02f).b0 == 0))) {
-      clear_bit7_and_call_helper();
+      afs_clear_bit7_and_call_helper();
       IO8(0x3c130) = IO8(0x3c130) | 0x80;
       lens_set_3c130_b4_2();
       bVar1 = true;
@@ -196,7 +196,7 @@ void lens_check_two_state_flags(void)
         IO8(0x3c123) = IO8(0x3c123) & 0xbf;
       }
       else if (((IO8(0x3c123) & 0x40) == 0) && ((BITS8(0x3c02f).b0 == 0))) {
-        clear_bit7_and_call_helper();
+        afs_clear_bit7_and_call_helper();
         check_key_enabled_and_dispatch(0xda);
         IO8(0x3c123) = IO8(0x3c123) | 0x40;
         bVar2 = true;

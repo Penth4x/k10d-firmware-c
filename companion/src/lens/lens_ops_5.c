@@ -368,7 +368,7 @@ signed char __attribute__((noipa)) lens_write_3c122_1(void)
   int iVar2;
   
   if ((BITS8(0x3c114).b6 != 0)) {
-    clear_bit7_and_call_helper();
+    afs_clear_bit7_and_call_helper();
     iVar2 = lens_set_8_b1();
     if (iVar2 == 0) {
       IO8(0x3c122) = '\x02';

@@ -19,7 +19,7 @@ void clamp_and_store_byte_000c4898(void)
 {
   short sVar1;
   
-  sVar1 = compute_clamped_offset_value_000d8a3a(1);
+  sVar1 = afs_compute_clamped_offset_value(1);
   sVar1 = (sVar1 + 0x50) * 2;
   if (sVar1 < 0) {
     sVar1 = 0;

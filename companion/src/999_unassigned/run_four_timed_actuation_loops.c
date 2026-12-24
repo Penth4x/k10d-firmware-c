@@ -29,9 +29,9 @@ void run_four_timed_actuation_loops(void)
   undefined4 uVar4;
   
   uVar4 = 0x219;
-  clear_state_block();
-  clear_six_word_globals_000dbb52();
-  clear_tenth_global_words();
+  afs_clear_state_block();
+  afs_clear_six_word_globals();
+  afs_clear_tenth_global_words();
   compute_position_deltas();
   sVar3 = IO16(0x3c816);
   if (IO16(0x3c816) < 0) {
@@ -119,8 +119,8 @@ void run_four_timed_actuation_loops(void)
     sVar3 = sVar3 + 1;
   } while (sVar3 < 0x32);
   dispatch_three_subcalls(0,0,0);
-  clear_state_block();
-  clear_six_word_globals_000dbb52();
-  clear_tenth_global_words();
+  afs_clear_state_block();
+  afs_clear_six_word_globals();
+  afs_clear_tenth_global_words();
   return;
 }

@@ -43,16 +43,16 @@ void dispatch_state_machine_000de49c(void)
             IO8(0x3c801) = IO8(0x3c801) & 0xfc | 4;
             clear_bit7_and_notify();
           }
-          FUN_000dbc14();
+          afs_update_pid_loops_and_store();
         }
       }
       else {
         if ((IO8(0x3c801) & 2) == 0) {
           if ((IO8(0x3c801) & 4) == 0) {
-            clear_state_block();
+            afs_clear_state_block();
             if ((BITS8(0x3f55e).b4 == 0)) {
-              clear_six_word_globals_000dbb52();
-              clear_tenth_global_words();
+              afs_clear_six_word_globals();
+              afs_clear_tenth_global_words();
             }
             clear_bit7_and_notify();
           }
@@ -60,22 +60,22 @@ void dispatch_state_machine_000de49c(void)
           BITS8(0x3c805).b6 = 1;
           IO8(0x3c801) = IO8(0x3c801) & 0xfa | 2;
         }
-        FUN_000dbc14();
+        afs_update_pid_loops_and_store();
       }
     }
     else {
       if ((IO8(0x3c801) & 1) == 0) {
         IO8(0x3c801) = IO8(0x3c801) & 0xf9 | 1;
-        clear_state_block();
+        afs_clear_state_block();
         if ((BITS8(0x3f55e).b4 == 0)) {
-          clear_six_word_globals_000dbb52();
-          clear_tenth_global_words();
+          afs_clear_six_word_globals();
+          afs_clear_tenth_global_words();
         }
         set_bit7_and_notify();
         IO8(0x3c80f) = IO8(0x3c80f) & 0x3f;
         BITS8(0x3c805).b6 = 1;
       }
-      FUN_000dbc14();
+      afs_update_pid_loops_and_store();
     }
     if ((IO8(0x3c800) & 8) == 0) {
       if ((IO8(0x3c800) & 0x80) == 0) {
@@ -110,7 +110,7 @@ void dispatch_state_machine_000de49c(void)
         else {
           if ((IO8(0x3c801) & 0x10) == 0) {
             IO8(0x3c801) = IO8(0x3c801) & 0x17 | 0x10;
-            clear_six_word_globals_000dbb52();
+            afs_clear_six_word_globals();
             shift_two_globals_left_eight();
             FUN_000dc908();
             IO16(0x3c89c) = 0;

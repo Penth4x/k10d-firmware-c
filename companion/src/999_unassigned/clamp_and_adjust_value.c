@@ -30,6 +30,6 @@ void clamp_and_adjust_value(void)
     IO8(0x3c573) = 0x70;
   }
   IO8(0x3c573) = IO8(0x3c573) + 0x1c;
-  IO8(0x3c573) = clamp_value_to_range_000d9ac0(IO8(0x3c573),IO8(0x3c572),IO8(0x3c577));
+  IO8(0x3c573) = afs_clamp_value_to_range(IO8(0x3c573),IO8(0x3c572),IO8(0x3c577));
   return;
 }

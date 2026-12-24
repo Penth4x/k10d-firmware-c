@@ -21,7 +21,7 @@ void clamp_and_store_counter(short param_1)
 {
   int iVar1;
   
-  iVar1 = clamp_value_to_range_000d9ac0((int)param_1,0xfffffffe,2);
+  iVar1 = afs_clamp_value_to_range((int)param_1,0xfffffffe,2);
   iVar1 = iVar1 + (uint)IO8(0x3c44c);
   if (iVar1 < 0) {
     iVar1 = iVar1 + 3;

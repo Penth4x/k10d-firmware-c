@@ -33,7 +33,7 @@ void dispatch_mode_state_machine(void)
     if ((IO8(0x3c02f) & 1) == 0) {
       bVar1 = IO8(0xb);
       if ((bVar1 & 4) == 0) {
-        clear_bit7_and_call_helper();
+        afs_clear_bit7_and_call_helper();
         if ((BITS8(0x3c00f).b6 == 0)) {
           call_subroutine_with_arg_9();
           update_state_flags_and_dispatch();
@@ -52,7 +52,7 @@ void dispatch_mode_state_machine(void)
     if ((IO8(0x3c02f) & 1) == 0) {
       bVar1 = IO8(0x8);
       if ((bVar1 & 2) == 0) {
-        clear_bit7_and_call_helper();
+        afs_clear_bit7_and_call_helper();
         if ((BITS8(0x3c00f).b6 == 0)) {
           call_subroutine_with_arg_9();
           update_state_flags_and_dispatch();
@@ -68,7 +68,7 @@ void dispatch_mode_state_machine(void)
     FUN_000d62b6();
   }
   else if (IO8(0x3c084) == 0x80) {
-    iVar2 = set_flag_and_call_helper_000db7a8();
+    iVar2 = afs_set_flag_and_call_helper();
     if (iVar2 != 0) {
       call_d5642_with_100();
     }

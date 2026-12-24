@@ -87,7 +87,7 @@ uint __attribute__((noipa)) check_and_dispatch_state_flags(void)
     if ((BITS8(0x3c02f).b0 == 0)) {
       bVar1 = IO8(0xb);
       if ((bVar1 & 4) == 0) {
-        clear_bit7_and_call_helper();
+        afs_clear_bit7_and_call_helper();
         if ((BITS8(0x3c00f).b6 == 0)) {
           call_subroutine_with_arg_9();
           IO8(0x3c1ec) = IO8(0x3c1ec) | 2;
@@ -129,7 +129,7 @@ uint __attribute__((noipa)) lens_check_flags_and_dispatch(void)
     if ((BITS8(0x3c02f).b0 == 0)) {
       bVar1 = IO8(0x8);
       if ((bVar1 & 2) == 0) {
-        clear_bit7_and_call_helper();
+        afs_clear_bit7_and_call_helper();
         if ((BITS8(0x3c00f).b6 == 0)) {
           call_subroutine_with_arg_9();
           IO8(0x3c1ec) = IO8(0x3c1ec) | 2;

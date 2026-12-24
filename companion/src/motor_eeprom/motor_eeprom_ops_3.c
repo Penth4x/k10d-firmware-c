@@ -613,7 +613,7 @@ void me_set_3c1e7_b4(void)
     IO8(0x6) = bVar1 & 0xbf;
   }
   if ((BITS8(0x3c066).b6 == 0)) {
-    FUN_000d9e2c();
+    afs_dispatch_status_and_write_nibbles();
     if ((((BITS8(0x3c396).b4 == 0)) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
        (((BITS8(0x3c193).b0 != 0) || ((BITS8(0x3c004).b1 != 0))))) {
       IO8(0xd7) = 0x13;
@@ -624,7 +624,7 @@ void me_set_3c1e7_b4(void)
     }
     IO8(0x3c1eb) = IO8(0x3c1eb) | 2;
     process_camera_state_flags_000c4a56();
-    process_camera_state_flags_000da058();
+    afs_process_camera_state_flags();
   }
   BITS8(0x57).b0 = 0;
   BITS8(0x6).b6 = 1;
@@ -767,7 +767,7 @@ void run_timed_polling_loop(void)
       me_write_4e_2();
       update_status_flags_and_counters_000de274(1000);
     }
-    dispatch_mode_transition_000da2c4();
+    afs_dispatch_mode_transition();
     set_flag_from_state_bits();
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       bVar1 = IO8(0x4f);
@@ -785,7 +785,7 @@ void run_timed_polling_loop(void)
     if (((BITS8(0x3c1ed).b4 == 0)) &&
        (((((BITS8(0x3c181).b6 == 0) || ((BITS8(0x3c589).b0 == 0))) || (IO8(0x3c492) == '\0')) ||
         (((BITS8(0x3c181).b6 != 0) && ((BITS8(0x3c588).b6 != 0))))))) {
-      dispatch_event_by_code_000da3b8();
+      afs_dispatch_event_by_code();
       BITS8(0x3c1ec).b2 = 1;
       if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
         bVar1 = IO8(0x4f);
@@ -1071,7 +1071,7 @@ void process_camera_state_update(void)
         bVar2 = IO8(0x1);
       }
     }
-    check_state_and_call_subroutine();
+    afs_check_state_and_call_subroutine();
     if ((BITS8(0x3c181).b6 == 0)) {
       if ((IO8(0x3c493) == '\x15') || ((IO8(0x3c493) == '\t' && ((BITS8(0x3c588).b5 == 0))))) {
         if ((BITS8(0x3c589).b6 == 0)) {

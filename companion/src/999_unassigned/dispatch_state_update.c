@@ -44,7 +44,7 @@ void dispatch_state_update(int param_1)
         IO8(0x3c564) = (signed char)uVar2;
         uVar2 = dispatch_on_flag_zero(uVar2 & 0xff);
         IO8(0x3c47e) = (signed char)uVar2;
-        IO8(0x3c47d) = clamp_value_to_range_000d9ac0(uVar2 & 0xff,0x1c,0xa4);
+        IO8(0x3c47d) = afs_clamp_value_to_range(uVar2 & 0xff,0x1c,0xa4);
         IO8(0x3c47e) = IO8(0x3c47d);
         IO8(0x3c564) = IO8(0x3c47d);
       }

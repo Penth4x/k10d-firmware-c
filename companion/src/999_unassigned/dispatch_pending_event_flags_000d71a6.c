@@ -69,15 +69,15 @@ void dispatch_pending_event_flags_000d71a6(void)
   }
   if ((IO8(0x3c33b) & 0x40) != 0) {
     IO8(0x3c33b) = IO8(0x3c33b) & 0xbf;
-    FUN_000d9e2c();
+    afs_dispatch_status_and_write_nibbles();
     process_camera_state_flags_000c4a56();
     call_subroutine_with_ten();
-    dispatch_mode_transition_sequence();
+    afs_dispatch_mode_transition_sequence();
     call_subroutine_with_ten();
-    FUN_000d9e2c();
+    afs_dispatch_status_and_write_nibbles();
     process_camera_state_flags_000c4a56();
     call_subroutine_with_ten();
-    dispatch_mode_transition_sequence();
+    afs_dispatch_mode_transition_sequence();
     FUN_000d63ea();
   }
   if ((IO8(0x3c33b) & 0x80) != 0) {
@@ -102,7 +102,7 @@ void dispatch_pending_event_flags_000d71a6(void)
     IO8(0x3c33a) = IO8(0x3c33a) & 0xfb;
     uVar7 = companion_read_ps();
     __DI();
-    IO16(0x3c2ca) = dispatch_command_by_index(IO8(0x3c40d));
+    IO16(0x3c2ca) = afs_dispatch_command_by_index(IO8(0x3c40d));
     companion_write_ps(uVar7);
     FUN_000d6422();
   }

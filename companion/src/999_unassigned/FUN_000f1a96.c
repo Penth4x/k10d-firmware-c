@@ -21,9 +21,9 @@ void FUN_000f1a96(void)
   uVar4 = 0;
   if (IO16(0x3c8c4) != 0) {
     do {
-      clear_state_block();
-      clear_six_word_globals_000dbb52();
-      clear_tenth_global_words();
+      afs_clear_state_block();
+      afs_clear_six_word_globals();
+      afs_clear_tenth_global_words();
       bVar1 = false;
       uVar3 = 0;
       if (IO16(0x3c8c0) != 0) {

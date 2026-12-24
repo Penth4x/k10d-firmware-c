@@ -67,6 +67,6 @@ void compute_aligned_offset_and_call(int param_1)
     }
     uVar3 = uVar2 + ((short)param_1 + -1) * 4;
   }
-  IO8(0x3c484) = clamp_value_to_range_000d9ac0((int)(short)uVar3,0x20,uVar4);
+  IO8(0x3c484) = afs_clamp_value_to_range((int)(short)uVar3,0x20,uVar4);
   return;
 }

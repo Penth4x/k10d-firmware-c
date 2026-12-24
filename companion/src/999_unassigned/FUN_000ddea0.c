@@ -17,9 +17,9 @@ void FUN_000ddea0(void)
   FUN_000dd578();
   set_bit_1_and_5_in_three_flags();
   set_bit7_and_notify();
-  clear_state_block();
-  clear_six_word_globals_000dbb52();
-  clear_tenth_global_words();
+  afs_clear_state_block();
+  afs_clear_six_word_globals();
+  afs_clear_tenth_global_words();
   IO8(0x3c800) = 0;
   IO8(0x3c801) = 0;
   IO16(0x3c88e) = 0;

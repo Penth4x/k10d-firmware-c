@@ -23,7 +23,7 @@ void FUN_000c6002(void)
       if (iVar2 != 0) {
         IO8(0x3c58a) = IO8(0x3c58a) & 0x3f;
         IO8(0x3c565) = IO8(0x3c565) + (signed char)iVar2;
-        IO8(0x3c565) = clamp_value_to_range_000d9ac0(IO8(0x3c565),IO8(0x3c576),IO8(0x3c577));
+        IO8(0x3c565) = afs_clamp_value_to_range(IO8(0x3c565),IO8(0x3c576),IO8(0x3c577));
         uVar1 = call_callee_with_fixed_args((uint)IO8(0x3c565));
         IO8(0x3c564) = (undefined1)uVar1;
         update_status_flag_bits_000c6958();
@@ -33,7 +33,7 @@ void FUN_000c6002(void)
     else if (((IO8(0x3c58a) & 0x80) != 0) && (iVar2 = compute_and_flag_delta(1), iVar2 != 0)) {
       IO8(0x3c58a) = IO8(0x3c58a) & 0x3f;
       IO8(0x3c565) = IO8(0x3c565) + (signed char)iVar2;
-      IO8(0x3c565) = clamp_value_to_range_000d9ac0(IO8(0x3c565),IO8(0x3c576),IO8(0x3c577));
+      IO8(0x3c565) = afs_clamp_value_to_range(IO8(0x3c565),IO8(0x3c576),IO8(0x3c577));
       uVar1 = call_callee_with_fixed_args((uint)IO8(0x3c565));
       IO8(0x3c564) = (undefined1)uVar1;
       update_status_flag_bits_000c6958();

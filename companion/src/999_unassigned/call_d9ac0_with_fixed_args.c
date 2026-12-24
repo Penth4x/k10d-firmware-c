@@ -19,6 +19,6 @@ uint32_t call_d9ac0_with_fixed_args(uint32_t param_1)
 {
   undefined4 uVar1;
   
-  uVar1 = clamp_value_to_range_000d9ac0(param_1,0xfffffffc,4);
+  uVar1 = afs_clamp_value_to_range(param_1,0xfffffffc,4);
   return uVar1;
 }

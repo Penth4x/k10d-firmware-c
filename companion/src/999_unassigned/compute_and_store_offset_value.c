@@ -28,7 +28,7 @@ void compute_and_store_offset_value(void)
   else {
     uVar1 = compute_signed_offset_value_000c66f6(1);
   }
-  IO8(0x3c574) = clamp_value_to_range_000d9ac0((int)(short)(((uVar1 + 0x40) - IO16(0x3c562)) + (ushort)IO8(0x3c564)),
+  IO8(0x3c574) = afs_clamp_value_to_range((int)(short)(((uVar1 + 0x40) - IO16(0x3c562)) + (ushort)IO8(0x3c564)),
                               0,0x80);
   return;
 }

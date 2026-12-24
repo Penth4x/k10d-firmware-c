@@ -30,9 +30,9 @@ void __attribute__((noinline, noipa)) initialize_512_entry_table(void)
   
   bVar1 = false;
   set_bit_1_and_5_in_three_flags();
-  clear_state_block();
-  clear_six_word_globals_000dbb52();
-  clear_tenth_global_words();
+  afs_clear_state_block();
+  afs_clear_six_word_globals();
+  afs_clear_tenth_global_words();
   FUN_000d5642(10);
   uVar2 = 0;
   do {
@@ -427,9 +427,9 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   
   uVar3 = IO8(0x3f3b1);
   uVar2 = IO8(0x3f3b0);
-  clear_state_block();
-  clear_six_word_globals_000dbb52();
-  clear_tenth_global_words();
+  afs_clear_state_block();
+  afs_clear_six_word_globals();
+  afs_clear_tenth_global_words();
   set_bit7_and_notify();
   BITS8(0x3c214).b0 = 1;
   bVar1 = IO8(0x2);
@@ -475,7 +475,7 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   do {
     FUN_000d5642(1);
     compute_position_deltas();
-    FUN_000dbc14();
+    afs_update_pid_loops_and_store();
     clamp_accumulated_values();
     update_two_offset_values();
     call_two_unnamed_helpers();
@@ -487,7 +487,7 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   do {
     FUN_000d5642(1);
     compute_position_deltas();
-    FUN_000dbc14();
+    afs_update_pid_loops_and_store();
     clamp_accumulated_values();
     update_two_offset_values();
     call_two_unnamed_helpers();
@@ -543,9 +543,9 @@ void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
   short sVar2;
   int iVar1;
   
-  clear_state_block();
-  clear_six_word_globals_000dbb52();
-  clear_tenth_global_words();
+  afs_clear_state_block();
+  afs_clear_six_word_globals();
+  afs_clear_tenth_global_words();
   set_bit7_and_notify();
   IO8(0x3c8c8) = 0;
   sVar2 = 0;
@@ -565,7 +565,7 @@ void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
   do {
     FUN_000d5642(1);
     compute_position_deltas();
-    FUN_000dbc14();
+    afs_update_pid_loops_and_store();
     clamp_and_store_two_shorts(iVar1);
     iVar1 = (int)(short)((short)iVar1 + 1);
   } while (iVar1 < 1000);

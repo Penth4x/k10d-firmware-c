@@ -23,7 +23,7 @@ void set_flag_and_store_clamped_value(void)
   
   IO8(0x3c185) = IO8(0x3c185) | 0x60;
   clamp_and_store_byte_000c4898();
-  sVar1 = compute_clamped_offset_value_000d8a3a(2);
+  sVar1 = afs_compute_clamped_offset_value(2);
   sVar1 = (sVar1 + 0x50) * 2;
   if (sVar1 < 0) {
     sVar1 = 0;

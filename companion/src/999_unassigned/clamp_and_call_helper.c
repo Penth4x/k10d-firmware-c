@@ -22,6 +22,6 @@ uint32_t clamp_and_call_helper(uint param_1)
   if (0x7fff < param_1) {
     param_1 = 0;
   }
-  uVar1 = clamp_value_to_range_000d9ac0((int)(short)param_1,0x80,0x3ff);
+  uVar1 = afs_clamp_value_to_range((int)(short)param_1,0x80,0x3ff);
   return uVar1;
 }

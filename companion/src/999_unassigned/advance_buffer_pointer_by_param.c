@@ -26,6 +26,6 @@ void advance_buffer_pointer_by_param(short param_1)
   else {
     uVar1 = 0x48;
   }
-  IO8(0x3c488) = clamp_value_to_range_000d9ac0((int)(short)(param_1 * 4 + (ushort)IO8(0x3c488)),0x20,uVar1);
+  IO8(0x3c488) = afs_clamp_value_to_range((int)(short)(param_1 * 4 + (ushort)IO8(0x3c488)),0x20,uVar1);
   return;
 }

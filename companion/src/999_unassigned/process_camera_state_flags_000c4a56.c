@@ -23,7 +23,7 @@ void process_camera_state_flags_000c4a56(void)
   byte bVar1;
   
   reset_flag_after_call();
-  clear_byte_array_if_flag_unset();
+  afs_clear_byte_array_if_flag_unset();
   IO8(0x3c58a) = 0;
   IO8(0x3c58b) = 0;
   IO8(0x3c58c) = 0;

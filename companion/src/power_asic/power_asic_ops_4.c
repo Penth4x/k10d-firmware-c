@@ -374,7 +374,7 @@ uint32_t check_and_run_shutdown_sequence(void)
      ((BITS8(0x3c066).b6 != 0))) {
     pa_set_3_b3();
     clear_flag_4_and_call_helper();
-    FUN_000db802();
+    afs_clear_flag_and_set_status_bits();
     if ((BITS8(0x3c030).b2 != 0)) {
       lens_dispatch_pending_status();
     }
@@ -519,7 +519,7 @@ uint32_t process_mode_transition_request(void)
       call_subroutine_with_arg_9();
     }
     if (((BITS8(0x3c02f).b3 != 0)) || ((BITS8(0x3c003).b4 == 0))) {
-      if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = set_flag_and_call_helper_000db7a8(), iVar2 != 0)) {
+      if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = afs_set_flag_and_call_helper(), iVar2 != 0)) {
         call_d5642_with_100();
       }
       if ((BITS8(0x3ce01).b0 != 0)) {
@@ -666,7 +666,7 @@ uint32_t clear_flag_and_run_cleanup(void)
       if ((BITS8(0x3c00f).b6 == 0)) {
         call_subroutine_with_arg_9();
       }
-      if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = set_flag_and_call_helper_000db7a8(), iVar2 != 0)) {
+      if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = afs_set_flag_and_call_helper(), iVar2 != 0)) {
         call_d5642_with_100();
       }
       if ((IO8(0x3c05d) & 0x40) == 0) {
@@ -885,9 +885,9 @@ void pa_set_3c000_b1(void)
       dispatch_state_transition_000dfe8e();
       pa_set_3c022_b2();
       lens_call_four_helpers_seq1();
-      FUN_000d9e2c();
+      afs_dispatch_status_and_write_nibbles();
       process_camera_state_flags_000c4a56();
-      dispatch_mode_transition_sequence();
+      afs_dispatch_mode_transition_sequence();
       if ((BITS8(0x3f504).b2 != 0)) {
         poll_keypad_until_release();
       }
@@ -943,7 +943,7 @@ void __attribute__((noipa)) call_five_unnamed_functions(void)
   clear_flag_4_and_call_helper();
   lens_check_set_flag_bits_pair();
   check_two_flags_and_return_shifted_value();
-  iVar1 = clear_bit7_and_call_helper();
+  iVar1 = afs_clear_bit7_and_call_helper();
   if (iVar1 != 0) {
     call_d5642_with_100();
   }

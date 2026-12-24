@@ -374,8 +374,8 @@ void af_safox_set_3c180_b3(int param_1)
   __set_il(0x14);
   BITS8(0xd1).b0 = 0;
   BITS8(0xf6).b7 = 0;
-  FUN_000d9e2c();
-  clear_state_flags_and_dispatch();
+  afs_dispatch_status_and_write_nibbles();
+  afs_clear_state_flags_and_dispatch();
   __set_il(0x15);
   BITS8(0xd1).b0 = 1;
   bVar1 = IO8(0xf6);

@@ -465,7 +465,7 @@ void wait_and_clear_flag_bit2(void)
   byte bVar1;
   
   if ((IO8(0x3c492) == '\x06') && ((BITS8(0x3c58b).b3 == 0))) {
-    FUN_000dab0e();
+    afs_exchange_ps_bytes();
     if (((IO8(0x3c396) & 0x10) == 0) && ((BITS8(0x3f3e1).b6 == 0))) {
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
@@ -487,7 +487,7 @@ void wait_and_clear_flag_bit2(void)
     }
   }
   if (((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x16')) && ((BITS8(0x3c58b).b3 == 0))) {
-    FUN_000dab0e();
+    afs_exchange_ps_bytes();
     if (((IO8(0x3c396) & 0x10) == 0) && ((BITS8(0x3f3e1).b6 == 0))) {
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
@@ -626,7 +626,7 @@ void execute_gated_state_sequence(void)
   
   if ((((BITS8(0x3c193).b0 != 0)) && (IO8(0x3c18f) >> 5 != 1)) && ((IO8(0x3c1ed) & 0x10) == 0)) {
     if ((BITS8(0x3c589).b0 == 0)) {
-      FUN_000da752();
+      afs_read_ps_and_dispatch_on_flag();
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
         if ((IO8(0x3c1ed) & 0x10) == 0) {
           initialize_state_block(1000);
@@ -648,7 +648,7 @@ void execute_gated_state_sequence(void)
       if ((BITS8(0x3c181).b7 != 0)) {
         IO8(0x3c181) = IO8(0x3c181) & 0x7f;
       }
-      dispatch_mode_transition_sequence();
+      afs_dispatch_mode_transition_sequence();
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
         IO16(0x3c1e8) = 0;
         do {
@@ -670,7 +670,7 @@ void execute_gated_state_sequence(void)
       else {
         FUN_000d5642(10);
       }
-      initialize_interrupt_context();
+      afs_initialize_interrupt_context();
       if ((BITS8(0x3c181).b6 != 0)) {
         me_read_3c00b_1();
       }
@@ -700,7 +700,7 @@ void execute_gated_state_sequence(void)
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
         initialize_state_block(1000);
       }
-      FUN_000da444();
+      afs_init_state_and_write_nibbles();
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
         initialize_state_block(1000);
       }
@@ -874,7 +874,7 @@ void me_set_2_b1(void)
 {
   byte bVar1;
   
-  FUN_000da752();
+  afs_read_ps_and_dispatch_on_flag();
   call_e31d6_with_0x1b_and_low_nibble();
   BITS8(0x2).b1 = 0;
   FUN_000d5642(4);
@@ -1041,7 +1041,7 @@ void handle_status_flag_transition(void)
   }
   else {
     if (((BITS8(0x3c589).b0 != 0)) && ((BITS8(0x3c1ec).b2 == 0))) {
-      dispatch_event_by_code_000da3b8();
+      afs_dispatch_event_by_code();
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
         bVar1 = IO8(0x4f);
         while ((bVar1 & 4) == 0) {

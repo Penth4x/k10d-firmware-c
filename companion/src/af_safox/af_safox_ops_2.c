@@ -152,7 +152,7 @@ uint8_t poll_status_and_clear_flags(uint32_t param_1)
       BITS8(0xd1).b0 = 0;
       bVar1 = IO8(0xf6);
       IO8(0xf6) = bVar1 & 0x7f;
-      iVar3 = update_state_flag_and_dispatch_000db35a();
+      iVar3 = afs_update_state_flag_and_dispatch();
       if (iVar3 == 0) {
         af_safox_set_3ce62_b2();
         IO8(0x3ce62) = IO8(0x3ce62) & 0xfd;
@@ -233,7 +233,7 @@ void __attribute__((noipa)) af_safox_set_3ce62_b1(uint param_1)
   else {
     BITS8(0x3ce62).b1 = 1;
   }
-  set_flag_and_call_helper_000db7a8();
+  afs_set_flag_and_call_helper();
   return;
 }
 

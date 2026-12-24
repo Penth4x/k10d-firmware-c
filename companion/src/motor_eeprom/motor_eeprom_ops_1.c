@@ -620,22 +620,22 @@ void me_write_3c219_2(void)
     dispatch_state_transition_000dfe8e();
   }
   else if (IO8(0x3c219) == '\r') {
-    FUN_000d9e2c();
+    afs_dispatch_status_and_write_nibbles();
     process_camera_state_flags_000c4a56();
     call_subroutine_with_ten();
-    dispatch_mode_transition_sequence();
+    afs_dispatch_mode_transition_sequence();
     call_subroutine_with_ten();
-    FUN_000d9e2c();
+    afs_dispatch_status_and_write_nibbles();
     process_camera_state_flags_000c4a56();
     call_subroutine_with_ten();
-    dispatch_mode_transition_sequence();
+    afs_dispatch_mode_transition_sequence();
   }
   else if (IO8(0x3c219) == '\x0e') {
     dispatch_on_flag_state();
   }
   else if (IO8(0x3c219) == '\x0f') {
     poll_status_bit_sequence();
-    IO16(0x3c21e) = dispatch_command_by_index(IO16(0x3c21e));
+    IO16(0x3c21e) = afs_dispatch_command_by_index(IO16(0x3c21e));
   }
   return;
 }

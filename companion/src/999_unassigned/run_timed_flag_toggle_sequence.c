@@ -47,9 +47,9 @@ void run_timed_flag_toggle_sequence(void)
   IO8(0x501) = bVar2 | 1;
   IO16(0x3f370) = 0x200;
   IO16(0x3f372) = 0x200;
-  clear_state_block();
-  clear_six_word_globals_000dbb52();
-  clear_tenth_global_words();
+  afs_clear_state_block();
+  afs_clear_six_word_globals();
+  afs_clear_tenth_global_words();
   FUN_000d5642(10);
   uVar8 = 0;
   do {
@@ -69,7 +69,7 @@ void run_timed_flag_toggle_sequence(void)
   while (bVar2 = IO8(0x1), (bVar2 & 1) != 0) {
     FUN_000d5642(1);
     compute_position_deltas();
-    FUN_000dbc14();
+    afs_update_pid_loops_and_store();
     clamp_accumulated_values();
     update_two_offset_values();
     store_shifted_params_to_globals((int)IO16(0x3c810),(int)IO16(0x3c812),(int)IO16(0x3c812));

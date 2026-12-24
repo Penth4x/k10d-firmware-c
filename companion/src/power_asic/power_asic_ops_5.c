@@ -209,7 +209,7 @@ byte __attribute__((noipa)) evaluate_state_transition(void)
           update_status_flags_from_dat();
           if (((((IO8(0x3c06e) & 7) == 0) && ((BITS8(0x3c036).b0 == 0))) &&
               ((BITS8(0x3c395).b4 != 0))) && ((BITS8(0x3c58b).b0 != 0))) {
-            check_flag_and_call_helper_000db7e6();
+            afs_check_flag_and_call_helper();
             IO8(0x3c198) = IO8(0x3c198) & 0xf8;
           }
           if ((BITS8(0x3c003).b4 == 0)) {
@@ -408,7 +408,7 @@ int process_frame_timing_state(void)
   pa_write_6_3();
   clear_state_flags_and_notify();
   IO8(0x3c07f) = IO8(0x3c07f) & 0xbf;
-  if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = set_flag_and_call_helper_000db7a8(), iVar2 != 0)) {
+  if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = afs_set_flag_and_call_helper(), iVar2 != 0)) {
     uVar3 = 0;
     do {
       uVar1 = IO16(0xd8);

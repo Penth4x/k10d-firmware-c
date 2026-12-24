@@ -165,7 +165,7 @@ void evt_3c338_b2_dispatch_pair_subcalls(void)
 void evt_3c338_clear_state_block(void)
 {
   if ((BITS8(0x3c338).b3 != 0)) {
-    clear_state_block();
+    afs_clear_state_block();
     IO8(0x3c338) = IO8(0x3c338) & 0xf7;
     FUN_000d6350();
   }
@@ -178,7 +178,7 @@ void evt_3c338_clear_state_block(void)
 void evt_3c338_b4_clear_six_word_globals(void)
 {
   if ((BITS8(0x3c338).b4 != 0)) {
-    clear_six_word_globals_000dbb52();
+    afs_clear_six_word_globals();
     IO8(0x3c338) = IO8(0x3c338) & 0xef;
     FUN_000d635e();
   }
@@ -238,7 +238,7 @@ void evt_3c33d_compute_position_deltas(void)
 void evt_3c33d_b5_compute_position_deltas(void)
 {
   if ((IO8(0x3c33d) & 2) != 0) {
-    FUN_000dbc14();
+    afs_update_pid_loops_and_store();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xfd;
     FUN_000d6468();
   }

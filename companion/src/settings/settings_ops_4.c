@@ -24,7 +24,7 @@ uint32_t __attribute__((noinline, noipa)) compute_clamped_value_from_ram(void)
     sVar2 = (ushort)(IO8(0x3c48a) >> 3) * 3 + (ushort)(byte)((uint8_t *)&DAT_000fc8f0)[IO8(0x3c48a) & 7] +
             -0x11;
   }
-  uVar1 = clamp_value_to_range_000d9ac0((int)sVar2,0,0xe);
+  uVar1 = afs_clamp_value_to_range((int)sVar2,0,0xe);
   return uVar1;
 }
 
@@ -56,7 +56,7 @@ uint32_t __attribute__((noinline, noipa)) compute_and_dispatch_value(void)
     sVar2 = divide_two_integers(0x40 - IO8(0x3c48d),8);
     sVar2 = sVar2 * 3 + (ushort)(byte)((uint8_t *)&DAT_000fc8f0)[(int)IO8(0x3c48d) + 0x40U & 7] + -0x11;
   }
-  uVar1 = clamp_value_to_range_000d9ac0((int)sVar2,0,0xe);
+  uVar1 = afs_clamp_value_to_range((int)sVar2,0,0xe);
   return uVar1;
 }
 
@@ -733,7 +733,7 @@ void __attribute__((noinline, noipa)) select_and_apply_nibble_params(void)
     if ((BITS8(0x3c022).b0 == 0)) {
       uVar2 = IO8(0x3c483);
     }
-    uVar3 = clamp_value_to_range_000d9ac0(uVar2,0x20,uVar4);
+    uVar3 = afs_clamp_value_to_range(uVar2,0x20,uVar4);
     if (((IO8(0x3c440) == '\x06') || (IO8(0x3c440) == '\a')) || (IO8(0x3c3c8) != '\0')) {
       if (IO8(0x3c3ac) == '\0') {
         uVar1 = *(const ushort *)(0xfa926 + ((uVar3 + 2 >> 2) - 6) * 2);

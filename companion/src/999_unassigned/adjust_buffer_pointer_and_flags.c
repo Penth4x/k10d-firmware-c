@@ -31,7 +31,7 @@ void adjust_buffer_pointer_and_flags(void)
       if (iVar2 != 0) {
         IO8(0x3c58a) = IO8(0x3c58a) & 0xf3;
         IO8(0x3c564) = IO8(0x3c564) + (signed char)iVar2;
-        IO8(0x3c564) = clamp_value_to_range_000d9ac0(IO8(0x3c564),0x1c,0xa4);
+        IO8(0x3c564) = afs_clamp_value_to_range(IO8(0x3c564),0x1c,0xa4);
         uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
         IO8(0x3c565) = (undefined1)uVar1;
         check_counter_delta_and_set_flag(1);
@@ -40,7 +40,7 @@ void adjust_buffer_pointer_and_flags(void)
     else if (((IO8(0x3c58a) & 8) != 0) && (iVar2 = compute_and_flag_delta(1), iVar2 != 0)) {
       IO8(0x3c58a) = IO8(0x3c58a) & 0xf3;
       IO8(0x3c564) = IO8(0x3c564) + (signed char)iVar2;
-      IO8(0x3c564) = clamp_value_to_range_000d9ac0(IO8(0x3c564),0x1c,0xa4);
+      IO8(0x3c564) = afs_clamp_value_to_range(IO8(0x3c564),0x1c,0xa4);
       uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
       IO8(0x3c565) = (undefined1)uVar1;
       check_counter_delta_and_set_flag(1);

@@ -75,7 +75,7 @@ void update_status_flags_and_counters_000de274(int param_1)
   else {
     IO8(0x3c80e) = IO8(0x3c80e) + 1;
     IO8(0x3c800) = 0x82;
-    clear_seven_byte_block();
+    afs_clear_seven_byte_block();
   }
   if ((IO8(0x3c804) & 0x20) == 0) {
     IO8(0x3c800) = IO8(0x3c800) & 0xf9 | 1;

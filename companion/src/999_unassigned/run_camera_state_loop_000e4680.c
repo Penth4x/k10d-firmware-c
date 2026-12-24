@@ -96,7 +96,7 @@ uint16_t run_camera_state_loop_000e4680(void)
       sm_process_state_flags_and_dispatch();
       dispatch_mode_transition_000dfc72(1,0);
       if ((BITS8(0x3c036).b0 == 0)) {
-        set_flag_and_call_helper_000db7a8();
+        afs_set_flag_and_call_helper();
       }
       iVar2 = wait_for_status_bit_7();
       if (iVar2 == 1) {

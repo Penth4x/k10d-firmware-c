@@ -37,9 +37,9 @@ void update_state_flags_and_status_byte(int param_1)
     IO16(0x3c884) = 1;
     IO8(0x3c804) = IO8(0x3c804) | 8;
     IO8(0x3f5d4) = '\0';
-    clear_state_block();
-    clear_six_word_globals_000dbb52();
-    clear_tenth_global_words();
+    afs_clear_state_block();
+    afs_clear_six_word_globals();
+    afs_clear_tenth_global_words();
     IO8(0x3c800) = 0;
     IO8(0x3c801) = 0;
     IO8(0x3c804) = IO8(0x3c804) & 0xfb;
@@ -50,9 +50,9 @@ void update_state_flags_and_status_byte(int param_1)
       IO8(0x3c804) = IO8(0x3c804) | 1;
       IO8(0x3c80e) = 0;
       IO8(0x3f5d4) = '\x01';
-      clear_state_block();
-      clear_six_word_globals_000dbb52();
-      clear_tenth_global_words();
+      afs_clear_state_block();
+      afs_clear_six_word_globals();
+      afs_clear_tenth_global_words();
       IO8(0x3c800) = 0;
       dispatch_state_machine_000de49c();
     }

@@ -37,7 +37,7 @@ uint32_t pa_write_401(void)
   if (((BITS8(0x3c036).b0 == 0)) && ((BITS8(0x3c02f).b0 == 0))) {
     check_state_and_dispatch();
   }
-  iVar2 = update_state_flag_and_dispatch_000db35a();
+  iVar2 = afs_update_state_flag_and_dispatch();
   if (iVar2 != 0) {
     IO8(0x401) = (IO8(0x3c034) | 0x70) ^ 0xff;
     IO8(0x501) = IO8(0x3c034);
@@ -46,7 +46,7 @@ uint32_t pa_write_401(void)
       sVar3 = sVar3 + -1;
       bVar1 = IO8(0x48c);
       while ((bVar1 & 0x80) == 0) {
-        iVar2 = update_state_flag_and_dispatch_000db35a();
+        iVar2 = afs_update_state_flag_and_dispatch();
         if (iVar2 == 0) {
           sVar3 = 0;
           break;
@@ -292,11 +292,11 @@ uint32_t pa_set_3c020_b5(void)
   BITS8(0x41).b6 = 0;
   bVar1 = IO8(0x40);
   IO8(0x40) = bVar1 & 0xbf;
-  iVar2 = set_flag_and_call_helper_000db7ba();
+  iVar2 = afs_set_flag_and_call_helper_1();
   if (iVar2 == 1) {
     call_d5642_with_100();
   }
-  FUN_000da752();
+  afs_read_ps_and_dispatch_on_flag();
   call_subroutine_with_arg_9();
   initialize_status_flags_000c8950();
   check_and_run_state_transitions_000f0174();
@@ -315,7 +315,7 @@ uint32_t pa_set_3c020_b5(void)
   }
   lens_read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
   call_subroutine_with_arg_two();
-  FUN_000da752();
+  afs_read_ps_and_dispatch_on_flag();
   if (((BITS8(0x3c003).b4 == 0)) && ((BITS8(0x3c030).b2 == 0))) {
     BITS8(0x3c00b).b3 = 1;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
@@ -329,9 +329,9 @@ uint32_t pa_set_3c020_b5(void)
   if (((IO8(0x3c02f) & 1) == 0) && (iVar2 = pa_read_3c003(), iVar2 != 0)) {
     lens_set_3c130_b3();
     lens_set_flag_two_bits();
-    FUN_000d9e2c();
+    afs_dispatch_status_and_write_nibbles();
     toggle_flag_and_call_two_routines();
-    dispatch_sequential_subroutines();
+    afs_dispatch_sequential_subroutines();
     iVar2 = poll_status_and_set_flags();
     if (iVar2 == 0) {
       call_subroutine_with_ten();
@@ -443,9 +443,9 @@ LAB_000e51c8:
         BITS8(0x3c02b).b3 = 0;
       }
       sm_adjust_and_call_subroutine_wrapper();
-      FUN_000d9e2c();
+      afs_dispatch_status_and_write_nibbles();
       process_camera_state_flags_000c4a56();
-      dispatch_mode_transition_sequence();
+      afs_dispatch_mode_transition_sequence();
       if (((IO8(0x3c392) == '\x02') && ((IO8(0x3c066) & 1) != 0)) &&
          ((IO16(0x3c024) & 0x1ff) == 0x1ff)) {
         update_state_flags_and_dispatch();
@@ -488,7 +488,7 @@ LAB_000e51c8:
     dispatch_mode_transition_000dfc72(1,0);
     update_value_if_flags_set();
     process_pending_state_flags();
-    call_if_flag_0x12_set();
+    afs_call_if_flag_0x12_set();
     pa_set_f6_b7();
     iVar3 = poll_status_until_clear();
     if (iVar3 == 0) {
@@ -533,27 +533,27 @@ int poll_status_until_clear(void)
   iVar3 = 0;
   sm_adjust_and_call_subroutine_wrapper();
   if ((((BITS8(0x3ce01).b0 == 0)) || ((BITS8(0x3ce05).b0 != 0))) && ((BITS8(0x3ce06).b0 == 0))) {
-    iVar3 = update_state_flag_and_dispatch_000db35a();
+    iVar3 = afs_update_state_flag_and_dispatch();
     process_camera_state_flags_000c4a56();
     if (iVar3 == 1) {
       bVar1 = IO8(0xed);
       if ((((bVar1 & 0x40) != 0) && (iVar2 = evaluate_state_transition(), iVar2 == 4)) &&
          ((IO8(0x3ce62) & 2) == 0)) {
-        clear_flag_and_reset_state();
-        set_flag_and_call_helper_000db7ba();
+        afs_clear_flag_and_reset_state();
+        afs_set_flag_and_call_helper_1();
         iVar3 = 0;
       }
       if (iVar3 == 1) {
         bVar1 = IO8(0xed);
         while ((bVar1 & 0x40) == 0) {
-          iVar3 = update_state_flag_and_dispatch_000db35a();
+          iVar3 = afs_update_state_flag_and_dispatch();
           process_camera_state_flags_000c4a56();
           check_and_run_gated_sequence();
           sm_adjust_and_call_subroutine_wrapper();
           iVar2 = evaluate_state_transition();
           if (((iVar2 == 4) && (iVar3 == 1)) && ((IO8(0x3ce62) & 2) == 0)) {
-            clear_flag_and_reset_state();
-            set_flag_and_call_helper_000db7ba();
+            afs_clear_flag_and_reset_state();
+            afs_set_flag_and_call_helper_1();
             iVar3 = 0;
           }
           sm_check_and_clear_flag_bit();
@@ -595,7 +595,7 @@ void pa_set_3c020_b7(void)
 {
   BITS8(0x3c020).b7 = 1;
   clear_multiple_status_flags();
-  clear_bit7_and_call_helper();
+  afs_clear_bit7_and_call_helper();
   lens_handle_flag_80_event();
   lens_clear_flag_both_bits();
   sm_reset_state_flags_and_call_initializers();

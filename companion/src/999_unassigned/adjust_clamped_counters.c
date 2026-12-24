@@ -37,7 +37,7 @@ void adjust_clamped_counters(int param_1,uint param_2)
         cVar2 = -cVar2;
       }
       IO8(0x3c496) = IO8(0x3c47d) + cVar2;
-      IO8(0x3c496) = clamp_value_to_range_000d9ac0(IO8(0x3c496),0x1c,0xa4);
+      IO8(0x3c496) = afs_clamp_value_to_range(IO8(0x3c496),0x1c,0xa4);
     }
     else if ((BITS8(0x3c4df).b3 == 0)) {
       if ((param_2 & 1) == 1) {
@@ -53,15 +53,15 @@ void adjust_clamped_counters(int param_1,uint param_2)
       }
       IO8(0x3c497) = IO8(0x3c480) + cVar2;
       IO8(0x3c496) = IO8(0x3c47d) + cVar1;
-      IO8(0x3c497) = clamp_value_to_range_000d9ac0(IO8(0x3c497),IO8(0x3c576),IO8(0x3c577));
-      IO8(0x3c496) = clamp_value_to_range_000d9ac0(IO8(0x3c496),0x1c,0xa4);
+      IO8(0x3c497) = afs_clamp_value_to_range(IO8(0x3c497),IO8(0x3c576),IO8(0x3c577));
+      IO8(0x3c496) = afs_clamp_value_to_range(IO8(0x3c496),0x1c,0xa4);
     }
     else {
       if (param_1 == 0) {
         cVar2 = -cVar2;
       }
       IO8(0x3c497) = IO8(0x3c480) + cVar2;
-      IO8(0x3c497) = clamp_value_to_range_000d9ac0(IO8(0x3c497),IO8(0x3c576),IO8(0x3c577));
+      IO8(0x3c497) = afs_clamp_value_to_range(IO8(0x3c497),IO8(0x3c576),IO8(0x3c577));
     }
   }
   else {

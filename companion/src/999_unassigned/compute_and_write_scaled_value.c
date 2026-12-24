@@ -22,6 +22,6 @@ uint32_t compute_and_write_scaled_value(void)
   undefined4 uVar2;
   
   iVar1 = compute_flag_based_value();
-  uVar2 = clamp_value_to_range_000d9ac0((int)(short)((short)((uint)(iVar1 * 3) >> 2) + 0x5c),0x1c,IO8(0x3c578));
+  uVar2 = afs_clamp_value_to_range((int)(short)((short)((uint)(iVar1 * 3) >> 2) + 0x5c),0x1c,IO8(0x3c578));
   return uVar2;
 }

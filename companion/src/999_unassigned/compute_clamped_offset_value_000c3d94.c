@@ -29,7 +29,7 @@ void compute_clamped_offset_value_000c3d94(void)
     uVar1 = (IO8(0x3c566) + 0x4c) - (uint)IO8(0x3c576);
   }
   IO8(0x3c572) = (signed char)(uVar1 >> 1) + IO8(0x3c576) + -8;
-  IO8(0x3c572) = clamp_value_to_range_000d9ac0(IO8(0x3c572),0x58,0x6c);
+  IO8(0x3c572) = afs_clamp_value_to_range(IO8(0x3c572),0x58,0x6c);
   if ((((BITS8(0x3c127).b3 != 0)) && ((BITS8(0x3c101).b5 == 0))) && (0x2f < IO8(0x3c566))) {
     iVar2 = update_mode_indexed_state();
     iVar2 = (0x30 - iVar2) / 2;
@@ -49,6 +49,6 @@ void compute_clamped_offset_value_000c3d94(void)
   if (0x74 < IO8(0x3c572)) {
     IO8(0x3c572) = 0x74;
   }
-  IO8(0x3c572) = clamp_value_to_range_000d9ac0(IO8(0x3c572),IO8(0x3c576),IO8(0x3c577));
+  IO8(0x3c572) = afs_clamp_value_to_range(IO8(0x3c572),IO8(0x3c576),IO8(0x3c577));
   return;
 }

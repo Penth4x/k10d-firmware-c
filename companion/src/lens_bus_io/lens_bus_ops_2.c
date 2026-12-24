@@ -839,9 +839,9 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
       dispatch_state_transition_000dfe8e();
       pa_set_3c022_b2();
       lens_call_four_helpers_seq1();
-      FUN_000d9e2c();
+      afs_dispatch_status_and_write_nibbles();
       process_camera_state_flags_000c4a56();
-      dispatch_mode_transition_sequence();
+      afs_dispatch_mode_transition_sequence();
       if ((BITS8(0x3f504).b2 != 0)) {
         process_pending_event_flags_000d6bf2();
         poll_keypad_until_release();
@@ -860,7 +860,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
       process_pending_state_flags();
       bVar1 = IO8(0xed);
       while ((bVar1 & 0x40) == 0) {
-        update_state_flag_and_dispatch_000db35a();
+        afs_update_state_flag_and_dispatch();
         bVar1 = IO8(0xed);
       }
       bVar1 = IO8(0xed);
@@ -870,7 +870,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
     pa_set_3_b3();
     check_flag_and_call_sub();
     pa_write_6_3();
-    iVar3 = set_flag_and_call_helper_000db7a8();
+    iVar3 = afs_set_flag_and_call_helper();
     if (iVar3 != 0) {
       call_d5642_with_100();
     }

@@ -29,16 +29,16 @@ void adjust_clamped_counter(int param_1)
       else {
         sVar1 = IO8(0x3c49a) + 1;
       }
-      IO8(0x3c49a) = clamp_value_to_range_000d9ac0((int)sVar1,0xffffffe1,0x1f);
+      IO8(0x3c49a) = afs_clamp_value_to_range((int)sVar1,0xffffffe1,0x1f);
     }
     else if (param_1 < 0) {
       IO8(0x3c4d7) = IO8(0x3c4d7) & 0x7f;
-      IO8(0x3c49a) = clamp_value_to_range_000d9ac0((int)(short)(IO8(0x3c49a) + -1),0xffffffe1,0x1f);
+      IO8(0x3c49a) = afs_clamp_value_to_range((int)(short)(IO8(0x3c49a) + -1),0xffffffe1,0x1f);
     }
   }
   else if (0 < param_1) {
     BITS8(0x3c4d7).b6 = 0;
-    IO8(0x3c49a) = clamp_value_to_range_000d9ac0((int)(short)(IO8(0x3c49a) + 1),0xffffffe1,0x1f);
+    IO8(0x3c49a) = afs_clamp_value_to_range((int)(short)(IO8(0x3c49a) + 1),0xffffffe1,0x1f);
   }
   return;
 }

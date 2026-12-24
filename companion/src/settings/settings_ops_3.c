@@ -126,11 +126,11 @@ void __attribute__((noinline, noipa)) dispatch_on_flag_zero_b(void)
         IO8(0x3c564) = (byte)uVar2;
         uVar2 = dispatch_on_flag_zero(uVar2 & 0xff);
         IO8(0x3c47e) = (byte)uVar2;
-        IO8(0x3c47e) = clamp_value_to_range_000d9ac0(uVar2 & 0xff,0x1c,IO8(0x3c578));
+        IO8(0x3c47e) = afs_clamp_value_to_range(uVar2 & 0xff,0x1c,IO8(0x3c578));
       }
     }
     else if (((IO8(0x3c440) == 8 || IO8(0x3c440) == 7)) && ((IO8(0x3c4d3) & 4) != 0)) {
-      IO8(0x3c47e) = clamp_value_to_range_000d9ac0(IO8(0x3c47e),0x1c,IO8(0x3c578));
+      IO8(0x3c47e) = afs_clamp_value_to_range(IO8(0x3c47e),0x1c,IO8(0x3c578));
       IO8(0x3c4df) = IO8(0x3c4df) | 2;
       process_camera_state_flags_000c4a56();
       IO8(0x3c4df) = IO8(0x3c4df) & 0xfd;
@@ -139,7 +139,7 @@ void __attribute__((noinline, noipa)) dispatch_on_flag_zero_b(void)
       uVar1 = dispatch_on_flag_zero((uint)IO8(0x3c47e));
       IO8(0x3c47e) = (byte)uVar1;
     }
-    IO8(0x3c47e) = clamp_value_to_range_000d9ac0(IO8(0x3c47e),0x1c,IO8(0x3c578));
+    IO8(0x3c47e) = afs_clamp_value_to_range(IO8(0x3c47e),0x1c,IO8(0x3c578));
   }
   return;
 }
@@ -195,7 +195,7 @@ void __attribute__((noinline, noipa)) clear_flag_bits_if_condition_met_b(void)
       uVar1 = dispatch_based_on_flag((uint)IO8(0x3c481));
       IO8(0x3c481) = (byte)uVar1;
     }
-    IO8(0x3c481) = clamp_value_to_range_000d9ac0(IO8(0x3c481),IO8(0x3c576),IO8(0x3c577));
+    IO8(0x3c481) = afs_clamp_value_to_range(IO8(0x3c481),IO8(0x3c576),IO8(0x3c577));
     uVar2 = dispatch_based_on_flag((uint)IO8(0x3c481));
     IO8(0x3c481) = (byte)uVar2;
     if ((IO8(0x3c440) == '\0') || (IO8(0x3c440) == '\x05')) {
@@ -217,17 +217,17 @@ void __attribute__((noinline, noipa)) clear_flag_bits_if_condition_met_b(void)
         IO8(0x3c565) = (byte)uVar2;
         uVar2 = dispatch_based_on_flag(uVar2 & 0xff);
         IO8(0x3c481) = (byte)uVar2;
-        IO8(0x3c481) = clamp_value_to_range_000d9ac0(uVar2 & 0xff,IO8(0x3c576),IO8(0x3c577));
+        IO8(0x3c481) = afs_clamp_value_to_range(uVar2 & 0xff,IO8(0x3c576),IO8(0x3c577));
       }
     }
     else if (((IO8(0x3c440) == '\b' || IO8(0x3c440) == '\a')) && ((BITS8(0x3c4d3).b2 != 0))) {
-      IO8(0x3c481) = clamp_value_to_range_000d9ac0(uVar2 & 0xff,IO8(0x3c576),IO8(0x3c577));
+      IO8(0x3c481) = afs_clamp_value_to_range(uVar2 & 0xff,IO8(0x3c576),IO8(0x3c577));
       IO8(0x3c4df) = IO8(0x3c4df) | 4;
       process_camera_state_flags_000c4a56();
       IO8(0x3c4df) = IO8(0x3c4df) & 0xfb;
     }
     else {
-      IO8(0x3c481) = clamp_value_to_range_000d9ac0(uVar2 & 0xff,IO8(0x3c576),IO8(0x3c577));
+      IO8(0x3c481) = afs_clamp_value_to_range(uVar2 & 0xff,IO8(0x3c576),IO8(0x3c577));
     }
   }
   return;

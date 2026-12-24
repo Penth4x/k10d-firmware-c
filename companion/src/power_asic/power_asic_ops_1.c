@@ -713,7 +713,7 @@ void process_flag_0x10_event(void)
     call_d5678_with_0x14();
     lens_set_0_b6(0);
     if (IO8(0x3c3ee) == '\n') {
-      iVar4 = set_flag_and_call_helper_000db7a8();
+      iVar4 = afs_set_flag_and_call_helper();
       if (iVar4 != 0) {
         call_d5642_with_100();
       }

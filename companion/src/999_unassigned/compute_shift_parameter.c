@@ -90,19 +90,19 @@ void compute_shift_parameter(int param_1)
   iStack_5c = (*(int *)&frm_b0[12]) << 4;
   iVar6 = (*(int *)&frm_b0[13]) * 0x10;
   sVar4 = divide_two_integers((&frm_b0[1])[5] + -0x220,4);
-  iVar2 = clamp_value_to_range_000d9ac0((int)sVar4,0x20,0x40);
+  iVar2 = afs_clamp_value_to_range((int)sVar4,0x20,0x40);
   sStack_1c = (short)iVar2;
   iVar2 = iVar2 * (&frm_b0[1])[5];
   sVar4 = divide_two_integers((*(int *)&frm_b0[7]) + -0x220,4);
-  iVar8 = clamp_value_to_range_000d9ac0((int)sVar4,0x20,0x40);
+  iVar8 = afs_clamp_value_to_range((int)sVar4,0x20,0x40);
   sStack_1a = (short)iVar8;
   iStack_6c = iStack_50 + iStack_70 + iVar8 * (*(int *)&frm_b0[7]) + iStack_5c;
   sVar4 = divide_two_integers((*(int *)&frm_b0[10]) + -0x220,4);
-  iVar8 = clamp_value_to_range_000d9ac0((int)sVar4,0x20,0x40);
+  iVar8 = afs_clamp_value_to_range((int)sVar4,0x20,0x40);
   iStack_68 = sStack_1c + iVar8;
   iStack_64 = iStack_6c + iVar8 * (*(int *)&frm_b0[10]) + iVar2 + iStack_4c + iStack_54 + iStack_58;
   sVar4 = divide_two_integers((*(int *)&frm_b0[11]) + -0x220,4);
-  iVar2 = clamp_value_to_range_000d9ac0((int)sVar4,0x20,0x40);
+  iVar2 = afs_clamp_value_to_range((int)sVar4,0x20,0x40);
   iStack_38 = unsigned_divide(iVar2 * (*(int *)&frm_b0[11]) + iStack_64 + iVar6,
                            iStack_68 + sStack_1a + iVar2 + 0x80);
   uStack_3c = frm_b0[14] + frm_b0[15] >> 1;
