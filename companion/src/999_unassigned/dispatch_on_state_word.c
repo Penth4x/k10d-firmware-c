@@ -29,7 +29,7 @@ void dispatch_on_state_word(void)
     }
     break;
   case 0x11:
-    call_four_initialization_routines_000e25aa();
+    lens_fn_0e25aa();
     break;
   case 0x12:
     process_camera_state_flags_000c4a56();

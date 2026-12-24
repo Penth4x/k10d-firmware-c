@@ -54,7 +54,7 @@ uint32_t run_gated_state_loop(void)
       }
       dispatch_state_transition_000dfe8e();
       update_status_flags_000e5cc2();
-      call_four_initialization_routines_000e25aa();
+      lens_fn_0e25aa();
       FUN_000d9e2c();
       process_camera_state_flags_000c4a56();
       dispatch_mode_transition_sequence();

@@ -5,7 +5,7 @@
  * summary:
  *   The function checks two status bits in DAT_0003c126 and DAT_0003c143 to determine if an
  *   input event is ready. If ready, it initializes state, waits for data via
- *   wait_for_flag_and_set_state_000e1d48, and then loops to read bytes using
+ *   lens_fn_0e1d48, and then loops to read bytes using
  *   wait_for_flag_and_return_state, storing them into the buffer pointed to by param_3
  *   until param_4 bytes are read. It returns the last status byte read from DAT_0003c122.
  * @end */
@@ -43,7 +43,7 @@ signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,volatile uin
       BITS8(0x0).b3 = 0;
       uStack_28 = param_1 & 0xf0;
       if (uStack_28 == 0x80) {
-        iVar4 = wait_for_flag_and_set_state_000e1d48(5);
+        iVar4 = lens_fn_0e1d48(5);
       }
       if (iVar4 == 0) {
         wait_and_write_byte_000e0fec((signed char)param_1);
@@ -51,7 +51,7 @@ signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,volatile uin
         bVar1 = IO8(0x0);
         IO8(0x0) = bVar1 | 8;
         if (uStack_28 == 0x80) {
-          iVar4 = wait_for_flag_and_set_state_000e1d14(200);
+          iVar4 = lens_write_3c122_2(200);
         }
         else {
           busy_wait_on_mode_flag(0x5a);

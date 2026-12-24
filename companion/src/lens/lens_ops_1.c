@@ -142,7 +142,7 @@ void lens_check_set_state_flag(void)
  *   The function checks if bit 5 of DAT_0003c126 and bit 6 of DAT_0003c143 are both set. If
  *   so, it clears bit 5 of DAT_00000403 and sets bit 4 of DAT_00000503. It then checks bit
  *   1 of DAT_00000008; if set, it sets bit 7 of DAT_0003c130 and calls
- *   update_status_byte_and_send_000e1af0. The roles of the DAT globals are unknown.
+ *   lens_set_3c130_b4_1. The roles of the DAT globals are unknown.
  * @end */
 void lens_clear_flag_set_bit(void)
 
@@ -155,7 +155,7 @@ void lens_clear_flag_set_bit(void)
     bVar1 = IO8(0x8);
     if ((bVar1 & 2) != 0) {
       BITS8(0x3c130).b7 = 1;
-      update_status_byte_and_send_000e1af0();
+      lens_set_3c130_b4_1();
     }
   }
   return;
@@ -172,7 +172,7 @@ void lens_clear_flag_set_bit(void)
  *   another involving DAT_0003c128 and DAT_0003c12d. For each sub-condition that is met and
  *   not already flagged, it calls clear_bit7_and_call_helper, sets a specific bit in a
  *   state variable (DAT_0003c130 or DAT_0003c123), and calls a secondary handler
- *   (update_status_byte_and_send_000e1b62 or check_key_enabled_and_dispatch). Finally, it
+ *   (lens_set_3c130_b4_2 or check_key_enabled_and_dispatch). Finally, it
  *   calls lens_wait_flag_clear_timeout or lens_wait_status_bit_clear based on
  *   which sub-condition was triggered.
  * @end */
@@ -187,7 +187,7 @@ void lens_check_two_state_flags(void)
     if (((BITS8(0x3c130).b7 == 0)) && ((BITS8(0x3c02f).b0 == 0))) {
       clear_bit7_and_call_helper();
       IO8(0x3c130) = IO8(0x3c130) | 0x80;
-      update_status_byte_and_send_000e1b62();
+      lens_set_3c130_b4_2();
       bVar1 = true;
     }
     bVar2 = false;
@@ -220,7 +220,7 @@ void lens_check_two_state_flags(void)
  * summary:
  *   The function evaluates multiple bit flags in global variables (DAT_0003c127,
  *   DAT_0003c128, etc.) to determine which of several handler functions
- *   (check_key_enabled_and_dispatch, update_status_byte_and_send_000e1b62,
+ *   (check_key_enabled_and_dispatch, lens_set_3c130_b4_2,
  *   dispatch_event_if_enabled_000e1470) should be called. It unconditionally calls
  *   lens_write_3c1ec and may call clear_bit2_and_bit7_flags or lens_wait_flag_clear_timeout
  *   depending on the results of the previous checks. The specific meaning of the flags and
@@ -244,7 +244,7 @@ void lens_dispatch_pending_status(void)
       }
       if (((BITS8(0x3c130).b7 != 0)) && ((IO8(0x3c02f) & 1) == 0)) {
         BITS8(0x3c130).b7 = 0;
-        update_status_byte_and_send_000e1b62();
+        lens_set_3c130_b4_2();
         bVar2 = true;
       }
     }
@@ -332,7 +332,7 @@ void lens_handler_0e03e8(void)
  *   Checks bit 7 of DAT_0003c128 to enable the wait loop. Inside the loop, it calls
  *   dispatch_key_event or lens_read_bytes_if_enabled depending on bit 5 of DAT_0003c127, then
  *   checks bit 4 of DAT_0003c12f. If the bit is set, it calls call_subroutine_with_ten,
- *   decrements the counter, and calls test_bit2_of_dat_00000008 to verify a condition
+ *   decrements the counter, and calls lens_read_8 to verify a condition
  *   (returns 1 to continue). The function exits early if the timeout is reached or the
  *   condition check fails.
  * @end */
@@ -357,7 +357,7 @@ void lens_wait_status_bit_clear(void)
       if (sVar2 == 0) {
         return;
       }
-      iVar1 = test_bit2_of_dat_00000008();
+      iVar1 = lens_read_8();
       if (iVar1 != 1) {
         return;
       }
@@ -375,8 +375,8 @@ void lens_wait_status_bit_clear(void)
  *   Checks two bit flags in DAT_0003c127 and DAT_0003c114. If both are set, it enters a
  *   loop calling dispatch_key_event to read a status byte into DAT_0003c12d. It waits for
  *   bit 7 of that byte to clear, calling call_subroutine_with_mode_delay (likely a delay)
- *   and checking test_bit2_of_dat_00000008 (likely a cancellation check) on each iteration.
- *   Exits if the timeout counter reaches zero or if test_bit2_of_dat_00000008 returns a
+ *   and checking lens_read_8 (likely a cancellation check) on each iteration.
+ *   Exits if the timeout counter reaches zero or if lens_read_8 returns a
  *   value other than 1.
  * @end */
 void lens_wait_flag_clear_timeout(void)
@@ -393,7 +393,7 @@ void lens_wait_flag_clear_timeout(void)
       if (sVar2 == 0) {
         return;
       }
-      iVar1 = test_bit2_of_dat_00000008();
+      iVar1 = lens_read_8();
       if (iVar1 != 1) {
         return;
       }
@@ -405,11 +405,11 @@ void lens_wait_flag_clear_timeout(void)
 /* @k10d lens_set_flag_two_bits @ 0x000e0506
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Sets bit 3 of DAT_0003c130 and calls update_status_byte_and_send_000e1af0 when bits 5
+ *   Sets bit 3 of DAT_0003c130 and calls lens_set_3c130_b4_1 when bits 5
  *   and 6 of two other globals are set.
  * summary:
  *   Checks bit 5 of DAT_0003c126 and bit 6 of DAT_0003c143. If both are set, it ORs value 8
- *   into DAT_0003c130 and invokes update_status_byte_and_send_000e1af0. The roles of the
+ *   into DAT_0003c130 and invokes lens_set_3c130_b4_1. The roles of the
  *   DAT globals and the callee are unknown.
  * @end */
 void lens_set_flag_two_bits(void)
@@ -417,7 +417,7 @@ void lens_set_flag_two_bits(void)
 {
   if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
     BITS8(0x3c130).b3 = 1;
-    update_status_byte_and_send_000e1af0();
+    lens_set_3c130_b4_1();
   }
   return;
 }
@@ -430,7 +430,7 @@ void lens_set_3c130_b3(void)
 {
   if ((BITS8(0x3c127).b7 != 0)) {
     BITS8(0x3c130).b3 = 1;
-    update_status_byte_and_send_000e1b62();
+    lens_set_3c130_b4_2();
     check_key_enabled_and_dispatch(0xd2);
   }
   return;
@@ -439,12 +439,12 @@ void lens_set_3c130_b3(void)
 /* @k10d lens_clear_flag_both_bits @ 0x000e054a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Clears bit 3 of DAT_0003c130 and calls update_status_byte_and_send_000e1af0 if specific
+ *   Clears bit 3 of DAT_0003c130 and calls lens_set_3c130_b4_1 if specific
  *   bits in two other globals are set.
  * summary:
  *   Checks if bit 5 of DAT_0003c126 and bit 6 of DAT_0003c143 are both set. If true, it
  *   clears bit 3 of DAT_0003c130 (via AND with 0xf7) and invokes
- *   update_status_byte_and_send_000e1af0. The role of the globals and the callee is
+ *   lens_set_3c130_b4_1. The role of the globals and the callee is
  *   unknown.
  * @end */
 void lens_clear_flag_both_bits(void)
@@ -452,7 +452,7 @@ void lens_clear_flag_both_bits(void)
 {
   if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
     BITS8(0x3c130).b3 = 0;
-    update_status_byte_and_send_000e1af0();
+    lens_set_3c130_b4_1();
   }
   return;
 }
@@ -465,7 +465,7 @@ void lens_clear_flag_both_bits(void)
  * summary:
  *   The function tests bit 7 (0x80) of the global byte DAT_0003c127. If the bit is set, it
  *   calls check_key_enabled_and_dispatch with argument 0xd1, clears bit 3 (0x08) of
- *   DAT_0003c130, and calls update_status_byte_and_send_000e1b62. It then conditionally
+ *   DAT_0003c130, and calls lens_set_3c130_b4_2. It then conditionally
  *   calls lens_wait_flag_clear_timeout if bit 6 (0x40) of DAT_0003c114 is set. The
  *   specific roles of the DAT globals and callee functions are not determinable from the
  *   provided information.
@@ -476,7 +476,7 @@ void lens_handle_flag_80_event(void)
   if ((BITS8(0x3c127).b7 != 0)) {
     check_key_enabled_and_dispatch(0xd1);
     BITS8(0x3c130).b3 = 0;
-    update_status_byte_and_send_000e1b62();
+    lens_set_3c130_b4_2();
     if ((BITS8(0x3c114).b6 != 0)) {
       lens_wait_flag_clear_timeout();
     }
@@ -492,7 +492,7 @@ void lens_handle_flag_80_event(void)
  * summary:
  *   Checks if bit 5 of DAT_0003c126 and bit 6 of DAT_0003c143 are set. If both are true, it
  *   replaces the lower 3 bits of DAT_0003c130 with the lower 3 bits of param_1 and calls
- *   update_status_byte_and_send_000e1af0. The role of the globals and the callee is
+ *   lens_set_3c130_b4_1. The role of the globals and the callee is
  *   unknown.
  * @end */
 void lens_update_low_nibble(byte param_1)
@@ -500,7 +500,7 @@ void lens_update_low_nibble(byte param_1)
 {
   if (((BITS8(0x3c126).b5 != 0)) && ((BITS8(0x3c143).b6 != 0))) {
     IO8(0x3c130) = IO8(0x3c130) & 0xf8 | param_1 & 7;
-    update_status_byte_and_send_000e1af0();
+    lens_set_3c130_b4_1();
   }
   return;
 }
@@ -509,11 +509,11 @@ void lens_update_low_nibble(byte param_1)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Merges the low 3 bits of param_1 into DAT_0003c130 if bit 7 of DAT_0003c127 is set,
- *   then calls update_status_byte_and_send_000e1b62.
+ *   then calls lens_set_3c130_b4_2.
  * summary:
  *   Checks bit 7 of the global DAT_0003c127. If set, it preserves the upper 5 bits of
  *   DAT_0003c130 and replaces the lower 3 bits with the lower 3 bits of param_1. It then
- *   invokes update_status_byte_and_send_000e1b62. The specific roles of the globals and the
+ *   invokes lens_set_3c130_b4_2. The specific roles of the globals and the
  *   callee are not determinable from the provided context.
  * @end */
 void lens_update_low_three_bits(byte param_1)
@@ -521,7 +521,7 @@ void lens_update_low_three_bits(byte param_1)
 {
   if ((BITS8(0x3c127).b7 != 0)) {
     IO8(0x3c130) = IO8(0x3c130) & 0xf8 | param_1 & 7;
-    update_status_byte_and_send_000e1b62();
+    lens_set_3c130_b4_2();
   }
   return;
 }
@@ -578,7 +578,7 @@ uint lens_read_byte_1(void)
       bVar1 = IO8(0x8);
       if ((bVar1 & 2) == 0) {
         if ((BITS8(0x3f3f2).b1 == 0)) {
-          dispatch_on_state_flags_000e223e();
+          lens_write_3c1ec_0e223e();
         }
       }
       else {

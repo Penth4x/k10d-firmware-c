@@ -5,7 +5,7 @@
  * summary:
  *   Checks the byte at DAT_0003c219. If it equals 0x1d, calls
  *   dispatch_mode_transition_000e8fc0. If it equals 0x1f, calls
- *   sample_eight_channel_min_max_000e267a and process_camera_state_flags_000c4a56, copies
+ *   lens_set_6_b6_1 and process_camera_state_flags_000c4a56, copies
  *   DAT_0003c520 to DAT_0003c21f, clears DAT_0003c21e, and calls FUN_000e9d46. No other
  *   values are handled.
  * @end */
@@ -21,7 +21,7 @@ void dispatch_on_state_byte_000e9924(void)
     dispatch_mode_transition_000e8fc0();
   }
   else if (IO8(0x3c219) == '\x1f') {
-    sample_eight_channel_min_max_000e267a();
+    lens_set_6_b6_1();
     process_camera_state_flags_000c4a56();
     IO8(0x3c21f) = IO8(0x3c520);
     IO8(0x3c21e) = 0;

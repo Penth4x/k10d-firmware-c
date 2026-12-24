@@ -42,7 +42,7 @@ void FUN_000eaf7a(void)
   if (((BITS8(0x3c396).b4 == 0)) && ((IO8(0x3f3e1) & 0x40) == 0)) {
     if ((((IO8(0x3c440) != '\b') && (IO8(0x3c440) != '\x11')) && ((BITS8(0x3c4d1).b3 == 0))) &&
        (((BITS8(0x3c4d0).b6 == 0) && ((BITS8(0x3c1ec).b0 == 0))))) {
-      call_four_initialization_routines_000e25b8();
+      lens_fn_0e25b8();
     }
     IO8(0xdb) = 0x13;
     uVar2 = IO16(0xd8);
@@ -52,7 +52,7 @@ void FUN_000eaf7a(void)
     initialize_state_block(IO32(0x3c264));
   }
   else {
-    call_four_initialization_routines_000e25aa();
+    lens_fn_0e25aa();
   }
   FUN_000ea14a();
   if (((BITS8(0x3c036).b0 == 0)) && ((IO8(0x3c493) == '\t' || (IO8(0x3c493) == '\x15')))) {

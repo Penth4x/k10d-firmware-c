@@ -45,7 +45,7 @@ signed char send_two_byte_command_with_payload(uint param_1,short param_2,volati
       BITS8(0x0).b3 = 0;
       uStack_28 = param_1 & 0xf0;
       if (uStack_28 == 0x80) {
-        iVar3 = wait_for_flag_and_set_state_000e1d48(5);
+        iVar3 = lens_fn_0e1d48(5);
       }
       if (iVar3 == 0) {
         wait_and_write_byte_000e0fec(param_1 & 0xff);
@@ -53,7 +53,7 @@ signed char send_two_byte_command_with_payload(uint param_1,short param_2,volati
         bVar1 = IO8(0x0);
         IO8(0x0) = bVar1 & 0xf7;
         if (uStack_28 == 0x80) {
-          iVar3 = wait_for_flag_and_set_state_000e1d14(200);
+          iVar3 = lens_write_3c122_2(200);
         }
         else if ((param_1 == 0xa9) && (param_2 == 0xa2)) {
           FUN_000d5642(500);

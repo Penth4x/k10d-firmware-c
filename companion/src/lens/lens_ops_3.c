@@ -283,7 +283,7 @@ void __attribute__((noinline, noipa)) lens_update_state_flags_condition(void)
  *   value against the initial snapshot cVar1. After the loop, it calls
  *   poll_input_and_fill_buffer(0x82,1,&DAT_0003c12d,1) and
  *   lens_update_low_nibble(7). If bit 0 of DAT_0003c022 is set, it sets bit 3 of
- *   DAT_0003c130 and calls update_status_byte_and_send_000e1af0. The specific hardware or
+ *   DAT_0003c130 and calls lens_set_3c130_b4_1. The specific hardware or
  *   protocol role of the 0x82 command and the DAT globals is not determinable from the
  *   pseudocode alone.
  * @end */
@@ -311,7 +311,7 @@ void lens_poll_byte_until_change(void)
     lens_update_low_nibble(7);
     if ((BITS8(0x3c022).b0 != 0)) {
       BITS8(0x3c130).b3 = 1;
-      update_status_byte_and_send_000e1af0();
+      lens_set_3c130_b4_1();
     }
   }
   return;
@@ -325,7 +325,7 @@ void lens_set_3c130_b3_2(void)
 {
   int iVar1;
   
-  iVar1 = process_state_transition_000e1c04();
+  iVar1 = lens_write_3c122_1();
   if (iVar1 == 0) {
     dispatch_key_event(0x72,(uint32_t)&DAT_0003c128);
     dispatch_key_event(0x73,(uint32_t)&DAT_0003c12a);
@@ -336,7 +336,7 @@ void lens_set_3c130_b3_2(void)
     }
     else {
       BITS8(0x3c130).b3 = 1;
-      update_status_byte_and_send_000e1b62();
+      lens_set_3c130_b4_2();
     }
   }
   return;

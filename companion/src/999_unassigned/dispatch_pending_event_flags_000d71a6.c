@@ -82,12 +82,12 @@ void dispatch_pending_event_flags_000d71a6(void)
   }
   if ((IO8(0x3c33b) & 0x80) != 0) {
     IO8(0x3c33b) = IO8(0x3c33b) & 0x7f;
-    call_four_initialization_routines_000e25aa();
+    lens_fn_0e25aa();
     FUN_000d63f8();
   }
   if ((IO8(0x3c33a) & 1) != 0) {
     IO8(0x3c33a) = IO8(0x3c33a) & 0xfe;
-    uVar3 = FUN_000e2fc2(IO8(0x3c40b));
+    uVar3 = lens_set_0_b6(IO8(0x3c40b));
     IO16(0x3c2ca) = CONCAT11(uVar3,IO8(0x3c2cb));
     FUN_000d6406();
   }
@@ -113,7 +113,7 @@ void dispatch_pending_event_flags_000d71a6(void)
   }
   if ((IO8(0x3c33a) & 0x10) != 0) {
     IO8(0x3c33a) = IO8(0x3c33a) & 0xef;
-    sample_eight_channel_min_max_000e267a();
+    lens_set_6_b6_1();
     process_camera_state_flags_000c4a56();
     IO16(0x3c2ca) = *(ushort *)((uint)IO8(0x3c40f) * 4 + 0x3c500);
     IO16(0x3c2cc) = *(undefined2 *)(((uint)IO8(0x3c40f) * 2 + 1) * 2 + 0x3c500);

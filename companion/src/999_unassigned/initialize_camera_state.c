@@ -149,7 +149,7 @@ void initialize_camera_state(void)
         BITS8(0x3c030).b5 = 1;
       }
       IO8(0x3c03b) = IO8(0x3c000);
-      FUN_000e2fc2(0);
+      lens_set_0_b6(0);
       IO8(0x0) = 0x60;
       IO8(0x400) = 0xff;
       IO8(0x420) = 0;

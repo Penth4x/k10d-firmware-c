@@ -39,7 +39,7 @@ void dispatch_mode_state_machine(void)
           update_state_flags_and_dispatch();
         }
         if ((IO8(0x3c02f) & 1) == 0) {
-          wait_for_flag_with_timeout_000e22da();
+          lens_set_8_b1();
         }
       }
     }
@@ -94,7 +94,7 @@ void dispatch_mode_state_machine(void)
         }
       }
       else if (IO8(0x3c084) == '\x01') {
-        wait_for_flag_with_timeout_000e22da();
+        lens_set_8_b1();
         if ((IO8(0x3c336) & 1) != 0) {
           IO8(0x3c336) = IO8(0x3c336) & 0xfe;
           FUN_000d62b6();

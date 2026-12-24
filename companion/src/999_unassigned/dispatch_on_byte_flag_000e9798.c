@@ -6,7 +6,7 @@
  *   Reads the byte at DAT_0003c219 and performs a switch-like dispatch: 0 calls
  *   FUN_000e9a62, 1 calls write_three_values_to_dat_0003c21e, 8 calls
  *   poll_status_bit_sequence twice then write_byte_to_ram_and_call_two_routines with values
- *   from _DAT_0003c21e, 9 calls poll_status_bit_sequence, FUN_000e2fc2, and FUN_000e9d46,
+ *   from _DAT_0003c21e, 9 calls poll_status_bit_sequence, lens_set_0_b6, and FUN_000e9d46,
  *   and 10 calls update_low_address_byte_state, configure_timer_channels, and
  *   lens_update_state_machine_flags. No other branches are present. The role of the flag and the
  *   callees is not determinable from the given information.
@@ -38,7 +38,7 @@ void dispatch_on_byte_flag_000e9798(void)
   }
   else if (IO8(0x3c219) == '\t') {
     poll_status_bit_sequence();
-    bVar2 = FUN_000e2fc2(IO16(0x3c21e));
+    bVar2 = lens_set_0_b6(IO16(0x3c21e));
     IO16(0x3c21e) = (ushort)bVar2;
     FUN_000e9d46();
   }

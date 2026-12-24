@@ -79,9 +79,9 @@ LAB_000e51c8:
         } while ((IO16(0x3ce18) - sVar2 & 0xffU) < (ushort)IO8(0x3f51c));
       }
       FUN_000cdeb8();
-      empty_stub_000e25c8();
-      enter_infinite_loop_000e25ca();
-      enter_infinite_loop_000e2622();
+      lens_fn_0e25c8();
+      lens_set_79_b7_1();
+      lens_set_79_b7_2();
       check_and_run_gated_sequence();
       iVar3 = check_unknown_flag_condition();
       if (iVar3 == 0) {
@@ -90,10 +90,10 @@ LAB_000e51c8:
       if ((BITS8(0x3c07f).b3 == 0)) {
         if ((((BITS8(0x3f55e).b4 == 0)) && ((BITS8(0x3c02b).b3 == 0))) &&
            ((BITS8(0x3c07e).b6 == 0))) {
-          sample_eight_channel_min_max_000e267a();
+          lens_set_6_b6_1();
         }
         else {
-          sample_eight_channel_min_max_000e2a42(0);
+          lens_set_6_b6_2(0);
         }
         check_and_run_gated_sequence();
       }

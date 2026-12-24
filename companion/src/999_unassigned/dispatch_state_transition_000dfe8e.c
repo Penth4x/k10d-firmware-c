@@ -92,7 +92,7 @@ void dispatch_state_transition_000dfe8e(void)
     }
     else {
       dispatch_key_event(0x70,(uint32_t)&DAT_0003c12d);
-      update_status_byte_and_send_000e1b62();
+      lens_set_3c130_b4_2();
       lens_check_two_state_flags();
       lens_read_byte_2();
       lens_update_status_flag_bits();

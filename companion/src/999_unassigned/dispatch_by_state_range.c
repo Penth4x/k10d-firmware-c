@@ -17,7 +17,7 @@ void dispatch_by_state_range(void)
 
 {
   if ((0x2f < IO8(0x3c219)) && (IO8(0x3c219) < 0x40)) {
-    FUN_000e238a();
+    lens_read_3c219();
   }
   if ((0x1f < IO8(0x3c219)) && (IO8(0x3c219) < 0x30)) {
     dispatch_table_entry();

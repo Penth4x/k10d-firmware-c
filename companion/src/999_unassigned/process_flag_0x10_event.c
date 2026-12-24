@@ -46,7 +46,7 @@ void process_flag_0x10_event(void)
     write_masked_field_and_call_two_routines(6,0xf);
     call_d5678_with_0x14();
     call_d5678_with_0x14();
-    FUN_000e2fc2(0);
+    lens_set_0_b6(0);
     if (IO8(0x3c3ee) == '\n') {
       iVar4 = set_flag_and_call_helper_000db7a8();
       if (iVar4 != 0) {
@@ -64,7 +64,7 @@ void process_flag_0x10_event(void)
           uVar7 = uVar6 + 1;
           uVar6 = uVar7 & 0xffff;
           if ((uVar7 & 0x7f) == 0x7f) {
-            FUN_000e2fc2(0);
+            lens_set_0_b6(0);
             if (((BITS8(0x3c000).b7 != 0)) || (bVar1 = IO8(0x1), (bVar1 & 2) == 0)) {
               bVar1 = IO8(0x1);
               if ((bVar1 & 3) >> 1 == 0) {
