@@ -1062,10 +1062,23 @@ def run_qemu_smoke(base_bin, head_bin, qemu_bin=DEFAULT_QEMU_BIN, insns=60000000
 # Check 7: Naming hygiene on companion/src/**/*.c files touched vs master
 # ---------------------------------------------------------------------------
 
+LEGACY_STAGING_BUCKETS = (
+    "companion/src/000_recovered/",
+    "companion/src/998_table_handlers/",
+    "companion/src/999_unassigned/",
+)
+
+
 def check_touched_naming_hygiene(
     head_repo, touched_rel_paths, master_repo=DEFAULT_MASTER_REPO, allow_name_vas=frozenset()
 ):
     """Verify naming & citation quality for every @k10d function in companion/src/**/*.c touched vs master.
+
+    Legacy staging buckets (000_recovered/, 998_table_handlers/, 999_unassigned/) are often
+    touched solely to update call sites when a function in the active slice is renamed. For
+    those buckets, functions whose own definition name is unchanged vs master_repo are skipped
+    so call-site updates never force out-of-slice renames; any renamed definition in a legacy
+    bucket and EVERY function in a cleaned subsystem directory is checked strictly.
 
     Catches:
       (7a) Any C function definition containing FUN_000xxxxx (raw, prefixed, or embedded).
@@ -1103,11 +1116,24 @@ def check_touched_naming_hygiene(
         if len(ents) == 1 and ents[0][1] in (CODE_TABLES_VA, VECTORS_VA):
             continue
 
-        checked_files += 1
+        is_legacy_bucket = rel.startswith(LEGACY_STAGING_BUCKETS)
+        master_names_by_va = {}
+        if is_legacy_bucket and master_repo:
+            mp = os.path.join(master_repo, rel)
+            if os.path.isfile(mp):
+                master_names_by_va = {
+                    mfn.orig_va: mfn.c_name
+                    for mfn in k10d_headers.iter_c_functions(mp, strict=True)
+                }
+
         fns = list(k10d_headers.iter_c_functions(p, strict=True))
+        file_checked_any = False
         suffix_groups = {}
 
         for fn in fns:
+            if is_legacy_bucket and master_names_by_va.get(fn.orig_va) == fn.c_name:
+                continue
+            file_checked_any = True
             checked_fns += 1
             if fn.orig_va in allow_name_vas:
                 continue
@@ -1205,6 +1231,9 @@ def check_touched_naming_hygiene(
                                             f"{rel}: 0x{fn.orig_va:08x} '{name}' cited '{c_path}' "
                                             f"has no reference to opcode 0x{op:02x} or cpucom_status_get_pkt_*"
                                         )
+
+        if file_checked_any:
+            checked_files += 1
 
         for (prefix, suffix), items in sorted(suffix_groups.items()):
             if len(items) > 1:
@@ -1953,7 +1982,44 @@ def run_self_test():
             f"Case 16 (GOOD extent stop before shifted runtime helper) failed: {lrep_16}"
         )
 
-        print("check_companion_gate.py --self-test: PASS (16/16 known-answer cases verified)")
+        # Case 17: Legacy staging caller file touched only for call-site update (unchanged def name)
+        # is skipped by Check 7, while a renamed bad def in legacy OR any bad def in a clean dir fails.
+        m17 = os.path.join(td, "m17")
+        h17 = os.path.join(td, "h17")
+        for r in (m17, h17):
+            os.makedirs(os.path.join(r, "companion", "src", "999_unassigned"), exist_ok=True)
+            os.makedirs(os.path.join(r, "companion", "src", "lens"), exist_ok=True)
+        open(os.path.join(m17, "companion/src/999_unassigned/FUN_000c1234.c"), "w").write(
+            "/* @k10d FUN_000c1234 @ 0x000c1234 @end */\nvoid FUN_000c1234(void) { FUN_000e0100(); }\n"
+        )
+        open(os.path.join(h17, "companion/src/999_unassigned/FUN_000c1234.c"), "w").write(
+            "/* @k10d FUN_000c1234 @ 0x000c1234 @end */\nvoid FUN_000c1234(void) { lens_uart0_init(); }\n"
+        )
+        _, _, e17_ok = check_touched_naming_hygiene(
+            h17, ["companion/src/999_unassigned/FUN_000c1234.c"], master_repo=m17
+        )
+        assert e17_ok == [], f"Case 17a (GOOD legacy call-site-only update) failed: {e17_ok}"
+
+        open(os.path.join(h17, "companion/src/999_unassigned/FUN_000c1234.c"), "w").write(
+            "/* @k10d FUN_000c1234 @ 0x000c1234 @end */\nvoid FUN_000c1234_bad(void) { lens_uart0_init(); }\n"
+        )
+        _, _, e17_bad_leg = check_touched_naming_hygiene(
+            h17, ["companion/src/999_unassigned/FUN_000c1234.c"], master_repo=m17
+        )
+        assert len(e17_bad_leg) == 1, f"Case 17b (BAD renamed legacy def) missed: {e17_bad_leg}"
+
+        open(os.path.join(m17, "companion/src/lens/lens_ops.c"), "w").write(
+            "/* @k10d FUN_000e0100 @ 0x000e0100 @end */\nvoid FUN_000e0100(void) {}\n"
+        )
+        open(os.path.join(h17, "companion/src/lens/lens_ops.c"), "w").write(
+            "/* @k10d FUN_000e0100 @ 0x000e0100 @end */\nvoid FUN_000e0100(void) {}\n"
+        )
+        _, _, e17_bad_clean = check_touched_naming_hygiene(
+            h17, ["companion/src/lens/lens_ops.c"], master_repo=m17
+        )
+        assert len(e17_bad_clean) == 1, f"Case 17c (BAD clean-dir def) missed: {e17_bad_clean}"
+
+        print("check_companion_gate.py --self-test: PASS (17/17 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -1970,6 +2036,7 @@ def run_self_test():
         print(" 14. GOOD linked-ELF ld --relax call12 <-> ldi+call same target  : PASS (CHECK6B_LINK)")
         print(" 15. BAD linked-ELF call target mismatch                         : CAUGHT (CHECK6B_LINK)")
         print(" 16. GOOD extent stops at shifted runtime helper (_fr60_udivrem) : PASS (CHECK6B_LINK)")
+        print(" 17. GOOD legacy call-site update skipped; clean-dir bad caught  : PASS/CAUGHT (CHECK7)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -1977,7 +2044,7 @@ def run_self_test():
 
 def main():
     ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
-    ap.add_argument("--self-test", action="store_true", help="Run 16 known-answer synthetic tests")
+    ap.add_argument("--self-test", action="store_true", help="Run 17 known-answer synthetic tests")
     ap.add_argument(
         "--master-repo",
         default=DEFAULT_MASTER_REPO,
