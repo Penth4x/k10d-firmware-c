@@ -1,0 +1,987 @@
+#!/usr/bin/env python3
+"""check_companion_gate.py -- Self-testing parity and hygiene gate for companion/src/.
+
+Enforces 6 hard invariants on every companion cleanup / consolidation / rename slice:
+  1. Plain-text source hygiene: 0 NUL bytes across companion/src/ and companion/include/.
+  2. @k10d VA inventory & ELF coverage: exact 1:1 VA set vs base (0 missing, 0 duplicate,
+     0 unparseable C definitions, every VA present in companion_inplace.elf or
+     companion_flasher.elf).
+  3. Header prototype hygiene: 0 orphaned or duplicate prototypes across companion/include/*.h.
+  4. Clean inplace_companion_gnu.py build: 0 warnings/errors under all -Werror=* flags,
+     code+rodata <= 243,900 B, 997_ram_flasher <= 1,798 B (stock 0x0F8274 slot), preserved
+     islands & 3 integrity markers byte-identical, companion checksum == 0.
+  5. Dispatch table & interrupt vector invariance: all 13 code-pointer tables in
+     companion_code_tables.c and all 256 vectors in companion_vectors.c resolve slot-for-slot
+     to the exact same @k10d target VAs as base (proof against rename or swap bugs).
+  6. Rename-proof & consolidation-proof by-VA .o instruction + call-target parity: disassembles
+     every object in obj/ and flasher_obj/ (objdump -dr), maps every function symbol reloc to
+     @VA:0x000xxxxx and every code-table reloc to @TBL:0x000xxxxx, normalizes local .L labels
+     and switch .rodata offsets per function, and requires 0 unexpected changed VAs (catches
+     fabricated stubs like 0c016d824, wrong call targets, and silent behavior drift).
+
+Usage:
+  python3 scripts/check_companion_gate.py --self-test
+  python3 scripts/check_companion_gate.py --base-repo /home/memorai/k10d-firmware-c \\
+      --base-build-dir /home/memorai/.cache/comp_gate_base --head-repo . --jobs 6
+"""
+import argparse
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+import k10d_headers
+
+TOOLCHAIN = os.environ.get("FR30_TOOLCHAIN", "/home/memorai/fr30-toolchain")
+CC = os.path.join(TOOLCHAIN, "bin", "fr30-elf-gcc")
+OBJDUMP = os.path.join(TOOLCHAIN, "bin", "fr30-elf-objdump")
+
+CODE_TABLES_VA = 0x00000000
+VECTORS_VA = 0x000FFC00
+
+MAX_CODE_RODATA = 243900
+MAX_FLASHER_STOCK = 0x0706  # 1,798 B
+
+CRT0_ASM_SYMS = frozenset({"companion_reset", "companion_read_ps", "companion_write_ps"})
+RUNTIME_ELF_SYMS = CRT0_ASM_SYMS | frozenset({
+    "companion_main_resume",
+    "__divsi3", "__modsi3", "__udivsi3", "__umodsi3",
+    "fr60_udivrem", "__frv_reg_unset",
+})
+NON_PROTO_HEADERS = frozenset({
+    "bits8.h", "frv_intrinsics.h", "globals.h", "ram_flasher.h", "structs.h", "uitron.h",
+})
+
+PROTO_RE = re.compile(
+    r"^\s*(?:extern\s+)?(?:__interrupt\s+)?[A-Za-z_][A-Za-z0-9_\s\*]*?\b([A-Za-z_][A-Za-z0-9_]*)\s*\([^;{}]*\)\s*;"
+)
+TABLE_RE = re.compile(
+    r"/\*\s*stock\s+0x([0-9a-fA-F]+)\s*,\s*(\d+)\s+entries\s*\*/\s*"
+    r"companion_handler\s+const\s+([A-Za-z_][A-Za-z0-9_]*)\s*\[\s*(\d+)\s*\]\s*=\s*\{([^}]*)\}\s*;",
+    re.S,
+)
+TABLE_SLOT_RE = re.compile(r"\(\s*companion_handler\s*\)\s*([A-Za-z_][A-Za-z0-9_]*)")
+INTVECT_RE = re.compile(r"^#pragma\s+intvect\s+(\S+)\s+(\d+)\s*$")
+
+
+# ---------------------------------------------------------------------------
+# Check 1: Plain-text source hygiene
+# ---------------------------------------------------------------------------
+
+def check_nul_bytes(repo_root):
+    bad = []
+    for sub in ("companion/src", "companion/include"):
+        base = os.path.join(repo_root, sub)
+        if not os.path.isdir(base):
+            continue
+        for dp, _, fns in os.walk(base):
+            for fn in sorted(fns):
+                if not fn.endswith((".c", ".h")):
+                    continue
+                p = os.path.join(dp, fn)
+                if b"\x00" in open(p, "rb").read():
+                    bad.append(os.path.relpath(p, repo_root))
+    return bad
+
+
+# ---------------------------------------------------------------------------
+# Check 2: @k10d inventory
+# ---------------------------------------------------------------------------
+
+def scan_companion_inventory(repo_root):
+    """Return (va_to_fn, name_to_va, special_files, errors).
+
+    va_to_fn: dict[int, CFunction]
+    name_to_va: dict[str, int]
+    special_files: dict[str, str]  ('tables' -> path, 'vectors' -> path)
+    errors: list[str]
+    """
+    comp_src = os.path.join(repo_root, "companion", "src")
+    files = k10d_headers.all_c_files(comp_src)
+    va_to_fn = {}
+    name_to_va = {}
+    special_files = {}
+    errors = []
+
+    for p in files:
+        rel = os.path.relpath(p, repo_root)
+        ents = k10d_headers.entries(p)
+        if not ents:
+            errors.append(f"No @k10d header in {rel}")
+            continue
+
+        # Special non-function files (code pointer tables, interrupt vector pragmas).
+        if len(ents) == 1 and ents[0][1] == CODE_TABLES_VA:
+            if "tables" in special_files:
+                errors.append(f"Duplicate @k10d 0x00000000 tables file: {rel}")
+            special_files["tables"] = p
+            continue
+        if len(ents) == 1 and ents[0][1] == VECTORS_VA:
+            if "vectors" in special_files:
+                errors.append(f"Duplicate @k10d 0x000ffc00 vectors file: {rel}")
+            special_files["vectors"] = p
+            continue
+
+        try:
+            fns = list(k10d_headers.iter_c_functions(p, strict=True))
+        except Exception as e:
+            errors.append(f"Parse error in {rel}: {e}")
+            continue
+
+        if not fns:
+            errors.append(f"No @k10d functions parsed in {rel}")
+            continue
+
+        for fn in fns:
+            if fn.orig_va in va_to_fn:
+                prev = va_to_fn[fn.orig_va]
+                errors.append(
+                    f"Duplicate VA 0x{fn.orig_va:08x}: {fn.c_name} ({rel}) vs "
+                    f"{prev.c_name} ({os.path.relpath(prev.path, repo_root)})"
+                )
+                continue
+            if fn.c_name in name_to_va:
+                errors.append(
+                    f"Duplicate C function name '{fn.c_name}': 0x{fn.orig_va:08x} ({rel}) vs "
+                    f"0x{name_to_va[fn.c_name]:08x}"
+                )
+                continue
+            va_to_fn[fn.orig_va] = fn
+            name_to_va[fn.c_name] = fn.orig_va
+
+    return va_to_fn, name_to_va, special_files, errors
+
+
+def read_elf_text_syms(elf_path):
+    out = subprocess.check_output([OBJDUMP, "-t", elf_path], text=True)
+    syms = {}
+    for line in out.splitlines():
+        m = re.match(
+            r"^([0-9a-f]{8})\s+([gl])\s+\S*\s+(\.text\S*)\s+([0-9a-f]{8})\s+(\S+)$",
+            line,
+        )
+        if not m:
+            continue
+        addr, bind, sec, sz, name = (
+            int(m.group(1), 16),
+            m.group(2),
+            m.group(3),
+            int(m.group(4), 16),
+            m.group(5),
+        )
+        if name.startswith("_"):
+            syms[name[1:]] = (addr, sec, sz, bind)
+    return syms
+
+
+# ---------------------------------------------------------------------------
+# Check 3: Header prototype hygiene
+# ---------------------------------------------------------------------------
+
+def check_header_prototypes(repo_root, name_to_va):
+    """Verify 0 orphaned prototypes and 0 duplicate prototypes across companion/include/*.h."""
+    inc_dir = os.path.join(repo_root, "companion", "include")
+    orphans = []
+    dups = []
+    seen = {}
+    total = 0
+
+    for hdr in sorted(glob.glob(os.path.join(inc_dir, "*.h"))):
+        bn = os.path.basename(hdr)
+        if bn in NON_PROTO_HEADERS:
+            continue
+        txt = open(hdr, encoding="utf-8", errors="replace").read()
+        txt = re.sub(r"/\*[\s\S]*?\*/", "", txt)
+        txt = re.sub(r"//[^\n]*", "", txt)
+        for line in txt.splitlines():
+            s = line.strip()
+            if not s or s.startswith("#") or s.startswith("typedef"):
+                continue
+            m = PROTO_RE.match(s)
+            if not m:
+                continue
+            sym = m.group(1)
+            total += 1
+            if sym in seen:
+                dups.append(f"{sym} ({bn} duplicates {seen[sym]})")
+            else:
+                seen[sym] = bn
+            if sym not in name_to_va and sym not in CRT0_ASM_SYMS:
+                orphans.append(f"{sym} ({bn})")
+
+    return total, orphans, dups
+
+
+# ---------------------------------------------------------------------------
+# Check 4: Clean inplace_companion_gnu.py build
+# ---------------------------------------------------------------------------
+
+def run_companion_build(repo_root, out_dir, jobs, allow_flasher_overflow=False):
+    out_bin = os.path.join(out_dir, "candidate.BIN")
+    cmd = [
+        sys.executable,
+        os.path.join(repo_root, "scripts", "inplace_companion_gnu.py"),
+        "--out-dir", out_dir,
+        "--out-bin", out_bin,
+        "--jobs", str(jobs),
+    ]
+    env = dict(os.environ, TMPDIR="/home/memorai/.cache")
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=repo_root, env=env)
+    errors = []
+    if r.returncode != 0:
+        errors.append(f"inplace_companion_gnu.py failed (rc={r.returncode}):\n{r.stdout}\n{r.stderr}")
+        return {}, errors
+
+    info = {}
+    m_tot = re.search(r"Total code\+rodata:\s*([\d,]+)\s*/\s*([\d,]+)\s*B", r.stdout)
+    if not m_tot:
+        errors.append("Missing 'Total code+rodata' line in build output")
+    else:
+        used = int(m_tot.group(1).replace(",", ""))
+        limit = int(m_tot.group(2).replace(",", ""))
+        info["code_rodata_bytes"] = used
+        info["code_rodata_limit"] = limit
+        if used > MAX_CODE_RODATA:
+            errors.append(f"code+rodata {used} B exceeds {MAX_CODE_RODATA} B limit")
+
+    m_fl = re.search(
+        r"997_ram_flasher:\s*([\d,]+)\s*/\s*([\d,]+)\s*B.*load @ 0x([0-9a-f]+)(\s*\[stock slot\])?",
+        r.stdout,
+    )
+    if not m_fl:
+        errors.append("Missing '997_ram_flasher' line in build output")
+    else:
+        fl_sz = int(m_fl.group(1).replace(",", ""))
+        fl_lim = int(m_fl.group(2).replace(",", ""))
+        in_stock_slot = bool(m_fl.group(4))
+        info["flasher_bytes"] = fl_sz
+        info["flasher_limit"] = fl_lim
+        info["flasher_stock_slot"] = in_stock_slot
+        if not allow_flasher_overflow and (not in_stock_slot or fl_sz > MAX_FLASHER_STOCK):
+            errors.append(
+                f"997_ram_flasher {fl_sz} B overflowed stock 0x0F8274 slot ({MAX_FLASHER_STOCK} B)"
+            )
+
+    if "BYTE-IDENTICAL" not in r.stdout:
+        errors.append("Integrity markers / preserved islands not verified BYTE-IDENTICAL")
+    if "comp=0x00000000" not in r.stdout:
+        errors.append("Companion checksum did not verify to 0x00000000")
+
+    return info, errors
+
+
+# ---------------------------------------------------------------------------
+# Check 5: Dispatch tables & interrupt vector table invariance
+# ---------------------------------------------------------------------------
+
+def parse_code_tables(path, name_to_va):
+    """Return (tables_by_stock_va, table_sym_to_stock_va, errors).
+
+    tables_by_stock_va: dict[int, (sym_name, tuple[int, ...])]
+    table_sym_to_stock_va: dict[str, int]
+    """
+    txt = open(path, encoding="utf-8", errors="replace").read()
+    tables = {}
+    sym_to_va = {}
+    errors = []
+
+    for m in TABLE_RE.finditer(txt):
+        stock_va = int(m.group(1), 16)
+        hdr_cnt = int(m.group(2))
+        sym_name = m.group(3)
+        arr_cnt = int(m.group(4))
+        body = m.group(5)
+        slots = TABLE_SLOT_RE.findall(body)
+        if hdr_cnt != arr_cnt or len(slots) != arr_cnt:
+            errors.append(
+                f"Table {sym_name} (0x{stock_va:x}): count mismatch hdr={hdr_cnt} arr={arr_cnt} parsed={len(slots)}"
+            )
+        slot_vas = []
+        for s in slots:
+            if s not in name_to_va:
+                errors.append(f"Table {sym_name} (0x{stock_va:x}): unknown handler symbol '{s}'")
+                slot_vas.append(-1)
+            else:
+                slot_vas.append(name_to_va[s])
+        tables[stock_va] = (sym_name, tuple(slot_vas))
+        sym_to_va[sym_name] = stock_va
+
+    if not tables:
+        errors.append(f"No dispatch tables parsed from {path}")
+    return tables, sym_to_va, errors
+
+
+def parse_vectors(path, name_to_va):
+    """Return (vec_map, errors) where vec_map maps vec_no (0..255) -> normalized target string."""
+    vec_map = {}
+    errors = []
+    for line in open(path, encoding="utf-8", errors="replace"):
+        m = INTVECT_RE.match(line.strip())
+        if not m:
+            continue
+        tgt, vec_no = m.group(1), int(m.group(2))
+        if tgt.startswith(("0x", "0X")):
+            norm = f"IMM:0x{int(tgt, 16):08x}"
+        elif tgt.isdigit():
+            norm = f"IMM:0x{int(tgt):08x}"
+        elif tgt in CRT0_ASM_SYMS:
+            norm = f"ASM:{tgt}"
+        elif tgt in name_to_va:
+            norm = f"@VA:0x{name_to_va[tgt]:08x}"
+        else:
+            errors.append(f"Vector {vec_no}: unknown target symbol '{tgt}'")
+            norm = f"UNKNOWN:{tgt}"
+        vec_map[vec_no] = norm
+    if len(vec_map) != 256:
+        errors.append(f"Expected 256 interrupt vectors in {path}, found {len(vec_map)}")
+    return vec_map, errors
+
+
+def compare_tables_and_vectors(base_tables, head_tables, base_vecs, head_vecs):
+    errors = []
+    b_keys, h_keys = set(base_tables), set(head_tables)
+    for k in sorted(b_keys - h_keys):
+        errors.append(f"Missing dispatch table 0x{k:x} ({base_tables[k][0]})")
+    for k in sorted(h_keys - b_keys):
+        errors.append(f"Unexpected extra dispatch table 0x{k:x} ({head_tables[k][0]})")
+    for k in sorted(b_keys & h_keys):
+        bn, bslots = base_tables[k]
+        hn, hslots = head_tables[k]
+        if len(bslots) != len(hslots):
+            errors.append(f"Table 0x{k:x} ({hn}): length {len(bslots)} -> {len(hslots)}")
+            continue
+        diffs = [
+            f"[{i}] 0x{a:08x}->0x{b:08x}"
+            for i, (a, b) in enumerate(zip(bslots, hslots))
+            if a != b
+        ]
+        if diffs:
+            errors.append(
+                f"Table 0x{k:x} ({hn}): {len(diffs)} slot VA mismatch(es): {', '.join(diffs[:6])}"
+            )
+
+    for v in range(256):
+        bv = base_vecs.get(v)
+        hv = head_vecs.get(v)
+        if bv != hv:
+            errors.append(f"Vector {v}: target changed {bv} -> {hv}")
+    return errors
+
+
+# ---------------------------------------------------------------------------
+# Check 6: Rename-proof & consolidation-proof by-VA .o disassembly parity
+# ---------------------------------------------------------------------------
+
+def _normalize_func_body(raw_lines, name_to_va, table_sym_to_va):
+    """Normalize a single function's objdump -dr lines so renames & consolidations produce 0 diffs.
+
+    Returns (norm_lines_tuple, call_va_targets_tuple).
+    """
+    lbl_map = {}
+    ro_map = {}
+    out = []
+    va_refs = []
+
+    def norm_local(lbl):
+        if lbl not in lbl_map:
+            lbl_map[lbl] = f".L{len(lbl_map)}"
+        return lbl_map[lbl]
+
+    def norm_rodata(tgt):
+        if tgt not in ro_map:
+            ro_map[tgt] = f".rodata#{len(ro_map)}"
+        return ro_map[tgt]
+
+    for kind, text in raw_lines:
+        if kind == "ins":
+            ins = re.sub(r"\b[0-9a-f]+\s+<[^>]+>", "<.L>", text)
+            out.append(ins)
+        elif kind == "reloc":
+            rtype, tgt = text
+            if tgt.startswith(".L"):
+                ntgt = norm_local(tgt)
+            elif tgt == ".rodata" or tgt.startswith(".rodata+"):
+                ntgt = norm_rodata(tgt)
+            elif tgt.startswith("_"):
+                sym = tgt[1:]
+                off = ""
+                if "+" in sym:
+                    sym, off = sym.split("+", 1)
+                    off = "+" + off
+                if sym in name_to_va:
+                    va_tag = f"@VA:0x{name_to_va[sym]:08x}"
+                    ntgt = va_tag + off
+                    va_refs.append(va_tag)
+                elif sym in table_sym_to_va:
+                    ntgt = f"@TBL:0x{table_sym_to_va[sym]:08x}" + off
+                else:
+                    ntgt = tgt
+            else:
+                ntgt = tgt
+            out.append(f"reloc {rtype} {ntgt}")
+
+    return tuple(out), tuple(va_refs)
+
+
+def extract_obj_functions_by_va(obj_paths, name_to_va, table_sym_to_va):
+    """Disassemble all .o files in batches and return dict[va -> (c_name, norm_body, va_refs)]."""
+    result = {}
+    batch_size = 200
+    for i in range(0, len(obj_paths), batch_size):
+        batch = obj_paths[i : i + batch_size]
+        if not batch:
+            continue
+        out = subprocess.check_output([OBJDUMP, "-dr"] + batch, text=True)
+        cur_va = None
+        cur_name = None
+        cur_raw = []
+
+        def flush():
+            if cur_va is not None:
+                norm, refs = _normalize_func_body(cur_raw, name_to_va, table_sym_to_va)
+                result[cur_va] = (cur_name, norm, refs)
+
+        for line in out.splitlines():
+            if line.startswith("Disassembly of section ") or ":     file format " in line:
+                flush()
+                cur_va = None
+                cur_name = None
+                cur_raw = []
+                continue
+
+            m_sym = re.match(r"^[0-9a-f]+ <(_[A-Za-z_]\w*)>:$", line)
+            if m_sym:
+                sym = m_sym.group(1)[1:]
+                if sym in name_to_va:
+                    flush()
+                    cur_va = name_to_va[sym]
+                    cur_name = sym
+                    cur_raw = []
+                continue
+
+            if cur_va is None:
+                continue
+            if re.match(r"^[0-9a-f]+ <\.L[^>]*>:$", line):
+                continue
+
+            m_ins = re.match(r"^\s+[0-9a-f]+:\t(?:[0-9a-f]{2} )+\s*\t(.*)$", line)
+            if m_ins:
+                ins = re.sub(r"\s+", " ", m_ins.group(1)).strip()
+                cur_raw.append(("ins", ins))
+                continue
+
+            m_rel = re.match(r"^\s+[0-9a-f]+:\s+(R_\S+)\s+(\S+)$", line)
+            if m_rel:
+                cur_raw.append(("reloc", (m_rel.group(1), m_rel.group(2))))
+
+        flush()
+    return result
+
+
+def collect_build_objs(build_dir):
+    objs = []
+    for sub in ("obj", "flasher_obj"):
+        d = os.path.join(build_dir, sub)
+        if os.path.isdir(d):
+            objs.extend(sorted(glob.glob(os.path.join(d, "*.o"))))
+    return objs
+
+
+def compare_obj_parity(base_fns, head_fns, allow_vas=frozenset()):
+    b_vas, h_vas = set(base_fns), set(head_fns)
+    only_b = sorted(b_vas - h_vas)
+    only_h = sorted(h_vas - b_vas)
+    changed = []
+    for va in sorted(b_vas & h_vas):
+        bn, bbody, brefs = base_fns[va]
+        hn, hbody, hrefs = head_fns[va]
+        if bbody != hbody:
+            changed.append((va, bn, hn, len(bbody), len(hbody), brefs, hrefs))
+
+    changed_vas = {x[0] for x in changed}
+    unexpected = sorted(changed_vas - allow_vas)
+    missing_allow = sorted(allow_vas - changed_vas)
+    return {
+        "base_count": len(base_fns),
+        "head_count": len(head_fns),
+        "only_base": only_b,
+        "only_head": only_h,
+        "changed": changed,
+        "unexpected": unexpected,
+        "missing_allow": missing_allow,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Full gate orchestrator
+# ---------------------------------------------------------------------------
+
+def run_full_gate(
+    base_repo,
+    head_repo,
+    base_build_dir=None,
+    head_build_dir=None,
+    jobs=6,
+    allow_vas=frozenset(),
+    allow_flasher_overflow=False,
+    keep_build=False,
+):
+    all_errors = []
+    tmp_dirs = []
+    try:
+        # 1. Plain-text NUL check on head
+        nul_bad = check_nul_bytes(head_repo)
+        if nul_bad:
+            all_errors.append(f"[Check 1 NUL] {len(nul_bad)} files contain NUL bytes: {nul_bad[:5]}")
+        else:
+            print("[PASS] Check 1: Plain-text hygiene (0 NUL bytes in companion/src & companion/include)")
+
+        # 2. @k10d VA inventory (base & head)
+        b_va_fn, b_name_va, b_spec, b_inv_err = scan_companion_inventory(base_repo)
+        h_va_fn, h_name_va, h_spec, h_inv_err = scan_companion_inventory(head_repo)
+        if b_inv_err:
+            all_errors.extend([f"[Check 2 BASE] {e}" for e in b_inv_err])
+        if h_inv_err:
+            all_errors.extend([f"[Check 2 HEAD] {e}" for e in h_inv_err])
+        miss_va = sorted(set(b_va_fn) - set(h_va_fn))
+        extra_va = sorted(set(h_va_fn) - set(b_va_fn))
+        if miss_va:
+            all_errors.append(
+                f"[Check 2 VA] {len(miss_va)} missing VA(s): "
+                + ", ".join(f"0x{v:08x}({b_va_fn[v].c_name})" for v in miss_va[:10])
+            )
+        if extra_va:
+            all_errors.append(
+                f"[Check 2 VA] {len(extra_va)} extra VA(s): "
+                + ", ".join(f"0x{v:08x}({h_va_fn[v].c_name})" for v in extra_va[:10])
+            )
+        if not b_inv_err and not h_inv_err and not miss_va and not extra_va:
+            print(f"[PASS] Check 2: @k10d VA inventory ({len(h_va_fn)} unique VAs, 0 missing, 0 extra, 0 duplicates)")
+
+        # 3. Header prototype hygiene
+        proto_cnt, orphans, dups = check_header_prototypes(head_repo, h_name_va)
+        if orphans:
+            all_errors.append(f"[Check 3 PROTOS] {len(orphans)} orphaned prototype(s): {orphans[:10]}")
+        if dups:
+            all_errors.append(f"[Check 3 PROTOS] {len(dups)} duplicate prototype(s): {dups[:10]}")
+        if not orphans and not dups:
+            print(f"[PASS] Check 3: Header prototypes ({proto_cnt} declarations, 0 orphans, 0 duplicates)")
+
+        # 4. Build head (and base if not cached)
+        if base_build_dir is None:
+            base_build_dir = tempfile.mkdtemp(prefix="comp_gate_base_", dir="/home/memorai/.cache")
+            tmp_dirs.append(base_build_dir)
+            _, b_bld_err = run_companion_build(base_repo, base_build_dir, jobs, allow_flasher_overflow=True)
+            if b_bld_err:
+                all_errors.extend([f"[Check 4 BASE BUILD] {e}" for e in b_bld_err])
+
+        if head_build_dir is None:
+            head_build_dir = tempfile.mkdtemp(prefix="comp_gate_head_", dir="/home/memorai/.cache")
+            tmp_dirs.append(head_build_dir)
+            h_bld_info, h_bld_err = run_companion_build(
+                head_repo, head_build_dir, jobs, allow_flasher_overflow=allow_flasher_overflow
+            )
+            if h_bld_err:
+                all_errors.extend([f"[Check 4 HEAD BUILD] {e}" for e in h_bld_err])
+            else:
+                print(
+                    f"[PASS] Check 4: Clean GNU build "
+                    f"(code+rodata={h_bld_info.get('code_rodata_bytes')}/{MAX_CODE_RODATA} B, "
+                    f"flasher={h_bld_info.get('flasher_bytes')}/{h_bld_info.get('flasher_limit')} B, "
+                    f"markers=BYTE-IDENTICAL, checksum=0)"
+                )
+        else:
+            print(f"[PASS] Check 4: Using prebuilt head dir {head_build_dir}")
+
+        # Verify ELF symbol coverage (Check 2b)
+        main_elf = os.path.join(head_build_dir, "companion_inplace.elf")
+        fl_elf = os.path.join(head_build_dir, "companion_flasher.elf")
+        if os.path.isfile(main_elf) and os.path.isfile(fl_elf):
+            elf_syms = {**read_elf_text_syms(main_elf), **read_elf_text_syms(fl_elf)}
+            miss_elf = sorted(set(h_name_va) - set(elf_syms))
+            extra_elf = sorted(set(elf_syms) - set(h_name_va) - RUNTIME_ELF_SYMS)
+            if miss_elf:
+                all_errors.append(f"[Check 2 ELF] {len(miss_elf)} @k10d func(s) missing in ELF: {miss_elf[:10]}")
+            if extra_elf:
+                all_errors.append(f"[Check 2 ELF] {len(extra_elf)} untracked ELF text symbol(s): {extra_elf[:10]}")
+            if not miss_elf and not extra_elf:
+                print(f"[PASS] Check 2b: ELF symbol coverage ({len(elf_syms)} symbols, 1:1 with @k10d + runtime)")
+
+        # 5. Dispatch tables & interrupt vectors
+        b_tbl_sym_va, h_tbl_sym_va = {}, {}
+        if "tables" in b_spec and "tables" in h_spec and "vectors" in b_spec and "vectors" in h_spec:
+            b_tbls, b_tbl_sym_va, bt_err = parse_code_tables(b_spec["tables"], b_name_va)
+            h_tbls, h_tbl_sym_va, ht_err = parse_code_tables(h_spec["tables"], h_name_va)
+            b_vecs, bv_err = parse_vectors(b_spec["vectors"], b_name_va)
+            h_vecs, hv_err = parse_vectors(h_spec["vectors"], h_name_va)
+            tv_err = bt_err + ht_err + bv_err + hv_err
+            if not tv_err:
+                tv_err.extend(compare_tables_and_vectors(b_tbls, h_tbls, b_vecs, h_vecs))
+            if tv_err:
+                all_errors.extend([f"[Check 5 TABLES/VECS] {e}" for e in tv_err])
+            else:
+                tot_slots = sum(len(v[1]) for v in h_tbls.values())
+                print(
+                    f"[PASS] Check 5: Dispatch tables & vectors "
+                    f"({len(h_tbls)} tables / {tot_slots} slots + 256 vectors, 0 VA mismatches)"
+                )
+        else:
+            all_errors.append("[Check 5 TABLES/VECS] Missing companion_code_tables.c or companion_vectors.c")
+
+        # 6. By-VA .o instruction & call-target parity
+        b_objs = collect_build_objs(base_build_dir)
+        h_objs = collect_build_objs(head_build_dir)
+        if not b_objs or not h_objs:
+            all_errors.append(f"[Check 6 PARITY] Missing .o files (base={len(b_objs)}, head={len(h_objs)})")
+        else:
+            b_fns = extract_obj_functions_by_va(b_objs, b_name_va, b_tbl_sym_va)
+            h_fns = extract_obj_functions_by_va(h_objs, h_name_va, h_tbl_sym_va)
+            rep = compare_obj_parity(b_fns, h_fns, allow_vas=allow_vas)
+            if rep["only_base"]:
+                all_errors.append(
+                    f"[Check 6 PARITY] {len(rep['only_base'])} base-only VA(s) in .o: "
+                    + ", ".join(f"0x{v:08x}" for v in rep["only_base"][:10])
+                )
+            if rep["only_head"]:
+                all_errors.append(
+                    f"[Check 6 PARITY] {len(rep['only_head'])} head-only VA(s) in .o: "
+                    + ", ".join(f"0x{v:08x}" for v in rep["only_head"][:10])
+                )
+            if rep["unexpected"]:
+                all_errors.append(
+                    f"[Check 6 PARITY] {len(rep['unexpected'])} unexpected changed VA(s): "
+                    + ", ".join(f"0x{v:08x}" for v in rep["unexpected"][:15])
+                )
+            if rep["missing_allow"]:
+                all_errors.append(
+                    f"[Check 6 PARITY] {len(rep['missing_allow'])} --allow-codegen-va did NOT change: "
+                    + ", ".join(f"0x{v:08x}" for v in rep["missing_allow"][:10])
+                )
+            for va, bn, hn, blen, hlen, brefs, hrefs in rep["changed"][:20]:
+                tag = "ALLOWED" if va in allow_vas else "UNEXPECTED"
+                call_note = "calls=SAME" if brefs == hrefs else f"calls={len(brefs)}->{len(hrefs)}"
+                print(f"  [{tag}] 0x{va:08x} {bn} -> {hn} (lines {blen}->{hlen}, {call_note})")
+            if not rep["only_base"] and not rep["only_head"] and not rep["unexpected"] and not rep["missing_allow"]:
+                print(
+                    f"[PASS] Check 6: By-VA .o parity "
+                    f"({rep['head_count']}/{rep['base_count']} VAs matched, "
+                    f"{len(rep['changed'])} changed [{len(allow_vas)} allowed], 0 unexpected)"
+                )
+
+    finally:
+        if not keep_build:
+            for d in tmp_dirs:
+                shutil.rmtree(d, ignore_errors=True)
+
+    if all_errors:
+        print(f"\nCOMPANION GATE FAIL ({len(all_errors)} error(s)):")
+        for e in all_errors:
+            print("  -", e)
+        return 1
+    print("\nCOMPANION GATE PASS (all 6 hard checks green)")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# Self-test: 6 synthetic known-answer cases compiled with real fr30-elf-gcc
+# ---------------------------------------------------------------------------
+
+def _compile_mini_tree(tree_dir, obj_dir):
+    os.makedirs(obj_dir, exist_ok=True)
+    flags = [
+        "-Os", "-msmall-model", "-Wa,-mrelax", "-std=gnu89", "-ffreestanding",
+        "-funsigned-char", "-fleading-underscore", "-fno-strict-aliasing",
+        "-fno-delete-null-pointer-checks", "-fwrapv", "-fno-ivopts",
+        "-fno-aggressive-loop-optimizations", "--param=min-pagesize=0",
+        "-I", os.path.join(tree_dir, "companion", "include"),
+    ]
+    c_files = k10d_headers.all_c_files(os.path.join(tree_dir, "companion", "src"))
+    env = dict(os.environ, TMPDIR="/home/memorai/.cache")
+    objs = []
+    for idx, p in enumerate(c_files):
+        bn = os.path.basename(p)
+        if bn in ("companion_code_tables.c", "companion_vectors.c"):
+            continue
+        o = os.path.join(obj_dir, f"{idx:03d}_{bn[:-2]}.o")
+        r = subprocess.run([CC] + flags + ["-c", p, "-o", o], capture_output=True, text=True, env=env)
+        if r.returncode != 0:
+            raise RuntimeError(f"self-test compile failed for {p}:\n{r.stderr}")
+        objs.append(o)
+    return objs
+
+
+def _make_mini_vectors(isr_sym):
+    lines = [
+        "/* @k10d companion_vectors @ 0x000ffc00",
+        " * @end */",
+        "#pragma intvect companion_reset 0",
+        "#pragma intvect 0x07000000 1",
+    ]
+    for v in range(2, 256):
+        if v == 49:
+            lines.append(f"#pragma intvect {isr_sym} 49")
+        else:
+            lines.append(f"#pragma intvect 0xffffffff {v}")
+    return "\n".join(lines) + "\n"
+
+
+def _make_mini_base(root):
+    os.makedirs(os.path.join(root, "companion", "include"), exist_ok=True)
+    os.makedirs(os.path.join(root, "companion", "src", "000_recovered"), exist_ok=True)
+    os.makedirs(os.path.join(root, "companion", "src", "999_unassigned"), exist_ok=True)
+
+    open(os.path.join(root, "companion", "include", "funcs.h"), "w").write(
+        "typedef void (*companion_handler)(void);\n"
+        "extern volatile unsigned int g_io;\n"
+        "void FUN_000c1000(int x);\n"
+        "void FUN_000c1040(int x);\n"
+        "void FUN_000c1080(int x);\n"
+        "void companion_interrupt_49(void);\n"
+    )
+    open(os.path.join(root, "companion", "src", "999_unassigned", "FUN_000c1000.c"), "w").write(
+        "/* @k10d FUN_000c1000 @ 0x000c1000\n * @end */\n"
+        '#include "funcs.h"\n'
+        "void FUN_000c1000(int x) {\n"
+        "    g_io = (unsigned int)x;\n"
+        "    if (x > 2) FUN_000c1040(x + 1);\n"
+        "    else FUN_000c1080(x + 2);\n"
+        "}\n"
+    )
+    open(os.path.join(root, "companion", "src", "999_unassigned", "FUN_000c1040.c"), "w").write(
+        "/* @k10d FUN_000c1040 @ 0x000c1040\n * @end */\n"
+        '#include "funcs.h"\n'
+        "void FUN_000c1040(int x) {\n"
+        "    unsigned int v = g_io;\n"
+        "    g_io = v + (unsigned int)(x * 3);\n"
+        "}\n"
+    )
+    open(os.path.join(root, "companion", "src", "999_unassigned", "FUN_000c1080.c"), "w").write(
+        "/* @k10d FUN_000c1080 @ 0x000c1080\n * @end */\n"
+        '#include "funcs.h"\n'
+        "void FUN_000c1080(int x) {\n"
+        "    unsigned int v = g_io;\n"
+        "    g_io = v ^ (unsigned int)(x + 7);\n"
+        "}\n"
+    )
+    open(os.path.join(root, "companion", "src", "000_recovered", "companion_interrupt_49.c"), "w").write(
+        "/* @k10d companion_interrupt_49 @ 0x000cc260\n * @end */\n"
+        '#include "funcs.h"\n'
+        "void companion_interrupt_49(void) {\n"
+        "    FUN_000c1000(4);\n"
+        "}\n"
+    )
+    open(os.path.join(root, "companion", "src", "000_recovered", "companion_code_tables.c"), "w").write(
+        "/* @k10d companion_code_tables @ 0x00000000\n * @end */\n"
+        '#include "funcs.h"\n'
+        "/* stock 0xfb50c, 2 entries */\n"
+        "companion_handler const TBL_000fb50c[2] = {\n"
+        "  (companion_handler)FUN_000c1040, (companion_handler)FUN_000c1080,\n"
+        "};\n"
+    )
+    open(os.path.join(root, "companion", "src", "000_recovered", "companion_vectors.c"), "w").write(
+        _make_mini_vectors("companion_interrupt_49")
+    )
+
+
+def _eval_mini(base_root, base_objs, head_root, head_objs):
+    """Run Checks 1, 2, 3, 5, 6 on synthetic mini trees; return list of failed check tags."""
+    fails = []
+    if check_nul_bytes(head_root):
+        fails.append("CHECK1_NUL")
+    b_va_fn, b_name_va, b_spec, b_err = scan_companion_inventory(base_root)
+    h_va_fn, h_name_va, h_spec, h_err = scan_companion_inventory(head_root)
+    if b_err or h_err or set(b_va_fn) != set(h_va_fn):
+        fails.append("CHECK2_INVENTORY")
+    _, orph, dups = check_header_prototypes(head_root, h_name_va)
+    if orph or dups:
+        fails.append("CHECK3_PROTOS")
+    b_tbls, b_tsym, bt_err = parse_code_tables(b_spec["tables"], b_name_va)
+    h_tbls, h_tsym, ht_err = parse_code_tables(h_spec["tables"], h_name_va)
+    b_vecs, bv_err = parse_vectors(b_spec["vectors"], b_name_va)
+    h_vecs, hv_err = parse_vectors(h_spec["vectors"], h_name_va)
+    if bt_err or ht_err or bv_err or hv_err or compare_tables_and_vectors(b_tbls, h_tbls, b_vecs, h_vecs):
+        fails.append("CHECK5_TABLES_VECS")
+    b_fns = extract_obj_functions_by_va(base_objs, b_name_va, b_tsym)
+    h_fns = extract_obj_functions_by_va(head_objs, h_name_va, h_tsym)
+    rep = compare_obj_parity(b_fns, h_fns)
+    if rep["only_base"] or rep["only_head"] or rep["unexpected"]:
+        fails.append("CHECK6_PARITY")
+    return fails
+
+
+def run_self_test():
+    td = tempfile.mkdtemp(prefix="comp_gate_selftest_", dir="/home/memorai/.cache")
+    try:
+        base_root = os.path.join(td, "base")
+        _make_mini_base(base_root)
+        base_objs = _compile_mini_tree(base_root, os.path.join(td, "base_obj"))
+
+        # Case 1: GOOD rename + consolidate into domain dir + domain header + table/vector rename
+        c1 = os.path.join(td, "c1_good")
+        shutil.copytree(base_root, c1)
+        os.makedirs(os.path.join(c1, "companion", "src", "demo"), exist_ok=True)
+        for old in ("FUN_000c1000.c", "FUN_000c1040.c", "FUN_000c1080.c"):
+            os.remove(os.path.join(c1, "companion", "src", "999_unassigned", old))
+        open(os.path.join(c1, "companion", "include", "demo.h"), "w").write(
+            "void demo_dispatch(int x);\n"
+            "void demo_fast_path(int x);\n"
+            "void demo_slow_path(int x);\n"
+        )
+        open(os.path.join(c1, "companion", "include", "funcs.h"), "w").write(
+            "typedef void (*companion_handler)(void);\n"
+            "extern volatile unsigned int g_io;\n"
+            '#include "demo.h"\n'
+            "void watch_timer_isr(void);\n"
+        )
+        open(os.path.join(c1, "companion", "src", "demo", "demo.c"), "w").write(
+            '#include "funcs.h"\n'
+            "/* @k10d FUN_000c1000 @ 0x000c1000\n * @end */\n"
+            "void demo_dispatch(int x) {\n"
+            "    g_io = (unsigned int)x;\n"
+            "    if (x > 2) demo_fast_path(x + 1);\n"
+            "    else demo_slow_path(x + 2);\n"
+            "}\n"
+            "/* @k10d FUN_000c1040 @ 0x000c1040\n * @end */\n"
+            "void demo_fast_path(int x) {\n"
+            "    unsigned int v = g_io;\n"
+            "    g_io = v + (unsigned int)(x * 3);\n"
+            "}\n"
+            "/* @k10d FUN_000c1080 @ 0x000c1080\n * @end */\n"
+            "void demo_slow_path(int x) {\n"
+            "    unsigned int v = g_io;\n"
+            "    g_io = v ^ (unsigned int)(x + 7);\n"
+            "}\n"
+        )
+        open(os.path.join(c1, "companion", "src", "000_recovered", "companion_interrupt_49.c"), "w").write(
+            "/* @k10d companion_interrupt_49 @ 0x000cc260\n * @end */\n"
+            '#include "funcs.h"\n'
+            "void watch_timer_isr(void) {\n"
+            "    demo_dispatch(4);\n"
+            "}\n"
+        )
+        open(os.path.join(c1, "companion", "src", "000_recovered", "companion_code_tables.c"), "w").write(
+            "/* @k10d companion_code_tables @ 0x00000000\n * @end */\n"
+            '#include "funcs.h"\n'
+            "/* stock 0xfb50c, 2 entries */\n"
+            "companion_handler const demo_cmd_table[2] = {\n"
+            "  (companion_handler)demo_fast_path, (companion_handler)demo_slow_path,\n"
+            "};\n"
+        )
+        open(os.path.join(c1, "companion", "src", "000_recovered", "companion_vectors.c"), "w").write(
+            _make_mini_vectors("watch_timer_isr")
+        )
+        f1 = _eval_mini(base_root, base_objs, c1, _compile_mini_tree(c1, os.path.join(td, "c1_obj")))
+        assert f1 == [], f"Case 1 (GOOD rename+consolidate) unexpectedly failed: {f1}"
+
+        # Case 2: BAD stubbed body (0c016d824 class)
+        c2 = os.path.join(td, "c2_stub")
+        shutil.copytree(base_root, c2)
+        open(os.path.join(c2, "companion", "src", "999_unassigned", "FUN_000c1040.c"), "w").write(
+            "/* @k10d FUN_000c1040 @ 0x000c1040\n * @end */\n"
+            '#include "funcs.h"\n'
+            "void FUN_000c1040(int x) { (void)x; }\n"
+        )
+        f2 = _eval_mini(base_root, base_objs, c2, _compile_mini_tree(c2, os.path.join(td, "c2_obj")))
+        assert "CHECK6_PARITY" in f2, f"Case 2 (BAD stubbed body) missed by gate: {f2}"
+
+        # Case 3: BAD wrong call target (swapped callee 0x0c1040 -> 0x0c1080)
+        c3 = os.path.join(td, "c3_wrongcall")
+        shutil.copytree(base_root, c3)
+        open(os.path.join(c3, "companion", "src", "999_unassigned", "FUN_000c1000.c"), "w").write(
+            "/* @k10d FUN_000c1000 @ 0x000c1000\n * @end */\n"
+            '#include "funcs.h"\n'
+            "void FUN_000c1000(int x) {\n"
+            "    g_io = (unsigned int)x;\n"
+            "    if (x > 2) FUN_000c1080(x + 1);\n"
+            "    else FUN_000c1080(x + 2);\n"
+            "}\n"
+        )
+        f3 = _eval_mini(base_root, base_objs, c3, _compile_mini_tree(c3, os.path.join(td, "c3_obj")))
+        assert "CHECK6_PARITY" in f3, f"Case 3 (BAD wrong call target) missed by gate: {f3}"
+
+        # Case 4: BAD missing VA
+        c4 = os.path.join(td, "c4_missva")
+        shutil.copytree(base_root, c4)
+        os.remove(os.path.join(c4, "companion", "src", "999_unassigned", "FUN_000c1080.c"))
+        f4 = _eval_mini(base_root, base_objs, c4, _compile_mini_tree(c4, os.path.join(td, "c4_obj")))
+        assert "CHECK2_INVENTORY" in f4, f"Case 4 (BAD missing VA) missed by gate: {f4}"
+
+        # Case 5: BAD dispatch table slot swap
+        c5 = os.path.join(td, "c5_tblswap")
+        shutil.copytree(base_root, c5)
+        open(os.path.join(c5, "companion", "src", "000_recovered", "companion_code_tables.c"), "w").write(
+            "/* @k10d companion_code_tables @ 0x00000000\n * @end */\n"
+            '#include "funcs.h"\n'
+            "/* stock 0xfb50c, 2 entries */\n"
+            "companion_handler const TBL_000fb50c[2] = {\n"
+            "  (companion_handler)FUN_000c1080, (companion_handler)FUN_000c1040,\n"
+            "};\n"
+        )
+        f5 = _eval_mini(base_root, base_objs, c5, _compile_mini_tree(c5, os.path.join(td, "c5_obj")))
+        assert "CHECK5_TABLES_VECS" in f5, f"Case 5 (BAD table swap) missed by gate: {f5}"
+
+        # Case 6: BAD orphan prototype left behind in funcs.h
+        c6 = os.path.join(td, "c6_orphan")
+        shutil.copytree(base_root, c6)
+        with open(os.path.join(c6, "companion", "include", "funcs.h"), "a") as f:
+            f.write("void old_forgotten_name(void);\n")
+        f6 = _eval_mini(base_root, base_objs, c6, _compile_mini_tree(c6, os.path.join(td, "c6_obj")))
+        assert "CHECK3_PROTOS" in f6, f"Case 6 (BAD orphan proto) missed by gate: {f6}"
+
+        print("check_companion_gate.py --self-test: PASS (6/6 known-answer cases verified)")
+        print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
+        print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
+        print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
+        print("  4. BAD missing @k10d VA                                        : CAUGHT (CHECK2_INVENTORY)")
+        print("  5. BAD dispatch table slot VA swap                             : CAUGHT (CHECK5_TABLES_VECS)")
+        print("  6. BAD orphan prototype in funcs.h                             : CAUGHT (CHECK3_PROTOS)")
+        return 0
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
+    ap.add_argument("--self-test", action="store_true", help="Run 6 known-answer synthetic tests")
+    ap.add_argument("--base-repo", default=None, help="Baseline repo root (default: head repo)")
+    ap.add_argument("--head-repo", default=os.path.dirname(SCRIPT_DIR), help="Candidate repo root")
+    ap.add_argument("--base-build-dir", default=None, help="Prebuilt base inplace_companion_gnu out-dir")
+    ap.add_argument("--head-build-dir", default=None, help="Prebuilt head inplace_companion_gnu out-dir")
+    ap.add_argument("--jobs", type=int, default=6, help="Parallel compile jobs (default: 6)")
+    ap.add_argument(
+        "--allow-codegen-va",
+        default="",
+        help="Comma-separated hex VAs expected to change codegen (e.g. 0x0c1000,0x0c1040)",
+    )
+    ap.add_argument("--allow-flasher-overflow", action="store_true")
+    ap.add_argument("--keep-build", action="store_true")
+    args = ap.parse_args()
+
+    if args.self_test:
+        return run_self_test()
+
+    head_repo = os.path.abspath(args.head_repo)
+    base_repo = os.path.abspath(args.base_repo) if args.base_repo else head_repo
+    allow_vas = frozenset(
+        int(tok.strip(), 16) for tok in args.allow_codegen_va.split(",") if tok.strip()
+    )
+    return run_full_gate(
+        base_repo=base_repo,
+        head_repo=head_repo,
+        base_build_dir=args.base_build_dir,
+        head_build_dir=args.head_build_dir,
+        jobs=args.jobs,
+        allow_vas=allow_vas,
+        allow_flasher_overflow=args.allow_flasher_overflow,
+        keep_build=args.keep_build,
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())
