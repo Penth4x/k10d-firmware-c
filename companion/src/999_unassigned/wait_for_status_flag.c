@@ -50,7 +50,7 @@ void wait_for_status_flag(void)
       }
       IO16(0x3c1f8) = IO16(0x3c1f8) + -1;
       if (IO16(0x3c1f8) == 0) {
-        FUN_000ed66c();
+        me_set_f_b3();
         IO8(0x3c1e7) = IO8(0x3c1e7) | 0x24;
         __EI();
       }

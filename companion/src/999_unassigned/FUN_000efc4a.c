@@ -13,7 +13,7 @@ void FUN_000efc4a(void)
 {
   byte bVar1;
   
-  FUN_000ed66c();
+  me_set_f_b3();
   IO16(0x14e) = 0xc00;
   IO16(0x14a) = (ushort)IO8(0x3f3e2);
   IO16(0x14c) = (ushort)IO8(0x3f3e3);

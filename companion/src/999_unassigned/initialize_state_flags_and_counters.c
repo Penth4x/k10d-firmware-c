@@ -7,7 +7,7 @@
  *   The function performs a series of conditional updates to global variables in the
  *   0x0003c000-0x0003c220 range. It clears specific bits in DAT_00000002 and DAT_0003c1e7,
  *   sets DAT_0003c1f4 to 0 or 0xff, and initializes counters like _DAT_0003c1f8 to 5000. It
- *   calls several unknown functions (FUN_000d5642, FUN_000ed7b6, etc.) depending on the
+ *   calls several unknown functions (FUN_000d5642, me_write_3c207, etc.) depending on the
  *   state of bits in DAT_0003c214, DAT_0003c1ed, and DAT_0003c003. The specific hardware or
  *   subsystem context is not determinable from the pseudocode alone.
  * @end */
@@ -29,7 +29,7 @@ void initialize_state_flags_and_counters(void)
     FUN_000d5642(0x14);
   }
   if ((BITS8(0x3c1ed).b7 == 0)) {
-    FUN_000ed7b6();
+    me_write_3c207();
     call_subroutine_with_100();
   }
   if ((BITS8(0x3c214).b0 == 0)) {
@@ -39,7 +39,7 @@ void initialize_state_flags_and_counters(void)
   IO16(0x3c1f8) = 5000;
   IO16(0x3c1fa) = 0;
   IO8(0x3c200) = 0;
-  set_three_byte_flags_000ecda8();
+  me_write_4e_1();
   if ((BITS8(0x3c003).b7 == 0)) {
     IO8(0x3c1f4) = 0xff;
     IO8(0x3c1e7) = IO8(0x3c1e7) & 0xf9;

@@ -4,7 +4,7 @@
  *   Computes a value via divide_two_integers, adds 0x1a or 0x40 based on flag bits, and
  *   clears bit 3 of DAT_0003c1ea.
  * summary:
- *   Calls FUN_000ed66c, then stores divide_two_integers(_DAT_0003c1e8,5) into
+ *   Calls me_set_f_b3, then stores divide_two_integers(_DAT_0003c1e8,5) into
  *   _DAT_0003c1f2. Adds 0x1a if DAT_0003c447 or DAT_0003c44a is 1 or bit 5 of DAT_0003c4d0
  *   is set, otherwise adds 0x40. Calls write_masked_field_and_call_two_routines(0xf,0) and
  *   clears bit 3 of DAT_0003c1ea.
@@ -19,7 +19,7 @@
 void adjust_value_by_flag_bits(void)
 
 {
-  FUN_000ed66c();
+  me_set_f_b3();
   IO16(0x3c1f2) = divide_two_integers(IO16(0x3c1e8),5);
   if (((IO8(0x3c447) == '\x01') || (IO8(0x3c44a) == '\x01')) || ((BITS8(0x3c4d0).b5 != 0))) {
     IO16(0x3c1f2) = IO16(0x3c1f2) + 0x1a;

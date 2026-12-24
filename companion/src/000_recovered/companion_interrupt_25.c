@@ -19,7 +19,7 @@ __interrupt void companion_interrupt_25(void)
     IO16(0x50) = 0x7d0;
     IO16(0x56) = 0x41a;
     BITS8(0x57).b0 = 1;
-    set_three_byte_flags_000ecde4();
+    me_write_4e_2();
     update_status_flags_and_counters_000de274(0x3e8);
   }
 }

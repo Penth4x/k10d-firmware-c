@@ -4,9 +4,9 @@
  *   Increments a global counter, calls specific functions at thresholds 5, 10, 15, and 20,
  *   and toggles bits in several global variables.
  * summary:
- *   The function increments _DAT_0003c1e8 and invokes clear_bit1_of_dat_00000005,
- *   FUN_000ed66c, or clear_bit2_of_dat_00000005 when the counter reaches 5, 10, or 15
- *   respectively. At 20, it resets the counter to 0 and calls FUN_000ed66c. It then
+ *   The function increments _DAT_0003c1e8 and invokes me_write_5_2,
+ *   me_set_f_b3, or me_write_5_1 when the counter reaches 5, 10, or 15
+ *   respectively. At 20, it resets the counter to 0 and calls me_set_f_b3. It then
  *   manipulates bits in bRam00000000 and several DAT_0000000x globals, calling
  *   busy_wait_on_mode_flag(0x1ef) twice during the process.
  * @end */
@@ -24,17 +24,17 @@ void increment_counter_and_toggle_flags(void)
   
   IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
   if (IO16(0x3c1e8) == 5) {
-    clear_bit1_of_dat_00000005();
+    me_write_5_2();
   }
   if (IO16(0x3c1e8) == 10) {
-    FUN_000ed66c();
+    me_set_f_b3();
   }
   if (IO16(0x3c1e8) == 0xf) {
-    clear_bit2_of_dat_00000005();
+    me_write_5_1();
   }
   if (IO16(0x3c1e8) == 0x14) {
     IO16(0x3c1e8) = 0;
-    FUN_000ed66c();
+    me_set_f_b3();
   }
   BITS8(0x0).b7 = 0;
   IO8(0x1) = 0;

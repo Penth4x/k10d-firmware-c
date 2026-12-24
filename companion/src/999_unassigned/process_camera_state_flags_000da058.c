@@ -7,7 +7,7 @@
  *   The function clears bit 1 of DAT_0003c184 and copies several bytes from
  *   DAT_0003c564-0x0003c566 and DAT_0003c48a into DAT_0003c6f8-0x0003c6fc. It then checks a
  *   combination of flags in DAT_0003c396, DAT_0003f3e1, and DAT_0003c193 to conditionally
- *   call set_two_byte_state_pair_000ecd6c and initialize_state_block. Later, it checks
+ *   call me_write_d7 and initialize_state_block. Later, it checks
  *   DAT_0003c036 and DAT_0003c493 to potentially clear bit 6 of DAT_00000006 and call
  *   FUN_000db280. Finally, it sets bit 7 of DAT_0003c588, calls clear_dat_0003c180_block
  *   and FUN_000c209e, clears bit 7, and conditionally calls busy_wait_on_mode_flag,
@@ -39,7 +39,7 @@ void process_camera_state_flags_000da058(void)
     IO8(0xd7) = 0x13;
     uVar2 = IO16(0xd4);
     IO32(0x3c268) = (uint)uVar2 << 2;
-    set_two_byte_state_pair_000ecd6c();
+    me_write_d7();
     initialize_state_block(IO32(0x3c268));
   }
   dispatch_mode_transition_sequence();
@@ -47,8 +47,8 @@ void process_camera_state_flags_000da058(void)
     IO8(0xd7) = 0x13;
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
-    set_three_byte_flags_000ecde4();
-    set_two_byte_state_pair_000ecd6c();
+    me_write_4e_2();
+    me_write_d7();
     initialize_state_block(IO32(0x3c27c));
   }
   if (((BITS8(0x3c036).b0 == 0)) && ((IO8(0x3c493) == '\t' || (IO8(0x3c493) == '\x15')))) {
@@ -58,7 +58,7 @@ void process_camera_state_flags_000da058(void)
       IO8(0xd7) = 0x13;
       uVar2 = IO16(0xd4);
       IO32(0x3c27c) = (uint)uVar2 << 2;
-      set_two_byte_state_pair_000ecd6c();
+      me_write_d7();
       initialize_state_block(IO32(0x3c27c));
     }
     clamp_and_load_table_value();
@@ -66,8 +66,8 @@ void process_camera_state_flags_000da058(void)
       IO8(0xd7) = 0x13;
       uVar2 = IO16(0xd4);
       IO32(0x3c27c) = (uint)uVar2 << 2;
-      set_two_byte_state_pair_000ecd6c();
-      set_three_byte_flags_000ecde4();
+      me_write_d7();
+      me_write_4e_2();
       initialize_state_block(IO32(0x3c27c));
       IO16(0x3c1e8) = 0;
       do {
@@ -76,7 +76,7 @@ void process_camera_state_flags_000da058(void)
           bVar1 = IO8(0x4f);
           IO8(0x4f) = bVar1 & 0xfb;
           if (IO16(0x3c1e8) == 0xe) {
-            set_two_byte_state_pair_000ecd6c();
+            me_write_d7();
           }
           initialize_state_block(1000);
           IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
@@ -105,7 +105,7 @@ void process_camera_state_flags_000da058(void)
       IO8(0xd7) = 0x13;
       uVar2 = IO16(0xd4);
       IO32(0x3c27c) = (uint)uVar2 << 2;
-      set_two_byte_state_pair_000ecd6c();
+      me_write_d7();
       initialize_state_block(IO32(0x3c27c));
     }
     busy_wait_on_mode_flag(1000);
@@ -113,7 +113,7 @@ void process_camera_state_flags_000da058(void)
       IO8(0xd7) = 0x13;
       uVar2 = IO16(0xd4);
       IO32(0x3c27c) = (uint)uVar2 << 2;
-      set_two_byte_state_pair_000ecd6c();
+      me_write_d7();
       initialize_state_block(IO32(0x3c27c));
     }
     switch(IO8(0x3c492)) {

@@ -131,7 +131,7 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
         IO8(0xdb) = 0x13;
         uVar5 = IO16(0xd8);
         IO32(0x3c264) = (uint)uVar5 << 2;
-        set_two_byte_state_pair_000ecd94();
+        me_write_db();
         initialize_state_block(IO32(0x3c264));
       }
       else {

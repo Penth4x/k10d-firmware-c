@@ -48,7 +48,7 @@ void configure_state_and_dispatch(void)
     IO8(0xd7) = 0x13;
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
-    set_two_byte_state_pair_000ecd6c();
+    me_write_d7();
     initialize_state_block(IO32(0x3c27c));
   }
   else {
@@ -63,7 +63,7 @@ void configure_state_and_dispatch(void)
     IO8(0xd7) = 0x13;
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
-    set_two_byte_state_pair_000ecd6c();
+    me_write_d7();
     initialize_state_block(IO32(0x3c27c));
   }
   else {
@@ -78,7 +78,7 @@ void configure_state_and_dispatch(void)
     IO8(0xd7) = 0x13;
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
-    set_two_byte_state_pair_000ecd6c();
+    me_write_d7();
     initialize_state_block(IO32(0x3c27c));
   }
   else {

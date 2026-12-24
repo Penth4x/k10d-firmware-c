@@ -51,11 +51,11 @@ void dispatch_on_state_variable(void)
     IO8(0x3c1ed) = IO8(0x3c1ed) | 0x40;
     run_state_machine_sequence();
     IO8(0x3c1ed) = IO8(0x3c1ed) & 0xbf;
-    clear_bit_in_dat_0003c00b();
+    me_read_3c00b_2();
     break;
   case 9:
     IO8(0x3c1ea) = IO8(0x3c1ea) | 2;
-    FUN_000ecc26();
+    me_set_3c4bf_b3();
     IO8(0x3c1ea) = IO8(0x3c1ea) & 0xfd;
   }
   return;

@@ -13,6 +13,6 @@ __interrupt void companion_interrupt_48(void)
   IO16(0xc8) = 0x7d0;
   IO16(0xce) = 0x41a;
   BITS8(0xcf).b0 = 1;
-  set_three_byte_flags_000ecde4();
+  me_write_4e_2();
   update_status_flags_and_counters_000de274(0x3e8);
 }

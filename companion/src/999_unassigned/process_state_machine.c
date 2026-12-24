@@ -24,10 +24,10 @@ void process_state_machine(void)
     switch(IO8(0x3c1fe)) {
     case 0:
       if ((IO8(0x3f3de) == '\0') || ((IO8(0x3c1ea) & 0x20) != 0)) {
-        clear_bit2_of_dat_00000005();
+        me_write_5_1();
       }
       else {
-        FUN_000ed66c();
+        me_set_f_b3();
         set_flag_bits_and_copy_globals();
         IO16(0x3c1fc) = 0;
       }

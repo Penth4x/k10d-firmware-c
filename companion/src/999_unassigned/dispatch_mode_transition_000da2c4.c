@@ -6,7 +6,7 @@
  *   The function evaluates a combination of flags in DAT_0003c589 and DAT_0003c58b. If the
  *   conditions are met, it switches on DAT_0003c492 to call FUN_000dabe6 for specific mode
  *   values. For a subset of modes, it performs a sequence of operations involving
- *   set_three_byte_flags_000ecde4, update_status_flags_and_counters_000de274, and a polling
+ *   me_write_4e_2, update_status_flags_and_counters_000de274, and a polling
  *   loop on DAT_0000004f. It concludes by calling set_flag_bits_and_clear_counters
  *   unconditionally.
  * @end */
@@ -44,7 +44,7 @@ void dispatch_mode_transition_000da2c4(void)
         IO8(0xdb) = 0x11;
         uVar3 = IO16(0xd8);
         IO32(0x3c270) = (uint)uVar3;
-        set_three_byte_flags_000ecde4();
+        me_write_4e_2();
         update_status_flags_and_counters_000de274(IO32(0x3c270));
         bVar2 = IO8(0x4f);
         while ((bVar2 & 4) == 0) {

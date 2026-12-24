@@ -6,7 +6,7 @@
  * summary:
  *   Checks three global flag bits (DAT_0003c396 bit 4, DAT_0003f3e1 bit 6, DAT_0000004f bit
  *   2). If the first two are clear and the third is set, it clears bit 2 of DAT_0000004f.
- *   Then it branches on param_1: 1 calls set_two_byte_state_pair_000ecd94, 2 calls
+ *   Then it branches on param_1: 1 calls me_write_db, 2 calls
  *   update_global_state_flags(2000), 3 calls update_global_state_flags(3000), otherwise
  *   calls update_global_state_flags(1000). The callees are unnamed, so the specific action
  *   (likely a delay or timer) is inferred from the integer arguments but not confirmed.
@@ -26,7 +26,7 @@ void dispatch_delayed_action(int param_1)
     bVar1 = IO8(0x4f);
     IO8(0x4f) = bVar1 & 0xfb;
     if (param_1 == 1) {
-      set_two_byte_state_pair_000ecd94();
+      me_write_db();
     }
     if (param_1 == 2) {
       update_global_state_flags(2000);

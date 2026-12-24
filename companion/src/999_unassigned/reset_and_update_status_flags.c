@@ -10,7 +10,7 @@
  *   rotate_low_nibble_of_dat_0003c217_000dadbc, copying the result from DAT_0003c217 into
  *   the cleared status bytes. A conditional block checks bits in DAT_0003c396,
  *   DAT_0003f3e1, and DAT_0003c1ed to decide whether to call
- *   set_two_byte_state_pair_000ecd6c and initialize_state_block or just
+ *   me_write_d7 and initialize_state_block or just
  *   rotate_low_nibble_of_dat_0003c217_000dad9a. Finally, it sets bits in DAT_0003c588 and
  *   DAT_0003c589 if specific conditions on the copied status bytes are met.
  * @end */
@@ -56,7 +56,7 @@ void reset_and_update_status_flags(void)
     IO8(0xd7) = 0x13;
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
-    set_two_byte_state_pair_000ecd6c();
+    me_write_d7();
     initialize_state_block(IO32(0x3c27c));
   }
   else {
@@ -73,7 +73,7 @@ void reset_and_update_status_flags(void)
     IO8(0xd7) = 0x13;
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
-    set_two_byte_state_pair_000ecd6c();
+    me_write_d7();
     initialize_state_block(IO32(0x3c27c));
   }
   else {

@@ -7,7 +7,7 @@
  *   The function first calls poll_status_bit_sequence unconditionally. It then checks the
  *   global _DAT_0003c21e: if it is less than 4, it calls dispatch_on_state_index_000e8db2;
  *   if it is between 4 and 7, it calls dispatch_state_machine_000e8df4; and if it equals
- *   0xc (12), it calls FUN_000ed71e. The specific roles of the callees and the global
+ *   0xc (12), it calls me_write_f_2. The specific roles of the callees and the global
  *   variable are unknown, so the function acts as a simple state-based dispatcher.
  * @end */
 #include "frv_intrinsics.h"
@@ -28,7 +28,7 @@ void dispatch_on_state_value_000e8d7c(void)
     dispatch_state_machine_000e8df4();
   }
   if (IO16(0x3c21e) == 0xc) {
-    FUN_000ed71e();
+    me_write_f_2();
   }
   return;
 }

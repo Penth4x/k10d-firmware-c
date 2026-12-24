@@ -30,7 +30,7 @@ void FUN_000d73f2(void)
   write_byte_to_ram_and_call_two_routines(0xc,IO8(0x3c00d));
   if ((IO8(0x3f3e1) & 0x10) != 0) {
     write_masked_field_and_call_two_routines(0xf,4);
-    FUN_000ed8b8();
+    me_read_3c00b_1();
   }
   IO8(0xd7) = 0x19;
   IO16(0xd4) = 0;
@@ -52,7 +52,7 @@ void FUN_000d73f2(void)
   IO16(0x3c2ca) = 0xffff;
 LAB_000d74de:
   if ((IO8(0x3f3e1) & 0x10) != 0) {
-    clear_bit_in_dat_0003c00b();
+    me_read_3c00b_2();
   }
   call_e31d6_with_0x1b_and_low_nibble();
   return;

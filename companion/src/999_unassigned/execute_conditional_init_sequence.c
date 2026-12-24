@@ -7,7 +7,7 @@
  *   Checks bit 0 of DAT_0003c066, ensures bit 1 is clear, and verifies bit 5 of
  *   DAT_0003c395 is clear. If conditions are met, sets DAT_0003c085 to 3 and calls a series
  *   of functions (FUN_000d602c through call_d5afc_with_0x59) with conditional branches
- *   based on DAT_0003c1ed and DAT_0003c391. Finally calls set_two_byte_state_pair_000ecd94
+ *   based on DAT_0003c1ed and DAT_0003c391. Finally calls me_write_db
  *   and busy_wait_on_mode_flag(200), then resets DAT_0003c085 to 0.
  * @end */
 #include "frv_intrinsics.h"
@@ -38,7 +38,7 @@ void execute_conditional_init_sequence(void)
       call_d5afc_with_0x51();
     }
     FUN_000d6018();
-    set_two_byte_state_pair_000ecd94();
+    me_write_db();
     busy_wait_on_mode_flag(200);
   }
   IO8(0x3c085) = 0;

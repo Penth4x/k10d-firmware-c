@@ -20,16 +20,16 @@ void dispatch_state_machine_000e8df4(void)
 
 {
   if (IO16(0x3c21e) == 4) {
-    FUN_000ed6c8();
+    me_write_f_1();
   }
   else if (IO16(0x3c21e) == 5) {
-    clear_bit_5_of_dat_00000005();
+    me_write_5_3();
   }
   else if (IO16(0x3c21e) == 6) {
-    clear_bit3_of_dat_00000005();
+    me_write_5_4();
   }
   else if (IO16(0x3c21e) == 7) {
-    FUN_000ed70a();
+    me_write_5_5();
   }
   else if (IO16(0x3c21e) == 8) {
     IO16(0x3c21e) = check_and_run_two_routines(IO16(0x3c21a),8);

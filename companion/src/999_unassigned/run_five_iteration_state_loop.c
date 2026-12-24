@@ -38,7 +38,7 @@ void run_five_iteration_state_loop(void)
   IO16(0xea) = 0x7a12;
   IO16(0xec) = 1;
   IO8(0xdb) = 0xb;
-  set_three_byte_flags_000ecde4();
+  me_write_4e_2();
   do {
     if (((BITS8(0x3c02f).b3 == 0)) && ((BITS8(0x3c003).b4 != 0))) {
       write_two_bit_field_to_dat_0003c008((IO8(0x3c028) & 1) << 1);

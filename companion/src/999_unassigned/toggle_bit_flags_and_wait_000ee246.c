@@ -7,10 +7,10 @@
  *   The function saves the values of several global variables (DAT_00000004-0000000c,
  *   DAT_00000401-0000042c) to local variables. It then modifies these globals by clearing
  *   or setting specific bits (e.g., DAT_00000401 & 0xbf, DAT_00000403 | 0xfc). It calls
- *   clear_bit_5_of_dat_00000005, then loops calling increment_counter_and_update_registers
+ *   me_write_5_3, then loops calling increment_counter_and_update_registers
  *   five times. It sets a bit in DAT_0000000a, waits in a loop calling
  *   increment_counter_and_update_registers until bit 2 of DAT_00000005 is set, then waits
- *   until it is cleared. Finally, it calls FUN_000ed6c8 and restores all saved global
+ *   until it is cleared. Finally, it calls me_write_f_1 and restores all saved global
  *   values.
  * @end */
 #include "frv_intrinsics.h"
@@ -79,7 +79,7 @@ void toggle_bit_flags_and_wait_000ee246(void)
   BITS8(0x404).b3 = 1;
   BITS8(0xb).b1 = 1;
   IO16(0x3c1e8) = 0;
-  clear_bit_5_of_dat_00000005();
+  me_write_5_3();
   bVar17 = 0;
   do {
     increment_counter_and_update_registers();
@@ -97,7 +97,7 @@ void toggle_bit_flags_and_wait_000ee246(void)
     bVar17 = IO8(0x5);
   }
   BITS8(0xa).b7 = 0;
-  FUN_000ed6c8();
+  me_write_f_1();
   bVar17 = IO8(0xb);
   IO8(0xb) = bVar17 & 0xfd;
   IO8(0x401) = uVar8;

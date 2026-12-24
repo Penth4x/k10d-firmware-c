@@ -5,10 +5,10 @@
  *   and call helper functions.
  * summary:
  *   The function reads the byte at DAT_0003c3f8 and executes one of three code paths. If
- *   the value is 0, it calls clear_bit_in_dat_0003c00b, modifies several global flags
+ *   the value is 0, it calls me_read_3c00b_2, modifies several global flags
  *   (clearing/setting bits in DAT_0003c00c, DAT_0000000b, DAT_00000424, DAT_00000404,
  *   DAT_00000004), and calls write_masked_field_and_call_two_routines and
- *   check_flag_and_call_helper_000e7944. If the value is 1, it calls FUN_000ed8b8. If the
+ *   check_flag_and_call_helper_000e7944. If the value is 1, it calls me_read_3c00b_1. If the
  *   value is 2, it sets bit 6 of DAT_0003c00c and calls
  *   write_masked_field_and_call_two_routines. The specific roles of the globals and callees
  *   are not determinable from the provided context.
@@ -24,7 +24,7 @@ void dispatch_on_byte_flag_000d77c2(void)
   byte bVar1;
   
   if (IO8(0x3c3f8) == '\0') {
-    clear_bit_in_dat_0003c00b();
+    me_read_3c00b_2();
     BITS8(0x3c00c).b6 = 0;
     write_masked_field_and_call_two_routines(0x1b,IO8(0x3c00c));
     BITS8(0xb).b1 = 0;
@@ -38,7 +38,7 @@ void dispatch_on_byte_flag_000d77c2(void)
     check_flag_and_call_helper_000e7944();
   }
   else if (IO8(0x3c3f8) == '\x01') {
-    FUN_000ed8b8();
+    me_read_3c00b_1();
   }
   else if (IO8(0x3c3f8) == '\x02') {
     BITS8(0x3c00c).b6 = 1;

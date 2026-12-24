@@ -54,10 +54,10 @@ void decrement_timer_and_update_state(void)
   if (IO16(0x3c1fc) == 0) {
     if (IO8(0x3c1fe) == '\x02') {
       if (IO8(0x3f3da) == '\0') {
-        clear_bit2_of_dat_00000005();
+        me_write_5_1();
       }
       else {
-        FUN_000ed66c();
+        me_set_f_b3();
         copy_two_globals_and_set_flag();
         IO16(0x3c1fc) = 0;
       }

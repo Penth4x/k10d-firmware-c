@@ -27,7 +27,7 @@ short run_state_machine_sequence(void)
   short sStack_1a;
   
   sStack_1a = 0;
-  FUN_000ed7b6();
+  me_write_3c207();
   copy_and_mask_four_bytes();
   IO8(0x3c1ed) = IO8(0x3c1ed) & 0xfc | 0x80;
   IO8(0x3c1ea) = IO8(0x3c1ea) & 99;
@@ -49,7 +49,7 @@ short run_state_machine_sequence(void)
       BITS8(0xa).b7 = 1;
       if (((IO8(0x3c396) & 0x10) == 0) && ((BITS8(0x3f3e1).b6 == 0))) {
         write_three_bytes_to_low_memory();
-        set_two_byte_state_pair_000ecd94();
+        me_write_db();
         if ((BITS8(0x3c003).b4 != 0)) {
           IO8(0xd7) = 0x13;
           IO16(0x3c262) = IO16(0xd4);
@@ -76,7 +76,7 @@ short run_state_machine_sequence(void)
            (bVar1 = IO8(0x57), (bVar1 & 4) != 0)) {
           bVar1 = IO8(0x57);
           IO8(0x57) = bVar1 & 0xfb;
-          set_two_byte_state_pair_000ecd94();
+          me_write_db();
           initialize_state_block(1000);
         }
         bVar1 = IO8(0x5);
@@ -88,7 +88,7 @@ short run_state_machine_sequence(void)
     do {
       FUN_000d5642(1);
       if ((IO8(0x3c396) & 0x10) == 0) {
-        set_two_byte_state_pair_000ecd94();
+        me_write_db();
         initialize_state_block(1000);
       }
       uVar4 = uVar4 + 1;
@@ -103,10 +103,10 @@ short run_state_machine_sequence(void)
     }
     if ((IO8(0x3c447) == '\x03') || (IO8(0x3c447) == '\x05')) {
       BITS8(0x3c1ed).b4 = 1;
-      update_flag_bit_from_state_000ec6e2();
+      me_write_3c1eb();
     }
     else {
-      dispatch_on_state_flags_000ec0d6();
+      me_write_3c46d();
     }
     bVar1 = IO8(0x1);
     if (((bVar1 & 4) == 0) && (((BITS8(0x3c000).b3 != 0) || ((BITS8(0x3c391).b2 != 0))))) {
@@ -122,16 +122,16 @@ short run_state_machine_sequence(void)
         run_timed_polling_loop();
       }
       else {
-        FUN_000ecd00();
+        me_write_3c1e2();
         FUN_000d5642(100);
-        set_three_byte_flags_000ecde4();
+        me_write_4e_2();
       }
       if ((BITS8(0x3c1e7).b4 == 0)) {
         iVar3 = poll_status_flag_with_timeout();
         if (iVar3 == 0) {
           IO8(0x3c1eb) = IO8(0x3c1eb) & 0x7f;
           if ((BITS8(0x3c1ed).b4 != 0)) {
-            dispatch_on_state_flags_000ec0d6();
+            me_write_3c46d();
             dispatch_event_by_code_000da3b8();
           }
           bVar1 = IO8(0x1);
@@ -183,7 +183,7 @@ short run_state_machine_sequence(void)
                 bVar1 = IO8(0x4f);
               }
               BITS8(0x4f).b2 = 0;
-              set_three_byte_flags_000ecde4();
+              me_write_4e_2();
               set_two_byte_state_flags();
               update_status_flags_and_counters_000de274(1000);
               IO16(0x3c1e8) = 0;
@@ -255,7 +255,7 @@ short run_state_machine_sequence(void)
         }
         else {
           IO8(0x3c1eb) = IO8(0x3c1eb) | 0x80;
-          FUN_000ec670();
+          me_set_2_b1();
           sStack_1a = 2;
         }
         if (((sStack_1a == 0) && ((BITS8(0x3f3e1).b7 == 0))) && ((BITS8(0x3c066).b1 == 0))) {
@@ -267,7 +267,7 @@ short run_state_machine_sequence(void)
             }
             bVar1 = IO8(0x4f);
             IO8(0x4f) = bVar1 & 0xfb;
-            set_three_byte_flags_000ecde4();
+            me_write_4e_2();
             update_status_flags_and_counters_000de274(1000);
           }
           IO16(0x56) = 0;
@@ -313,7 +313,7 @@ short run_state_machine_sequence(void)
               bVar1 = IO8(0x4f);
               IO8(0x4f) = bVar1 & 0xfb;
               if (IO16(0x3c1e8) == 3) {
-                set_two_byte_state_pair_000ecd94();
+                me_write_db();
               }
               update_global_state_flags(1000);
             }
@@ -325,7 +325,7 @@ short run_state_machine_sequence(void)
             bVar1 = IO8(0x57);
           }
           IO16(0x56) = 0;
-          clear_bit_in_dat_0003c00b();
+          me_read_3c00b_2();
           FUN_000da752();
           call_e31d6_with_0x1b_and_low_nibble();
           BITS8(0x3c4bf).b3 = 0;

@@ -56,21 +56,21 @@ void dispatch_state_machine_000e8c68(void)
     IO8(0x3c1ed) = IO8(0x3c1ed) | 0x40;
     run_state_machine_sequence();
     IO8(0x3c1ed) = IO8(0x3c1ed) & 0xbf;
-    clear_bit_in_dat_0003c00b();
+    me_read_3c00b_2();
     break;
   case 7:
     bVar1 = IO8(0x2);
     IO8(0x2) = bVar1 | 3;
     poll_status_bit_sequence();
     IO16(0x3f3e6) = IO16(0x3c21e);
-    FUN_000ecd00();
+    me_write_3c1e2();
     process_camera_state_update();
     break;
   case 8:
     FUN_000d5642(10);
     poll_status_bit_sequence();
     IO8(0x3c1ea) = IO8(0x3c1ea) | 2;
-    FUN_000ecc26();
+    me_set_3c4bf_b3();
     IO8(0x3c1ea) = IO8(0x3c1ea) & 0xfd;
     break;
   case 9:
@@ -78,7 +78,7 @@ void dispatch_state_machine_000e8c68(void)
     IO8(0x2) = bVar1 | 3;
     poll_status_bit_sequence();
     IO8(0x3c564) = IO8(0x3c21f);
-    FUN_000ecd00();
+    me_write_3c1e2();
     process_camera_state_update();
   }
   return;

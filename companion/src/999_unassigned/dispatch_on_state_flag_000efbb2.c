@@ -5,7 +5,7 @@
  *   updates two status fields.
  * summary:
  *   The function tests DAT_0003c1f4 for the value 3. If true, it branches to
- *   clear_bit1_of_dat_00000005 or FUN_000efc4a depending on whether DAT_0003f3e2 is zero.
+ *   me_write_5_2 or FUN_000efc4a depending on whether DAT_0003f3e2 is zero.
  *   It then copies DAT_0003f3c4 to _DAT_0003c1fc and sets DAT_0003c1fe to 4. The specific
  *   roles of the callees and data globals are not provided.
  * @end */
@@ -21,7 +21,7 @@ void dispatch_on_state_flag_000efbb2(void)
 {
   if (IO8(0x3c1f4) == '\x03') {
     if (IO8(0x3f3e2) == '\0') {
-      clear_bit1_of_dat_00000005();
+      me_write_5_2();
     }
     else {
       FUN_000efc4a();

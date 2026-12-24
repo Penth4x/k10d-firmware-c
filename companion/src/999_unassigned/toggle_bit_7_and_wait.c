@@ -37,7 +37,7 @@ void toggle_bit_7_and_wait(void)
     toggle_two_register_states();
     bVar1 = IO8(0x5);
   }
-  clear_bit_in_dat_0003c00b();
+  me_read_3c00b_2();
   IO8(0x3c00c) = IO8(0x3c00c) & 0xf;
   write_byte_to_ram_and_call_two_routines(0xb,IO8(0x3c00c));
   bVar1 = IO8(0xa);

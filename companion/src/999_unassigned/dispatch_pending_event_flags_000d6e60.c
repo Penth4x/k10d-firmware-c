@@ -42,7 +42,7 @@ void dispatch_pending_event_flags_000d6e60(void)
   }
   if ((IO8(0x3c337) & 0x10) != 0) {
     IO8(0x3c337) = IO8(0x3c337) & 0xef;
-    dispatch_event_by_code_000ede2c(IO8(0x3c340));
+    me_set_a_b7(IO8(0x3c340));
     call_d5afc_with_0xa4();
   }
   if ((IO8(0x3c337) & 0x20) != 0) {

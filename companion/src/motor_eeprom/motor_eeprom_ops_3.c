@@ -121,7 +121,7 @@ void me_set_2_b0(void)
   byte bVar1;
   
   IO16(0x3c202) = 0;
-  FUN_000ed7b6();
+  me_write_3c207();
   BITS8(0x2).b0 = 1;
   BITS8(0x2).b1 = 1;
   FUN_000d5642(0x14);
@@ -152,7 +152,7 @@ void me_set_2_b0(void)
  *   The function initializes a counter to 500 and enters a loop that checks bit 2 of
  *   DAT_0003c1e7. Each iteration decrements the counter, calls
  *   dispatch_state_machine_000ea43c, waits for bit 2 of DAT_0000004f to be set, clears that
- *   bit, and calls count_flag_10_to_25. If the counter reaches zero, it calls FUN_000ed66c,
+ *   bit, and calls count_flag_10_to_25. If the counter reaches zero, it calls me_set_f_b3,
  *   sets bit 2 of DAT_0003c1e7, and sets DAT_0003c1fe to 6. After the loop, it clears
  *   DAT_00000056, calls clear_bit_3_of_global_a, clears bit 4 of DAT_0003c1eb, and calls
  *   copy_and_send_two_values.
@@ -167,7 +167,7 @@ void me_set_3c1eb_b4(void)
   while ((IO8(0x3c1e7) & 4) == 0) {
     IO16(0x3c1f8) = IO16(0x3c1f8) + -1;
     if (IO16(0x3c1f8) == 0) {
-      FUN_000ed66c();
+      me_set_f_b3();
       IO8(0x3c1e7) = IO8(0x3c1e7) | 4;
       IO8(0x3c1fe) = 6;
     }
@@ -193,7 +193,7 @@ void me_set_3c1eb_b4(void)
  *   Executes a state machine step based on the value of DAT_0003c1fe.
  * summary:
  *   The function calls FUN_000ea526 and then switches on the state variable DAT_0003c1fe.
- *   Depending on the state (0-5), it calls various subroutines (clear_bit1_of_dat_00000005,
+ *   Depending on the state (0-5), it calls various subroutines (me_write_5_2,
  *   clear_bit_23_after_call, decrement_timer_and_dispatch_state,
  *   check_and_set_state_flag_000ea4fc) and updates the state variable or other data fields
  *   like DAT_0003c1fc. The specific roles of the callees and data fields are unknown.
@@ -204,7 +204,7 @@ void me_write_3c1fe_1(void)
   me_write_3c1f4_2();
   switch(IO8(0x3c1fe)) {
   case 0:
-    clear_bit1_of_dat_00000005();
+    me_write_5_2();
     IO8(0x3c1fe) = 1;
     break;
   case 1:
@@ -238,7 +238,7 @@ void me_write_3c1fe_1(void)
  * summary:
  *   The function decrements the global _DAT_0003c1fc. If the result is zero, it branches on
  *   the value of DAT_0003c1fe (2, 4, or 5) to call one of three unverified functions
- *   (clear_bit1_of_dat_00000005, clear_bit_23_after_call, or FUN_000ed66c). It then updates
+ *   (me_write_5_2, clear_bit_23_after_call, or me_set_f_b3). It then updates
  *   DAT_0003c1fe to the next state value (3, 5, or 6) and, in the state 5 case, sets bit 2
  *   of DAT_0003c1e7. In the state 4 case, it reloads the counter from DAT_0003f3d0.
  * @end */
@@ -248,7 +248,7 @@ void decrement_timer_and_dispatch_state(void)
   IO16(0x3c1fc) = IO16(0x3c1fc) - 1;
   if (IO16(0x3c1fc) == 0) {
     if (IO8(0x3c1fe) == '\x02') {
-      clear_bit1_of_dat_00000005();
+      me_write_5_2();
       IO8(0x3c1fe) = '\x03';
     }
     else if (IO8(0x3c1fe) == '\x04') {
@@ -257,7 +257,7 @@ void decrement_timer_and_dispatch_state(void)
       IO8(0x3c1fe) = '\x05';
     }
     else if (IO8(0x3c1fe) == '\x05') {
-      FUN_000ed66c();
+      me_set_f_b3();
       IO8(0x3c1fe) = '\x06';
       BITS8(0x3c1e7).b2 = 1;
     }
@@ -272,7 +272,7 @@ void decrement_timer_and_dispatch_state(void)
  *   global variables.
  * summary:
  *   The function tests the global variable DAT_0003c1f4 against the value 0x03. If the
- *   condition is met, it calls clear_bit2_of_dat_00000005, copies the value from
+ *   condition is met, it calls me_write_5_1, copies the value from
  *   DAT_0003f3cf into the 16-bit variable _DAT_0003c1fc, and sets the byte variable
  *   DAT_0003c1fe to 4. The specific roles of these globals and the callee are not
  *   determinable from the provided context.
@@ -281,7 +281,7 @@ void me_write_3c1f4_1(void)
 
 {
   if (IO8(0x3c1f4) == '\x03') {
-    clear_bit2_of_dat_00000005();
+    me_write_5_1();
     IO16(0x3c1fc) = (ushort)IO8(0x3f3cf);
     IO8(0x3c1fe) = 4;
   }
@@ -329,19 +329,19 @@ void me_write_3c1f4_2(void)
  *   DAT_0003c1e7. It enters a do-while loop that decrements the counter, calls
  *   dispatch_state_machine_000ea630, and spins until bit 2 of DAT_0000004f is set. If the
  *   counter reaches zero, it sets bit 2 of DAT_0003c1e7 to break the loop. Finally, it
- *   calls FUN_000ed66c and copy_and_send_two_values.
+ *   calls me_set_f_b3 and copy_and_send_two_values.
  * @end */
 void run_timed_wait_loop(void)
 
 {
   byte bVar1;
   
-  FUN_000ed7b6();
+  me_write_3c207();
   busy_wait_on_mode_flag(100);
   IO16(0x3c1f8) = 5000;
   BITS8(0x2).b0 = 0;
   BITS8(0x2).b1 = 0;
-  set_three_byte_flags_000ecda8();
+  me_write_4e_1();
   IO8(0x3c1e7) = IO8(0x3c1e7) & 0xfb | 10;
   IO8(0x3c1f4) = 0;
   IO8(0x3c1fe) = 0;
@@ -353,7 +353,7 @@ void run_timed_wait_loop(void)
     }
     IO16(0x3c1f8) = IO16(0x3c1f8) + -1;
     if (IO16(0x3c1f8) == 0) {
-      FUN_000ed66c();
+      me_set_f_b3();
       IO8(0x3c1e7) = IO8(0x3c1e7) | 4;
     }
     me_write_3c1fe_2();
@@ -364,7 +364,7 @@ void run_timed_wait_loop(void)
     bVar1 = IO8(0x4f);
     IO8(0x4f) = bVar1 & 0xfb;
   } while ((IO8(0x3c1e7) & 4) == 0);
-  FUN_000ed66c();
+  me_set_f_b3();
   copy_and_send_two_values();
   return;
 }
@@ -377,7 +377,7 @@ void run_timed_wait_loop(void)
  * summary:
  *   The function checks a flag in DAT_0003c1e7 and then switches on the value of
  *   DAT_0003c1fe. Depending on the state (0-5), it calls various subroutines
- *   (clear_bit2_of_dat_00000005, clear_bit_23_after_call,
+ *   (me_write_5_1, clear_bit_23_after_call,
  *   decrement_timer_and_advance_state, adjust_value_by_comparison) and updates the state
  *   variable. It also calls update_timer_state_flags_000efbec at the start of the switch
  *   block.
@@ -389,7 +389,7 @@ void me_write_3c1fe_2(void)
     update_timer_state_flags_000efbec();
     switch(IO8(0x3c1fe)) {
     case 0:
-      clear_bit2_of_dat_00000005();
+      me_write_5_1();
       IO8(0x3c1fe) = 1;
       break;
     case 1:
@@ -424,8 +424,8 @@ void me_write_3c1fe_2(void)
  * summary:
  *   The function decrements the global variable _DAT_0003c1fc. If the counter reaches zero,
  *   it checks the state variable DAT_0003c1fe. Depending on the state (2, 4, or 5), it
- *   calls one of three unknown functions (clear_bit2_of_dat_00000005,
- *   clear_bit_23_after_call, or FUN_000ed66c), updates the state variable to the next value
+ *   calls one of three unknown functions (me_write_5_1,
+ *   clear_bit_23_after_call, or me_set_f_b3), updates the state variable to the next value
  *   (3, 5, or 6 respectively), and may reset the counter or set a flag bit in DAT_0003c1e7.
  *   This pattern is characteristic of a simple state machine or timer-driven sequence
  *   handler.
@@ -436,7 +436,7 @@ void decrement_timer_and_advance_state(void)
   IO16(0x3c1fc) = IO16(0x3c1fc) - 1;
   if (IO16(0x3c1fc) == 0) {
     if (IO8(0x3c1fe) == '\x02') {
-      clear_bit2_of_dat_00000005();
+      me_write_5_1();
       IO8(0x3c1fe) = '\x03';
     }
     else if (IO8(0x3c1fe) == '\x04') {
@@ -445,7 +445,7 @@ void decrement_timer_and_advance_state(void)
       IO8(0x3c1fe) = '\x05';
     }
     else if (IO8(0x3c1fe) == '\x05') {
-      FUN_000ed66c();
+      me_set_f_b3();
       BITS8(0x3c1e7).b2 = 1;
       IO8(0x3c1fe) = '\x06';
     }
@@ -459,7 +459,7 @@ void decrement_timer_and_advance_state(void)
  *   Selects a byte from a comparison of two values and adjusts it based on a range check.
  * summary:
  *   The function checks if DAT_0003c1f4 equals 3. If so, it calls
- *   clear_bit1_of_dat_00000005, then selects a byte (bVar1) from DAT_0003f3d2,
+ *   me_write_5_2, then selects a byte (bVar1) from DAT_0003f3d2,
  *   DAT_0003f3d5, or DAT_0003f3d4 based on comparisons between _DAT_0003c1fa and
  *   _DAT_0003f3d8/_DAT_0003f3d6. It stores this in _DAT_0003c1fc, then adds or subtracts
  *   DAT_0003f3c8 if _DAT_0003c056 is outside the range [_DAT_0003f24e - 0x10, _DAT_0003f24e
@@ -471,7 +471,7 @@ void adjust_value_by_comparison(void)
   byte bVar1;
   
   if (IO8(0x3c1f4) == '\x03') {
-    clear_bit1_of_dat_00000005();
+    me_write_5_2();
     bVar1 = IO8(0x3f3d2);
     if (IO16(0x3c1fa) < IO16(0x3f3d8)) {
       bVar1 = IO8(0x3f3d5);
@@ -497,21 +497,21 @@ void adjust_value_by_comparison(void)
  *   Clears a flag bit and initializes a block of timer/counter state variables to specific
  *   defaults.
  * summary:
- *   Calls set_three_byte_flags_000ecda8, then clears bit 2 of DAT_0003c1e7. Sets
+ *   Calls me_write_4e_1, then clears bit 2 of DAT_0003c1e7. Sets
  *   DAT_0003c1f8 to 5000, DAT_0003c1f4 and DAT_0003c1fe to 0, and DAT_0003c1f5 to 4.
- *   Finally calls FUN_000ed88e. The specific meaning of these globals is not determinable
+ *   Finally calls me_write_3c00d. The specific meaning of these globals is not determinable
  *   from the pseudocode alone.
  * @end */
 void initialize_timer_state_block(void)
 
 {
-  set_three_byte_flags_000ecda8();
+  me_write_4e_1();
   BITS8(0x3c1e7).b2 = 0;
   IO16(0x3c1f8) = 5000;
   IO8(0x3c1f4) = 0;
   IO8(0x3c1fe) = 0;
   IO8(0x3c1f5) = 4;
-  FUN_000ed88e();
+  me_write_3c00d();
   return;
 }
 
@@ -600,8 +600,8 @@ void me_set_3c1e7_b4(void)
     IO8(0xdb) = 0x13;
     uVar2 = IO16(0xd8);
     IO32(0x3c264) = (uint)uVar2 << 2;
-    set_two_byte_state_pair_000ecd6c();
-    set_three_byte_flags_000ecde4();
+    me_write_d7();
+    me_write_4e_2();
     initialize_state_block(IO32(0x3c264));
   }
   else {
@@ -619,7 +619,7 @@ void me_set_3c1e7_b4(void)
       IO8(0xd7) = 0x13;
       uVar2 = IO16(0xd4);
       IO32(0x3c268) = (uint)uVar2 << 2;
-      set_two_byte_state_pair_000ecd6c();
+      me_write_d7();
       initialize_state_block(IO32(0x3c268));
     }
     IO8(0x3c1eb) = IO8(0x3c1eb) | 2;
@@ -640,7 +640,7 @@ void me_set_3c1e7_b4(void)
     uVar2 = IO16(0xd4);
     IO32(0x3c268) = (uint)uVar2 << 2;
     initialize_state_block((int)IO32(0x3c268));   /* stock: ld @r8,r4 -- the value just stored at 0x3c268 */
-    set_two_byte_state_pair_000ecd6c();
+    me_write_d7();
   }
   return;
 }
@@ -652,7 +652,7 @@ void me_set_3c1e7_b4(void)
  *   final counter value.
  * summary:
  *   The function initializes several state flags and enters a while loop that calls
- *   FUN_000ebf80 and dispatch_state_machine_000eb4de, decrementing a counter and
+ *   me_write_3c579 and dispatch_state_machine_000eb4de, decrementing a counter and
  *   incrementing _DAT_0003c1e8. Every 5 iterations it triggers a delay via
  *   update_status_flags_and_counters_000de274. After the loop exits, it calls
  *   busy_wait_on_mode_flag with a delay value (800, 600, 400, or 200) selected by the final
@@ -666,7 +666,7 @@ void run_timed_polling_loop(void)
   ushort uVar2;
   
   if ((BITS8(0x3c1ed).b7 == 0)) {
-    FUN_000ed7b6();
+    me_write_3c207();
   }
   IO16(0x3c1e8) = 0;
   if ((((BITS8(0x3c066).b6 != 0)) || ((BITS8(0x3c05d).b4 != 0))) || ((BITS8(0x3c214).b0 != 0))) {
@@ -678,7 +678,7 @@ void run_timed_polling_loop(void)
   IO8(0x3c1eb) = IO8(0x3c1eb) & 0xe7;
   process_state_flags_and_dispatch_000cb0c6();
   dispatch_mode_transition_000dfc72(1,0);
-  FUN_000ecd00();
+  me_write_3c1e2();
   IO8(0x3c1eb) = IO8(0x3c1eb) & 0xfd;
   IO8(0x3c588) = IO8(0x3c588) & 0xfd | 4;
   initialize_timer_state_block();
@@ -696,11 +696,11 @@ void run_timed_polling_loop(void)
   IO8(0x3c1f6) = 0;
   IO8(0x3c1f7) = 4;
   while ((IO8(0x3c1e7) & 4) == 0) {
-    FUN_000ebf80();
+    me_write_3c579();
     IO16(0x3c1f8) = IO16(0x3c1f8) + -1;
     if (IO16(0x3c1f8) == 0) {
       IO8(0x3c1e7) = IO8(0x3c1e7) | 0x10;
-      FUN_000ed66c();
+      me_set_f_b3();
       IO8(0x3c1e7) = IO8(0x3c1e7) | 4;
     }
     me_set_3c1ed_b1();
@@ -715,7 +715,7 @@ void run_timed_polling_loop(void)
         uVar2 = IO16(0xd4);
         IO32(0x3c268) = (uint)uVar2 << 2;
         update_status_flags_and_counters_000de274((int)((uint)uVar2 << 2));   /* stock: r4 = the value just stored */
-        set_two_byte_state_pair_000ecd6c();
+        me_write_d7();
         IO8(0x3c1ea) = IO8(0x3c1ea) & 0xf7;
       }
     }
@@ -751,7 +751,7 @@ void run_timed_polling_loop(void)
       BITS8(0x57).b1 = 1;
       bVar1 = IO8(0x57);
       IO8(0x57) = bVar1 | 1;
-      set_three_byte_flags_000ecde4();
+      me_write_4e_2();
       update_status_flags_and_counters_000de274(1000);
     }
     FUN_000c4e4c();
@@ -764,7 +764,7 @@ void run_timed_polling_loop(void)
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
       set_two_byte_state_flags();
-      set_three_byte_flags_000ecde4();
+      me_write_4e_2();
       update_status_flags_and_counters_000de274(1000);
     }
     dispatch_mode_transition_000da2c4();
@@ -778,7 +778,7 @@ void run_timed_polling_loop(void)
       IO8(0x4f) = bVar1 & 0xfb;
       IO8(0xdb) = 0x11;
       IO16(0x3c262) = IO16(0xd8);
-      set_three_byte_flags_000ecde4();
+      me_write_4e_2();
       update_status_flags_and_counters_000de274(IO16(0x3c262));
     }
     BITS8(0x3c1ec).b2 = 0;
@@ -794,7 +794,7 @@ void run_timed_polling_loop(void)
         }
         bVar1 = IO8(0x4f);
         IO8(0x4f) = bVar1 & 0xfb;
-        set_three_byte_flags_000ecde4();
+        me_write_4e_2();
         update_status_flags_and_counters_000de274(1000);
       }
     }
@@ -815,7 +815,7 @@ void run_timed_polling_loop(void)
  * summary:
  *   The function first calls update_two_byte_counter, then switches on the value of
  *   DAT_0003c1fe. Depending on the state (0-5) and conditions involving DAT_0003f3de and
- *   DAT_0003c1ea, it calls various other functions (clear_bit2_of_dat_00000005,
+ *   DAT_0003c1ea, it calls various other functions (me_write_5_1,
  *   set_flag_bits_and_copy_globals, increment_and_check_counter, clear_bit_23_after_call,
  *   decrement_state_timer, dispatch_on_state_flag_000eb62e) and updates state variables
  *   like DAT_0003c1fe and DAT_0003c1ed. The specific roles of these callees and data
@@ -828,7 +828,7 @@ void me_set_3c1ed_b1(void)
   switch(IO8(0x3c1fe)) {
   case 0:
     if ((IO8(0x3f3de) == '\0') || ((IO8(0x3c1ea) & 0x20) != 0)) {
-      clear_bit2_of_dat_00000005();
+      me_write_5_1();
     }
     else {
       set_flag_bits_and_copy_globals();
@@ -872,7 +872,7 @@ void me_set_3c1ed_b1(void)
  *   The function decrements the global variable _DAT_0003c1fc. If the state variable
  *   DAT_0003c1fe is 4, it adjusts DAT_0003c1ff based on the relationship between
  *   _DAT_0003c1fc and DAT_0003f3dc. When _DAT_0003c1fc reaches 0, it triggers state
- *   transitions: calling clear_bit2_of_dat_00000005 for state 2, or clearing a bit in
+ *   transitions: calling me_write_5_1 for state 2, or clearing a bit in
  *   DAT_00000425 and calling clear_bit_23_after_call for state 4, while setting state to 6
  *   and setting bit 2 of DAT_0003c1e7.
  * @end */
@@ -898,7 +898,7 @@ void decrement_state_timer(void)
   }
   if (IO16(0x3c1fc) == 0) {
     if (IO8(0x3c1fe) == '\x02') {
-      clear_bit2_of_dat_00000005();
+      me_write_5_1();
       IO8(0x3c1fe) = '\x03';
     }
     else if (IO8(0x3c1fe) == '\x04') {
@@ -924,7 +924,7 @@ void decrement_state_timer(void)
  *   updates two status fields.
  * summary:
  *   The function tests DAT_0003c1f4 for the value 3. If true, it branches on DAT_0003f3dc:
- *   calling clear_bit1_of_dat_00000005 if zero, or FUN_000ecbac otherwise. It then copies
+ *   calling me_write_5_2 if zero, or me_write_14e otherwise. It then copies
  *   DAT_0003f3c1 to _DAT_0003c1fc and sets DAT_0003c1fe to 4. The specific roles of the
  *   callees and data globals are unknown.
  * @end */
@@ -933,10 +933,10 @@ void me_write_3c1f4_3(void)
 {
   if (IO8(0x3c1f4) == '\x03') {
     if (IO8(0x3f3dc) == '\0') {
-      clear_bit1_of_dat_00000005();
+      me_write_5_2();
     }
     else {
-      FUN_000ecbac();
+      me_write_14e();
     }
     IO16(0x3c1fc) = (ushort)IO8(0x3f3c1);
     IO8(0x3c1fe) = 4;
@@ -1045,14 +1045,14 @@ void process_camera_state_update(void)
     IO8(0x4f) = bVar2 & 0xfb;
     update_status_flags_and_counters_000de274(1000);
   }
-  FUN_000eb9a4();
+  me_set_cf_b0();
   BITS8(0x3c1ed).b3 = 1;
   IO16(0x3c1e8) = 0;
   if (IO8(0x3c564) < 0x81) {
     poll_flag_and_delay();
     copy_global_and_call_helper();
     if ((BITS8(0x3c58b).b3 == 0)) {
-      FUN_000ed8b8();
+      me_read_3c00b_1();
     }
     if (((IO8(0x3c214) & 8) != 0) && ((BITS8(0x3f3e1).b1 != 0))) {
       bVar2 = IO8(0x1);
@@ -1075,13 +1075,13 @@ void process_camera_state_update(void)
     if ((BITS8(0x3c181).b6 == 0)) {
       if ((IO8(0x3c493) == '\x15') || ((IO8(0x3c493) == '\t' && ((BITS8(0x3c588).b5 == 0))))) {
         if ((BITS8(0x3c589).b6 == 0)) {
-          FUN_000ec718();
+          me_set_3c00c_b6();
         }
       }
       else if ((((IO8(0x3c493) == '\0') && ((BITS8(0x3c588).b5 == 0))) &&
                ((BITS8(0x3c588).b6 == 0))) || ((IO8(0x3c492) == '\0' || (IO8(0x3c492) == '\f'))))
       {
-        FUN_000ec986();
+        me_set_0_b6_1();
       }
     }
     if ((IO8(0x3c214) & 2) == 0) {
@@ -1099,7 +1099,7 @@ void process_camera_state_update(void)
       }
       bVar2 = IO8(0xcf);
       IO8(0xcf) = bVar2 & 0xfb;
-      FUN_000ed66c();
+      me_set_f_b3();
       if ((BITS8(0x3c4de).b0 == 0)) {
         wait_for_condition_with_timeout();
       }
@@ -1114,7 +1114,7 @@ void process_camera_state_update(void)
       }
     }
     else {
-      FUN_000ed620();
+      me_set_0_b6_2();
       bVar2 = IO8(0x2);
       IO8(0x2) = bVar2 & 0xfd;
     }
@@ -1159,7 +1159,7 @@ void process_camera_state_update(void)
     if (bVar1) {
       bVar2 = IO8(0x4f);
       IO8(0x4f) = bVar2 & 0xfb;
-      set_three_byte_flags_000ecde4();
+      me_write_4e_2();
       update_status_flags_and_counters_000de274(1000);
     }
   }

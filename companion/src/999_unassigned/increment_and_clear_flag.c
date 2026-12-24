@@ -7,7 +7,7 @@
  *   The function increments the global _DAT_0003c1fc. If the counter is below 0x19 and
  *   DAT_0003c1ff is greater than 1, it decrements DAT_0003c1ff and updates DAT_00000144 and
  *   DAT_00000142. When the counter equals 0x19, it clears bit 2 of DAT_00000425 and calls
- *   clear_bit2_of_dat_00000005. The specific roles of the globals and the callee are not
+ *   me_write_5_1. The specific roles of the globals and the callee are not
  *   determinable from the provided context.
  * @end */
 #include "frv_intrinsics.h"
@@ -31,7 +31,7 @@ void increment_and_clear_flag(void)
   if (IO16(0x3c1fc) == 0x19) {
     bVar1 = IO8(0x425);
     IO8(0x425) = bVar1 & 0xf7;
-    clear_bit2_of_dat_00000005();
+    me_write_5_1();
   }
   return;
 }
