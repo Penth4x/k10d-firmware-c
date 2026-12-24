@@ -16,6 +16,6 @@
 void call_single_argument_wrapper_000d64a0(void)
 
 {
-  toggle_bit_and_call_two_routines(0xd5);
+  cc_toggle_bit_and_call_two_routines(0xd5);
   return;
 }

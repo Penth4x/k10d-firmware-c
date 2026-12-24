@@ -26,7 +26,7 @@ void write_32_shorts_via_mmio(int param_1)
   int iVar4;
   short sStack_1a;
   
-  busy_wait_on_mode_flag(0x96);
+  cc_busy_wait_on_mode_flag(0x96);
   sStack_1a = 0;
   do {
     iVar4 = 0;
@@ -74,7 +74,7 @@ void write_32_shorts_via_mmio(int param_1)
       *(undefined2 *)(param_1 + iVar3 + 0x22) = uVar2;
       bVar1 = IO8(0x4);
       IO8(0x4) = bVar1 & 0x8f | (&DAT_000fbf68)[iVar4] << 4;
-      busy_wait_on_mode_flag(7);
+      cc_busy_wait_on_mode_flag(7);
       iVar4 = (int)(short)((short)iVar4 + 1);
     } while (iVar4 < 8);
     sStack_1a = sStack_1a + 1;

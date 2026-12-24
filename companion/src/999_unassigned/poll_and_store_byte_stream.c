@@ -38,7 +38,7 @@ LAB_000d7044:
         while ((bVar1 & 1) == 0) {
           bVar1 = IO8(0x5);
         }
-        initialize_several_globals();
+        cc_initialize_several_globals();
         BITS8(0xa).b6 = 1;
         IO8(0xc1) = 0;
         BITS8(0xa).b6 = 0;
@@ -86,7 +86,7 @@ LAB_000d7044:
       else {
         BITS8(0x3c030).b2 = 1;
       }
-      FUN_000d5fbe();
+      cc_toggle_bit_and_dispatch_a();
       iVar4 = 1;
       goto LAB_000d7044;
     }

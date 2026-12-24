@@ -473,11 +473,11 @@ void pa_set_3c020_b3(void)
       if ((BITS8(0x3c330).b7 != 0)) {
         BITS8(0x3c330).b7 = 0;
         IO8(0x3c2ca) = 0;
-        FUN_000d611c();
+        cc_toggle_bit_and_dispatch_j();
       }
-      call_subroutine_with_0x40();
-      FUN_000d5fbe();
-      call_subroutine_with_arg_0x42();
+      cc_call_subroutine_with_0x40();
+      cc_toggle_bit_and_dispatch_a();
+      cc_call_subroutine_with_arg_0x42();
     }
     update_camera_state_flags();
     clear_bit_and_branch_on_flags();
@@ -578,11 +578,11 @@ void initialize_camera_state(void)
   write_byte_to_ram_and_call_two_routines(9,0x7f);
   BITS8(0x3c006).b7 = 0;
   write_masked_field_and_call_two_routines(0x15,IO8(0x3c006));
-  FUN_000d5642(5);
+  cc_wait_for_mode_flag_and_toggle(5);
   BITS8(0xa).b3 = 0;
   IO8(0x3c00b) = IO8(0x3c00b) & 0xf1;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
-  FUN_000d5642(5);
+  cc_wait_for_mode_flag_and_toggle(5);
   IO8(0x0) = 0x60;
   IO8(0x400) = 0xff;
   IO8(0x420) = 0;
@@ -601,7 +601,7 @@ void initialize_camera_state(void)
   BITS8(0x401).b2 = 0;
   BITS8(0x501).b5 = 1;
   BITS8(0x401).b5 = 0;
-  call_d5678_with_0x14();
+  cc_call_d5678_with_0x14();
   bVar1 = IO8(0x1);
   if ((bVar1 & 4) != 0) {
     pa_set_3c32c_b1_1();
@@ -642,7 +642,7 @@ void initialize_camera_state(void)
       bVar1 = IO8(0x501);
       IO8(0x501) = bVar1 | 0x25;
       write_masked_field_and_call_two_routines(6,1);
-      call_d5678_with_0x14();
+      cc_call_d5678_with_0x14();
       if ((BITS8(0x3c030).b2 == 0)) {
         BITS8(0x3c032).b2 = 0;
       }
@@ -729,7 +729,7 @@ void initialize_camera_state(void)
       IO16(0x42) = 0x400;
       IO8(0x401) = 0x8b;
       IO8(0x501) = 0x24;
-      call_d5678_with_0x14();
+      cc_call_d5678_with_0x14();
       IO8(0x40) = 0;
       IO8(0x41) = 0x24;
     }
@@ -737,7 +737,7 @@ void initialize_camera_state(void)
       IO16(0x42) = 0;
       IO8(0x401) = 0x8b;
       IO8(0x501) = 0x24;
-      call_d5678_with_0x14();
+      cc_call_d5678_with_0x14();
       IO8(0x40) = 0;
       IO8(0x41) = 0x24;
     }
@@ -753,7 +753,7 @@ void initialize_camera_state(void)
     __asm("\tNOP");
     bVar1 = IO8(0x1);
     if ((bVar1 & 4) != 0) {
-      FUN_000d5642(5);
+      cc_wait_for_mode_flag_and_toggle(5);
       bVar1 = IO8(0x1);
       if ((bVar1 & 0x20) == 0) {
         IO8(0x3c081) = 1;

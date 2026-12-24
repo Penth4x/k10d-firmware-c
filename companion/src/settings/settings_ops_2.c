@@ -57,7 +57,7 @@ void __attribute__((noinline, noipa)) write_ram_config_bytes(void)
 void __attribute__((noinline, noipa)) configure_two_parameter_state(int param_1,int param_2)
 
 {
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   lens_set_ram_flags_counters();
   if (param_1 == 0) {
     write_masked_field_and_call_two_routines(0x17,0xe0);

@@ -20,7 +20,7 @@ void FUN_000d73f2(void)
   call_e31d6_with_0x1b_and_low_nibble();
   IO16(0x3c010) = IO16(0x3c56c) & 0x3ff;
   call_e30ec_with_e_and_dat_3c010();
-  FUN_000d5642(10);
+  cc_wait_for_mode_flag_and_toggle(10);
   if (IO8(0x3c40e) == '\x01') {
     IO8(0x3c00d) = 0x23;
   }

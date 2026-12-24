@@ -31,7 +31,7 @@ uint32_t pa_check_and_clear_state_flags(void)
   if ((BITS8(0x3c32c).b1 == 0)) {
     if ((BITS8(0x3c391).b2 == 0)) {
       write_masked_field_and_call_two_routines(6,0xf);
-      call_d5678_with_0x14();
+      cc_call_d5678_with_0x14();
       write_nibble_to_ram_region(0);
       write_masked_field_and_call_two_routines(6,0);
       if ((BITS8(0x3c000).b3 == 0)) {
@@ -418,7 +418,7 @@ int process_frame_timing_state(void)
       }
       afs_update_state_flags_and_status_byte(iVar2 << 2);
       IO16(0x3c262) = IO16(0xd8);
-      busy_wait_on_mode_flag(0x3ac);
+      cc_busy_wait_on_mode_flag(0x3ac);
       IO8(0x3c07f) = IO8(0x3c07f) | 0x40;
       uVar3 = uVar3 + 1;
     } while (uVar3 < 0x61);
@@ -459,7 +459,7 @@ int process_frame_timing_state(void)
     iVar4 = 2;
   }
   if (((BITS8(0x3c02f).b0 != 0)) || ((BITS8(0x3c391).b1 != 0))) {
-    FUN_000d5ff0();
+    cc_toggle_bit_and_dispatch_c();
   }
   if (iVar4 == 0) {
     iVar4 = run_gated_state_loop();
@@ -804,10 +804,10 @@ uint32_t process_mode_transition(uint param_1)
       bVar1 = IO8(0xd);
       IO8(0xd) = bVar1 | 1;
     }
-    busy_wait_on_mode_flag(0x14);
+    cc_busy_wait_on_mode_flag(0x14);
     pa_write_484_1();
     write_masked_field_and_call_two_routines(0xd,param_1);
-    call_subroutine_with_arg_5();
+    cc_call_subroutine_with_arg_5();
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0x8f;
     set_flags_and_call_helpers();
@@ -910,11 +910,11 @@ uint32_t __attribute__((noipa)) pa_set_b_b3(void)
   BITS8(0xb).b3 = 0;
   BITS8(0x4).b7 = 0;
   IO8(0xac) = 0;
-  call_subroutine_with_ten();
-  call_subroutine_with_ten();
-  call_subroutine_with_ten();
-  call_subroutine_with_ten();
-  call_subroutine_with_ten();
+  cc_call_subroutine_with_ten();
+  cc_call_subroutine_with_ten();
+  cc_call_subroutine_with_ten();
+  cc_call_subroutine_with_ten();
+  cc_call_subroutine_with_ten();
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 & 0xdf;
   bVar1 = IO8(0x2);
@@ -987,7 +987,7 @@ void check_state_and_dispatch(void)
       bVar1 = IO8(0xd);
       IO8(0xd) = bVar1 | 1;
     }
-    busy_wait_on_mode_flag(0x14);
+    cc_busy_wait_on_mode_flag(0x14);
     pa_write_484_1();
   }
   return;
@@ -1054,7 +1054,7 @@ void __attribute__((noipa)) pa_write_484_2(void)
  *   write_byte_to_ram_and_call_two_routines with 10 and the modified value. It then clears
  *   bit 5 in DAT_0000000a, clears bit 7 in DAT_0003c006, calls
  *   write_masked_field_and_call_two_routines with 0x15 and the modified DAT_0003c006, and
- *   sets bit 3 in DAT_0000000a. Finally, it conditionally calls FUN_000d5642(5) if bit 0 of
+ *   sets bit 3 in DAT_0000000a. Finally, it conditionally calls cc_wait_for_mode_flag_and_toggle(5) if bit 0 of
  *   DAT_0003c066 is set.
  * @end */
 void __attribute__((noipa)) clear_flags_and_update_state(void)
@@ -1075,7 +1075,7 @@ void __attribute__((noipa)) clear_flags_and_update_state(void)
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 & 0xfd;
   if ((BITS8(0x3c066).b0 != 0)) {
-    FUN_000d5642(5);
+    cc_wait_for_mode_flag_and_toggle(5);
   }
   return;
 }
@@ -1178,10 +1178,10 @@ void __attribute__((noipa)) set_multiple_status_flags(void)
   BITS8(0xa).b3 = 1;
   BITS8(0x3c006).b7 = 1;
   write_masked_field_and_call_two_routines(0x15,IO8(0x3c006));
-  FUN_000d5642(3);
+  cc_wait_for_mode_flag_and_toggle(3);
   BITS8(0x3c00b).b6 = 1;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
-  FUN_000d5642(2);
+  cc_wait_for_mode_flag_and_toggle(2);
   BITS8(0xa).b2 = 1;
   configure_timer_channels();
   if ((BITS8(0x3c035).b7 == 0)) {
@@ -1189,7 +1189,7 @@ void __attribute__((noipa)) set_multiple_status_flags(void)
     bVar1 = IO8(0x3);
     IO8(0x3) = bVar1 | 1;
   }
-  FUN_000d5642(10);
+  cc_wait_for_mode_flag_and_toggle(10);
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 | 2;
   BITS8(0x3c066).b0 = 1;

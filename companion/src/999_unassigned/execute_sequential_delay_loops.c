@@ -29,7 +29,7 @@ void execute_sequential_delay_loops(void)
   if (0 < IO16(0x3c8a0)) {
     do {
       afs_dispatch_mode_machine_and_toggle(30000);
-      FUN_000d5642(0x1e);
+      cc_wait_for_mode_flag_and_toggle(0x1e);
       uVar1 = uVar1 + 1 & 0xffff;
     } while ((int)uVar1 < (int)IO16(0x3c8a0));
   }
@@ -37,7 +37,7 @@ void execute_sequential_delay_loops(void)
   if (0 < IO16(0x3c8a2)) {
     do {
       afs_update_state_flags_and_status_byte(30000);
-      FUN_000d5642(0x1e);
+      cc_wait_for_mode_flag_and_toggle(0x1e);
       uVar1 = uVar1 + 1 & 0xffff;
     } while ((int)uVar1 < (int)IO16(0x3c8a2));
   }
@@ -45,7 +45,7 @@ void execute_sequential_delay_loops(void)
   if (0 < IO16(0x3c8a4)) {
     do {
       afs_initialize_state_block(10000);
-      FUN_000d5642(10);
+      cc_wait_for_mode_flag_and_toggle(10);
       uVar1 = uVar1 + 1 & 0xffff;
     } while ((int)uVar1 < (int)IO16(0x3c8a4));
   }
@@ -53,7 +53,7 @@ void execute_sequential_delay_loops(void)
   if (0 < IO16(0x3c8a6)) {
     do {
       afs_update_status_flags_and_counters(1000);
-      FUN_000d5642(1);
+      cc_wait_for_mode_flag_and_toggle(1);
       uVar1 = uVar1 + 1 & 0xffff;
     } while ((int)uVar1 < (int)IO16(0x3c8a6));
   }
@@ -61,7 +61,7 @@ void execute_sequential_delay_loops(void)
   if (0 < IO16(0x3c8a8)) {
     do {
       afs_update_global_state_flags(1000);
-      FUN_000d5642(1);
+      cc_wait_for_mode_flag_and_toggle(1);
       uVar1 = uVar1 + 1 & 0xffff;
     } while ((int)uVar1 < (int)IO16(0x3c8a8));
   }

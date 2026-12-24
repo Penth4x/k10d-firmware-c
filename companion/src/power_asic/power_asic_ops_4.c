@@ -455,7 +455,7 @@ uint32_t check_and_set_flag_if_idle(void)
  *   functions.
  * summary:
  *   The function calls write_masked_field_and_call_two_routines(6,0xc),
- *   call_d5678_with_0x14(), and write_nibble_to_ram_region(0x13) in sequence. It then reads
+ *   cc_call_d5678_with_0x14(), and write_nibble_to_ram_region(0x13) in sequence. It then reads
  *   the byte at DAT_0003c003, masks it with 0x80 to test bit 7, and calls
  *   write_masked_field_and_call_two_routines(6,0). It returns true if bit 7 was 0, false
  *   otherwise. The roles of the callees and the DAT global are unknown.
@@ -466,7 +466,7 @@ bool __attribute__((noipa)) pa_read_3c003(void)
   byte bVar1;
   
   write_masked_field_and_call_two_routines(6,0xc);
-  call_d5678_with_0x14();
+  cc_call_d5678_with_0x14();
   write_nibble_to_ram_region(0x13);
   bVar1 = IO8(0x3c003) & 0x80;
   write_masked_field_and_call_two_routines(6,0);
@@ -520,13 +520,13 @@ uint32_t process_mode_transition_request(void)
     }
     if (((BITS8(0x3c02f).b3 != 0)) || ((BITS8(0x3c003).b4 == 0))) {
       if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = afs_set_flag_and_call_helper(), iVar2 != 0)) {
-        call_d5642_with_100();
+        cc_call_d5642_with_100();
       }
       if ((BITS8(0x3ce01).b0 != 0)) {
         sm_clear_bit1_of_dat_0003ce01();
       }
       af_safox_set_3cf09_b3();
-      call_subroutine_with_0x40();
+      cc_call_subroutine_with_0x40();
       IO8(0x3c214) = IO8(0x3c214) | 1;
       BITS8(0x3c066).b6 = 1;
       BITS8(0x3c07e).b1 = 0;
@@ -536,7 +536,7 @@ uint32_t process_mode_transition_request(void)
       run_five_iteration_state_loop();
       bVar1 = IO8(0x2);
       IO8(0x2) = bVar1 & 0xfd;
-      FUN_000d5642(0x14);
+      cc_wait_for_mode_flag_and_toggle(0x14);
       wait_for_status_flag();
       clear_three_flag_bits();
       IO8(0x3c214) = IO8(0x3c214) & 0xfe;
@@ -667,7 +667,7 @@ uint32_t clear_flag_and_run_cleanup(void)
         call_subroutine_with_arg_9();
       }
       if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = afs_set_flag_and_call_helper(), iVar2 != 0)) {
-        call_d5642_with_100();
+        cc_call_d5642_with_100();
       }
       if ((IO8(0x3c05d) & 0x40) == 0) {
         IO8(0x3c05d) = IO8(0x3c05d) | 0x40;
@@ -678,12 +678,12 @@ uint32_t clear_flag_and_run_cleanup(void)
       }
       afs_run_four_timed_actuation_loops();
       IO8(0x3c2ca) = 0;
-      FUN_000d611c();
+      cc_toggle_bit_and_dispatch_j();
       uVar3 = 1;
     }
     else {
       IO8(0x3c2ca) = 0;
-      FUN_000d611c();
+      cc_toggle_bit_and_dispatch_j();
     }
   }
   return uVar3;
@@ -867,7 +867,7 @@ void pa_set_3c000_b1(void)
   int iVar2;
   
   if (((IO8(0x3c440) == '\x11') && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c4df).b3 == 0))) {
-    FUN_000d5642(200);
+    cc_wait_for_mode_flag_and_toggle(200);
     clear_and_reset_flag_bytes();
     IO8(0xdb) = 0x1f;
     IO16(0xd8) = 0;
@@ -945,7 +945,7 @@ void __attribute__((noipa)) call_five_unnamed_functions(void)
   check_two_flags_and_return_shifted_value();
   iVar1 = afs_clear_bit7_and_call_helper();
   if (iVar1 != 0) {
-    call_d5642_with_100();
+    cc_call_d5642_with_100();
   }
   return;
 }

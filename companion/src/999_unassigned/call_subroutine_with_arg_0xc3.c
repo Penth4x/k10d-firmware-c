@@ -16,6 +16,6 @@
 void call_subroutine_with_arg_0xc3(void)
 
 {
-  toggle_bit_and_call_two_routines(0xc3);
+  cc_toggle_bit_and_call_two_routines(0xc3);
   return;
 }

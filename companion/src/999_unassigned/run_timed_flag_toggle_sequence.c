@@ -6,7 +6,7 @@
  * summary:
  *   The function saves and modifies several global flags (clearing bit 0 of
  *   DAT_00000421/0401, setting bit 0 of DAT_00000501) and sets _DAT_0003f370/72 to 0x200.
- *   It runs a do-while loop 60 times (0x3c), calling FUN_000d5642(1),
+ *   It runs a do-while loop 60 times (0x3c), calling cc_wait_for_mode_flag_and_toggle(1),
  *   compute_position_deltas, and alternating step_3d_offset_by_table calls based on a local
  *   flag. It then waits in a while loop on DAT_00000001 bit 0, calling a sequence of
  *   functions including store_shifted_params_to_globals with parameters from
@@ -50,10 +50,10 @@ void run_timed_flag_toggle_sequence(void)
   afs_clear_state_block();
   afs_clear_six_word_globals();
   afs_clear_tenth_global_words();
-  FUN_000d5642(10);
+  cc_wait_for_mode_flag_and_toggle(10);
   uVar8 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (bVar1) {
       afs_step_3d_offset_by_table(1,0,0,0);
@@ -67,7 +67,7 @@ void run_timed_flag_toggle_sequence(void)
     uVar8 = uVar8 + 1;
   } while (uVar8 < 0x3c);
   while (bVar2 = IO8(0x1), (bVar2 & 1) != 0) {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
     afs_clamp_accumulated_values();

@@ -15,7 +15,7 @@ bool FUN_000f002a(void)
   
   uVar2 = IO8(0x3c007);
   write_masked_field_and_call_two_routines(6,1);
-  call_d5678_with_0x14();
+  cc_call_d5678_with_0x14();
   write_nibble_to_ram_region(0);
   write_masked_field_and_call_two_routines(6,uVar2);
   bVar1 = IO8(0x1);

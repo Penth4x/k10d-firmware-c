@@ -35,7 +35,7 @@ void run_two_phase_loop(void)
   uVar3 = read_short_from_table_2(0);
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (sVar5 == 0) {
       afs_step_toward_target_values(0,0,0,0);
@@ -49,7 +49,7 @@ void run_two_phase_loop(void)
   } while (sVar5 < 1000);
   iVar4 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     swap_three_short_values(iVar4);
     afs_clamp_and_flag_range_limits();

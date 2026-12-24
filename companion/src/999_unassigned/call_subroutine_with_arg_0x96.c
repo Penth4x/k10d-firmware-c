@@ -17,6 +17,6 @@
 void call_subroutine_with_arg_0x96(void)
 
 {
-  toggle_bit_and_call_two_routines(0x96);
+  cc_toggle_bit_and_call_two_routines(0x96);
   return;
 }

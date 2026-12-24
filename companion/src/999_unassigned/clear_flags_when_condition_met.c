@@ -24,7 +24,7 @@ void clear_flags_when_condition_met(void)
     IO16(0x3c38a) = 0;
     IO8(0x3c389) = 0;
     build_status_byte_from_flags();
-    call_d5afc_with_0x48();
+    cc_call_d5afc_with_0x48();
   }
   return;
 }

@@ -28,7 +28,7 @@ void __attribute__((noinline, noipa)) lens_update_state_machine_flags(void)
   __DI();
   lens_update_status_flags_call();
   lens_reset_state_block(0);
-  busy_wait_on_mode_flag(10);
+  cc_busy_wait_on_mode_flag(10);
   if ((BITS8(0x3c004).b7 == 0)) {
     IO16(0x3c126) = 4;
     lens_read_3c008_2();

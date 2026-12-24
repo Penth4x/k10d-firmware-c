@@ -23,7 +23,7 @@
  * @end */
 void clear_interrupt_flags_and_update_counters(void)
 {
-  FUN_000d5820();
+  cc_store_scaled_value_and_flag_1();
   BITS8(0x3c023).b6 = 0;
   IO32(0x3c014) = companion_read_ps();
   __DI();
@@ -124,7 +124,7 @@ void me_set_2_b0(void)
   me_write_3c207();
   BITS8(0x2).b0 = 1;
   BITS8(0x2).b1 = 1;
-  FUN_000d5642(0x14);
+  cc_wait_for_mode_flag_and_toggle(0x14);
   initialize_timer_state_block();
   bVar1 = IO8(0x57);
   IO8(0x57) = bVar1 & 0xfd;
@@ -337,7 +337,7 @@ void run_timed_wait_loop(void)
   byte bVar1;
   
   me_write_3c207();
-  busy_wait_on_mode_flag(100);
+  cc_busy_wait_on_mode_flag(100);
   IO16(0x3c1f8) = 5000;
   BITS8(0x2).b0 = 0;
   BITS8(0x2).b1 = 0;
@@ -587,7 +587,7 @@ void me_set_3c1e7_b4(void)
   IO16(0x3c21c) = IO16(0x3f3ec);
   me_check_value_match_or_compute(0x3f6,IO16(0x3f3ec));
   if (IO16(0x3f3ec) != IO16(0x3c276)) {
-    FUN_000d5642(10);
+    cc_wait_for_mode_flag_and_toggle(10);
   }
   IO16(0x3c21a) = 0x3f7;
   IO16(0x3c21c) = IO16(0x3f3ee);
@@ -731,16 +731,16 @@ void run_timed_polling_loop(void)
     copy_and_send_two_values();
   }
   if (IO16(0x3c1e8) == 0) {
-    busy_wait_on_mode_flag(800);
+    cc_busy_wait_on_mode_flag(800);
   }
   if (IO16(0x3c1e8) == 1) {
-    busy_wait_on_mode_flag(600);
+    cc_busy_wait_on_mode_flag(600);
   }
   if (IO16(0x3c1e8) == 2) {
-    busy_wait_on_mode_flag(400);
+    cc_busy_wait_on_mode_flag(400);
   }
   if (IO16(0x3c1e8) == 3) {
-    busy_wait_on_mode_flag(200);
+    cc_busy_wait_on_mode_flag(200);
   }
   BITS8(0x4f).b2 = 0;
   if (((IO8(0x3c1e7) & 0x10) == 0) && ((BITS8(0x3c066).b6 == 0))) {
@@ -1057,12 +1057,12 @@ void process_camera_state_update(void)
     if (((IO8(0x3c214) & 8) != 0) && ((BITS8(0x3f3e1).b1 != 0))) {
       bVar2 = IO8(0x1);
       while (((bVar2 & 2) != 0 && (bVar2 = IO8(0x1), (bVar2 & 4) == 0))) {
-        FUN_000d5642(10);
+        cc_wait_for_mode_flag_and_toggle(10);
         bVar2 = IO8(0x1);
         if ((bVar2 & 8) == 0) {
           BITS8(0x3c030).b3 = 0;
-          FUN_000d5fbe();
-          FUN_000d5642(10);
+          cc_toggle_bit_and_dispatch_a();
+          cc_wait_for_mode_flag_and_toggle(10);
           bVar2 = IO8(0x1);
           while ((bVar2 & 8) == 0) {
             bVar2 = IO8(0x1);
@@ -1141,12 +1141,12 @@ void process_camera_state_update(void)
     if (((IO8(0x3c214) & 8) != 0) && ((BITS8(0x3f3e1).b1 != 0))) {
       bVar2 = IO8(0x1);
       while (((bVar2 & 2) != 0 && (bVar2 = IO8(0x1), (bVar2 & 4) == 0))) {
-        FUN_000d5642(10);
+        cc_wait_for_mode_flag_and_toggle(10);
         bVar2 = IO8(0x1);
         if ((bVar2 & 8) == 0) {
           BITS8(0x3c030).b3 = 0;
-          FUN_000d5fbe();
-          FUN_000d5642(10);
+          cc_toggle_bit_and_dispatch_a();
+          cc_wait_for_mode_flag_and_toggle(10);
           bVar2 = IO8(0x1);
           while ((bVar2 & 8) == 0) {
             bVar2 = IO8(0x1);

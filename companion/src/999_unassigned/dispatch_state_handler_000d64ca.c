@@ -25,11 +25,11 @@ void dispatch_state_handler_000d64ca(void)
   uVar1 = shift_right_four_bits(IO8(0x3c31a));
   switch(uVar1) {
   case 4:
-    FUN_000d5b38(IO8(0x3c31a));
+    cc_init_globals_and_dispatch_event(IO8(0x3c31a));
     break;
   case 5:
     set_bit2_if_param_is_0x50(IO8(0x3c31a));
-    FUN_000d5b38(IO8(0x3c31a));
+    cc_init_globals_and_dispatch_event(IO8(0x3c31a));
     break;
   case 6:
     dispatch_event_by_code_000d6552(IO8(0x3c31a));

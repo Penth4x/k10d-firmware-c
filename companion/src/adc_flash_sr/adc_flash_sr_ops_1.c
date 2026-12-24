@@ -34,7 +34,7 @@ void __attribute__((noinline, noipa)) afs_configure_seven_control_registers(void
   BITS8(0x13e).b7 = 1;
   BITS8(0x13e).b6 = 1;
   BITS8(0x6).b6 = 1;
-  busy_wait_on_mode_flag(0x75);
+  cc_busy_wait_on_mode_flag(0x75);
   bVar1 = IO8(0x4);
   while ((bVar1 & 8) != 0) {
     bVar1 = IO8(0x4);
@@ -78,7 +78,7 @@ void __attribute__((noinline, noipa)) afs_configure_seven_control_registers(void
   IO16(0x13c) = 6;
   bVar1 = IO8(0x4);
   IO8(0x4) = bVar1 & 0x8f | 0x70;
-  busy_wait_on_mode_flag(0x46);
+  cc_busy_wait_on_mode_flag(0x46);
   afs_wait_and_configure_io_pair();
   bVar1 = IO8(0x4);
   IO8(0x4) = bVar1 & 0x8f | 0x30;
@@ -132,7 +132,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_set_status_flags(void)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x4);
   }
-  busy_wait_on_mode_flag(0xe);
+  cc_busy_wait_on_mode_flag(0xe);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;
   IO16(0x84) = 0;
@@ -178,7 +178,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_set_status_flags_1(void)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x4);
   }
-  busy_wait_on_mode_flag(0xe);
+  cc_busy_wait_on_mode_flag(0xe);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;
   IO16(0x84) = 0;
@@ -224,7 +224,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_set_status_flags_2(void)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x4);
   }
-  busy_wait_on_mode_flag(0xe);
+  cc_busy_wait_on_mode_flag(0xe);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;
   IO16(0x84) = 0;
@@ -271,7 +271,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_toggle_status_flags(void)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x4);
   }
-  busy_wait_on_mode_flag(0xe);
+  cc_busy_wait_on_mode_flag(0xe);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;
   IO16(0x84) = 0;
@@ -317,7 +317,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_set_status_flags_3(void)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x4);
   }
-  busy_wait_on_mode_flag(0xe);
+  cc_busy_wait_on_mode_flag(0xe);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;
   IO16(0x84) = 0;
@@ -363,7 +363,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_set_status_flags_4(void)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x4);
   }
-  busy_wait_on_mode_flag(0xe);
+  cc_busy_wait_on_mode_flag(0xe);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;
   IO16(0x84) = 0;
@@ -409,7 +409,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_set_status_flags_5(void)
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x4);
   }
-  busy_wait_on_mode_flag(0xe);
+  cc_busy_wait_on_mode_flag(0xe);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;
   IO16(0x84) = 0;
@@ -451,7 +451,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_configure_io_pair(void)
     bVar1 = IO8(0x4);
   }
   BITS8(0x13e).b7 = 0;
-  busy_wait_on_mode_flag(4);
+  cc_busy_wait_on_mode_flag(4);
   IO16(0x78) = 0x3000;
   IO16(0x7a) = 0x8223;
   IO16(0x84) = 0;
@@ -484,7 +484,7 @@ void __attribute__((noinline, noipa)) afs_wait_and_configure_io_pair(void)
  * summary:
  *   Iterates 8 times, reading a byte from DAT_000fbf60 and a nibble from DAT_000fbf68. It
  *   waits on bits in DAT_00000079 and _DAT_00000082, updates _DAT_00000004, and writes two
- *   shorts to 0x3c5e0 using the table byte as an index. It calls busy_wait_on_mode_flag(10)
+ *   shorts to 0x3c5e0 using the table byte as an index. It calls cc_busy_wait_on_mode_flag(10)
  *   each iteration. Finally, it copies the 16 words from 0x3c5e0 to 0x3c500.
  * @end */
 void __attribute__((noinline, noipa)) afs_load_and_copy_16_word_table(void)
@@ -517,7 +517,7 @@ void __attribute__((noinline, noipa)) afs_load_and_copy_16_word_table(void)
     *(undefined2 *)((uint)bVar1 * 4 + 0x3c5e0) = uVar2;
     uVar2 = IO16(0x88);
     *(undefined2 *)(((uint)bVar1 * 2 + 1) * 2 + 0x3c5e0) = uVar2;
-    busy_wait_on_mode_flag(10);
+    cc_busy_wait_on_mode_flag(10);
     uVar3 = uVar3 + 1 & 0xff;
   } while (uVar3 < 8);
   uVar3 = 0;

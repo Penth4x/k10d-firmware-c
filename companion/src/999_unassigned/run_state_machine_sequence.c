@@ -86,7 +86,7 @@ short run_state_machine_sequence(void)
   else if ((BITS8(0x3f3e1).b6 == 0)) {
     uVar4 = 0;
     do {
-      FUN_000d5642(1);
+      cc_wait_for_mode_flag_and_toggle(1);
       if ((IO8(0x3c396) & 0x10) == 0) {
         me_write_db();
         afs_initialize_state_block(1000);
@@ -123,7 +123,7 @@ short run_state_machine_sequence(void)
       }
       else {
         me_write_3c1e2();
-        FUN_000d5642(100);
+        cc_wait_for_mode_flag_and_toggle(100);
         me_write_4e_2();
       }
       if ((BITS8(0x3c1e7).b4 == 0)) {
@@ -244,7 +244,7 @@ short run_state_machine_sequence(void)
             IO8(0x3c1ea) = IO8(0x3c1ea) & 0xef;
             process_pending_state_flags();
             if ((BITS8(0x3f3e1).b7 != 0)) {
-              FUN_000d5642(0x14);
+              cc_wait_for_mode_flag_and_toggle(0x14);
             }
           }
           else {
@@ -339,7 +339,7 @@ short run_state_machine_sequence(void)
           IO16(0x56) = 0;
         }
         else {
-          FUN_000d5642(0x32);
+          cc_wait_for_mode_flag_and_toggle(0x32);
         }
       }
       else {
@@ -354,7 +354,7 @@ short run_state_machine_sequence(void)
   if (((BITS8(0x3f3e1).b7 == 0)) && ((BITS8(0x3c066).b1 == 0))) {
     if (sStack_1a != 0) {
       check_two_flag_conditions_000f04b2();
-      FUN_000d5642(5);
+      cc_wait_for_mode_flag_and_toggle(5);
     }
     bVar1 = IO8(0xa);
     IO8(0xa) = bVar1 & 0x7f;

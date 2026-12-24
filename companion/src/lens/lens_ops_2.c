@@ -318,7 +318,7 @@ void lens_update_status_flags_call(void)
   IO8(0x3c129) = IO8(0x3c004) & 0x70 | IO8(0x3c129) & 7;
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
-    busy_wait_on_mode_flag(0x34);
+    cc_busy_wait_on_mode_flag(0x34);
   }
   write_nibble_to_ram_region(0x14);
   return;
@@ -359,7 +359,7 @@ void lens_initialize_system_state(void)
   write_masked_field_and_call_two_routines(0x17,0xf0);
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
-    busy_wait_on_mode_flag(0x41);
+    cc_busy_wait_on_mode_flag(0x41);
   }
   pa_read_3c012(8);
   write_masked_field_and_call_two_routines(0x17,0xe0);
@@ -376,7 +376,7 @@ void lens_initialize_system_state(void)
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
     IO16(0x64) = 0xff;
-    busy_wait_on_mode_flag(0xdc);
+    cc_busy_wait_on_mode_flag(0xdc);
   }
   else {
     IO16(0x64) = 0xf;
@@ -399,15 +399,15 @@ void lens_write_zero(void)
   byte bVar1;
   
   lens_set_ram_flags_counters();
-  call_subroutine_with_100();
+  cc_call_subroutine_with_100();
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
-    call_subroutine_with_100();
+    cc_call_subroutine_with_100();
   }
   write_masked_field_and_call_two_routines(0x17,0xf0);
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
-    busy_wait_on_mode_flag(0x24);
+    cc_busy_wait_on_mode_flag(0x24);
   }
   write_masked_field_and_call_two_routines(0x17,0xe0);
   pa_read_3c012(8);
@@ -496,7 +496,7 @@ void lens_initialize_unknown_state(void)
 void lens_dispatch_on_status_flags(void)
 
 {
-  compute_index_from_mode(0x180);
+  cc_compute_index_from_mode(0x180);
   IO8(0x3c100) = wait_for_flag_and_store_byte(0xff);
   if (((((IO8(0x3c125) & 0x10) == 0) || ((IO8(0x3c100) & 7) != 0)) &&
       (((IO8(0x3c125) & 1) == 0 || (IO8(0x3c100) != 0xff)))) &&
@@ -505,7 +505,7 @@ void lens_dispatch_on_status_flags(void)
   }
   else {
     lens_initialize_unknown_state();
-    call_subroutine_with_0x1e();
+    cc_call_subroutine_with_0x1e();
     lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c101,0x12);
   }
   return;
@@ -518,7 +518,7 @@ void lens_init_state_fill_buffer_3c113(void)
 
 {
   lens_initialize_unknown_state();
-  call_subroutine_with_0x1e();
+  cc_call_subroutine_with_0x1e();
   lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c113,0xd);
   return;
 }
@@ -530,7 +530,7 @@ void lens_init_state_fill_buffer_3c100(void)
 
 {
   lens_initialize_unknown_state();
-  call_subroutine_with_0x1e();
+  cc_call_subroutine_with_0x1e();
   lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c100,0x20);
   return;
 }

@@ -193,7 +193,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_status_and_write_nibbles(void
     }
   }
   else {
-    busy_wait_on_mode_flag(0x1b2);
+    cc_busy_wait_on_mode_flag(0x1b2);
     afs_reset_and_update_status_flags();
   }
   afs_set_flag_bits_and_clear_counters();
@@ -219,10 +219,10 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_sequence(void
   
   afs_read_ps_and_dispatch_on_flag();
   if ((BITS8(0x3c193).b0 != 0)) {
-    busy_wait_on_mode_flag(0x1b2);
+    cc_busy_wait_on_mode_flag(0x1b2);
     afs_configure_state_and_dispatch();
     if ((BITS8(0x3c589).b0 != 0)) {
-      busy_wait_on_mode_flag(0x15e);
+      cc_busy_wait_on_mode_flag(0x15e);
       if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
          ((IO8(0x3c1ed) & 0x80) != 0)) {
         IO8(0xd7) = 0x13;
@@ -258,7 +258,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_sequence(void
           me_write_d7();
           afs_initialize_state_block(IO32(0x3c27c));
         }
-        busy_wait_on_mode_flag(1000);
+        cc_busy_wait_on_mode_flag(1000);
         if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
            ((IO8(0x3c1ed) & 0x80) != 0)) {
           IO8(0xd7) = 0x13;
@@ -269,7 +269,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_sequence(void
         }
         afs_exchange_ps_bytes();
       }
-      busy_wait_on_mode_flag(0x15e);
+      cc_busy_wait_on_mode_flag(0x15e);
       afs_init_state_and_write_nibbles_5();
     }
   }
@@ -292,16 +292,16 @@ void __attribute__((noinline, noipa)) afs_dispatch_sequential_subroutines(void)
 
 {
   if ((BITS8(0x3c193).b0 != 0)) {
-    busy_wait_on_mode_flag(0xfa);
+    cc_busy_wait_on_mode_flag(0xfa);
   }
   afs_read_ps_and_dispatch_on_flag();
   if ((BITS8(0x3c193).b0 != 0)) {
-    busy_wait_on_mode_flag(0x1b2);
+    cc_busy_wait_on_mode_flag(0x1b2);
     afs_configure_state_and_dispatch();
     if ((BITS8(0x3c589).b0 != 0)) {
-      busy_wait_on_mode_flag(0x15e);
+      cc_busy_wait_on_mode_flag(0x15e);
       afs_init_state_and_exchange_ps();
-      busy_wait_on_mode_flag(0x15e);
+      cc_busy_wait_on_mode_flag(0x15e);
       afs_init_state_and_write_nibbles_5();
     }
   }
@@ -394,7 +394,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
       IO8(0x4f) = bVar1 & 0xfb;
     }
     else {
-      FUN_000d5642(0xf);
+      cc_wait_for_mode_flag_and_toggle(0xf);
     }
   }
   BITS8(0x3c588).b7 = 1;
@@ -403,7 +403,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
   IO8(0x3c588) = IO8(0x3c588) & 0x7f;
   if ((((BITS8(0x3c589).b0 != 0)) && ((BITS8(0x3c58b).b1 != 0))) && ((BITS8(0x3c58b).b3 == 0))) {
     bVar3 = true;
-    busy_wait_on_mode_flag(200);
+    cc_busy_wait_on_mode_flag(200);
     afs_init_state_and_write_nibbles_3();
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       IO8(0xd7) = 0x13;
@@ -412,7 +412,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
       me_write_d7();
       afs_initialize_state_block(IO32(0x3c27c));
     }
-    busy_wait_on_mode_flag(1000);
+    cc_busy_wait_on_mode_flag(1000);
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       IO8(0xd7) = 0x13;
       uVar2 = IO16(0xd4);
@@ -504,9 +504,9 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_2(void)
         } while (IO16(0x3c1e8) < 10);
       }
       else {
-        busy_wait_on_mode_flag(1000);
+        cc_busy_wait_on_mode_flag(1000);
         afs_exchange_ps_bytes();
-        FUN_000d5642(10);
+        cc_wait_for_mode_flag_and_toggle(10);
       }
     }
   }
@@ -567,7 +567,7 @@ void __attribute__((noinline, noipa)) afs_init_state_and_write_nibbles(void)
   IO8(0x3c216) = IO8(0x3c185);
   afs_write_two_nibble_values();
   afs_set_flag_bits_and_clear_counters();
-  busy_wait_on_mode_flag(1000);
+  cc_busy_wait_on_mode_flag(1000);
   afs_exchange_ps_bytes();
   afs_set_flag_bits_and_clear_counters();
   return;
@@ -614,10 +614,10 @@ void __attribute__((noinline, noipa)) afs_clear_state_flags_and_dispatch(void)
   }
   afs_read_ps_and_dispatch_on_flag();
   if ((BITS8(0x3c193).b0 != 0)) {
-    busy_wait_on_mode_flag(0x1ae);
+    cc_busy_wait_on_mode_flag(0x1ae);
     afs_configure_state_and_dispatch();
     if ((BITS8(0x3c589).b0 != 0)) {
-      busy_wait_on_mode_flag(0x15e);
+      cc_busy_wait_on_mode_flag(0x15e);
       afs_init_state_and_write_nibbles_4();
     }
   }
@@ -672,7 +672,7 @@ void __attribute__((noinline, noipa)) afs_process_key_event(void)
     }
     sVar1 = *(const short *)(0xfc1ac + (uint)IO8(0x3c49e) * 2 + iVar4 * 8);
     afs_set_ram_flags_and_update_bits();
-    busy_wait_on_mode_flag(sVar1 + -0xbe);
+    cc_busy_wait_on_mode_flag(sVar1 + -0xbe);
     bVar2 = IO8(0x0);
     IO8(0x0) = bVar2 & 0xbf;
     afs_toggle_ram_bit_and_dispatch();
@@ -786,7 +786,7 @@ void __attribute__((noinline, noipa)) afs_read_ps_and_dispatch_on_flag(void)
   bVar1 = IO8(0x400);
   IO8(0x400) = bVar1 | 0x77;
   write_masked_field_and_call_two_routines(0xb,2);
-  busy_wait_on_mode_flag(0x55);
+  cc_busy_wait_on_mode_flag(0x55);
   write_nibble_to_ram_region(4);
   IO8(0x3c193) = IO8(0x3c193) & 0xfe;
   if ((BITS8(0x3c004).b2 == 0)) {
@@ -804,7 +804,7 @@ void __attribute__((noinline, noipa)) afs_read_ps_and_dispatch_on_flag(void)
  *   bits.
  * summary:
  *   The function clears DAT_00000420 and manipulates the bRam00000000 flag byte
- *   (clearing/setting bits 0x40 and 0x08). It calls busy_wait_on_mode_flag(0x7e) and
+ *   (clearing/setting bits 0x40 and 0x08). It calls cc_busy_wait_on_mode_flag(0x7e) and
  *   performs writes via write_masked_field_and_call_two_routines and update_ram_byte_bits.
  *   It initializes DAT_0003c217 to 0 and sets DAT_0003c216 from DAT_0003c180 through
  *   DAT_0003c184, calling write_two_nibble_values or
@@ -825,7 +825,7 @@ void __attribute__((noinline, noipa)) afs_configure_state_and_dispatch(void)
   BITS8(0x0).b6 = 0;
   afs_toggle_ram0_bit1_with_calls();
   BITS8(0x0).b6 = 1;
-  busy_wait_on_mode_flag(0x7e);
+  cc_busy_wait_on_mode_flag(0x7e);
   write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d) & 0x7f | 0x80);
   write_masked_field_and_call_two_routines(0xf,0x18);
   update_ram_byte_bits(0x1f);
@@ -922,7 +922,7 @@ void __attribute__((noinline, noipa)) afs_reset_and_update_status_flags(void)
   afs_toggle_ram0_bit1_with_calls();
   afs_toggle_ram0_bit1_with_calls();
   BITS8(0x0).b6 = 1;
-  busy_wait_on_mode_flag(0x7e);
+  cc_busy_wait_on_mode_flag(0x7e);
   write_masked_field_and_call_two_routines(0x1c,IO8(0x3c00d) & 0x7f | 0x80);
   write_masked_field_and_call_two_routines(0xf,0x18);
   update_ram_byte_bits(0x1f);

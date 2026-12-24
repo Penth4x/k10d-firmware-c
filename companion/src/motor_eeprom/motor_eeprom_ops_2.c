@@ -111,17 +111,17 @@ void toggle_ram_flag_and_call_sequence(void)
   byte bVar1;
   
   BITS8(0x0).b7 = 1;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   IO8(0x3c217) = 8;
   me_set_40a_b0();
   me_set_40a_b0();
   IO8(0x3c21f) = IO8(0x3c217);
   me_set_40a_b0();
   IO8(0x3c21e) = IO8(0x3c217);
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0x7f;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   return;
 }
 
@@ -134,17 +134,17 @@ void me_set_0_b7_2(void)
   byte bVar1;
   
   BITS8(0x0).b7 = 1;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   IO8(0x3c217) = 10;
   me_set_40a_b0();
   IO8(0x3c217) = IO8(0x3c21f);
   me_set_40a_b0();
   IO8(0x3c217) = IO8(0x3c21e);
   me_set_40a_b0();
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0x7f;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   return;
 }
 
@@ -209,12 +209,12 @@ void me_set_0_b7_3(void)
   byte bVar1;
   
   BITS8(0x0).b7 = 1;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   me_set_40a_b0();
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0x7f;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   IO8(0x3c218) = IO8(0x3c217);
   return;
 }
@@ -523,7 +523,7 @@ void update_bitmask_status_byte(uint param_1,uint param_2)
   byte bVar1;
   uint uVar2;
   
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   uVar2 = 8;
   do {
     if ((param_1 & 0xffff & uVar2) == 0) {
@@ -558,7 +558,7 @@ void update_bitmask_status_byte(uint param_1,uint param_2)
       IO8(0x0) = bVar1 & 0xfb;
     } while (uVar2 != 0);
   }
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   return;
 }
 

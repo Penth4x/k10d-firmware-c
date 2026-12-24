@@ -15,8 +15,8 @@
  *   initialization routine in a loop.
  * summary:
  *   The function calls several initialization routines (set_bit_1_and_5_in_three_flags,
- *   clear_state_block, etc.) and FUN_000d5642(10). It then iterates 512 times (0x200),
- *   calling FUN_000d5642(1), compute_position_deltas, and a toggling function
+ *   clear_state_block, etc.) and cc_wait_for_mode_flag_and_toggle(10). It then iterates 512 times (0x200),
+ *   calling cc_wait_for_mode_flag_and_toggle(1), compute_position_deltas, and a toggling function
  *   afs_step_3d_offset_by_table(alternating between 0 and 1 for the first argument). It also
  *   calls clamp_and_flag_range_limits, call_two_unnamed_helpers, and per-entry initializers
  *   write_three_words_to_buffer_000f2100 and write_three_words_to_struct with the loop
@@ -33,10 +33,10 @@ void __attribute__((noinline, noipa)) initialize_512_entry_table(void)
   afs_clear_state_block();
   afs_clear_six_word_globals();
   afs_clear_tenth_global_words();
-  FUN_000d5642(10);
+  cc_wait_for_mode_flag_and_toggle(10);
   uVar2 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (bVar1) {
       afs_step_3d_offset_by_table(1,0,0,0);
@@ -406,7 +406,7 @@ void __attribute__((noinline, noipa)) clamp_and_store_two_values_1(int param_1)
  *   loops and flag updates.
  * summary:
  *   The function saves two global bytes, calls a small set of setup routines, then performs
- *   multiple loops that call FUN_000d5642(1) followed by one of several delay-like
+ *   multiple loops that call cc_wait_for_mode_flag_and_toggle(1) followed by one of several delay-like
  *   functions (update_global_state_flags, update_state_flags_and_status_byte,
  *   initialize_state_block, update_status_flags_and_counters_000de274) for fixed iteration
  *   counts. It also toggles bits in DAT_0003c214, DAT_00000002, and DAT_0003c804, sets
@@ -439,41 +439,41 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   run_timed_polling_loop();
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_global_state_flags(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 200);
   IO8(0x3c8c8) = 0;
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_state_flags_and_status_byte(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 500);
   IO8(0x3c8c8) = 2;
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_state_flags_and_status_byte(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 2000);
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_initialize_state_block(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 100);
   IO8(0x3f3b0) = 0;
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_status_flags_and_counters(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 0x78);
   BITS8(0x3c804).b2 = 1;
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
     afs_clamp_accumulated_values();
@@ -485,7 +485,7 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   IO8(0x2) = bVar1 & 0xfe;
   iVar4 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
     afs_clamp_accumulated_values();
@@ -498,7 +498,7 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   BITS8(0x3c804).b2 = 0;
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_global_state_flags(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 200);
@@ -507,7 +507,7 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   IO8(0x3c8c8) = 0;
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_state_flags_and_status_byte(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 500);
@@ -550,20 +550,20 @@ void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
   IO8(0x3c8c8) = 0;
   sVar2 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_state_flags_and_status_byte(1000);
     sVar2 = sVar2 + 1;
   } while (sVar2 < 500);
   IO8(0x3c8c8) = 2;
   sVar2 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_state_flags_and_status_byte(1000);
     sVar2 = sVar2 + 1;
   } while (sVar2 < 2000);
   iVar1 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
     clamp_and_store_two_shorts(iVar1);
@@ -572,7 +572,7 @@ void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
   IO8(0x3c8c8) = 0;
   sVar2 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_update_state_flags_and_status_byte(1000);
     sVar2 = sVar2 + 1;
   } while (sVar2 < 500);
@@ -677,14 +677,14 @@ uint8_t __attribute__((noinline, noipa)) check_and_update_status_flags(void)
     write_masked_field_and_call_two_routines(0x17,0xf0);
     bVar2 = IO8(0x484);
     if ((bVar2 & 3) == 2) {
-      busy_wait_on_mode_flag(0x41);
+      cc_busy_wait_on_mode_flag(0x41);
     }
     pa_read_3c012(8);
     write_masked_field_and_call_two_routines(0x17,0xe0);
-    busy_wait_on_mode_flag(0x14);
+    cc_busy_wait_on_mode_flag(0x14);
     update_ram_byte_bits(0x1f);
     write_ram_config_bytes();
-    call_subroutine_with_0x1e();
+    cc_call_subroutine_with_0x1e();
     lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c100,0x20);
     lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c140,8);
     iVar3 = lens_subtract_popcount(IO8(0x3c100) >> 3,2);
@@ -753,7 +753,7 @@ signed char __attribute__((noinline, noipa)) poll_keypad_with_retry(byte param_1
         configure_two_parameter_state(0,1);
         configure_two_parameter_state(1,1);
         iVar3 = iVar3 + -1;
-        busy_wait_on_mode_flag(0x14);
+        cc_busy_wait_on_mode_flag(0x14);
       }
       else {
         iVar3 = 0;
@@ -817,7 +817,7 @@ signed char __attribute__((noinline, noipa)) poll_input_and_fill_buffer(byte par
           iVar4 = lens_write_3c122_2(200);
         }
         else {
-          busy_wait_on_mode_flag(0x5a);
+          cc_busy_wait_on_mode_flag(0x5a);
         }
         if (iVar4 == 0) {
           do {
@@ -832,7 +832,7 @@ signed char __attribute__((noinline, noipa)) poll_input_and_fill_buffer(byte par
         configure_two_parameter_state(0,1);
         configure_two_parameter_state(1,1);
         iVar5 = iVar5 + -1;
-        busy_wait_on_mode_flag(0x14);
+        cc_busy_wait_on_mode_flag(0x14);
       }
       else {
         iVar5 = 0;
@@ -898,10 +898,10 @@ signed char __attribute__((noinline, noipa)) send_two_byte_command_with_payload(
           iVar3 = lens_write_3c122_2(200);
         }
         else if ((param_1 == 0xa9) && (param_2 == 0xa2)) {
-          FUN_000d5642(500);
+          cc_wait_for_mode_flag_and_toggle(500);
         }
         else {
-          busy_wait_on_mode_flag(0x5a);
+          cc_busy_wait_on_mode_flag(0x5a);
         }
         if (iVar3 == 0) {
           do {
@@ -909,7 +909,7 @@ signed char __attribute__((noinline, noipa)) send_two_byte_command_with_payload(
             param_3 = param_3 + 1;
             param_4 = param_4 + -1;
             if ((param_1 == 0xa9) && (param_2 == 0xa2)) {
-              busy_wait_on_mode_flag(0xfa);
+              cc_busy_wait_on_mode_flag(0xfa);
             }
           } while (param_4 != 0);
         }
@@ -918,7 +918,7 @@ signed char __attribute__((noinline, noipa)) send_two_byte_command_with_payload(
         configure_two_parameter_state(0,1);
         configure_two_parameter_state(1,1);
         iStack_24 = iStack_24 + -1;
-        busy_wait_on_mode_flag(0x14);
+        cc_busy_wait_on_mode_flag(0x14);
       }
       else {
         iStack_24 = 0;
@@ -945,11 +945,11 @@ void __attribute__((noinline, noipa)) update_status_flags_and_counters_a(void)
   write_masked_field_and_call_two_routines(0x17,0xf0);
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
-    busy_wait_on_mode_flag(0x41);
+    cc_busy_wait_on_mode_flag(0x41);
   }
   pa_read_3c012(8);
   write_masked_field_and_call_two_routines(0x17,0xe0);
-  busy_wait_on_mode_flag(0x14);
+  cc_busy_wait_on_mode_flag(0x14);
   write_masked_field_and_call_two_routines(0x17,0xf0);
   update_ram_byte_bits(0x1f);
   write_ram_config_bytes();

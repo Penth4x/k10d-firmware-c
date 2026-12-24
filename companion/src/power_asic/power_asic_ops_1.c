@@ -342,7 +342,7 @@ void initialize_subsystem_once(void)
     IO8(0x6) = bVar1 | 0x30;
     write_byte_to_ram_and_call_two_routines(9,0);
     write_byte_to_ram_and_call_two_routines(8,0xff);
-    call_subroutine_with_100();
+    cc_call_subroutine_with_100();
     bVar1 = IO8(0xf);
     IO8(0xf) = bVar1 | 8;
     bVar1 = IO8(0xf);
@@ -386,10 +386,10 @@ void handle_flag_0x40_event(void)
     IO8(0xf) = bVar1 | 0x10;
     bVar1 = IO8(0xf);
     IO8(0xf) = bVar1 | 8;
-    call_subroutine_with_mode_delay();
+    cc_call_subroutine_with_mode_delay();
     write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a) | 0xd);
     write_byte_to_ram_and_call_two_routines(8,0xff);
-    FUN_000d5642(0x32);
+    cc_wait_for_mode_flag_and_toggle(0x32);
     bVar1 = IO8(0x6);
     IO8(0x6) = bVar1 | 0x30;
     write_byte_to_ram_and_call_two_routines(9,0x7d);
@@ -439,7 +439,7 @@ void process_pending_state_flags(void)
   
   if ((IO8(0x3c333) & 8) != 0) {
     IO8(0x3c333) = IO8(0x3c333) & 0xf7;
-    FUN_000d6144();
+    cc_toggle_bit_and_dispatch_m();
     if (IO8(0x3c3ed) == '\x01') {
       IO8(0x3c3ed) = '\0';
       if ((BITS8(0x3c023).b0 == 0)) {
@@ -451,11 +451,11 @@ void process_pending_state_flags(void)
   }
   if ((IO8(0x3c333) & 0x10) != 0) {
     IO8(0x3c333) = IO8(0x3c333) & 0xef;
-    FUN_000d614e();
+    cc_toggle_bit_and_dispatch_n();
   }
   if ((IO8(0x3c333) & 0x20) != 0) {
     IO8(0x3c333) = IO8(0x3c333) & 0xdf;
-    FUN_000d6158();
+    cc_toggle_bit_and_dispatch_o();
   }
   if ((IO8(0x3c41d) & 1) == 0) {
     IO8(0x3c038) = IO8(0x3c038) & 0xe7;
@@ -709,13 +709,13 @@ void process_flag_0x10_event(void)
     bVar1 = IO8(0x401);
     IO8(0x401) = bVar1 & 0xfd;
     write_masked_field_and_call_two_routines(6,0xf);
-    call_d5678_with_0x14();
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     lens_set_0_b6(0);
     if (IO8(0x3c3ee) == '\n') {
       iVar4 = afs_set_flag_and_call_helper();
       if (iVar4 != 0) {
-        call_d5642_with_100();
+        cc_call_d5642_with_100();
       }
       if (((BITS8(0x3c038).b4 != 0)) && (bVar1 = IO8(0x1), (bVar1 & 4) == 0)) {
         bVar1 = IO8(0x1);
@@ -725,7 +725,7 @@ void process_flag_0x10_event(void)
           if (iVar5 == 0xc) {
             iVar5 = 1;
           }
-          FUN_000d5642(1);
+          cc_wait_for_mode_flag_and_toggle(1);
           uVar7 = uVar6 + 1;
           uVar6 = uVar7 & 0xffff;
           if ((uVar7 & 0x7f) == 0x7f) {
@@ -738,7 +738,7 @@ void process_flag_0x10_event(void)
               else {
                 BITS8(0x3c030).b1 = 1;
               }
-              FUN_000d5fbe();
+              cc_toggle_bit_and_dispatch_a();
             }
             bVar1 = IO8(0x1);
             if ((bVar1 & 4) != 0) {

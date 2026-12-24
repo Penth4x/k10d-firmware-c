@@ -56,13 +56,13 @@ int poll_status_and_set_flags(void)
   ushort uVar2;
   int iVar3;
   
-  FUN_000d5642(IO8(0x3f496));
+  cc_wait_for_mode_flag_and_toggle(IO8(0x3f496));
   clear_bit3_and_halt(0xfff8);
   if (((IO8(0x3f284) & 1) != 0) && ((IO8(0x3f284) & 2) == 0)) {
     IO8(0xac) = 10;
     write_masked_field_and_call_two_routines(0xd,IO16(0x3c00e) | 0x10);
   }
-  FUN_000d5642(IO8(0x3f497));
+  cc_wait_for_mode_flag_and_toggle(IO8(0x3f497));
   BITS8(0x3cf03).b0 = 0;
   IO16(0x7a) = 0x8223;
   IO16(0x78) = 0x1004;
@@ -132,8 +132,8 @@ uint32_t __attribute__((noipa)) clear_bit_and_dispatch_state(void)
   pa_check_bit6_and_call_helper();
   BITS8(0x3ce06).b0 = 0;
   if ((IO16(0x3cf0a) & 8) == 0) {
-    if (((IO8(0x3cf09) & 8) == 0) && (call_subroutine_with_arg_two(), (IO8(0x3cf09) & 0x30) == 0)) {
-      call_subroutine_with_arg_4();
+    if (((IO8(0x3cf09) & 8) == 0) && (cc_call_subroutine_with_arg_two(), (IO8(0x3cf09) & 0x30) == 0)) {
+      cc_call_subroutine_with_arg_4();
     }
     clear_bit3_and_halt(IO16(0x3cf0a) | 0xf88);
     IO16(0x78) = 0x1000;
@@ -370,7 +370,7 @@ void af_safox_set_3c180_b3(int param_1)
       BITS8(0x3c186).b7 = 1;
     }
   }
-  call_subroutine_with_arg_5();
+  cc_call_subroutine_with_arg_5();
   __set_il(0x14);
   BITS8(0xd1).b0 = 0;
   BITS8(0xf6).b7 = 0;
@@ -477,8 +477,8 @@ void clear_high_bits_in_buffer(void)
  * summary:
  *   The function unconditionally clears bit 3 (mask 0xf7) of DAT_00000002. It then branches
  *   on the low 3 bits of param_1: if the value is 5, 6, or 7 (i.e., (param_1 ^ 0xffffffff)
- *   & 7 < 5), it calls busy_wait_on_mode_flag(2); otherwise it calls
- *   busy_wait_on_mode_flag(8). Finally, it enters an infinite do-while loop, effectively
+ *   & 7 < 5), it calls cc_busy_wait_on_mode_flag(2); otherwise it calls
+ *   cc_busy_wait_on_mode_flag(8). Finally, it enters an infinite do-while loop, effectively
  *   halting execution. The role of DAT_00000002 and busy_wait_on_mode_flag is not
  *   determinable from the provided context.
  * @end */
@@ -493,11 +493,11 @@ void __attribute__((noipa)) clear_bit3_and_halt(uint param_1)
   __DI();
   BITS8(0x2).b3 = 0;
   if ((int)sel <= 4) {
-    busy_wait_on_mode_flag(2);
+    cc_busy_wait_on_mode_flag(2);
     t = IO8(0x3f492);
   }
   else {
-    busy_wait_on_mode_flag(8);
+    cc_busy_wait_on_mode_flag(8);
     t = IO8(0x3f493);
   }
   IO8(0x77) = 0;
@@ -531,7 +531,7 @@ void __attribute__((noipa)) clear_bit3_and_halt(uint param_1)
   if (BITS8(0x3f284).b1) {
     t = t << 1;
   }
-  busy_wait_on_mode_flag((unsigned short)t);
+  cc_busy_wait_on_mode_flag((unsigned short)t);
   BITS8(0x2).b3 = 1;
   companion_write_ps(ps);
 }
@@ -560,7 +560,7 @@ uint32_t wait_for_status_bits_and_copy(void)
   uStack_18 = companion_read_ps();
   __DI();
   BITS8(0x2).b3 = 0;
-  busy_wait_on_mode_flag(2);
+  cc_busy_wait_on_mode_flag(2);
   IO8(0x77) = 0;
   IO16(0x74) = (ushort)IO8(0x3f490);
   IO8(0x73) = 0xb2;
@@ -586,7 +586,7 @@ uint32_t wait_for_status_bits_and_copy(void)
     ((volatile uint8_t *)&DAT_0003cf00)[iVar3] = uVar2;
     iVar3 = iVar4;
   } while (iVar4 < 4);
-  busy_wait_on_mode_flag(8);
+  cc_busy_wait_on_mode_flag(8);
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 | 8;
   companion_write_ps(uStack_18);
@@ -624,7 +624,7 @@ void dispatch_param_to_callees(uint param_1)
     param_1 = af_safox_read_3f250(0);
   }
   write_byte_to_ram_and_call_two_routines(0xe,param_1 & 0xffff);
-  busy_wait_on_mode_flag(IO8(0x3f48f));
+  cc_busy_wait_on_mode_flag(IO8(0x3f48f));
   return;
 }
 
@@ -707,7 +707,7 @@ void af_safox_write_3cf0a(void)
   uVar2 = IO16(0x3f2aa);
   if ((((BITS8(0x3ce00).b7 != 0)) && ((BITS8(0x3f55e).b4 != 0))) &&
      (IO16(0x3ce18) < (ushort)((ushort)IO8(0x3f49d) + (ushort)IO8(0x3f49c)))) {
-    FUN_000d5642((ushort)IO8(0x3f49d) - (IO16(0x3ce18) - IO8(0x3f49c)));
+    cc_wait_for_mode_flag_and_toggle((ushort)IO8(0x3f49d) - (IO16(0x3ce18) - IO8(0x3f49c)));
   }
   if ((uVar2 != 0) &&
      ((((IO8(0x3ce00) & 0x40) != 0 && (IO8(0x3cfc7) < '\x01')) || ((IO8(0x3ce09) & 0xc0) != 0)))) {
@@ -716,7 +716,7 @@ void af_safox_write_3cf0a(void)
     }
     clear_bit3_and_halt(IO16(0x3f2ae));
     do {
-      busy_wait_on_mode_flag(100);
+      cc_busy_wait_on_mode_flag(100);
       bVar1 = IO8(0x2);
       if ((bVar1 & 0x10) == 0) break;
       uVar2 = uVar2 - 1;

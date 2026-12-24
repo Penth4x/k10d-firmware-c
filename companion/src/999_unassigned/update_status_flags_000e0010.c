@@ -28,7 +28,7 @@ uint32_t update_status_flags_000e0010(void)
       BITS8(0x403).b7 = 0;
       BITS8(0x503).b4 = 1;
       BITS8(0x503).b7 = 1;
-      call_d5678_with_0x14();
+      cc_call_d5678_with_0x14();
       bVar1 = IO8(0x3);
       if ((-((int)((uint)bVar1 << 0x1b) >> 0x1f) != -((int)((uint)IO8(0x3c129) << 0x1e) >> 0x1f)) ||
           (bVar1 = IO8(0x3), (int)(bVar1 >> 7) != -((int)((uint)IO8(0x3c129) << 0x1d) >> 0x1f)))
@@ -43,7 +43,7 @@ uint32_t update_status_flags_000e0010(void)
       BITS8(0x403).b7 = 0;
       BITS8(0x503).b4 = 1;
       BITS8(0x503).b7 = 1;
-      call_d5678_with_0x14();
+      cc_call_d5678_with_0x14();
       bVar1 = IO8(0x3);
       if (((bVar1 & 0x10) == 0) ||
           (bVar1 = IO8(0x3), (int)(bVar1 >> 7) != -((int)((uint)IO8(0x3c129) << 0x1d) >> 0x1f)))

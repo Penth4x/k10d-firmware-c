@@ -481,7 +481,7 @@ void __attribute__((noinline, noipa)) sm_clear_flag_and_call_handler(void)
     IO16(0x3ce82) = 0;
     IO16(0x3ce84) = 0;
     IO16(0x3ce86) = 0;
-    FUN_000d5fe6();
+    cc_toggle_bit_and_dispatch_b();
   }
   return;
 }
@@ -561,13 +561,13 @@ void __attribute__((noinline, noipa)) sm_check_and_clear_state_flags(void)
   if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
     if ((IO16(0x3ce84) != IO16(0x3ce86)) || ((BITS8(0x3c391).b1 != 0))) {
       IO16(0x3ce84) = IO16(0x3ce86);
-      FUN_000d5fe6();
+      cc_toggle_bit_and_dispatch_b();
     }
     if (((IO8(0x3c330) & 1) != 0) && ((BITS8(0x3c008).b0 == 0))) {
       IO8(0x3c330) = IO8(0x3c330) & 0xfe;
       BITS8(0x3c06e).b6 = 0;
-      call_subroutine_with_0x40();
-      call_subroutine_with_0x78();
+      cc_call_subroutine_with_0x40();
+      cc_call_subroutine_with_0x78();
     }
   }
   return;
@@ -802,7 +802,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_1(void)
     IO8(0x3c21f) = 0x20;
     sm_toggle_bit7_of_dat_ce09();
     IO8(0x3c335) = IO8(0x3c335) & 0xfe;
-    call_single_argument_wrapper_000d61c6();
+    cc_call_single_argument_wrapper();
   }
   return;
 }
@@ -817,7 +817,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_2(void)
     IO8(0x3c21f) = 0x21;
     sm_toggle_bit7_of_dat_ce09();
     IO8(0x3c335) = IO8(0x3c335) & 0xfd;
-    call_d5afc_with_0x91();
+    cc_call_d5afc_with_0x91();
   }
   return;
 }
@@ -844,7 +844,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_3(void)
       IO8(0x3c2ca) = -1;
     }
     BITS8(0x3c335).b2 = 0;
-    call_subroutine_with_arg_0x92();
+    cc_call_subroutine_with_arg_0x92();
   }
   return;
 }

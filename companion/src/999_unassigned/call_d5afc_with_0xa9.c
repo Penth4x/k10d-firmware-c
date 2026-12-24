@@ -16,6 +16,6 @@
 void call_d5afc_with_0xa9(void)
 
 {
-  toggle_bit_and_call_two_routines(0xa9);
+  cc_toggle_bit_and_call_two_routines(0xa9);
   return;
 }

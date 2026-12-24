@@ -17,7 +17,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_4(void)
     IO16(0x3ce24) = IO16(0x3c402);
     sm_write_hw_ports_and_update_flags();
     IO8(0x3c335) = IO8(0x3c335) & 0xf7;
-    FUN_000d61e4();
+    cc_toggle_bit_and_dispatch_u();
   }
   return;
 }
@@ -33,7 +33,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_5(void)
     IO8(0x3c21f) = 0x24;
     sm_check_status_and_reset_state();
     IO8(0x3c335) = IO8(0x3c335) & 0xef;
-    call_single_argument_function_000d61ee();
+    cc_call_single_argument_function();
   }
   return;
 }
@@ -49,7 +49,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_6(void)
     IO8(0x3c21f) = 0x25;
     sm_check_status_and_reset_state();
     IO8(0x3c335) = IO8(0x3c335) & 0xdf;
-    FUN_000d61f8();
+    cc_toggle_bit_and_dispatch_v();
   }
   return;
 }

@@ -328,7 +328,7 @@ uint32_t __attribute__((noinline, noipa)) verify_buffer_checksum(int param_1)
   iVar4 = 100;
   bVar5 = 0;
   poll_keypad_with_retry(0xa0,0x55);
-  busy_wait_on_mode_flag(100);
+  cc_busy_wait_on_mode_flag(100);
   do {
     poll_input_and_fill_buffer(0xa2,1,(volatile void *)&DAT_0003c13c,1);
     if (IO8(0x3c13c) == 1) {
@@ -337,23 +337,23 @@ uint32_t __attribute__((noinline, noipa)) verify_buffer_checksum(int param_1)
     else {
       iVar4 = iVar4 + -1;
     }
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
   } while ((!bVar1) && (iVar4 != 0));
   if (iVar4 == 0) {
     uVar2 = 0;
   }
   else {
-    FUN_000d5642(0xe);
+    cc_wait_for_mode_flag_and_toggle(0xe);
     send_two_byte_command_with_payload((uint)(0xa9),(short)(0xa2),(uint8_t *)(param_1),(short)(0x1bfe));
-    FUN_000d5642(500);
+    cc_wait_for_mode_flag_and_toggle(500);
     uVar3 = 0;
     do {
       bVar5 = bVar5 ^ *(byte *)(uVar3 + param_1);
       uVar3 = uVar3 + 1;
     } while (uVar3 < 0x1bfe);
-    busy_wait_on_mode_flag(100);
+    cc_busy_wait_on_mode_flag(100);
     poll_input_and_fill_buffer(0xa2,0x83,(volatile void *)&DAT_0003c13c,1);
-    FUN_000d5642(100);
+    cc_wait_for_mode_flag_and_toggle(100);
     if (IO8(0x3c13c) == bVar5) {
       poll_keypad_with_retry(0xa0,0x80);
       uVar2 = 1;
@@ -706,7 +706,7 @@ int __attribute__((noinline, noipa)) poll_status_and_dispatch(void)
     bVar1 = IO8(0x2);
     bVar4 = (bVar1 & 0x80) != 0;
     if (bVar4) {
-      clear_and_set_flag_bits_000d59c4();
+      cc_clear_and_set_flag_bits();
       bVar1 = IO8(0xd1);
       IO8(0xd1) = bVar1 & 0xfe;
     }
@@ -726,7 +726,7 @@ int __attribute__((noinline, noipa)) poll_status_and_dispatch(void)
           clear_bit_2_of_global_flag();
           update_low_address_byte_state();
           configure_timer_channels();
-          FUN_000d5b38(0x41);
+          cc_init_globals_and_dispatch_event(0x41);
         }
         iVar2 = test_bit_2_of_dat_0003c030();
         if (iVar2 != 0) {
@@ -807,7 +807,7 @@ int __attribute__((noinline, noipa)) poll_status_and_dispatch_1(void)
   if ((bVar1 & 1) == 0) {
     bVar1 = IO8(0x2);
     bVar4 = (bVar1 & 0x80) == 0;
-    clear_and_set_flag_bits_000d59c4();
+    cc_clear_and_set_flag_bits();
     BITS8(0xd1).b0 = 0;
     bVar1 = IO8(0xa);
     IO8(0xa) = bVar1 & 0x7f;
@@ -816,7 +816,7 @@ int __attribute__((noinline, noipa)) poll_status_and_dispatch_1(void)
       bVar1 = IO8(0x5);
     }
     BITS8(0xa).b7 = 1;
-    iVar2 = FUN_000d5b38(0x4e);
+    iVar2 = cc_init_globals_and_dispatch_event(0x4e);
     if (iVar2 == 0) {
       if (bVar4) {
         bVar1 = IO8(0x5);
@@ -833,7 +833,7 @@ int __attribute__((noinline, noipa)) poll_status_and_dispatch_1(void)
             clear_bit_2_of_global_flag();
             update_low_address_byte_state();
             configure_timer_channels();
-            FUN_000d5b38(0x41);
+            cc_init_globals_and_dispatch_event(0x41);
           }
           iVar2 = test_bit_2_of_dat_0003c030();
           if (iVar2 != 0) {
@@ -850,8 +850,8 @@ int __attribute__((noinline, noipa)) poll_status_and_dispatch_1(void)
       }
       infinite_loop(0xf423);
       if (iVar3 == 0) {
-        copy_1798_bytes_from_rodata();
-        copy_83_bytes_from_rodata();
+        cc_copy_1798_bytes_from_rodata();
+        cc_copy_83_bytes_from_rodata();
         bVar1 = IO8(0xa);
         IO8(0xa) = bVar1 & 0x7f;
         ((void (*)(int))FLASHER_RUN)(bVar4);   /* the RAM flasher (ram_flasher.h); stock: call 0x3ec00 */

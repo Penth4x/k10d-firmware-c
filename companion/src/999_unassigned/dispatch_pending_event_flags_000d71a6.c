@@ -71,12 +71,12 @@ void dispatch_pending_event_flags_000d71a6(void)
     IO8(0x3c33b) = IO8(0x3c33b) & 0xbf;
     afs_dispatch_status_and_write_nibbles();
     process_camera_state_flags_000c4a56();
-    call_subroutine_with_ten();
+    cc_call_subroutine_with_ten();
     afs_dispatch_mode_transition_sequence();
-    call_subroutine_with_ten();
+    cc_call_subroutine_with_ten();
     afs_dispatch_status_and_write_nibbles();
     process_camera_state_flags_000c4a56();
-    call_subroutine_with_ten();
+    cc_call_subroutine_with_ten();
     afs_dispatch_mode_transition_sequence();
     FUN_000d63ea();
   }

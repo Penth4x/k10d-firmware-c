@@ -48,7 +48,7 @@ void __attribute__((noinline, noipa)) sm_poll_four_word_sequence(void)
             dispatch_pending_event_flags_000d71a6();
             break;
           }
-          call_subroutine_with_mode_delay();
+          cc_call_subroutine_with_mode_delay();
           iVar1 = iVar1 + 1;
         } while (iVar1 < 0x32);
         iVar2 = iVar2 + 4;
@@ -56,7 +56,7 @@ void __attribute__((noinline, noipa)) sm_poll_four_word_sequence(void)
     }
     if ((IO8(0x3ce80) & 2) != 0) {
       IO8(0x3ce80) = IO8(0x3ce80) & 0xfd;
-      call_subroutine_with_mode_delay();
+      cc_call_subroutine_with_mode_delay();
       BITS8(0x3ce80).b1 = 1;
     }
   }
@@ -551,7 +551,7 @@ void __attribute__((noinline, noipa)) sm_run_gated_polling_loop(void)
     sm_clear_status_flag_bits();
     sm_reset_two_word_state();
     do {
-      wait_for_bit2_of_dat_00000057();
+      cc_wait_for_bit2_of_dat_00000057();
       IO16(0x3ce22) = IO16(0x3ce22) + 1;
       if ((IO16(0x3ce22) & 0x7f) == 0) {
         lens_read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);

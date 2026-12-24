@@ -120,7 +120,7 @@ void __attribute__((noinline, noipa)) afs_compute_position_deltas(void)
   sStack_1a = IO16(0x7c);
   BITS8(0x9).b2 = 0;
   BITS8(0x9).b3 = 1;
-  busy_wait_on_mode_flag(5);
+  cc_busy_wait_on_mode_flag(5);
   BITS8(0x79).b1 = 1;
   bVar12 = IO8(0x79);
   while ((bVar12 & 0x40) == 0) {
@@ -628,11 +628,11 @@ void __attribute__((noinline, noipa)) afs_run_four_timed_actuation_loops(void)
     uVar4 = 0xfffffde7;
   }
   afs_set_bit_1_and_5_in_three_flags();
-  FUN_000d5642(5);
+  cc_wait_for_mode_flag_and_toggle(5);
   bVar1 = false;
   sVar3 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (bVar1) {
       afs_step_3d_offset_by_table(1,0,0,0);
@@ -648,7 +648,7 @@ void __attribute__((noinline, noipa)) afs_run_four_timed_actuation_loops(void)
   bVar1 = false;
   sVar3 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (bVar1) {
       afs_step_3d_offset_by_table(1,0,0,0);
@@ -665,7 +665,7 @@ void __attribute__((noinline, noipa)) afs_run_four_timed_actuation_loops(void)
   bVar1 = false;
   sVar3 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (bVar1) {
       afs_step_3d_offset_by_table(1,0,0,0);
@@ -682,7 +682,7 @@ void __attribute__((noinline, noipa)) afs_run_four_timed_actuation_loops(void)
   bVar1 = false;
   sVar3 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (bVar1) {
       afs_step_3d_offset_by_table(1,0,0,0);

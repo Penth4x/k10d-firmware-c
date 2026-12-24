@@ -28,7 +28,7 @@ void FUN_000f1a96(void)
       uVar3 = 0;
       if (IO16(0x3c8c0) != 0) {
         do {
-          FUN_000d5642(1);
+          cc_wait_for_mode_flag_and_toggle(1);
           afs_compute_position_deltas();
           if (bVar1) {
             afs_step_3d_offset_by_table(1,0,0,0);
@@ -45,7 +45,7 @@ void FUN_000f1a96(void)
       uVar3 = 0;
       if (IO16(0x3c8c2) != 0) {
         do {
-          FUN_000d5642(1);
+          cc_wait_for_mode_flag_and_toggle(1);
           afs_compute_position_deltas();
           set_three_word_pattern((int)(short)uVar3,uVar2);
           afs_clamp_and_flag_range_limits();
@@ -54,7 +54,7 @@ void FUN_000f1a96(void)
         } while (uVar3 < IO16(0x3c8c2));
       }
       afs_dispatch_three_subcalls(0,0,0);
-      FUN_000d5642(IO16(0x3c8c6));
+      cc_wait_for_mode_flag_and_toggle(IO16(0x3c8c6));
       if (uVar2 == 7) {
         uVar2 = 0;
       }

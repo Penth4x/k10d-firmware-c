@@ -41,7 +41,7 @@ uint32_t pa_write_401(void)
   if (iVar2 != 0) {
     IO8(0x401) = (IO8(0x3c034) | 0x70) ^ 0xff;
     IO8(0x501) = IO8(0x3c034);
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     do {
       sVar3 = sVar3 + -1;
       bVar1 = IO8(0x48c);
@@ -111,7 +111,7 @@ uint32_t pa_set_0_b0(void)
     BITS8(0x48c).b6 = 1;
     IO8(0x401) = (IO8(0x3c034) | 0x70) ^ 0xff;
     IO8(0x501) = IO8(0x3c034);
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     if (((BITS8(0x3c021).b4 == 0)) && ((BITS8(0x3c07e).b5 != 0))) {
       if (((BITS8(0x3c393).b0 == 0)) || ((BITS8(0x3c067).b4 == 0))) {
         IO8(0x40) = 0;
@@ -294,7 +294,7 @@ uint32_t pa_set_3c020_b5(void)
   IO8(0x40) = bVar1 & 0xbf;
   iVar2 = afs_set_flag_and_call_helper_1();
   if (iVar2 == 1) {
-    call_d5642_with_100();
+    cc_call_d5642_with_100();
   }
   afs_read_ps_and_dispatch_on_flag();
   call_subroutine_with_arg_9();
@@ -304,24 +304,24 @@ uint32_t pa_set_3c020_b5(void)
     pa_set_3c32c_b1_2();
     if (((BITS8(0x3f3e1).b7 == 0)) && ((IO8(0x3c066) & 1) != 0)) {
       configure_and_wait_status_flags();
-      call_subroutine_with_arg_0x4e();
-      call_d5afc_with_0x52();
-      call_d5afc_with_0x55();
-      FUN_000d5ff0();
+      cc_call_subroutine_with_arg_0x4e();
+      cc_call_d5afc_with_0x52();
+      cc_call_d5afc_with_0x55();
+      cc_toggle_bit_and_dispatch_c();
     }
     else {
       IO8(0x3c066) = IO8(0x3c066) | 2;
     }
   }
   lens_read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
-  call_subroutine_with_arg_two();
+  cc_call_subroutine_with_arg_two();
   afs_read_ps_and_dispatch_on_flag();
   if (((BITS8(0x3c003).b4 == 0)) && ((BITS8(0x3c030).b2 == 0))) {
     BITS8(0x3c00b).b3 = 1;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
   }
   if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((BITS8(0x3c395).b5 == 0))) {
-    FUN_000d5fbe();
+    cc_toggle_bit_and_dispatch_a();
   }
   if ((BITS8(0x3c067).b7 == 0)) {
     update_state_flags_and_dispatch();
@@ -334,8 +334,8 @@ uint32_t pa_set_3c020_b5(void)
     afs_dispatch_sequential_subroutines();
     iVar2 = poll_status_and_set_flags();
     if (iVar2 == 0) {
-      call_subroutine_with_ten();
-      call_subroutine_with_ten();
+      cc_call_subroutine_with_ten();
+      cc_call_subroutine_with_ten();
       BITS8(0x3c32c).b1 = 0;
       uVar3 = 1;
     }
@@ -730,7 +730,7 @@ void initialize_global_state(void)
   IO8(0x462) = 0x1f;
   IO8(0x463) = 0x1f;
   if ((IO8(0x3c066) & 1) == 0) {
-    clear_bit_flags_in_dat_block();
+    cc_clear_bit_flags_in_dat_block();
   }
   return;
 }
@@ -948,9 +948,9 @@ void __attribute__((noinline)) update_low_address_byte_state(void)
     IO8(0x501) = 0xaf;
     IO8(0x403) = 3;
     IO8(0x503) = 0xfc;
-    call_d5678_with_0x14();
-    call_d5678_with_0x14();
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     IO8(0x3c080) = IO8(0x7);
     IO16(0x3c032) = IO16(0x3c030);
     uVar5 = IO8(0x1);
@@ -1003,7 +1003,7 @@ void configure_timer_channels(void)
     write_byte_to_ram_and_call_two_routines(8,0xdf);
     write_masked_field_and_call_two_routines(0x16,0x50);
     write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0xef | 0x60);
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     IO8(0x3c03b) = IO8(0x3c000);
     IO8(0x3c03c) = IO8(0x3c001);
     IO8(0x3c03d) = IO8(0x3c003);
@@ -1021,11 +1021,11 @@ void configure_timer_channels(void)
       BITS8(0x3c129).b0 = 1;
     }
     write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0xdf | 0x50);
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     lens_set_0_b6(1);
     IO8(0x3c036) = IO8(0x3c001);
     write_masked_field_and_call_two_routines(0x15,IO8(0x3c006) & 0xbf | 0x30);
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     lens_set_0_b6(1);
     if ((((IO8(0x3c001) & 7) >> 2 ^ 0xffffffff) & 1) == 0) {
       IO8(0x3c037) = IO8(0x3c001) & 0xfb;
@@ -1180,9 +1180,9 @@ void clear_and_reset_flag_bytes(void)
   BITS8(0x403).b5 = 0;
   bVar1 = IO8(0x503);
   IO8(0x503) = bVar1 | 0x6c;
-  call_d5678_with_0x14();
-  busy_wait_on_mode_flag(100);
-  busy_wait_on_mode_flag(300);
+  cc_call_d5678_with_0x14();
+  cc_busy_wait_on_mode_flag(100);
+  cc_busy_wait_on_mode_flag(300);
   IO16(0xb4) = 0x800;
   IO8(0xb7) = 0x80;
   IO16(0xb8) = 0x800;

@@ -19,9 +19,9 @@ void FUN_000f040e(void)
       }
       bVar1 = true;
     }
-    call_subroutine_with_0x40();
+    cc_call_subroutine_with_0x40();
     if (bVar1) {
-      call_d5afc_with_0x79();
+      cc_call_d5afc_with_0x79();
     }
     if ((BITS8(0x3c02f).b0 != 0)) {
       if (IO8(0x3c060) == '\x02') {
@@ -34,7 +34,7 @@ void FUN_000f040e(void)
       IO8(0x3c072) = 0;
       IO8(0x3c073) = 0;
       IO8(0x3c074) = 0;
-      FUN_000d5ff0();
+      cc_toggle_bit_and_dispatch_c();
     }
   }
   else {

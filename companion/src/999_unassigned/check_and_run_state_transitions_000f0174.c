@@ -20,20 +20,20 @@ void check_and_run_state_transitions_000f0174(void)
 
 {
   if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
-    call_subroutine_with_0x40();
-    FUN_000d5fbe();
-    call_subroutine_with_arg_0x42();
+    cc_call_subroutine_with_0x40();
+    cc_toggle_bit_and_dispatch_a();
+    cc_call_subroutine_with_arg_0x42();
     if ((IO8(0x3c038) & 0x40) != 0) {
       IO8(0x3c038) = IO8(0x3c038) & 0xbf;
-      FUN_000d60e0();
+      cc_toggle_bit_and_dispatch_i();
     }
     if ((BITS8(0x3c02f).b0 != 0)) {
-      FUN_000d5ff0();
+      cc_toggle_bit_and_dispatch_c();
     }
     if ((BITS8(0x3c391).b1 != 0)) {
-      call_subroutine_with_arg_0x56();
-      call_d5afc_with_0x57();
-      call_d5afc_with_0x51();
+      cc_call_subroutine_with_arg_0x56();
+      cc_call_d5afc_with_0x57();
+      cc_call_d5afc_with_0x51();
     }
   }
   return;

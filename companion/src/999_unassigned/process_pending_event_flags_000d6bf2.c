@@ -34,12 +34,12 @@ void process_pending_event_flags_000d6bf2(void)
     if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((BITS8(0x3c395).b5 == 0))) {
       BITS8(0x3c05d).b4 = 1;
       IO16(0x3c332) = IO16(0x3c332) & 0xfffc;
-      FUN_000d6126();
+      cc_toggle_bit_and_dispatch_k();
       uVar2 = IO8(0x401);
       uVar3 = IO8(0x501);
       BITS8(0x501).b2 = 1;
       BITS8(0x401).b2 = 0;
-      call_subroutine_with_0x40();
+      cc_call_subroutine_with_0x40();
       bVar1 = IO8(0x1);
       while (((bVar1 & 4) == 0 && ((IO16(0x3c332) & 2) == 0))) {
         if ((IO16(0x3c332) & 0xfffd) != 0) {
@@ -75,7 +75,7 @@ void process_pending_event_flags_000d6bf2(void)
     clear_state_flags_and_notify();
     if ((IO16(0x3c332) & 2) != 0) {
       IO16(0x3c332) = IO16(0x3c332) & 0xfffd;
-      call_subroutine_with_0x81();
+      cc_call_subroutine_with_0x81();
     }
     BITS8(0x3c05d).b4 = 0;
   }

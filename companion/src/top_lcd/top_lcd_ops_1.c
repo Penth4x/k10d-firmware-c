@@ -47,8 +47,8 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
       uVar4 = 8;
       do {
         uVar4 = uVar4 - 1 & 0xffff;
-        wait_if_flag_is_two();
-        wait_if_flag_is_two();
+        cc_wait_if_flag_is_two();
+        cc_wait_if_flag_is_two();
         uVar3 = wait_for_bit6_and_return_word();
         bVar1 = IO8(0x4);
         IO8(0x4) = bVar1 & 0x8f | (*(byte *)(uVar4 + 0xfc5d0) & 7) << 4;
@@ -68,17 +68,17 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
     IO8(0x3c5a4) = IO8(0x3c5a4) ^ 0xff;
     sm_adjust_and_call_subroutine_wrapper();
     if ((BITS8(0x3c5a3).b0 == 0)) {
-      busy_wait_on_mode_flag(0x19);
+      cc_busy_wait_on_mode_flag(0x19);
     }
     else if (IO8(0x3f501) != '\0') {
       BITS8(0x6).b6 = 0;
-      FUN_000d5642(1);
+      cc_wait_for_mode_flag_and_toggle(1);
       bVar1 = IO8(0x6);
       IO8(0x6) = bVar1 | 0x40;
       uVar5 = 0;
       do {
         sm_adjust_and_call_subroutine_wrapper();
-        FUN_000d5642(1);
+        cc_wait_for_mode_flag_and_toggle(1);
         uVar5 = uVar5 + 1;
       } while (uVar5 < 0x5d);
       sm_adjust_and_call_subroutine_wrapper();
@@ -105,8 +105,8 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
     uVar4 = 8;
     do {
       uVar4 = uVar4 - 1 & 0xffff;
-      wait_if_flag_is_two();
-      wait_if_flag_is_two();
+      cc_wait_if_flag_is_two();
+      cc_wait_if_flag_is_two();
       uVar3 = wait_for_bit6_and_return_word();
       bVar1 = IO8(0x4);
       IO8(0x4) = bVar1 & 0x8f | (*(byte *)(uVar4 + 0xfc5d0) & 7) << 4;
@@ -157,7 +157,7 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
   BITS8(0x3c02b).b3 = 0;
   if (IO8(0x3f501) != '\0') {
     BITS8(0x6).b6 = 0;
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     bVar1 = IO8(0x6);
     IO8(0x6) = bVar1 | 0x40;
   }

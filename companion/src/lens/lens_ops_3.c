@@ -14,7 +14,7 @@ void lens_init_state_and_fill_buffer(void)
 
 {
   lens_initialize_unknown_state();
-  call_subroutine_with_0x1e();
+  cc_call_subroutine_with_0x1e();
   lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c140,8);
   return;
 }
@@ -37,7 +37,7 @@ void lens_fill_buffer_repeated_byte(volatile uint8_t *param_1,short param_2)
   undefined1 uVar1;
   
   do {
-    wait_if_flag_is_two();
+    cc_wait_if_flag_is_two();
     uVar1 = wait_for_flag_and_store_byte(0xff);
     *param_1 = uVar1;
     param_1 = param_1 + 1;
@@ -100,9 +100,9 @@ signed char lens_initialize_state_variables(void)
   
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
-    busy_wait_on_mode_flag(0x9e);
+    cc_busy_wait_on_mode_flag(0x9e);
   }
-  set_two_byte_state_pair_000d5828();
+  cc_set_two_byte_state_pair();
   IO8(0x67) = 0;
   IO8(0x63) = 0xb2;
   IO8(0x62) = 0x13;
@@ -185,7 +185,7 @@ void lens_dispatch_state_machine(void)
         bVar1 = IO8(0xd);
         IO8(0xd) = bVar1 | 1;
       }
-      busy_wait_on_mode_flag(0x14);
+      cc_busy_wait_on_mode_flag(0x14);
       pa_write_484_1();
       IO8(0x3c023) = IO8(0x3c023) | 0x80;
     }
@@ -350,7 +350,7 @@ void lens_write_3c12a(void)
 {
   int iVar1;
   
-  call_subroutine_with_mode_delay();
+  cc_call_subroutine_with_mode_delay();
   lens_read_bytes_if_enabled(99,(volatile void *)&DAT_0003c128,1);
   lens_read_bytes_if_enabled((uint)(0x65),(uint8_t *)(0x3c137),(short)(4));
   iVar1 = lens_read_bytes_if_enabled(0x6d,(volatile void *)&DAT_0003c12a,1);
@@ -364,7 +364,7 @@ void lens_write_3c12a(void)
       IO8(0x3c127) = IO8(0x3c127) | 0x40;
       lens_read_bytes_if_enabled(0x38,(volatile void *)&DAT_0003c114,1);
     }
-    call_subroutine_with_arg_5();
+    cc_call_subroutine_with_arg_5();
   }
   else {
     if ((IO8(0x3c127) & 0x20) != 0) {
@@ -375,7 +375,7 @@ void lens_write_3c12a(void)
         update_state_and_call_handler();
       }
     }
-    call_subroutine_with_arg_two();
+    cc_call_subroutine_with_arg_two();
   }
   check_flag_and_dispatch();
   lens_read_bytes_if_enabled(100,(volatile void *)&DAT_0003c119,2);
@@ -593,7 +593,7 @@ signed char lens_read_bytes_if_enabled(uint param_1,volatile uint8_t *param_2,sh
 void lens_clear_status_reset_counters(void)
 {
   if ((IO8(0x484) & 3) == 2) {
-    busy_wait_on_mode_flag(0xa5);
+    cc_busy_wait_on_mode_flag(0xa5);
   }
   IO32(0x3c014) = companion_read_ps();
   __DI();
@@ -636,7 +636,7 @@ void lens_set_503_b4(void)
  *   it sets bit 6 of bRam00000000, writes specific values to DAT_00000063, DAT_00000062,
  *   DAT_00000060, and DAT_00000420, and sets bit 0 and 1 of DAT_00000400. It conditionally
  *   sets _DAT_00000064 based on DAT_00000484, sets DAT_00000067 to 2, and finally calls
- *   busy_wait_on_mode_flag(0x32).
+ *   cc_busy_wait_on_mode_flag(0x32).
  * @end */
 void lens_set_state_flags_call(void)
 
@@ -662,7 +662,7 @@ void lens_set_state_flags_call(void)
     }
     IO8(0x420) = 6;
     IO8(0x67) = 2;
-    busy_wait_on_mode_flag(0x32);
+    cc_busy_wait_on_mode_flag(0x32);
   }
   return;
 }
@@ -708,7 +708,7 @@ signed char lens_retry_two_times_status(uint param_1)
     IO8(0x420) = 0;
     BITS8(0x400).b2 = 0;
     BITS8(0x0).b1 = 0;
-    busy_wait_on_mode_flag(0x50);
+    cc_busy_wait_on_mode_flag(0x50);
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 2;
     IO8(0x420) = 2;

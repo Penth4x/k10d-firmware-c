@@ -62,7 +62,7 @@ void me_write_f_1(void)
   IO8(0xf) = bVar1 & 0xe7;
   bVar1 = IO8(0x5);
   IO8(0x5) = bVar1 | 0x18;
-  busy_wait_on_mode_flag(0x14);
+  cc_busy_wait_on_mode_flag(0x14);
   return;
 }
 
@@ -476,7 +476,7 @@ void compute_sixteen_byte_table(void)
  *   code in param_1.
  * summary:
  *   The function masks bit 7 of DAT_0000000a and bit 2 of DAT_00000405, calls
- *   call_subroutine_with_arg_9 and FUN_000d5642(10), then uses a switch statement on
+ *   call_subroutine_with_arg_9 and cc_wait_for_mode_flag_and_toggle(10), then uses a switch statement on
  *   param_1 to call one of 21 different handler functions. The specific roles of the
  *   handlers and the meaning of the event codes are not determinable from the provided
  *   pseudocode and unverified callee names.
@@ -490,7 +490,7 @@ void me_set_a_b7(uint32_t param_1)
   call_subroutine_with_arg_9();
   bVar1 = IO8(0x405);
   IO8(0x405) = bVar1 & 0xfb;
-  FUN_000d5642(10);
+  cc_wait_for_mode_flag_and_toggle(10);
   switch(param_1) {
   case 2:
     initialize_and_wait_for_state();
@@ -632,12 +632,12 @@ void toggle_bit7_with_delay(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(500);
+  cc_busy_wait_on_mode_flag(500);
   if (IO16(0x3c1e8) == 0) {
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(500);
+  cc_busy_wait_on_mode_flag(500);
   return;
 }
 

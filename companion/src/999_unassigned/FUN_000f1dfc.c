@@ -25,10 +25,10 @@ void FUN_000f1dfc(void)
   IO8(0x401) = bVar2 & 0xfe;
   bVar2 = IO8(0x501);
   IO8(0x501) = bVar2 | 1;
-  FUN_000d5642(10);
+  cc_wait_for_mode_flag_and_toggle(10);
   bVar1 = false;
   while (bVar2 = IO8(0x1), (bVar2 & 1) != 0) {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (bVar1) {
       afs_step_3d_offset_by_table(1,0,0,0);

@@ -402,9 +402,9 @@ void pa_write_48c(void)
       configure_and_wait_status_flags();
       if ((((IO8(0x3c066) & 2) == 0) && ((IO8(0x3c066) & 1) != 0)) && ((BITS8(0x3c395).b5 == 0)))
       {
-        call_subroutine_with_arg_0x4e();
-        call_d5afc_with_0x55();
-        FUN_000d5ff0();
+        cc_call_subroutine_with_arg_0x4e();
+        cc_call_d5afc_with_0x55();
+        cc_toggle_bit_and_dispatch_c();
       }
       if ((BITS8(0x3c020).b4 != 0)) {
         IO8(0x48c) = 0;
@@ -449,10 +449,10 @@ void toggle_status_flags_and_wait(void)
   sVar5 = 3;
   do {
     if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
-      FUN_000d60cc();
+      cc_toggle_bit_and_dispatch_g();
       iVar4 = pa_check_and_clear_state_flags();
       if (iVar4 == 1) {
-        FUN_000d5fbe();
+        cc_toggle_bit_and_dispatch_a();
       }
     }
     IO8(0x48c) = 6;
@@ -471,14 +471,14 @@ void toggle_status_flags_and_wait(void)
   } while (sVar5 != 0);
   if (IO8(0x3c068) == '\0') {
 LAB_000e8586:
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     IO8(0x48c) = 2;
     while ((BITS8(0x3c066).b0 != 0)) {
       bVar1 = IO8(0x1);
       if ((bVar1 & 4) == 0) {
         if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))
            ) {
-          FUN_000d60d6();
+          cc_toggle_bit_and_dispatch_h();
         }
         BITS8(0x3c067).b4 = 1;
         break;
@@ -490,7 +490,7 @@ LAB_000e8586:
         if (((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) &&
             ((BITS8(0x3c395).b5 == 0))) && (iVar4 = pa_check_and_clear_state_flags(), iVar4 == 1)) {
           BITS8(0x3c1ed).b0 = 1;
-          FUN_000d5fbe();
+          cc_toggle_bit_and_dispatch_a();
         }
       }
     }
@@ -519,7 +519,7 @@ LAB_000e8586:
  *   functions with constant arguments.
  * summary:
  *   The function masks off bits 1 and 0 of DAT_0003c066 and bits 2 and 1 of DAT_0000000a.
- *   It interleaves these bit-clearing operations with calls to FUN_000d5642 (with arguments
+ *   It interleaves these bit-clearing operations with calls to cc_wait_for_mode_flag_and_toggle(with arguments
  *   5, 0x32, and 10), write_byte_to_ram_and_call_two_routines,
  *   clear_flag_bits_in_globals_000d5a9e, and clear_status_flag_bytes_000e86ce. The specific
  *   roles of the global variables and helper functions are not determinable from the
@@ -532,16 +532,16 @@ void clear_two_flag_bits_and_call_helpers(void)
   
   IO8(0x3c066) = IO8(0x3c066) & 0xfc;
   BITS8(0xa).b1 = 0;
-  FUN_000d5642(5);
+  cc_wait_for_mode_flag_and_toggle(5);
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 & 0xfb;
-  FUN_000d5642(0x32);
+  cc_wait_for_mode_flag_and_toggle(0x32);
   BITS8(0x3c00b).b6 = 0;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
-  FUN_000d5642(5);
-  clear_flag_bits_in_globals_000d5a9e();
+  cc_wait_for_mode_flag_and_toggle(5);
+  cc_clear_flag_bits_in_globals();
   pa_set_3c067_b4();
-  FUN_000d5642(10);
+  cc_wait_for_mode_flag_and_toggle(10);
   return;
 }
 
@@ -552,7 +552,7 @@ void clear_two_flag_bits_and_call_helpers(void)
  *   functions.
  * summary:
  *   The function masks out bits 0 and 1 of DAT_0003c066 and bits 1 and 2 of DAT_0000000a.
- *   It interleaves these modifications with calls to FUN_000d5642 (with arguments 5 and
+ *   It interleaves these modifications with calls to cc_wait_for_mode_flag_and_toggle(with arguments 5 and
  *   0x32), write_byte_to_ram_and_call_two_routines, clear_flag_bits_in_globals_000d5a9e,
  *   and clear_status_flag_bytes_000e86ce. The specific roles of the global variables and
  *   callees are not determinable from the provided context.
@@ -564,14 +564,14 @@ void __attribute__((noipa)) clear_status_bits_and_dispatch(void)
   
   IO8(0x3c066) = IO8(0x3c066) & 0xfc;
   BITS8(0xa).b1 = 0;
-  FUN_000d5642(5);
+  cc_wait_for_mode_flag_and_toggle(5);
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 & 0xfb;
-  FUN_000d5642(0x32);
+  cc_wait_for_mode_flag_and_toggle(0x32);
   BITS8(0x3c00b).b6 = 0;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
-  FUN_000d5642(5);
-  clear_flag_bits_in_globals_000d5a9e();
+  cc_wait_for_mode_flag_and_toggle(5);
+  cc_clear_flag_bits_in_globals();
   pa_set_3c067_b4();
   return;
 }
@@ -706,7 +706,7 @@ void configure_and_wait_status_flags(void)
       bVar1 = IO8(0x5);
     }
     BITS8(0x48c).b7 = 0;
-    clear_and_set_flag_bits_000d59c4();
+    cc_clear_and_set_flag_bits();
     bVar1 = IO8(0xa);
     IO8(0xa) = bVar1 & 0x7f;
   }
@@ -845,7 +845,7 @@ uint32_t check_and_run_gated_sequence(void)
       ((BITS8(0x3c022).b6 == 0))) && ((IO8(0x3ce00) & 0xe0) == 0)) {
     uStack_c = companion_read_ps();
     __DI();
-    set_char_and_length_globals();
+    cc_set_char_and_length_globals();
     uVar3 = 1;
     iVar2 = check_value_in_range_99_699();
     if ((iVar2 != 0) && (iVar2 = poll_until_nonzero_seven_times(), iVar2 == 0)) {
@@ -1115,7 +1115,7 @@ void pa_set_2_b0(void)
     IO8(0x3c1ed) = IO8(0x3c1ed) & 0xdf;
     break;
   case 6:
-    FUN_000d5642(10);
+    cc_wait_for_mode_flag_and_toggle(10);
     poll_status_bit_sequence();
     IO8(0x3c1e6) = IO8(0x3c21f);
     IO8(0x3c1ed) = IO8(0x3c1ed) | 0x40;
@@ -1132,7 +1132,7 @@ void pa_set_2_b0(void)
     process_camera_state_update();
     break;
   case 8:
-    FUN_000d5642(10);
+    cc_wait_for_mode_flag_and_toggle(10);
     poll_status_bit_sequence();
     IO8(0x3c1ea) = IO8(0x3c1ea) | 2;
     me_set_3c4bf_b3();

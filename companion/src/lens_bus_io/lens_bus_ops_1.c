@@ -20,7 +20,7 @@
  *   me_set_f_b3, or me_write_5_1 when the counter reaches 5, 10, or 15
  *   respectively. At 20, it resets the counter to 0 and calls me_set_f_b3. It then
  *   manipulates bits in bRam00000000 and several DAT_0000000x globals, calling
- *   busy_wait_on_mode_flag(0x1ef) twice during the process.
+ *   cc_busy_wait_on_mode_flag(0x1ef) twice during the process.
  * @end */
 void __attribute__((noinline, noipa)) increment_counter_and_toggle_flags(void)
 
@@ -54,7 +54,7 @@ void __attribute__((noinline, noipa)) increment_counter_and_toggle_flags(void)
   IO8(0x7) = bVar1 & 0xf0;
   bVar1 = IO8(0x7);
   IO8(0x7) = bVar1 | 5;
-  busy_wait_on_mode_flag(0x1ef);
+  cc_busy_wait_on_mode_flag(0x1ef);
   BITS8(0x0).b7 = 1;
   IO8(0x1) = 0;
   IO8(0x1) = 0xaa;
@@ -68,7 +68,7 @@ void __attribute__((noinline, noipa)) increment_counter_and_toggle_flags(void)
   IO8(0x7) = bVar1 & 0xf0;
   bVar1 = IO8(0x7);
   IO8(0x7) = bVar1 | 10;
-  busy_wait_on_mode_flag(0x1ef);
+  cc_busy_wait_on_mode_flag(0x1ef);
   return;
 }
 
@@ -195,7 +195,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_flags_and_wait(void)
  *   The function increments _DAT_0003c1e8 and checks for values 5, 10, 15, and 20 to
  *   trigger calls to me_write_5_4, me_write_f_1, and
  *   me_write_5_3. It then performs two sets of bitwise OR and AND operations
- *   on globals DAT_00000003 through DAT_0000000c, calling busy_wait_on_mode_flag(0x1ef)
+ *   on globals DAT_00000003 through DAT_0000000c, calling cc_busy_wait_on_mode_flag(0x1ef)
  *   after each set. The specific roles of the globals and callees are not determinable from
  *   the provided context.
  * @end */
@@ -243,7 +243,7 @@ void __attribute__((noinline, noipa)) increment_counter_and_update_registers(voi
   IO8(0xc) = bVar1 & 0xe7;
   bVar1 = IO8(0xc);
   IO8(0xc) = bVar1 | 0x10;
-  busy_wait_on_mode_flag(0x1ef);
+  cc_busy_wait_on_mode_flag(0x1ef);
   bVar1 = IO8(0x3);
   IO8(0x3) = bVar1 & 3;
   bVar1 = IO8(0x3);
@@ -269,7 +269,7 @@ void __attribute__((noinline, noipa)) increment_counter_and_update_registers(voi
   IO8(0xc) = bVar1 & 0xe7;
   bVar1 = IO8(0xc);
   IO8(0xc) = bVar1 | 8;
-  busy_wait_on_mode_flag(0x1ef);
+  cc_busy_wait_on_mode_flag(0x1ef);
   return;
 }
 
@@ -376,7 +376,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_a(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if ((BITS8(0x3c000).b0 == 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -409,7 +409,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_a(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x104);
+  cc_busy_wait_on_mode_flag(0x104);
   return;
 }
 
@@ -472,8 +472,8 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_a(void)
  *   The function first calls configure_timer_channels. It then iterates through bits 0-7 of
  *   DAT_0003c000, setting corresponding bits in DAT_00000001, DAT_00000004, or bRam00000000
  *   if the source bit is set or clear (depending on the specific bit). It calls
- *   busy_wait_on_mode_flag(0x1ea), then clears the same bits it previously set, and finally
- *   calls busy_wait_on_mode_flag(0x104). The pattern suggests a pulse or temporary state
+ *   cc_busy_wait_on_mode_flag(0x1ea), then clears the same bits it previously set, and finally
+ *   calls cc_busy_wait_on_mode_flag(0x104). The pattern suggests a pulse or temporary state
  *   change for these status flags.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_b(void)
@@ -514,7 +514,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_b(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if ((BITS8(0x3c000).b0 != 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -547,7 +547,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_b(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x104);
+  cc_busy_wait_on_mode_flag(0x104);
   return;
 }
 
@@ -651,7 +651,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_c(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if ((BITS8(0x3c035).b0 == 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -684,7 +684,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_c(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x104);
+  cc_busy_wait_on_mode_flag(0x104);
   return;
 }
 
@@ -788,7 +788,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_d(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if ((BITS8(0x3c035).b0 != 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -821,7 +821,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_d(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x104);
+  cc_busy_wait_on_mode_flag(0x104);
   return;
 }
 
@@ -884,8 +884,8 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_c(void)
  *   The function first calls configure_timer_channels. It then iterates through bits 0-7 of
  *   DAT_0003c036, setting corresponding bits in DAT_00000004, DAT_00000001, or bRam00000000
  *   if the source bit is 0 or 1 (depending on the specific bit). It calls
- *   busy_wait_on_mode_flag(0x1ea), then clears the same bits it previously set, and finally
- *   calls busy_wait_on_mode_flag(0x104). The logic appears to pulse specific status flags.
+ *   cc_busy_wait_on_mode_flag(0x1ea), then clears the same bits it previously set, and finally
+ *   calls cc_busy_wait_on_mode_flag(0x104). The logic appears to pulse specific status flags.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_e(void)
 
@@ -925,7 +925,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_e(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if ((BITS8(0x3c036).b0 == 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -958,7 +958,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_e(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x104);
+  cc_busy_wait_on_mode_flag(0x104);
   return;
 }
 
@@ -1062,7 +1062,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_f(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if ((BITS8(0x3c036).b0 != 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -1095,7 +1095,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_f(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x104);
+  cc_busy_wait_on_mode_flag(0x104);
   return;
 }
 
@@ -1158,9 +1158,9 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_e(void)
  * summary:
  *   The function first calls configure_timer_channels. It then performs a series of
  *   conditional bitwise OR operations on DAT_00000004 and DAT_00000001, driven by the bits
- *   of DAT_0003c037. After calling busy_wait_on_mode_flag(0x1ea), it performs corresponding
+ *   of DAT_0003c037. After calling cc_busy_wait_on_mode_flag(0x1ea), it performs corresponding
  *   bitwise AND operations to clear the same bits that were set. Finally, it calls
- *   busy_wait_on_mode_flag(0x104). The pattern suggests a temporary modification of status
+ *   cc_busy_wait_on_mode_flag(0x104). The pattern suggests a temporary modification of status
  *   or control flags.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_g(void)
@@ -1197,7 +1197,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_g(void)
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if ((BITS8(0x3c037).b0 == 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -1226,7 +1226,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_g(void)
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x104);
+  cc_busy_wait_on_mode_flag(0x104);
   return;
 }
 
@@ -1318,7 +1318,7 @@ void __attribute__((noinline, noipa)) lbus_fn_ef82(void)
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if ((BITS8(0x3c037).b0 != 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -1347,7 +1347,7 @@ void __attribute__((noinline, noipa)) lbus_fn_ef82(void)
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x104);
+  cc_busy_wait_on_mode_flag(0x104);
   return;
 }
 
@@ -1422,7 +1422,7 @@ void __attribute__((noinline, noipa)) toggle_status_flags_with_delays(void)
   configure_timer_channels();
   BITS8(0x405).b6 = 0;
   write_masked_field_and_call_two_routines(7,IO8(0x3c008) | 4);
-  busy_wait_on_mode_flag(100);
+  cc_busy_wait_on_mode_flag(100);
   write_nibble_to_ram_region(0x14);
   clear_low_nibble_and_write();
   if ((BITS8(0x3c003).b4 == 0)) {
@@ -1458,7 +1458,7 @@ void __attribute__((noinline, noipa)) toggle_status_flags_with_delays(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(500);
+  cc_busy_wait_on_mode_flag(500);
   if ((BITS8(0x3c003).b4 == 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -1492,7 +1492,7 @@ void __attribute__((noinline, noipa)) toggle_status_flags_with_delays(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x78);
+  cc_busy_wait_on_mode_flag(0x78);
   return;
 }
 

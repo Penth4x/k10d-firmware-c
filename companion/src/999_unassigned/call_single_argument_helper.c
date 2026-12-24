@@ -16,6 +16,6 @@
 void call_single_argument_helper(void)
 
 {
-  toggle_bit_and_call_two_routines(0xb7);
+  cc_toggle_bit_and_call_two_routines(0xb7);
   return;
 }

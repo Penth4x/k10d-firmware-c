@@ -352,7 +352,7 @@ void lens_wait_status_bit_clear(void)
         lens_read_bytes_if_enabled(0x6a,(volatile void *)&DAT_0003c12f,1);
       }
       if ((BITS8(0x3c12f).b4 == 0)) break;
-      call_subroutine_with_ten();
+      cc_call_subroutine_with_ten();
       sVar2 = sVar2 + -1;
       if (sVar2 == 0) {
         return;
@@ -374,7 +374,7 @@ void lens_wait_status_bit_clear(void)
  * summary:
  *   Checks two bit flags in DAT_0003c127 and DAT_0003c114. If both are set, it enters a
  *   loop calling dispatch_key_event to read a status byte into DAT_0003c12d. It waits for
- *   bit 7 of that byte to clear, calling call_subroutine_with_mode_delay (likely a delay)
+ *   bit 7 of that byte to clear, calling cc_call_subroutine_with_mode_delay(likely a delay)
  *   and checking lens_read_8 (likely a cancellation check) on each iteration.
  *   Exits if the timeout counter reaches zero or if lens_read_8 returns a
  *   value other than 1.
@@ -388,7 +388,7 @@ void lens_wait_flag_clear_timeout(void)
   if (((BITS8(0x3c127).b7 != 0)) && ((BITS8(0x3c114).b6 != 0))) {
     sVar2 = 4000;
     while (dispatch_key_event(0x70,(uint32_t)&DAT_0003c12d), (BITS8(0x3c12d).b7 != 0)) {
-      call_subroutine_with_mode_delay();
+      cc_call_subroutine_with_mode_delay();
       sVar2 = sVar2 + -1;
       if (sVar2 == 0) {
         return;

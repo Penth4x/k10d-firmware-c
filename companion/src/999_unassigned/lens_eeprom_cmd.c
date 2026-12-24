@@ -28,7 +28,7 @@ void lens_eeprom_cmd_0x67_read(void)
 
   /* Query EEPROM capability (sets LENS_CAP_FLAGS_ADDR) */
   lens_eeprom_query_cap();
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
 
   /* Read bytes into destination buffer at offset 4 */
   i = 0;

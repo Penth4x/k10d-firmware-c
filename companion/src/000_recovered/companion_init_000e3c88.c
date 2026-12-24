@@ -20,13 +20,13 @@ void companion_init_000e3c88(void)
   BITS8(0x3c020).b0 = 1;
   pa_write_484_2();
   BITS8(0x40d).b0 = 0;
-  call_d5678_with_0x14();
+  cc_call_d5678_with_0x14();
   BITS8(0x3c021).b7 = 0;
   if (!(IO8(0xd) & 0x01)) {
     BITS8(0x3c021).b7 = 1;
   }
   initialize_global_state();
-  call_d5642_with_100();
+  cc_call_d5642_with_100();
   configure_gpio_port_bits();
   call_subroutine_with_arg_9();
   IO16(0x3f512) = 0;
@@ -45,7 +45,7 @@ void companion_init_000e3c88(void)
   companion_init_flags_000e5c48();
   BITS8(0x3c00b).b3 = 1;
   write_byte_to_ram_and_call_two_routines(0xa, IO8(0x3c00b));
-  FUN_000d5642(0x32);
+  cc_wait_for_mode_flag_and_toggle(0x32);
   pa_set_3c067_b1();
   pa_read_484();
   sm_reset_state_flags_and_call_initializers();

@@ -17,15 +17,15 @@ void conditional_call_sequence(void)
 
 {
   if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
-    call_subroutine_with_0x58();
-    call_subroutine_with_arg_0x4e();
-    call_d5afc_with_0x52();
-    call_d5afc_with_0x55();
-    FUN_000d5ff0();
-    FUN_000d5fbe();
-    call_subroutine_with_arg_0x42();
-    call_subroutine_with_arg_0x56();
-    call_d5afc_with_0x57();
+    cc_call_subroutine_with_0x58();
+    cc_call_subroutine_with_arg_0x4e();
+    cc_call_d5afc_with_0x52();
+    cc_call_d5afc_with_0x55();
+    cc_toggle_bit_and_dispatch_c();
+    cc_toggle_bit_and_dispatch_a();
+    cc_call_subroutine_with_arg_0x42();
+    cc_call_subroutine_with_arg_0x56();
+    cc_call_d5afc_with_0x57();
   }
   return;
 }

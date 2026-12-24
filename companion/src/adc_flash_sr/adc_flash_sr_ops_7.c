@@ -308,7 +308,7 @@ void __attribute__((noinline, noipa)) afs_update_status_and_dispatch_subcalls(vo
   IO8(0x3f38a) = 0x4e;
   IO8(0x3f38c) = 0x4e;
   afs_update_bitmask_and_notify_2();
-  FUN_000d5642(5);
+  cc_wait_for_mode_flag_and_toggle(5);
   BITS8(0xa).b7 = 1;
   bVar1 = IO8(0x5);
   while ((bVar1 & 4) == 0) {
@@ -337,7 +337,7 @@ void __attribute__((noinline, noipa)) afs_update_status_and_dispatch_subcalls(vo
  * summary:
  *   The function writes 4 to DAT_0003f362 and 0xe0 to DAT_0003f363, then sets three values
  *   to 0x180. It calls set_bit_1_and_5_in_three_flags and dispatch_three_subcalls with
- *   negative values, then FUN_000d5642(5). It polls DAT_00000005 until bit 2 (value 4) is
+ *   negative values, then cc_wait_for_mode_flag_and_toggle(5). It polls DAT_00000005 until bit 2 (value 4) is
  *   set, then waits until it is cleared. Finally, it clears bit 7 of DAT_0000000a and calls
  *   afs_dispatch_three_subcalls(0,0,0). The pattern suggests a hardware handshake or pin toggle
  *   operation.
@@ -354,7 +354,7 @@ void __attribute__((noinline, noipa)) afs_toggle_gpio_pin_4(void)
   IO16(0x3c81e) = 0x180;
   afs_set_bit_1_and_5_in_three_flags();
   afs_dispatch_three_subcalls((int)-IO16(0x3c81a),(int)-IO16(0x3c81c),(int)-IO16(0x3c81e));
-  FUN_000d5642(5);
+  cc_wait_for_mode_flag_and_toggle(5);
   bVar1 = IO8(0xa);
   IO8(0xa) = bVar1 | 0x80;
   bVar1 = IO8(0x5);
@@ -591,9 +591,9 @@ void __attribute__((noinline, noipa)) afs_toggle_bit_in_global_flags(void)
  *   The function loops five times, calling compute_position_deltas and adding five distinct
  *   DAT_0003c8xx globals to local accumulators. It then passes each accumulator to
  *   divide_two_integers with a constant 5. If any result exceeds 0x1c2, specific bits are
- *   set in DAT_00000004 and DAT_00000001. After calling busy_wait_on_mode_flag(0x1ea), the
+ *   set in DAT_00000004 and DAT_00000001. After calling cc_busy_wait_on_mode_flag(0x1ea), the
  *   same bits are cleared if the threshold condition still holds, followed by a final call
- *   to busy_wait_on_mode_flag(0x154).
+ *   to cc_busy_wait_on_mode_flag(0x154).
  * @end */
 void __attribute__((noinline, noipa)) afs_accumulate_and_threshold_five_values(void)
 
@@ -650,7 +650,7 @@ void __attribute__((noinline, noipa)) afs_accumulate_and_threshold_five_values(v
     bVar6 = IO8(0x1);
     IO8(0x1) = bVar6 | 0x10;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if (0x1c2 < sVar1) {
     bVar6 = IO8(0x4);
     IO8(0x4) = bVar6 & 0xef;
@@ -671,7 +671,7 @@ void __attribute__((noinline, noipa)) afs_accumulate_and_threshold_five_values(v
     bVar6 = IO8(0x1);
     IO8(0x1) = bVar6 & 0xef;
   }
-  busy_wait_on_mode_flag(0x154);
+  cc_busy_wait_on_mode_flag(0x154);
   return;
 }
 
@@ -686,8 +686,8 @@ void __attribute__((noinline, noipa)) afs_accumulate_and_threshold_five_values(v
  *   from DAT_0003c810-0003c818 into five local accumulators. It then passes each
  *   accumulator to divide_two_integers with a second argument of 5. If any result is less
  *   than -0x1c2, it sets a corresponding bit in DAT_00000001 or DAT_00000004, calls
- *   busy_wait_on_mode_flag(0x1ea), clears those bits, and calls
- *   busy_wait_on_mode_flag(0x154).
+ *   cc_busy_wait_on_mode_flag(0x1ea), clears those bits, and calls
+ *   cc_busy_wait_on_mode_flag(0x154).
  * @end */
 void __attribute__((noinline, noipa)) afs_accumulate_and_flag_five_values(void)
 
@@ -744,7 +744,7 @@ void __attribute__((noinline, noipa)) afs_accumulate_and_flag_five_values(void)
     bVar6 = IO8(0x1);
     IO8(0x1) = bVar6 | 0x10;
   }
-  busy_wait_on_mode_flag(0x1ea);
+  cc_busy_wait_on_mode_flag(0x1ea);
   if (sVar1 < -0x1c2) {
     bVar6 = IO8(0x4);
     IO8(0x4) = bVar6 & 0xef;
@@ -765,7 +765,7 @@ void __attribute__((noinline, noipa)) afs_accumulate_and_flag_five_values(void)
     bVar6 = IO8(0x1);
     IO8(0x1) = bVar6 & 0xef;
   }
-  busy_wait_on_mode_flag(0x154);
+  cc_busy_wait_on_mode_flag(0x154);
   return;
 }
 
@@ -886,20 +886,20 @@ void __attribute__((noinline, noipa)) afs_read_ps_and_wait_for_status(void)
   uStack_14 = companion_read_ps();
   __DI();
   BITS8(0x0).b2 = 1;
-  busy_wait_on_mode_flag(1);
+  cc_busy_wait_on_mode_flag(1);
   bVar1 = IO8(0x420);
   IO8(0x420) = bVar1 | 4;
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 & 0xdf;
-  busy_wait_on_mode_flag(1);
+  cc_busy_wait_on_mode_flag(1);
   IO8(0x3c217) = 0x80;
   afs_wait_for_two_status_bits();
-  busy_wait_on_mode_flag(0x14);
+  cc_busy_wait_on_mode_flag(0x14);
   bVar1 = IO8(0x420);
   IO8(0x420) = bVar1 & 0xfb;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xfb;
-  busy_wait_on_mode_flag(1);
+  cc_busy_wait_on_mode_flag(1);
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 | 0x20;
   companion_write_ps(uStack_14);
@@ -916,11 +916,11 @@ void __attribute__((noinline, noipa)) afs_wait_for_status_and_update_bit(void)
   byte bVar1;
   
   BITS8(0x0).b2 = 1;
-  busy_wait_on_mode_flag(1);
+  cc_busy_wait_on_mode_flag(1);
   BITS8(0x420).b2 = 1;
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 & 0xdf;
-  busy_wait_on_mode_flag(1);
+  cc_busy_wait_on_mode_flag(1);
   afs_wait_for_two_status_bits();
   return;
 }
@@ -935,10 +935,10 @@ void __attribute__((noinline, noipa)) afs_wait_for_status_and_update_bit_2(void)
   byte bVar1;
   
   afs_wait_for_two_status_bits();
-  busy_wait_on_mode_flag(0x14);
+  cc_busy_wait_on_mode_flag(0x14);
   BITS8(0x420).b2 = 0;
   BITS8(0x0).b2 = 0;
-  busy_wait_on_mode_flag(1);
+  cc_busy_wait_on_mode_flag(1);
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 | 0x20;
   return;
@@ -1069,7 +1069,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_state_transition_3(void)
           bVar1 = IO8(0xd);
           IO8(0xd) = bVar1 | 1;
         }
-        busy_wait_on_mode_flag(0x14);
+        cc_busy_wait_on_mode_flag(0x14);
         pa_write_484_1();
         IO8(0x3c023) = IO8(0x3c023) | 0x10;
       }

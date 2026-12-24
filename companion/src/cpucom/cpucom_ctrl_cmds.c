@@ -135,7 +135,7 @@ void cpucom_cmd_7b_set_flag_3c330_b3_toggle_bit5_of_dat_0003c410(void)
  * @end */
 void cpucom_cmd_7d_call_d5b38_40(void)
 {
-  FUN_000d5b38(0x40);
+  cc_init_globals_and_dispatch_event(0x40);
   return;
 }
 
@@ -813,7 +813,7 @@ void cpucom_cmd_cc_set_flag_3c33a_b4(void)
  * @end */
 void cpucom_cmd_cf_call_d5b38_50(void)
 {
-  FUN_000d5b38(0xcf);
+  cc_init_globals_and_dispatch_event(0xcf);
   return;
 }
 

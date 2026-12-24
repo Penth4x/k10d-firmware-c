@@ -252,7 +252,7 @@ void __attribute__((noinline, noipa)) afs_wait_for_two_flags_and_clear_bit(void)
   BITS8(0x62).b0 = 0;
   bVar1 = IO8(0x62);
   IO8(0x62) = bVar1 & 0xfd;
-  busy_wait_on_mode_flag(0x50);
+  cc_busy_wait_on_mode_flag(0x50);
   return;
 }
 
@@ -328,8 +328,8 @@ void __attribute__((noinline, noipa)) afs_set_flag_bits_and_clear_counters(void)
 /* @k10d toggle_ram0_bit1_with_calls @ 0x000daeee
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Clears bit 0 of bRam00000000, calls busy_wait_on_mode_flag(0x13), sets bit 1, then
- *   calls busy_wait_on_mode_flag(0x1a).
+ *   Clears bit 0 of bRam00000000, calls cc_busy_wait_on_mode_flag(0x13), sets bit 1, then
+ *   calls cc_busy_wait_on_mode_flag(0x1a).
  * summary:
  *   The function manipulates the global byte bRam00000000 by clearing its least significant
  *   bit (mask 0xfd) and later setting bit 1 (OR 2). Between these operations it invokes
@@ -342,10 +342,10 @@ void __attribute__((noinline, noipa)) afs_toggle_ram0_bit1_with_calls(void)
   byte bVar1;
   
   BITS8(0x0).b1 = 0;
-  busy_wait_on_mode_flag(0x13);
+  cc_busy_wait_on_mode_flag(0x13);
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 2;
-  busy_wait_on_mode_flag(0x1a);
+  cc_busy_wait_on_mode_flag(0x1a);
   return;
 }
 
@@ -493,12 +493,12 @@ void __attribute__((noinline, noipa)) afs_process_two_buffer_sequence(int param_
   uVar5 = companion_read_ps();
   __DI();
   afs_set_ram_flags_and_update_bits();
-  busy_wait_on_mode_flag(*(const ushort *)(0xfc1ac + param_2 * 2 + param_1 * 8));
+  cc_busy_wait_on_mode_flag(*(const ushort *)(0xfc1ac + param_2 * 2 + param_1 * 8));
   BITS8(0x0).b6 = 0;
   BITS8(0x0).b2 = 1;
   IO16(0x50) = 0xffff;
   IO16(0x56) = 0x803;
-  call_d5678_with_0x14();
+  cc_call_d5678_with_0x14();
   BITS8(0x0).b2 = 0;
   BITS8(0x0).b6 = 1;
   if (param_1 < 3) {
@@ -519,10 +519,10 @@ void __attribute__((noinline, noipa)) afs_process_two_buffer_sequence(int param_
   }
   else {
     BITS8(0x57).b1 = 0;
-    FUN_000d5642(5);
+    cc_wait_for_mode_flag_and_toggle(5);
     BITS8(0x0).b6 = 0;
     BITS8(0x0).b2 = 1;
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     BITS8(0x0).b2 = 0;
     BITS8(0x0).b6 = 1;
     bVar1 = IO8(0x57);
@@ -567,10 +567,10 @@ void __attribute__((noinline, noipa)) afs_build_status_word_and_dispatch(void)
   uVar5 = companion_read_ps();
   __DI();
   afs_set_ram_flags_and_update_bits();
-  busy_wait_on_mode_flag(uVar1);
+  cc_busy_wait_on_mode_flag(uVar1);
   afs_set_ram_flag_bits();
   if ((IO8(0x3c493) == '\b') || (IO8(0x3c493) == '\n')) {
-    busy_wait_on_mode_flag(uVar2);
+    cc_busy_wait_on_mode_flag(uVar2);
     afs_set_ram_flag_bits();
   }
   companion_write_ps(uVar5);
@@ -642,7 +642,7 @@ void __attribute__((noinline, noipa)) afs_set_ram_flag_bits(void)
   
   BITS8(0x0).b6 = 0;
   BITS8(0x0).b2 = 1;
-  call_d5678_with_0x14();
+  cc_call_d5678_with_0x14();
   BITS8(0x0).b2 = 0;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 0x40;
@@ -659,7 +659,7 @@ void __attribute__((noinline, noipa)) afs_configure_regs_and_transform_blocks(vo
   byte bVar1;
   
   afs_configure_seven_control_registers();
-  busy_wait_on_mode_flag(500);
+  cc_busy_wait_on_mode_flag(500);
   afs_load_and_copy_16_word_table();
   bVar1 = IO8(0x6);
   IO8(0x6) = bVar1 | 0x40;
@@ -745,7 +745,7 @@ void __attribute__((noinline, noipa)) afs_write_masked_field_and_call(void)
 
 {
   write_masked_field_and_call_two_routines(0x1b,0x40);
-  FUN_000d5642(10);
+  cc_wait_for_mode_flag_and_toggle(10);
   write_masked_field_and_call_two_routines(0x1b,0);
   return;
 }

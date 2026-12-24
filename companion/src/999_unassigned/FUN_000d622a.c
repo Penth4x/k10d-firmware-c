@@ -9,6 +9,6 @@
 void FUN_000d622a(void)
 
 {
-  toggle_bit_and_call_two_routines(0x99);
+  cc_toggle_bit_and_call_two_routines(0x99);
   return;
 }

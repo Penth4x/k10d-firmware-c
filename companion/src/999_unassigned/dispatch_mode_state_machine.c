@@ -70,7 +70,7 @@ void dispatch_mode_state_machine(void)
   else if (IO8(0x3c084) == 0x80) {
     iVar2 = afs_set_flag_and_call_helper();
     if (iVar2 != 0) {
-      call_d5642_with_100();
+      cc_call_d5642_with_100();
     }
     clear_three_status_bits();
     FUN_000d62b6();
@@ -82,8 +82,8 @@ void dispatch_mode_state_machine(void)
     while( true ) {
       update_low_address_byte_state();
       configure_timer_channels();
-      FUN_000d5fbe();
-      call_subroutine_with_ten();
+      cc_toggle_bit_and_dispatch_a();
+      cc_call_subroutine_with_ten();
       if ((IO8(0x3c084) == 0xff) || ((IO8(0x3c030) & 4) != 0)) break;
       if (IO8(0x3c084) == '\0') {
         clear_flag_bit1_in_global();
@@ -113,7 +113,7 @@ void dispatch_mode_state_machine(void)
       increment_state_counters();
     }
     if ((IO8(0x3c030) & 4) != 0) {
-      FUN_000d5fbe();
+      cc_toggle_bit_and_dispatch_a();
     }
     if ((IO8(0x3c336) & 1) != 0) {
       IO8(0x3c336) = IO8(0x3c336) & 0xfe;

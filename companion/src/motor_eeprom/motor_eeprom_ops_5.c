@@ -105,7 +105,7 @@ void me_set_3c4bf_b3(void)
   process_camera_state_update();
   process_pending_state_flags();
   me_read_3c00b_2();
-  FUN_000d5642(0x14);
+  cc_wait_for_mode_flag_and_toggle(0x14);
   afs_read_ps_and_dispatch_on_flag();
   call_e31d6_with_0x1b_and_low_nibble();
   BITS8(0x3c4bf).b3 = 0;
@@ -443,7 +443,7 @@ void me_write_4f(int param_1)
     compute_signed_delta_from_flag();
     write_masked_field_and_call_two_routines(0xf,7);
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
-      busy_wait_on_mode_flag(0x2ee);
+      cc_busy_wait_on_mode_flag(0x2ee);
       me_write_4e_2();
       afs_update_state_flags_and_status_byte(1000);
       bVar1 = IO8(0x4f);
@@ -456,7 +456,7 @@ void me_write_4f(int param_1)
       afs_update_state_flags_and_status_byte(1000);
     }
     else {
-      busy_wait_on_mode_flag(2000);
+      cc_busy_wait_on_mode_flag(2000);
     }
     compute_signed_delta_pair();
   }
@@ -548,7 +548,7 @@ void me_set_3c00b_b0(void)
 {
   BITS8(0x3c00b).b0 = 1;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
-  busy_wait_on_mode_flag(10);
+  cc_busy_wait_on_mode_flag(10);
   me_write_adc_init_sequence();
   IO8(0x3c02d) = (undefined1)IO16(0x3c210);
   BITS8(0x3c00b).b0 = 0;
@@ -574,7 +574,7 @@ void update_state_and_wait(void)
   
   write_masked_field_and_call_two_routines(0xf,7);
   if (((BITS8(0x3c1ec).b3 != 0)) && ((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
-    busy_wait_on_mode_flag(400);
+    cc_busy_wait_on_mode_flag(400);
     me_write_4e_2();
     afs_update_state_flags_and_status_byte(IO16(0x3c262) + 400);
     bVar1 = IO8(0x4f);
@@ -590,7 +590,7 @@ void update_state_and_wait(void)
     afs_update_state_flags_and_status_byte(1000);
   }
   else {
-    busy_wait_on_mode_flag(2000);
+    cc_busy_wait_on_mode_flag(2000);
   }
   me_write_adc_init_sequence();
   IO8(0x3c02d) = (byte)IO16(0x3c210);
@@ -633,7 +633,7 @@ void wait_and_update_state_flags(void)
       afs_update_state_flags_and_status_byte(1000);
     }
     else {
-      busy_wait_on_mode_flag(400);
+      cc_busy_wait_on_mode_flag(400);
       me_write_4e_2();
       afs_update_state_flags_and_status_byte(IO16(0x3c262) + 400);
     }
@@ -648,7 +648,7 @@ void wait_and_update_state_flags(void)
     afs_update_state_flags_and_status_byte(1000);
   }
   else {
-    busy_wait_on_mode_flag(2000);
+    cc_busy_wait_on_mode_flag(2000);
   }
   me_write_adc_init_sequence();
   IO8(0x3c02d) = (byte)IO16(0x3c210);
@@ -814,11 +814,11 @@ void me_set_0_b6_2(void)
   
   write_masked_field_and_call_two_routines(0x1b,0x80);
   BITS8(0x0).b6 = 0;
-  busy_wait_on_mode_flag(0x14);
+  cc_busy_wait_on_mode_flag(0x14);
   BITS8(0x0).b2 = 1;
-  busy_wait_on_mode_flag(1);
+  cc_busy_wait_on_mode_flag(1);
   BITS8(0x0).b6 = 1;
-  FUN_000d5642(2);
+  cc_wait_for_mode_flag_and_toggle(2);
   BITS8(0x0).b6 = 0;
   BITS8(0x0).b2 = 0;
   bVar1 = IO8(0x0);
@@ -839,7 +839,7 @@ void me_set_f_b3(void)
   BITS8(0xf).b3 = 1;
   bVar1 = IO8(0x5);
   IO8(0x5) = bVar1 | 0x18;
-  busy_wait_on_mode_flag(0x14);
+  cc_busy_wait_on_mode_flag(0x14);
   return;
 }
 

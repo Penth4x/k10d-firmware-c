@@ -43,7 +43,7 @@ uint16_t run_camera_state_loop_000e4680(void)
   }
   BITS8(0x3c02b).b7 = 0;
   BITS8(0xd).b0 = 1;
-  busy_wait_on_mode_flag(0x14);
+  cc_busy_wait_on_mode_flag(0x14);
   pa_write_484_1();
   if ((((BITS8(0x3c00b).b6 == 0)) && ((BITS8(0x3c02f).b0 == 0))) && ((IO8(0x3c066) & 0x40) == 0)) {
     BITS8(0x3c067).b4 = 0;

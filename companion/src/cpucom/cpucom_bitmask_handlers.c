@@ -195,7 +195,7 @@ void evt_3c338_b5_compute_position_deltas(void)
   if ((BITS8(0x3c338).b5 != 0)) {
     iVar1 = 0;
     do {
-      FUN_000d5642(1);
+      cc_wait_for_mode_flag_and_toggle(1);
       afs_compute_position_deltas();
       write_two_words_to_param_offset(iVar1);
       iVar1 = (int)(short)((short)iVar1 + 1);

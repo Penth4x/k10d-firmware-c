@@ -17,6 +17,6 @@
 void call_d5afc_with_0xcb(void)
 
 {
-  toggle_bit_and_call_two_routines(0xcb);
+  cc_toggle_bit_and_call_two_routines(0xcb);
   return;
 }

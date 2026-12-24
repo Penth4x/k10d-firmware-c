@@ -17,7 +17,7 @@ void check_flag_and_call_subroutine_000f0594(void)
 
 {
   if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
-    FUN_000d5ff0();
+    cc_toggle_bit_and_dispatch_c();
   }
   return;
 }

@@ -5,7 +5,7 @@
  *   each iteration.
  * summary:
  *   Calls set_bit_1_and_5_in_three_flags once, then if _DAT_0003c8c0 is non-zero, iterates
- *   that many times. Each iteration calls FUN_000d5642(1), compute_position_deltas,
+ *   that many times. Each iteration calls cc_wait_for_mode_flag_and_toggle(1), compute_position_deltas,
  *   afs_step_toward_target_values(with first arg 0 on first iteration, 1 otherwise),
  *   clamp_and_flag_range_limits, and call_two_unnamed_helpers. Finally calls
  *   afs_dispatch_three_subcalls(0,0,0). No MMIO or known subsystem registers are touched
@@ -27,7 +27,7 @@ void iterate_over_counted_items(void)
   uVar1 = 0;
   if (IO16(0x3c8c0) != 0) {
     do {
-      FUN_000d5642(1);
+      cc_wait_for_mode_flag_and_toggle(1);
       afs_compute_position_deltas();
       if (uVar1 == 0) {
         afs_step_toward_target_values(0,0,0,0);

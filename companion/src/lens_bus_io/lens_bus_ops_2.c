@@ -31,7 +31,7 @@ void __attribute__((noinline, noipa)) blink_status_flags(void)
   configure_timer_channels();
   BITS8(0x405).b6 = 0;
   write_masked_field_and_call_two_routines(7,IO8(0x3c008) | 4);
-  busy_wait_on_mode_flag(100);
+  cc_busy_wait_on_mode_flag(100);
   write_nibble_to_ram_region(0x14);
   clear_low_nibble_and_write();
   if ((BITS8(0x3c003).b4 != 0)) {
@@ -67,7 +67,7 @@ void __attribute__((noinline, noipa)) blink_status_flags(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 | 0x80;
   }
-  busy_wait_on_mode_flag(500);
+  cc_busy_wait_on_mode_flag(500);
   if ((BITS8(0x3c003).b4 != 0)) {
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xef;
@@ -101,7 +101,7 @@ void __attribute__((noinline, noipa)) blink_status_flags(void)
     bVar1 = IO8(0x0);
     IO8(0x0) = bVar1 & 0x7f;
   }
-  busy_wait_on_mode_flag(0x78);
+  cc_busy_wait_on_mode_flag(0x78);
   return;
 }
 
@@ -177,7 +177,7 @@ void __attribute__((noinline, noipa)) toggle_two_register_states(void)
   BITS8(0x0).b6 = 0;
   BITS8(0x0).b3 = 1;
   BITS8(0x0).b2 = 0;
-  busy_wait_on_mode_flag(0x1b8);
+  cc_busy_wait_on_mode_flag(0x1b8);
   BITS8(0x0).b6 = 1;
   IO8(0x3c00a) = 0xaa;
   write_byte_to_ram_and_call_two_routines(9,0xaa);
@@ -190,7 +190,7 @@ void __attribute__((noinline, noipa)) toggle_two_register_states(void)
   BITS8(0x0).b6 = 0;
   BITS8(0x0).b3 = 1;
   BITS8(0x0).b2 = 1;
-  busy_wait_on_mode_flag(0x1ae);
+  cc_busy_wait_on_mode_flag(0x1ae);
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 0x40;
   return;
@@ -255,12 +255,12 @@ void __attribute__((noinline, noipa)) lbus_poll_and_dispatch_a(void)
   write_masked_field_and_call_two_routines(0xb,7);
   IO8(0x3c006) = IO8(0x3c006) & 0x8f | 0x50;
   write_masked_field_and_call_two_routines(0x15,IO8(0x3c006));
-  busy_wait_on_mode_flag(0x1db);
+  cc_busy_wait_on_mode_flag(0x1db);
   IO8(0x3c00c) = 0xd;
   write_masked_field_and_call_two_routines(0xb,0xd);
   IO8(0x3c006) = IO8(0x3c006) & 0x8f | 0xa0;
   write_masked_field_and_call_two_routines(0x15,IO8(0x3c006));
-  busy_wait_on_mode_flag(0x1db);
+  cc_busy_wait_on_mode_flag(0x1db);
   return;
 }
 
@@ -311,7 +311,7 @@ void __attribute__((noinline, noipa)) lbus_poll_and_dispatch_b(void)
  *   write_masked_field_and_call_two_routines and me_set_79_b7 to
  *   read a value into _DAT_0003c210. It then checks if this value falls within specific
  *   ranges (100-0x83 or 0x22-0x2f) to set or clear bits 0, 1, and 4 in the global variables
- *   DAT_00000001 and DAT_00000004. It also calls busy_wait_on_mode_flag(0x113) between the
+ *   DAT_00000001 and DAT_00000004. It also calls cc_busy_wait_on_mode_flag(0x113) between the
  *   two sequences. The specific meaning of the flags and the read operation is not
  *   determinable from the provided context.
  * @end */
@@ -340,7 +340,7 @@ void __attribute__((noinline, noipa)) toggle_status_flags_based_on_read(void)
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 | 2;
   }
-  busy_wait_on_mode_flag(0x113);
+  cc_busy_wait_on_mode_flag(0x113);
   write_masked_field_and_call_two_routines(0xf,2);
   IO16(0x3c21e) = 2;
   me_set_79_b7();
@@ -361,7 +361,7 @@ void __attribute__((noinline, noipa)) toggle_status_flags_based_on_read(void)
     bVar1 = IO8(0x1);
     IO8(0x1) = bVar1 & 0xfd;
   }
-  busy_wait_on_mode_flag(0x113);
+  cc_busy_wait_on_mode_flag(0x113);
   return;
 }
 
@@ -386,11 +386,11 @@ void __attribute__((noinline, noipa)) initialize_state_flags_and_counters(void)
   if (((BITS8(0x3c214).b0 != 0)) && ((BITS8(0x3c1ea).b1 == 0))) {
     bVar1 = IO8(0x2);
     IO8(0x2) = bVar1 & 0xfd;
-    FUN_000d5642(0x14);
+    cc_wait_for_mode_flag_and_toggle(0x14);
   }
   if ((BITS8(0x3c1ed).b7 == 0)) {
     me_write_3c207();
-    call_subroutine_with_100();
+    cc_call_subroutine_with_100();
   }
   if ((BITS8(0x3c214).b0 == 0)) {
     call_subroutine_with_arg_9();
@@ -447,7 +447,7 @@ void __attribute__((noinline, noipa)) wait_for_status_flag(void)
       uVar2 = IO16(0xd8);
       IO32(0x3c26c) = (uint)uVar2 << 2;
       afs_update_global_state_flags((int)((uint)uVar2 << 2));   /* stock: r4 = the value just stored at 0x3c26c */
-      busy_wait_on_mode_flag(200);
+      cc_busy_wait_on_mode_flag(200);
     }
     while ((IO8(0x3c1e7) & 4) == 0) {
       IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
@@ -872,7 +872,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
     pa_write_6_3();
     iVar3 = afs_set_flag_and_call_helper();
     if (iVar3 != 0) {
-      call_d5642_with_100();
+      cc_call_d5642_with_100();
     }
     IO8(0x3c023) = IO8(0x3c023) & 0xfe;
   }

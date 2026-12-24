@@ -258,7 +258,7 @@ void __attribute__((noipa)) af_safox_set_400_b4(uint16_t param_1)
   IO8(0x0) = bVar1 & 0xe0 | 0x10;
   BITS8(0x0).b6 = 0;
   BITS8(0x0).b2 = 1;
-  write_two_byte_status_pair(param_1);
+  cc_write_two_byte_status_pair(param_1);
   BITS8(0x0).b2 = 0;
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 | 0x40;

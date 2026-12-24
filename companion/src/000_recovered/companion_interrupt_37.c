@@ -12,8 +12,8 @@ __interrupt void companion_interrupt_37(void)
   if (IO8(0x5) & 0x01) {
     BITS8(0x3c321).b0 = 1;
     check_state_and_dispatch();
-    toggle_bit_and_call_two_routines(0);
-    clear_two_flag_bits_and_call();
+    cc_toggle_bit_and_call_two_routines(0);
+    cc_clear_two_flag_bits_and_call();
     if (BITS8(0x3c05d).b3) {
       pa_write_484_2();
     }

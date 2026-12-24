@@ -24,7 +24,7 @@ void FUN_000f19be(void)
   uVar2 = read_short_from_table_4(0);
   sVar5 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     if (sVar5 == 0) {
       afs_step_toward_target_values(0,0,0,0);
@@ -42,7 +42,7 @@ void FUN_000f19be(void)
       iVar4 = 0;
       if (IO16(0x3c8c2) != 0) {
         do {
-          FUN_000d5642(1);
+          cc_wait_for_mode_flag_and_toggle(1);
           afs_compute_position_deltas();
           copy_two_shorts_to_globals(iVar4);
           afs_clamp_and_flag_range_limits();

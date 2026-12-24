@@ -23,7 +23,7 @@ void FUN_000f1d0c(void)
   afs_compute_scaled_values();
   uVar1 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
     afs_clamp_accumulated_values();
@@ -36,7 +36,7 @@ void FUN_000f1d0c(void)
   IO32(0x3c82c) = 0;
   uVar1 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
     afs_clamp_accumulated_values();
@@ -45,7 +45,7 @@ void FUN_000f1d0c(void)
   } while (uVar1 < 5000);
   uVar1 = 0;
   do {
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
     afs_clamp_accumulated_values();

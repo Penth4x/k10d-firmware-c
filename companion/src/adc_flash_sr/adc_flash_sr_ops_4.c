@@ -172,7 +172,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_state_transition_2(void)
  *   toggle_bit7_and_check_state and a sequence of
  *   conditional_call_on_flag_bit2/FUN_000d5642 if bit 7 is clear. Reads a value into
  *   DAT_0003c19a, compares it to DAT_0003f508, DAT_0003f50b, and DAT_0003f509 to produce a
- *   1-3 classification. Repeats the read/classify after busy_wait_on_mode_flag(0x14).
+ *   1-3 classification. Repeats the read/classify after cc_busy_wait_on_mode_flag(0x14).
  *   Returns 4 if the two classifications differ, otherwise returns the classification
  *   value.
  * @end */
@@ -193,17 +193,17 @@ signed char __attribute__((noinline, noipa)) afs_read_and_classify_two_samples(v
   if ((BITS8(0x3c193).b7 == 0)) {
     afs_toggle_bit7_and_check_state();
     conditional_call_on_flag_bit2();
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     conditional_call_on_flag_bit2();
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     conditional_call_on_flag_bit2();
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
     conditional_call_on_flag_bit2();
-    FUN_000d5642(1);
+    cc_wait_for_mode_flag_and_toggle(1);
   }
   write_masked_field_and_call_two_routines(0xf,2);
   conditional_call_on_flag_bit2();
-  FUN_000d5642(1);
+  cc_wait_for_mode_flag_and_toggle(1);
   conditional_call_on_flag_bit2();
   IO8(0x3c19a) = afs_average_four_reads();
   uVar4 = (uint)IO8(0x3c19a);
@@ -214,7 +214,7 @@ signed char __attribute__((noinline, noipa)) afs_read_and_classify_two_samples(v
   if (IO8(0x3f509) <= IO8(0x3c19a)) {
     cVar2 = '\x03';
   }
-  busy_wait_on_mode_flag(0x14);
+  cc_busy_wait_on_mode_flag(0x14);
   IO8(0x3c19a) = afs_average_four_reads();
   uVar1 = (uint)IO8(0x3c19a);
   cVar3 = IO8(0x3f508) <= IO8(0x3c19a);
@@ -551,9 +551,9 @@ void __attribute__((noinline, noipa)) afs_repeat_two_byte_sequence_ten_times(voi
   bVar1 = 1;
   do {
     write_masked_field_and_call_two_routines(0x1b,0x40);
-    busy_wait_on_mode_flag(4);
+    cc_busy_wait_on_mode_flag(4);
     write_masked_field_and_call_two_routines(0x1b,0);
-    FUN_000d5642(2);
+    cc_wait_for_mode_flag_and_toggle(2);
     bVar1 = bVar1 + 1;
   } while (bVar1 < 0xb);
   return;
@@ -669,12 +669,12 @@ void __attribute__((noinline, noipa)) afs_poll_average_and_transform_blocks(void
     BITS8(0x1).b6 = 0;
     BITS8(0x401).b6 = 1;
     BITS8(0x6).b6 = 0;
-    FUN_000d5642(500);
+    cc_wait_for_mode_flag_and_toggle(500);
     poll_and_average_status_bytes();
     quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
     transform_four_byte_blocks((int)&DAT_0003c520,0x3c550);
     afs_poll_until_flag_or_timeout();
-    FUN_000d5642(3000);
+    cc_wait_for_mode_flag_and_toggle(3000);
     afs_configure_seven_control_registers();
     quantize_four_sample_deltas((int)&DAT_0003c640,0x3c660,0x3c670);
     transform_four_byte_blocks(0x3c660,0x3c6a0);
@@ -692,7 +692,7 @@ void __attribute__((noinline, noipa)) afs_poll_average_and_transform_blocks(void
  *   flag is set.
  * summary:
  *   Checks a bit in DAT_0003c036; if clear, initializes DAT_0003c198 and loops calling
- *   update_state_flag_and_dispatch_000db35a and FUN_000d5642(1) up to 8000 times. Exits
+ *   update_state_flag_and_dispatch_000db35a and cc_wait_for_mode_flag_and_toggle(1) up to 8000 times. Exits
  *   early if bit 2 of DAT_0003c198 is set, returning 0 (failure) in that case, or 1
  *   (success) if the loop completes. Also clears bits 0-1 of DAT_0000000b and sets specific
  *   values in DAT_0000013a-c.
@@ -714,7 +714,7 @@ uint32_t __attribute__((noinline, noipa)) afs_poll_until_flag_or_timeout(void)
         uVar3 = 0;
         break;
       }
-      FUN_000d5642(1);
+      cc_wait_for_mode_flag_and_toggle(1);
       uVar2 = uVar2 + 1;
     } while (uVar2 < 8000);
     BITS8(0xb).b0 = 0;

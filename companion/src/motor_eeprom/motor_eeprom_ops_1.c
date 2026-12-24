@@ -141,7 +141,7 @@ void fill_sixteen_bytes_with_0xf(void)
  * summary:
  *   The function tests bit 24 of uRam00000000. If clear, it initializes several globals and
  *   enters a loop that repeatedly calls set_flag_and_write_two_bytes and waits for bit 17
- *   of uRam00000000. It updates counters and calls busy_wait_on_mode_flag(100) in the inner
+ *   of uRam00000000. It updates counters and calls cc_busy_wait_on_mode_flag(100) in the inner
  *   loop. Returns 1 if the initial bit was clear, 0 otherwise.
  * @end */
 uint32_t poll_status_bit_and_loop(void)
@@ -184,10 +184,10 @@ uint32_t poll_status_bit_and_loop(void)
           IO8(0x3f3e1) = IO8(0x3f3e1) | 0x80;
           run_state_machine_sequence();
           IO8(0x3f3e1) = IO8(0x3f3e1) & 0x7f;
-          FUN_000d5642(0x1e);
+          cc_wait_for_mode_flag_and_toggle(0x1e);
           bVar1 = IO8(0x1);
         }
-        FUN_000d5642(1);
+        cc_wait_for_mode_flag_and_toggle(1);
         set_three_flag_bits_and_notify();
         cVar3 = cVar3 + '\x01';
         if (cVar3 == '\v') {
@@ -199,7 +199,7 @@ uint32_t poll_status_bit_and_loop(void)
         IO8(0x400) = bVar1 & 0xfe;
         bVar1 = IO8(0x40a);
         IO8(0x40a) = bVar1 | 1;
-        busy_wait_on_mode_flag(100);
+        cc_busy_wait_on_mode_flag(100);
         bVar1 = IO8(0x0);
         if ((bVar1 & 1) != 0) break;
         bVar1 = IO8(0x400);
@@ -382,7 +382,7 @@ void me_set_3_b4(void)
   byte bVar1;
   
   write_byte_to_ram_and_call_two_routines(7,IO8(0x3c008) | 4);
-  busy_wait_on_mode_flag(100);
+  cc_busy_wait_on_mode_flag(100);
   write_masked_field_and_call_two_routines(0x18,IO8(0x3c009) | 0x20);
   write_masked_field_and_call_two_routines(0x17,0xf0);
   write_masked_field_and_call_two_routines(0x17,0xc0);
@@ -395,9 +395,9 @@ void me_set_3_b4(void)
   IO8(0x403) = bVar1 | 0x80;
   bVar1 = IO8(0x1);
   while ((bVar1 & 4) == 0) {
-    FUN_000d5642(0x31);
+    cc_wait_for_mode_flag_and_toggle(0x31);
     write_byte_to_ram_and_call_two_routines(7,IO8(0x3c008) | 4);
-    busy_wait_on_mode_flag(0x32);
+    cc_busy_wait_on_mode_flag(0x32);
     write_nibble_to_ram_region(0x14);
     BITS8(0x3).b4 = 0;
     BITS8(0x3).b7 = 0;
@@ -467,11 +467,11 @@ uint32_t poll_keypad_until_release(void)
   BITS8(0x40a).b0 = 1;
   IO8(0x63) = 0xb2;
   IO8(0x62) = 0x10;
-  call_d5678_with_0x14();
+  cc_call_d5678_with_0x14();
   iVar2 = poll_status_bit_and_loop();
   if (iVar2 == 0) {
     BITS8(0x0).b7 = 1;
-    call_d5678_with_0x14();
+    cc_call_d5678_with_0x14();
     bVar1 = IO8(0x0);
     if ((bVar1 & 1) == 0) {
       me_set_0_b7_1();
@@ -491,7 +491,7 @@ uint32_t poll_keypad_until_release(void)
           IO8(0x481) = bVar1 & 0xef;
         }
         if (IO8(0x3c219) == 0xfe) {
-          call_subroutine_with_ten();
+          cc_call_subroutine_with_ten();
           me_set_0_b7_1();
           IO8(0x3c214) = IO8(0x3c214) & 0xfe;
           goto LAB_000e9702;
@@ -622,12 +622,12 @@ void me_write_3c219_2(void)
   else if (IO8(0x3c219) == '\r') {
     afs_dispatch_status_and_write_nibbles();
     process_camera_state_flags_000c4a56();
-    call_subroutine_with_ten();
+    cc_call_subroutine_with_ten();
     afs_dispatch_mode_transition_sequence();
-    call_subroutine_with_ten();
+    cc_call_subroutine_with_ten();
     afs_dispatch_status_and_write_nibbles();
     process_camera_state_flags_000c4a56();
-    call_subroutine_with_ten();
+    cc_call_subroutine_with_ten();
     afs_dispatch_mode_transition_sequence();
   }
   else if (IO8(0x3c219) == '\x0e') {
@@ -732,11 +732,11 @@ uint32_t me_write_3c219_4(void)
   }
   else if (IO8(0x3c219) == 0xfa) {
     poll_status_bit_sequence();
-    busy_wait_on_mode_flag(IO16(0x3c21e));
+    cc_busy_wait_on_mode_flag(IO16(0x3c21e));
   }
   else if (IO8(0x3c219) == 0xfb) {
     poll_status_bit_sequence();
-    FUN_000d5642(IO16(0x3c21e));
+    cc_wait_for_mode_flag_and_toggle(IO16(0x3c21e));
   }
   else if (IO8(0x3c219) == 0xfd) {
     uVar1 = 1;
@@ -947,7 +947,7 @@ void me_set_0_b7_1(void)
   
   IO8(0x420) = 0;
   BITS8(0x0).b7 = 0;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   BITS8(0x40a).b0 = 0;
   BITS8(0x0).b2 = 1;
   BITS8(0x0).b1 = 1;

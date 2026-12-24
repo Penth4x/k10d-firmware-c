@@ -32,7 +32,7 @@ void poll_and_average_status_bytes(void)
   do {
     iVar4 = 0;
     do {
-      busy_wait_on_mode_flag(2);
+      cc_busy_wait_on_mode_flag(2);
       IO16(0x78) = 0x3000;
       IO16(0x7a) = 0xd88c;
       bVar1 = IO8(0x79);
@@ -76,7 +76,7 @@ void poll_and_average_status_bytes(void)
       local_118[iVar5 * 0x20 + uVar3 * 2 + 0x11] = uVar2;
       bVar1 = IO8(0x4);
       IO8(0x4) = bVar1 & 0x8f | (&DAT_000fbf68)[iVar4] << 4;
-      busy_wait_on_mode_flag(7);
+      cc_busy_wait_on_mode_flag(7);
       iVar4 = (int)(short)((short)iVar4 + 1);
     } while (iVar4 < 8);
     iVar5 = (int)(short)((short)iVar5 + 1);

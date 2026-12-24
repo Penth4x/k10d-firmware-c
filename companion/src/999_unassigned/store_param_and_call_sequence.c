@@ -19,11 +19,11 @@ void store_param_and_call_sequence(uint8_t param_1)
 {
   if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
     IO8(0x3c085) = param_1;
-    call_subroutine_with_0x40();
-    FUN_000d5fbe();
-    call_subroutine_with_arg_0x42();
-    call_d5afc_with_0x4a();
-    call_d5afc_with_0x43();
+    cc_call_subroutine_with_0x40();
+    cc_toggle_bit_and_dispatch_a();
+    cc_call_subroutine_with_arg_0x42();
+    cc_call_d5afc_with_0x4a();
+    cc_call_d5afc_with_0x43();
   }
   IO8(0x3c085) = 0;
   return;

@@ -1187,7 +1187,7 @@ void __attribute__((noipa)) update_status_flags_and_write_state(int param_1)
   int iVar3;
   
   IO8(0x3cb80) = 0;
-  if ((((&DAT_0003cf10)[param_1] & 0x80) == 0) || (iVar3 = select_priority_level(param_1), iVar3 != 3))
+  if ((((&DAT_0003cf10)[param_1] & 0x80) == 0) || (iVar3 = cc_select_priority_level(param_1), iVar3 != 3))
   goto LAB_000d4d3e;
   populate_global_state_from_index(param_1);
   IO8(0x3cc95) = *(undefined1 *)(param_1 + 0x3cc96);
@@ -1212,10 +1212,10 @@ void __attribute__((noipa)) update_status_flags_and_write_state(int param_1)
   else {
     IO8(0x3cbd3) = bVar2 | IO8(0x3cbd3) & 0xf0 | 0x10;
   }
-  update_state_flags_and_call_helpers();
-  iVar3 = FUN_000d51a2();
-  if ((iVar3 == 0) && (iVar3 = FUN_000d5236(), iVar3 == 0)) {
-    iVar3 = dispatch_state_machine_000d52dc();
+  cc_update_state_flags_and_call_helpers();
+  iVar3 = cc_accumulate_offset_and_write_status();
+  if ((iVar3 == 0) && (iVar3 = cc_compute_derived_values_and_rotate(), iVar3 == 0)) {
+    iVar3 = cc_dispatch_state_machine();
   }
   if (iVar3 == 1) {
     IO8(0x3cb80) = IO8(0x3cb80) | 0x20;
@@ -1404,7 +1404,7 @@ void update_two_signed_offsets(int param_1)
     IO8(0x3cd47) = IO8(0x3cd47) >> 1;
     IO8(0x3cc93) = 4;
     iVar6 = 0x7f;
-    if (((bVar2 & 5) == 5) && (iVar4 = dispatch_state_machine_000d52dc(), iVar4 == 3)) {
+    if (((bVar2 & 5) == 5) && (iVar4 = cc_dispatch_state_machine(), iVar4 == 3)) {
       iVar6 = (int)IO16(0x3cbf0) - (int)*(short *)(param_1 * 2 + 0x3cbf2);
       if (iVar6 < 0x7f) {
         if (iVar6 < -0x80) {
@@ -1425,7 +1425,7 @@ void update_two_signed_offsets(int param_1)
     IO32(0x3cc88) = (uint)IO8(0x3cd47) * 2 + IO32(0x3cc88);
     IO32(0x3cc8c) = (uint)IO8(0x3cd47) * 2 + IO32(0x3cc8c);
     iVar6 = 0x7f;
-    if (((bVar2 >> 1 & 5) == 5) && (iVar5 = dispatch_state_machine_000d52dc(), iVar5 == 3)) {
+    if (((bVar2 >> 1 & 5) == 5) && (iVar5 = cc_dispatch_state_machine(), iVar5 == 3)) {
       iVar6 = (int)IO16(0x3cbf0) - (int)*(short *)(iVar4 + 0x3cbf2);
       if (iVar6 < 0x7f) {
         if (iVar6 < -0x80) {

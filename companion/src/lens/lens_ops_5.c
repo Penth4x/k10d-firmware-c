@@ -37,7 +37,7 @@ signed char __attribute__((noipa)) read_bytes_until_flag(uint8_t *param_1,short 
     poll_status_flag_and_set_ready();
   }
   else {
-    busy_wait_on_mode_flag(0x500);
+    cc_busy_wait_on_mode_flag(0x500);
   }
   if (IO8(0x3c122) != '\0') {
     IO8(0x3c122) = IO8(0x3c122) + '@';
@@ -64,7 +64,7 @@ signed char __attribute__((noipa)) iterate_byte_array_with_callback(uint8_t *par
   
   bVar1 = IO8(0x484);
   if ((bVar1 & 3) == 2) {
-    busy_wait_on_mode_flag(0x24);
+    cc_busy_wait_on_mode_flag(0x24);
   }
   bVar1 = IO8(0x0);
   IO8(0x0) = bVar1 & 0xf7;
@@ -78,7 +78,7 @@ signed char __attribute__((noipa)) iterate_byte_array_with_callback(uint8_t *par
     poll_status_flag_and_set_ready();
   }
   else {
-    busy_wait_on_mode_flag(0x500);
+    cc_busy_wait_on_mode_flag(0x500);
   }
   if (IO8(0x3c122) != '\0') {
     IO8(0x3c122) = IO8(0x3c122) + 'P';
@@ -108,7 +108,7 @@ signed char __attribute__((noipa)) iterate_byte_sequence(uint param_1)
   if (IO8(0x3c121) == 0x6e) {
     bVar1 = IO8(0x484);
     if ((bVar1 & 3) == 2) {
-      busy_wait_on_mode_flag(0x24);
+      cc_busy_wait_on_mode_flag(0x24);
     }
   }
   else {
@@ -154,19 +154,19 @@ uint8_t __attribute__((noipa)) wait_for_flag_and_return_state(void)
   undefined1 uVar2;
   
   IO8(0x62) = 0x13;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   IO8(0x3c215) = IO8(0x61);
   bVar1 = IO8(0x60);
   while ((bVar1 & 8) == 0) {
     bVar1 = IO8(0x60);
   }
   IO8(0x61) = 0;
-  set_two_byte_state_pair_000d5828();
+  cc_set_two_byte_state_pair();
   bVar1 = IO8(0x60);
   do {
     if ((bVar1 & 0x10) != 0) {
 LAB_000e1a22:
-      wait_if_flag_is_two();
+      cc_wait_if_flag_is_two();
       IO8(0x62) = 0x10;
       uVar2 = IO8(0x61);
       return uVar2;
@@ -197,15 +197,15 @@ void __attribute__((noipa)) update_state_and_wait_flag(uint8_t param_1)
   byte bVar1;
   
   IO8(0x62) = 0x13;
-  wait_if_flag_is_two();
+  cc_wait_if_flag_is_two();
   IO8(0x3c215) = IO8(0x61);
   IO8(0x61) = param_1;
-  set_two_byte_state_pair_000d5828();
+  cc_set_two_byte_state_pair();
   bVar1 = IO8(0x60);
   do {
     if ((bVar1 & 0x10) != 0) {
 LAB_000e1a7c:
-      wait_if_flag_is_two();
+      cc_wait_if_flag_is_two();
       IO8(0x62) = 0x10;
       return;
     }
@@ -236,7 +236,7 @@ signed char __attribute__((noipa)) poll_status_flag_and_set_ready(void)
   
   if (IO8(0x3c122) == '\0') {
     BITS8(0x0).b3 = 1;
-    set_two_byte_state_pair_000d5828();
+    cc_set_two_byte_state_pair();
     bVar1 = IO8(0x0);
     if ((bVar1 & 1) == 0) {
       bVar1 = IO8(0x57);
@@ -414,7 +414,7 @@ signed char __attribute__((noipa)) lens_write_3c122_1(void)
 uint8_t __attribute__((noipa)) wait_for_flag_bits(uint32_t param_x0)
 
 {
-  store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
+  cc_store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
   while (((DAT_00000003 & 0x10) == 0 || ((DAT_00000003 & 0x80) == 0))) {
     if ((DAT_00000057 & 4) != 0) {
       DAT_0003c122 = 1;
@@ -439,7 +439,7 @@ uint8_t __attribute__((noipa)) wait_for_flag_bits(uint32_t param_x0)
 uint8_t __attribute__((noipa)) poll_flag_and_set_state(uint32_t param_x0)
 
 {
-  store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
+  cc_store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
   do {
     if ((DAT_00000003 & 0x80) == 0) {
       return DAT_0003c122;
@@ -464,7 +464,7 @@ uint8_t __attribute__((noipa)) poll_flag_and_set_state(uint32_t param_x0)
 uint8_t __attribute__((noipa)) poll_flag_and_set_status(uint32_t param_x0)
 
 {
-  store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
+  cc_store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
   do {
     if ((DAT_00000003 & 0x80) != 0) {
       return DAT_0003c122;
@@ -491,7 +491,7 @@ uint8_t __attribute__((noipa)) lens_write_3c122_2(uint32_t param_x0)
 {
   byte bVar1;
   
-  compute_index_from_mode(param_x0);
+  cc_compute_index_from_mode(param_x0);
   bVar1 = IO8(0x3);
   while( true ) {
     if ((bVar1 & 0x10) == 0) {
@@ -520,7 +520,7 @@ uint8_t __attribute__((noipa)) lens_write_3c122_2(uint32_t param_x0)
 uint8_t __attribute__((noipa)) lens_poll_flags_and_return_state(uint32_t param_x0)
 
 {
-  store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
+  cc_store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
   do {
     if ((DAT_00000003 & 0x10) != 0) {
       return DAT_0003c122;
@@ -550,7 +550,7 @@ uint8_t __attribute__((noipa)) check_bit_and_set_flag(void)
   
   if ((BITS8(0x3c127).b7 != 0)) {
     lens_empty_stub_1();
-    set_two_byte_state_pair_000d5828();
+    cc_set_two_byte_state_pair();
     lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c100,0x20);
     iVar1 = lens_subtract_popcount(IO8(0x3c100) >> 3,2);
     if ((iVar1 != 0) || (iVar1 = lens_subtract_popcount(IO8(0x3c10f) & 7,2), iVar1 != 0)) {

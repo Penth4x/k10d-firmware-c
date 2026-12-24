@@ -637,7 +637,7 @@ bool __attribute__((noinline, noipa)) sm_dispatch_state_change_request(int param
     if ((((BITS8(0x3f283).b4 == 0)) && ((BITS8(0x3c127).b5 != 0))) &&
        ((BITS8(0x3c128).b7 == 0))) {
       lens_read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
-      wait_for_bit4_flag();
+      cc_wait_for_bit4_flag();
     }
     bVar1 = IO8(0xed);
     if ((bVar1 & 0x40) == 0) {
@@ -859,7 +859,7 @@ uint32_t __attribute__((noinline, noipa)) sm_clear_flag_and_dispatch(void)
     if (((iVar2 != 0) && (bVar1 = IO8(0x5), (bVar1 & 4) == 0)) || ((IO8(0x3ce06) & 0x10) == 0))
     {
       IO8(0x3ce06) = IO8(0x3ce06) | 0x80;
-      wait_for_bit2_of_dat_00000057();
+      cc_wait_for_bit2_of_dat_00000057();
     }
     sm_clear_flag_and_call_helpers_1();
     sm_compute_and_dispatch_adjusted_value();
@@ -978,7 +978,7 @@ uint32_t __attribute__((noinline, noipa)) sm_dispatch_state_machine_2(int param_
     case 4:
       sm_process_transition_flags();
       sm_reset_two_word_state();
-      FUN_000d5642(IO8(0x3f4a4) & 0xf0);
+      cc_wait_for_mode_flag_and_toggle(IO8(0x3f4a4) & 0xf0);
       IO8(0x3ce06) = IO8(0x3ce06) | 8;
     case 6:
       param_1 = sm_process_state_event();

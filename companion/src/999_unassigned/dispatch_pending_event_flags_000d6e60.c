@@ -92,7 +92,7 @@ void dispatch_pending_event_flags_000d6e60(void)
           else {
             IO8(0x3c030) = IO8(0x3c030) | 4;
           }
-          FUN_000d5fbe();
+          cc_toggle_bit_and_dispatch_a();
           break;
         }
         bVar1 = IO8(0x5);
@@ -107,7 +107,7 @@ void dispatch_pending_event_flags_000d6e60(void)
       else {
         IO8(0x3c030) = IO8(0x3c030) | 4;
       }
-      FUN_000d5fbe();
+      cc_toggle_bit_and_dispatch_a();
       initialize_buffer_pair();
       BITS8(0x3f3f2).b1 = 0;
       copy_two_byte_value();

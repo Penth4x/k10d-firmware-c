@@ -17,7 +17,7 @@ void check_two_flag_conditions_000f04b2(void)
 
 {
   if ((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) {
-    call_d5afc_with_0x7a();
+    cc_call_d5afc_with_0x7a();
   }
   return;
 }
