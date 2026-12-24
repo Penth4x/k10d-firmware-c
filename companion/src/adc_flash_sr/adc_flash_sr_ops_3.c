@@ -506,14 +506,14 @@ void __attribute__((noinline, noipa)) afs_process_two_buffer_sequence(int param_
     while (0xff69 < uVar2) {
       uVar2 = IO16(0x52);
     }
-    write_32_shorts_via_mmio((int)frame_.auStack_218);
+    cc_write_32_shorts_via_mmio((int)frame_.auStack_218);
     uVar2 = IO16(0x52);
     while (0xfcad < uVar2) {
       uVar2 = IO16(0x52);
     }
-    write_32_shorts_via_mmio((int)frame_.auStack_118);
+    cc_write_32_shorts_via_mmio((int)frame_.auStack_118);
     afs_compute_16_sample_histograms((int)frame_.auStack_218,(int)frame_.auStack_118,1);
-    poll_and_average_status_bytes();
+    cc_poll_and_average_status_bytes();
     bVar1 = IO8(0x57);
     IO8(0x57) = bVar1 & 0xfd;
   }
@@ -729,7 +729,7 @@ uint __attribute__((noinline, noipa)) afs_dispatch_command_by_index(uint32_t par
     uVar1 = afs_poll_until_flag_or_timeout();
     break;
   case 0xc:
-    poll_flag_in_loop();
+    cc_poll_flag_in_loop();
     break;
   default:
     break;

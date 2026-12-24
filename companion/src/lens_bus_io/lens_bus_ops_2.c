@@ -843,7 +843,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
       process_camera_state_flags_000c4a56();
       afs_dispatch_mode_transition_sequence();
       if ((BITS8(0x3f504).b2 != 0)) {
-        process_pending_event_flags_000d6bf2();
+        cc_process_pending_event_flags();
         poll_keypad_until_release();
       }
       check_state_and_dispatch();

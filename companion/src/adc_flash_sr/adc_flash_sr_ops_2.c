@@ -684,21 +684,21 @@ void __attribute__((noinline, noipa)) afs_process_key_event(void)
   while (0xff69 < uVar3) {
     uVar3 = IO16(0x52);
   }
-  write_32_shorts_via_mmio((int)frame_.auStack_218);
+  cc_write_32_shorts_via_mmio((int)frame_.auStack_218);
   if ((((IO8(0x3c492) == '\x03') || (IO8(0x3c492) == '\x05')) || (IO8(0x3c493) == '\b')) ||
      (IO8(0x3c493) == '\n')) {
     uVar3 = IO16(0x52);
     while (0xfcad < uVar3) {
       uVar3 = IO16(0x52);
     }
-    write_32_shorts_via_mmio((int)frame_.auStack_118);
+    cc_write_32_shorts_via_mmio((int)frame_.auStack_118);
     uVar5 = 1;
   }
   bVar2 = IO8(0x57);
   IO8(0x57) = bVar2 & 0xfd;
   companion_write_ps(frame_.uStack_21c);
   afs_compute_16_sample_histograms((int)frame_.auStack_218,(int)frame_.auStack_118,uVar5);
-  poll_and_average_status_bytes();
+  cc_poll_and_average_status_bytes();
   return;
 }
 
@@ -753,7 +753,7 @@ void __attribute__((noinline, noipa)) afs_build_control_word_and_wait(void)
       uVar1 = IO16(0x52);
     } while (0xff05 - uVar4 < (uint)uVar1);
   }
-  write_32_shorts_via_mmio((int)frame_.auStack_214);
+  cc_write_32_shorts_via_mmio((int)frame_.auStack_214);
   if (((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\v')) ||
      ((IO8(0x3c492) == '\f' || ((IO8(0x3c492) == '\x0f' || (IO8(0x3c492) == '\x16')))))) {
     uVar1 = IO16(0x52);
@@ -762,14 +762,14 @@ void __attribute__((noinline, noipa)) afs_build_control_word_and_wait(void)
         uVar1 = IO16(0x52);
       } while (0xfc49 - uVar4 < (uint)uVar1);
     }
-    write_32_shorts_via_mmio((int)frame_.auStack_114);
+    cc_write_32_shorts_via_mmio((int)frame_.auStack_114);
     uVar5 = 1;
   }
   bVar2 = IO8(0x57);
   IO8(0x57) = bVar2 & 0xfd;
   companion_write_ps(uVar8);
   afs_compute_16_sample_histograms((int)frame_.auStack_214,(int)frame_.auStack_114,uVar5);
-  poll_and_average_status_bytes();
+  cc_poll_and_average_status_bytes();
   return;
 }
 

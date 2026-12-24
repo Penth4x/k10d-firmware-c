@@ -160,11 +160,11 @@ void __attribute__((noinline, noipa)) cc_clear_two_flag_bits_and_call(void)
   if ((BITS8(0x3c333).b0 == 0)) {
     if ((IO8(0x3c337) & 0x20) != 0) {
       IO8(0x3c337) = IO8(0x3c337) & 0xdf;
-      call_d5afc_with_0xa5();
+      cc_call_d5afc_with_0xa5();
     }
     if ((IO8(0x3c337) & 0x40) != 0) {
       IO8(0x3c337) = IO8(0x3c337) & 0xbf;
-      FUN_000d62a2();
+      cc_toggle_bit_and_dispatch_ag();
     }
   }
   return;
@@ -322,7 +322,7 @@ uint8_t __attribute__((noinline, noipa)) cc_toggle_bit_and_call_two_routines(uin
   BITS8(0xd1).b0 = 0;
   BITS8(0x3c321).b1 = 1;
   cc_init_globals_and_dispatch_event(param_x0);   /* stock: r4 = param_x0, unchanged */
-  dispatch_state_handler_000d64ca();
+  cc_dispatch_state_handler();
   IO8(0x3c321) = IO8(0x3c321) & 0xfd;
   bVar1 = IO8(0xd1);
   IO8(0xd1) = bVar1 | 1;

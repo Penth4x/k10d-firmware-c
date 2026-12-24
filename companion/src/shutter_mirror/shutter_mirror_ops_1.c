@@ -1222,7 +1222,7 @@ void __attribute__((noinline, noipa)) sm_clear_flag_and_call_helpers_1(void)
     bVar1 = IO8(0x48c);
     IO8(0x48c) = bVar1 & 0xbf;
     poll_keypad_until_release();
-    process_pending_event_flags_000d6bf2();
+    cc_process_pending_event_flags();
   }
   sm_poll_four_word_sequence();
   return;

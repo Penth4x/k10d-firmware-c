@@ -64,7 +64,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_7(void)
     IO16(0x3ce40) = (ushort)IO8(0x3c3fd);
     sm_call_single_function_with_global();
     IO8(0x3c335) = IO8(0x3c335) & 0xbf;
-    call_subroutine_with_arg_0x96();
+    cc_call_subroutine_with_arg_0x96();
   }
   return;
 }
@@ -79,7 +79,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_8(void)
     IO16(0x3ce40) = (ushort)IO8(0x3c3fe);
     sm_initialize_state_and_call_routines();
     IO8(0x3c335) = IO8(0x3c335) & 0x7f;
-    call_single_argument_function_000d620c();
+    cc_call_single_argument_function_6();
   }
   return;
 }
@@ -93,7 +93,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_9(void)
   if ((BITS8(0x3c334).b0 != 0)) {
     process_flagged_buffer_groups();
     IO8(0x3c334) = IO8(0x3c334) & 0xfe;
-    FUN_000d6216();
+    cc_toggle_bit_and_dispatch_w();
   }
   return;
 }
@@ -107,7 +107,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_10(void)
   if ((BITS8(0x3c334).b1 != 0)) {
     reset_state_and_dispatch();
     IO8(0x3c334) = IO8(0x3c334) & 0xfd;
-    FUN_000d6220();
+    cc_toggle_bit_and_dispatch_x();
   }
   return;
 }
@@ -121,7 +121,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_11(void)
   if ((BITS8(0x3c334).b2 != 0)) {
     af_safox_write_3cc6a();
     IO8(0x3c334) = IO8(0x3c334) & 0xfb;
-    FUN_000d622a();
+    cc_toggle_bit_and_dispatch_y();
   }
   return;
 }
@@ -135,7 +135,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_12(void)
   if ((BITS8(0x3c334).b3 != 0)) {
     sm_conditional_call_two_routines();
     IO8(0x3c334) = IO8(0x3c334) & 0xf7;
-    call_single_argument_function_000d6234();
+    cc_call_single_argument_function_1();
   }
   return;
 }
@@ -149,7 +149,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_13(void)
   if ((BITS8(0x3c334).b4 != 0)) {
     sm_accumulate_offset_and_write_cc2a();
     IO8(0x3c334) = IO8(0x3c334) & 0xef;
-    call_single_argument_wrapper_000d623e();
+    cc_call_single_argument_wrapper_2();
   }
   return;
 }
@@ -163,7 +163,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_14(void)
   if ((BITS8(0x3c334).b5 != 0)) {
     sm_write_state_to_cc100_and_cc117();
     IO8(0x3c334) = IO8(0x3c334) & 0xdf;
-    FUN_000d6248();
+    cc_toggle_bit_and_dispatch_z();
   }
   return;
 }
@@ -177,7 +177,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_15(void)
   if ((BITS8(0x3c334).b6 != 0)) {
     sm_compute_state_index_and_dispatch();
     IO8(0x3c334) = IO8(0x3c334) & 0xbf;
-    FUN_000d6252();
+    cc_toggle_bit_and_dispatch_aa();
   }
   return;
 }
@@ -191,7 +191,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_16(void)
   if ((BITS8(0x3c334).b7 != 0)) {
     sm_empty_stub();
     IO8(0x3c334) = IO8(0x3c334) & 0x7f;
-    FUN_000d625c();
+    cc_toggle_bit_and_dispatch_ab();
   }
   return;
 }

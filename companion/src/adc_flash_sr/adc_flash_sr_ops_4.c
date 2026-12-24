@@ -670,7 +670,7 @@ void __attribute__((noinline, noipa)) afs_poll_average_and_transform_blocks(void
     BITS8(0x401).b6 = 1;
     BITS8(0x6).b6 = 0;
     cc_wait_for_mode_flag_and_toggle(500);
-    poll_and_average_status_bytes();
+    cc_poll_and_average_status_bytes();
     quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
     transform_four_byte_blocks((int)&DAT_0003c520,0x3c550);
     afs_poll_until_flag_or_timeout();

@@ -86,7 +86,7 @@ uint16_t run_camera_state_loop_000e4680(void)
         update_state_flags_and_dispatch();
       }
       BITS8(0x3c02b).b7 = 0;
-      process_pending_event_flags_000d6bf2();
+      cc_process_pending_event_flags();
       poll_keypad_until_release();
       update_two_counter_deltas();
       update_camera_state_flags();
@@ -113,7 +113,7 @@ LAB_000e4992:
       if (iVar2 == 2) goto LAB_000e4992;
       configure_timer_channels();
       pa_set_3c086_b2();
-      process_pending_event_flags_000d6bf2();
+      cc_process_pending_event_flags();
       poll_keypad_until_release();
       update_two_counter_deltas();
       update_camera_state_flags();

@@ -24,7 +24,7 @@ void evt_3c339_set_bit_1_and_5_in_three_flags(void)
   if ((IO8(0x3c339) & 1) != 0) {
     afs_set_bit_1_and_5_in_three_flags();
     IO8(0x3c339) = IO8(0x3c339) & 0xfe;
-    FUN_000d62ca();
+    cc_toggle_bit_and_dispatch_aj();
   }
   return;
 }
@@ -37,7 +37,7 @@ void evt_3c339_b2_dispatch_subcall(void)
   if ((IO8(0x3c339) & 2) != 0) {
     afs_dispatch_three_subcalls((int)IO16(0x3c81a),(int)IO16(0x3c81c),(int)IO16(0x3c81e));
     IO8(0x3c339) = IO8(0x3c339) & 0xfd;
-    call_single_argument_function_000d62d4();
+    cc_call_single_argument_function_2();
   }
   return;
 }
@@ -50,7 +50,7 @@ void evt_3c339_b3_dispatch_three_subcalls(void)
   if ((IO8(0x3c339) & 4) != 0) {
     afs_dispatch_three_subcalls(0,0,0);
     IO8(0x3c339) = IO8(0x3c339) & 0xfb;
-    FUN_000d62de();
+    cc_toggle_bit_and_dispatch_ak();
   }
   return;
 }
@@ -63,7 +63,7 @@ void evt_3c339_b4_call_single_argument_function(void)
   if ((IO8(0x3c339) & 8) != 0) {
     afs_update_bitmask_and_notify();
     IO8(0x3c339) = IO8(0x3c339) & 0xf7;
-    call_single_argument_function_000d62e8();
+    cc_call_single_argument_function_3();
   }
   return;
 }
@@ -76,7 +76,7 @@ void evt_3c339_run_two_phase_loop(void)
   if ((IO8(0x3c339) & 0x10) != 0) {
     run_two_phase_loop();
     IO8(0x3c339) = IO8(0x3c339) & 0xef;
-    FUN_000d62f2();
+    cc_toggle_bit_and_dispatch_al();
   }
   return;
 }
@@ -89,7 +89,7 @@ void evt_3c339_execute_sequential_delay_loops(void)
   if ((IO8(0x3c339) & 0x20) != 0) {
     execute_sequential_delay_loops();
     IO8(0x3c339) = IO8(0x3c339) & 0xdf;
-    FUN_000d62fc();
+    cc_toggle_bit_and_dispatch_am();
   }
   return;
 }
@@ -102,7 +102,7 @@ void evt_3c339_set_bit7_and_notify(void)
   if ((IO8(0x3c339) & 0x40) != 0) {
     afs_set_bit7_and_notify();
     IO8(0x3c339) = IO8(0x3c339) & 0xbf;
-    FUN_000d630a();
+    cc_toggle_bit_and_dispatch_an();
   }
   return;
 }
@@ -115,7 +115,7 @@ void evt_3c339_clear_bit7_and_notify(void)
   if ((IO8(0x3c339) & 0x80) != 0) {
     afs_clear_bit7_and_notify();
     IO8(0x3c339) = IO8(0x3c339) & 0x7f;
-    call_single_argument_helper();
+    cc_call_single_argument_helper();
   }
   return;
 }
@@ -128,7 +128,7 @@ void evt_3c338_iterate_over_counted_items(void)
   if ((BITS8(0x3c338).b0 != 0)) {
     iterate_over_counted_items();
     IO8(0x3c338) = IO8(0x3c338) & 0xfe;
-    FUN_000d6326();
+    cc_toggle_bit_and_dispatch_ao();
   }
   return;
 }
@@ -141,7 +141,7 @@ void evt_3c338_b1_iterate_counted_items(void)
   if ((BITS8(0x3c338).b1 != 0)) {
     FUN_000f19be();
     IO8(0x3c338) = IO8(0x3c338) & 0xfd;
-    FUN_000d6334();
+    cc_toggle_bit_and_dispatch_ap();
   }
   return;
 }
@@ -154,7 +154,7 @@ void evt_3c338_b2_dispatch_pair_subcalls(void)
   if ((BITS8(0x3c338).b2 != 0)) {
     FUN_000f1a96();
     IO8(0x3c338) = IO8(0x3c338) & 0xfb;
-    FUN_000d6342();
+    cc_toggle_bit_and_dispatch_aq();
   }
   return;
 }
@@ -167,7 +167,7 @@ void evt_3c338_clear_state_block(void)
   if ((BITS8(0x3c338).b3 != 0)) {
     afs_clear_state_block();
     IO8(0x3c338) = IO8(0x3c338) & 0xf7;
-    FUN_000d6350();
+    cc_toggle_bit_and_dispatch_ar();
   }
   return;
 }
@@ -180,7 +180,7 @@ void evt_3c338_b4_clear_six_word_globals(void)
   if ((BITS8(0x3c338).b4 != 0)) {
     afs_clear_six_word_globals();
     IO8(0x3c338) = IO8(0x3c338) & 0xef;
-    FUN_000d635e();
+    cc_toggle_bit_and_dispatch_as();
   }
   return;
 }
@@ -201,7 +201,7 @@ void evt_3c338_b5_compute_position_deltas(void)
       iVar1 = (int)(short)((short)iVar1 + 1);
     } while (iVar1 < 0x400);
     IO8(0x3c338) = IO8(0x3c338) & 0xdf;
-    FUN_000d636c();
+    cc_toggle_bit_and_dispatch_at();
   }
   return;
 }
@@ -214,7 +214,7 @@ void evt_3c338_b6_dispatch_triple_subcalls(void)
   if ((BITS8(0x3c338).b6 != 0)) {
     FUN_000f1d0c();
     IO8(0x3c338) = IO8(0x3c338) & 0xbf;
-    FUN_000d637a();
+    cc_toggle_bit_and_dispatch_au();
   }
   return;
 }
@@ -227,7 +227,7 @@ void evt_3c33d_compute_position_deltas(void)
   if ((IO8(0x3c33d) & 1) != 0) {
     afs_compute_position_deltas();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xfe;
-    call_d5afc_with_0xd0();
+    cc_call_d5afc_with_0xd0();
   }
   return;
 }
@@ -240,7 +240,7 @@ void evt_3c33d_b5_compute_position_deltas(void)
   if ((IO8(0x3c33d) & 2) != 0) {
     afs_update_pid_loops_and_store();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xfd;
-    FUN_000d6468();
+    cc_toggle_bit_and_dispatch_bg();
   }
   return;
 }
@@ -253,7 +253,7 @@ void evt_3c33d_clamp_accumulated_values(void)
   if ((IO8(0x3c33d) & 4) != 0) {
     afs_clamp_accumulated_values();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xfb;
-    FUN_000d6476();
+    cc_toggle_bit_and_dispatch_bh();
   }
   return;
 }
@@ -266,7 +266,7 @@ void evt_3c33d_update_two_offset_values(void)
   if ((IO8(0x3c33d) & 8) != 0) {
     afs_update_two_offset_values();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xf7;
-    call_single_argument_function_000d6484();
+    cc_call_single_argument_function_4();
   }
   return;
 }
@@ -279,7 +279,7 @@ void evt_3c33d_compute_scaled_values(void)
   if ((IO8(0x3c33d) & 0x10) != 0) {
     afs_compute_scaled_values();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xef;
-    FUN_000d6492();
+    cc_toggle_bit_and_dispatch_bi();
   }
   return;
 }
@@ -292,7 +292,7 @@ void evt_3c33d_clamp_and_store_short_value(void)
   if ((IO8(0x3c33d) & 0x20) != 0) {
     afs_clamp_and_store_short_value();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xdf;
-    call_single_argument_wrapper_000d64a0();
+    cc_call_single_argument_wrapper_1();
   }
   return;
 }
@@ -319,7 +319,7 @@ void evt_3c33d_initialize_512_entry_table(void)
       afs_run_four_timed_actuation_loops();
     }
     IO8(0x3c33d) = IO8(0x3c33d) & 0xbf;
-    call_d5afc_with_0xd6();
+    cc_call_d5afc_with_0xd6();
   }
   return;
 }
@@ -331,7 +331,7 @@ void evt_3c33d_b7_clamp_accumulated_values(void)
 {
   if ((IO8(0x3c33d) & 0x80) != 0) {
     IO8(0x3c33d) = IO8(0x3c33d) & 0x7f;
-    call_single_argument_function_000d64bc();
+    cc_call_single_argument_function_5();
   }
   return;
 }
@@ -352,7 +352,7 @@ void evt_3c338_b7_clear_flag_call_two_funcs(void)
   if ((BITS8(0x3c338).b7 != 0)) {
     FUN_000f1dfc();
     IO8(0x3c338) = IO8(0x3c338) & 0x7f;
-    FUN_000d6388();
+    cc_toggle_bit_and_dispatch_av();
   }
   return;
 }

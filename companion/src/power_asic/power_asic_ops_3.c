@@ -451,7 +451,7 @@ LAB_000e51c8:
         update_state_flags_and_dispatch();
       }
       if ((BITS8(0x3f504).b0 != 0)) {
-        process_pending_event_flags_000d6bf2();
+        cc_process_pending_event_flags();
         poll_keypad_until_release();
       }
     }

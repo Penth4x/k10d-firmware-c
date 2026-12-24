@@ -45,7 +45,7 @@ void __attribute__((noinline, noipa)) sm_poll_four_word_sequence(void)
         do {
           if ((IO8(0x3c33b) & 8) != 0) {
             IO16(0x3c404) = (undefined2)*(undefined4 *)((int)local_28 + iVar2);
-            dispatch_pending_event_flags_000d71a6();
+            cc_dispatch_pending_event_flags_1();
             break;
           }
           cc_call_subroutine_with_mode_delay();
