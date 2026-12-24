@@ -29,7 +29,7 @@ int process_frame_timing_state(void)
   int iVar4;
   
   iVar4 = 0;
-  update_bit7_from_dat_0003c00f();
+  pa_write_6_3();
   clear_state_flags_and_notify();
   IO8(0x3c07f) = IO8(0x3c07f) & 0xbf;
   if (((BITS8(0x3c036).b0 == 0)) && (iVar2 = set_flag_and_call_helper_000db7a8(), iVar2 != 0)) {

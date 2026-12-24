@@ -343,7 +343,7 @@ void lens_read_3c008_2(void)
  * summary:
  *   The function calls write_masked_field_and_call_two_routines with specific parameters,
  *   conditionally calls busy_wait_on_mode_flag based on DAT_00000484, and invokes
- *   FUN_000e32ec and toggle_ram_flag_bit5. It then sets several global variables
+ *   pa_read_3c012 and toggle_ram_flag_bit5. It then sets several global variables
  *   (DAT_00000067, DAT_00000063, DAT_00000062, DAT_00000060, _DAT_00000064) to specific
  *   values and modifies bit flags in DAT_00000420, bRam00000000, and DAT_00000400. The
  *   logic branches on the lower two bits of DAT_00000484 to determine specific register
@@ -361,7 +361,7 @@ void lens_initialize_system_state(void)
   if ((bVar1 & 3) == 2) {
     busy_wait_on_mode_flag(0x41);
   }
-  FUN_000e32ec(8);
+  pa_read_3c012(8);
   write_masked_field_and_call_two_routines(0x17,0xe0);
   uVar2 = IO8(0x420);
   IO8(0x420) = 0;
@@ -410,7 +410,7 @@ void lens_write_zero(void)
     busy_wait_on_mode_flag(0x24);
   }
   write_masked_field_and_call_two_routines(0x17,0xe0);
-  FUN_000e32ec(8);
+  pa_read_3c012(8);
   update_ram_byte_bits(0x1f);
   BITS8(0x400).b0 = 0;
   bVar1 = IO8(0x0);

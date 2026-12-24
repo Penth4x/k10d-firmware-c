@@ -6,8 +6,8 @@
  * summary:
  *   The function first calls poll_status_bit_sequence unconditionally. It then checks the
  *   global variable _DAT_0003c21e; if it equals 1, it calls
- *   write_two_bit_field_to_dat_0003c008 with argument 2, otherwise it calls
- *   write_two_bit_field_to_dat_0003c008 with argument 0. No other side effects or memory
+ *   pa_read_3c008 with argument 2, otherwise it calls
+ *   pa_read_3c008 with argument 0. No other side effects or memory
  *   writes are visible in the pseudocode.
  * @end */
 #include "frv_intrinsics.h"
@@ -22,10 +22,10 @@ void dispatch_on_flag_state(void)
 {
   poll_status_bit_sequence();
   if (IO16(0x3c21e) == 1) {
-    write_two_bit_field_to_dat_0003c008(2);
+    pa_read_3c008(2);
   }
   else {
-    write_two_bit_field_to_dat_0003c008(0);
+    pa_read_3c008(0);
   }
   return;
 }

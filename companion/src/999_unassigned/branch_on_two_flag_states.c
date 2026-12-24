@@ -6,8 +6,8 @@
  * summary:
  *   Reads DAT_0003ce00 (bits 5-7) and DAT_0003c021/0x22/0x24 to form a boolean. If the
  *   first word's upper nibble is zero AND either (bit 4 of 0x3c021 set with low two bits of
- *   0x3c024 both set) OR (bit 7 of 0x3c022 set), it calls clear_bit7_of_dat_00000006;
- *   otherwise it calls update_bit7_from_dat_0003c00f. No other side effects are visible.
+ *   0x3c024 both set) OR (bit 7 of 0x3c022 set), it calls pa_write_6_2;
+ *   otherwise it calls pa_write_6_3. No other side effects are visible.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -22,10 +22,10 @@ void branch_on_two_flag_states(void)
   if (((IO8(0x3ce00) & 0xe0) == 0) &&
      ((((BITS8(0x3c021).b4 != 0) && ((IO16(0x3c024) & 6) == 6)) || ((BITS8(0x3c022).b7 != 0)))))
   {
-    clear_bit7_of_dat_00000006();
+    pa_write_6_2();
   }
   else {
-    update_bit7_from_dat_0003c00f();
+    pa_write_6_3();
   }
   return;
 }

@@ -8,7 +8,7 @@
  *   update_status_flags_and_dispatch_000e70d2 to check conditions. Based on the results, it
  *   sets a return code (1-5) and modifies bits in DAT_0003c022, DAT_0003c02b, and other
  *   state variables. It may invoke a sequence of functions (set_two_globals_to_constants,
- *   clear_dat_0003c01e, etc.) and enter a loop if specific conditions are met.
+ *   pa_write_3c01e, etc.) and enter a loop if specific conditions are met.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -101,8 +101,8 @@ byte evaluate_state_transition(void)
         iVar2 = check_and_clear_state_flags_000e6ca2();
         if (iVar2 != 1) {
           set_two_globals_to_constants();
-          clear_dat_0003c01e();
-          clear_flag_bits_in_globals_000e5f86();
+          pa_write_3c01e();
+          pa_set_3_b3();
           __EI();
           BITS8(0x3c038).b7 = 0;
           if ((BITS8(0x3c003).b4 != 0)) {
@@ -159,16 +159,16 @@ byte evaluate_state_transition(void)
           if ((BITS8(0x3c02f).b0 == 0)) {
             update_status_flags_and_dispatch_000e70d2();
             do {
-              clear_dat_0003c01e();
+              pa_write_3c01e();
               __EI();
-              run_camera_state_loop_000e4eaa();
+              pa_set_3c020_b6();
 LAB_000e3c4e:
               do {
-                FUN_000e52be();
-                clear_dat_0003c01e();
+                pa_set_3c020_b7();
+                pa_write_3c01e();
                 __EI();
                 wait_for_state_flag_clear();
-                iVar2 = FUN_000e4d52();
+                iVar2 = pa_set_3c020_b5();
               } while (iVar2 != 1);
             } while( true );
           }

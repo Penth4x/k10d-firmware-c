@@ -28,7 +28,7 @@ uint32_t poll_status_flag_with_timeout(void)
   uVar4 = 0;
   if ((IO8(0x3c447) == '\x03') || ((IO8(0x3c447) == '\x05' && ((BITS8(0x3c022).b6 != 0))))) {
     BITS8(0x3c023).b0 = 1;
-    clear_bit_5_of_0x3c021_000e3aac();
+    pa_write_3c021_1();
     BITS8(0x401).b2 = 0;
     sVar3 = 0x10;
     if ((IO8(0x3c447) == '\x05') && ((BITS8(0x3c022).b6 != 0))) {
@@ -63,7 +63,7 @@ uint32_t poll_status_flag_with_timeout(void)
       IO8(0xed) = bVar1 & 0xbf;
     }
     check_flag_and_call_sub();
-    update_bit7_from_dat_0003c00f();
+    pa_write_6_3();
     BITS8(0x3c023).b0 = 0;
   }
   return uVar4;

@@ -91,7 +91,7 @@ uint16_t run_camera_state_loop_000e4680(void)
       update_two_counter_deltas();
       update_camera_state_flags();
       check_state_and_dispatch();
-      FUN_000e45f4();
+      pa_set_3c07f_b7();
       FUN_000f04f2();
       process_state_flags_and_dispatch_000cb0c6();
       dispatch_mode_transition_000dfc72(1,0);
@@ -118,7 +118,7 @@ LAB_000e4992:
       update_two_counter_deltas();
       update_camera_state_flags();
       check_state_and_dispatch();
-      FUN_000e45f4();
+      pa_set_3c07f_b7();
       check_and_run_state_transitions_000f0174();
       process_mode_transition_request();
       if ((BITS8(0x3c07f).b7 != 0)) {
@@ -140,7 +140,7 @@ LAB_000e4992:
           IO8(0x3c07e) = IO8(0x3c07e) | 0x20;
         }
       }
-      update_status_flags_000e5cc2();
+      pa_set_3c022_b2();
       iVar2 = return_zero_stub_000e65e0();
       if (iVar2 != 0) goto LAB_000e4992;
       FUN_000e8966();
@@ -153,7 +153,7 @@ LAB_000e4992:
         uStack_1a = 1;
         goto LAB_000e4992;
       }
-      iVar2 = poll_status_with_retry_000e49a4();
+      iVar2 = pa_write_401();
       if ((iVar2 == 1) &&
          ((((IO8(0x3c066) & 2) != 0 || ((IO8(0x3c066) & 1) == 0)) ||
           (((IO8(0x3c066) & 1) != 0 && ((BITS8(0x3c393).b0 == 0))))))) {
@@ -161,7 +161,7 @@ LAB_000e4992:
         uStack_1a = 1;
         goto LAB_000e4992;
       }
-      iVar2 = poll_status_with_retry_000e4a6c();
+      iVar2 = pa_set_0_b0();
       if ((iVar2 == 1) &&
          ((((IO8(0x3c066) & 2) != 0 || ((IO8(0x3c066) & 1) == 0)) ||
           (((IO8(0x3c066) & 1) != 0 && ((BITS8(0x3c393).b0 == 0))))))) {

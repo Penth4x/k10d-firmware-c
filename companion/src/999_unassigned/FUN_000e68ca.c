@@ -18,8 +18,8 @@ uint32_t FUN_000e68ca(void)
   if (iVar2 != 0) {
     iVar2 = check_two_flag_conditions_000e6ab2();
     if (iVar2 != 1) {
-      clear_dat_0003c01e();
-      clear_flag_bits_in_globals_000e5f86();
+      pa_write_3c01e();
+      pa_set_3_b3();
       __EI();
       BITS8(0xf6).b7 = 0;
       call_five_unnamed_functions();
@@ -37,15 +37,15 @@ uint32_t FUN_000e68ca(void)
       BITS8(0x3c410).b2 = 1;
       IO8(0x3c038) = IO8(0x3c038) & 0xdd;
       do {
-        clear_dat_0003c01e();
+        pa_write_3c01e();
         __EI();
-        run_camera_state_loop_000e4eaa();
+        pa_set_3c020_b6();
         do {
-          FUN_000e52be();
-          clear_dat_0003c01e();
+          pa_set_3c020_b7();
+          pa_write_3c01e();
           __EI();
           wait_for_state_flag_clear();
-          iVar2 = FUN_000e4d52();
+          iVar2 = pa_set_3c020_b5();
         } while (iVar2 != 1);
       } while( true );
     }

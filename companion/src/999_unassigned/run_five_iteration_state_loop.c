@@ -7,8 +7,8 @@
  *   The function initializes several global variables and enters a do-while loop that runs
  *   exactly five times (controlled by sVar1). Inside the loop, it branches based on bits in
  *   DAT_0003c02f and DAT_0003c003 to call different state transition functions
- *   (clear_bit7_of_dat_00000006, update_bit7_from_dat_0003c00f,
- *   clear_bit_5_of_0x3c021_000e3aac). It also waits for a specific bit in DAT_0000004f to
+ *   (pa_write_6_2, pa_write_6_3,
+ *   pa_write_3c021_1). It also waits for a specific bit in DAT_0000004f to
  *   be set before clearing it and calling a delay function
  *   (update_status_flags_and_counters_000de274). The loop increments counters in
  *   DAT_0003c024, DAT_0003c026, and DAT_0003c028 on each iteration.
@@ -29,9 +29,9 @@ void run_five_iteration_state_loop(void)
   sVar2 = 5;
   IO8(0x3c028) = 0;
   IO16(0x3c024) = 0;
-  update_bit7_from_dat_0003c00f();
+  pa_write_6_3();
   clear_three_status_bits();
-  clear_bit_5_of_0x3c021_000e3aac();
+  pa_write_3c021_1();
   clear_status_bits_and_dispatch();
   IO8(0xdb) = 0x1f;
   IO16(0xd8) = 0;
@@ -41,21 +41,21 @@ void run_five_iteration_state_loop(void)
   me_write_4e_2();
   do {
     if (((BITS8(0x3c02f).b3 == 0)) && ((BITS8(0x3c003).b4 != 0))) {
-      write_two_bit_field_to_dat_0003c008((IO8(0x3c028) & 1) << 1);
+      pa_read_3c008((IO8(0x3c028) & 1) << 1);
       if ((IO8(0x3c028) & 3 | 2) == 3) {
-        clear_bit7_of_dat_00000006();
+        pa_write_6_2();
       }
       else {
-        update_bit7_from_dat_0003c00f();
+        pa_write_6_3();
       }
     }
     else {
-      clear_bit_5_of_0x3c021_000e3aac();
+      pa_write_3c021_1();
       if ((IO8(0x3c028) & 7) == 7) {
-        clear_bit7_of_dat_00000006();
+        pa_write_6_2();
       }
       else {
-        update_bit7_from_dat_0003c00f();
+        pa_write_6_3();
       }
     }
     update_low_address_byte_state();
@@ -92,6 +92,6 @@ void run_five_iteration_state_loop(void)
   } while (sVar2 != 0);
   IO16(0x4e) = 0;
   check_flag_and_call_sub();
-  update_bit7_from_dat_0003c00f();
+  pa_write_6_3();
   return;
 }

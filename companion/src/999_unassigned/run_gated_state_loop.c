@@ -28,7 +28,7 @@ uint32_t run_gated_state_loop(void)
   set_flag_from_byte_state(&sStack_16);
   if ((sStack_16 != 0) && ((BITS8(0x3c038).b5 == 0))) {
     IO8(0x3c023) = IO8(0x3c023) | 1;
-    clear_bit_5_of_0x3c021_000e3aac();
+    pa_write_3c021_1();
     clear_and_reset_flag_bytes();
     uVar2 = IO8(0x3c447);
     __EI();
@@ -53,7 +53,7 @@ uint32_t run_gated_state_loop(void)
         break;
       }
       dispatch_state_transition_000dfe8e();
-      update_status_flags_000e5cc2();
+      pa_set_3c022_b2();
       lens_fn_0e25aa();
       FUN_000d9e2c();
       process_camera_state_flags_000c4a56();
@@ -83,9 +83,9 @@ uint32_t run_gated_state_loop(void)
       IO8(0xed) = bVar1 & 0xbf;
       increment_state_counters();
     }
-    clear_flag_bits_in_globals_000e5f86();
+    pa_set_3_b3();
     check_flag_and_call_sub();
-    update_bit7_from_dat_0003c00f();
+    pa_write_6_3();
     iVar3 = set_flag_and_call_helper_000db7a8();
     if (iVar3 != 0) {
       call_d5642_with_100();

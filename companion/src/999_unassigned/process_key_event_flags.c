@@ -6,7 +6,7 @@
  *   The function reads a status byte (DAT_0003c4d2) and clears bit 0 if specific mode
  *   conditions are met. It then branches on a mode identifier (DAT_0003c440) and other
  *   flags to set various status bits (e.g., 0x40 in DAT_0003c410) and call
- *   check_and_set_flag_bit2_000e3bd0. The logic appears to manage state transitions for
+ *   pa_set_3c021_b2_2. The logic appears to manage state transitions for
  *   input events or mode changes.
  * @end */
 #include "frv_intrinsics.h"
@@ -54,13 +54,13 @@ void process_key_event_flags(void)
                ((IO8(0x3c3be) == '\x01' || (IO8(0x3c3be) == '\x02'))))) {
         IO8(0x3c4d2) = bVar1 | 3;
         if (((IO8(0x3f326) & 2) != 0) && ((IO8(0x3c023) & 1) == 0)) {
-          check_and_set_flag_bit2_000e3bd0();
+          pa_set_3c021_b2_2();
         }
       }
       else if (((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c440) == 8)) {
         if ((((BITS8(0x3c4de).b0 == 0)) && (IO8(0x3c4d2) = bVar1 | 0x11, (IO8(0x3f326) & 2) != 0)) &&
            ((IO8(0x3c023) & 1) == 0)) {
-          check_and_set_flag_bit2_000e3bd0();
+          pa_set_3c021_b2_2();
         }
       }
       else if (IO8(0x3c440) == 0x11) {
@@ -68,13 +68,13 @@ void process_key_event_flags(void)
           if (((BITS8(0x3c1eb).b5 == 0)) || ((BITS8(0x3c038).b1 != 0))) {
             if ((((BITS8(0x3c038).b1 != 0)) && (IO8(0x3c4d2) = bVar1 | 9, (IO8(0x3f326) & 2) != 0))
                && ((IO8(0x3c023) & 1) == 0)) {
-              check_and_set_flag_bit2_000e3bd0();
+              pa_set_3c021_b2_2();
             }
           }
           else {
             IO8(0x3c4d2) = bVar1 | 9;
             if (((IO8(0x3f326) & 2) != 0) && ((IO8(0x3c023) & 1) == 0)) {
-              check_and_set_flag_bit2_000e3bd0();
+              pa_set_3c021_b2_2();
             }
           }
         }
@@ -83,7 +83,7 @@ void process_key_event_flags(void)
               ) {
         IO8(0x3c4d2) = bVar1 | 0x11;
         if (((IO8(0x3f326) & 2) != 0) && ((IO8(0x3c023) & 1) == 0)) {
-          check_and_set_flag_bit2_000e3bd0();
+          pa_set_3c021_b2_2();
         }
       }
       else if ((((IO8(0x3c393) & 0x10) == 0) && (IO8(0x3c440) == 3)) && ((BITS8(0x3c000).b7 != 0))

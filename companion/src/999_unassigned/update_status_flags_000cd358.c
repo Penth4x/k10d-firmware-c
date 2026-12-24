@@ -40,7 +40,7 @@ void update_status_flags_000cd358(int param_1)
     IO8(0x3ce06) = bVar1;
     if (bVar2 != 0) {
       if ((BITS8(0x3c021).b2 == 0)) {
-        clear_bit_5_of_0x3c021_000e3b8e();
+        pa_write_3c021_2();
       }
       IO8(0x3ce06) = IO8(0x3ce06) & 0xdf;
     }

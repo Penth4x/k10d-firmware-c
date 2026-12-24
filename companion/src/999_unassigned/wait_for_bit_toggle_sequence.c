@@ -44,7 +44,7 @@ void wait_for_bit_toggle_sequence(void)
     FUN_000ef5dc();
     bVar1 = IO8(0x5);
   }
-  write_two_bit_field_to_dat_0003c008(0);
+  pa_read_3c008(0);
   write_masked_field_and_call_two_routines(0x17,0xf0);
   write_masked_field_and_call_two_routines(0x17,0xc0);
   write_masked_field_and_call_two_routines(0x17,0);

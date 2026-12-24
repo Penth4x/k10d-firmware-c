@@ -6,7 +6,7 @@
  * summary:
  *   The function evaluates three conditions: bit 2 of DAT_0003c030, the return value of
  *   check_and_set_state_flag_000e6376, and bit 6 of DAT_0003c066. If any condition is true,
- *   it calls a series of functions (clear_flag_bits_in_globals_000e5f86,
+ *   it calls a series of functions (pa_set_3_b3,
  *   clear_flag_4_and_call_helper, FUN_000db802, etc.) that appear to perform system cleanup
  *   or state transitions. It returns 2 if the sequence was executed, or 0 otherwise.
  * @end */
@@ -24,7 +24,7 @@ uint32_t check_and_run_shutdown_sequence(void)
   uVar2 = 0;
   if ((((BITS8(0x3c030).b2 != 0)) || (iVar1 = check_and_set_state_flag_000e6376(), iVar1 != 0)) ||
      ((BITS8(0x3c066).b6 != 0))) {
-    clear_flag_bits_in_globals_000e5f86();
+    pa_set_3_b3();
     clear_flag_4_and_call_helper();
     FUN_000db802();
     if ((BITS8(0x3c030).b2 != 0)) {

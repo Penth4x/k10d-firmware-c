@@ -7,7 +7,7 @@
  *   The function first verifies that bit 0 of DAT_0003c02f is clear and bit 7 of
  *   DAT_0003c018 is clear. It then calls check_bit7_of_dat_0003c003 and proceeds only if
  *   that returns 0. If successful, it calls four other functions
- *   (clear_flag_bits_in_globals_000e5f86, call_five_unnamed_functions,
+ *   (pa_set_3_b3, call_five_unnamed_functions,
  *   wait_for_status_flag, call_single_helper) and sets bit 2 (value 4) of DAT_0003c1eb. It
  *   returns 4 on success, 0 otherwise.
  * @end */
@@ -25,7 +25,7 @@ uint32_t check_and_set_flag_if_idle(void)
   uVar2 = 0;
   if ((((BITS8(0x3c02f).b0 == 0)) && ((BITS8(0x3c018).b7 == 0))) &&
      (iVar1 = check_bit7_of_dat_0003c003(), iVar1 == 0)) {
-    clear_flag_bits_in_globals_000e5f86();
+    pa_set_3_b3();
     call_five_unnamed_functions();
     BITS8(0x3c1eb).b2 = 1;
     wait_for_status_flag();

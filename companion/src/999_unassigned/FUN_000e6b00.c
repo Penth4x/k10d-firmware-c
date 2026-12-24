@@ -29,7 +29,7 @@ void FUN_000e6b00(void)
       update_two_counter_deltas();
       update_camera_state_flags();
       dispatch_state_transition_000dfe8e();
-      update_status_flags_000e5cc2();
+      pa_set_3c022_b2();
       lens_fn_0e25aa();
       FUN_000d9e2c();
       process_camera_state_flags_000c4a56();
@@ -56,7 +56,7 @@ void FUN_000e6b00(void)
       IO8(0xed) = bVar1 & 0xbf;
       increment_state_counters();
     }
-    clear_flag_bits_in_globals_000e5f86();
+    pa_set_3_b3();
   }
   else {
     clear_three_status_bits();

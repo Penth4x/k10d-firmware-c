@@ -431,11 +431,11 @@ signed char __attribute__((noipa)) lens_set_0_b6(int param_1)
     bVar1 = IO8(0x400);
     IO8(0x400) = bVar1 & 0xf0;
     BITS8(0x0).b6 = 0;
-    empty_stub_000e33c4();
+    pa_fn_0e33c4();
     bVar1 = IO8(0x0);
     bVar2 = IO8(0x0);
     IO8(0x0) = bVar2 | 0x10;
-    empty_stub_000e33c4();
+    pa_fn_0e33c4();
     cVar3 = IO8(0x0);
     cVar3 = (bVar1 & 0xf) + cVar3 * '\x10';
     BITS8(0x0).b6 = 1;

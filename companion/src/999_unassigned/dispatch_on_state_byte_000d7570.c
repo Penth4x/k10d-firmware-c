@@ -22,7 +22,7 @@ void dispatch_on_state_byte_000d7570(void)
 {
   call_subroutine_with_arg_9();
   if (IO8(0x3c3ee) == 0) {
-    update_bit7_from_dat_0003c00f();
+    pa_write_6_3();
     clear_three_status_bits();
   }
   else if (IO8(0x3c3ee) == 1) {
@@ -33,7 +33,7 @@ void dispatch_on_state_byte_000d7570(void)
     write_byte_to_ram_and_call_two_routines(9,IO8(0x3c00a));
   }
   else if (IO8(0x3c3ee) == 3) {
-    clear_bit7_of_dat_00000006();
+    pa_write_6_2();
   }
   else if ((9 < IO8(0x3c3ee)) && (IO8(0x3c3ee) < 0x16)) {
     update_value_if_flags_set();

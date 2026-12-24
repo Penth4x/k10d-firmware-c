@@ -8,7 +8,7 @@
  *   current value. It checks several other global flags (DAT_0003c030, DAT_0003c066,
  *   DAT_0003c000, DAT_0003c410, DAT_0003c440) to decide whether to call
  *   update_two_flag_bytes or clear bit 3. It unconditionally calls
- *   clear_flag_if_conditions_met. If bit 5 of DAT_0003c4d1 is set, it may call FUN_000e3ba8
+ *   clear_flag_if_conditions_met. If bit 5 of DAT_0003c4d1 is set, it may call pa_set_3c021_b2_1
  *   and clears bit 5. Finally, it normalizes the lower bits of DAT_0003c4d1.
  * @end */
 #include "frv_intrinsics.h"
@@ -43,7 +43,7 @@ void update_state_flags_000c70da(void)
   clear_flag_if_conditions_met();
   if ((IO8(0x3c4d1) & 0x20) != 0) {
     if ((BITS8(0x3c023).b0 == 0)) {
-      FUN_000e3ba8();
+      pa_set_3c021_b2_1();
     }
     IO8(0x3c4d1) = IO8(0x3c4d1) & 0xdf;
   }

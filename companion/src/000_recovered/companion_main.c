@@ -20,18 +20,18 @@ void companion_main(void)
   IO8(0x7004) = 1;
   companion_init_000e3c88();
   for (;;) {
-    clear_dat_0003c01e();
+    pa_write_3c01e();
     __asm("\tLDI:32\t#0x0003FFFC, R15");
     __EI();
     wait_for_state_flag_clear();
-    if (FUN_000e4d52() == 1) {
-      clear_dat_0003c01e();
+    if (pa_set_3c020_b5() == 1) {
+      pa_write_3c01e();
       __asm("\tLDI:32\t#0x0003FFFC, R15");
       __EI();
-      run_camera_state_loop_000e4eaa();
+      pa_set_3c020_b6();
     }
     __asm("\t.GLOBAL\t_companion_main_resume");
     __asm("_companion_main_resume:");
-    FUN_000e52be();
+    pa_set_3c020_b7();
   }
 }

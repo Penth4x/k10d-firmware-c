@@ -19,7 +19,7 @@ void FUN_000f3072(void)
   if ((bVar1 & 3) == 2) {
     busy_wait_on_mode_flag(0x41);
   }
-  FUN_000e32ec(8);
+  pa_read_3c012(8);
   write_masked_field_and_call_two_routines(0x17,0xe0);
   busy_wait_on_mode_flag(0x14);
   write_masked_field_and_call_two_routines(0x17,0xf0);

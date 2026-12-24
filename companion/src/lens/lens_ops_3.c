@@ -584,7 +584,7 @@ signed char lens_read_bytes_if_enabled(uint param_1,volatile uint8_t *param_2,sh
  *   (DAT_00000400, bRam00000000) to clear specific bits (0x05 and 0x40 respectively). It
  *   also sets several other global variables (DAT_00000067, DAT_00000420, DAT_00000060) to
  *   0 and initializes DAT_00000063 and DAT_00000062 to specific values. It calls
- *   FUN_000e32ec and update_ram_byte_bits with constant arguments, likely to reset internal
+ *   pa_read_3c012 and update_ram_byte_bits with constant arguments, likely to reset internal
  *   state or hardware registers. The logic involving DAT_00000484 and the stack appears to
  *   be a complex bit-manipulation or state-check sequence that writes a result to
  *   _DAT_0003c014, but the primary observable side effect is the clearing of flags in the
@@ -597,7 +597,7 @@ void lens_clear_status_reset_counters(void)
   }
   IO32(0x3c014) = companion_read_ps();
   __DI();
-  FUN_000e32ec(0x10);
+  pa_read_3c012(0x10);
   update_ram_byte_bits(0x1f);
   IO8(0x67) = 0;
   IO8(0x63) = 0xb8;

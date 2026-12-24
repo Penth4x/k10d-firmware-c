@@ -15,7 +15,7 @@ void FUN_000f0086(uint param_1)
     if ((IO8(0x3c447) != '\x02') || (param_1 < 0x10)) {
       param_1 = param_1 << 1;
     }
-    write_two_bit_field_to_dat_0003c008(param_1 & 2);
+    pa_read_3c008(param_1 & 2);
   }
   return;
 }
