@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """check_companion_gate.py -- Self-testing parity and hygiene gate for companion/src/.
 
-Enforces 6 hard invariants on every companion cleanup / consolidation / rename slice:
+Enforces 7 hard invariants (Check 0 + Checks 1-6) on every companion cleanup / consolidation slice:
+  0. Git ancestry & scope guard (unconditional, anchored to canonical master):
+     (a) git merge-base --is-ancestor <canonical_master> HEAD must succeed in head_repo,
+         where <canonical_master> is resolved from --master-repo refs/heads/master
+         (default: /home/memorai/k10d-firmware-c), never head_repo's possibly stale master.
+     (b) git diff --name-only <canonical_master>..HEAD (and working-tree diff vs master)
+         must touch ONLY companion/** unless explicitly declared via --allow-path.
   1. Plain-text source hygiene: 0 NUL bytes across companion/src/ and companion/include/.
   2. @k10d VA inventory & ELF coverage: exact 1:1 VA set vs base (0 missing, 0 duplicate,
      0 unparseable C definitions, every VA present in companion_inplace.elf or
@@ -21,8 +27,8 @@ Enforces 6 hard invariants on every companion cleanup / consolidation / rename s
 
 Usage:
   python3 scripts/check_companion_gate.py --self-test
-  python3 scripts/check_companion_gate.py --base-repo /home/memorai/k10d-firmware-c \\
-      --base-build-dir /home/memorai/.cache/comp_gate_base --head-repo . --jobs 6
+  python3 scripts/check_companion_gate.py --head-repo . --jobs 6
+  python3 scripts/check_companion_gate.py --head-repo . --allow-path scripts/inplace_companion_gnu.py --jobs 6
 """
 import argparse
 import glob
@@ -41,6 +47,7 @@ import k10d_headers
 TOOLCHAIN = os.environ.get("FR30_TOOLCHAIN", "/home/memorai/fr30-toolchain")
 CC = os.path.join(TOOLCHAIN, "bin", "fr30-elf-gcc")
 OBJDUMP = os.path.join(TOOLCHAIN, "bin", "fr30-elf-objdump")
+DEFAULT_MASTER_REPO = "/home/memorai/k10d-firmware-c"
 
 CODE_TABLES_VA = 0x00000000
 VECTORS_VA = 0x000FFC00
@@ -68,6 +75,110 @@ TABLE_RE = re.compile(
 )
 TABLE_SLOT_RE = re.compile(r"\(\s*companion_handler\s*\)\s*([A-Za-z_][A-Za-z0-9_]*)")
 INTVECT_RE = re.compile(r"^#pragma\s+intvect\s+(\S+)\s+(\d+)\s*$")
+
+
+# ---------------------------------------------------------------------------
+# Check 0: Unconditional git ancestry & scope guard anchored to canonical master
+# ---------------------------------------------------------------------------
+
+def _path_allowed(path, allow_paths):
+    if path.startswith("companion/"):
+        return True
+    for ap in allow_paths:
+        if ap.endswith("/"):
+            if path.startswith(ap):
+                return True
+        elif path == ap:
+            return True
+    return False
+
+
+def check_git_ancestry_and_scope(head_repo, master_repo=DEFAULT_MASTER_REPO, allow_paths=()):
+    """Verify HEAD in head_repo descends from canonical master_repo refs/heads/master,
+    and all changed paths vs canonical master stay under companion/** (unless in allow_paths).
+
+    Returns (info_dict, errors).
+    """
+    errors = []
+    info = {
+        "master_repo": master_repo,
+        "master_sha": None,
+        "head_sha": None,
+        "merge_base": None,
+        "is_ancestor": False,
+        "committed_paths": [],
+        "worktree_paths": [],
+        "disallowed_paths": [],
+    }
+
+    r_m = subprocess.run(
+        ["git", "-C", master_repo, "rev-parse", "--verify", "refs/heads/master"],
+        capture_output=True, text=True,
+    )
+    if r_m.returncode != 0:
+        errors.append(
+            f"Cannot resolve refs/heads/master in canonical repo {master_repo}: {r_m.stderr.strip()}"
+        )
+        return info, errors
+    master_sha = r_m.stdout.strip()
+    info["master_sha"] = master_sha
+
+    r_h = subprocess.run(
+        ["git", "-C", head_repo, "rev-parse", "--verify", "HEAD"],
+        capture_output=True, text=True,
+    )
+    if r_h.returncode != 0:
+        errors.append(f"Cannot resolve HEAD in head repo {head_repo}: {r_h.stderr.strip()}")
+        return info, errors
+    head_sha = r_h.stdout.strip()
+    info["head_sha"] = head_sha
+
+    r_mb = subprocess.run(
+        ["git", "-C", head_repo, "merge-base", master_sha, "HEAD"],
+        capture_output=True, text=True,
+    )
+    info["merge_base"] = r_mb.stdout.strip() if r_mb.returncode == 0 else "UNREACHABLE"
+
+    r_anc = subprocess.run(
+        ["git", "-C", head_repo, "merge-base", "--is-ancestor", master_sha, "HEAD"],
+        capture_output=True, text=True,
+    )
+    info["is_ancestor"] = (r_anc.returncode == 0)
+    if not info["is_ancestor"]:
+        errors.append(
+            f"Stale base: canonical master {master_sha[:9]} ({master_repo}) is NOT an ancestor of "
+            f"HEAD {head_sha[:9]} (merge-base={info['merge_base'][:9]}). Rebase onto master first."
+        )
+        if info["merge_base"] == "UNREACHABLE":
+            return info, errors
+
+    r_diff = subprocess.run(
+        ["git", "-C", head_repo, "diff", "--name-only", f"{master_sha}..HEAD"],
+        capture_output=True, text=True,
+    )
+    if r_diff.returncode != 0:
+        errors.append(f"git diff --name-only {master_sha[:9]}..HEAD failed: {r_diff.stderr.strip()}")
+        return info, errors
+    committed = [p for p in r_diff.stdout.splitlines() if p.strip()]
+    info["committed_paths"] = committed
+
+    r_wt = subprocess.run(
+        ["git", "-C", head_repo, "diff", "--name-only", master_sha],
+        capture_output=True, text=True,
+    )
+    wt_paths = [p for p in r_wt.stdout.splitlines() if p.strip()] if r_wt.returncode == 0 else []
+    info["worktree_paths"] = wt_paths
+
+    all_changed = sorted(set(committed) | set(wt_paths))
+    disallowed = [p for p in all_changed if not _path_allowed(p, allow_paths)]
+    info["disallowed_paths"] = disallowed
+    if disallowed:
+        errors.append(
+            f"Non-companion path(s) modified vs master {master_sha[:9]} without --allow-path: "
+            + ", ".join(disallowed[:15])
+        )
+
+    return info, errors
 
 
 # ---------------------------------------------------------------------------
@@ -525,6 +636,8 @@ def compare_obj_parity(base_fns, head_fns, allow_vas=frozenset()):
 def run_full_gate(
     base_repo,
     head_repo,
+    master_repo=DEFAULT_MASTER_REPO,
+    allow_paths=(),
     base_build_dir=None,
     head_build_dir=None,
     jobs=6,
@@ -535,6 +648,36 @@ def run_full_gate(
     all_errors = []
     tmp_dirs = []
     try:
+        # 0. Unconditional git ancestry & scope guard anchored to canonical master
+        g_info, g_err = check_git_ancestry_and_scope(
+            head_repo=head_repo,
+            master_repo=master_repo,
+            allow_paths=allow_paths,
+        )
+        m_s = (g_info["master_sha"] or "UNKNOWN")[:9]
+        h_s = (g_info["head_sha"] or "UNKNOWN")[:9]
+        mb_s = (g_info["merge_base"] or "UNKNOWN")[:9]
+        non_comp = [p for p in g_info["committed_paths"] if not p.startswith("companion/")]
+        print(
+            f"[INFO] Check 0a (ancestry): master={m_s} ({master_repo}) "
+            f"head={h_s} merge-base={mb_s} is-ancestor={'YES' if g_info['is_ancestor'] else 'NO'}"
+        )
+        print(
+            f"[INFO] Check 0b (scope): {len(g_info['committed_paths'])} committed path(s) vs master "
+            f"({len(non_comp)} non-companion: {non_comp[:10]}; "
+            f"disallowed={len(g_info['disallowed_paths'])})"
+        )
+        if g_err:
+            all_errors.extend([f"[Check 0 GIT] {e}" for e in g_err])
+            print(f"\nCOMPANION GATE FAIL ({len(all_errors)} error(s) — stopped at Check 0):")
+            for e in all_errors:
+                print("  -", e)
+            return 1
+        print(
+            f"[PASS] Check 0: Git ancestry & scope "
+            f"(master={m_s} <= HEAD={h_s}, all {len(g_info['committed_paths'])} path(s) allowed)"
+        )
+
         # 1. Plain-text NUL check on head
         nul_bad = check_nul_bytes(head_repo)
         if nul_bad:
@@ -684,7 +827,7 @@ def run_full_gate(
         for e in all_errors:
             print("  -", e)
         return 1
-    print("\nCOMPANION GATE PASS (all 6 hard checks green)")
+    print("\nCOMPANION GATE PASS (all 7 hard checks green: Check 0 + Checks 1-6)")
     return 0
 
 
@@ -934,13 +1077,63 @@ def run_self_test():
         f6 = _eval_mini(base_root, base_objs, c6, _compile_mini_tree(c6, os.path.join(td, "c6_obj")))
         assert "CHECK3_PROTOS" in f6, f"Case 6 (BAD orphan proto) missed by gate: {f6}"
 
-        print("check_companion_gate.py --self-test: PASS (6/6 known-answer cases verified)")
+        # Cases 7 & 8: Check 0 git ancestry (stale base) & non-companion path scope
+        git_env = dict(
+            os.environ,
+            GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.com",
+            GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.com",
+        )
+        def _git(repo, *args):
+            return subprocess.check_output(["git", "-C", repo] + list(args), text=True, env=git_env).strip()
+
+        g_master = os.path.join(td, "git_master")
+        os.makedirs(os.path.join(g_master, "companion", "src"), exist_ok=True)
+        os.makedirs(os.path.join(g_master, "scripts"), exist_ok=True)
+        _git(g_master, "init", "-b", "master")
+        open(os.path.join(g_master, "companion", "src", "a.c"), "w").write("/* v1 */\n")
+        open(os.path.join(g_master, "scripts", "s.py"), "w").write("# v1\n")
+        _git(g_master, "add", "-A")
+        _git(g_master, "commit", "-m", "m1")
+        sha_m1 = _git(g_master, "rev-parse", "HEAD")
+
+        # Advance master to m2
+        open(os.path.join(g_master, "companion", "src", "a.c"), "w").write("/* v2 */\n")
+        _git(g_master, "add", "-A")
+        _git(g_master, "commit", "-m", "m2")
+
+        # Case 7: BAD stale-base branch rooted at m1 (behind canonical master m2)
+        g_stale = os.path.join(td, "git_stale")
+        _git(g_master, "worktree", "add", "-b", "stale_br", g_stale, sha_m1)
+        open(os.path.join(g_stale, "companion", "src", "b.c"), "w").write("/* stale */\n")
+        _git(g_stale, "add", "-A")
+        _git(g_stale, "commit", "-m", "stale work")
+        info7, err7 = check_git_ancestry_and_scope(g_stale, master_repo=g_master)
+        assert not info7["is_ancestor"] and err7, f"Case 7 (BAD stale base) missed: {info7} {err7}"
+
+        # Case 8: BAD non-companion path without --allow-path, PASS with --allow-path
+        g_scope = os.path.join(td, "git_scope")
+        _git(g_master, "worktree", "add", "-b", "scope_br", g_scope, "master")
+        open(os.path.join(g_scope, "scripts", "s.py"), "w").write("# modified\n")
+        _git(g_scope, "add", "-A")
+        _git(g_scope, "commit", "-m", "touch scripts")
+        info8_bad, err8_bad = check_git_ancestry_and_scope(g_scope, master_repo=g_master)
+        assert info8_bad["is_ancestor"] and "scripts/s.py" in info8_bad["disallowed_paths"] and err8_bad, (
+            f"Case 8a (BAD non-companion path) missed: {info8_bad} {err8_bad}"
+        )
+        info8_ok, err8_ok = check_git_ancestry_and_scope(
+            g_scope, master_repo=g_master, allow_paths=("scripts/s.py",)
+        )
+        assert info8_ok["is_ancestor"] and not err8_ok, f"Case 8b (GOOD --allow-path) failed: {err8_ok}"
+
+        print("check_companion_gate.py --self-test: PASS (8/8 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
         print("  4. BAD missing @k10d VA                                        : CAUGHT (CHECK2_INVENTORY)")
         print("  5. BAD dispatch table slot VA swap                             : CAUGHT (CHECK5_TABLES_VECS)")
         print("  6. BAD orphan prototype in funcs.h                             : CAUGHT (CHECK3_PROTOS)")
+        print("  7. BAD stale-base branch behind canonical master               : CAUGHT (CHECK0_ANCESTRY)")
+        print("  8. BAD non-companion path (and PASS with --allow-path)         : CAUGHT/PASS (CHECK0_SCOPE)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -948,8 +1141,17 @@ def run_self_test():
 
 def main():
     ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
-    ap.add_argument("--self-test", action="store_true", help="Run 6 known-answer synthetic tests")
-    ap.add_argument("--base-repo", default=None, help="Baseline repo root (default: head repo)")
+    ap.add_argument("--self-test", action="store_true", help="Run 8 known-answer synthetic tests")
+    ap.add_argument(
+        "--master-repo",
+        default=DEFAULT_MASTER_REPO,
+        help="Canonical repo whose refs/heads/master anchors Check 0 (default: /home/memorai/k10d-firmware-c)",
+    )
+    ap.add_argument(
+        "--base-repo",
+        default=None,
+        help="Baseline repo root for parity diff (default: --master-repo)",
+    )
     ap.add_argument("--head-repo", default=os.path.dirname(SCRIPT_DIR), help="Candidate repo root")
     ap.add_argument("--base-build-dir", default=None, help="Prebuilt base inplace_companion_gnu out-dir")
     ap.add_argument("--head-build-dir", default=None, help="Prebuilt head inplace_companion_gnu out-dir")
@@ -959,6 +1161,12 @@ def main():
         default="",
         help="Comma-separated hex VAs expected to change codegen (e.g. 0x0c1000,0x0c1040)",
     )
+    ap.add_argument(
+        "--allow-path",
+        action="append",
+        default=[],
+        help="Non-companion path(s) allowed in diff vs master (repeatable or comma-separated)",
+    )
     ap.add_argument("--allow-flasher-overflow", action="store_true")
     ap.add_argument("--keep-build", action="store_true")
     args = ap.parse_args()
@@ -966,14 +1174,23 @@ def main():
     if args.self_test:
         return run_self_test()
 
+    master_repo = os.path.abspath(args.master_repo)
     head_repo = os.path.abspath(args.head_repo)
-    base_repo = os.path.abspath(args.base_repo) if args.base_repo else head_repo
+    base_repo = os.path.abspath(args.base_repo) if args.base_repo else master_repo
     allow_vas = frozenset(
         int(tok.strip(), 16) for tok in args.allow_codegen_va.split(",") if tok.strip()
+    )
+    allow_paths = tuple(
+        tok.strip()
+        for item in args.allow_path
+        for tok in item.split(",")
+        if tok.strip()
     )
     return run_full_gate(
         base_repo=base_repo,
         head_repo=head_repo,
+        master_repo=master_repo,
+        allow_paths=allow_paths,
         base_build_dir=args.base_build_dir,
         head_build_dir=args.head_build_dir,
         jobs=args.jobs,
