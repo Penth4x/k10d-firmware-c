@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check_companion_gate.py -- Self-testing parity and hygiene gate for companion/src/.
 
-Enforces 8 hard invariants (Checks 0-7) on every companion cleanup / consolidation slice:
+Enforces 9 hard invariants (Checks 0-7 + Check 6b; plus optional --qemu-smoke):
   0. Git ancestry & scope guard (unconditional, anchored to canonical master):
      (a) git merge-base --is-ancestor <canonical_master> HEAD must succeed in head_repo,
          where <canonical_master> is resolved from --master-repo refs/heads/master
@@ -15,7 +15,8 @@ Enforces 8 hard invariants (Checks 0-7) on every companion cleanup / consolidati
   3. Header prototype hygiene: 0 orphaned or duplicate prototypes across companion/include/*.h.
   4. Clean inplace_companion_gnu.py build: 0 warnings/errors under all -Werror=* flags,
      code+rodata <= 243,900 B, 997_ram_flasher <= 1,798 B (stock 0x0F8274 slot), preserved
-     islands & 3 integrity markers byte-identical, companion checksum == 0.
+     islands & 3 integrity markers byte-identical, companion checksum == 0; reports exact
+     companion partition (0x800000..0x83FFFF) byte-diff vs base.
   5. Dispatch table & interrupt vector invariance: all 13 code-pointer tables in
      companion_code_tables.c and all 256 vectors in companion_vectors.c resolve slot-for-slot
      to the exact same @k10d target VAs as base (proof against rename or swap bugs).
@@ -24,6 +25,11 @@ Enforces 8 hard invariants (Checks 0-7) on every companion cleanup / consolidati
      @VA:0x000xxxxx and every code-table reloc to @TBL:0x000xxxxx, normalizes local .L labels
      and switch .rodata offsets per function, and requires 0 unexpected changed VAs (catches
      fabricated stubs like 0c016d824, wrong call targets, and silent behavior drift).
+  6b. Linked-ELF post-relaxation semantic parity: disassembles companion_inplace.elf and
+     companion_flasher.elf (objdump -d), resolves every call/branch/address-load operand to
+     its canonical @k10d VA or @TBL target, allows ONLY verified same-target ld --relax
+     flips (call12 <-> ldi:20/32 + call @rN, bra <-> ldi + jmp @rN) reported by VA, and fails
+     on any target, branch, or data-reference divergence at link level.
   7. Touched-file naming & citation hygiene: on every companion/src/**/*.c file touched vs
      canonical master, requires (a) 0 C function definitions containing FUN_000xxxxx, (b) 0
      bare opcode-echo names (e.g. cpucom_cmd_70, cpucom_tx_42_b), 0 generic placeholder
@@ -33,14 +39,16 @@ Enforces 8 hard invariants (Checks 0-7) on every companion cleanup / consolidati
      cpucom_tx_<op>_* function, an explicit @k10d `consumer: <cpu/src/...>:<symbol>` citation
      verified on disk in canonical master (including matching cpucom_status_get_pkt_<letter>
      call) or `consumer: none (factual action)` with 0 unverified camera-domain nouns.
+  8. Optional --qemu-smoke: boots base and head images under qemu-system-frn (FRN_COMPANION=1,
+     FRN_CAP_MODEL=1, DEF mode, default 60M insns) and asserts trace MD5 == base.
 
 Usage:
   python3 scripts/check_companion_gate.py --self-test
-  python3 scripts/check_companion_gate.py --head-repo . --jobs 6
-  python3 scripts/check_companion_gate.py --head-repo . --allow-path scripts/inplace_companion_gnu.py --jobs 6
+  python3 scripts/check_companion_gate.py --head-repo . --jobs 6 [--qemu-smoke]
 """
 import argparse
 import glob
+import hashlib
 import os
 import re
 import shutil
@@ -57,6 +65,9 @@ TOOLCHAIN = os.environ.get("FR30_TOOLCHAIN", "/home/memorai/fr30-toolchain")
 CC = os.path.join(TOOLCHAIN, "bin", "fr30-elf-gcc")
 OBJDUMP = os.path.join(TOOLCHAIN, "bin", "fr30-elf-objdump")
 DEFAULT_MASTER_REPO = "/home/memorai/k10d-firmware-c"
+DEFAULT_QEMU_BIN = "/home/memorai/qemu-frn/build/qemu-system-frn"
+COMP_PART_OFF = 0x800000
+COMP_PART_LEN = 0x040000
 
 CODE_TABLES_VA = 0x00000000
 VECTORS_VA = 0x000FFC00
@@ -670,6 +681,337 @@ def compare_obj_parity(base_fns, head_fns, allow_vas=frozenset()):
 
 
 # ---------------------------------------------------------------------------
+# Check 6b: Linked-ELF post-relaxation semantic parity + image byte-diff
+# ---------------------------------------------------------------------------
+
+LINK_BRANCH_RE = re.compile(
+    r"^(b(?:ra|eq|ne|lt|ge|le|gt|hi|ls|nc|c|n|p|nv|v)(?::d)?)\s+([0-9a-f]+)\b"
+)
+LINK_CALL_RE = re.compile(r"^(call(?::d)?)\s+([0-9a-f]+)\b")
+LINK_LDI_RE = re.compile(r"^(ldi:(?:20|32))\s+0x([0-9a-f]+),(r\d+)$")
+LINK_CALL_REG_RE = re.compile(r"^(call(?::d)?)\s+@(r\d+)$")
+LINK_JMP_REG_RE = re.compile(r"^(jmp(?::d)?)\s+@(r\d+)$")
+
+
+def _parse_elf_layout(elf_path, name_to_va, table_sym_to_va):
+    """Build address resolution maps and section bounds for a linked companion ELF."""
+    hdr = subprocess.check_output([OBJDUMP, "-h", elf_path], text=True)
+    rodata_ranges = []
+    for m in re.finditer(r"^\s*\d+\s+(\.rodata\S*)\s+([0-9a-f]+)\s+([0-9a-f]+)", hdr, re.M):
+        sz, vma = int(m.group(2), 16), int(m.group(3), 16)
+        if sz > 0:
+            rodata_ranges.append((vma, vma + sz))
+
+    st = subprocess.check_output([OBJDUMP, "-t", elf_path], text=True)
+    code_addr_map = {}
+    table_addr_map = {}
+    fn_bounds = {}
+
+    for line in st.splitlines():
+        m = re.match(
+            r"^([0-9a-f]{8})\s+([gl])\s+(\S*)\s+(\.\S+)\s+([0-9a-f]{8})\s+(\S+)$",
+            line,
+        )
+        if not m:
+            continue
+        addr = int(m.group(1), 16)
+        sec = m.group(4)
+        sz = int(m.group(5), 16)
+        raw_name = m.group(6)
+        if not raw_name.startswith("_"):
+            continue
+        sym = raw_name[1:]
+        if sec.startswith(".text"):
+            if sym in name_to_va:
+                va = name_to_va[sym]
+                code_addr_map[addr] = f"@VA:0x{va:08x}"
+                fn_bounds[va] = (addr, addr + sz, sym)
+            elif sym in RUNTIME_ELF_SYMS:
+                code_addr_map.setdefault(addr, f"_{sym}")
+        elif sec.startswith(".rodata") and sym in table_sym_to_va:
+            table_addr_map[addr] = f"@TBL:0x{table_sym_to_va[sym]:08x}"
+
+    return code_addr_map, table_addr_map, rodata_ranges, fn_bounds
+
+
+def _normalize_linked_func(
+    raw_insns, fn_start, fn_end, code_addr_map, table_addr_map, rodata_ranges, insn_addrs=frozenset()
+):
+    """Canonicalize linked instructions, folding ld --relax call12 <-> ldi+call pairs.
+
+    Returns (canon_insns_tuple, relax_forms_tuple).
+    """
+    lbl_map = {}
+    ro_map = {}
+
+    def norm_lbl(addr):
+        if addr not in lbl_map:
+            lbl_map[addr] = f".L{len(lbl_map)}"
+        return lbl_map[addr]
+
+    def norm_ro(addr):
+        if addr not in ro_map:
+            ro_map[addr] = f".rodata#{len(ro_map)}"
+        return ro_map[addr]
+
+    def in_rodata(addr):
+        return any(lo <= addr < hi for lo, hi in rodata_ranges)
+
+    # First pass: resolve addresses to canonical tokens
+    stage1 = []
+    for ins in raw_insns:
+        m_br = LINK_BRANCH_RE.match(ins)
+        if m_br:
+            op, tgt = m_br.group(1), int(m_br.group(2), 16)
+            if fn_start <= tgt < fn_end:
+                stage1.append(("br_int", op, norm_lbl(tgt)))
+            elif tgt in code_addr_map:
+                stage1.append(("br_ext", op, code_addr_map[tgt]))
+            else:
+                stage1.append(("raw", f"{op} 0x{tgt:x}"))
+            continue
+
+        m_cl = LINK_CALL_RE.match(ins)
+        if m_cl:
+            op, tgt = m_cl.group(1), int(m_cl.group(2), 16)
+            canon = code_addr_map.get(tgt, f"UNK:0x{tgt:x}")
+            stage1.append(("call_short", op, canon))
+            continue
+
+        m_ldi = LINK_LDI_RE.match(ins)
+        if m_ldi:
+            op, val, reg = m_ldi.group(1), int(m_ldi.group(2), 16), m_ldi.group(3)
+            if fn_start < val < fn_end and (not insn_addrs or val in insn_addrs):
+                stage1.append(("raw", f"{op} {norm_lbl(val)},{reg}"))
+            elif val in code_addr_map:
+                stage1.append(("ldi_code", op, code_addr_map[val], reg))
+            elif val in table_addr_map:
+                stage1.append(("raw", f"ldi {table_addr_map[val]},{reg}"))
+            elif in_rodata(val):
+                stage1.append(("raw", f"ldi {norm_ro(val)},{reg}"))
+            else:
+                stage1.append(("raw", f"{op} 0x{val:x},{reg}"))
+            continue
+
+        m_cr = LINK_CALL_REG_RE.match(ins)
+        if m_cr:
+            stage1.append(("call_reg", m_cr.group(1), m_cr.group(2)))
+            continue
+
+        m_jr = LINK_JMP_REG_RE.match(ins)
+        if m_jr:
+            stage1.append(("jmp_reg", m_jr.group(1), m_jr.group(2)))
+            continue
+
+        # Strip any symbolic annotation `<...>` left on other instructions
+        stage1.append(("raw", re.sub(r"\s+<[^>]+>", "", ins)))
+
+    # Second pass: fold adjacent ldi_code + call_reg/jmp_reg into relaxation-neutral semantic forms
+    canon = []
+    forms = []
+    i = 0
+    n = len(stage1)
+    while i < n:
+        item = stage1[i]
+        kind = item[0]
+        if kind == "call_short":
+            _, op, tgt = item
+            canon.append(f"CALL[{op}] {tgt}")
+            forms.append(("short", op, tgt))
+            i += 1
+        elif kind == "ldi_code" and i + 1 < n and stage1[i + 1][0] == "call_reg" and stage1[i + 1][2] == item[3]:
+            _, ldi_op, tgt, reg = item
+            _, call_op, _ = stage1[i + 1]
+            canon.append(f"CALL[{call_op}] {tgt}")
+            forms.append((f"long:{ldi_op}", call_op, tgt))
+            i += 2
+        elif kind == "br_ext":
+            _, op, tgt = item
+            if op in ("bra", "bra:d"):
+                j_op = "jmp:d" if op.endswith(":d") else "jmp"
+                canon.append(f"TAIL[{j_op}] {tgt}")
+                forms.append(("short", j_op, tgt))
+            else:
+                canon.append(f"{op} {tgt}")
+            i += 1
+        elif kind == "ldi_code" and i + 1 < n and stage1[i + 1][0] == "jmp_reg" and stage1[i + 1][2] == item[3]:
+            _, ldi_op, tgt, reg = item
+            _, jmp_op, _ = stage1[i + 1]
+            canon.append(f"TAIL[{jmp_op}] {tgt}")
+            forms.append((f"long:{ldi_op}", jmp_op, tgt))
+            i += 2
+        elif kind == "br_int":
+            canon.append(f"{item[1]} {item[2]}")
+            i += 1
+        elif kind == "ldi_code":
+            canon.append(f"ldi_code {item[2]},{item[3]}")
+            i += 1
+        elif kind == "call_reg":
+            canon.append(f"{item[1]} @{item[2]}")
+            i += 1
+        elif kind == "jmp_reg":
+            canon.append(f"{item[1]} @{item[2]}")
+            i += 1
+        else:
+            canon.append(item[1])
+            i += 1
+
+    return tuple(canon), tuple(forms)
+
+
+def extract_linked_elf_functions_by_va(elf_paths, name_to_va, table_sym_to_va):
+    """Disassemble linked ELFs and return dict[va -> (c_name, canon_body, relax_forms)]."""
+    result = {}
+    for elf in elf_paths:
+        if not os.path.isfile(elf):
+            continue
+        code_map, tbl_map, ro_ranges, fn_bounds = _parse_elf_layout(elf, name_to_va, table_sym_to_va)
+        out = subprocess.check_output([OBJDUMP, "-d", elf], text=True)
+        cur_va = None
+        cur_name = None
+        cur_start = 0
+        cur_end = 0
+        cur_insns = []
+        cur_pcs = set()
+
+        def flush():
+            if cur_va is not None:
+                c_body, r_forms = _normalize_linked_func(
+                    cur_insns, cur_start, cur_end, code_map, tbl_map, ro_ranges, cur_pcs
+                )
+                result[cur_va] = (cur_name, c_body, r_forms)
+
+        for line in out.splitlines():
+            if line.startswith("Disassembly of section ") or ":     file format " in line:
+                flush()
+                cur_va = None
+                cur_insns = []
+                cur_pcs = set()
+                continue
+            m_sym = re.match(r"^([0-9a-f]+) <(_[A-Za-z_]\w*)>:$", line)
+            if m_sym:
+                sym = m_sym.group(2)[1:]
+                if sym in name_to_va:
+                    flush()
+                    cur_va = name_to_va[sym]
+                    cur_name = sym
+                    if cur_va in fn_bounds:
+                        cur_start, cur_end, _ = fn_bounds[cur_va]
+                    else:
+                        cur_start = int(m_sym.group(1), 16)
+                        cur_end = cur_start + 0x10000
+                    cur_insns = []
+                    cur_pcs = set()
+                continue
+            if cur_va is None:
+                continue
+            if re.match(r"^[0-9a-f]+ <\.L[^>]*>:$", line):
+                continue
+            m_ins = re.match(r"^\s+([0-9a-f]+):\t(?:[0-9a-f]{2} )+\s*\t(.*)$", line)
+            if m_ins:
+                cur_pcs.add(int(m_ins.group(1), 16))
+                cur_insns.append(re.sub(r"\s+", " ", m_ins.group(2)).strip())
+        flush()
+    return result
+
+
+def compare_linked_elf_parity(base_linked, head_linked, allow_vas=frozenset()):
+    b_vas, h_vas = set(base_linked), set(head_linked)
+    only_b = sorted(b_vas - h_vas)
+    only_h = sorted(h_vas - b_vas)
+    semantic_diff = []
+    relax_flips = []
+
+    for va in sorted(b_vas & h_vas):
+        bn, bcanon, bforms = base_linked[va]
+        hn, hcanon, hforms = head_linked[va]
+        if bcanon != hcanon:
+            semantic_diff.append((va, bn, hn, len(bcanon), len(hcanon)))
+        elif bforms != hforms:
+            flips = [
+                f"{bf[0]}->{hf[0]}({bf[2]})"
+                for bf, hf in zip(bforms, hforms)
+                if bf != hf
+            ]
+            relax_flips.append((va, bn, hn, flips))
+
+    diff_vas = {x[0] for x in semantic_diff}
+    unexpected = sorted(diff_vas - allow_vas)
+    return {
+        "base_count": len(base_linked),
+        "head_count": len(head_linked),
+        "only_base": only_b,
+        "only_head": only_h,
+        "semantic_diff": semantic_diff,
+        "unexpected": unexpected,
+        "relax_flips": relax_flips,
+    }
+
+
+def diff_companion_images(base_bin, head_bin):
+    """Compare companion partition (0x800000..0x83FFFF) bytes between base and head images."""
+    if not (base_bin and head_bin and os.path.isfile(base_bin) and os.path.isfile(head_bin)):
+        return None
+    b = open(base_bin, "rb").read()[COMP_PART_OFF : COMP_PART_OFF + COMP_PART_LEN]
+    h = open(head_bin, "rb").read()[COMP_PART_OFF : COMP_PART_OFF + COMP_PART_LEN]
+    if len(b) != COMP_PART_LEN or len(h) != COMP_PART_LEN:
+        return None
+    tot_diff = sum(1 for x, y in zip(b, h) if x != y)
+    # Exclude 4-byte partition sum word at offset 0x7C..0x7F
+    non_csum = sum(1 for i, (x, y) in enumerate(zip(b, h)) if x != y and not (0x7C <= i < 0x80))
+    return {"total_diff_bytes": tot_diff, "non_checksum_diff_bytes": non_csum}
+
+
+# ---------------------------------------------------------------------------
+# Check 8 (optional --qemu-smoke): DEF companion boot trace parity vs base
+# ---------------------------------------------------------------------------
+
+def run_qemu_smoke(base_bin, head_bin, qemu_bin=DEFAULT_QEMU_BIN, insns=60000000):
+    if not os.path.isfile(qemu_bin):
+        return {}, [f"QEMU binary not found: {qemu_bin}"]
+    if not (os.path.isfile(base_bin) and os.path.isfile(head_bin)):
+        return {}, [f"Missing candidate images for --qemu-smoke (base={base_bin}, head={head_bin})"]
+
+    td = tempfile.mkdtemp(prefix="comp_gate_smoke_", dir="/home/memorai/.cache")
+    try:
+        def _run_one(tag, bin_path):
+            d = os.path.join(td, tag)
+            os.makedirs(d, exist_ok=True)
+            etr = os.path.join(d, "trace.etr")
+            env = {
+                "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+                "HOME": os.environ.get("HOME", "/home/memorai"),
+                "FRN_COMPANION": "1",
+                "FRN_CAP_MODEL": "1",
+                "FRN_ETRACE": etr,
+                "FRN_ETRACE_MAXINSN": str(insns),
+                "FRN_INPUT_IDLE_IGNORE": "2,5,6,23",
+            }
+            r = subprocess.run(
+                [qemu_bin, "-M", "k10d", "-bios", bin_path, "-display", "none", "-audio", "none"],
+                capture_output=True, text=True, cwd=d, env=env, timeout=300,
+            )
+            etr_md5 = hashlib.md5(open(etr, "rb").read()).hexdigest()[:12] if os.path.isfile(etr) else "MISSING"
+            err_norm = r.stderr.replace(d, "<OUT>").replace(bin_path, "<BIN>")
+            err_md5 = hashlib.md5(err_norm.encode("utf-8", errors="replace")).hexdigest()[:12]
+            return {"rc": r.returncode, "trace_md5": etr_md5, "err_md5": err_md5}
+
+        b_res = _run_one("base", base_bin)
+        h_res = _run_one("head", head_bin)
+        errs = []
+        if b_res["trace_md5"] == "MISSING" or h_res["trace_md5"] == "MISSING":
+            errs.append(f"QEMU smoke did not produce trace.etr (base={b_res}, head={h_res})")
+        elif b_res["rc"] != h_res["rc"] or b_res["trace_md5"] != h_res["trace_md5"]:
+            errs.append(
+                f"QEMU smoke DEF trace diverged: base(rc={b_res['rc']}, trace={b_res['trace_md5']}, err={b_res['err_md5']}) "
+                f"!= head(rc={h_res['rc']}, trace={h_res['trace_md5']}, err={h_res['err_md5']})"
+            )
+        return {"base": b_res, "head": h_res, "insns": insns}, errs
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+
+# ---------------------------------------------------------------------------
 # Check 7: Naming hygiene on companion/src/**/*.c files touched vs master
 # ---------------------------------------------------------------------------
 
@@ -843,6 +1185,9 @@ def run_full_gate(
     allow_name_vas=frozenset(),
     allow_flasher_overflow=False,
     keep_build=False,
+    qemu_smoke=False,
+    qemu_bin=DEFAULT_QEMU_BIN,
+    smoke_insns=60000000,
 ):
     all_errors = []
     tmp_dirs = []
@@ -941,6 +1286,25 @@ def run_full_gate(
         else:
             print(f"[PASS] Check 4: Using prebuilt head dir {head_build_dir}")
 
+        # Report companion partition image byte-diff vs base (Check 4b info)
+        def _find_bin(bdir):
+            for cand in ("candidate.BIN", "candidate_inplace_FWDC162B.BIN", "base.BIN", "cand.BIN"):
+                p = os.path.join(bdir, cand)
+                if os.path.isfile(p):
+                    return p
+            bins = sorted(glob.glob(os.path.join(bdir, "*.BIN")))
+            return bins[0] if bins else None
+
+        base_bin_path = _find_bin(base_build_dir)
+        head_bin_path = _find_bin(head_build_dir)
+        img_diff = diff_companion_images(base_bin_path, head_bin_path)
+        if img_diff is not None:
+            print(
+                f"[INFO] Check 4b (image diff vs base): "
+                f"{img_diff['total_diff_bytes']} byte(s) in 0x800000..0x83FFFF "
+                f"({img_diff['non_checksum_diff_bytes']} outside 0x80007C sum)"
+            )
+
         # Verify ELF symbol coverage (Check 2b)
         main_elf = os.path.join(head_build_dir, "companion_inplace.elf")
         fl_elf = os.path.join(head_build_dir, "companion_flasher.elf")
@@ -1016,6 +1380,49 @@ def run_full_gate(
                     f"{len(rep['changed'])} changed [{len(allow_vas)} allowed], 0 unexpected)"
                 )
 
+        # 6b. Linked-ELF post-relaxation semantic parity
+        b_elfs = [
+            os.path.join(base_build_dir, "companion_inplace.elf"),
+            os.path.join(base_build_dir, "companion_flasher.elf"),
+        ]
+        h_elfs = [
+            os.path.join(head_build_dir, "companion_inplace.elf"),
+            os.path.join(head_build_dir, "companion_flasher.elf"),
+        ]
+        if all(os.path.isfile(p) for p in b_elfs + h_elfs):
+            b_lnk = extract_linked_elf_functions_by_va(b_elfs, b_name_va, b_tbl_sym_va)
+            h_lnk = extract_linked_elf_functions_by_va(h_elfs, h_name_va, h_tbl_sym_va)
+            lrep = compare_linked_elf_parity(b_lnk, h_lnk, allow_vas=allow_vas)
+            if lrep["only_base"]:
+                all_errors.append(
+                    f"[Check 6b LINK] {len(lrep['only_base'])} base-only VA(s) in linked ELF: "
+                    + ", ".join(f"0x{v:08x}" for v in lrep["only_base"][:10])
+                )
+            if lrep["only_head"]:
+                all_errors.append(
+                    f"[Check 6b LINK] {len(lrep['only_head'])} head-only VA(s) in linked ELF: "
+                    + ", ".join(f"0x{v:08x}" for v in lrep["only_head"][:10])
+                )
+            if lrep["unexpected"]:
+                all_errors.append(
+                    f"[Check 6b LINK] {len(lrep['unexpected'])} unexpected linked-ELF semantic diff(s): "
+                    + ", ".join(f"0x{v:08x}" for v in lrep["unexpected"][:15])
+                )
+            for va, bn, hn, blen, hlen in lrep["semantic_diff"][:20]:
+                tag = "ALLOWED" if va in allow_vas else "UNEXPECTED"
+                print(f"  [6b {tag}] 0x{va:08x} {bn} -> {hn} (canon lines {blen}->{hlen})")
+            for va, bn, hn, flips in lrep["relax_flips"][:20]:
+                print(f"  [6b RELAX] 0x{va:08x} {hn}: {', '.join(flips[:4])}")
+            if not lrep["only_base"] and not lrep["only_head"] and not lrep["unexpected"]:
+                print(
+                    f"[PASS] Check 6b: Linked-ELF post-relaxation parity "
+                    f"({lrep['head_count']}/{lrep['base_count']} VAs matched, "
+                    f"{len(lrep['relax_flips'])} relaxation-only flip(s), "
+                    f"{len(lrep['semantic_diff'])} semantic diff(s) [{len(allow_vas)} allowed], 0 unexpected)"
+                )
+        else:
+            all_errors.append("[Check 6b LINK] Missing linked ELFs for post-relaxation parity check")
+
         # 7. Naming & citation hygiene on touched companion/src/**/*.c files
         touched_paths = sorted(set(g_info["committed_paths"]) | set(g_info["worktree_paths"]))
         n_files, n_fns, name_err = check_touched_naming_hygiene(
@@ -1031,6 +1438,20 @@ def run_full_gate(
                 f"({n_files} file(s), {n_fns} func(s) checked, 0 violations)"
             )
 
+        # 8. Optional QEMU companion boot trace smoke (DEF == base)
+        if qemu_smoke:
+            s_info, s_err = run_qemu_smoke(
+                base_bin_path, head_bin_path, qemu_bin=qemu_bin, insns=smoke_insns
+            )
+            if s_err:
+                all_errors.extend([f"[Check 8 QEMU-SMOKE] {e}" for e in s_err])
+            else:
+                hr = s_info["head"]
+                print(
+                    f"[PASS] Check 8 (--qemu-smoke): DEF companion boot trace == base "
+                    f"({smoke_insns} insns, rc={hr['rc']}, trace={hr['trace_md5']}, err={hr['err_md5']})"
+                )
+
     finally:
         if not keep_build:
             for d in tmp_dirs:
@@ -1041,7 +1462,8 @@ def run_full_gate(
         for e in all_errors:
             print("  -", e)
         return 1
-    print("\nCOMPANION GATE PASS (all 8 hard checks green: Checks 0-7)")
+    checks_lbl = "Checks 0-7 + 6b + --qemu-smoke" if qemu_smoke else "Checks 0-7 + 6b"
+    print(f"\nCOMPANION GATE PASS (all hard checks green: {checks_lbl})")
     return 0
 
 
@@ -1414,7 +1836,34 @@ def run_self_test():
         )
         assert e13 == [], f"Case 13 (GOOD valid citation + factual none) failed: {e13}"
 
-        print("check_companion_gate.py --self-test: PASS (13/13 known-answer cases verified)")
+        # Cases 14 & 15: Check 6b linked-ELF post-relaxation parity (relaxation flip vs wrong target)
+        cmap_b = {0x000EFB66: "@VA:0x000f10e6", 0x000F0372: "@VA:0x000f0372", 0x000F0400: "@VA:0x000f0400"}
+        cmap_h = {0x000EE454: "@VA:0x000f10e6", 0x000F0372: "@VA:0x000f0372", 0x000F0400: "@VA:0x000f0400"}
+        ins_short = ["st rp,@-r15", "call f0372 <_run_two_phase_loop>", "ldi:20 0xefb7a,r0", "jmp @r0", "ld @r15+,rp", "ret"]
+        ins_long_ok = ["st rp,@-r15", "ldi:20 0xf0372,r1", "call @r1", "ldi:20 0xee46c,r0", "jmp @r0", "ld @r15+,rp", "ret"]
+        ins_long_bad = ["st rp,@-r15", "ldi:20 0xf0400,r1", "call @r1", "ldi:20 0xee46c,r0", "jmp @r0", "ld @r15+,rp", "ret"]
+
+        cb, fb = _normalize_linked_func(ins_short, 0x000EFB66, 0x000EFB82, cmap_b, {}, [], {0x000EFB66, 0x000EFB7A})
+        ch_ok, fh_ok = _normalize_linked_func(ins_long_ok, 0x000EE454, 0x000EE474, cmap_h, {}, [], {0x000EE454, 0x000EE46C})
+        ch_bad, fh_bad = _normalize_linked_func(ins_long_bad, 0x000EE454, 0x000EE474, cmap_h, {}, [], {0x000EE454, 0x000EE46C})
+
+        lrep_ok = compare_linked_elf_parity(
+            {0x000F10E6: ("FUN_000f10e6", cb, fb)},
+            {0x000F10E6: ("evt_run_two_phase_loop", ch_ok, fh_ok)},
+        )
+        assert lrep_ok["unexpected"] == [] and len(lrep_ok["relax_flips"]) == 1, (
+            f"Case 14 (GOOD relax flip) failed: {lrep_ok}"
+        )
+
+        lrep_bad = compare_linked_elf_parity(
+            {0x000F10E6: ("FUN_000f10e6", cb, fb)},
+            {0x000F10E6: ("evt_run_two_phase_loop", ch_bad, fh_bad)},
+        )
+        assert lrep_bad["unexpected"] == [0x000F10E6], (
+            f"Case 15 (BAD linked call target) missed: {lrep_bad}"
+        )
+
+        print("check_companion_gate.py --self-test: PASS (15/15 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -1428,6 +1877,8 @@ def run_self_test():
         print(" 11. BAD fabricated domain noun with consumer: none              : CAUGHT (CHECK7E_CITE)")
         print(" 12. BAD citation to file lacking matching get_pkt_<letter>()    : CAUGHT (CHECK7E_CITE)")
         print(" 13. GOOD verified consumer citation + factual-action none       : PASS (CHECK7E_CITE)")
+        print(" 14. GOOD linked-ELF ld --relax call12 <-> ldi+call same target  : PASS (CHECK6B_LINK)")
+        print(" 15. BAD linked-ELF call target mismatch                         : CAUGHT (CHECK6B_LINK)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -1435,7 +1886,7 @@ def run_self_test():
 
 def main():
     ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
-    ap.add_argument("--self-test", action="store_true", help="Run 13 known-answer synthetic tests")
+    ap.add_argument("--self-test", action="store_true", help="Run 15 known-answer synthetic tests")
     ap.add_argument(
         "--master-repo",
         default=DEFAULT_MASTER_REPO,
@@ -1468,6 +1919,9 @@ def main():
     )
     ap.add_argument("--allow-flasher-overflow", action="store_true")
     ap.add_argument("--keep-build", action="store_true")
+    ap.add_argument("--qemu-smoke", action="store_true", help="Run DEF companion boot trace smoke vs base")
+    ap.add_argument("--qemu-bin", default=DEFAULT_QEMU_BIN, help="QEMU binary for --qemu-smoke")
+    ap.add_argument("--smoke-insns", type=int, default=60000000, help="Main insns for --qemu-smoke (default: 60M)")
     args = ap.parse_args()
 
     if args.self_test:
@@ -1500,6 +1954,9 @@ def main():
         allow_name_vas=allow_name_vas,
         allow_flasher_overflow=args.allow_flasher_overflow,
         keep_build=args.keep_build,
+        qemu_smoke=args.qemu_smoke,
+        qemu_bin=args.qemu_bin,
+        smoke_insns=args.smoke_insns,
     )
 
 
