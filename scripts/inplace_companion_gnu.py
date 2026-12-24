@@ -42,6 +42,7 @@ FLASHER_GCC_RUN  = 0x03EB80
 FLASHER_GCC_MAX  = 0x0788  # 0x03EB80 + 0x0788 = 0x03F308 (flasher data block)
 FLASHER_STOCK_VA = 0x0F8274
 FLASHER_STOCK_SZ = 0x0706  # 0x0F8274..0x0F8979 (1,798 B); 0x0F897C..0x0F89CE is 83 B data table
+VECTORS_VA       = 0x000FFC00
 
 CRT0_S = """# companion CPU reset entry (GAS translation of companion/gen/crt0.asm)
 \t.section .text
@@ -91,6 +92,25 @@ def gen_syms_ld(syms_asm_path, out_ld_path):
                 lines.append(f"PROVIDE({m.group(1)} = {m.group(2)});\n")
     with open(out_ld_path, "w") as f:
         f.writelines(lines)
+
+
+def find_vectors_c(comp_src):
+    import k10d_headers
+    matches = []
+    for root, _, files in os.walk(comp_src):
+        for fn in sorted(files):
+            if not fn.endswith(".c"):
+                continue
+            p = os.path.join(root, fn)
+            ents = k10d_headers.entries(p)
+            if len(ents) == 1 and ents[0][1] == VECTORS_VA:
+                matches.append(p)
+    if len(matches) != 1:
+        raise RuntimeError(
+            f"Expected exactly 1 @k10d 0x{VECTORS_VA:08x} vectors file under {comp_src}, "
+            f"found {len(matches)}: {matches}"
+        )
+    return matches[0]
 
 
 def gen_vectors_s(vectors_c_path, out_s_path):
@@ -163,7 +183,7 @@ def main():
     crt0_s = os.path.join(out_dir, "crt0.s")
     vec_s = os.path.join(out_dir, "vectors.s")
     gen_syms_ld(os.path.join(ROOT, "companion/gen/syms.asm"), syms_ld)
-    gen_vectors_s(os.path.join(ROOT, "companion/src/000_recovered/companion_vectors.c"), vec_s)
+    gen_vectors_s(find_vectors_c(os.path.join(ROOT, "companion/src")), vec_s)
     with open(crt0_s, "w") as f:
         f.write(CRT0_S)
 
