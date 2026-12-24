@@ -889,3 +889,90 @@ void cpucom_cmd_d7_set_flag_3c33d_b7(void)
   return;
 }
 
+
+/* W1-S4: Appended 8 ctrl cmd handlers (0x0D5xxx..0x0D6xxx) */
+/* @k10d FUN_000d589c @ 0x000d589c
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void ctrl_cmd_stub_1(void)
+{
+  return;
+}
+
+/* @k10d FUN_000d6544 @ 0x000d6544
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void ctrl_cmd_write_3c2ca(void)
+{
+  IO8(0x3c2ca) = IO8(0x3c3ca);
+  return;
+}
+
+/* @k10d FUN_000d660c @ 0x000d660c
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void ctrl_cmd_set_3c038_b2(void)
+{
+  if (IO8(0x3c284) == '\0') {
+    BITS8(0x3c330).b4 = 0;
+  }
+  else {
+    if ((BITS8(0x3c330).b4 == 0)) {
+      BITS8(0x3c038).b2 = 1;
+    }
+    BITS8(0x3c330).b4 = 1;
+  }
+  return;
+}
+
+/* @k10d FUN_000d662c @ 0x000d662c
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void ctrl_cmd_set_3c330_b5(void)
+{
+  if (IO8(0x3c284) == '\0') {
+    BITS8(0x3c330).b5 = 0;
+  }
+  else {
+    BITS8(0x3c330).b5 = 1;
+  }
+  return;
+}
+
+/* @k10d FUN_000d674a @ 0x000d674a
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void ctrl_cmd_write16_3c328(void)
+{
+  IO32(0x3c324) = IO32(0x3c284);
+  IO16(0x3c328) = IO16(0x3c288);
+  return;
+}
+
+/* @k10d FUN_000d6762 @ 0x000d6762
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void __attribute__((noinline, noipa)) ctrl_cmd_write16_3c284_1(void)
+{
+  IO32(0x3c324) = (uint)IO16(0x3c284);
+  IO16(0x3c328) = IO16(0x3c286);
+  return;
+}
+
+/* @k10d FUN_000d677a @ 0x000d677a
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void __attribute__((noinline, noipa)) ctrl_cmd_write16_3c284_2(void)
+{
+  IO32(0x3c324) = (uint)IO16(0x3c284);
+  IO16(0x3c328) = IO16(0x3c286);
+  return;
+}
+
+/* @k10d FUN_000d6bf0 @ 0x000d6bf0
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void ctrl_cmd_stub_2(void)
+{
+  return;
+}

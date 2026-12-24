@@ -667,3 +667,201 @@ void cpucom_tx_d6_copy_3c8a2_1w(void)
   return;
 }
 
+
+/* W1-S4: Appended 15 status TX handlers (0x0F0xxx..0x0F1xxx) */
+/* @k10d FUN_000f0f66 @ 0x000f0f66
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write_3c072(void)
+{
+  IO8(0x3c072) = IO8(0x3c284);
+  IO8(0x3c073) = IO8(0x3c285);
+  IO8(0x3c074) = IO8(0x3c286);
+  IO8(0x3c075) = IO8(0x3c287);
+  copy_bytes_and_update_flag();
+  IO8(0x3c081) = 0;
+  return;
+}
+
+/* @k10d FUN_000f1564 @ 0x000f1564
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write16_3c81a(void)
+{
+  IO16(0x3c81a) = IO16(0x3c284);
+  IO16(0x3c81c) = IO16(0x3c286);
+  IO16(0x3c81e) = IO16(0x3c288);
+  return;
+}
+
+/* @k10d FUN_000f1586 @ 0x000f1586
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write_3c284(void)
+{
+  if (IO8(0x3c284) == '\0') {
+    IO8(0x3f388) = IO8(0x3c285);
+    IO8(0x3f38a) = IO8(0x3c286);
+    IO8(0x3f38c) = IO8(0x3c287);
+  }
+  if (IO8(0x3c284) == '\x01') {
+    IO8(0x3f389) = IO8(0x3c285);
+    IO8(0x3f38b) = IO8(0x3c286);
+    IO8(0x3f38d) = IO8(0x3c287);
+  }
+  return;
+}
+
+/* @k10d FUN_000f15d4 @ 0x000f15d4
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write16_3c8c0(void)
+{
+  IO16(0x3c8c0) = IO16(0x3c284);
+  return;
+}
+
+/* @k10d FUN_000f15e2 @ 0x000f15e2
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_copy_3c284_pair_to_3c8c2(void)
+{
+  IO16(0x3c8c2) = IO16(0x3c284);
+  IO16(0x3c8c4) = IO16(0x3c286);
+  return;
+}
+
+/* @k10d FUN_000f15fa @ 0x000f15fa
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_copy_3c284_triple_to_3c8c2(void)
+{
+  IO16(0x3c8c2) = IO16(0x3c284);
+  IO16(0x3c8c4) = IO16(0x3c286);
+  IO16(0x3c8c6) = IO16(0x3c288);
+  return;
+}
+
+/* @k10d FUN_000f161c @ 0x000f161c
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_copy_3c284_seven_to_3f382(void)
+{
+  IO16(0x3f382) = IO16(0x3c284);
+  IO16(0x3f380) = IO16(0x3c286);
+  IO16(0x3f386) = IO16(0x3c288);
+  IO16(0x3f384) = IO16(0x3c28a);
+  IO16(0x3c808) = IO16(0x3c28e);
+  IO16(0x3f364) = IO16(0x3c290);
+  IO16(0x3f366) = IO16(0x3c292);
+  return;
+}
+
+/* @k10d FUN_000f1666 @ 0x000f1666
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write_3c8c8(void)
+{
+  IO8(0x3c8c8) = IO8(0x3c284);
+  return;
+}
+
+/* @k10d FUN_000f1674 @ 0x000f1674
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write16_3c80a(void)
+{
+  IO16(0x3c80a) = IO16(0x3c284);
+  IO16(0x3f394) = IO16(0x3c288);
+  IO16(0x3f392) = IO16(0x3c28a);
+  IO16(0x3f390) = IO16(0x3c28c);
+  IO16(0x3f39c) = IO16(0x3c28e);
+  IO16(0x3f39a) = IO16(0x3c290);
+  IO16(0x3f398) = IO16(0x3c292);
+  IO16(0x3f396) = IO16(0x3c294);
+  IO32(0x3c838) = (uint)IO16(0x3c296);
+  IO32(0x3c83c) = (uint)IO16(0x3c298);
+  IO16(0x3c810) = IO16(0x3c29a);
+  IO16(0x3c812) = IO16(0x3c29c);
+  IO32(0x3c844) = read_32bit_from_16bit_array((int)&DAT_0003c284,0xf);
+  IO32(0x3c84c) = read_32bit_from_16bit_array((int)&DAT_0003c284,0x11);
+  IO32(0x3c840) = read_32bit_from_16bit_array((int)&DAT_0003c284,0x13);
+  IO32(0x3c848) = read_32bit_from_16bit_array((int)&DAT_0003c284,0x15);
+  return;
+}
+
+/* @k10d FUN_000f172a @ 0x000f172a
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_read_array_to_3c820_block(void)
+{
+  IO32(0x3c820) = read_32bit_from_16bit_array((int)&DAT_0003c284,0);
+  IO32(0x3c824) = read_32bit_from_16bit_array((int)&DAT_0003c284,2);
+  IO32(0x3c860) = read_32bit_from_16bit_array((int)&DAT_0003c284,4);
+  IO32(0x3c864) = read_32bit_from_16bit_array((int)&DAT_0003c284,6);
+  IO32(0x3c828) = read_32bit_from_16bit_array((int)&DAT_0003c284,8);
+  IO32(0x3c82c) = read_32bit_from_16bit_array((int)&DAT_0003c284,10);
+  IO16(0x3f382) = IO16(0x3c29c);
+  IO16(0x3f380) = IO16(0x3c29e);
+  IO16(0x3f386) = IO16(0x3c2a0);
+  IO16(0x3f384) = IO16(0x3c2a2);
+  return;
+}
+
+/* @k10d FUN_000f17aa @ 0x000f17aa
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write16_3f39e(void)
+{
+  IO32(0x3c854) = read_32bit_from_16bit_array((int)&DAT_0003c284,0);
+  IO32(0x3c85c) = read_32bit_from_16bit_array((int)&DAT_0003c284,2);
+  IO32(0x3c828) = read_32bit_from_16bit_array((int)&DAT_0003c284,4);
+  IO32(0x3c82c) = read_32bit_from_16bit_array((int)&DAT_0003c284,6);
+  IO32(0x3c850) = read_32bit_from_16bit_array((int)&DAT_0003c284,8);
+  IO32(0x3c858) = read_32bit_from_16bit_array((int)&DAT_0003c284,10);
+  IO16(0x3f39e) = IO16(0x3c29c);
+  return;
+}
+
+/* @k10d FUN_000f180c @ 0x000f180c
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_copy_3c284_pair_to_3c8aa_plus_4words(void)
+{
+  IO8(0x3c8aa) = IO8(0x3c284);
+  IO8(0x3c8ab) = IO8(0x3c285);
+  IO16(0x3f544) = IO16(0x3c286);
+  IO16(0x3f546) = IO16(0x3c286);
+  IO16(0x3f364) = IO16(0x3c288);
+  IO16(0x3f366) = IO16(0x3c28a);
+  return;
+}
+
+/* @k10d FUN_000f1850 @ 0x000f1850
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_copy_3c284_byte_to_3c8aa(void)
+{
+  IO8(0x3c8aa) = IO8(0x3c284);
+  return;
+}
+
+/* @k10d FUN_000f185e @ 0x000f185e
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write_3c8ab(void)
+{
+  IO8(0x3c8ab) = IO8(0x3c284);
+  return;
+}
+
+/* @k10d FUN_000f186c @ 0x000f186c
+ * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * @end */
+void status_tx_write_3f548(void)
+{
+  IO8(0x3f548) = IO8(0x3c284);
+  IO8(0x3f549) = IO8(0x3c285);
+  IO8(0x3f54a) = IO8(0x3c286);
+  return;
+}
