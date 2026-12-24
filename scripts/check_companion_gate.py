@@ -1010,8 +1010,224 @@ def diff_companion_images(base_bin, head_bin):
 
 
 # ---------------------------------------------------------------------------
-# Check 8 (optional --qemu-smoke): DEF companion boot trace parity vs base
+# Check 8 (optional --qemu-smoke): DEF companion boot semantic parity vs base
 # ---------------------------------------------------------------------------
+
+ETR_CPUCOM_SPI_DATA = 0x5C004043
+# Stock main-CPU CPUCOM handshake spin-wait helpers (cpucom_spi_driver.c):
+#   0x10465f24 cpucom_spi_wait_req_low
+#   0x10465f6a cpucom_spi_wait_req_high
+#   0x10465fb0 cpucom_spi_wait_handshake
+# Inside these 3 functions, the number of spin-poll iterations (0 vs N) depends only on
+# companion cycle latency (e.g. ld --relax flips). We record entry into the wait function
+# AND always record cpucom_spi_set_error (0x104661cc) if a handshake timeout occurs, while
+# ignoring latency-only inner poll calls until RET returns to the caller's return PC.
+ETR_CPUCOM_WAIT_VAS = frozenset({0x10465F24, 0x10465F6A, 0x10465FB0})
+ETR_CPUCOM_SET_ERROR_VA = 0x104661CC
+ETR_REC_LEN = {
+    0x01: 9, 0x02: 9, 0x04: 9,
+    0x11: 9, 0x12: 9, 0x14: 9,
+    0x20: 25, 0x21: 9, 0x22: 5, 0x23: 6, 0x24: 6,
+    0x25: 17, 0x26: 10, 0x27: 9, 0x28: 21,
+    0x30: 5, 0x31: 9, 0x32: 3,
+}
+
+
+def parse_etr_smoke(etr_path):
+    """Parse an ETR1 trace for semantic Check 8 comparison.
+
+    Extracts:
+      - cpucom_tx: bytes written to CPUCOM SPI data reg (0x5c004043)
+      - cpucom_rx: bytes read from CPUCOM SPI data reg (0x5c004043)
+      - task_calls: dict[ctx -> list[target_pc]] for all non-IRQ tasks (boot, t0..tN)
+      - irq_counts / irq_first_ic: per-vector IRQ arrival stats (reported as INFO)
+    """
+    import mmap as _mmap
+    import struct as _struct
+
+    with open(etr_path, "rb") as fh:
+        sz = os.fstat(fh.fileno()).st_size
+        if sz < 4:
+            raise ValueError(f"ETR trace too short ({sz} B): {etr_path}")
+        mm = _mmap.mmap(fh.fileno(), 0, access=_mmap.ACCESS_READ)
+        try:
+            if mm[:4] != b"ETR1":
+                raise ValueError(f"Not an ETR1 trace: {etr_path}")
+            trace_md5 = hashlib.md5(mm).hexdigest()[:12]
+            n = len(mm)
+            i = 4
+            ic = 0
+            curtask = None
+            sppg = 0
+            have_task = False
+            frames = []
+            ctx = "boot"
+            cpucom_tx = bytearray()
+            cpucom_rx = bytearray()
+            task_calls = {}
+            task_wait_ret_pc = {}
+            irq_counts = {}
+            irq_first_ic = {}
+            spin_polls_skipped = 0
+            unpack = _struct.unpack_from
+            rec_len = ETR_REC_LEN
+
+            def _ctxkey():
+                for f in reversed(frames):
+                    if f is not None:
+                        return f"irq{f}"
+                if have_task:
+                    return f"t{curtask}"
+                return "boot" if not sppg else f"sp{sppg:08x}"
+
+            while i < n:
+                t = mm[i]
+                L = rec_len.get(t)
+                if L is None or i + L > n:
+                    break
+                if t in (0x01, 0x02, 0x04):
+                    addr, val = unpack("<II", mm, i + 1)
+                    if addr == ETR_CPUCOM_SPI_DATA:
+                        cpucom_rx.append(val & 0xFF)
+                elif t in (0x11, 0x12, 0x14):
+                    addr, val = unpack("<II", mm, i + 1)
+                    if addr == ETR_CPUCOM_SPI_DATA:
+                        cpucom_tx.append(val & 0xFF)
+                elif t == 0x20:
+                    if not ctx.startswith("irq"):
+                        tg, rt = unpack("<II", mm, i + 1)
+                        in_wait = task_wait_ret_pc.get(ctx) is not None
+                        if in_wait and tg != ETR_CPUCOM_SET_ERROR_VA:
+                            spin_polls_skipped += 1
+                        else:
+                            lst = task_calls.get(ctx)
+                            if lst is None:
+                                task_calls[ctx] = [tg]
+                            else:
+                                lst.append(tg)
+                            if not in_wait and tg in ETR_CPUCOM_WAIT_VAS:
+                                task_wait_ret_pc[ctx] = rt
+                elif t == 0x21:
+                    if not ctx.startswith("irq"):
+                        w_rt = task_wait_ret_pc.get(ctx)
+                        if w_rt is not None:
+                            to = unpack("<I", mm, i + 1)[0]
+                            if to == w_rt:
+                                task_wait_ret_pc[ctx] = None
+                elif t == 0x22:
+                    if frames:
+                        frames.pop()
+                    ctx = _ctxkey()
+                elif t == 0x23:
+                    vec = mm[i + 1]
+                    frames.append(vec)
+                    ctx = f"irq{vec}"
+                    irq_counts[vec] = irq_counts.get(vec, 0) + 1
+                    if vec not in irq_first_ic:
+                        irq_first_ic[vec] = ic
+                elif t == 0x24:
+                    frames.append(None)
+                    ctx = _ctxkey()
+                elif t == 0x30:
+                    sppg = unpack("<I", mm, i + 1)[0]
+                    ctx = _ctxkey()
+                elif t == 0x31:
+                    ic = unpack("<Q", mm, i + 1)[0]
+                elif t == 0x32:
+                    curtask = unpack("<H", mm, i + 1)[0]
+                    have_task = True
+                    ctx = _ctxkey()
+                i += L
+        finally:
+            mm.close()
+
+    return {
+        "trace_md5": trace_md5,
+        "cpucom_tx": bytes(cpucom_tx),
+        "cpucom_rx": bytes(cpucom_rx),
+        "task_calls": task_calls,
+        "irq_counts": irq_counts,
+        "irq_first_ic": irq_first_ic,
+        "spin_polls_skipped": spin_polls_skipped,
+    }
+
+
+def compare_etr_smoke(base_tr, head_tr):
+    """Hard-compare CPUCOM 0x5c004043 TX/RX streams and non-IRQ per-task call sequences.
+
+    Raw trace MD5 and IRQ timing/count drift are reported as informational only, because
+    harmless ld --relax flips in companion code shift IRQ arrival by a few hundred insns
+    without altering CPUCOM protocol bytes or main-CPU task execution.
+    """
+    errs = []
+    b_tx, h_tx = base_tr["cpucom_tx"], head_tr["cpucom_tx"]
+    b_rx, h_rx = base_tr["cpucom_rx"], head_tr["cpucom_rx"]
+
+    if not b_tx or not b_rx:
+        errs.append(f"CHECK8_CPUCOM_EMPTY: base observed TX={len(b_tx)} RX={len(b_rx)} bytes at 0x5c004043")
+    else:
+        if b_tx != h_tx:
+            idx = next((k for k, (x, y) in enumerate(zip(b_tx, h_tx)) if x != y), min(len(b_tx), len(h_tx)))
+            bv = f"0x{b_tx[idx]:02x}" if idx < len(b_tx) else "EOF"
+            hv = f"0x{h_tx[idx]:02x}" if idx < len(h_tx) else "EOF"
+            errs.append(
+                f"CHECK8_CPUCOM_TX: 0x5c004043 TX stream diverged at byte {idx} "
+                f"(base={bv} len={len(b_tx)} vs head={hv} len={len(h_tx)})"
+            )
+        if b_rx != h_rx:
+            idx = next((k for k, (x, y) in enumerate(zip(b_rx, h_rx)) if x != y), min(len(b_rx), len(h_rx)))
+            bv = f"0x{b_rx[idx]:02x}" if idx < len(b_rx) else "EOF"
+            hv = f"0x{h_rx[idx]:02x}" if idx < len(h_rx) else "EOF"
+            errs.append(
+                f"CHECK8_CPUCOM_RX: 0x5c004043 RX stream diverged at byte {idx} "
+                f"(base={bv} len={len(b_rx)} vs head={hv} len={len(h_rx)})"
+            )
+
+    b_tc, h_tc = base_tr["task_calls"], head_tr["task_calls"]
+    b_keys, h_keys = set(b_tc), set(h_tc)
+    if b_keys != h_keys:
+        errs.append(
+            f"CHECK8_TASK_SET: non-IRQ task set diverged "
+            f"(only_base={sorted(b_keys - h_keys)}, only_head={sorted(h_keys - b_keys)})"
+        )
+    for k in sorted(b_keys & h_keys):
+        bc, hc = b_tc[k], h_tc[k]
+        if bc != hc:
+            idx = next((j for j, (x, y) in enumerate(zip(bc, hc)) if x != y), min(len(bc), len(hc)))
+            bv = f"0x{bc[idx]:08x}" if idx < len(bc) else "EOF"
+            hv = f"0x{hc[idx]:08x}" if idx < len(hc) else "EOF"
+            errs.append(
+                f"CHECK8_TASK_CALLS: task {k} call sequence diverged at call #{idx} "
+                f"(base={bv} len={len(bc)} vs head={hv} len={len(hc)})"
+            )
+            if len(errs) >= 12:
+                break
+
+    # Collect informational IRQ count / first-ic drift
+    irq_drift = []
+    all_vecs = sorted(set(base_tr["irq_counts"]) | set(head_tr["irq_counts"]))
+    for v in all_vecs:
+        bc = base_tr["irq_counts"].get(v, 0)
+        hc = head_tr["irq_counts"].get(v, 0)
+        bic = base_tr["irq_first_ic"].get(v)
+        hic = head_tr["irq_first_ic"].get(v)
+        if bc != hc or bic != hic:
+            d_ic = (hic - bic) if (bic is not None and hic is not None) else None
+            d_s = f"{d_ic:+d} insns" if d_ic is not None else "n/a"
+            irq_drift.append(f"irq{v}(calls {bc}->{hc}, first_ic {d_s})")
+
+    info = {
+        "base_md5": base_tr["trace_md5"],
+        "head_md5": head_tr["trace_md5"],
+        "raw_md5_equal": base_tr["trace_md5"] == head_tr["trace_md5"],
+        "cpucom_tx_bytes": len(h_tx),
+        "cpucom_rx_bytes": len(h_rx),
+        "non_irq_tasks": len(h_tc),
+        "non_irq_total_calls": sum(len(v) for v in h_tc.values()),
+        "irq_drift": irq_drift,
+    }
+    return info, errs
+
 
 def run_qemu_smoke(base_bin, head_bin, qemu_bin=DEFAULT_QEMU_BIN, insns=60000000):
     if not os.path.isfile(qemu_bin):
@@ -1038,22 +1254,33 @@ def run_qemu_smoke(base_bin, head_bin, qemu_bin=DEFAULT_QEMU_BIN, insns=60000000
                 [qemu_bin, "-M", "k10d", "-bios", bin_path, "-display", "none", "-audio", "none"],
                 capture_output=True, text=True, cwd=d, env=env, timeout=300,
             )
-            etr_md5 = hashlib.md5(open(etr, "rb").read()).hexdigest()[:12] if os.path.isfile(etr) else "MISSING"
+            parsed = parse_etr_smoke(etr) if os.path.isfile(etr) else None
             err_norm = r.stderr.replace(d, "<OUT>").replace(bin_path, "<BIN>")
             err_md5 = hashlib.md5(err_norm.encode("utf-8", errors="replace")).hexdigest()[:12]
-            return {"rc": r.returncode, "trace_md5": etr_md5, "err_md5": err_md5}
+            return {
+                "rc": r.returncode,
+                "trace_md5": parsed["trace_md5"] if parsed else "MISSING",
+                "err_md5": err_md5,
+                "parsed": parsed,
+            }
 
         b_res = _run_one("base", base_bin)
         h_res = _run_one("head", head_bin)
         errs = []
-        if b_res["trace_md5"] == "MISSING" or h_res["trace_md5"] == "MISSING":
-            errs.append(f"QEMU smoke did not produce trace.etr (base={b_res}, head={h_res})")
-        elif b_res["rc"] != h_res["rc"] or b_res["trace_md5"] != h_res["trace_md5"]:
-            errs.append(
-                f"QEMU smoke DEF trace diverged: base(rc={b_res['rc']}, trace={b_res['trace_md5']}, err={b_res['err_md5']}) "
-                f"!= head(rc={h_res['rc']}, trace={h_res['trace_md5']}, err={h_res['err_md5']})"
-            )
-        return {"base": b_res, "head": h_res, "insns": insns}, errs
+        cmp_info = {}
+        if b_res["parsed"] is None or h_res["parsed"] is None:
+            errs.append(f"QEMU smoke did not produce trace.etr (base={b_res['trace_md5']}, head={h_res['trace_md5']})")
+        else:
+            if b_res["rc"] != h_res["rc"]:
+                errs.append(f"QEMU smoke exit code diverged: base rc={b_res['rc']} != head rc={h_res['rc']}")
+            cmp_info, cmp_errs = compare_etr_smoke(b_res["parsed"], h_res["parsed"])
+            errs.extend(cmp_errs)
+        return {
+            "base": {k: v for k, v in b_res.items() if k != "parsed"},
+            "head": {k: v for k, v in h_res.items() if k != "parsed"},
+            "cmp": cmp_info,
+            "insns": insns,
+        }, errs
     finally:
         shutil.rmtree(td, ignore_errors=True)
 
@@ -1523,9 +1750,21 @@ def run_full_gate(
                 all_errors.extend([f"[Check 8 QEMU-SMOKE] {e}" for e in s_err])
             else:
                 hr = s_info["head"]
+                br = s_info["base"]
+                ci = s_info.get("cmp", {})
+                drift = ci.get("irq_drift", [])
+                md5_note = "raw_md5=IDENTICAL" if ci.get("raw_md5_equal") else (
+                    f"raw_md5={br['trace_md5']}->{hr['trace_md5']} (timing drift only)"
+                )
                 print(
-                    f"[PASS] Check 8 (--qemu-smoke): DEF companion boot trace == base "
-                    f"({smoke_insns} insns, rc={hr['rc']}, trace={hr['trace_md5']}, err={hr['err_md5']})"
+                    f"[INFO] Check 8 trace stats: {md5_note}, "
+                    f"irq_drift={drift[:6] if drift else 'none'}"
+                )
+                print(
+                    f"[PASS] Check 8 (--qemu-smoke): DEF companion semantic parity == base "
+                    f"({smoke_insns} insns, rc={hr['rc']}, CPUCOM 0x5c004043 "
+                    f"{ci.get('cpucom_tx_bytes', 0)} TX + {ci.get('cpucom_rx_bytes', 0)} RX byte-identical, "
+                    f"{ci.get('non_irq_tasks', 0)} non-IRQ task(s) / {ci.get('non_irq_total_calls', 0)} call(s) identical)"
                 )
 
     finally:
@@ -2019,7 +2258,83 @@ def run_self_test():
         )
         assert len(e17_bad_clean) == 1, f"Case 17c (BAD clean-dir def) missed: {e17_bad_clean}"
 
-        print("check_companion_gate.py --self-test: PASS (17/17 known-answer cases verified)")
+        # Cases 18-20: Check 8 v2 semantic ETR trace comparison (CPUCOM 0x5c004043 + non-IRQ tasks)
+        import struct as _struct
+
+        def _write_synth_etr(
+            path, irq24_ic=1000, irq63_count=8, rx_byte1=0xA5, t1_call2=0x10400200,
+            wait_spins=0, wait_timeout=False,
+        ):
+            buf = bytearray(b"ETR1")
+            # boot task call + CPUCOM TX/RX
+            buf += b"\x31" + _struct.pack("<Q", 100)
+            buf += b"\x20" + _struct.pack("<6I", 0x10400010, 0x10400014, 0, 0, 0, 0)
+            # switch to task 1
+            buf += b"\x32" + _struct.pack("<H", 1)
+            buf += b"\x20" + _struct.pack("<6I", 0x10400100, 0x10400104, 0, 0, 0, 0)
+            # CPUCOM handshake wait (0 vs N spin-poll iterations inside 0x10465f24)
+            buf += b"\x20" + _struct.pack("<6I", 0x10465F24, 0x10400108, 0, 0, 0, 0)
+            for _ in range(wait_spins):
+                buf += b"\x20" + _struct.pack("<6I", 0x10466234, 0x10465F40, 0, 0, 0, 0)
+                buf += b"\x21" + _struct.pack("<II", 0x10465F40, 0)
+            if wait_timeout:
+                buf += b"\x20" + _struct.pack("<6I", ETR_CPUCOM_SET_ERROR_VA, 0x10465F50, 0, 0, 0, 0)
+                buf += b"\x21" + _struct.pack("<II", 0x10465F50, 0)
+            buf += b"\x21" + _struct.pack("<II", 0x10400108, 0)
+            buf += b"\x11" + _struct.pack("<II", ETR_CPUCOM_SPI_DATA, 0x41)
+            buf += b"\x01" + _struct.pack("<II", ETR_CPUCOM_SPI_DATA, 0x5A)
+            buf += b"\x11" + _struct.pack("<II", ETR_CPUCOM_SPI_DATA, 0x42)
+            buf += b"\x01" + _struct.pack("<II", ETR_CPUCOM_SPI_DATA, rx_byte1)
+            # IRQ 24 arrives at irq24_ic and makes an IRQ-context call (must be ignored by non-IRQ check)
+            buf += b"\x31" + _struct.pack("<Q", irq24_ic)
+            buf += b"\x23" + bytes([24]) + _struct.pack("<I", 0x10000100)
+            buf += b"\x20" + _struct.pack("<6I", 0x10409999, 0x1040999D, 0, 0, 0, 0)
+            buf += b"\x22" + _struct.pack("<I", 0x10400108)
+            # IRQ 63 fires irq63_count times
+            for k in range(irq63_count):
+                buf += b"\x31" + _struct.pack("<Q", 2000 + k * 50)
+                buf += b"\x23" + bytes([63]) + _struct.pack("<I", 0x10000200)
+                buf += b"\x20" + _struct.pack("<6I", 0x10408888, 0x1040888C, 0, 0, 0, 0)
+                buf += b"\x22" + _struct.pack("<I", 0x10400108)
+            # Back in task 1: second call
+            buf += b"\x20" + _struct.pack("<6I", t1_call2, t1_call2 + 4, 0, 0, 0, 0)
+            open(path, "wb").write(buf)
+
+        e_base = os.path.join(td, "etr_base.etr")
+        e_drift = os.path.join(td, "etr_drift.etr")
+        e_bad_rx = os.path.join(td, "etr_bad_rx.etr")
+        e_bad_call = os.path.join(td, "etr_bad_call.etr")
+        e_bad_to = os.path.join(td, "etr_bad_to.etr")
+        _write_synth_etr(e_base, irq24_ic=1000, irq63_count=8, rx_byte1=0xA5, t1_call2=0x10400200, wait_spins=0)
+        _write_synth_etr(e_drift, irq24_ic=609, irq63_count=2, rx_byte1=0xA5, t1_call2=0x10400200, wait_spins=3)
+        _write_synth_etr(e_bad_rx, irq24_ic=609, irq63_count=2, rx_byte1=0xA4, t1_call2=0x10400200, wait_spins=3)
+        _write_synth_etr(e_bad_call, irq24_ic=609, irq63_count=2, rx_byte1=0xA5, t1_call2=0x10400299, wait_spins=3)
+        _write_synth_etr(e_bad_to, irq24_ic=609, irq63_count=2, rx_byte1=0xA5, t1_call2=0x10400200, wait_spins=3, wait_timeout=True)
+
+        tr_b = parse_etr_smoke(e_base)
+        tr_d = parse_etr_smoke(e_drift)
+        tr_rx = parse_etr_smoke(e_bad_rx)
+        tr_cl = parse_etr_smoke(e_bad_call)
+        tr_to = parse_etr_smoke(e_bad_to)
+
+        ci18, er18 = compare_etr_smoke(tr_b, tr_d)
+        assert er18 == [] and not ci18["raw_md5_equal"] and len(ci18["irq_drift"]) == 2 and tr_d["spin_polls_skipped"] == 3, (
+            f"Case 18 (GOOD shifted IRQ timing + wait spin) failed: info={ci18} errs={er18}"
+        )
+        _, er19 = compare_etr_smoke(tr_b, tr_rx)
+        assert len(er19) == 1 and "CHECK8_CPUCOM_RX" in er19[0], (
+            f"Case 19 (BAD mutated CPUCOM RX byte) missed: {er19}"
+        )
+        _, er20 = compare_etr_smoke(tr_b, tr_cl)
+        assert len(er20) == 1 and "CHECK8_TASK_CALLS" in er20[0], (
+            f"Case 20 (BAD non-IRQ task call mismatch) missed: {er20}"
+        )
+        _, er20b = compare_etr_smoke(tr_b, tr_to)
+        assert len(er20b) == 1 and "CHECK8_TASK_CALLS" in er20b[0], (
+            f"Case 20b (BAD cpucom_spi_set_error timeout inside wait) missed: {er20b}"
+        )
+
+        print("check_companion_gate.py --self-test: PASS (20/20 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -2037,6 +2352,9 @@ def run_self_test():
         print(" 15. BAD linked-ELF call target mismatch                         : CAUGHT (CHECK6B_LINK)")
         print(" 16. GOOD extent stops at shifted runtime helper (_fr60_udivrem) : PASS (CHECK6B_LINK)")
         print(" 17. GOOD legacy call-site update skipped; clean-dir bad caught  : PASS/CAUGHT (CHECK7)")
+        print(" 18. GOOD Check 8 IRQ timing drift, identical CPUCOM+task calls  : PASS (CHECK8_SMOKE)")
+        print(" 19. BAD Check 8 mutated CPUCOM 0x5c004043 RX reply byte         : CAUGHT (CHECK8_CPUCOM_RX)")
+        print(" 20. BAD Check 8 non-IRQ task call sequence mismatch             : CAUGHT (CHECK8_TASK_CALLS)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -2044,7 +2362,7 @@ def run_self_test():
 
 def main():
     ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
-    ap.add_argument("--self-test", action="store_true", help="Run 17 known-answer synthetic tests")
+    ap.add_argument("--self-test", action="store_true", help="Run 20 known-answer synthetic tests")
     ap.add_argument(
         "--master-repo",
         default=DEFAULT_MASTER_REPO,
