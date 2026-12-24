@@ -6,7 +6,7 @@
  * summary:
  *   The function reads multiple global status bytes (DAT_0003c390-0003c394,
  *   DAT_0003c4d0-0003c4d6) to determine the current system state. Based on these
- *   conditions, it calls one of several unverified subroutines (e.g., FUN_000f641a,
+ *   conditions, it calls one of several unverified subroutines (e.g., split_and_or_bytes_to_globals,
  *   select_and_apply_nibble_params) and updates specific flag bits in DAT_0003c4d6 and
  *   DAT_0003c028. It acts as a central dispatcher for state changes, likely related to
  *   camera mode or exposure logic given the complexity of the conditions.
@@ -24,20 +24,20 @@ void dispatch_state_machine_000cb1a0(void)
   if ((BITS8(0x3c1eb).b1 != 0)) {
     IO8(0x3c028) = IO8(0x3c028) & 0xfb | 3;
   }
-  update_status_byte_flags_000f661c();
+  update_status_byte_flags_1();
   if (((BITS8(0x3c02f).b0 != 0)) && ((IO8(0x3c393) & 8) == 0)) {
     return;
   }
   if (IO8(0x3c392) == '\x01') {
-    FUN_000f667c();
+    read_ram_and_or_to_globals();
     return;
   }
   if (IO8(0x3c392) == '\x04') {
-    clear_flag_and_call_two_routines_000f6722();
+    clear_flag_and_call_two_routines();
     return;
   }
   if ((IO8(0x3c4d6) & 8) != 0) {
-    FUN_000f69ca();
+    read_ram_and_modulo_or_to_globals();
     return;
   }
   if (IO8(0x3c390) == '\x03') {
@@ -60,7 +60,7 @@ void dispatch_state_machine_000cb1a0(void)
             if ((BITS8(0x3c035).b4 == 0)) {
               if (((IO8(0x3c440) == '\x06') || (IO8(0x3c440) == '\a')) ||
                  ((IO8(0x3c4db) & 0x20) != 0)) {
-                FUN_000f641a();
+                split_and_or_bytes_to_globals();
               }
               else {
                 select_and_apply_nibble_params();
@@ -89,15 +89,15 @@ void dispatch_state_machine_000cb1a0(void)
                     select_and_apply_nibble_params();
                   }
                   else {
-                    FUN_000f641a();
+                    split_and_or_bytes_to_globals();
                   }
                 }
                 else {
-                  FUN_000f641a();
+                  split_and_or_bytes_to_globals();
                 }
                 clear_flag_bits_and_call_two_routines();
                 set_bit_7_of_0x3c4bd();
-                update_status_flag_bits_000f618a();
+                 update_status_flag_bits_1();
               }
             }
             else {
@@ -106,7 +106,7 @@ void dispatch_state_machine_000cb1a0(void)
           }
           else {
             compute_and_apply_state_params();
-            FUN_000f641a();
+            split_and_or_bytes_to_globals();
           }
           IO8(0x3c4d6) = IO8(0x3c4d6) | 2;
         }
@@ -120,7 +120,7 @@ void dispatch_state_machine_000cb1a0(void)
                 if ((IO8(0x3c393) & 8) != 0) {
                   BITS8(0x3c4d0).b1 = 1;
                 }
-                FUN_000f641a();
+                split_and_or_bytes_to_globals();
               }
             }
             else {
@@ -136,7 +136,7 @@ void dispatch_state_machine_000cb1a0(void)
                     select_and_apply_nibble_params();
                   }
                   else {
-                    FUN_000f641a();
+                    split_and_or_bytes_to_globals();
                   }
                 }
                 else {
@@ -144,26 +144,26 @@ void dispatch_state_machine_000cb1a0(void)
                 }
               }
               else {
-                FUN_000f641a();
+                split_and_or_bytes_to_globals();
               }
               clear_flag_bits_and_call_two_routines();
               set_bit_7_of_0x3c4bd();
-              update_status_flag_bits_000f618a();
+               update_status_flag_bits_1();
             }
           }
           else {
             compute_and_apply_state_params();
-            FUN_000f641a();
+            split_and_or_bytes_to_globals();
           }
           IO8(0x3c4d6) = IO8(0x3c4d6) | 2;
         }
       }
       else {
-        FUN_000f683c();
+        read_ram_byte_and_or_to_globals();
       }
     }
     else {
-      FUN_000f641a();
+      split_and_or_bytes_to_globals();
       bVar1 = IO8(0x3c4b9);
       if (((IO8(0x3c4db) & 1) != 0) && (bVar1 = IO8(0x3c4b9) | 0x40, (BITS8(0x3c028).b1 == 0))) {
         bVar1 = IO8(0x3c4b9) & 0xbf;

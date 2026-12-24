@@ -21,7 +21,7 @@ int af_safox_read_5a(uint32_t param_1)
   uVar1 = IO16(0x5a);
   uVar4 = (uint)uVar1;
   if ((BITS8(0x3c128).b6 != 0)) {
-    uVar4 = FUN_000f7078();
+    uVar4 = poll_input_and_return_value();
   }
   uVar2 = compute_clamped_delta_value(param_1,IO16(0x3ce18));
   iVar3 = af_safox_clamp_product_to_16bit((uint)IO16(0x3ce18),param_1,uVar2);
@@ -279,7 +279,7 @@ int clamp_signed_value(int param_1)
  * summary:
  *   The function branches on bit 6 of DAT_0003c128. If clear, it derives a base value from
  *   DAT_0003c103 and passes it to clamp_product_to_16bit_000ce692 if DAT_0003f2c8 is non-
- *   zero. If set, it calls check_flag_and_call_helper_000f6dea and
+ *   zero. If set, it calls check_flag_and_call_helper_1 and
  *   check_flag_and_copy_word. It then conditionally scales the value using a lookup table
  *   at DAT_000fb094 and a factor from DAT_0003f477, clamping the result to 0xff before
  *   storing it in _DAT_0003c134 and DAT_0003cd5f.
@@ -297,7 +297,7 @@ void compute_clamped_scaled_value(void)
     }
   }
   else {
-    check_flag_and_call_helper_000f6dea();
+    check_flag_and_call_helper_1();
     check_flag_and_copy_word();
   }
   IO8(0x3cd5f) = 0xff;

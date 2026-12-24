@@ -21,7 +21,7 @@ int process_state_machine_event(void)
   int iVar2;
   
   iVar2 = 10;
-  FUN_000f6ffe();
+  process_byte_flag_and_dispatch();
   iVar1 = xor_with_low_nibble_shifted(IO8(0x3ce02) & 3);
   if (iVar1 != 0) {
     if (iVar1 == 3) {

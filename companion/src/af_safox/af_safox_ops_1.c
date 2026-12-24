@@ -771,7 +771,7 @@ void compute_offset_from_flag(void)
  * summary:
  *   The function selects a step size (0x9c4 or 0x823) and an offset (500 or 0x535) based on
  *   bits in DAT_0003f285 and DAT_0003c023. It iterates, adjusting the global pointer
- *   _DAT_0003ce70 and calling unsigned_divide or compute_modulo_000f7ca0 depending on the
+ *   _DAT_0003ce70 and calling unsigned_divide or compute_modulo_1 depending on the
  *   sign of the input parameter and the calculated difference between _DAT_000000d8 and
  *   _DAT_0003ce70. The loop terminates when the difference exceeds the parameter or a
  *   specific value (0x7ef4) is returned.
@@ -801,7 +801,7 @@ void step_pointer_by_flagged_interval(uint param_1)
       uVar1 = IO16(0xd8);
       uVar5 = ((uint)uVar1 - (uint)IO16(0x3ce70)) + iVar6;
       if ((int)param_1 < 0) {
-        sVar4 = compute_modulo_000f7ca0(IO16(0x3ce70),iVar7);
+        sVar4 = compute_modulo_1(IO16(0x3ce70),iVar7);
         IO16(0x3ce70) = sVar4 + sVar2;
         IO16(0x3ce72) = sVar2;
         return;

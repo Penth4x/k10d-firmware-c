@@ -33,7 +33,7 @@ void run_gated_polling_loop(void)
       if ((IO16(0x3ce22) & 0x7f) == 0) {
         lens_read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
         if ((BITS8(0x3c128).b6 != 0)) {
-          check_flag_and_call_helper_000f6f56();
+          check_flag_and_call_helper_2();
           check_and_update_byte_flag();
           check_status_and_return_code();
         }

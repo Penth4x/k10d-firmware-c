@@ -8,7 +8,7 @@
  *   DAT_0003ce01, bit 0 of DAT_0003ce05, and the value of _DAT_0003ce38. If the initial
  *   condition is true, it checks bit 6 of DAT_0003c128. If that bit is clear, it compares
  *   the sum of DAT_0003ce20 and _DAT_0003f47c against _DAT_0000005a. If bit 6 is set, it
- *   calls FUN_000f6f74(0). The result is returned in r4.
+ *   calls check_byte_flag_condition(0). The result is returned in r4.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -33,7 +33,7 @@ uint32_t check_condition_flag(void)
       }
     }
     else {
-      uVar2 = FUN_000f6f74(0);
+      uVar2 = check_byte_flag_condition(0);
     }
   }
   return uVar2;

@@ -8,7 +8,7 @@
  *   event is found (iVar2 == 0) and certain state conditions in DAT_0003cf0b and
  *   DAT_0003cf2c are met. Once an event is detected or the loop exits, it performs cleanup
  *   or state transitions by clearing bits in DAT_0003ce06 and calling several other
- *   functions (clear_flag_and_set_state, check_flag_and_call_helper_000f6cb2, etc.)
+ *   functions (clear_flag_and_set_state, check_flag_and_call_helper, etc.)
  *   depending on the value of DAT_0003ce10 and other flags. The return value is the result
  *   of the event check or a subsequent status code.
  * @end */
@@ -46,7 +46,7 @@ int poll_event_and_dispatch_000ceff6(void)
   if (IO8(0x3ce10) == '\0') {
     IO8(0x3ce06) = IO8(0x3ce06) & 0xfe;
     clear_flag_and_set_state();
-    check_flag_and_call_helper_000f6cb2();
+    check_flag_and_call_helper();
     if ((IO8(0x3cf0b) & 8) == 0) {
       iVar4 = af_safox_set_3ce05_b4(0);
       if (((BITS8(0x3c128).b6 == 0)) || ((IO8(0x3ce06) & 4) == 0)) {

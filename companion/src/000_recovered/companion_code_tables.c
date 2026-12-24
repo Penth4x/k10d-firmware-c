@@ -258,5 +258,5 @@ companion_handler const TBL_000fc7f8[9] = {
 
 /* stock 0xfc910, 3 entries */
 companion_handler const TBL_000fc910[3] = {
-  (companion_handler)FUN_000f6a56, (companion_handler)FUN_000f6a62, (companion_handler)FUN_000f6a6e,
+  (companion_handler)read_byte_from_ram, (companion_handler)read_int_from_ram, (companion_handler)read_int_from_ram_1,
 };

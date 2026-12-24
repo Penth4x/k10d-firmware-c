@@ -468,7 +468,7 @@ uint8_t af_safox_set_3ce02_b7(void)
     }
     if ((IO8(0x3ce01) & 1) != 0) {
       while ((IO8(0x3ce05) & 0x10) != 0) {
-        process_state_transition_000f71a6();
+        process_state_transition();
         if ((IO8(0x3ce01) & 1) == 0) {
           return 8;
         }
@@ -478,7 +478,7 @@ uint8_t af_safox_set_3ce02_b7(void)
          (((BITS8(0x3ce06).b5 == 0) &&
           ((((BITS8(0x3f282).b3 != 0) || ((BITS8(0x3ce08).b3 == 0))) || (IO8(0x3ce2f) != '\0')))))) {
         IO16(0x3ce24) = IO16(0x3ce30);
-        FUN_000f7094();
+        clamp_products_and_send_command();
         BITS8(0x3ce02).b7 = 0;
         BITS8(0x3ce06).b1 = 1;
         iVar6 = poll_event_and_dispatch_000cbe84(1,0);
@@ -671,7 +671,7 @@ uint af_safox_write_3ce3a(uint param_1)
  *   extract_and_pass_nibble.
  * summary:
  *   The function manipulates flag bits in DAT_0003ce05 (bits 3, 1, and 2) based on
- *   comparisons with DAT_0003ce12 and DAT_0003ce02. It calls FUN_000f7164 and
+ *   comparisons with DAT_0003ce12 and DAT_0003ce02. It calls process_status_and_poll_input and
  *   extract_and_pass_nibble, using the return value of the latter to determine the final
  *   returned value, which is derived from differences between DAT_0003ce1a, DAT_0003ce1c,
  *   and DAT_0003ce32. The function updates DAT_0003ce32 with the value of DAT_0003cc6a
@@ -693,7 +693,7 @@ uint af_safox_set_3ce05_b3(void)
   }
   uVar2 = (uint)IO16(0x3cc6a);
   if (((BITS8(0x3ce05).b1 != 0)) || ((BITS8(0x3ce02).b7 != 0))) {
-    FUN_000f7164();
+    process_status_and_poll_input();
     iVar1 = (uint)IO16(0x3ce1a) - (uint)IO16(0x3ce1c);
     iVar3 = iVar1;
     if (-1 < iVar1) {

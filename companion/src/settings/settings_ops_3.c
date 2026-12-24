@@ -649,7 +649,7 @@ void __attribute__((noinline, noipa)) update_state_flag_based_on_mode_1(void)
  *   an index (uVar1) based on the state of DAT_0003c126 and DAT_0003c4d4. It calls either
  *   select_status_code_by_param or dispatch_state_update_by_param to get an offset (iVar2).
  *   Using this offset, it indexes into three different lookup tables to extract two 4-bit
- *   indices (uVar3, uVar4). Finally, it calls or_bytes_into_four_globals_000f6a7a twice
+ *   indices (uVar3, uVar4). Finally, it calls or_bytes_into_four_globals twice
  *   with 4-byte values retrieved from arrays at these indices.
  * @end */
 void __attribute__((noinline, noipa)) compute_and_apply_state_params(void)
@@ -723,9 +723,9 @@ void __attribute__((noinline, noipa)) compute_and_apply_state_params(void)
       IO8(0x3c4ba) = IO8(0x3c4ba) | 0x40;
     }
   }
-  or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000faa1a)[uVar2],((uint8_t *)&DAT_000faa27)[uVar2],((uint8_t *)&DAT_000faa34)[uVar2],
+  or_bytes_into_four_globals(((uint8_t *)&DAT_000faa1a)[uVar2],((uint8_t *)&DAT_000faa27)[uVar2],((uint8_t *)&DAT_000faa34)[uVar2],
                ((uint8_t *)&DAT_000faa41)[uVar2]);
-  or_bytes_into_four_globals_000f6a7a(((uint8_t *)&DAT_000faa4e)[uVar3],((uint8_t *)&DAT_000faa5b)[uVar3],((uint8_t *)&DAT_000faa68)[uVar3],
+  or_bytes_into_four_globals(((uint8_t *)&DAT_000faa4e)[uVar3],((uint8_t *)&DAT_000faa5b)[uVar3],((uint8_t *)&DAT_000faa68)[uVar3],
                ((uint8_t *)&DAT_000faa75)[uVar3]);
   return;
 }
@@ -999,7 +999,7 @@ uint32_t __attribute__((noinline, noipa)) select_status_code_by_flags(uint32_t p
  *   The function computes an index (iVar3) from several DAT_0003cxxx state variables and a
  *   key-like value (DAT_0003c440). It then reads a 16-bit value from a table at 0xfa85c or
  *   0xfa8a8, decomposes it into four 4-bit nibbles, and passes them to
- *   or_bytes_into_four_globals_000f6a7a and set_four_flag_bytes. It also sets bits in
+ *   or_bytes_into_four_globals and set_four_flag_bytes. It also sets bits in
  *   DAT_0003c4b6 and DAT_0003c4b3 based on the selected index.
  * @end */
 void __attribute__((noinline, noipa)) select_and_apply_nibble_pattern(void)
@@ -1097,9 +1097,9 @@ void __attribute__((noinline, noipa)) select_and_apply_nibble_pattern(void)
   if (uVar4 == 0) {
     IO8(0x3c4b6) = IO8(0x3c4b6) | 8;
   }
-  or_bytes_into_four_globals_000f6a7a(*(undefined1 *)(uVar6 + 0xfa96a),*(undefined1 *)(uVar6 + 0xfa979),
+  or_bytes_into_four_globals(*(undefined1 *)(uVar6 + 0xfa96a),*(undefined1 *)(uVar6 + 0xfa979),
                *(undefined1 *)(uVar6 + 0xfa988),*(undefined1 *)(uVar6 + 0xfa997));
-  or_bytes_into_four_globals_000f6a7a(*(undefined1 *)(uVar8 + 0xfa9a6),*(undefined1 *)(uVar8 + 0xfa9b5),
+  or_bytes_into_four_globals(*(undefined1 *)(uVar8 + 0xfa9a6),*(undefined1 *)(uVar8 + 0xfa9b5),
                *(undefined1 *)(uVar8 + 0xfa9c4),*(undefined1 *)(uVar8 + 0xfa9d3));
   set_four_flag_bytes((&DAT_000fa9e2)[uVar7],(&DAT_000fa9f0)[uVar7],(&DAT_000fa9fe)[uVar7],
                (&DAT_000faa0c)[uVar7]);
@@ -1235,7 +1235,7 @@ int __attribute__((noinline, noipa)) compute_clamped_index(uint param_1)
  *   Sets bit 0x40 in two state variables based on multiple conditional checks of other
  *   state variables.
  * summary:
- *   The function reads two values from FUN_000f5090 and compute_and_dispatch_value. It then
+ *   The function reads two values from compute_clamped_value_from_ram and compute_and_dispatch_value. It then
  *   performs a series of checks on various DAT_0003cxxx globals. Depending on the state, it
  *   sets bit 0x40 in DAT_0003c4bd and/or DAT_0003c4b1. It conditionally calls
  *   decode_two_nibble_indices, set_flags_and_call_handler, compute_and_emit_indexed_values,
@@ -1247,7 +1247,7 @@ void __attribute__((noinline, noipa)) set_state_flag_0x40(void)
   undefined4 uVar1;
   undefined4 uVar2;
   
-  uVar1 = FUN_000f5090();
+  uVar1 = compute_clamped_value_from_ram();
   uVar2 = compute_and_dispatch_value();
   if (((((BITS8(0x3c393).b4 == 0)) && ((BITS8(0x3c1eb).b1 == 0))) && ((BITS8(0x3c4d4).b6 == 0)))
      && (((BITS8(0x3c000).b7 == 0) && ((BITS8(0x3c4de).b5 == 0))))) {

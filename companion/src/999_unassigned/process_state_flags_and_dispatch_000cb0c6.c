@@ -7,7 +7,7 @@
  *   The function first copies 16 bytes from DAT_0003c4b0 to address 0x3c4c0. It then
  *   evaluates a complex set of conditions based on flags in DAT_0003c396, DAT_0003c41d,
  *   DAT_0003c491, DAT_0003c066, DAT_0003c030, DAT_0003c02f, and DAT_0003c000. Depending on
- *   these flags, it calls one of several functions (update_status_byte_flags_000f661c,
+ *   these flags, it calls one of several functions (update_status_byte_flags_1,
  *   dispatch_state_machine_000cb1a0, dispatch_nibble_table_entries) and often calls
  *   compare_four_byte_blocks. It also modifies bits in DAT_0003c4bf and DAT_0003c4da.
  * @end */
@@ -33,12 +33,12 @@ void process_state_flags_and_dispatch_000cb0c6(void)
     iVar2 = iVar2 + -1;
   } while (0 < iVar2);
   if (((BITS8(0x3c396).b2 == 0)) &&
-     (((BITS8(0x3c41d).b1 == 0) || (iVar1 = dispatch_mode_transition_000f6b70(), iVar1 != 1)))) {
+     (((BITS8(0x3c41d).b1 == 0) || (iVar1 = dispatch_mode_transition(), iVar1 != 1)))) {
     clear_state_flags_and_set_bit();
     if ((BITS8(0x3c491).b0 == 0)) {
       if (((IO8(0x3c066) & 1) == 0) || ((IO8(0x3c066) & 0x10) != 0)) {
         if (((BITS8(0x3c030).b2 == 0)) && (((BITS8(0x3c02f).b0 != 0) && ((BITS8(0x3c000).b3 != 0))))) {
-          update_status_byte_flags_000f661c();
+          update_status_byte_flags_1();
         }
         else {
           BITS8(0x3c4bf).b3 = 0;

@@ -9,7 +9,7 @@
  *   param_1 to _DAT_0003ce32, and calls a series of functions (clear_bits_and_shift_global,
  *   update_state_flags_and_offset, FUN_000cc4cc, update_state_counters, FUN_000cc5a8,
  *   FUN_000cc938, clear_bit1_of_dat_0003ce01) while polling DAT_0003ce01 and DAT_0000005f.
- *   If bit 6 is set, it calls check_flag_and_call_subroutine_000f6eac and loops calling
+ *   If bit 6 is set, it calls check_flag_and_call_subroutine and loops calling
  *   check_and_update_byte_flag and check_status_and_return_code until a condition is met,
  *   then clears bit 1 of DAT_0003ce01.
  * @end */
@@ -60,7 +60,7 @@ void process_state_transition_000ccbc6(int param_1)
     }
   }
   else {
-    check_flag_and_call_subroutine_000f6eac();
+    check_flag_and_call_subroutine();
     do {
       if ((IO8(0x3c122) == '\b') || (IO8(0x3c122) == '\t')) break;
       check_and_update_byte_flag();

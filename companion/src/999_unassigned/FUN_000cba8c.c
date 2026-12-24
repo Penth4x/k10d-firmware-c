@@ -11,7 +11,7 @@ uint32_t FUN_000cba8c(void)
 {
   undefined4 uVar1;
   
-  FUN_000f6ffe();
+  process_byte_flag_and_dispatch();
   if ((BITS8(0x3ce04).b3 == 0)) {
     if ((BITS8(0x3cb80).b4 == 0)) {
       extract_nibble_from_byte();

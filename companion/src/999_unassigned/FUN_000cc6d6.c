@@ -11,7 +11,7 @@ void FUN_000cc6d6(void)
 {
   byte bVar1;
   
-  FUN_000f6e4c();
+  poll_keypad_and_return_status();
   bVar1 = IO8(0x5);
   IO8(0x5) = bVar1 | 0x18;
   IO8(0x3ce01) = IO8(0x3ce01) & 0xf8;
