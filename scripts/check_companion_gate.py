@@ -24,11 +24,15 @@ Enforces 8 hard invariants (Checks 0-7) on every companion cleanup / consolidati
      @VA:0x000xxxxx and every code-table reloc to @TBL:0x000xxxxx, normalizes local .L labels
      and switch .rodata offsets per function, and requires 0 unexpected changed VAs (catches
      fabricated stubs like 0c016d824, wrong call targets, and silent behavior drift).
-  7. Touched-file naming hygiene: on every companion/src/**/*.c file touched vs canonical
-     master, requires (a) 0 C function definitions containing FUN_000xxxxx, (b) 0 bare
-     opcode-echo names (e.g. cpucom_cmd_70, cpucom_tx_42_b), 0 generic placeholder suffixes
-     (e.g. build_status, handler, reserved, unknown), and 0 duplicate post-opcode suffixes
-     within the same file (escape hatch: --allow-name-va).
+  7. Touched-file naming & citation hygiene: on every companion/src/**/*.c file touched vs
+     canonical master, requires (a) 0 C function definitions containing FUN_000xxxxx, (b) 0
+     bare opcode-echo names (e.g. cpucom_cmd_70, cpucom_tx_42_b), 0 generic placeholder
+     suffixes (e.g. build_status, handler, reserved, unknown), and 0 duplicate post-opcode
+     suffixes within the same file, (c) explicit --allow-name-va escape hatch, (d) 0 own
+     @k10d VA or 8-digit companion flash VA tokens inside function names, and (e) for every
+     cpucom_tx_<op>_* function, an explicit @k10d `consumer: <cpu/src/...>:<symbol>` citation
+     verified on disk in canonical master (including matching cpucom_status_get_pkt_<letter>
+     call) or `consumer: none (factual action)` with 0 unverified camera-domain nouns.
 
 Usage:
   python3 scripts/check_companion_gate.py --self-test
@@ -89,6 +93,28 @@ GENERIC_PLACEHOLDER_SUFFIXES = frozenset({
     "build_status", "status", "handler", "cmd", "func", "function",
     "helper", "reserved", "unknown", "unused", "stub", "todo", "tbd",
 })
+CPUCOM_TX_OP_RE = re.compile(r"^cpucom_tx_(?:0x)?([0-9a-fA-F]{2})_(.+)$")
+CONSUMER_NONE_RE = re.compile(r"consumer:\s*none\s*\(factual action\)", re.I)
+CONSUMER_CITE_RE = re.compile(r"consumer:\s*([A-Za-z0-9_./-]+):([A-Za-z_][A-Za-z0-9_]*)")
+CAMERA_DOMAIN_DENYLIST = frozenset({
+    "battery", "batt", "gyro", "temperature", "temp", "lens", "af", "focus",
+    "zoom", "iso", "aperture", "shutter", "flash", "exposure", "motor",
+    "strobe", "mirror", "metering", "switches", "dial", "lcd", "beeper", "eeprom",
+})
+
+
+def _expected_get_pkt_calls(op):
+    if op == 0x40:
+        return ("cpucom_status_get_pkt_at",)
+    if op in (0x46, 0x48, 0xC5):
+        return ("cpucom_status_get_pkt_fh", "cpucom_status_get_pkt_f", "cpucom_status_get_pkt_h")
+    if op in (0x47, 0x49, 0xC6):
+        return ("cpucom_status_get_pkt_gi", "cpucom_status_get_pkt_g", "cpucom_status_get_pkt_i")
+    if op == 0xC4:
+        return ("cpucom_status_get_pkt_a",)
+    if 0x41 <= op <= 0x5A:
+        return (f"cpucom_status_get_pkt_{chr(op).lower()}",)
+    return ()
 
 
 # ---------------------------------------------------------------------------
@@ -647,19 +673,36 @@ def compare_obj_parity(base_fns, head_fns, allow_vas=frozenset()):
 # Check 7: Naming hygiene on companion/src/**/*.c files touched vs master
 # ---------------------------------------------------------------------------
 
-def check_touched_naming_hygiene(head_repo, touched_rel_paths, allow_name_vas=frozenset()):
-    """Verify naming quality for every @k10d function in companion/src/**/*.c touched vs master.
+def check_touched_naming_hygiene(
+    head_repo, touched_rel_paths, master_repo=DEFAULT_MASTER_REPO, allow_name_vas=frozenset()
+):
+    """Verify naming & citation quality for every @k10d function in companion/src/**/*.c touched vs master.
 
     Catches:
-      (7a) Any C function definition containing FUN_000xxxxx (raw or prefixed like evt_3c339_FUN_000d62de).
+      (7a) Any C function definition containing FUN_000xxxxx (raw, prefixed, or embedded).
       (7b) Bare opcode-echo names (cpucom_cmd_70, cpucom_tx_42_b), generic placeholder suffixes
            (build_status, handler, reserved, unknown, ...), and duplicate post-opcode suffixes
            within the same touched file (e.g. 32x cpucom_tx_<op>_build_status).
+      (7d) Own @k10d VA or 8-digit companion flash VA tokens inside function names.
+      (7e) For every cpucom_tx_<op>_*, requires @k10d `consumer: <cpu/src/...>:<symbol>` verified
+           against canonical master (file exists, defines/contains <symbol>, and calls matching
+           cpucom_status_get_pkt_<letter>) OR `consumer: none (factual action)` with 0 camera-domain
+           nouns from CAMERA_DOMAIN_DENYLIST.
     Returns (checked_file_count, checked_fn_count, errors).
     """
     errors = []
     checked_files = 0
     checked_fns = 0
+    file_cache = {}
+
+    def _read_master_file(rel_path):
+        if rel_path not in file_cache:
+            full = os.path.join(master_repo, rel_path)
+            if os.path.isfile(full):
+                file_cache[rel_path] = open(full, encoding="utf-8", errors="replace").read()
+            else:
+                file_cache[rel_path] = None
+        return file_cache[rel_path]
 
     for rel in sorted(set(touched_rel_paths)):
         if not (rel.startswith("companion/src/") and rel.endswith(".c")):
@@ -713,6 +756,66 @@ def check_touched_naming_hygiene(head_repo, touched_rel_paths, allow_name_vas=fr
                     )
                     continue
                 suffix_groups.setdefault((prefix, suffix), []).append((fn.orig_va, name))
+
+            # Check 7e: verified consumer citation or factual-action denylist for cpucom_tx_<op>_*
+            m_tx = CPUCOM_TX_OP_RE.match(name)
+            if m_tx:
+                op = int(m_tx.group(1), 16)
+                m_end = fn.text.find("@end */")
+                hdr_block = fn.text[: m_end + 7] if m_end != -1 else fn.text[:600]
+                if CONSUMER_NONE_RE.search(hdr_block):
+                    bad_nouns = sorted(set(toks) & CAMERA_DOMAIN_DENYLIST)
+                    if bad_nouns:
+                        errors.append(
+                            f"{rel}: 0x{fn.orig_va:08x} '{name}' has consumer: none but uses "
+                            f"unverified domain noun(s) {bad_nouns}"
+                        )
+                else:
+                    m_cite = CONSUMER_CITE_RE.search(hdr_block)
+                    if not m_cite:
+                        errors.append(
+                            f"{rel}: 0x{fn.orig_va:08x} '{name}' missing @k10d "
+                            f"'consumer: <cpu/src/...>:<symbol>' or 'consumer: none (factual action)'"
+                        )
+                    else:
+                        c_path, c_sym = m_cite.group(1), m_cite.group(2)
+                        if not c_path.startswith("cpu/src/"):
+                            errors.append(
+                                f"{rel}: 0x{fn.orig_va:08x} '{name}' consumer path '{c_path}' "
+                                f"must live under cpu/src/"
+                            )
+                        else:
+                            c_txt = _read_master_file(c_path)
+                            if c_txt is None:
+                                errors.append(
+                                    f"{rel}: 0x{fn.orig_va:08x} '{name}' cited consumer file "
+                                    f"'{c_path}' does not exist in canonical master"
+                                )
+                            elif not re.search(rf"\b{re.escape(c_sym)}\b", c_txt):
+                                errors.append(
+                                    f"{rel}: 0x{fn.orig_va:08x} '{name}' cited symbol '{c_sym}' "
+                                    f"not found in '{c_path}'"
+                                )
+                            else:
+                                expected_calls = _expected_get_pkt_calls(op)
+                                if expected_calls:
+                                    if not any(
+                                        re.search(rf"\b{re.escape(call)}\s*\(", c_txt)
+                                        for call in expected_calls
+                                    ):
+                                        errors.append(
+                                            f"{rel}: 0x{fn.orig_va:08x} '{name}' cited '{c_path}' "
+                                            f"has no call to {expected_calls[0]}()"
+                                        )
+                                else:
+                                    if not (
+                                        re.search(rf"\b0x0*{op:x}\b", c_txt, re.I)
+                                        or "cpucom_status_get_pkt_" in c_txt
+                                    ):
+                                        errors.append(
+                                            f"{rel}: 0x{fn.orig_va:08x} '{name}' cited '{c_path}' "
+                                            f"has no reference to opcode 0x{op:02x} or cpucom_status_get_pkt_*"
+                                        )
 
         for (prefix, suffix), items in sorted(suffix_groups.items()):
             if len(items) > 1:
@@ -913,10 +1016,10 @@ def run_full_gate(
                     f"{len(rep['changed'])} changed [{len(allow_vas)} allowed], 0 unexpected)"
                 )
 
-        # 7. Naming hygiene on touched companion/src/**/*.c files
+        # 7. Naming & citation hygiene on touched companion/src/**/*.c files
         touched_paths = sorted(set(g_info["committed_paths"]) | set(g_info["worktree_paths"]))
         n_files, n_fns, name_err = check_touched_naming_hygiene(
-            head_repo, touched_paths, allow_name_vas=allow_name_vas
+            head_repo, touched_paths, master_repo=master_repo, allow_name_vas=allow_name_vas
         )
         if name_err:
             all_errors.extend([f"[Check 7 NAMING] {e}" for e in name_err[:30]])
@@ -1256,14 +1359,62 @@ def run_self_test():
 
         good_c = os.path.join(n_root, "companion", "src", "cpucom", "good_names.c")
         open(good_c, "w").write(
-            "/* @k10d FUN_000f1000 @ 0x000f1000 @end */\nvoid cpucom_tx_41_switches(void) {}\n"
+            "/* @k10d FUN_000f1000 @ 0x000f1000\n"
+            " * consumer: cpu/src/cpucom/sw_reader.c:read_switches\n"
+            " * @end */\nvoid cpucom_tx_41_switches(void) {}\n"
             "/* @k10d FUN_000f1010 @ 0x000f1010 @end */\nvoid cpucom_cmd_80_set_flag_3c333_b0(void) {}\n"
             "/* @k10d FUN_000f1020 @ 0x000f1020 @end */\nvoid cpucom_cmd_81_set_flag_3c333_b1(void) {}\n"
         )
-        _, _, g_errs = check_touched_naming_hygiene(n_root, ["companion/src/cpucom/good_names.c"])
+        os.makedirs(os.path.join(n_root, "cpu", "src", "cpucom"), exist_ok=True)
+        open(os.path.join(n_root, "cpu", "src", "cpucom", "sw_reader.c"), "w").write(
+            "void read_switches(void) { cpucom_status_get_pkt_a(); }\n"
+        )
+        open(os.path.join(n_root, "cpu", "src", "cpucom", "wrong_pkt.c"), "w").write(
+            "void read_other(void) { cpucom_status_get_pkt_z(); }\n"
+        )
+        _, _, g_errs = check_touched_naming_hygiene(
+            n_root, ["companion/src/cpucom/good_names.c"], master_repo=n_root
+        )
         assert g_errs == [], f"Case 10 (GOOD concrete/semantic names) failed: {g_errs}"
 
-        print("check_companion_gate.py --self-test: PASS (10/10 known-answer cases verified)")
+        # Cases 11-13: Check 7e consumer citation verification & domain-noun denylist
+        c11 = os.path.join(n_root, "companion", "src", "cpucom", "c11_fab_noun.c")
+        open(c11, "w").write(
+            "/* @k10d FUN_000f0d0a @ 0x000f0d0a\n"
+            " * consumer: none (factual action)\n"
+            " * @end */\nvoid cpucom_tx_4b_copy_battery_block(void) {}\n"
+        )
+        _, _, e11 = check_touched_naming_hygiene(
+            n_root, ["companion/src/cpucom/c11_fab_noun.c"], master_repo=n_root
+        )
+        assert len(e11) == 1 and "battery" in e11[0], f"Case 11 (BAD fabricated noun) missed: {e11}"
+
+        c12 = os.path.join(n_root, "companion", "src", "cpucom", "c12_bad_cite.c")
+        open(c12, "w").write(
+            "/* @k10d FUN_000f0d0a @ 0x000f0d0a\n"
+            " * consumer: cpu/src/cpucom/wrong_pkt.c:read_other\n"
+            " * @end */\nvoid cpucom_tx_4b_telemetry_block(void) {}\n"
+        )
+        _, _, e12 = check_touched_naming_hygiene(
+            n_root, ["companion/src/cpucom/c12_bad_cite.c"], master_repo=n_root
+        )
+        assert len(e12) == 1 and "cpucom_status_get_pkt_k" in e12[0], f"Case 12 (BAD citation mismatch) missed: {e12}"
+
+        c13 = os.path.join(n_root, "companion", "src", "cpucom", "c13_valid_cite_and_factual.c")
+        open(c13, "w").write(
+            "/* @k10d FUN_000f0e18 @ 0x000f0e18\n"
+            " * consumer: none (factual action)\n"
+            " * @end */\nvoid cpucom_tx_57_copy_3c500_word(void) {}\n"
+            "/* @k10d FUN_000f0802 @ 0x000f0802\n"
+            " * consumer: cpu/src/cpucom/sw_reader.c:read_switches\n"
+            " * @end */\nvoid cpucom_tx_41_switches_block(void) {}\n"
+        )
+        _, _, e13 = check_touched_naming_hygiene(
+            n_root, ["companion/src/cpucom/c13_valid_cite_and_factual.c"], master_repo=n_root
+        )
+        assert e13 == [], f"Case 13 (GOOD valid citation + factual none) failed: {e13}"
+
+        print("check_companion_gate.py --self-test: PASS (13/13 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -1272,8 +1423,11 @@ def run_self_test():
         print("  6. BAD orphan prototype in funcs.h                             : CAUGHT (CHECK3_PROTOS)")
         print("  7. BAD stale-base branch behind canonical master               : CAUGHT (CHECK0_ANCESTRY)")
         print("  8. BAD non-companion path (and PASS with --allow-path)         : CAUGHT/PASS (CHECK0_SCOPE)")
-        print("  9. BAD naming (FUN_, evt_FUN_, bare opcode, generic/dup suffix): CAUGHT (CHECK7_NAMING)")
+        print("  9. BAD naming (FUN_, own-VA, bare opcode, generic/dup suffix)  : CAUGHT (CHECK7_NAMING)")
         print(" 10. GOOD semantic & concrete-action names                       : PASS (CHECK7_NAMING)")
+        print(" 11. BAD fabricated domain noun with consumer: none              : CAUGHT (CHECK7E_CITE)")
+        print(" 12. BAD citation to file lacking matching get_pkt_<letter>()    : CAUGHT (CHECK7E_CITE)")
+        print(" 13. GOOD verified consumer citation + factual-action none       : PASS (CHECK7E_CITE)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -1281,7 +1435,7 @@ def run_self_test():
 
 def main():
     ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
-    ap.add_argument("--self-test", action="store_true", help="Run 10 known-answer synthetic tests")
+    ap.add_argument("--self-test", action="store_true", help="Run 13 known-answer synthetic tests")
     ap.add_argument(
         "--master-repo",
         default=DEFAULT_MASTER_REPO,
