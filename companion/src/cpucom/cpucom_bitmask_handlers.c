@@ -29,10 +29,10 @@ void evt_3c339_set_bit_1_and_5_in_three_flags(void)
   return;
 }
 
-/* @k10d evt_3c339_call_single_argument_function_000d62d4 @ 0x000f1056
+/* @k10d evt_3c339_b2_dispatch_subcall @ 0x000f1056
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c339_call_single_argument_function_000d62d4(void)
+void evt_3c339_b2_dispatch_subcall(void)
 {
   if ((IO8(0x3c339) & 2) != 0) {
     dispatch_three_subcalls((int)IO16(0x3c81a),(int)IO16(0x3c81c),(int)IO16(0x3c81e));
@@ -42,10 +42,10 @@ void evt_3c339_call_single_argument_function_000d62d4(void)
   return;
 }
 
-/* @k10d evt_3c339_000f1094 @ 0x000f1094
+/* @k10d evt_3c339_b3_dispatch_three_subcalls @ 0x000f1094
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c339_000f1094(void)
+void evt_3c339_b3_dispatch_three_subcalls(void)
 {
   if ((IO8(0x3c339) & 4) != 0) {
     dispatch_three_subcalls(0,0,0);
@@ -55,10 +55,10 @@ void evt_3c339_000f1094(void)
   return;
 }
 
-/* @k10d evt_3c339_000f10c0 @ 0x000f10c0
+/* @k10d evt_3c339_b4_call_single_argument_function @ 0x000f10c0
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c339_000f10c0(void)
+void evt_3c339_b4_call_single_argument_function(void)
 {
   if ((IO8(0x3c339) & 8) != 0) {
     FUN_000dd578();
@@ -133,10 +133,10 @@ void evt_3c338_iterate_over_counted_items(void)
   return;
 }
 
-/* @k10d evt_3c338_000f119e @ 0x000f119e
+/* @k10d evt_3c338_b1_iterate_counted_items @ 0x000f119e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c338_000f119e(void)
+void evt_3c338_b1_iterate_counted_items(void)
 {
   if ((BITS8(0x3c338).b1 != 0)) {
     FUN_000f19be();
@@ -146,10 +146,10 @@ void evt_3c338_000f119e(void)
   return;
 }
 
-/* @k10d evt_3c338_000f11be @ 0x000f11be
+/* @k10d evt_3c338_b2_dispatch_pair_subcalls @ 0x000f11be
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c338_000f11be(void)
+void evt_3c338_b2_dispatch_pair_subcalls(void)
 {
   if ((BITS8(0x3c338).b2 != 0)) {
     FUN_000f1a96();
@@ -172,10 +172,10 @@ void evt_3c338_clear_state_block(void)
   return;
 }
 
-/* @k10d evt_3c338_clear_six_word_globals_000dbb52 @ 0x000f11fe
+/* @k10d evt_3c338_b4_clear_six_word_globals @ 0x000f11fe
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c338_clear_six_word_globals_000dbb52(void)
+void evt_3c338_b4_clear_six_word_globals(void)
 {
   if ((BITS8(0x3c338).b4 != 0)) {
     clear_six_word_globals_000dbb52();
@@ -206,10 +206,10 @@ void evt_3c338_b5_compute_position_deltas(void)
   return;
 }
 
-/* @k10d evt_3c338_000f125c @ 0x000f125c
+/* @k10d evt_3c338_b6_dispatch_triple_subcalls @ 0x000f125c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c338_000f125c(void)
+void evt_3c338_b6_dispatch_triple_subcalls(void)
 {
   if ((BITS8(0x3c338).b6 != 0)) {
     FUN_000f1d0c();
@@ -232,10 +232,10 @@ void evt_3c33d_compute_position_deltas(void)
   return;
 }
 
-/* @k10d evt_3c33d_000f12c2 @ 0x000f12c2
+/* @k10d evt_3c33d_b5_compute_position_deltas @ 0x000f12c2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c33d_000f12c2(void)
+void evt_3c33d_b5_compute_position_deltas(void)
 {
   if ((IO8(0x3c33d) & 2) != 0) {
     FUN_000dbc14();
@@ -324,10 +324,10 @@ void evt_3c33d_initialize_512_entry_table(void)
   return;
 }
 
-/* @k10d evt_3c33d_call_single_argument_function_000d64bc @ 0x000f13e8
+/* @k10d evt_3c33d_b7_clamp_accumulated_values @ 0x000f13e8
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void evt_3c33d_call_single_argument_function_000d64bc(void)
+void evt_3c33d_b7_clamp_accumulated_values(void)
 {
   if ((IO8(0x3c33d) & 0x80) != 0) {
     IO8(0x3c33d) = IO8(0x3c33d) & 0x7f;
@@ -336,7 +336,7 @@ void evt_3c33d_call_single_argument_function_000d64bc(void)
   return;
 }
 
-/* @k10d clear_flag_and_call_two_funcs_evt_3c338_000f127c @ 0x000f127c
+/* @k10d evt_3c338_b7_clear_flag_call_two_funcs @ 0x000f127c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   If bit 7 of DAT_0003c338 is set, calls FUN_000f1dfc, clears bit 7, then calls
@@ -346,7 +346,7 @@ void evt_3c33d_call_single_argument_function_000d64bc(void)
  *   masks off bit 7 from DAT_0003c338, and then invokes FUN_000d6388. No other side effects
  *   are visible in the pseudocode.
  * @end */
-void clear_flag_and_call_two_funcs_evt_3c338_000f127c(void)
+void evt_3c338_b7_clear_flag_call_two_funcs(void)
 
 {
   if ((BITS8(0x3c338).b7 != 0)) {

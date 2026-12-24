@@ -130,10 +130,10 @@ void cpucom_cmd_7b_set_flag_3c330_b3_toggle_bit5_of_dat_0003c410(void)
   return;
 }
 
-/* @k10d cpucom_cmd_7d_noop_000d66fc @ 0x000d66fc
+/* @k10d cpucom_cmd_7d_call_d5b38_40 @ 0x000d66fc
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void cpucom_cmd_7d_noop_000d66fc(void)
+void cpucom_cmd_7d_call_d5b38_40(void)
 {
   FUN_000d5b38(0x40);
   return;
@@ -246,10 +246,10 @@ void cpucom_cmd_88_set_flag_3c332_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_89_set_flag_3c332_b1_process_camera_state_flags_000c4a56 @ 0x000d6984
+/* @k10d cpucom_cmd_89_set_flag_3c332_b1_process_camera_state @ 0x000d6984
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void cpucom_cmd_89_set_flag_3c332_b1_process_camera_state_flags_000c4a56(void)
+void cpucom_cmd_89_set_flag_3c332_b1_process_camera_state(void)
 {
   BITS8(0x3c332).b1 = 1;
   process_camera_state_flags_000c4a56();
@@ -808,10 +808,10 @@ void cpucom_cmd_cc_set_flag_3c33a_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_cf_noop_000d6ba2 @ 0x000d6ba2
+/* @k10d cpucom_cmd_cf_call_d5b38_50 @ 0x000d6ba2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void cpucom_cmd_cf_noop_000d6ba2(void)
+void cpucom_cmd_cf_call_d5b38_50(void)
 {
   FUN_000d5b38(0xcf);
   return;

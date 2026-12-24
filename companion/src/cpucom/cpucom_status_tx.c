@@ -10,6 +10,7 @@
 
 /* @k10d FUN_000f0626 @ 0x000f0626
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
 void cpucom_tx_40_check_3c020_b0(void)
 {
@@ -142,6 +143,7 @@ void cpucom_tx_40_check_3c020_b0(void)
 
 /* @k10d FUN_000f0802 @ 0x000f0802
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
 void cpucom_tx_c4_check_3c022_b6(void)
 {
@@ -166,8 +168,9 @@ void cpucom_tx_c4_check_3c022_b6(void)
 
 /* @k10d FUN_000f08be @ 0x000f08be
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_42_000f08be(void)
+void cpucom_tx_42_copy_3c370_23b(void)
 {
   IO8(0x3c2ca) = IO8(0x3c370);
   IO8(0x3c2cb) = IO8(0x3c371);
@@ -196,6 +199,7 @@ void cpucom_tx_42_000f08be(void)
 
 /* @k10d FUN_000f0998 @ 0x000f0998
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
 void cpucom_tx_43_check_3c02b_b4(void)
 {
@@ -240,6 +244,7 @@ void cpucom_tx_43_check_3c02b_b4(void)
 
 /* @k10d FUN_000f0a9a @ 0x000f0a9a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
 void cpucom_tx_44_write_3c2d0(void)
 {
@@ -258,8 +263,9 @@ void cpucom_tx_44_write_3c2d0(void)
 
 /* @k10d FUN_000f0b06 @ 0x000f0b06
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_50_000f0b06(void)
+void cpucom_tx_50_build_6b_from_flags(void)
 {
   IO8(0x3c2ca) = (byte)(((IO8(0x3c1ec) & 0x1f) >> 4) << 7) | IO8(0x3c060) & 0xf;
   IO8(0x3c2cb) = IO8(0x3c065) & 0xf | IO8(0x3c064) << 4;
@@ -272,8 +278,9 @@ void cpucom_tx_50_000f0b06(void)
 
 /* @k10d FUN_000f0b68 @ 0x000f0b68
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_46_000f0b68(void)
+void cpucom_tx_46_copy_3c388_16b(void)
 {
   IO8(0x3c2ca) = IO8(0x3c388);
   IO8(0x3c2cb) = IO8(0x3c389);
@@ -290,8 +297,9 @@ void cpucom_tx_46_000f0b68(void)
 
 /* @k10d FUN_000f0bd2 @ 0x000f0bd2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_47_000f0bd2(void)
+void cpucom_tx_47_copy_3c38c_9b(void)
 {
   IO8(0x3c2ca) = IO8(0x3c38c);
   IO8(0x3c2cb) = IO8(0x3c38d);
@@ -307,8 +315,9 @@ void cpucom_tx_47_000f0bd2(void)
 
 /* @k10d FUN_000f0c36 @ 0x000f0c36
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_c5_000f0c36(void)
+void cpucom_tx_c5_copy_3c388_80b(void)
 {
   uint uVar1;
   uint uVar2;
@@ -332,8 +341,9 @@ void cpucom_tx_c5_000f0c36(void)
 
 /* @k10d FUN_000f0c94 @ 0x000f0c94
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_c6_000f0c94(void)
+void cpucom_tx_c6_copy_3c38c_31b(void)
 {
   uint uVar1;
   
@@ -353,8 +363,9 @@ void cpucom_tx_c6_000f0c94(void)
 
 /* @k10d FUN_000f0cf2 @ 0x000f0cf2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_4a_000f0cf2(void)
+void cpucom_tx_4a_copy_3c550_16b(void)
 {
   uint uVar1;
   
@@ -368,8 +379,9 @@ void cpucom_tx_4a_000f0cf2(void)
 
 /* @k10d FUN_000f0d0a @ 0x000f0d0a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_4b_000f0d0a(void)
+void cpucom_tx_4b_copy_3c6c0_16b(void)
 {
   uint uVar1;
   
@@ -383,8 +395,9 @@ void cpucom_tx_4b_000f0d0a(void)
 
 /* @k10d FUN_000f0d22 @ 0x000f0d22
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_4c_000f0d22(void)
+void cpucom_tx_4c_copy_3c6d0_16b(void)
 {
   uint uVar1;
   
@@ -398,8 +411,9 @@ void cpucom_tx_4c_000f0d22(void)
 
 /* @k10d FUN_000f0d3a @ 0x000f0d3a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_4d_000f0d3a(void)
+void cpucom_tx_4d_build_8_word_deltas(void)
 {
   int iVar1;
   uint uVar2;
@@ -418,6 +432,7 @@ void cpucom_tx_4d_000f0d3a(void)
 
 /* @k10d FUN_000f0d7a @ 0x000f0d7a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
 void cpucom_tx_4e_write_3c2d1(void)
 {
@@ -434,8 +449,9 @@ void cpucom_tx_4e_write_3c2d1(void)
 
 /* @k10d FUN_000f0da2 @ 0x000f0da2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_52_000f0da2(void)
+void cpucom_tx_52_copy_3f3ec_2w(void)
 {
   IO16(0x3c2ca) = IO16(0x3f3ec);
   IO16(0x3c2cc) = IO16(0x3f3ee);
@@ -444,8 +460,9 @@ void cpucom_tx_52_000f0da2(void)
 
 /* @k10d FUN_000f0dba @ 0x000f0dba
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_53_000f0dba(void)
+void cpucom_tx_53_call_clamped_offset(void)
 {
   IO8(0x3c2ca) = compute_clamped_offset_value_000ce91c();
   return;
@@ -453,8 +470,9 @@ void cpucom_tx_53_000f0dba(void)
 
 /* @k10d FUN_000f0de8 @ 0x000f0de8
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_55_000f0de8(void)
+void cpucom_tx_55_copy_3f3fc_1b(void)
 {
   IO8(0x3c2ca) = IO8(0x3f3fc);
   return;
@@ -462,8 +480,9 @@ void cpucom_tx_55_000f0de8(void)
 
 /* @k10d FUN_000f0df6 @ 0x000f0df6
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_56_000f0df6(void)
+void cpucom_tx_56_copy_3f24c_2w(void)
 {
   IO16(0x3c2ca) = IO16(0x3f24c);
   IO16(0x3c2cc) = compute_signed_offset_value_000ce9ce();
@@ -472,8 +491,9 @@ void cpucom_tx_56_000f0df6(void)
 
 /* @k10d FUN_000f0e18 @ 0x000f0e18
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_57_000f0e18(void)
+void cpucom_tx_57_copy_3f1be_1w(void)
 {
   IO16(0x3c2ca) = IO16(0x3f1be);
   return;
@@ -481,8 +501,9 @@ void cpucom_tx_57_000f0e18(void)
 
 /* @k10d FUN_000f0e28 @ 0x000f0e28
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_58_000f0e28(void)
+void cpucom_tx_58_build_2b_zero_pad(void)
 {
   IO8(0x3c2ca) = IO8(0x3c075);
   IO8(0x3c2cb) = IO8(0x3c081);
@@ -494,6 +515,7 @@ void cpucom_tx_58_000f0e28(void)
 
 /* @k10d FUN_000f0e52 @ 0x000f0e52
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
 void cpucom_tx_59_check_3c037_b2(void)
 {
@@ -508,6 +530,7 @@ void cpucom_tx_59_check_3c037_b2(void)
 
 /* @k10d FUN_000f0e9e @ 0x000f0e9e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
 void cpucom_tx_5a_check_3c126_b5(void)
 {
@@ -531,8 +554,9 @@ void cpucom_tx_5a_check_3c126_b5(void)
 
 /* @k10d FUN_000f0f2c @ 0x000f0f2c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_c0_000f0f2c(void)
+void cpucom_tx_c0_copy_09c_16b(void)
 {
   uint uVar1;
   
@@ -546,6 +570,7 @@ void cpucom_tx_c0_000f0f2c(void)
 
 /* @k10d FUN_000f0f44 @ 0x000f0f44
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
 void cpucom_tx_c7_write_3c2ea(void)
 {
@@ -557,8 +582,9 @@ void cpucom_tx_c7_write_3c2ea(void)
 
 /* @k10d FUN_000f1404 @ 0x000f1404
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_d0_000f1404(void)
+void cpucom_tx_d0_copy_3c814_5w(void)
 {
   IO16(0x3c2ca) = IO16(0x3c814);
   IO16(0x3c2cc) = IO16(0x3c816);
@@ -570,8 +596,9 @@ void cpucom_tx_d0_000f1404(void)
 
 /* @k10d FUN_000f1444 @ 0x000f1444
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_d1_000f1444(void)
+void cpucom_tx_d1_build_6_be_short_pairs(void)
 {
   write_big_endian_short_pair(IO32(0x3c820),(int)&DAT_0003c2ca,0);
   write_big_endian_short_pair(IO32(0x3c824),(int)&DAT_0003c2ca,2);
@@ -584,8 +611,9 @@ void cpucom_tx_d1_000f1444(void)
 
 /* @k10d FUN_000f149a @ 0x000f149a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_d2_000f149a(void)
+void cpucom_tx_d2_copy_3c828_2w(void)
 {
   write_big_endian_short_pair(IO32(0x3c828),(int)&DAT_0003c2ca,0);
   write_big_endian_short_pair(IO32(0x3c82c),(int)&DAT_0003c2ca,2);
@@ -594,8 +622,9 @@ void cpucom_tx_d2_000f149a(void)
 
 /* @k10d FUN_000f14c0 @ 0x000f14c0
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_d3_000f14c0(void)
+void cpucom_tx_d3_build_7_be_short_pairs(void)
 {
   write_big_endian_short_pair(IO32(0x3c830),(int)&DAT_0003c2ca,0);
   write_big_endian_short_pair(IO32(0x3c834),(int)&DAT_0003c2ca,2);
@@ -609,8 +638,9 @@ void cpucom_tx_d3_000f14c0(void)
 
 /* @k10d FUN_000f1522 @ 0x000f1522
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_d4_000f1522(void)
+void cpucom_tx_d4_copy_3c860_2w(void)
 {
   write_big_endian_short_pair(IO32(0x3c860),(int)&DAT_0003c2ca,0);
   write_big_endian_short_pair(IO32(0x3c864),(int)&DAT_0003c2ca,2);
@@ -619,8 +649,9 @@ void cpucom_tx_d4_000f1522(void)
 
 /* @k10d FUN_000f1548 @ 0x000f1548
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_d5_000f1548(void)
+void cpucom_tx_d5_copy_3c8a0_1w(void)
 {
   IO16(0x3c2ca) = IO16(0x3c8a0);
   return;
@@ -628,8 +659,9 @@ void cpucom_tx_d5_000f1548(void)
 
 /* @k10d FUN_000f1556 @ 0x000f1556
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
+ * consumer: none (factual action)
  * @end */
-void cpucom_tx_d6_000f1556(void)
+void cpucom_tx_d6_copy_3c8a2_1w(void)
 {
   IO16(0x3c2ca) = IO16(0x3c8a2);
   return;
