@@ -1667,19 +1667,13 @@ void FUN_000c47fc(void);
 void FUN_000c4820(void);
 void FUN_000c75e2(int param_1);
 void FUN_000c75fa(int param_1);
-void FUN_000c95e6(void);
+
 void FUN_000c95f8(void);
 void FUN_000c968a(void);
-void FUN_000c96da(void);
-void FUN_000c9722(void);
-void FUN_000c9748(void);
-void FUN_000c9772(void);
-void FUN_000c97a8(void);
-void FUN_000c9bb8(void);
-void FUN_000c9ca4(void);
+
 void FUN_000c9ca6(void);
 void FUN_000c9cc4(void);
-void FUN_000c9d28(void);
+
 void FUN_000ca652(void);
 void FUN_000ca80e(void);
 void FUN_000ca81c(void);
@@ -1761,26 +1755,7 @@ byte FUN_000f6a56(void);
 uint FUN_000f6a62(void);
 uint FUN_000f6a6e(void);
 /* handlers reached through stock code-pointer tables (d349) */
-void FUN_000c9d64(void);
-void FUN_000c9d8e(void);
-void FUN_000ca2b8(void);
-void FUN_000ca2e2(void);
-void FUN_000ca31c(void);
-void FUN_000ca356(void);
-void FUN_000ca380(void);
-void FUN_000ca39e(void);
-void FUN_000ca3c8(void);
-void FUN_000ca3f2(void);
-void FUN_000ca41c(void);
-void FUN_000ca41e(void);
-void FUN_000ca43c(void);
-void FUN_000ca43e(void);
-void FUN_000ca45c(void);
-void FUN_000ca45e(void);
-void FUN_000ca4a6(void);
-void FUN_000ca52a(void);
-void FUN_000ca554(void);
-void FUN_000ca588(void);
+
 /* BEGIN scripts/gen_companion_code_tables.py */
 typedef void (*companion_handler)(void);
 extern companion_handler const TBL_000f9ba4[23];
@@ -1798,50 +1773,7 @@ extern companion_handler const TBL_000fc7f8[9];
 extern companion_handler const TBL_000fc910[3];
 /* END scripts/gen_companion_code_tables.py */
 /* handlers reached through stock code-pointer tables (d349) */
-void FUN_000c9d46(void);
-void FUN_000c9dfe(void);
-void FUN_000c9e1c(void);
-void FUN_000c9e3a(void);
-void FUN_000c9e58(void);
-void FUN_000c9e76(void);
-void FUN_000c9e94(void);
-void FUN_000c9eb2(void);
-void FUN_000c9ed0(void);
-void FUN_000c9eee(void);
-void FUN_000c9f0c(void);
-void FUN_000c9f2a(void);
-void FUN_000c9f48(void);
-void FUN_000c9f66(void);
-void FUN_000c9f84(void);
-void FUN_000c9fc2(void);
-void FUN_000c9fe0(void);
-void FUN_000c9ffe(void);
-void FUN_000ca01c(void);
-void FUN_000ca03a(void);
-void FUN_000ca058(void);
-void FUN_000ca076(void);
-void FUN_000ca094(void);
-void FUN_000ca0b2(void);
-void FUN_000ca0d0(void);
-void FUN_000ca0ee(void);
-void FUN_000ca10c(void);
-void FUN_000ca12a(void);
-void FUN_000ca148(void);
-void FUN_000ca16e(void);
-void FUN_000ca18c(void);
-void FUN_000ca1aa(void);
-void FUN_000ca1c8(void);
-void FUN_000ca1e6(void);
-void FUN_000ca204(void);
-void FUN_000ca222(void);
-void FUN_000ca240(void);
-void FUN_000ca25e(void);
-void FUN_000ca27c(void);
-void FUN_000ca29a(void);
-void FUN_000ca47c(void);
-void FUN_000ca4d0(void);
-void FUN_000ca4ee(void);
-void FUN_000ca50c(void);
+
 /* RAM flasher prototypes moved to companion/include/ram_flasher_impl.h */
 void wait_timer_periods_000d571c(int n);
 void start_timer_000d5886(unsigned int v, unsigned short ctl);

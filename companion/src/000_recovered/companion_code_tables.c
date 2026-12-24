@@ -24,32 +24,32 @@ companion_handler const TBL_000fa130[2] = {
 
 /* stock 0xfa200, 62 entries */
 companion_handler const TBL_000fa200[62] = {
-  (companion_handler)FUN_000c9d46, (companion_handler)FUN_000c9d64, (companion_handler)FUN_000c9d8e, (companion_handler)FUN_000c9dfe,
-  (companion_handler)FUN_000c9e1c, (companion_handler)FUN_000c9e3a, (companion_handler)FUN_000c9e58, (companion_handler)FUN_000c9e76,
-  (companion_handler)FUN_000c9e94, (companion_handler)FUN_000c9eb2, (companion_handler)FUN_000c9ed0, (companion_handler)FUN_000c9eee,
-  (companion_handler)FUN_000c9f0c, (companion_handler)FUN_000c9f2a, (companion_handler)FUN_000c9f48, (companion_handler)FUN_000c9f66,
-  (companion_handler)FUN_000c9f84, (companion_handler)FUN_000c9fc2, (companion_handler)FUN_000c9fe0, (companion_handler)FUN_000c9ffe,
-  (companion_handler)FUN_000ca01c, (companion_handler)FUN_000ca03a, (companion_handler)FUN_000ca058, (companion_handler)FUN_000ca076,
-  (companion_handler)FUN_000ca094, (companion_handler)FUN_000ca0b2, (companion_handler)FUN_000ca0d0, (companion_handler)FUN_000ca0ee,
-  (companion_handler)FUN_000ca10c, (companion_handler)FUN_000ca12a, (companion_handler)FUN_000ca148, (companion_handler)FUN_000ca16e,
-  (companion_handler)FUN_000ca18c, (companion_handler)FUN_000ca1aa, (companion_handler)FUN_000ca1c8, (companion_handler)FUN_000ca1e6,
-  (companion_handler)FUN_000ca204, (companion_handler)FUN_000ca222, (companion_handler)FUN_000ca240, (companion_handler)FUN_000ca25e,
-  (companion_handler)FUN_000ca27c, (companion_handler)FUN_000ca29a, (companion_handler)FUN_000ca2b8, (companion_handler)FUN_000ca2e2,
-  (companion_handler)FUN_000ca31c, (companion_handler)FUN_000ca356, (companion_handler)FUN_000ca380, (companion_handler)FUN_000ca39e,
-  (companion_handler)FUN_000ca3c8, (companion_handler)FUN_000ca3f2, (companion_handler)FUN_000ca41c, (companion_handler)FUN_000ca41e,
-  (companion_handler)FUN_000ca43c, (companion_handler)FUN_000ca43e, (companion_handler)FUN_000ca45c, (companion_handler)FUN_000ca45e,
-  (companion_handler)FUN_000ca47c, (companion_handler)FUN_000ca4a6, (companion_handler)FUN_000ca4d0, (companion_handler)FUN_000ca4ee,
-  (companion_handler)FUN_000ca50c, (companion_handler)empty_stub_000c96d8,
+  (companion_handler)rx_subcmd_set_3c412_b0, (companion_handler)rx_subcmd_copy_3c285_to_3c442_set_b1, (companion_handler)rx_subcmd_copy_3c285_to_3c486_clamp_3c485, (companion_handler)rx_subcmd_set_3c412_b3,
+  (companion_handler)rx_subcmd_set_3c412_b4, (companion_handler)rx_subcmd_set_3c412_b5, (companion_handler)rx_subcmd_set_3c412_b6, (companion_handler)rx_subcmd_set_3c412_b7,
+  (companion_handler)rx_subcmd_set_3c413_b0, (companion_handler)rx_subcmd_set_3c413_b1, (companion_handler)rx_subcmd_set_3c413_b2, (companion_handler)rx_subcmd_set_3c413_b3,
+  (companion_handler)rx_subcmd_set_3c413_b4, (companion_handler)rx_subcmd_set_3c413_b5, (companion_handler)rx_subcmd_set_3c413_b6, (companion_handler)rx_subcmd_set_3c413_b7,
+  (companion_handler)rx_subcmd_set_3c414_b0, (companion_handler)rx_subcmd_set_3c414_b1, (companion_handler)rx_subcmd_set_3c414_b2, (companion_handler)rx_subcmd_set_3c414_b3,
+  (companion_handler)rx_subcmd_set_3c414_b4, (companion_handler)rx_subcmd_set_3c414_b5, (companion_handler)rx_subcmd_set_3c414_b6, (companion_handler)rx_subcmd_set_3c414_b7,
+  (companion_handler)rx_subcmd_set_3c415_b0, (companion_handler)rx_subcmd_set_3c415_b1, (companion_handler)rx_subcmd_set_3c415_b2, (companion_handler)rx_subcmd_set_3c415_b3,
+  (companion_handler)rx_subcmd_set_3c415_b4, (companion_handler)rx_subcmd_set_3c415_b5, (companion_handler)rx_subcmd_set_3c415_b6, (companion_handler)rx_subcmd_set_3c415_b7,
+  (companion_handler)rx_subcmd_set_3c416_b0, (companion_handler)rx_subcmd_set_3c416_b1, (companion_handler)rx_subcmd_set_3c416_b2, (companion_handler)rx_subcmd_set_3c416_b3,
+  (companion_handler)rx_subcmd_set_3c416_b4, (companion_handler)rx_subcmd_set_3c416_b5, (companion_handler)rx_subcmd_set_3c416_b6, (companion_handler)rx_subcmd_set_3c416_b7,
+  (companion_handler)rx_subcmd_set_3c417_b0, (companion_handler)rx_subcmd_set_3c417_b1, (companion_handler)rx_subcmd_set_3c417_b2, (companion_handler)rx_subcmd_set_3c417_b3,
+  (companion_handler)rx_subcmd_set_3c417_b4, (companion_handler)rx_subcmd_set_3c417_b5, (companion_handler)rx_subcmd_set_3c417_b6, (companion_handler)rx_subcmd_set_3c417_b7,
+  (companion_handler)rx_subcmd_set_3c418_b0, (companion_handler)rx_subcmd_set_3c418_b1, (companion_handler)rx_subcmd_stub_slot_fa200_52, (companion_handler)rx_subcmd_set_3c418_b2,
+  (companion_handler)rx_subcmd_stub_slot_fa200_54, (companion_handler)rx_subcmd_set_3c418_b3, (companion_handler)rx_subcmd_stub_slot_fa200_56, (companion_handler)rx_subcmd_set_3c418_b4,
+  (companion_handler)rx_subcmd_set_3c418_b5, (companion_handler)rx_subcmd_set_3c418_b6, (companion_handler)rx_subcmd_set_3c418_b7, (companion_handler)rx_subcmd_set_3c419_b0,
+  (companion_handler)rx_subcmd_set_3c419_b1, (companion_handler)empty_stub_000c96d8,
 };
 
 /* stock 0xfa2f8, 22 entries */
 companion_handler const TBL_000fa2f8[22] = {
-  (companion_handler)empty_stub_000c96d8, (companion_handler)FUN_000c9d64, (companion_handler)FUN_000ca52a, (companion_handler)FUN_000ca554,
-  (companion_handler)FUN_000ca4a6, (companion_handler)FUN_000c9d8e, (companion_handler)FUN_000ca356, (companion_handler)FUN_000ca380,
-  (companion_handler)FUN_000ca39e, (companion_handler)FUN_000ca2b8, (companion_handler)FUN_000ca2e2, (companion_handler)FUN_000ca31c,
-  (companion_handler)FUN_000ca3c8, (companion_handler)FUN_000ca3f2, (companion_handler)FUN_000ca588, (companion_handler)FUN_000ca41c,
-  (companion_handler)FUN_000ca41e, (companion_handler)FUN_000ca43c, (companion_handler)FUN_000ca43e, (companion_handler)FUN_000ca45c,
-  (companion_handler)FUN_000ca45e, (companion_handler)empty_stub_000c96d8,
+  (companion_handler)empty_stub_000c96d8, (companion_handler)rx_subcmd_copy_3c285_to_3c442_set_b1, (companion_handler)rx_subcmd_set_3c41a_b2, (companion_handler)rx_subcmd_set_3c41a_b3,
+  (companion_handler)rx_subcmd_set_3c418_b6, (companion_handler)rx_subcmd_copy_3c285_to_3c486_clamp_3c485, (companion_handler)rx_subcmd_set_3c417_b5, (companion_handler)rx_subcmd_set_3c417_b6,
+  (companion_handler)rx_subcmd_set_3c417_b7, (companion_handler)rx_subcmd_set_3c417_b2, (companion_handler)rx_subcmd_set_3c417_b3, (companion_handler)rx_subcmd_set_3c417_b4,
+  (companion_handler)rx_subcmd_set_3c418_b0, (companion_handler)rx_subcmd_set_3c418_b1, (companion_handler)rx_subcmd_set_3c41b_b6, (companion_handler)rx_subcmd_stub_slot_fa200_52,
+  (companion_handler)rx_subcmd_set_3c418_b2, (companion_handler)rx_subcmd_stub_slot_fa200_54, (companion_handler)rx_subcmd_set_3c418_b3, (companion_handler)rx_subcmd_stub_slot_fa200_56,
+  (companion_handler)rx_subcmd_set_3c418_b4, (companion_handler)empty_stub_000c96d8,
 };
 
 /* stock 0xfaebc, 17 entries */
@@ -64,7 +64,7 @@ companion_handler const TBL_000faebc[17] = {
 /* stock 0xfb50c, 256 entries */
 companion_handler const TBL_000fb50c[256] = {
   (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0,
-  (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000c95e6,
+  (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)rx_subcmd_write_3c38f,
   (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0,
   (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0,
   (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0, (companion_handler)FUN_000d6bf0,
@@ -131,8 +131,8 @@ companion_handler const TBL_000fb50c[256] = {
 
 /* stock 0xfb90c, 256 entries */
 companion_handler const TBL_000fb90c[256] = {
-  (companion_handler)empty_stub_000c96d8, (companion_handler)FUN_000c96da, (companion_handler)FUN_000c9722, (companion_handler)FUN_000c9748,
-  (companion_handler)FUN_000c9772, (companion_handler)FUN_000c97a8, (companion_handler)FUN_000c9bb8, (companion_handler)FUN_000c9ca4,
+  (companion_handler)empty_stub_000c96d8, (companion_handler)rx_subcmd_set_3c4dd_b7, (companion_handler)rx_subcmd_set_3c4dd_b2, (companion_handler)rx_subcmd_set_3c410_b0,
+  (companion_handler)rx_subcmd_write_3c39c, (companion_handler)rx_subcmd_copy_3c284_block_set_3c412_bits, (companion_handler)rx_subcmd_check_3c284_and_3c285_set_b1, (companion_handler)rx_subcmd_stub_slot_fb90c_7,
   (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
   (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
   (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
@@ -142,7 +142,7 @@ companion_handler const TBL_000fb90c[256] = {
   (companion_handler)FUN_000c9cc4, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
   (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
   (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
-  (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)FUN_000c9d28,
+  (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)rx_subcmd_read_3c284,
   (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
   (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
   (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8, (companion_handler)empty_stub_000c96d8,
