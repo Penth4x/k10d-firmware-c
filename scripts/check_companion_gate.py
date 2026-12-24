@@ -47,6 +47,7 @@ Usage:
   python3 scripts/check_companion_gate.py --head-repo . --jobs 6 [--qemu-smoke]
 """
 import argparse
+import difflib
 import glob
 import hashlib
 import os
@@ -962,11 +963,58 @@ def extract_linked_elf_functions_by_va(elf_paths, name_to_va, table_sym_to_va):
     return result
 
 
+_CANON_VA_RE = re.compile(r"@VA:0x([0-9a-fA-F]{8})")
+
+
+def _resolve_canon_va_tokens(line, va_to_name):
+    def _repl(m):
+        va = int(m.group(1), 16)
+        nm = va_to_name.get(va)
+        return f"0x{va:08x} ({nm})" if nm else m.group(0)
+    return _CANON_VA_RE.sub(_repl, line)
+
+
+def _summarize_linked_semantic_diff(bcanon, hcanon, b_va_to_name, h_va_to_name, max_items=10):
+    """Return human-readable base -> head diff lines with @VA targets resolved to symbol names.
+
+    When code-target instructions (@VA:0x...) differ (e.g. rewired calls or tail jumps),
+    reports those target changes directly first so surrounding delay-slot/register shifts
+    never obscure a call-target rewire; otherwise reports the full canonical instruction diff.
+    """
+    b_tgts = [l for l in bcanon if _CANON_VA_RE.search(l)]
+    h_tgts = [l for l in hcanon if _CANON_VA_RE.search(l)]
+    seq_b, seq_h = (b_tgts, h_tgts) if b_tgts != h_tgts else (bcanon, hcanon)
+
+    details = []
+    sm = difflib.SequenceMatcher(None, seq_b, seq_h)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            continue
+        if tag == "replace" and (i2 - i1) == (j2 - j1):
+            for bl, hl in zip(seq_b[i1:i2], seq_h[j1:j2]):
+                details.append(
+                    f"{_resolve_canon_va_tokens(bl, b_va_to_name)}  ->  "
+                    f"{_resolve_canon_va_tokens(hl, h_va_to_name)}"
+                )
+        else:
+            for bl in seq_b[i1:i2]:
+                details.append(f"- {_resolve_canon_va_tokens(bl, b_va_to_name)}")
+            for hl in seq_h[j1:j2]:
+                details.append(f"+ {_resolve_canon_va_tokens(hl, h_va_to_name)}")
+    if len(details) > max_items:
+        rem = len(details) - max_items
+        details = details[:max_items] + [f"... (+{rem} more diff line(s))"]
+    return details
+
+
 def compare_linked_elf_parity(base_linked, head_linked, allow_vas=frozenset()):
     b_vas, h_vas = set(base_linked), set(head_linked)
+    b_va_to_name = {va: entry[0] for va, entry in base_linked.items()}
+    h_va_to_name = {va: entry[0] for va, entry in head_linked.items()}
     only_b = sorted(b_vas - h_vas)
     only_h = sorted(h_vas - b_vas)
     semantic_diff = []
+    semantic_diff_details = {}
     relax_flips = []
 
     for va in sorted(b_vas & h_vas):
@@ -974,6 +1022,9 @@ def compare_linked_elf_parity(base_linked, head_linked, allow_vas=frozenset()):
         hn, hcanon, hforms = head_linked[va]
         if bcanon != hcanon:
             semantic_diff.append((va, bn, hn, len(bcanon), len(hcanon)))
+            semantic_diff_details[va] = _summarize_linked_semantic_diff(
+                bcanon, hcanon, b_va_to_name, h_va_to_name
+            )
         elif bforms != hforms:
             flips = [
                 f"{bf[0]}->{hf[0]}({bf[2]})"
@@ -990,6 +1041,7 @@ def compare_linked_elf_parity(base_linked, head_linked, allow_vas=frozenset()):
         "only_base": only_b,
         "only_head": only_h,
         "semantic_diff": semantic_diff,
+        "semantic_diff_details": semantic_diff_details,
         "unexpected": unexpected,
         "relax_flips": relax_flips,
     }
@@ -1718,6 +1770,8 @@ def run_full_gate(
             for va, bn, hn, blen, hlen in lrep["semantic_diff"][:20]:
                 tag = "ALLOWED" if va in allow_vas else "UNEXPECTED"
                 print(f"  [6b {tag}] 0x{va:08x} {bn} -> {hn} (canon lines {blen}->{hlen})")
+                for detail in lrep.get("semantic_diff_details", {}).get(va, []):
+                    print(f"    [6b DIFF] {detail}")
             for va, bn, hn, flips in lrep["relax_flips"][:20]:
                 print(f"  [6b RELAX] 0x{va:08x} {hn}: {', '.join(flips[:4])}")
             if not lrep["only_base"] and not lrep["only_head"] and not lrep["unexpected"]:
@@ -2406,7 +2460,25 @@ def run_self_test():
         assert "[Check 7 NAMING]" in out22 and "0f2000" in out22, f"Case 22b missing Check 7 in summary:\n{out22}"
         assert "[Check 8 QEMU-SMOKE]" in out22 and "Skipped" in out22, f"Case 22b missing Check 8 skip in summary:\n{out22}"
 
-        print("check_companion_gate.py --self-test: PASS (22/22 known-answer cases verified)")
+        # Case 23: Check 6b semantic diff prints resolved base -> head call target symbols
+        lrep_23 = compare_linked_elf_parity(
+            {
+                0x000F10E6: ("sm_caller", cb, fb),
+                0x000F0372: ("sm_helper", ("ret",), ()),
+                0x000F0400: ("FUN_000f0400", ("ret",), ()),
+            },
+            {
+                0x000F10E6: ("sm_caller", ch_bad, fh_bad),
+                0x000F0372: ("sm_helper", ("ret",), ()),
+                0x000F0400: ("sm_helper_1", ("ret",), ()),
+            },
+        )
+        d23 = lrep_23["semantic_diff_details"].get(0x000F10E6, [])
+        assert len(d23) == 1 and "0x000f0372 (sm_helper)" in d23[0] and "0x000f0400 (sm_helper_1)" in d23[0], (
+            f"Case 23 (Check 6b resolved call-target diff) failed: {d23}"
+        )
+
+        print("check_companion_gate.py --self-test: PASS (23/23 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -2429,6 +2501,7 @@ def run_self_test():
         print(" 20. BAD Check 8 non-IRQ task call sequence mismatch             : CAUGHT (CHECK8_TASK_CALLS)")
         print(" 21. BAD Check 7d 6/7-digit own/flash VA (lens_fn_0e25aa)        : CAUGHT (CHECK7D_VA)")
         print(" 22. BAD failed head build + --qemu-smoke prints full FAIL list  : CAUGHT (CHECK8_NONE)")
+        print(" 23. BAD Check 6b semantic diff prints resolved base->head syms  : CAUGHT (CHECK6B_CALLDIFF)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
