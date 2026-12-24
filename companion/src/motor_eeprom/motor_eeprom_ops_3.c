@@ -386,7 +386,7 @@ void me_write_3c1fe_2(void)
 
 {
   if ((BITS8(0x3c1e7).b2 == 0)) {
-    update_timer_state_flags_000efbec();
+    lbus_update_timer_state_flags();
     switch(IO8(0x3c1fe)) {
     case 0:
       me_write_5_1();

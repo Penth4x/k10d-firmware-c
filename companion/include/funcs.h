@@ -2,6 +2,7 @@
 #define FRV_FUNCS_H
 #include <stdint.h>
 #include "frv_intrinsics.h"
+#include "lens_bus_io.h"
 uint32_t companion_read_ps(void);        /* gen/crt0.asm: MOV PS,R4 */
 void companion_write_ps(uint32_t ps);   /* gen/crt0.asm: MOV R4,PS */
 void compute_shift_parameter(int param_1);
@@ -1357,50 +1358,7 @@ void me_set_a_b7(uint32_t param_1);
 void initialize_and_wait_for_state(void);
 void toggle_bit7_with_delay(void);
 void me_set_401_b0(void);
-void increment_counter_and_toggle_flags(void);
-void toggle_bit_flags_and_wait_000ee246(void);
-void increment_counter_and_update_registers(void);
-void wait_for_bit2_toggle(void);
-void toggle_status_bits_based_on_flags_000ee5d4(void);
-void toggle_bit_and_wait_for_flag_000ee6d4(void);
-void toggle_status_bits_based_on_flags_000ee73a(void);
-void toggle_bit_and_wait_for_flag_000ee83a(void);
-void toggle_status_bits_based_on_flags_000ee8a0(void);
-void wait_for_bit_toggle(void);
-void toggle_status_bits_based_on_flags_000eea06(void);
-void toggle_bit_and_wait_for_flag_000eeb06(void);
-void toggle_status_bits_based_on_flags_000eeb6c(void);
-void toggle_bit_and_wait_for_flag_000eec6c(void);
-void toggle_status_bits_based_on_flags_000eecd2(void);
-void toggle_bit_and_wait_for_flag_000eedd2(void);
-void toggle_status_bits_based_on_flags_000eee38(void);
-void wait_for_flag_transition(void);
-void FUN_000eef82(void);
-void wait_for_bit4_toggle(void);
-void toggle_status_flags_with_delays(void);
-void toggle_bit_and_wait_for_flag_000ef1fa(void);
-void blink_status_flags(void);
-void toggle_bit_7_and_wait(void);
-void toggle_two_register_states(void);
-void wait_for_bit_toggle_sequence(void);
-void FUN_000ef5dc(void);
-void FUN_000ef65e(void);
-void toggle_status_flags_based_on_read(void);
-void initialize_state_flags_and_counters(void);
-void wait_for_status_flag(void);
-void adjust_value_by_flag_bits(void);
-void process_state_machine(void);
-void decrement_timer_and_update_state(void);
-void dispatch_on_state_flag_000efbb2(void);
-void update_timer_state_flags_000efbec(void);
-void FUN_000efc4a(void);
-void copy_two_globals_and_set_flag(void);
-void increment_and_clear_flag(void);
-uint32_t run_gated_state_loop(void);
-void set_flag_from_byte_state(uint16_t *param_1);
-void set_flag_if_conditions_met(ushort *param_1);
-uint32_t FUN_000efee0(uint param_1);
-uint32_t poll_status_flag_with_timeout(void);
+
 bool FUN_000f002a(void);
 void FUN_000f0086(uint param_1);
 void dispatch_on_flag_bits_000f00ec(uint param_1);

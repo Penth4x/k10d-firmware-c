@@ -496,7 +496,7 @@ void me_set_a_b7(uint32_t param_1)
     initialize_and_wait_for_state();
     break;
   case 4:
-    toggle_bit_flags_and_wait_000ee246();
+    lbus_toggle_bit_flags_and_wait();
     break;
   case 5:
     me_set_401_b0();
@@ -505,25 +505,25 @@ void me_set_a_b7(uint32_t param_1)
     wait_for_flag_transition();
     break;
   case 9:
-    toggle_bit_and_wait_for_flag_000eedd2();
+    lbus_toggle_bit_wait_flag_e();
     break;
   case 10:
-    toggle_bit_and_wait_for_flag_000eeb06();
+    lbus_toggle_bit_wait_flag_c();
     break;
   case 0xb:
-    toggle_bit_and_wait_for_flag_000eec6c();
+    lbus_toggle_bit_wait_flag_d();
     break;
   case 0xc:
     wait_for_bit2_toggle();
     break;
   case 0xd:
-    toggle_bit_and_wait_for_flag_000ee6d4();
+    lbus_toggle_bit_wait_flag_a();
     break;
   case 0xe:
     wait_for_bit_toggle();
     break;
   case 0xf:
-    toggle_bit_and_wait_for_flag_000ee83a();
+    lbus_toggle_bit_wait_flag_b();
     break;
   case 0x14:
     toggle_bit_in_global_flags();
@@ -532,7 +532,7 @@ void me_set_a_b7(uint32_t param_1)
     wait_for_bit4_toggle();
     break;
   case 0x19:
-    toggle_bit_and_wait_for_flag_000ef1fa();
+    lbus_toggle_bit_wait_flag_f();
     break;
   case 0x1a:
     wait_for_bit_toggle_sequence();
@@ -547,7 +547,7 @@ void me_set_a_b7(uint32_t param_1)
     toggle_gpio_pin_4();
     break;
   case 0x1e:
-    FUN_000ef65e();
+    lbus_poll_and_dispatch_b();
     break;
   case 0x1f:
     FUN_000df418();
