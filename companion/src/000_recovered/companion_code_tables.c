@@ -5,6 +5,7 @@
 #include "frv_intrinsics.h"
 #include "globals.h"
 #include "funcs.h"
+#include "cpucom_companion.h"
 
 /* stock 0xf9ba4, 23 entries */
 companion_handler const TBL_000f9ba4[23] = {
