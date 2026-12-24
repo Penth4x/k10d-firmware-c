@@ -10,6 +10,10 @@ typedef enum {
     K10D_USB_MODE_MSC = 2,   /* USB Mass Storage (BOT + SCSI over real SD card) */
 } k10d_usb_mode_t;
 
+void            k10d_usb_start_task(k10d_usb_mode_t initial_mode);
+int             k10d_usb_get_tid(void);
+uint32_t        k10d_usb_get_stack_used(int *watermark_ok);
+void            k10d_usb_service_ui_rpc(void *lua_state);
 void            k10d_usb_init(k10d_usb_mode_t initial_mode);
 void            k10d_usb_set_mode(k10d_usb_mode_t mode);
 k10d_usb_mode_t k10d_usb_get_mode(void);

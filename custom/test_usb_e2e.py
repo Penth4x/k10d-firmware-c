@@ -21,6 +21,7 @@
 """
 import os
 import pathlib
+import shutil
 import socket
 import struct
 import subprocess
@@ -203,10 +204,47 @@ def main():
         host.ctrl_out(0x21, 0x22, 0x0003, 0)  # DTR+RTS
         print(f"  PASS: Enumerated CDC-ACM VID={vid:#06x} PID={pid:#06x} Product={prod!r} (115200 8N1)")
 
-        print("\n=== 3. Testing Live Lua 5.4 REPL over USB CDC-ACM (EP2 OUT / EP1 IN) ===")
+        print("\n=== 3. Testing Independent USB Task (!help / !info / !diag) & Live Lua 5.4 REPL ===")
+        # Slice #9 decoupling proof: !help, !info, and lock-free !diag are served directly by the
+        # dedicated USB REALOS task (prio 19) even BEFORE the GUI task finishes booting!
+        host.bulk_out(b"!help\n")
+        help_resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        print(f"  CDC> !help  =>  {help_resp.splitlines()[0]}")
+        assert "K10D PentH4X USB CDC-ACM Commands" in help_resp
+
+        host.bulk_out(b"!info\n")
+        early_info = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        print(f"  CDC> !info (early)  =>  {early_info}")
+        assert "usb_tid=" in early_info and "ui_tid=" in early_info and "ui_stage=" in early_info
+
+        if "ui_stage=running" not in early_info:
+            # Verify fast non-blocking UI-not-ready response while UI is still initializing
+            host.bulk_out(b"=1+1\n")
+            nr_resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+            print(f"  CDC> =1+1 (pre-UI)  =>  {nr_resp}")
+            assert "ERR: UI not ready (stage=" in nr_resp, f"Expected fast UI-not-ready guard, got {nr_resp!r}"
+
+            # Verify lock-free !diag works even before UI finishes booting
+            host.bulk_out(b"!diag\n")
+            early_diag = host.bulk_in_pkt().decode("utf-8", errors="replace")
+            while "=== END DIAG ===" not in early_diag:
+                early_diag += host.bulk_in_pkt().decode("utf-8", errors="replace")
+            print(f"  CDC> !diag (pre-UI)  =>  {len(early_diag)} B ({early_diag.splitlines()[1]})")
+            assert "=== PENTAX K10D PentH4X LOCK-FREE DIAG ===" in early_diag and "USB_TID=" in early_diag
+
+            # Deterministically wait for the independent UI task to reach ui_stage=running
+            t_wait = time.monotonic()
+            while time.monotonic() - t_wait < 45.0:
+                time.sleep(0.5)
+                host.bulk_out(b"!info\n")
+                cur_info = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+                if "ui_stage=running" in cur_info:
+                    print(f"  CDC> !info (ready in {time.monotonic()-t_wait:.1f}s)  =>  {cur_info}")
+                    break
+            else:
+                raise AssertionError(f"UI task did not reach running stage; last !info: {cur_info!r}")
+
         for cmd, expect in [
-            ("!help\n", "K10D PentH4X USB CDC-ACM Commands"),
-            ("!info\n", "PENTAX K10D PentH4X"),
             ("!mem\n", "RTOS="),
             ("=1+2*21\n", "43"),
             ("=cam.model()\n", "PENTAX K10D"),
@@ -228,12 +266,22 @@ def main():
             ('local ms=cam.uptime_ms(); print("UP_OK", ms>=0)\n', "UP_OK\ttrue"),
             ('local ok,n=cam.dump_diag("C:\\\\DIAG.TXT"); local s=cam.read_sd_file("C:\\\\DIAG.TXT") or ""; local del=cam.delete_file("C:\\\\DIAG.TXT"); print("SLICE8_DIAG", ok, n>400, s:find("F_USB20HDC")~=nil, s:find("GPIO107")~=nil, s:find("SDHCI")~=nil, s:find("FR30_ICR")~=nil, s:find("STUB_HITS=3")~=nil, del)\n', "SLICE8_DIAG\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue"),
             ('local u0=cam.mmio_read32(0x68000000); local p16=cam.mmio_read16(0x40100402); local p32=cam.mmio_read32(0x40040004); local deny=(cam.mmio_read32(0x680001c0)==nil and cam.mmio_read32(0x67000020)==nil and cam.mmio_read32(0x40000000)==nil and cam.mmio_read16(0x40000000)==nil); print("SLICE8_MMIO", u0~=nil, p16~=nil, p32~=nil, deny)\n', "SLICE8_MMIO\ttrue\ttrue\ttrue\ttrue"),
+            ('local st=cam.usb_stats(); print("SLICE9_TASKS", st.usb_tid>0, st.ui_tid>0, st.usb_tid~=st.ui_tid, st.ui_stage, cam.input_health().ctx_violations)\n', "SLICE9_TASKS\ttrue\ttrue\ttrue\trunning\t0"),
         ]:
             host.bulk_out(cmd.encode())
             resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
             print(f"  CDC> {cmd.strip()}  =>  {resp.splitlines()[0]}")
             assert expect in resp, f"Expected {expect!r} in {resp!r}"
-        print("  PASS: Live Lua 5.4 REPL over USB CDC-ACM verified!")
+
+        # Slice #9: Zero-Lua lock-free !diag served directly by the independent USB REALOS task
+        host.bulk_out(b"!diag\n")
+        diag_out = host.bulk_in_pkt().decode("utf-8", errors="replace")
+        while "=== END DIAG ===" not in diag_out:
+            diag_out += host.bulk_in_pkt().decode("utf-8", errors="replace")
+        print(f"  CDC> !diag  =>  {len(diag_out)} B ({diag_out.splitlines()[1]})")
+        for needle in ["=== PENTAX K10D PentH4X LOCK-FREE DIAG ===", "USB_TID=", "UI_TID=", "STAGE=running", "STUB_HITS=3", "F_USB20HDC", "SDHCI", "FR30_ICR"]:
+            assert needle in diag_out, f"Missing {needle!r} in !diag output: {diag_out!r}"
+        print("  PASS: Live Lua 5.4 REPL + decoupled USB task (!info / !diag / SLICE9_TASKS) verified!")
 
         print("\n=== 3b. Testing Live SD File Transfer (!put / !ls / !cat / !run / !reload) over USB CDC ===")
         lua_payload = b'HELLO_FROM_USB_UPLOAD = "PENTH4X_LIVE_SD_OK"\n'
@@ -356,6 +404,7 @@ def main():
                     print("  QEMU:", ln)
         except Exception:
             qemu.kill()
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

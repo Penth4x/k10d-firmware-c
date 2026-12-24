@@ -29,6 +29,15 @@
 
 extern int      k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget);
 
+/* REALOS task creation & lock-free UI diagnostics (owned by k10d_lua_ui.c) */
+extern void    *heap_alloc(void *size);
+extern int      __trap_allocate_kernel_task_slot_1000dac0(void *tcb);
+extern int      __trap_check_task_state_transition(int task_id, uint32_t exinf);
+extern int      k10d_ui_get_tid(void);
+extern int      k10d_ui_is_running(void);
+extern const char *k10d_ui_stage_name(void);
+extern size_t   k10d_format_lockfree_diag(char *buf, size_t cap);
+
 /* K10D cleaned hardware services */
 extern uint32_t service_registry_get_instance(void);
 extern uint32_t service_registry_lookup(void *reg, uint32_t svc_id);
@@ -226,6 +235,52 @@ static struct {
     uint32_t msc_writes;
     uint32_t cdc_cmds;
 } g_u;
+
+/* ===== Independent USB REALOS Task & Single-Owner Mailbox =====
+ * Task separation invariant:
+ *   - USB task (g_usb_tid) exclusively owns F_USB20HDC MMIO (0x68000000),
+ *     enumeration, MSC BOT/SCSI, and zero-Lua CDC commands (!help/!info/!diag/!mode).
+ *   - UI task (k10d_ui_get_tid()) exclusively owns LVGL, display, and lua_State *L.
+ *   - Cross-task mode switches (UI -> USB) go through g_usb_ext_mode_req.
+ *   - Lua REPL / SDFS commands (USB -> UI) go through g_rpc with dis_dsp/ena_dsp
+ *     state transitions and a bounded 5s timeout so a wedged UI never hangs USB.
+ */
+#define K10D_USB_STACK_BYTES 16384u
+
+static volatile int      g_usb_tid = 0;
+static uint32_t         *g_usb_stack_base = NULL;
+static k10d_usb_mode_t   g_usb_initial_mode = K10D_USB_MODE_CDC;
+static volatile uint8_t  g_usb_ext_mode_req = 0u; /* 0=none, 1=OFF, 2=CDC, 3=MSC */
+static char              g_usb_diag_buf[3072];
+
+typedef enum {
+    USB_RPC_IDLE    = 0,
+    USB_RPC_PENDING = 1,
+    USB_RPC_BUSY    = 2,
+    USB_RPC_DONE    = 3,
+} usb_rpc_state_t;
+
+typedef enum {
+    USB_RPC_KIND_LINE = 1,
+    USB_RPC_KIND_PUT  = 2,
+} usb_rpc_kind_t;
+
+static struct {
+    volatile uint32_t state;
+    uint32_t          kind;
+    uint8_t           abandoned;
+    char              line[512];
+    char              put_path[64];
+    uint8_t          *put_buf;
+    uint32_t          put_total;
+    char              reply[8192];
+    uint32_t          reply_len;
+} g_rpc;
+
+static int usb_on_owner_task(void)
+{
+    return (g_usb_tid <= 0) || (call_kernel_with_zero_arg() == g_usb_tid);
+}
 
 /* ===== Low-Level Fujitsu F_USB20HDC FIFO & Endpoint Helpers ===== */
 
@@ -907,6 +962,21 @@ static void cdc_flush_tx(void)
 void k10d_usb_cdc_write(const char *data, size_t len)
 {
     if (!data || len == 0u) return;
+    if (!usb_on_owner_task()) {
+        /* UI task servicing an active USB->UI RPC writes strictly into g_rpc.reply;
+         * it must NEVER touch F_USB20HDC MMIO (0x68000000). */
+        if (g_rpc.state == USB_RPC_BUSY) {
+            uint32_t cap = (uint32_t)sizeof(g_rpc.reply) - 1u;
+            if (g_rpc.reply_len < cap) {
+                uint32_t avail = cap - g_rpc.reply_len;
+                uint32_t take = (len < avail) ? (uint32_t)len : avail;
+                memcpy(g_rpc.reply + g_rpc.reply_len, data, take);
+                g_rpc.reply_len += take;
+                g_rpc.reply[g_rpc.reply_len] = '\0';
+            }
+        }
+        return;
+    }
     while (len > 0u) {
         size_t space = sizeof(g_u.cdc_tx_buf) - 1u - g_u.cdc_tx_len;
         if (space == 0u) {
@@ -1072,14 +1142,15 @@ static void cdc_cmd_reload(lua_State *L)
     lua_pop(L, 3);
 }
 
-static void cdc_finish_put(lua_State *L)
+static void cdc_finish_put_on_ui(lua_State *L, const char *path,
+                                 const uint8_t *put_buf, uint32_t put_total)
 {
     int ok = 0;
-    if (L && g_u.cdc_put_buf) {
+    if (L && put_buf && path && *path != '\0') {
         lua_getglobal(L, "cam");
         lua_getfield(L, -1, "write_sd_file");
-        lua_pushstring(L, g_u.cdc_put_path);
-        lua_pushlstring(L, (const char *)g_u.cdc_put_buf, g_u.cdc_put_total);
+        lua_pushstring(L, path);
+        lua_pushlstring(L, (const char *)put_buf, put_total);
         if (lua_pcall(L, 2, 1, 0) == LUA_OK) {
             ok = lua_toboolean(L, -1);
         }
@@ -1088,11 +1159,9 @@ static void cdc_finish_put(lua_State *L)
     char buf[128];
     int n = ok
         ? snprintf(buf, sizeof(buf), "OK: wrote %u B -> %s\r\n",
-                   (unsigned)g_u.cdc_put_total, g_u.cdc_put_path)
-        : snprintf(buf, sizeof(buf), "ERR: write failed -> %s\r\n", g_u.cdc_put_path);
-    cdc_put_abort();
+                   (unsigned)put_total, path ? path : "")
+        : snprintf(buf, sizeof(buf), "ERR: write failed -> %s\r\n", path ? path : "");
     if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
-    cdc_flush_tx();
 }
 
 static int l_usb_cdc_print(lua_State *L)
@@ -1109,48 +1178,14 @@ static int l_usb_cdc_print(lua_State *L)
     return 0;
 }
 
-static void cdc_exec_line(lua_State *L, const char *line)
+/* Executes Lua-backed CDC commands exclusively on the UI task (single owner of lua_State *L). */
+static void cdc_exec_lua_line_on_ui(lua_State *L, const char *line)
 {
-    g_u.cdc_cmds++;
-    while (*line == ' ' || *line == '\t') line++;
-    if (*line == '\0') {
-        k10d_usb_cdc_write("lua> ", 5u);
-        cdc_flush_tx();
-        return;
-    }
-    if (strcmp(line, "!help") == 0) {
-        static const char k_help[] =
-            "K10D PentH4X USB CDC-ACM Commands:\r\n"
-            "  !info                 Device/SD/USB counters\r\n"
-            "  !mem                  Live Lua/Heap/RTOS SDRAM pool telemetry\r\n"
-            "  !ls [dir]             List SD directory (default C:\\)\r\n"
-            "  !cat <path>           Read SD file\r\n"
-            "  !put <path> <bytes>   Upload raw bytes to SD file\r\n"
-            "  !run <path>           Execute Lua script from SD\r\n"
-            "  !reload               Hot-reload MENU.LUA or ROM UI\r\n"
-            "  !mode <cdc|msc>       Switch USB class live\r\n"
-            "  =<expr> | <lua>       Evaluate Lua 5.4 live\r\n";
-        k10d_usb_cdc_write(k_help, sizeof(k_help) - 1u);
-        cdc_flush_tx();
-        return;
-    }
-    if (strcmp(line, "!info") == 0) {
-        char buf[192];
-        int n = snprintf(buf, sizeof(buf),
-                         "PENTAX K10D PentH4X | USB=CDC-ACM | SD=%u sectors (%u MB) | rx=%u tx=%u cmds=%u\r\n",
-                         (unsigned)usb_sd_sector_count(),
-                         (unsigned)(usb_sd_sector_count() / 2048u),
-                         (unsigned)g_u.rx_pkts, (unsigned)g_u.tx_pkts, (unsigned)g_u.cdc_cmds);
-        if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
-        cdc_flush_tx();
+    if (!L) {
+        k10d_usb_cdc_write("ERR: Lua state not ready\r\n", 26u);
         return;
     }
     if (strcmp(line, "!mem") == 0) {
-        if (!L) {
-            k10d_usb_cdc_write("ERR: Lua state not ready\r\n", 26u);
-            cdc_flush_tx();
-            return;
-        }
         lua_getglobal(L, "cam");
         lua_getfield(L, -1, "mem_info");
         if (lua_pcall(L, 0, 1, 0) == LUA_OK && lua_istable(L, -1)) {
@@ -1174,32 +1209,260 @@ static void cdc_exec_line(lua_State *L, const char *line)
             k10d_usb_cdc_write("ERR: cam.mem_info failed\r\n", 26u);
         }
         lua_pop(L, 2);
-        cdc_flush_tx();
         return;
     }
     if (strcmp(line, "!ls") == 0 || strncmp(line, "!ls ", 4) == 0) {
         const char *arg = (line[3] == ' ') ? line + 4 : "C:\\";
         while (*arg == ' ') arg++;
         cdc_cmd_ls(L, arg);
-        cdc_flush_tx();
         return;
     }
     if (strncmp(line, "!cat ", 5) == 0) {
         const char *arg = line + 5;
         while (*arg == ' ') arg++;
         cdc_cmd_cat(L, arg);
-        cdc_flush_tx();
         return;
     }
     if (strncmp(line, "!run ", 5) == 0) {
         const char *arg = line + 5;
         while (*arg == ' ') arg++;
         cdc_cmd_run(L, arg);
-        cdc_flush_tx();
         return;
     }
     if (strcmp(line, "!reload") == 0) {
         cdc_cmd_reload(L);
+        return;
+    }
+
+    /* Temporarily route global print() to USB CDC output */
+    lua_getglobal(L, "print");
+    int saved_print_idx = lua_gettop(L);
+    lua_pushcfunction(L, l_usb_cdc_print);
+    lua_setglobal(L, "print");
+
+    /* Support '=expr' expression shorthand as well as arbitrary Lua chunks */
+    char expr_buf[544];
+    const char *chunk = line;
+    if (line[0] == '=') {
+        snprintf(expr_buf, sizeof(expr_buf), "return %s", line + 1);
+        chunk = expr_buf;
+    }
+
+    int top_before = lua_gettop(L);
+    uint32_t reply_before = g_rpc.reply_len;
+    int rc = luaL_loadbuffer(L, chunk, strlen(chunk), "=usb_repl");
+    if (rc == LUA_OK) {
+        rc = k10d_lua_pcall_guarded(L, 0, LUA_MULTRET, 150000);
+    }
+    if (rc != LUA_OK) {
+        const char *err = lua_tostring(L, -1);
+        k10d_usb_cdc_write("ERR: ", 5u);
+        if (err) k10d_usb_cdc_write(err, strlen(err));
+        k10d_usb_cdc_write("\r\n", 2u);
+        lua_pop(L, 1);
+    } else {
+        int nret = lua_gettop(L) - top_before;
+        if (nret > 0) {
+            for (int i = 1; i <= nret; i++) {
+                size_t slen = 0;
+                const char *s = luaL_tolstring(L, top_before + i, &slen);
+                if (i > 1) k10d_usb_cdc_write("\t", 1u);
+                if (s && slen > 0u) k10d_usb_cdc_write(s, slen);
+                lua_pop(L, 1);
+            }
+            k10d_usb_cdc_write("\r\n", 2u);
+            lua_settop(L, top_before);
+        } else if (g_rpc.reply_len == reply_before && g_u.cdc_tx_len == 0u) {
+            k10d_usb_cdc_write("OK\r\n", 4u);
+        }
+    }
+
+    /* Restore original print() */
+    lua_pushvalue(L, saved_print_idx);
+    lua_setglobal(L, "print");
+    lua_settop(L, saved_print_idx - 1);
+}
+
+static void usb_reap_abandoned_rpc(void)
+{
+    uint8_t *old_put = NULL;
+    __trap_call_kernel_service_at_0x1000d3ce();
+    if (g_rpc.state == USB_RPC_DONE && g_rpc.abandoned) {
+        old_put = g_rpc.put_buf;
+        g_rpc.put_buf = NULL;
+        g_rpc.put_total = 0u;
+        g_rpc.abandoned = 0u;
+        g_rpc.reply_len = 0u;
+        g_rpc.state = USB_RPC_IDLE;
+    }
+    __trap_call_kernel_service_at_0x1000d3e8();
+    if (old_put) free(old_put);
+}
+
+/* Post a synchronous request to the UI task mailbox with a bounded 8s timeout.
+ * If the UI task is hung, panicking, or still busy, returns an explicit error
+ * without hanging the USB task (!info, !diag, !mode msc stay 100% live). */
+static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
+                                const char *put_path, uint8_t *put_buf, uint32_t put_total)
+{
+    usb_reap_abandoned_rpc();
+
+    if (!k10d_ui_is_running()) {
+        if (put_buf) free(put_buf);
+        char msg[144];
+        int n = snprintf(msg, sizeof(msg),
+                         "ERR: UI not ready (stage=%s) -- !info, !diag, !mode msc work\r\n",
+                         k10d_ui_stage_name());
+        if (n > 0) k10d_usb_cdc_write(msg, (size_t)n);
+        cdc_flush_tx();
+        return;
+    }
+
+    __trap_call_kernel_service_at_0x1000d3ce();
+    if (g_rpc.state != USB_RPC_IDLE) {
+        __trap_call_kernel_service_at_0x1000d3e8();
+        if (put_buf) free(put_buf);
+        char msg[128];
+        int n = snprintf(msg, sizeof(msg),
+                         "ERR: UI task busy (stage=%s) -- !info, !diag, !mode msc work\r\n",
+                         k10d_ui_stage_name());
+        if (n > 0) k10d_usb_cdc_write(msg, (size_t)n);
+        cdc_flush_tx();
+        return;
+    }
+    g_rpc.kind = (uint32_t)kind;
+    g_rpc.abandoned = 0u;
+    g_rpc.reply_len = 0u;
+    g_rpc.reply[0] = '\0';
+    if (kind == USB_RPC_KIND_LINE) {
+        size_t l = line ? strlen(line) : 0u;
+        if (l >= sizeof(g_rpc.line)) l = sizeof(g_rpc.line) - 1u;
+        if (l > 0u) memcpy(g_rpc.line, line, l);
+        g_rpc.line[l] = '\0';
+        g_rpc.put_buf = NULL;
+        g_rpc.put_total = 0u;
+    } else {
+        size_t pl = put_path ? strlen(put_path) : 0u;
+        if (pl >= sizeof(g_rpc.put_path)) pl = sizeof(g_rpc.put_path) - 1u;
+        if (pl > 0u) memcpy(g_rpc.put_path, put_path, pl);
+        g_rpc.put_path[pl] = '\0';
+        g_rpc.put_buf = put_buf;
+        g_rpc.put_total = put_total;
+    }
+    g_rpc.state = USB_RPC_PENDING;
+    __trap_call_kernel_service_at_0x1000d3e8();
+
+    for (uint32_t ms = 0u; ms < 8000u; ms += 5u) {
+        if (g_rpc.state == USB_RPC_DONE) break;
+        if (k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(5u);
+        }
+    }
+
+    uint8_t *free_put = NULL;
+    int got_done = 0;
+    uint32_t rlen = 0u;
+    __trap_call_kernel_service_at_0x1000d3ce();
+    if (g_rpc.state == USB_RPC_DONE) {
+        got_done = 1;
+        rlen = g_rpc.reply_len;
+        free_put = g_rpc.put_buf;
+        g_rpc.put_buf = NULL;
+        g_rpc.put_total = 0u;
+    } else if (g_rpc.state == USB_RPC_PENDING) {
+        /* UI task never picked up the request (e.g. wedged in display init or panicked) */
+        free_put = g_rpc.put_buf;
+        g_rpc.put_buf = NULL;
+        g_rpc.put_total = 0u;
+        g_rpc.state = USB_RPC_IDLE;
+    } else {
+        /* UI task is mid-execution; leave state=BUSY so UI finishes cleanly without UAF */
+        g_rpc.abandoned = 1u;
+    }
+    __trap_call_kernel_service_at_0x1000d3e8();
+
+    if (got_done) {
+        if (rlen > 0u) {
+            k10d_usb_cdc_write(g_rpc.reply, rlen);
+        }
+        __trap_call_kernel_service_at_0x1000d3ce();
+        g_rpc.reply_len = 0u;
+        g_rpc.state = USB_RPC_IDLE;
+        __trap_call_kernel_service_at_0x1000d3e8();
+        if (free_put) free(free_put);
+        cdc_flush_tx();
+    } else {
+        if (free_put) free(free_put);
+        char msg[144];
+        int n = snprintf(msg, sizeof(msg),
+                         "ERR: UI task unresponsive (stage=%s) -- !info, !diag, !mode msc work\r\n",
+                         k10d_ui_stage_name());
+        if (n > 0) k10d_usb_cdc_write(msg, (size_t)n);
+        cdc_flush_tx();
+    }
+}
+
+void k10d_usb_service_ui_rpc(void *lua_state)
+{
+    __trap_call_kernel_service_at_0x1000d3ce();
+    if (g_rpc.state != USB_RPC_PENDING) {
+        __trap_call_kernel_service_at_0x1000d3e8();
+        return;
+    }
+    g_rpc.state = USB_RPC_BUSY;
+    __trap_call_kernel_service_at_0x1000d3e8();
+
+    lua_State *L = (lua_State *)lua_state;
+    if (g_rpc.kind == USB_RPC_KIND_LINE) {
+        cdc_exec_lua_line_on_ui(L, g_rpc.line);
+    } else if (g_rpc.kind == USB_RPC_KIND_PUT) {
+        cdc_finish_put_on_ui(L, g_rpc.put_path, g_rpc.put_buf, g_rpc.put_total);
+    }
+
+    __trap_call_kernel_service_at_0x1000d3ce();
+    g_rpc.state = USB_RPC_DONE;
+    __trap_call_kernel_service_at_0x1000d3e8();
+}
+
+static void cdc_exec_line(lua_State *L, const char *line)
+{
+    g_u.cdc_cmds++;
+    while (*line == ' ' || *line == '\t') line++;
+    if (*line == '\0') {
+        k10d_usb_cdc_write("lua> ", 5u);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!help") == 0) {
+        static const char k_help[] =
+            "K10D PentH4X USB CDC-ACM Commands:\r\n"
+            "  !info                 Device/SD/USB/task counters (no UI)\r\n"
+            "  !diag                 Lock-free HW/MMIO/ICR diag (no UI)\r\n"
+            "  !mode <cdc|msc>       Switch USB class live (no UI)\r\n"
+            "  !mem                  Lua/Heap/RTOS pool telemetry\r\n"
+            "  !ls [dir] | !cat <p>  List or read SD files\r\n"
+            "  !put <path> <bytes>   Upload raw bytes to SD\r\n"
+            "  !run <p> | !reload    Run SD Lua or hot-reload UI\r\n"
+            "  =<expr> | <lua>       Evaluate Lua 5.4 live\r\n";
+        k10d_usb_cdc_write(k_help, sizeof(k_help) - 1u);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!info") == 0) {
+        char buf[224];
+        int n = snprintf(buf, sizeof(buf),
+                         "PENTAX K10D PentH4X | USB=CDC-ACM | SD=%u sectors (%u MB) | rx=%u tx=%u cmds=%u | usb_tid=%d ui_tid=%d ui_stage=%s\r\n",
+                         (unsigned)usb_sd_sector_count(),
+                         (unsigned)(usb_sd_sector_count() / 2048u),
+                         (unsigned)g_u.rx_pkts, (unsigned)g_u.tx_pkts, (unsigned)g_u.cdc_cmds,
+                         g_usb_tid, k10d_ui_get_tid(), k10d_ui_stage_name());
+        if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!diag") == 0) {
+        size_t n = k10d_format_lockfree_diag(g_usb_diag_buf, sizeof(g_usb_diag_buf));
+        if (n > 0u) k10d_usb_cdc_write(g_usb_diag_buf, n);
         cdc_flush_tx();
         return;
     }
@@ -1257,60 +1520,16 @@ static void cdc_exec_line(lua_State *L, const char *line)
         cdc_flush_tx();
         return;
     }
-    if (!L) {
-        k10d_usb_cdc_write("ERR: Lua state not ready\r\n", 26u);
-        cdc_flush_tx();
-        return;
-    }
 
-    /* Temporarily route global print() to USB CDC output */
-    lua_getglobal(L, "print");
-    int saved_print_idx = lua_gettop(L);
-    lua_pushcfunction(L, l_usb_cdc_print);
-    lua_setglobal(L, "print");
-
-    /* Support '=expr' expression shorthand as well as arbitrary Lua chunks */
-    char expr_buf[544];
-    const char *chunk = line;
-    if (line[0] == '=') {
-        snprintf(expr_buf, sizeof(expr_buf), "return %s", line + 1);
-        chunk = expr_buf;
-    }
-
-    int top_before = lua_gettop(L);
-    int rc = luaL_loadbuffer(L, chunk, strlen(chunk), "=usb_repl");
-    if (rc == LUA_OK) {
-        rc = k10d_lua_pcall_guarded(L, 0, LUA_MULTRET, 150000);
-    }
-    if (rc != LUA_OK) {
-        const char *err = lua_tostring(L, -1);
-        k10d_usb_cdc_write("ERR: ", 5u);
-        if (err) k10d_usb_cdc_write(err, strlen(err));
-        k10d_usb_cdc_write("\r\n", 2u);
-        lua_pop(L, 1);
+    /* All Lua/SDFS-backed commands (!mem, !ls, !cat, !run, !reload, =expr, <lua>):
+     * if running in the dedicated USB task, forward safely via mailbox to the UI task;
+     * otherwise (legacy/direct call with non-NULL L) run inline. */
+    if (g_usb_tid > 0) {
+        usb_dispatch_ui_rpc(USB_RPC_KIND_LINE, line, NULL, NULL, 0u);
     } else {
-        int nret = lua_gettop(L) - top_before;
-        if (nret > 0) {
-            for (int i = 1; i <= nret; i++) {
-                size_t slen = 0;
-                const char *s = luaL_tolstring(L, top_before + i, &slen);
-                if (i > 1) k10d_usb_cdc_write("\t", 1u);
-                if (s && slen > 0u) k10d_usb_cdc_write(s, slen);
-                lua_pop(L, 1);
-            }
-            k10d_usb_cdc_write("\r\n", 2u);
-            lua_settop(L, top_before);
-        } else if (g_u.cdc_tx_len == 0u) {
-            k10d_usb_cdc_write("OK\r\n", 4u);
-        }
+        cdc_exec_lua_line_on_ui(L, line);
+        cdc_flush_tx();
     }
-
-    /* Restore original print() */
-    lua_pushvalue(L, saved_print_idx);
-    lua_setglobal(L, "print");
-    lua_settop(L, saved_print_idx - 1);
-
-    cdc_flush_tx();
 }
 
 static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
@@ -1325,7 +1544,22 @@ static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
             g_u.cdc_put_last_ms = k10d_uptime_ms_low();
             i += take;
             if (g_u.cdc_put_got >= g_u.cdc_put_total) {
-                cdc_finish_put(L);
+                uint8_t *pbuf = g_u.cdc_put_buf;
+                uint32_t ptot = g_u.cdc_put_total;
+                char ppath[64];
+                memcpy(ppath, g_u.cdc_put_path, sizeof(ppath));
+                /* Transfer ownership of pbuf out of g_u before dispatch */
+                g_u.cdc_put_buf = NULL;
+                g_u.cdc_put_active = 0u;
+                g_u.cdc_put_total = 0u;
+                g_u.cdc_put_got = 0u;
+                if (g_usb_tid > 0) {
+                    usb_dispatch_ui_rpc(USB_RPC_KIND_PUT, NULL, ppath, pbuf, ptot);
+                } else {
+                    cdc_finish_put_on_ui(L, ppath, pbuf, ptot);
+                    if (pbuf) free(pbuf);
+                    cdc_flush_tx();
+                }
             }
             continue;
         }
@@ -1343,6 +1577,19 @@ static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
 }
 
 /* ===== Public API ===== */
+
+static void usb_apply_mode_internal(k10d_usb_mode_t mode)
+{
+    cdc_put_abort();
+    usb_hdc_disconnect();
+    g_u.mode = mode;
+    g_u.cdc_rx_pos = 0;
+    g_u.cdc_tx_len = 0;
+    g_u.cdc_pending_mode_switch = 0;
+    if (mode != K10D_USB_MODE_OFF) {
+        usb_hdc_connect();
+    }
+}
 
 void k10d_usb_init(k10d_usb_mode_t initial_mode)
 {
@@ -1366,19 +1613,90 @@ void k10d_usb_init(k10d_usb_mode_t initial_mode)
     g_u.cdc_line_coding[4] = 0x00; /* 1 stop bit */
     g_u.cdc_line_coding[5] = 0x00; /* No parity */
     g_u.cdc_line_coding[6] = 0x08; /* 8 data bits */
-    k10d_usb_set_mode(initial_mode);
+    usb_apply_mode_internal(initial_mode);
 }
 
 void k10d_usb_set_mode(k10d_usb_mode_t mode)
 {
-    cdc_put_abort();
-    usb_hdc_disconnect();
-    g_u.mode = mode;
-    g_u.cdc_rx_pos = 0;
-    g_u.cdc_tx_len = 0;
-    g_u.cdc_pending_mode_switch = 0;
-    if (mode != K10D_USB_MODE_OFF) {
-        usb_hdc_connect();
+    if (usb_on_owner_task()) {
+        usb_apply_mode_internal(mode);
+        return;
+    }
+    /* Cross-task request (e.g. UI menu or power-off): hand off to USB owner task
+     * so ONLY g_usb_tid ever writes F_USB20HDC MMIO (0x68000000). */
+    g_usb_ext_mode_req = (uint8_t)((unsigned)mode + 1u);
+    if (k10d_rtos_dispatch_legal()) {
+        for (uint32_t ms = 0u; ms < 200u && g_usb_ext_mode_req != 0u; ms += 2u) {
+            check_kernel_call_success_10459fea(2u);
+        }
+    }
+}
+
+int k10d_usb_get_tid(void)
+{
+    return (int)g_usb_tid;
+}
+
+uint32_t k10d_usb_get_stack_used(int *watermark_ok)
+{
+    if (watermark_ok) {
+        *watermark_ok = (g_usb_stack_base && *g_usb_stack_base == 0x5aa55aa5u) ? 1 : 0;
+    }
+    if (!g_usb_stack_base) return 0u;
+    const uint32_t words = K10D_USB_STACK_BYTES >> 2;
+    uint32_t first_used = words;
+    for (uint32_t i = 0u; i < words; i++) {
+        if (g_usb_stack_base[i] != 0x5aa55aa5u) {
+            first_used = i;
+            break;
+        }
+    }
+    return (words - first_used) << 2;
+}
+
+static void k10d_usb_task_entry(uint32_t exinf)
+{
+    (void)exinf;
+    k10d_usb_init(g_usb_initial_mode);
+    for (;;) {
+        check_kernel_call_success_10459fea(5u);
+        k10d_usb_poll(NULL);
+    }
+}
+
+void k10d_usb_start_task(k10d_usb_mode_t initial_mode)
+{
+    if (g_usb_tid > 0) return;
+    g_usb_initial_mode = initial_mode;
+    memset(&g_rpc, 0, sizeof(g_rpc));
+
+    uint32_t *stk = (uint32_t *)heap_alloc((void *)(uintptr_t)K10D_USB_STACK_BYTES);
+    if (!stk) return;
+    for (uint32_t i = 0u; i < (K10D_USB_STACK_BYTES >> 2); i++) {
+        stk[i] = 0x5aa55aa5u;
+    }
+    g_usb_stack_base = stk;
+
+    struct {
+        uint32_t attr;
+        uint32_t exinf;
+        uint32_t task_fn;
+        uint32_t prio_hi16;
+        uint32_t stksz;
+        uint32_t stk;
+    } tcb;
+
+    tcb.attr      = 0u;
+    tcb.exinf     = 0u;
+    tcb.task_fn   = (uint32_t)(uintptr_t)k10d_usb_task_entry;
+    tcb.prio_hi16 = 19u << 16; /* Matches stock usb_device_task (0x13): below CPUCOM (7/8), strictly above UI (24) so a wedged UI can never starve USB */
+    tcb.stksz     = K10D_USB_STACK_BYTES;
+    tcb.stk       = (uint32_t)(uintptr_t)stk;
+
+    int tid = __trap_allocate_kernel_task_slot_1000dac0(&tcb.attr);
+    if (tid > 0) {
+        g_usb_tid = tid;
+        __trap_check_task_state_transition((int)(short)tid, 0u);
     }
 }
 
@@ -1408,10 +1726,19 @@ void k10d_usb_get_stats(uint32_t *rx_pkts, uint32_t *tx_pkts,
     if (cdc_cmds)   *cdc_cmds   = g_u.cdc_cmds;
 }
 
-/* Task-context-only poller (invoked exclusively from k10d_lua_ui_task_entry).
- * Do NOT call from a USB ISR; usb_wait_in_ready still guards dly_tsk defensively. */
+/* Task-context-only poller (invoked exclusively from k10d_usb_task_entry).
+ * Do NOT call from a USB ISR or from the UI task; usb_wait_in_ready still guards dly_tsk defensively. */
 void k10d_usb_poll(void *lua_state)
 {
+    /* Apply any cross-task mode-switch request first (even while currently OFF!) */
+    uint8_t ext_req = g_usb_ext_mode_req;
+    if (ext_req != 0u) {
+        g_usb_ext_mode_req = 0u;
+        usb_apply_mode_internal((k10d_usb_mode_t)(ext_req - 1u));
+    }
+
+    usb_reap_abandoned_rpc();
+
     if (g_u.mode == K10D_USB_MODE_OFF) return;
 
     /* Auto-abort a stalled !put upload if USB cable was yanked mid-transfer (10s timeout) */
@@ -1498,7 +1825,7 @@ void k10d_usb_poll(void *lua_state)
         if (g_u.cdc_pending_mode_switch) {
             k10d_usb_mode_t nxt = g_u.cdc_next_mode;
             g_u.cdc_pending_mode_switch = 0;
-            k10d_usb_set_mode(nxt);
+            usb_apply_mode_internal(nxt);
             break;
         }
 
