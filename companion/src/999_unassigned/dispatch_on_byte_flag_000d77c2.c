@@ -8,7 +8,7 @@
  *   the value is 0, it calls me_read_3c00b_2, modifies several global flags
  *   (clearing/setting bits in DAT_0003c00c, DAT_0000000b, DAT_00000424, DAT_00000404,
  *   DAT_00000004), and calls write_masked_field_and_call_two_routines and
- *   check_flag_and_call_helper_000e7944. If the value is 1, it calls me_read_3c00b_1. If the
+ *   pa_fn_0e7944. If the value is 1, it calls me_read_3c00b_1. If the
  *   value is 2, it sets bit 6 of DAT_0003c00c and calls
  *   write_masked_field_and_call_two_routines. The specific roles of the globals and callees
  *   are not determinable from the provided context.
@@ -35,7 +35,7 @@ void dispatch_on_byte_flag_000d77c2(void)
     BITS8(0x404).b3 = 1;
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0xf7;
-    check_flag_and_call_helper_000e7944();
+    pa_check_bit6_and_call_helper();
   }
   else if (IO8(0x3c3f8) == '\x01') {
     me_read_3c00b_1();

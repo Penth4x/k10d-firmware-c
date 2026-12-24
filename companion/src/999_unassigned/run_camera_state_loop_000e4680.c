@@ -7,11 +7,11 @@
  *   The function initializes several state flags in DAT_0003c0xx and DAT_0000000x, then
  *   enters a do-while loop that never terminates. Inside the loop, it branches on
  *   DAT_0003c392 (values 1 or 4) to select between two sequences of handler calls (e.g.,
- *   update_low_address_byte_state, update_status_flags_000e62f4,
+ *   update_low_address_byte_state, pa_set_3c066_b4_1,
  *   check_and_run_shutdown_sequence). It updates counters like _DAT_0003f54c and calls
  *   increment_state_counters at the end of each iteration. The function returns early (with
  *   0 or 1) if specific exit conditions are met via wait_for_status_bit_7 or
- *   return_zero_stub_000e65e0, clearing the flag in DAT_0003c020 before returning.
+ *   pa_fn_0e65e0, clearing the flag in DAT_0003c020 before returning.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -44,10 +44,10 @@ uint16_t run_camera_state_loop_000e4680(void)
   BITS8(0x3c02b).b7 = 0;
   BITS8(0xd).b0 = 1;
   busy_wait_on_mode_flag(0x14);
-  infinite_loop_000e79ec();
+  pa_write_484_1();
   if ((((BITS8(0x3c00b).b6 == 0)) && ((BITS8(0x3c02f).b0 == 0))) && ((IO8(0x3c066) & 0x40) == 0)) {
     BITS8(0x3c067).b4 = 0;
-    update_status_flag_bits_000e7ade();
+    pa_set_3c32c_b1_2();
     if (((BITS8(0x3f3e1).b7 == 0)) && ((IO8(0x3c066) & 1) != 0)) {
       configure_and_wait_status_flags();
       conditional_call_sequence();
@@ -76,12 +76,12 @@ uint16_t run_camera_state_loop_000e4680(void)
     if (((IO8(0x3c392) == '\x01') || (IO8(0x3c392) == '\x04')) &&
        ((bVar1 = IO8(0x1), (bVar1 & 4) == 0 && ((IO8(0x3c066) & 1) != 0)))) {
       update_low_address_byte_state();
-      update_status_flags_000e62f4();
+      pa_set_3c066_b4_1();
       iVar2 = check_and_run_shutdown_sequence();
       if (iVar2 == 2) goto LAB_000e4992;
       configure_timer_channels();
       BITS8(0x3c02b).b7 = 1;
-      update_status_flag_bits_000e8302();
+      pa_set_3c086_b2();
       if ((IO8(0x3c025) & 0x3f) == 0x3f) {
         update_state_flags_and_dispatch();
       }
@@ -108,11 +108,11 @@ LAB_000e4992:
     }
     else {
       update_low_address_byte_state();
-      update_status_flags_000e62f4();
+      pa_set_3c066_b4_1();
       iVar2 = check_and_run_shutdown_sequence();
       if (iVar2 == 2) goto LAB_000e4992;
       configure_timer_channels();
-      update_status_flag_bits_000e8302();
+      pa_set_3c086_b2();
       process_pending_event_flags_000d6bf2();
       poll_keypad_until_release();
       update_two_counter_deltas();
@@ -141,9 +141,9 @@ LAB_000e4992:
         }
       }
       pa_set_3c022_b2();
-      iVar2 = return_zero_stub_000e65e0();
+      iVar2 = pa_return_zero();
       if (iVar2 != 0) goto LAB_000e4992;
-      FUN_000e8966();
+      pa_read_5();
       branch_on_two_flag_states();
       iVar2 = check_and_clear_status_bits();
       if ((iVar2 != 0) &&

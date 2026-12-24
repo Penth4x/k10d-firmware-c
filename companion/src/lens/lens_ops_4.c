@@ -55,7 +55,7 @@ void __attribute__((noinline, noipa)) lens_update_state_machine_flags(void)
               IO16(0x3c126) = 0x18;
             }
             else {
-              lens_handler_0e0edc();
+              lens_init_state_and_fill_buffer();
               IO16(0x3c126) = 0x1018;
               if ((BITS8(0x3f3f2).b1 == 0)) {
                 if ((BITS8(0x3c143).b6 != 0)) {

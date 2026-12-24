@@ -37,7 +37,7 @@ void dispatch_state_transition_000dfe8e(void)
           IO8(0xd) = bVar1 | 1;
         }
         busy_wait_on_mode_flag(0x14);
-        infinite_loop_000e79ec();
+        pa_write_484_1();
         IO8(0x3c023) = IO8(0x3c023) | 0x10;
       }
       lens_update_state_machine_flags();

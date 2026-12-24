@@ -44,7 +44,7 @@ signed char poll_keypad_with_retry(byte param_1,uint8_t param_2)
       bVar1 = IO8(0x0);
       IO8(0x0) = bVar1 & 0xf7;
       if ((param_1 & 0xf0) == 0x80) {
-        iVar4 = lens_fn_0e1d48(5);
+        iVar4 = lens_poll_flags_and_return_state(5);
       }
       if (iVar4 == 0) {
         wait_and_write_byte_000e0fec(param_1);

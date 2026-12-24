@@ -8,7 +8,7 @@
  *   bit 7 of DAT_0003c193 and resets DAT_0000013a, DAT_0000013c, and DAT_0000013e to fixed
  *   values. It masks DAT_0000000b with 0xfc and calls
  *   check_flag_and_call_subroutine_000f05d4 if the remaining value is negative. Finally, it
- *   clears DAT_0003c199 and calls check_flag_and_call_helper_000e7944.
+ *   clears DAT_0003c199 and calls pa_fn_0e7944.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -56,6 +56,6 @@ uint32_t clear_flag_and_reset_state(void)
     check_flag_and_call_subroutine_000f05d4();
   }
   IO8(0x3c199) = 0;
-  check_flag_and_call_helper_000e7944();
+  pa_check_bit6_and_call_helper();
   return uVar3;
 }

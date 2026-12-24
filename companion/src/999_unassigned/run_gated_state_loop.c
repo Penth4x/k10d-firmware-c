@@ -44,7 +44,7 @@ uint32_t run_gated_state_loop(void)
       dispatch_on_flag_bits_000f00ec(sStack_16);
       update_low_address_byte_state();
       configure_timer_channels();
-      update_status_flag_bits_000e8302();
+      pa_set_3c086_b2();
       update_two_counter_deltas();
       update_camera_state_flags();
       iVar3 = FUN_000efee0(uVar2);

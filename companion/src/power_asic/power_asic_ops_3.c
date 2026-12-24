@@ -79,7 +79,7 @@ uint32_t pa_write_401(void)
  * summary:
  *   The function checks several bit flags in DAT_0003c021, DAT_0003c07e, and DAT_0003c193
  *   to determine an execution path. It then enters a loop (up to 4 iterations) that calls
- *   dispatch_on_flag_bits_000e7846 and check_and_run_gated_sequence, while checking
+ *   pa_read_484 and check_and_run_gated_sequence, while checking
  *   DAT_0003c022 and DAT_0003c330 bits and calling test_and_clear_bit to test for a
  *   condition. It updates various DAT_0000xxxx and DAT_0003c0xx flags during the process
  *   and returns 1 if the final status check indicates a specific state.
@@ -97,7 +97,7 @@ uint32_t pa_set_0_b0(void)
   uVar5 = 0;
   if ((BITS8(0x3c193).b7 == 0)) {
     if ((((BITS8(0x3c021).b4 == 0)) && ((BITS8(0x3c07e).b5 != 0))) &&
-       (dispatch_on_flag_bits_000e7846(), (BITS8(0x3c021).b7 != 0))) {
+       (pa_read_484(), (BITS8(0x3c021).b7 != 0))) {
       if ((BITS8(0x3f50e).b1 == 0)) {
         bVar1 = IO8(0xd);
         IO8(0xd) = bVar1 | 1;
@@ -124,7 +124,7 @@ uint32_t pa_set_0_b0(void)
         sVar4 = sVar4 + -1;
         BITS8(0x48c).b6 = 1;
         BITS8(0x3c05d).b3 = 1;
-        dispatch_on_flag_bits_000e7846();
+        pa_read_484();
         IO8(0x481) = 0x91;
         standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
         (void)standby_rd;
@@ -216,9 +216,9 @@ uint32_t pa_set_0_b0(void)
  *   Polls DAT_0000048c for bit 7 to be set, repeating up to 4 times with a write to
  *   DAT_00000481.
  * summary:
- *   The function initializes a counter to 4 and calls dispatch_on_flag_bits_000e7846. It
+ *   The function initializes a counter to 4 and calls pa_read_484. It
  *   conditionally toggles bit 0 of DAT_0000000d based on bits in DAT_0003c021 and
- *   DAT_0003f50e. It then enters a loop that calls dispatch_on_flag_bits_000e7846, writes
+ *   DAT_0003f50e. It then enters a loop that calls pa_read_484, writes
  *   0x91 to DAT_00000481, and waits for bit 7 of DAT_0000048c to be set before clearing it.
  *   Finally, it resets several global variables (DAT_00000041, DAT_00000001, DAT_00000501)
  *   and sets DAT_00000401 to 0x8f.
@@ -231,7 +231,7 @@ uint32_t wait_for_status_bit_7(void)
   short sVar3;
   
   sVar3 = 4;
-  dispatch_on_flag_bits_000e7846();
+  pa_read_484();
   if ((BITS8(0x3c021).b7 != 0)) {
     if ((BITS8(0x3f50e).b1 == 0)) {
       bVar1 = IO8(0xd);
@@ -245,7 +245,7 @@ uint32_t wait_for_status_bit_7(void)
   BITS8(0x0).b0 = 0;
   BITS8(0x48c).b6 = 1;
   do {
-    dispatch_on_flag_bits_000e7846();
+    pa_read_484();
     sVar3 = sVar3 + -1;
     BITS8(0x48c).b6 = 1;
     IO8(0x481) = 0x91;
@@ -301,7 +301,7 @@ uint32_t pa_set_3c020_b5(void)
   initialize_status_flags_000c8950();
   check_and_run_state_transitions_000f0174();
   if (((BITS8(0x3c00b).b6 == 0)) && ((IO8(0x3c02f) & 1) == 0)) {
-    update_status_flag_bits_000e7ade();
+    pa_set_3c32c_b1_2();
     if (((BITS8(0x3f3e1).b7 == 0)) && ((IO8(0x3c066) & 1) != 0)) {
       configure_and_wait_status_flags();
       call_subroutine_with_arg_0x4e();
@@ -326,7 +326,7 @@ uint32_t pa_set_3c020_b5(void)
   if ((BITS8(0x3c067).b7 == 0)) {
     update_state_flags_and_dispatch();
   }
-  if (((IO8(0x3c02f) & 1) == 0) && (iVar2 = check_bit7_of_dat_0003c003(), iVar2 != 0)) {
+  if (((IO8(0x3c02f) & 1) == 0) && (iVar2 = pa_read_3c003(), iVar2 != 0)) {
     lens_set_3c130_b3();
     lens_set_flag_two_bits();
     FUN_000d9e2c();
@@ -340,7 +340,7 @@ uint32_t pa_set_3c020_b5(void)
       uVar3 = 1;
     }
     else {
-      dispatch_on_flag_bits_000e7846();
+      pa_read_484();
     }
   }
   IO8(0x3c020) = IO8(0x3c020) & 0xdf;
@@ -387,12 +387,12 @@ void pa_set_3c020_b6(void)
   do {
     update_low_address_byte_state();
     configure_timer_channels();
-    update_status_flag_bits_000e8302();
+    pa_set_3c086_b2();
     dispatch_on_flag_bit2();
-    update_status_flags_000e62f4();
+    pa_set_3c066_b4_1();
     update_two_counter_deltas();
     update_camera_state_flags();
-    iVar3 = FUN_000e62be();
+    iVar3 = pa_set_3c07e_b4();
     if ((iVar3 != 0) || (iVar3 = check_two_flag_bits_clear(), iVar3 != 0)) {
       if ((BITS8(0x3f55e).b4 != 0)) {
         FUN_000ddea0();
@@ -401,7 +401,7 @@ LAB_000e51c8:
       BITS8(0x3c020).b6 = 0;
       return;
     }
-    FUN_000e8966();
+    pa_read_5();
     branch_on_two_flag_states();
     check_and_run_gated_sequence();
     dispatch_state_transition_000dfe8e();
@@ -466,7 +466,7 @@ LAB_000e51c8:
     else if (IO16(0x3c024) == 0) {
       bVar1 = IO8(0x5);
       while ((bVar1 & 2) != 0) {
-        iVar3 = check_two_flag_conditions_000e6c7e();
+        iVar3 = pa_check_flag_bits_3c395();
         if (iVar3 == 1) {
           bVar1 = IO8(0xa);
           IO8(0xa) = bVar1 & 0x7f;
@@ -489,7 +489,7 @@ LAB_000e51c8:
     update_value_if_flags_set();
     process_pending_state_flags();
     call_if_flag_0x12_set();
-    FUN_000e68ca();
+    pa_set_f6_b7();
     iVar3 = poll_status_until_clear();
     if (iVar3 == 0) {
       run_event_dispatch_loop();

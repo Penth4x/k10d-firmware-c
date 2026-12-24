@@ -15,7 +15,7 @@ __interrupt void companion_interrupt_37(void)
     toggle_bit_and_call_two_routines(0);
     clear_two_flag_bits_and_call();
     if (BITS8(0x3c05d).b3) {
-      infinite_loop_000e7a46();
+      pa_write_484_2();
     }
     BITS8(0x3c321).b0 = 0;
   }

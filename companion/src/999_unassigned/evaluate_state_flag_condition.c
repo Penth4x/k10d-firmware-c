@@ -5,7 +5,7 @@
  *   result.
  * summary:
  *   The function reads numerous DAT_0003xxxx globals and calls
- *   check_two_flag_conditions_000e6c7e to determine a return value of 0, 1, or -1. It sets
+ *   pa_fn_0e6c7e to determine a return value of 0, 1, or -1. It sets
  *   bit 7 (0x80) of DAT_0003ce06 under specific conditions involving DAT_0003f283,
  *   DAT_0003c041, and DAT_0003c394. The logic combines bitwise tests on various state
  *   registers without any MMIO writes or complex data processing.
@@ -22,7 +22,7 @@ int evaluate_state_flag_condition(void)
   int iVar2;
   
   if (((((BITS8(0x3c021).b1 == 0)) && (((BITS8(0x3c391).b2 != 0) || ((BITS8(0x3c000).b3 != 0))))) &&
-      (((iVar2 = check_two_flag_conditions_000e6c7e(), iVar2 == 0 &&
+      (((iVar2 = pa_check_flag_bits_3c395(), iVar2 == 0 &&
         ((((IO8(0x3c390) == '\x01' && (IO8(0x3c392) != '\x01')) && (IO8(0x3c392) != '\x04')) ||
          (IO8(0x3c390) == '\x02')))) ||
        (((IO8(0x3c390) == '\0' && (bVar1 = IO8(0x5), (bVar1 & 4) == 0)) ||

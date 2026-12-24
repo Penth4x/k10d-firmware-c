@@ -25,7 +25,7 @@ void clear_bit_and_set_flag(void)
   bVar1 = IO8(0x503);
   IO8(0x503) = bVar1 | 0x10;
   if ((IO8(0x3c122) != '\0') && ((IO8(0x3c122) == '\b' || (IO8(0x3c122) == '\t')))) {
-    lens_handler_0e1798();
+    lens_clear_flags_and_reset_state();
     BITS8(0x3c143).b6 = 1;
   }
   return;

@@ -16,7 +16,7 @@ __interrupt void companion_interrupt_45(void)
   if ((int)IO8(0x3c072) <= (int)IO8(0x3c048) &&
       (int)IO8(0x3c073) <= (int)IO8(0x3c049) &&
       (int)IO8(0x3c074) <= (int)IO8(0x3c04a)) {
-    clear_status_flag_bits_000e63c2();
+    pa_set_3c32c_b1_1();
   }
   BITS8(0xf6).b6 = 0;
   BITS8(0xf6).b4 = 0;

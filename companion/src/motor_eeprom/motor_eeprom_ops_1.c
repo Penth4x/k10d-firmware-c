@@ -194,7 +194,7 @@ uint32_t poll_status_bit_and_loop(void)
           cVar3 = '\0';
         }
         IO8(0x3c21f) = cVar3 + '\x04';
-        FUN_000e8e52();
+        pa_write_3c00a();
         bVar1 = IO8(0x400);
         IO8(0x400) = bVar1 & 0xfe;
         bVar1 = IO8(0x40a);
@@ -486,7 +486,7 @@ uint32_t poll_keypad_until_release(void)
         IO8(0x3c219) = IO8(0x3c21f);
         if (IO8(0x3c21f) == 0xff) {
           clear_two_flag_bits_and_call_helpers();
-          dispatch_on_flag_bits_000e7846();
+          pa_read_484();
           bVar1 = IO8(0x481);
           IO8(0x481) = bVar1 & 0xef;
         }
@@ -572,7 +572,7 @@ void me_write_3c219_1(void)
   byte bVar2;
   
   if (IO8(0x3c219) == '\0') {
-    me_fn_0e9a62();
+    me_poll_status_and_read_3c218();
   }
   else if (IO8(0x3c219) == '\x01') {
     me_write_3c21e();
@@ -673,10 +673,10 @@ void dispatch_on_state_word(void)
     IO16(0x3c21e) = check_and_run_two_routines(IO16(0x3c21a),IO16(0x3c21e));
     break;
   case 0x15:
-    dispatch_state_machine_000e8c68();
+    pa_set_2_b0();
     break;
   case 0x16:
-    dispatch_on_state_value_000e8d7c();
+    pa_write_3c21e_1();
   }
   return;
 }
@@ -687,7 +687,7 @@ void dispatch_on_state_word(void)
  *   Branches on the value of DAT_0003c219 to call one of two handler routines.
  * summary:
  *   Checks the byte at DAT_0003c219. If it equals 0x1d, calls
- *   dispatch_mode_transition_000e8fc0. If it equals 0x1f, calls
+ *   pa_write_3c21e_4. If it equals 0x1f, calls
  *   lens_set_6_b6_1 and process_camera_state_flags_000c4a56, copies
  *   DAT_0003c520 to DAT_0003c21f, clears DAT_0003c21e, and calls FUN_000e9d46. No other
  *   values are handled.
@@ -696,7 +696,7 @@ void me_write_3c219_3(void)
 
 {
   if (IO8(0x3c219) == '\x1d') {
-    dispatch_mode_transition_000e8fc0();
+    pa_write_3c21e_4();
   }
   else if (IO8(0x3c219) == '\x1f') {
     lens_set_6_b6_1();
@@ -749,7 +749,7 @@ uint32_t me_write_3c219_4(void)
     poll_status_bit_sequence();
     if (IO8(0x3c21f) == '\0') {
       IO16(0x3c058) = 0;
-      FUN_000e786a();
+      pa_set_b_b3();
       IO8(0x3c022) = IO8(0x3c022) & 0xf7;
     }
     if (IO8(0x3c21f) == '\x01') {
@@ -759,7 +759,7 @@ uint32_t me_write_3c219_4(void)
       IO8(0x3c022) = IO8(0x3c022) & 0xf7;
     }
     if (IO8(0x3c21f) == '\x03') {
-      dispatch_on_flag_bits_000e7846();
+      pa_read_484();
       uVar1 = 0;
     }
   }
@@ -789,10 +789,10 @@ void __attribute__((noipa)) me_write_3c21e(void)
   return;
 }
 
-/* @k10d me_fn_0e9a62 @ 0x000e9a62
+/* @k10d me_poll_status_and_read_3c218 @ 0x000e9a62
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noipa)) me_fn_0e9a62(void)
+void __attribute__((noipa)) me_poll_status_and_read_3c218(void)
 
 {
   poll_status_bit_sequence();

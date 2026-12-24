@@ -7,10 +7,10 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d lens_handler_0e0edc @ 0x000e0edc
+/* @k10d lens_init_state_and_fill_buffer @ 0x000e0edc
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void lens_handler_0e0edc(void)
+void lens_init_state_and_fill_buffer(void)
 
 {
   lens_initialize_unknown_state();
@@ -186,7 +186,7 @@ void lens_dispatch_state_machine(void)
         IO8(0xd) = bVar1 | 1;
       }
       busy_wait_on_mode_flag(0x14);
-      infinite_loop_000e79ec();
+      pa_write_484_1();
       IO8(0x3c023) = IO8(0x3c023) | 0x80;
     }
     if ((IO16(0x3c126) & 0x80) == 0) {
@@ -621,7 +621,7 @@ void lens_set_503_b4(void)
     BITS8(0x503).b4 = 1;
   }
   if (IO8(0x3c122) != 0 && IO8(0x3c122) != 0x37) {
-    lens_handler_0e1798();
+    lens_clear_flags_and_reset_state();
   }
   companion_write_ps(IO32(0x3c014));
 }
@@ -667,10 +667,10 @@ void lens_set_state_flags_call(void)
   return;
 }
 
-/* @k10d lens_handler_0e1798 @ 0x000e1798
+/* @k10d lens_clear_flags_and_reset_state @ 0x000e1798
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void lens_handler_0e1798(void)
+void lens_clear_flags_and_reset_state(void)
 
 {
   clear_bit2_and_bit7_flags();

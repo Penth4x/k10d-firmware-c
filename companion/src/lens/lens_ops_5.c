@@ -396,7 +396,7 @@ signed char __attribute__((noipa)) lens_write_3c122_1(void)
   }
   if (IO8(0x3c122) != '\0') {
     IO8(0x3c122) = IO8(0x3c122) + ' ';
-    lens_handler_0e1798();
+    lens_clear_flags_and_reset_state();
   }
   return IO8(0x3c122);
 }
@@ -505,7 +505,7 @@ uint8_t __attribute__((noipa)) lens_write_3c122_2(uint32_t param_x0)
   return 8;
 }
 
-/* @k10d lens_fn_0e1d48 @ 0x000e1d48
+/* @k10d lens_poll_flags_and_return_state @ 0x000e1d48
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Polls two global flags in a loop and returns a state value (9) once both conditions are
@@ -517,7 +517,7 @@ uint8_t __attribute__((noipa)) lens_write_3c122_2(uint32_t param_x0)
  *   The specific hardware or logical meaning of these flags is not determinable from the
  *   pseudocode.
  * @end */
-uint8_t __attribute__((noipa)) lens_fn_0e1d48(uint32_t param_x0)
+uint8_t __attribute__((noipa)) lens_poll_flags_and_return_state(uint32_t param_x0)
 
 {
   store_scaled_value_and_flag(param_x0);   /* stock: r4 = param_x0, unchanged */
@@ -549,7 +549,7 @@ uint8_t __attribute__((noipa)) check_bit_and_set_flag(void)
   int iVar1;
   
   if ((BITS8(0x3c127).b7 != 0)) {
-    lens_fn_0e1dd8();
+    lens_empty_stub_1();
     set_two_byte_state_pair_000d5828();
     lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c100,0x20);
     iVar1 = lens_subtract_popcount(IO8(0x3c100) >> 3,2);
@@ -561,7 +561,7 @@ uint8_t __attribute__((noipa)) check_bit_and_set_flag(void)
   return IO8(0x3c122);
 }
 
-/* @k10d lens_fn_0e1dd8 @ 0x000e1dd8
+/* @k10d lens_empty_stub_1 @ 0x000e1dd8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns immediately with no side effects.
@@ -570,7 +570,7 @@ uint8_t __attribute__((noipa)) check_bit_and_set_flag(void)
  *   accesses, calls no other functions, and modifies no state. It is called from
  *   0x000e1d7c.
  * @end */
-void __attribute__((noipa)) lens_fn_0e1dd8(void)
+void __attribute__((noipa)) lens_empty_stub_1(void)
 
 {
   return;
@@ -584,7 +584,7 @@ void __attribute__((noipa)) lens_read_3c122(void)
   lens_set_ram_flags_counters();
   write_masked_field_and_call_two_routines(0x17, 0xf0);
   if (IO8(0x3c122) != 0) {
-    lens_handler_0e1798();
+    lens_clear_flags_and_reset_state();
   }
   companion_write_ps(IO32(0x3c014));
 }
@@ -618,7 +618,7 @@ uint8_t __attribute__((noipa)) check_key_enabled_and_dispatch(uint param_1)
     }
   }
   if (bVar1) {
-    lens_fn_0e2100();
+    lens_empty_stub_2();
     lens_set_0_b3_1(param_1 & 0xff);
     lens_set_503_b4();
   }
@@ -650,7 +650,7 @@ uint8_t __attribute__((noipa)) dispatch_key_event(uint param_1,uint32_t param_2)
     }
   }
   if (bVar2) {
-    lens_fn_0e2100();
+    lens_empty_stub_2();
     iVar1 = lens_set_0_b3_1(param_1 & 0xff);
     if (iVar1 == 0) {
       increment_counter_and_flag((uint8_t *)(param_2));
@@ -687,7 +687,7 @@ signed char __attribute__((noipa)) check_and_wait_for_byte(uint param_1,int para
     }
   }
   if (bVar1) {
-    lens_fn_0e2100();
+    lens_empty_stub_2();
     lens_set_0_b3_1(param_1 & 0xff);
     while ((param_3 != 0 && (IO8(0x3c122) == '\0'))) {
       increment_counter_and_flag((uint8_t *)(param_2));
@@ -725,7 +725,7 @@ uint8_t __attribute__((noipa)) check_key_and_dispatch(uint param_1,uint32_t para
     }
   }
   if (bVar2) {
-    lens_fn_0e2100();
+    lens_empty_stub_2();
     iVar1 = lens_set_0_b3_1(param_1 & 0xff);
     if (iVar1 == 0) {
       lens_set_0_b3_2(param_2);
@@ -762,7 +762,7 @@ signed char __attribute__((noipa)) transmit_bytes_if_enabled(uint param_1,volati
     }
   }
   if (bVar1) {
-    lens_fn_0e2100();
+    lens_empty_stub_2();
     lens_set_0_b3_1(param_1 & 0xff);
     while ((param_3 != 0 && (IO8(0x3c122) == '\0'))) {
       lens_set_0_b3_2(*param_2);
@@ -791,7 +791,7 @@ signed char __attribute__((noipa)) send_two_byte_and_word_sequence(uint8_t param
   short sVar1;
   
   if ((BITS8(0x3c127).b7 != 0)) {
-    lens_fn_0e2100();
+    lens_empty_stub_2();
     lens_set_0_b3_1(param_1);
     sVar1 = 2;
     do {
@@ -830,7 +830,7 @@ signed char __attribute__((noipa)) send_two_bytes_if_flag_set(uint8_t param_1,ui
   short sVar1;
   
   if ((BITS8(0x3c127).b7 != 0)) {
-    lens_fn_0e2100();
+    lens_empty_stub_2();
     lens_set_0_b3_1(param_1);
     sVar1 = 2;
     do {
@@ -851,7 +851,7 @@ signed char __attribute__((noipa)) send_two_bytes_if_flag_set(uint8_t param_1,ui
   return IO8(0x3c122);
 }
 
-/* @k10d lens_fn_0e2100 @ 0x000e2100
+/* @k10d lens_empty_stub_2 @ 0x000e2100
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns immediately with no side effects.
@@ -861,7 +861,7 @@ signed char __attribute__((noipa)) send_two_bytes_if_flag_set(uint8_t param_1,ui
  *   other functions in the 0x000e1e00-0x000e2100 range, but its role cannot be determined
  *   from the empty body alone.
  * @end */
-void __attribute__((noipa)) lens_fn_0e2100(void)
+void __attribute__((noipa)) lens_empty_stub_2(void)
 
 {
   return;

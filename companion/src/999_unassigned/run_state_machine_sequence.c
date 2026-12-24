@@ -60,7 +60,7 @@ short run_state_machine_sequence(void)
       bVar1 = IO8(0x5);
       while ((bVar1 & 2) == 0) {
         bVar1 = IO8(0x5);
-        if (((bVar1 & 4) != 0) || (iVar3 = check_two_flag_conditions_000e6c7e(), iVar3 == 1)) {
+        if (((bVar1 & 4) != 0) || (iVar3 = pa_check_flag_bits_3c395(), iVar3 == 1)) {
           bVar1 = IO8(0xa);
           IO8(0xa) = bVar1 & 0x7f;
           IO16(0x56) = 0;

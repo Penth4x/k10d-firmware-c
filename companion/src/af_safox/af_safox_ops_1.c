@@ -115,7 +115,7 @@ uint32_t af_safox_set_3cf09_b3(void)
  *   Clears bit 1 of a state word and conditionally invokes a series of state transition
  *   handlers.
  * summary:
- *   The function first calls check_flag_and_call_helper_000e7944 and clears bit 1 of
+ *   The function first calls pa_fn_0e7944 and clears bit 1 of
  *   DAT_0003ce06. It then checks bit 3 of DAT_0003cf0a; if clear, it performs further
  *   checks on DAT_0003cf09 and calls call_subroutine_with_arg_two and potentially
  *   call_subroutine_with_arg_4. It subsequently calls clear_bit3_and_halt with a modified
@@ -129,7 +129,7 @@ uint32_t __attribute__((noipa)) clear_bit_and_dispatch_state(void)
   undefined4 uVar1;
   
   uVar1 = 0;
-  check_flag_and_call_helper_000e7944();
+  pa_check_bit6_and_call_helper();
   BITS8(0x3ce06).b0 = 0;
   if ((IO16(0x3cf0a) & 8) == 0) {
     if (((IO8(0x3cf09) & 8) == 0) && (call_subroutine_with_arg_two(), (IO8(0x3cf09) & 0x30) == 0)) {

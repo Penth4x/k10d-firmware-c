@@ -38,7 +38,7 @@ uint write_nibble_to_ram_region(uint param_1)
   toggle_ram_flag_bit5();
   IO8(0x400) = (unsigned char)(IO8(0x400) & 0xf0);
   BITS8(0x0).b6 = 0;
-  pa_fn_0e33c4();
+  pa_delay_32_nops();
   v = (unsigned char)(IO8(0x0) & 0xf);
   BITS8(0x0).b6 = 1;
   IO8(0x400) = (unsigned char)(IO8(0x400) | 0xf);
@@ -258,7 +258,7 @@ void update_ram_byte_bits(uint param_1)
 void toggle_ram_flag_bit5(void)
 {
   BITS8(0x0).b5 = 0;
-  pa_fn_0e33c4();
+  pa_delay_32_nops();
   BITS8(0x0).b5 = 1;
 }
 
@@ -268,11 +268,11 @@ void toggle_ram_flag_bit5(void)
 void pa_set_0_b6(void)
 {
   BITS8(0x0).b6 = 0;
-  pa_fn_0e33c4();
+  pa_delay_32_nops();
   BITS8(0x0).b6 = 1;
 }
 
-/* @k10d pa_fn_0e33c4 @ 0x000e33c4
+/* @k10d pa_delay_32_nops @ 0x000e33c4
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns immediately with no side effects.
@@ -280,7 +280,7 @@ void pa_set_0_b6(void)
  *   The function body contains only a return statement. It performs no memory accesses,
  *   calls, or register manipulations. It is likely a placeholder or a no-op hook.
  * @end */
-void pa_fn_0e33c4(void)
+void pa_delay_32_nops(void)
 
 {
   /* stock: 32 NOPs -- a fixed delay (callers bit-bang port 0 between strobes) */

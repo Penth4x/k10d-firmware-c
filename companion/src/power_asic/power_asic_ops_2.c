@@ -361,7 +361,7 @@ void wait_for_state_flag_clear(void)
   
   BITS8(0x3c020).b1 = 1;
   do {
-    while ((((pa_set_3c020_b2(), (BITS8(0x3c030).b2 != 0) || (iVar1 = check_and_set_state_flag_000e6376(), iVar1 != 0)) ||
+    while ((((pa_set_3c020_b2(), (BITS8(0x3c030).b2 != 0) || (iVar1 = pa_set_3c066_b4_2(), iVar1 != 0)) ||
             ((BITS8(0x3c066).b6 != 0))) && (IO8(0x3c081) != '\x01'))) {
       if ((IO8(0x3c07e) & 0x10) != 0) {
         IO8(0x3c07e) = IO8(0x3c07e) & 0xef;
@@ -397,7 +397,7 @@ void pa_set_3c020_b2(void)
     BITS8(0x2).b3 = 0;
     IO8(0x422) = 0;
     IO16(0x72) = 0x90b2;
-    infinite_loop_000e7a46();
+    pa_write_484_2();
     write_masked_field_and_call_two_routines(0x1d,0x280);
     write_masked_field_and_call_two_routines(0x1d,0);
     write_masked_field_and_call_two_routines(0xd,0);
@@ -447,7 +447,7 @@ void pa_set_3c020_b2(void)
  *   The function manipulates several global status bytes (DAT_0003c020, DAT_0003c066,
  *   DAT_0003c067, etc.) using bitwise operations. It conditionally calls various
  *   subroutines based on these flags and then enters a `while(true)` loop that repeatedly
- *   calls `check_and_run_state_transitions_000e6426` until it returns 1. The loop body
+ *   calls `pa_write_3c081` until it returns 1. The loop body
  *   includes calls to `update_low_address_byte_state`, `configure_timer_channels`, and
  *   others, suggesting a wait or state-machine processing step. No specific hardware
  *   registers or known subsystems are directly identifiable from the pseudocode alone.
@@ -485,13 +485,13 @@ void pa_set_3c020_b3(void)
     toggle_status_flags_and_wait();
   }
   if (((BITS8(0x3c030).b2 != 0)) || ((IO8(0x3c067) & 0x10) != 0)) {
-    clear_status_flag_bits_000e63c2();
+    pa_set_3c32c_b1_1();
   }
-  update_status_flags_000e62f4();
+  pa_set_3c066_b4_1();
   if ((((((BITS8(0x3c030).b2 == 0)) && ((IO8(0x3c066) & 0x10) != 0)) && ((BITS8(0x3c02f).b0 == 0))) &&
       ((IO8(0x3c066) & 0x40) == 0)) &&
      (((IO8(0x3c072) != '\0' || (IO8(0x3c073) != '\0')) || (IO8(0x3c074) != '\0')))) {
-    initialize_status_flags_000e759a();
+    pa_set_f5_b0();
     IO8(0x3c075) = IO8(0x3c075) & 0xf0 | 1;
   }
   else {
@@ -512,17 +512,17 @@ void pa_set_3c020_b3(void)
   }
   IO8(0x3c07e) = IO8(0x3c07e) & 0xcf;
   IO8(0x3c081) = 0;
-  clear_status_flag_bits_000e6514();
+  pa_set_3c086_b0();
   BITS8(0x3c1ea).b6 = 0;
   IO8(0x3c05d) = IO8(0x3c05d) & 0xbd;
   IO8(0x48c) = 0;
   while( true ) {
     update_low_address_byte_state();
     configure_timer_channels();
-    iVar1 = check_and_run_state_transitions_000e6426();
+    iVar1 = pa_write_3c081();
     if (iVar1 == 1) break;
     if (((BITS8(0x3c030).b2 != 0)) || ((BITS8(0x3c032).b2 != 0))) {
-      clear_status_flag_bits_000e63c2();
+      pa_set_3c32c_b1_1();
       IO8(0x3c075) = IO8(0x3c075) & 0xf0;
     }
     poll_keypad_until_release();
@@ -533,7 +533,7 @@ void pa_set_3c020_b3(void)
     initialize_camera_state();
     increment_state_counters();
   }
-  clear_status_flag_bits_000e63c2();
+  pa_set_3c32c_b1_1();
   update_low_address_byte_state();
   BITS8(0x3c020).b3 = 0;
   return;
@@ -562,7 +562,7 @@ void initialize_camera_state(void)
   
   clear_status_bits_and_dispatch();
   IO8(0x3c081) = 0;
-  dispatch_on_flag_bits_000e7846();
+  pa_read_484();
   IO16(0x126) = 0;
   IO16(0x12e) = 0;
   IO16(0x136) = 0;
@@ -604,7 +604,7 @@ void initialize_camera_state(void)
   call_d5678_with_0x14();
   bVar1 = IO8(0x1);
   if ((bVar1 & 4) != 0) {
-    clear_status_flag_bits_000e63c2();
+    pa_set_3c32c_b1_1();
     IO8(0x3c067) = IO8(0x3c067) & 0xef;
   }
   if ((BITS8(0x3c030).b5 == 0)) {
@@ -625,7 +625,7 @@ void initialize_camera_state(void)
     while( true ) {
       BITS8(0x48c).b6 = 1;
       BITS8(0x3c05d).b3 = 1;
-      dispatch_on_flag_bits_000e7846();
+      pa_read_484();
       IO8(0x481) = 0x91;
       standby_rd = IO8(0x481);   /* stock: STBC written, read back twice, 5 NOPs */
       (void)standby_rd;
@@ -783,12 +783,12 @@ void pa_set_3c07f_b7(void)
 {
   BITS8(0x3c07f).b7 = 0;
   if (((((BITS8(0x3c00b).b6 == 0)) && ((BITS8(0x3c02f).b0 == 0))) && ((BITS8(0x3c066).b6 == 0)))
-     && ((((update_status_flags_000e62f4(), (IO8(0x3c030) & 4) == 0 && ((IO8(0x3c066) & 0x10) == 0)) &&
+     && ((((pa_set_3c066_b4_1(), (IO8(0x3c030) & 4) == 0 && ((IO8(0x3c066) & 0x10) == 0)) &&
           ((IO8(0x3c066) & 0x20) == 0)) ||
          ((((IO8(0x3c030) & 4) == 0 && ((IO8(0x3c066) & 0x10) != 0)) &&
           (((BITS8(0x3c000).b3 != 0) && ((IO8(0x3c030) & 1) == 0)))))))) {
     BITS8(0x3c067).b4 = 0;
-    update_status_flag_bits_000e7ade();
+    pa_set_3c32c_b1_2();
     if (((BITS8(0x3f3e1).b7 == 0)) && ((IO8(0x3c066) & 1) != 0)) {
       configure_and_wait_status_flags();
       IO8(0x3c07f) = IO8(0x3c07f) | 0x80;

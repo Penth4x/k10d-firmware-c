@@ -28,7 +28,7 @@ void cpucom_cmd_71_set_flag_3c331_b1(void)
   
   BITS8(0x3c331).b1 = 1;
   clear_two_flag_bits_and_call_helpers();
-  dispatch_on_flag_bits_000e7846();
+  pa_read_484();
   bVar1 = IO8(0x481);
   IO8(0x481) = bVar1 & 0xef;
   return;

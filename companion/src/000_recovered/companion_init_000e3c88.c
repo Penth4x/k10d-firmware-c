@@ -18,7 +18,7 @@ void companion_init_flags_000e5c48(void);
 void companion_init_000e3c88(void)
 {
   BITS8(0x3c020).b0 = 1;
-  infinite_loop_000e7a46();
+  pa_write_484_2();
   BITS8(0x40d).b0 = 0;
   call_d5678_with_0x14();
   BITS8(0x3c021).b7 = 0;
@@ -46,8 +46,8 @@ void companion_init_000e3c88(void)
   BITS8(0x3c00b).b3 = 1;
   write_byte_to_ram_and_call_two_routines(0xa, IO8(0x3c00b));
   FUN_000d5642(0x32);
-  FUN_000e7c0a();
-  dispatch_on_flag_bits_000e7846();
+  pa_set_3c067_b1();
+  pa_read_484();
   reset_state_flags_and_call_initializers_000cd9de();
   BITS8(0x3c020).b0 = 0;
 }

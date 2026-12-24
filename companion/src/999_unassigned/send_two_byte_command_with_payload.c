@@ -45,7 +45,7 @@ signed char send_two_byte_command_with_payload(uint param_1,short param_2,volati
       BITS8(0x0).b3 = 0;
       uStack_28 = param_1 & 0xf0;
       if (uStack_28 == 0x80) {
-        iVar3 = lens_fn_0e1d48(5);
+        iVar3 = lens_poll_flags_and_return_state(5);
       }
       if (iVar3 == 0) {
         wait_and_write_byte_000e0fec(param_1 & 0xff);

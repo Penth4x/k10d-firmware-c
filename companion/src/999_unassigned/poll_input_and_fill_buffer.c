@@ -43,7 +43,7 @@ signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,volatile uin
       BITS8(0x0).b3 = 0;
       uStack_28 = param_1 & 0xf0;
       if (uStack_28 == 0x80) {
-        iVar4 = lens_fn_0e1d48(5);
+        iVar4 = lens_poll_flags_and_return_state(5);
       }
       if (iVar4 == 0) {
         wait_and_write_byte_000e0fec((signed char)param_1);

@@ -106,7 +106,7 @@ void me_write_403(void)
   IO8(0x3c1eb) = IO8(0x3c1eb) | 0x20;
   check_two_flag_conditions_000f04d2();
   me_set_3c1eb_b4();
-  FUN_000e6b00();
+  pa_set_3c000_b1();
   IO8(0x3c1eb) = IO8(0x3c1eb) & 0xdd;
   run_timed_wait_loop();
   return;
