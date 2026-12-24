@@ -18,7 +18,7 @@ uint32_t FUN_000d539c(void)
   BITS8(0x3cbb7).b5 = 0;
   accumulate_signed_delta();
   if ((BITS8(0x3ce00).b0 != 0)) {
-    accumulate_dat_0003cbf0();
+    af_safox_write_3cc2a();
   }
   accumulate_signed_offset_adjustments();
   if (((BITS8(0x3ce01).b5 != 0)) && ((IO8(0x3cbd3) & 0x10) != 0)) {

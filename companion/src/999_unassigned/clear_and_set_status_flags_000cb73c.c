@@ -10,8 +10,8 @@
  *   is clear, it conditionally calls several functions (lens_read_bytes_if_enabled,
  *   dispatch_key_event, build_and_send_status_byte, check_and_update_byte_flag,
  *   conditional_copy_and_send_byte) based on param_1, followed by unconditional calls to
- *   lens_read_bytes_if_enabled, dispatch_state_transition_000d314e,
- *   compute_two_derived_values_000d3d56, and update_scroll_position_state. Finally, it sets
+ *   lens_read_bytes_if_enabled, af_safox_write_3c117,
+ *   af_safox_write_3cc70, and update_scroll_position_state. Finally, it sets
  *   bit 0 of DAT_000000d1 and bit 7 of DAT_000000f6, and returns the result of
  *   compute_and_store_offset_delta.
  * @end */
@@ -41,8 +41,8 @@ uint32_t clear_and_set_status_flags_000cb73c(int param_1)
       conditional_copy_and_send_byte();
     }
     lens_read_bytes_if_enabled(0x39,(volatile void *)&DAT_0003c115,4);
-    dispatch_state_transition_000d314e();
-    compute_two_derived_values_000d3d56();
+    af_safox_write_3c117();
+    af_safox_write_3cc70();
     update_scroll_position_state();
   }
   uVar1 = compute_and_store_offset_delta();

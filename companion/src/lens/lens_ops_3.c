@@ -369,7 +369,7 @@ void lens_write_3c12a(void)
   else {
     if ((IO8(0x3c127) & 0x20) != 0) {
       if ((IO8(0x3c128) & 0x80) == 0) {
-        FUN_000d2ecc();
+        af_safox_write_3cd63();
       }
       else {
         update_state_and_call_handler();

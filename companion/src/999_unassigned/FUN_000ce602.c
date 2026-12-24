@@ -9,7 +9,7 @@
 void FUN_000ce602(void)
 
 {
-  dispatch_on_state_flags_000d34fe();
-  dispatch_state_transition_000d314e();
+  af_safox_write_3c100();
+  af_safox_write_3c117();
   return;
 }
