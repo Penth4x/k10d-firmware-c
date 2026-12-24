@@ -11,7 +11,7 @@
 uint32_t FUN_000cdaa4(void)
 
 {
-  FUN_000d0eea();
+  af_safox_set_3ce62_b2();
   IO8(0x3ce63) = 0;
   BITS8(0x3ce62).b3 = 0;
   IO16(0x3ce2c) = 0;
@@ -20,7 +20,7 @@ uint32_t FUN_000cdaa4(void)
   IO8(0x3ce02) = IO8(0x3ce02) & 0xb3;
   dispatch_on_bit_flag();
   clear_byte_array_fields();
-  FUN_000d19f0();
+  af_safox_write_3ce05();
   extract_nibble_from_byte();
   IO8(0x3ce10) = 1;
   return 1;

@@ -48,10 +48,10 @@ int poll_event_and_dispatch_000ceff6(void)
     clear_flag_and_set_state();
     check_flag_and_call_helper_000f6cb2();
     if ((IO8(0x3cf0b) & 8) == 0) {
-      iVar4 = clear_flag_and_call_two_routines_000d1d30(0);
+      iVar4 = af_safox_set_3ce05_b4(0);
       if (((BITS8(0x3c128).b6 == 0)) || ((IO8(0x3ce06) & 4) == 0)) {
         iVar3 = configure_parameter_blocks();
-        set_flag_and_call_helper_000d014c();
+        af_safox_set_3cf09_b3();
       }
       else {
         check_and_update_byte_flag();
@@ -62,7 +62,7 @@ int poll_event_and_dispatch_000ceff6(void)
         if (!bVar5) {
           iVar3 = configure_parameter_blocks();
         }
-        set_flag_and_call_helper_000d014c();
+        af_safox_set_3cf09_b3();
       }
       if (iVar4 != 0) {
         iVar3 = iVar4;

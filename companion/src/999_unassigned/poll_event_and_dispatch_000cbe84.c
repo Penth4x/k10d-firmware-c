@@ -8,7 +8,7 @@
  *   for events. It branches to reset_state_flags_and_call_initializers_000cd9de if a
  *   specific bit in DAT_0003ce07 is set, or breaks the loop if DAT_000000ed has bit 6 set
  *   and param_2 is non-zero. Upon breaking, it clears bit 6 of DAT_000000ed and calls
- *   clear_flag_and_call_two_routines_000d1d30 with param_1 if DAT_0003ce09 has bits 6-7
+ *   af_safox_set_3ce05_b4 with param_1 if DAT_0003ce09 has bits 6-7
  *   clear. Finally, it stores the result in DAT_0003ce10 and returns it.
  * @end */
 #include "frv_intrinsics.h"
@@ -42,7 +42,7 @@ int poll_event_and_dispatch_000cbe84(uint32_t param_1,int param_2)
   bVar2 = IO8(0xed);
   IO8(0xed) = bVar2 & 0xbf;
   if ((IO8(0x3ce09) & 0xc0) == 0) {
-    iVar3 = clear_flag_and_call_two_routines_000d1d30(param_1);
+    iVar3 = af_safox_set_3ce05_b4(param_1);
     BITS8(0x3ce08).b0 = 1;
   }
   step_pointer_by_flagged_interval(0xffffffff);

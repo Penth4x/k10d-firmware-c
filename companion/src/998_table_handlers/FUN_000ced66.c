@@ -9,7 +9,7 @@
 void FUN_000ced66(void)
 {
   if ((BITS8(0x3c334).b2 != 0)) {
-    clamp_product_to_16bit_000d1ef8();
+    af_safox_write_3cc6a();
     IO8(0x3c334) = IO8(0x3c334) & 0xfb;
     FUN_000d622a();
   }

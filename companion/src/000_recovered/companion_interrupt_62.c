@@ -33,7 +33,7 @@ __interrupt void companion_interrupt_62(void)
         BITS8(0x3cf0e).b5 = 1;
       }
       else {
-        set_flag_and_call_helper_000d014c();
+        af_safox_set_3cf09_b3();
       }
     }
   }

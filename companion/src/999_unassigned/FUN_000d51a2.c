@@ -33,7 +33,7 @@ uint32_t FUN_000d51a2(void)
         IO8(0x3ccd6) = IO8(0x3ccd7);
       }
     }
-    clamp_and_store_byte_000d2730();
+    af_safox_write_3cc92();
     uVar2 = 0;
   }
   return uVar2;

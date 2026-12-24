@@ -42,7 +42,7 @@ int dispatch_state_transition_000cb94e(void)
         if ((IO8(0x3ce05) & 1) == 0) {
           iVar2 = process_state_machine_event();
           if (iVar2 == 0) {
-            clamp_product_to_16bit_000d1ef8();
+            af_safox_write_3cc6a();
             IO16(0x3ce2c) = 0;
             iVar2 = compute_state_offset_value();
           }
@@ -57,7 +57,7 @@ int dispatch_state_transition_000cb94e(void)
       if ((IO8(0x3ce05) & 1) != 0) {
         BITS8(0x3ce08).b4 = 1;
         BITS8(0x3ce06).b7 = 0;
-        iVar2 = process_state_transition_000d1212();
+        iVar2 = af_safox_set_3ce02_b7();
       }
     }
   }

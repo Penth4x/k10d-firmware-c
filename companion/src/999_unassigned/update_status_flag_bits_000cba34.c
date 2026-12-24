@@ -5,7 +5,7 @@
  *   other flag states.
  * summary:
  *   The function checks a gate flag in DAT_0003cb80. If set, it calls
- *   clamp_product_to_16bit_000d1ef8 and check_buffer_overflow_and_update_flags. If
+ *   af_safox_write_3cc6a and check_buffer_overflow_and_update_flags. If
  *   check_buffer_overflow_and_update_flags returns 0, it sets bit 7 (0x80) of DAT_0003ce06.
  *   It also checks bit 3 of DAT_0003ce07. Separately, if FUN_000cd58c is called and bits 1
  *   or 2 of DAT_0003c330 are set along with bit 0 of DAT_0003c021, it sets bit 4 (0x10) of
@@ -24,7 +24,7 @@ void update_status_flag_bits_000cba34(void)
   
   bVar1 = true;
   if ((BITS8(0x3cb80).b0 != 0)) {
-    clamp_product_to_16bit_000d1ef8();
+    af_safox_write_3cc6a();
     iVar2 = check_buffer_overflow_and_update_flags();
     if (iVar2 == 0) {
       IO8(0x3ce06) = IO8(0x3ce06) | 0x80;

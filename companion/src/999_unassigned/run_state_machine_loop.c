@@ -26,7 +26,7 @@ uint8_t run_state_machine_loop(void)
     IO8(0x3ce10) = 0;
     switch(uVar2) {
     case 0xd:
-      FUN_000d184e();
+      af_safox_write_3ce22();
     case 0xc:
       uVar2 = process_status_flags_and_dispatch();
       break;
@@ -43,7 +43,7 @@ uint8_t run_state_machine_loop(void)
       }
       break;
     case 0x11:
-      uVar2 = FUN_000d0458();
+      uVar2 = af_safox_set_3ce08_b1();
       break;
     case 0x12:
       uVar2 = 0;

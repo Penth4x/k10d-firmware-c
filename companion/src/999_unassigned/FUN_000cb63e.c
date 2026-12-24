@@ -41,7 +41,7 @@ void FUN_000cb63e(void)
     IO8(0x3ce01) = IO8(0x3ce01) | 0x80;
   }
   if (((BITS8(0x3c180).b3 == 0)) && ((BITS8(0x3c18d).b6 != 0))) {
-    FUN_000d04ba(0);
+    af_safox_set_3c180_b3(0);
   }
   if ((((BITS8(0x3c4dd).b1 != 0)) && (IO16(0x3c4a0) != 0xce76)) && (IO16(0x3c4a0) != 0xce77)) {
     IO16(0x3c4a0) = -0x3189;

@@ -38,9 +38,9 @@ uint32_t process_status_flags_and_dispatch(void)
         clamp_dat_0003ce30_non_negative();
       }
       if ((BITS8(0x3c18d).b6 != 0)) {
-        FUN_000d04ba(0);
+        af_safox_set_3c180_b3(0);
       }
-      FUN_000d10a0();
+      af_safox_set_3ce06_b1();
       poll_status_and_clear_flags(0x12);
     }
   }

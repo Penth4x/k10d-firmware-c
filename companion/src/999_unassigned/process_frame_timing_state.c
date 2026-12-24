@@ -50,7 +50,7 @@ int process_frame_timing_state(void)
   if ((BITS8(0x3ce01).b0 != 0)) {
     clear_bit1_of_dat_0003ce01();
   }
-  set_flag_and_call_helper_000d014c();
+  af_safox_set_3cf09_b3();
   if ((BITS8(0x3c02f).b0 == 0)) {
     BITS8(0x3c067).b6 = 1;
     if ((BITS8(0x3c003).b4 == 0)) {

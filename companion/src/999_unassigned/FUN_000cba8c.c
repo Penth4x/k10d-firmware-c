@@ -17,7 +17,7 @@ uint32_t FUN_000cba8c(void)
       extract_nibble_from_byte();
     }
     clear_flag_bit_and_counter();
-    FUN_000d19f0();
+    af_safox_write_3ce05();
     if ((BITS8(0x3ce01).b0 != 0)) {
       clear_bit1_of_dat_0003ce01();
     }

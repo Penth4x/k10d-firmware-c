@@ -3,7 +3,7 @@
  * purpose:
  *   Resets several global state variables and calls four initialization routines.
  * summary:
- *   The function calls FUN_000d0720, dispatch_param_to_callees, FUN_000d084e, and
+ *   The function calls af_safox_read_3cf04, dispatch_param_to_callees, af_safox_write_3cf0a, and
  *   clear_flag_if_bit6_set. It sets _DAT_0003cf00 to 0, sets bit 0 of DAT_0003ce06, and
  *   writes 0xff and 0x13 to DAT_00000048 and DAT_0000004e respectively. It also copies
  *   values between several _DAT_ globals.
@@ -18,10 +18,10 @@
 void initialize_state_variables_000cef92(void)
 
 {
-  FUN_000d0720();
+  af_safox_read_3cf04();
   dispatch_param_to_callees(IO16(0x3f250));
   IO32(0x3cf00) = 0;
-  FUN_000d084e();
+  af_safox_write_3cf0a();
   BITS8(0x3ce06).b0 = 1;
   IO16(0x48) = 0xffff;
   IO16(0x4e) = 0x813;

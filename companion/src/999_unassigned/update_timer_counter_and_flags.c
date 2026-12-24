@@ -8,7 +8,7 @@
  *   iterates through a 32-bit mask (0x3cf00) to update 16-bit values at 0x3cf30 and
  *   0x3cf6c, calling FUN_000cf6d8 for each set bit. It then compares the computed value
  *   against thresholds in 0x3f48e and 0x3f48a to set or clear bit 5 (0x20) of the flag word
- *   at 0x3cf0e. Finally, it calls compute_adjusted_value_000d0770 with the computed value.
+ *   at 0x3cf0e. Finally, it calls af_safox_read_3f250 with the computed value.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -102,6 +102,6 @@ void update_timer_counter_and_flags(uint8_t param_1)
     }
   }
   IO16(0x3cf2e) = uVar6;
-  compute_adjusted_value_000d0770(iVar5);
+  af_safox_read_3f250(iVar5);
   return;
 }

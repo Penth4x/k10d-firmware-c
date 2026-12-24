@@ -87,7 +87,7 @@ uint32_t FUN_000cf824(void)
         IO16(0x3cf2a) = IO16(0x3cf2a) + (ushort)IO8(0x3f2ac);
         IO8(0x3cf0e) = IO8(0x3cf0e) & 0xcf;
         IO16(0x3cf2e) = uVar2;
-        compute_adjusted_value_000d0770(uVar2);
+        af_safox_read_3f250(uVar2);
         return 1;
       }
       if ((IO8(0x3f285) & 0xf) <= uVar6) {

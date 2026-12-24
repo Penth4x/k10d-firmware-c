@@ -23,7 +23,7 @@ uint32_t FUN_000cdb3e(void)
   if (iVar4 == 0) {
     sVar1 = IO16(0x5a);
     IO16(0x3ce2c) = (IO16(0x3cc6a) - sVar1) + IO16(0x3ce2c);
-    clamp_product_to_16bit_000d1ef8();
+    af_safox_write_3cc6a();
     adjust_gain_parameter();
     IO16(0x3ce1e) = IO16(0x3cc6a);
     uVar2 = IO16(0x5a);

@@ -6,7 +6,7 @@
  * summary:
  *   The function reads several global variables (DAT_0003ce01 through DAT_0003ce05) to
  *   determine control flow. If specific bit conditions are met, it calls
- *   set_flag_and_call_helper_000d014c, update_timer_state_flags_000d2222, and
+ *   af_safox_set_3cf09_b3, af_safox_write_3cd50, and
  *   clear_state_flags_and_call_initializers. It then modifies bits in DAT_0003ce02 and
  *   DAT_0003ce04 based on the current state, returning an integer code (0, 1, 8, or 0xb)
  *   indicating the outcome.
@@ -24,10 +24,10 @@ int process_state_flags_and_dispatch_000cc870(void)
   iVar1 = 0;
   if ((BITS8(0x3ce04).b7 != 0)) {
     if ((BITS8(0x3ce05).b0 == 0)) {
-      iVar1 = set_flag_and_call_helper_000d014c();
+      iVar1 = af_safox_set_3cf09_b3();
     }
     if ((iVar1 == 0) && ((BITS8(0x3ce01).b0 == 0))) {
-      update_timer_state_flags_000d2222();
+      af_safox_write_3cd50();
       clear_state_flags_and_call_initializers();
       if ((IO8(0x3ce02) & 0x40) == 0) {
         IO8(0x3ce04) = IO8(0x3ce04) | 8;

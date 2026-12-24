@@ -8,7 +8,7 @@
  *   change is required. If the condition is met, it clears a flag in DAT_0003c331 and calls
  *   call_subroutine_with_arg_9 if DAT_0003c00f bit 6 is clear. It then performs a series of
  *   operations including calling set_flag_and_call_helper_000db7a8, call_d5642_with_100,
- *   clear_bit1_of_dat_0003ce01, set_flag_and_call_helper_000d014c, and
+ *   clear_bit1_of_dat_0003ce01, af_safox_set_3cf09_b3, and
  *   call_subroutine_with_0x40, while setting and clearing various bits in DAT_0003c214,
  *   DAT_0003c066, DAT_0003c07e, and DAT_00000002. It also calls initialize_state_block with
  *   an argument of 1000, run_timed_polling_loop, run_five_iteration_state_loop,
@@ -40,7 +40,7 @@ uint32_t process_mode_transition_request(void)
       if ((BITS8(0x3ce01).b0 != 0)) {
         clear_bit1_of_dat_0003ce01();
       }
-      set_flag_and_call_helper_000d014c();
+      af_safox_set_3cf09_b3();
       call_subroutine_with_0x40();
       IO8(0x3c214) = IO8(0x3c214) | 1;
       BITS8(0x3c066).b6 = 1;
