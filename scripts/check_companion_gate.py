@@ -82,6 +82,7 @@ TABLE_SLOT_RE = re.compile(r"\(\s*companion_handler\s*\)\s*([A-Za-z_][A-Za-z0-9_
 INTVECT_RE = re.compile(r"^#pragma\s+intvect\s+(\S+)\s+(\d+)\s*$")
 
 RAW_FUN_RE = re.compile(r"FUN_000[0-9a-fA-F]{5}")
+FLASH_VA_TOK_RE = re.compile(r"^(?:0x)?000[cdef][0-9a-f]{4}$")
 BARE_OPCODE_RE = re.compile(r"^(?:cpucom|comp)_[a-z]+_(?:0x)?[0-9a-fA-F]{2}(?:_[a-z])?$")
 OPCODE_SUFFIX_RE = re.compile(r"^([a-z][a-z0-9_]*?)_(?:0x)?[0-9a-fA-F]{2}_(.+)$")
 GENERIC_PLACEHOLDER_SUFFIXES = frozenset({
@@ -684,6 +685,21 @@ def check_touched_naming_hygiene(head_repo, touched_rel_paths, allow_name_vas=fr
                 errors.append(f"{rel}: 0x{fn.orig_va:08x} '{name}' contains raw FUN_000xxxxx")
                 continue
 
+            va8 = f"{fn.orig_va:08x}"
+            va_short = f"{fn.orig_va:x}"
+            toks = [t[2:] if t.startswith("0x") else t for t in name.lower().split("_") if t]
+            if va8 in toks or va_short in toks:
+                errors.append(
+                    f"{rel}: 0x{fn.orig_va:08x} '{name}' embeds its own @k10d VA (0x{va8}) in function name"
+                )
+                continue
+            flash_toks = [t for t in toks if FLASH_VA_TOK_RE.match(t)]
+            if flash_toks:
+                errors.append(
+                    f"{rel}: 0x{fn.orig_va:08x} '{name}' embeds raw companion flash VA '{flash_toks[0]}' in function name"
+                )
+                continue
+
             if BARE_OPCODE_RE.match(name):
                 errors.append(f"{rel}: 0x{fn.orig_va:08x} '{name}' is a bare opcode-echo name")
                 continue
@@ -1228,13 +1244,15 @@ def run_self_test():
             "/* @k10d FUN_000f1000 @ 0x000f1000 @end */\nvoid FUN_000f1000(void) {}\n"
             "/* @k10d FUN_000f1008 @ 0x000f1008 @end */\nvoid FUN_000f1008_evt_3c339_set_bits(void) {}\n"
             "/* @k10d FUN_000f1010 @ 0x000f1010 @end */\nvoid evt_3c339_FUN_000d62de(void) {}\n"
+            "/* @k10d FUN_000f1018 @ 0x000f1018 @end */\nvoid cpucom_tx_42_000f1018(void) {}\n"
+            "/* @k10d FUN_000f101c @ 0x000f101c @end */\nvoid evt_3c339_f101c(void) {}\n"
             "/* @k10d FUN_000f1020 @ 0x000f1020 @end */\nvoid cpucom_tx_42_b(void) {}\n"
             "/* @k10d FUN_000f1030 @ 0x000f1030 @end */\nvoid cpucom_tx_40_build_status(void) {}\n"
             "/* @k10d FUN_000f1040 @ 0x000f1040 @end */\nvoid cpucom_cmd_7d_noop(void) {}\n"
             "/* @k10d FUN_000f1050 @ 0x000f1050 @end */\nvoid cpucom_cmd_cf_noop(void) {}\n"
         )
         _, _, n_errs = check_touched_naming_hygiene(n_root, ["companion/src/cpucom/bad_names.c"])
-        assert len(n_errs) == 6, f"Case 9 (BAD naming 6 classes) expected 6 errors, got {len(n_errs)}: {n_errs}"
+        assert len(n_errs) == 8, f"Case 9 (BAD naming 8 classes) expected 8 errors, got {len(n_errs)}: {n_errs}"
 
         good_c = os.path.join(n_root, "companion", "src", "cpucom", "good_names.c")
         open(good_c, "w").write(
