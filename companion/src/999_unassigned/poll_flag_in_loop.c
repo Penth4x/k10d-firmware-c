@@ -18,7 +18,7 @@
 void poll_flag_in_loop(void)
 
 {
-  FUN_000cdaa4();
+  sm_FUN_2();
   IO8(0x3ce62) = IO8(0x3ce62) | 1;
   IO8(0x3ce63) = 0;
   IO8(0x3cf0e) = IO8(0x3cf0e) & 0xdf;
@@ -30,7 +30,7 @@ void poll_flag_in_loop(void)
     BITS8(0x3ce08).b1 = 0;
   } while ((IO8(0x3cf0e) & 0x20) == 0);
   clear_flag_and_set_state();
-  FUN_000cdaa4();
+  sm_FUN_2();
   IO8(0x3ce62) = IO8(0x3ce62) & 0xfd;
   return;
 }

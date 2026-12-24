@@ -648,17 +648,17 @@ void __attribute__((noipa)) lens_set_6_b6_1(void)
     else if (IO8(0x3f501) != '\0') {
       BITS8(0x6).b6 = 0;
       FUN_000d5642(1);
-      FUN_000cdeb8();
+      sm_adjust_and_call_subroutine_wrapper();
       busy_wait_on_mode_flag(500);
       bVar2 = IO8(0x6);
       IO8(0x6) = bVar2 | 0x40;
       uVar6 = 0;
       do {
-        FUN_000cdeb8();
+        sm_adjust_and_call_subroutine_wrapper();
         FUN_000d5642(1);
         uVar6 = uVar6 + 1;
       } while (uVar6 < 0x5d);
-      FUN_000cdeb8();
+      sm_adjust_and_call_subroutine_wrapper();
     }
   }
   uVar7 = 8;
@@ -760,10 +760,10 @@ void __attribute__((noipa)) lens_set_6_b6_1(void)
   IO16(0x84) = 0;
   BITS8(0x3c02b).b3 = 0;
   if (IO8(0x3f501) != '\0') {
-    FUN_000cdeb8();
+    sm_adjust_and_call_subroutine_wrapper();
     BITS8(0x6).b6 = 0;
     FUN_000d5642(1);
-    FUN_000cdeb8();
+    sm_adjust_and_call_subroutine_wrapper();
     busy_wait_on_mode_flag(500);
     bVar2 = IO8(0x6);
     IO8(0x6) = bVar2 | 0x40;

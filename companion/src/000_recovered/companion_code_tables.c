@@ -54,11 +54,11 @@ companion_handler const TBL_000fa2f8[22] = {
 
 /* stock 0xfaebc, 17 entries */
 companion_handler const TBL_000faebc[17] = {
-  (companion_handler)empty_stub_000ce620, (companion_handler)FUN_000ceb3a, (companion_handler)FUN_000ceb68, (companion_handler)FUN_000ceb96,
-  (companion_handler)FUN_000cec1c, (companion_handler)FUN_000cec4e, (companion_handler)FUN_000cec88, (companion_handler)FUN_000cecc2,
-  (companion_handler)FUN_000cecf4, (companion_handler)FUN_000ced26, (companion_handler)FUN_000ced46, (companion_handler)FUN_000ced66,
-  (companion_handler)FUN_000ced86, (companion_handler)FUN_000ceda6, (companion_handler)FUN_000cedc6, (companion_handler)FUN_000cede6,
-  (companion_handler)FUN_000cee06,
+  (companion_handler)sm_empty_stub, (companion_handler)sm_status_dispatch_1, (companion_handler)sm_status_dispatch_2, (companion_handler)sm_status_dispatch_3,
+  (companion_handler)sm_status_dispatch_4, (companion_handler)sm_status_dispatch_5, (companion_handler)sm_status_dispatch_6, (companion_handler)sm_status_dispatch_7,
+  (companion_handler)sm_status_dispatch_8, (companion_handler)sm_status_dispatch_9, (companion_handler)sm_status_dispatch_10, (companion_handler)sm_status_dispatch_11,
+  (companion_handler)sm_status_dispatch_12, (companion_handler)sm_status_dispatch_13, (companion_handler)sm_status_dispatch_14, (companion_handler)sm_status_dispatch_15,
+  (companion_handler)sm_status_dispatch_16,
 };
 
 /* stock 0xfb50c, 256 entries */

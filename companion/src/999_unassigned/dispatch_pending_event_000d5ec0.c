@@ -29,7 +29,7 @@ void dispatch_pending_event_000d5ec0(void)
     bVar1 = IO8(0x14f);
     if ((bVar1 & 0x10) != 0) break;
     if (IO8(0x3c085) == '\x01') {
-      FUN_000cdeb8();
+      sm_adjust_and_call_subroutine_wrapper();
     }
     else if (IO8(0x3c085) == '\x02') {
       FUN_000f02d2();

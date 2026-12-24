@@ -48,6 +48,6 @@ void companion_init_000e3c88(void)
   FUN_000d5642(0x32);
   pa_set_3c067_b1();
   pa_read_484();
-  reset_state_flags_and_call_initializers_000cd9de();
+  sm_reset_state_flags_and_call_initializers();
   BITS8(0x3c020).b0 = 0;
 }

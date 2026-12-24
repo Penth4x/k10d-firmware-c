@@ -40,7 +40,7 @@ uint32_t af_safox_clamp_product_to_16bit(uint32_t param_1,uint32_t param_2,uint3
   
   iVar1 = unsigned_divide(0x8000, param_2);
   iVar2 = unsigned_divide(0x8000,param_3);
-  uVar3 = clamp_product_to_16bit_000ce692(param_1,iVar1 + iVar2);
+  uVar3 = sm_clamp_product_to_16bit_1(param_1,iVar1 + iVar2);
   return uVar3;
 }
 
@@ -100,9 +100,9 @@ uint compute_offset_from_flags(void)
   }
   uVar4 = iVar3 + 0x100;
   if ((BITS8(0x3ce02).b7 != 0)) {
-    uVar1 = clamp_shifted_value_to_16_bits((uint)IO16(0x3ce3a));
-    uVar2 = clamp_product_to_16bit_000ce692(uVar1, __frv_reg_unset(5));
-    uVar1 = clamp_product_to_16bit_000ce692(uVar2,uVar4);
+    uVar1 = sm_clamp_shifted_value_to_16_bits((uint)IO16(0x3ce3a));
+    uVar2 = sm_clamp_product_to_16bit_1(uVar1, __frv_reg_unset(5));
+    uVar1 = sm_clamp_product_to_16bit_1(uVar2,uVar4);
     if ((((BITS8(0x3ce02).b4 != 0)) && (uVar4 < uVar1)) ||
        (((IO8(0x3ce02) & 0x20) != 0 && (uVar1 < uVar4)))) {
       uVar4 = uVar1;
@@ -293,7 +293,7 @@ void compute_clamped_scaled_value(void)
   if ((BITS8(0x3c128).b6 == 0)) {
     IO16(0x3c134) = (ushort)(IO8(0x3c103) >> 2) << ((IO8(0x3c103) & 3) << 1);
     if (IO16(0x3f2c8) != 0) {
-      IO16(0x3c134) = clamp_product_to_16bit_000ce692(IO16(0x3c134),IO16(0x3f2c8));
+      IO16(0x3c134) = sm_clamp_product_to_16bit_1(IO16(0x3c134),IO16(0x3f2c8));
     }
   }
   else {
@@ -312,7 +312,7 @@ void compute_clamped_scaled_value(void)
     if (0xff < uVar2) {
       uVar2 = 0xff;
     }
-    IO16(0x3c134) = clamp_product_to_16bit_000ce692(IO16(0x3c134),uVar2);
+    IO16(0x3c134) = sm_clamp_product_to_16bit_1(IO16(0x3c134),uVar2);
     IO8(0x3cd5f) = (undefined1)uVar2;
   }
   return;
@@ -569,7 +569,7 @@ void compute_clamped_parameter_value(void)
       uVar4 = 0x80;
     }
     IO16(0x3cd60) = (ushort)uVar4;
-    IO16(0x3ce0e) = clamp_product_to_16bit_000ce692(IO16(0x3c134), __frv_reg_unset(5));
+    IO16(0x3ce0e) = sm_clamp_product_to_16bit_1(IO16(0x3c134), __frv_reg_unset(5));
   }
   return;
 }

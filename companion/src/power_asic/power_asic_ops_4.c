@@ -210,7 +210,7 @@ void pa_set_3c066_b4_1(void)
      ((bVar1 = IO8(0x1), (bVar1 & 4) != 0 || ((BITS8(0x3c066).b0 == 0))))) {
     bVar1 = IO8(0x1);
     if ((bVar1 & 4) != 0) {
-      check_and_clear_state_flags_000ce88c();
+      sm_check_and_clear_state_flags();
     }
     IO8(0x3c330) = IO8(0x3c330) & 0x88;
     BITS8(0x3c038).b2 = 0;

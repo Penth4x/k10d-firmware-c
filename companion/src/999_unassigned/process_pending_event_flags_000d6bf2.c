@@ -46,7 +46,7 @@ void process_pending_event_flags_000d6bf2(void)
           dispatch_pending_flag_handlers();
         }
         if (IO16(0x3c334) != 0) {
-          dispatch_first_pending_callback();
+          sm_dispatch_first_pending_callback();
         }
         if (IO16(0x3c336) != 0) {
           dispatch_pending_event_flags_000d6e60();

@@ -599,7 +599,7 @@ uint32_t wait_for_status_bits_and_copy(void)
 void af_safox_read_3cf04(void)
 
 {
-  compute_state_word_and_lookup_values();
+  sm_compute_state_word_and_lookup_values();
   clear_bit3_and_halt(IO16(0x3cf04));
   clear_bit3_and_halt(IO16(0x3cf06));
   return;
@@ -883,7 +883,7 @@ uint32_t build_structured_message_buffer(int param_1,uint param_2,uint16_t *para
     if (param_1 == 3) {
       uVar3 = 0x792;
     }
-    FUN_000cffd2(param_1,uVar3 & 0xffff);
+    sm_FUN_11(param_1,uVar3 & 0xffff);
     puVar2 = (undefined2 *)read_fifo_count_and_fill_buffer(param_2 - iStack_1c,param_3);
   }
   else {
@@ -1137,7 +1137,7 @@ void accumulate_four_sample_values(ushort *param_1)
 void af_safox_write_3ce62(void)
 
 {
-  zero_fill_two_byte_array(0x48,(volatile void *)&DAT_0003cf10);
+  sm_zero_fill_two_byte_array(0x48,(volatile void *)&DAT_0003cf10);
   IO8(0x3ce62) = 0;
   return;
 }

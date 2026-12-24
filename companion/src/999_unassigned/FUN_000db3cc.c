@@ -21,7 +21,7 @@ void FUN_000db3cc(void)
         return;
       }
     }
-    FUN_000ce05a();
+    sm_FUN_4();
     dispatch_state_transition_000db42a();
     if (((BITS8(0x3c198).b3 == 0)) || ((BITS8(0x3c198).b2 != 0))) {
       set_flag_bit3_clear_counter();

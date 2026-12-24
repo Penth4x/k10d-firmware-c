@@ -464,7 +464,7 @@ void cpucom_tx_52_copy_3f3ec_2w(void)
  * @end */
 void cpucom_tx_53_call_clamped_offset(void)
 {
-  IO8(0x3c2ca) = compute_clamped_offset_value_000ce91c();
+  IO8(0x3c2ca) = sm_compute_clamped_offset_value_1();
   return;
 }
 
@@ -485,7 +485,7 @@ void cpucom_tx_55_copy_3f3fc_1b(void)
 void cpucom_tx_56_copy_3f24c_2w(void)
 {
   IO16(0x3c2ca) = IO16(0x3f24c);
-  IO16(0x3c2cc) = compute_signed_offset_value_000ce9ce();
+  IO16(0x3c2cc) = sm_compute_signed_offset_value();
   return;
 }
 

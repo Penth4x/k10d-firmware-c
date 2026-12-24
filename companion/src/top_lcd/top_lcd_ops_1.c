@@ -60,13 +60,13 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
           break;
         }
       } while (uVar4 != 0);
-      FUN_000cdeb8();
+      sm_adjust_and_call_subroutine_wrapper();
     } while (uStack_1e != 0);
     bVar1 = IO8(0x4);
     IO8(0x4) = bVar1 & 0x8f;
     IO8(0x3c5a3) = IO8(0x3c5a3) ^ 0xff;
     IO8(0x3c5a4) = IO8(0x3c5a4) ^ 0xff;
-    FUN_000cdeb8();
+    sm_adjust_and_call_subroutine_wrapper();
     if ((BITS8(0x3c5a3).b0 == 0)) {
       busy_wait_on_mode_flag(0x19);
     }
@@ -77,11 +77,11 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
       IO8(0x6) = bVar1 | 0x40;
       uVar5 = 0;
       do {
-        FUN_000cdeb8();
+        sm_adjust_and_call_subroutine_wrapper();
         FUN_000d5642(1);
         uVar5 = uVar5 + 1;
       } while (uVar5 < 0x5d);
-      FUN_000cdeb8();
+      sm_adjust_and_call_subroutine_wrapper();
     }
   }
   else {
@@ -89,7 +89,7 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
     IO8(0x3c5a4) = 0;
   }
   if (param_1 == 0) {
-    FUN_000cdeb8();
+    sm_adjust_and_call_subroutine_wrapper();
   }
   uVar4 = 8;
   do {
@@ -135,7 +135,7 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
         initialize_state_block(IO32(0x3c264));
       }
       else {
-        FUN_000cdeb8();
+        sm_adjust_and_call_subroutine_wrapper();
       }
     }
     uStack_1e = uStack_1e - 1;

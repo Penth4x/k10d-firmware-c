@@ -410,17 +410,17 @@ LAB_000e51c8:
       if (((IO8(0x3c023) & 4) != 0) && ((BITS8(0x3f50e).b5 == 0))) {
         if ((IO8(0x3c023) & 4) != 0) {
           bVar1 = IO8(0x147);
-          while (((bVar1 & 0x10) == 0 && (adjust_and_call_subroutine(), (IO8(0x3c023) & 4) != 0))) {
+          while (((bVar1 & 0x10) == 0 && (sm_adjust_and_call_subroutine(), (IO8(0x3c023) & 4) != 0))) {
             bVar1 = IO8(0x147);
           }
         }
         clear_state_flags_and_notify();
         sVar2 = IO16(0x3ce18);
         do {
-          adjust_and_call_subroutine();
+          sm_adjust_and_call_subroutine();
         } while ((IO16(0x3ce18) - sVar2 & 0xffU) < (ushort)IO8(0x3f51c));
       }
-      FUN_000cdeb8();
+      sm_adjust_and_call_subroutine_wrapper();
       lens_empty_stub_3();
       lens_set_79_b7_1();
       lens_set_79_b7_2();
@@ -442,7 +442,7 @@ LAB_000e51c8:
       else {
         BITS8(0x3c02b).b3 = 0;
       }
-      FUN_000cdeb8();
+      sm_adjust_and_call_subroutine_wrapper();
       FUN_000d9e2c();
       process_camera_state_flags_000c4a56();
       dispatch_mode_transition_sequence();
@@ -474,7 +474,7 @@ LAB_000e51c8:
         }
         bVar1 = IO8(0x1);
         if ((bVar1 & 4) != 0) break;
-        FUN_000cdeb8();
+        sm_adjust_and_call_subroutine_wrapper();
         bVar1 = IO8(0x5);
       }
       store_param_and_call_sequence(1);
@@ -531,7 +531,7 @@ int poll_status_until_clear(void)
   
   BITS8(0x3c07f).b2 = 1;
   iVar3 = 0;
-  FUN_000cdeb8();
+  sm_adjust_and_call_subroutine_wrapper();
   if ((((BITS8(0x3ce01).b0 == 0)) || ((BITS8(0x3ce05).b0 != 0))) && ((BITS8(0x3ce06).b0 == 0))) {
     iVar3 = update_state_flag_and_dispatch_000db35a();
     process_camera_state_flags_000c4a56();
@@ -549,15 +549,15 @@ int poll_status_until_clear(void)
           iVar3 = update_state_flag_and_dispatch_000db35a();
           process_camera_state_flags_000c4a56();
           check_and_run_gated_sequence();
-          FUN_000cdeb8();
+          sm_adjust_and_call_subroutine_wrapper();
           iVar2 = evaluate_state_transition();
           if (((iVar2 == 4) && (iVar3 == 1)) && ((IO8(0x3ce62) & 2) == 0)) {
             clear_flag_and_reset_state();
             set_flag_and_call_helper_000db7ba();
             iVar3 = 0;
           }
-          check_and_clear_flag_bit_000ce8ee();
-          FUN_000cdeb8();
+          sm_check_and_clear_flag_bit();
+          sm_adjust_and_call_subroutine_wrapper();
           if (iVar3 != 1) break;
           bVar1 = IO8(0xed);
         }
@@ -582,7 +582,7 @@ void conditional_call_on_flag_bit2(void)
 
 {
   if ((BITS8(0x3c07f).b2 != 0)) {
-    FUN_000cdeb8();
+    sm_adjust_and_call_subroutine_wrapper();
   }
   return;
 }
@@ -598,7 +598,7 @@ void pa_set_3c020_b7(void)
   clear_bit7_and_call_helper();
   lens_handle_flag_80_event();
   lens_clear_flag_both_bits();
-  reset_state_flags_and_call_initializers_000cd9de();
+  sm_reset_state_flags_and_call_initializers();
   clear_flag_bit_and_counter();
   pa_write_3c021_1();
   clear_three_status_bits();

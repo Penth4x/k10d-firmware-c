@@ -167,7 +167,7 @@ byte __attribute__((noipa)) evaluate_state_transition(void)
       else {
         iVar2 = pa_check_and_clear_state_flags();
         if (iVar2 != 1) {
-          set_two_globals_to_constants();
+          sm_set_two_globals_to_constants();
           pa_write_3c01e();
           pa_set_3_b3();
           __EI();
@@ -362,7 +362,7 @@ uint32_t pa_set_3c07f_b4(void)
     if (IO8(0x3c455) <= IO8(0x3c041)) {
       IO8(0x3c041) = 0;
     }
-    FUN_000cdfe8();
+    sm_evaluate_flags_and_dispatch_status();
     IO8(0x3c022) = IO8(0x3c022) & 0xef;
     return 0;
   }
@@ -376,7 +376,7 @@ uint32_t pa_set_3c07f_b4(void)
     IO8(0x3c041) = 0;
   }
 LAB_000e7186:
-  FUN_000cdfe8();
+  sm_evaluate_flags_and_dispatch_status();
   IO8(0x3c022) = IO8(0x3c022) & 0xef;
   return 0;
 }
@@ -484,7 +484,7 @@ int process_frame_timing_state(void)
     }
   }
   BITS8(0x3c1ec).b3 = 0;
-  FUN_000cd8be();
+  sm_FUN_1();
   return iVar4;
 }
 

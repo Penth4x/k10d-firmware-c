@@ -569,7 +569,7 @@ void __attribute__((noinline, noipa)) sm_run_gated_polling_loop(void)
       sm_dispatch_on_status_byte();
     } while (((((BITS8(0x3c127).b3 != 0)) && ((BITS8(0x3c021).b0 != 0))) &&
              (bVar1 = IO8(0x5f), (bVar1 & 4) == 0)) && ((BITS8(0x3ce01).b0 != 0)));
-    reset_state_flags_and_call_initializers_000cd9de();
+    sm_reset_state_flags_and_call_initializers();
   }
   return;
 }

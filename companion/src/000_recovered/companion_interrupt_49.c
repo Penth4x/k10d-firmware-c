@@ -11,9 +11,9 @@ __interrupt void companion_interrupt_49(void)
 {
   __set_il(0x10);
   if (BITS8(0x3c022).b0) {
-    set_two_globals_to_constants();
+    sm_set_two_globals_to_constants();
     clear_state_flags_and_call_initializers();
-    reset_state_flags_and_call_initializers_000cd9de();
+    sm_reset_state_flags_and_call_initializers();
     __asm("\tLDI:32\t#0x0003FFFC, R15");
     __asm("\tLDI:32\t#_companion_main_resume, R0");
     __asm("\tJMP\t@R0");

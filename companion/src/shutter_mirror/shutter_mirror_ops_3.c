@@ -447,7 +447,7 @@ uint __attribute__((noinline, noipa)) sm_compute_position_delta(uint param_1)
   }
   else {
     uVar3 = (uint)IO16(0x3ce5e);
-    uVar2 = clamp_shifted_value_to_16_bits(uVar3 - param_1);
+    uVar2 = sm_clamp_shifted_value_to_16_bits(uVar3 - param_1);
     uVar2 = uVar2 >> (IO8(0x3cd56) & 0x1f);
     sVar1 = (short)(uVar3 - param_1);
     if ((BITS8(0x3ce02).b4 == 0)) {
@@ -560,7 +560,7 @@ uint32_t __attribute__((noinline, noipa)) sm_check_buffer_overflow_and_update_fl
       IO8(0x3ce07) = IO8(0x3ce07) & 0xf7;
     }
     else if (((((IO8(0x3ce07) & 4) == 0) && ((IO8(0x3cb80) & 8) == 0)) && (IO16(0x3cc30) < 0x100))
-            || (iVar1 = check_and_set_flag_bit6(), iVar1 != 0)) {
+            || (iVar1 = sm_check_and_set_flag_bit6(), iVar1 != 0)) {
       IO8(0x3ce07) = IO8(0x3ce07) | 8;
     }
   }
@@ -626,7 +626,7 @@ uint __attribute__((noinline, noipa)) sm_compute_adjusted_value(uint param_1)
       uVar2 = param_1;
       if (((BITS8(0x3ce01).b5 == 0)) && ((BITS8(0x3ce62).b3 == 0))) {
         if ((((BITS8(0x3f283).b5 != 0)) && ((BITS8(0x3ce06).b1 != 0))) &&
-           (((BITS8(0x3ce07).b5 == 0) && (iVar1 = extract_and_pass_nibble(), iVar1 == 0)))) {
+           (((BITS8(0x3ce07).b5 == 0) && (iVar1 = sm_extract_and_pass_nibble(), iVar1 == 0)))) {
           BITS8(0x3ce07).b5 = 1;
           uVar2 = param_1 >> 1;
           uVar4 = param_1;
@@ -818,7 +818,7 @@ void __attribute__((noinline, noipa)) sm_update_status_flags(int param_1)
     else {
       sm_merge_mask_bits_and_notify(*(const ushort *)(0xfae54 + (uint)IO8(0x3cc6e) * 2),2);
     }
-    build_status_word_from_flags();
+    sm_build_status_word_from_flags();
   }
   else {
 LAB_000cd432:
@@ -829,7 +829,7 @@ LAB_000cd432:
   }
   if ((((IO8(0x3ce06) & 0x20) == 0) &&
       (IO8(0x3ce06) = IO8(0x3ce06) | 0x20, (IO8(0x3ce00) & 0x20) == 0)) &&
-     ((IO8(0x3c3a6) == '\0' && (iVar3 = check_two_flag_bits_000ce7a6(), iVar3 == 1)))) {
+     ((IO8(0x3c3a6) == '\0' && (iVar3 = sm_check_two_flag_bits(), iVar3 == 1)))) {
     bVar4 = false;
     if (((IO8(0x3c394) & 0x10) != 0) && ((IO8(0x3c394) & 0xc) == 0)) {
       bVar4 = true;
@@ -939,7 +939,7 @@ void __attribute__((noinline, noipa)) sm_process_state_transition_flags(void)
   int iVar1;
   uint uVar2;
   
-  iVar1 = check_two_flag_bits_000ce7a6();
+  iVar1 = sm_check_two_flag_bits();
   if (iVar1 == 1) {
     clear_flag_bit_and_counter();
   }
@@ -959,7 +959,7 @@ void __attribute__((noinline, noipa)) sm_process_state_transition_flags(void)
       BITS8(0x3ce01).b3 = 0;
       goto LAB_000cd5f2;
     }
-    uVar2 = FUN_000cd86e(uVar2);
+    uVar2 = sm_FUN(uVar2);
   }
 LAB_000cd5f2:
   if (uVar2 != 0) {
@@ -1027,7 +1027,7 @@ int __attribute__((noinline, noipa)) sm_evaluate_state_flag_condition(void)
  *   The function retrieves an initial value from check_and_update_flag_bits and modifies it
  *   based on the state of DAT_0003c330, DAT_0003c3c2, and DAT_0003c3b3. If specific bits in
  *   DAT_0003f283 and DAT_0003c12d are set, the value is forced to zero. If the final value
- *   is non-zero, it calls check_two_flag_bits_000ce7a6 (setting bit 7 of DAT_0003ce06 if
+ *   is non-zero, it calls sm_check_two_flag_bits(setting bit 7 of DAT_0003ce06 if
  *   that returns 0) and then calls update_status_flags_000ce11e with the computed value,
  *   returning the result of that call.
  * @end */
@@ -1039,7 +1039,7 @@ uint32_t __attribute__((noinline, noipa)) sm_compute_and_dispatch_flag(void)
   int iVar3;
   undefined4 uVar4;
   
-  uVar2 = check_and_update_flag_bits();
+  uVar2 = sm_check_and_update_flag_bits();
   if (((IO8(0x3c330) & 1) == 0) && ((IO8(0x3c330) & 4) == 0)) {
     if (IO8(0x3c3c2) == '\0') {
       bVar1 = IO8(0x1);
@@ -1055,11 +1055,11 @@ uint32_t __attribute__((noinline, noipa)) sm_compute_and_dispatch_flag(void)
   }
   uVar4 = 0;
   if (uVar2 != 0) {
-    iVar3 = check_two_flag_bits_000ce7a6();
+    iVar3 = sm_check_two_flag_bits();
     if (iVar3 == 0) {
       BITS8(0x3ce06).b7 = 1;
     }
-    uVar4 = update_status_flags_000ce11e(uVar2);
+    uVar4 = sm_update_status_flags_1(uVar2);
   }
   return uVar4;
 }
@@ -1089,7 +1089,7 @@ int __attribute__((noinline, noipa)) sm_dispatch_state_machine_step(int param_1)
       param_1 = 0;
       if ((IO8(0x3ce00) & 0x20) != 0) {
         IO8(0x3ce00) = IO8(0x3ce00) & 0xdf;
-        param_1 = check_flag_and_clear_bit(0xffffffff);
+        param_1 = sm_check_flag_and_clear_bit(0xffffffff);
       }
       if (param_1 == 0) {
         sm_process_final_state_step();
@@ -1104,7 +1104,7 @@ int __attribute__((noinline, noipa)) sm_dispatch_state_machine_step(int param_1)
              ((BITS8(0x3ce01).b0 == 0))) {
             uVar2 = 1;
           }
-          param_1 = check_flag_and_clear_bit(uVar2);
+          param_1 = sm_check_flag_and_clear_bit(uVar2);
         }
         else {
           IO8(0x3ce00) = IO8(0x3ce00) | 0x20;
@@ -1114,7 +1114,7 @@ int __attribute__((noinline, noipa)) sm_dispatch_state_machine_step(int param_1)
       }
     }
     else {
-      iVar1 = decrement_if_positive();
+      iVar1 = sm_decrement_if_positive();
       if (-1 < iVar1) {
         param_1 = 0;
       }
@@ -1135,11 +1135,11 @@ void __attribute__((noinline, noipa)) sm_process_final_state_step(void)
   if ((BITS8(0x3ce01).b0 != 0)) {
     BITS8(0x3ce01).b3 = 1;
   }
-  decrement_if_positive();
+  sm_decrement_if_positive();
   uVar1 = 0;
   if (((IO8(0x3ce08) & 8) == 0) && ((IO8(0x3ce08) & 0x10) == 0)) {
     uVar1 = 1;
   }
-  update_ce06_status_flags(uVar1);
+  sm_update_ce06_status_flags(uVar1);
   return;
 }

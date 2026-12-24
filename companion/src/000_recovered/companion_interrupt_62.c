@@ -10,7 +10,7 @@
 __interrupt void companion_interrupt_62(void)
 {
   __set_il(0x10);
-  compute_and_store_offset_delta();
+  sm_compute_and_store_offset_delta();
   sm_process_state_transition_flags();
   adjust_value_with_threshold();
   if (!BITS8(0x3ce03).b2 && !BITS8(0x3ce05).b0) {

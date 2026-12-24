@@ -80,7 +80,7 @@ uint32_t __attribute__((noinline, noipa)) call_with_low_two_bits(void)
 {
   undefined4 uVar1;
   
-  uVar1 = xor_with_low_nibble_shifted(IO8(0x3c12e) & 3);
+  uVar1 = sm_xor_with_low_nibble_shifted(IO8(0x3c12e) & 3);
   return uVar1;
 }
 
@@ -115,14 +115,14 @@ void __attribute__((noinline, noipa)) clamp_products_and_send_command(void)
       uVar1 = uVar1 & 0xffff;
       uVar2 = af_safox_clamp_product_to_16bit((uint)IO16(0x3ce18),(uint)IO16(0x3ce30),uVar1);
       IO16(0x3cc6a) = IO16(0x3ce2c) + (short)uVar2 + IO16(0x3cc6a);
-      uVar3 = clamp_shifted_value_to_16_bits((uint)IO16(0x3cc6a));
+      uVar3 = sm_clamp_shifted_value_to_16_bits((uint)IO16(0x3cc6a));
       IO16(0x3cc30) = (short)uVar3;
     }
     else {
       uVar1 = (uint)IO16(0x3ce24);
     }
-    clamp_product_to_16bit_000ce692(IO16(0x3ce0e),uVar1);
-    uVar1 = clamp_shifted_value_to_16_bits(0x400);
+    sm_clamp_product_to_16bit_1(IO16(0x3ce0e),uVar1);
+    uVar1 = sm_clamp_shifted_value_to_16_bits(0x400);
     IO16(0x3c13c) = (ushort)uVar1;
     if (bVar4) {
       IO16(0x3c13c) = (ushort)uVar1 | 0x8000;
@@ -236,12 +236,12 @@ void __attribute__((noinline, noipa)) prepare_and_send_3_byte_packet(ushort para
     clamp_products_and_send_command();
     if ((short)IO16(0x3cc6a) < 0) {
       IO16(0x3ce24) = param_1;
-      uVar1 = clamp_shifted_value_to_16_bits(-(uint)IO16(0x3cc6a) & 0xffff);
+      uVar1 = sm_clamp_shifted_value_to_16_bits(-(uint)IO16(0x3cc6a) & 0xffff);
       IO16(0x3cc30) = (short)uVar1;
     }
     else {
       IO16(0x3ce24) = param_1;
-      uVar1 = clamp_shifted_value_to_16_bits((uint)IO16(0x3cc6a));
+      uVar1 = sm_clamp_shifted_value_to_16_bits((uint)IO16(0x3cc6a));
       IO16(0x3cc30) = (short)uVar1;
     }
     IO8(0x3c13c) = 0;

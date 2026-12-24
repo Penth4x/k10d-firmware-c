@@ -1281,7 +1281,7 @@ void clear_byte_array_fields(void)
   int iVar2;
   int iVar3;
   
-  zero_memory_bytes(0x55,(volatile void *)&DAT_0003cb80);
+  sm_zero_memory_bytes(0x55,(volatile void *)&DAT_0003cb80);
   iVar2 = 0;
   iVar3 = 4;
   do {

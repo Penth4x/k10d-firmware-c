@@ -530,7 +530,7 @@ void dispatch_by_state_range(void)
     lens_read_3c219();
   }
   if ((0x1f < IO8(0x3c219)) && (IO8(0x3c219) < 0x30)) {
-    dispatch_table_entry();
+    sm_dispatch_table_entry();
   }
   if ((0xf < IO8(0x3c219)) && (IO8(0x3c219) < 0x20)) {
     dispatch_on_state_word();
