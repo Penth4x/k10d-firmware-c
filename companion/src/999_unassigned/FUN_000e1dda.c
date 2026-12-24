@@ -10,10 +10,10 @@
    Ghidra turned the restore into a store to a stack slot, so interrupts stayed masked. */
 void FUN_000e1dda(void)
 {
-  set_ram_flags_and_counters();
+  lens_set_ram_flags_counters();
   write_masked_field_and_call_two_routines(0x17, 0xf0);
   if (IO8(0x3c122) != 0) {
-    FUN_000e1798();
+    lens_handler_0e1798();
   }
   companion_write_ps(IO32(0x3c014));
 }

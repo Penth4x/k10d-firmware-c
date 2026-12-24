@@ -56,7 +56,7 @@ void dispatch_pending_event_flags_000d6e60(void)
   if ((IO8(0x3c337) & 0x80) != 0) {
     IO8(0x3c337) = IO8(0x3c337) & 0x7f;
     IO8(0x3c13c) = IO8(0x3c083);
-    FUN_000e03e8();
+    lens_handler_0e03e8();
     FUN_000d62ac();
   }
   if ((IO8(0x3c336) & 1) != 0) {

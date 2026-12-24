@@ -42,7 +42,7 @@ uint32_t FUN_000e4d52(void)
       IO8(0x3c066) = IO8(0x3c066) | 2;
     }
   }
-  read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
+  lens_read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
   call_subroutine_with_arg_two();
   FUN_000da752();
   if (((BITS8(0x3c003).b4 == 0)) && ((BITS8(0x3c030).b2 == 0))) {
@@ -56,8 +56,8 @@ uint32_t FUN_000e4d52(void)
     update_state_flags_and_dispatch();
   }
   if (((IO8(0x3c02f) & 1) == 0) && (iVar2 = check_bit7_of_dat_0003c003(), iVar2 != 0)) {
-    FUN_000e0528();
-    set_flag_if_two_bits_set();
+    lens_set_3c130_b3();
+    lens_set_flag_two_bits();
     FUN_000d9e2c();
     toggle_flag_and_call_two_routines();
     dispatch_sequential_subroutines();

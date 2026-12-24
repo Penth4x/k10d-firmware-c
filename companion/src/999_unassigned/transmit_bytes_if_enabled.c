@@ -8,7 +8,7 @@
  *   and checks bits in DAT_0003c127 and DAT_0003c128. If the validation passes, it calls
  *   empty_stub_000e2100 and FUN_000e2102, then iterates through param_2 (a byte array)
  *   calling FUN_000e2196 for each byte until param_3 is exhausted or DAT_0003c122 becomes
- *   non-zero. Finally, it calls FUN_000e16d8 and returns the value of DAT_0003c122.
+ *   non-zero. Finally, it calls lens_set_503_b4 and returns the value of DAT_0003c122.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -37,7 +37,7 @@ signed char transmit_bytes_if_enabled(uint param_1,volatile uint8_t *param_2,uin
       param_2 = param_2 + 1;
       param_3 = param_3 - 1 & 0xffff;
     }
-    FUN_000e16d8();
+    lens_set_503_b4();
   }
   return IO8(0x3c122);
 }

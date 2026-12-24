@@ -21,7 +21,7 @@ uint32_t lens_eeprom_read_byte(uint32_t addr)
   /* Read byte at raw address */
   val = lens_eeprom_read_byte_raw(addr);
 
-  set_ram_flags_and_counters();
+  lens_set_ram_flags_counters();
   return val;
 }
 

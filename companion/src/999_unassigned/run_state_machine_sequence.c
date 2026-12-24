@@ -6,7 +6,7 @@
  * summary:
  *   The function manipulates multiple global flag registers (e.g., DAT_0003c1ed,
  *   DAT_0003f3e1) and polls status bits in DAT_00000005 and DAT_00000001. It calls numerous
- *   subroutines (e.g., update_low_three_bits_if_flag_set, initialize_state_block) in
+ *   subroutines (e.g., lens_update_low_three_bits, initialize_state_block) in
  *   specific orders based on flag states, often inserting delays. It returns a short status
  *   code (0, 2, or 5) indicating the outcome of the sequence.
  * @end */
@@ -110,7 +110,7 @@ short run_state_machine_sequence(void)
     }
     bVar1 = IO8(0x1);
     if (((bVar1 & 4) == 0) && (((BITS8(0x3c000).b3 != 0) || ((BITS8(0x3c391).b2 != 0))))) {
-      update_low_three_bits_if_flag_set(1);
+      lens_update_low_three_bits(1);
       FUN_000eaf7a();
       if (((IO8(0x3c396) & 0x10) == 0) && ((BITS8(0x3f3e1).b6 == 0))) {
         store_param_and_call_sequence(2);
@@ -174,7 +174,7 @@ short run_state_machine_sequence(void)
           }
           if (sStack_1a == 0) {
             clear_three_status_bits();
-            update_low_three_bits_if_flag_set(2);
+            lens_update_low_three_bits(2);
             IO8(0x3c00c) = IO8(0x3c00c) | 4;
             write_masked_field_and_call_two_routines(0xb,IO8(0x3c00c));
             if (((IO8(0x3c396) & 0x10) == 0) && ((BITS8(0x3f3e1).b6 == 0))) {
@@ -331,7 +331,7 @@ short run_state_machine_sequence(void)
           BITS8(0x3c4bf).b3 = 0;
         }
         IO8(0x3c1eb) = IO8(0x3c1eb) & 0xf5;
-        update_low_three_bits_if_flag_set(3);
+        lens_update_low_three_bits(3);
         if (((BITS8(0x3f3e1).b0 == 0)) && ((IO8(0x3c396) & 0x10) == 0)) {
           wait_for_status_flag();
           clear_three_flag_bits();
@@ -345,7 +345,7 @@ short run_state_machine_sequence(void)
       else {
         sStack_1a = 2;
       }
-      update_low_three_bits_if_flag_set(7);
+      lens_update_low_three_bits(7);
     }
     else {
       sStack_1a = 2;

@@ -6,7 +6,7 @@
  * summary:
  *   The function clears bit 3 of DAT_0003c023 and then branches on bits of DAT_0003c127,
  *   DAT_0003c126, and DAT_0003c143. It modifies DAT_00000403 and DAT_00000503, calls
- *   call_d5678_with_0x14 and clear_and_set_flag_bits_000e00cc, and conditionally sets bit 5
+ *   call_d5678_with_0x14 and lens_clear_set_flag_403_b4, and conditionally sets bit 5
  *   of DAT_0003c023 while returning 1. The specific roles of the DAT globals are unknown.
  * @end */
 #include "frv_intrinsics.h"
@@ -36,7 +36,7 @@ uint32_t update_status_flags_000e0010(void)
         BITS8(0x3c023).b5 = 1;
         uVar2 = 1;
       }
-      clear_and_set_flag_bits_000e00cc();
+      lens_clear_set_flag_403_b4();
     }
     else {
       BITS8(0x403).b4 = 0;

@@ -7,7 +7,7 @@
  *   Checks bit 7 of DAT_0003c127; if set, calls empty_stub_000e2100 and
  *   FUN_000e2102(param_1), then loops up to twice sending the low byte of param_2 and the
  *   first byte of param_3 through FUN_000e2196, breaking early if DAT_0003c122 becomes non-
- *   zero. Finally calls FUN_000e16d8 and returns DAT_0003c122. The role of the DAT globals
+ *   zero. Finally calls lens_set_503_b4 and returns DAT_0003c122. The role of the DAT globals
  *   and callees is not independently verified.
  * @end */
 #include "frv_intrinsics.h"
@@ -37,7 +37,7 @@ signed char send_two_bytes_if_flag_set(uint8_t param_1,uint param_2,volatile uin
       param_3 = param_3 + 1;
       sVar1 = sVar1 + -1;
     } while (sVar1 != 0);
-    FUN_000e16d8();
+    lens_set_503_b4();
   }
   return IO8(0x3c122);
 }

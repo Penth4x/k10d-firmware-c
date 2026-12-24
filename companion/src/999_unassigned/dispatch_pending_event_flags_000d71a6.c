@@ -63,7 +63,7 @@ void dispatch_pending_event_flags_000d71a6(void)
   }
   if ((IO8(0x3c33b) & 0x20) != 0) {
     IO8(0x3c33b) = IO8(0x3c33b) & 0xdf;
-    update_state_machine_flags();
+    lens_update_state_machine_flags();
     dispatch_state_transition_000dfe8e();
     call_d5afc_with_0xc5();
   }

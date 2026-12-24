@@ -25,7 +25,7 @@ void FUN_000e23d0(void)
   else {
     pbVar2 = (volatile void *)&DAT_0003c13c;
   }
-  read_bytes_if_enabled(uVar1,pbVar2,IO16(0x3c21e));
+  lens_read_bytes_if_enabled(uVar1,pbVar2,IO16(0x3c21e));
   check_and_wait_for_byte(uVar1,(int)pbVar2,uVar3);
   for (; uVar3 != 0; uVar3 = uVar3 - 1) {
     IO16(0x3c21e) = (ushort)*pbVar2;

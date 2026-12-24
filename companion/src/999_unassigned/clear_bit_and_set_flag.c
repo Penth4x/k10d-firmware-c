@@ -6,7 +6,7 @@
  * summary:
  *   Calls configure_two_parameter_state with arguments (1,0). Performs bitwise operations
  *   on three global variables: clears bit 4 (0x10) of DAT_00000403, sets bit 4 (0x10) of
- *   DAT_00000503, and if DAT_0003c122 is 8 or 9, calls FUN_000e1798 and sets bit 6 (0x40)
+ *   DAT_00000503, and if DAT_0003c122 is 8 or 9, calls lens_handler_0e1798 and sets bit 6 (0x40)
  *   of DAT_0003c143. The role of the global variables is not determinable from the
  *   pseudocode alone.
  * @end */
@@ -25,7 +25,7 @@ void clear_bit_and_set_flag(void)
   bVar1 = IO8(0x503);
   IO8(0x503) = bVar1 | 0x10;
   if ((IO8(0x3c122) != '\0') && ((IO8(0x3c122) == '\b' || (IO8(0x3c122) == '\t')))) {
-    FUN_000e1798();
+    lens_handler_0e1798();
     BITS8(0x3c143).b6 = 1;
   }
   return;

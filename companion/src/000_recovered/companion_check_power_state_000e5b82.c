@@ -32,9 +32,9 @@ void companion_check_power_state_000e5b82(void)
       BITS8(0x3f326).b0 = 1;
     }
   }
-  update_state_machine_flags();
+  lens_update_state_machine_flags();
   if (BITS8(0x3c127).b5) {
-    if (read_bytes_if_enabled(0xef, (uint8_t *)0x3c13c, 1) == 0) {
+    if (lens_read_bytes_if_enabled(0xef, (uint8_t *)0x3c13c, 1) == 0) {
       BITS8(0x3f326).b0 = 1;
     }
   }
@@ -43,5 +43,5 @@ void companion_check_power_state_000e5b82(void)
       BITS8(0x3f326).b0 = 1;
     }
   }
-  call_four_unnamed_helpers();
+  lens_call_four_helpers();
 }

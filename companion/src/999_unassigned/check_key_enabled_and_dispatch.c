@@ -6,7 +6,7 @@
  * summary:
  *   The function validates the input parameter against a range (0xd3-0xdc) and specific bit
  *   flags in DAT_0003c127 and DAT_0003c128. If the key is considered active, it calls
- *   empty_stub_000e2100, FUN_000e2102 with the masked key code, and FUN_000e16d8. It
+ *   empty_stub_000e2100, FUN_000e2102 with the masked key code, and lens_set_503_b4. It
  *   returns the value of DAT_0003c122.
  * @end */
 #include "frv_intrinsics.h"
@@ -34,7 +34,7 @@ uint8_t check_key_enabled_and_dispatch(uint param_1)
   if (bVar1) {
     empty_stub_000e2100();
     FUN_000e2102(param_1 & 0xff);
-    FUN_000e16d8();
+    lens_set_503_b4();
   }
   return IO8(0x3c122);
 }

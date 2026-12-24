@@ -33,7 +33,7 @@ uint8_t dispatch_key_event(uint param_1,uint32_t param_2)
     if (iVar1 == 0) {
       increment_counter_and_flag((uint8_t *)(param_2));
     }
-    FUN_000e16d8();
+    lens_set_503_b4();
   }
   return IO8(0x3c122);
 }

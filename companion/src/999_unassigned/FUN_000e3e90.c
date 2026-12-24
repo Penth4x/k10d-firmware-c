@@ -15,7 +15,7 @@ void FUN_000e3e90(void)
   BITS8(0xf6).b7 = 1;
   check_state_and_dispatch();
   check_and_set_flag_if_idle();
-  read_bytes_if_enabled(0x61,(volatile void *)&DAT_0003c12c,1);
+  lens_read_bytes_if_enabled(0x61,(volatile void *)&DAT_0003c12c,1);
   dispatch_key_event(0x71,(uint32_t)&DAT_0003c12d);
   BITS8(0x3c804).b3 = 0;
   BITS8(0x3c07e).b6 = 0;

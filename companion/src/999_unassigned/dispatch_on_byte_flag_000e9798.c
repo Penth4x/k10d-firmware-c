@@ -8,7 +8,7 @@
  *   poll_status_bit_sequence twice then write_byte_to_ram_and_call_two_routines with values
  *   from _DAT_0003c21e, 9 calls poll_status_bit_sequence, FUN_000e2fc2, and FUN_000e9d46,
  *   and 10 calls update_low_address_byte_state, configure_timer_channels, and
- *   update_state_machine_flags. No other branches are present. The role of the flag and the
+ *   lens_update_state_machine_flags. No other branches are present. The role of the flag and the
  *   callees is not determinable from the given information.
  * @end */
 #include "frv_intrinsics.h"
@@ -45,7 +45,7 @@ void dispatch_on_byte_flag_000e9798(void)
   else if (IO8(0x3c219) == '\n') {
     update_low_address_byte_state();
     configure_timer_channels();
-    update_state_machine_flags();
+    lens_update_state_machine_flags();
   }
   return;
 }

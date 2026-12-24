@@ -42,7 +42,7 @@ void lens_eeprom_cmd_0x67_read(void)
     } while (i < IO16(CPUCOM_LENS_LEN_REG));
   }
 
-  set_ram_flags_and_counters();
+  lens_set_ram_flags_counters();
 }
 
 /* @k10d lens_eeprom_cmd_0x68_write @ 0x000d68fc
@@ -66,5 +66,5 @@ void lens_eeprom_cmd_0x68_write(void)
     } while (i < IO16(CPUCOM_LENS_LEN_REG));
   }
 
-  set_ram_flags_and_counters();
+  lens_set_ram_flags_counters();
 }

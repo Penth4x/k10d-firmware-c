@@ -8,7 +8,7 @@
  *   and wait_for_flag_with_timeout_000e22da, setting DAT_0003c122 to 2 on success. It then
  *   conditionally calls wait_for_flag_bits and poll_flag_and_set_state with argument 100,
  *   modifying flags in DAT_00000403, DAT_00000503, and DAT_00000003. Finally, it increments
- *   DAT_0003c122 if non-zero and calls FUN_000e1798, returning the updated value of
+ *   DAT_0003c122 if non-zero and calls lens_handler_0e1798, returning the updated value of
  *   DAT_0003c122.
  * @end */
 #include "frv_intrinsics.h"
@@ -51,7 +51,7 @@ signed char process_state_transition_000e1c04(void)
   }
   if (IO8(0x3c122) != '\0') {
     IO8(0x3c122) = IO8(0x3c122) + ' ';
-    FUN_000e1798();
+    lens_handler_0e1798();
   }
   return IO8(0x3c122);
 }

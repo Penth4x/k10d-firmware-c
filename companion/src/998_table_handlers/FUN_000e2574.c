@@ -9,6 +9,6 @@
 void FUN_000e2574(void)
 {
   poll_status_bit_sequence();
-  FUN_000e016a((int)IO16(0x3c21e));
+  lens_handler_0e016a((int)IO16(0x3c21e));
   return;
 }

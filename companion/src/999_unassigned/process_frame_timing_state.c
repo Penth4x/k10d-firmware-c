@@ -88,7 +88,7 @@ int process_frame_timing_state(void)
   if (iVar4 == 0) {
     iVar4 = run_gated_state_loop();
     if (iVar4 == 0) {
-      FUN_000e0842();
+      lens_handler_0e0842();
       check_two_flags_and_return_shifted_value();
       if ((BITS8(0x3c1ec).b3 == 0)) {
         uVar3 = IO16(0xd8);
@@ -101,7 +101,7 @@ int process_frame_timing_state(void)
       BITS8(0x3c02b).b4 = 1;
       iVar4 = run_state_machine_sequence();
       IO8(0x3c02b) = IO8(0x3c02b) & 0xef;
-      FUN_000e07d8();
+      lens_handler_0e07d8();
     }
     else {
       iVar4 = 2;

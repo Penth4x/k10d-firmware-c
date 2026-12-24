@@ -12,8 +12,8 @@ void FUN_000e52be(void)
   BITS8(0x3c020).b7 = 1;
   clear_multiple_status_flags();
   clear_bit7_and_call_helper();
-  handle_flag_0x80_event();
-  clear_flag_if_both_bits_set();
+  lens_handle_flag_80_event();
+  lens_clear_flag_both_bits();
   reset_state_flags_and_call_initializers_000cd9de();
   clear_flag_bit_and_counter();
   clear_bit_5_of_0x3c021_000e3aac();

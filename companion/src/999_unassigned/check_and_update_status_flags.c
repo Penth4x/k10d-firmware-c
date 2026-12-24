@@ -8,7 +8,7 @@
  *   If both conditions are met, it calls a series of functions
  *   (write_masked_field_and_call_two_routines, busy_wait_on_mode_flag, etc.) with various
  *   parameters, likely configuring or triggering hardware components. It then reads values
- *   from DAT_0003c100 and DAT_0003c10f, processes them via subtract_popcount, and sets
+ *   from DAT_0003c100 and DAT_0003c10f, processes them via lens_subtract_popcount, and sets
  *   DAT_0003c122 to 0x11 if the results are non-zero. Finally, it sets bit 6 of
  *   DAT_0003c143 and returns the value of DAT_0003c122. The function also preserves the
  *   value of DAT_00000420 across the operation.
@@ -42,10 +42,10 @@ uint8_t check_and_update_status_flags(void)
     update_ram_byte_bits(0x1f);
     write_ram_config_bytes();
     call_subroutine_with_0x1e();
-    fill_buffer_with_repeated_byte((volatile void *)&DAT_0003c100,0x20);
-    fill_buffer_with_repeated_byte((volatile void *)&DAT_0003c140,8);
-    iVar3 = subtract_popcount(IO8(0x3c100) >> 3,2);
-    if ((iVar3 != 0) || (iVar3 = subtract_popcount(IO8(0x3c10f) & 7,2), iVar3 != 0)) {
+    lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c100,0x20);
+    lens_fill_buffer_repeated_byte((volatile void *)&DAT_0003c140,8);
+    iVar3 = lens_subtract_popcount(IO8(0x3c100) >> 3,2);
+    if ((iVar3 != 0) || (iVar3 = lens_subtract_popcount(IO8(0x3c10f) & 7,2), iVar3 != 0)) {
       IO8(0x3c122) = 0x11;
     }
     configure_two_parameter_state(1,0);

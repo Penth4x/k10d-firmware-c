@@ -28,11 +28,11 @@ uint32_t check_and_run_shutdown_sequence(void)
     clear_flag_4_and_call_helper();
     FUN_000db802();
     if ((BITS8(0x3c030).b2 != 0)) {
-      dispatch_pending_status_flags();
+      lens_dispatch_pending_status();
     }
-    update_low_three_bits_if_flag_set(0);
-    update_low_nibble_if_flags_set(0);
-    call_four_unnamed_helpers();
+    lens_update_low_three_bits(0);
+    lens_update_low_nibble(0);
+    lens_call_four_helpers();
     configure_gpio_port_bits();
     initialize_global_state();
     clear_status_flag_bits_000e6514();

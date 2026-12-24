@@ -7,7 +7,7 @@
  *   Checks bit 7 of DAT_0003c127; if set, calls empty_stub_000e2100 and FUN_000e2102 with
  *   param_1. Then loops twice, calling FUN_000e2196 with successive bytes of param_2, and
  *   twice calling increment_counter_and_flag with param_3 and param_3+1, breaking early if
- *   DAT_0003c122 is non-zero. Finally calls FUN_000e16d8 and returns DAT_0003c122.
+ *   DAT_0003c122 is non-zero. Finally calls lens_set_503_b4 and returns DAT_0003c122.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"
@@ -36,7 +36,7 @@ signed char send_two_byte_and_word_sequence(uint8_t param_1,uint param_2,int par
       param_3 = param_3 + 1;
       sVar1 = sVar1 + -1;
     } while (sVar1 != 0);
-    FUN_000e16d8();
+    lens_set_503_b4();
   }
   return IO8(0x3c122);
 }

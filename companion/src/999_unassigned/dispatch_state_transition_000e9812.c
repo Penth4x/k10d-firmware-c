@@ -24,7 +24,7 @@ void dispatch_state_transition_000e9812(void)
     FUN_000e9d46();
   }
   else if (IO8(0x3c219) == '\f') {
-    update_state_machine_flags();
+    lens_update_state_machine_flags();
     dispatch_state_transition_000dfe8e();
   }
   else if (IO8(0x3c219) == '\r') {

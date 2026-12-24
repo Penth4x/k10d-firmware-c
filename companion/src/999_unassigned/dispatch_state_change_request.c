@@ -45,7 +45,7 @@ bool dispatch_state_change_request(int param_1)
     IO8(0x3ce06) = IO8(0x3ce06) | 2;
     if ((((BITS8(0x3f283).b4 == 0)) && ((BITS8(0x3c127).b5 != 0))) &&
        ((BITS8(0x3c128).b7 == 0))) {
-      read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
+      lens_read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
       wait_for_bit4_flag();
     }
     bVar1 = IO8(0xed);

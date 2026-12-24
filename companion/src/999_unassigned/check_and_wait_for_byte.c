@@ -7,7 +7,7 @@
  *   certain bits in DAT_0003c127 and DAT_0003c128 are set. If the check passes, it calls
  *   empty_stub_000e2100 and FUN_000e2102, then enters a loop that calls
  *   increment_counter_and_flag with an incrementing parameter until param_3 is zero or
- *   DAT_0003c122 is non-zero. Finally, it calls FUN_000e16d8 and returns the value of
+ *   DAT_0003c122 is non-zero. Finally, it calls lens_set_503_b4 and returns the value of
  *   DAT_0003c122.
  * @end */
 #include "frv_intrinsics.h"
@@ -37,7 +37,7 @@ signed char check_and_wait_for_byte(uint param_1,int param_2,uint param_3)
       param_2 = param_2 + 1;
       param_3 = param_3 - 1 & 0xffff;
     }
-    FUN_000e16d8();
+    lens_set_503_b4();
   }
   return IO8(0x3c122);
 }

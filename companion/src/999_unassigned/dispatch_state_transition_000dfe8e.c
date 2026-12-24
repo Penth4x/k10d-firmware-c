@@ -7,7 +7,7 @@
  *   The function saves the current value of DAT_00000420, sets it to 6, and then executes
  *   one of two main branches depending on bit 0 of DAT_0003c022. Each branch clears
  *   specific bits in DAT_0003c023 and calls various subroutines (e.g.,
- *   update_status_flags_000e0010, read_bytes_if_enabled, dispatch_key_event) based on the
+ *   update_status_flags_000e0010, lens_read_bytes_if_enabled, dispatch_key_event) based on the
  *   state of DAT_0003c126 and other flags. It restores DAT_00000420 from the saved value
  *   before returning.
  * @end */
@@ -40,26 +40,26 @@ void dispatch_state_transition_000dfe8e(void)
         infinite_loop_000e79ec();
         IO8(0x3c023) = IO8(0x3c023) | 0x10;
       }
-      update_state_machine_flags();
+      lens_update_state_machine_flags();
     }
     if ((IO16(0x3c126) & 0x80) == 0) {
       if (((IO16(0x3c126) & 0x20) == 0) || ((BITS8(0x3c128).b7 == 0))) {
         if (((IO16(0x3c126) & 0x2000) != 0) && ((BITS8(0x3c143).b6 != 0))) {
-          clear_flag_and_set_bit_on_condition();
-          FUN_000e06f6();
+          lens_clear_flag_set_bit();
+          lens_read_byte_1();
         }
       }
       else {
-        read_bytes_if_enabled(0x61,(volatile void *)&DAT_0003c12c,1);
-        check_and_set_state_flag_000e01b0();
-        check_two_flag_conditions_000e06a0();
+        lens_read_bytes_if_enabled(0x61,(volatile void *)&DAT_0003c12c,1);
+        lens_check_set_state_flag();
+        lens_check_two_flag_conditions();
       }
     }
     else {
       dispatch_key_event(0x71,(uint32_t)&DAT_0003c12d);
-      check_two_state_flags_and_act();
-      FUN_000e074e();
-      update_status_flag_bits_000e0776();
+      lens_check_two_state_flags();
+      lens_read_byte_2();
+      lens_update_status_flag_bits();
     }
     if (((IO8(0x3c023) & 0x20) != 0) || ((BITS8(0x3c07e).b5 == 0))) {
       clear_flags_when_condition_met();
@@ -75,27 +75,27 @@ void dispatch_state_transition_000dfe8e(void)
   else {
     IO8(0x3c023) = IO8(0x3c023) & 0xcf;
     if ((((BITS8(0x3ce01).b0 == 0)) || ((BITS8(0x3ce05).b0 != 0))) && ((BITS8(0x3ce06).b0 == 0))) {
-      dispatch_status_branch();
+      lens_dispatch_status_branch();
     }
     if ((IO16(0x3c126) & 0x80) == 0) {
       if (((IO16(0x3c126) & 0x2000) == 0) || ((BITS8(0x3c143).b6 == 0))) {
         if ((IO16(0x3c126) & 0x20) != 0) {
-          read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
-          check_and_set_state_flag_000e01b0();
-          check_two_flag_conditions_000e06a0();
+          lens_read_bytes_if_enabled(0x60,(volatile void *)&DAT_0003c12c,1);
+          lens_check_set_state_flag();
+          lens_check_two_flag_conditions();
         }
       }
       else {
-        clear_flag_and_set_bit_on_condition();
-        FUN_000e06f6();
+        lens_clear_flag_set_bit();
+        lens_read_byte_1();
       }
     }
     else {
       dispatch_key_event(0x70,(uint32_t)&DAT_0003c12d);
       update_status_byte_and_send_000e1b62();
-      check_two_state_flags_and_act();
-      FUN_000e074e();
-      update_status_flag_bits_000e0776();
+      lens_check_two_state_flags();
+      lens_read_byte_2();
+      lens_update_status_flag_bits();
     }
   }
   IO8(0x420) = IO8(0x3c042);
