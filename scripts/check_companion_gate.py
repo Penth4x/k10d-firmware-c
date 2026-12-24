@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check_companion_gate.py -- Self-testing parity and hygiene gate for companion/src/.
 
-Enforces 7 hard invariants (Check 0 + Checks 1-6) on every companion cleanup / consolidation slice:
+Enforces 8 hard invariants (Checks 0-7) on every companion cleanup / consolidation slice:
   0. Git ancestry & scope guard (unconditional, anchored to canonical master):
      (a) git merge-base --is-ancestor <canonical_master> HEAD must succeed in head_repo,
          where <canonical_master> is resolved from --master-repo refs/heads/master
@@ -24,6 +24,11 @@ Enforces 7 hard invariants (Check 0 + Checks 1-6) on every companion cleanup / c
      @VA:0x000xxxxx and every code-table reloc to @TBL:0x000xxxxx, normalizes local .L labels
      and switch .rodata offsets per function, and requires 0 unexpected changed VAs (catches
      fabricated stubs like 0c016d824, wrong call targets, and silent behavior drift).
+  7. Touched-file naming hygiene: on every companion/src/**/*.c file touched vs canonical
+     master, requires (a) 0 C function definitions containing FUN_000xxxxx, (b) 0 bare
+     opcode-echo names (e.g. cpucom_cmd_70, cpucom_tx_42_b), 0 generic placeholder suffixes
+     (e.g. build_status, handler, reserved, unknown), and 0 duplicate post-opcode suffixes
+     within the same file (escape hatch: --allow-name-va).
 
 Usage:
   python3 scripts/check_companion_gate.py --self-test
@@ -75,6 +80,14 @@ TABLE_RE = re.compile(
 )
 TABLE_SLOT_RE = re.compile(r"\(\s*companion_handler\s*\)\s*([A-Za-z_][A-Za-z0-9_]*)")
 INTVECT_RE = re.compile(r"^#pragma\s+intvect\s+(\S+)\s+(\d+)\s*$")
+
+RAW_FUN_RE = re.compile(r"FUN_000[0-9a-fA-F]{5}")
+BARE_OPCODE_RE = re.compile(r"^(?:cpucom|comp)_[a-z]+_(?:0x)?[0-9a-fA-F]{2}(?:_[a-z])?$")
+OPCODE_SUFFIX_RE = re.compile(r"^([a-z][a-z0-9_]*?)_(?:0x)?[0-9a-fA-F]{2}_(.+)$")
+GENERIC_PLACEHOLDER_SUFFIXES = frozenset({
+    "build_status", "status", "handler", "cmd", "func", "function",
+    "helper", "reserved", "unknown", "unused", "stub", "todo", "tbd",
+})
 
 
 # ---------------------------------------------------------------------------
@@ -630,6 +643,72 @@ def compare_obj_parity(base_fns, head_fns, allow_vas=frozenset()):
 
 
 # ---------------------------------------------------------------------------
+# Check 7: Naming hygiene on companion/src/**/*.c files touched vs master
+# ---------------------------------------------------------------------------
+
+def check_touched_naming_hygiene(head_repo, touched_rel_paths, allow_name_vas=frozenset()):
+    """Verify naming quality for every @k10d function in companion/src/**/*.c touched vs master.
+
+    Catches:
+      (7a) Any C function definition containing FUN_000xxxxx (raw or prefixed like evt_3c339_FUN_000d62de).
+      (7b) Bare opcode-echo names (cpucom_cmd_70, cpucom_tx_42_b), generic placeholder suffixes
+           (build_status, handler, reserved, unknown, ...), and duplicate post-opcode suffixes
+           within the same touched file (e.g. 32x cpucom_tx_<op>_build_status).
+    Returns (checked_file_count, checked_fn_count, errors).
+    """
+    errors = []
+    checked_files = 0
+    checked_fns = 0
+
+    for rel in sorted(set(touched_rel_paths)):
+        if not (rel.startswith("companion/src/") and rel.endswith(".c")):
+            continue
+        p = os.path.join(head_repo, rel)
+        if not os.path.isfile(p):
+            continue
+        ents = k10d_headers.entries(p)
+        if len(ents) == 1 and ents[0][1] in (CODE_TABLES_VA, VECTORS_VA):
+            continue
+
+        checked_files += 1
+        fns = list(k10d_headers.iter_c_functions(p, strict=True))
+        suffix_groups = {}
+
+        for fn in fns:
+            checked_fns += 1
+            if fn.orig_va in allow_name_vas:
+                continue
+            name = fn.c_name
+
+            if RAW_FUN_RE.search(name):
+                errors.append(f"{rel}: 0x{fn.orig_va:08x} '{name}' contains raw FUN_000xxxxx")
+                continue
+
+            if BARE_OPCODE_RE.match(name):
+                errors.append(f"{rel}: 0x{fn.orig_va:08x} '{name}' is a bare opcode-echo name")
+                continue
+
+            m_op = OPCODE_SUFFIX_RE.match(name)
+            if m_op:
+                prefix, suffix = m_op.group(1), m_op.group(2)
+                if suffix in GENERIC_PLACEHOLDER_SUFFIXES:
+                    errors.append(
+                        f"{rel}: 0x{fn.orig_va:08x} '{name}' uses generic placeholder suffix '{suffix}'"
+                    )
+                    continue
+                suffix_groups.setdefault((prefix, suffix), []).append((fn.orig_va, name))
+
+        for (prefix, suffix), items in sorted(suffix_groups.items()):
+            if len(items) > 1:
+                sample = ", ".join(nm for _, nm in items[:4])
+                errors.append(
+                    f"{rel}: duplicate post-opcode suffix '{suffix}' ({len(items)}x under '{prefix}_*': {sample})"
+                )
+
+    return checked_files, checked_fns, errors
+
+
+# ---------------------------------------------------------------------------
 # Full gate orchestrator
 # ---------------------------------------------------------------------------
 
@@ -642,6 +721,7 @@ def run_full_gate(
     head_build_dir=None,
     jobs=6,
     allow_vas=frozenset(),
+    allow_name_vas=frozenset(),
     allow_flasher_overflow=False,
     keep_build=False,
 ):
@@ -817,6 +897,21 @@ def run_full_gate(
                     f"{len(rep['changed'])} changed [{len(allow_vas)} allowed], 0 unexpected)"
                 )
 
+        # 7. Naming hygiene on touched companion/src/**/*.c files
+        touched_paths = sorted(set(g_info["committed_paths"]) | set(g_info["worktree_paths"]))
+        n_files, n_fns, name_err = check_touched_naming_hygiene(
+            head_repo, touched_paths, allow_name_vas=allow_name_vas
+        )
+        if name_err:
+            all_errors.extend([f"[Check 7 NAMING] {e}" for e in name_err[:30]])
+            if len(name_err) > 30:
+                all_errors.append(f"[Check 7 NAMING] ... and {len(name_err) - 30} more naming violation(s)")
+        else:
+            print(
+                f"[PASS] Check 7: Touched-file naming hygiene "
+                f"({n_files} file(s), {n_fns} func(s) checked, 0 violations)"
+            )
+
     finally:
         if not keep_build:
             for d in tmp_dirs:
@@ -827,7 +922,7 @@ def run_full_gate(
         for e in all_errors:
             print("  -", e)
         return 1
-    print("\nCOMPANION GATE PASS (all 7 hard checks green: Check 0 + Checks 1-6)")
+    print("\nCOMPANION GATE PASS (all 8 hard checks green: Checks 0-7)")
     return 0
 
 
@@ -1125,7 +1220,32 @@ def run_self_test():
         )
         assert info8_ok["is_ancestor"] and not err8_ok, f"Case 8b (GOOD --allow-path) failed: {err8_ok}"
 
-        print("check_companion_gate.py --self-test: PASS (8/8 known-answer cases verified)")
+        # Cases 9 & 10: Check 7 naming hygiene (FUN_000xxxxx, bare opcode echo, duplicate/generic suffix)
+        n_root = os.path.join(td, "naming_test")
+        os.makedirs(os.path.join(n_root, "companion", "src", "cpucom"), exist_ok=True)
+        bad_c = os.path.join(n_root, "companion", "src", "cpucom", "bad_names.c")
+        open(bad_c, "w").write(
+            "/* @k10d FUN_000f1000 @ 0x000f1000 @end */\nvoid FUN_000f1000(void) {}\n"
+            "/* @k10d FUN_000f1008 @ 0x000f1008 @end */\nvoid FUN_000f1008_evt_3c339_set_bits(void) {}\n"
+            "/* @k10d FUN_000f1010 @ 0x000f1010 @end */\nvoid evt_3c339_FUN_000d62de(void) {}\n"
+            "/* @k10d FUN_000f1020 @ 0x000f1020 @end */\nvoid cpucom_tx_42_b(void) {}\n"
+            "/* @k10d FUN_000f1030 @ 0x000f1030 @end */\nvoid cpucom_tx_40_build_status(void) {}\n"
+            "/* @k10d FUN_000f1040 @ 0x000f1040 @end */\nvoid cpucom_cmd_7d_noop(void) {}\n"
+            "/* @k10d FUN_000f1050 @ 0x000f1050 @end */\nvoid cpucom_cmd_cf_noop(void) {}\n"
+        )
+        _, _, n_errs = check_touched_naming_hygiene(n_root, ["companion/src/cpucom/bad_names.c"])
+        assert len(n_errs) == 6, f"Case 9 (BAD naming 6 classes) expected 6 errors, got {len(n_errs)}: {n_errs}"
+
+        good_c = os.path.join(n_root, "companion", "src", "cpucom", "good_names.c")
+        open(good_c, "w").write(
+            "/* @k10d FUN_000f1000 @ 0x000f1000 @end */\nvoid cpucom_tx_41_switches(void) {}\n"
+            "/* @k10d FUN_000f1010 @ 0x000f1010 @end */\nvoid cpucom_cmd_80_set_flag_3c333_b0(void) {}\n"
+            "/* @k10d FUN_000f1020 @ 0x000f1020 @end */\nvoid cpucom_cmd_81_set_flag_3c333_b1(void) {}\n"
+        )
+        _, _, g_errs = check_touched_naming_hygiene(n_root, ["companion/src/cpucom/good_names.c"])
+        assert g_errs == [], f"Case 10 (GOOD concrete/semantic names) failed: {g_errs}"
+
+        print("check_companion_gate.py --self-test: PASS (10/10 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -1134,6 +1254,8 @@ def run_self_test():
         print("  6. BAD orphan prototype in funcs.h                             : CAUGHT (CHECK3_PROTOS)")
         print("  7. BAD stale-base branch behind canonical master               : CAUGHT (CHECK0_ANCESTRY)")
         print("  8. BAD non-companion path (and PASS with --allow-path)         : CAUGHT/PASS (CHECK0_SCOPE)")
+        print("  9. BAD naming (FUN_, evt_FUN_, bare opcode, generic/dup suffix): CAUGHT (CHECK7_NAMING)")
+        print(" 10. GOOD semantic & concrete-action names                       : PASS (CHECK7_NAMING)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -1141,7 +1263,7 @@ def run_self_test():
 
 def main():
     ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
-    ap.add_argument("--self-test", action="store_true", help="Run 8 known-answer synthetic tests")
+    ap.add_argument("--self-test", action="store_true", help="Run 10 known-answer synthetic tests")
     ap.add_argument(
         "--master-repo",
         default=DEFAULT_MASTER_REPO,
@@ -1162,6 +1284,11 @@ def main():
         help="Comma-separated hex VAs expected to change codegen (e.g. 0x0c1000,0x0c1040)",
     )
     ap.add_argument(
+        "--allow-name-va",
+        default="",
+        help="Comma-separated hex VAs explicitly exempt from Check 7 naming rules",
+    )
+    ap.add_argument(
         "--allow-path",
         action="append",
         default=[],
@@ -1180,6 +1307,9 @@ def main():
     allow_vas = frozenset(
         int(tok.strip(), 16) for tok in args.allow_codegen_va.split(",") if tok.strip()
     )
+    allow_name_vas = frozenset(
+        int(tok.strip(), 16) for tok in args.allow_name_va.split(",") if tok.strip()
+    )
     allow_paths = tuple(
         tok.strip()
         for item in args.allow_path
@@ -1195,6 +1325,7 @@ def main():
         head_build_dir=args.head_build_dir,
         jobs=args.jobs,
         allow_vas=allow_vas,
+        allow_name_vas=allow_name_vas,
         allow_flasher_overflow=args.allow_flasher_overflow,
         keep_build=args.keep_build,
     )
