@@ -94,7 +94,7 @@ void dispatch_pending_event_flags_000d71a6(void)
   if ((IO8(0x3c33a) & 2) != 0) {
     IO8(0x3c33a) = IO8(0x3c33a) & 0xfd;
     IO16(0x3c21e) = (ushort)IO8(0x3c40c);
-    accumulate_ten_sample_values_000e9304();
+    me_set_79_b7();
     IO16(0x3c2ca) = IO16(0x3c210);
     FUN_000d6414();
   }

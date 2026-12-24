@@ -37,7 +37,7 @@ void dispatch_pending_event_flags_000d6e60(void)
   }
   if ((IO8(0x3c337) & 8) != 0) {
     IO8(0x3c337) = IO8(0x3c337) & 0xf7;
-    wait_for_status_bit_clear_000e94a2();
+    me_set_3_b4();
     FUN_000d6284();
   }
   if ((IO8(0x3c337) & 0x10) != 0) {

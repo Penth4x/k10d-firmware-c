@@ -36,7 +36,7 @@ void dispatch_on_state_variable(void)
     IO8(0x3c214) = IO8(0x3c214) & 0xfd;
     break;
   case 5:
-    wait_for_flag_with_timeout_000ea3d4();
+    me_set_3c1eb_b4();
     break;
   case 6:
     run_timed_wait_loop();

@@ -28,7 +28,7 @@ uint32_t FUN_000e68ca(void)
         process_state_flags_and_dispatch_000cb0c6();
         dispatch_mode_transition_000dfc72(1,0);
       }
-      FUN_000ea316();
+      me_write_403();
       call_single_helper();
       bVar1 = IO8(0xf6);
       IO8(0xf6) = bVar1 | 0x80;

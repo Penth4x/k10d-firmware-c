@@ -111,7 +111,7 @@ short run_state_machine_sequence(void)
     bVar1 = IO8(0x1);
     if (((bVar1 & 4) == 0) && (((BITS8(0x3c000).b3 != 0) || ((BITS8(0x3c391).b2 != 0))))) {
       lens_update_low_three_bits(1);
-      FUN_000eaf7a();
+      me_set_3c1e7_b4();
       if (((IO8(0x3c396) & 0x10) == 0) && ((BITS8(0x3f3e1).b6 == 0))) {
         store_param_and_call_sequence(2);
       }

@@ -16,7 +16,7 @@ void FUN_000ecc26(void)
   copy_and_mask_four_bytes();
   FUN_000ed7b6();
   set_two_byte_state_pair_000ecd6c();
-  FUN_000eaf7a();
+  me_set_3c1e7_b4();
   run_timed_polling_loop();
   clear_three_status_bits();
   IO8(0x3c00c) = IO8(0x3c00c) | 4;

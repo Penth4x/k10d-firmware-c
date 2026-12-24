@@ -2,11 +2,11 @@
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Copies a variable-length buffer from DAT_0003c324 to DAT_0003c2ce, applying a per-word
- *   transformation via FUN_000e9fd2.
+ *   transformation via me_fn_0e9fd2.
  * summary:
  *   Clamps the length stored in DAT_0003c328 to a maximum of 0x21 (33). Writes the source
  *   pointer and clamped length to DAT_0003c2ca and DAT_0003c2cc. Iterates through the
- *   source buffer, calling FUN_000e9fd2 on each 16-bit word and storing the result
+ *   source buffer, calling me_fn_0e9fd2 on each 16-bit word and storing the result
  *   sequentially into the destination buffer starting at DAT_0003c2ce.
  * @end */
 #include "frv_intrinsics.h"
@@ -32,7 +32,7 @@ void copy_buffer_with_transform(void)
   if (IO16(0x3c328) != 0) {
     iVar3 = 0;
     do {
-      uVar1 = FUN_000e9fd2(IO32(0x3c324) + uVar2 & 0xffff);
+      uVar1 = me_fn_0e9fd2(IO32(0x3c324) + uVar2 & 0xffff);
       IO16(0x3c2ce + iVar3) = uVar1;
       uVar2 = uVar2 + 1;
       iVar3 = iVar3 + 2;

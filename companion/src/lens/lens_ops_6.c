@@ -367,7 +367,7 @@ void __attribute__((noipa)) lens_write_3c21e_1(void)
   for (; uVar3 != 0; uVar3 = uVar3 - 1) {
     IO16(0x3c21e) = (ushort)*pbVar2;
     pbVar2 = pbVar2 + 1;
-    FUN_000e9d46();
+    me_read_3c218();
   }
   return;
 }
@@ -413,9 +413,9 @@ void __attribute__((noipa)) lens_write_3c13c_1(void)
   dispatch_event_if_enabled_000e15b0(uVar1,IO16(0x3c13c),(uint32_t)&DAT_0003c13e);
   send_two_byte_and_word_sequence(uVar1,IO16(0x3c13c),(int)&DAT_0003c13e);
   IO16(0x3c21e) = (ushort)IO8(0x3c13f);
-  FUN_000e9d46();
+  me_read_3c218();
   IO16(0x3c21e) = (ushort)IO8(0x3c13e);
-  FUN_000e9d46();
+  me_read_3c218();
   return;
 }
 

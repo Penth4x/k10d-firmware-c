@@ -6,7 +6,7 @@
  * summary:
  *   The function first clears a counter and a flag bit in a global variable. It then
  *   iterates 1024 times, calling check_and_run_two_routines with an incrementing index and
- *   a constant value 0xa55a. It performs a second 1024-iteration loop, calling FUN_000e9fd2
+ *   a constant value 0xa55a. It performs a second 1024-iteration loop, calling me_fn_0e9fd2
  *   and incrementing a counter if the result is not -0x5aa6. Finally, it calls
  *   toggle_bit7_with_delay five times, sets bit 7 of DAT_0000000a, and enters two busy-wait
  *   loops polling bit 2 of DAT_00000005 while calling toggle_bit7_with_delay, finally
@@ -33,7 +33,7 @@ void initialize_and_wait_for_state(void)
   } while (IO16(0x3c21a) < 0x400);
   IO16(0x3c21a) = 0;
   do {
-    IO16(0x3c21e) = FUN_000e9fd2(IO16(0x3c21a));
+    IO16(0x3c21e) = me_fn_0e9fd2(IO16(0x3c21a));
     if (IO16(0x3c21e) != 0xa55a) {
       IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
     }

@@ -39,7 +39,7 @@ void dispatch_state_machine_000e8c68(void)
     IO8(0x3c214) = IO8(0x3c214) & 0xfd;
     break;
   case 3:
-    wait_for_flag_with_timeout_000ea3d4();
+    me_set_3c1eb_b4();
     break;
   case 4:
     run_timed_wait_loop();
