@@ -19,9 +19,9 @@ void FUN_000f19be(void)
   ushort uVar6;
   
   set_bit_1_and_5_in_three_flags();
-  sVar3 = read_short_from_table_000f22ce(0);
-  uVar1 = read_short_from_table_000f22dc(0);
-  uVar2 = read_short_from_table_000f22dc(0);
+  sVar3 = read_short_from_table_3(0);
+  uVar1 = read_short_from_table_4(0);
+  uVar2 = read_short_from_table_4(0);
   sVar5 = 0;
   do {
     FUN_000d5642(1);
@@ -44,7 +44,7 @@ void FUN_000f19be(void)
         do {
           FUN_000d5642(1);
           compute_position_deltas();
-          copy_two_shorts_to_globals_000f21a2(iVar4);
+          copy_two_shorts_to_globals(iVar4);
           clamp_and_flag_range_limits();
           call_two_unnamed_helpers();
           iVar4 = (int)(short)((short)iVar4 + 1);

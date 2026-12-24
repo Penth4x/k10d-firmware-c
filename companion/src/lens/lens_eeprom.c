@@ -57,7 +57,7 @@ uint32_t lens_eeprom_read_byte_raw(uint16_t addr)
   IO8(PORT0_DR) = port0 | PORT0_LENS_CS_BIT;
 
   /* Clock out data with 0x00 dummy bytes */
-  val = wait_and_write_byte_000f2912(0);
+  val = wait_and_write_byte(0);
   configure_two_parameter_state(1, 1);
 
   /* Restore state */
@@ -138,7 +138,7 @@ uint32_t lens_eeprom_write_byte_raw(uint32_t addr, uint32_t data)
 
   /* Send SPI WRITE opcode + 16-bit address + data byte */
   lens_eeprom_send_opcode_and_addr(SPI_EEPROM_WRITE, addr);
-  wait_and_write_byte_000f2912(data);
+  wait_and_write_byte(data);
   configure_two_parameter_state(1, 0);
 
   /* Restore state */
@@ -343,7 +343,7 @@ void lens_eeprom_select_mode(uint32_t mode)
   byte port0;
 
   /* Setup bus */
-  FUN_000f3072();
+  update_status_flags_and_counters_a();
 
   /* Drive P0.1 high (bus direction control) */
   BITS8(PORT0_DR).b1 = 1;

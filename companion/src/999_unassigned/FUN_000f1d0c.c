@@ -50,7 +50,7 @@ void FUN_000f1d0c(void)
     FUN_000dbc14();
     clamp_accumulated_values();
     update_two_offset_values();
-    clamp_and_store_two_values_000f22ea((int)(short)uVar1);
+    clamp_and_store_two_values((int)(short)uVar1);
     uVar1 = uVar1 + 1;
   } while (uVar1 < 0x400);
   return;

@@ -64,7 +64,7 @@ void FUN_000f1a96(void)
       uVar4 = uVar4 + 1;
     } while (uVar4 < IO16(0x3c8c4));
   }
-  write_halfword_to_array_000f2298(0,uVar2);
+  write_halfword_to_array(0,uVar2);
   dispatch_three_subcalls(0,0,0);
   return;
 }

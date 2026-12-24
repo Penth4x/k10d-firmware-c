@@ -197,7 +197,7 @@ void evt_3c338_b5_compute_position_deltas(void)
     do {
       FUN_000d5642(1);
       compute_position_deltas();
-      write_two_words_to_param_offset_000f22a4(iVar1);
+      write_two_words_to_param_offset(iVar1);
       iVar1 = (int)(short)((short)iVar1 + 1);
     } while (iVar1 < 0x400);
     IO8(0x3c338) = IO8(0x3c338) & 0xdf;
@@ -310,7 +310,7 @@ void evt_3c33d_initialize_512_entry_table(void)
       run_sequenced_delayed_initialization();
     }
     else if (IO8(0x3c8ab) == '\x02') {
-      FUN_000f25be();
+      run_sequenced_state_initialization();
     }
     else if (IO8(0x3c8ab) == '\x03') {
       run_timed_flag_toggle_sequence();

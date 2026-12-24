@@ -30,7 +30,7 @@ void reset_state_and_call_helpers(void)
   IO8(0x3c498) = 0;
   IO8(0x3c499) = 0;
   clamp_two_byte_counters();
-  update_status_flags_000f41ac();
+  update_status_flags_1();
   clear_flag_if_conditions_met();
   return;
 }

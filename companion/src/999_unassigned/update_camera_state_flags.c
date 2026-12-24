@@ -44,12 +44,12 @@ void update_camera_state_flags(void)
               ((IO8(0x3c415) == '\0' && (IO8(0x3c416) == '\0')))))))) &&
            ((IO8(0x3c417) == '\0' && ((IO8(0x3c418) == '\0' && ((IO8(0x3c419) & 3) == 0)))))) {
           update_flag_bits_and_dispatch();
-          process_pending_event_flags_000f35d6();
+          process_pending_event_flags();
         }
         else {
           IO8(0x3c4d6) = IO8(0x3c4d6) | 1;
           reset_state_and_call_helpers();
-          process_pending_event_flags_000f35d6();
+          process_pending_event_flags();
           update_state_variables_on_mode_change();
         }
         if ((((IO8(0x3c440) != IO8(0x3c441)) || (IO8(0x3c447) != IO8(0x3c448))) ||
@@ -81,7 +81,7 @@ void update_camera_state_flags(void)
     }
   }
   else {
-    reset_state_flags_and_call_initializers_000f3220();
+    reset_state_flags_and_call_initializers();
   }
   return;
 }

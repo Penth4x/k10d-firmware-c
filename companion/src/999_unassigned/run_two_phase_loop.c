@@ -30,9 +30,9 @@ void run_two_phase_loop(void)
   int iVar4;
   
   set_bit_1_and_5_in_three_flags();
-  uVar1 = read_short_from_table_000f2178(0);
-  uVar2 = read_short_from_table_000f2186(0);
-  uVar3 = read_short_from_table_000f2194(0);
+  uVar1 = read_short_from_table(0);
+  uVar2 = read_short_from_table_1(0);
+  uVar3 = read_short_from_table_2(0);
   sVar5 = 0;
   do {
     FUN_000d5642(1);

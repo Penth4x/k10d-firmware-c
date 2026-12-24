@@ -42,7 +42,7 @@ void dispatch_state_update(int param_1)
       if (((IO8(0x3c58a) & 4) != 0) || ((IO8(0x3c58a) & 8) != 0)) {
         uVar2 = call_callee_with_fixed_args((uint)IO8(0x3c565));
         IO8(0x3c564) = (signed char)uVar2;
-        uVar2 = dispatch_on_flag_zero_000f3f7a(uVar2 & 0xff);
+        uVar2 = dispatch_on_flag_zero(uVar2 & 0xff);
         IO8(0x3c47e) = (signed char)uVar2;
         IO8(0x3c47d) = clamp_value_to_range_000d9ac0(uVar2 & 0xff,0x1c,0xa4);
         IO8(0x3c47e) = IO8(0x3c47d);

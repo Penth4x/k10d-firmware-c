@@ -2,6 +2,7 @@
 #define FRV_FUNCS_H
 #include <stdint.h>
 #include "frv_intrinsics.h"
+#include "settings_companion.h"
 #include "lens_bus_io.h"
 uint32_t companion_read_ps(void);        /* gen/crt0.asm: MOV PS,R4 */
 void companion_write_ps(uint32_t ps);   /* gen/crt0.asm: MOV R4,PS */
@@ -1390,84 +1391,9 @@ void iterate_over_counted_items(void);
 void FUN_000f1d0c(void);
 void FUN_000f1dfc(void);
 void run_timed_flag_toggle_sequence(void);
-void initialize_512_entry_table(void);
-void swap_three_short_values(int param_1);
-void write_three_words_to_buffer_000f2100(int param_1);
-void write_three_words_to_struct(int param_1);
-int read_short_from_table_000f2178(int param_1);
-int read_short_from_table_000f2186(int param_1);
-int read_short_from_table_000f2194(int param_1);
-void copy_two_shorts_to_globals_000f21a2(int param_1);
-void set_three_word_pattern(int param_1,uint32_t param_2);
+
 uint16_t read_halfword_from_table(int param_1);
-void write_halfword_to_array_000f2298(int param_1,uint16_t param_2);
-void write_two_words_to_param_offset_000f22a4(int param_1);
-int read_short_from_table_000f22ce(int param_1);
-int read_short_from_table_000f22dc(int param_1);
-void clamp_and_store_two_values_000f22ea(int param_1);
-void clamp_and_store_two_values_000f2358(int param_1);
-void run_sequenced_delayed_initialization(void);
-void write_two_halfwords_to_array(int param_1);
-void FUN_000f25be(void);
-void clamp_and_store_two_shorts_000f2676(int param_1);
-uint8_t wait_and_write_byte_000f2912(uint8_t param_1);
-uint8_t check_and_update_status_flags(void);
-signed char poll_keypad_with_retry(byte param_1,uint8_t param_2);
-signed char poll_input_and_fill_buffer(byte param_1,uint8_t param_2,volatile uint8_t *param_3,short param_4);
-signed char send_two_byte_command_with_payload(uint param_1,short param_2,volatile uint8_t *param_3,short param_4);
-void FUN_000f3072(void);
-void write_ram_config_bytes(void);
-void configure_two_parameter_state(int param_1,int param_2);
-void clear_bit_and_set_flag(void);
-void write_conditional_byte_to_0x89(void);
-void reset_state_flags_and_call_initializers_000f3220(void);
-void clear_and_mask_state_flags(void);
-void clear_status_flag_bytes_000f329e(void);
-void clear_flag_if_value_4_or_5(void);
-void clear_byte_range_at_0x3c390(void);
-void update_state_variables_on_mode_change(void);
-uint add_signed_offset_by_mode(uint param_1,int param_2);
-uint add_byte_offset_by_mode(uint param_1,int param_2);
-void process_pending_event_flags_000f35d6(void);
-void update_state_flags_000f37ec(void);
-void update_status_flags_000f3880(void);
-void update_status_flag_bits_000f3996(void);
-void check_timer_state_flags(void);
-void map_key_state_to_flag(void);
-void copy_dat_values_by_mode(void);
-void update_flag_byte_bits(void);
-void copy_dat_0003c46c_to_0003c46b(void);
-void update_flag_bit_from_byte(void);
-void update_state_flags_and_counters_000f3cc6(void);
-void toggle_flag_bit_3(void);
-void copy_word_to_two_bytes(void);
-void copy_byte_to_two_globals_000f3d86(void);
-void copy_byte_to_two_globals_000f3d9c(void);
-void select_and_store_result(void);
-void select_and_store_value_000f3df0(void);
-void FUN_000f3e40(void);
-uint32_t dispatch_on_flag_zero_000f3f7a(uint32_t param_1);
-void FUN_000f3fa0(void);
-int dispatch_based_on_flag(int param_1);
-void clear_flag_bits_if_condition_met_000f4184(void);
-void update_status_flags_000f41ac(void);
-void compute_state_and_update_flags(void);
-void select_and_store_mode_value(void);
-void update_state_flag_based_on_mode_000f4694(void);
-void update_state_flag_based_on_mode_000f46f2(void);
-void compute_and_apply_state_params(void);
-uint32_t dispatch_state_update_by_param(int param_1);
-uint32_t select_status_code_by_param(int param_1);
-uint clamp_value_and_set_flag(uint param_1);
-int clamp_value_with_flags(int param_1);
-int clamp_value_to_range_000f4a34(int param_1);
-int clamp_index_with_overflow_flag(uint param_1);
-uint32_t select_status_code_by_flags(uint32_t param_1);
-void select_and_apply_nibble_pattern(void);
-uint32_t FUN_000f4cd2(int param_1);
-uint32_t select_value_by_param_and_flag(int param_1);
-int compute_clamped_index_000f4db6(uint param_1);
-void set_state_flag_0x40(void);
+
 uint32_t FUN_000f5090(void);
 uint32_t compute_and_dispatch_value(void);
 void decode_two_nibble_indices(int param_1);

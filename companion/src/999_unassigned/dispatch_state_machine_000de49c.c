@@ -154,8 +154,8 @@ void dispatch_state_machine_000de49c(void)
     if (((((BITS8(0x3f284).b3 != 0)) && ((IO8(0x3c80f) & 8) != 0)) && ((BITS8(0x3c804).b2 != 0))) &&
        (IO16(0x3c89e) < 0x512)) {
       write_two_halfwords_to_array((int)(short)IO16(0x3c89e));
-      write_three_words_to_buffer_000f2100((int)(short)IO16(0x3c89e));
-      clamp_and_store_two_values_000f2358((int)(short)IO16(0x3c89e));
+      write_three_words_to_buffer((int)(short)IO16(0x3c89e));
+      clamp_and_store_two_values_1((int)(short)IO16(0x3c89e));
     }
   }
   return;

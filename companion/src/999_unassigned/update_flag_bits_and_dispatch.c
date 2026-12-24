@@ -52,7 +52,7 @@ void update_flag_bits_and_dispatch(void)
       }
       clamp_two_byte_counters();
       if (((IO8(0x3c394) & 0xf) >> 2 == 1) || ((IO8(0x3c394) & 0xf) >> 2 == 2)) {
-        update_status_flags_000f41ac();
+        update_status_flags_1();
         if ((BITS8(0x3c4d6).b3 == 0)) {
           if (((BITS8(0x3c393).b4 == 0)) && ((BITS8(0x3c391).b5 == 0))) {
             update_state_flags_000c6dd0();
@@ -77,7 +77,7 @@ void update_flag_bits_and_dispatch(void)
         }
         if ((IO8(0x3c4d4) & 0x40) == 0) {
           process_key_event_flags();
-          update_status_flags_000f41ac();
+          update_status_flags_1();
           if ((BITS8(0x3c393).b4 == 0)) {
             dispatch_state_transition_000c762a();
             dispatch_state_transition_000c78d2();
@@ -86,7 +86,7 @@ void update_flag_bits_and_dispatch(void)
           }
         }
         else {
-          update_status_flags_000f41ac();
+          update_status_flags_1();
           if ((BITS8(0x3c393).b4 == 0)) {
             update_status_flag_bits_000c7240();
           }
@@ -132,11 +132,11 @@ void update_flag_bits_and_dispatch(void)
       }
     }
     else {
-      update_status_flags_000f41ac();
+      update_status_flags_1();
     }
   }
   else {
-    update_status_flags_000f41ac();
+    update_status_flags_1();
   }
   return;
 }
