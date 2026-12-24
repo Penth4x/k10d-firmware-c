@@ -1371,14 +1371,21 @@ def check_touched_naming_hygiene(
                 continue
 
             va8 = f"{fn.orig_va:08x}"
-            va_short = f"{fn.orig_va:x}"
             toks = [t[2:] if t.startswith("0x") else t for t in name.lower().split("_") if t]
-            if va8 in toks or va_short in toks:
+            own_va_toks = [
+                t for t in toks
+                if re.fullmatch(r"[0-9a-f]{5,8}", t) and int(t, 16) == fn.orig_va
+            ]
+            if own_va_toks:
                 errors.append(
-                    f"{rel}: 0x{fn.orig_va:08x} '{name}' embeds its own @k10d VA (0x{va8}) in function name"
+                    f"{rel}: 0x{fn.orig_va:08x} '{name}' embeds its own @k10d VA "
+                    f"(token '{own_va_toks[0]}' == 0x{va8}) in function name"
                 )
                 continue
-            flash_toks = [t for t in toks if FLASH_VA_TOK_RE.match(t)]
+            flash_toks = [
+                t for t in toks
+                if re.fullmatch(r"0{1,3}[cdef][0-9a-f]{4}", t)
+            ]
             if flash_toks:
                 errors.append(
                     f"{rel}: 0x{fn.orig_va:08x} '{name}' embeds raw companion flash VA '{flash_toks[0]}' in function name"
@@ -2334,7 +2341,24 @@ def run_self_test():
             f"Case 20b (BAD cpucom_spi_set_error timeout inside wait) missed: {er20b}"
         )
 
-        print("check_companion_gate.py --self-test: PASS (20/20 known-answer cases verified)")
+        # Case 21: Check 7d catches 5/6/7/8-digit zero-padded own-VA tokens (e.g. lens_fn_0e25aa)
+        # and 6-8 digit flash-VA tokens, while allowing 5-digit RAM addresses (3c010).
+        c21 = os.path.join(n_root, "companion", "src", "lens", "c21_pad_va.c")
+        os.makedirs(os.path.dirname(c21), exist_ok=True)
+        open(c21, "w").write(
+            "/* @k10d FUN_000e25aa @ 0x000e25aa @end */\nvoid lens_fn_0e25aa(void) {}\n"
+            "/* @k10d FUN_000e7944 @ 0x000e7944 @end */\nvoid pa_fn_00e7944(void) {}\n"
+            "/* @k10d FUN_000e7950 @ 0x000e7950 @end */\nvoid pa_helper_0c1234(void) {}\n"
+            "/* @k10d FUN_000e7960 @ 0x000e7960 @end */\nvoid pa_set_3c010_b2(void) {}\n"
+        )
+        _, _, e21 = check_touched_naming_hygiene(
+            n_root, ["companion/src/lens/c21_pad_va.c"], master_repo=n_root
+        )
+        assert len(e21) == 3 and any("0e25aa" in e for e in e21) and any("00e7944" in e for e in e21) and any("0c1234" in e for e in e21), (
+            f"Case 21 (BAD 6/7-digit own/flash VA, GOOD RAM 3c010) failed: {e21}"
+        )
+
+        print("check_companion_gate.py --self-test: PASS (21/21 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -2355,6 +2379,7 @@ def run_self_test():
         print(" 18. GOOD Check 8 IRQ timing drift, identical CPUCOM+task calls  : PASS (CHECK8_SMOKE)")
         print(" 19. BAD Check 8 mutated CPUCOM 0x5c004043 RX reply byte         : CAUGHT (CHECK8_CPUCOM_RX)")
         print(" 20. BAD Check 8 non-IRQ task call sequence mismatch             : CAUGHT (CHECK8_TASK_CALLS)")
+        print(" 21. BAD Check 7d 6/7-digit own/flash VA (lens_fn_0e25aa)        : CAUGHT (CHECK7D_VA)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -2362,7 +2387,7 @@ def run_self_test():
 
 def main():
     ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
-    ap.add_argument("--self-test", action="store_true", help="Run 20 known-answer synthetic tests")
+    ap.add_argument("--self-test", action="store_true", help="Run 21 known-answer synthetic tests")
     ap.add_argument(
         "--master-repo",
         default=DEFAULT_MASTER_REPO,
