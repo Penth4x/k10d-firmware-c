@@ -97,7 +97,7 @@ TABLE_RE = re.compile(
 TABLE_SLOT_RE = re.compile(r"\(\s*companion_handler\s*\)\s*([A-Za-z_][A-Za-z0-9_]*)")
 INTVECT_RE = re.compile(r"^#pragma\s+intvect\s+(\S+)\s+(\d+)\s*$")
 
-RAW_FUN_RE = re.compile(r"FUN_000[0-9a-fA-F]{5}")
+RAW_FUN_RE = re.compile(r"(?:^|_)fun(?:_|\d|$)", re.IGNORECASE)
 FLASH_VA_TOK_RE = re.compile(r"^(?:0x)?000[cdef][0-9a-f]{4}$")
 BARE_OPCODE_RE = re.compile(r"^(?:cpucom|comp)_[a-z]+_(?:0x)?[0-9a-fA-F]{2}(?:_[a-z])?$")
 OPCODE_SUFFIX_RE = re.compile(r"^([a-z][a-z0-9_]*?)_(?:0x)?[0-9a-fA-F]{2}_(.+)$")
@@ -1360,7 +1360,8 @@ def check_touched_naming_hygiene(
     bucket and EVERY function in a cleaned subsystem directory is checked strictly.
 
     Catches:
-      (7a) Any C function definition containing FUN_000xxxxx (raw, prefixed, or embedded).
+      (7a) Any C function definition containing a raw FUN placeholder token
+           (FUN_000xxxxx, sm_FUN, sm_FUN_1, afs_fun_2, etc.).
       (7b) Bare opcode-echo names (cpucom_cmd_70, cpucom_tx_42_b), generic placeholder suffixes
            (build_status, handler, reserved, unknown, ...), and duplicate post-opcode suffixes
            within the same touched file (e.g. 32x cpucom_tx_<op>_build_status).
@@ -1419,7 +1420,7 @@ def check_touched_naming_hygiene(
             name = fn.c_name
 
             if RAW_FUN_RE.search(name):
-                errors.append(f"{rel}: 0x{fn.orig_va:08x} '{name}' contains raw FUN_000xxxxx")
+                errors.append(f"{rel}: 0x{fn.orig_va:08x} '{name}' contains raw FUN placeholder token")
                 continue
 
             va8 = f"{fn.orig_va:08x}"
@@ -2478,7 +2479,23 @@ def run_self_test():
             f"Case 23 (Check 6b resolved call-target diff) failed: {d23}"
         )
 
-        print("check_companion_gate.py --self-test: PASS (23/23 known-answer cases verified)")
+        # Case 24: Check 7a catches prefixed/suffixed FUN placeholder tokens (sm_FUN, sm_FUN_1, afs_fun_2)
+        c24_dir = os.path.join(td, "c24_fun_tok")
+        os.makedirs(os.path.join(c24_dir, "companion", "src", "shutter_mirror"), exist_ok=True)
+        open(os.path.join(c24_dir, "companion", "src", "shutter_mirror", "bad_fun.c"), "w").write(
+            "/* @k10d FUN_000cd86e @ 0x000cd86e @end */\nvoid sm_FUN(void) {}\n"
+            "/* @k10d FUN_000cd8be @ 0x000cd8be @end */\nvoid sm_FUN_1(void) {}\n"
+            "/* @k10d FUN_000d8100 @ 0x000d8100 @end */\nvoid afs_fun_2(void) {}\n"
+            "/* @k10d FUN_000cd900 @ 0x000cd900 @end */\nvoid sm_call_function(void) {}\n"
+        )
+        _, _, e24 = check_touched_naming_hygiene(c24_dir, ["companion/src/shutter_mirror/bad_fun.c"])
+        e24_txt = "\n".join(e24)
+        assert len(e24) == 3 and "sm_FUN'" in e24_txt and "sm_FUN_1'" in e24_txt and "afs_fun_2'" in e24_txt, (
+            f"Case 24 (Check 7a FUN token) failed: {e24}"
+        )
+        assert "sm_call_function" not in e24_txt, f"Case 24 false positive on sm_call_function: {e24}"
+
+        print("check_companion_gate.py --self-test: PASS (24/24 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -2502,6 +2519,7 @@ def run_self_test():
         print(" 21. BAD Check 7d 6/7-digit own/flash VA (lens_fn_0e25aa)        : CAUGHT (CHECK7D_VA)")
         print(" 22. BAD failed head build + --qemu-smoke prints full FAIL list  : CAUGHT (CHECK8_NONE)")
         print(" 23. BAD Check 6b semantic diff prints resolved base->head syms  : CAUGHT (CHECK6B_CALLDIFF)")
+        print(" 24. BAD Check 7a prefixed/suffixed FUN token (sm_FUN, sm_FUN_1) : CAUGHT (CHECK7A_FUN)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
