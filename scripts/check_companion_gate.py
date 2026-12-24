@@ -1230,9 +1230,9 @@ def compare_etr_smoke(base_tr, head_tr):
 
 
 def run_qemu_smoke(base_bin, head_bin, qemu_bin=DEFAULT_QEMU_BIN, insns=60000000):
-    if not os.path.isfile(qemu_bin):
+    if not qemu_bin or not os.path.isfile(qemu_bin):
         return {}, [f"QEMU binary not found: {qemu_bin}"]
-    if not (os.path.isfile(base_bin) and os.path.isfile(head_bin)):
+    if not base_bin or not head_bin or not (os.path.isfile(base_bin) and os.path.isfile(head_bin)):
         return {}, [f"Missing candidate images for --qemu-smoke (base={base_bin}, head={head_bin})"]
 
     td = tempfile.mkdtemp(prefix="comp_gate_smoke_", dir="/home/memorai/.cache")
@@ -1523,9 +1523,6 @@ def run_full_gate(
         )
         if g_err:
             all_errors.extend([f"[Check 0 GIT] {e}" for e in g_err])
-            print(f"\nCOMPANION GATE FAIL ({len(all_errors)} error(s) — stopped at Check 0):")
-            for e in all_errors:
-                print("  -", e)
             return 1
         print(
             f"[PASS] Check 0: Git ancestry & scope "
@@ -1750,39 +1747,48 @@ def run_full_gate(
 
         # 8. Optional QEMU companion boot trace smoke (DEF == base)
         if qemu_smoke:
-            s_info, s_err = run_qemu_smoke(
-                base_bin_path, head_bin_path, qemu_bin=qemu_bin, insns=smoke_insns
-            )
-            if s_err:
-                all_errors.extend([f"[Check 8 QEMU-SMOKE] {e}" for e in s_err])
+            if not base_bin_path or not head_bin_path:
+                all_errors.append(
+                    f"[Check 8 QEMU-SMOKE] Skipped: missing built candidate image(s) "
+                    f"(base={base_bin_path}, head={head_bin_path})"
+                )
             else:
-                hr = s_info["head"]
-                br = s_info["base"]
-                ci = s_info.get("cmp", {})
-                drift = ci.get("irq_drift", [])
-                md5_note = "raw_md5=IDENTICAL" if ci.get("raw_md5_equal") else (
-                    f"raw_md5={br['trace_md5']}->{hr['trace_md5']} (timing drift only)"
+                s_info, s_err = run_qemu_smoke(
+                    base_bin_path, head_bin_path, qemu_bin=qemu_bin, insns=smoke_insns
                 )
-                print(
-                    f"[INFO] Check 8 trace stats: {md5_note}, "
-                    f"irq_drift={drift[:6] if drift else 'none'}"
-                )
-                print(
-                    f"[PASS] Check 8 (--qemu-smoke): DEF companion semantic parity == base "
-                    f"({smoke_insns} insns, rc={hr['rc']}, CPUCOM 0x5c004043 "
-                    f"{ci.get('cpucom_tx_bytes', 0)} TX + {ci.get('cpucom_rx_bytes', 0)} RX byte-identical, "
-                    f"{ci.get('non_irq_tasks', 0)} non-IRQ task(s) / {ci.get('non_irq_total_calls', 0)} call(s) identical)"
-                )
+                if s_err:
+                    all_errors.extend([f"[Check 8 QEMU-SMOKE] {e}" for e in s_err])
+                else:
+                    hr = s_info["head"]
+                    br = s_info["base"]
+                    ci = s_info.get("cmp", {})
+                    drift = ci.get("irq_drift", [])
+                    md5_note = "raw_md5=IDENTICAL" if ci.get("raw_md5_equal") else (
+                        f"raw_md5={br['trace_md5']}->{hr['trace_md5']} (timing drift only)"
+                    )
+                    print(
+                        f"[INFO] Check 8 trace stats: {md5_note}, "
+                        f"irq_drift={drift[:6] if drift else 'none'}"
+                    )
+                    print(
+                        f"[PASS] Check 8 (--qemu-smoke): DEF companion semantic parity == base "
+                        f"({smoke_insns} insns, rc={hr['rc']}, CPUCOM 0x5c004043 "
+                        f"{ci.get('cpucom_tx_bytes', 0)} TX + {ci.get('cpucom_rx_bytes', 0)} RX byte-identical, "
+                        f"{ci.get('non_irq_tasks', 0)} non-IRQ task(s) / {ci.get('non_irq_total_calls', 0)} call(s) identical)"
+                    )
 
+    except Exception as exc:
+        all_errors.append(f"[GATE INTERNAL] Unhandled exception: {type(exc).__name__}: {exc}")
     finally:
         if not keep_build:
             for d in tmp_dirs:
                 shutil.rmtree(d, ignore_errors=True)
+        if all_errors:
+            print(f"\nCOMPANION GATE FAIL ({len(all_errors)} error(s)):")
+            for e in all_errors:
+                print("  -", e)
 
     if all_errors:
-        print(f"\nCOMPANION GATE FAIL ({len(all_errors)} error(s)):")
-        for e in all_errors:
-            print("  -", e)
         return 1
     checks_lbl = "Checks 0-7 + 6b + --qemu-smoke" if qemu_smoke else "Checks 0-7 + 6b"
     print(f"\nCOMPANION GATE PASS (all hard checks green: {checks_lbl})")
@@ -2358,7 +2364,49 @@ def run_self_test():
             f"Case 21 (BAD 6/7-digit own/flash VA, GOOD RAM 3c010) failed: {e21}"
         )
 
-        print("check_companion_gate.py --self-test: PASS (21/21 known-answer cases verified)")
+        # Case 22: Check 8 with None base/head image (e.g. failed Check 4 head build)
+        # never crashes with TypeError(os.path.isfile(None)), and run_full_gate always
+        # prints the full accumulated FAIL summary including Check 4 + Check 7 + Check 8.
+        _, e22_none = run_qemu_smoke(None, None)
+        assert len(e22_none) == 1 and "Missing candidate images" in e22_none[0], (
+            f"Case 22a (run_qemu_smoke(None, None)) failed: {e22_none}"
+        )
+        # Capture run_full_gate stdout on a minimal repo whose build fails (empty build dir,
+        # missing build script) with qemu_smoke=True and a Check 7 naming violation.
+        import contextlib, io as _io
+        r22_m = os.path.join(td, "c22_master")
+        os.makedirs(os.path.join(r22_m, "companion", "src", "settings"), exist_ok=True)
+        os.makedirs(os.path.join(r22_m, "companion", "include"), exist_ok=True)
+        open(os.path.join(r22_m, "companion", "include", "funcs.h"), "w").write("void good_fn(void);\n")
+        open(os.path.join(r22_m, "companion", "src", "settings", "s.c"), "w").write(
+            "/* @k10d FUN_000f2000 @ 0x000f2000 @end */\nvoid good_fn(void) {}\n"
+        )
+        subprocess.run(["git", "init", "-b", "master", r22_m], check=True, capture_output=True)
+        subprocess.run(["git", "-C", r22_m, "config", "user.name", "t"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", r22_m, "config", "user.email", "t@t"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", r22_m, "add", "-A"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", r22_m, "commit", "-m", "base"], check=True, capture_output=True)
+        r22_h = os.path.join(td, "c22_head")
+        shutil.copytree(r22_m, r22_h)
+        open(os.path.join(r22_h, "companion", "src", "settings", "s.c"), "w").write(
+            "/* @k10d FUN_000f2000 @ 0x000f2000 @end */\nvoid bad_fn_0f2000(void) {}\n"
+        )
+        subprocess.run(["git", "-C", r22_h, "add", "-A"], check=True, capture_output=True)
+        subprocess.run(["git", "-C", r22_h, "commit", "-m", "bad"], check=True, capture_output=True)
+        buf22 = _io.StringIO()
+        with contextlib.redirect_stdout(buf22):
+            rc22 = run_full_gate(
+                base_repo=r22_m, head_repo=r22_h, master_repo=r22_m,
+                base_build_dir=os.path.join(td, "c22_empty_b"),
+                qemu_smoke=True,
+            )
+        out22 = buf22.getvalue()
+        assert rc22 == 1, f"Case 22b expected rc=1, got {rc22}"
+        assert "COMPANION GATE FAIL" in out22, f"Case 22b missing FAIL summary:\n{out22}"
+        assert "[Check 7 NAMING]" in out22 and "0f2000" in out22, f"Case 22b missing Check 7 in summary:\n{out22}"
+        assert "[Check 8 QEMU-SMOKE]" in out22 and "Skipped" in out22, f"Case 22b missing Check 8 skip in summary:\n{out22}"
+
+        print("check_companion_gate.py --self-test: PASS (22/22 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -2380,6 +2428,7 @@ def run_self_test():
         print(" 19. BAD Check 8 mutated CPUCOM 0x5c004043 RX reply byte         : CAUGHT (CHECK8_CPUCOM_RX)")
         print(" 20. BAD Check 8 non-IRQ task call sequence mismatch             : CAUGHT (CHECK8_TASK_CALLS)")
         print(" 21. BAD Check 7d 6/7-digit own/flash VA (lens_fn_0e25aa)        : CAUGHT (CHECK7D_VA)")
+        print(" 22. BAD failed head build + --qemu-smoke prints full FAIL list  : CAUGHT (CHECK8_NONE)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
