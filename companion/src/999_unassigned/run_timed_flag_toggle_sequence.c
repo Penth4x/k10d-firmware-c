@@ -33,7 +33,7 @@ void run_timed_flag_toggle_sequence(void)
   ushort uVar8;
   
   bVar1 = false;
-  set_bit_1_and_5_in_three_flags();
+  afs_set_bit_1_and_5_in_three_flags();
   uVar7 = IO16(0x3f372);
   uVar6 = IO16(0x3f370);
   uVar3 = IO8(0x401);
@@ -54,29 +54,29 @@ void run_timed_flag_toggle_sequence(void)
   uVar8 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     if (bVar1) {
-      step_3d_offset_by_table(1,0,0,0);
+      afs_step_3d_offset_by_table(1,0,0,0);
     }
     else {
-      step_3d_offset_by_table(0,0,0,0);
+      afs_step_3d_offset_by_table(0,0,0,0);
       bVar1 = true;
     }
-    clamp_and_flag_range_limits();
-    call_two_unnamed_helpers();
+    afs_clamp_and_flag_range_limits();
+    afs_call_two_unnamed_helpers();
     uVar8 = uVar8 + 1;
   } while (uVar8 < 0x3c);
   while (bVar2 = IO8(0x1), (bVar2 & 1) != 0) {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
-    clamp_accumulated_values();
-    update_two_offset_values();
-    store_shifted_params_to_globals((int)IO16(0x3c810),(int)IO16(0x3c812),(int)IO16(0x3c812));
-    clamp_and_flag_range_limits();
-    call_two_unnamed_helpers();
+    afs_clamp_accumulated_values();
+    afs_update_two_offset_values();
+    afs_store_shifted_params_to_globals((int)IO16(0x3c810),(int)IO16(0x3c812),(int)IO16(0x3c812));
+    afs_clamp_and_flag_range_limits();
+    afs_call_two_unnamed_helpers();
   }
-  dispatch_three_subcalls(0,0,0);
+  afs_dispatch_three_subcalls(0,0,0);
   IO16(0x3f370) = uVar6;
   IO16(0x3f372) = uVar7;
   IO8(0x421) = uVar4;

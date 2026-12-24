@@ -588,7 +588,7 @@ uint __attribute__((noinline, noipa)) sm_accumulate_and_flush_counters(uint para
   
   IO16(0x3ce7a) = IO16(0x3ce7a) + (short)param_1;
   if (((BITS8(0x3ce7e).b0 == 0)) && ((BITS8(0x3ce09).b6 == 0))) {
-    update_state_flags_and_status_byte((uint)IO16(0x3ce7a) << 2);
+    afs_update_state_flags_and_status_byte((uint)IO16(0x3ce7a) << 2);
     IO16(0x3ce7a) = 0;
   }
   sVar1 = (short)(param_1 >> 8);

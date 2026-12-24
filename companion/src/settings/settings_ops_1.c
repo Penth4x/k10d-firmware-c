@@ -17,10 +17,10 @@
  *   The function calls several initialization routines (set_bit_1_and_5_in_three_flags,
  *   clear_state_block, etc.) and FUN_000d5642(10). It then iterates 512 times (0x200),
  *   calling FUN_000d5642(1), compute_position_deltas, and a toggling function
- *   step_3d_offset_by_table (alternating between 0 and 1 for the first argument). It also
+ *   afs_step_3d_offset_by_table(alternating between 0 and 1 for the first argument). It also
  *   calls clamp_and_flag_range_limits, call_two_unnamed_helpers, and per-entry initializers
  *   write_three_words_to_buffer_000f2100 and write_three_words_to_struct with the loop
- *   index. Finally, it calls dispatch_three_subcalls(0,0,0).
+ *   index. Finally, it calls afs_dispatch_three_subcalls(0,0,0).
  * @end */
 void __attribute__((noinline, noipa)) initialize_512_entry_table(void)
 
@@ -29,7 +29,7 @@ void __attribute__((noinline, noipa)) initialize_512_entry_table(void)
   ushort uVar2;
   
   bVar1 = false;
-  set_bit_1_and_5_in_three_flags();
+  afs_set_bit_1_and_5_in_three_flags();
   afs_clear_state_block();
   afs_clear_six_word_globals();
   afs_clear_tenth_global_words();
@@ -37,21 +37,21 @@ void __attribute__((noinline, noipa)) initialize_512_entry_table(void)
   uVar2 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     if (bVar1) {
-      step_3d_offset_by_table(1,0,0,0);
+      afs_step_3d_offset_by_table(1,0,0,0);
     }
     else {
-      step_3d_offset_by_table(0,0,0,0);
+      afs_step_3d_offset_by_table(0,0,0,0);
       bVar1 = true;
     }
-    clamp_and_flag_range_limits();
-    call_two_unnamed_helpers();
+    afs_clamp_and_flag_range_limits();
+    afs_call_two_unnamed_helpers();
     write_three_words_to_buffer((int)(short)uVar2);
     write_three_words_to_struct((int)(short)uVar2);
     uVar2 = uVar2 + 1;
   } while (uVar2 < 0x200);
-  dispatch_three_subcalls(0,0,0);
+  afs_dispatch_three_subcalls(0,0,0);
   return;
 }
 
@@ -430,7 +430,7 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   afs_clear_state_block();
   afs_clear_six_word_globals();
   afs_clear_tenth_global_words();
-  set_bit7_and_notify();
+  afs_set_bit7_and_notify();
   BITS8(0x3c214).b0 = 1;
   bVar1 = IO8(0x2);
   IO8(0x2) = bVar1 | 1;
@@ -440,45 +440,45 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    update_global_state_flags(1000);
+    afs_update_global_state_flags(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 200);
   IO8(0x3c8c8) = 0;
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    update_state_flags_and_status_byte(1000);
+    afs_update_state_flags_and_status_byte(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 500);
   IO8(0x3c8c8) = 2;
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    update_state_flags_and_status_byte(1000);
+    afs_update_state_flags_and_status_byte(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 2000);
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    initialize_state_block(1000);
+    afs_initialize_state_block(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 100);
   IO8(0x3f3b0) = 0;
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    update_status_flags_and_counters_000de274(1000);
+    afs_update_status_flags_and_counters(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 0x78);
   BITS8(0x3c804).b2 = 1;
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
-    clamp_accumulated_values();
-    update_two_offset_values();
-    call_two_unnamed_helpers();
+    afs_clamp_accumulated_values();
+    afs_update_two_offset_values();
+    afs_call_two_unnamed_helpers();
     sVar5 = sVar5 + 1;
   } while (sVar5 < 1000);
   bVar1 = IO8(0x2);
@@ -486,11 +486,11 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   iVar4 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
-    clamp_accumulated_values();
-    update_two_offset_values();
-    call_two_unnamed_helpers();
+    afs_clamp_accumulated_values();
+    afs_update_two_offset_values();
+    afs_call_two_unnamed_helpers();
     write_two_halfwords_to_array(iVar4);
     write_three_words_to_buffer(iVar4);
     iVar4 = (int)(short)((short)iVar4 + 1);
@@ -499,7 +499,7 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    update_global_state_flags(1000);
+    afs_update_global_state_flags(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 200);
   wait_for_status_flag();
@@ -508,7 +508,7 @@ void __attribute__((noinline, noipa)) run_sequenced_delayed_initialization(void)
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    update_state_flags_and_status_byte(1000);
+    afs_update_state_flags_and_status_byte(1000);
     sVar5 = sVar5 + 1;
   } while (sVar5 < 500);
   IO8(0x3f3b0) = uVar2;
@@ -546,25 +546,25 @@ void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
   afs_clear_state_block();
   afs_clear_six_word_globals();
   afs_clear_tenth_global_words();
-  set_bit7_and_notify();
+  afs_set_bit7_and_notify();
   IO8(0x3c8c8) = 0;
   sVar2 = 0;
   do {
     FUN_000d5642(1);
-    update_state_flags_and_status_byte(1000);
+    afs_update_state_flags_and_status_byte(1000);
     sVar2 = sVar2 + 1;
   } while (sVar2 < 500);
   IO8(0x3c8c8) = 2;
   sVar2 = 0;
   do {
     FUN_000d5642(1);
-    update_state_flags_and_status_byte(1000);
+    afs_update_state_flags_and_status_byte(1000);
     sVar2 = sVar2 + 1;
   } while (sVar2 < 2000);
   iVar1 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
     clamp_and_store_two_shorts(iVar1);
     iVar1 = (int)(short)((short)iVar1 + 1);
@@ -573,7 +573,7 @@ void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
   sVar2 = 0;
   do {
     FUN_000d5642(1);
-    update_state_flags_and_status_byte(1000);
+    afs_update_state_flags_and_status_byte(1000);
     sVar2 = sVar2 + 1;
   } while (sVar2 < 500);
   return;

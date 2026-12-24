@@ -229,7 +229,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_sequence(void
         uVar1 = IO16(0xd4);
         IO32(0x3c27c) = (uint)uVar1 << 2;
         me_write_d7();
-        initialize_state_block(IO32(0x3c27c));
+        afs_initialize_state_block(IO32(0x3c27c));
       }
       switch(IO8(0x3c492)) {
       case 6:
@@ -242,7 +242,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_sequence(void
           uVar1 = IO16(0xd4);
           IO32(0x3c27c) = (uint)uVar1 << 2;
           me_write_d7();
-          initialize_state_block(IO32(0x3c27c));
+          afs_initialize_state_block(IO32(0x3c27c));
         }
         break;
       case 7:
@@ -256,7 +256,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_sequence(void
           uVar1 = IO16(0xd4);
           IO32(0x3c27c) = (uint)uVar1 << 2;
           me_write_d7();
-          initialize_state_block(IO32(0x3c27c));
+          afs_initialize_state_block(IO32(0x3c27c));
         }
         busy_wait_on_mode_flag(1000);
         if ((((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) &&
@@ -265,7 +265,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_sequence(void
           uVar1 = IO16(0xd4);
           IO32(0x3c27c) = (uint)uVar1 << 2;
           me_write_d7();
-          initialize_state_block(IO32(0x3c27c));
+          afs_initialize_state_block(IO32(0x3c27c));
         }
         afs_exchange_ps_bytes();
       }
@@ -344,7 +344,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
     uVar2 = IO16(0xd4);
     IO32(0x3c268) = (uint)uVar2 << 2;
     me_write_d7();
-    initialize_state_block(IO32(0x3c268));
+    afs_initialize_state_block(IO32(0x3c268));
   }
   afs_dispatch_mode_transition_sequence();
   if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) && ((BITS8(0x3c193).b0 != 0))) {
@@ -353,7 +353,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
     IO32(0x3c27c) = (uint)uVar2 << 2;
     me_write_4e_2();
     me_write_d7();
-    initialize_state_block(IO32(0x3c27c));
+    afs_initialize_state_block(IO32(0x3c27c));
   }
   if (((BITS8(0x3c036).b0 == 0)) && ((IO8(0x3c493) == '\t' || (IO8(0x3c493) == '\x15')))) {
     BITS8(0x6).b6 = 0;
@@ -363,7 +363,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
       uVar2 = IO16(0xd4);
       IO32(0x3c27c) = (uint)uVar2 << 2;
       me_write_d7();
-      initialize_state_block(IO32(0x3c27c));
+      afs_initialize_state_block(IO32(0x3c27c));
     }
     afs_clamp_and_load_table_value();
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
@@ -372,7 +372,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
       IO32(0x3c27c) = (uint)uVar2 << 2;
       me_write_d7();
       me_write_4e_2();
-      initialize_state_block(IO32(0x3c27c));
+      afs_initialize_state_block(IO32(0x3c27c));
       IO16(0x3c1e8) = 0;
       do {
         bVar1 = IO8(0x4f);
@@ -382,7 +382,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
           if (IO16(0x3c1e8) == 0xe) {
             me_write_d7();
           }
-          initialize_state_block(1000);
+          afs_initialize_state_block(1000);
           IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
         }
       } while (IO16(0x3c1e8) < 0xf);
@@ -410,7 +410,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
       uVar2 = IO16(0xd4);
       IO32(0x3c27c) = (uint)uVar2 << 2;
       me_write_d7();
-      initialize_state_block(IO32(0x3c27c));
+      afs_initialize_state_block(IO32(0x3c27c));
     }
     busy_wait_on_mode_flag(1000);
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
@@ -418,7 +418,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
       uVar2 = IO16(0xd4);
       IO32(0x3c27c) = (uint)uVar2 << 2;
       me_write_d7();
-      initialize_state_block(IO32(0x3c27c));
+      afs_initialize_state_block(IO32(0x3c27c));
     }
     switch(IO8(0x3c492)) {
     case 1:
@@ -456,7 +456,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
  *   loop on DAT_0000004f. It concludes by calling set_flag_bits_and_clear_counters
  *   unconditionally.
  * @end */
-void __attribute__((noinline, noipa)) afs_dispatch_mode_transition(void)
+void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_2(void)
 
 {
   bool bVar1;
@@ -484,13 +484,13 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition(void)
         uVar3 = IO16(0xd8);
         IO32(0x3c270) = (uint)uVar3;
         me_write_4e_2();
-        update_status_flags_and_counters_000de274(IO32(0x3c270));
+        afs_update_status_flags_and_counters(IO32(0x3c270));
         bVar2 = IO8(0x4f);
         while ((bVar2 & 4) == 0) {
           bVar2 = IO8(0x4f);
         }
         BITS8(0x4f).b2 = 0;
-        update_status_flags_and_counters_000de274(1000);
+        afs_update_status_flags_and_counters(1000);
         afs_exchange_ps_bytes();
         IO16(0x3c1e8) = 0;
         do {
@@ -499,7 +499,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition(void)
             IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
             bVar2 = IO8(0x4f);
             IO8(0x4f) = bVar2 & 0xfb;
-            update_status_flags_and_counters_000de274(1000);
+            afs_update_status_flags_and_counters(1000);
           }
         } while (IO16(0x3c1e8) < 10);
       }
@@ -841,7 +841,7 @@ void __attribute__((noinline, noipa)) afs_configure_state_and_dispatch(void)
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
     me_write_d7();
-    initialize_state_block(IO32(0x3c27c));
+    afs_initialize_state_block(IO32(0x3c27c));
   }
   else {
     afs_wait_for_two_flags_and_clear_bit();
@@ -856,7 +856,7 @@ void __attribute__((noinline, noipa)) afs_configure_state_and_dispatch(void)
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
     me_write_d7();
-    initialize_state_block(IO32(0x3c27c));
+    afs_initialize_state_block(IO32(0x3c27c));
   }
   else {
     afs_write_two_nibble_values();
@@ -871,7 +871,7 @@ void __attribute__((noinline, noipa)) afs_configure_state_and_dispatch(void)
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
     me_write_d7();
-    initialize_state_block(IO32(0x3c27c));
+    afs_initialize_state_block(IO32(0x3c27c));
   }
   else {
     afs_write_two_nibble_values();
@@ -937,7 +937,7 @@ void __attribute__((noinline, noipa)) afs_reset_and_update_status_flags(void)
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
     me_write_d7();
-    initialize_state_block(IO32(0x3c27c));
+    afs_initialize_state_block(IO32(0x3c27c));
   }
   else {
     afs_rotate_low_nibble_of_dat_0003c217();
@@ -954,7 +954,7 @@ void __attribute__((noinline, noipa)) afs_reset_and_update_status_flags(void)
     uVar2 = IO16(0xd4);
     IO32(0x3c27c) = (uint)uVar2 << 2;
     me_write_d7();
-    initialize_state_block(IO32(0x3c27c));
+    afs_initialize_state_block(IO32(0x3c27c));
   }
   else {
     afs_rotate_low_nibble_of_dat_0003c217();

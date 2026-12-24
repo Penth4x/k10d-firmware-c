@@ -22,7 +22,7 @@ void no_flag(void)
 void evt_3c339_set_bit_1_and_5_in_three_flags(void)
 {
   if ((IO8(0x3c339) & 1) != 0) {
-    set_bit_1_and_5_in_three_flags();
+    afs_set_bit_1_and_5_in_three_flags();
     IO8(0x3c339) = IO8(0x3c339) & 0xfe;
     FUN_000d62ca();
   }
@@ -35,7 +35,7 @@ void evt_3c339_set_bit_1_and_5_in_three_flags(void)
 void evt_3c339_b2_dispatch_subcall(void)
 {
   if ((IO8(0x3c339) & 2) != 0) {
-    dispatch_three_subcalls((int)IO16(0x3c81a),(int)IO16(0x3c81c),(int)IO16(0x3c81e));
+    afs_dispatch_three_subcalls((int)IO16(0x3c81a),(int)IO16(0x3c81c),(int)IO16(0x3c81e));
     IO8(0x3c339) = IO8(0x3c339) & 0xfd;
     call_single_argument_function_000d62d4();
   }
@@ -48,7 +48,7 @@ void evt_3c339_b2_dispatch_subcall(void)
 void evt_3c339_b3_dispatch_three_subcalls(void)
 {
   if ((IO8(0x3c339) & 4) != 0) {
-    dispatch_three_subcalls(0,0,0);
+    afs_dispatch_three_subcalls(0,0,0);
     IO8(0x3c339) = IO8(0x3c339) & 0xfb;
     FUN_000d62de();
   }
@@ -61,7 +61,7 @@ void evt_3c339_b3_dispatch_three_subcalls(void)
 void evt_3c339_b4_call_single_argument_function(void)
 {
   if ((IO8(0x3c339) & 8) != 0) {
-    FUN_000dd578();
+    afs_update_bitmask_and_notify();
     IO8(0x3c339) = IO8(0x3c339) & 0xf7;
     call_single_argument_function_000d62e8();
   }
@@ -100,7 +100,7 @@ void evt_3c339_execute_sequential_delay_loops(void)
 void evt_3c339_set_bit7_and_notify(void)
 {
   if ((IO8(0x3c339) & 0x40) != 0) {
-    set_bit7_and_notify();
+    afs_set_bit7_and_notify();
     IO8(0x3c339) = IO8(0x3c339) & 0xbf;
     FUN_000d630a();
   }
@@ -113,7 +113,7 @@ void evt_3c339_set_bit7_and_notify(void)
 void evt_3c339_clear_bit7_and_notify(void)
 {
   if ((IO8(0x3c339) & 0x80) != 0) {
-    clear_bit7_and_notify();
+    afs_clear_bit7_and_notify();
     IO8(0x3c339) = IO8(0x3c339) & 0x7f;
     call_single_argument_helper();
   }
@@ -196,7 +196,7 @@ void evt_3c338_b5_compute_position_deltas(void)
     iVar1 = 0;
     do {
       FUN_000d5642(1);
-      compute_position_deltas();
+      afs_compute_position_deltas();
       write_two_words_to_param_offset(iVar1);
       iVar1 = (int)(short)((short)iVar1 + 1);
     } while (iVar1 < 0x400);
@@ -225,7 +225,7 @@ void evt_3c338_b6_dispatch_triple_subcalls(void)
 void evt_3c33d_compute_position_deltas(void)
 {
   if ((IO8(0x3c33d) & 1) != 0) {
-    compute_position_deltas();
+    afs_compute_position_deltas();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xfe;
     call_d5afc_with_0xd0();
   }
@@ -251,7 +251,7 @@ void evt_3c33d_b5_compute_position_deltas(void)
 void evt_3c33d_clamp_accumulated_values(void)
 {
   if ((IO8(0x3c33d) & 4) != 0) {
-    clamp_accumulated_values();
+    afs_clamp_accumulated_values();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xfb;
     FUN_000d6476();
   }
@@ -264,7 +264,7 @@ void evt_3c33d_clamp_accumulated_values(void)
 void evt_3c33d_update_two_offset_values(void)
 {
   if ((IO8(0x3c33d) & 8) != 0) {
-    update_two_offset_values();
+    afs_update_two_offset_values();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xf7;
     call_single_argument_function_000d6484();
   }
@@ -277,7 +277,7 @@ void evt_3c33d_update_two_offset_values(void)
 void evt_3c33d_compute_scaled_values(void)
 {
   if ((IO8(0x3c33d) & 0x10) != 0) {
-    compute_scaled_values();
+    afs_compute_scaled_values();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xef;
     FUN_000d6492();
   }
@@ -290,7 +290,7 @@ void evt_3c33d_compute_scaled_values(void)
 void evt_3c33d_clamp_and_store_short_value(void)
 {
   if ((IO8(0x3c33d) & 0x20) != 0) {
-    clamp_and_store_short_value();
+    afs_clamp_and_store_short_value();
     IO8(0x3c33d) = IO8(0x3c33d) & 0xdf;
     call_single_argument_wrapper_000d64a0();
   }
@@ -316,7 +316,7 @@ void evt_3c33d_initialize_512_entry_table(void)
       run_timed_flag_toggle_sequence();
     }
     else if (IO8(0x3c8ab) == '\x04') {
-      run_four_timed_actuation_loops();
+      afs_run_four_timed_actuation_loops();
     }
     IO8(0x3c33d) = IO8(0x3c33d) & 0xbf;
     call_d5afc_with_0xd6();

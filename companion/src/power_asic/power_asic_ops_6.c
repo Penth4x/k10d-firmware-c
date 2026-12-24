@@ -1339,7 +1339,7 @@ void pa_write_3c21e_4(void)
   if (IO16(0x3c21e) == 3) {
     fill_four_bytes_with_pattern(2);
   }
-  dispatch_mode_transition_000dfc72(1,0);
+  afs_dispatch_mode_transition_3(1,0);
   call_subroutine_with_arg_9();
   bVar1 = IO8(0x6);
   IO8(0x6) = bVar1 | 0x30;

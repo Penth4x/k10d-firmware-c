@@ -526,7 +526,7 @@ void me_set_a_b7(uint32_t param_1)
     lbus_toggle_bit_wait_flag_b();
     break;
   case 0x14:
-    toggle_bit_in_global_flags();
+    afs_toggle_bit_in_global_flags();
     break;
   case 0x18:
     wait_for_bit4_toggle();
@@ -541,16 +541,16 @@ void me_set_a_b7(uint32_t param_1)
     toggle_bit_7_and_wait();
     break;
   case 0x1c:
-    FUN_000df57e();
+    afs_accumulate_and_threshold_and_notify();
     break;
   case 0x1d:
-    toggle_gpio_pin_4();
+    afs_toggle_gpio_pin_4();
     break;
   case 0x1e:
     lbus_poll_and_dispatch_b();
     break;
   case 0x1f:
-    FUN_000df418();
+    afs_update_status_and_dispatch_subcalls();
     break;
   default:
     break;

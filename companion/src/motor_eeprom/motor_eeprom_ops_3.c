@@ -602,7 +602,7 @@ void me_set_3c1e7_b4(void)
     IO32(0x3c264) = (uint)uVar2 << 2;
     me_write_d7();
     me_write_4e_2();
-    initialize_state_block(IO32(0x3c264));
+    afs_initialize_state_block(IO32(0x3c264));
   }
   else {
     lens_call_four_helpers_seq1();
@@ -620,7 +620,7 @@ void me_set_3c1e7_b4(void)
       uVar2 = IO16(0xd4);
       IO32(0x3c268) = (uint)uVar2 << 2;
       me_write_d7();
-      initialize_state_block(IO32(0x3c268));
+      afs_initialize_state_block(IO32(0x3c268));
     }
     IO8(0x3c1eb) = IO8(0x3c1eb) | 2;
     process_camera_state_flags_000c4a56();
@@ -639,7 +639,7 @@ void me_set_3c1e7_b4(void)
     IO8(0xd7) = 0x13;
     uVar2 = IO16(0xd4);
     IO32(0x3c268) = (uint)uVar2 << 2;
-    initialize_state_block((int)IO32(0x3c268));   /* stock: ld @r8,r4 -- the value just stored at 0x3c268 */
+    afs_initialize_state_block((int)IO32(0x3c268));   /* stock: ld @r8,r4 -- the value just stored at 0x3c268 */
     me_write_d7();
   }
   return;
@@ -677,7 +677,7 @@ void run_timed_polling_loop(void)
   IO16(0x3c202) = 0;
   IO8(0x3c1eb) = IO8(0x3c1eb) & 0xe7;
   sm_process_state_flags_and_dispatch();
-  dispatch_mode_transition_000dfc72(1,0);
+  afs_dispatch_mode_transition_3(1,0);
   me_write_3c1e2();
   IO8(0x3c1eb) = IO8(0x3c1eb) & 0xfd;
   IO8(0x3c588) = IO8(0x3c588) & 0xfd | 4;
@@ -708,13 +708,13 @@ void run_timed_polling_loop(void)
     if ((IO16(0x3c1e8) == 5) && ((BITS8(0x3f3e1).b6 == 0))) {
       IO16(0x3c1e8) = 0;
       if ((IO8(0x3c1ea) & 8) == 0) {
-        update_status_flags_and_counters_000de274(1000);
+        afs_update_status_flags_and_counters(1000);
       }
       else {
         IO8(0xd7) = 0x13;
         uVar2 = IO16(0xd4);
         IO32(0x3c268) = (uint)uVar2 << 2;
-        update_status_flags_and_counters_000de274((int)((uint)uVar2 << 2));   /* stock: r4 = the value just stored */
+        afs_update_status_flags_and_counters((int)((uint)uVar2 << 2));   /* stock: r4 = the value just stored */
         me_write_d7();
         IO8(0x3c1ea) = IO8(0x3c1ea) & 0xf7;
       }
@@ -752,7 +752,7 @@ void run_timed_polling_loop(void)
       bVar1 = IO8(0x57);
       IO8(0x57) = bVar1 | 1;
       me_write_4e_2();
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
     }
     FUN_000c4e4c();
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
@@ -765,9 +765,9 @@ void run_timed_polling_loop(void)
       IO8(0x4f) = bVar1 & 0xfb;
       set_two_byte_state_flags();
       me_write_4e_2();
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
     }
-    afs_dispatch_mode_transition();
+    afs_dispatch_mode_transition_2();
     set_flag_from_state_bits();
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       bVar1 = IO8(0x4f);
@@ -779,7 +779,7 @@ void run_timed_polling_loop(void)
       IO8(0xdb) = 0x11;
       IO16(0x3c262) = IO16(0xd8);
       me_write_4e_2();
-      update_status_flags_and_counters_000de274(IO16(0x3c262));
+      afs_update_status_flags_and_counters(IO16(0x3c262));
     }
     BITS8(0x3c1ec).b2 = 0;
     if (((BITS8(0x3c1ed).b4 == 0)) &&
@@ -795,7 +795,7 @@ void run_timed_polling_loop(void)
         bVar1 = IO8(0x4f);
         IO8(0x4f) = bVar1 & 0xfb;
         me_write_4e_2();
-        update_status_flags_and_counters_000de274(1000);
+        afs_update_status_flags_and_counters(1000);
       }
     }
     IO16(0x56) = 0x1000;
@@ -1043,7 +1043,7 @@ void process_camera_state_update(void)
     }
     bVar2 = IO8(0x4f);
     IO8(0x4f) = bVar2 & 0xfb;
-    update_status_flags_and_counters_000de274(1000);
+    afs_update_status_flags_and_counters(1000);
   }
   me_set_cf_b0();
   BITS8(0x3c1ed).b3 = 1;
@@ -1093,7 +1093,7 @@ void process_camera_state_update(void)
            (bVar2 = IO8(0x4f), (bVar2 & 4) != 0)) {
           bVar2 = IO8(0x4f);
           IO8(0x4f) = bVar2 & 0xfb;
-          update_status_flags_and_counters_000de274(1000);
+          afs_update_status_flags_and_counters(1000);
         }
         bVar2 = IO8(0xcf);
       }
@@ -1133,7 +1133,7 @@ void process_camera_state_update(void)
         else {
           bVar2 = IO8(0x4f);
           IO8(0x4f) = bVar2 & 0xfb;
-          update_status_flags_and_counters_000de274(1000);
+          afs_update_status_flags_and_counters(1000);
         }
       }
       bVar2 = IO8(0xcf);
@@ -1160,7 +1160,7 @@ void process_camera_state_update(void)
       bVar2 = IO8(0x4f);
       IO8(0x4f) = bVar2 & 0xfb;
       me_write_4e_2();
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
     }
   }
   return;

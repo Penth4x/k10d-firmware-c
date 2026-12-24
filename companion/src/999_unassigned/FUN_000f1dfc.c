@@ -15,7 +15,7 @@ void FUN_000f1dfc(void)
   undefined1 uVar4;
   undefined1 uVar5;
   
-  set_bit_1_and_5_in_three_flags();
+  afs_set_bit_1_and_5_in_three_flags();
   uVar3 = IO8(0x401);
   uVar5 = IO8(0x501);
   uVar4 = IO8(0x421);
@@ -29,18 +29,18 @@ void FUN_000f1dfc(void)
   bVar1 = false;
   while (bVar2 = IO8(0x1), (bVar2 & 1) != 0) {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     if (bVar1) {
-      step_3d_offset_by_table(1,0,0,0);
+      afs_step_3d_offset_by_table(1,0,0,0);
     }
     else {
-      step_3d_offset_by_table(0,0,0,0);
+      afs_step_3d_offset_by_table(0,0,0,0);
       bVar1 = true;
     }
-    clamp_and_flag_range_limits();
-    call_two_unnamed_helpers();
+    afs_clamp_and_flag_range_limits();
+    afs_call_two_unnamed_helpers();
   }
-  dispatch_three_subcalls(0,0,0);
+  afs_dispatch_three_subcalls(0,0,0);
   IO8(0x421) = uVar4;
   IO8(0x501) = uVar5;
   IO8(0x401) = uVar3;

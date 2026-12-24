@@ -93,7 +93,7 @@ void __attribute__((noinline, noipa)) sm_process_state_flags_and_dispatch(void)
     else {
       dispatch_nibble_table_entries();
       sm_compare_four_byte_blocks();
-      dispatch_mode_transition_000dfc72(1,0);
+      afs_dispatch_mode_transition_3(1,0);
     }
   }
   return;

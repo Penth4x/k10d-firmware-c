@@ -562,7 +562,7 @@ void __attribute__((noinline, noipa)) afs_build_status_word_and_dispatch(void)
     IO8(0xdb) = 0x11;
     IO16(0x3c262) = IO16(0xd8);
     set_two_byte_state_flags();
-    update_status_flags_and_counters_000de274(IO16(0x3c262));
+    afs_update_status_flags_and_counters(IO16(0x3c262));
   }
   uVar5 = companion_read_ps();
   __DI();

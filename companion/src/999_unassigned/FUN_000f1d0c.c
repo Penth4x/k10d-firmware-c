@@ -13,23 +13,23 @@ void FUN_000f1d0c(void)
 {
   ushort uVar1;
   
-  set_bit7_and_notify();
+  afs_set_bit7_and_notify();
   afs_clear_state_block();
   afs_clear_six_word_globals();
   IO32(0x3c828) = 0;
   IO32(0x3c82c) = 0;
   IO16(0x3c884) = 1;
   IO8(0x3c80f) = IO8(0x3c80f) & 0xfc | 1;
-  compute_scaled_values();
+  afs_compute_scaled_values();
   uVar1 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
-    clamp_accumulated_values();
+    afs_clamp_accumulated_values();
     uVar1 = uVar1 + 1;
   } while (uVar1 < 1000);
-  clear_bit7_and_notify();
+  afs_clear_bit7_and_notify();
   afs_clear_state_block();
   afs_clear_six_word_globals();
   IO32(0x3c828) = 0;
@@ -37,19 +37,19 @@ void FUN_000f1d0c(void)
   uVar1 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
-    clamp_accumulated_values();
-    update_two_offset_values();
+    afs_clamp_accumulated_values();
+    afs_update_two_offset_values();
     uVar1 = uVar1 + 1;
   } while (uVar1 < 5000);
   uVar1 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     afs_update_pid_loops_and_store();
-    clamp_accumulated_values();
-    update_two_offset_values();
+    afs_clamp_accumulated_values();
+    afs_update_two_offset_values();
     clamp_and_store_two_values((int)(short)uVar1);
     uVar1 = uVar1 + 1;
   } while (uVar1 < 0x400);

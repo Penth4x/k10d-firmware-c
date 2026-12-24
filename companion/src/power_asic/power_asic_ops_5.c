@@ -416,7 +416,7 @@ int process_frame_timing_state(void)
       if (iVar2 < 0) {
         iVar2 = iVar2 + 32000;
       }
-      update_state_flags_and_status_byte(iVar2 << 2);
+      afs_update_state_flags_and_status_byte(iVar2 << 2);
       IO16(0x3c262) = IO16(0xd8);
       busy_wait_on_mode_flag(0x3ac);
       IO8(0x3c07f) = IO8(0x3c07f) | 0x40;

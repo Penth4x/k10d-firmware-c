@@ -14,5 +14,5 @@ __interrupt void companion_interrupt_48(void)
   IO16(0xce) = 0x41a;
   BITS8(0xcf).b0 = 1;
   me_write_4e_2();
-  update_status_flags_and_counters_000de274(0x3e8);
+  afs_update_status_flags_and_counters(0x3e8);
 }

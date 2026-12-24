@@ -519,7 +519,7 @@ void cpucom_tx_58_build_2b_zero_pad(void)
  * @end */
 void cpucom_tx_59_check_3c037_b2(void)
 {
-  update_status_byte_from_flags();
+  afs_update_status_byte_from_flags();
   IO8(0x3f569) = (BITS8(0x3c037).b2 == 0);
   IO8(0x3c2ca) = IO8(0x3f568);
   IO8(0x3c2cb) = IO8(0x3f569);

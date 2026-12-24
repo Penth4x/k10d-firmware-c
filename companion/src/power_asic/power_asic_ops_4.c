@@ -530,7 +530,7 @@ uint32_t process_mode_transition_request(void)
       IO8(0x3c214) = IO8(0x3c214) | 1;
       BITS8(0x3c066).b6 = 1;
       BITS8(0x3c07e).b1 = 0;
-      initialize_state_block(1000);
+      afs_initialize_state_block(1000);
       run_timed_polling_loop();
       BITS8(0x2).b0 = 0;
       run_five_iteration_state_loop();
@@ -541,7 +541,7 @@ uint32_t process_mode_transition_request(void)
       clear_three_flag_bits();
       IO8(0x3c214) = IO8(0x3c214) & 0xfe;
       IO8(0x3c2ca) = 0;
-      FUN_000ddea0();
+      afs_clear_state_block_and_dispatch();
       uVar3 = 1;
     }
   }
@@ -616,7 +616,7 @@ void run_five_iteration_state_loop(void)
     poll_keypad_until_release();
     clear_three_status_bits();
     update_byte_flags_from_condition_bits();
-    dispatch_mode_transition_000dfc72(1,0);
+    afs_dispatch_mode_transition_3(1,0);
     bVar1 = IO8(0xed);
     while ((bVar1 & 0x40) == 0) {
       bVar1 = IO8(0x4f);
@@ -624,7 +624,7 @@ void run_five_iteration_state_loop(void)
         bVar1 = IO8(0x4f);
       }
       BITS8(0x4f).b2 = 0;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
       bVar1 = IO8(0xed);
     }
     bVar1 = IO8(0xed);
@@ -674,9 +674,9 @@ uint32_t clear_flag_and_run_cleanup(void)
         BITS8(0x8).b0 = 0;
         bVar1 = IO8(0xa);
         IO8(0xa) = bVar1 | 0x10;
-        FUN_000ddea0();
+        afs_clear_state_block_and_dispatch();
       }
-      run_four_timed_actuation_loops();
+      afs_run_four_timed_actuation_loops();
       IO8(0x3c2ca) = 0;
       FUN_000d611c();
       uVar3 = 1;
@@ -725,7 +725,7 @@ uint32_t pa_set_f6_b7(void)
       if (((IO8(0x3c440) != '\x11') || ((BITS8(0x3c4de).b0 != 0))) || ((BITS8(0x3c4df).b3 != 0))) {
         BITS8(0x3c1eb).b1 = 1;
         sm_process_state_flags_and_dispatch();
-        dispatch_mode_transition_000dfc72(1,0);
+        afs_dispatch_mode_transition_3(1,0);
       }
       me_write_403();
       call_single_helper();
@@ -882,7 +882,7 @@ void pa_set_3c000_b1(void)
       }
       update_two_counter_deltas();
       update_camera_state_flags();
-      dispatch_state_transition_000dfe8e();
+      afs_dispatch_state_transition_3();
       pa_set_3c022_b2();
       lens_call_four_helpers_seq1();
       afs_dispatch_status_and_write_nibbles();
@@ -892,7 +892,7 @@ void pa_set_3c000_b1(void)
         poll_keypad_until_release();
       }
       sm_process_state_flags_and_dispatch();
-      dispatch_mode_transition_000dfc72(1,0);
+      afs_dispatch_mode_transition_3(1,0);
       update_value_if_flags_set();
       if (((IO8(0x3c440) == '\x11') && ((BITS8(0x3c4de).b0 == 0))) && ((BITS8(0x3c4df).b3 == 0))) {
         process_pending_state_flags();

@@ -481,7 +481,7 @@ void pa_set_3c020_b3(void)
     }
     update_camera_state_flags();
     clear_bit_and_branch_on_flags();
-    dispatch_mode_transition_000dfc72(1,0);
+    afs_dispatch_mode_transition_3(1,0);
     toggle_status_flags_and_wait();
   }
   if (((BITS8(0x3c030).b2 != 0)) || ((IO8(0x3c067) & 0x10) != 0)) {
@@ -529,7 +529,7 @@ void pa_set_3c020_b3(void)
     update_two_counter_deltas();
     update_camera_state_flags();
     sm_process_state_flags_and_dispatch();
-    dispatch_mode_transition_000dfc72(1,0);
+    afs_dispatch_mode_transition_3(1,0);
     initialize_camera_state();
     increment_state_counters();
   }

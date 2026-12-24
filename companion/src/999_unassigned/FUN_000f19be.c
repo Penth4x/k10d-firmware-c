@@ -18,22 +18,22 @@ void FUN_000f19be(void)
   int iVar4;
   ushort uVar6;
   
-  set_bit_1_and_5_in_three_flags();
+  afs_set_bit_1_and_5_in_three_flags();
   sVar3 = read_short_from_table_3(0);
   uVar1 = read_short_from_table_4(0);
   uVar2 = read_short_from_table_4(0);
   sVar5 = 0;
   do {
     FUN_000d5642(1);
-    compute_position_deltas();
+    afs_compute_position_deltas();
     if (sVar5 == 0) {
-      step_toward_target_values(0,0,0,0);
+      afs_step_toward_target_values(0,0,0,0);
     }
     else {
-      step_toward_target_values(1,(int)sVar3,uVar1,uVar2);
+      afs_step_toward_target_values(1,(int)sVar3,uVar1,uVar2);
     }
-    clamp_and_flag_range_limits();
-    call_two_unnamed_helpers();
+    afs_clamp_and_flag_range_limits();
+    afs_call_two_unnamed_helpers();
     sVar5 = sVar5 + 1;
   } while (sVar5 < 1000);
   uVar6 = 0;
@@ -43,16 +43,16 @@ void FUN_000f19be(void)
       if (IO16(0x3c8c2) != 0) {
         do {
           FUN_000d5642(1);
-          compute_position_deltas();
+          afs_compute_position_deltas();
           copy_two_shorts_to_globals(iVar4);
-          clamp_and_flag_range_limits();
-          call_two_unnamed_helpers();
+          afs_clamp_and_flag_range_limits();
+          afs_call_two_unnamed_helpers();
           iVar4 = (int)(short)((short)iVar4 + 1);
         } while (iVar4 < (int)(uint)IO16(0x3c8c2));
       }
       uVar6 = uVar6 + 1;
     } while (uVar6 < IO16(0x3c8c4));
   }
-  dispatch_three_subcalls(0,0,0);
+  afs_dispatch_three_subcalls(0,0,0);
   return;
 }

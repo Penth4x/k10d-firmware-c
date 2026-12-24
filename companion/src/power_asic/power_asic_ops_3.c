@@ -376,7 +376,7 @@ void pa_set_3c020_b6(void)
   IO8(0x3c07e) = IO8(0x3c07e) & 0xef | 0x20;
   __EI();
   IO16(0x3ce7a) = 0;
-  update_state_flags_and_status_byte(0);
+  afs_update_state_flags_and_status_byte(0);
   update_state_word_from_flags();
   IO8(0xdb) = 0x1f;
   IO16(0xd8) = 0;
@@ -395,7 +395,7 @@ void pa_set_3c020_b6(void)
     iVar3 = pa_set_3c07e_b4();
     if ((iVar3 != 0) || (iVar3 = check_two_flag_bits_clear(), iVar3 != 0)) {
       if ((BITS8(0x3f55e).b4 != 0)) {
-        FUN_000ddea0();
+        afs_clear_state_block_and_dispatch();
       }
 LAB_000e51c8:
       BITS8(0x3c020).b6 = 0;
@@ -404,7 +404,7 @@ LAB_000e51c8:
     pa_read_5();
     branch_on_two_flag_states();
     check_and_run_gated_sequence();
-    dispatch_state_transition_000dfe8e();
+    afs_dispatch_state_transition_3();
     pa_set_3c022_b2();
     if ((((BITS8(0x3ce01).b0 == 0)) || ((BITS8(0x3ce05).b0 != 0))) && ((BITS8(0x3ce06).b0 == 0))) {
       if (((IO8(0x3c023) & 4) != 0) && ((BITS8(0x3f50e).b5 == 0))) {
@@ -485,7 +485,7 @@ LAB_000e51c8:
     process_mode_transition_request();
     clear_flag_and_run_cleanup();
     sm_process_state_flags_and_dispatch();
-    dispatch_mode_transition_000dfc72(1,0);
+    afs_dispatch_mode_transition_3(1,0);
     update_value_if_flags_set();
     process_pending_state_flags();
     afs_call_if_flag_0x12_set();
@@ -498,7 +498,7 @@ LAB_000e51c8:
     iVar3 = decrement_and_check_counter();
     if (iVar3 == 0) {
       if ((BITS8(0x3f55e).b4 != 0)) {
-        FUN_000ddea0();
+        afs_clear_state_block_and_dispatch();
       }
       goto LAB_000e51c8;
     }
@@ -746,7 +746,7 @@ void pa_write_9a(void)
   IO8(0x9a) = 0x10;
   IO8(0x9b) = 0;
   IO8(0x98) = 0;
-  dispatch_mode_transition_000dfc72(0,0);
+  afs_dispatch_mode_transition_3(0,0);
   bVar1 = IO8(0x9);
   IO8(0x9) = bVar1 | 0x40;
   return;

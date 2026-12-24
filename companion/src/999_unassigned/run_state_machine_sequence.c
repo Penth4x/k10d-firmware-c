@@ -55,7 +55,7 @@ short run_state_machine_sequence(void)
           IO16(0x3c262) = IO16(0xd4);
           IO16(0x3c262) = IO16(0x3c262) << 2;
         }
-        initialize_state_block(IO16(0x3c262));
+        afs_initialize_state_block(IO16(0x3c262));
       }
       bVar1 = IO8(0x5);
       while ((bVar1 & 2) == 0) {
@@ -77,7 +77,7 @@ short run_state_machine_sequence(void)
           bVar1 = IO8(0x57);
           IO8(0x57) = bVar1 & 0xfb;
           me_write_db();
-          initialize_state_block(1000);
+          afs_initialize_state_block(1000);
         }
         bVar1 = IO8(0x5);
       }
@@ -89,7 +89,7 @@ short run_state_machine_sequence(void)
       FUN_000d5642(1);
       if ((IO8(0x3c396) & 0x10) == 0) {
         me_write_db();
-        initialize_state_block(1000);
+        afs_initialize_state_block(1000);
       }
       uVar4 = uVar4 + 1;
     } while (uVar4 < 10);
@@ -151,7 +151,7 @@ short run_state_machine_sequence(void)
                    (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
                   bVar1 = IO8(0x4f);
                   IO8(0x4f) = bVar1 & 0xfb;
-                  update_status_flags_and_counters_000de274(1000);
+                  afs_update_status_flags_and_counters(1000);
                 }
                 bVar1 = IO8(0x5);
               }
@@ -162,7 +162,7 @@ short run_state_machine_sequence(void)
                 }
                 bVar1 = IO8(0x4f);
                 IO8(0x4f) = bVar1 & 0xfb;
-                update_status_flags_and_counters_000de274(1000);
+                afs_update_status_flags_and_counters(1000);
               }
               IO16(0x56) = 0;
             }
@@ -185,7 +185,7 @@ short run_state_machine_sequence(void)
               BITS8(0x4f).b2 = 0;
               me_write_4e_2();
               set_two_byte_state_flags();
-              update_status_flags_and_counters_000de274(1000);
+              afs_update_status_flags_and_counters(1000);
               IO16(0x3c1e8) = 0;
               if (IO8(0x3f3eb) != 0) {
                 do {
@@ -195,7 +195,7 @@ short run_state_machine_sequence(void)
                     bVar1 = IO8(0x4f);
                     IO8(0x4f) = bVar1 & 0xfb;
                     set_two_byte_state_flags();
-                    update_status_flags_and_counters_000de274(1000);
+                    afs_update_status_flags_and_counters(1000);
                   }
                 } while (IO16(0x3c1e8) < IO8(0x3f3eb));
               }
@@ -228,7 +228,7 @@ short run_state_machine_sequence(void)
                   }
                   bVar1 = IO8(0x4f);
                   IO8(0x4f) = bVar1 & 0xfb;
-                  update_status_flags_and_counters_000de274(1000);
+                  afs_update_status_flags_and_counters(1000);
                 }
                 IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
               } while (IO16(0x3c1e8) < 0x14);
@@ -268,7 +268,7 @@ short run_state_machine_sequence(void)
             bVar1 = IO8(0x4f);
             IO8(0x4f) = bVar1 & 0xfb;
             me_write_4e_2();
-            update_status_flags_and_counters_000de274(1000);
+            afs_update_status_flags_and_counters(1000);
           }
           IO16(0x56) = 0;
           IO16(0x50) = 9999;
@@ -295,10 +295,10 @@ short run_state_machine_sequence(void)
               IO8(0x4f) = bVar1 & 0xfb;
               IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
               if (IO16(0x3c1e8) < 10) {
-                update_status_flags_and_counters_000de274(1000);
+                afs_update_status_flags_and_counters(1000);
               }
               else {
-                update_global_state_flags(1000);
+                afs_update_global_state_flags(1000);
               }
             }
             bVar1 = IO8(0x5);
@@ -315,7 +315,7 @@ short run_state_machine_sequence(void)
               if (IO16(0x3c1e8) == 3) {
                 me_write_db();
               }
-              update_global_state_flags(1000);
+              afs_update_global_state_flags(1000);
             }
             IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
           } while (IO16(0x3c1e8) < 4);

@@ -446,7 +446,7 @@ void __attribute__((noinline, noipa)) wait_for_status_flag(void)
       IO8(0xdb) = 0x13;
       uVar2 = IO16(0xd8);
       IO32(0x3c26c) = (uint)uVar2 << 2;
-      update_global_state_flags((int)((uint)uVar2 << 2));   /* stock: r4 = the value just stored at 0x3c26c */
+      afs_update_global_state_flags((int)((uint)uVar2 << 2));   /* stock: r4 = the value just stored at 0x3c26c */
       busy_wait_on_mode_flag(200);
     }
     while ((IO8(0x3c1e7) & 4) == 0) {
@@ -467,7 +467,7 @@ void __attribute__((noinline, noipa)) wait_for_status_flag(void)
       if ((((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) &&
          (cVar3 = cVar3 + '\x01', cVar3 == '\x05')) {
         cVar3 = '\0';
-        update_global_state_flags(1000);
+        afs_update_global_state_flags(1000);
       }
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
@@ -836,7 +836,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
         uVar4 = 1;
         break;
       }
-      dispatch_state_transition_000dfe8e();
+      afs_dispatch_state_transition_3();
       pa_set_3c022_b2();
       lens_call_four_helpers_seq1();
       afs_dispatch_status_and_write_nibbles();
@@ -849,7 +849,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
       check_state_and_dispatch();
       dispatch_state_transition_000f01dc(0);
       sm_process_state_flags_and_dispatch();
-      dispatch_mode_transition_000dfc72(1,0);
+      afs_dispatch_mode_transition_3(1,0);
       if (((IO8(0x3c023) & 4) == 0) && ((BITS8(0x3f50e).b0 != 0))) {
         IO8(0x3c054) = 0xff;
         IO8(0x96) = 0xff;
@@ -1000,7 +1000,7 @@ uint32_t __attribute__((noinline, noipa)) poll_status_flag_with_timeout(void)
            (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
           bVar1 = IO8(0x4f);
           IO8(0x4f) = bVar1 & 0xfb;
-          update_status_flags_and_counters_000de274(1000);
+          afs_update_status_flags_and_counters(1000);
         }
         bVar1 = IO8(0xed);
       }

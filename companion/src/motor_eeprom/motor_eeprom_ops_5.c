@@ -445,7 +445,7 @@ void me_write_4f(int param_1)
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       busy_wait_on_mode_flag(0x2ee);
       me_write_4e_2();
-      update_state_flags_and_status_byte(1000);
+      afs_update_state_flags_and_status_byte(1000);
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x4f);
@@ -453,7 +453,7 @@ void me_write_4f(int param_1)
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
       me_write_d7();
-      update_state_flags_and_status_byte(1000);
+      afs_update_state_flags_and_status_byte(1000);
     }
     else {
       busy_wait_on_mode_flag(2000);
@@ -576,7 +576,7 @@ void update_state_and_wait(void)
   if (((BITS8(0x3c1ec).b3 != 0)) && ((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
     busy_wait_on_mode_flag(400);
     me_write_4e_2();
-    update_state_flags_and_status_byte(IO16(0x3c262) + 400);
+    afs_update_state_flags_and_status_byte(IO16(0x3c262) + 400);
     bVar1 = IO8(0x4f);
     while ((bVar1 & 4) == 0) {
       bVar1 = IO8(0x4f);
@@ -587,7 +587,7 @@ void update_state_and_wait(void)
     if (IO8(0x3c25b) == '\0') {
       me_write_4e_2();
     }
-    update_state_flags_and_status_byte(1000);
+    afs_update_state_flags_and_status_byte(1000);
   }
   else {
     busy_wait_on_mode_flag(2000);
@@ -630,12 +630,12 @@ void wait_and_update_state_flags(void)
       }
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
-      update_state_flags_and_status_byte(1000);
+      afs_update_state_flags_and_status_byte(1000);
     }
     else {
       busy_wait_on_mode_flag(400);
       me_write_4e_2();
-      update_state_flags_and_status_byte(IO16(0x3c262) + 400);
+      afs_update_state_flags_and_status_byte(IO16(0x3c262) + 400);
     }
     bVar1 = IO8(0x4f);
     while ((bVar1 & 4) == 0) {
@@ -645,7 +645,7 @@ void wait_and_update_state_flags(void)
     me_write_d7();
     bVar1 = IO8(0x4f);
     IO8(0x4f) = bVar1 & 0xfb;
-    update_state_flags_and_status_byte(1000);
+    afs_update_state_flags_and_status_byte(1000);
   }
   else {
     busy_wait_on_mode_flag(2000);

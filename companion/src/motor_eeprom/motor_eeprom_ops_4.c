@@ -118,7 +118,7 @@ void poll_flag_and_delay(void)
        (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
     }
   }
   IO16(0x56) = 0;
@@ -157,20 +157,20 @@ void process_status_flag_transition(void)
         bVar1 = IO8(0x4f);
       }
       BITS8(0x4f).b2 = 0;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x4f);
       }
       BITS8(0x4f).b2 = 0;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x4f);
       }
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
     }
     else {
       FUN_000d5642(3);
@@ -217,7 +217,7 @@ void process_status_flag_transition(void)
  *   check_and_set_flag_if_conditions_met and checks if the result is not 1. It then
  *   decrements the counter and waits for a bit in DAT_000000cf to be set. During this wait,
  *   if certain conditions on DAT_0003c396, DAT_0003f3e1, and DAT_0000004f are met, it
- *   clears a bit in DAT_0000004f and calls update_status_flags_and_counters_000de274(1000).
+ *   clears a bit in DAT_0000004f and calls afs_update_status_flags_and_counters(1000).
  *   After the inner wait, it clears a bit in DAT_000000cf and calls dispatch_key_event.
  *   Finally, it calls handle_status_flag_transition and clears a bit in DAT_00000002.
  * @end */
@@ -236,7 +236,7 @@ void wait_for_condition_with_timeout(void)
          (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
         bVar1 = IO8(0x4f);
         IO8(0x4f) = bVar1 & 0xfb;
-        update_status_flags_and_counters_000de274(1000);
+        afs_update_status_flags_and_counters(1000);
       }
       bVar1 = IO8(0xcf);
     }
@@ -321,7 +321,7 @@ void poll_input_and_timeout_loop(void)
        (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
     }
     bVar1 = IO8(0xef);
     if ((bVar1 & 0x40) != 0) {
@@ -383,7 +383,7 @@ void poll_event_loop_until_exit(void)
          (bVar1 = IO8(0x4f), (bVar1 & 4) != 0)) {
         bVar1 = IO8(0x4f);
         IO8(0x4f) = bVar1 & 0xfb;
-        update_status_flags_and_counters_000de274(1000);
+        afs_update_status_flags_and_counters(1000);
       }
       bVar1 = IO8(0xcf);
     }
@@ -455,7 +455,7 @@ void me_write_3c579(void)
  * summary:
  *   The function checks two sets of conditions on DAT_0003c492 and DAT_0003c58b. If met, it
  *   calls FUN_000dab0e, then waits for bit 2 of DAT_0000004f to be set, clears it, and
- *   calls update_status_flags_and_counters_000de274(1000) and busy_wait_on_mode_flag with
+ *   calls afs_update_status_flags_and_counters(1000) and busy_wait_on_mode_flag with
  *   varying delays. The second block also writes to DAT_00000050, DAT_00000056, and
  *   DAT_00000057 before the delay calls.
  * @end */
@@ -472,14 +472,14 @@ void wait_and_clear_flag_bit2(void)
         bVar1 = IO8(0x4f);
       }
       BITS8(0x4f).b2 = 0;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
       bVar1 = IO8(0x4f);
       while ((bVar1 & 4) == 0) {
         bVar1 = IO8(0x4f);
       }
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
       busy_wait_on_mode_flag(800);
     }
     else {
@@ -501,7 +501,7 @@ void wait_and_clear_flag_bit2(void)
       bVar1 = IO8(0x57);
       IO8(0x57) = bVar1 | 1;
       __EI();
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
       busy_wait_on_mode_flag(IO16(0x3c19c) + 1000);
       IO16(0x56) = 0;
     }
@@ -578,7 +578,7 @@ void me_set_0_b4(void)
       }
       bVar1 = IO8(0x57);
       IO8(0x57) = bVar1 & 0xfb;
-      initialize_state_block(1000);
+      afs_initialize_state_block(1000);
       IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
     } while (IO16(0x3c1e8) < 10);
     if ((IO8(0x3c1ed) & 0x10) != 0) {
@@ -590,7 +590,7 @@ void me_set_0_b4(void)
         }
         bVar1 = IO8(0x57);
         IO8(0x57) = bVar1 & 0xfb;
-        initialize_state_block(1000);
+        afs_initialize_state_block(1000);
         IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
       } while (IO16(0x3c1e8) < 0x82);
     }
@@ -629,19 +629,19 @@ void execute_gated_state_sequence(void)
       afs_read_ps_and_dispatch_on_flag();
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
         if ((IO8(0x3c1ed) & 0x10) == 0) {
-          initialize_state_block(1000);
+          afs_initialize_state_block(1000);
         }
         else {
-          update_status_flags_and_counters_000de274(1000);
+          afs_update_status_flags_and_counters(1000);
         }
       }
       call_subroutine_with_mode_delay();
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
         if ((IO8(0x3c1ed) & 0x10) == 0) {
-          initialize_state_block(1000);
+          afs_initialize_state_block(1000);
         }
         else {
-          update_status_flags_and_counters_000de274(1000);
+          afs_update_status_flags_and_counters(1000);
         }
       }
       IO8(0x3c180) = IO8(0x3c180) | 6;
@@ -659,10 +659,10 @@ void execute_gated_state_sequence(void)
           bVar1 = IO8(0x57);
           IO8(0x57) = bVar1 & 0xfb;
           if ((IO8(0x3c1ed) & 0x10) == 0) {
-            initialize_state_block(1000);
+            afs_initialize_state_block(1000);
           }
           else {
-            update_status_flags_and_counters_000de274(1000);
+            afs_update_status_flags_and_counters(1000);
           }
           IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
         } while (IO16(0x3c1e8) < 10);
@@ -684,10 +684,10 @@ void execute_gated_state_sequence(void)
           bVar1 = IO8(0x57);
           IO8(0x57) = bVar1 & 0xfb;
           if ((IO8(0x3c1ed) & 0x10) == 0) {
-            initialize_state_block(1000);
+            afs_initialize_state_block(1000);
           }
           else {
-            update_status_flags_and_counters_000de274(1000);
+            afs_update_status_flags_and_counters(1000);
           }
           IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
         } while (IO16(0x3c1e8) < 10);
@@ -698,11 +698,11 @@ void execute_gated_state_sequence(void)
     }
     else if ((BITS8(0x3c184).b7 == 0)) {
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
-        initialize_state_block(1000);
+        afs_initialize_state_block(1000);
       }
       afs_init_state_and_write_nibbles();
       if (((IO8(0x3c396) & 0x10) == 0) && ((IO8(0x3f3e1) & 0x40) == 0)) {
-        initialize_state_block(1000);
+        afs_initialize_state_block(1000);
       }
       wait_for_exit_condition();
     }
@@ -725,10 +725,10 @@ void execute_gated_state_sequence(void)
           bVar1 = IO8(0x57);
           IO8(0x57) = bVar1 & 0xfb;
           if ((IO8(0x3c1ed) & 0x10) == 0) {
-            initialize_state_block(1000);
+            afs_initialize_state_block(1000);
           }
           else {
-            update_status_flags_and_counters_000de274(1000);
+            afs_update_status_flags_and_counters(1000);
           }
           IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
         } while (IO16(0x3c1e8) < 10);
@@ -747,10 +747,10 @@ void execute_gated_state_sequence(void)
           bVar1 = IO8(0x57);
           IO8(0x57) = bVar1 & 0xfb;
           if ((IO8(0x3c1ed) & 0x10) == 0) {
-            initialize_state_block(1000);
+            afs_initialize_state_block(1000);
           }
           else {
-            update_status_flags_and_counters_000de274(1000);
+            afs_update_status_flags_and_counters(1000);
           }
           IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
         } while (IO16(0x3c1e8) < 10);
@@ -771,10 +771,10 @@ void execute_gated_state_sequence(void)
         bVar1 = IO8(0x57);
         IO8(0x57) = bVar1 & 0xfb;
         if ((IO8(0x3c1ed) & 0x10) == 0) {
-          initialize_state_block(1000);
+          afs_initialize_state_block(1000);
         }
         else {
-          update_status_flags_and_counters_000de274(1000);
+          afs_update_status_flags_and_counters(1000);
         }
         IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
       } while (IO16(0x3c1e8) < 10);
@@ -817,10 +817,10 @@ void wait_for_exit_condition(void)
         if (IO16(0x3c1e8) == 0x275) {
           set_two_byte_state_flags();
         }
-        initialize_state_block(1000);
+        afs_initialize_state_block(1000);
       }
       else {
-        update_status_flags_and_counters_000de274(1000);
+        afs_update_status_flags_and_counters(1000);
       }
     }
     else {
@@ -995,7 +995,7 @@ void me_set_3c00c_b6(void)
         if ((bVar1 & 4) != 0) {
           bVar1 = IO8(0x4f);
           IO8(0x4f) = bVar1 & 0xfb;
-          update_status_flags_and_counters_000de274(1000);
+          afs_update_status_flags_and_counters(1000);
         }
         bVar1 = IO8(0x57);
       }
@@ -1036,7 +1036,7 @@ void handle_status_flag_transition(void)
       }
       bVar1 = IO8(0x4f);
       IO8(0x4f) = bVar1 & 0xfb;
-      update_status_flags_and_counters_000de274(1000);
+      afs_update_status_flags_and_counters(1000);
     }
   }
   else {
@@ -1049,7 +1049,7 @@ void handle_status_flag_transition(void)
         }
         bVar1 = IO8(0x4f);
         IO8(0x4f) = bVar1 & 0xfb;
-        update_status_flags_and_counters_000de274(1000);
+        afs_update_status_flags_and_counters(1000);
       }
       else {
         FUN_000d5642(1);
@@ -1071,7 +1071,7 @@ void handle_status_flag_transition(void)
         }
         bVar1 = IO8(0x4f);
         IO8(0x4f) = bVar1 & 0xfb;
-        update_status_flags_and_counters_000de274(1000);
+        afs_update_status_flags_and_counters(1000);
       }
     }
   }

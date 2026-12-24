@@ -166,7 +166,7 @@ uint32_t poll_status_bit_and_loop(void)
     clear_state_flags_and_set_bit();
     sm_process_state_flags_and_dispatch();
     fill_four_bytes_with_pattern(0);
-    dispatch_mode_transition_000dfc72(1,0);
+    afs_dispatch_mode_transition_3(1,0);
     copy_and_mask_four_bytes();
     bVar1 = IO8(0x0);
     while ((bVar1 & 1) == 0) {
@@ -243,7 +243,7 @@ void me_read_1(void)
       fill_four_bytes_with_pattern(0);
     }
   }
-  dispatch_mode_transition_000dfc72(1,0);
+  afs_dispatch_mode_transition_3(1,0);
   copy_four_bytes_between_dat();
   return;
 }
@@ -617,7 +617,7 @@ void me_write_3c219_2(void)
   }
   else if (IO8(0x3c219) == '\f') {
     lens_update_state_machine_flags();
-    dispatch_state_transition_000dfe8e();
+    afs_dispatch_state_transition_3();
   }
   else if (IO8(0x3c219) == '\r') {
     afs_dispatch_status_and_write_nibbles();

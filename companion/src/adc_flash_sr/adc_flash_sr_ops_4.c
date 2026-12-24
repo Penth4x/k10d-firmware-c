@@ -86,7 +86,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_transition_and_clear_flag(voi
       }
     }
     sm_reset_flags_and_process_transition();
-    afs_dispatch_state_transition();
+    afs_dispatch_state_transition_2();
     if (((BITS8(0x3c198).b3 == 0)) || ((BITS8(0x3c198).b2 != 0))) {
       afs_set_flag_bit3_clear_counter();
       IO8(0x3ce62) = IO8(0x3ce62) & 0xfb;
@@ -114,7 +114,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_transition_and_clear_flag(voi
  *   branches to either toggle_bit7_and_check_state or clear_flag_and_reset_state to handle
  *   the transition. The specific meaning of the state bits and the callees is unknown.
  * @end */
-void __attribute__((noinline, noipa)) afs_dispatch_state_transition(void)
+void __attribute__((noinline, noipa)) afs_dispatch_state_transition_2(void)
 
 {
   byte bVar1;

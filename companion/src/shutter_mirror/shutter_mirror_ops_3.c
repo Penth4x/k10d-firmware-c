@@ -787,7 +787,7 @@ void __attribute__((noinline, noipa)) sm_update_status_flags(int param_1)
     }
     IO16(0x3ce86) = 0;
     if ((IO8(0x3ce07) & 0x40) != 0) {
-      dispatch_mode_transition_000dfc72(2,1);
+      afs_dispatch_mode_transition_3(2,1);
       IO8(0x3ce07) = IO8(0x3ce07) & 0xbf;
     }
     bVar1 = IO8(0x3ce06) & 0x3f;
@@ -808,7 +808,7 @@ void __attribute__((noinline, noipa)) sm_update_status_flags(int param_1)
     }
     if (bVar4) goto LAB_000cd432;
     if (((IO8(0x3ce07) & 0x40) == 0) && ((BITS8(0x3ce09).b1 == 0))) {
-      dispatch_mode_transition_000dfc72(2,0);
+      afs_dispatch_mode_transition_3(2,0);
       IO8(0x3ce07) = IO8(0x3ce07) | 0x40;
     }
     if ((((BITS8(0x3f287).b4 == 0)) || ((IO8(0x3cf0e) & 0xf) != 0)) && ((BITS8(0x3c4dd).b0 == 0)))
@@ -823,7 +823,7 @@ void __attribute__((noinline, noipa)) sm_update_status_flags(int param_1)
   else {
 LAB_000cd432:
     if ((IO8(0x3ce07) & 0x40) != 0) {
-      dispatch_mode_transition_000dfc72(2,1);
+      afs_dispatch_mode_transition_3(2,1);
       IO8(0x3ce07) = IO8(0x3ce07) & 0xbf;
     }
   }
@@ -871,7 +871,7 @@ void __attribute__((noinline, noipa)) sm_update_status_flags_and_dispatch(void)
   if ((BITS8(0x3c1eb).b1 == 0)) {
     if (((BITS8(0x3ce06).b4 == 0)) || ((BITS8(0x3ce00).b5 != 0))) {
       if ((IO8(0x3ce09) & 2) != 0) {
-        dispatch_mode_transition_000dfc72(2,-1 < (int)((uint)IO8(0x3ce07) << 0x19));
+        afs_dispatch_mode_transition_3(2,-1 < (int)((uint)IO8(0x3ce07) << 0x19));
       }
     }
     else {
@@ -896,7 +896,7 @@ void __attribute__((noinline, noipa)) sm_update_status_flags_and_dispatch(void)
     }
   }
   else {
-    dispatch_mode_transition_000dfc72(2,-1 < (int)((uint)IO8(0x3ce07) << 0x19));
+    afs_dispatch_mode_transition_3(2,-1 < (int)((uint)IO8(0x3ce07) << 0x19));
     if ((BITS8(0x3c1eb).b5 == 0)) {
       IO8(0x3ce07) = IO8(0x3ce07) & 0xbf;
     }

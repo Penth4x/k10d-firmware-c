@@ -6,9 +6,9 @@
  * summary:
  *   Calls set_bit_1_and_5_in_three_flags once, then if _DAT_0003c8c0 is non-zero, iterates
  *   that many times. Each iteration calls FUN_000d5642(1), compute_position_deltas,
- *   step_toward_target_values (with first arg 0 on first iteration, 1 otherwise),
+ *   afs_step_toward_target_values(with first arg 0 on first iteration, 1 otherwise),
  *   clamp_and_flag_range_limits, and call_two_unnamed_helpers. Finally calls
- *   dispatch_three_subcalls(0,0,0). No MMIO or known subsystem registers are touched
+ *   afs_dispatch_three_subcalls(0,0,0). No MMIO or known subsystem registers are touched
  *   directly.
  * @end */
 #include "frv_intrinsics.h"
@@ -23,23 +23,23 @@ void iterate_over_counted_items(void)
 {
   ushort uVar1;
   
-  set_bit_1_and_5_in_three_flags();
+  afs_set_bit_1_and_5_in_three_flags();
   uVar1 = 0;
   if (IO16(0x3c8c0) != 0) {
     do {
       FUN_000d5642(1);
-      compute_position_deltas();
+      afs_compute_position_deltas();
       if (uVar1 == 0) {
-        step_toward_target_values(0,0,0,0);
+        afs_step_toward_target_values(0,0,0,0);
       }
       else {
-        step_toward_target_values(1,0,0,0);
+        afs_step_toward_target_values(1,0,0,0);
       }
-      clamp_and_flag_range_limits();
-      call_two_unnamed_helpers();
+      afs_clamp_and_flag_range_limits();
+      afs_call_two_unnamed_helpers();
       uVar1 = uVar1 + 1;
     } while (uVar1 < IO16(0x3c8c0));
   }
-  dispatch_three_subcalls(0,0,0);
+  afs_dispatch_three_subcalls(0,0,0);
   return;
 }

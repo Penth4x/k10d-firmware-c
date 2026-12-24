@@ -132,7 +132,7 @@ void __attribute__((noipa)) lens_set_6_b6_2(short param_1)
         uVar5 = IO16(0xd8);
         IO32(0x3c264) = (uint)uVar5 << 2;
         me_write_db();
-        initialize_state_block(IO32(0x3c264));
+        afs_initialize_state_block(IO32(0x3c264));
       }
       else {
         sm_adjust_and_call_subroutine_wrapper();
