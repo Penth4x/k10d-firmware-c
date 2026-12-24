@@ -617,19 +617,23 @@ def extract_obj_functions_by_va(obj_paths, name_to_va, table_sym_to_va):
                 cur_raw = []
                 continue
 
-            m_sym = re.match(r"^[0-9a-f]+ <(_[A-Za-z_]\w*)>:$", line)
-            if m_sym:
-                sym = m_sym.group(1)[1:]
-                if sym in name_to_va:
-                    flush()
-                    cur_va = name_to_va[sym]
-                    cur_name = sym
-                    cur_raw = []
+            m_any = re.match(r"^[0-9a-f]+ <([^>]*)>:$", line)
+            if m_any:
+                lbl = m_any.group(1)
+                if lbl.startswith("."):
+                    continue
+                flush()
+                cur_va = None
+                cur_name = None
+                cur_raw = []
+                if lbl.startswith("_"):
+                    sym = lbl[1:]
+                    if sym in name_to_va:
+                        cur_va = name_to_va[sym]
+                        cur_name = sym
                 continue
 
             if cur_va is None:
-                continue
-            if re.match(r"^[0-9a-f]+ <\.L[^>]*>:$", line):
                 continue
 
             m_ins = re.match(r"^\s+[0-9a-f]+:\t(?:[0-9a-f]{2} )+\s*\t(.*)$", line)
@@ -697,15 +701,21 @@ def _parse_elf_layout(elf_path, name_to_va, table_sym_to_va):
     """Build address resolution maps and section bounds for a linked companion ELF."""
     hdr = subprocess.check_output([OBJDUMP, "-h", elf_path], text=True)
     rodata_ranges = []
-    for m in re.finditer(r"^\s*\d+\s+(\.rodata\S*)\s+([0-9a-f]+)\s+([0-9a-f]+)", hdr, re.M):
+    text_ends = []
+    for m in re.finditer(r"^\s*\d+\s+(\.\S+)\s+([0-9a-f]+)\s+([0-9a-f]+)", hdr, re.M):
+        sec_name = m.group(1)
         sz, vma = int(m.group(2), 16), int(m.group(3), 16)
         if sz > 0:
-            rodata_ranges.append((vma, vma + sz))
+            if sec_name.startswith(".rodata"):
+                rodata_ranges.append((vma, vma + sz))
+            elif sec_name.startswith(".text"):
+                text_ends.append(vma + sz)
 
     st = subprocess.check_output([OBJDUMP, "-t", elf_path], text=True)
     code_addr_map = {}
     table_addr_map = {}
-    fn_bounds = {}
+    raw_fn_bounds = {}
+    all_text_sym_addrs = set(text_ends)
 
     for line in st.splitlines():
         m = re.match(
@@ -718,6 +728,8 @@ def _parse_elf_layout(elf_path, name_to_va, table_sym_to_va):
         sec = m.group(4)
         sz = int(m.group(5), 16)
         raw_name = m.group(6)
+        if sec.startswith(".text") and not raw_name.startswith("."):
+            all_text_sym_addrs.add(addr)
         if not raw_name.startswith("_"):
             continue
         sym = raw_name[1:]
@@ -725,11 +737,20 @@ def _parse_elf_layout(elf_path, name_to_va, table_sym_to_va):
             if sym in name_to_va:
                 va = name_to_va[sym]
                 code_addr_map[addr] = f"@VA:0x{va:08x}"
-                fn_bounds[va] = (addr, addr + sz, sym)
+                raw_fn_bounds[va] = (addr, sz, sym)
             elif sym in RUNTIME_ELF_SYMS:
                 code_addr_map.setdefault(addr, f"_{sym}")
         elif sec.startswith(".rodata") and sym in table_sym_to_va:
             table_addr_map[addr] = f"@TBL:0x{table_sym_to_va[sym]:08x}"
+
+    sorted_text_addrs = sorted(all_text_sym_addrs)
+    fn_bounds = {}
+    import bisect
+    for va, (addr, sz, sym) in raw_fn_bounds.items():
+        idx = bisect.bisect_right(sorted_text_addrs, addr)
+        next_addr = sorted_text_addrs[idx] if idx < len(sorted_text_addrs) else addr + max(sz, 0x10000)
+        end = min(addr + sz, next_addr) if sz > 0 else next_addr
+        fn_bounds[va] = (addr, end, sym)
 
     return code_addr_map, table_addr_map, rodata_ranges, fn_bounds
 
@@ -859,6 +880,76 @@ def _normalize_linked_func(
     return tuple(canon), tuple(forms)
 
 
+def _parse_linked_disasm(disasm_text, name_to_va, code_map, tbl_map, ro_ranges, fn_bounds):
+    """Parse objdump -d output into dict[va -> (c_name, canon_body, relax_forms)].
+
+    Every non-local symbol header (including libgcc/runtime helpers like _fr60_udivrem
+    or ___divsi3) terminates the current @k10d function extent immediately so trailing
+    runtime code is never swallowed into the last @k10d function.
+    """
+    result = {}
+    cur_va = None
+    cur_name = None
+    cur_start = 0
+    cur_end = 0
+    cur_insns = []
+    cur_pcs = set()
+
+    def flush():
+        if cur_va is not None:
+            c_body, r_forms = _normalize_linked_func(
+                cur_insns, cur_start, cur_end, code_map, tbl_map, ro_ranges, cur_pcs
+            )
+            result[cur_va] = (cur_name, c_body, r_forms)
+
+    for line in disasm_text.splitlines():
+        if line.startswith("Disassembly of section ") or ":     file format " in line:
+            flush()
+            cur_va = None
+            cur_name = None
+            cur_insns = []
+            cur_pcs = set()
+            continue
+        m_any = re.match(r"^([0-9a-f]+) <([^>]*)>:$", line)
+        if m_any:
+            lbl = m_any.group(2)
+            if lbl.startswith("."):
+                continue
+            # Any non-local symbol ends the previous function's extent immediately.
+            flush()
+            cur_va = None
+            cur_name = None
+            cur_insns = []
+            cur_pcs = set()
+            if lbl.startswith("_"):
+                sym = lbl[1:]
+                if sym in name_to_va:
+                    cur_va = name_to_va[sym]
+                    cur_name = sym
+                    if cur_va in fn_bounds:
+                        cur_start, cur_end, _ = fn_bounds[cur_va]
+                    else:
+                        cur_start = int(m_any.group(1), 16)
+                        cur_end = cur_start + 0x10000
+            continue
+        if cur_va is None:
+            continue
+        m_ins = re.match(r"^\s+([0-9a-f]+):\t(?:[0-9a-f]{2} )+\s*\t(.*)$", line)
+        if m_ins:
+            pc = int(m_ins.group(1), 16)
+            if cur_end > cur_start and pc >= cur_end:
+                flush()
+                cur_va = None
+                cur_name = None
+                cur_insns = []
+                cur_pcs = set()
+                continue
+            cur_pcs.add(pc)
+            cur_insns.append(re.sub(r"\s+", " ", m_ins.group(2)).strip())
+    flush()
+    return result
+
+
 def extract_linked_elf_functions_by_va(elf_paths, name_to_va, table_sym_to_va):
     """Disassemble linked ELFs and return dict[va -> (c_name, canon_body, relax_forms)]."""
     result = {}
@@ -867,51 +958,7 @@ def extract_linked_elf_functions_by_va(elf_paths, name_to_va, table_sym_to_va):
             continue
         code_map, tbl_map, ro_ranges, fn_bounds = _parse_elf_layout(elf, name_to_va, table_sym_to_va)
         out = subprocess.check_output([OBJDUMP, "-d", elf], text=True)
-        cur_va = None
-        cur_name = None
-        cur_start = 0
-        cur_end = 0
-        cur_insns = []
-        cur_pcs = set()
-
-        def flush():
-            if cur_va is not None:
-                c_body, r_forms = _normalize_linked_func(
-                    cur_insns, cur_start, cur_end, code_map, tbl_map, ro_ranges, cur_pcs
-                )
-                result[cur_va] = (cur_name, c_body, r_forms)
-
-        for line in out.splitlines():
-            if line.startswith("Disassembly of section ") or ":     file format " in line:
-                flush()
-                cur_va = None
-                cur_insns = []
-                cur_pcs = set()
-                continue
-            m_sym = re.match(r"^([0-9a-f]+) <(_[A-Za-z_]\w*)>:$", line)
-            if m_sym:
-                sym = m_sym.group(2)[1:]
-                if sym in name_to_va:
-                    flush()
-                    cur_va = name_to_va[sym]
-                    cur_name = sym
-                    if cur_va in fn_bounds:
-                        cur_start, cur_end, _ = fn_bounds[cur_va]
-                    else:
-                        cur_start = int(m_sym.group(1), 16)
-                        cur_end = cur_start + 0x10000
-                    cur_insns = []
-                    cur_pcs = set()
-                continue
-            if cur_va is None:
-                continue
-            if re.match(r"^[0-9a-f]+ <\.L[^>]*>:$", line):
-                continue
-            m_ins = re.match(r"^\s+([0-9a-f]+):\t(?:[0-9a-f]{2} )+\s*\t(.*)$", line)
-            if m_ins:
-                cur_pcs.add(int(m_ins.group(1), 16))
-                cur_insns.append(re.sub(r"\s+", " ", m_ins.group(2)).strip())
-        flush()
+        result.update(_parse_linked_disasm(out, name_to_va, code_map, tbl_map, ro_ranges, fn_bounds))
     return result
 
 
@@ -1863,7 +1910,50 @@ def run_self_test():
             f"Case 15 (BAD linked call target) missed: {lrep_bad}"
         )
 
-        print("check_companion_gate.py --self-test: PASS (15/15 known-answer cases verified)")
+        # Case 16: Check 6b extent stops at any non-local runtime symbol (_fr60_udivrem / ___divsi3)
+        # even when trailing runtime helpers shift layout (-0x2e2) and contain local .L* branches.
+        dis_b = (
+            "Disassembly of section .text:\n"
+            "000fd650 <_clear_bit_2_of_global_flag>:\n"
+            "   fd650:\tc0 cf       \tldi:8 0xcf,r1\n"
+            "   fd652:\t84 0b       \tbandl 0xb,@r1\n"
+            "   fd654:\t97 20       \tret\n"
+            "000fd656 <_fr60_udivrem>:\n"
+            "   fd656:\tf1 00       \tcmp r0,r4\n"
+            "   fd658:\te2 0d       \tbeq fd674 <.L1>\n"
+            "000fd674 <.L1>:\n"
+            "   fd674:\t97 20       \tret\n"
+        )
+        dis_h = (
+            "Disassembly of section .text:\n"
+            "000fd36e <_clear_bit_2_of_global_flag>:\n"
+            "   fd36e:\tc0 cf       \tldi:8 0xcf,r1\n"
+            "   fd370:\t84 0b       \tbandl 0xb,@r1\n"
+            "   fd372:\t97 20       \tret\n"
+            "000fd374 <_fr60_udivrem>:\n"
+            "   fd374:\tf1 00       \tcmp r0,r4\n"
+            "   fd376:\te2 0d       \tbeq fd392 <.L1>\n"
+            "000fd392 <.L1>:\n"
+            "   fd392:\t97 20       \tret\n"
+        )
+        n2v_16 = {"clear_bit_2_of_global_flag": 0x000F8266}
+        res_16b = _parse_linked_disasm(
+            dis_b, n2v_16, {0x000FD650: "@VA:0x000f8266"}, {}, [],
+            {0x000F8266: (0x000FD650, 0x000FD656, "clear_bit_2_of_global_flag")},
+        )
+        res_16h = _parse_linked_disasm(
+            dis_h, n2v_16, {0x000FD36E: "@VA:0x000f8266"}, {}, [],
+            {0x000F8266: (0x000FD36E, 0x000FD374, "clear_bit_2_of_global_flag")},
+        )
+        assert len(res_16b[0x000F8266][1]) == 3 and len(res_16h[0x000F8266][1]) == 3, (
+            f"Case 16 swallowed runtime helper: b={len(res_16b[0x000F8266][1])} h={len(res_16h[0x000F8266][1])}"
+        )
+        lrep_16 = compare_linked_elf_parity(res_16b, res_16h)
+        assert lrep_16["unexpected"] == [] and lrep_16["relax_flips"] == [], (
+            f"Case 16 (GOOD extent stop before shifted runtime helper) failed: {lrep_16}"
+        )
+
+        print("check_companion_gate.py --self-test: PASS (16/16 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -1879,6 +1969,7 @@ def run_self_test():
         print(" 13. GOOD verified consumer citation + factual-action none       : PASS (CHECK7E_CITE)")
         print(" 14. GOOD linked-ELF ld --relax call12 <-> ldi+call same target  : PASS (CHECK6B_LINK)")
         print(" 15. BAD linked-ELF call target mismatch                         : CAUGHT (CHECK6B_LINK)")
+        print(" 16. GOOD extent stops at shifted runtime helper (_fr60_udivrem) : PASS (CHECK6B_LINK)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
@@ -1886,7 +1977,7 @@ def run_self_test():
 
 def main():
     ap = argparse.ArgumentParser(description="Companion MCU parity & hygiene gate")
-    ap.add_argument("--self-test", action="store_true", help="Run 15 known-answer synthetic tests")
+    ap.add_argument("--self-test", action="store_true", help="Run 16 known-answer synthetic tests")
     ap.add_argument(
         "--master-repo",
         default=DEFAULT_MASTER_REPO,
