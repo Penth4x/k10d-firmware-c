@@ -1170,7 +1170,7 @@ uint32_t me_set_3c1ea_b0(void)
     BITS8(0x3c00b).b7 = 1;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
     busy_wait_on_mode_flag(0x1e);
-    me_set_79_b7_0ece5c();
+    me_write_adc_init_sequence();
     BITS8(0x3c00b).b7 = 0;
     write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
     IO8(0x3c02d) = (byte)IO16(0x3c210);

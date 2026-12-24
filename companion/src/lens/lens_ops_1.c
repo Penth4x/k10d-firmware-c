@@ -72,10 +72,10 @@ void lens_dispatch_status_branch(void)
   return;
 }
 
-/* @k10d lens_handler_0e016a @ 0x000e016a
+/* @k10d lens_dispatch_status_or_read_bytes @ 0x000e016a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void lens_handler_0e016a(int param_1)
+void lens_dispatch_status_or_read_bytes(int param_1)
 
 {
   if (param_1 != 0) {
@@ -90,10 +90,10 @@ void lens_handler_0e016a(int param_1)
   return;
 }
 
-/* @k10d lens_handler_0e01a4 @ 0x000e01a4
+/* @k10d lens_check_state_flags_and_clear_flag @ 0x000e01a4
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
-void lens_handler_0e01a4(void)
+void lens_check_state_flags_and_clear_flag(void)
 {
   lens_check_set_state_flag();
   lens_check_two_state_flags();
@@ -302,10 +302,10 @@ void lens_write_3c1ec(void)
   return;
 }
 
-/* @k10d lens_handler_0e03e8 @ 0x000e03e8
+/* @k10d lens_check_dispatch_state_flags @ 0x000e03e8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void lens_handler_0e03e8(void)
+void lens_check_dispatch_state_flags(void)
 
 {
   bool bVar1;
@@ -578,7 +578,7 @@ uint lens_read_byte_1(void)
       bVar1 = IO8(0x8);
       if ((bVar1 & 2) == 0) {
         if ((BITS8(0x3f3f2).b1 == 0)) {
-          lens_write_3c1ec_0e223e();
+          lens_check_flags_and_dispatch();
         }
       }
       else {

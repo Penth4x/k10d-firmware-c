@@ -108,7 +108,7 @@ uint __attribute__((noipa)) check_and_dispatch_state_flags(void)
   return (bVar1 & 7) >> 2;
 }
 
-/* @k10d lens_write_3c1ec_0e223e @ 0x000e223e
+/* @k10d lens_check_flags_and_dispatch @ 0x000e223e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks multiple global flag bits and conditionally calls a sequence of subroutines
@@ -120,7 +120,7 @@ uint __attribute__((noipa)) check_and_dispatch_state_flags(void)
  *   update_state_flags_and_dispatch, wait_for_flag_clear, or clear_flag_bit1_in_global. It
  *   also modifies the bit 1 of DAT_0003c1ec. The function returns bit 1 of DAT_00000008.
  * @end */
-uint __attribute__((noipa)) lens_write_3c1ec_0e223e(void)
+uint __attribute__((noipa)) lens_check_flags_and_dispatch(void)
 
 {
   byte bVar1;
@@ -447,7 +447,7 @@ void __attribute__((noipa)) lens_write_3c13c_2(void)
 void __attribute__((noipa)) lens_read_3c21e_3(void)
 {
   poll_status_bit_sequence();
-  lens_handler_0e016a((int)IO16(0x3c21e));
+  lens_dispatch_status_or_read_bytes((int)IO16(0x3c21e));
   return;
 }
 
@@ -466,7 +466,7 @@ void __attribute__((noipa)) lens_write_3c21e_2(void)
   return;
 }
 
-/* @k10d lens_fn_0e25aa @ 0x000e25aa
+/* @k10d lens_call_four_helpers_seq1 @ 0x000e25aa
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sequentially invokes four adjacent helper functions with no arguments or data
@@ -478,17 +478,17 @@ void __attribute__((noipa)) lens_write_3c21e_2(void)
  *   computation, memory access, or state modification itself. The specific roles of the
  *   callees are unknown, so the overall purpose is limited to this sequential invocation.
  * @end */
-void __attribute__((noipa)) lens_fn_0e25aa(void)
+void __attribute__((noipa)) lens_call_four_helpers_seq1(void)
 
 {
-  lens_fn_0e25c8();
+  lens_empty_stub_3();
   lens_set_79_b7_1();
   lens_set_79_b7_2();
   lens_set_6_b6_1();
   return;
 }
 
-/* @k10d lens_fn_0e25b8 @ 0x000e25b8
+/* @k10d lens_call_four_helpers_seq2 @ 0x000e25b8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Invokes four consecutive helper functions with no arguments, passing 1 to the final
@@ -500,17 +500,17 @@ void __attribute__((noipa)) lens_fn_0e25aa(void)
  *   memory access, or state modification itself. The specific roles of the callees are
  *   unknown, so the overall purpose is limited to this sequential invocation.
  * @end */
-void __attribute__((noipa)) lens_fn_0e25b8(void)
+void __attribute__((noipa)) lens_call_four_helpers_seq2(void)
 
 {
-  lens_fn_0e25c8();
+  lens_empty_stub_3();
   lens_set_79_b7_1();
   lens_set_79_b7_2();
   lens_set_6_b6_2(1);
   return;
 }
 
-/* @k10d lens_fn_0e25c8 @ 0x000e25c8
+/* @k10d lens_empty_stub_3 @ 0x000e25c8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns immediately with no side effects.
@@ -519,7 +519,7 @@ void __attribute__((noipa)) lens_fn_0e25b8(void)
  *   accesses, calls no other functions, and modifies no state. It is likely a placeholder
  *   or a no-op hook.
  * @end */
-void __attribute__((noipa)) lens_fn_0e25c8(void)
+void __attribute__((noipa)) lens_empty_stub_3(void)
 
 {
   return;

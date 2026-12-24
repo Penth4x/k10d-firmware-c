@@ -24,14 +24,14 @@ int af_safox_read_5a(uint32_t param_1)
     uVar4 = FUN_000f7078();
   }
   uVar2 = compute_clamped_delta_value(param_1,IO16(0x3ce18));
-  iVar3 = af_safox_fn_0d1cf8((uint)IO16(0x3ce18),param_1,uVar2);
+  iVar3 = af_safox_clamp_product_to_16bit((uint)IO16(0x3ce18),param_1,uVar2);
   return iVar3 - (IO16(0x3ce1c) - uVar4);
 }
 
-/* @k10d af_safox_fn_0d1cf8 @ 0x000d1cf8
+/* @k10d af_safox_clamp_product_to_16bit @ 0x000d1cf8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-uint32_t af_safox_fn_0d1cf8(uint32_t param_1,uint32_t param_2,uint32_t param_3)
+uint32_t af_safox_clamp_product_to_16bit(uint32_t param_1,uint32_t param_2,uint32_t param_3)
 
 {
   int iVar1;

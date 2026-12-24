@@ -586,7 +586,7 @@ void __attribute__((noipa)) initialize_and_wait_for_state(void)
   } while (IO16(0x3c21a) < 0x400);
   IO16(0x3c21a) = 0;
   do {
-    IO16(0x3c21e) = me_fn_0e9fd2(IO16(0x3c21a));
+    IO16(0x3c21e) = me_clear_flags_update_status_reverse_bits(IO16(0x3c21a));
     if (IO16(0x3c21e) != 0xa55a) {
       IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
     }

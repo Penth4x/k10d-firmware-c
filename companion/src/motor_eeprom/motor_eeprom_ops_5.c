@@ -263,7 +263,7 @@ void write_three_bytes_to_low_memory(void)
   return;
 }
 
-/* @k10d me_set_79_b7_0ece5c @ 0x000ece5c
+/* @k10d me_write_adc_init_sequence @ 0x000ece5c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Reads ten 16-bit values from a memory-mapped register, sums them, and passes the total
@@ -274,7 +274,7 @@ void write_three_bytes_to_low_memory(void)
  *   DAT_00000081 and adds it to a running sum. Finally, it calls divide_two_integers with
  *   the sum and the count (10).
  * @end */
-void me_set_79_b7_0ece5c(void)
+void me_write_adc_init_sequence(void)
 
 {
   byte bVar1;
@@ -549,7 +549,7 @@ void me_set_3c00b_b0(void)
   BITS8(0x3c00b).b0 = 1;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
   busy_wait_on_mode_flag(10);
-  me_set_79_b7_0ece5c();
+  me_write_adc_init_sequence();
   IO8(0x3c02d) = (undefined1)IO16(0x3c210);
   BITS8(0x3c00b).b0 = 0;
   write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
@@ -592,7 +592,7 @@ void update_state_and_wait(void)
   else {
     busy_wait_on_mode_flag(2000);
   }
-  me_set_79_b7_0ece5c();
+  me_write_adc_init_sequence();
   IO8(0x3c02d) = (byte)IO16(0x3c210);
   bVar1 = IO8(0x3c02d);
   if ((BITS8(0x3c066).b0 == 0)) {
@@ -650,7 +650,7 @@ void wait_and_update_state_flags(void)
   else {
     busy_wait_on_mode_flag(2000);
   }
-  me_set_79_b7_0ece5c();
+  me_write_adc_init_sequence();
   IO8(0x3c02d) = (byte)IO16(0x3c210);
   bVar1 = IO8(0x3c02d);
   if ((BITS8(0x3c066).b0 == 0)) {

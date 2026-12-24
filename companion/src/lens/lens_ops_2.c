@@ -51,10 +51,10 @@ byte lens_update_status_flag_bits(void)
   return IO8(0x3c133) & 1;
 }
 
-/* @k10d lens_handler_0e07d8 @ 0x000e07d8
+/* @k10d lens_clear_flag_and_call_handler @ 0x000e07d8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void lens_handler_0e07d8(void)
+void lens_clear_flag_and_call_handler(void)
 
 {
   lens_clear_flag_three_conditions();
@@ -104,10 +104,10 @@ void lens_clear_flag_call_handler(void)
   return;
 }
 
-/* @k10d lens_handler_0e0842 @ 0x000e0842
+/* @k10d lens_check_set_flag_bits_pair @ 0x000e0842
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void lens_handler_0e0842(void)
+void lens_check_set_flag_bits_pair(void)
 
 {
   lens_check_set_flag_bits();
@@ -511,10 +511,10 @@ void lens_dispatch_on_status_flags(void)
   return;
 }
 
-/* @k10d lens_handler_0e0eb0 @ 0x000e0eb0
+/* @k10d lens_init_state_fill_buffer_3c113 @ 0x000e0eb0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void lens_handler_0e0eb0(void)
+void lens_init_state_fill_buffer_3c113(void)
 
 {
   lens_initialize_unknown_state();
@@ -523,10 +523,10 @@ void lens_handler_0e0eb0(void)
   return;
 }
 
-/* @k10d lens_handler_0e0ec6 @ 0x000e0ec6
+/* @k10d lens_init_state_fill_buffer_3c100 @ 0x000e0ec6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void lens_handler_0e0ec6(void)
+void lens_init_state_fill_buffer_3c100(void)
 
 {
   lens_initialize_unknown_state();

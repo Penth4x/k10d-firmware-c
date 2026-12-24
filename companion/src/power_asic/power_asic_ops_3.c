@@ -421,7 +421,7 @@ LAB_000e51c8:
         } while ((IO16(0x3ce18) - sVar2 & 0xffU) < (ushort)IO8(0x3f51c));
       }
       FUN_000cdeb8();
-      lens_fn_0e25c8();
+      lens_empty_stub_3();
       lens_set_79_b7_1();
       lens_set_79_b7_2();
       check_and_run_gated_sequence();

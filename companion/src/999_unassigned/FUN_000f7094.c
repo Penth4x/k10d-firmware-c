@@ -24,7 +24,7 @@ void FUN_000f7094(void)
     if ((BITS8(0x3ce01).b0 == 0)) {
       uVar1 = compute_clamped_delta_value(IO16(0x3ce30),IO16(0x3ce18));
       uVar1 = uVar1 & 0xffff;
-      uVar2 = af_safox_fn_0d1cf8((uint)IO16(0x3ce18),(uint)IO16(0x3ce30),uVar1);
+      uVar2 = af_safox_clamp_product_to_16bit((uint)IO16(0x3ce18),(uint)IO16(0x3ce30),uVar1);
       IO16(0x3cc6a) = IO16(0x3ce2c) + (short)uVar2 + IO16(0x3cc6a);
       uVar3 = clamp_shifted_value_to_16_bits((uint)IO16(0x3cc6a));
       IO16(0x3cc30) = (short)uVar3;

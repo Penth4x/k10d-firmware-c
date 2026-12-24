@@ -305,12 +305,12 @@ uint32_t verify_two_byte_checksum(int param_1)
   undefined4 uVar5;
   
   uVar5 = 0;
-  uVar2 = me_fn_0e9fd2(param_1);
+  uVar2 = me_clear_flags_update_status_reverse_bits(param_1);
   uVar3 = 0x5aa5;
   sVar4 = 2;
   do {
     check_and_run_two_routines(param_1,uVar3);
-    uVar1 = me_fn_0e9fd2(param_1 >> 1 & 0xffff);
+    uVar1 = me_clear_flags_update_status_reverse_bits(param_1 >> 1 & 0xffff);
     if (uVar1 != uVar3) {
       uVar5 = 1;
       break;
@@ -361,7 +361,7 @@ void copy_words_via_callback(uint param_1,volatile uint16_t *param_2,uint param_
   undefined2 uVar1;
   
   for (; param_3 != 0; param_3 = param_3 - 1 & 0xffff) {
-    uVar1 = me_fn_0e9fd2(param_1);
+    uVar1 = me_clear_flags_update_status_reverse_bits(param_1);
     *param_2 = uVar1;
     param_1 = param_1 + 1 & 0xffff;
     param_2 = param_2 + 1;
@@ -369,10 +369,10 @@ void copy_words_via_callback(uint param_1,volatile uint16_t *param_2,uint param_
   return;
 }
 
-/* @k10d me_fn_0e9fd2 @ 0x000e9fd2
+/* @k10d me_clear_flags_update_status_reverse_bits @ 0x000e9fd2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-uint32_t __attribute__((noipa)) me_fn_0e9fd2(uint32_t param_1)
+uint32_t __attribute__((noipa)) me_clear_flags_update_status_reverse_bits(uint32_t param_1)
 
 {
   undefined4 uVar1;
@@ -405,15 +405,15 @@ bool __attribute__((noipa)) check_and_run_two_routines(uint32_t param_x0, uint32
 {
   int iVar1;
   
-  iVar1 = me_fn_0ea04e(param_x0, param_x1);
+  iVar1 = me_check_value_match_or_compute(param_x0, param_x1);
   if (iVar1 != 0) {
     wait_for_ram_flag_bit0();
-    me_fn_0ea14a();
+    me_clear_flags_update_bitmask_4();
   }
   return iVar1 != 0;
 }
 
-/* @k10d me_fn_0ea04e @ 0x000ea04e
+/* @k10d me_check_value_match_or_compute @ 0x000ea04e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks if a value from param_1 matches param_2, returning 0 if equal or calling a
@@ -424,26 +424,26 @@ bool __attribute__((noipa)) check_and_run_two_routines(uint32_t param_x0, uint32
  *   returns the result. The specific roles of the callees are unknown, so the exact domain
  *   (e.g., settings, hardware) cannot be determined.
  * @end */
-uint32_t __attribute__((noipa)) me_fn_0ea04e(uint32_t param_1,int param_2)
+uint32_t __attribute__((noipa)) me_check_value_match_or_compute(uint32_t param_1,int param_2)
 
 {
   int iVar1;
   undefined4 uVar2;
   
-  iVar1 = me_fn_0e9fd2(param_1);
+  iVar1 = me_clear_flags_update_status_reverse_bits(param_1);
   if (iVar1 == param_2) {
     uVar2 = 0;
   }
   else {
-    uVar2 = me_fn_0ea0d2(param_1,param_2);
+    uVar2 = me_read_status_update_bitmask_reverse(param_1,param_2);
   }
   return uVar2;
 }
 
-/* @k10d me_fn_0ea0d2 @ 0x000ea0d2
+/* @k10d me_read_status_update_bitmask_reverse @ 0x000ea0d2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-uint32_t __attribute__((noipa)) me_fn_0ea0d2(uint32_t param_1,uint32_t param_2)
+uint32_t __attribute__((noipa)) me_read_status_update_bitmask_reverse(uint32_t param_1,uint32_t param_2)
 
 {
   me_read_3c01c();
@@ -493,10 +493,10 @@ void me_read_3c01c(void)
   return;
 }
 
-/* @k10d me_fn_0ea14a @ 0x000ea14a
+/* @k10d me_clear_flags_update_bitmask_4 @ 0x000ea14a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-void __attribute__((noipa)) me_fn_0ea14a(void)
+void __attribute__((noipa)) me_clear_flags_update_bitmask_4(void)
 
 {
   clear_interrupt_flags_and_update_counters();

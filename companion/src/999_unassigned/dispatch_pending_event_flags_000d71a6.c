@@ -82,7 +82,7 @@ void dispatch_pending_event_flags_000d71a6(void)
   }
   if ((IO8(0x3c33b) & 0x80) != 0) {
     IO8(0x3c33b) = IO8(0x3c33b) & 0x7f;
-    lens_fn_0e25aa();
+    lens_call_four_helpers_seq1();
     FUN_000d63f8();
   }
   if ((IO8(0x3c33a) & 1) != 0) {

@@ -871,7 +871,7 @@ void adjust_value_with_threshold(void)
     uVar1 = uVar6;
     if ((BITS8(0x3c128).b6 == 0)) {
       uVar2 = (uint)IO16(0x3ce1c);
-      iVar4 = af_safox_fn_0d1cf8(uVar5,(uint)IO16(0x3ce30),uVar3);
+      iVar4 = af_safox_clamp_product_to_16bit(uVar5,(uint)IO16(0x3ce30),uVar3);
       uVar5 = (uVar2 - uVar7) - iVar4;
       uVar1 = IO16(0x5a);
       if (uVar2 - uVar7 < (uint)uVar1) {
@@ -1141,7 +1141,7 @@ uint32_t af_safox_write_3ce38(uint32_t param_1,int param_2)
       IO8(0x3ce13) = 0x33;
     }
     uVar2 = compute_clamped_delta_value(param_1,param_2);
-    uVar2 = af_safox_fn_0d1cf8(iVar1,param_1,uVar2);
+    uVar2 = af_safox_clamp_product_to_16bit(iVar1,param_1,uVar2);
     if ((IO8(0x3c102) & 7) == 3) {
       uVar2 = 0;
     }

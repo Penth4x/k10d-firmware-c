@@ -237,7 +237,7 @@ companion_handler const TBL_000fbe4c[32] = {
 companion_handler const TBL_000fc580[16] = {
   (companion_handler)lens_read_3c21e_1, (companion_handler)lens_write_3c21e_1, (companion_handler)lens_read_3c21e_2, (companion_handler)lens_write_3c13c_1,
   (companion_handler)lens_write_3c13c_2, (companion_handler)dispatch_state_transition_000dfe8e, (companion_handler)lens_dispatch_status_branch, (companion_handler)lens_read_3c21e_3,
-  (companion_handler)lens_update_state_machine_flags, (companion_handler)lens_write_3c21e_2, (companion_handler)lens_call_four_helpers, (companion_handler)lens_handler_0e01a4,
+  (companion_handler)lens_update_state_machine_flags, (companion_handler)lens_write_3c21e_2, (companion_handler)lens_call_four_helpers, (companion_handler)lens_check_state_flags_and_clear_flag,
   (companion_handler)lens_dispatch_pending_status, (companion_handler)ctrl_cmd_stub_1, (companion_handler)ctrl_cmd_stub_1, (companion_handler)ctrl_cmd_stub_1,
 };
 

@@ -29,7 +29,7 @@ uint32_t clear_and_set_status_flags_000cb73c(int param_1)
   __set_il(0x14);
   BITS8(0xd1).b0 = 0;
   BITS8(0xf6).b7 = 0;
-  lens_handler_0e016a((int)(short)param_1);
+  lens_dispatch_status_or_read_bytes((int)(short)param_1);
   bVar2 = select_state_by_flags();
   IO8(0x3ce00) = IO8(0x3ce00) & 0xf8 | bVar2 & 7;
   if ((BITS8(0x3ce06).b0 == 0)) {

@@ -49,7 +49,7 @@ void __attribute__((noinline, noipa)) lens_update_state_machine_flags(void)
       }
       if ((IO8(0x3c107) & 0x20) != 0) {
         if (IO16(0x3c126) == 8) {
-          lens_handler_0e0eb0();
+          lens_init_state_fill_buffer_3c113();
           if (((IO8(0x3c114) & 0x80) == 0) || ((IO8(0x3f505) & 4) != 0)) {
             if ((IO8(0x3c114) & 0x20) == 0) {
               IO16(0x3c126) = 0x18;
@@ -73,7 +73,7 @@ void __attribute__((noinline, noipa)) lens_update_state_machine_flags(void)
         }
         else if (((IO8(0x3f505) & 4) == 0) && ((IO8(0x3f505) & 8) == 0)) {
           lens_write_zero();
-          lens_handler_0e0ec6();
+          lens_init_state_fill_buffer_3c100();
           IO16(0x3c126) = 0x198;
         }
       }

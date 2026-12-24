@@ -884,7 +884,7 @@ void pa_set_3c000_b1(void)
       update_camera_state_flags();
       dispatch_state_transition_000dfe8e();
       pa_set_3c022_b2();
-      lens_fn_0e25aa();
+      lens_call_four_helpers_seq1();
       FUN_000d9e2c();
       process_camera_state_flags_000c4a56();
       dispatch_mode_transition_sequence();
@@ -941,7 +941,7 @@ void __attribute__((noipa)) call_five_unnamed_functions(void)
   int iVar1;
   
   clear_flag_4_and_call_helper();
-  lens_handler_0e0842();
+  lens_check_set_flag_bits_pair();
   check_two_flags_and_return_shifted_value();
   iVar1 = clear_bit7_and_call_helper();
   if (iVar1 != 0) {
@@ -962,7 +962,7 @@ void __attribute__((noipa)) call_five_unnamed_functions(void)
 void __attribute__((noipa)) call_single_helper(void)
 
 {
-  lens_handler_0e07d8();
+  lens_clear_flag_and_call_handler();
   return;
 }
 

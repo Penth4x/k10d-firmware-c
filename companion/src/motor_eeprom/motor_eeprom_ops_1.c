@@ -664,7 +664,7 @@ void dispatch_on_state_word(void)
     }
     break;
   case 0x11:
-    lens_fn_0e25aa();
+    lens_call_four_helpers_seq1();
     break;
   case 0x12:
     process_camera_state_flags_000c4a56();
@@ -859,7 +859,7 @@ void process_command_stream(void)
       *LINK_PTR = IO8(0x3c21f);
       break;
     case 6:
-      IO16(0x3c21e) = (uint16_t)me_fn_0e9fd2(IO16(0x3c21a));
+      IO16(0x3c21e) = (uint16_t)me_clear_flags_update_status_reverse_bits(IO16(0x3c21a));
       me_read_3c218();
       break;
     case 7:
