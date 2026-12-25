@@ -4166,7 +4166,7 @@ uint32_t disp_chan_dispatch_event_by_id(cls_105d5584 *param_1,int param_2)
     }
     return 0;
   case 0xf00007:                                        /* 0x1050b85e: stb */
-    *(uint8_t *)&param_1->field_0x80 = 1;
+    param_1->flag_0x80 = 1;
     return 0;
   default:
     return 0;
@@ -4222,9 +4222,10 @@ uint32_t disp_chan_noop_return_arg0_b(uint32_t param_1)
 uint32_t get_field_at_offset_0x28(int param_1)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   uint32_t uVar1;
   
-  uVar1 = arw_check_mode_flag_or_byte(*(uint32_t *)(param_1 + 0x28));
+  uVar1 = arw_check_mode_flag_or_byte(ctrl->field_0x28);
   return uVar1;
 }
 
@@ -4244,7 +4245,8 @@ uint32_t get_field_at_offset_0x28(int param_1)
 void disp_chan_set_mode_state_via_0x28(int param_1,uint32_t param_2)
 
 {
-  arw_set_mode_state_and_notify(*(uint32_t *)(param_1 + 0x28),param_2,1);
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
+  arw_set_mode_state_and_notify(ctrl->field_0x28,param_2,1);
   return;
 }
 
@@ -4265,7 +4267,8 @@ void disp_chan_set_mode_state_via_0x28(int param_1,uint32_t param_2)
 uint forward_params_via_offset(int param_1,uint32_t param_2,uint32_t param_3)
 
 {
-  return arw_prepare_and_dispatch_event_105154de(*(uint32_t *)(param_1 + 0x28),0,param_2,param_3,0);
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
+  return arw_prepare_and_dispatch_event_105154de(ctrl->field_0x28,0,param_2,param_3,0);
 }
 
 /* @k10d forward_params_via_offset_0x28 @ 0x1050b8bc
@@ -4285,7 +4288,8 @@ uint forward_params_via_offset(int param_1,uint32_t param_2,uint32_t param_3)
 uint forward_params_via_offset_0x28(int param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 
 {
-  return arw_prepare_and_dispatch_event_105154de(*(uint32_t *)(param_1 + 0x28),0,param_2,param_3,param_4);
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
+  return arw_prepare_and_dispatch_event_105154de(ctrl->field_0x28,0,param_2,param_3,param_4);
 }
 
 /* @k10d call_with_offset_lock_1050b8de @ 0x1050b8de
@@ -4304,11 +4308,12 @@ uint forward_params_via_offset_0x28(int param_1,uint32_t param_2,uint32_t param_
 uint32_t disp_chan_locked_dispatch_0x60(int param_1,void *param_2,int param_3)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   uint32_t uVar1;
   
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
+  rtos_mutex_lock((RtosMutex *)(void *)&ctrl->field_0x60);
   uVar1 = disp_chan_dispatch_via_vslot(param_1,param_2,param_3);
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
+  rtos_mutex_unlock((RtosMutex *)(void *)&ctrl->field_0x60);
   return uVar1;
 }
 
@@ -4330,17 +4335,18 @@ uint32_t disp_chan_locked_dispatch_0x60(int param_1,void *param_2,int param_3)
 int compute_offset_from_field_0x28(int param_1)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   int iVar1;
   
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  iVar1 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  rtos_mutex_lock((RtosMutex *)(void *)&ctrl->field_0x60);
+  iVar1 = arw_get_value_if_flag_set_10514eb4(ctrl->field_0x28);
   if (iVar1 == 0) {
     iVar1 = 0;
   }
   else {
     iVar1 = iVar1 + 0x6e8;
   }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
+  rtos_mutex_unlock((RtosMutex *)(void *)&ctrl->field_0x60);
   return iVar1;
 }
 
@@ -4366,6 +4372,7 @@ int compute_offset_from_field_0x28(int param_1)
 char configure_pipeline_with_settings(int param_1,char *param_2)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   struct {
     uint32_t uStack_6c;
     int iStack_68;
@@ -4422,13 +4429,13 @@ char configure_pipeline_with_settings(int param_1,char *param_2)
   cVar3 = '\0';
   iVar9 = get_field_at_offset_0x28(param_1);
   if (iVar9 == 0) {
-    puVar5 = (uint32_t *)(param_1 + 0x60);
+    puVar5 = &ctrl->field_0x60;
     rtos_mutex_lock((RtosMutex *)(void *)puVar5);
-    *(uint8_t *)(param_1 + 0x81) = 1;
-    iVar9 = arw_FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
+    ctrl->flag_0x81 = 1;
+    iVar9 = arw_FUN_10514e9c((int)ctrl->field_0x28);
     if (iVar9 != 0) {
       if (*(char *)(iVar9 + 0x2d) != '\0') {
-        *(uint8_t *)(param_1 + 0x81) = 0;
+        ctrl->flag_0x81 = 0;
 code_r0x1050b9be:
         rtos_mutex_unlock((RtosMutex *)(void *)puVar5);
         goto code_r0x1050bf32;
@@ -4491,19 +4498,19 @@ code_r0x1050b9be:
         *(uint16_t *)(*(int *)(iVar9 + 0x7f8) + 0x36) = _cfg_6c.uStack_5a;
         *(uint32_t *)(*(int *)(iVar9 + 0x7f8) + 8) = 1;
         *(uint32_t *)(iVar9 + 0x10) = 0x600001;
-        *(int *)(iVar9 + 8) = param_1 + 4;
+        *(int *)(iVar9 + 8) = (int)(uintptr_t)&ctrl->field_0x4;
         *(uint32_t *)(iVar9 + 0xc) = *(uint32_t *)(iVar9 + 0x7f8);
         *(int *)(iVar9 + 0x14) = iVar9;
         _cfg_6c.iStack_68 = iVar6;
         _cfg_6c.uStack_58 = _cfg_6c.uStack_5c;
-        iVar6 = arw_FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
+        iVar6 = arw_FUN_10514e9c((int)ctrl->field_0x28);
         if (iVar9 != iVar6) {
-          *(uint8_t *)(param_1 + 0x81) = 0;
+          ctrl->flag_0x81 = 0;
           goto code_r0x1050b9be;
         }
-        puVar7 = (uint32_t *)(param_1 + 0x68);
+        puVar7 = &ctrl->field_0x68;
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 0x10000);
-        rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x30) + 8), (char *)(iVar9 + 8), 0x2);
+        rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x30 + 8), (char *)(iVar9 + 8), 0x2);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 0x10000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 0x10000);
         cVar3 = '\x01';
@@ -4569,22 +4576,22 @@ code_r0x1050b9be:
         _cfg_6c.puStack_34 = &_cfg_6c.uStack_6c;
         _cfg_6c.puStack_30 = &_cfg_6c.uStack_50;
         _cfg_6c.uStack_28 = _cfg_6c.uStack_2a;
-        _cfg_6c.iStack_24 = param_1 + 4;
-        iVar6 = arw_FUN_10514e9c((int)(*(uint32_t *)(param_1 + 0x28)));
+        _cfg_6c.iStack_24 = (int)(uintptr_t)&ctrl->field_0x4;
+        iVar6 = arw_FUN_10514e9c((int)ctrl->field_0x28);
         if (iVar9 != iVar6) {
-          *(uint8_t *)(param_1 + 0x81) = 0;
-          rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
+          ctrl->flag_0x81 = 0;
+          rtos_mutex_unlock((RtosMutex *)(void *)&ctrl->field_0x60);
           virtual_destructor_free_10428222(&_cfg_6c.iStack_24,2);
           goto code_r0x1050bf32;
         }
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 0x100000);
-        rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x54) + 8), &_cfg_6c.iStack_24, 0x2);
+        rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x54 + 8), &_cfg_6c.iStack_24, 0x2);
         rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar7), 0x100000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
         rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar7), 0x100000);
         virtual_destructor_free_10428222(&_cfg_6c.iStack_24,2);
       }
     }
-    *(uint8_t *)(param_1 + 0x81) = 0;
+    ctrl->flag_0x81 = 0;
     rtos_mutex_unlock((RtosMutex *)(void *)puVar5);
   }
   else {
@@ -4615,6 +4622,7 @@ code_r0x1050bf32:
 bool disp_chan_init_buf_and_dispatch(int param_1,uint16_t *param_2)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   struct {
     int iStack_1c;
     int * piStack_18;
@@ -4645,8 +4653,8 @@ bool disp_chan_init_buf_and_dispatch(int param_1,uint16_t *param_2)
   
   uint8_t tail_[2];
 } _cfg_50;
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  iVar1 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  rtos_mutex_lock((RtosMutex *)(void *)&ctrl->field_0x60);
+  iVar1 = arw_get_value_if_flag_set_10514eb4(ctrl->field_0x28);
   if (iVar1 != 0) {
     _cfg_50.uStack_24 = 0;
     _cfg_50.uStack_22 = 0x80;
@@ -4668,11 +4676,11 @@ bool disp_chan_init_buf_and_dispatch(int param_1,uint16_t *param_2)
     _cfg_50.uStack_42 = param_2[1];
     _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
     _cfg_1c.uStack_14 = 0x1130001;
-    _cfg_1c.iStack_1c = param_1 + 4;
-    puVar2 = (uint32_t *)(param_1 + 0x68);
+    _cfg_1c.iStack_1c = (int)(uintptr_t)&ctrl->field_0x4;
+    puVar2 = &ctrl->field_0x68;
     _cfg_1c.uStack_10 = 0;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x40000);
-    rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x50) + 8), &_cfg_1c.iStack_1c, 0x2);
+    rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x50 + 8), &_cfg_1c.iStack_1c, 0x2);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 0x40000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x40000);
     *(uint32_t *)(param_2 + 6) = _cfg_50.uStack_3c;
@@ -4683,7 +4691,7 @@ bool disp_chan_init_buf_and_dispatch(int param_1,uint16_t *param_2)
     *(uint32_t *)(param_2 + 0x10) = _cfg_50.uStack_28;
     virtual_destructor_free_10428222(&_cfg_1c.iStack_1c,2);
   }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
+  rtos_mutex_unlock((RtosMutex *)(void *)&ctrl->field_0x60);
   return iVar1 != 0;
 }
 
@@ -4707,6 +4715,7 @@ bool disp_chan_init_buf_and_dispatch(int param_1,uint16_t *param_2)
 bool disp_chan_dispatch_with_payload(int param_1,uint32_t param_2,uint *param_3)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   struct {
     int iStack_1c;
     int * piStack_18;
@@ -4732,8 +4741,8 @@ bool disp_chan_dispatch_with_payload(int param_1,uint32_t param_2,uint *param_3)
   
   uint8_t tail_[4];
 } _cfg_3c;
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  iVar1 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  rtos_mutex_lock((RtosMutex *)(void *)&ctrl->field_0x60);
+  iVar1 = arw_get_value_if_flag_set_10514eb4(ctrl->field_0x28);
   if (iVar1 != 0) {
     _cfg_3c.uStack_2c = 0;
     _cfg_3c.uStack_2a = 0x20;
@@ -4748,18 +4757,18 @@ bool disp_chan_dispatch_with_payload(int param_1,uint32_t param_2,uint *param_3)
     _cfg_1c.puStack_c = &DAT_1059e4d0/*ROM*/;
     _cfg_1c.piStack_18 = &_cfg_3c.iStack_3c;
     _cfg_1c.uStack_14 = 0xa00007;
-    _cfg_1c.iStack_1c = param_1 + 4;
-    puVar2 = (uint32_t *)(param_1 + 0x68);
+    _cfg_1c.iStack_1c = (int)(uintptr_t)&ctrl->field_0x4;
+    puVar2 = &ctrl->field_0x68;
     _cfg_1c.uStack_10 = 0;
     _cfg_3c.uStack_30 = param_2;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x80000);
-    rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x40) + 8), &_cfg_1c.iStack_1c, 0x2);
+    rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x40 + 8), &_cfg_1c.iStack_1c, 0x2);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 0x80000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x80000);
     *param_3 = (uint)_cfg_3c.uStack_2c;
     virtual_destructor_free_10428222(&_cfg_1c.iStack_1c,2);
   }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
+  rtos_mutex_unlock((RtosMutex *)(void *)&ctrl->field_0x60);
   return iVar1 != 0;
 }
 
@@ -4786,6 +4795,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
                  uint32_t param_6,uint *param_7)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   struct {
     int iStack_3c;
     int * piStack_38;
@@ -4807,23 +4817,23 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
   int iVar2;
   uint32_t *puVar3;
   uint32_t auStack_44[2];
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  iVar2 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  rtos_mutex_lock((RtosMutex *)(void *)&ctrl->field_0x60);
+  iVar2 = arw_get_value_if_flag_set_10514eb4(ctrl->field_0x28);
   if (iVar2 != 0) {
     (*(int *)&auStack_44[0]) = iVar2 + 0x704;
-    auStack_44[1] = *(uint32_t *)(param_1 + 0x5c);
+    auStack_44[1] = ctrl->field_0x5c;
     _cfg_3c.puStack_2c = &DAT_1059e4d0/*ROM*/;
     _cfg_3c.piStack_38 = (int *)&auStack_44[0];
     _cfg_3c.uStack_34 = 0x700004;
-    iVar1 = param_1 + 4;
-    puVar3 = (uint32_t *)(param_1 + 0x68);
+    iVar1 = (int)(uintptr_t)&ctrl->field_0x4;
+    puVar3 = &ctrl->field_0x68;
     _cfg_3c.uStack_30 = 0;
     _cfg_3c.iStack_3c = iVar1;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x20000);
-    rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x34) + 8), &_cfg_3c.iStack_3c, 0x2);
+    rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x34 + 8), &_cfg_3c.iStack_3c, 0x2);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x20000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x20000);
-    _cfg_3c.iStack_28 = *(int *)(param_1 + 0x5c) +
+    _cfg_3c.iStack_28 = (int)ctrl->field_0x5c +
                 ((*(ushort *)(iVar2 + 0x6a6) + 1 & 0xfffffffe) + 2) * 0x780;
     _cfg_3c.sStack_20 = (*(ushort *)(iVar2 + 0x6a8) & 0xfffe) - 4;
     _cfg_3c.uStack_18 = 0;
@@ -4839,7 +4849,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
     _cfg_3c.uStack_1c = param_2;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
-    rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x40) + 8), &_cfg_3c.iStack_3c, 0x2);
+    rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x40 + 8), &_cfg_3c.iStack_3c, 0x2);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x80000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     *param_3 = (uint)_cfg_3c.uStack_18;
@@ -4851,7 +4861,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
     _cfg_3c.uStack_1c = param_4;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
-    rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x40) + 8), &_cfg_3c.iStack_3c, 0x2);
+    rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x40 + 8), &_cfg_3c.iStack_3c, 0x2);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x80000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     *param_5 = (uint)_cfg_3c.uStack_18;
@@ -4863,13 +4873,13 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
     _cfg_3c.iStack_3c = iVar1;
     _cfg_3c.piStack_38 = &_cfg_3c.iStack_28;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
-    rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x40) + 8), &_cfg_3c.iStack_3c, 0x2);
+    rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x40 + 8), &_cfg_3c.iStack_3c, 0x2);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x80000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x80000);
     *param_7 = (uint)_cfg_3c.uStack_18;
     virtual_destructor_free_10428222(&_cfg_3c.iStack_3c,2);
   }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
+  rtos_mutex_unlock((RtosMutex *)(void *)&ctrl->field_0x60);
   return (uint)(iVar2 != 0);
 }
 
@@ -4894,6 +4904,7 @@ uint configure_four_dma_channels(int param_1,uint32_t param_2,uint *param_3,uint
 bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,int param_4,int param_5)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   uint32_t *puVar1;
   uint8_t uVar3;
   char cVar4;
@@ -4904,10 +4915,11 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
   int iVar8;
   int iVar9;
   bool bVar10;
+  void *cfg_blk;
   uint8_t uStack_9;
   
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  puVar1 = (uint32_t *)capture_ring_pool_alloc_tail((CaptureRingPool *)(uintptr_t)(*(uint32_t *)(param_1 + 0x2c)),param_1 + 4);
+  rtos_mutex_lock((RtosMutex *)(void *)&ctrl->field_0x60);
+  puVar1 = (uint32_t *)capture_ring_pool_alloc_tail((CaptureRingPool *)(uintptr_t)ctrl->field_0x2c,(int)(uintptr_t)&ctrl->field_0x4);
   if (puVar1 == (uint32_t *)0x0) {
     bVar10 = false;
     goto LAB_1050d02a;
@@ -5167,16 +5179,16 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
   }
   iVar7 = (((vtbl_entry*)(*piVar6))[3].fn)((int)((vtbl_entry*)(*piVar6))[3].adj + (int)piVar6,0x10);
   if (iVar7 == 0) {
-    write_two_words_to_struct_10513bca(*(void **)(param_1 + 0x7c),1,8,6);
-    write_two_words_to_struct_10513bca(*(void **)(param_1 + 0x74),1,8,6);
-    write_two_words_to_struct_10513bca(*(void **)(param_1 + 0x78),4,8,6);
-    write_two_words_to_struct_10513bca(*(void **)(param_1 + 0x70),4,8,6);
+    write_two_words_to_struct_10513bca((void *)(uintptr_t)ctrl->field_0x7c,1,8,6);
+    write_two_words_to_struct_10513bca((void *)(uintptr_t)ctrl->field_0x74,1,8,6);
+    write_two_words_to_struct_10513bca((void *)(uintptr_t)ctrl->field_0x78,4,8,6);
+    write_two_words_to_struct_10513bca((void *)(uintptr_t)ctrl->field_0x70,4,8,6);
   }
   else {
-    write_two_words_to_struct_10513bca(*(void **)(param_1 + 0x7c),1,8,4);
-    write_two_words_to_struct_10513bca(*(void **)(param_1 + 0x74),1,8,4);
-    write_two_words_to_struct_10513bca(*(void **)(param_1 + 0x78),4,8,4);
-    write_two_words_to_struct_10513bca(*(void **)(param_1 + 0x70),4,8,4);
+    write_two_words_to_struct_10513bca((void *)(uintptr_t)ctrl->field_0x7c,1,8,4);
+    write_two_words_to_struct_10513bca((void *)(uintptr_t)ctrl->field_0x74,1,8,4);
+    write_two_words_to_struct_10513bca((void *)(uintptr_t)ctrl->field_0x78,4,8,4);
+    write_two_words_to_struct_10513bca((void *)(uintptr_t)ctrl->field_0x70,4,8,4);
     *(uint16_t *)(puVar1[0x1fe] + 0x2170) = *(uint16_t *)(puVar1[0x1fe] + 0x128);
     *(uint16_t *)(puVar1[0x1fe] + 0x2172) = *(uint16_t *)(puVar1[0x1fe] + 0x12a);
     *(uint16_t *)(puVar1[0x1fe] + 0x2174) = *(uint16_t *)(puVar1[0x1fe] + 300);
@@ -5186,9 +5198,9 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
   if (param_2 == 0) {
     (((vtbl_entry*)(puVar1[0x235]))[2].fn)((int)((vtbl_entry*)(puVar1[0x235]))[2].adj + (int)puVar1,param_3)
     ;
-    iVar7 = 0x70;
+    cfg_blk = (void *)(uintptr_t)ctrl->field_0x70;
 LAB_1050cf78:
-    set_object_field_0x20((int)puVar1,*(void **)(iVar7 + param_1));
+    set_object_field_0x20((int)puVar1,cfg_blk);
   }
   else {
     if (param_2 == 1) {
@@ -5200,14 +5212,14 @@ LAB_1050cf78:
       if (!bVar10) {
         (((vtbl_entry*)(puVar1[0x235]))[10].fn)((int)((vtbl_entry*)(puVar1[0x235]))[10].adj + (int)puVar1,iVar7);
       }
-      iVar7 = 0x78;
+      cfg_blk = (void *)(uintptr_t)ctrl->field_0x78;
       goto LAB_1050cf78;
     }
     if ((param_2 == 4) || (param_2 == 2)) {
       (((vtbl_entry*)(puVar1[0x235]))[2].fn)((int)((vtbl_entry*)(puVar1[0x235]))[2].adj + (int)puVar1,0);
       (((vtbl_entry*)(puVar1[0x235]))[4].fn)
                 ((int)((vtbl_entry*)(puVar1[0x235]))[4].adj + (int)puVar1,param_3 + -0x600);
-      iVar7 = 0x74;
+      cfg_blk = (void *)(uintptr_t)ctrl->field_0x74;
       goto LAB_1050cf78;
     }
     if ((param_2 == 5) || (param_2 == 3)) {
@@ -5218,36 +5230,36 @@ LAB_1050cf78:
       iVar7 = mempool_get_block(pvVar2,(void *)puVar1[0x1c],0);
       if (iVar7 == 0) {
         bVar10 = true;
-        iVar7 = 0x7c;
+        cfg_blk = (void *)(uintptr_t)ctrl->field_0x7c;
       }
       else {
         (((vtbl_entry*)(puVar1[0x235]))[10].fn)
                   ((int)((vtbl_entry*)(puVar1[0x235]))[10].adj + (int)puVar1,iVar7);
-        iVar7 = 0x7c;
+        cfg_blk = (void *)(uintptr_t)ctrl->field_0x7c;
       }
       goto LAB_1050cf78;
     }
   }
   if (bVar10) {
-    capture_ring_pool_release((CaptureRingPool *)(uintptr_t)(*(int *)(param_1 + 0x2c)),puVar1);
+    capture_ring_pool_release((CaptureRingPool *)(uintptr_t)ctrl->field_0x2c,puVar1);
     bVar10 = false;
   }
   else {
-    uint32_t *evflg = (uint32_t *)(param_1 + 0x68);
-    *(uint8_t *)(param_1 + 0x80) = 0;
+    uint32_t *evflg = &ctrl->field_0x68;
+    ctrl->flag_0x80 = 0;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(evflg), 0x200000);
-    arw_call_two_helpers_on_object_10514cfa(*(int *)(param_1 + 0x28),(uint)puVar1);
+    arw_call_two_helpers_on_object_10514cfa((int)ctrl->field_0x28,(uint)puVar1);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(evflg), 0x200000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(evflg), 0x200000);
     if (param_4 != 0) {
       disp_chan_dispatch_via_vslot(param_1,(void *)param_4,0);
     }
-    bVar10 = *(char *)(param_1 + 0x80) == '\0';
-    *(uint8_t *)(*(int *)(param_1 + 0x28) + 0x354) = 1;
-    arw_set_flag_at_offset_0x34c(*(uint32_t *)(param_1 + 0x28));
+    bVar10 = ctrl->flag_0x80 == 0;
+    *(uint8_t *)((int)ctrl->field_0x28 + 0x354) = 1;
+    arw_set_flag_at_offset_0x34c(ctrl->field_0x28);
   }
 LAB_1050d02a:
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
+  rtos_mutex_unlock((RtosMutex *)(void *)&ctrl->field_0x60);
   return bVar10;
 }
 
@@ -5281,6 +5293,7 @@ void disp_chan_noop_void_b(uint32_t param_x0, uint32_t param_x1, uint32_t param_
 void wait_for_flag_then_cleanup(int param_1)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   int iVar1;
   
   iVar1 = get_field_at_offset_0x28(param_1);
@@ -5288,7 +5301,7 @@ void wait_for_flag_then_cleanup(int param_1)
     check_kernel_call_success_10459fea(0x64);
     iVar1 = get_field_at_offset_0x28(param_1);
   }
-  arw_call_subroutine_on_field_0x44(*(uint32_t *)(param_1 + 0x28));
+  arw_call_subroutine_on_field_0x44(ctrl->field_0x28);
   return;
 }
 
@@ -5311,6 +5324,7 @@ void initialize_sensor_readout_buffer(int param_1,uint32_t param_2,uint16_t para
                  uint16_t param_5)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   struct {
     int iStack_1c;
     uint32_t * puStack_18;
@@ -5331,14 +5345,14 @@ void initialize_sensor_readout_buffer(int param_1,uint32_t param_2,uint16_t para
   _cfg_1c.puStack_18 = &_cfg_28.uStack_28;
   _cfg_28.uStack_20 = param_5;
   _cfg_1c.uStack_14 = 0xa00004;
-  _cfg_1c.iStack_1c = param_1 + 4;
-  puVar1 = (uint32_t *)(param_1 + 0x68);
+  _cfg_1c.iStack_1c = (int)(uintptr_t)&ctrl->field_0x4;
+  puVar1 = &ctrl->field_0x68;
   _cfg_1c.uStack_10 = 0;
   _cfg_28.uStack_28 = param_2;
   _cfg_28.uStack_24 = param_3;
   _cfg_28.uStack_22 = param_4;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x400000);
-  rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x40) + 8), &_cfg_1c.iStack_1c, 0x2);
+  rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x40 + 8), &_cfg_1c.iStack_1c, 0x2);
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 0x400000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 0x400000);
   virtual_destructor_free_10428222(&_cfg_1c.iStack_1c,2);
@@ -5365,6 +5379,7 @@ void initialize_sensor_readout_buffer(int param_1,uint32_t param_2,uint16_t para
 uint32_t disp_chan_dispatch_via_vslot(int param_1,void *param_2,int param_3)
 
 {
+  cls_105d5584 *ctrl = (cls_105d5584 *)(uintptr_t)param_1;
   int iVar1;
   uint32_t *puVar2;
   uint32_t uVar3;
@@ -5389,7 +5404,7 @@ uint32_t disp_chan_dispatch_via_vslot(int param_1,void *param_2,int param_3)
     void * puStack_c;
   } _cfg_48;
   
-  iVar1 = arw_get_value_if_flag_set_10514eb4(*(uint32_t *)(param_1 + 0x28));
+  iVar1 = arw_get_value_if_flag_set_10514eb4(ctrl->field_0x28);
   uVar3 = 0;
   if (iVar1 != 0) {
     _cfg_48.ppuStack_18 = &_cfg_48.puStack_48;
@@ -5411,12 +5426,12 @@ uint32_t disp_chan_dispatch_via_vslot(int param_1,void *param_2,int param_3)
     }
     _cfg_48.puStack_c = &DAT_1059e4d0/*ROM*/;
     _cfg_48.uStack_14 = 0x900001;
-    _cfg_48.iStack_1c = param_1 + 4;
-    puVar2 = (uint32_t *)(param_1 + 0x68);
+    _cfg_48.iStack_1c = (int)(uintptr_t)&ctrl->field_0x4;
+    puVar2 = &ctrl->field_0x68;
     _cfg_48.uStack_10 = 0;
     _cfg_48.pvStack_44 = param_2;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x100000);
-    rtos_msg_task_send((RtosMsgTask *)(*(int *)(param_1 + 0x54) + 8), &_cfg_48.iStack_1c, 0x2);
+    rtos_msg_task_send((RtosMsgTask *)((int)ctrl->field_0x54 + 8), &_cfg_48.iStack_1c, 0x2);
     uVar3 = 1;
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 0x100000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x100000);
