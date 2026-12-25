@@ -201,21 +201,25 @@ def _analyze_cfg_calls(code):
         return sym
 
     def _long_jmp_target(idx):
-        """FR30 GCC emits `ldi:32 .L<tgt>, rN; [delay-slot]; jmp[:d] @rN` for >256B branches."""
+        """FR30 GCC emits `ldi:32 .L<tgt>, rN; [delay-slot]; jmp[:d] @rN` for >256B branches.
+        Returns `(is_long_jmp, target_idx)`: even if objdump omitted an aliased `.L` label at
+        a shared address (so `target_idx` is None), it is STILL a direct long jump and must
+        NEVER be misclassified as an indirect switch-table jump that fans out to all cases.
+        """
         m_j = re.match(r'^jmp(?::d)?\s+@(r\d+)$', bundles[idx]['insn'])
         if not m_j:
-            return None
+            return False, None
         jreg = m_j.group(1)
         for k in range(idx - 1, max(-1, idx - 4), -1):
             bk = bundles[k]
             if bk['insn'].startswith('ldi:32 ') and bk['insn'].endswith(',' + jreg):
                 for _, sym in bk['relocs']:
-                    if sym in label_to_idx:
-                        return label_to_idx[sym]
-                return None
+                    if sym.startswith('.L'):
+                        return True, label_to_idx.get(sym)
+                return False, None
             if bk['labels'] or re.search(r',' + jreg + r'$', bk['insn']):
                 break
-        return None
+        return False, None
 
     succs = [[] for _ in range(m)]
     preds = [[] for _ in range(m)]
@@ -227,9 +231,9 @@ def _analyze_cfg_calls(code):
         if op in ('ret', 'reti'):
             edges = []
         elif op == 'jmp':
-            ltgt = _long_jmp_target(idx)
-            if ltgt is not None:
-                edges = [ltgt]
+            is_lj, ltgt = _long_jmp_target(idx)
+            if is_lj:
+                edges = [ltgt] if ltgt is not None else []
             else:
                 edges = []
                 jmp_idxs.append(idx)
@@ -406,18 +410,19 @@ def _split_features(code):
         k += 1
     # Identify registers loaded solely to compute a stack-frame address:
     # `ldi:8/20/32 <imm>, rK` followed (possibly after extsb/extsh rK) by `addn r15, rK`
-    # (and `addn r14, rK` ONLY when the function uses a frame pointer via `enter`, since
-    # under `-fomit-frame-pointer` GCC allocates r14 as a normal callee-saved pointer reg).
+    # or an indexed stack load/store `@(rK, r15)` (and `r14` ONLY when `enter` is present,
+    # since under `-fomit-frame-pointer` GCC allocates r14 as a normal callee-saved reg).
     has_fp = any(x.startswith('enter ') for x in code)
-    sp_pat = r'^addn?\s+r1[45],' if has_fp else r'^addn?\s+r15,'
+    sp_reg = r'r1[45]' if has_fp else r'r15'
     frame_ldi_idxs = set()
     for idx, x in enumerate(code):
         m = re.match(r'^ldi:(?:8|20|32)\s+\S+,(r\d+)$', x)
         if not m:
             continue
         reg = m.group(1)
+        idx_mem = re.compile(r'^(?:ld|lduh|ldub|st|sth|stb)\s+(?:r\d+,)?@\(' + reg + r',r15\)')
         for nxt in code[idx + 1:idx + 6]:
-            if re.match(sp_pat + reg + r'$', nxt):
+            if re.match(r'^addn?\s+' + sp_reg + r',' + reg + r'$', nxt) or idx_mem.match(nxt):
                 frame_ldi_idxs.add(idx)
                 break
             if re.search(r',' + reg + r'$', nxt) and not nxt.startswith(('extsb', 'extsh', 'extub', 'extuh')):
@@ -770,7 +775,30 @@ def self_test(repo):
     if w_r14:
         print('self-test: unit 14 (omit-frame-pointer r14 offset) FALSE POSITIVE:', w_r14); return False
 
-    print('self-test: unit checks PASS (14/14: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta, cfg-spill, block-reorder, cross-jump, signedness, long-jump, omit-fp-r14)')
+    # Unit 15: indexed stack load `ldi:8 0x7,r13; ldub @(r13,r15),r13` is a stack-spill read, not a struct offset
+    w_idxstk = classify_change_warnings(
+        ['ldi:8 0x7,r13', 'ldub @(r13,r15),r13', 'stb r13,@r1', 'ret'],
+        ['stb r7,@r1', 'ret'],
+    )
+    if w_idxstk:
+        print('self-test: unit 15 (indexed r15 stack-spill load) FALSE POSITIVE:', w_idxstk); return False
+
+    # Unit 16: FR30 long jump to an aliased `.L` label omitted by objdump must NOT pollute switch-table cases
+    w_alias = classify_change_warnings(
+        ['ldi:32 0x0,r11', '  reloc R_FR30_48 fn_switch',
+         'jmp @r1',
+         '  label .L_case1',
+         'call @r11', 'ret',
+         '  label .L_late',
+         'ldi:8 0x28,r11',
+         'ldi:32 0x0,r0', '  reloc R_FR30_48 .L_aliased_omitted', 'jmp @r0'],
+        ['ldi:32 0x0,r12', '  reloc R_FR30_48 fn_switch',
+         'call @r12', 'ret'],
+    )
+    if any('CALL SEQUENCE CHANGED' in w for w in w_alias):
+        print('self-test: unit 16 (aliased .L long-jump switch isolation) FALSE POSITIVE:', w_alias); return False
+
+    print('self-test: unit checks PASS (16/16: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta, cfg-spill, block-reorder, cross-jump, signedness, long-jump, omit-fp-r14, idx-stack-load, aliased-longjmp)')
 
     for rev, must in (('585b99e10', True), ('a8a10602f', False)):
         if run(['git', '-C', repo, 'cat-file', '-e', rev + '^{commit}']).returncode != 0:
