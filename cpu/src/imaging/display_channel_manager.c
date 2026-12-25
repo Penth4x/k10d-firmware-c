@@ -61,7 +61,7 @@
  *   side effects are visible in the pseudocode.
  * @end */
 
-void call_two_helpers_on_object_10506c36(int param_1)
+void disp_chan_release_and_rst_low(int param_1)
 
 {
   spc_release_object_at_offset_0x18_10506c0c(param_1);
@@ -82,7 +82,7 @@ void call_two_helpers_on_object_10506c36(int param_1)
  *   subsystem meaning can be assigned. No other side effects are visible in this function.
  * @end */
 
-void call_helper_on_field_0x18_10506c50(int param_1)
+void disp_chan_rdy_disable_irq(int param_1)
 
 {
   cpucom_poll_timeout_rdy_disable_irq((CpucomPollTimeout *)(uintptr_t)(*(uint32_t *)(param_1 + 0x18)));
@@ -416,7 +416,7 @@ void prime_resize_dma_sched_stop_job(PrimeResizeDmaSched *self)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-void copy_structured_record_10507034(uint8_t *param_1,void *param_2)
+void disp_chan_copy_drive_desc_record(uint8_t *param_1,void *param_2)
 
 {
   uint8_t uVar2;
@@ -443,7 +443,7 @@ void copy_structured_record_10507034(uint8_t *param_1,void *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10507092(int param_1,uint32_t param_2)
+void disp_chan_set_flag8_and_wordc(int param_1,uint32_t param_2)
 
 {
   *(uint8_t *)(param_1 + 8) = 1;
@@ -458,7 +458,7 @@ void FUN_10507092(int param_1,uint32_t param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1050709e(int param_1)
+void disp_chan_clear_flag8_and_wordc(int param_1)
 
 {
   *(uint8_t *)(param_1 + 8) = 0;
@@ -473,7 +473,7 @@ void FUN_1050709e(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_105070aa(uint8_t *param_1)
+void disp_chan_zero_five_words(uint8_t *param_1)
 
 {
   *param_1 = 0;
@@ -529,7 +529,7 @@ PrimeMediaWriteClient *prime_media_write_client_new(PrimeMediaWriteClient *self)
     self->base.vtable = 0x105d51fc/*ROM*/;
     self->listener.vtable = 0x105d5234/*ROM*/;
     self->task.task.vtable = 0x105d524c/*ROM*/;
-    get_lens_fw_update_status((void *)self->slot_bufs, 2, 0x34, (vec_ctor_fn)alloc_and_zero_struct_10508a50);
+    get_lens_fw_update_status((void *)self->slot_bufs, 2, 0x34, (vec_ctor_fn)disp_chan_alloc_zero_0x34);
     self->active_slot = 0;
     self->field_0x90 = 0;
     dcf_file_info_new(&self->dcf_info);
@@ -578,7 +578,7 @@ void prime_media_write_client_delete(PrimeMediaWriteClient *self, uint32_t flags
     dcf_file_info_delete(&self->dcf_info, 2);
     *puVar1 = 0;
     puVar1[1] = 0;
-    lens_fw_update_teardown((int)(uintptr_t)self->slot_bufs, 0x2, 0x34, (void *)free_object_if_flag_set_10508ac0, 0);
+    lens_fw_update_teardown((int)(uintptr_t)self->slot_bufs, 0x2, 0x34, (void *)disp_chan_destroy_and_maybe_free, 0);
     rtos_msg_task_delete(&self->task, 0);
     state_listener_base_delete(&self->listener, 0);
     subsystem_base_delete(&self->base, 0);
@@ -693,7 +693,7 @@ uint32_t prime_media_write_client_on_event(PrimeMediaWriteClient *self, int even
   uint32_t bit;
   int iVar3;
 
-  iVar3 = dispatch_mode_update_request_10507fb0((int)(uintptr_t)self, payload);
+  iVar3 = disp_chan_dispatch_mode_update((int)(uintptr_t)self, payload);
   status = (uint32_t *)0x0;
   if ((int)self->active_slot < 2) {
     status = (uint32_t *)&self->slot_bufs[self->active_slot][0];
@@ -830,7 +830,7 @@ void prime_media_write_client_dispatch(PrimeMediaWriteClient *self, int *param_2
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int FUN_10507948(int param_1,int param_2)
+int disp_chan_get_slot_0x34_stride(int param_1,int param_2)
 
 {
   int iVar1;
@@ -1052,7 +1052,7 @@ bool initialize_exposure_state_block(int param_1,int param_2,int param_3)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t query_exposure_mode_state_10507d2e(int param_1,int param_2)
+uint32_t disp_chan_query_mode_state(int param_1,int param_2)
 
 {
   uint32_t uVar1;
@@ -1215,7 +1215,7 @@ LAB_10507ef0:
  *   is part of an object-oriented state machine or event handler.
  * @end */
 
-uint32_t dispatch_mode_update_request_10507fb0(int param_1,int *param_2)
+uint32_t disp_chan_dispatch_mode_update(int param_1,int *param_2)
 
 {
   int iVar1;
@@ -1230,7 +1230,7 @@ uint32_t dispatch_mode_update_request_10507fb0(int param_1,int *param_2)
     if (*(int *)(param_1 + 0x8c) < 2) {
       iVar1 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
     }
-    FUN_10507092((int)(iVar1 + 0x1c), (uint32_t)(param_2[1]));
+    disp_chan_set_flag8_and_wordc((int)(iVar1 + 0x1c), (uint32_t)(param_2[1]));
   }
   else {
     uVar2 = 1;
@@ -1508,7 +1508,7 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
       if (iVar3 != 0) {
         iVar3 = initialize_exposure_state_block(param_1,iVar5,0);
         if (iVar3 == 0) {
-          uVar6 = query_exposure_mode_state_10507d2e(param_1,1);
+          uVar6 = disp_chan_query_mode_state(param_1,1);
         }
         else {
           if (*(char *)((int)param_2 + 0x16) != '\0') {
@@ -1519,7 +1519,7 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
           *(uint32_t *)(param_1 + 0x2e8) = *(uint32_t *)(iVar5 + 0xe4);
           check_entry_flag_after_init(param_1);
           uVar1 = *(ushort *)(param_1 + 0x9e);
-          uVar6 = query_exposure_mode_state_10507d2e(param_1,1);
+          uVar6 = disp_chan_query_mode_state(param_1,1);
           format_and_dispatch_four_items((int)(param_1),(void *)(param_2),(void *)((uint)uVar1));
           process_four_entry_list((int)(param_1),(void *)(param_2),(void *)((uint)uVar1));
         }
@@ -1536,12 +1536,12 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
       if (iVar3 != 0) {
         iVar3 = initialize_exposure_state_block(param_1,iVar5,0);
         if (iVar3 == 0) {
-          uVar6 = query_exposure_mode_state_10507d2e(param_1,1);
+          uVar6 = disp_chan_query_mode_state(param_1,1);
         }
         else {
           *(uint32_t *)(param_1 + 0x2e8) = *(uint32_t *)(iVar5 + 0xe4);
           check_entry_flag_after_init((uint32_t)param_1);
-          uVar6 = query_exposure_mode_state_10507d2e(param_1,1);
+          uVar6 = disp_chan_query_mode_state(param_1,1);
         }
       }
     }
@@ -1579,7 +1579,7 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
           *(uint32_t *)(param_1 + 0x2e8) = *(uint32_t *)(iVar5 + 0xe4);
           check_entry_flag_after_init(param_1);
         }
-        uVar6 = query_exposure_mode_state_10507d2e(param_1,1);
+        uVar6 = disp_chan_query_mode_state(param_1,1);
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4ec) = 0;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4e8) = 0;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4fc) = 0;
@@ -1623,7 +1623,7 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
           *(uint32_t *)(param_1 + 0x2e8) = *(uint32_t *)(iVar5 + 0xe4);
           check_entry_flag_after_init(param_1);
         }
-        uVar6 = query_exposure_mode_state_10507d2e(param_1,1);
+        uVar6 = disp_chan_query_mode_state(param_1,1);
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4ec) = 0;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4e8) = 0;
         *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4fc) = 0;
@@ -1709,12 +1709,12 @@ bool update_subobject_state(int param_1,int param_2)
   else {
     iVar1 = 0;
   }
-  FUN_105070aa((uint8_t *)(iVar1 + 0x1c));
+  disp_chan_zero_five_words((uint8_t *)(iVar1 + 0x1c));
   iVar1 = 0;
   if (param_2 < 2) {
     iVar1 = param_1 + 0x24 + param_2 * 0x34;
   }
-  copy_structured_record_10507034((uint8_t *)(iVar1 + 0x1c),auStack_e);
+  disp_chan_copy_drive_desc_record((uint8_t *)(iVar1 + 0x1c),auStack_e);
   iVar1 = 0;
   if (param_2 < 2) {
     iVar1 = param_1 + 0x24 + param_2 * 0x34;
@@ -1737,7 +1737,7 @@ bool update_subobject_state(int param_1,int param_2)
  *   alloc_and_init_small_object are not determinable from the given pseudocode.
  * @end */
 
-uint32_t * alloc_and_zero_struct_10508a50(uint32_t *param_1)
+uint32_t * disp_chan_alloc_zero_0x34(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
@@ -1776,7 +1776,7 @@ uint32_t * alloc_and_zero_struct_10508a50(uint32_t *param_1)
  *   mechanically.
  * @end */
 
-void free_object_if_flag_set_10508ac0(int param_1,uint param_2)
+void disp_chan_destroy_and_maybe_free(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && (destroy_and_maybe_free_object((void *)(param_1 + 4),2), (param_2 & 1) != 0)) {
@@ -1792,7 +1792,7 @@ void free_object_if_flag_set_10508ac0(int param_1,uint param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10508af0(int param_1)
+void disp_chan_zero_words_from_0x4(int param_1)
 
 {
   *(uint32_t *)(param_1 + 4) = 0;
@@ -2225,7 +2225,7 @@ void prime_jpeg_client_dispatch(PrimeJpegCodecClient *self, int *param_2)
           _cfg_b4.uStack_28 = (uint16_t)((int)(uint)*(ushort *)(piVar5 + 6) >> 1);
         }
         _cfg_b4.uStack_26 = *(uint16_t *)((int)puVar7 + 10);
-        uVar4 = FUN_1050a63a((int)(piVar6));
+        uVar4 = disp_chan_compute_plane_offset((int)(piVar6));
         if ((uVar4 & 1) != 0) {
           _cfg_b4.uStack_1c = 1;
         }
@@ -2590,7 +2590,7 @@ uint32_t prime_grid_dma_helper_stop_noop(uint32_t self_raw)
 /* WARNING: Instruction at (ram,0x10509650) overlaps instruction at (ram,0x1050964e)
     */
 
-void FUN_105095f2(uint32_t param_1,int param_2,int param_3)
+void disp_chan_configure_sensor_window(uint32_t param_1,int param_2,int param_3)
 
 {
   bool bVar1;
@@ -3080,7 +3080,7 @@ void send_grid_data_in_blocks(uint32_t param_1,int param_2,int param_3)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-int FUN_1050a63a(int param_1)
+int disp_chan_compute_plane_offset(int param_1)
 
 {
   return (uint)*(ushort *)(param_1 + 0x14) * (uint)*(ushort *)(param_1 + 0x18) +
@@ -3187,7 +3187,7 @@ void clone_struct_with_heap_alloc(uint32_t *param_1,uint32_t *param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1050a788(uint32_t *param_1,uint32_t *param_2)
+void disp_chan_copy_struct_words(uint32_t *param_1,uint32_t *param_2)
 
 {
   if (param_1 != param_2) {
@@ -3266,7 +3266,7 @@ void cls_105d5428_delete(cls_105d5428 *param_1,uint param_2)
  *   operation is described mechanically as a query-and-store pattern.
  * @end */
 
-uint32_t store_query_result_at_offset_8_1050a860(cls_105d5428 *param_1)
+uint32_t disp_chan_lookup_service_to_0x8(cls_105d5428 *param_1)
 
 {
   void *pvVar1;
@@ -3289,7 +3289,7 @@ uint32_t store_query_result_at_offset_8_1050a860(cls_105d5428 *param_1)
  *   the pseudocode.
  * @end */
 
-uint32_t virtual_slot3_stub_1050a884(uint32_t param_x0, uint32_t param_x1)
+uint32_t disp_chan_vslot_return_one_a(uint32_t param_x0, uint32_t param_x1)
 
 {
   return 1;
@@ -3302,7 +3302,7 @@ uint32_t virtual_slot3_stub_1050a884(uint32_t param_x0, uint32_t param_x1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1050a888(uint32_t param_1)
+uint32_t disp_chan_noop_return_arg0_a(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -3859,7 +3859,7 @@ void cls_105d54e0_delete(cls_105d54e0 *param_1,uint param_2)
  *   visible in this function.
  * @end */
 
-void set_field_and_call_helper_1050b06c(int *param_1,int param_2)
+void disp_chan_create_cyclic_at_0x10(int *param_1,int param_2)
 
 {
   param_1[4] = param_2;
@@ -3895,7 +3895,7 @@ void set_object_flag_and_reset(int *param_1,int param_2)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1050b0ba(int param_1)
+uint32_t disp_chan_toggle_slot_0x14(int param_1)
 
 {
   if (*(int *)(param_1 + 0x14) == 0) {
@@ -3914,7 +3914,7 @@ uint32_t FUN_1050b0ba(int param_1)
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t FUN_1050b0de(int param_1)
+uint32_t disp_chan_toggle_slot_0x18(int param_1)
 
 {
   if (*(int *)(param_1 + 0x18) == 0) {
@@ -3950,7 +3950,7 @@ void cls_105d54e0_advance_offsets(cls_105d54e0 *param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t get_or_create_singleton_object_1050b118(void)
+uint32_t disp_chan_get_or_create_singleton(void)
 
 {
   if (_DAT_8005a114/*SDRAM*/ == 0) {
@@ -4083,7 +4083,7 @@ uint32_t init_object_with_four_heap_blocks(cls_105d5584 *param_1)
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-uint32_t return_constant_one_1050b5f6(void)
+uint32_t disp_chan_vslot_return_one_b(void)
 
 {
   return 1;
@@ -4103,7 +4103,7 @@ uint32_t return_constant_one_1050b5f6(void)
  *   sub-components.
  * @end */
 
-void release_object_resources_1050b5fa(cls_105d5584 *param_1)
+void disp_chan_release_subobjects(cls_105d5584 *param_1)
 
 {
   void *pvVar1;
@@ -4125,7 +4125,7 @@ void release_object_resources_1050b5fa(cls_105d5584 *param_1)
 /* Each event id that this object answers sets its own bit in the event flag at +0x68 (or, for 0xf00001 /
  * 0xf00007, does something else). Stock tests the ids in a compare tree and branches to one tail per bit
  * (0x1050b7e4..0x1050b824); every path returns 0. */
-uint32_t dispatch_event_by_id_1050b652(cls_105d5584 *param_1,int param_2)
+uint32_t disp_chan_dispatch_event_by_id(cls_105d5584 *param_1,int param_2)
 
 {
   int *piVar1;
@@ -4169,7 +4169,7 @@ uint32_t dispatch_event_by_id_1050b652(cls_105d5584 *param_1,int param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1050b86a(void)
+uint32_t disp_chan_vslot_return_one_c(void)
 
 {
   return 1;
@@ -4182,7 +4182,7 @@ uint32_t return_1_stub_1050b86a(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_1050b86e(void)
+uint32_t disp_chan_vslot_return_one_d(void)
 
 {
   return 1;
@@ -4195,7 +4195,7 @@ uint32_t return_1_stub_1050b86e(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1050b872(uint32_t param_1)
+uint32_t disp_chan_noop_return_arg0_b(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -4228,7 +4228,7 @@ uint32_t get_field_at_offset_0x28(int param_1)
  *   side effects or MMIO operations are visible in this function itself.
  * @end */
 
-void set_object_field_via_helper_1050b886(int param_1,uint32_t param_2)
+void disp_chan_set_mode_state_via_0x28(int param_1,uint32_t param_2)
 
 {
   arw_set_mode_state_and_notify(*(uint32_t *)(param_1 + 0x28),param_2,1);
@@ -4288,13 +4288,13 @@ uint forward_params_via_offset_0x28(int param_1,uint32_t param_2,uint32_t param_
  *   transition around the core operation.
  * @end */
 
-uint32_t call_with_offset_lock_1050b8de(int param_1,void *param_2,int param_3)
+uint32_t disp_chan_locked_dispatch_0x60(int param_1,void *param_2,int param_3)
 
 {
   uint32_t uVar1;
   
   rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
-  uVar1 = dispatch_event_via_virtual_slot_1050d12e(param_1,param_2,param_3);
+  uVar1 = disp_chan_dispatch_via_vslot(param_1,param_2,param_3);
   rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x60)));
   return uVar1;
 }
@@ -4599,7 +4599,7 @@ code_r0x1050bf32:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
+bool disp_chan_init_buf_and_dispatch(int param_1,uint16_t *param_2)
 
 {
   struct {
@@ -4691,7 +4691,7 @@ bool init_buffer_and_dispatch_event_1050bfae(int param_1,uint16_t *param_2)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool dispatch_event_with_payload_1050c0e0(int param_1,uint32_t param_2,uint *param_3)
+bool disp_chan_dispatch_with_payload(int param_1,uint32_t param_2,uint *param_3)
 
 {
   struct {
@@ -5227,7 +5227,7 @@ LAB_1050cf78:
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(evflg), 0x200000, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(evflg), 0x200000);
     if (param_4 != 0) {
-      dispatch_event_via_virtual_slot_1050d12e(param_1,(void *)param_4,0);
+      disp_chan_dispatch_via_vslot(param_1,(void *)param_4,0);
     }
     bVar10 = *(char *)(param_1 + 0x80) == '\0';
     *(uint8_t *)(*(int *)(param_1 + 0x28) + 0x354) = 1;
@@ -5243,7 +5243,7 @@ LAB_1050d02a:
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-void empty_stub_1050d03e(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
+void disp_chan_noop_void_a(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
 
 {
   return;
@@ -5254,7 +5254,7 @@ void empty_stub_1050d03e(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2
  * unit: 269_display_channel_manager (unit names are model-proposed)
  * @end */
 
-void empty_stub_function_1050d044(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
+void disp_chan_noop_void_b(uint32_t param_x0, uint32_t param_x1, uint32_t param_x2, uint32_t param_x3)
 
 {
   return;
@@ -5349,7 +5349,7 @@ void initialize_sensor_readout_buffer(int param_1,uint32_t param_2,uint16_t para
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t dispatch_event_via_virtual_slot_1050d12e(int param_1,void *param_2,int param_3)
+uint32_t disp_chan_dispatch_via_vslot(int param_1,void *param_2,int param_3)
 
 {
   int iVar1;

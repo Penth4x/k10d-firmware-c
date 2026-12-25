@@ -8530,9 +8530,9 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105d5428_delete
 	.DATA.L	0x00000000
-	.DATA.L	_store_query_result_at_offset_8_1050a860
+	.DATA.L	_disp_chan_lookup_service_to_0x8
 	.DATA.L	0x00000000
-	.DATA.L	_virtual_slot3_stub_1050a884
+	.DATA.L	_disp_chan_vslot_return_one_a
 	.SECTION	VT_105d5470, CONST, LOCATE=0x105d5470
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -8555,11 +8555,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	_init_object_with_four_heap_blocks
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_1050b5f6
+	.DATA.L	_disp_chan_vslot_return_one_b
 	.DATA.L	0x00000000
-	.DATA.L	_release_object_resources_1050b5fa
+	.DATA.L	_disp_chan_release_subobjects
 	.DATA.L	0x00000000
-	.DATA.L	_dispatch_event_by_id_1050b652
+	.DATA.L	_disp_chan_dispatch_event_by_id
 	.SECTION	VT_105d5aac, CONST, LOCATE=0x105d5aac
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000

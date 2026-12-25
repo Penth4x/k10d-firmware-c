@@ -25,13 +25,13 @@ void register_menu_item_with_flags(cls_10595818 *param_1,ushort param_2)
   int iVar1;
   int iVar2;
   
-  iVar1 = get_or_create_singleton_object_1050b118();
+  iVar1 = disp_chan_get_or_create_singleton();
   *(void ***)(iVar1 + 0x58) = (void **)&param_1->field_0x14;
   iVar1 = menu_item_register((int)param_1->field_0x0,0x1040015);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)(((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].adj + iVar1,0);
   param_1->field_0xc = param_2;
   if ((param_2 & 2) != 2) {
-    iVar2 = get_or_create_singleton_object_1050b118();
+    iVar2 = disp_chan_get_or_create_singleton();
     iVar2 = get_field_at_offset_0x28(iVar2);
     if (iVar2 == 0) {
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[14].fn)

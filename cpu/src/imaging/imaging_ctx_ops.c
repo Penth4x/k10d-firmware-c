@@ -178,7 +178,7 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
             }
           }
           write_struct_fields_to_target_1052d6d8(ctx->field_0x1e0);
-          iVar4 = get_or_create_singleton_object_1050b118();
+          iVar4 = disp_chan_get_or_create_singleton();
           iVar6 = FUN_1052d61c((int)(ctx->field_0x1e0));
           uVar7 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(iVar6));
           uVar3 = FUN_1052d626((int)(ctx->field_0x1e0));
@@ -387,7 +387,7 @@ void imaging_ctx_process_sensor_readout_event_b(int param_1)
       }
     }
     write_struct_fields_to_target_1052d6d8(ctx->field_0x1e0);
-    iVar12 = get_or_create_singleton_object_1050b118();
+    iVar12 = disp_chan_get_or_create_singleton();
     iVar7 = FUN_1052d61c((int)(ctx->field_0x1e0));
     uVar9 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)(iVar7));
     uVar3 = FUN_1052d626((int)(ctx->field_0x1e0));

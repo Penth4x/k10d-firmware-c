@@ -91,7 +91,7 @@ void img_pipeline_subsys_mgr_init(ImgPipelineSubsysMgr *self)
         *(uint32_t *)(c + 0x64) = *(uint32_t *)(ev_disp + 0x7c);
     }
 
-    cap = (void *)(uintptr_t)get_or_create_singleton_object_1050b118();
+    cap = (void *)(uintptr_t)disp_chan_get_or_create_singleton();
     self->capture_ctrl = cap;
     {
         uint8_t *cp = (uint8_t *)cap;

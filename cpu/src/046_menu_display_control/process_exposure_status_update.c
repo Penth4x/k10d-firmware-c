@@ -60,7 +60,7 @@ void process_exposure_status_update(int *param_1)
     _cfg_2c.uStack_28 = *(uint16_t *)(param_1 + 0x45);
     _cfg_2c.uStack_26 = *(uint16_t *)(param_1 + 0x45);
     _cfg_2c.iStack_24 = param_1[0xf];
-    iVar5 = init_buffer_and_dispatch_event_1050bfae(param_1[0xe],&_cfg_2c.uStack_2c);
+    iVar5 = disp_chan_init_buf_and_dispatch(param_1[0xe],&_cfg_2c.uStack_2c);
     iVar2 = _cfg_2c.iStack_c;
     iVar1 = _cfg_2c.iStack_10;
     iVar3 = _cfg_2c.iStack_14;

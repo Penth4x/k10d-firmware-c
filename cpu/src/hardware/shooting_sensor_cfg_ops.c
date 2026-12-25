@@ -1284,7 +1284,7 @@ void process_event_0x600001(cls_105c39a4 *param_1,int *param_2)
     pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
     update_camera_state_flags(pvVar4,0xc,1);
     if (*(char *)(iVar6 + 0x3a) != '\0') {
-      FUN_105095f2((uint32_t)(param_1->field_0x30), (int)(iVar6 + 0x60), (int)(iVar6 + 0x3c));
+      disp_chan_configure_sensor_window((uint32_t)(param_1->field_0x30), (int)(iVar6 + 0x60), (int)(iVar6 + 0x3c));
     }
     pvVar4 = (void *)get_or_init_singleton_object_1051d40e();
     update_camera_state_flags(pvVar4,0xc,2);

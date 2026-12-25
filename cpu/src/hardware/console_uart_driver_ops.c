@@ -1593,7 +1593,7 @@ void cuart_initialize_ui_menu_item(cls_10566724 *param_1,uint param_2)
   uint32_t *puVar2;
   
   param_1->field_0x57 = '\0';
-  iVar1 = get_or_create_singleton_object_1050b118();
+  iVar1 = disp_chan_get_or_create_singleton();
   *(uint8_t **)(iVar1 + 0x58) = (uint8_t *)&param_1->field_0x40;
   if (param_1->field_0x4 == '\0') {
     (((vtbl_entry*)(param_1->field_0x0))[8].fn)
@@ -1610,7 +1610,7 @@ void cuart_initialize_ui_menu_item(cls_10566724 *param_1,uint param_2)
   cuart_dispatch_virtual_slot_two_103b6fe0(param_1);
   cuart_invoke_virtual_slot_two_103b70ce(param_1,0);
   cuart_render_dual_viewport_panels(param_1);
-  iVar1 = get_or_create_singleton_object_1050b118();
+  iVar1 = disp_chan_get_or_create_singleton();
   iVar1 = get_field_at_offset_0x28(iVar1);
   param_1->field_0x54 = iVar1 != 0;
   param_1->field_0x55 = (param_2 & 1) != 0;

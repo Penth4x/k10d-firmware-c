@@ -85,7 +85,7 @@ void toggle_settings_flag_and_notify(cls_10594e70 *param_1,uint16_t param_2)
   iVar1 = menu_item_register((int)param_1->field_0x0,0x1010089);
   (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);
   check_mode_transition_validity(&param_1->field_0x0,0);
-  iVar1 = get_or_create_singleton_object_1050b118();
+  iVar1 = disp_chan_get_or_create_singleton();
   *(uint32_t **)(iVar1 + 0x58) = &param_1->field_0x14;
   iVar1 = media_root_mgr_get_instance();
   iVar4 = **(int **)(iVar1 + 4);

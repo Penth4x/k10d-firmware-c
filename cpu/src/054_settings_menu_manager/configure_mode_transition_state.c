@@ -123,7 +123,7 @@ void configure_mode_transition_state(cls_10594f8c *param_1,uint16_t param_2)
   iVar2 = menu_item_register((int)param_1->field_0x0,0x1020052);
   (((vtbl_entry*)(*(int *)(iVar2 + 0xc)))[1].fn)(iVar2 + *(short *)(*(int *)(iVar2 + 0xc) + 8),0);
   check_mode_transition_validity(&param_1->field_0x0,0);
-  iVar2 = get_or_create_singleton_object_1050b118();
+  iVar2 = disp_chan_get_or_create_singleton();
   *(uint32_t **)(iVar2 + 0x58) = &param_1->field_0x14;
   iVar2 = media_root_mgr_get_instance();
   iVar9 = **(int **)(iVar2 + 4);

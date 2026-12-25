@@ -39,10 +39,10 @@ cls_105960c0 * dispatch_mode_change_event_103d2ad8(cls_105960c0 *param_1,int par
       if (battery_monitor_poll_sync((BatteryMonitor *)(uintptr_t)(iVar1)) != 0) {
         iVar2 = battery_monitor_get_power_source((BatteryMonitor *)(uintptr_t)(iVar1));
         if ((iVar2 == 4) || (iVar1 = battery_monitor_get_active_level((BatteryMonitor *)(uintptr_t)(iVar1)), iVar1 == 4)) {
-          iVar1 = get_or_create_singleton_object_1050b118();
+          iVar1 = disp_chan_get_or_create_singleton();
           for (iVar1 = get_field_at_offset_0x28(iVar1); iVar1 != 0; iVar1 = get_field_at_offset_0x28(iVar1)) {
             check_kernel_call_success_10459fea(0x32);
-            iVar1 = get_or_create_singleton_object_1050b118();
+            iVar1 = disp_chan_get_or_create_singleton();
           }
           param_1->field_0x22 = 0xdc;
           pcVar3 = (cls_105960c0 *)0x0;

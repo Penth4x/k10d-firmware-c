@@ -222,7 +222,7 @@ uint32_t smc_init(ShootingModeCtrl *param_1)
   rtos_event_flag_create_auto((RtosEventFlag *)(void *)(&param_1->flag_c), 0);
   rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&param_1->mutex_a), 1, 0x1f);
   rtos_mutex_create_auto((RtosMutex *)(void *)(uintptr_t)(&param_1->mutex_b), 1, 0x1f);
-  set_field_and_call_helper_1050b06c((int *)(void *)&param_1->sub_14bc,0x1e);
+  disp_chan_create_cyclic_at_0x10((int *)(void *)&param_1->sub_14bc,0x1e);
   return 1;
 }
 
@@ -245,7 +245,7 @@ uint32_t smc_bind_events(ShootingModeCtrl *param_1)
 {
   uint32_t uVar1;
   
-  uVar1 = get_or_create_singleton_object_1050b118();
+  uVar1 = disp_chan_get_or_create_singleton();
   param_1->event_router.field_0x18 = uVar1;
   param_1->event_router.field_0xc = (int)&param_1->vtable_4;
   param_1->event_router.field_0x10 = (int)&param_1->state_listener.vtable;
@@ -2683,7 +2683,7 @@ uint32_t smc_check_and_log_exposure_params(int param_1)
   uint32_t uVar2;
   
   if ((((*(char *)(param_1 + 0x14c8) == '\0') ||
-       (FUN_1050b0ba((int)(param_1 + 0x14bc)), *(int *)(param_1 + 0x14d0) == 0)) ||
+       (disp_chan_toggle_slot_0x14((int)(param_1 + 0x14bc)), *(int *)(param_1 + 0x14d0) == 0)) ||
       (*(int *)(param_1 + 0x14d4) == 0)) ||
      (*(int *)(param_1 + 0x14d4) <= *(int *)(param_1 + 0x14d0))) {
     if (*(int *)(param_1 + 0x1564) == 1) {
@@ -3737,7 +3737,7 @@ void smc_increment_counter_and_reset_flag(int param_1)
   int iVar1;
   
   if (*(char *)(param_1 + 0x14c8) != '\0') {
-    FUN_1050b0de((int)(param_1 + 0x14bc));
+    disp_chan_toggle_slot_0x18((int)(param_1 + 0x14bc));
     *(uint32_t *)(param_1 + 0x14dc) = 0;
     iVar1 = *(int *)(param_1 + 0x14e0) + 1;
     *(int *)(param_1 + 0x14e0) = iVar1;

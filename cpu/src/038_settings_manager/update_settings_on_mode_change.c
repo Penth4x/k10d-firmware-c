@@ -71,7 +71,7 @@ uint32_t update_settings_on_mode_change(int param_1, uint32_t param_x1)
     puVar10[7] = (char)uVar4;
     puVar10[0xb] = (char)uVar5;
     iVar7 = compute_conditional_offset(&frame_.uStack_9,iVar7,iVar2,uVar1,puVar10[3],puVar10[7],puVar10[0xb]);
-    uVar1 = get_or_create_singleton_object_1050b118();
+    uVar1 = disp_chan_get_or_create_singleton();
     forward_params_via_offset(uVar1,iVar7,1);
   }
   return 1;

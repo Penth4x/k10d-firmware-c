@@ -31,8 +31,8 @@ void screen_launch_by_id(cls_10594c54 *param_1)
   int iVar2;
   int iVar3;
   
-  uVar1 = get_or_create_singleton_object_1050b118();
-  set_object_field_via_helper_1050b886(uVar1,1);
+  uVar1 = disp_chan_get_or_create_singleton();
+  disp_chan_set_mode_state_via_0x28(uVar1,1);
   uVar1 = (uint32_t)(uintptr_t)key_event_pair_store_get_instance();
   iVar2 = key_event_pair_store_get((KeyEventPairStore *)(uintptr_t)(uVar1), (int)(0x29));
   if (iVar2 != 0xffff) {

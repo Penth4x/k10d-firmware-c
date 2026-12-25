@@ -180,7 +180,7 @@ uint arw_build_feature_flag_mask(int param_1,int param_2)
   uVar4 = 0;
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x40, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x40);
-  iVar1 = FUN_10507948((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_2));
+  iVar1 = disp_chan_get_slot_0x34_stride((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_2));
   if ((iVar1 != 0) && (iVar2 = check_struct_has_nonzero_bytes(iVar1), iVar2 != 0)) {
     if (*(char *)(iVar1 + 1) == '\0') {
       uVar4 = 0x1000000;

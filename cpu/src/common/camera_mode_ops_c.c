@@ -1335,7 +1335,7 @@ uint32_t invoke_subobject_slot_two(cls_105c2b6c *param_1,uint32_t param_2)
   store_query_result_at_offset_8_104ed4f4((cls_105c2c2c *)&param_1->field_0x4c);
   store_result_at_offset_eight_104ed5dc((cls_105c2c74 *)&param_1->field_0x58);
   store_result_at_offset_eight_104ed82c((cls_105c2cdc *)&param_1->field_0x64);
-  store_query_result_at_offset_8_1050a860((cls_105d5428 *)&param_1->field_0x70);
+  disp_chan_lookup_service_to_0x8((cls_105d5428 *)&param_1->field_0x70);
   return 1;
 }
 
@@ -1365,7 +1365,7 @@ uint32_t initialize_object_subfields_104ec8d6(cls_105c2b6c *param_1,uint32_t par
   return_constant_one_104ed518((uint32_t)(&param_1->field_0x4c),(uint32_t)(param_2));
   return_one_stub_104ed600((uint32_t)(&param_1->field_0x58),(uint32_t)(param_2));
   return_one_stub_104ed850((uint32_t)(&param_1->field_0x64),(uint32_t)(param_2));
-  virtual_slot3_stub_1050a884((uint32_t)(&param_1->field_0x70),(uint32_t)(param_2));
+  disp_chan_vslot_return_one_a((uint32_t)(&param_1->field_0x70),(uint32_t)(param_2));
   param_1->field_0x7c = 0x8001369c/*SDRAM*/;
   param_1->field_0x8c = 0x80013864/*SDRAM*/;
   param_1->field_0x90 = 0x80013960/*SDRAM*/;
@@ -1422,7 +1422,7 @@ void initialize_ten_subobjects(cls_105c2b6c *param_1)
   empty_stub_104ed51c((uint32_t)(&param_1->field_0x4c));
   empty_stub_104ed604((uint32_t)(&param_1->field_0x58));
   empty_stub_104ed854((uint32_t)(&param_1->field_0x64));
-  empty_stub_1050a888((uint32_t)(&param_1->field_0x70));
+  disp_chan_noop_return_arg0_a((uint32_t)(&param_1->field_0x70));
   return;
 }
 

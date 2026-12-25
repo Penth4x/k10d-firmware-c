@@ -413,7 +413,7 @@ void step_metering_zone_counters(cls_10564530 *param_1,int param_2,uint32_t para
     *(uint16_t *)((int)puVar16 + 10) = 0;
     *(ushort *)((int)puVar16 + 0xe) = sVar4 << 6 | uVar5;
     *(ushort *)((int)puVar16 + 0x12) = sVar6 << 6 | uVar7;
-    empty_stub_function_1050d044(uVar14,sVar13 << 6 | uVar10,sVar1 << 6 | uVar8,0);
+    disp_chan_noop_void_b(uVar14,sVar13 << 6 | uVar10,sVar1 << 6 | uVar8,0);
     uVar14 = param_1->field_0x38;
     uVar10 = param_1->field_0x54;
     sVar13 = param_1->field_0x56;
@@ -428,7 +428,7 @@ void step_metering_zone_counters(cls_10564530 *param_1,int param_2,uint32_t para
     *(uint16_t *)((int)puVar16 + 2) = param_1->field_0x60 << 6 | param_1->field_0x62;
     *(ushort *)((int)puVar16 + 6) = sVar4 << 6 | uVar5;
     *(ushort *)((int)puVar16 + 10) = sVar6 << 6 | uVar7;
-    empty_stub_1050d03e(uVar14,uVar10 | sVar13 << 6,uVar8 | sVar1 << 6,uVar3 | sVar2 << 6);
+    disp_chan_noop_void_a(uVar14,uVar10 | sVar13 << 6,uVar8 | sVar1 << 6,uVar3 | sVar2 << 6);
     break;
   default:
   }

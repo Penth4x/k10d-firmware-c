@@ -283,10 +283,10 @@ void playback_disp_state_ctrl_task_loop(PlaybackDispStateCtrl *self)
       if ((flg_bits & 2) != 0) {
         if (self->is_active != 0) {
           playback_disp_state_ctrl_wait_sync(self);
-          call_two_helpers_on_object_10506c36(self->spi_ctx);
+          disp_chan_release_and_rst_low(self->spi_ctx);
           (((vtbl_entry *)(self->subsystem.vtable))[17].fn)
                     ((int)&self->subsystem.vtable + (int)((vtbl_entry *)(self->subsystem.vtable))[17].adj);
-          call_helper_on_field_0x18_10506c50(self->spi_ctx);
+          disp_chan_rdy_disable_irq(self->spi_ctx);
         }
         iVar2 = *(int *)self->event_observer;
         (((vtbl_entry *)(iVar2))[2].fn)
@@ -304,10 +304,10 @@ void playback_disp_state_ctrl_task_loop(PlaybackDispStateCtrl *self)
           if (iVar2 == 0) {
             if (self->is_active != 0) {
               playback_disp_state_ctrl_wait_sync(self);
-              call_two_helpers_on_object_10506c36(self->spi_ctx);
+              disp_chan_release_and_rst_low(self->spi_ctx);
               (((vtbl_entry *)(self->subsystem.vtable))[17].fn)
                         ((int)&self->subsystem.vtable + (int)((vtbl_entry *)(self->subsystem.vtable))[17].adj);
-              call_helper_on_field_0x18_10506c50(self->spi_ctx);
+              disp_chan_rdy_disable_irq(self->spi_ctx);
             }
             iVar2 = *(int *)self->event_observer;
             (((vtbl_entry *)(iVar2))[2].fn)
@@ -331,10 +331,10 @@ void playback_disp_state_ctrl_task_loop(PlaybackDispStateCtrl *self)
         else {
           if (self->is_active != 0) {
             playback_disp_state_ctrl_wait_sync(self);
-            call_two_helpers_on_object_10506c36(self->spi_ctx);
+            disp_chan_release_and_rst_low(self->spi_ctx);
             (((vtbl_entry *)(self->subsystem.vtable))[17].fn)
                       ((int)&self->subsystem.vtable + (int)((vtbl_entry *)(self->subsystem.vtable))[17].adj);
-            call_helper_on_field_0x18_10506c50(self->spi_ctx);
+            disp_chan_rdy_disable_irq(self->spi_ctx);
           }
           iVar2 = *(int *)self->event_observer;
           (((vtbl_entry *)(iVar2))[2].fn)
@@ -525,7 +525,7 @@ uint32_t playback_disp_state_ctrl_run_sequence(PlaybackDispStateCtrl *self)
   uint32_t uVar1;
   int iVar2;
 
-  call_helper_on_field_0x18_10506c50(self->spi_ctx);
+  disp_chan_rdy_disable_irq(self->spi_ctx);
   iVar2 = *(int *)self->event_observer;
   uVar1 = (((vtbl_entry *)(iVar2))[2].fn)
                     ((int)self->event_observer + (int)((vtbl_entry *)(iVar2))[2].adj, 0xd00002, 0);
@@ -552,7 +552,7 @@ uint32_t playback_disp_state_ctrl_run_sequence(PlaybackDispStateCtrl *self)
             ((int)&self->subsystem.vtable + (int)((vtbl_entry *)(self->subsystem.vtable))[26].adj, 0);
   spc_empty_stub_10506c34(self->spi_ctx);
   wait_cpucom_line_clear_105017be(self->sensor_sync_ctx);
-  call_two_helpers_on_object_10506c36(self->spi_ctx);
+  disp_chan_release_and_rst_low(self->spi_ctx);
   iVar2 = *(int *)self->event_observer;
   (((vtbl_entry *)(iVar2))[2].fn)((int)self->event_observer + (int)((vtbl_entry *)(iVar2))[2].adj, 0xd00005, 0);
   return 1;

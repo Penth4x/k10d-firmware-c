@@ -3086,7 +3086,7 @@ __attribute__((noinline, noipa)) void populate_struct_from_source_offsets(int pa
 
 {
   AeMeteringPipeState *st = (AeMeteringPipeState *)(uintptr_t)param_1;
-  FUN_10508af0((int)(param_2));
+  disp_chan_zero_words_from_0x4((int)(param_2));
   *param_2 = (uint)((char)st->field_0x695 == '\0');
   param_2[0x39] = param_1 + 0x148;
   param_2[1] = (uint)st->field_0x124;
@@ -3176,7 +3176,7 @@ __attribute__((noinline, noipa)) void populate_mode_config_struct(int param_1,in
   AeMeteringPipeState *st = (AeMeteringPipeState *)(uintptr_t)param_1;
   int iVar1;
   
-  FUN_10508af0((int)(param_2));
+  disp_chan_zero_words_from_0x4((int)(param_2));
   if ((char)st->field_0x28 == '\0') {
     if ((char)st->field_0x694 == '\0') {
       *param_2 = 3;

@@ -27,7 +27,7 @@ void register_menu_item_on_state_change(int param_1)
   void *pvVar3;
   
   if ((*(char *)(param_1 + 4) != '\0') && (*(char *)(param_1 + 0x65) == '\0')) {
-    iVar1 = call_with_offset_lock_1050b8de(*(int *)(param_1 + 0x38),*(void **)(param_1 + 0x3c),0);
+    iVar1 = disp_chan_locked_dispatch_0x60(*(int *)(param_1 + 0x38),*(void **)(param_1 + 0x3c),0);
     if (iVar1 == 0) {
       iVar1 = menu_item_register(param_1 + 8,0x2080005);
       (((vtbl_entry*)(*(int *)(iVar1 + 0xc)))[1].fn)(iVar1 + *(short *)(*(int *)(iVar1 + 0xc) + 8),0);

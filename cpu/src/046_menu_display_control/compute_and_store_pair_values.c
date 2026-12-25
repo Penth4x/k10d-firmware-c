@@ -72,7 +72,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     return;
   }
   if (param_2 == 0) {
-    iVar1 = dispatch_event_with_payload_1050c0e0(param_1[0xe],0x8001acbc/*SDRAM*/,&_cfg_18.iStack_18);
+    iVar1 = disp_chan_dispatch_with_payload(param_1[0xe],0x8001acbc/*SDRAM*/,&_cfg_18.iStack_18);
     if (iVar1 == 0) {
       iVar1 = *(int *)(param_1[0x1a] + 0xc);
       (((vtbl_entry*)(iVar1))[1].fn)(param_1[0x1a] + (int)*(short *)(iVar1 + 8),0);
@@ -111,7 +111,7 @@ void compute_and_store_pair_values(int *param_1,int param_2)
     uChan = 0x7;
   }
   else {
-    iVar1 = dispatch_event_with_payload_1050c0e0(param_1[0xe],0x8001acbc/*SDRAM*/,&_cfg_18.iStack_18);
+    iVar1 = disp_chan_dispatch_with_payload(param_1[0xe],0x8001acbc/*SDRAM*/,&_cfg_18.iStack_18);
     if (iVar1 == 0) {
       iVar1 = *(int *)(param_1[0x1d] + 0xc);
       (((vtbl_entry*)(iVar1))[1].fn)(param_1[0x1d] + (int)*(short *)(iVar1 + 8),0);

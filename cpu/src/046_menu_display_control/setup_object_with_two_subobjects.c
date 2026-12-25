@@ -31,7 +31,7 @@ void setup_object_with_two_subobjects(int *param_1,int param_2)
   
   if (*(char *)(param_1 + 1) != '\0') {
     if (param_2 == 0) {
-      iVar1 = call_with_offset_lock_1050b8de(param_1[0xe],(void *)param_1[0xf],0);
+      iVar1 = disp_chan_locked_dispatch_0x60(param_1[0xe],(void *)param_1[0xf],0);
       if (iVar1 == 0) {
         iVar1 = *(int *)(param_1[0x14] + 0xc);
         (((vtbl_entry*)(iVar1))[1].fn)(param_1[0x14] + (int)*(short *)(iVar1 + 8),0);
@@ -62,7 +62,7 @@ void setup_object_with_two_subobjects(int *param_1,int param_2)
       }
     }
     else {
-      iVar1 = call_with_offset_lock_1050b8de(param_1[0xe],param_1 + 0x48,1);
+      iVar1 = disp_chan_locked_dispatch_0x60(param_1[0xe],param_1 + 0x48,1);
       if (iVar1 == 0) {
         iVar1 = *(int *)(param_1[0x22] + 0xc);
         (((vtbl_entry*)(iVar1))[1].fn)(param_1[0x22] + (int)*(short *)(iVar1 + 8),0);

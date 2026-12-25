@@ -607,7 +607,7 @@ void build_status_bitmask_and_notify(int param_1,int *param_2,int param_3)
   int iVar2;
   uint uVar3;
   
-  iVar1 = FUN_10507948((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_3));
+  iVar1 = disp_chan_get_slot_0x34_stride((int)(*(uint32_t *)(param_1 + 0x44)), (int)(param_3));
   if (iVar1 != 0) {
     iVar2 = check_struct_has_nonzero_bytes(iVar1);
     if (iVar2 != 0) {
@@ -655,7 +655,7 @@ void build_status_bitmask_and_notify(int param_1,int *param_2,int param_3)
         (((vtbl_entry*)(*param_2))[2].fn)
                   ((int)((vtbl_entry*)(*param_2))[2].adj + (int)param_2,0xf00009,0x10000);
       }
-      FUN_1050709e((int)(iVar1));
+      disp_chan_clear_flag8_and_wordc((int)(iVar1));
     }
   }
   return;
@@ -4172,8 +4172,8 @@ void invoke_two_callbacks_on_struct(char *param_1)
 
 {
   if ((*param_1 != '\0') && (*(int *)(param_1 + 4) != 0)) {
-    FUN_1050a788((uint32_t *)(param_1 + 0x30), (uint32_t *)(*(int *)(param_1 + 4) + 0x6e8));
-    FUN_1050a788((uint32_t *)(param_1 + 0x4c), (uint32_t *)(*(int *)(param_1 + 4) + 0x704));
+    disp_chan_copy_struct_words((uint32_t *)(param_1 + 0x30), (uint32_t *)(*(int *)(param_1 + 4) + 0x6e8));
+    disp_chan_copy_struct_words((uint32_t *)(param_1 + 0x4c), (uint32_t *)(*(int *)(param_1 + 4) + 0x704));
   }
   return;
 }

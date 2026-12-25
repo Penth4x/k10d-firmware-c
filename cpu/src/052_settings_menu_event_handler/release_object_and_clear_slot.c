@@ -21,7 +21,7 @@ void release_object_and_clear_slot(cls_10594c54 *param_1)
     rtos_alarm_stop((RtosAlarm *)(&param_1->field_0x40));
   }
   param_1->field_0x50 = 0;
-  uVar2 = get_or_create_singleton_object_1050b118();
-  set_object_field_via_helper_1050b886(uVar2,0);
+  uVar2 = disp_chan_get_or_create_singleton();
+  disp_chan_set_mode_state_via_0x28(uVar2,0);
   return;
 }

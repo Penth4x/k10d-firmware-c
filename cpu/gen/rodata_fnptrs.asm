@@ -12778,7 +12778,7 @@
 	.SECTION	FP_105d53bc, CONST, LOCATE=0x105d53bc
 	.DATA.L	_prime_grid_dma_helper_stop_noop
 	.SECTION	FP_105d544c, CONST, LOCATE=0x105d544c
-	.DATA.L	_empty_stub_1050a888
+	.DATA.L	_disp_chan_noop_return_arg0_a
 	.SECTION	FP_105d5454, CONST, LOCATE=0x105d5454
 	.DATA.L	_reset_six_config_slots
 	.SECTION	FP_105d5464, CONST, LOCATE=0x105d5464
@@ -12804,27 +12804,27 @@
 	.SECTION	FP_105d54f4, CONST, LOCATE=0x105d54f4
 	.DATA.L	_cls_105d54e0_advance_offsets
 	.SECTION	FP_105d55b8, CONST, LOCATE=0x105d55b8
-	.DATA.L	_return_1_stub_1050b86a
+	.DATA.L	_disp_chan_vslot_return_one_c
 	.SECTION	FP_105d55c0, CONST, LOCATE=0x105d55c0
-	.DATA.L	_return_1_stub_1050b86e
+	.DATA.L	_disp_chan_vslot_return_one_d
 	.SECTION	FP_105d55c8, CONST, LOCATE=0x105d55c8
-	.DATA.L	_empty_stub_1050b872
+	.DATA.L	_disp_chan_noop_return_arg0_b
 	.SECTION	FP_105d55d8, CONST, LOCATE=0x105d55d8
 	.DATA.L	_cls_105d5584_delete
 	.SECTION	FP_105d55e0, CONST, LOCATE=0x105d55e0
-	.DATA.L	_dispatch_event_by_id_1050b652
+	.DATA.L	_disp_chan_dispatch_event_by_id
 	.SECTION	FP_105d55f0, CONST, LOCATE=0x105d55f0
 	.DATA.L	_cls_105d5584_delete
 	.SECTION	FP_105d55f8, CONST, LOCATE=0x105d55f8
-	.DATA.L	_return_1_stub_1050b86a
+	.DATA.L	_disp_chan_vslot_return_one_c
 	.SECTION	FP_105d5600, CONST, LOCATE=0x105d5600
-	.DATA.L	_return_1_stub_1050b86e
+	.DATA.L	_disp_chan_vslot_return_one_d
 	.SECTION	FP_105d5610, CONST, LOCATE=0x105d5610
 	.DATA.L	_cls_105d5584_delete
 	.SECTION	FP_105d5618, CONST, LOCATE=0x105d5618
 	.DATA.L	_rtos_msg_task_run_loop
 	.SECTION	FP_105d5620, CONST, LOCATE=0x105d5620
-	.DATA.L	_empty_stub_1050b872
+	.DATA.L	_disp_chan_noop_return_arg0_b
 	.SECTION	FP_105d5910, CONST, LOCATE=0x105d5910
 	.DATA.L	_destroy_ui_screen_object
 	.SECTION	FP_105d5918, CONST, LOCATE=0x105d5918

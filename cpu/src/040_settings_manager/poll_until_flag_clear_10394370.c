@@ -29,7 +29,7 @@ uint32_t poll_until_flag_clear_10394370(int param_1)
   uint32_t uVar3;
   
   bVar1 = true;
-  iVar2 = get_or_create_singleton_object_1050b118();
+  iVar2 = disp_chan_get_or_create_singleton();
   iVar2 = get_field_at_offset_0x28(iVar2);
   uVar3 = 1;
   if (iVar2 != 0) {
@@ -44,7 +44,7 @@ uint32_t poll_until_flag_clear_10394370(int param_1)
         set_and_apply_object_flag(param_1,1);
         bVar1 = false;
       }
-      iVar2 = get_or_create_singleton_object_1050b118();
+      iVar2 = disp_chan_get_or_create_singleton();
       iVar2 = get_field_at_offset_0x28(iVar2);
     } while (iVar2 != 0);
   }

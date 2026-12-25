@@ -402,7 +402,7 @@ uint32_t capture_seq_ctrl_exec_capture(CaptureSequenceCtrl *param_1)
     short sStack_a;
   } frame_;
   puVar14 = frame_.auStack_44;
-  call_helper_on_field_0x18_10506c50(param_1->base.spi_ctx);
+  disp_chan_rdy_disable_irq(param_1->base.spi_ctx);
   capture_seq_ctrl_wait_flag_a_bit0(param_1);
   release_object_at_offset_four_10501766(param_1->base.sensor_sync_ctx);
   capture_seq_ctrl_release_resource(param_1);
@@ -613,7 +613,7 @@ uint32_t capture_seq_ctrl_exec_capture(CaptureSequenceCtrl *param_1)
               ((int)param_1->base.event_observer + (int)((vtbl_entry*)(iVar12))[2].adj,0xd00006,0);
     spc_empty_stub_10506c34((uint32_t)(param_1->base.spi_ctx));
     wait_cpucom_line_clear_105017be(param_1->base.sensor_sync_ctx);
-    call_two_helpers_on_object_10506c36(param_1->base.spi_ctx);
+    disp_chan_release_and_rst_low(param_1->base.spi_ctx);
     clear_twai_flag(param_1->base.spi_ctx);
     iVar12 = *(int *)param_1->base.event_observer;
     (((vtbl_entry*)(iVar12))[2].fn)

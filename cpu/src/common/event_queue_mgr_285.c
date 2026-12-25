@@ -651,11 +651,11 @@ uint call_helper_and_notify_result(void *param_1,int param_2,int param_3,uint32_
   
   iVar1 = compute_conditional_offset(param_1,param_2,param_3,param_4,param_5,param_6,param_7);
   if (param_7 == 0) {
-    uVar2 = get_or_create_singleton_object_1050b118();
+    uVar2 = disp_chan_get_or_create_singleton();
     return forward_params_via_offset(uVar2,iVar1,0);
   }
   else {
-    uVar2 = get_or_create_singleton_object_1050b118();
+    uVar2 = disp_chan_get_or_create_singleton();
     return forward_params_via_offset_0x28(uVar2,iVar1,0,3);
   }
 }
