@@ -89,9 +89,16 @@ def functions(objdump, obj):
             fs[cur].append(t)
     return fs
 
-def signature(code):
-    """register-blind: ordered memory accesses (stack frame excluded), calls, branches, returns and
-    relocations; arithmetic as a multiset; constants as a set."""
+def _is_stack_op(x):
+    """True for stack-frame instructions (enter/leave, r15/sp accesses, @(r14,disp) slots)."""
+    op = x.split()[0].replace(':d', '')
+    if op in ('enter', 'leave'):
+        return True
+    return bool(re.search(r'\br15\b', x) or re.search(r'@\(r14,', x) or (re.search(r'\br14\b', x) and op in ('addn', 'addn2', 'add', 'add2')))
+
+
+def _split_features(code):
+    """Extract (ops, arith, non_stack_consts, stack_consts, call_relocs, call_count) from disassembly."""
     code = list(code); k = 0
     while k < len(code) - 1:                      # a delay-slot instruction executes before its branch
         if not code[k].startswith('  reloc') and ':d ' in code[k] + ' ':
@@ -99,22 +106,77 @@ def signature(code):
             while j < len(code) and code[j].startswith('  reloc'): j += 1
             if j < len(code): code[k:j + 1] = [code[j]] + code[k:j]; k = j + 1; continue
         k += 1
-    ops, arith, consts = [], [], set()
-    for x in code:
+    # Identify registers loaded solely to compute an r14 stack-frame address:
+    # `ldi:8/20/32 <imm>, rK` followed (possibly after extsb/extsh rK) by `addn r14, rK`.
+    frame_ldi_idxs = set()
+    for idx, x in enumerate(code):
+        m = re.match(r'^ldi:(?:8|20|32)\s+\S+,(r\d+)$', x)
+        if not m:
+            continue
+        reg = m.group(1)
+        for nxt in code[idx + 1:idx + 6]:
+            if re.match(r'^addn?\s+r14,' + reg + r'$', nxt):
+                frame_ldi_idxs.add(idx)
+                break
+            if re.search(r',' + reg + r'$', nxt) and not nxt.startswith(('extsb', 'extsh', 'extub', 'extuh')):
+                break
+    ops, arith, calls = [], [], []
+    non_stack_consts, stack_consts = set(), set()
+    call_count = 0
+    for idx, x in enumerate(code):
         if x.startswith('  reloc'):
             x = re.sub(r'\.L\S*$', '.L', x); x = re.sub(r'CSWTCH\.\d+$', 'CSWTCH', x)
-            ops.append(x); continue
+            ops.append(x)
+            if not re.search(r'\s(\.L|CSWTCH|\.rodata\.)', x):
+                calls.append(x)
+            continue
         op = x.split()[0].replace(':d', '')
-        consts.update(re.findall(r'(?<![:r\w])-?0x[0-9a-f]+\b', x))
+        imms = re.findall(r'(?<![:r\w])-?0x[0-9a-f]+\b', x)
+        if idx in frame_ldi_idxs or _is_stack_op(x):
+            stack_consts.update(imms)
+        else:
+            non_stack_consts.update(imms)
         if re.match(r'(ld|lduh|ldub|st|sth|stb)$', op):
             # stack-frame traffic: anything via r15 (sp) and r14 displacement slots; a plain @r14 is GCC using
             # r14 as an ordinary register and stays in
             if not (re.search(r'\br15\b', x) or re.search(r'@\(r14,', x)): ops.append(op)
         elif op.startswith(('call', 'jmp', 'ret', 'b')):
             ops.append(op)
+            if op == 'call':
+                call_count += 1
         elif op.startswith(('mul', 'div', 'ext', 'lsl', 'lsr', 'asr', 'and', 'or', 'eor', 'sub', 'cmp')):
             arith.append(op)
-    return ops + ['--arith'] + sorted(arith) + ['--consts'] + sorted(consts)
+    return ops, arith, non_stack_consts, stack_consts, calls, call_count
+
+
+def signature(code):
+    """register-blind: ordered memory accesses (stack frame excluded), calls, branches, returns and
+    relocations; arithmetic as a multiset; constants as a set."""
+    ops, arith, nsc, sc, _, _ = _split_features(code)
+    return ops + ['--arith'] + sorted(arith) + ['--consts'] + sorted(nsc | sc)
+
+
+def classify_change_warnings(base_code, head_code):
+    """Flag high-risk typing regressions in a CHANGED function:
+      - OFFSET_BUG: non-stack immediate constant changed (e.g. int* ptr+9 byte offset 0x24 -> 0x9)
+      - CALL_SEQ  : call instruction count or call/symbol relocation sequence changed
+    """
+    _, _, b_nsc, _, b_calls, b_cc = _split_features(base_code)
+    _, _, h_nsc, _, h_calls, h_cc = _split_features(head_code)
+    warnings = []
+    if b_nsc != h_nsc:
+        removed = sorted(b_nsc - h_nsc)
+        added = sorted(h_nsc - b_nsc)
+        warnings.append(
+            'LIKELY OFFSET/CONSTANT BUG: non-stack immediate(s) changed (-%s +%s; check typed pointer scaling!)'
+            % (removed, added)
+        )
+    if b_cc != h_cc or b_calls != h_calls:
+        warnings.append(
+            'CALL SEQUENCE CHANGED: calls %d -> %d, relocs %d -> %d (typing must not drop/merge calls!)'
+            % (b_cc, h_cc, len(b_calls), len(h_calls))
+        )
+    return warnings
 
 def compare(repo, base, head, verbose=True):
     files = run(['git', '-C', repo, 'diff', '--name-only', '--diff-filter=M', base, head, '--', 'cpu/src/*.c']).stdout.split()
@@ -165,6 +227,8 @@ def compare(repo, base, head, verbose=True):
                 changed.append(b[va][0])
                 if verbose:
                     print('  CHANGED %s  %s -> %s  (%s)' % (va, b[va][0], h[va][0], os.path.basename(f)))
+                    for w in classify_change_warnings(bc, hc):
+                        print('      !!! %s' % w)
                     for x in d[:12]: print('      ' + x)
         print('check_typing_codegen: %(paired)d functions paired: %(identical)d identical, %(regalloc)d register-allocation only, '
               '%(changed)d CHANGED (review), %(unpaired)d unpaired' % n)
@@ -173,7 +237,33 @@ def compare(repo, base, head, verbose=True):
         shutil.rmtree(tmp, ignore_errors=True)
 
 def self_test(repo):
-    """the #127B commits: 585b99e10 put an extra dereference in read_exposure_params; a8a10602f fixed it"""
+    """Unit tests for offset/call warnings + #127B commits (585b99e10 bad, a8a10602f good)."""
+    # Unit 1: non-stack immediate change (0x24 -> 0x9, int* pointer scaling bug) -> LIKELY OFFSET/CONSTANT BUG
+    w_off = classify_change_warnings(
+        ['enter 0x10', 'ldi:8 0x24,r13', 'ldub @(r13,r4),r4', 'leave', 'ret'],
+        ['enter 0x10', 'ldi:8 0x9,r13', 'ldub @(r13,r4),r4', 'leave', 'ret'],
+    )
+    if not any('LIKELY OFFSET/CONSTANT BUG' in w for w in w_off):
+        print('self-test: unit 1 (offset bug 0x24->0x9) MISSED:', w_off); return False
+
+    # Unit 2: dropped/merged call -> CALL SEQUENCE CHANGED
+    w_call = classify_change_warnings(
+        ['ldi:32 0x0,r12', '  reloc R_FR30_32 get_inst', 'call @r12',
+         'ldi:32 0x0,r12', '  reloc R_FR30_32 get_inst', 'call @r12', 'ret'],
+        ['ldi:32 0x0,r12', '  reloc R_FR30_32 get_inst', 'call @r12', 'ret'],
+    )
+    if not any('CALL SEQUENCE CHANGED' in w for w in w_call):
+        print('self-test: unit 2 (dropped call) MISSED:', w_call); return False
+
+    # Unit 3: stack-frame-only resize (enter 0x28 -> 0x30, @(r14,-8) -> @(r14,-12)) -> NO offset/call warning
+    w_stk = classify_change_warnings(
+        ['enter 0x28', 'st r4,@(r14,-8)', 'ldi:8 0x4c,r13', 'ld @(r13,r4),r4', 'leave', 'ret'],
+        ['enter 0x30', 'st r4,@(r14,-12)', 'ldi:8 0x4c,r13', 'ld @(r13,r4),r4', 'leave', 'ret'],
+    )
+    if w_stk:
+        print('self-test: unit 3 (stack-only resize) FALSE POSITIVE:', w_stk); return False
+    print('self-test: unit checks PASS (offset-bug 0x24->0x9 caught, call-seq drop caught, stack-resize clean)')
+
     for rev, must in (('585b99e10', True), ('a8a10602f', False)):
         if run(['git', '-C', repo, 'cat-file', '-e', rev + '^{commit}']).returncode != 0:
             print('self-test: %s not in this repo, skipped' % rev); return True
