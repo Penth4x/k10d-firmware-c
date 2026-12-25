@@ -18,7 +18,7 @@
  *   DAT_0003c4d2 and zeros DAT_0003c041. It then calls ae_compute_flagged_offset_values,
  *   copies DAT_0003c043/44 to DAT_0003c070/71, zeros DAT_0003c498/99, and finally calls
  *   clamp_two_byte_counters, update_status_flags_000f41ac, and
- *   clear_flag_if_conditions_met. The specific roles of the globals and callees are
+ *   ae_clear_flag_if_conditions_met. The specific roles of the globals and callees are
  *   unknown.
  * @end */
 void __attribute__((noinline, noipa)) sm_reset_state_and_call_helpers(void)
@@ -36,7 +36,7 @@ void __attribute__((noinline, noipa)) sm_reset_state_and_call_helpers(void)
   IO8(0x3c499) = 0;
   clamp_two_byte_counters();
   update_status_flags_1();
-  clear_flag_if_conditions_met();
+  ae_clear_flag_if_conditions_met();
   return;
 }
 

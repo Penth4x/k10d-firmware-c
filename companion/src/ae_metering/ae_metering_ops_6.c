@@ -330,7 +330,7 @@ void __attribute__((noinline, noipa)) ae_copy_two_byte_value(void)
  *   sets two bits in DAT_0003c58c.
  * summary:
  *   The function uses a switch statement on the global variable DAT_0003c440 to call one of
- *   nine different sub-functions (ae_compute_and_store_clamped_value through FUN_000c617a).
+ *   nine different sub-functions (ae_compute_and_store_clamped_value through ae_compute_offset_and_update_flags).
  *   After the dispatch, it checks two conditions involving DAT_0003c5a2 and DAT_0003c58c to
  *   set bit 0 and bit 1 of DAT_0003c58c respectively. The specific roles of the callees and
  *   the meaning of the state variables are not determinable from the provided pseudocode.
@@ -345,16 +345,16 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_handler(void)
     ae_compute_and_store_clamped_value();
     break;
   case 2:
-    FUN_000c6002();
+    ae_update_counter_and_adjust_value();
     break;
   case 3:
-    advance_buffer_pointer_on_event();
+    ae_advance_buffer_pointer_on_event();
     break;
   case 4:
-    FUN_000c60c4();
+    ae_update_counter_and_adjust_value_b();
     break;
   case 5:
-    adjust_buffer_pointer_and_flags();
+    ae_adjust_buffer_pointer_and_flags();
     break;
   case 7:
     ae_select_and_call_pair();
@@ -370,7 +370,7 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_handler(void)
   case 0xe:
   case 0xf:
   case 0x10:
-    FUN_000c617a();
+    ae_compute_offset_and_update_flags();
     break;
   case 0x11:
     ae_branch_on_three_flag_bits();
@@ -388,16 +388,16 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_handler(void)
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Selects a pair of ae_values from DAT_0003c4xx globals based on flag bits and passes them
- *   to update_pair_with_mode_offsets.
+ *   to ae_update_pair_with_mode_offsets.
  * summary:
  *   The function branches on bits in DAT_0003c4de, DAT_0003c4df, and DAT_0003c4d0. In the
- *   primary path, it calls update_pair_with_mode_offsets with either (DAT_0003c47d,
+ *   primary path, it calls ae_update_pair_with_mode_offsets with either (DAT_0003c47d,
  *   DAT_0003c480) or (DAT_0003c496, DAT_0003c497) depending on bit 5 of DAT_0003c4d0. If
  *   bit 3 of DAT_0003c4df is set, it sets DAT_0003c564 to 0x80 and calls
- *   update_pair_with_mode_offsets with 0x80 as the first argument. If bit 0 of DAT_0003c4de
+ *   ae_update_pair_with_mode_offsets with 0x80 as the first argument. If bit 0 of DAT_0003c4de
  *   is set, it sets DAT_0003c564 to 0x74, copies DAT_0003c480 to DAT_0003c565, and masks
  *   bits in DAT_0003c581 and DAT_0003c5a2. The role of the specific data ae_values and the
- *   callee update_pair_with_mode_offsets is not determinable from the provided context.
+ *   callee ae_update_pair_with_mode_offsets is not determinable from the provided context.
  * @end */
 void __attribute__((noinline, noipa)) ae_select_and_dispatch_state_pair(void)
 
@@ -405,19 +405,19 @@ void __attribute__((noinline, noipa)) ae_select_and_dispatch_state_pair(void)
   if ((BITS8(0x3c4de).b0 == 0)) {
     if ((BITS8(0x3c4df).b3 == 0)) {
       if ((BITS8(0x3c4d0).b5 == 0)) {
-        update_pair_with_mode_offsets(IO8(0x3c47d),IO8(0x3c480));
+        ae_update_pair_with_mode_offsets(IO8(0x3c47d),IO8(0x3c480));
       }
       else {
-        update_pair_with_mode_offsets(IO8(0x3c496),IO8(0x3c497));
+        ae_update_pair_with_mode_offsets(IO8(0x3c496),IO8(0x3c497));
       }
     }
     else {
       IO8(0x3c564) = 0x80;
       if ((BITS8(0x3c4d0).b5 == 0)) {
-        update_pair_with_mode_offsets(0x80,IO8(0x3c480));
+        ae_update_pair_with_mode_offsets(0x80,IO8(0x3c480));
       }
       else {
-        update_pair_with_mode_offsets(0x80,IO8(0x3c497));
+        ae_update_pair_with_mode_offsets(0x80,IO8(0x3c497));
       }
     }
   }
@@ -437,7 +437,7 @@ void __attribute__((noinline, noipa)) ae_select_and_dispatch_state_pair(void)
  *   writes/masks three other flag bytes.
  * summary:
  *   Checks bit 0 of DAT_0003c4de, bit 3 of DAT_0003c4df, and bit 5 of DAT_0003c4d0. If the
- *   first two are clear, it calls store_value_and_clear_flag with either DAT_0003c47d or
+ *   first two are clear, it calls ae_store_value_and_clear_flag with either DAT_0003c47d or
  *   DAT_0003c496 depending on bit 5 of DAT_0003c4d0. Otherwise, it writes 0x80 or 0x74 to
  *   DAT_0003c564 and masks bits in DAT_0003c581 and DAT_0003c5a2. The role of the DAT
  *   globals is not determinable from the code alone.
@@ -448,10 +448,10 @@ void __attribute__((noinline, noipa)) ae_branch_on_three_flag_bits(void)
   if ((BITS8(0x3c4de).b0 == 0)) {
     if ((BITS8(0x3c4df).b3 == 0)) {
       if ((BITS8(0x3c4d0).b5 == 0)) {
-        store_value_and_clear_flag(IO8(0x3c47d));
+        ae_store_value_and_clear_flag(IO8(0x3c47d));
       }
       else {
-        store_value_and_clear_flag(IO8(0x3c496));
+        ae_store_value_and_clear_flag(IO8(0x3c496));
       }
     }
     else {
@@ -472,21 +472,21 @@ void __attribute__((noinline, noipa)) ae_branch_on_three_flag_bits(void)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Selects one of two data pairs based on a bit in DAT_0003c4d0 and passes them to
- *   update_pair_with_mode_offsets.
+ *   ae_update_pair_with_mode_offsets.
  * summary:
  *   Checks bit 5 (0x20) of the global DAT_0003c4d0. If clear, it calls
- *   update_pair_with_mode_offsets with DAT_0003c47d and DAT_0003c480. If set, it calls
- *   update_pair_with_mode_offsets with DAT_0003c496 and DAT_0003c497. The specific roles of
+ *   ae_update_pair_with_mode_offsets with DAT_0003c47d and DAT_0003c480. If set, it calls
+ *   ae_update_pair_with_mode_offsets with DAT_0003c496 and DAT_0003c497. The specific roles of
  *   the data pairs and the callee are unknown.
  * @end */
 void __attribute__((noinline, noipa)) ae_select_and_call_pair(void)
 
 {
   if ((BITS8(0x3c4d0).b5 == 0)) {
-    update_pair_with_mode_offsets(IO8(0x3c47d),IO8(0x3c480));
+    ae_update_pair_with_mode_offsets(IO8(0x3c47d),IO8(0x3c480));
   }
   else {
-    update_pair_with_mode_offsets(IO8(0x3c496),IO8(0x3c497));
+    ae_update_pair_with_mode_offsets(IO8(0x3c496),IO8(0x3c497));
   }
   return;
 }
@@ -499,10 +499,10 @@ void __attribute__((noinline, noipa)) ae_select_and_call_pair(void)
  * summary:
  *   The function retrieves parameters via helper calls and performs arithmetic on
  *   DAT_0003c562 and DAT_0003c576. It clamps the resulting value against limits obtained
- *   from FUN_000c66b0 and call_callee_with_fixed_args, with conditional adjustments based
+ *   from ae_clamp_value_with_flags and ae_call_callee_with_fixed_args, with conditional adjustments based
  *   on DAT_0003c444. The final value is stored in DAT_0003c564 and DAT_0003c565, followed
- *   by calls to compute_and_store_two_byte_result, update_status_flag_bits_000c6958, and
- *   check_counter_delta_and_set_flag.
+ *   by calls to ae_compute_and_store_two_byte_result, ae_update_status_flag_bits_c, and
+ *   ae_check_counter_delta_and_set_flag.
  * @end */
 void __attribute__((noinline, noipa)) ae_compute_and_store_clamped_value(void)
 
@@ -523,32 +523,32 @@ void __attribute__((noinline, noipa)) ae_compute_and_store_clamped_value(void)
   uVar5 = ae_clamp_value_to_limit(IO8(0x3c576),uVar4);
   iVar6 = ae_compute_mode_scaled_value(0x1c);
   iVar1 = ae_clamp_value_to_range_high((((uint)IO16(0x3c562) * iVar1 >> 3) + iVar2) - iVar3,iVar6);
-  uVar7 = FUN_000c66b0(iVar1);
-  if (((((int)uVar7 <= (int)uVar4) && (iVar1 = call_callee_with_fixed_args(uVar4), uVar7 = uVar4, iVar1 <= iVar6))
-      && (uVar7 = FUN_000c66b0(iVar6), iVar1 = iVar6, (int)uVar7 <= (int)uVar5)) &&
-     (iVar1 = call_callee_with_fixed_args(uVar5), uVar7 = uVar5, iVar1 < 0x1d)) {
+  uVar7 = ae_clamp_value_with_flags(iVar1);
+  if (((((int)uVar7 <= (int)uVar4) && (iVar1 = ae_call_callee_with_fixed_args(uVar4), uVar7 = uVar4, iVar1 <= iVar6))
+      && (uVar7 = ae_clamp_value_with_flags(iVar6), iVar1 = iVar6, (int)uVar7 <= (int)uVar5)) &&
+     (iVar1 = ae_call_callee_with_fixed_args(uVar5), uVar7 = uVar5, iVar1 < 0x1d)) {
     iVar1 = 0x1c;
-    uVar7 = FUN_000c66b0(0x1c);
+    uVar7 = ae_clamp_value_with_flags(0x1c);
   }
   if (IO8(0x3c444) == '\0') {
     uVar4 = (((int)(uint)IO16(0x3c562) >> 2) + (uint)(IO8(0x3c577) >> 1)) - 0x12;
     if ((int)uVar4 < (int)(uint)IO8(0x3c576)) {
       uVar4 = (uint)IO8(0x3c576);
     }
-    if (((int)uVar4 < (int)uVar7) && (iVar1 = call_callee_with_fixed_args(uVar4), uVar7 = uVar4, iVar1 < 0x1d)) {
+    if (((int)uVar4 < (int)uVar7) && (iVar1 = ae_call_callee_with_fixed_args(uVar4), uVar7 = uVar4, iVar1 < 0x1d)) {
       iVar1 = 0x1c;
-      uVar7 = FUN_000c66b0(0x1c);
+      uVar7 = ae_clamp_value_with_flags(0x1c);
     }
   }
   uVar8 = ae_conditional_override_param2(iVar1,uVar7);
-  IO8(0x3c564) = conditional_param_override(uVar8,iVar1);
+  IO8(0x3c564) = ae_conditional_param_override(uVar8,iVar1);
   IO8(0x3c565) = (undefined1)uVar8;
   if (((IO8(0x3c440) == '\x06') && ((IO8(0x3c3be) == '\x01' || (IO8(0x3c3be) == '\x02')))) ||
      ((IO8(0x3c440) == '\0' && ((IO8(0x3c3bd) == '\x01' || (IO8(0x3c3bd) == '\x02')))))) {
-    compute_and_store_two_byte_result();
+    ae_compute_and_store_two_byte_result();
   }
-  update_status_flag_bits_000c6958();
-  check_counter_delta_and_set_flag(0);
+  ae_update_status_flag_bits_c();
+  ae_check_counter_delta_and_set_flag(0);
   return;
 }
 
@@ -626,7 +626,7 @@ uint __attribute__((noinline, noipa)) ae_compute_value_from_mode_flags(uint para
  * summary:
  *   The function checks DAT_0003c444 and bit 3 of DAT_0003c127. If DAT_0003c444 is 0 and
  *   bit 3 is set, it returns a value derived from DAT_0003c576. If DAT_0003c444 is 2 and
- *   bit 3 is set, it calls compute_centered_offset and passes the result to
+ *   bit 3 is set, it calls ae_compute_centered_offset and passes the result to
  *   divide_two_integers with argument 4. Otherwise, it returns the original param_1
  *   unchanged. The specific meaning of the global variables and the callees is not
  *   determinable from the provided context.
@@ -642,7 +642,7 @@ uint __attribute__((noinline, noipa)) ae_adjust_param_by_flag(uint param_1)
     }
   }
   else if ((IO8(0x3c444) == '\x02') && ((BITS8(0x3c127).b3 != 0))) {
-    uVar1 = compute_centered_offset();
+    uVar1 = ae_compute_centered_offset();
     param_1 = divide_two_integers(uVar1,4);
   }
   return param_1;
@@ -783,18 +783,18 @@ int __attribute__((noinline, noipa)) ae_clamp_value_to_range_high(int param_1,in
 /* @k10d conditional_override_param2 @ 0x000c5e66
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Returns param_2, or the result of FUN_000c66b0 if bits 6 or 7 of DAT_0003c58a are set.
+ *   Returns param_2, or the result of ae_clamp_value_with_flags if bits 6 or 7 of DAT_0003c58a are set.
  * summary:
  *   Checks bits 0x40 and 0x80 of the global DAT_0003c58a. If either is set, it calls
- *   FUN_000c66b0 and returns that value, ignoring param_2. Otherwise it returns param_2
- *   unchanged. The role of DAT_0003c58a and FUN_000c66b0 is not determinable from the given
+ *   ae_clamp_value_with_flags and returns that value, ignoring param_2. Otherwise it returns param_2
+ *   unchanged. The role of DAT_0003c58a and ae_clamp_value_with_flags is not determinable from the given
  *   information.
  * @end */
 uint32_t __attribute__((noinline, noipa)) ae_conditional_override_param2(uint32_t param_1,uint32_t param_2)
 
 {
   if (((BITS8(0x3c58a).b6 != 0)) || ((BITS8(0x3c58a).b7 != 0))) {
-    param_2 = FUN_000c66b0(param_1);
+    param_2 = ae_clamp_value_with_flags(param_1);
   }
   return param_2;
 }

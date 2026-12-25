@@ -434,7 +434,7 @@ void __attribute__((noinline, noipa)) process_pending_event_flags(void)
 
 {
   if ((BITS8(0x3c4d6).b0 == 0)) {
-    compute_state_flag_from_bits();
+    ae_compute_state_flag_from_bits();
     check_timer_state_flags();
     copy_dat_values_by_mode();
     update_status_flags();
@@ -479,10 +479,10 @@ void __attribute__((noinline, noipa)) process_pending_event_flags(void)
       IO8(0x3c041) = 0;
       IO8(0x3c453) = IO8(0x3c454);
       IO8(0x3c452) = IO8(0x3c454);
-      quantize_state_value();
-      map_index_to_level(IO8(0x3c454));
+      ae_quantize_state_value();
+      ae_map_index_to_level(IO8(0x3c454));
       IO8(0x3c44e) = IO8(0x3c450);
-      map_index_to_dat_0003c453(IO8(0x3c450));
+      ae_map_index_to_dat(IO8(0x3c450));
       IO8(0x3c452) = IO8(0x3c453);
     }
     if ((IO8(0x3c417) & 0x80) != 0) {
@@ -521,7 +521,7 @@ void __attribute__((noinline, noipa)) process_pending_event_flags(void)
     }
     if ((BITS8(0x3c41b).b6 != 0)) {
       IO8(0x3c468) = IO8(0x3c469);
-      compute_state_flag_from_bits();
+      ae_compute_state_flag_from_bits();
     }
     IO8(0x3c412) = 0;
     IO8(0x3c413) = 0;

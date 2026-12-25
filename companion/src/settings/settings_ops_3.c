@@ -118,11 +118,11 @@ void __attribute__((noinline, noipa)) dispatch_on_flag_zero_b(void)
     if (IO8(0x3c440) == 5) {
       IO16(0x3c562) = (ushort)IO8(0x3c564) + (ushort)IO8(0x3c565);
       IO8(0x3c564) = IO8(0x3c47e);
-      uVar1 = FUN_000c66b0((uint)IO8(0x3c47e));
+      uVar1 = ae_clamp_value_with_flags((uint)IO8(0x3c47e));
       IO8(0x3c565) = (byte)uVar1;
-      check_counter_delta_and_set_flag(1);
+      ae_check_counter_delta_and_set_flag(1);
       if (((BITS8(0x3c58a).b2 != 0)) || ((BITS8(0x3c58a).b3 != 0))) {
-        uVar2 = call_callee_with_fixed_args((uint)IO8(0x3c565));
+        uVar2 = ae_call_callee_with_fixed_args((uint)IO8(0x3c565));
         IO8(0x3c564) = (byte)uVar2;
         uVar2 = dispatch_on_flag_zero(uVar2 & 0xff);
         IO8(0x3c47e) = (byte)uVar2;
@@ -208,12 +208,12 @@ void __attribute__((noinline, noipa)) clear_flag_bits_if_condition_met_b(void)
     else if (IO8(0x3c440) == '\x04') {
       IO16(0x3c562) = (ushort)IO8(0x3c564) + (ushort)IO8(0x3c565);
       IO8(0x3c565) = IO8(0x3c481);
-      uVar1 = call_callee_with_fixed_args(uVar2 & 0xff);
+      uVar1 = ae_call_callee_with_fixed_args(uVar2 & 0xff);
       IO8(0x3c564) = (byte)uVar1;
-      update_status_flag_bits_000c6958();
-      check_counter_delta_and_set_flag(2);
+      ae_update_status_flag_bits_c();
+      ae_check_counter_delta_and_set_flag(2);
       if (((BITS8(0x3c58a).b6 != 0)) || ((BITS8(0x3c58a).b7 != 0))) {
-        uVar2 = FUN_000c66b0((uint)IO8(0x3c564));
+        uVar2 = ae_clamp_value_with_flags((uint)IO8(0x3c564));
         IO8(0x3c565) = (byte)uVar2;
         uVar2 = dispatch_based_on_flag(uVar2 & 0xff);
         IO8(0x3c481) = (byte)uVar2;
@@ -288,8 +288,8 @@ void __attribute__((noinline, noipa)) clear_flag_bits_if_condition_met(void)
  *   several status bytes (DAT_0003c4d7, DAT_0003c4df, DAT_0003c4d6, DAT_0003c491,
  *   DAT_0003c48b) based on the ae_values of other status registers. It calls
  *   compute_state_and_update_flags and four other functions
- *   (select_table_by_masked_index_000c6d7a, select_table_entry_by_mask,
- *   select_table_by_masked_index_000c6d4a, select_indexed_value) at the end.
+ *   (ae_select_table_by_masked_index_b, ae_select_table_entry_by_mask,
+ *   ae_select_table_by_masked_index_a, ae_select_indexed_value) at the end.
  * @end */
 void __attribute__((noinline, noipa)) update_status_flags_1(void)
 
@@ -338,10 +338,10 @@ void __attribute__((noinline, noipa)) update_status_flags_1(void)
   else {
     BITS8(0x3c491).b0 = 1;
   }
-  select_table_by_masked_index_000c6d7a();
-  select_table_entry_by_mask();
-  select_table_by_masked_index_000c6d4a();
-  select_indexed_value();
+  ae_select_table_by_masked_index_b();
+  ae_select_table_entry_by_mask();
+  ae_select_table_by_masked_index_a();
+  ae_select_indexed_value();
   return;
 }
 

@@ -909,11 +909,11 @@ void __attribute__((noinline, noipa)) ae_update_pair_from_flagged_source(void)
  *   DAT_0003c565 and DAT_0003c564.
  * summary:
  *   The function branches on DAT_0003c004 and DAT_0003c57a. In the main path, it calls
- *   clamp_value_and_set_flags_000c6682 and clamp_value_and_set_flags_000c66c8 to derive a
+ *   ae_clamp_value_and_set_flags_a and ae_clamp_value_and_set_flags_b to derive a
  *   base value, then adjusts it using ae_update_mode_indexed_state,
  *   ae_compute_clamped_offset_low, and DAT_000f9de4, clamping the result to non-negative.
  *   It further adjusts the offset via ae_clamp_value_to_range and
- *   clamp_value_and_set_flags_000c6682, applying bounds checks against DAT_0003c562 and
+ *   ae_clamp_value_and_set_flags_a, applying bounds checks against DAT_0003c562 and
  *   DAT_0003c577. Finally, it writes the computed offset to DAT_0003c565 and a size/offset
  *   value to DAT_0003c564, with special handling for specific states in DAT_0003c440 and
  *   DAT_0003c3be.
@@ -928,8 +928,8 @@ void __attribute__((noinline, noipa)) ae_compute_and_store_offset_pair(void)
   ushort uVar5;
   
   if (((BITS8(0x3c004).b1 == 0)) || (IO16(0x3c57a) == 0)) {
-    iVar2 = clamp_value_and_set_flags_000c6682(IO8(0x3c572),IO8(0x3c570),IO8(0x3c571));
-    uVar3 = clamp_value_and_set_flags_000c66c8(iVar2,IO8(0x3c572),IO8(0x3c573));
+    iVar2 = ae_clamp_value_and_set_flags_a(IO8(0x3c572),IO8(0x3c570),IO8(0x3c571));
+    uVar3 = ae_clamp_value_and_set_flags_b(iVar2,IO8(0x3c572),IO8(0x3c573));
     if (((BITS8(0x3c193).b0 != 0)) && (((BITS8(0x3c58b).b1 != 0) && ((IO8(0x3c127) & 8) != 0)))) {
       if ((BITS8(0x3c101).b5 == 0)) {
         iVar2 = ae_update_mode_indexed_state();
@@ -949,7 +949,7 @@ void __attribute__((noinline, noipa)) ae_compute_and_store_offset_pair(void)
         iVar2 = 0;
       }
       uVar3 = ae_clamp_value_to_range(uVar3 + iVar2);
-      iVar2 = clamp_value_and_set_flags_000c6682(uVar3,IO8(0x3c570),IO8(0x3c571));
+      iVar2 = ae_clamp_value_and_set_flags_a(uVar3,IO8(0x3c570),IO8(0x3c571));
       if ((BITS8(0x3c589).b0 == 0)) {
         if (IO8(0x3c56a) < 0x69) {
           iVar4 = uVar3 + iVar2 + -0x10;
@@ -980,13 +980,13 @@ void __attribute__((noinline, noipa)) ae_compute_and_store_offset_pair(void)
     if (((IO8(0x3c440) == '\x06') && ((IO8(0x3c3be) == '\x01' || (IO8(0x3c3be) == '\x02')))) ||
        ((IO8(0x3c440) == '\0' && ((IO8(0x3c3bd) == '\x01' || (IO8(0x3c3bd) == '\x02')))))) {
       IO16(0x3c562) = uVar5 + (short)uVar3;
-      compute_and_store_two_byte_result();
+      ae_compute_and_store_two_byte_result();
       IO16(0x3c562) = uVar1;
     }
   }
   else {
     IO8(0x3c565) = ae_compute_and_check_range();
-    IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c565),IO8(0x3c570),IO8(0x3c571));
+    IO8(0x3c564) = ae_clamp_value_and_set_flags_a(IO8(0x3c565),IO8(0x3c570),IO8(0x3c571));
     if (((IO8(0x3c127) & 8) == 0) && (((IO8(0x3c127) & 4) == 0 || ((BITS8(0x3c589).b5 == 0))))) {
       IO8(0x3c564) = IO8(0x3c571);
     }

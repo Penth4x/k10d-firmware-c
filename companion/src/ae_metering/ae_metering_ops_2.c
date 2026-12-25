@@ -427,7 +427,7 @@ int __attribute__((noinline, noipa)) ae_clamp_offset_with_alignment(int param_1,
  *   Computes a value from a 16-bit source and stores the result of a helper call into
  *   DAT_0003c574.
  * summary:
- *   Selects a 16-bit value from DAT_0003c565 or compute_signed_offset_value_000c66f6(1)
+ *   Selects a 16-bit value from DAT_0003c565 or ae_compute_signed_offset_value_b(1)
  *   based on bit 0 of DAT_0003c129. It then calls clamp_value_to_range_000d9ac0 with an
  *   arithmetic expression involving the selected value, DAT_0003c562, and DAT_0003c564, and
  *   stores the result in DAT_0003c574. The specific roles of the data globals and helper
@@ -442,7 +442,7 @@ void __attribute__((noinline, noipa)) ae_compute_and_store_offset_value(void)
     uVar1 = (ushort)IO8(0x3c565);
   }
   else {
-    uVar1 = compute_signed_offset_value_000c66f6(1);
+    uVar1 = ae_compute_signed_offset_value_b(1);
   }
   IO8(0x3c574) = afs_clamp_value_to_range((int)(short)(((uVar1 + 0x40) - IO16(0x3c562)) + (ushort)IO8(0x3c564)),
                               0,0x80);
@@ -1131,7 +1131,7 @@ void __attribute__((noinline, noipa)) ae_update_clamped_value_and_flags(void)
  *   Computes a clamped value from param_1 and a global offset, returning a result in [0,
  *   0x80].
  * summary:
- *   Optionally adjusts param_2 via compute_signed_offset_value_000c66f6 if bit 0 of
+ *   Optionally adjusts param_2 via ae_compute_signed_offset_value_b if bit 0 of
  *   DAT_0003c129 is set. Computes (0x40 - param_1 + _DAT_0003c562 - param_2), then clamps
  *   the result: if below 0x81 it becomes 0x80 - value, otherwise 0; finally caps at 0x80.
  *   Returns the clamped value in r4.
@@ -1140,7 +1140,7 @@ int __attribute__((noinline, noipa)) ae_clamp_offset_to_range(int param_1,int pa
 
 {
   if ((BITS8(0x3c129).b0 != 0)) {
-    param_2 = compute_signed_offset_value_000c66f6(1);
+    param_2 = ae_compute_signed_offset_value_b(1);
   }
   param_2 = ((0x40 - param_1) + (uint)IO16(0x3c562)) - param_2;
   if (param_2 < 0x81) {

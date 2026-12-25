@@ -298,7 +298,7 @@ uint32_t pa_set_3c020_b5(void)
   }
   afs_read_ps_and_dispatch_on_flag();
   call_subroutine_with_arg_9();
-  initialize_status_flags_000c8950();
+  ae_initialize_status_flags();
   cc_check_and_run_state_transitions();
   if (((BITS8(0x3c00b).b6 == 0)) && ((IO8(0x3c02f) & 1) == 0)) {
     pa_set_3c32c_b1_2();

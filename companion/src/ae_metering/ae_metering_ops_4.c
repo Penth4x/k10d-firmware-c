@@ -15,7 +15,7 @@
  *   Stores two computed ae_values into adjacent globals based on a flag and a pointer check.
  * summary:
  *   Calls ae_clamp_value_to_max with DAT_0003c47d and stores the result in DAT_0003c564. Then,
- *   if bit 1 of DAT_0003c004 is clear or DAT_0003c57a is zero, it calls FUN_000c66b0 with
+ *   if bit 1 of DAT_0003c004 is clear or DAT_0003c57a is zero, it calls ae_clamp_value_with_flags with
  *   the first result; otherwise, it calls ae_compute_and_check_range. The second result is
  *   stored in DAT_0003c565. No specific subsystem or hardware role is evident from the
  *   code.
@@ -27,7 +27,7 @@ void __attribute__((noinline, noipa)) ae_compute_two_derived_values_a(void)
   
   IO8(0x3c564) = ae_clamp_value_to_max(IO8(0x3c47d));
   if (((BITS8(0x3c004).b1 == 0)) || (IO16(0x3c57a) == 0)) {
-    uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
+    uVar1 = ae_clamp_value_with_flags((uint)IO8(0x3c564));
     IO8(0x3c565) = (signed char)uVar1;
   }
   else {
@@ -43,7 +43,7 @@ void __attribute__((noinline, noipa)) ae_compute_two_derived_values_a(void)
  * summary:
  *   Calls ae_clamp_value_to_max with DAT_0003c47d and stores the result in DAT_0003c564. Then,
  *   based on bit 1 of DAT_0003c004 and the value of _DAT_0003c57a, it calls either
- *   FUN_000c66b0 (passing the first result) or ae_compute_and_check_range, storing the outcome
+ *   ae_clamp_value_with_flags (passing the first result) or ae_compute_and_check_range, storing the outcome
  *   in DAT_0003c565. No other side effects are visible.
  * @end */
 void __attribute__((noinline, noipa)) ae_compute_two_derived_values_b(void)
@@ -53,7 +53,7 @@ void __attribute__((noinline, noipa)) ae_compute_two_derived_values_b(void)
   
   IO8(0x3c564) = ae_clamp_value_to_max(IO8(0x3c47d));
   if (((BITS8(0x3c004).b1 == 0)) || (IO16(0x3c57a) == 0)) {
-    uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
+    uVar1 = ae_clamp_value_with_flags((uint)IO8(0x3c564));
     IO8(0x3c565) = (signed char)uVar1;
   }
   else {
@@ -70,7 +70,7 @@ void __attribute__((noinline, noipa)) ae_compute_two_derived_values_b(void)
  * summary:
  *   The function unconditionally assigns DAT_0003c480 to DAT_0003c565 and DAT_0003c571 to
  *   DAT_0003c564. If bit 3 of DAT_0003c127 is set, it calls
- *   clamp_value_and_set_flags_000c6682 with three arguments and overwrites DAT_0003c564
+ *   ae_clamp_value_and_set_flags_a with three arguments and overwrites DAT_0003c564
  *   with the return value. The specific roles of the data globals and the callee are not
  *   determinable from the provided context.
  * @end */
@@ -80,7 +80,7 @@ void __attribute__((noinline, noipa)) ae_copy_or_compute_state_word(void)
   IO8(0x3c565) = IO8(0x3c480);
   IO8(0x3c564) = IO8(0x3c571);
   if ((BITS8(0x3c127).b3 != 0)) {
-    IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c480),IO8(0x3c570),IO8(0x3c571));
+    IO8(0x3c564) = ae_clamp_value_and_set_flags_a(IO8(0x3c480),IO8(0x3c570),IO8(0x3c571));
   }
   return;
 }
@@ -92,7 +92,7 @@ void __attribute__((noinline, noipa)) ae_copy_or_compute_state_word(void)
  *   call.
  * summary:
  *   Writes DAT_0003c480 to DAT_0003c565 and DAT_0003c571 to DAT_0003c564. If bit 3 of
- *   DAT_0003c127 is set, it calls clamp_value_and_set_flags_000c6682 with DAT_0003c480,
+ *   DAT_0003c127 is set, it calls ae_clamp_value_and_set_flags_a with DAT_0003c480,
  *   DAT_0003c570, and DAT_0003c571, storing the result into DAT_0003c564. No MMIO or known
  *   subsystem primitives are touched.
  * @end */
@@ -102,7 +102,7 @@ void __attribute__((noinline, noipa)) ae_copy_two_globals_conditionally(void)
   IO8(0x3c565) = IO8(0x3c480);
   IO8(0x3c564) = IO8(0x3c571);
   if ((BITS8(0x3c127).b3 != 0)) {
-    IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c480),IO8(0x3c570),IO8(0x3c571));
+    IO8(0x3c564) = ae_clamp_value_and_set_flags_a(IO8(0x3c480),IO8(0x3c570),IO8(0x3c571));
   }
   return;
 }
@@ -114,8 +114,8 @@ void __attribute__((noinline, noipa)) ae_copy_two_globals_conditionally(void)
  *   DAT_0003c127 is set.
  * summary:
  *   Unconditionally assigns DAT_0003c571 to DAT_0003c564. If bit 3 of DAT_0003c127 is set,
- *   it calls compute_signed_offset_value_000c66f6(1) and then
- *   clamp_value_and_set_flags_000c6682 with that result plus DAT_0003c570 and DAT_0003c571,
+ *   it calls ae_compute_signed_offset_value_b(1) and then
+ *   ae_clamp_value_and_set_flags_a with that result plus DAT_0003c570 and DAT_0003c571,
  *   storing the final value into DAT_0003c564. No MMIO or known kernel primitives are
  *   touched; the role of the DAT globals is not revealed by this code.
  * @end */
@@ -126,8 +126,8 @@ void __attribute__((noinline, noipa)) ae_update_dat(void)
   
   IO8(0x3c564) = IO8(0x3c571);
   if ((BITS8(0x3c127).b3 != 0)) {
-    uVar1 = compute_signed_offset_value_000c66f6(1);
-    IO8(0x3c564) = clamp_value_and_set_flags_000c6682(uVar1,IO8(0x3c570),IO8(0x3c571));
+    uVar1 = ae_compute_signed_offset_value_b(1);
+    IO8(0x3c564) = ae_clamp_value_and_set_flags_a(uVar1,IO8(0x3c570),IO8(0x3c571));
   }
   return;
 }
@@ -197,7 +197,7 @@ void __attribute__((noinline, noipa)) ae_update_pair_from_flagged_source_b(void)
  *   The function checks bit 5 of DAT_0003c4d0 to choose between DAT_0003c47d and
  *   DAT_0003c496 as an argument to ae_clamp_value_to_max, storing the return value in
  *   DAT_0003c564. It then checks bit 3 of DAT_0003c4d2; if set, it calls
- *   compute_signed_offset_value_000c66f6(0) and update_state_pointer, and clears bit 3 of
+ *   ae_compute_signed_offset_value_b(0) and ae_update_state_pointer, and clears bit 3 of
  *   DAT_0003c4d2. The specific roles of the callees and data globals are unknown.
  * @end */
 void __attribute__((noinline, noipa)) ae_select_and_store_value(void)
@@ -210,8 +210,8 @@ void __attribute__((noinline, noipa)) ae_select_and_store_value(void)
     IO8(0x3c564) = ae_clamp_value_to_max(IO8(0x3c496));
   }
   if ((IO8(0x3c4d2) & 8) != 0) {
-    IO8(0x3c564) = compute_signed_offset_value_000c66f6(0);
-    update_state_pointer();
+    IO8(0x3c564) = ae_compute_signed_offset_value_b(0);
+    ae_update_state_pointer();
     IO8(0x3c4d2) = IO8(0x3c4d2) & 0xf7;
   }
   return;
@@ -223,10 +223,10 @@ void __attribute__((noinline, noipa)) ae_select_and_store_value(void)
  *   Routes execution to different handler functions based on the value of a state variable.
  * summary:
  *   The function checks the value of DAT_0003c3ba and a flag in DAT_0003c4df to determine
- *   which code path to take. It calls one of several unverified functions (FUN_000c66b0,
- *   ae_compute_and_check_range, update_byte_from_two_callees,
- *   clamp_value_and_set_flags_000c6682, update_state_pointer,
- *   ae_compute_and_store_offset_pair, FUN_000c64ce) depending on the state. It also updates
+ *   which code path to take. It calls one of several unverified functions (ae_clamp_value_with_flags,
+ *   ae_compute_and_check_range, ae_update_byte_from_two_callees,
+ *   ae_clamp_value_and_set_flags_a, ae_update_state_pointer,
+ *   ae_compute_and_store_offset_pair, ae_add_offset_by_mode_and_store) depending on the state. It also updates
  *   DAT_0003c564 and DAT_0003c565 with ae_values from other globals or function returns.
  * @end */
 void __attribute__((noinline, noipa)) ae_dispatch_state_transition_low(void)
@@ -236,24 +236,24 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_transition_low(void)
   
   if ((IO8(0x3c3ba) == '\x02') || ((BITS8(0x3c4df).b3 != 0))) {
     if (((BITS8(0x3c004).b1 == 0)) || (IO16(0x3c57a) == 0)) {
-      uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
+      uVar1 = ae_clamp_value_with_flags((uint)IO8(0x3c564));
       IO8(0x3c565) = (undefined1)uVar1;
     }
     else {
       IO8(0x3c565) = ae_compute_and_check_range();
     }
-    update_byte_from_two_callees();
+    ae_update_byte_from_two_callees();
   }
   else if (IO8(0x3c3ba) == '\x01') {
     IO8(0x3c564) = IO8(0x3c571);
     if ((BITS8(0x3c127).b3 != 0)) {
-      IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c565),IO8(0x3c570),IO8(0x3c571));
+      IO8(0x3c564) = ae_clamp_value_and_set_flags_a(IO8(0x3c565),IO8(0x3c570),IO8(0x3c571));
     }
-    update_state_pointer();
+    ae_update_state_pointer();
   }
   else {
     ae_compute_and_store_offset_pair();
-    FUN_000c64ce();
+    ae_add_offset_by_mode_and_store();
   }
   return;
 }
@@ -266,10 +266,10 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_transition_low(void)
  * summary:
  *   The function branches on bits 1 and 2 of DAT_0003c4df. It performs comparisons between
  *   ae_values stored in DAT_0003c576, DAT_0003c577, and DAT_0003c571, and calls
- *   clamp_value_and_set_flags_000c6682 with a constant 0x1c, suggesting a clamp or limit
+ *   ae_clamp_value_and_set_flags_a with a constant 0x1c, suggesting a clamp or limit
  *   operation. It updates several state variables (DAT_0003c564, DAT_0003c565,
- *   DAT_0003c47d, DAT_0003c480) and calls update_byte_from_two_callees or
- *   update_state_pointer at the end of each branch.
+ *   DAT_0003c47d, DAT_0003c480) and calls ae_update_byte_from_two_callees or
+ *   ae_update_state_pointer at the end of each branch.
  * @end */
 void __attribute__((noinline, noipa)) ae_update_range_clamp_state(void)
 
@@ -283,38 +283,38 @@ void __attribute__((noinline, noipa)) ae_update_range_clamp_state(void)
       IO8(0x3c565) = IO8(0x3c480);
       if ((IO8(0x3c576) < IO8(0x3c480)) && (IO8(0x3c480) < IO8(0x3c577))) {
         if ((IO8(0x3c564) <= IO8(0x3c571)) || (0x1b < IO8(0x3c564))) {
-          uVar2 = FUN_000c66b0((uint)IO8(0x3c564));
+          uVar2 = ae_clamp_value_with_flags((uint)IO8(0x3c564));
           IO8(0x3c565) = (byte)uVar2;
-          check_counter_delta_and_set_flags(1);
-          update_byte_from_two_callees();
+          ae_check_counter_delta_and_set_flags(1);
+          ae_update_byte_from_two_callees();
         }
       }
       else {
-        uVar1 = call_callee_with_fixed_args((uint)IO8(0x3c480));
+        uVar1 = ae_call_callee_with_fixed_args((uint)IO8(0x3c480));
         IO8(0x3c564) = (signed char)uVar1;
         IO8(0x3c564) = ae_clamp_value_to_max(uVar1 & 0xff);
-        check_counter_delta_and_set_flags(2);
-        update_state_pointer();
+        ae_check_counter_delta_and_set_flags(2);
+        ae_update_state_pointer();
       }
     }
     else {
       IO8(0x3c564) = IO8(0x3c571);
       if ((BITS8(0x3c127).b3 != 0)) {
-        IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c565),0x1c,IO8(0x3c571));
+        IO8(0x3c564) = ae_clamp_value_and_set_flags_a(IO8(0x3c565),0x1c,IO8(0x3c571));
       }
-      uVar2 = FUN_000c66b0((uint)IO8(0x3c564));
+      uVar2 = ae_clamp_value_with_flags((uint)IO8(0x3c564));
       IO8(0x3c480) = (byte)uVar2;
       IO8(0x3c481) = IO8(0x3c480);
       IO8(0x3c565) = IO8(0x3c480);
-      update_state_pointer();
+      ae_update_state_pointer();
     }
   }
   else {
     if (((BITS8(0x3c004).b1 == 0)) || (IO16(0x3c57a) == 0)) {
-      uVar1 = FUN_000c66b0((uint)IO8(0x3c564));
+      uVar1 = ae_clamp_value_with_flags((uint)IO8(0x3c564));
       IO8(0x3c565) = (byte)uVar1;
       if (((uint)IO8(0x3c577) <= (uVar1 & 0xff)) || ((uVar1 & 0xff) <= (uint)IO8(0x3c576))) {
-        IO8(0x3c47d) = clamp_value_and_set_flags_000c6682(uVar1 & 0xff,0x1c,IO8(0x3c571));
+        IO8(0x3c47d) = ae_clamp_value_and_set_flags_a(uVar1 & 0xff,0x1c,IO8(0x3c571));
         IO8(0x3c47e) = IO8(0x3c47d);
         IO8(0x3c564) = IO8(0x3c47d);
       }
@@ -322,7 +322,7 @@ void __attribute__((noinline, noipa)) ae_update_range_clamp_state(void)
     else {
       IO8(0x3c565) = ae_compute_and_check_range();
     }
-    update_byte_from_two_callees();
+    ae_update_byte_from_two_callees();
   }
   return;
 }
@@ -1742,7 +1742,7 @@ void __attribute__((noinline, noipa)) ae_process_camera_state_flags(void)
   ae_compute_signed_byte_state();
   ae_update_flag_bits_0x20_and();
   ae_assemble_and_dispatch_status();
-  initialize_status_flags_000c8950();
+  ae_initialize_status_flags();
   IO8(0x3c57f) = IO8(0x3c566);
   if (((BITS8(0x3c589).b0 != 0)) &&
      (((IO8(0x3c492) == '\v' || (IO8(0x3c492) == '\f')) ||

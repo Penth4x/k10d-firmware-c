@@ -19,7 +19,7 @@ companion_handler const TBL_000f9ba4[23] = {
 
 /* stock 0xfa130, 2 entries */
 companion_handler const TBL_000fa130[2] = {
-  (companion_handler)FUN_000c75e2, (companion_handler)FUN_000c75fa,
+  (companion_handler)ae_toggle_bit0_of_0x3c4dd, (companion_handler)ae_toggle_bit1_of_0x3c4dd,
 };
 
 /* stock 0xfa200, 62 entries */

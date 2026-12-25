@@ -589,12 +589,12 @@ void __attribute__((noinline, noipa)) cc_update_camera_state_flags(void)
           IO8(0x3c041) = 0;
         }
         if ((IO8(0x3c4d6) & 2) == 0) {
-          reset_status_flags();
+          ae_reset_status_flags();
         }
         else {
-          reset_status_flags_and_call_initializers();
+          ae_reset_status_flags_and_call_initializers();
         }
-        update_status_flag_bits_000c737c();
+        ae_update_status_flag_bits_e();
         if ((((IO8(0x3c4db) & 0x40) != 0) && ((BITS8(0x3c394).b4 == 0))) &&
            (IO8(0x3c3cf) == '\x02')) {
           if ((IO8(0x3c46d) == '\x05') || (IO8(0x3c46d) == '\x06')) {
@@ -604,7 +604,7 @@ void __attribute__((noinline, noipa)) cc_update_camera_state_flags(void)
             IO8(0x3c4db) = IO8(0x3c4db) & 0x7f;
           }
         }
-        copy_and_update_flag_bytes();
+        ae_copy_and_update_flag_bytes();
       }
     }
     else {
@@ -626,7 +626,7 @@ void __attribute__((noinline, noipa)) cc_update_camera_state_flags(void)
  *   The function clears specific bits in several DAT globals if DAT_0003c022 is low. It
  *   then branches on DAT_0003c02f and DAT_0003c4d0 to execute different sequences of
  *   callees. It performs complex bit-manipulation on DAT_0003c4d4 and DAT_0003c4db, and
- *   conditionally calls update_state_flags_000c6dd0 or FUN_000c7526. The specific subsystem
+ *   conditionally calls ae_update_state_flags_a or ae_increment_counter_and_toggle_flags. The specific subsystem
  *   is not identifiable from the provided context.
  * @end */
 void __attribute__((noinline, noipa)) cc_update_flag_bits_and_dispatch(void)
@@ -669,11 +669,11 @@ void __attribute__((noinline, noipa)) cc_update_flag_bits_and_dispatch(void)
         update_status_flags_1();
         if ((BITS8(0x3c4d6).b3 == 0)) {
           if (((BITS8(0x3c393).b4 == 0)) && ((BITS8(0x3c391).b5 == 0))) {
-            update_state_flags_000c6dd0();
+            ae_update_state_flags_a();
           }
         }
         else {
-          FUN_000c7526();
+          ae_increment_counter_and_toggle_flags();
         }
         IO8(0x3c4a4) = 1;
       }
@@ -681,8 +681,8 @@ void __attribute__((noinline, noipa)) cc_update_flag_bits_and_dispatch(void)
         if ((BITS8(0x3c4d3).b3 == 0)) {
           IO8(0x3c4a4) = IO8(0x3c3bb);
         }
-        update_flag_based_on_state_000c72ac();
-        toggle_bit7_and_count();
+        ae_update_flag_based_on_state_b();
+        ae_toggle_bit7_and_count();
         bVar1 = IO8(0x3c4d4) & 0x9f;
         IO8(0x3c4d4) = bVar1;
         if (((((BITS8(0x3c129).b0 != 0)) && ((BITS8(0x3c127).b0 == 0))) &&
@@ -690,19 +690,19 @@ void __attribute__((noinline, noipa)) cc_update_flag_bits_and_dispatch(void)
           IO8(0x3c4d4) = bVar1 | 0x60;
         }
         if ((IO8(0x3c4d4) & 0x40) == 0) {
-          process_key_event_flags();
+          ae_process_key_event_flags();
           update_status_flags_1();
           if ((BITS8(0x3c393).b4 == 0)) {
-            dispatch_state_transition_000c762a();
-            dispatch_state_transition_000c78d2();
-            update_status_flag_bits_000c7240();
-            update_state_flags_000c70da();
+            ae_dispatch_state_transition_c();
+            ae_dispatch_state_transition_d();
+            ae_update_status_flag_bits_d();
+            ae_update_state_flags_b();
           }
         }
         else {
           update_status_flags_1();
           if ((BITS8(0x3c393).b4 == 0)) {
-            update_status_flag_bits_000c7240();
+            ae_update_status_flag_bits_d();
           }
           IO8(0x3c4d1) = IO8(0x3c4d1) & 0x83;
           BITS8(0x3c4d0).b3 = 0;
@@ -736,13 +736,13 @@ void __attribute__((noinline, noipa)) cc_update_flag_bits_and_dispatch(void)
         }
         if ((BITS8(0x3c4d6).b3 == 0)) {
           if (((BITS8(0x3c393).b4 == 0)) && ((BITS8(0x3c391).b5 == 0))) {
-            update_state_flags_000c6dd0();
+            ae_update_state_flags_a();
           }
         }
         else {
-          FUN_000c7526();
+          ae_increment_counter_and_toggle_flags();
         }
-        update_flag_bit_from_state_000c7488();
+        ae_update_flag_bit_from_state();
       }
     }
     else {
