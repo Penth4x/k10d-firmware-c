@@ -1,3 +1,14 @@
+/* power_asic_misc.c - Consolidated from 1 single-function .c files in companion/src/999_unassigned/.
+ * VA range: 0x000e4680..0x000e4680. Factual/hardware-grounded names only.
+ * @k10d anchors keep original Ghidra symbol (provenance anchor per Rule 2).
+ * Consolidated W3-S5c2. */
+
+#include "frv_intrinsics.h"
+#include "globals.h"
+#include "funcs.h"
+#include "bits8.h"
+#include "mb91f362_io.h"
+
 /* @k10d run_camera_state_loop_000e4680 @ 0x000e4680
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
@@ -13,14 +24,7 @@
  *   0 or 1) if specific exit conditions are met via wait_for_status_bit_7 or
  *   pa_fn_0e65e0, clearing the flag in DAT_0003c020 before returning.
  * @end */
-#include "frv_intrinsics.h"
-#include "globals.h"
-#include "funcs.h"
-#include "bits8.h"
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint16_t run_camera_state_loop_000e4680(void)
+uint16_t __attribute__((noinline, noipa)) pa_run_state_loop(void)
 
 {
   byte bVar1;

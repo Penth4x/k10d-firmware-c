@@ -1047,7 +1047,7 @@ void __attribute__((noinline, noipa)) afs_select_entry_and_apply(int param_1)
  *   The function saves the current value of DAT_00000420, sets it to 6, and then executes
  *   one of two main branches depending on bit 0 of DAT_0003c022. Each branch clears
  *   specific bits in DAT_0003c023 and calls various subroutines (e.g.,
- *   update_status_flags_000e0010, lens_read_bytes_if_enabled, dispatch_key_event) based on the
+ *   lens_update_status_flags, lens_read_bytes_if_enabled, dispatch_key_event) based on the
  *   state of DAT_0003c126 and other flags. It restores DAT_00000420 from the saved value
  *   before returning.
  * @end */
@@ -1061,7 +1061,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_state_transition_3(void)
   IO8(0x420) = 6;
   if ((BITS8(0x3c022).b0 == 0)) {
     BITS8(0x3c023).b4 = 0;
-    iVar2 = update_status_flags_000e0010();
+    iVar2 = lens_update_status_flags();
     if (((iVar2 != 0) || (IO16(0x3c126) == 4)) ||
        ((IO16(0x3c126) == 2 || ((IO16(0x3c126) == 0 || ((IO8(0x3c123) & 7) != 0)))))) {
       if (((BITS8(0x3f505).b6 != 0)) && (bVar1 = IO8(0x484), (bVar1 & 3) != 2)) {

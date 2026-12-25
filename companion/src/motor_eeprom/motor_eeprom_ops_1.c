@@ -182,7 +182,7 @@ uint32_t poll_status_bit_and_loop(void)
         bVar1 = IO8(0x1);
         while ((bVar1 & 2) == 0) {
           IO8(0x3f3e1) = IO8(0x3f3e1) | 0x80;
-          run_state_machine_sequence();
+          me_run_state_machine_sequence();
           IO8(0x3f3e1) = IO8(0x3f3e1) & 0x7f;
           cc_wait_for_mode_flag_and_toggle(0x1e);
           bVar1 = IO8(0x1);

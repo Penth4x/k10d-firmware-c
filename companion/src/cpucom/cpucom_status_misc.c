@@ -745,7 +745,7 @@ void __attribute__((noinline, noipa)) cc_afs_step_position_clear_state(void)
   ushort uVar4;
   
   afs_set_bit_1_and_5_in_three_flags();
-  uVar2 = read_halfword_from_table(0);
+  uVar2 = set_read_halfword_from_table(0);
   uVar4 = 0;
   if (IO16(0x3c8c4) != 0) {
     do {

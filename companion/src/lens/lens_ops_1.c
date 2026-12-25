@@ -39,7 +39,7 @@ void lens_clear_set_flag_403_b4(void)
  * summary:
  *   The function checks specific bits in two global byte variables (DAT_0003c126 and
  *   DAT_0003c127) to determine which of four code paths to execute. It calls different
- *   combinations of subroutines (lens_update_state_machine_flags, check_flag_and_dispatch,
+ *   combinations of subroutines (lens_update_state_machine_flags, lens_check_flag_and_dispatch,
  *   check_and_run_gated_sequence, lens_read_bytes_if_enabled, check_and_update_status_flags,
  *   check_bit_and_set_flag) depending on the flag states. The specific meaning of the flags
  *   and the roles of the callees are not determinable from the provided context.
@@ -53,7 +53,7 @@ void lens_dispatch_status_branch(void)
         lens_update_state_machine_flags();
       }
       else {
-        check_flag_and_dispatch();
+        lens_check_flag_and_dispatch();
         check_and_run_gated_sequence();
         lens_read_bytes_if_enabled(100,(volatile void *)&DAT_0003c119,2);
         lens_read_bytes_if_enabled(0x39,(volatile void *)&DAT_0003c115,4);
@@ -110,7 +110,7 @@ void lens_check_state_flags_and_clear_flag(void)
  *   The function checks a combination of bits in DAT_0003c127, DAT_0003c128, DAT_0003c023,
  *   and DAT_0003c12c. If the initial conditions are met and DAT_0003c12c bit 5 is set, it
  *   calls check_and_dispatch_state_flags. If that returns 1 and DAT_0003c123 bit 6 is
- *   clear, it calls dispatch_event_if_enabled_000e1470, lens_wait_status_bit_clear,
+ *   clear, it calls lens_dispatch_status_no_extra, lens_wait_status_bit_clear,
  *   and clear_bit2_and_bit7_flags, then sets bit 6 of DAT_0003c123. Otherwise, if
  *   DAT_0003c12c bit 5 is clear, it clears bit 6 of DAT_0003c123.
  * @end */
@@ -124,7 +124,7 @@ void lens_check_set_state_flag(void)
       IO8(0x3c123) = IO8(0x3c123) & 0xbf;
     }
     else if (((BITS8(0x3c123).b6 == 0)) && (iVar1 = check_and_dispatch_state_flags(), iVar1 == 1)) {
-      dispatch_event_if_enabled_000e1470(199);
+      lens_dispatch_status_no_extra(199);
       lens_wait_status_bit_clear();
       clear_bit2_and_bit7_flags();
       IO8(0x3c123) = IO8(0x3c123) | 0x40;
@@ -221,7 +221,7 @@ void lens_check_two_state_flags(void)
  *   The function evaluates multiple bit flags in global variables (DAT_0003c127,
  *   DAT_0003c128, etc.) to determine which of several handler functions
  *   (check_key_enabled_and_dispatch, lens_set_3c130_b4_2,
- *   dispatch_event_if_enabled_000e1470) should be called. It unconditionally calls
+ *   lens_dispatch_status_no_extra) should be called. It unconditionally calls
  *   lens_write_3c1ec and may call clear_bit2_and_bit7_flags or lens_wait_flag_clear_timeout
  *   depending on the results of the previous checks. The specific meaning of the flags and
  *   handlers is not determinable from the provided context.
@@ -251,7 +251,7 @@ void lens_dispatch_pending_status(void)
   }
   else if ((((BITS8(0x3c128).b7 != 0)) && ((BITS8(0x3c12c).b5 != 0))) &&
           (((BITS8(0x3c128).b3 != 0) && (iVar3 = check_and_dispatch_state_flags(), iVar3 == 1)))) {
-    dispatch_event_if_enabled_000e1470(0xc5);
+    lens_dispatch_status_no_extra(0xc5);
     bVar1 = true;
   }
   lens_write_3c1ec();
@@ -314,7 +314,7 @@ void lens_check_dispatch_state_flags(void)
   bVar1 = false;
   if (((((BITS8(0x3c127).b5 != 0)) && ((BITS8(0x3c128).b7 != 0))) &&
       ((BITS8(0x3c12c).b5 != 0))) && (iVar2 = check_and_dispatch_state_flags(), iVar2 == 1)) {
-    dispatch_event_if_enabled_000e155a(0x93,(uint32_t)&DAT_0003c13c,1);
+    lens_dispatch_status_iterate_array(0x93,(uint32_t)&DAT_0003c13c,1);
     bVar1 = true;
   }
   if (bVar1) {

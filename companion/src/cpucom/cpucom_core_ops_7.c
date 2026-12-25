@@ -1062,13 +1062,13 @@ void __attribute__((noinline, noipa)) cc_dispatch_on_state_variable(void)
     break;
   case 7:
     IO8(0x3c1ed) = IO8(0x3c1ed) | 0x20;
-    run_state_machine_sequence();
+    me_run_state_machine_sequence();
     IO8(0x3c1ed) = IO8(0x3c1ed) & 0xdf;
     break;
   case 8:
     IO8(0x3c1e6) = IO8(0x3c3f5);
     IO8(0x3c1ed) = IO8(0x3c1ed) | 0x40;
-    run_state_machine_sequence();
+    me_run_state_machine_sequence();
     IO8(0x3c1ed) = IO8(0x3c1ed) & 0xbf;
     me_read_3c00b_2();
     break;

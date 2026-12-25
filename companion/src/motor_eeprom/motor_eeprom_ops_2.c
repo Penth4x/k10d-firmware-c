@@ -255,7 +255,7 @@ void initialize_buffer_pair(void)
  * purpose:
  *   Reads a value, subtracts 6, and advances a 0-6 counter if a helper call succeeds.
  * summary:
- *   Calls clear_bits_in_ram_byte and stores the result minus 6 into DAT_0003c018. If the
+ *   Calls me_clear_bits_in_ram_byte and stores the result minus 6 into DAT_0003c018. If the
  *   value is less than 7, it writes two shifted constants (0x20 and 0x30) to DAT_0003c01a
  *   and DAT_0003c01c, then calls verify_two_byte_checksum with a masked shift of 0xfff. If
  *   verify_two_byte_checksum returns non-zero, the counter is incremented; otherwise it
@@ -268,7 +268,7 @@ byte advance_seven_state_counter(void)
   signed char cVar2;
   int iVar1;
   
-  cVar2 = clear_bits_in_ram_byte();
+  cVar2 = me_clear_bits_in_ram_byte();
   IO8(0x3c018) = cVar2 - 6;
   if (IO8(0x3c018) < 7) {
     IO16(0x3c01a) = (undefined2)(0x20 << (IO8(0x3c018) & 0xf));

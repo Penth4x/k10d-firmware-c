@@ -707,7 +707,7 @@ uint8_t __attribute__((noinline, noipa)) check_and_update_status_flags(void)
  * summary:
  *   The function first checks bits 0x20 and 0x40 in DAT_0003c126 and DAT_0003c143. If both
  *   are set, it calls FUN_000f3072, then enters a loop (max 3 iterations) that clears
- *   DAT_0003c122, sets bit 1 of bRam00000000, and calls wait_and_write_byte_000e0fec with
+ *   DAT_0003c122, sets bit 1 of bRam00000000, and calls lens_wait_and_write_byte with
  *   param_1 and param_2 to read key data. If DAT_0003c122 equals 0x08 (backspace), it calls
  *   configure_two_parameter_state and busy_wait_on_mode_flag, decrementing the retry
  *   counter; otherwise it exits the loop. Finally it calls clear_bit_and_set_flag and
@@ -743,8 +743,8 @@ signed char __attribute__((noinline, noipa)) poll_keypad_with_retry(byte param_1
         iVar4 = lens_poll_flags_and_return_state(5);
       }
       if (iVar4 == 0) {
-        wait_and_write_byte_000e0fec(param_1);
-        wait_and_write_byte_000e0fec(param_2);
+        lens_wait_and_write_byte(param_1);
+        lens_wait_and_write_byte(param_2);
         if ((param_1 & 0xf0) == 0x80) {
           iVar4 = lens_write_3c122_2(200);
         }
@@ -809,8 +809,8 @@ signed char __attribute__((noinline, noipa)) poll_input_and_fill_buffer(byte par
         iVar4 = lens_poll_flags_and_return_state(5);
       }
       if (iVar4 == 0) {
-        wait_and_write_byte_000e0fec((signed char)param_1);
-        wait_and_write_byte_000e0fec(param_2);
+        lens_wait_and_write_byte((signed char)param_1);
+        lens_wait_and_write_byte(param_2);
         bVar1 = IO8(0x0);
         IO8(0x0) = bVar1 | 8;
         if (uStack_28 == 0x80) {
@@ -853,7 +853,7 @@ signed char __attribute__((noinline, noipa)) poll_input_and_fill_buffer(byte par
  * summary:
  *   The function checks two status bits in DAT_0003c126 and DAT_0003c143 to determine if a
  *   communication channel is ready. If ready, it enters a retry loop (up to 3 attempts)
- *   where it sends param_1 and param_2 as a command pair via wait_and_write_byte_000e0fec,
+ *   where it sends param_1 and param_2 as a command pair via lens_wait_and_write_byte,
  *   then transmits the buffer pointed to by param_3 (length param_4) byte-by-byte via
  *   update_state_and_wait_flag. It handles specific command codes (0x80, 0xa9/0xa2) with
  *   different timing or follow-up calls. The function returns the value of DAT_0003c122,
@@ -890,8 +890,8 @@ signed char __attribute__((noinline, noipa)) send_two_byte_command_with_payload(
         iVar3 = lens_poll_flags_and_return_state(5);
       }
       if (iVar3 == 0) {
-        wait_and_write_byte_000e0fec(param_1 & 0xff);
-        wait_and_write_byte_000e0fec((signed char)param_2);
+        lens_wait_and_write_byte(param_1 & 0xff);
+        lens_wait_and_write_byte((signed char)param_2);
         bVar1 = IO8(0x0);
         IO8(0x0) = bVar1 & 0xf7;
         if (uStack_28 == 0x80) {
@@ -954,4 +954,21 @@ void __attribute__((noinline, noipa)) update_status_flags_and_counters_a(void)
   update_ram_byte_bits(0x1f);
   write_ram_config_bytes();
   return;
+}
+
+/* @k10d read_halfword_from_table @ 0x000f228c
+ * name: model (proposed by the local model from the decompile, confidence 0.95)
+ * purpose:
+ *   Returns the 16-bit value at an offset computed as param_1 * 2 + 0x3e000.
+ * summary:
+ *   The function takes an integer index, multiplies it by 2, adds the base offset 0x3e000,
+ *   and dereferences the resulting address as an undefined2 (16-bit) value. It performs no
+ *   other operations, has no callees, and does not modify any state. The base address
+ *   0x3e000 is not identified in the provided brief, so the specific data table or
+ *   structure being accessed is unknown.
+ * @end */
+uint16_t __attribute__((noinline, noipa)) set_read_halfword_from_table(int param_1)
+
+{
+  return *(undefined2 *)(param_1 * 2 + 0x3e000);
 }

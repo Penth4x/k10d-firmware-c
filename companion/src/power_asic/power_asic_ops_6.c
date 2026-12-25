@@ -1111,7 +1111,7 @@ void pa_set_2_b0(void)
     break;
   case 5:
     IO8(0x3c1ed) = IO8(0x3c1ed) | 0x20;
-    run_state_machine_sequence();
+    me_run_state_machine_sequence();
     IO8(0x3c1ed) = IO8(0x3c1ed) & 0xdf;
     break;
   case 6:
@@ -1119,7 +1119,7 @@ void pa_set_2_b0(void)
     poll_status_bit_sequence();
     IO8(0x3c1e6) = IO8(0x3c21f);
     IO8(0x3c1ed) = IO8(0x3c1ed) | 0x40;
-    run_state_machine_sequence();
+    me_run_state_machine_sequence();
     IO8(0x3c1ed) = IO8(0x3c1ed) & 0xbf;
     me_read_3c00b_2();
     break;

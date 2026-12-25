@@ -351,7 +351,7 @@ void check_flag_and_call_sub(void)
  *   checks several status bits in DAT_0003c030, DAT_0003c066, and DAT_0003c081. If a
  *   specific bit in DAT_0003c07e is set, it clears that bit and calls
  *   check_and_run_shutdown_sequence before calling process_state_transition_000e3fe0. The
- *   loop continues until run_camera_state_loop_000e4680 returns 1, after which bit 1 of
+ *   loop continues until pa_run_state_loop returns 1, after which bit 1 of
  *   DAT_0003c020 is cleared.
  * @end */
 void wait_for_state_flag_clear(void)
@@ -369,7 +369,7 @@ void wait_for_state_flag_clear(void)
       }
       pa_set_3c020_b3();
     }
-    iVar1 = run_camera_state_loop_000e4680();
+    iVar1 = pa_run_state_loop();
   } while (iVar1 != 1);
   IO8(0x3c020) = IO8(0x3c020) & 0xfd;
   return;

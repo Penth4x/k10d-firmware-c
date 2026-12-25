@@ -15,7 +15,7 @@
  * summary:
  *   The function sets bit 3 of bRam00000000 and clears bit 1 of DAT_00000003. It calls
  *   poll_flag_and_set_state(5); if the result is 0, it sets bit 4 of DAT_00000003, calls
- *   wait_and_write_byte_000e0fec(0xff) to store a value in param_1, and calls
+ *   lens_wait_and_write_byte(0xff) to store a value in param_1, and calls
  *   poll_flag_and_set_status(5). Finally, it increments DAT_0003c122 by 0x40 if non-zero
  *   and returns it.
  * @end */
@@ -32,7 +32,7 @@ signed char __attribute__((noipa)) increment_counter_and_flag(uint8_t *param_1)
   if (iVar2 == 0) {
     bVar1 = IO8(0x3);
     IO8(0x3) = bVar1 | 0x10;
-    uVar3 = wait_and_write_byte_000e0fec(0xff);
+    uVar3 = lens_wait_and_write_byte(0xff);
     *param_1 = uVar3;
     poll_flag_and_set_status(5);
   }
@@ -57,7 +57,7 @@ signed char __attribute__((noipa)) lens_set_0_b3_2(uint32_t param_1)
   if (iVar2 == 0) {
     bVar1 = IO8(0x3);
     IO8(0x3) = bVar1 | 0x10;
-    wait_and_write_byte_000e0fec(param_1);
+    lens_wait_and_write_byte(param_1);
     poll_flag_and_set_status(5);
   }
   if (IO8(0x3c122) != '\0') {
@@ -335,7 +335,7 @@ void __attribute__((noipa)) lens_read_3c219(void)
 void __attribute__((noipa)) lens_read_3c21e_1(void)
 {
   poll_status_bit_sequence();
-  dispatch_event_if_enabled_000e1470(IO16(0x3c21e));
+  lens_dispatch_status_no_extra(IO16(0x3c21e));
   check_key_enabled_and_dispatch(IO16(0x3c21e));
   return;
 }
@@ -392,7 +392,7 @@ void __attribute__((noipa)) lens_read_3c21e_2(void)
     *puVar4 = (signed char)IO16(0x3c21e);
     puVar4 = puVar4 + 1;
   }
-  dispatch_event_if_enabled_000e155a(sVar1,(uint32_t)&DAT_0003c13c,sVar2);
+  lens_dispatch_status_iterate_array(sVar1,(uint32_t)&DAT_0003c13c,sVar2);
   transmit_bytes_if_enabled(sVar1,(volatile void *)&DAT_0003c13c,sVar2);
   return;
 }
@@ -410,7 +410,7 @@ void __attribute__((noipa)) lens_write_3c13c_1(void)
   IO16(0x3c13c) = CONCAT11(IO8(0x3c13c),(signed char)IO16(0x3c21e));
   poll_status_bit_sequence();
   IO16(0x3c13c) = CONCAT11((signed char)IO16(0x3c21e),IO8(0x3c13d));
-  dispatch_event_if_enabled_000e15b0(uVar1,IO16(0x3c13c),(uint32_t)&DAT_0003c13e);
+  lens_dispatch_status_read_until_flag(uVar1,IO16(0x3c13c),(uint32_t)&DAT_0003c13e);
   send_two_byte_and_word_sequence(uVar1,IO16(0x3c13c),(int)&DAT_0003c13e);
   IO16(0x3c21e) = (ushort)IO8(0x3c13f);
   me_read_3c218();
@@ -436,7 +436,7 @@ void __attribute__((noipa)) lens_write_3c13c_2(void)
   IO8(0x3c13f) = (undefined1)IO16(0x3c21e);
   poll_status_bit_sequence();
   IO8(0x3c13e) = (undefined1)IO16(0x3c21e);
-  dispatch_event_if_enabled_000e160e(uVar1,IO16(0x3c13c),(uint32_t)&DAT_0003c13e);
+  lens_dispatch_status_iterate_and_array(uVar1,IO16(0x3c13c),(uint32_t)&DAT_0003c13e);
   send_two_bytes_if_flag_set(uVar1,IO16(0x3c13c),(volatile void *)&DAT_0003c13e);
   return;
 }

@@ -392,7 +392,7 @@ LAB_000e7186:
  *   with a 32000 wrap-around. It conditionally executes a loop of 97 iterations calling
  *   update_state_flags_and_status_byte and busy_wait_on_mode_flag, and branches to
  *   different handler functions (clear_bit1_of_dat_0003ce01, FUN_000d5ff0,
- *   run_state_machine_sequence) based on bit flags in DAT_0003c02f, DAT_0003c003, and
+ *   me_run_state_machine_sequence) based on bit flags in DAT_0003c02f, DAT_0003c003, and
  *   DAT_0003ce01. It returns a status code (0, 1, or 2) determined by the results of
  *   update_state_flags_and_dispatch and run_gated_state_loop.
  * @end */
@@ -475,7 +475,7 @@ int process_frame_timing_state(void)
         IO16(0x3c262) = (short)iVar4 * 4 + 100;
       }
       BITS8(0x3c02b).b4 = 1;
-      iVar4 = run_state_machine_sequence();
+      iVar4 = me_run_state_machine_sequence();
       IO8(0x3c02b) = IO8(0x3c02b) & 0xef;
       lens_clear_flag_and_call_handler();
     }

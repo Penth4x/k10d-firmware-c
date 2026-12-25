@@ -253,14 +253,14 @@ uint32_t lens_eeprom_read_status_reg(void)
   IO8(PORT0_DR) = port0 & ~PORT0_LENS_CS_BIT;
 
   /* Send SPI RDSR opcode */
-  wait_and_write_byte_000e0fec(SPI_EEPROM_RDSR);
+  lens_wait_and_write_byte(SPI_EEPROM_RDSR);
 
   /* Release P0.3 (CS inactive) */
   port0 = IO8(PORT0_DR);
   IO8(PORT0_DR) = port0 | PORT0_LENS_CS_BIT;
 
   /* Clock out status byte with 0xFF dummy */
-  status = wait_and_write_byte_000e0fec(0xff);
+  status = lens_wait_and_write_byte(0xff);
   configure_two_parameter_state(1, 0);
 
   /* Restore state */
@@ -292,7 +292,7 @@ void lens_eeprom_write_enable(void)
   IO8(PORT0_DR) = port0 & ~PORT0_LENS_CS_BIT;
 
   /* Send SPI WREN opcode */
-  wait_and_write_byte_000e0fec(SPI_EEPROM_WREN);
+  lens_wait_and_write_byte(SPI_EEPROM_WREN);
   configure_two_parameter_state(1, 0);
 
   /* Restore state */
@@ -324,8 +324,8 @@ void lens_eeprom_query_cap(void)
   IO8(PORT0_DR) = port0 | PORT0_LENS_CS_BIT;
 
   /* Read 2 capability bytes */
-  IO8(LENS_CAP_FLAGS_ADDR) = wait_and_write_byte_000e0fec(0xff);
-  IO8(LENS_CAP_EXTRA_ADDR) = wait_and_write_byte_000e0fec(0xff);
+  IO8(LENS_CAP_FLAGS_ADDR) = lens_wait_and_write_byte(0xff);
+  IO8(LENS_CAP_EXTRA_ADDR) = lens_wait_and_write_byte(0xff);
   configure_two_parameter_state(1, 0);
 
   /* Restore state */
@@ -353,6 +353,6 @@ void lens_eeprom_select_mode(uint32_t mode)
   IO8(PORT0_DR) = port0 & ~PORT0_LENS_CS_BIT;
 
   /* Send mode byte */
-  wait_and_write_byte_000e0fec(mode);
+  lens_wait_and_write_byte(mode);
   configure_two_parameter_state(0, 1);
 }

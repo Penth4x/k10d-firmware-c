@@ -480,7 +480,7 @@ bool __attribute__((noipa)) pa_read_3c003(void)
  * summary:
  *   The function body consists solely of a return statement yielding 0. It takes no
  *   arguments and performs no memory accesses or calls. It is invoked by
- *   run_camera_state_loop_000e4680.
+ *   pa_run_state_loop.
  * @end */
 uint32_t pa_return_zero(void)
 

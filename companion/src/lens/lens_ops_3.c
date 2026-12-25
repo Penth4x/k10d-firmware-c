@@ -22,14 +22,14 @@ void lens_init_state_and_fill_buffer(void)
 /* @k10d fill_buffer_with_repeated_byte @ 0x000e0ef2
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
- *   Writes the return value of wait_for_flag_and_store_byte(0xff) into param_1 repeatedly
+ *   Writes the return value of lens_wait_for_flag_and_store_byte(0xff) into param_1 repeatedly
  *   for param_2 iterations.
  * summary:
- *   Loops param_2 times, calling wait_if_flag_is_two and wait_for_flag_and_store_byte(0xff)
+ *   Loops param_2 times, calling wait_if_flag_is_two and lens_wait_for_flag_and_store_byte(0xff)
  *   each iteration, storing the resulting byte into the buffer at param_1 and advancing the
  *   pointer. Both callees are unnamed, so the specific data source and side effects of
  *   wait_if_flag_is_two are unknown. The function acts as a buffer-fill routine whose fill
- *   value is determined by wait_for_flag_and_store_byte.
+ *   value is determined by lens_wait_for_flag_and_store_byte.
  * @end */
 void lens_fill_buffer_repeated_byte(volatile uint8_t *param_1,short param_2)
 
@@ -38,7 +38,7 @@ void lens_fill_buffer_repeated_byte(volatile uint8_t *param_1,short param_2)
   
   do {
     cc_wait_if_flag_is_two();
-    uVar1 = wait_for_flag_and_store_byte(0xff);
+    uVar1 = lens_wait_for_flag_and_store_byte(0xff);
     *param_1 = uVar1;
     param_1 = param_1 + 1;
     param_2 = param_2 + -1;
@@ -52,9 +52,9 @@ void lens_fill_buffer_repeated_byte(volatile uint8_t *param_1,short param_2)
  *   Reads a sequence of bytes into a buffer, waiting for a ready flag before each read.
  * summary:
  *   The function loops param_2 times. In each iteration it waits until bit 2 of
- *   DAT_00000057 is set, then clears that bit. It calls wait_for_flag_and_store_byte with
+ *   DAT_00000057 is set, then clears that bit. It calls lens_wait_for_flag_and_store_byte with
  *   argument 0xff and stores the returned byte into the buffer pointed to by param_1,
- *   incrementing the pointer. The role of DAT_00000057 and wait_for_flag_and_store_byte is
+ *   incrementing the pointer. The role of DAT_00000057 and lens_wait_for_flag_and_store_byte is
  *   not independently verified, so the specific hardware or protocol is not named.
  * @end */
 void lens_read_bytes_ready_wait(volatile uint8_t *param_1,short param_2)
@@ -70,7 +70,7 @@ void lens_read_bytes_ready_wait(volatile uint8_t *param_1,short param_2)
     }
     bVar1 = IO8(0x57);
     IO8(0x57) = bVar1 & 0xfb;
-    uVar2 = wait_for_flag_and_store_byte(0xff);
+    uVar2 = lens_wait_for_flag_and_store_byte(0xff);
     *param_1 = uVar2;
     param_1 = param_1 + 1;
     param_2 = param_2 + -1;
@@ -86,7 +86,7 @@ void lens_read_bytes_ready_wait(volatile uint8_t *param_1,short param_2)
  * summary:
  *   The function checks the lower two bits of DAT_00000484 to conditionally call
  *   busy_wait_on_mode_flag and set _DAT_00000064 to either 0x7f or 7. It unconditionally
- *   calls set_two_byte_state_pair_000d5828, wait_for_flag_and_store_byte, and
+ *   calls set_two_byte_state_pair_000d5828, lens_wait_for_flag_and_store_byte, and
  *   poll_status_flag_and_set_ready, and writes specific values to globals like
  *   DAT_00000063, DAT_00000062, DAT_00000060, DAT_00000420, and DAT_00000067. It also
  *   clears bit 3 of bRam00000000 and conditionally increments DAT_0003c122 before calling
@@ -124,7 +124,7 @@ signed char lens_initialize_state_variables(void)
   else {
     uVar2 = 200;
   }
-  wait_for_flag_and_store_byte(uVar2);
+  lens_wait_for_flag_and_store_byte(uVar2);
   poll_status_flag_and_set_ready();
   if (IO8(0x3c122) != '\0') {
     IO8(0x3c122) = IO8(0x3c122) + ' ';
@@ -377,7 +377,7 @@ void lens_write_3c12a(void)
     }
     cc_call_subroutine_with_arg_two();
   }
-  check_flag_and_dispatch();
+  lens_check_flag_and_dispatch();
   lens_read_bytes_if_enabled(100,(volatile void *)&DAT_0003c119,2);
   lens_read_bytes_if_enabled(0x39,(volatile void *)&DAT_0003c115,4);
   lens_read_bytes_if_enabled((uint)(0x3a),(uint8_t *)(0x3c11b),(short)(4));

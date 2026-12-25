@@ -66,19 +66,19 @@ void lens_clear_flag_and_call_handler(void)
  * name: model (proposed by the local model from the decompile, confidence 0.55)
  * purpose:
  *   Checks three bit flags in DAT_0003c127/128/132 and clears DAT_0003c132 while calling
- *   dispatch_event_if_enabled_000e155a if all are set.
+ *   lens_dispatch_status_iterate_array if all are set.
  * summary:
  *   Tests bit 5 of DAT_0003c127, bit 7 of DAT_0003c128, and bit 3 of DAT_0003c132. If all
- *   three are set, it zeroes DAT_0003c132 and calls dispatch_event_if_enabled_000e155a with
+ *   three are set, it zeroes DAT_0003c132 and calls lens_dispatch_status_iterate_array with
  *   arguments 0x91, a pointer to DAT_0003c132, and 1. The role of the DAT globals and
- *   dispatch_event_if_enabled_000e155a is not determinable from the given information.
+ *   lens_dispatch_status_iterate_array is not determinable from the given information.
  * @end */
 void lens_clear_flag_three_conditions(void)
 
 {
   if ((((BITS8(0x3c127).b5 != 0)) && ((BITS8(0x3c128).b7 != 0))) && ((BITS8(0x3c132).b3 != 0))) {
     IO8(0x3c132) = 0;
-    dispatch_event_if_enabled_000e155a(0x91,(uint32_t)&DAT_0003c132,1);
+    lens_dispatch_status_iterate_array(0x91,(uint32_t)&DAT_0003c132,1);
   }
   return;
 }
@@ -122,7 +122,7 @@ void lens_check_set_flag_bits_pair(void)
  * summary:
  *   The function tests bit 5 of DAT_0003c127, bit 7 of DAT_0003c128, and bit 3 of
  *   DAT_0003c132. If the first two are set and the third is clear, it sets DAT_0003c132 to
- *   0xc and calls dispatch_event_if_enabled_000e155a with arguments 0x91, a pointer to
+ *   0xc and calls lens_dispatch_status_iterate_array with arguments 0x91, a pointer to
  *   DAT_0003c132, and 1. The role of the global variables and the callee is not
  *   determinable from the provided context.
  * @end */
@@ -131,7 +131,7 @@ void lens_check_set_flag_bits(void)
 {
   if ((((BITS8(0x3c127).b5 != 0)) && ((BITS8(0x3c128).b7 != 0))) && ((BITS8(0x3c132).b3 == 0))) {
     IO8(0x3c132) = 0xc;
-    dispatch_event_if_enabled_000e155a(0x91,(uint32_t)&DAT_0003c132,1);
+    lens_dispatch_status_iterate_array(0x91,(uint32_t)&DAT_0003c132,1);
   }
   return;
 }
@@ -486,7 +486,7 @@ void lens_initialize_unknown_state(void)
  *   conditions.
  * summary:
  *   The function calls compute_index_from_mode with 0x180, then stores the result of
- *   wait_for_flag_and_store_byte(0xff) into DAT_0003c100. It evaluates a compound condition
+ *   lens_wait_for_flag_and_store_byte(0xff) into DAT_0003c100. It evaluates a compound condition
  *   involving DAT_0003c125, DAT_0003c124, and the newly read value. If the condition is
  *   true, it calls lens_read_bytes_ready_wait; otherwise, it calls
  *   lens_initialize_unknown_state, call_subroutine_with_0x1e, and
@@ -497,7 +497,7 @@ void lens_dispatch_on_status_flags(void)
 
 {
   cc_compute_index_from_mode(0x180);
-  IO8(0x3c100) = wait_for_flag_and_store_byte(0xff);
+  IO8(0x3c100) = lens_wait_for_flag_and_store_byte(0xff);
   if (((((IO8(0x3c125) & 0x10) == 0) || ((IO8(0x3c100) & 7) != 0)) &&
       (((IO8(0x3c125) & 1) == 0 || (IO8(0x3c100) != 0xff)))) &&
      (((BITS8(0x3c124).b1 == 0) || (IO8(0x3c100) != 0x30)))) {
