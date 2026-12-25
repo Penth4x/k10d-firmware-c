@@ -231,10 +231,10 @@ void test_mode_state_reset(void *param_1)
                        FUN_104592xx (sensor params â [obj+0x4d4/0x4d8/0x4da]), sets up callback
                        args on stack.\nParams: param_1 = state object base (caller_r8 +
                        0x148).\nReturns: void. */
-  iVar1 = cpucom_channel_mgr_get_instance();
-  iVar4 = *(int *)(iVar1 + 0x1c);
-  iVar1 = cpucom_channel_mgr_get_instance();
-  iVar5 = *(int *)(iVar1 + 0x24);
+  CpucomChannelMgr *mgr = (CpucomChannelMgr *)(uintptr_t)cpucom_channel_mgr_get_instance();
+  iVar4 = (int)mgr->status_ch;
+  mgr = (CpucomChannelMgr *)(uintptr_t)cpucom_channel_mgr_get_instance();
+  iVar5 = (int)mgr->batt_ch;
   cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0x114));
   cpucom_status_get_pkt_a((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xfc));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(iVar4),param_1);
@@ -280,8 +280,8 @@ void bind_struct_fields_to_object(int param_1)
 {
   int iVar1;
   
-  iVar1 = cpucom_channel_mgr_get_instance();
-  iVar1 = *(int *)(iVar1 + 0x1c);
+  CpucomChannelMgr *mgr = (CpucomChannelMgr *)(uintptr_t)cpucom_channel_mgr_get_instance();
+  iVar1 = (int)mgr->status_ch;
   cpucom_status_get_pkt_d((CpucomStatusChannel *)(uintptr_t)(iVar1),(char *)(param_1 + 0xec));
   cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(iVar1),(char *)(param_1 + 0x7c));
   cpucom_status_get_pkt_k((CpucomStatusChannel *)(uintptr_t)(iVar1),(char *)(param_1 + 0xc4));
@@ -1247,8 +1247,8 @@ void copy_settings_to_destination_buffer(uint32_t param_1,int param_2)
   iVar1 = camera_settings_mgr_get_instance();
   pvVar5 = *(void **)(iVar1 + 8);
   settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar5));
-  iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
-  uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
+  ImgProcSubsysMgr *mgr = img_proc_subsys_mgr_get_instance();
+  uVar2 = check_object_property_43((int)mgr->members[28]);
   param_2 = param_2 + 0x164;
   if (uVar2 == 0) {
     uVar3 = setting_get((CameraSettingsStore *)(uintptr_t)((int)pvVar5),0xd);
@@ -1447,8 +1447,8 @@ __attribute__((noinline, noipa)) void apply_setting_pair_to_target(int param_1,u
   *(uint8_t *)(param_1 + 4) = param_2;
   *(uint8_t *)(param_1 + 5) = 0;
   if (param_3 == 0) {
-    iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
-    uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
+    ImgProcSubsysMgr *mgr = img_proc_subsys_mgr_get_instance();
+  uVar2 = check_object_property_43((int)mgr->members[28]);
     iVar1 = camera_settings_mgr_get_instance();
     pvVar5 = *(void **)(iVar1 + 8);
     settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar5));
@@ -1520,8 +1520,8 @@ void update_setting_pair_from_working_copy(int param_1)
   uint32_t uVar6;
   
   *(uint8_t *)(param_1 + 5) = 0;
-  iVar1 = (uint32_t)(uintptr_t)img_proc_subsys_mgr_get_instance();
-  uVar2 = check_object_property_43(*(int *)(iVar1 + 0x74));
+  ImgProcSubsysMgr *mgr = img_proc_subsys_mgr_get_instance();
+  uVar2 = check_object_property_43((int)mgr->members[28]);
   iVar1 = camera_settings_mgr_get_instance();
   pvVar5 = *(void **)(iVar1 + 8);
   settings_refresh_working_copy((CameraSettingsStore *)(uintptr_t)(pvVar5));
