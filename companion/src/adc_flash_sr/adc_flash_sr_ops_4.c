@@ -337,7 +337,7 @@ uint __attribute__((noinline, noipa)) afs_average_four_reads(void)
  *   The function reads DAT_0003c193 and returns 1 if bit 7 is set, otherwise 0. It clears
  *   bit 7 of DAT_0003c193 and resets DAT_0000013a, DAT_0000013c, and DAT_0000013e to fixed
  *   values. It masks DAT_0000000b with 0xfc and calls
- *   check_flag_and_call_subroutine_000f05d4 if the remaining value is negative. Finally, it
+ *   cc_check_flag_and_call_subroutine_b if the remaining value is negative. Finally, it
  *   clears DAT_0003c199 and calls pa_fn_0e7944.
  * @end */
 uint32_t __attribute__((noinline, noipa)) afs_clear_flag_and_reset_state(void)
@@ -364,7 +364,7 @@ uint32_t __attribute__((noinline, noipa)) afs_clear_flag_and_reset_state(void)
     bVar4 = (signed char)IO8(0x3c193) < '\0';
     IO8(0x3c193) = bVar1;
     if (bVar4) {
-      check_flag_and_call_subroutine_000f05d4();
+      cc_check_flag_and_call_subroutine_b();
     }
   }
   bVar1 = IO8(0x3c193) & 0x7f;
@@ -378,7 +378,7 @@ uint32_t __attribute__((noinline, noipa)) afs_clear_flag_and_reset_state(void)
   bVar4 = (signed char)IO8(0x3c193) < '\0';
   IO8(0x3c193) = bVar1;
   if (bVar4) {
-    check_flag_and_call_subroutine_000f05d4();
+    cc_check_flag_and_call_subroutine_b();
   }
   IO8(0x3c199) = 0;
   pa_check_bit6_and_call_helper();
@@ -394,7 +394,7 @@ uint32_t __attribute__((noinline, noipa)) afs_clear_flag_and_reset_state(void)
  * summary:
  *   The function reads bit 7 of DAT_0003c193, calls call_e7714_with_arg_e, then sets bit 7
  *   in DAT_0003c193. It also sets bit 1 of DAT_0000000b and clears DAT_000013e. If the sign
- *   bit of DAT_0003c193 is set (negative), it calls check_two_bit_condition. Returns true
+ *   bit of DAT_0003c193 is set (negative), it calls cc_check_two_bit_condition. Returns true
  *   if bit 7 was originally 0.
  * @end */
 bool __attribute__((noinline, noipa)) afs_toggle_bit7_and_check_state(void)
@@ -415,7 +415,7 @@ bool __attribute__((noinline, noipa)) afs_toggle_bit7_and_check_state(void)
   bVar4 = -1 < (signed char)IO8(0x3c193);
   IO8(0x3c193) = bVar1;
   if (bVar4) {
-    check_two_bit_condition();
+    cc_check_two_bit_condition();
   }
   return bVar2 == 0;
 }

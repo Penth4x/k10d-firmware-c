@@ -69,11 +69,11 @@ uint32_t __attribute__((noinline, noipa)) cc_dispatch_event_by_code(uint32_t par
     cc_init_globals_and_dispatch_event(100);
     break;
   case 0x65:
-    call_ea000_with_3fa_zero();
+    cc_call_ea000_with_3fa_zero();
     cc_init_globals_and_dispatch_event(0x65);
     break;
   case 0x66:
-    clear_state_block_and_set_defaults();
+    cc_clear_state_block_and_set_defaults();
     cc_init_globals_and_dispatch_event(0x66);
     break;
   case 0x67:
@@ -253,13 +253,13 @@ void __attribute__((noinline, noipa)) cc_process_pending_event_flags(void)
           cc_dispatch_pending_event_flags();
         }
         if (IO16(0x3c338) != 0) {
-          dispatch_two_bitmask_handler_arrays();
+          cc_dispatch_two_bitmask_handler_arrays();
         }
         if (IO16(0x3c33a) != 0) {
           cc_dispatch_pending_event_flags_1();
         }
         if (IO16(0x3c33c) != 0) {
-          dispatch_two_bitmask_handler_arrays();
+          cc_dispatch_two_bitmask_handler_arrays();
         }
         bVar1 = IO8(0x1);
       }

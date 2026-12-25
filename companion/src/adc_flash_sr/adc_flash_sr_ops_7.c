@@ -1095,7 +1095,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_state_transition_3(void)
       lens_update_status_flag_bits();
     }
     if (((IO8(0x3c023) & 0x20) != 0) || ((BITS8(0x3c07e).b5 == 0))) {
-      clear_flags_when_condition_met();
+      cc_clear_flags_when_condition_met();
     }
     if ((IO8(0x3c023) & 0x10) != 0) {
       if (((BITS8(0x3c021).b7 != 0)) && ((BITS8(0x3f50e).b1 != 0))) {

@@ -6,7 +6,7 @@
  * summary:
  *   The function zeroes 14 bytes starting at DAT_0003c370, preserving bits 3 and 4 of
  *   DAT_0003c37d. It then calls a sequence of ten functions (compute_state_from_mode_index
- *   through update_two_flag_bits) with no arguments. It sets a bit in _DAT_0003c374 based
+ *   through cc_update_two_flag_bits) with no arguments. It sets a bit in _DAT_0003c374 based
  *   on DAT_0003c467, and modifies bits in DAT_0003c37d based on DAT_0003c07e, DAT_0003c4d7,
  *   DAT_0003c3a2, and DAT_0003c4a3. The specific roles of the callees and the meaning of
  *   the status bits are not determinable from the provided information.
@@ -38,25 +38,25 @@ void reset_status_flags_and_call_initializers(void)
   compute_state_from_mode_index();
   set_status_flags_from_conditions();
   pack_status_byte_fields();
-  accumulate_status_flags();
-  map_mode_index_to_flags();
-  update_status_flags_000c9204();
-  compute_shifted_value();
-  compute_status_flag_bits();
+  cc_accumulate_status_flags();
+  cc_map_mode_index_to_flags();
+  cc_update_status_flags();
+  cc_compute_shifted_value();
+  cc_compute_status_flag_bits();
   if (IO8(0x3c467) == '\0') {
     IO16(0x3c374) = 0;
   }
   else {
     IO16(0x3c374) = (undefined2)(1 << (IO8(0x3c467) - 1U & 0xf));
   }
-  pack_two_byte_fields();
+  cc_pack_two_byte_fields();
   if ((BITS8(0x3c07e).b2 == 0)) {
     IO8(0x3c37d) = IO8(0x3c37d) & 0x7f;
   }
   else {
     IO8(0x3c37d) = IO8(0x3c37d) | 0x80;
   }
-  update_two_flag_bits();
+  cc_update_two_flag_bits();
   if (((IO8(0x3c4d7) & 0x10) != 0) || ((IO8(0x3c4d7) & 0x20) != 0)) {
     IO8(0x3c37d) = IO8(0x3c37d) & 0xe7 | (IO8(0x3c3a2) & 3) << 3;
   }

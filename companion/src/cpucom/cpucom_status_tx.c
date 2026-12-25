@@ -574,7 +574,7 @@ void cpucom_tx_c0_copy_09c_16b(void)
  * @end */
 void cpucom_tx_c7_write_3c2ea(void)
 {
-  copy_16_halfwords_from_0x3c500();
+  cc_copy_16_halfwords_from_0x3c500();
   IO8(0x3c2ea) = (signed char)((int)(uint)IO16(0x3c056) >> 2);
   IO8(0x3c2eb) = 0;
   return;
@@ -600,12 +600,12 @@ void cpucom_tx_d0_copy_3c814_5w(void)
  * @end */
 void cpucom_tx_d1_build_6_be_short_pairs(void)
 {
-  write_big_endian_short_pair(IO32(0x3c820),(int)&DAT_0003c2ca,0);
-  write_big_endian_short_pair(IO32(0x3c824),(int)&DAT_0003c2ca,2);
-  write_big_endian_short_pair(IO32(0x3c844),(int)&DAT_0003c2ca,4);
-  write_big_endian_short_pair(IO32(0x3c84c),(int)&DAT_0003c2ca,6);
-  write_big_endian_short_pair(IO32(0x3c840),(int)&DAT_0003c2ca,8);
-  write_big_endian_short_pair(IO32(0x3c848),(int)&DAT_0003c2ca,10);
+  cc_write_big_endian_short_pair(IO32(0x3c820),(int)&DAT_0003c2ca,0);
+  cc_write_big_endian_short_pair(IO32(0x3c824),(int)&DAT_0003c2ca,2);
+  cc_write_big_endian_short_pair(IO32(0x3c844),(int)&DAT_0003c2ca,4);
+  cc_write_big_endian_short_pair(IO32(0x3c84c),(int)&DAT_0003c2ca,6);
+  cc_write_big_endian_short_pair(IO32(0x3c840),(int)&DAT_0003c2ca,8);
+  cc_write_big_endian_short_pair(IO32(0x3c848),(int)&DAT_0003c2ca,10);
   return;
 }
 
@@ -615,8 +615,8 @@ void cpucom_tx_d1_build_6_be_short_pairs(void)
  * @end */
 void cpucom_tx_d2_copy_3c828_2w(void)
 {
-  write_big_endian_short_pair(IO32(0x3c828),(int)&DAT_0003c2ca,0);
-  write_big_endian_short_pair(IO32(0x3c82c),(int)&DAT_0003c2ca,2);
+  cc_write_big_endian_short_pair(IO32(0x3c828),(int)&DAT_0003c2ca,0);
+  cc_write_big_endian_short_pair(IO32(0x3c82c),(int)&DAT_0003c2ca,2);
   return;
 }
 
@@ -626,13 +626,13 @@ void cpucom_tx_d2_copy_3c828_2w(void)
  * @end */
 void cpucom_tx_d3_build_7_be_short_pairs(void)
 {
-  write_big_endian_short_pair(IO32(0x3c830),(int)&DAT_0003c2ca,0);
-  write_big_endian_short_pair(IO32(0x3c834),(int)&DAT_0003c2ca,2);
-  write_big_endian_short_pair(IO32(0x3c880),(int)&DAT_0003c2ca,4);
-  write_big_endian_short_pair(IO32(0x3c854),(int)&DAT_0003c2ca,6);
-  write_big_endian_short_pair(IO32(0x3c85c),(int)&DAT_0003c2ca,8);
-  write_big_endian_short_pair(IO32(0x3c850),(int)&DAT_0003c2ca,10);
-  write_big_endian_short_pair(IO32(0x3c858),(int)&DAT_0003c2ca,0xc);
+  cc_write_big_endian_short_pair(IO32(0x3c830),(int)&DAT_0003c2ca,0);
+  cc_write_big_endian_short_pair(IO32(0x3c834),(int)&DAT_0003c2ca,2);
+  cc_write_big_endian_short_pair(IO32(0x3c880),(int)&DAT_0003c2ca,4);
+  cc_write_big_endian_short_pair(IO32(0x3c854),(int)&DAT_0003c2ca,6);
+  cc_write_big_endian_short_pair(IO32(0x3c85c),(int)&DAT_0003c2ca,8);
+  cc_write_big_endian_short_pair(IO32(0x3c850),(int)&DAT_0003c2ca,10);
+  cc_write_big_endian_short_pair(IO32(0x3c858),(int)&DAT_0003c2ca,0xc);
   return;
 }
 
@@ -642,8 +642,8 @@ void cpucom_tx_d3_build_7_be_short_pairs(void)
  * @end */
 void cpucom_tx_d4_copy_3c860_2w(void)
 {
-  write_big_endian_short_pair(IO32(0x3c860),(int)&DAT_0003c2ca,0);
-  write_big_endian_short_pair(IO32(0x3c864),(int)&DAT_0003c2ca,2);
+  cc_write_big_endian_short_pair(IO32(0x3c860),(int)&DAT_0003c2ca,0);
+  cc_write_big_endian_short_pair(IO32(0x3c864),(int)&DAT_0003c2ca,2);
   return;
 }
 
@@ -678,7 +678,7 @@ void status_tx_write_3c072(void)
   IO8(0x3c073) = IO8(0x3c285);
   IO8(0x3c074) = IO8(0x3c286);
   IO8(0x3c075) = IO8(0x3c287);
-  copy_bytes_and_update_flag();
+  cc_copy_bytes_and_update_flag();
   IO8(0x3c081) = 0;
   return;
 }
@@ -783,10 +783,10 @@ void status_tx_write16_3c80a(void)
   IO32(0x3c83c) = (uint)IO16(0x3c298);
   IO16(0x3c810) = IO16(0x3c29a);
   IO16(0x3c812) = IO16(0x3c29c);
-  IO32(0x3c844) = read_32bit_from_16bit_array((int)&DAT_0003c284,0xf);
-  IO32(0x3c84c) = read_32bit_from_16bit_array((int)&DAT_0003c284,0x11);
-  IO32(0x3c840) = read_32bit_from_16bit_array((int)&DAT_0003c284,0x13);
-  IO32(0x3c848) = read_32bit_from_16bit_array((int)&DAT_0003c284,0x15);
+  IO32(0x3c844) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,0xf);
+  IO32(0x3c84c) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,0x11);
+  IO32(0x3c840) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,0x13);
+  IO32(0x3c848) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,0x15);
   return;
 }
 
@@ -795,12 +795,12 @@ void status_tx_write16_3c80a(void)
  * @end */
 void status_tx_read_array_to_3c820_block(void)
 {
-  IO32(0x3c820) = read_32bit_from_16bit_array((int)&DAT_0003c284,0);
-  IO32(0x3c824) = read_32bit_from_16bit_array((int)&DAT_0003c284,2);
-  IO32(0x3c860) = read_32bit_from_16bit_array((int)&DAT_0003c284,4);
-  IO32(0x3c864) = read_32bit_from_16bit_array((int)&DAT_0003c284,6);
-  IO32(0x3c828) = read_32bit_from_16bit_array((int)&DAT_0003c284,8);
-  IO32(0x3c82c) = read_32bit_from_16bit_array((int)&DAT_0003c284,10);
+  IO32(0x3c820) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,0);
+  IO32(0x3c824) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,2);
+  IO32(0x3c860) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,4);
+  IO32(0x3c864) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,6);
+  IO32(0x3c828) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,8);
+  IO32(0x3c82c) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,10);
   IO16(0x3f382) = IO16(0x3c29c);
   IO16(0x3f380) = IO16(0x3c29e);
   IO16(0x3f386) = IO16(0x3c2a0);
@@ -813,12 +813,12 @@ void status_tx_read_array_to_3c820_block(void)
  * @end */
 void status_tx_write16_3f39e(void)
 {
-  IO32(0x3c854) = read_32bit_from_16bit_array((int)&DAT_0003c284,0);
-  IO32(0x3c85c) = read_32bit_from_16bit_array((int)&DAT_0003c284,2);
-  IO32(0x3c828) = read_32bit_from_16bit_array((int)&DAT_0003c284,4);
-  IO32(0x3c82c) = read_32bit_from_16bit_array((int)&DAT_0003c284,6);
-  IO32(0x3c850) = read_32bit_from_16bit_array((int)&DAT_0003c284,8);
-  IO32(0x3c858) = read_32bit_from_16bit_array((int)&DAT_0003c284,10);
+  IO32(0x3c854) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,0);
+  IO32(0x3c85c) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,2);
+  IO32(0x3c828) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,4);
+  IO32(0x3c82c) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,6);
+  IO32(0x3c850) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,8);
+  IO32(0x3c858) = cc_read_32bit_from_16bit_array((int)&DAT_0003c284,10);
   IO16(0x3f39e) = IO16(0x3c29c);
   return;
 }

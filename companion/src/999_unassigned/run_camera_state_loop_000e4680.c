@@ -50,7 +50,7 @@ uint16_t run_camera_state_loop_000e4680(void)
     pa_set_3c32c_b1_2();
     if (((BITS8(0x3f3e1).b7 == 0)) && ((IO8(0x3c066) & 1) != 0)) {
       configure_and_wait_status_flags();
-      conditional_call_sequence();
+      cc_conditional_call_sequence();
     }
     else {
       IO8(0x3c066) = IO8(0x3c066) | 2;
@@ -89,10 +89,10 @@ uint16_t run_camera_state_loop_000e4680(void)
       cc_process_pending_event_flags();
       poll_keypad_until_release();
       update_two_counter_deltas();
-      update_camera_state_flags();
+      cc_update_camera_state_flags();
       check_state_and_dispatch();
       pa_set_3c07f_b7();
-      FUN_000f04f2();
+      cc_conditional_dispatch_subroutine();
       sm_process_state_flags_and_dispatch();
       afs_dispatch_mode_transition_3(1,0);
       if ((BITS8(0x3c036).b0 == 0)) {
@@ -116,10 +116,10 @@ LAB_000e4992:
       cc_process_pending_event_flags();
       poll_keypad_until_release();
       update_two_counter_deltas();
-      update_camera_state_flags();
+      cc_update_camera_state_flags();
       check_state_and_dispatch();
       pa_set_3c07f_b7();
-      check_and_run_state_transitions_000f0174();
+      cc_check_and_run_state_transitions();
       process_mode_transition_request();
       if ((BITS8(0x3c07f).b7 != 0)) {
         uVar3 = 0;

@@ -881,7 +881,7 @@ void pa_set_3c000_b1(void)
         BITS8(0x3c000).b1 = 0;
       }
       update_two_counter_deltas();
-      update_camera_state_flags();
+      cc_update_camera_state_flags();
       afs_dispatch_state_transition_3();
       pa_set_3c022_b2();
       lens_call_four_helpers_seq1();

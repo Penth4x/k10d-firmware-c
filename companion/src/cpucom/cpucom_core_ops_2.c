@@ -665,8 +665,8 @@ void __attribute__((noinline, noipa)) cc_clear_dat_0000014e(void)
  *   byte.
  * summary:
  *   The function polls DAT_00000005 and DAT_0000014f in a loop. It branches on the value of
- *   DAT_0003c085 (1, 2, or 3) to call FUN_000cdeb8, FUN_000f02d2, or
- *   dispatch_delayed_action respectively. If the loop exits, it calls check_low_nibble_flag
+ *   DAT_0003c085 (1, 2, or 3) to call FUN_000cdeb8, cc_conditional_af_init, or
+ *   cc_dispatch_delayed_action respectively. If the loop exits, it calls check_low_nibble_flag
  *   and sets DAT_0003c319 to 2 if the result is zero.
  * @end */
 void __attribute__((noinline, noipa)) cc_dispatch_pending_event(void)
@@ -686,10 +686,10 @@ void __attribute__((noinline, noipa)) cc_dispatch_pending_event(void)
       sm_adjust_and_call_subroutine_wrapper();
     }
     else if (IO8(0x3c085) == '\x02') {
-      FUN_000f02d2();
+      cc_conditional_af_init();
     }
     else if (IO8(0x3c085) == '\x03') {
-      dispatch_delayed_action(0);
+      cc_dispatch_delayed_action(0);
     }
     bVar1 = IO8(0x5);
   }
@@ -710,7 +710,7 @@ void __attribute__((noinline, noipa)) cc_dispatch_pending_event(void)
  * summary:
  *   The function loops while a global flag (DAT_00000005) is set and another flag
  *   (DAT_0000014f) is not. It reads a byte from DAT_0003c085 and dispatches to
- *   FUN_000cdeb8, FUN_000f02d2, or dispatch_delayed_action based on values 1, 2, or 3. If
+ *   FUN_000cdeb8, cc_conditional_af_init, or cc_dispatch_delayed_action based on values 1, 2, or 3. If
  *   the loop exits due to the flag, it calls check_low_nibble_flag; if that returns 0, it
  *   sets DAT_0003c319 to 3.
  * @end */
@@ -731,10 +731,10 @@ void __attribute__((noinline, noipa)) cc_dispatch_pending_event_1(void)
       sm_adjust_and_call_subroutine_wrapper();
     }
     else if (IO8(0x3c085) == '\x02') {
-      FUN_000f02d2();
+      cc_conditional_af_init();
     }
     else if (IO8(0x3c085) == '\x03') {
-      dispatch_delayed_action(0);
+      cc_dispatch_delayed_action(0);
     }
     bVar1 = IO8(0x5);
   }

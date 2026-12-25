@@ -479,7 +479,7 @@ void pa_set_3c020_b3(void)
       cc_toggle_bit_and_dispatch_a();
       cc_call_subroutine_with_arg_0x42();
     }
-    update_camera_state_flags();
+    cc_update_camera_state_flags();
     clear_bit_and_branch_on_flags();
     afs_dispatch_mode_transition_3(1,0);
     toggle_status_flags_and_wait();
@@ -527,7 +527,7 @@ void pa_set_3c020_b3(void)
     }
     poll_keypad_until_release();
     update_two_counter_deltas();
-    update_camera_state_flags();
+    cc_update_camera_state_flags();
     sm_process_state_flags_and_dispatch();
     afs_dispatch_mode_transition_3(1,0);
     initialize_camera_state();
@@ -792,7 +792,7 @@ void pa_set_3c07f_b7(void)
     if (((BITS8(0x3f3e1).b7 == 0)) && ((IO8(0x3c066) & 1) != 0)) {
       configure_and_wait_status_flags();
       IO8(0x3c07f) = IO8(0x3c07f) | 0x80;
-      conditional_call_sequence();
+      cc_conditional_call_sequence();
       if ((BITS8(0x3c020).b4 != 0)) {
         IO8(0x48c) = 0;
       }

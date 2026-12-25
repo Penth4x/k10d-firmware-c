@@ -216,7 +216,7 @@ byte __attribute__((noipa)) evaluate_state_transition(void)
             BITS8(0x3c00b).b3 = 1;
             write_byte_to_ram_and_call_two_routines(10,IO8(0x3c00b));
           }
-          FUN_000f040e();
+          cc_dispatch_camera_state_machine();
           BITS8(0x3c07e).b6 = 1;
           if ((BITS8(0x3c038).b5 != 0)) {
             BITS8(0x3c05d).b5 = 1;

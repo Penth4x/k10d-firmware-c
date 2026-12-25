@@ -86,7 +86,7 @@ void rx_handler_set_3c41a_b0(void)
   IO8(0x3c043) = IO8(0x3c28b);
   IO8(0x3c044) = IO8(0x3c28c);
   BITS8(0x3c41a).b0 = 1;
-  update_camera_state_flags();
+  cc_update_camera_state_flags();
   return;
 }
 

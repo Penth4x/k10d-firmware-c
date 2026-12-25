@@ -704,7 +704,7 @@ void __attribute__((noinline, noipa)) update_status_flag_bits(void)
  *   Checks if DAT_0003c447 is 4 or 5. If so, it verifies DAT_0003c030 bit 0 is set and
  *   DAT_0003ce00 bits 5-7 are clear. If the upper bits of DAT_0003c024 exceed 299, it
  *   clears DAT_0003c447, DAT_0003c449, and bit 2 of DAT_0003c4d6, then calls
- *   set_bit_six_in_dat_0003c038. Otherwise, it clears DAT_0003c024.
+ *   cc_set_bit_six_in_dat. Otherwise, it clears DAT_0003c024.
  * @end */
 void __attribute__((noinline, noipa)) check_timer_state_flags(void)
 
@@ -718,7 +718,7 @@ void __attribute__((noinline, noipa)) check_timer_state_flags(void)
       IO8(0x3c449) = 0;
       BITS8(0x3c4d6).b2 = 0;
       IO16(0x3c024) = 0;
-      set_bit_six_in_dat_0003c038();
+      cc_set_bit_six_in_dat();
     }
   }
   return;

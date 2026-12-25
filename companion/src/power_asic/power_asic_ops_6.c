@@ -194,7 +194,7 @@ byte update_state_flags_and_dispatch(void)
     }
   }
   if ((IO8(0x3c066) & 0x40) == 0) {
-    check_flag_and_call_subroutine_000f0594();
+    cc_check_flag_and_call_subroutine_a();
     write_conditional_byte_to_0x89();
   }
   if ((BITS8(0x3c02b).b7 != 0)) {
@@ -303,7 +303,7 @@ void update_status_flags_from_code(void)
  *   The function reads several condition bits from DAT_0003c000, DAT_0003c003, and
  *   DAT_0003c4d6 to determine which status flags to set or clear in DAT_0003c066,
  *   DAT_0003c067, and DAT_0003c07f. It conditionally invokes helper functions like
- *   check_and_run_state_transitions_000e8460 and check_flag_and_call_subroutine_000f0594
+ *   check_and_run_state_transitions_000e8460 and cc_check_flag_and_call_subroutine_a
  *   when specific state transitions occur. The function also updates DAT_0003c082 to match
  *   DAT_0003c3ab and manages bit 4 of DAT_0003c086.
  * @end */
@@ -322,7 +322,7 @@ void pa_set_3c086_b2(void)
         pa_write_48c();
         IO8(0x3c066) = IO8(0x3c066) | 1;
         IO8(0x3c067) = IO8(0x3c067) | 1;
-        check_flag_and_call_subroutine_000f0594();
+        cc_check_flag_and_call_subroutine_a();
         write_conditional_byte_to_0x89();
       }
     }
@@ -341,7 +341,7 @@ void pa_set_3c086_b2(void)
         pa_set_3c067_b1();
         if ((IO8(0x3c066) & 0x40) == 0) {
           pa_write_48c();
-          check_flag_and_call_subroutine_000f0594();
+          cc_check_flag_and_call_subroutine_a();
           write_conditional_byte_to_0x89();
         }
       }

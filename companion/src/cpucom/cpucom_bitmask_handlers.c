@@ -74,7 +74,7 @@ void evt_3c339_b4_call_single_argument_function(void)
 void evt_3c339_run_two_phase_loop(void)
 {
   if ((IO8(0x3c339) & 0x10) != 0) {
-    run_two_phase_loop();
+    cc_run_two_phase_loop();
     IO8(0x3c339) = IO8(0x3c339) & 0xef;
     cc_toggle_bit_and_dispatch_al();
   }
@@ -87,7 +87,7 @@ void evt_3c339_run_two_phase_loop(void)
 void evt_3c339_execute_sequential_delay_loops(void)
 {
   if ((IO8(0x3c339) & 0x20) != 0) {
-    execute_sequential_delay_loops();
+    cc_execute_sequential_delay_loops();
     IO8(0x3c339) = IO8(0x3c339) & 0xdf;
     cc_toggle_bit_and_dispatch_am();
   }
@@ -126,7 +126,7 @@ void evt_3c339_clear_bit7_and_notify(void)
 void evt_3c338_iterate_over_counted_items(void)
 {
   if ((BITS8(0x3c338).b0 != 0)) {
-    iterate_over_counted_items();
+    cc_iterate_over_counted_items();
     IO8(0x3c338) = IO8(0x3c338) & 0xfe;
     cc_toggle_bit_and_dispatch_ao();
   }
@@ -139,7 +139,7 @@ void evt_3c338_iterate_over_counted_items(void)
 void evt_3c338_b1_iterate_counted_items(void)
 {
   if ((BITS8(0x3c338).b1 != 0)) {
-    FUN_000f19be();
+    cc_afs_step_position_with_table();
     IO8(0x3c338) = IO8(0x3c338) & 0xfd;
     cc_toggle_bit_and_dispatch_ap();
   }
@@ -152,7 +152,7 @@ void evt_3c338_b1_iterate_counted_items(void)
 void evt_3c338_b2_dispatch_pair_subcalls(void)
 {
   if ((BITS8(0x3c338).b2 != 0)) {
-    FUN_000f1a96();
+    cc_afs_step_position_clear_state();
     IO8(0x3c338) = IO8(0x3c338) & 0xfb;
     cc_toggle_bit_and_dispatch_aq();
   }
@@ -212,7 +212,7 @@ void evt_3c338_b5_compute_position_deltas(void)
 void evt_3c338_b6_dispatch_triple_subcalls(void)
 {
   if ((BITS8(0x3c338).b6 != 0)) {
-    FUN_000f1d0c();
+    cc_afs_run_pid_loop();
     IO8(0x3c338) = IO8(0x3c338) & 0xbf;
     cc_toggle_bit_and_dispatch_au();
   }
@@ -313,7 +313,7 @@ void evt_3c33d_initialize_512_entry_table(void)
       run_sequenced_state_initialization();
     }
     else if (IO8(0x3c8ab) == '\x03') {
-      run_timed_flag_toggle_sequence();
+      cc_run_timed_flag_toggle_sequence();
     }
     else if (IO8(0x3c8ab) == '\x04') {
       afs_run_four_timed_actuation_loops();
@@ -339,10 +339,10 @@ void evt_3c33d_b7_clamp_accumulated_values(void)
 /* @k10d evt_3c338_b7_clear_flag_call_two_funcs @ 0x000f127c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   If bit 7 of DAT_0003c338 is set, calls FUN_000f1dfc, clears bit 7, then calls
+ *   If bit 7 of DAT_0003c338 is set, calls cc_afs_step_position_io_read, clears bit 7, then calls
  *   FUN_000d6388.
  * summary:
- *   Checks bit 7 (0x80) of the global DAT_0003c338. When set, it invokes FUN_000f1dfc,
+ *   Checks bit 7 (0x80) of the global DAT_0003c338. When set, it invokes cc_afs_step_position_io_read,
  *   masks off bit 7 from DAT_0003c338, and then invokes FUN_000d6388. No other side effects
  *   are visible in the pseudocode.
  * @end */
@@ -350,7 +350,7 @@ void evt_3c338_b7_clear_flag_call_two_funcs(void)
 
 {
   if ((BITS8(0x3c338).b7 != 0)) {
-    FUN_000f1dfc();
+    cc_afs_step_position_io_read();
     IO8(0x3c338) = IO8(0x3c338) & 0x7f;
     cc_toggle_bit_and_dispatch_av();
   }

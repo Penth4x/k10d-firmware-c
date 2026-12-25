@@ -113,10 +113,10 @@ short run_state_machine_sequence(void)
       lens_update_low_three_bits(1);
       me_set_3c1e7_b4();
       if (((IO8(0x3c396) & 0x10) == 0) && ((BITS8(0x3f3e1).b6 == 0))) {
-        store_param_and_call_sequence(2);
+        cc_store_param_and_call_sequence(2);
       }
       else {
-        store_param_and_call_sequence(0);
+        cc_store_param_and_call_sequence(0);
       }
       if (((BITS8(0x3f3e1).b0 == 0)) && ((IO8(0x3c396) & 0x10) == 0)) {
         run_timed_polling_loop();
@@ -319,7 +319,7 @@ short run_state_machine_sequence(void)
             }
             IO16(0x3c1e8) = IO16(0x3c1e8) + 1;
           } while (IO16(0x3c1e8) < 4);
-          execute_conditional_init_sequence();
+          cc_execute_conditional_init_sequence();
           bVar1 = IO8(0x57);
           while ((bVar1 & 4) == 0) {
             bVar1 = IO8(0x57);
@@ -353,7 +353,7 @@ short run_state_machine_sequence(void)
   }
   if (((BITS8(0x3f3e1).b7 == 0)) && ((BITS8(0x3c066).b1 == 0))) {
     if (sStack_1a != 0) {
-      check_two_flag_conditions_000f04b2();
+      cc_check_two_flag_conditions_low();
       cc_wait_for_mode_flag_and_toggle(5);
     }
     bVar1 = IO8(0xa);

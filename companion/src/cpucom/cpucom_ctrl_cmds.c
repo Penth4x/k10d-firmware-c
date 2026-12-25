@@ -40,7 +40,7 @@ void cpucom_cmd_71_set_flag_3c331_b1(void)
 void cpucom_cmd_72_set_flag_3c331_b2(void)
 {
   BITS8(0x3c331).b2 = 1;
-  toggle_bit3_with_callback();
+  cc_toggle_bit3_with_callback();
   return;
 }
 
@@ -50,7 +50,7 @@ void cpucom_cmd_72_set_flag_3c331_b2(void)
 void cpucom_cmd_73_set_flag_3c331_b3(void)
 {
   BITS8(0x3c331).b3 = 1;
-  FUN_000ca77e();
+  cc_update_state_flag_bit2();
   return;
 }
 
@@ -87,7 +87,7 @@ void cpucom_cmd_76_set_flag_3c331_b6(void)
 void cpucom_cmd_77_set_flag_3c331_b7(void)
 {
   BITS8(0x3c331).b7 = 1;
-  toggle_bit4_around_call();
+  cc_toggle_bit4_around_call();
   return;
 }
 
@@ -126,7 +126,7 @@ void cpucom_cmd_7a_set_flag_3c330_b2(void)
 void cpucom_cmd_7b_set_flag_3c330_b3_toggle_bit5_of_dat_0003c410(void)
 {
   BITS8(0x3c330).b3 = 1;
-  toggle_bit5_of_dat_0003c410();
+  cc_toggle_bit5_of_dat();
   return;
 }
 

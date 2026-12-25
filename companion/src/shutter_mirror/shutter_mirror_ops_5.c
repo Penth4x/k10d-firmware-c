@@ -582,7 +582,7 @@ void __attribute__((noinline, noipa)) sm_check_and_clear_state_flags(void)
  * summary:
  *   The function evaluates a complex boolean condition involving bits 0 and 1 of
  *   DAT_0003c066, bit 5 of DAT_0003c395, and bit 2 of DAT_0003c067. If the condition is
- *   true, it calls FUN_000f040e and then clears bit 2 of DAT_0003c067. The specific roles
+ *   true, it calls cc_dispatch_camera_state_machine and then clears bit 2 of DAT_0003c067. The specific roles
  *   of the global variables and the callee are unknown.
  * @end */
 void __attribute__((noinline, noipa)) sm_check_and_clear_flag_bit(void)
@@ -590,7 +590,7 @@ void __attribute__((noinline, noipa)) sm_check_and_clear_flag_bit(void)
 {
   if (((((BITS8(0x3c066).b1 == 0)) && ((BITS8(0x3c066).b0 != 0))) && ((BITS8(0x3c395).b5 == 0))) &&
      ((BITS8(0x3c067).b2 != 0))) {
-    FUN_000f040e();
+    cc_dispatch_camera_state_machine();
     IO8(0x3c067) = IO8(0x3c067) & 0xfb;
   }
   return;

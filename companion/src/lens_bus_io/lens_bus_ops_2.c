@@ -824,13 +824,13 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
     while (sStack_16 != 0) {
       sStack_16 = sStack_16 + -1;
       set_flag_if_conditions_met(&sStack_16);
-      FUN_000f0086(sStack_16);
-      dispatch_on_flag_bits_000f00ec(sStack_16);
+      cc_conditional_power_read_shifted(sStack_16);
+      cc_dispatch_on_flag_bits(sStack_16);
       update_low_address_byte_state();
       configure_timer_channels();
       pa_set_3c086_b2();
       update_two_counter_deltas();
-      update_camera_state_flags();
+      cc_update_camera_state_flags();
       iVar3 = lbus_check_exit_condition(uVar2);
       if (iVar3 != 0) {
         uVar4 = 1;
@@ -847,7 +847,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
         poll_keypad_until_release();
       }
       check_state_and_dispatch();
-      dispatch_state_transition_000f01dc(0);
+      cc_dispatch_state_transition(0);
       sm_process_state_flags_and_dispatch();
       afs_dispatch_mode_transition_3(1,0);
       if (((IO8(0x3c023) & 4) == 0) && ((BITS8(0x3f50e).b0 != 0))) {
@@ -956,8 +956,8 @@ uint32_t __attribute__((noinline, noipa)) lbus_check_exit_condition(uint param_1
  *   Checks a mode byte and flag bit to determine if a polling sequence should run. If
  *   active, it sets a local flag, initializes several global state variables, and enters a
  *   loop that decrements a counter (0x10 or 0x18 iterations). Each iteration calls
- *   FUN_000f0086 and dispatch_on_flag_bits_000f00ec, then checks FUN_000f002a. If that
- *   returns non-zero, it calls update_camera_state_flags and exits with success. Otherwise,
+ *   cc_conditional_power_read_shifted and cc_dispatch_on_flag_bits, then checks cc_write_masked_fields_and_check_flags. If that
+ *   returns non-zero, it calls cc_update_camera_state_flags and exits with success. Otherwise,
  *   it waits for a bit in DAT_000000ed to be set, with a timeout mechanism involving
  *   update_status_flags_and_counters_000de274. Finally, it calls cleanup functions and
  *   clears the local flag.
@@ -986,11 +986,11 @@ uint32_t __attribute__((noinline, noipa)) poll_status_flag_with_timeout(void)
     IO8(0xdb) = 0xb;
     while (sVar3 != 0) {
       sVar3 = sVar3 + -1;
-      FUN_000f0086(sVar3);
-      dispatch_on_flag_bits_000f00ec(sVar3);
-      iVar2 = FUN_000f002a();
+      cc_conditional_power_read_shifted(sVar3);
+      cc_dispatch_on_flag_bits(sVar3);
+      iVar2 = cc_write_masked_fields_and_check_flags();
       if (iVar2 != 0) {
-        update_camera_state_flags();
+        cc_update_camera_state_flags();
         uVar4 = 1;
         break;
       }
