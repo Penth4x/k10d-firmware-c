@@ -5,6 +5,7 @@
 #include "structs.h"
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 /*
@@ -12,6 +13,64 @@
  * Consolidated from 270_test_mode_screen, 271_test_mode_manager (50 functions).
  * VA range: 0x1050d244..0x105119dc.
  */
+
+/*
+ * AeMeteringPipeState — main state/pipeline object (param_1 in ae_metering_pipe_ops.c).
+ * Offsets verified against raw cast-soup expressions; fields are neutral field_0xNNN.
+ */
+typedef struct AeMeteringPipeState {
+  uint8_t _pad_0x0[0x7e4];
+  int field_0x7e4;
+  int field_0x7e8;
+  int field_0x7ec;
+  int field_0x7f0;
+  int field_0x7f4;
+  int field_0x7f8;
+  int field_0x7fc;
+  int field_0x800;
+  int field_0x804;
+  int field_0x808;
+  int field_0x80c;
+  int field_0x810;
+  int field_0x814;
+  uint8_t *field_0x818;
+  int field_0x81c;
+  int field_0x820;
+  int field_0x824;
+  int field_0x828;
+  int field_0x82c;
+  int field_0x830;
+  int field_0x834;
+  int field_0x838;
+  int field_0x83c;
+  uint8_t _pad_0x840[0x94];
+  int field_0x8d4;
+} AeMeteringPipeState;
+
+_Static_assert(offsetof(AeMeteringPipeState, field_0x7e4) == 0x7e4, "AeMeteringPipeState.field_0x7e4");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x7e8) == 0x7e8, "AeMeteringPipeState.field_0x7e8");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x7ec) == 0x7ec, "AeMeteringPipeState.field_0x7ec");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x7f0) == 0x7f0, "AeMeteringPipeState.field_0x7f0");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x7f4) == 0x7f4, "AeMeteringPipeState.field_0x7f4");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x7f8) == 0x7f8, "AeMeteringPipeState.field_0x7f8");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x7fc) == 0x7fc, "AeMeteringPipeState.field_0x7fc");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x800) == 0x800, "AeMeteringPipeState.field_0x800");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x804) == 0x804, "AeMeteringPipeState.field_0x804");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x808) == 0x808, "AeMeteringPipeState.field_0x808");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x80c) == 0x80c, "AeMeteringPipeState.field_0x80c");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x810) == 0x810, "AeMeteringPipeState.field_0x810");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x814) == 0x814, "AeMeteringPipeState.field_0x814");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x818) == 0x818, "AeMeteringPipeState.field_0x818");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x81c) == 0x81c, "AeMeteringPipeState.field_0x81c");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x820) == 0x820, "AeMeteringPipeState.field_0x820");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x824) == 0x824, "AeMeteringPipeState.field_0x824");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x828) == 0x828, "AeMeteringPipeState.field_0x828");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x82c) == 0x82c, "AeMeteringPipeState.field_0x82c");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x830) == 0x830, "AeMeteringPipeState.field_0x830");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x834) == 0x834, "AeMeteringPipeState.field_0x834");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x838) == 0x838, "AeMeteringPipeState.field_0x838");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x83c) == 0x83c, "AeMeteringPipeState.field_0x83c");
+_Static_assert(offsetof(AeMeteringPipeState, field_0x8d4) == 0x8d4, "AeMeteringPipeState.field_0x8d4");
 
 uint32_t * cls_105d5584_new(uint32_t *obj);
 void cls_105d5584_delete(cls_105d5584 *param_1,uint param_2);
