@@ -139,6 +139,64 @@ _Static_assert(sizeof(PrimeRawDevClient) == 0x30, "PrimeRawDevClient size");
 _Static_assert(offsetof(PrimeRawDevClient, rescon_sched) == 0x24, "PrimeRawDevClient.rescon_sched");
 _Static_assert(offsetof(PrimeRawDevClient, event_flag)   == 0x28, "PrimeRawDevClient.event_flag");
 
+/* Planar YUV image buffer descriptor (0x1c bytes; 0=4:4:4, 1=4:2:2, 2=4:2:0) */
+typedef struct PrimeDispPlaneDesc {
+    uint32_t format;   /* +0x00: chroma subsampling mode (0=4:4:4, 1=4:2:2, 2=4:2:0) */
+    uint32_t plane_y;  /* +0x04: luma plane base address */
+    uint32_t plane_cb; /* +0x08: Cb plane base address */
+    uint32_t plane_cr; /* +0x0c: Cr plane base address */
+    uint16_t width;    /* +0x10 */
+    uint16_t height;   /* +0x12 */
+    uint16_t stride;   /* +0x14 */
+    uint16_t crop_x;   /* +0x16 */
+    uint16_t crop_y;   /* +0x18 */
+    uint8_t  _pad_1a[2];
+} PrimeDispPlaneDesc;
+_Static_assert(sizeof(PrimeDispPlaneDesc) == 0x1c, "PrimeDispPlaneDesc size");
+_Static_assert(offsetof(PrimeDispPlaneDesc, plane_y)  == 0x04, "PrimeDispPlaneDesc.plane_y");
+_Static_assert(offsetof(PrimeDispPlaneDesc, plane_cb) == 0x08, "PrimeDispPlaneDesc.plane_cb");
+_Static_assert(offsetof(PrimeDispPlaneDesc, plane_cr) == 0x0c, "PrimeDispPlaneDesc.plane_cr");
+_Static_assert(offsetof(PrimeDispPlaneDesc, width)    == 0x10, "PrimeDispPlaneDesc.width");
+_Static_assert(offsetof(PrimeDispPlaneDesc, height)   == 0x12, "PrimeDispPlaneDesc.height");
+_Static_assert(offsetof(PrimeDispPlaneDesc, stride)   == 0x14, "PrimeDispPlaneDesc.stride");
+_Static_assert(offsetof(PrimeDispPlaneDesc, crop_x)   == 0x16, "PrimeDispPlaneDesc.crop_x");
+_Static_assert(offsetof(PrimeDispPlaneDesc, crop_y)   == 0x18, "PrimeDispPlaneDesc.crop_y");
+
+/* Four-slot 0x38-byte record table initialized by disp_chan_zero_words_from_0x4 (0xe4 bytes) */
+typedef struct DispChanSlotRecord {
+    uint32_t field_0x00;
+    uint32_t field_0x04;
+    uint32_t field_0x08;
+    uint32_t field_0x0c;
+    uint32_t field_0x10;
+    uint32_t field_0x14;
+    uint32_t field_0x18;
+    uint32_t field_0x1c;
+    uint32_t field_0x20;
+    uint16_t field_0x24;
+    uint8_t  _pad_26[2];
+    uint32_t field_0x28;
+    uint32_t field_0x2c;
+    uint32_t field_0x30;
+    uint8_t  field_0x34;
+    uint8_t  _pad_35[3];
+} DispChanSlotRecord;
+_Static_assert(sizeof(DispChanSlotRecord) == 0x38, "DispChanSlotRecord size");
+_Static_assert(offsetof(DispChanSlotRecord, field_0x1c) == 0x1c, "DispChanSlotRecord.field_0x1c");
+_Static_assert(offsetof(DispChanSlotRecord, field_0x24) == 0x24, "DispChanSlotRecord.field_0x24");
+_Static_assert(offsetof(DispChanSlotRecord, field_0x28) == 0x28, "DispChanSlotRecord.field_0x28");
+_Static_assert(offsetof(DispChanSlotRecord, field_0x34) == 0x34, "DispChanSlotRecord.field_0x34");
+
+typedef struct DispChanFourSlotTable {
+    uint32_t           header;   /* +0x00 */
+    DispChanSlotRecord slots[4]; /* +0x04, +0x3c, +0x74, +0xac */
+} DispChanFourSlotTable;
+_Static_assert(sizeof(DispChanFourSlotTable) == 0xe4, "DispChanFourSlotTable size");
+_Static_assert(offsetof(DispChanFourSlotTable, slots[0]) == 0x04, "DispChanFourSlotTable.slots[0]");
+_Static_assert(offsetof(DispChanFourSlotTable, slots[1]) == 0x3c, "DispChanFourSlotTable.slots[1]");
+_Static_assert(offsetof(DispChanFourSlotTable, slots[2]) == 0x74, "DispChanFourSlotTable.slots[2]");
+_Static_assert(offsetof(DispChanFourSlotTable, slots[3]) == 0xac, "DispChanFourSlotTable.slots[3]");
+
 /* PrimeResizeDmaSched (8 methods) */
 PrimeResizeDmaSched *prime_resize_dma_sched_new(PrimeResizeDmaSched *self);
 void     prime_resize_dma_sched_delete(PrimeResizeDmaSched *self, uint32_t flags);

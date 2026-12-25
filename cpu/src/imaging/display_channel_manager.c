@@ -1808,62 +1808,63 @@ void disp_chan_destroy_and_maybe_free(int param_1,uint param_2)
 void disp_chan_zero_words_from_0x4(int param_1)
 
 {
-  *(uint32_t *)(param_1 + 4) = 0;
-  *(uint32_t *)(param_1 + 8) = 0;
-  *(uint32_t *)(param_1 + 0xc) = 0;
-  *(uint32_t *)(param_1 + 0x10) = 0;
-  *(uint32_t *)(param_1 + 0x14) = 0;
-  *(uint32_t *)(param_1 + 0x18) = 0;
-  *(uint32_t *)(param_1 + 0x1c) = 0;
-  *(uint32_t *)(param_1 + 0x20) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0x24) = 0xffffffff;
-  *(uint16_t *)(param_1 + 0x28) = 0;
-  *(uint32_t *)(param_1 + 0x2c) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0x30) = 0;
-  *(uint32_t *)(param_1 + 0x34) = 0;
-  *(uint8_t *)(param_1 + 0x38) = 0;
-  *(uint32_t *)(param_1 + 0x3c) = 0;
-  *(uint32_t *)(param_1 + 0x40) = 0;
-  *(uint32_t *)(param_1 + 0x44) = 0;
-  *(uint32_t *)(param_1 + 0x48) = 0;
-  *(uint32_t *)(param_1 + 0x4c) = 0;
-  *(uint32_t *)(param_1 + 0x50) = 0;
-  *(uint32_t *)(param_1 + 0x54) = 0;
-  *(uint32_t *)(param_1 + 0x58) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0x5c) = 0xffffffff;
-  *(uint16_t *)(param_1 + 0x60) = 0;
-  *(uint32_t *)(param_1 + 100) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0x68) = 0;
-  *(uint32_t *)(param_1 + 0x6c) = 0;
-  *(uint8_t *)(param_1 + 0x70) = 0;
-  *(uint32_t *)(param_1 + 0x74) = 0;
-  *(uint32_t *)(param_1 + 0x78) = 0;
-  *(uint32_t *)(param_1 + 0x7c) = 0;
-  *(uint32_t *)(param_1 + 0x80) = 0;
-  *(uint32_t *)(param_1 + 0x84) = 0;
-  *(uint32_t *)(param_1 + 0x88) = 0;
-  *(uint32_t *)(param_1 + 0x8c) = 0;
-  *(uint32_t *)(param_1 + 0x90) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0x94) = 0xffffffff;
-  *(uint16_t *)(param_1 + 0x98) = 0;
-  *(uint32_t *)(param_1 + 0x9c) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0xa0) = 0;
-  *(uint32_t *)(param_1 + 0xa4) = 0;
-  *(uint8_t *)(param_1 + 0xa8) = 0;
-  *(uint32_t *)(param_1 + 0xac) = 0;
-  *(uint32_t *)(param_1 + 0xb0) = 0;
-  *(uint32_t *)(param_1 + 0xb4) = 0;
-  *(uint32_t *)(param_1 + 0xb8) = 0;
-  *(uint32_t *)(param_1 + 0xbc) = 0;
-  *(uint32_t *)(param_1 + 0xc0) = 0;
-  *(uint32_t *)(param_1 + 0xc4) = 0;
-  *(uint32_t *)(param_1 + 200) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0xcc) = 0xffffffff;
-  *(uint16_t *)(param_1 + 0xd0) = 0;
-  *(uint32_t *)(param_1 + 0xd4) = 0xffffffff;
-  *(uint32_t *)(param_1 + 0xd8) = 0;
-  *(uint32_t *)(param_1 + 0xdc) = 0;
-  *(uint8_t *)(param_1 + 0xe0) = 0;
+  DispChanFourSlotTable *tbl = (DispChanFourSlotTable *)(uintptr_t)param_1;
+  tbl->slots[0].field_0x00 = 0;
+  tbl->slots[0].field_0x04 = 0;
+  tbl->slots[0].field_0x08 = 0;
+  tbl->slots[0].field_0x0c = 0;
+  tbl->slots[0].field_0x10 = 0;
+  tbl->slots[0].field_0x14 = 0;
+  tbl->slots[0].field_0x18 = 0;
+  tbl->slots[0].field_0x1c = 0xffffffff;
+  tbl->slots[0].field_0x20 = 0xffffffff;
+  tbl->slots[0].field_0x24 = 0;
+  tbl->slots[0].field_0x28 = 0xffffffff;
+  tbl->slots[0].field_0x2c = 0;
+  tbl->slots[0].field_0x30 = 0;
+  tbl->slots[0].field_0x34 = 0;
+  tbl->slots[1].field_0x00 = 0;
+  tbl->slots[1].field_0x04 = 0;
+  tbl->slots[1].field_0x08 = 0;
+  tbl->slots[1].field_0x0c = 0;
+  tbl->slots[1].field_0x10 = 0;
+  tbl->slots[1].field_0x14 = 0;
+  tbl->slots[1].field_0x18 = 0;
+  tbl->slots[1].field_0x1c = 0xffffffff;
+  tbl->slots[1].field_0x20 = 0xffffffff;
+  tbl->slots[1].field_0x24 = 0;
+  tbl->slots[1].field_0x28 = 0xffffffff;
+  tbl->slots[1].field_0x2c = 0;
+  tbl->slots[1].field_0x30 = 0;
+  tbl->slots[1].field_0x34 = 0;
+  tbl->slots[2].field_0x00 = 0;
+  tbl->slots[2].field_0x04 = 0;
+  tbl->slots[2].field_0x08 = 0;
+  tbl->slots[2].field_0x0c = 0;
+  tbl->slots[2].field_0x10 = 0;
+  tbl->slots[2].field_0x14 = 0;
+  tbl->slots[2].field_0x18 = 0;
+  tbl->slots[2].field_0x1c = 0xffffffff;
+  tbl->slots[2].field_0x20 = 0xffffffff;
+  tbl->slots[2].field_0x24 = 0;
+  tbl->slots[2].field_0x28 = 0xffffffff;
+  tbl->slots[2].field_0x2c = 0;
+  tbl->slots[2].field_0x30 = 0;
+  tbl->slots[2].field_0x34 = 0;
+  tbl->slots[3].field_0x00 = 0;
+  tbl->slots[3].field_0x04 = 0;
+  tbl->slots[3].field_0x08 = 0;
+  tbl->slots[3].field_0x0c = 0;
+  tbl->slots[3].field_0x10 = 0;
+  tbl->slots[3].field_0x14 = 0;
+  tbl->slots[3].field_0x18 = 0;
+  tbl->slots[3].field_0x1c = 0xffffffff;
+  tbl->slots[3].field_0x20 = 0xffffffff;
+  tbl->slots[3].field_0x24 = 0;
+  tbl->slots[3].field_0x28 = 0xffffffff;
+  tbl->slots[3].field_0x2c = 0;
+  tbl->slots[3].field_0x30 = 0;
+  tbl->slots[3].field_0x34 = 0;
   return;
 }
 
@@ -3096,8 +3097,9 @@ void send_grid_data_in_blocks(uint32_t param_1,int param_2,int param_3)
 int disp_chan_compute_plane_offset(int param_1)
 
 {
-  return (uint)*(ushort *)(param_1 + 0x14) * (uint)*(ushort *)(param_1 + 0x18) +
-         *(int *)(param_1 + 4) + (uint)*(ushort *)(param_1 + 0x16);
+  PrimeDispPlaneDesc *desc = (PrimeDispPlaneDesc *)(uintptr_t)param_1;
+  return (uint)desc->stride * (uint)desc->crop_y +
+         (int)desc->plane_y + (uint)desc->crop_x;
 }
 
 /* @k10d compute_scaled_offset_sum @ 0x1050a656
@@ -3108,19 +3110,20 @@ int disp_chan_compute_plane_offset(int param_1)
 int compute_scaled_offset_sum(int *param_1)
 
 {
+  PrimeDispPlaneDesc *desc = (PrimeDispPlaneDesc *)param_1;
   int iVar1;
   
-  if (*param_1 == 1) {
-    iVar1 = ((int)(uint)*(ushort *)(param_1 + 5) >> 1) * (uint)*(ushort *)(param_1 + 6) + param_1[2]
-            + ((int)(uint)*(ushort *)((int)param_1 + 0x16) >> 1);
+  if (desc->format == 1) {
+    iVar1 = ((int)(uint)desc->stride >> 1) * (uint)desc->crop_y + (int)desc->plane_cb
+            + ((int)(uint)desc->crop_x >> 1);
   }
-  else if (*param_1 == 0) {
-    iVar1 = (uint)*(ushort *)(param_1 + 5) * (uint)*(ushort *)(param_1 + 6) + param_1[2] +
-            (uint)*(ushort *)((int)param_1 + 0x16);
+  else if (desc->format == 0) {
+    iVar1 = (uint)desc->stride * (uint)desc->crop_y + (int)desc->plane_cb +
+            (uint)desc->crop_x;
   }
   else {
-    iVar1 = ((int)(uint)*(ushort *)(param_1 + 5) >> 1) * ((int)(uint)*(ushort *)(param_1 + 6) >> 1)
-            + param_1[2] + ((int)(uint)*(ushort *)((int)param_1 + 0x16) >> 1);
+    iVar1 = ((int)(uint)desc->stride >> 1) * ((int)(uint)desc->crop_y >> 1)
+            + (int)desc->plane_cb + ((int)(uint)desc->crop_x >> 1);
   }
   return iVar1;
 }
@@ -3144,19 +3147,20 @@ int compute_scaled_offset_sum(int *param_1)
 int compute_scaled_sum_from_struct(int *param_1)
 
 {
+  PrimeDispPlaneDesc *desc = (PrimeDispPlaneDesc *)param_1;
   int iVar1;
   
-  if (*param_1 == 1) {
-    iVar1 = ((int)(uint)*(ushort *)(param_1 + 5) >> 1) * (uint)*(ushort *)(param_1 + 6) + param_1[3]
-            + ((int)(uint)*(ushort *)((int)param_1 + 0x16) >> 1);
+  if (desc->format == 1) {
+    iVar1 = ((int)(uint)desc->stride >> 1) * (uint)desc->crop_y + (int)desc->plane_cr
+            + ((int)(uint)desc->crop_x >> 1);
   }
-  else if (*param_1 == 0) {
-    iVar1 = (uint)*(ushort *)(param_1 + 5) * (uint)*(ushort *)(param_1 + 6) + param_1[3] +
-            (uint)*(ushort *)((int)param_1 + 0x16);
+  else if (desc->format == 0) {
+    iVar1 = (uint)desc->stride * (uint)desc->crop_y + (int)desc->plane_cr +
+            (uint)desc->crop_x;
   }
   else {
-    iVar1 = ((int)(uint)*(ushort *)(param_1 + 5) >> 1) * ((int)(uint)*(ushort *)(param_1 + 6) >> 1)
-            + param_1[3] + ((int)(uint)*(ushort *)((int)param_1 + 0x16) >> 1);
+    iVar1 = ((int)(uint)desc->stride >> 1) * ((int)(uint)desc->crop_y >> 1)
+            + (int)desc->plane_cr + ((int)(uint)desc->crop_x >> 1);
   }
   return iVar1;
 }
@@ -3169,26 +3173,28 @@ int compute_scaled_sum_from_struct(int *param_1)
 void clone_struct_with_heap_alloc(uint32_t *param_1,uint32_t *param_2)
 
 {
-  if ((param_1 != (uint32_t *)0x0) ||
-     (param_1 = (uint32_t *)heap_alloc((void *)0x1c), param_1 != (uint32_t *)0x0)) {
-    *param_1 = 1;
-    param_1[1] = 0;
-    param_1[2] = 0;
-    param_1[3] = 0;
-    *(uint16_t *)(param_1 + 4) = 0;
-    *(uint16_t *)((int)param_1 + 0x12) = 0;
-    *(uint16_t *)(param_1 + 5) = 0;
-    *(uint16_t *)((int)param_1 + 0x16) = 0;
-    *(uint16_t *)(param_1 + 6) = 0;
-    *param_1 = *param_2;
-    param_1[1] = param_2[1];
-    param_1[2] = param_2[2];
-    param_1[3] = param_2[3];
-    *(uint16_t *)(param_1 + 4) = *(uint16_t *)(param_2 + 4);
-    *(uint16_t *)((int)param_1 + 0x12) = *(uint16_t *)((int)param_2 + 0x12);
-    *(uint16_t *)(param_1 + 5) = *(uint16_t *)(param_2 + 5);
-    *(uint16_t *)((int)param_1 + 0x16) = *(uint16_t *)((int)param_2 + 0x16);
-    *(uint16_t *)(param_1 + 6) = *(uint16_t *)(param_2 + 6);
+  PrimeDispPlaneDesc *dst = (PrimeDispPlaneDesc *)param_1;
+  PrimeDispPlaneDesc *src = (PrimeDispPlaneDesc *)param_2;
+  if ((dst != (PrimeDispPlaneDesc *)0x0) ||
+     (dst = (PrimeDispPlaneDesc *)heap_alloc((void *)sizeof(PrimeDispPlaneDesc)), dst != (PrimeDispPlaneDesc *)0x0)) {
+    dst->format = 1;
+    dst->plane_y = 0;
+    dst->plane_cb = 0;
+    dst->plane_cr = 0;
+    dst->width = 0;
+    dst->height = 0;
+    dst->stride = 0;
+    dst->crop_x = 0;
+    dst->crop_y = 0;
+    dst->format = src->format;
+    dst->plane_y = src->plane_y;
+    dst->plane_cb = src->plane_cb;
+    dst->plane_cr = src->plane_cr;
+    dst->width = src->width;
+    dst->height = src->height;
+    dst->stride = src->stride;
+    dst->crop_x = src->crop_x;
+    dst->crop_y = src->crop_y;
   }
   return;
 }
@@ -3203,16 +3209,18 @@ void clone_struct_with_heap_alloc(uint32_t *param_1,uint32_t *param_2)
 void disp_chan_copy_struct_words(uint32_t *param_1,uint32_t *param_2)
 
 {
-  if (param_1 != param_2) {
-    *param_1 = *param_2;
-    param_1[1] = param_2[1];
-    param_1[2] = param_2[2];
-    param_1[3] = param_2[3];
-    *(uint16_t *)(param_1 + 4) = *(uint16_t *)(param_2 + 4);
-    *(uint16_t *)((int)param_1 + 0x12) = *(uint16_t *)((int)param_2 + 0x12);
-    *(uint16_t *)(param_1 + 5) = *(uint16_t *)(param_2 + 5);
-    *(uint16_t *)((int)param_1 + 0x16) = *(uint16_t *)((int)param_2 + 0x16);
-    *(uint16_t *)(param_1 + 6) = *(uint16_t *)(param_2 + 6);
+  PrimeDispPlaneDesc *dst = (PrimeDispPlaneDesc *)param_1;
+  PrimeDispPlaneDesc *src = (PrimeDispPlaneDesc *)param_2;
+  if (dst != src) {
+    dst->format = src->format;
+    dst->plane_y = src->plane_y;
+    dst->plane_cb = src->plane_cb;
+    dst->plane_cr = src->plane_cr;
+    dst->width = src->width;
+    dst->height = src->height;
+    dst->stride = src->stride;
+    dst->crop_x = src->crop_x;
+    dst->crop_y = src->crop_y;
   }
   return;
 }
@@ -3614,6 +3622,7 @@ uint32_t compute_clipped_viewport(uint32_t param_1,int *param_2,int *param_3)
 int process_exposure_parameter_update(int param_1,int *param_2)
 
 {
+  PrimeRawDevClient *client = (PrimeRawDevClient *)(uintptr_t)param_1;
   struct {
     uint uStack_90;
     uint uStack_8c;
@@ -3661,15 +3670,15 @@ int process_exposure_parameter_update(int param_1,int *param_2)
     uint32_t uStack_c;
   } _cfg_90;
   ushort uVar1;
-  uint32_t *puVar2;
-  uint32_t *puVar3;
-  int *piVar4;
-  int *piVar5;
+  RtosEventFlag *ev2;
+  RtosEventFlag *ev1;
+  PrimeDispPlaneDesc *dst_desc;
+  PrimeDispPlaneDesc *src_desc;
   bool bVar6;
   bool bVar7;
   int iStack_a4;
-  piVar5 = (int *)*param_2;
-  piVar4 = (int *)param_2[1];
+  src_desc = (PrimeDispPlaneDesc *)(uintptr_t)*param_2;
+  dst_desc = (PrimeDispPlaneDesc *)(uintptr_t)param_2[1];
   _cfg_90.iStack_70 = 0;
   _cfg_90.iStack_6c = 0;
   _cfg_90.iStack_68 = 0;
@@ -3684,10 +3693,10 @@ int process_exposure_parameter_update(int param_1,int *param_2)
   _cfg_90.uStack_8c = (uint)*(ushort *)((int)param_2 + 10);
   _cfg_90.iStack_88 = (uint)*(ushort *)(param_2 + 3) << 8;
   _cfg_90.iStack_84 = (uint)*(ushort *)((int)param_2 + 0xe) << 8;
-  _cfg_90.uStack_80 = (uint)*(ushort *)(piVar4 + 4);
-  _cfg_90.uStack_7c = (uint)*(ushort *)((int)piVar4 + 0x12);
-  _cfg_90.uStack_78 = (uint)*(ushort *)(piVar5 + 5);
-  _cfg_90.uStack_74 = (uint)*(ushort *)((int)piVar5 + 0x12);
+  _cfg_90.uStack_80 = (uint)dst_desc->width;
+  _cfg_90.uStack_7c = (uint)dst_desc->height;
+  _cfg_90.uStack_78 = (uint)src_desc->stride;
+  _cfg_90.uStack_74 = (uint)src_desc->height;
   iStack_a4 = compute_clipped_viewport(param_1,&_cfg_90.uStack_90,&_cfg_90.iStack_70);
   if (iStack_a4 != 0) {
     param_2[5] = _cfg_90.iStack_70;
@@ -3705,18 +3714,18 @@ int process_exposure_parameter_update(int param_1,int *param_2)
     if (*(char *)((int)param_2 + 0x11) != '\0') {
       _cfg_90.uStack_48 = 3;
     }
-    _cfg_90.iStack_44 = piVar5[1];
-    _cfg_90.uStack_40 = *(uint16_t *)(piVar5 + 5);
-    _cfg_90.uStack_3e = *(uint16_t *)(piVar5 + 4);
-    _cfg_90.uStack_3c = *(uint16_t *)((int)piVar5 + 0x12);
-    _cfg_90.iStack_38 = piVar4[1];
-    _cfg_90.uStack_34 = *(uint16_t *)(piVar4 + 5);
-    _cfg_90.uStack_32 = *(uint16_t *)(piVar4 + 4);
-    _cfg_90.uStack_30 = *(uint16_t *)((int)piVar4 + 0x12);
+    _cfg_90.iStack_44 = (int)src_desc->plane_y;
+    _cfg_90.uStack_40 = src_desc->stride;
+    _cfg_90.uStack_3e = src_desc->width;
+    _cfg_90.uStack_3c = src_desc->height;
+    _cfg_90.iStack_38 = (int)dst_desc->plane_y;
+    _cfg_90.uStack_34 = dst_desc->stride;
+    _cfg_90.uStack_32 = dst_desc->width;
+    _cfg_90.uStack_30 = dst_desc->height;
     _cfg_90.uStack_2e = (uint16_t)_cfg_90.uStack_58;
     _cfg_90.uStack_2c = (uint16_t)_cfg_90.uStack_54;
-    _cfg_90.uStack_2a = *(uint16_t *)((int)piVar4 + 0x16);
-    _cfg_90.uStack_28 = *(uint16_t *)(piVar4 + 6);
+    _cfg_90.uStack_2a = dst_desc->crop_x;
+    _cfg_90.uStack_28 = dst_desc->crop_y;
     _cfg_90.uStack_26 = *(uint16_t *)(param_2 + 0xb);
     _cfg_90.uStack_1a = 1;
     _cfg_90.uStack_14 = 1;
@@ -3724,12 +3733,12 @@ int process_exposure_parameter_update(int param_1,int *param_2)
     _cfg_90.uStack_16 = (uint16_t)_cfg_90.uStack_4c;
     _cfg_90.uStack_12 = *(uint16_t *)(param_2 + 2);
     _cfg_90.uStack_10 = *(uint16_t *)((int)param_2 + 10);
-    puVar3 = (uint32_t *)(param_1 + 0x28);
-    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
-    prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(int)(0),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
+    ev1 = &client->event_flag;
+    rtos_event_flag_clear(ev1, 1);
+    prime_rescon_sched_start_resize((PrimeResconSched *)client->rescon_sched,(int)(0),(char *)&client->listener,(int *)(&_cfg_90.uStack_48));
     if (*(char *)(param_2 + 4) != '\0') {
-      bVar6 = *piVar5 == 2;
-      bVar7 = *piVar4 != 2;
+      bVar6 = src_desc->format == 2;
+      bVar7 = dst_desc->format != 2;
       _cfg_90.uStack_90 = (uint)*(ushort *)(param_2 + 2);
       if ((bVar6) || (bVar7)) {
         _cfg_90.uStack_8c = (uint)*(ushort *)((int)param_2 + 10);
@@ -3742,42 +3751,42 @@ int process_exposure_parameter_update(int param_1,int *param_2)
       if (bVar6) {
         _cfg_90.iStack_84 = (uint)*(ushort *)((int)param_2 + 0xe) << 7;
       }
-      _cfg_90.uStack_80 = (int)(uint)*(ushort *)(piVar4 + 4) >> 1;
+      _cfg_90.uStack_80 = (int)(uint)dst_desc->width >> 1;
       if (bVar7) {
-        _cfg_90.uStack_7c = (uint)*(ushort *)((int)piVar4 + 0x12);
+        _cfg_90.uStack_7c = (uint)dst_desc->height;
       }
       else {
-        _cfg_90.uStack_7c = (int)(uint)*(ushort *)((int)piVar4 + 0x12) >> 1;
+        _cfg_90.uStack_7c = (int)(uint)dst_desc->height >> 1;
       }
-      _cfg_90.uStack_78 = (uint)(*(ushort *)(piVar5 + 5) >> 1);
-      uVar1 = *(ushort *)((int)piVar5 + 0x12);
+      _cfg_90.uStack_78 = (uint)(src_desc->stride >> 1);
+      uVar1 = src_desc->height;
       if (bVar6) {
         uVar1 = uVar1 >> 1;
       }
       _cfg_90.uStack_74 = (uint)uVar1;
       iStack_a4 = compute_clipped_viewport(param_1,&_cfg_90.uStack_90,&_cfg_90.iStack_70);
       if (iStack_a4 != 0) {
-        _cfg_90.iStack_44 = piVar5[2];
-        _cfg_90.uStack_40 = (uint16_t)((int)(uint)*(ushort *)(piVar5 + 5) >> 1);
-        _cfg_90.uStack_3e = (uint16_t)((int)(uint)*(ushort *)(piVar5 + 4) >> 1);
-        _cfg_90.uStack_3c = (uint16_t)((int)(uint)*(ushort *)((int)piVar5 + 0x12) >> 1);
-        _cfg_90.iStack_38 = piVar4[2];
-        _cfg_90.uStack_34 = (uint16_t)((int)(uint)*(ushort *)(piVar4 + 5) >> 1);
-        _cfg_90.uStack_32 = (uint16_t)((int)(uint)*(ushort *)(piVar4 + 4) >> 1);
+        _cfg_90.iStack_44 = (int)src_desc->plane_cb;
+        _cfg_90.uStack_40 = (uint16_t)((int)(uint)src_desc->stride >> 1);
+        _cfg_90.uStack_3e = (uint16_t)((int)(uint)src_desc->width >> 1);
+        _cfg_90.uStack_3c = (uint16_t)((int)(uint)src_desc->height >> 1);
+        _cfg_90.iStack_38 = (int)dst_desc->plane_cb;
+        _cfg_90.uStack_34 = (uint16_t)((int)(uint)dst_desc->stride >> 1);
+        _cfg_90.uStack_32 = (uint16_t)((int)(uint)dst_desc->width >> 1);
         if (bVar7) {
-          _cfg_90.uStack_30 = *(uint16_t *)((int)piVar4 + 0x12);
+          _cfg_90.uStack_30 = dst_desc->height;
         }
         else {
-          _cfg_90.uStack_30 = (uint16_t)((int)(uint)*(ushort *)((int)piVar4 + 0x12) >> 1);
+          _cfg_90.uStack_30 = (uint16_t)((int)(uint)dst_desc->height >> 1);
         }
         _cfg_90.uStack_2e = (uint16_t)_cfg_90.uStack_58;
         _cfg_90.uStack_2c = (uint16_t)_cfg_90.uStack_54;
-        _cfg_90.uStack_2a = (uint16_t)((int)(uint)*(ushort *)((int)piVar4 + 0x16) >> 1);
+        _cfg_90.uStack_2a = (uint16_t)((int)(uint)dst_desc->crop_x >> 1);
         if (bVar7) {
-          _cfg_90.uStack_28 = *(uint16_t *)(piVar4 + 6);
+          _cfg_90.uStack_28 = dst_desc->crop_y;
         }
         else {
-          _cfg_90.uStack_28 = (uint16_t)((int)(uint)*(ushort *)(piVar4 + 6) >> 1);
+          _cfg_90.uStack_28 = (uint16_t)((int)(uint)dst_desc->crop_y >> 1);
         }
         _cfg_90.uStack_26 = *(uint16_t *)((int)param_2 + 0x2e);
         _cfg_90.uStack_1a = 1;
@@ -3786,25 +3795,25 @@ int process_exposure_parameter_update(int param_1,int *param_2)
         _cfg_90.uStack_16 = (uint16_t)_cfg_90.uStack_4c;
         _cfg_90.uStack_12 = (uint16_t)_cfg_90.uStack_90;
         _cfg_90.uStack_10 = (uint16_t)_cfg_90.uStack_8c;
-        puVar2 = (uint32_t *)(param_1 + 0x28);
-        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
-        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 2, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
-        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),1);
-        _cfg_90.iStack_44 = piVar5[3];
-        _cfg_90.iStack_38 = piVar4[3];
+        ev2 = &client->event_flag;
+        rtos_event_flag_clear(ev2, 2);
+        prime_rescon_sched_start_resize((PrimeResconSched *)client->rescon_sched,(int)(1),(char *)&client->listener,(int *)(&_cfg_90.uStack_48));
+        rtos_event_flag_wait_or(ev2, 2, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear(ev2, 2);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)client->rescon_sched,1);
+        _cfg_90.iStack_44 = (int)src_desc->plane_cr;
+        _cfg_90.iStack_38 = (int)dst_desc->plane_cr;
         _cfg_90.uStack_26 = *(uint16_t *)(param_2 + 0xc);
-        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-        prime_rescon_sched_start_resize((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),(int)(1),(char *)(param_1 + 4),(int *)(&_cfg_90.uStack_48));
-        rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 2, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
-        rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-        prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),1);
+        rtos_event_flag_clear(ev2, 2);
+        prime_rescon_sched_start_resize((PrimeResconSched *)client->rescon_sched,(int)(1),(char *)&client->listener,(int *)(&_cfg_90.uStack_48));
+        rtos_event_flag_wait_or(ev2, 2, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
+        rtos_event_flag_clear(ev2, 2);
+        prime_rescon_sched_stop_ch((PrimeResconSched *)client->rescon_sched,1);
       }
     }
-    rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 1, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
-    rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 1);
-    prime_rescon_sched_stop_ch((PrimeResconSched *)(uintptr_t)(*(uint32_t *)(param_1 + 0x24)),0);
+    rtos_event_flag_wait_or(ev1, 1, (uint32_t *)(void *)(&_cfg_90.uStack_c), _DAT_105a2af0/*ROM*/);
+    rtos_event_flag_clear(ev1, 1);
+    prime_rescon_sched_stop_ch((PrimeResconSched *)client->rescon_sched,0);
   }
   return iStack_a4;
 }
@@ -3875,7 +3884,8 @@ void cls_105d54e0_delete(cls_105d54e0 *param_1,uint param_2)
 void disp_chan_create_cyclic_at_0x10(int *param_1,int param_2)
 
 {
-  param_1[4] = param_2;
+  cls_105d54e0 *obj = (cls_105d54e0 *)param_1;
+  obj->field_0x10 = (uint32_t)param_2;
   rtos_cyclic_create((RtosCyclic *)param_1,param_2);
   return;
 }
@@ -3888,16 +3898,17 @@ void disp_chan_create_cyclic_at_0x10(int *param_1,int param_2)
 void set_object_flag_and_reset(int *param_1,int param_2)
 
 {
+  cls_105d54e0 *obj = (cls_105d54e0 *)param_1;
   if (param_2 == 0) {
     rtos_cyclic_stop((RtosCyclic *)(param_1));
   }
   else {
-    param_1[5] = 0;
-    param_1[7] = 0;
-    param_1[8] = 0;
+    obj->field_0x14 = 0;
+    obj->field_0x1c = 0;
+    obj->field_0x20 = 0;
     rtos_cyclic_start((RtosCyclic *)param_1,0);
   }
-  *(char *)(param_1 + 3) = (char)param_2;
+  *(char *)&obj->field_0xc = (char)param_2;
   return;
 }
 
@@ -3911,13 +3922,14 @@ void set_object_flag_and_reset(int *param_1,int param_2)
 uint32_t disp_chan_toggle_slot_0x14(int param_1)
 
 {
-  if (*(int *)(param_1 + 0x14) == 0) {
-    *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x1c);
+  cls_105d54e0 *obj = (cls_105d54e0 *)(uintptr_t)param_1;
+  if ((int)obj->field_0x14 == 0) {
+    obj->field_0x14 = obj->field_0x1c;
   }
   else {
-    *(int *)(param_1 + 0x14) = (*(int *)(param_1 + 0x1c) + *(int *)(param_1 + 0x14)) / 2;
+    obj->field_0x14 = (uint32_t)(((int)obj->field_0x1c + (int)obj->field_0x14) / 2);
   }
-  return *(uint32_t *)(param_1 + 0x14);
+  return obj->field_0x14;
 }
 
 /* @k10d FUN_1050b0de @ 0x1050b0de
@@ -3930,13 +3942,14 @@ uint32_t disp_chan_toggle_slot_0x14(int param_1)
 uint32_t disp_chan_toggle_slot_0x18(int param_1)
 
 {
-  if (*(int *)(param_1 + 0x18) == 0) {
-    *(int *)(param_1 + 0x18) = *(int *)(param_1 + 0x20);
+  cls_105d54e0 *obj = (cls_105d54e0 *)(uintptr_t)param_1;
+  if ((int)obj->field_0x18 == 0) {
+    obj->field_0x18 = obj->field_0x20;
   }
   else {
-    *(int *)(param_1 + 0x18) = (*(int *)(param_1 + 0x20) + *(int *)(param_1 + 0x18)) / 2;
+    obj->field_0x18 = (uint32_t)(((int)obj->field_0x20 + (int)obj->field_0x18) / 2);
   }
-  return *(uint32_t *)(param_1 + 0x18);
+  return obj->field_0x18;
 }
 
 /* @k10d cls_105d54e0_advance_offsets @ 0x1050b102
