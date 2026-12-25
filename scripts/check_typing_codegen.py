@@ -112,12 +112,37 @@ def functions(objdump, obj):
     return _disassemble_functions(objdump, obj)[0]
 
 
-def _is_stack_op(x):
-    """True for stack-frame instructions (enter/leave, r15/sp accesses, @(r14,disp) slots)."""
+def _r14_is_live_fp(code):
+    """True only when `enter` establishes r14 as a genuine frame pointer AND r14 is never
+    repurposed as a general-purpose register. FR30 GCC -Os frequently emits `enter N` as a
+    2-byte stack-allocate prologue, then immediately overwrites r14 (`mov r4,r14` for param_1
+    or `ldi:8 0x0,r14` for a loop counter) and exits with `addsp; ld @r15+,r14` (no `leave`)."""
+    if not any(x.startswith('enter ') for x in code):
+        return False
+    for x in code:
+        if x.startswith('  ') or x.startswith(('enter ', 'leave')):
+            continue
+        if re.match(r'^ld\s+@r15\+,r14$', x):
+            continue
+        op = x.split()[0].replace(':d', '')
+        if op in ('st', 'sth', 'stb', 'cmp', 'btst', 'jmp', 'call', 'push'):
+            continue
+        if re.search(r'(?:,|\s)r14$', x):
+            return False
+    return True
+
+
+def _is_stack_op(x, r14_is_fp=True):
+    """True for stack-frame instructions (enter/leave, r15/sp accesses, and @(r14,disp) /
+    r14-base frame arithmetic ONLY when r14 is a live frame pointer)."""
     op = x.split()[0].replace(':d', '')
     if op in ('enter', 'leave'):
         return True
-    return bool(re.search(r'\br15\b', x) or re.search(r'@\(r14,', x) or (re.search(r'\br14\b', x) and op in ('addn', 'addn2', 'add', 'add2')))
+    if re.search(r'\br15\b', x):
+        return True
+    if r14_is_fp:
+        return bool(re.search(r'@\(r14,', x) or (re.search(r'\br14\b', x) and op in ('addn', 'addn2', 'add', 'add2')))
+    return False
 
 
 CALLER_SAVED_REGS = frozenset({'r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r12', 'r13'})
@@ -410,9 +435,10 @@ def _split_features(code):
         k += 1
     # Identify registers loaded solely to compute a stack-frame address:
     # `ldi:8/20/32 <imm>, rK` followed (possibly after extsb/extsh rK) by `addn r15, rK`
-    # or an indexed stack load/store `@(rK, r15)` (and `r14` ONLY when `enter` is present,
-    # since under `-fomit-frame-pointer` GCC allocates r14 as a normal callee-saved reg).
-    has_fp = any(x.startswith('enter ') for x in code)
+    # or an indexed stack load/store `@(rK, r15)` (and `r14` ONLY when `enter` is present
+    # AND r14 is never overwritten as a GPR — FR30 GCC -Os often emits `enter N` purely as
+    # a compact stack-allocate prologue before moving param_1 or a loop counter into r14).
+    has_fp = _r14_is_live_fp(code)
     sp_reg = r'r1[45]' if has_fp else r'r15'
     frame_ldi_idxs = set()
     for idx, x in enumerate(code):
@@ -436,14 +462,14 @@ def _split_features(code):
             continue
         op = x.split()[0].replace(':d', '')
         imms = re.findall(r'(?<![:r\w])-?0x[0-9a-f]+\b', x)
-        if idx in frame_ldi_idxs or _is_stack_op(x):
+        if idx in frame_ldi_idxs or _is_stack_op(x, has_fp):
             stack_consts.update(imms)
         else:
             non_stack_consts.update(imms)
         if re.match(r'(ld|lduh|ldub|st|sth|stb)$', op):
-            # stack-frame traffic: anything via r15 (sp) and r14 displacement slots; a plain @r14 is GCC using
-            # r14 as an ordinary register and stays in
-            if not (re.search(r'\br15\b', x) or re.search(r'@\(r14,', x)): ops.append(op)
+            # stack-frame traffic: anything via r15 (sp) and live-FP r14 displacement slots;
+            # a plain @r14 is GCC using r14 as an ordinary register and stays in
+            if not (re.search(r'\br15\b', x) or (has_fp and re.search(r'@\(r14,', x))): ops.append(op)
         elif op.startswith(('call', 'jmp', 'ret', 'b')):
             ops.append(op)
         elif op.startswith(('mul', 'div', 'ext', 'lsl', 'lsr', 'asr', 'and', 'or', 'eor', 'sub', 'cmp')):
@@ -798,7 +824,31 @@ def self_test(repo):
     if any('CALL SEQUENCE CHANGED' in w for w in w_alias):
         print('self-test: unit 16 (aliased .L long-jump switch isolation) FALSE POSITIVE:', w_alias); return False
 
-    print('self-test: unit checks PASS (16/16: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta, cfg-spill, block-reorder, cross-jump, signedness, long-jump, omit-fp-r14, idx-stack-load, aliased-longjmp)')
+    # Unit 17: `enter N` + repurposed `mov r4,r14` (param_1 in r14 vs r8) must NOT hide r14 struct offsets
+    w_r14_p1 = classify_change_warnings(
+        ['enter 0xc', 'mov r4,r14', 'ldi:8 0x24,r8', 'addn r14,r8', 'ld @r8,r4', 'addsp 8', 'ld @r15+,r14', 'ret'],
+        ['enter 0xc', 'mov r4,r8', 'ldi:8 0x24,r6', 'addn r8,r6', 'ld @r6,r4', 'addsp 8', 'ld @r15+,r14', 'ret'],
+    )
+    if w_r14_p1:
+        print('self-test: unit 17 (enter + mov r4,r14 param_1 offset) FALSE POSITIVE:', w_r14_p1); return False
+
+    # Unit 18: `enter N` + repurposed loop counter `addn 0x1,r14` vs `addn 0x1,r8` must NOT hide 0x1
+    w_r14_lc = classify_change_warnings(
+        ['enter 0x7c', 'ldi:8 0x0,r8', 'addn 0x1,r8', 'addsp 120', 'ld @r15+,r14', 'ret'],
+        ['enter 0x78', 'ldi:8 0x0,r14', 'addn 0x1,r14', 'addsp 116', 'ld @r15+,r14', 'ret'],
+    )
+    if w_r14_lc:
+        print('self-test: unit 18 (enter + r14 loop counter) FALSE POSITIVE:', w_r14_lc); return False
+
+    # Unit 19: real offset bug (0x24->0x9) on repurposed `mov r4,r14` after `enter` MUST STILL SCREAM!
+    w_r14_bug = classify_change_warnings(
+        ['enter 0xc', 'mov r4,r14', 'ldi:8 0x24,r8', 'addn r14,r8', 'ld @r8,r4', 'addsp 8', 'ld @r15+,r14', 'ret'],
+        ['enter 0xc', 'mov r4,r14', 'ldi:8 0x9,r8', 'addn r14,r8', 'ld @r8,r4', 'addsp 8', 'ld @r15+,r14', 'ret'],
+    )
+    if not any('LIKELY OFFSET/CONSTANT BUG' in w for w in w_r14_bug):
+        print('self-test: unit 19 (real offset bug on repurposed r14) MISSED:', w_r14_bug); return False
+
+    print('self-test: unit checks PASS (19/19: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta, cfg-spill, block-reorder, cross-jump, signedness, long-jump, omit-fp-r14, idx-stack-load, aliased-longjmp, enter-r14-param1, enter-r14-loopctr, enter-r14-realbug)')
 
     for rev, must in (('585b99e10', True), ('a8a10602f', False)):
         if run(['git', '-C', repo, 'cat-file', '-e', rev + '^{commit}']).returncode != 0:
