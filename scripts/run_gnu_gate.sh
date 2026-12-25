@@ -353,7 +353,12 @@ TEXTSRC_RC=0
 python3 "$SCRIPT_DIR/check_text_sources.py" --self-test --repo "$ORPHAN_REPO" | tee "$OUTDIR/check_text_sources.txt" || TEXTSRC_RC=$?
 echo ""
 
-echo "[51/54] Running check_typing_codegen.py (INFO: lists functions whose GCC code a typing change altered; never fails)..."
+echo "[51/54] Running check_cpu_anchors.py (HARD check)..."
+CPUANCHOR_RC=0
+python3 "$SCRIPT_DIR/check_cpu_anchors.py" --self-test --repo "$ORPHAN_REPO" --base "$ORPHAN_BASE" --head HEAD | tee "$OUTDIR/check_cpu_anchors.txt" || CPUANCHOR_RC=$?
+echo ""
+
+echo "[52/55] Running check_typing_codegen.py (INFO: lists functions whose GCC code a typing change altered; never fails)..."
 python3 "$SCRIPT_DIR/check_typing_codegen.py" --repo "$ORPHAN_REPO" --base "$ORPHAN_BASE" --head HEAD | tee "$OUTDIR/check_typing_codegen.txt" || true
 echo ""
 
@@ -626,6 +631,10 @@ if [ "$ORPHAN_RC" -ne 0 ]; then
 fi
 if [ "$TEXTSRC_RC" -ne 0 ]; then
     echo "  FAIL: check_text_sources.py found a cpu/ source with NUL/control bytes or invalid UTF-8 -- grep skips such files (rc=$TEXTSRC_RC)"
+    GATE_FAIL=1
+fi
+if [ "$CPUANCHOR_RC" -ne 0 ]; then
+    echo "  FAIL: check_cpu_anchors.py reported renamed, dropped, or duplicate @k10d anchors in cpu/src/ (rc=$CPUANCHOR_RC)"
     GATE_FAIL=1
 fi
 # fdiff is a HARD check: a store divergence (rc 2), stores compared over too few aligned calls (rc 3, e.g. a
