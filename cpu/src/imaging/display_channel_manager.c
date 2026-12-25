@@ -851,6 +851,7 @@ uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_
                  char param_7,uint param_8)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   int iVar1;
   uint uVar2;
   uint uVar3;
@@ -865,7 +866,7 @@ uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_
   if ((*(char *)(iVar1 + 0x18) == '\0') || (param_6 != '\0')) {
     init_entry_and_dispatch(param_1,0);
   }
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x308)));
+  rtos_mutex_lock(&self->mutex);
   if (param_2 < 2) {
     iVar1 = param_1 + 0x24 + param_2 * 0x34;
   }
@@ -901,7 +902,7 @@ uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_
   else {
     uVar2 = 0;
   }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x308)));
+  rtos_mutex_unlock(&self->mutex);
   return uVar2;
 }
 
@@ -927,14 +928,15 @@ uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_
 bool check_aperture_blade_state(int param_1)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   int iVar1;
   uint32_t *puVar2;
   int iVar3;
   uint8_t auStack_10 [8];
   
   iVar1 = 0;
-  if (*(int *)(param_1 + 0x8c) < 2) {
-    iVar1 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+  if ((int)self->active_slot < 2) {
+    iVar1 = param_1 + 0x24 + (int)self->active_slot * 0x34;
   }
   iVar1 = check_struct_has_nonzero_bytes(iVar1 + 0x1c);
   if (iVar1 == 0) {
@@ -944,24 +946,24 @@ bool check_aperture_blade_state(int param_1)
       auStack_10[iVar3] = *(uint8_t *)(iVar3 + param_1 + 0x9c);
       iVar1 = iVar3;
     } while (iVar3 != 0);
-    puVar2 = (uint32_t *)(param_1 + 0x328);
+    puVar2 = (uint32_t *)&self->event_flag;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x40);
-    iVar1 = **(int **)(param_1 + 0x2fc);
+    iVar1 = *(int *)self->media_svc_a;
     (((vtbl_entry*)(iVar1))[15].fn)
-              ((int)*(int **)(param_1 + 0x2fc) + (int)((vtbl_entry*)(iVar1))[15].adj,param_1 + 4,
-               *(int *)(param_1 + 0x8c) != 0,auStack_10);
+              ((int)(int *)self->media_svc_a + (int)((vtbl_entry*)(iVar1))[15].adj,param_1 + 4,
+               (int)self->active_slot != 0,auStack_10);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 0x40, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x40);
   }
   else {
     iVar1 = 0;
-    if (*(int *)(param_1 + 0x8c) < 2) {
-      iVar1 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+    if ((int)self->active_slot < 2) {
+      iVar1 = param_1 + 0x24 + (int)self->active_slot * 0x34;
     }
     if (*(char *)(iVar1 + 0x2d) == '\0') {
       iVar1 = 0;
-      if (*(int *)(param_1 + 0x8c) < 2) {
-        iVar1 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+      if ((int)self->active_slot < 2) {
+        iVar1 = param_1 + 0x24 + (int)self->active_slot * 0x34;
       }
       if (*(char *)(iVar1 + 0x2c) == '\0') goto LAB_10507c08;
     }
@@ -971,19 +973,19 @@ bool check_aperture_blade_state(int param_1)
       auStack_10[iVar1 + 3] = *(uint8_t *)(iVar3 + param_1 + 0x9c);
       iVar1 = iVar3;
     } while (iVar3 != 0);
-    puVar2 = (uint32_t *)(param_1 + 0x328);
+    puVar2 = (uint32_t *)&self->event_flag;
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x40);
-    iVar1 = **(int **)(param_1 + 0x2fc);
+    iVar1 = *(int *)self->media_svc_a;
     (((vtbl_entry*)(iVar1))[15].fn)
-              ((int)*(int **)(param_1 + 0x2fc) + (int)((vtbl_entry*)(iVar1))[15].adj,param_1 + 4,
-               *(int *)(param_1 + 0x8c) != 0,auStack_10 + 4);
+              ((int)(int *)self->media_svc_a + (int)((vtbl_entry*)(iVar1))[15].adj,param_1 + 4,
+               (int)self->active_slot != 0,auStack_10 + 4);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 0x40, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x40);
   }
 LAB_10507c08:
   iVar1 = 0;
-  if (*(int *)(param_1 + 0x8c) < 2) {
-    iVar1 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+  if ((int)self->active_slot < 2) {
+    iVar1 = param_1 + 0x24 + (int)self->active_slot * 0x34;
   }
   return (*(uint *)(iVar1 + 0x30) & 0x40) == 0;
 }
@@ -1008,29 +1010,30 @@ LAB_10507c08:
 bool initialize_exposure_state_block(int param_1,int param_2,int param_3)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   uint32_t *puVar1;
   int iVar2;
   
   if (param_3 == 0) {
-    dcf_file_info_reset((DcfFileInfo *)(param_1 + 0x94));
+    dcf_file_info_reset(&self->dcf_info);
   }
-  *(int *)(param_1 + 0x1b4) = *(int *)(param_2 + 0xe4) + 0x164;
-  calendar_date_copy((uint16_t *)(param_1 + 0x1b8),(uint16_t *)(*(int *)(param_2 + 0xe4) + 0x4a8));
-  *(uint32_t *)(param_1 + 0x98) = *(uint32_t *)(param_1 + 0x90);
-  *(uint *)(param_1 + 0xa0) = (uint)(*(int *)(param_1 + 0x8c) != 0);
-  *(short *)(param_1 + 0x1c0) = (short)*(uint32_t *)(*(int *)(param_2 + 0xe4) + 0x500);
-  *(short *)(param_1 + 0x1c2) = (short)*(uint32_t *)(*(int *)(param_2 + 0xe4) + 0x504);
-  puVar1 = (uint32_t *)(param_1 + 0x328);
+  self->dcf_info.field_0x120 = (uint32_t) *(int *)(param_2 + 0xe4) + 0x164;
+  calendar_date_copy((uint16_t *)self->dcf_info.timestamp,(uint16_t *)(*(int *)(param_2 + 0xe4) + 0x4a8));
+  self->dcf_info.base.field_0x4 = self->field_0x90;
+  self->dcf_info.base.field_0xc = (uint)((int)self->active_slot != 0);
+  self->dcf_info.field_0x12c = (uint16_t) (short)*(uint32_t *)(*(int *)(param_2 + 0xe4) + 0x500);
+  self->dcf_info.field_0x12e = (uint16_t) (short)*(uint32_t *)(*(int *)(param_2 + 0xe4) + 0x504);
+  puVar1 = (uint32_t *)&self->event_flag;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
-  iVar2 = **(int **)(param_1 + 0x2fc);
+  iVar2 = *(int *)self->media_svc_a;
   (((vtbl_entry*)(iVar2))[5].fn)
-            ((int)*(int **)(param_1 + 0x2fc) + (int)((vtbl_entry*)(iVar2))[5].adj,param_1 + 4,
+            ((int)(int *)self->media_svc_a + (int)((vtbl_entry*)(iVar2))[5].adj,param_1 + 4,
              param_1 + 0x94);
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 1, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
   iVar2 = 0;
-  if (*(int *)(param_1 + 0x8c) < 2) {
-    iVar2 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+  if ((int)self->active_slot < 2) {
+    iVar2 = param_1 + 0x24 + (int)self->active_slot * 0x34;
   }
   return (*(uint *)(iVar2 + 0x30) & 1) == 0;
 }
@@ -1055,22 +1058,23 @@ bool initialize_exposure_state_block(int param_1,int param_2,int param_3)
 uint32_t disp_chan_query_mode_state(int param_1,int param_2)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   uint32_t uVar1;
   uint32_t *puVar2;
   int iVar3;
   
-  puVar2 = (uint32_t *)(param_1 + 0x328);
+  puVar2 = (uint32_t *)&self->event_flag;
   if (param_2 == 0) {
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
-    iVar3 = **(int **)(param_1 + 0x2fc);
+    iVar3 = *(int *)self->media_svc_a;
     (((vtbl_entry*)(iVar3))[8].fn)
-              ((int)*(int **)(param_1 + 0x2fc) + (int)((vtbl_entry*)(iVar3))[8].adj,param_1 + 4,
+              ((int)(int *)self->media_svc_a + (int)((vtbl_entry*)(iVar3))[8].adj,param_1 + 4,
                param_1 + 0x1c4);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 4, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 4);
     iVar3 = 0;
-    if (*(int *)(param_1 + 0x8c) < 2) {
-      iVar3 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+    if ((int)self->active_slot < 2) {
+      iVar3 = param_1 + 0x24 + (int)self->active_slot * 0x34;
     }
     uVar1 = 1;
     if ((*(uint *)(iVar3 + 0x30) & 4) != 0) {
@@ -1079,15 +1083,15 @@ uint32_t disp_chan_query_mode_state(int param_1,int param_2)
   }
   else {
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
-    iVar3 = **(int **)(param_1 + 0x2fc);
+    iVar3 = *(int *)self->media_svc_a;
     (((vtbl_entry*)(iVar3))[7].fn)
-              ((int)*(int **)(param_1 + 0x2fc) + (int)((vtbl_entry*)(iVar3))[7].adj,param_1 + 4,
+              ((int)(int *)self->media_svc_a + (int)((vtbl_entry*)(iVar3))[7].adj,param_1 + 4,
                param_1 + 0x94);
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 2, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 2);
     iVar3 = 0;
-    if (*(int *)(param_1 + 0x8c) < 2) {
-      iVar3 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+    if ((int)self->active_slot < 2) {
+      iVar3 = param_1 + 0x24 + (int)self->active_slot * 0x34;
     }
     uVar1 = 1;
     if ((*(uint *)(iVar3 + 0x30) & 2) != 0) {
@@ -1117,21 +1121,22 @@ uint32_t disp_chan_query_mode_state(int param_1,int param_2)
 bool check_entry_flag_after_init(int param_1)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   uint32_t *puVar1;
   int iVar2;
   
-  puVar1 = (uint32_t *)(param_1 + 0x328);
-  *(int *)(param_1 + 0x2e4) = param_1 + 0x94;
+  puVar1 = (uint32_t *)&self->event_flag;
+  self->exif_table.photo_info = &self->dcf_info;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 8);
-  iVar2 = **(int **)(param_1 + 0x304);
+  iVar2 = *(int *)self->media_svc_c;
   (((vtbl_entry*)(iVar2))[5].fn)
-            ((int)*(int **)(param_1 + 0x304) + (int)((vtbl_entry*)(iVar2))[5].adj,param_1 + 4,
-             (int *)(param_1 + 0x2e4));
+            ((int)(int *)self->media_svc_c + (int)((vtbl_entry*)(iVar2))[5].adj,param_1 + 4,
+             (int *)&self->exif_table);
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 8, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 8);
   iVar2 = 0;
-  if (*(int *)(param_1 + 0x8c) < 2) {
-    iVar2 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+  if ((int)self->active_slot < 2) {
+    iVar2 = param_1 + 0x24 + (int)self->active_slot * 0x34;
   }
   return (*(uint *)(iVar2 + 0x30) & 8) == 0;
 }
@@ -1152,6 +1157,7 @@ bool check_entry_flag_after_init(int param_1)
 bool map_exposure_mode_to_index(int param_1,uint32_t *param_2)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   uint32_t uVar1;
   int iVar2;
   
@@ -1178,24 +1184,24 @@ bool map_exposure_mode_to_index(int param_1,uint32_t *param_2)
   default:
     goto LAB_10507ef0;
   }
-  *(uint32_t *)(param_1 + 0x90) = uVar1;
+  self->field_0x90 = uVar1;
 LAB_10507ef0:
   iVar2 = param_1 + 0x2e4;
   exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),2,param_2 + 1);
   exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),1,param_2 + 0xf);
   exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),0,param_2 + 0x1d);
-  if ((*(int *)(param_1 + 0x90) == 2) || (*(int *)(param_1 + 0x90) == 3)) {
+  if (((int)self->field_0x90 == 2) || ((int)self->field_0x90 == 3)) {
     exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),3,param_2 + 0x2b);
   }
-  if (*(int *)(param_1 + 0x90) == 4) {
+  if ((int)self->field_0x90 == 4) {
     exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),2,param_2 + 0x1d);
   }
-  else if (*(int *)(param_1 + 0x90) == 5) {
+  else if ((int)self->field_0x90 == 5) {
     exif_image_slot_table_set_slot((ExifImageSlotTable *)(uintptr_t)(iVar2),2,param_2 + 0xf);
   }
   iVar2 = 0;
-  if (*(int *)(param_1 + 0x8c) < 2) {
-    iVar2 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+  if ((int)self->active_slot < 2) {
+    iVar2 = param_1 + 0x24 + (int)self->active_slot * 0x34;
   }
   iVar2 = check_struct_has_nonzero_bytes(iVar2 + 0x1c);
   return iVar2 == 0;
@@ -1218,6 +1224,7 @@ LAB_10507ef0:
 uint32_t disp_chan_dispatch_mode_update(int param_1,int *param_2)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   int iVar1;
   uint32_t uVar2;
   
@@ -1227,8 +1234,8 @@ uint32_t disp_chan_dispatch_mode_update(int param_1,int *param_2)
   }
   else if (*param_2 == 1) {
     iVar1 = 0;
-    if (*(int *)(param_1 + 0x8c) < 2) {
-      iVar1 = param_1 + 0x24 + *(int *)(param_1 + 0x8c) * 0x34;
+    if ((int)self->active_slot < 2) {
+      iVar1 = param_1 + 0x24 + (int)self->active_slot * 0x34;
     }
     disp_chan_set_flag8_and_wordc((int)(iVar1 + 0x1c), (uint32_t)(param_2[1]));
   }
@@ -1246,6 +1253,7 @@ uint32_t disp_chan_dispatch_mode_update(int param_1,int *param_2)
 void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   short sVar1;
   uint32_t uVar2;
   int iVar3;
@@ -1268,14 +1276,14 @@ void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
      (*(char *)(*(int *)((int)param_2 + 0x18) + 0x40) != '\0')) {
     __trap_call_kernel_service_with_param(frame_.auStack_14);
     iVar7 = 0;
-    *(int *)(param_1 + 800) = frame_.iStack_10 - *(int *)(param_1 + 800);
+    self->field_0x320 = (uint32_t) frame_.iStack_10 - (int)self->field_0x320;
     append_bytes_to_ring_buffer(*(int *)((int)param_2 + 0x18),0x105d526c/*ROM*/,0);
-    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint32_t *)(param_1 + 0x324)),1,0);
+    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(self->field_0x324),1,0);
     append_newline_to_buffer(*(int *)((int)param_2 + 0x18),0);
-    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint32_t *)(param_1 + 800)),1,0);
+    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(self->field_0x320),1,0);
     append_newline_to_buffer(*(int *)((int)param_2 + 0x18),0);
     puVar6 = (uint32_t *)0x0;
-    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(*(uint *)(param_1 + 0x324) / *(uint *)(param_1 + 800)),1,(void *)(0));
+    copy_stream_bytes_into_struct(*(uint32_t *)((int)param_2 + 0x18),(char *)(self->field_0x324 / self->field_0x320),1,(void *)(0));
     append_newline_to_buffer(*(int *)((int)param_2 + 0x18),0);
     uVar2 = *(uint32_t *)((int)param_2 + 0x18);
     frame_.pcStack_78 = (char *)0x105d52c4/*ROM*/;
@@ -1298,23 +1306,23 @@ void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
           }
         }
         format_string_to_buffer_10545140(frame_.auStack_64,pcVar5,param_3,puVar6);
-        iVar3 = **(int **)(param_1 + 0x300);
+        iVar3 = *(int *)self->media_svc_b;
         puVar6 = &frame_.uStack_c;
         iVar3 = (((vtbl_entry*)(iVar3))[5].fn)
-                          ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar3))[5].adj,
+                          ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar3))[5].adj,
                            frame_.auStack_64,0,puVar6);
         uVar2 = frame_.uStack_c;
         if (iVar3 != 0) {
-          piVar8 = *(int **)(param_1 + 0x300);
+          piVar8 = (int *)self->media_svc_b;
           iVar3 = *piVar8;
           sVar1 = *(short *)(iVar3 + 0x40);
           uVar4 = read_fourth_word_from_array(*(uint32_t *)((int)param_2 + 0x18),iVar7);
           puVar6 = (uint32_t *)compute_indexed_offset_delta(*(uint32_t *)((int)param_2 + 0x18),iVar7);
           (((vtbl_entry*)(iVar3))[8].fn)((int)piVar8 + (int)sVar1,uVar2,uVar4,puVar6);
         }
-        iVar3 = **(int **)(param_1 + 0x300);
+        iVar3 = *(int *)self->media_svc_b;
         (((vtbl_entry*)(iVar3))[6].fn)
-                  ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar3))[6].adj,frame_.uStack_c);
+                  ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar3))[6].adj,frame_.uStack_c);
       }
       iVar7 = iVar7 + 1;
       uVar2 = *(uint32_t *)((int)param_2 + 0x18);
@@ -1340,6 +1348,7 @@ void format_and_dispatch_four_items(int param_1,void *param_2,void *param_3)
 void process_four_entry_list(int param_1,void *param_2,void *param_3)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   bool bVar1;
   int iVar2;
   int iVar3;
@@ -1361,27 +1370,27 @@ void process_four_entry_list(int param_1,void *param_2,void *param_3)
          (**(int **)((int)param_2 + iVar2 + 0x20) != 0)) {
         format_string_to_buffer_10545140(frame_.auStack_5c,(char *)0x105d52d4/*ROM*/,
                      (char *)(*(int *)((int)param_2 + iVar2 + 0x20) + 8),param_3);
-        iVar4 = **(int **)(param_1 + 0x300);
+        iVar4 = *(int *)self->media_svc_b;
         iVar4 = (((vtbl_entry*)(iVar4))[5].fn)
-                          ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[5].adj,
+                          ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar4))[5].adj,
                            frame_.auStack_5c,0,&frame_.uStack_c);
         if (iVar4 != 0) {
           if (*(int *)(*(int *)((int)param_2 + iVar2 + 0x20) + 0x58) != 0) {
-            iVar4 = **(int **)(param_1 + 0x300);
+            iVar4 = *(int *)self->media_svc_b;
             (((vtbl_entry*)(iVar4))[8].fn)
-                      ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[8].adj,frame_.uStack_c,
+                      ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar4))[8].adj,frame_.uStack_c,
                        *(uint32_t *)(*(int *)((int)param_2 + iVar2 + 0x20) + 0x5c),
                        *(uint32_t *)(*(int *)((int)param_2 + iVar2 + 0x20) + 0x58));
           }
-          iVar4 = **(int **)(param_1 + 0x300);
+          iVar4 = *(int *)self->media_svc_b;
           (((vtbl_entry*)(iVar4))[8].fn)
-                    ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[8].adj,frame_.uStack_c,
+                    ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar4))[8].adj,frame_.uStack_c,
                      *(uint32_t *)(*(int *)((int)param_2 + iVar2 + 0x20) + 4),
                      **(uint32_t **)((int)param_2 + iVar2 + 0x20));
         }
-        iVar4 = **(int **)(param_1 + 0x300);
+        iVar4 = *(int *)self->media_svc_b;
         (((vtbl_entry*)(iVar4))[6].fn)
-                  ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar4))[6].adj,frame_.uStack_c);
+                  ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar4))[6].adj,frame_.uStack_c);
       }
     }
     iVar3 = iVar3 + 1;
@@ -1414,15 +1423,16 @@ void process_four_entry_list(int param_1,void *param_2,void *param_3)
 void init_entry_and_dispatch(int param_1,int param_2)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   int iVar1;
   int iVar2;
   uint32_t *puVar3;
   
-  rtos_mutex_lock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x308)));
-  puVar3 = (uint32_t *)(param_1 + 0x328);
-  *(int *)(param_1 + 0x8c) = param_2;
+  rtos_mutex_lock(&self->mutex);
+  puVar3 = (uint32_t *)&self->event_flag;
+  self->active_slot = (uint32_t) param_2;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x20);
-  iVar1 = **(int **)(param_1 + 0x2fc);
+  iVar1 = *(int *)self->media_svc_a;
   if (param_2 < 2) {
     iVar2 = param_1 + 0x24 + param_2 * 0x34;
   }
@@ -1430,7 +1440,7 @@ void init_entry_and_dispatch(int param_1,int param_2)
     iVar2 = 0;
   }
   (((vtbl_entry*)(iVar1))[26].fn)
-            ((int)*(int **)(param_1 + 0x2fc) + (int)((vtbl_entry*)(iVar1))[26].adj,param_1 + 4,
+            ((int)(int *)self->media_svc_a + (int)((vtbl_entry*)(iVar1))[26].adj,param_1 + 4,
              param_2 != 0,iVar2 + 4);
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar3), 0x20, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x20);
@@ -1452,7 +1462,7 @@ void init_entry_and_dispatch(int param_1,int param_2)
     }
     *(uint8_t *)(iVar1 + 0x2d) = 1;
   }
-  rtos_mutex_unlock((RtosMutex *)(void *)(uintptr_t)((uint32_t *)(param_1 + 0x308)));
+  rtos_mutex_unlock(&self->mutex);
   return;
 }
 
@@ -1484,6 +1494,7 @@ void init_entry_and_dispatch(int param_1,int param_2)
 uint32_t process_four_parameter_blocks(int param_1,int *param_2)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   ushort uVar1;
   void *pvVar2;
   int iVar3;
@@ -1503,7 +1514,7 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
     update_camera_state_flags(pvVar2,0xf,1);
     iVar5 = *param_2;
     if (iVar5 != 0) {
-      *(uint32_t *)(param_1 + 0x8c) = 0;
+      self->active_slot = 0;
       iVar3 = map_exposure_mode_to_index((int)(param_1),(uint32_t *)(iVar5));
       if (iVar3 != 0) {
         iVar3 = initialize_exposure_state_block(param_1,iVar5,0);
@@ -1513,12 +1524,12 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
         else {
           if (*(char *)((int)param_2 + 0x16) != '\0') {
             __trap_call_kernel_service_with_param(frame_.auStack_14);
-            *(uint32_t *)(param_1 + 800) = frame_.uStack_10;
-            *(uint32_t *)(param_1 + 0x324) = *(uint32_t *)(iVar5 + 0x1c);
+            self->field_0x320 = frame_.uStack_10;
+            self->field_0x324 = *(uint32_t *)(iVar5 + 0x1c);
           }
-          *(uint32_t *)(param_1 + 0x2e8) = *(uint32_t *)(iVar5 + 0xe4);
+          self->exif_table.capture_meta = *(uint32_t *)(iVar5 + 0xe4);
           check_entry_flag_after_init(param_1);
-          uVar1 = *(ushort *)(param_1 + 0x9e);
+          uVar1 = self->dcf_info.base.field_0xa;
           uVar6 = disp_chan_query_mode_state(param_1,1);
           format_and_dispatch_four_items((int)(param_1),(void *)(param_2),(void *)((uint)uVar1));
           process_four_entry_list((int)(param_1),(void *)(param_2),(void *)((uint)uVar1));
@@ -1531,7 +1542,7 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
     update_camera_state_flags(pvVar2,0xf,1);
     iVar5 = param_2[3];
     if (iVar5 != 0) {
-      *(uint32_t *)(param_1 + 0x8c) = 1;
+      self->active_slot = 1;
       iVar3 = map_exposure_mode_to_index((int)(param_1),(uint32_t *)(iVar5));
       if (iVar3 != 0) {
         iVar3 = initialize_exposure_state_block(param_1,iVar5,0);
@@ -1539,7 +1550,7 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
           uVar6 = disp_chan_query_mode_state(param_1,1);
         }
         else {
-          *(uint32_t *)(param_1 + 0x2e8) = *(uint32_t *)(iVar5 + 0xe4);
+          self->exif_table.capture_meta = *(uint32_t *)(iVar5 + 0xe4);
           check_entry_flag_after_init((uint32_t)param_1);
           uVar6 = disp_chan_query_mode_state(param_1,1);
         }
@@ -1551,32 +1562,32 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
     update_camera_state_flags(pvVar2,0xf,2);
     iVar5 = param_2[1];
     if (iVar5 != 0) {
-      *(uint32_t *)(param_1 + 0x8c) = 0;
+      self->active_slot = 0;
       iVar3 = map_exposure_mode_to_index((int)(param_1),(uint32_t *)(iVar5));
       if (iVar3 != 0) {
         if ((*(char *)(param_2 + 2) == '\0') || (uVar6 = 1, *(char *)((int)param_2 + 9) == '\0')) {
           uVar6 = 0;
         }
-        FUN_10530a48((uint32_t)(&frame_.auStack_a[0]), (uint16_t *)(*(uint32_t *)(param_1 + 0x310)), (uint16_t *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc)));
+        FUN_10530a48((uint32_t)(&frame_.auStack_a[0]), (uint16_t *)((uint32_t)(uintptr_t)self->pool_buf_a), (uint16_t *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc)));
         FUN_10530c06
-                  ((uint32_t)(&frame_.auStack_a[0]), (ushort *)(*(uint32_t *)(param_1 + 0x314)), (ushort *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8)));
+                  ((uint32_t)(&frame_.auStack_a[0]), (ushort *)((uint32_t)(uintptr_t)self->pool_buf_b), (ushort *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8)));
         FUN_1053109c
-                  ((uint32_t)(&frame_.auStack_a[0]), (uint8_t *)(*(uint32_t *)(param_1 + 0x318)), (int)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4)));
+                  ((uint32_t)(&frame_.auStack_a[0]), (uint8_t *)((uint32_t)(uintptr_t)self->pool_buf_c), (int)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4)));
         iVar3 = *(int *)(iVar5 + 0xe4);
         uVar4 = return_constant_0x33((uint32_t)(&frame_.auStack_a[0]));
         *(uint32_t *)(iVar3 + 0x4ec) = uVar4;
-        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4e8) = *(uint32_t *)(param_1 + 0x310);
+        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4e8) = (uint32_t)(uintptr_t)self->pool_buf_a;
         iVar3 = *(int *)(iVar5 + 0xe4);
         uVar4 = return_constant_0x5468((uint32_t)(&frame_.auStack_a[0]));
         *(uint32_t *)(iVar3 + 0x4fc) = uVar4;
-        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f8) = *(uint32_t *)(param_1 + 0x314);
+        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f8) = (uint32_t)(uintptr_t)self->pool_buf_b;
         iVar3 = *(int *)(iVar5 + 0xe4);
         uVar4 = call_subroutine_and_return_0x2026((uint32_t)(&frame_.auStack_a[0]));
         *(uint32_t *)(iVar3 + 0x4f4) = uVar4;
-        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f0) = *(uint32_t *)(param_1 + 0x318);
+        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f0) = (uint32_t)(uintptr_t)self->pool_buf_c;
         iVar3 = initialize_exposure_state_block(param_1,iVar5,uVar6);
         if (iVar3 != 0) {
-          *(uint32_t *)(param_1 + 0x2e8) = *(uint32_t *)(iVar5 + 0xe4);
+          self->exif_table.capture_meta = *(uint32_t *)(iVar5 + 0xe4);
           check_entry_flag_after_init(param_1);
         }
         uVar6 = disp_chan_query_mode_state(param_1,1);
@@ -1594,33 +1605,33 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
     update_camera_state_flags(pvVar2,0xf,2);
     iVar5 = param_2[4];
     if (iVar5 != 0) {
-      *(uint32_t *)(param_1 + 0x8c) = 1;
+      self->active_slot = 1;
       iVar3 = map_exposure_mode_to_index((int)(param_1),(uint32_t *)(iVar5));
       if (iVar3 != 0) {
         if ((*(char *)(param_2 + 2) == '\0') || (uVar6 = 1, *(char *)((int)param_2 + 9) == '\0')) {
           uVar6 = 0;
         }
         FUN_10530a48
-                  ((uint32_t)(&frame_.auStack_a[1]), (uint16_t *)(*(uint32_t *)(param_1 + 0x310)), (uint16_t *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc)));
+                  ((uint32_t)(&frame_.auStack_a[1]), (uint16_t *)((uint32_t)(uintptr_t)self->pool_buf_a), (uint16_t *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4cc)));
         FUN_10530c06
-                  ((uint32_t)(&frame_.auStack_a[1]), (ushort *)(*(uint32_t *)(param_1 + 0x314)), (ushort *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8)));
+                  ((uint32_t)(&frame_.auStack_a[1]), (ushort *)((uint32_t)(uintptr_t)self->pool_buf_b), (ushort *)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c8)));
         FUN_1053109c
-                  ((uint32_t)(&frame_.auStack_a[1]), (uint8_t *)(*(uint32_t *)(param_1 + 0x318)), (int)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4)));
+                  ((uint32_t)(&frame_.auStack_a[1]), (uint8_t *)((uint32_t)(uintptr_t)self->pool_buf_c), (int)(*(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4c4)));
         iVar3 = *(int *)(iVar5 + 0xe4);
         uVar4 = return_constant_0x33((uint32_t)(&frame_.auStack_a[1]));
         *(uint32_t *)(iVar3 + 0x4ec) = uVar4;
-        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4e8) = *(uint32_t *)(param_1 + 0x310);
+        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4e8) = (uint32_t)(uintptr_t)self->pool_buf_a;
         iVar3 = *(int *)(iVar5 + 0xe4);
         uVar4 = return_constant_0x5468((uint32_t)(&frame_.auStack_a[1]));
         *(uint32_t *)(iVar3 + 0x4fc) = uVar4;
-        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f8) = *(uint32_t *)(param_1 + 0x314);
+        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f8) = (uint32_t)(uintptr_t)self->pool_buf_b;
         iVar3 = *(int *)(iVar5 + 0xe4);
         uVar4 = call_subroutine_and_return_0x2026((uint32_t)(&frame_.auStack_a[1]));
         *(uint32_t *)(iVar3 + 0x4f4) = uVar4;
-        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f0) = *(uint32_t *)(param_1 + 0x318);
+        *(uint32_t *)(*(int *)(iVar5 + 0xe4) + 0x4f0) = (uint32_t)(uintptr_t)self->pool_buf_c;
         iVar3 = initialize_exposure_state_block(param_1,iVar5,uVar6);
         if (iVar3 != 0) {
-          *(uint32_t *)(param_1 + 0x2e8) = *(uint32_t *)(iVar5 + 0xe4);
+          self->exif_table.capture_meta = *(uint32_t *)(iVar5 + 0xe4);
           check_entry_flag_after_init(param_1);
         }
         uVar6 = disp_chan_query_mode_state(param_1,1);
@@ -1648,23 +1659,24 @@ uint32_t process_four_parameter_blocks(int param_1,int *param_2)
 bool invoke_object_method_chain(int param_1,uint32_t *param_2)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   int iVar1;
   int iVar2;
   uint32_t uStack_c;
   
   uStack_c = 0;
-  iVar1 = **(int **)(param_1 + 0x300);
+  iVar1 = *(int *)self->media_svc_b;
   iVar1 = (((vtbl_entry*)(iVar1))[5].fn)
-                    ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar1))[5].adj,param_2 + 2,0,
+                    ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar1))[5].adj,param_2 + 2,0,
                      &uStack_c);
   if (iVar1 != 0) {
-    iVar2 = **(int **)(param_1 + 0x300);
+    iVar2 = *(int *)self->media_svc_b;
     (((vtbl_entry*)(iVar2))[8].fn)
-              ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar2))[8].adj,uStack_c,param_2[1],
+              ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar2))[8].adj,uStack_c,param_2[1],
                *param_2);
-    iVar2 = **(int **)(param_1 + 0x300);
+    iVar2 = *(int *)self->media_svc_b;
     (((vtbl_entry*)(iVar2))[6].fn)
-              ((int)*(int **)(param_1 + 0x300) + (int)((vtbl_entry*)(iVar2))[6].adj,uStack_c);
+              ((int)(int *)self->media_svc_b + (int)((vtbl_entry*)(iVar2))[6].adj,uStack_c);
   }
   return iVar1 != 0;
 }
@@ -1689,17 +1701,18 @@ bool invoke_object_method_chain(int param_1,uint32_t *param_2)
 bool update_subobject_state(int param_1,int param_2)
 
 {
+  PrimeMediaWriteClient *self = (PrimeMediaWriteClient *)(uintptr_t)param_1;
   int iVar1;
   uint32_t *puVar2;
   uint8_t auStack_e [6];
   
   fat_drive_desc_new((FatDriveDesc *)(uintptr_t)(auStack_e));
-  puVar2 = (uint32_t *)(param_1 + 0x328);
-  *(int *)(param_1 + 0x8c) = param_2;
+  puVar2 = (uint32_t *)&self->event_flag;
+  self->active_slot = (uint32_t) param_2;
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x10);
-  iVar1 = **(int **)(param_1 + 0x2fc);
+  iVar1 = *(int *)self->media_svc_a;
   (((vtbl_entry*)(iVar1))[19].fn)
-            ((int)*(int **)(param_1 + 0x2fc) + (int)((vtbl_entry*)(iVar1))[19].adj,param_1 + 4,
+            ((int)(int *)self->media_svc_a + (int)((vtbl_entry*)(iVar1))[19].adj,param_1 + 4,
              param_2 != 0,auStack_e);
   rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar2), 0x10, (uint32_t *)(void *)((uint32_t *)0x0), _DAT_105a2af0/*ROM*/);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar2), 0x10);
