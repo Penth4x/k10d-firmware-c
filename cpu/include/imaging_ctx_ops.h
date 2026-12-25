@@ -9,6 +9,10 @@
 #include <stdint.h>
 #include <stddef.h>
 
+/* Forward declaration — full definition in camera_settings_store.h */
+struct CameraSettingsStore;
+typedef struct CameraSettingsStore CameraSettingsStore;
+
 /*
  * #219 ImagingCtxOps (47 imaging/EXIF/settings context helpers from 237_/240_/244_): clean Phase-A consolidation
  * Consolidated from 237_menu_settings_manager, 240_menu_event_system, 244_menu_context_builder (47 functions).
@@ -55,7 +59,9 @@ _Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x210) == 0x210, "ImagingC
  * Field names are neutral (field_0xNNN) — domain meanings not proven by callers/registers.
  */
 typedef struct ImagingCtx {
-  uint8_t  _pad_0x0[0x1c];
+  uint8_t  _pad_0x0[0x14];
+  CameraSettingsStore *field_0x14;     /* +0x14: CameraSettingsStore pointer (value, not address) */
+  uint8_t  _pad_0x18[4];
   int      *field_0x1c;             /* +0x1c: vtable pointer (int**) */
   uint8_t  _pad_0x20[0x28];
   int      field_0x48;              /* +0x48: PlaybackImageCatalog pointer */
@@ -86,6 +92,7 @@ typedef struct ImagingCtx {
   char     field_0x219;             /* +0x219: flag byte */
 } ImagingCtx;
 
+_Static_assert(offsetof(ImagingCtx, field_0x14) == 0x14, "ImagingCtx.field_0x14 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x1c) == 0x1c, "ImagingCtx.field_0x1c offset");
 _Static_assert(offsetof(ImagingCtx, field_0x48) == 0x48, "ImagingCtx.field_0x48 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x4c) == 0x4c, "ImagingCtx.field_0x4c offset");
