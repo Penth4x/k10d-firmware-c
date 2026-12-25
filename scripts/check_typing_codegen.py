@@ -97,8 +97,119 @@ def _is_stack_op(x):
     return bool(re.search(r'\br15\b', x) or re.search(r'@\(r14,', x) or (re.search(r'\br14\b', x) and op in ('addn', 'addn2', 'add', 'add2')))
 
 
+CALLER_SAVED_REGS = frozenset({'r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r12', 'r13'})
+
+
+def _extract_call_sequence(code):
+    """Return ordered list of executed call targets by tracking per-register ldi:32 relocs
+    (including stack-slot spills/reloads via @(r14,disp)).
+
+    Resolves each `call @rN` / `call:d @rN` back to the `ldi:32 ..., rN` + reloc that loaded
+    rN (even when GCC preloads multiple targets into r3/r9 ahead of the calls, reuses a
+    callee-saved register r8..r11 across calls, or spills a target address to a stack slot).
+    """
+    reg_sym = {}
+    last_ldi_sym = {}
+    bb_clobbered = set()
+    slot_sym = {}
+    call_seq = []
+    n = len(code)
+    i = 0
+    while i < n:
+        x = code[i]
+        if x.startswith('  reloc'):
+            i += 1
+            continue
+        op = x.split()[0].replace(':d', '')
+        # Peek immediate reloc(s) attached to this instruction
+        rel_sym = None
+        j = i + 1
+        while j < n and code[j].startswith('  reloc'):
+            m_rel = re.match(r'^  reloc \S+ (\S+)$', code[j])
+            if m_rel:
+                sym = m_rel.group(1)
+                if not re.match(r'^(\.L|CSWTCH|\.rodata\.)', sym):
+                    rel_sym = sym
+            j += 1
+
+        if op == 'ldi:32':
+            m_dst = re.search(r',(r\d+)$', x)
+            if m_dst:
+                dst = m_dst.group(1)
+                if rel_sym is not None:
+                    reg_sym[dst] = rel_sym
+                    last_ldi_sym[dst] = rel_sym
+                    bb_clobbered.discard(dst)
+                else:
+                    reg_sym.pop(dst, None)
+                    bb_clobbered.add(dst)
+        elif op == 'mov':
+            m_mv = re.match(r'^mov\s+(r\d+),(r\d+)$', x)
+            if m_mv:
+                src, dst = m_mv.group(1), m_mv.group(2)
+                if src in reg_sym:
+                    reg_sym[dst] = reg_sym[src]
+                    bb_clobbered.discard(dst)
+                else:
+                    reg_sym.pop(dst, None)
+                    bb_clobbered.add(dst)
+        elif op == 'st':
+            m_st = re.match(r'^st\s+(r\d+),@\(r1[45],([^)]+)\)$', x)
+            if m_st:
+                src, disp = m_st.group(1), m_st.group(2)
+                if src in reg_sym:
+                    slot_sym[disp] = reg_sym[src]
+                else:
+                    slot_sym.pop(disp, None)
+        elif op == 'ld':
+            m_ld = re.match(r'^ld\s+@\(r1[45],([^)]+)\),(r\d+)$', x)
+            if m_ld:
+                disp, dst = m_ld.group(1), m_ld.group(2)
+                if disp in slot_sym:
+                    reg_sym[dst] = slot_sym[disp]
+                    bb_clobbered.discard(dst)
+                else:
+                    reg_sym.pop(dst, None)
+                    bb_clobbered.add(dst)
+            else:
+                m_wr = re.search(r',(r\d+)$', x)
+                if m_wr:
+                    reg_sym.pop(m_wr.group(1), None)
+                    bb_clobbered.add(m_wr.group(1))
+        elif op == 'call':
+            m_ind = re.match(r'^call(?::d)?\s+@(r\d+)$', x)
+            if m_ind:
+                r = m_ind.group(1)
+                if r in reg_sym:
+                    call_seq.append(reg_sym[r])
+                elif r not in bb_clobbered and r in last_ldi_sym:
+                    call_seq.append(last_ldi_sym[r])
+                else:
+                    call_seq.append('@ind')
+            elif rel_sym is not None:
+                call_seq.append(rel_sym)
+            else:
+                call_seq.append('@dir')
+            # Calls clobber caller-saved regs; callee-saved r8..r11 & stack slots survive
+            for cr in CALLER_SAVED_REGS:
+                reg_sym.pop(cr, None)
+                bb_clobbered.add(cr)
+        elif op in ('bra', 'jmp', 'ret'):
+            # Unconditional branch ends this basic block; sibling blocks may inherit
+            # preloaded callee-saved registers from the entry/dominator block.
+            bb_clobbered.clear()
+        else:
+            # Conservative invalidation when another instruction writes to a register
+            m_wr = re.search(r',(r\d+)$', x)
+            if m_wr and op not in ('sth', 'stb', 'cmp', 'btst'):
+                reg_sym.pop(m_wr.group(1), None)
+                bb_clobbered.add(m_wr.group(1))
+        i = j
+    return call_seq
+
+
 def _split_features(code):
-    """Extract (ops, arith, non_stack_consts, stack_consts, call_relocs, call_count) from disassembly."""
+    """Extract (ops, arith, non_stack_consts, stack_consts, call_seq) from disassembly."""
     code = list(code); k = 0
     while k < len(code) - 1:                      # a delay-slot instruction executes before its branch
         if not code[k].startswith('  reloc') and ':d ' in code[k] + ' ':
@@ -106,8 +217,9 @@ def _split_features(code):
             while j < len(code) and code[j].startswith('  reloc'): j += 1
             if j < len(code): code[k:j + 1] = [code[j]] + code[k:j]; k = j + 1; continue
         k += 1
-    # Identify registers loaded solely to compute an r14 stack-frame address:
-    # `ldi:8/20/32 <imm>, rK` followed (possibly after extsb/extsh rK) by `addn r14, rK`.
+    call_seq = _extract_call_sequence(code)
+    # Identify registers loaded solely to compute an r14/r15 stack-frame address:
+    # `ldi:8/20/32 <imm>, rK` followed (possibly after extsb/extsh rK) by `addn r14/r15, rK`.
     frame_ldi_idxs = set()
     for idx, x in enumerate(code):
         m = re.match(r'^ldi:(?:8|20|32)\s+\S+,(r\d+)$', x)
@@ -115,20 +227,17 @@ def _split_features(code):
             continue
         reg = m.group(1)
         for nxt in code[idx + 1:idx + 6]:
-            if re.match(r'^addn?\s+r14,' + reg + r'$', nxt):
+            if re.match(r'^addn?\s+r1[45],' + reg + r'$', nxt):
                 frame_ldi_idxs.add(idx)
                 break
             if re.search(r',' + reg + r'$', nxt) and not nxt.startswith(('extsb', 'extsh', 'extub', 'extuh')):
                 break
-    ops, arith, calls = [], [], []
+    ops, arith = [], []
     non_stack_consts, stack_consts = set(), set()
-    call_count = 0
     for idx, x in enumerate(code):
         if x.startswith('  reloc'):
             x = re.sub(r'\.L\S*$', '.L', x); x = re.sub(r'CSWTCH\.\d+$', 'CSWTCH', x)
             ops.append(x)
-            if not re.search(r'\s(\.L|CSWTCH|\.rodata\.)', x):
-                calls.append(x)
             continue
         op = x.split()[0].replace(':d', '')
         imms = re.findall(r'(?<![:r\w])-?0x[0-9a-f]+\b', x)
@@ -142,27 +251,25 @@ def _split_features(code):
             if not (re.search(r'\br15\b', x) or re.search(r'@\(r14,', x)): ops.append(op)
         elif op.startswith(('call', 'jmp', 'ret', 'b')):
             ops.append(op)
-            if op == 'call':
-                call_count += 1
         elif op.startswith(('mul', 'div', 'ext', 'lsl', 'lsr', 'asr', 'and', 'or', 'eor', 'sub', 'cmp')):
             arith.append(op)
-    return ops, arith, non_stack_consts, stack_consts, calls, call_count
+    return ops, arith, non_stack_consts, stack_consts, call_seq
 
 
 def signature(code):
     """register-blind: ordered memory accesses (stack frame excluded), calls, branches, returns and
     relocations; arithmetic as a multiset; constants as a set."""
-    ops, arith, nsc, sc, _, _ = _split_features(code)
+    ops, arith, nsc, sc, _ = _split_features(code)
     return ops + ['--arith'] + sorted(arith) + ['--consts'] + sorted(nsc | sc)
 
 
 def classify_change_warnings(base_code, head_code):
     """Flag high-risk typing regressions in a CHANGED function:
       - OFFSET_BUG: non-stack immediate constant changed (e.g. int* ptr+9 byte offset 0x24 -> 0x9)
-      - CALL_SEQ  : call instruction count or call/symbol relocation sequence changed
+      - CALL_SEQ  : executed call-target sequence changed (resolved per call register)
     """
-    _, _, b_nsc, _, b_calls, b_cc = _split_features(base_code)
-    _, _, h_nsc, _, h_calls, h_cc = _split_features(head_code)
+    _, _, b_nsc, _, b_call_seq = _split_features(base_code)
+    _, _, h_nsc, _, h_call_seq = _split_features(head_code)
     warnings = []
     if b_nsc != h_nsc:
         removed = sorted(b_nsc - h_nsc)
@@ -171,10 +278,15 @@ def classify_change_warnings(base_code, head_code):
             'LIKELY OFFSET/CONSTANT BUG: non-stack immediate(s) changed (-%s +%s; check typed pointer scaling!)'
             % (removed, added)
         )
-    if b_cc != h_cc or b_calls != h_calls:
+    if b_call_seq != h_call_seq:
+        first_diff = next(
+            (k for k in range(min(len(b_call_seq), len(h_call_seq))) if b_call_seq[k] != h_call_seq[k]),
+            min(len(b_call_seq), len(h_call_seq)),
+        )
+        lo = max(0, first_diff - 1)
         warnings.append(
-            'CALL SEQUENCE CHANGED: calls %d -> %d, relocs %d -> %d (typing must not drop/merge calls!)'
-            % (b_cc, h_cc, len(b_calls), len(h_calls))
+            'CALL SEQUENCE CHANGED: %d -> %d calls (first diff @#%d: %s -> %s; typing must not drop/merge/reorder calls!)'
+            % (len(b_call_seq), len(h_call_seq), first_diff, b_call_seq[lo:first_diff + 4], h_call_seq[lo:first_diff + 4])
         )
     return warnings
 
@@ -262,7 +374,42 @@ def self_test(repo):
     )
     if w_stk:
         print('self-test: unit 3 (stack-only resize) FALSE POSITIVE:', w_stk); return False
-    print('self-test: unit checks PASS (offset-bug 0x24->0x9 caught, call-seq drop caught, stack-resize clean)')
+
+    # Unit 4: GCC preloads two targets into r9 (fn_b) then r3 (fn_a), calls @r3 then @r9 -> same call seq [fn_a, fn_b]
+    w_preload = classify_change_warnings(
+        ['ldi:32 0x0,r12', '  reloc R_FR30_48 fn_a', 'call @r12',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_b', 'call @r12', 'ret'],
+        ['ldi:32 0x0,r9', '  reloc R_FR30_48 fn_b',
+         'ldi:32 0x0,r3', '  reloc R_FR30_48 fn_a',
+         'call @r3', 'call @r9', 'ret'],
+    )
+    if w_preload:
+        print('self-test: unit 4 (preloaded multi-reg call order) FALSE POSITIVE:', w_preload); return False
+
+    # Unit 5: preloaded regs called in SWAPPED order (call @r9 then call @r3) -> MUST flag CALL SEQUENCE CHANGED
+    w_swap = classify_change_warnings(
+        ['ldi:32 0x0,r12', '  reloc R_FR30_48 fn_a', 'call @r12',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_b', 'call @r12', 'ret'],
+        ['ldi:32 0x0,r9', '  reloc R_FR30_48 fn_b',
+         'ldi:32 0x0,r3', '  reloc R_FR30_48 fn_a',
+         'call @r9', 'call @r3', 'ret'],
+    )
+    if not any('CALL SEQUENCE CHANGED' in w for w in w_swap):
+        print('self-test: unit 5 (swapped preloaded call order) MISSED:', w_swap); return False
+
+    # Unit 6: stack-spilled call target (base spills to @(r14,-16), head keeps in r9) -> same call seq
+    w_spill = classify_change_warnings(
+        ['ldi:32 0x0,r12', '  reloc R_FR30_48 fn_a', 'st r12,@(r14,-16)',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_b', 'call @r12',
+         'ld @(r14,-16),r3', 'call @r3', 'ret'],
+        ['ldi:32 0x0,r9', '  reloc R_FR30_48 fn_a',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_b', 'call @r12',
+         'call @r9', 'ret'],
+    )
+    if w_spill:
+        print('self-test: unit 6 (spilled call target) FALSE POSITIVE:', w_spill); return False
+
+    print('self-test: unit checks PASS (6/6: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call)')
 
     for rev, must in (('585b99e10', True), ('a8a10602f', False)):
         if run(['git', '-C', repo, 'cat-file', '-e', rev + '^{commit}']).returncode != 0:
