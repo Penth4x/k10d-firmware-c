@@ -17,7 +17,7 @@ which is why this step informs and never fails the gate.
 
 Usage: check_typing_codegen.py [--repo DIR] [--base REV] [--head REV] [--self-test]
 """
-import argparse, difflib, os, re, shutil, subprocess, sys, tarfile, tempfile, io
+import argparse, collections, difflib, os, re, shutil, subprocess, sys, tarfile, tempfile, io
 
 def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -71,23 +71,46 @@ def anchors(src):
             m[d.group(1)] = pending; pending = None
     return m
 
-def functions(objdump, obj):
-    """.text.<name> section -> instructions (addresses dropped, relocations as their symbol)"""
+def _disassemble_functions(objdump, obj):
+    """Parse objdump -d -r output into two dicts keyed by function name:
+      - norm: instructions + relocs (labels dropped; for exact equality & signature)
+      - cfg : instructions + relocs + `  label .L...` markers (for CFG call/cross-jump analysis)
+    """
     out = run([objdump, '-d', '-r', '--no-show-raw-insn', obj]).stdout
-    fs, cur = {}, None
+    norm_fs, cfg_fs, cur = {}, {}, None
     for l in out.splitlines():
         s = re.match(r'^Disassembly of section \.text\.(\S+):', l)
-        if s: cur = s.group(1).lstrip('_'); fs[cur] = []; continue
-        if cur is None: continue
+        if s:
+            cur = s.group(1).lstrip('_')
+            norm_fs[cur] = []
+            cfg_fs[cur] = []
+            continue
+        if cur is None:
+            continue
+        lb = re.match(r'^[0-9a-f]+\s+<(\.[^>]+)>:', l)
+        if lb:
+            cfg_fs[cur].append('  label %s' % lb.group(1))
+            continue
         r = re.match(r'^\s+[0-9a-f]+: (R_\S+)\s+(\S+)', l)
         if r:
-            fs[cur].append('  reloc %s %s' % (r.group(1), re.sub(r'\+0x[0-9a-f]+$', '', r.group(2)).lstrip('_'))); continue
+            rel = '  reloc %s %s' % (r.group(1), re.sub(r'\+0x[0-9a-f]+$', '', r.group(2)).lstrip('_'))
+            norm_fs[cur].append(rel)
+            cfg_fs[cur].append(rel)
+            continue
         i = re.match(r'^\s+[0-9a-f]+:\s+(.*)$', l)
         if i:
             t = re.sub(r'\s+<[^>]*>', '', i.group(1)).strip()
-            if re.match(r'(b\w*|call|bra)(:d)? ', t): t = re.sub(r'\b[0-9a-f]+$', 'ADDR', t)
-            fs[cur].append(t)
-    return fs
+            if re.match(r'(b\w*|call|bra)(:d)? ', t):
+                t = re.sub(r'\b[0-9a-f]+$', 'ADDR', t)
+            norm_fs[cur].append(t)
+            cfg_fs[cur].append(t)
+    return norm_fs, cfg_fs
+
+
+def functions(objdump, obj):
+    """.text.<name> section -> instructions (addresses dropped, relocations as their symbol)"""
+    return _disassemble_functions(objdump, obj)[0]
+
 
 def _is_stack_op(x):
     """True for stack-frame instructions (enter/leave, r15/sp accesses, @(r14,disp) slots)."""
@@ -98,126 +121,268 @@ def _is_stack_op(x):
 
 
 CALLER_SAVED_REGS = frozenset({'r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r12', 'r13'})
+FR30_COND_BRANCHES = frozenset({
+    'beq', 'bne', 'bc', 'bnc', 'bn', 'bp', 'bv', 'bnv',
+    'blt', 'bge', 'ble', 'bgt', 'bls', 'bhi',
+})
 
 
-def _extract_call_sequence(code):
-    """Return ordered list of executed call targets by tracking per-register ldi:32 relocs
-    (including stack-slot spills/reloads via @(r14,disp)).
-
-    Resolves each `call @rN` / `call:d @rN` back to the `ldi:32 ..., rN` + reloc that loaded
-    rN (even when GCC preloads multiple targets into r3/r9 ahead of the calls, reuses a
-    callee-saved register r8..r11 across calls, or spills a target address to a stack slot).
+def _parse_bundles(code):
+    """Group disassembly lines (instructions, attached relocs, preceding `  label` lines)
+    into ordered bundles, hoisting delay-slot instructions ahead of their `:d` branch/call
+    while keeping entry labels on the first executed instruction of each bundle pair.
     """
-    reg_sym = {}
-    last_ldi_sym = {}
-    bb_clobbered = set()
-    slot_sym = {}
-    call_seq = []
-    n = len(code)
-    i = 0
-    while i < n:
-        x = code[i]
-        if x.startswith('  reloc'):
-            i += 1
-            continue
-        op = x.split()[0].replace(':d', '')
-        # Peek immediate reloc(s) attached to this instruction
-        rel_sym = None
-        j = i + 1
-        while j < n and code[j].startswith('  reloc'):
-            m_rel = re.match(r'^  reloc \S+ (\S+)$', code[j])
-            if m_rel:
-                sym = m_rel.group(1)
-                if not re.match(r'^(\.L|CSWTCH|\.rodata\.)', sym):
-                    rel_sym = sym
-            j += 1
+    bundles = []
+    pending_labels = []
+    for x in code:
+        if x.startswith('  label '):
+            pending_labels.append(x[8:].strip())
+        elif x.startswith('  reloc '):
+            if bundles:
+                m = re.match(r'^  reloc (\S+) (\S+)$', x)
+                if m:
+                    bundles[-1]['relocs'].append((m.group(1), m.group(2)))
+        else:
+            bundles.append({'labels': pending_labels, 'insn': x, 'relocs': []})
+            pending_labels = []
 
+    # Hoist delay-slot instruction ahead of its `:d` branch/call.
+    k = 0
+    while k < len(bundles) - 1:
+        if ':d ' in bundles[k]['insn'] + ' ' and not bundles[k + 1]['labels']:
+            entry_labels = bundles[k]['labels']
+            bundles[k]['labels'] = []
+            bundles[k], bundles[k + 1] = bundles[k + 1], bundles[k]
+            bundles[k]['labels'] = entry_labels
+            k += 2
+            continue
+        k += 1
+    return bundles
+
+
+def _analyze_cfg_calls(code):
+    """Per-function CFG reaching-definitions call analyzer.
+
+    Tracks `ldi:32` symbol loads through registers (`r0..r15`) and frame/stack spill slots
+    (`@(r14,disp)`, `@(r15,disp)`, `@r15`) along actual CFG edges (`fallthrough`, conditional
+    branches, unconditional `bra`, stopping at `ret`/`jmp`), so unrelated sibling branches
+    cannot pollute register state and frame-resized stack slots resolve per build.
+
+    Returns `(call_seq, bra_to_call_counts, has_branches)`:
+      - `call_seq`: list of resolved call targets in disassembly order
+      - `bra_to_call_counts`: Counter mapping target name -> count of unconditional `bra`
+        instructions whose target block reaches a call to that target before any branch/call
+      - `has_branches`: True if the function contains any control-flow branch/label
+    """
+    bundles = _parse_bundles(code)
+    m = len(bundles)
+    if m == 0:
+        return [], collections.Counter(), False
+
+    label_to_idx = {}
+    for idx, b in enumerate(bundles):
+        for lb in b['labels']:
+            label_to_idx[lb] = idx
+
+    def _branch_target(b):
+        for _, sym in b['relocs']:
+            if sym in label_to_idx:
+                return label_to_idx[sym]
+        parts = b['insn'].split()
+        if len(parts) >= 2 and parts[-1] in label_to_idx:
+            return label_to_idx[parts[-1]]
+        return None
+
+    def _call_or_data_reloc(b):
+        sym = None
+        for _, s in b['relocs']:
+            if not re.match(r'^(\.L|CSWTCH|\.rodata\.)', s):
+                sym = s
+        return sym
+
+    succs = [[] for _ in range(m)]
+    preds = [[] for _ in range(m)]
+    jmp_idxs = []
+    has_branches = bool(label_to_idx)
+    for idx, b in enumerate(bundles):
+        op = b['insn'].split()[0].replace(':d', '')
+        tgt = _branch_target(b)
+        if op in ('ret', 'reti'):
+            edges = []
+        elif op == 'jmp':
+            edges = []
+            jmp_idxs.append(idx)
+            has_branches = True
+        elif op == 'bra':
+            edges = [tgt] if tgt is not None else []
+            has_branches = True
+        elif op in FR30_COND_BRANCHES:
+            edges = []
+            if idx + 1 < m:
+                edges.append(idx + 1)
+            if tgt is not None and tgt not in edges:
+                edges.append(tgt)
+            has_branches = True
+        else:
+            edges = [idx + 1] if idx + 1 < m else []
+        succs[idx] = edges
+        for e in edges:
+            preds[e].append(idx)
+
+    # Switch-table targets jumped to via indirect `jmp @rN` have labels in `.rodata` rather
+    # than direct PCREL branch relocs. Connect `jmp` sites to any 0-pred labeled blocks so
+    # preloaded callee-saved registers & stack spill slots propagate into switch cases.
+    if jmp_idxs:
+        for idx in range(1, m):
+            if bundles[idx]['labels'] and not preds[idx]:
+                for j in jmp_idxs:
+                    succs[j].append(idx)
+                    preds[idx].append(j)
+
+    def _transfer(b, state_in):
+        st = dict(state_in)
+        x = b['insn']
+        op = x.split()[0].replace(':d', '')
+        rel_sym = _call_or_data_reloc(b)
         if op == 'ldi:32':
             m_dst = re.search(r',(r\d+)$', x)
             if m_dst:
                 dst = m_dst.group(1)
                 if rel_sym is not None:
-                    reg_sym[dst] = rel_sym
-                    last_ldi_sym[dst] = rel_sym
-                    bb_clobbered.discard(dst)
+                    st[dst] = rel_sym
                 else:
-                    reg_sym.pop(dst, None)
-                    bb_clobbered.add(dst)
+                    st.pop(dst, None)
         elif op == 'mov':
             m_mv = re.match(r'^mov\s+(r\d+),(r\d+)$', x)
             if m_mv:
                 src, dst = m_mv.group(1), m_mv.group(2)
-                if src in reg_sym:
-                    reg_sym[dst] = reg_sym[src]
-                    bb_clobbered.discard(dst)
+                if src in st:
+                    st[dst] = st[src]
                 else:
-                    reg_sym.pop(dst, None)
-                    bb_clobbered.add(dst)
+                    st.pop(dst, None)
         elif op == 'st':
-            m_st = re.match(r'^st\s+(r\d+),@\(r1[45],([^)]+)\)$', x)
+            m_st = re.match(r'^st\s+(r\d+),@(?:(r1[45])|\((r1[45]),([^)]+)\))$', x)
             if m_st:
-                src, disp = m_st.group(1), m_st.group(2)
-                if src in reg_sym:
-                    slot_sym[disp] = reg_sym[src]
+                src = m_st.group(1)
+                base_r = m_st.group(2) or m_st.group(3)
+                disp = '0' if m_st.group(2) else m_st.group(4)
+                key = (base_r, disp)
+                if src in st:
+                    st[key] = st[src]
                 else:
-                    slot_sym.pop(disp, None)
+                    st.pop(key, None)
         elif op == 'ld':
-            m_ld = re.match(r'^ld\s+@\(r1[45],([^)]+)\),(r\d+)$', x)
+            m_ld = re.match(r'^ld\s+@(?:(r1[45])|\((r1[45]),([^)]+)\)),(r\d+)$', x)
             if m_ld:
-                disp, dst = m_ld.group(1), m_ld.group(2)
-                if disp in slot_sym:
-                    reg_sym[dst] = slot_sym[disp]
-                    bb_clobbered.discard(dst)
+                base_r = m_ld.group(1) or m_ld.group(2)
+                disp = '0' if m_ld.group(1) else m_ld.group(3)
+                dst = m_ld.group(4)
+                key = (base_r, disp)
+                if key in st:
+                    st[dst] = st[key]
                 else:
-                    reg_sym.pop(dst, None)
-                    bb_clobbered.add(dst)
+                    st.pop(dst, None)
             else:
                 m_wr = re.search(r',(r\d+)$', x)
                 if m_wr:
-                    reg_sym.pop(m_wr.group(1), None)
-                    bb_clobbered.add(m_wr.group(1))
+                    st.pop(m_wr.group(1), None)
         elif op == 'call':
-            m_ind = re.match(r'^call(?::d)?\s+@(r\d+)$', x)
-            if m_ind:
-                r = m_ind.group(1)
-                if r in reg_sym:
-                    call_seq.append(reg_sym[r])
-                elif r not in bb_clobbered and r in last_ldi_sym:
-                    call_seq.append(last_ldi_sym[r])
-                else:
-                    call_seq.append('@ind')
-            elif rel_sym is not None:
-                call_seq.append(rel_sym)
-            else:
-                call_seq.append('@dir')
-            # Calls clobber caller-saved regs; callee-saved r8..r11 & stack slots survive
             for cr in CALLER_SAVED_REGS:
-                reg_sym.pop(cr, None)
-                bb_clobbered.add(cr)
-        elif op in ('bra', 'jmp', 'ret'):
-            # Unconditional branch ends this basic block; sibling blocks may inherit
-            # preloaded callee-saved registers from the entry/dominator block.
-            bb_clobbered.clear()
+                st.pop(cr, None)
         else:
-            # Conservative invalidation when another instruction writes to a register
             m_wr = re.search(r',(r\d+)$', x)
             if m_wr and op not in ('sth', 'stb', 'cmp', 'btst'):
-                reg_sym.pop(m_wr.group(1), None)
-                bb_clobbered.add(m_wr.group(1))
-        i = j
-    return call_seq
+                st.pop(m_wr.group(1), None)
+        return st
+
+    # Forward dataflow fixed-point over CFG.
+    in_state = [None] * m
+    out_state = [None] * m
+    in_state[0] = {}
+    work = collections.deque([0])
+    in_work = {0}
+    while work:
+        idx = work.popleft()
+        in_work.discard(idx)
+        new_out = _transfer(bundles[idx], in_state[idx])
+        if out_state[idx] == new_out:
+            continue
+        out_state[idx] = new_out
+        for s in succs[idx]:
+            reach_preds = [out_state[p] for p in preds[s] if out_state[p] is not None]
+            if not reach_preds:
+                continue
+            if len(reach_preds) == 1:
+                merged = dict(reach_preds[0])
+            else:
+                merged = {}
+                first = reach_preds[0]
+                for k, v in first.items():
+                    if all(rp.get(k) == v for rp in reach_preds[1:]):
+                        merged[k] = v
+            if in_state[s] != merged:
+                in_state[s] = merged
+                if s not in in_work:
+                    work.append(s)
+                    in_work.add(s)
+
+    # Resolve each call instruction using its reaching in_state.
+    resolved_at = {}
+    call_seq = []
+    for idx, b in enumerate(bundles):
+        x = b['insn']
+        op = x.split()[0].replace(':d', '')
+        if op != 'call':
+            continue
+        st = in_state[idx] or {}
+        m_ind = re.match(r'^call(?::d)?\s+@(r\d+)$', x)
+        if m_ind:
+            sym = st.get(m_ind.group(1), '@ind')
+        else:
+            sym = _call_or_data_reloc(b) or '@dir'
+        resolved_at[idx] = sym
+        call_seq.append(sym)
+
+    # Count unconditional `bra` edges that land on a shared call site (GCC cross-jumping).
+    # Walk up to 8 straight-line instructions from the target label to the first call.
+    bra_to_call = collections.Counter()
+    for idx, b in enumerate(bundles):
+        op = b['insn'].split()[0].replace(':d', '')
+        if op != 'bra':
+            continue
+        tgt = _branch_target(b)
+        if tgt is None:
+            continue
+        cur = tgt
+        for _ in range(8):
+            if cur >= m:
+                break
+            if cur in resolved_at:
+                bra_to_call[resolved_at[cur]] += 1
+                break
+            cop = bundles[cur]['insn'].split()[0].replace(':d', '')
+            if cop in ('ret', 'reti', 'jmp', 'bra') or cop in FR30_COND_BRANCHES:
+                break
+            cur += 1
+
+    return call_seq, bra_to_call, has_branches
+
+
+def _extract_call_sequence(code):
+    """Return ordered list of executed call targets via CFG reaching definitions."""
+    return _analyze_cfg_calls(code)[0]
 
 
 def _split_features(code):
-    """Extract (ops, arith, non_stack_consts, stack_consts, call_seq) from disassembly."""
-    code = list(code); k = 0
+    """Extract (ops, arith, non_stack_consts, stack_consts) from disassembly."""
+    code = [x for x in code if not x.startswith('  label ')]
+    k = 0
     while k < len(code) - 1:                      # a delay-slot instruction executes before its branch
         if not code[k].startswith('  reloc') and ':d ' in code[k] + ' ':
             j = k + 1
             while j < len(code) and code[j].startswith('  reloc'): j += 1
             if j < len(code): code[k:j + 1] = [code[j]] + code[k:j]; k = j + 1; continue
         k += 1
-    call_seq = _extract_call_sequence(code)
     # Identify registers loaded solely to compute an r14/r15 stack-frame address:
     # `ldi:8/20/32 <imm>, rK` followed (possibly after extsb/extsh rK) by `addn r14/r15, rK`.
     frame_ldi_idxs = set()
@@ -253,24 +418,27 @@ def _split_features(code):
             ops.append(op)
         elif op.startswith(('mul', 'div', 'ext', 'lsl', 'lsr', 'asr', 'and', 'or', 'eor', 'sub', 'cmp')):
             arith.append(op)
-    return ops, arith, non_stack_consts, stack_consts, call_seq
+    return ops, arith, non_stack_consts, stack_consts
 
 
 def signature(code):
     """register-blind: ordered memory accesses (stack frame excluded), calls, branches, returns and
     relocations; arithmetic as a multiset; constants as a set."""
-    ops, arith, nsc, sc, _ = _split_features(code)
+    ops, arith, nsc, sc = _split_features(code)
     return ops + ['--arith'] + sorted(arith) + ['--consts'] + sorted(nsc | sc)
 
 
-def classify_change_warnings(base_code, head_code):
+def classify_change_warnings(base_code, head_code, base_cfg=None, head_cfg=None):
     """Flag high-risk typing regressions in a CHANGED function:
-      - EXTRA_DEREF: non-stack load count (ld/lduh/ldub) rose (address-of turned dereference, #127B class)
-      - OFFSET_BUG : non-stack immediate constant changed (with uniform-delta frame-resize hint)
-      - CALL_SEQ   : executed call-target sequence changed (resolved per call register)
+      - EXTRA_DEREF : non-stack load count (ld/lduh/ldub) rose (address-of turned dereference, #127B class)
+      - SIGNEDNESS  : extsb/extub or extsh/extuh extension mix changed (signed vs unsigned narrowing)
+      - OFFSET_BUG  : non-stack immediate constant changed (with uniform-delta frame-resize INFO hint)
+      - CALL_SEQ    : per-target-name call multiset changed (with block-reorder & GCC cross-jump INFO hints)
     """
-    b_ops, _, b_nsc, _, b_call_seq = _split_features(base_code)
-    h_ops, _, h_nsc, _, h_call_seq = _split_features(head_code)
+    b_ops, b_arith, b_nsc, _ = _split_features(base_code)
+    h_ops, h_arith, h_nsc, _ = _split_features(head_code)
+    b_call_seq, b_bra_calls, b_has_br = _analyze_cfg_calls(base_cfg if base_cfg is not None else base_code)
+    h_call_seq, h_bra_calls, h_has_br = _analyze_cfg_calls(head_cfg if head_cfg is not None else head_code)
     warnings = []
     b_loads = sum(1 for o in b_ops if o in ('ld', 'lduh', 'ldub'))
     h_loads = sum(1 for o in h_ops if o in ('ld', 'lduh', 'ldub'))
@@ -278,6 +446,17 @@ def classify_change_warnings(base_code, head_code):
         warnings.append(
             'LIKELY EXTRA DEREFERENCE: non-stack loads rose %d -> %d (+%d; check embedded struct vs pointer field!)'
             % (b_loads, h_loads, h_loads - b_loads)
+        )
+    # Signedness-extension swap check (extsb/extub, extsh/extuh), even when total counts match.
+    ext_ops = ('extsb', 'extub', 'extsh', 'extuh')
+    b_ext = collections.Counter(o for o in b_arith if o in ext_ops)
+    h_ext = collections.Counter(o for o in h_arith if o in ext_ops)
+    if b_ext != h_ext:
+        b_desc = {k: b_ext[k] for k in ext_ops if b_ext[k] or h_ext[k]}
+        h_desc = {k: h_ext[k] for k in ext_ops if b_ext[k] or h_ext[k]}
+        warnings.append(
+            'LIKELY SIGNEDNESS CHANGE: sign/zero-extend mix changed (%s -> %s; check short/uint16_t or char/uint8_t!)'
+            % (b_desc, h_desc)
         )
     if b_nsc != h_nsc:
         removed = sorted(b_nsc - h_nsc)
@@ -296,15 +475,47 @@ def classify_change_warnings(base_code, head_code):
                 % (removed, added)
             )
     if b_call_seq != h_call_seq:
+        b_cnt = collections.Counter(b_call_seq)
+        h_cnt = collections.Counter(h_call_seq)
         first_diff = next(
             (k for k in range(min(len(b_call_seq), len(h_call_seq))) if b_call_seq[k] != h_call_seq[k]),
             min(len(b_call_seq), len(h_call_seq)),
         )
         lo = max(0, first_diff - 1)
-        warnings.append(
-            'CALL SEQUENCE CHANGED: %d -> %d calls (first diff @#%d: %s -> %s; typing must not drop/merge/reorder calls!)'
-            % (len(b_call_seq), len(h_call_seq), first_diff, b_call_seq[lo:first_diff + 4], h_call_seq[lo:first_diff + 4])
-        )
+        if b_cnt == h_cnt:
+            if b_has_br or h_has_br:
+                warnings.append(
+                    'INFO (basic-block reorder: identical %d-call multiset; linear order differs @#%d)'
+                    % (len(b_call_seq), first_diff)
+                )
+            else:
+                warnings.append(
+                    'CALL SEQUENCE CHANGED: %d -> %d calls (straight-line order swapped @#%d: %s -> %s; typing must not reorder calls!)'
+                    % (len(b_call_seq), len(h_call_seq), first_diff, b_call_seq[lo:first_diff + 4], h_call_seq[lo:first_diff + 4])
+                )
+        else:
+            dropped = b_cnt - h_cnt
+            added = h_cnt - b_cnt
+            if dropped and not added and all((h_bra_calls[t] - b_bra_calls[t]) >= k for t, k in dropped.items()):
+                parts = ['%s (-%d static, +%d bra->call)' % (t, k, h_bra_calls[t] - b_bra_calls[t])
+                         for t, k in sorted(dropped.items())]
+                warnings.append(
+                    'INFO (GCC cross-jumping: %d -> %d static calls; %s)'
+                    % (len(b_call_seq), len(h_call_seq), ', '.join(parts))
+                )
+            elif added and not dropped and all((b_bra_calls[t] - h_bra_calls[t]) >= k for t, k in added.items()):
+                parts = ['%s (+%d static, -%d bra->call)' % (t, k, b_bra_calls[t] - h_bra_calls[t])
+                         for t, k in sorted(added.items())]
+                warnings.append(
+                    'INFO (GCC un-cross-jumping: %d -> %d static calls; %s)'
+                    % (len(b_call_seq), len(h_call_seq), ', '.join(parts))
+                )
+            else:
+                warnings.append(
+                    'CALL SEQUENCE CHANGED: %d -> %d calls (multiset -%s +%s; first diff @#%d: %s -> %s; typing must not drop/merge/reorder calls!)'
+                    % (len(b_call_seq), len(h_call_seq), dict(dropped), dict(added), first_diff,
+                       b_call_seq[lo:first_diff + 4], h_call_seq[lo:first_diff + 4])
+                )
     return warnings
 
 def compare(repo, base, head, verbose=True):
@@ -329,8 +540,8 @@ def compare(repo, base, head, verbose=True):
             for name in ('base', 'head'):
                 obj = os.path.join(side[name], f[:-2] + '.o')
                 if not os.path.exists(obj): break
-                a = anchors(os.path.join(side[name], f)); fn = functions(objdump, obj)
-                per[name] = {a[n]: (n, fn[n]) for n in fn if n in a}
+                a = anchors(os.path.join(side[name], f)); fn, cfg_fn = _disassemble_functions(objdump, obj)
+                per[name] = {a[n]: (n, fn[n], cfg_fn[n]) for n in fn if n in a}
             else:
                 pairs.append((f, per['base'], per['head']))
         ren = {}
@@ -356,8 +567,10 @@ def compare(repo, base, head, verbose=True):
                 changed.append(b[va][0])
                 if verbose:
                     print('  CHANGED %s  %s -> %s  (%s)' % (va, b[va][0], h[va][0], os.path.basename(f)))
-                    for w in classify_change_warnings(bc, hc):
-                        print('      !!! %s' % w)
+                    b_cfg, h_cfg = norm(b[va][2]), h[va][2]
+                    for w in classify_change_warnings(bc, hc, base_cfg=b_cfg, head_cfg=h_cfg):
+                        prefix = '      info: ' if w.startswith('INFO') else '      !!! '
+                        print('%s%s' % (prefix, w))
                     for x in d[:12]: print('      ' + x)
         print('check_typing_codegen: %(paired)d functions paired: %(identical)d identical, %(regalloc)d register-allocation only, '
               '%(changed)d CHANGED (review), %(unpaired)d unpaired' % n)
@@ -442,7 +655,68 @@ def self_test(repo):
     if not any('likely stack-frame resize' in w for w in w_unif):
         print('self-test: unit 8 (uniform frame delta hint) MISSED:', w_unif); return False
 
-    print('self-test: unit checks PASS (8/8: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta)')
+    # Unit 9: CFG cold-tail block across unrelated `ret` branch + frame-resized @(r15,disp) spill
+    w_cfg = classify_change_warnings(
+        ['ldi:32 0x0,r11', '  reloc R_FR30_48 fn_keep',
+         'ldi:32 0x0,r6', '  reloc R_FR30_48 fn_spill',
+         'call:d @r6', 'st r6,@(r15,0x1c)',
+         'beq ADDR', '  reloc R_FR30_9_PCREL .L_tail',
+         'ldi:32 0x0,r11', '  reloc R_FR30_48 fn_other',
+         'call @r11', 'ret',
+         '  label .L_tail',
+         'ld @(r15,0x1c),r6', 'call @r6', 'call @r11', 'ret'],
+        ['ldi:32 0x0,r11', '  reloc R_FR30_48 fn_keep',
+         'ldi:32 0x0,r6', '  reloc R_FR30_48 fn_spill',
+         'call:d @r6', 'st r6,@(r15,0x20)',
+         'beq ADDR', '  reloc R_FR30_9_PCREL .L_tail',
+         'ldi:32 0x0,r11', '  reloc R_FR30_48 fn_other',
+         'call @r11', 'ret',
+         '  label .L_tail',
+         'ld @(r15,0x20),r6', 'call @r6', 'call @r11', 'ret'],
+    )
+    if any('CALL SEQUENCE CHANGED' in w for w in w_cfg):
+        print('self-test: unit 9 (CFG cold-tail + r15 spill renumber) FALSE POSITIVE:', w_cfg); return False
+
+    # Unit 10: basic-block reorder with identical per-target-name multiset -> INFO only, not CALL SEQUENCE CHANGED
+    w_reord = classify_change_warnings(
+        ['beq ADDR', '  reloc R_FR30_9_PCREL .L_b',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_a', 'call @r12', 'ret',
+         '  label .L_b',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_b', 'call @r12', 'ret'],
+        ['bne ADDR', '  reloc R_FR30_9_PCREL .L_a',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_b', 'call @r12', 'ret',
+         '  label .L_a',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_a', 'call @r12', 'ret'],
+    )
+    if any('CALL SEQUENCE CHANGED' in w for w in w_reord) or not any('basic-block reorder' in w for w in w_reord):
+        print('self-test: unit 10 (basic-block reorder multiset) FAILED:', w_reord); return False
+
+    # Unit 11: GCC cross-jumping (2 static calls to fn_s -> 1 static call + bra .L_shared) -> INFO only
+    w_xjmp = classify_change_warnings(
+        ['ldi:32 0x0,r9', '  reloc R_FR30_48 fn_s',
+         'beq ADDR', '  reloc R_FR30_9_PCREL .L_else',
+         'call @r9', 'ret',
+         '  label .L_else',
+         'call @r9', 'ret'],
+        ['ldi:32 0x0,r9', '  reloc R_FR30_48 fn_s',
+         'beq ADDR', '  reloc R_FR30_9_PCREL .L_else',
+         '  label .L_shared',
+         'call @r9', 'ret',
+         '  label .L_else',
+         'bra ADDR', '  reloc R_FR30_9_PCREL .L_shared'],
+    )
+    if any('CALL SEQUENCE CHANGED' in w for w in w_xjmp) or not any('GCC cross-jumping' in w for w in w_xjmp):
+        print('self-test: unit 11 (GCC cross-jumping) FAILED:', w_xjmp); return False
+
+    # Unit 12: signedness-extension swap (extsh -> extuh with same total count) -> LIKELY SIGNEDNESS CHANGE
+    w_sign = classify_change_warnings(
+        ['lduh @r4,r4', 'extsh r4', 'ret'],
+        ['lduh @r4,r4', 'extuh r4', 'ret'],
+    )
+    if not any('LIKELY SIGNEDNESS CHANGE' in w for w in w_sign):
+        print('self-test: unit 12 (extsh->extuh signedness swap) MISSED:', w_sign); return False
+
+    print('self-test: unit checks PASS (12/12: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta, cfg-spill, block-reorder, cross-jump, signedness)')
 
     for rev, must in (('585b99e10', True), ('a8a10602f', False)):
         if run(['git', '-C', repo, 'cat-file', '-e', rev + '^{commit}']).returncode != 0:
