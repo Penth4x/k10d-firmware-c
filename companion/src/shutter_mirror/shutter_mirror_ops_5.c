@@ -802,7 +802,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_1(void)
     IO8(0x3c21f) = 0x20;
     sm_toggle_bit7_of_dat_ce09();
     IO8(0x3c335) = IO8(0x3c335) & 0xfe;
-    cc_call_single_argument_wrapper();
+    cc_toggle_bit_dispatch_0x90();
   }
   return;
 }

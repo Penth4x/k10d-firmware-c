@@ -610,7 +610,7 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_machine_a(void)
         }
       }
       else {
-        ae_update_key_state_flags_a();
+        ae_reset_state_word_and_map_byte();
       }
     }
     else {
@@ -621,7 +621,7 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_machine_a(void)
             ae_update_char_flag_bytes();
           }
           else {
-            ae_update_key_state_flags_b();
+            ae_map_state_byte_and_update_flags();
           }
         }
         else {
@@ -654,7 +654,7 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_machine_a(void)
  *   calling ae_set_bit5_and_clear_high_bits or updating state, and modifies bits 5 and 6 of
  *   DAT_0003c589 based on the value of DAT_0003c46d.
  * @end */
-void __attribute__((noinline, noipa)) ae_update_key_state_flags_a(void)
+void __attribute__((noinline, noipa)) ae_reset_state_word_and_map_byte(void)
 
 {
   if ((BITS8(0x3c58b).b1 != 0)) {
@@ -929,7 +929,7 @@ void __attribute__((noinline, noipa)) ae_set_control_bits_and_flag(void)
  *   DAT_0003c191, DAT_0003c18f, DAT_0003c181, and DAT_0003c18e to determine the final state
  *   of DAT_0003c492.
  * @end */
-void __attribute__((noinline, noipa)) ae_update_key_state_flags_b(void)
+void __attribute__((noinline, noipa)) ae_map_state_byte_and_update_flags(void)
 
 {
   if (IO8(0x3c493) == '\b' || IO8(0x3c493) == '\t') {

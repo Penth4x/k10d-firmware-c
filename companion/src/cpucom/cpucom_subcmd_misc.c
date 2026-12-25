@@ -690,7 +690,7 @@ void __attribute__((noinline, noipa)) cc_update_flag_bits_and_dispatch(void)
           IO8(0x3c4d4) = bVar1 | 0x60;
         }
         if ((IO8(0x3c4d4) & 0x40) == 0) {
-          ae_process_key_event_flags();
+          ae_clear_and_set_flag_bits_by_mode();
           update_status_flags_1();
           if ((BITS8(0x3c393).b4 == 0)) {
             ae_dispatch_state_transition_c();

@@ -37,7 +37,7 @@ void __attribute__((noinline, noipa)) afs_clamp_accumulated_values(void)
   bVar2 = IO32(0x3c894) == 0;
   uVar3 = abs_uint_via_helper(IO32(0x3c894));
   uVar4 = abs_uint_via_helper(IO32(0x3c860));
-  uVar3 = multiply_doubles_fast((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,(int)((ulonglong)uVar4 >> 0x20),
+  uVar3 = multiply_doubles_compact((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,(int)((ulonglong)uVar4 >> 0x20),
                        (int)uVar4);
   uVar3 = normalize_double_precision((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40e00000,0);
   uVar3 = multiply_doubles((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
@@ -59,7 +59,7 @@ void __attribute__((noinline, noipa)) afs_clamp_accumulated_values(void)
   bVar2 = IO32(0x3c898) == 0;
   uVar3 = abs_uint_via_helper(IO32(0x3c898));
   uVar4 = abs_uint_via_helper(IO32(0x3c864));
-  uVar3 = multiply_doubles_fast((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,(int)((ulonglong)uVar4 >> 0x20),
+  uVar3 = multiply_doubles_compact((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,(int)((ulonglong)uVar4 >> 0x20),
                        (int)uVar4);
   uVar3 = normalize_double_precision((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40e00000,0);
   uVar3 = multiply_doubles((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
@@ -80,7 +80,7 @@ void __attribute__((noinline, noipa)) afs_clamp_accumulated_values(void)
     BITS8(0x3c805).b1 = 1;
     IO32(0x3c828) = IO16(0x3f382) * 0x100;
     uVar3 = abs_uint_via_helper(__frv_reg_unset(4));
-    uVar3 = multiply_doubles_fast((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
+    uVar3 = multiply_doubles_compact((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
     uVar4 = abs_uint_via_helper(IO32(0x3c860));
     multiply_doubles((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,(int)((ulonglong)uVar4 >> 0x20),
                  (int)uVar4);
@@ -90,7 +90,7 @@ void __attribute__((noinline, noipa)) afs_clamp_accumulated_values(void)
     BITS8(0x3c805).b0 = 1;
     IO32(0x3c828) = IO16(0x3f380) * 0x100;
     uVar3 = abs_uint_via_helper(__frv_reg_unset(4));
-    uVar3 = multiply_doubles_fast((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
+    uVar3 = multiply_doubles_compact((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
     uVar4 = abs_uint_via_helper(IO32(0x3c860));
     multiply_doubles((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,(int)((ulonglong)uVar4 >> 0x20),
                  (int)uVar4);
@@ -100,7 +100,7 @@ void __attribute__((noinline, noipa)) afs_clamp_accumulated_values(void)
     BITS8(0x3c805).b3 = 1;
     IO32(0x3c82c) = IO16(0x3f386) * 0x100;
     uVar3 = abs_uint_via_helper(__frv_reg_unset(4));
-    uVar3 = multiply_doubles_fast((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
+    uVar3 = multiply_doubles_compact((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
     uVar4 = abs_uint_via_helper(IO32(0x3c864));
     multiply_doubles((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,(int)((ulonglong)uVar4 >> 0x20),
                  (int)uVar4);
@@ -110,7 +110,7 @@ void __attribute__((noinline, noipa)) afs_clamp_accumulated_values(void)
     BITS8(0x3c805).b2 = 1;
     IO32(0x3c82c) = IO16(0x3f384) * 0x100;
     uVar3 = abs_uint_via_helper(__frv_reg_unset(4));
-    uVar3 = multiply_doubles_fast((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
+    uVar3 = multiply_doubles_compact((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,0x40f00000,0);
     uVar4 = abs_uint_via_helper(IO32(0x3c864));
     multiply_doubles((int)((ulonglong)uVar3 >> 0x20),(int)uVar3,(int)((ulonglong)uVar4 >> 0x20),
                  (int)uVar4);
@@ -304,13 +304,13 @@ void __attribute__((noinline, noipa)) afs_compute_pid_loop_and_store(void)
   undefined8 uVar2;
   
   uVar1 = abs_uint_via_helper(IO32(0x3c828));
-  uVar1 = multiply_doubles_fast((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,0x40f00000,0);
+  uVar1 = multiply_doubles_compact((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,0x40f00000,0);
   uVar2 = abs_uint_via_helper(IO32(0x3c860));
   multiply_doubles((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,(int)((ulonglong)uVar2 >> 0x20),(int)uVar2
               );
   IO32(0x3c894) = normalize_fixed_point_value(__frv_reg_unset(4), __frv_reg_unset(5));
   uVar1 = abs_uint_via_helper(IO32(0x3c82c));
-  uVar1 = multiply_doubles_fast((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,0x40f00000,0);
+  uVar1 = multiply_doubles_compact((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,0x40f00000,0);
   uVar2 = abs_uint_via_helper(IO32(0x3c864));
   multiply_doubles((int)((ulonglong)uVar1 >> 0x20),(int)uVar1,(int)((ulonglong)uVar2 >> 0x20),(int)uVar2
               );

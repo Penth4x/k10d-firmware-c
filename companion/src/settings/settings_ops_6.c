@@ -1427,7 +1427,7 @@ LAB_000f7b3a:
  *   multiplication by shifting exponents, multiplying mantissas, and normalizing the
  *   result. The return value is a 64-bit double-precision floating-point number.
  * @end */
-longlong __attribute__((noinline, noipa)) multiply_doubles_fast(uint param_1,uint param_2,uint param_3,uint param_4)
+longlong __attribute__((noinline, noipa)) multiply_doubles_compact(uint param_1,uint param_2,uint param_3,uint param_4)
 
 {
   uint uVar1;

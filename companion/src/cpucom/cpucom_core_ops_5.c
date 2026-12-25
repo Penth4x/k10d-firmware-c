@@ -37,7 +37,7 @@ void __attribute__((noinline, noipa)) cc_call_subroutine_with_arg_0x96(void)
  *   visible in the pseudocode. The role of toggle_bit_and_call_two_routines is unknown, so
  *   the specific behavior of this wrapper cannot be determined.
  * @end */
-void __attribute__((noinline, noipa)) cc_call_single_argument_function_6(void)
+void __attribute__((noinline, noipa)) cc_toggle_bit_dispatch_0x97(void)
 
 {
   cc_toggle_bit_and_call_two_routines(0x97);
@@ -88,7 +88,7 @@ void __attribute__((noinline, noipa)) cc_toggle_bit_and_dispatch_y(void)
  *   visible in the pseudocode. The role of toggle_bit_and_call_two_routines is unknown, so
  *   the specific behavior of this wrapper cannot be determined.
  * @end */
-void __attribute__((noinline, noipa)) cc_call_single_argument_function_1(void)
+void __attribute__((noinline, noipa)) cc_toggle_bit_dispatch_0x9b(void)
 
 {
   cc_toggle_bit_and_call_two_routines(0x9b);
@@ -107,7 +107,7 @@ void __attribute__((noinline, noipa)) cc_call_single_argument_function_1(void)
  *   toggle_bit_and_call_two_routines is unknown, so the specific behavior of this wrapper
  *   cannot be determined beyond the mechanical call.
  * @end */
-void __attribute__((noinline, noipa)) cc_call_single_argument_wrapper_2(void)
+void __attribute__((noinline, noipa)) cc_toggle_bit_dispatch_0x9c(void)
 
 {
   cc_toggle_bit_and_call_two_routines(0x9c);
@@ -300,7 +300,7 @@ void __attribute__((noinline, noipa)) cc_toggle_bit_and_dispatch_aj(void)
  *   visible in the pseudocode. The role of toggle_bit_and_call_two_routines is unknown, so
  *   the specific behavior of this wrapper cannot be determined.
  * @end */
-void __attribute__((noinline, noipa)) cc_call_single_argument_function_2(void)
+void __attribute__((noinline, noipa)) cc_toggle_bit_dispatch_0xb1(void)
 
 {
   cc_toggle_bit_and_call_two_routines(0xb1);
@@ -329,7 +329,7 @@ void __attribute__((noinline, noipa)) cc_toggle_bit_and_dispatch_ak(void)
  *   visible in the pseudocode. The role of toggle_bit_and_call_two_routines is unknown, so
  *   the purpose of this wrapper cannot be determined beyond the mechanical call.
  * @end */
-void __attribute__((noinline, noipa)) cc_call_single_argument_function_3(void)
+void __attribute__((noinline, noipa)) cc_toggle_bit_dispatch_0xb3(void)
 
 {
   cc_toggle_bit_and_call_two_routines(0xb3);
@@ -380,7 +380,7 @@ void __attribute__((noinline, noipa)) cc_toggle_bit_and_dispatch_an(void)
  *   visible in the pseudocode. The role of toggle_bit_and_call_two_routines is unknown, so
  *   the specific behavior of this wrapper cannot be determined.
  * @end */
-void __attribute__((noinline, noipa)) cc_call_single_argument_helper(void)
+void __attribute__((noinline, noipa)) cc_toggle_bit_dispatch_0xb7(void)
 
 {
   cc_toggle_bit_and_call_two_routines(0xb7);

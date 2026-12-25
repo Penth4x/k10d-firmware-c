@@ -301,7 +301,7 @@ void __attribute__((noinline, noipa)) cc_call_d5afc_with_0x8f(void)
  *   effects are visible in the pseudocode. The role of toggle_bit_and_call_two_routines is
  *   unknown, so the specific behavior of this call cannot be determined.
  * @end */
-void __attribute__((noinline, noipa)) cc_call_single_argument_wrapper(void)
+void __attribute__((noinline, noipa)) cc_toggle_bit_dispatch_0x90(void)
 
 {
   cc_toggle_bit_and_call_two_routines(0x90);
@@ -366,7 +366,7 @@ void __attribute__((noinline, noipa)) cc_toggle_bit_and_dispatch_u(void)
  *   are visible in the pseudocode. The role of toggle_bit_and_call_two_routines is unknown,
  *   so the specific behavior of this wrapper cannot be determined.
  * @end */
-void __attribute__((noinline, noipa)) cc_call_single_argument_function(void)
+void __attribute__((noinline, noipa)) cc_toggle_bit_dispatch_0x94(void)
 
 {
   cc_toggle_bit_and_call_two_routines(0x94);

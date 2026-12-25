@@ -90,7 +90,7 @@ void initialize_512_entry_table(void);
 void map_key_state_to_flag(void);
 void mask_four_byte_globals(byte param_1,byte param_2,byte param_3,byte param_4);
 longlong multiply_doubles(uint param_1,uint param_2,uint param_3,uint param_4);
-longlong multiply_doubles_fast(uint param_1,uint param_2,uint param_3,uint param_4);
+longlong multiply_doubles_compact(uint param_1,uint param_2,uint param_3,uint param_4);
 void negate_value_if_flag_set(void);
 ulonglong normalize_double_precision(uint param_1,uint param_2,uint param_3,uint param_4);
 int normalize_fixed_point_value(uint param_1,uint param_2);

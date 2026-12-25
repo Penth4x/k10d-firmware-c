@@ -33,7 +33,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_5(void)
     IO8(0x3c21f) = 0x24;
     sm_check_status_and_reset_state();
     IO8(0x3c335) = IO8(0x3c335) & 0xef;
-    cc_call_single_argument_function();
+    cc_toggle_bit_dispatch_0x94();
   }
   return;
 }
@@ -79,7 +79,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_8(void)
     IO16(0x3ce40) = (ushort)IO8(0x3c3fe);
     sm_initialize_state_and_call_routines();
     IO8(0x3c335) = IO8(0x3c335) & 0x7f;
-    cc_call_single_argument_function_6();
+    cc_toggle_bit_dispatch_0x97();
   }
   return;
 }
@@ -135,7 +135,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_12(void)
   if ((BITS8(0x3c334).b3 != 0)) {
     sm_conditional_call_two_routines();
     IO8(0x3c334) = IO8(0x3c334) & 0xf7;
-    cc_call_single_argument_function_1();
+    cc_toggle_bit_dispatch_0x9b();
   }
   return;
 }
@@ -149,7 +149,7 @@ void __attribute__((noinline, noipa)) sm_status_dispatch_13(void)
   if ((BITS8(0x3c334).b4 != 0)) {
     sm_accumulate_offset_and_write_cc2a();
     IO8(0x3c334) = IO8(0x3c334) & 0xef;
-    cc_call_single_argument_wrapper_2();
+    cc_toggle_bit_dispatch_0x9c();
   }
   return;
 }

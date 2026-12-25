@@ -1015,7 +1015,7 @@ void __attribute__((noinline, noipa)) ae_toggle_bit7_and_count(void)
  *   pa_set_3c021_b2_2. The logic appears to manage state transitions for
  *   input events or mode changes.
  * @end */
-void __attribute__((noinline, noipa)) ae_process_key_event_flags(void)
+void __attribute__((noinline, noipa)) ae_clear_and_set_flag_bits_by_mode(void)
 
 {
   byte bVar1;

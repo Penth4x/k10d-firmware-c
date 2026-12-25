@@ -257,7 +257,7 @@ uint32_t __attribute__((noinline, noipa)) sm_check_and_set_bit4_flag(void)
 /* @k10d FUN_000cdb3e @ 0x000cdb3e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
-uint32_t __attribute__((noinline, noipa)) sm_adjust_gain_and_update_state_flags(void)
+uint32_t __attribute__((noinline, noipa)) sm_process_status_and_update_flags(void)
 
 {
   short sVar1;
@@ -273,7 +273,7 @@ uint32_t __attribute__((noinline, noipa)) sm_adjust_gain_and_update_state_flags(
     sVar1 = IO16(0x5a);
     IO16(0x3ce2c) = (IO16(0x3cc6a) - sVar1) + IO16(0x3ce2c);
     af_safox_write_3cc6a();
-    sm_adjust_gain_parameter();
+    sm_compute_adjusted_parameter();
     IO16(0x3ce1e) = IO16(0x3cc6a);
     uVar2 = IO16(0x5a);
     if ((-1 < (int)((uint)IO16(0x3ce1c) - (uint)uVar2)) && (bVar3 = IO8(0x5f), (bVar3 & 4) == 0))
@@ -874,7 +874,7 @@ int sm_update_status_flags_1(int param_1)
  *   in DAT_0003ce0b and copies _DAT_0003cc6a to _DAT_0003ce1a. The specific hardware or
  *   subsystem context is not determinable from the provided code and callees.
  * @end */
-void __attribute__((noinline, noipa)) sm_adjust_gain_parameter(void)
+void __attribute__((noinline, noipa)) sm_compute_adjusted_parameter(void)
 
 {
   undefined4 uVar1;

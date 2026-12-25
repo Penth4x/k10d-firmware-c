@@ -155,16 +155,16 @@ void __attribute__((noinline, noipa)) ae_dispatch_state_transition_high(void)
       ae_advance_state_machine_on_code();
     }
     if (IO8(0x3c492) == '\x06') {
-      ae_handle_key_event_a();
+      ae_map_state_byte_and_dispatch();
     }
     else if ((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x16')) {
       ae_clear_four_status_flags_b();
     }
     else if (IO8(0x3c493) == '\n') {
-      ae_handle_key_event_flags();
+      ae_update_state_word_and_dispatch_flags();
     }
     else if (IO8(0x3c493) == '\b') {
-      ae_handle_key_event_b();
+      ae_update_state_word_and_dispatch_b();
     }
     else if (IO8(0x3c493) == '\x12') {
       ae_clear_flag_if_state_in_set();
@@ -301,7 +301,7 @@ void __attribute__((noinline, noipa)) ae_clear_four_status_flags_a(void)
  *   ae_compute_clamped_offset_and_update_registers depending on whether DAT_0003c440 is 7. The
  *   structure suggests a state machine or event dispatcher for user input.
  * @end */
-void __attribute__((noinline, noipa)) ae_handle_key_event_a(void)
+void __attribute__((noinline, noipa)) ae_map_state_byte_and_dispatch(void)
 
 {
   if (IO8(0x3c493) == '\n') {
@@ -365,7 +365,7 @@ void __attribute__((noinline, noipa)) ae_clear_four_status_flags_b(void)
  *   The exact meaning of the state variables and the specific key codes is not determinable
  *   from the pseudocode alone.
  * @end */
-void __attribute__((noinline, noipa)) ae_handle_key_event_flags(void)
+void __attribute__((noinline, noipa)) ae_update_state_word_and_dispatch_flags(void)
 
 {
   if (((IO8(0x3c492) == '\v') || (IO8(0x3c492) == '\f')) || (IO8(0x3c492) == '\x0f')) {
@@ -429,7 +429,7 @@ void __attribute__((noinline, noipa)) ae_handle_key_event_flags(void)
  *   ae_update_clamped_value_and_flags or ae_compute_clamped_offset_and_update_registers based on
  *   DAT_0003c440. The specific key mappings and the roles of the callees are not verified.
  * @end */
-void __attribute__((noinline, noipa)) ae_handle_key_event_b(void)
+void __attribute__((noinline, noipa)) ae_update_state_word_and_dispatch_b(void)
 
 {
   if (((IO8(0x3c492) == '\v') || (IO8(0x3c492) == '\f')) || (IO8(0x3c492) == '\x0f')) {
