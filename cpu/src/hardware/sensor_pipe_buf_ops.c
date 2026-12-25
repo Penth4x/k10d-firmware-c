@@ -1684,7 +1684,7 @@ int dispatch_exposure_mode_handler(int param_1,void *param_2,int param_3,int par
     *piVar9 = param_4;
     if (uVar3 == 100) {
       piVar9[1] = param_5;
-      iVar7 = process_sensor_readout_request_104c6e54(param_1,frame_.auStack_10,(int)param_2,param_3,*piVar9,piVar9[1]);
+      iVar7 = process_sensor_readout_request(param_1,frame_.auStack_10,(int)param_2,param_3,*piVar9,piVar9[1]);
     }
     else {
       piVar9[1] = param_5;

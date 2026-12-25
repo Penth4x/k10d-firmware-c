@@ -379,7 +379,7 @@ code_r0x104c6de0:
 
 /* WARNING: Type propagation algorithm not settling */
 
-int process_sensor_readout_request_104c6e54(int param_1,uint32_t *param_2,int param_3,int param_4,uint32_t param_5,
+int process_sensor_readout_request(int param_1,uint32_t *param_2,int param_3,int param_4,uint32_t param_5,
                 int param_6)
 
 {
