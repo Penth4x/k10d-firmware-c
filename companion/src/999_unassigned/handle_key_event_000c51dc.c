@@ -7,8 +7,8 @@
  *   The function checks the value of DAT_0003c493 against several key codes (tab,
  *   backspace, newline, null, 0x15). For each match, it sets DAT_0003c492 to 1 or 4, clears
  *   specific bits in DAT_0003c4de, DAT_0003c588, and DAT_0003c181, and calls
- *   dispatch_on_state_value_000c3740. It then branches to update_clamped_value_and_flags or
- *   compute_clamped_offset_and_update_registers depending on whether DAT_0003c440 is 7. The
+ *   ae_dispatch_on_state_value. It then branches to ae_update_clamped_value_and_flags or
+ *   ae_compute_clamped_offset_and_update_registers depending on whether DAT_0003c440 is 7. The
  *   structure suggests a state machine or event dispatcher for user input.
  * @end */
 #include "frv_intrinsics.h"
@@ -35,12 +35,12 @@ void handle_key_event_000c51dc(void)
   BITS8(0x3c4de).b3 = 0;
   IO8(0x3c588) = IO8(0x3c588) & 0x9f;
   IO8(0x3c181) = IO8(0x3c181) & 0x3f;
-  dispatch_on_state_value_000c3740();
+  ae_dispatch_on_state_value();
   if (IO8(0x3c440) == '\a') {
-    update_clamped_value_and_flags();
+    ae_update_clamped_value_and_flags();
   }
   else {
-    compute_clamped_offset_and_update_registers();
+    ae_compute_clamped_offset_and_update_registers();
   }
   return;
 }

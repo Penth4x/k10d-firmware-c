@@ -3,7 +3,7 @@
  * purpose:
  *   Calculates a value based on a flag bit, subtracts 8, and clamps it to a maximum limit.
  * summary:
- *   Checks bit 5 of DAT_0003c589. If clear, calls compute_and_write_scaled_value and
+ *   Checks bit 5 of DAT_0003c589. If clear, calls ae_compute_and_write_scaled_value and
  *   subtracts 8 from the result; otherwise uses 0x1c. The result is stored in DAT_0003c570,
  *   then clamped to be no greater than DAT_0003c571. No other side effects are visible.
  * @end */
@@ -18,7 +18,7 @@ void compute_clamped_value(void)
   undefined4 uVar1;
   
   if ((BITS8(0x3c589).b5 == 0)) {
-    uVar1 = compute_and_write_scaled_value();
+    uVar1 = ae_compute_and_write_scaled_value();
     IO8(0x3c570) = (signed char)uVar1 - 8;
   }
   else {

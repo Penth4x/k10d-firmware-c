@@ -6,7 +6,7 @@
  * summary:
  *   The function calculates a base value from DAT_0003c566 and DAT_0003c576, passing it
  *   through clamp_value_to_range_000d9ac0. It conditionally adds an offset derived from
- *   update_mode_indexed_state if specific bits in DAT_0003c127 and DAT_0003c101 are set.
+ *   ae_update_mode_indexed_state if specific bits in DAT_0003c127 and DAT_0003c101 are set.
  *   The final result is clamped to a maximum of 0x74 and passed again to
  *   clamp_value_to_range_000d9ac0 before being stored in DAT_0003c572.
  * @end */
@@ -31,7 +31,7 @@ void compute_clamped_offset_value_000c3d94(void)
   IO8(0x3c572) = (signed char)(uVar1 >> 1) + IO8(0x3c576) + -8;
   IO8(0x3c572) = afs_clamp_value_to_range(IO8(0x3c572),0x58,0x6c);
   if ((((BITS8(0x3c127).b3 != 0)) && ((BITS8(0x3c101).b5 == 0))) && (0x2f < IO8(0x3c566))) {
-    iVar2 = update_mode_indexed_state();
+    iVar2 = ae_update_mode_indexed_state();
     iVar2 = (0x30 - iVar2) / 2;
     if ((BITS8(0x3c580).b4 == 0)) {
       if (iVar2 < 0) {

@@ -663,8 +663,8 @@ void __attribute__((noinline, noipa)) afs_configure_regs_and_transform_blocks(vo
   afs_load_and_copy_16_word_table();
   bVar1 = IO8(0x6);
   IO8(0x6) = bVar1 | 0x40;
-  quantize_four_sample_deltas((int)&DAT_0003c640,0x3c660,0x3c670);
-  transform_four_byte_blocks(0x3c660,0x3c6a0);
+  ae_quantize_four_sample_deltas((int)&DAT_0003c640,0x3c660,0x3c670);
+  ae_transform_four_byte_blocks(0x3c660,0x3c6a0);
   return;
 }
 

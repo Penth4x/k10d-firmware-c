@@ -1,6 +1,7 @@
 #ifndef FRV_FUNCS_H
 #define FRV_FUNCS_H
 #include "shutter_mirror.h"
+#include "ae_metering.h"
 #include <stdint.h>
 #include "frv_intrinsics.h"
 #include "settings_companion.h"
@@ -9,95 +10,6 @@
 #include "cpucom_companion.h"
 uint32_t companion_read_ps(void);        /* gen/crt0.asm: MOV PS,R4 */
 void companion_write_ps(uint32_t ps);   /* gen/crt0.asm: MOV R4,PS */
-void compute_shift_parameter(int param_1);
-uint32_t find_min_per_group_and_sum(int param_1);
-uint find_min_in_12_uint_array(uint *param_1);
-uint find_max_in_12_uint_array(uint *param_1);
-void store_computed_index(int param_1,int param_2,int param_3);
-void set_flag_if_threshold_met(int param_1,uint param_2);
-uint32_t map_mode_to_group(uint32_t param_1);
-uint32_t select_field_by_mode(uint32_t *param_1,uint32_t param_2);
-uint compute_clamped_product(uint param_1,int param_2);
-int clamp_index_by_dat_limits(int param_1);
-uint32_t clamp_and_sum_16_values(int param_1);
-void accumulate_threshold_offsets(int *param_1);
-void quantize_four_sample_deltas(int param_1,int param_2,int param_3);
-uint32_t clamp_and_call_helper(uint param_1);
-void compute_buffer_size_and_flags(void);
-void set_flag_if_below_threshold(void);
-void transform_four_byte_blocks(int param_1,int param_2);
-void FUN_000c145c(void);
-int compute_buffer_overflow_delta(void);
-uint read_shifted_status_field(void);
-int compute_signed_fixed_point_value(void);
-uint compute_flag_based_value(void);
-uint update_mode_indexed_state(void);
-int compute_offset_difference(void);
-uint32_t compute_and_write_scaled_value(void);
-void compute_flag_adjusted_offsets(void);
-void clear_flag_and_conditional_call(void);
-uint8_t lookup_table_entry_by_index(void);
-void apply_signed_value_mode(int param_1);
-void adjust_clamped_counters(int param_1,uint param_2);
-void FUN_000c1954(void);
-uint compute_adjusted_offset(int param_1,int param_2,int param_3,int param_4);
-int compute_value_from_flag_bits(void);
-uint FUN_000c1b44(int param_1);
-uint32_t map_index_to_byte_pair(int param_1);
-int clamp_offset_with_alignment(int param_1,int param_2,int param_3);
-void compute_and_store_offset_value(void);
-void update_flag_based_on_state_000c1ee4(void);
-void compute_signed_byte_state(void);
-void update_flag_bits_0x20_and_0x20(void);
-void toggle_flag_and_call_two_routines(void);
-void reset_flag_after_call(void);
-void clear_dat_0003c180_block(void);
-void FUN_000c209e(void);
-void FUN_000c20ac(void);
-void assemble_status_word(void);
-uint map_raw_value_to_byte_level(void);
-int compute_clamped_offset_000c21d4(int param_1,int param_2);
-int compute_clamped_offset_000c2238(int param_1);
-uint32_t map_status_bits_to_code(void);
-void adjust_clamped_offset_value_000c22d2(void);
-void compute_clamped_offset_and_update_registers(void);
-void adjust_clamped_value_and_notify(void);
-void update_clamped_value_and_flags(void);
-int clamp_offset_to_range(int param_1,int param_2);
-uint clamp_and_scale_byte(uint param_1);
-uint FUN_000c28e2(uint param_1);
-uint compute_bit_index_and_offset(uint param_1);
-int multiply_two_integers(int param_1,int param_2);
-void compute_flagged_offset_values(void);
-void split_and_store_value(void);
-void compute_char_from_flag_bits(void);
-void set_flag_from_state_byte(void);
-void compute_signed_offset_value_000c2ca2(void);
-void write_four_bytes_to_0x3c540(void);
-uint compute_shifted_byte_value(int param_1);
-uint compute_signed_offset_from_tables(int param_1,uint param_2);
-uint scale_table_value_by_mode(int param_1);
-int compute_indexed_sized_value(int param_1,uint param_2);
-int compute_weighted_average_000c3374(int param_1);
-int negate_callee_result(uint32_t param_x0);
-int FUN_000c33be(int param_1);
-int negate_double_of_callee(uint32_t param_x0);
-uint32_t return_zero_stub_000c340c(uint32_t param_x0);
-int compute_byte_difference(int param_1);
-uint compute_signed_offset_from_table(int param_1,uint param_2);
-int quantize_value_to_steps(void);
-void update_status_flag_bits_000c35c2(void);
-void update_status_flag_bits_000c35fa(void);
-void check_and_call_subroutine(void);
-void check_two_flag_conditions_000c366e(void);
-void FUN_000c3688(uint32_t param_1);
-void set_flag_bits_in_dat_0003c58b(int param_1);
-void dispatch_on_state_value_000c3740(void);
-void branch_on_flag_bit0(void);
-void set_flag_from_two_bit_conditions(void);
-void FUN_000c37e0(void);
-void compute_and_store_offset_pair(void);
-uint clamp_value_to_range_000c39b6(uint param_1);
 void compute_two_derived_values_000c39d0(void);
 void compute_two_derived_values_000c3a0e(void);
 void copy_or_compute_state_word(void);

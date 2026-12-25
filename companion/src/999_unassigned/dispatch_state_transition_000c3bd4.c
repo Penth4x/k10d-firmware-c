@@ -7,7 +7,7 @@
  *   which code path to take. It calls one of several unverified functions (FUN_000c66b0,
  *   compute_and_check_range, update_byte_from_two_callees,
  *   clamp_value_and_set_flags_000c6682, update_state_pointer,
- *   compute_and_store_offset_pair, FUN_000c64ce) depending on the state. It also updates
+ *   ae_compute_and_store_offset_pair, FUN_000c64ce) depending on the state. It also updates
  *   DAT_0003c564 and DAT_0003c565 with values from other globals or function returns.
  * @end */
 #include "frv_intrinsics.h"
@@ -40,7 +40,7 @@ void dispatch_state_transition_000c3bd4(void)
     update_state_pointer();
   }
   else {
-    compute_and_store_offset_pair();
+    ae_compute_and_store_offset_pair();
     FUN_000c64ce();
   }
   return;

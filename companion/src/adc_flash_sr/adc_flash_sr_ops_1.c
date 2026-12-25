@@ -587,7 +587,7 @@ void __attribute__((noinline, noipa)) afs_clear_byte_array_if_flag_unset(void)
  * summary:
  *   Iterates 16 times to calculate a sum of 8 masked 10-bit values from param_1 and
  *   param_2, storing the results at 0x3c600 and 0x3c620. It then processes 8 blocks of data
- *   using quantize_four_sample_deltas, averages adjacent bytes, and calls
+ *   using ae_quantize_four_sample_deltas, averages adjacent bytes, and calls
  *   return_r7_passthrough to generate 16 bytes stored at 0x3c660. If param_3 is 1, it
  *   repeats the second phase for param_2, storing results at 0x3c680.
  * @end */
@@ -629,7 +629,7 @@ void __attribute__((noinline, noipa)) afs_compute_16_sample_histograms(int param
   } while (iVar3 < 0x10);
   iVar3 = 0;
   do {
-    quantize_four_sample_deltas((int)(param_1 + iVar3 * 0x20),(int)(local_buf[iVar3]),(int)(auStack_6c));
+    ae_quantize_four_sample_deltas((int)(param_1 + iVar3 * 0x20),(int)(local_buf[iVar3]),(int)(auStack_6c));
     iVar3 = (int)(short)((short)iVar3 + 1);
   } while (iVar3 < 8);
   iVar3 = 0;
@@ -642,11 +642,11 @@ void __attribute__((noinline, noipa)) afs_compute_16_sample_histograms(int param
     *(undefined1 *)(iVar3 + 0x3c660) = uVar2;
     iVar3 = (int)(short)((short)iVar3 + 1);
   } while (iVar3 < 0x10);
-  transform_four_byte_blocks(0x3c660,0x3c6a0);
+  ae_transform_four_byte_blocks(0x3c660,0x3c6a0);
   if (param_3 == 1) {
     iVar3 = 0;
     do {
-      quantize_four_sample_deltas((int)(param_2 + iVar3 * 0x20),(int)(local_buf[iVar3]),(int)(auStack_6c));
+      ae_quantize_four_sample_deltas((int)(param_2 + iVar3 * 0x20),(int)(local_buf[iVar3]),(int)(auStack_6c));
       iVar3 = (int)(short)((short)iVar3 + 1);
     } while (iVar3 < 8);
     iVar3 = 0;
@@ -659,7 +659,7 @@ void __attribute__((noinline, noipa)) afs_compute_16_sample_histograms(int param
       *(undefined1 *)(iVar3 + 0x3c680) = uVar2;
       iVar3 = (int)(short)((short)iVar3 + 1);
     } while (iVar3 < 0x10);
-    transform_four_byte_blocks(0x3c680,0x3c6b0);
+    ae_transform_four_byte_blocks(0x3c680,0x3c6b0);
   }
   return;
 }
@@ -773,7 +773,7 @@ int __attribute__((noinline, noipa)) afs_compute_clamped_offset_value(short para
       sVar7 = sVar7 + -0x20;
     }
     else {
-      uVar4 = update_mode_indexed_state();
+      uVar4 = ae_update_mode_indexed_state();
       sVar7 = sVar7 - (short)uVar4;
     }
   }
@@ -878,9 +878,9 @@ ushort __attribute__((noinline, noipa)) afs_compute_timing_parameters(short para
   frame_.sStack_3c = 0;
   bVar1 = false;
   frame_.puStack_44 = (volatile void *)&DAT_0003c520;
-  quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
-  transform_four_byte_blocks((int)frame_.puStack_44,0x3c550);
-  FUN_000c145c();
+  ae_quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
+  ae_transform_four_byte_blocks((int)frame_.puStack_44,0x3c550);
+  ae_compute_buffer_status_value();
   frame_.sStack_26 = _DAT_0003c562 - (ushort)DAT_0003c568;
   frame_.uStack_38 = afs_compute_16_byte_deltas((int)param_1);
   iVar3 = 0;
@@ -1148,10 +1148,10 @@ int __attribute__((noinline, noipa)) afs_clamp_and_compute_half_sum(short param_
  * summary:
  *   The function loops 16 times (iVar6 < 0x10). For each iteration, it reads a byte from
  *   one of two arrays (selected by param_1 == 2), calls clamp_value_to_range_000d9ac0 with
- *   constants 0x10 and 0xd0, and FUN_000c28e2 to get a value. It compares this against a
+ *   constants 0x10 and 0xd0, and ae_scale_table_value_by_shift to get a value. It compares this against a
  *   similar value derived from a third array (offset 0x3c550). If the second value is
  *   smaller, it either increments a counter (if a global difference is small and the delta
- *   is < 2) or calls compute_bit_index_and_offset to compute a scaled difference. The
+ *   is < 2) or calls ae_compute_bit_index_and_offset to compute a scaled difference. The
  *   result byte is stored in an output array (offset 0x3c6c0 or 0x3c6d0). The function
  *   returns the count of entries where the condition failed or the small-delta case
  *   occurred.
@@ -1181,17 +1181,17 @@ int __attribute__((noinline, noipa)) afs_compute_16_byte_deltas(short param_1)
     }
     uVar3 = afs_clamp_value_to_range(uVar1,0x10,0xd0);
     uVar7 = (uVar3 & 0xffff) - 0x10 & 0xffff;
-    uVar3 = FUN_000c28e2(uVar7);
+    uVar3 = ae_scale_table_value_by_shift(uVar7);
     uVar4 = afs_clamp_value_to_range(*(undefined1 *)(iVar6 + 0x3c550),0x10,0xd0);
     uVar9 = (uVar4 & 0xffff) - 0x10 & 0xffff;
-    uVar4 = FUN_000c28e2(uVar9);
+    uVar4 = ae_scale_table_value_by_shift(uVar9);
     if (uVar4 < uVar3) {
       if ((sVar2 < 0x68) && (uVar7 - uVar9 < 2)) {
         cVar5 = -1;
         iVar8 = (int)(short)((short)iVar8 + 1);
       }
       else {
-        cVar5 = compute_bit_index_and_offset((uVar3 - uVar4) * 8);
+        cVar5 = ae_compute_bit_index_and_offset((uVar3 - uVar4) * 8);
         cVar5 = cVar5 + '\x10';
       }
     }
@@ -1215,10 +1215,10 @@ int __attribute__((noinline, noipa)) afs_compute_16_byte_deltas(short param_1)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Updates status flags and computes a derived value based on a reading from
- *   update_mode_indexed_state.
+ *   ae_update_mode_indexed_state.
  * summary:
  *   The function clears DAT_0003c6f4 and sets bit 7 of DAT_0003c589 based on bit 3 of
- *   DAT_0003c127. It calls update_mode_indexed_state to obtain a value and checks if it is
+ *   DAT_0003c127. It calls ae_update_mode_indexed_state to obtain a value and checks if it is
  *   within the range 0-0x2f. If the value is out of range or specific status bits in
  *   DAT_0003c4de, DAT_0003c192, or DAT_0003ce06 are set, it sets bit 0 of DAT_0003c6f7.
  *   Otherwise, it clears bit 0 of DAT_0003c6f7 and calculates a remaining value by
@@ -1239,7 +1239,7 @@ void __attribute__((noinline, noipa)) afs_update_status_flags_and_value(void)
   else {
     BITS8(0x3c589).b7 = 1;
   }
-  uVar1 = update_mode_indexed_state();
+  uVar1 = ae_update_mode_indexed_state();
   extraout_r4 = (short)uVar1;
   if (((((IO8(0x3c589) & 0x80) == 0) || (extraout_r4 < 0)) || (0x2f < extraout_r4)) ||
      ((((IO8(0x3c4de) & 8) != 0 || ((IO8(0x3c4de) & 0x10) != 0)) ||

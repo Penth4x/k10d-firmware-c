@@ -15,7 +15,7 @@
  *   invoking four helper functions.
  * summary:
  *   The function checks bit 0 of DAT_0003c022; if clear, it masks DAT_0003c58b and
- *   DAT_0003c4d2 and zeros DAT_0003c041. It then calls compute_flagged_offset_values,
+ *   DAT_0003c4d2 and zeros DAT_0003c041. It then calls ae_compute_flagged_offset_values,
  *   copies DAT_0003c043/44 to DAT_0003c070/71, zeros DAT_0003c498/99, and finally calls
  *   clamp_two_byte_counters, update_status_flags_000f41ac, and
  *   clear_flag_if_conditions_met. The specific roles of the globals and callees are
@@ -29,7 +29,7 @@ void __attribute__((noinline, noipa)) sm_reset_state_and_call_helpers(void)
     BITS8(0x3c4d2).b7 = 0;
     IO8(0x3c041) = 0;
   }
-  compute_flagged_offset_values();
+  ae_compute_flagged_offset_values();
   IO8(0x3c070) = IO8(0x3c043);
   IO8(0x3c071) = IO8(0x3c044);
   IO8(0x3c498) = 0;

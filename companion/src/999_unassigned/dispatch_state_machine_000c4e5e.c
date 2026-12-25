@@ -6,8 +6,8 @@
  * summary:
  *   The function reads several flag bits from DAT_0003c58b, DAT_0003c582, and DAT_0003c127
  *   to determine which branch to take. It calls different pairs of functions (e.g.,
- *   adjust_clamped_value_and_notify/adjust_clamped_offset_value_000c22d2 or
- *   update_clamped_value_and_flags/compute_clamped_offset_and_update_registers) depending
+ *   ae_adjust_clamped_value_and_notify/ae_adjust_clamped_offset_value or
+ *   ae_update_clamped_value_and_flags/ae_compute_clamped_offset_and_update_registers) depending
  *   on the value of DAT_0003c440 and the flag states. It also updates several global
  *   variables (DAT_0003c492, DAT_0003c493, DAT_0003c4de) and calls
  *   dispatch_state_handler_000c599c or decrement_state_counters at the end.
@@ -30,16 +30,16 @@ void dispatch_state_machine_000c4e5e(void)
     }
     dispatch_state_handler_000c599c();
     if (IO8(0x3c440) == '\a') {
-      adjust_clamped_value_and_notify();
+      ae_adjust_clamped_value_and_notify();
     }
     else {
-      adjust_clamped_offset_value_000c22d2();
+      ae_adjust_clamped_offset_value();
     }
   }
   else {
     if ((BITS8(0x3c582).b2 == 0)) {
-      compute_shift_parameter(IO8(0x3c471));
-      FUN_000c145c();
+      ae_compute_shift_parameter(IO8(0x3c471));
+      ae_compute_buffer_status_value();
     }
     else {
       IO16(0x3c562) = IO16(0x3c562) + IO16(0x3c57c);
@@ -59,12 +59,12 @@ void dispatch_state_machine_000c4e5e(void)
         BITS8(0x3c588).b5 = 0;
       }
       IO8(0x3c4de) = IO8(0x3c4de) & 0xe7;
-      dispatch_on_state_value_000c3740();
+      ae_dispatch_on_state_value();
       if (IO8(0x3c440) == '\a') {
-        update_clamped_value_and_flags();
+        ae_update_clamped_value_and_flags();
       }
       else {
-        compute_clamped_offset_and_update_registers();
+        ae_compute_clamped_offset_and_update_registers();
       }
     }
     else {
@@ -78,10 +78,10 @@ void dispatch_state_machine_000c4e5e(void)
       IO8(0x3c58b) = IO8(0x3c58b) & 0xbe;
       dispatch_state_handler_000c599c();
       if (IO8(0x3c440) == '\a') {
-        adjust_clamped_value_and_notify();
+        ae_adjust_clamped_value_and_notify();
       }
       else {
-        adjust_clamped_offset_value_000c22d2();
+        ae_adjust_clamped_offset_value();
       }
     }
   }

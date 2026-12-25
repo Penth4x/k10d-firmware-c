@@ -320,8 +320,8 @@ void __attribute__((noinline, noipa)) afs_dispatch_sequential_subroutines(void)
  *   combination of flags in DAT_0003c396, DAT_0003f3e1, and DAT_0003c193 to conditionally
  *   call me_write_d7 and initialize_state_block. Later, it checks
  *   DAT_0003c036 and DAT_0003c493 to potentially clear bit 6 of DAT_00000006 and call
- *   FUN_000db280. Finally, it sets bit 7 of DAT_0003c588, calls clear_dat_0003c180_block
- *   and FUN_000c209e, clears bit 7, and conditionally calls busy_wait_on_mode_flag,
+ *   FUN_000db280. Finally, it sets bit 7 of DAT_0003c588, calls ae_clear_dat_0003c180_block
+ *   and ae_assemble_and_dispatch_status, clears bit 7, and conditionally calls busy_wait_on_mode_flag,
  *   FUN_000dabc8, and either process_key_event or build_control_word_and_wait based on
  *   DAT_0003c492.
  * @end */
@@ -398,8 +398,8 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
     }
   }
   BITS8(0x3c588).b7 = 1;
-  clear_dat_0003c180_block();
-  FUN_000c209e();
+  ae_clear_dat_0003c180_block();
+  ae_assemble_and_dispatch_status();
   IO8(0x3c588) = IO8(0x3c588) & 0x7f;
   if ((((BITS8(0x3c589).b0 != 0)) && ((BITS8(0x3c58b).b1 != 0))) && ((BITS8(0x3c58b).b3 == 0))) {
     bVar3 = true;
@@ -581,7 +581,7 @@ void __attribute__((noinline, noipa)) afs_init_state_and_write_nibbles(void)
  * summary:
  *   The function modifies DAT_0003c58b and DAT_0003c181 by clearing bits 6 and 7
  *   respectively, conditional on the value of DAT_0003c492. It calls
- *   update_status_flag_bits_000c35c2, FUN_000c20ac, and FUN_000da752 unconditionally. If
+ *   ae_update_status_flag_bits_a, ae_assemble_status_and_set_flags, and FUN_000da752 unconditionally. If
  *   DAT_0003c193 bit 0 is set, it calls busy_wait_on_mode_flag with arguments 0x1ae and
  *   0x15e, along with configure_state_and_dispatch and FUN_000dac3e. It finishes by calling
  *   set_flag_bits_and_clear_counters.
@@ -592,8 +592,8 @@ void __attribute__((noinline, noipa)) afs_clear_state_flags_and_dispatch(void)
   bool bVar1;
   
   IO8(0x3c58b) = IO8(0x3c58b) & 0xbd;
-  update_status_flag_bits_000c35c2();
-  FUN_000c20ac();
+  ae_update_status_flag_bits_a();
+  ae_assemble_status_and_set_flags();
   if (IO8(0x3c492) != '\x02') {
     bVar1 = false;
     if ((IO8(0x3c492) == '\x04') && ((IO8(0x3c181) & 0x40) != 0)) {

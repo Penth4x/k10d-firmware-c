@@ -324,8 +324,8 @@ void compute_clamped_scaled_value(void)
  *   Calculates and updates scroll offset and limit values based on current index and size
  *   parameters.
  * summary:
- *   The function reads values from update_mode_indexed_state and
- *   compute_signed_fixed_point_value, performs arithmetic to determine a new offset (stored
+ *   The function reads values from ae_update_mode_indexed_state and
+ *   ae_compute_signed_fixed_point_value, performs arithmetic to determine a new offset (stored
  *   in DAT_0003cd57) and a limit (stored in DAT_0003cd5c). It uses a lookup table at
  *   DAT_000fb304 indexed by DAT_0003c102 to adjust the calculation. If the state changes
  *   significantly, it calls clamp_and_scale_value_000d21a6 to update related pointers and
@@ -342,11 +342,11 @@ void update_scroll_position_state(void)
   uint uVar5;
   int iVar6;
   
-  iVar2 = update_mode_indexed_state();
+  iVar2 = ae_update_mode_indexed_state();
   iVar2 = iVar2 >> 1;
   iVar6 = (IO8(0x3c102) >> 2 & 0xfe) - 0x14;
   uVar1 = (uint)IO16(0x3cd5a);
-  uVar3 = compute_signed_fixed_point_value();
+  uVar3 = ae_compute_signed_fixed_point_value();
   IO16(0x3cd5a) = (ushort)(uVar3 >> 3);
   uVar5 = (uint)(byte)((uint8_t *)&DAT_000fb304)[IO8(0x3c102) & 7] * 4;
   IO8(0x3cd59) = (signed char)iVar2 + (signed char)uVar5;

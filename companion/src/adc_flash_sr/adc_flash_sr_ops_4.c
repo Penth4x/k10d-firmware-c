@@ -671,13 +671,13 @@ void __attribute__((noinline, noipa)) afs_poll_average_and_transform_blocks(void
     BITS8(0x6).b6 = 0;
     cc_wait_for_mode_flag_and_toggle(500);
     cc_poll_and_average_status_bytes();
-    quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
-    transform_four_byte_blocks((int)&DAT_0003c520,0x3c550);
+    ae_quantize_four_sample_deltas(0x3c500,(int)&DAT_0003c520,0x3c530);
+    ae_transform_four_byte_blocks((int)&DAT_0003c520,0x3c550);
     afs_poll_until_flag_or_timeout();
     cc_wait_for_mode_flag_and_toggle(3000);
     afs_configure_seven_control_registers();
-    quantize_four_sample_deltas((int)&DAT_0003c640,0x3c660,0x3c670);
-    transform_four_byte_blocks(0x3c660,0x3c6a0);
+    ae_quantize_four_sample_deltas((int)&DAT_0003c640,0x3c660,0x3c670);
+    ae_transform_four_byte_blocks(0x3c660,0x3c6a0);
     bVar1 = IO8(0x6);
     IO8(0x6) = bVar1 | 0x40;
   }

@@ -7,7 +7,7 @@
  *   The function reads multiple global variables (DAT_0003c440, DAT_0003c492, DAT_0003c493,
  *   DAT_0003c589) to determine a state or event type. It then calls one of several
  *   unverified handler functions (e.g., decrement_state_counters,
- *   handle_special_char_input, dispatch_on_state_value_000c3740) corresponding to that
+ *   handle_special_char_input, ae_dispatch_on_state_value) corresponding to that
  *   state. It also modifies DAT_0003c58c and conditionally calls additional handlers based
  *   on further state checks.
  * @end */
@@ -30,22 +30,22 @@ void dispatch_state_transition_000c4fc0(void)
       handle_special_char_input();
     }
     else {
-      dispatch_on_state_value_000c3740();
+      ae_dispatch_on_state_value();
       if (IO8(0x3c440) == '\a') {
-        update_clamped_value_and_flags();
+        ae_update_clamped_value_and_flags();
       }
       else {
-        compute_clamped_offset_and_update_registers();
+        ae_compute_clamped_offset_and_update_registers();
       }
     }
   }
   else {
     dispatch_state_handler_000c599c();
     if (IO8(0x3c440) == '\a') {
-      adjust_clamped_value_and_notify();
+      ae_adjust_clamped_value_and_notify();
     }
     else {
-      compute_clamped_offset_and_update_registers();
+      ae_compute_clamped_offset_and_update_registers();
     }
     IO8(0x3c58c) = IO8(0x3c58c) & 0xfc;
     if (IO8(0x3c564) < 0x81) {
@@ -67,12 +67,12 @@ void dispatch_state_transition_000c4fc0(void)
       clear_flag_if_state_in_set();
     }
     else {
-      dispatch_on_state_value_000c3740();
+      ae_dispatch_on_state_value();
       if (IO8(0x3c440) == '\a') {
-        update_clamped_value_and_flags();
+        ae_update_clamped_value_and_flags();
       }
       else {
-        compute_clamped_offset_and_update_registers();
+        ae_compute_clamped_offset_and_update_registers();
       }
     }
   }

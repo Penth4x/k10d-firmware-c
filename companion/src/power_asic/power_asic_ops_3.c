@@ -330,7 +330,7 @@ uint32_t pa_set_3c020_b5(void)
     lens_set_3c130_b3();
     lens_set_flag_two_bits();
     afs_dispatch_status_and_write_nibbles();
-    toggle_flag_and_call_two_routines();
+    ae_toggle_flag_and_call_two_routines();
     afs_dispatch_sequential_subroutines();
     iVar2 = poll_status_and_set_flags();
     if (iVar2 == 0) {

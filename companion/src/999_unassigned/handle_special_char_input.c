@@ -6,8 +6,8 @@
  * summary:
  *   Checks if DAT_0003c493 contains a tab, newline, or backspace character. If so, and if
  *   DAT_0003c492 matches a set of control characters, it clears bit 4 of DAT_0003c4de and
- *   sets DAT_0003c493 to -1. It then calls dispatch_on_state_value_000c3740 and branches to
- *   either update_clamped_value_and_flags or compute_clamped_offset_and_update_registers
+ *   sets DAT_0003c493 to -1. It then calls ae_dispatch_on_state_value and branches to
+ *   either ae_update_clamped_value_and_flags or ae_compute_clamped_offset_and_update_registers
  *   depending on whether DAT_0003c440 equals 7.
  * @end */
 #include "frv_intrinsics.h"
@@ -25,12 +25,12 @@ void handle_special_char_input(void)
       IO8(0x3c493) = -1;
       BITS8(0x3c4de).b4 = 0;
     }
-    dispatch_on_state_value_000c3740();
+    ae_dispatch_on_state_value();
     if (IO8(0x3c440) == '\a') {
-      update_clamped_value_and_flags();
+      ae_update_clamped_value_and_flags();
     }
     else {
-      compute_clamped_offset_and_update_registers();
+      ae_compute_clamped_offset_and_update_registers();
     }
   }
   return;

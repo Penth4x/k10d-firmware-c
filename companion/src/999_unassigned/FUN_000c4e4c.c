@@ -9,7 +9,7 @@
 void FUN_000c4e4c(void)
 
 {
-  clear_dat_0003c180_block();
-  FUN_000c209e();
+  ae_clear_dat_0003c180_block();
+  ae_assemble_and_dispatch_status();
   return;
 }

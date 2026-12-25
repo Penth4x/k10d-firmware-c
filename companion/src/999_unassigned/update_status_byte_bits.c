@@ -7,7 +7,7 @@
  *   The function conditionally sets or clears bits 0-7 of the 16-bit value at DAT_0003c184
  *   based on the state of several other global variables (DAT_0003c588, DAT_0003c18f,
  *   DAT_0003c127, DAT_0003c492, DAT_0003c191, DAT_0003c440, DAT_0003c190, DAT_0003c4d2). It
- *   calls compute_signed_fixed_point_value to obtain a value used to set bits 1 and 2 of
+ *   calls ae_compute_signed_fixed_point_value to obtain a value used to set bits 1 and 2 of
  *   DAT_0003c184. Finally, it sets bits 0 and 1 of DAT_0003c185 and bits 0, 1, and 3 of
  *   DAT_0003c186 unconditionally.
  * @end */
@@ -33,7 +33,7 @@ void update_status_byte_bits(void)
     IO8(0x3c184) = IO8(0x3c184) & 0xf9;
   }
   else {
-    uVar1 = compute_signed_fixed_point_value();
+    uVar1 = ae_compute_signed_fixed_point_value();
     if (uVar1 < 0x51) {
       IO8(0x3c184) = IO8(0x3c184) | 6;
     }

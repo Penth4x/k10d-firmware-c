@@ -644,7 +644,7 @@ void __attribute__((noinline, noipa)) cc_update_flag_bits_and_dispatch(void)
     IO8(0x3c4a6) = 0;
     IO8(0x3c4db) = IO8(0x3c4db) & 0x7d;
   }
-  compute_flagged_offset_values();
+  ae_compute_flagged_offset_values();
   if ((BITS8(0x3c02f).b0 == 0)) {
     sm_update_status_flag_bits();
     if ((BITS8(0x3c4d0).b0 == 0)) {

@@ -5,7 +5,7 @@
  *   DAT_0003c127.
  * summary:
  *   The function branches on the value of DAT_0003c444 (0, 1, 2, or 3) and the bit 2 of
- *   DAT_0003c127. For specific combinations, it calls compute_and_write_scaled_value and
+ *   DAT_0003c127. For specific combinations, it calls ae_compute_and_write_scaled_value and
  *   divide_two_integers to calculate the result; otherwise, it returns hardcoded constants
  *   like 0x2a, 0x7e, or 0x38. The input parameter is overwritten and used as the return
  *   value.
@@ -22,7 +22,7 @@ uint compute_value_from_mode_flags(uint param_1)
   
   if (IO8(0x3c444) == '\0') {
     if ((BITS8(0x3c127).b2 == 0)) {
-      iVar1 = compute_and_write_scaled_value();
+      iVar1 = ae_compute_and_write_scaled_value();
       param_1 = (uint)(iVar1 * 5) >> 3;
     }
     else {
@@ -34,7 +34,7 @@ uint compute_value_from_mode_flags(uint param_1)
   }
   else if (IO8(0x3c444) == '\x02') {
     if ((BITS8(0x3c127).b2 == 0)) {
-      iVar1 = compute_and_write_scaled_value();
+      iVar1 = ae_compute_and_write_scaled_value();
       param_1 = divide_two_integers(iVar1 * 3,4);
     }
     else {
