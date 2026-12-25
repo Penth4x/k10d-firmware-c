@@ -1521,7 +1521,7 @@ void playback_catalog_finish_op(PlaybackImageCatalog *self)
  *   This is a thin wrapper that calls configure_mode_state_and_dispatch with param_1, 0, 0,
  *   and param_2, then returns the callee's return value unchanged. No other side effects or
  *   state modifications are visible in this function. The caller is
- *   sp_poll_status_and_dispatch_event_104cbf40.
+ *   sp_poll_catalog_dispatch_mode.
  * @end */
 
 uint32_t playback_catalog_dispatch_mode_null(PlaybackImageCatalog *self, int param_2)
@@ -1562,7 +1562,7 @@ uint32_t playback_catalog_dispatch_mode_param(PlaybackImageCatalog *self, void *
  * summary:
  *   A one-line trampoline that forwards param_1 to process_entry_pair_and_dispatch and
  *   returns the callee's value in r4. No local state, no side effects beyond the callee.
- *   The caller is sp_poll_status_and_dispatch_event_104cbf40.
+ *   The caller is sp_poll_catalog_dispatch_mode.
  * @end */
 
 uint32_t playback_catalog_process_entry_pair(PlaybackImageCatalog *self)

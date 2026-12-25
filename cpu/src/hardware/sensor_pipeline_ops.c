@@ -38,7 +38,7 @@
 #include "rtos_event_flag.h"
 #include "playback_viewport.h"
 
-void sp_check_and_set_flag_0x214_104cb468(int param_1)
+void sp_scan_media_mode_1(int param_1)
 
 {
   int iVar1;
@@ -54,7 +54,7 @@ void sp_check_and_set_flag_0x214_104cb468(int param_1)
  * unit: 236_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void sp_check_and_set_flag_0x214_104cb49e(int param_1)
+void sp_scan_media_mode_2(int param_1)
 
 {
   int iVar1;
@@ -70,7 +70,7 @@ void sp_check_and_set_flag_0x214_104cb49e(int param_1)
  * unit: 236_ae_settings_manager (unit names are model-proposed)
  * @end */
 
-void sp_check_and_set_flag_0x214_104cb55e(int param_1)
+void sp_scan_media_mode_0(int param_1)
 
 {
   int iVar1;
@@ -96,7 +96,7 @@ void sp_check_and_set_flag_0x214_104cb55e(int param_1)
  *   from the pseudocode alone.
  * @end */
 
-void sp_check_flag_and_call_helper_104cb608(int param_1)
+void sp_sync_catalog_and_set_result(int param_1)
 
 {
   uint32_t uVar1;
@@ -226,7 +226,7 @@ uint32_t sp_compute_three_channel_metric(int param_1,int param_2,int *param_3,in
 /* WARNING: Instruction at (ram,0x104cbeea) overlaps instruction at (ram,0x104cbee8)
     */
 
-void sp_dispatch_mode_transition_handler_104cbb46(int param_1)
+void sp_dispatch_catalog_mode_query(int param_1)
 
 {
   bool bVar2;
@@ -778,7 +778,7 @@ void sp_init_object_with_seven_allocs(int param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void sp_poll_status_and_dispatch_event_104cbf40(int param_1)
+void sp_poll_catalog_dispatch_mode(int param_1)
 
 {
   uint32_t uVar1;
@@ -841,7 +841,7 @@ LAB_104cc04c:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void sp_poll_status_and_dispatch_event_104cc18c(int param_1)
+void sp_poll_catalog_evt_loop(int param_1)
 
 {
   uint32_t uVar1;
@@ -901,7 +901,7 @@ LAB_104cc280:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void sp_poll_status_and_set_error_code_104cc064(int param_1)
+void sp_poll_catalog_dispatch_state(int param_1)
 
 {
   uint32_t uVar1;
@@ -974,7 +974,7 @@ LAB_104cc174:
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void sp_poll_status_and_set_error_code_104cc298(int param_1)
+void sp_poll_catalog_dispatch_params(int param_1)
 
 {
   uint32_t uVar1;
@@ -1050,7 +1050,7 @@ LAB_104cc3c6:
  *   destination. It manages a temporary object on the stack (cls_105b9458).
  * @end */
 
-void sp_process_buffer_state_transition_104cc440(int param_1)
+void sp_process_buffer_state_transition(int param_1)
 
 {
   uint32_t *puVar1;
@@ -1135,7 +1135,7 @@ LAB_104cc594:
 
 /* WARNING: Type propagation algorithm not settling */
 
-void sp_process_sensor_readout_buffer_104cb0b2(int param_1)
+void sp_process_sensor_readout_buffer(int param_1)
 
 {
   cls_105b9458 *pcVar1;
@@ -1266,7 +1266,7 @@ code_r0x104cb3be:
  *   at param_1+0x214 and cleans up allocated resources.
  * @end */
 
-void sp_process_sensor_readout_request_104cc5aa(int param_1)
+void sp_process_sensor_readout_request(int param_1)
 
 {
   struct {
@@ -1860,7 +1860,7 @@ void sp_store_value_at_offset_0x214(int param_1)
  *   offset 0x78 and writes the constant 0xc0008 to offset 0x210.
  * @end */
 
-void sp_update_object_state_flags_104cb594(int param_1)
+void sp_select_catalog_entry_and_flag(int param_1)
 
 {
   uint32_t uVar1;

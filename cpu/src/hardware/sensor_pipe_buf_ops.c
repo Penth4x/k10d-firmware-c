@@ -802,15 +802,15 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
     puVar1 = &param_1->field_0x34;
     rtos_event_flag_wait_or((RtosEventFlag *)(void *)(puVar1), 0xffffffff, (uint32_t *)(void *)(&uStack_c), _DAT_105a2af0/*ROM*/);
     if ((uStack_c & 1) != 0) {
-      sp_process_sensor_readout_buffer_104cb0b2((int)(param_1));
+      sp_process_sensor_readout_buffer((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 1);
     }
     if ((uStack_c & 2) != 0) {
-      sp_check_and_set_flag_0x214_104cb468((int)(param_1));
+      sp_scan_media_mode_1((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 2);
     }
     if ((uStack_c & 4) != 0) {
-      sp_check_and_set_flag_0x214_104cb49e((int)(param_1));
+      sp_scan_media_mode_2((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar1), 4);
     }
     if ((uStack_c & 8) != 0) {
@@ -826,11 +826,11 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x20);
     }
     if ((uStack_c & 0x40) != 0) {
-      sp_check_and_set_flag_0x214_104cb55e((int)(param_1));
+      sp_scan_media_mode_0((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x40);
     }
     if ((uStack_c & 0x80) != 0) {
-      sp_update_object_state_flags_104cb594((int)(param_1));
+      sp_select_catalog_entry_and_flag((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x80);
     }
     if ((uStack_c & 0x100) != 0) {
@@ -838,7 +838,7 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x100);
     }
     if ((uStack_c & 0x200) != 0) {
-      sp_check_flag_and_call_helper_104cb608((int)(param_1));
+      sp_sync_catalog_and_set_result((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x200);
     }
     if ((uStack_c & 0x400) != 0) {
@@ -846,23 +846,23 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x400);
     }
     if ((uStack_c & 0x800) != 0) {
-      sp_dispatch_mode_transition_handler_104cbb46((int)(param_1));
+      sp_dispatch_catalog_mode_query((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x800);
     }
     if ((uStack_c & 0x1000) != 0) {
-      sp_poll_status_and_dispatch_event_104cbf40((int)(param_1));
+      sp_poll_catalog_dispatch_mode((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x1000);
     }
     if ((uStack_c & 0x2000) != 0) {
-      sp_poll_status_and_set_error_code_104cc064((int)(param_1));
+      sp_poll_catalog_dispatch_state((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x2000);
     }
     if ((uStack_c & 0x4000) != 0) {
-      sp_poll_status_and_dispatch_event_104cc18c((int)(param_1));
+      sp_poll_catalog_evt_loop((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x4000);
     }
     if ((uStack_c & 0x8000) != 0) {
-      sp_poll_status_and_set_error_code_104cc298((int)(param_1));
+      sp_poll_catalog_dispatch_params((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x8000);
     }
     if ((uStack_c & 0x10000) != 0) {
@@ -870,11 +870,11 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x10000);
     }
     if ((uStack_c & 0x20000) != 0) {
-      sp_process_buffer_state_transition_104cc440((int)(param_1));
+      sp_process_buffer_state_transition((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x20000);
     }
     if ((uStack_c & 0x40000) != 0) {
-      sp_process_sensor_readout_request_104cc5aa((int)(param_1));
+      sp_process_sensor_readout_request((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x40000);
     }
     if ((uStack_c & 0x80000) != 0) {
