@@ -185,7 +185,7 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
           *piVar12 = uVar3;
           bVar10 = initialize_sensor_object_from_config(iVar4,iStack_514,uVar7,(int)&_cfg_2cc.auStack_2cc[0],*piVar12);
           if (bVar10) {
-            if (*(char *)(param_1 + 500) == '\0') {
+            if (ctx->field_0x1f4 == '\0') {
               iVar4 = compare_two_structs_by_mode(param_1,0,&cStack_4e0,*(void **)(param_1 + 0x1e4));
             }
             else {
@@ -504,7 +504,7 @@ void process_sensor_readout_buffers(int param_1)
   frame_.auStack_10[1] = 0;
   frame_.auStack_10[2] = 0;
   frame_.auStack_10[3] = 0;
-  copy_two_words_from_param2((int)_cfg_304.auStack_e8,*(int *)(param_1 + 0x1f8));
+  copy_two_words_from_param2((int)_cfg_304.auStack_e8,ctx->field_0x1f8);
   iVar13 = 8;
   do {
     iVar15 = iVar13 + -4;
@@ -514,7 +514,7 @@ void process_sensor_readout_buffers(int param_1)
   puVar14 = frame_.auStack_310 + 1;
   uVar11 = gui_size_get_width((const GuiSize *)(const void *)puVar14);
   gui_size_delete((GuiSize *)(void *)puVar14, 2);
-  copy_two_words_from_param2((int)_cfg_304.auStack_e8,*(int *)(param_1 + 0x1f8));
+  copy_two_words_from_param2((int)_cfg_304.auStack_e8,ctx->field_0x1f8);
   iVar13 = 8;
   do {
     iVar15 = iVar13 + -4;
@@ -565,7 +565,7 @@ void process_sensor_readout_buffers(int param_1)
   gui_size_new((GuiSize *)(void *)(uintptr_t)(&_cfg_304.auStack_f0[0]), frame_.uStack_38c, frame_.uStack_388);
   iVar13 = sp_process_two_point_event(param_1,&_cfg_304.auStack_f0[0],*(uint8_t **)(param_1 + 0x1f8),&_cfg_304.cStack_304);
   if (iVar13 != 0) {
-    if (((*(uint *)(param_1 + 0x1fc) & 1) != 0) && (*(int *)(param_1 + 0x200) != 0)) {
+    if (((ctx->field_0x1fc & 1) != 0) && (ctx->field_0x200 != 0)) {
       uVar3 = ctx->field_0x4c;
       copy_two_words_from_param2((int)_cfg_304.auStack_e8,(int)&_cfg_304.cStack_304);
       iVar15 = 8;
@@ -587,7 +587,7 @@ void process_sensor_readout_buffers(int param_1)
       resample_histogram_to_bars_1052c3a4(&frame_.uStack_11,piVar7,uVar11,frame_.uStack_38c * frame_.uStack_388,(uint8_t *)*piVar17,
                    *(ushort *)((int)piVar17 + 6),*(ushort *)((int)piVar17 + 10));
     }
-    if ((*(uint *)(param_1 + 0x1fc) & 0xe) != 0) {
+    if ((ctx->field_0x1fc & 0xe) != 0) {
       pcVar4 = (cls_105b934c *)(_cfg_304.auStack_88 + 5);
       aligned_pool_buf_new((AlignedPoolBuf *)(uintptr_t)(pcVar4));
       pcVar5 = (cls_105b934c *)(_cfg_304.auStack_88 + 0xb);
@@ -598,7 +598,7 @@ void process_sensor_readout_buffers(int param_1)
       iVar13 = sp_compute_three_channel_metric(param_1,(int)&_cfg_304.cStack_304,(int *)pcVar4,(int *)pcVar5,(int *)*piVar17);
       if (iVar13 != 0) {
         uVar11 = 0;
-        if (((*(uint *)(param_1 + 0x1fc) & 2) != 0) && (*(int *)(param_1 + 0x204) != 0)) {
+        if (((ctx->field_0x1fc & 2) != 0) && (ctx->field_0x204 != 0)) {
           uVar3 = ctx->field_0x4c;
           uVar12 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)pcVar4));
           copy_two_words_from_param2((int)_cfg_304.auStack_e8,(int)&_cfg_304.cStack_304);
@@ -615,7 +615,7 @@ void process_sensor_readout_buffers(int param_1)
             uVar11 = piVar8[frame_.auStack_10[1]];
           }
         }
-        if (((*(uint *)(param_1 + 0x1fc) & 4) != 0) && (*(int *)(param_1 + 0x208) != 0)) {
+        if (((ctx->field_0x1fc & 4) != 0) && (ctx->field_0x208 != 0)) {
           uVar3 = ctx->field_0x4c;
           uVar12 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)pcVar5));
           copy_two_words_from_param2((int)_cfg_304.auStack_e8,(int)&_cfg_304.cStack_304);
@@ -633,7 +633,7 @@ void process_sensor_readout_buffers(int param_1)
             uVar11 = piVar9[frame_.auStack_10[2]];
           }
         }
-        if (((*(uint *)(param_1 + 0x1fc) & 8) != 0) && (*(int *)(param_1 + 0x20c) != 0)) {
+        if (((ctx->field_0x1fc & 8) != 0) && (ctx->field_0x20c != 0)) {
           frame_.auStack_310[0] = ctx->field_0x4c;
           uVar12 = aligned_pool_buf_get_ptr((AlignedPoolBuf *)(uintptr_t)((int)pcVar6));
           copy_two_words_from_param2((int)(_cfg_304.auStack_30 + 5),(int)&_cfg_304.cStack_304);
@@ -644,7 +644,7 @@ void process_sensor_readout_buffers(int param_1)
             uVar11 = piVar10[frame_.auStack_10[3]];
           }
         }
-        if (((*(uint *)(param_1 + 0x1fc) & 2) != 0) &&
+        if (((ctx->field_0x1fc & 2) != 0) &&
            (puVar14 = *(uint32_t **)(param_1 + 0x204), puVar14 != (uint32_t *)0x0)) {
           uVar1 = *(uint16_t *)(puVar14 + 1);
           uVar2 = *(uint16_t *)((int)puVar14 + 6);
@@ -654,7 +654,7 @@ void process_sensor_readout_buffers(int param_1)
           resample_histogram_to_bars_1052c3a4(&frame_.uStack_11,piVar8,uVar11,frame_.uStack_38c * frame_.uStack_388,(uint8_t *)*piVar17,
                        *(ushort *)((int)piVar17 + 6),*(ushort *)((int)piVar17 + 10));
         }
-        if (((*(uint *)(param_1 + 0x1fc) & 4) != 0) &&
+        if (((ctx->field_0x1fc & 4) != 0) &&
            (puVar14 = *(uint32_t **)(param_1 + 0x208), puVar14 != (uint32_t *)0x0)) {
           uVar1 = *(uint16_t *)(puVar14 + 1);
           uVar2 = *(uint16_t *)((int)puVar14 + 6);
@@ -664,7 +664,7 @@ void process_sensor_readout_buffers(int param_1)
           resample_histogram_to_bars_1052c3a4(&frame_.uStack_11,piVar9,uVar11,frame_.uStack_38c * frame_.uStack_388,(uint8_t *)*piVar17,
                        *(ushort *)((int)piVar17 + 6),*(ushort *)((int)piVar17 + 10));
         }
-        if (((*(uint *)(param_1 + 0x1fc) & 8) != 0) &&
+        if (((ctx->field_0x1fc & 8) != 0) &&
            (puVar14 = *(uint32_t **)(param_1 + 0x20c), puVar14 != (uint32_t *)0x0)) {
           uVar1 = *(uint16_t *)(puVar14 + 1);
           uVar2 = *(uint16_t *)((int)puVar14 + 6);
@@ -685,7 +685,7 @@ void process_sensor_readout_buffers(int param_1)
   heap_free_2((void *)piVar9);
   heap_free_2((void *)piVar10);
   if (iVar13 == 0) {
-    if ((((*(uint *)(param_1 + 0x1fc) & 1) != 0) &&
+    if ((((ctx->field_0x1fc & 1) != 0) &&
         (piVar7 = *(int **)(param_1 + 0x200), piVar7 != (int *)0x0)) &&
        (iVar13 = 0, *(short *)((int)piVar7 + 6) != 0)) {
       do {
@@ -694,8 +694,8 @@ void process_sensor_readout_buffers(int param_1)
         iVar13 = iVar13 + 1;
       } while (iVar13 < (int)(uint)*(ushort *)((int)piVar7 + 6));
     }
-    if ((*(uint *)(param_1 + 0x1fc) & 0xe) != 0) {
-      if ((((*(uint *)(param_1 + 0x1fc) & 2) != 0) &&
+    if ((ctx->field_0x1fc & 0xe) != 0) {
+      if ((((ctx->field_0x1fc & 2) != 0) &&
           (piVar7 = *(int **)(param_1 + 0x204), piVar7 != (int *)0x0)) &&
          (iVar13 = 0, *(short *)((int)piVar7 + 6) != 0)) {
         do {
@@ -704,7 +704,7 @@ void process_sensor_readout_buffers(int param_1)
           iVar13 = iVar13 + 1;
         } while (iVar13 < (int)(uint)*(ushort *)((int)piVar7 + 6));
       }
-      if ((((*(uint *)(param_1 + 0x1fc) & 4) != 0) &&
+      if ((((ctx->field_0x1fc & 4) != 0) &&
           (piVar7 = *(int **)(param_1 + 0x208), piVar7 != (int *)0x0)) &&
          (iVar13 = 0, *(short *)((int)piVar7 + 6) != 0)) {
         do {
@@ -713,7 +713,7 @@ void process_sensor_readout_buffers(int param_1)
           iVar13 = iVar13 + 1;
         } while (iVar13 < (int)(uint)*(ushort *)((int)piVar7 + 6));
       }
-      if ((((*(uint *)(param_1 + 0x1fc) & 8) != 0) &&
+      if ((((ctx->field_0x1fc & 8) != 0) &&
           (piVar7 = *(int **)(param_1 + 0x20c), piVar7 != (int *)0x0)) &&
          (iVar13 = 0, *(short *)((int)piVar7 + 6) != 0)) {
         do {
@@ -767,44 +767,44 @@ uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
   byte bVar4;
   uint32_t uVar5;
   
-  if ((*(int *)(param_1 + 0x80) == 2) || (*(int *)(param_1 + 0x80) == 1)) {
-    iVar1 = read_byte_at_offset_11(*(uint32_t *)(param_1 + 0x8c));
-    if ((iVar1 != 0) && (iVar1 = read_byte_at_offset_10_1051e520(*(uint32_t *)(param_1 + 0x8c)), iVar1 == 0)) {
+  if ((ctx->field_0x80 == 2) || (ctx->field_0x80 == 1)) {
+    iVar1 = read_byte_at_offset_11(ctx->field_0x8c);
+    if ((iVar1 != 0) && (iVar1 = read_byte_at_offset_10_1051e520(ctx->field_0x8c), iVar1 == 0)) {
       return 0;
     }
     iVar1 = playback_catalog_update_cursor_state((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),*(uint32_t *)(param_1 + 0x80));
-    store_byte_at_offset_10(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(ctx->field_0x48 + 0xeb90))
+    store_byte_at_offset_10(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb90))
     ;
-    set_byte_at_offset_11(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(ctx->field_0x48 + 0xeb91))
+    set_byte_at_offset_11(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb91))
     ;
     if (iVar1 == 0) {
       return 0;
     }
   }
   iVar1 = ctx->field_0x48;
-  uVar3 = read_byte_at_offset_one_1051e4f6(*(uint32_t *)(param_1 + 0x8c));
+  uVar3 = read_byte_at_offset_one_1051e4f6(ctx->field_0x8c);
   *(uint8_t *)(iVar1 + 0xeb88) = uVar3;
   iVar1 = playback_catalog_advance_cursor((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),*(uint32_t *)(param_1 + 0x80));
   if (iVar1 == 0) {
     uVar2 = 0;
   }
   else {
-    write_byte_at_offset_four(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(ctx->field_0x48 + 0xeb8e))
+    write_byte_at_offset_four(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb8e))
     ;
     bVar4 = 0;
-    write_two_bytes_to_offset_six_1051e4ca(*(uint32_t *)(param_1 + 0x8c),*(short *)(ctx->field_0x48 + 0xeb8a) + 1);
-    write_two_bytes_at_offset_eight_1051e4d0(*(uint32_t *)(param_1 + 0x8c),*(short *)(ctx->field_0x48 + 0xeb8c) + 1);
-    store_byte_at_offset_10(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(ctx->field_0x48 + 0xeb90))
+    write_two_bytes_to_offset_six_1051e4ca(ctx->field_0x8c,*(short *)(ctx->field_0x48 + 0xeb8a) + 1);
+    write_two_bytes_at_offset_eight_1051e4d0(ctx->field_0x8c,*(short *)(ctx->field_0x48 + 0xeb8c) + 1);
+    store_byte_at_offset_10(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb90))
     ;
-    set_byte_at_offset_11(*(uint32_t *)(param_1 + 0x8c),*(uint8_t *)(ctx->field_0x48 + 0xeb91))
+    set_byte_at_offset_11(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb91))
     ;
     do {
-      uVar5 = *(uint32_t *)(param_1 + 0x8c);
+      uVar5 = ctx->field_0x8c;
       uVar2 = playback_catalog_get_cache_slot((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),bVar4);
       write_array_element_1051e4e2(uVar5,bVar4,uVar2);
       bVar4 = bVar4 + 1;
     } while (bVar4 < 0x10);
-    if (*(int *)(param_1 + 0x80) == 0) {
+    if (ctx->field_0x80 == 0) {
       set_byte_at_offset_five(*(int *)(param_1 + 0x8c),*(uint8_t *)(ctx->field_0x48 + 0xeb8f));
     }
     uVar2 = 1;
@@ -837,28 +837,28 @@ void write_params_and_table_to_device(int param_1)
   uint uVar3;
   
   iVar2 = ctx->field_0x48;
-  uVar1 = read_byte_at_offset_one_1051e90c(*(uint32_t *)(param_1 + 0x94));
+  uVar1 = read_byte_at_offset_one_1051e90c(ctx->field_0x94);
   *(uint8_t *)(iVar2 + 0xeb98) = uVar1;
   iVar2 = playback_catalog_step_index((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),*(uint32_t *)(param_1 + 0x80));
   if (iVar2 == 0) {
     ctx->field_0x214 = 0;
   }
   else {
-    set_byte_at_offset_four(*(uint32_t *)(param_1 + 0x94),*(uint8_t *)(ctx->field_0x48 + 0xeb9e))
+    set_byte_at_offset_four(ctx->field_0x94,*(uint8_t *)(ctx->field_0x48 + 0xeb9e))
     ;
     uVar3 = 0;
-    write_two_bytes_at_offset_six(*(uint32_t *)(param_1 + 0x94),*(short *)(ctx->field_0x48 + 0xeb9a) + 1);
-    write_two_bytes_at_offset_eight_1051e8ec(*(uint32_t *)(param_1 + 0x94),*(short *)(ctx->field_0x48 + 0xeb9c) + 1);
-    set_byte_at_offset_10(*(uint32_t *)(param_1 + 0x94),*(uint8_t *)(ctx->field_0x48 + 0xeba0))
+    write_two_bytes_at_offset_six(ctx->field_0x94,*(short *)(ctx->field_0x48 + 0xeb9a) + 1);
+    write_two_bytes_at_offset_eight_1051e8ec(ctx->field_0x94,*(short *)(ctx->field_0x48 + 0xeb9c) + 1);
+    set_byte_at_offset_10(ctx->field_0x94,*(uint8_t *)(ctx->field_0x48 + 0xeba0))
     ;
     do {
-      write_array_element_1051e8f8(*(uint32_t *)(param_1 + 0x94),uVar3,
+      write_array_element_1051e8f8(ctx->field_0x94,uVar3,
                    ctx->field_0x48 + 0xdf8c + uVar3 * 0xc);
       uVar3 = uVar3 + 1 & 0xff;
     } while (uVar3 < 0x10);
     ctx->field_0x214 = 1;
-    if (*(int *)(param_1 + 0x80) == 0) {
-      write_byte_at_offset_five(*(uint32_t *)(param_1 + 0x94),
+    if (ctx->field_0x80 == 0) {
+      write_byte_at_offset_five(ctx->field_0x94,
                    *(uint8_t *)(ctx->field_0x48 + 0xeb9f));
     }
   }

@@ -60,13 +60,26 @@ typedef struct ImagingCtx {
   uint8_t  _pad_0x20[0x28];
   int      field_0x48;              /* +0x48: PlaybackImageCatalog pointer */
   uint32_t field_0x4c;              /* +0x4c: handle/ID */
-  uint8_t  _pad_0x50[0x190];
+  uint8_t  _pad_0x50[0x30];
+  int      field_0x80;              /* +0x80: mode (checked == 1 or 2) */
+  uint8_t  _pad_0x84[8];
+  uint32_t field_0x8c;              /* +0x8c: handle/ID */
+  uint8_t  _pad_0x90[4];
+  uint32_t field_0x94;              /* +0x94: handle/ID */
+  uint8_t  _pad_0x98[0x148];
   uint32_t field_0x1e0;             /* +0x1e0: source object pointer */
   ImagingCtxConfigSubObj *field_0x1e4; /* +0x1e4: config sub-object */
   uint32_t *field_0x1e8;            /* +0x1e8: buffer */
   uint8_t  _pad_0x1ec[4];
   int      field_0x1f0;             /* +0x1f0: count */
-  uint8_t  _pad_0x1f4[0x1c];
+  char     field_0x1f4;             /* +0x1f4: flag byte (decimal 500) */
+  uint8_t  _pad_0x1f5[3];
+  int      field_0x1f8;             /* +0x1f8: pointer */
+  uint     field_0x1fc;             /* +0x1fc: flag bits (bits 0-3) */
+  int      field_0x200;             /* +0x200: value */
+  int      field_0x204;             /* +0x204: value */
+  int      field_0x208;             /* +0x208: value */
+  int      field_0x20c;             /* +0x20c: value */
   uint32_t field_0x210;             /* +0x210: status code */
   uint32_t field_0x214;             /* +0x214: state flag */
   char     field_0x218;             /* +0x218: flag byte */
@@ -76,10 +89,20 @@ typedef struct ImagingCtx {
 _Static_assert(offsetof(ImagingCtx, field_0x1c) == 0x1c, "ImagingCtx.field_0x1c offset");
 _Static_assert(offsetof(ImagingCtx, field_0x48) == 0x48, "ImagingCtx.field_0x48 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x4c) == 0x4c, "ImagingCtx.field_0x4c offset");
+_Static_assert(offsetof(ImagingCtx, field_0x80) == 0x80, "ImagingCtx.field_0x80 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x8c) == 0x8c, "ImagingCtx.field_0x8c offset");
+_Static_assert(offsetof(ImagingCtx, field_0x94) == 0x94, "ImagingCtx.field_0x94 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x1e0) == 0x1e0, "ImagingCtx.field_0x1e0 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x1e4) == 0x1e4, "ImagingCtx.field_0x1e4 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x1e8) == 0x1e8, "ImagingCtx.field_0x1e8 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x1f0) == 0x1f0, "ImagingCtx.field_0x1f0 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x1f4) == 0x1f4, "ImagingCtx.field_0x1f4 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x1f8) == 0x1f8, "ImagingCtx.field_0x1f8 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x1fc) == 0x1fc, "ImagingCtx.field_0x1fc offset");
+_Static_assert(offsetof(ImagingCtx, field_0x200) == 0x200, "ImagingCtx.field_0x200 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x204) == 0x204, "ImagingCtx.field_0x204 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x208) == 0x208, "ImagingCtx.field_0x208 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x20c) == 0x20c, "ImagingCtx.field_0x20c offset");
 _Static_assert(offsetof(ImagingCtx, field_0x210) == 0x210, "ImagingCtx.field_0x210 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x214) == 0x214, "ImagingCtx.field_0x214 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x218) == 0x218, "ImagingCtx.field_0x218 offset");
