@@ -326,6 +326,29 @@ def scan_companion_inventory(repo_root):
     return va_to_fn, name_to_va, special_files, errors
 
 
+def check_anchor_immutability(b_va_fn, h_va_fn, b_spec=None, h_spec=None):
+    """Rule 2: for every VA present on master, head's @k10d anchor name must equal master's.
+
+    New VAs (present only in head) are exempt. Also checks special_files ('tables', 'vectors')
+    when both base and head provide them.
+    Returns list of (va, base_orig_name, head_orig_name, head_c_name).
+    """
+    drifted = []
+    for va in sorted(set(b_va_fn) & set(h_va_fn)):
+        b_orig = b_va_fn[va].orig_name
+        h_orig = h_va_fn[va].orig_name
+        if b_orig != h_orig:
+            drifted.append((va, b_orig, h_orig, h_va_fn[va].c_name))
+    if b_spec and h_spec:
+        for key in ("tables", "vectors"):
+            if key in b_spec and key in h_spec:
+                b_ents = k10d_headers.entries(b_spec[key])
+                h_ents = k10d_headers.entries(h_spec[key])
+                if b_ents and h_ents and b_ents[0][0] != h_ents[0][0]:
+                    drifted.append((b_ents[0][1], b_ents[0][0], h_ents[0][0], key))
+    return drifted
+
+
 def read_elf_text_syms(elf_path):
     out = subprocess.check_output([OBJDUMP, "-t", elf_path], text=True)
     syms = {}
@@ -1656,6 +1679,20 @@ def run_full_gate(
         if not b_inv_err and not h_inv_err and not miss_va and not extra_va:
             print(f"[PASS] Check 2: @k10d VA inventory ({len(h_va_fn)} unique VAs, 0 missing, 0 extra, 0 duplicates)")
 
+        # 2c. @k10d anchor name immutability vs master (Rule 2)
+        anchor_drifted = check_anchor_immutability(b_va_fn, h_va_fn, b_spec, h_spec)
+        if anchor_drifted:
+            sample = ", ".join(
+                f"0x{va:08x}({bo} -> {ho})" for va, bo, ho, _ in anchor_drifted[:10]
+            )
+            all_errors.append(
+                f"[Check 2c ANCHOR] {len(anchor_drifted)} @k10d anchor name(s) changed vs master "
+                f"(Rule 2 violation): {sample}"
+            )
+        else:
+            shared_cnt = len(set(b_va_fn) & set(h_va_fn))
+            print(f"[PASS] Check 2c: @k10d anchor immutability ({shared_cnt} shared VAs, 0 renamed anchors)")
+
         # 3. Header prototype hygiene
         proto_cnt, orphans, dups = check_header_prototypes(head_repo, h_name_va)
         if orphans:
@@ -2569,7 +2606,29 @@ def run_self_test():
         _, e26_ok = check_git_ancestry_and_scope(r22_m, master_repo=r22_m, allow_empty=True)
         assert e26_ok == [], f"Case 26b (--allow-empty) failed: {e26_ok}"
 
-        print("check_companion_gate.py --self-test: PASS (26/26 known-answer cases verified)")
+        # Case 27: Check 2c rejects renamed @k10d anchor names on existing VAs (Rule 2); allows C renames & new VAs
+        CF = k10d_headers.CFunction
+        b27 = {
+            0x000C1000: CF("FUN_000c1000", "FUN_000c1000", 0x000C1000, None, "a.c", ""),
+            0x000C1040: CF("FUN_000c1040", "FUN_000c1040", 0x000C1040, None, "b.c", ""),
+        }
+        h27_ok = {
+            0x000C1000: CF("FUN_000c1000", "cc_clean_name", 0x000C1000, None, "a.c", ""),
+            0x000C1040: CF("FUN_000c1040", "cc_other_name", 0x000C1040, None, "b.c", ""),
+            0x000C1080: CF("new_anchor", "cc_new_fn", 0x000C1080, None, "c.c", ""),
+        }
+        h27_bad = {
+            0x000C1000: CF("cc_clean_name", "cc_clean_name", 0x000C1000, None, "a.c", ""),
+            0x000C1040: CF("FUN_000c1040", "cc_other_name", 0x000C1040, None, "b.c", ""),
+        }
+        d27_ok = check_anchor_immutability(b27, h27_ok)
+        assert d27_ok == [], f"Case 27a (C rename + new VA) false positive: {d27_ok}"
+        d27_bad = check_anchor_immutability(b27, h27_bad)
+        assert len(d27_bad) == 1 and d27_bad[0][:3] == (0x000C1000, "FUN_000c1000", "cc_clean_name"), (
+            f"Case 27b (renamed @k10d anchor) missed: {d27_bad}"
+        )
+
+        print("check_companion_gate.py --self-test: PASS (27/27 known-answer cases verified)")
         print("  1. GOOD rename + consolidate + header split + table/ISR rename : PASS (0 diffs)")
         print("  2. BAD stubbed body (0c016d824 class)                          : CAUGHT (CHECK6_PARITY)")
         print("  3. BAD wrong call target                                       : CAUGHT (CHECK6_PARITY)")
@@ -2596,6 +2655,7 @@ def run_self_test():
         print(" 24. BAD Check 7a prefixed/suffixed FUN token (sm_FUN, sm_FUN_1) : CAUGHT (CHECK7A_FUN)")
         print(" 25. GOOD Check 6b unpaired ldi imm colliding w/ shifted fn addr : PASS/CAUGHT (CHECK6B_LDI)")
         print(" 26. BAD Check 0 empty diff / HEAD==master (PASS w/ --allow-empty): CAUGHT/PASS (CHECK0_EMPTY)")
+        print(" 27. BAD Check 2c renamed @k10d anchor name vs master (Rule 2)   : CAUGHT/PASS (CHECK2C_ANCHOR)")
         return 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
