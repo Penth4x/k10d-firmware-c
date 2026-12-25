@@ -6,12 +6,53 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stddef.h>
 
 /*
  * #219 ImagingCtxOps (47 imaging/EXIF/settings context helpers from 237_/240_/244_): clean Phase-A consolidation
  * Consolidated from 237_menu_settings_manager, 240_menu_event_system, 244_menu_context_builder (47 functions).
  * VA range: 0x104ccbe0..0x104d3c50.
  */
+
+/*
+ * ImagingCtx — the imaging context object (param_1 in most functions).
+ * Offsets verified against raw cast-soup expressions in imaging_ctx_ops.c.
+ * NOTE: param_1 is typed as 'int' (not a pointer) in most function signatures,
+ * so '(int)param_1 + N' always means byte offset N (integer arithmetic).
+ * Field names are neutral (field_0xNNN) — domain meanings not proven by callers/registers.
+ */
+typedef struct ImagingCtx {
+  uint8_t  _pad_0x0[0x1c];
+  int      *field_0x1c;             /* +0x1c: vtable pointer (int**) */
+  uint8_t  _pad_0x20[0x28];
+  int      field_0x48;              /* +0x48: PlaybackImageCatalog pointer */
+  uint32_t field_0x4c;              /* +0x4c: handle/ID */
+  uint8_t  _pad_0x50[0x190];
+  uint32_t field_0x1e0;             /* +0x1e0: source object pointer */
+  void     *field_0x1e4;            /* +0x1e4: config struct pointer */
+  uint32_t *field_0x1e8;            /* +0x1e8: buffer */
+  uint8_t  _pad_0x1ec[4];
+  int      field_0x1f0;             /* +0x1f0: count */
+  uint8_t  _pad_0x1f4[0x1c];
+  uint32_t field_0x210;             /* +0x210: status code */
+  uint8_t  _pad_0x214[0];           /* (no pad needed, next field is at 0x214) */
+  uint32_t field_0x214;             /* +0x214: state flag */
+  uint8_t  _pad_0x218[0];           /* (no pad needed, next field is at 0x218) */
+  char     field_0x218;             /* +0x218: flag byte */
+  char     field_0x219;             /* +0x219: flag byte */
+} ImagingCtx;
+
+_Static_assert(offsetof(ImagingCtx, field_0x1c) == 0x1c, "ImagingCtx.field_0x1c offset");
+_Static_assert(offsetof(ImagingCtx, field_0x48) == 0x48, "ImagingCtx.field_0x48 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x4c) == 0x4c, "ImagingCtx.field_0x4c offset");
+_Static_assert(offsetof(ImagingCtx, field_0x1e0) == 0x1e0, "ImagingCtx.field_0x1e0 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x1e4) == 0x1e4, "ImagingCtx.field_0x1e4 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x1e8) == 0x1e8, "ImagingCtx.field_0x1e8 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x1f0) == 0x1f0, "ImagingCtx.field_0x1f0 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x210) == 0x210, "ImagingCtx.field_0x210 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x214) == 0x214, "ImagingCtx.field_0x214 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x218) == 0x218, "ImagingCtx.field_0x218 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x219) == 0x219, "ImagingCtx.field_0x219 offset");
 
 void imaging_ctx_process_sensor_readout_event_a(int param_1);
 void imaging_ctx_process_sensor_readout_event_b(int param_1);
