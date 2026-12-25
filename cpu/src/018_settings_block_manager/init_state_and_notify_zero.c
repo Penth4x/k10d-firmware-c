@@ -16,7 +16,7 @@ void init_state_and_notify_zero(void)
   uint32_t *singleton_obj;
 
   if (_DAT_8000439c/*SDRAM*/ == 0) {
-    singleton_obj = (uint32_t *)get_or_create_singleton_104ce316();
+    singleton_obj = (uint32_t *)imaging_ctx_get_or_create_singleton();
     _DAT_8000439c/*SDRAM*/ = singleton_obj[1]; /* word at offset 4 of the singleton */
   }
   if (iRam80018088 == 0) {

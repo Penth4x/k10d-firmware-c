@@ -253,7 +253,7 @@ void init_grid_of_subobjects(cls_105592e8 *param_1,uint32_t param_2,void *param_
     do {
       uVar5 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)(frame_.iStack_100), (char *)(param_1->field_0x4c + param_1->field_0x54 * (frame_.iStack_11c % (int)param_1->field_0x68) & 0xffff), (char *)(param_1->field_0x50 + *(int *)&param_1->field_0x58 * (frame_.iStack_11c / (int)param_1->field_0x68) & 0xffff));
       *(uint32_t *)(frame_.puStack_f4 + -0x10) = (uintptr_t)uVar5;
-      call_helper_and_set_flag_104cf6c8((int *)(uVar5),(uint16_t)(8));
+      imaging_ctx_call_helper_and_set_flag((int *)(uVar5),(uint16_t)(8));
       frame_.iStack_11c = frame_.iStack_11c + 1;
       frame_.iStack_100 = frame_.iStack_100 + 1;
       frame_.puStack_f4 = frame_.puStack_f4 + 4;

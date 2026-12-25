@@ -882,11 +882,11 @@ void dispatch_pending_event_flags_104c4ca8(cls_105b9574 *param_1)
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x80000);
     }
     if ((uStack_c & 0x100000) != 0) {
-      process_sensor_readout_event_104ccbe0((int)(param_1));
+      imaging_ctx_process_sensor_readout_event_a((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x100000);
     }
     if ((uStack_c & 0x200000) != 0) {
-      process_sensor_readout_event_104cd384((int)(param_1));
+      imaging_ctx_process_sensor_readout_event_b((int)(param_1));
       rtos_event_flag_clear((RtosEventFlag *)(void *)(&param_1->field_0x34), 0x200000);
     }
     if ((uStack_c & 0x400000) != 0) {

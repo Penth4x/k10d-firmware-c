@@ -214,7 +214,7 @@ __attribute__((noinline, noipa)) uint32_t build_status_word_from_flags(int param
  *   The function first calls build_status_word_from_flags to determine the starting offset
  *   in the output buffer. It then writes two values derived from a global context (via
  *   get_or_create_singleton_104e7b68) into the buffer. Subsequently, it iteratively calls
- *   six different helper functions (build_mode_settings_snapshot_104d25d0,
+ *   six different helper functions (imaging_ctx_build_mode_settings_snapshot,
  *   build_exposure_parameter_table_1042af90, read_two_values_from_object_1042b964,
  *   read_two_values_from_object_1042d8a4, populate_eight_entry_array,
  *   extract_three_values_from_object), passing pointers to specific fields of the input
@@ -237,7 +237,7 @@ int serialize_object_fields_to_buffer(int param_1,uint32_t *param_2)
   iVar2 = (int)(uintptr_t)mode_ctrl_subsys_mgr_get_instance();
   uVar3 = return_constant_0x1ff(*(uint32_t *)(iVar2 + 8));
   param_2[iVar1 + 1] = uVar3;
-  iVar2 = build_mode_settings_snapshot_104d25d0(*(uint32_t *)(param_1 + 0x58),param_2 + iVar1 + 2);
+  iVar2 = imaging_ctx_build_mode_settings_snapshot(*(uint32_t *)(param_1 + 0x58),param_2 + iVar1 + 2);
   iVar2 = iVar1 + 2 + iVar2;
   iVar1 = build_exposure_parameter_table_1042af90(*(uint32_t *)(param_1 + 0x4c),param_2 + iVar2);
   iVar2 = iVar2 + iVar1;

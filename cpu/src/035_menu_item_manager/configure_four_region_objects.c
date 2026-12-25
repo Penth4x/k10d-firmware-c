@@ -134,7 +134,7 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
     gui_point_set_y((GuiPoint *)(void *)pair_d, region_c_offset);
     gui_size_set_width((GuiSize *)(void *)pair_b, region_b_offset);
     gui_size_set_height((GuiSize *)(void *)pair_b, tmp_val);
-    call_helper_and_set_flag_104cf6c8((int *)(handle_a),(uint16_t)(2));
+    imaging_ctx_call_helper_and_set_flag((int *)(handle_a),(uint16_t)(2));
     tmp_i2 = *(int *)(handle_a + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
     scratch_a[1] = *(uint32_t *)(pair_c + 1);
@@ -155,7 +155,7 @@ void configure_four_region_objects(int register_id,int enable_flag,uint32_t *src
     scratch_c[0] = *(uint32_t *)pair_a;
     gui_rect_set_size((GuiRect *)(void *)((handle_b)),(uint32_t *)(scratch_c));
     gui_size_delete((GuiSize *)(void *)scratch_c, 2);
-    call_helper_and_set_flag_104cf6c8((int *)(handle_c),(uint16_t)(4));
+    imaging_ctx_call_helper_and_set_flag((int *)(handle_c),(uint16_t)(4));
     tmp_i2 = *(int *)(handle_c + 0xc);
     vtbl_adj = *(short *)(tmp_i2 + 0x10);
     scratch_a[1] = *(uint32_t *)(pair_d + 1);

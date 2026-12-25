@@ -66,7 +66,7 @@ uint32_t * cls_10599b14_new(cls_10599b14 *_self_p1)
       param_1[9] = uVar1;
     }
     if (param_1[10] == 0) {
-      iVar2 = get_or_create_singleton_104ce316();
+      iVar2 = imaging_ctx_get_or_create_singleton();
       param_1[10] = *(uint32_t *)(iVar2 + 4);
     }
     if (*piVar3 == 0) {

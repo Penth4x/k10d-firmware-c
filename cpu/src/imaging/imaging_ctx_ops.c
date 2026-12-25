@@ -70,7 +70,7 @@
  *   helpers like abs_uint32.
  * @end */
 
-void process_sensor_readout_event_104ccbe0(int param_1)
+void imaging_ctx_process_sensor_readout_event_a(int param_1)
 
 {
   byte bVar1;
@@ -327,7 +327,7 @@ LAB_104cd368:
  * unit: 237_menu_settings_manager (unit names are model-proposed)
  * @end */
 
-void process_sensor_readout_event_104cd384(int param_1)
+void imaging_ctx_process_sensor_readout_event_b(int param_1)
 
 {
   uint16_t uVar1;
@@ -754,7 +754,7 @@ void process_sensor_readout_buffers(int param_1)
 /* WARNING: Instruction at (ram,0x104ce0b6) overlaps instruction at (ram,0x104ce0b4)
     */
 
-uint32_t configure_sensor_readout_params_104ce0a4(int param_1)
+uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
 
 {
   int iVar1;
@@ -874,7 +874,7 @@ void write_params_and_table_to_device(int param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint32_t get_or_create_singleton_104ce316(void)
+uint32_t imaging_ctx_get_or_create_singleton(void)
 
 {
   if (_DAT_80059c94/*SDRAM*/ == 0) {
@@ -890,7 +890,7 @@ uint32_t get_or_create_singleton_104ce316(void)
  * unit: 237_menu_settings_manager (unit names are model-proposed)
  * @end */
 
-void allocate_and_init_subobject_104ce348(cls_105b9634 *param_1)
+void imaging_ctx_allocate_and_init_subobject(cls_105b9634 *param_1)
 
 {
   int *piVar1;
@@ -909,7 +909,7 @@ void allocate_and_init_subobject_104ce348(cls_105b9634 *param_1)
  * unit: 237_menu_settings_manager (unit names are model-proposed)
  * @end */
 
-uint32_t invoke_virtual_slot_two_with_zero_104ce38c(cls_105b9634 *param_1)
+uint32_t imaging_ctx_invoke_vtable_slot2_with_zero(cls_105b9634 *param_1)
 
 {
   int iVar1;
@@ -933,7 +933,7 @@ uint32_t invoke_virtual_slot_two_with_zero_104ce38c(cls_105b9634 *param_1)
  *   consistent with releasing or detaching a child object held by the parent.
  * @end */
 
-void release_child_object_slot4_104ce3aa(cls_105b9634 *param_1)
+void imaging_ctx_release_child_object_slot4(cls_105b9634 *param_1)
 
 {
   int *piVar1;
@@ -962,7 +962,7 @@ void release_child_object_slot4_104ce3aa(cls_105b9634 *param_1)
  *   other side effects are visible.
  * @end */
 
-void call_helper_with_offset_arg_104ce3f0(cls_105b9634 *param_1)
+void imaging_ctx_call_helper_with_offset_arg(cls_105b9634 *param_1)
 
 {
   rtos_task_start((RtosTask *)((param_1->field_0x4 + 4)));
@@ -1032,7 +1032,7 @@ void cls_105b9634_delete(cls_105b9634 *param_1,uint param_2)
  *   camera subsystem context is unknown.
  * @end */
 
-__attribute__((noinline, noipa)) uint return_min_of_two_104ce48e(uint param_1,uint param_2)
+__attribute__((noinline, noipa)) uint imaging_ctx_return_min_of_two(uint param_1,uint param_2)
 
 {
   if (param_2 <= param_1) {
@@ -1050,7 +1050,7 @@ int alloc_and_init_small_object(void *param_1)
 
 {
   if ((param_1 != 0) || (param_1 = (void *)heap_alloc((void *)0x14), param_1 != 0)) {
-    alloc_zeroed_struct_104ce600(param_1);
+    imaging_ctx_alloc_zeroed_struct(param_1);
     *(uint8_t *)((int)param_1 + 0xc) = 0;
     *(uint32_t *)((int)param_1 + 0x10) = 9999;
   }
@@ -1065,17 +1065,17 @@ int alloc_and_init_small_object(void *param_1)
  *   is set.
  * summary:
  *   Takes a pointer and a flags word. If the pointer is non-null it calls
- *   free_if_flag_set_104ce624(param_1, 2) to perform some member/base cleanup, and if bit 0
+ *   imaging_ctx_free_if_flag_set(param_1, 2) to perform some member/base cleanup, and if bit 0
  *   of param_2 is set it calls heap_free on the object. This is the common Cfront idiom for
  *   a deleting destructor: reset/cleanup then free when the heap-allocated flag is set. The
- *   role of free_if_flag_set_104ce624 is not independently verified, so the specific
+ *   role of imaging_ctx_free_if_flag_set is not independently verified, so the specific
  *   subsystem is unknown.
  * @end */
 
 void destroy_and_maybe_free_object(void *param_1,uint param_2)
 
 {
-  if ((param_1 != 0) && (free_if_flag_set_104ce624(param_1,2), (param_2 & 1) != 0)) {
+  if ((param_1 != 0) && (imaging_ctx_free_if_flag_set(param_1,2), (param_2 & 1) != 0)) {
     heap_free((void *)param_1);
   }
   return;
@@ -1091,8 +1091,8 @@ void destroy_and_maybe_free_object(void *param_1,uint param_2)
  *   The function takes a single pointer argument and invokes compute_division_ratio with it
  *   plus two additional register arguments (in_r5, in_r6). It then calls
  *   get_field_if_flag_set with the same pointer. The results of these two calls are passed
- *   as arguments to return_min_of_two_104ce48e, and the return value of
- *   return_min_of_two_104ce48e is returned to the caller. The specific roles of the callees
+ *   as arguments to imaging_ctx_return_min_of_two, and the return value of
+ *   imaging_ctx_return_min_of_two is returned to the caller. The specific roles of the callees
  *   are unknown, so the operation is described mechanically as a composition of three
  *   helper calls.
  * @end */
@@ -1105,7 +1105,7 @@ __attribute__((noinline, noipa)) uint32_t combine_two_helper_results(void *param
   
   uVar1 = compute_division_ratio((int)param_1,r5_in,r6_in);
   uVar2 = get_field_if_flag_set((int)param_1);
-  uVar2 = return_min_of_two_104ce48e(uVar1,uVar2);
+  uVar2 = imaging_ctx_return_min_of_two(uVar1,uVar2);
   return uVar2;
 }
 
@@ -1120,7 +1120,7 @@ __attribute__((noinline, noipa)) uint32_t combine_two_helper_results(void *param
  *   visible. The caller is compute_clamped_division_value.
  * @end */
 
-uint call_helper_with_three_args_104ce518(int r4_in,int r5_in,uint32_t r6_in)
+uint imaging_ctx_call_helper_with_three_args(int r4_in,int r5_in,uint32_t r6_in)
 
 {
   uint uVar1;
@@ -1231,7 +1231,7 @@ __attribute__((noinline, noipa)) uint ceil_divide_by_field_size(int param_1,int 
  *   the pointer separately or this is a helper for a specific initialization pattern.
  * @end */
 
-__attribute__((noinline, noipa)) void alloc_zeroed_struct_104ce600(uint32_t *param_1)
+__attribute__((noinline, noipa)) void imaging_ctx_alloc_zeroed_struct(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
@@ -1248,7 +1248,7 @@ __attribute__((noinline, noipa)) void alloc_zeroed_struct_104ce600(uint32_t *par
  * unit: 237_menu_settings_manager (unit names are model-proposed)
  * @end */
 
-__attribute__((noinline, noipa)) void free_if_flag_set_104ce624(void *param_1,uint param_2)
+__attribute__((noinline, noipa)) void imaging_ctx_free_if_flag_set(void *param_1,uint param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {
@@ -1287,7 +1287,7 @@ __attribute__((noinline, noipa)) void cls_105b9664_delete(int param_1,uint param
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t FUN_104ce65e(int param_1)
+uint8_t imaging_ctx_extract_low_byte(int param_1)
 
 {
   uint8_t uVar1;
@@ -1336,7 +1336,7 @@ void cls_105b9734_new(cls_105b9734 *param_1)
  *   marks the object and conditionally releases memory.
  * @end */
 
-void reset_vtable_and_free_if_flagged_104cee74(void *param_1,uint param_2)
+void imaging_ctx_reset_vtable_and_free_if_flagged(void *param_1,uint param_2)
 
 {
   if ((param_1 != 0) &&
@@ -1482,7 +1482,7 @@ void cls_105b979c_delete(cls_105b979c *param_1,uint param_2)
  *   1. The specific roles of the callees and the object are unknown.
  * @end */
 
-uint32_t init_object_fields_with_helpers_104cf056(cls_105b979c *param_1)
+uint32_t imaging_ctx_init_object_fields_with_helpers(cls_105b979c *param_1)
 
 {
   rtos_task_alloc_and_create((RtosTask *)(&param_1->base_105a2c1c),0x10,0x1000,4);
@@ -1558,7 +1558,7 @@ uint32_t initialize_subsystem_with_four_channels(cls_105b979c *param_1,uint32_t 
  * unit: 240_menu_event_system (unit names are model-proposed)
  * @end */
 
-void invoke_virtual_slot_on_nested_object_104cf21e(cls_105b979c *param_1)
+void imaging_ctx_invoke_vtable_on_nested_object(cls_105b979c *param_1)
 
 {
   int iVar1;
@@ -1573,7 +1573,7 @@ void invoke_virtual_slot_on_nested_object_104cf21e(cls_105b979c *param_1)
  * unit: 240_menu_event_system (unit names are model-proposed)
  * @end */
 
-bool store_value_and_set_flag_104cf23a(int param_1,void *param_2,int param_3)
+bool imaging_ctx_store_value_and_set_flag(int param_1,void *param_2,int param_3)
 
 {
   bool bVar1;
@@ -1813,7 +1813,7 @@ __attribute__((noinline, noipa)) void build_and_send_two_param_message(int param
  *   determined.
  * @end */
 
-void call_helper_and_set_flag_104cf6c8(int *param_1,uint16_t param_2)
+void imaging_ctx_call_helper_and_set_flag(int *param_1,uint16_t param_2)
 
 {
   gui_rect_frame_set_border_width((GuiRectFrame *)(uintptr_t)(*param_1),param_2);
@@ -1904,7 +1904,7 @@ uint32_t dispatch_command_by_type_byte(cls_105b9e6c *param_1,uint32_t param_2,in
 /* WARNING: Instruction at (ram,0x104d270e) overlaps instruction at (ram,0x104d270c)
     */
 
-uint32_t build_mode_settings_snapshot_104d25d0(int param_1,int *param_2)
+uint32_t imaging_ctx_build_mode_settings_snapshot(int param_1,int *param_2)
 
 {
   void *puVar1;
@@ -2656,7 +2656,7 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
  *   and returns 0.
  * @end */
 
-uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int param_3)
+uint32_t imaging_ctx_compute_and_store_setting_a(int param_1,short param_2,int param_3)
 
 {
   int iVar1;
@@ -2701,7 +2701,7 @@ uint32_t compute_and_store_setting_value_104d39dc(int param_1,short param_2,int 
  *   the temporary object.
  * @end */
 
-uint32_t compute_and_store_setting_value_104d3a8a(int param_1,uint param_2)
+uint32_t imaging_ctx_compute_and_store_setting_b(int param_1,uint param_2)
 
 {
   int iVar1;
@@ -2736,7 +2736,7 @@ uint32_t compute_and_store_setting_value_104d3a8a(int param_1,uint param_2)
  *   object.
  * @end */
 
-uint32_t compute_and_store_setting_value_104d3af8(int param_1,uint param_2)
+uint32_t imaging_ctx_compute_and_store_setting_c(int param_1,uint param_2)
 
 {
   int iVar1;

@@ -151,7 +151,7 @@ uint32_t dispatch_settings_change_command(cls_105b9e6c *param_1,uint32_t param_2
   case 4:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    uVar9 = compute_and_store_setting_value_104d3af8((int)(param_1),(uint)(uVar9));
+    uVar9 = imaging_ctx_compute_and_store_setting_c((int)(param_1),(uint)(uVar9));
     break;
   case 5:
   case 6:
@@ -311,7 +311,7 @@ LAB_104d21a8:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar6 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar7 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 1);
-    uVar9 = compute_and_store_setting_value_104d39dc((int)(param_1),(short)(uVar6 & 0xffff),(int)(uVar7 & 0xffff));
+    uVar9 = imaging_ctx_compute_and_store_setting_a((int)(param_1),(short)(uVar6 & 0xffff),(int)(uVar7 & 0xffff));
     break;
   case 0x19:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
@@ -335,7 +335,7 @@ LAB_104d2224:
   case 0x1c:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
     uVar9 = settings_snap_get_word((SettingsSnapshot *)(uintptr_t)(param_3), 0);
-    uVar9 = compute_and_store_setting_value_104d3a8a((int)(param_1),(uint)(uVar9));
+    uVar9 = imaging_ctx_compute_and_store_setting_b((int)(param_1),(uint)(uVar9));
     break;
   case 0x1d:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), 0);
@@ -392,7 +392,7 @@ LAB_104d2224:
     return uVar9;
   case 100:
     uVar9 = (int)(uintptr_t)settings_snap_data_ptr((SettingsSnapshot *)(uintptr_t)(param_3));
-    uVar9 = build_mode_settings_snapshot_104d25d0((int)(param_1),(int *)(uVar9));
+    uVar9 = imaging_ctx_build_mode_settings_snapshot((int)(param_1),(int *)(uVar9));
 LAB_104d1d82:
     settings_snap_set_header_b((SettingsSnapshot *)(uintptr_t)(param_3), uVar9);
     goto LAB_104d21a8;

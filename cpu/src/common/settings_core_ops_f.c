@@ -1908,7 +1908,7 @@ void copy_and_init_struct_block(int param_1)
   puVar4 = auStack_54;
   iVar1 = fat_drive_desc_is_valid((FatDriveDesc *)(uintptr_t)((char *)(param_1 + 0x48)));
   if (iVar1 != 0) {
-    alloc_zeroed_struct_104ce600((uint32_t *)(apuStack_30 + 1));
+    imaging_ctx_alloc_zeroed_struct((uint32_t *)(apuStack_30 + 1));
     iVar1 = query_status_and_fill_result(param_1, (uint32_t *)(apuStack_30 + 1));
     if (iVar1 != 0) {
       iVar1 = 0xc;
@@ -1947,7 +1947,7 @@ void copy_and_init_struct_block(int param_1)
       free_if_flag_set_1051d1de(apuStack_30[0],2);
       calendar_date_delete(auStack_10,2);
     }
-    free_if_flag_set_104ce624(apuStack_30 + 1,2);
+    imaging_ctx_free_if_flag_set(apuStack_30 + 1,2);
   }
   return;
 }

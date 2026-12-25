@@ -415,7 +415,7 @@ uint32_t dispatch_event_with_payload_104cea58(int param_1)
   } _cfg_24;
   int iVar1;
   uint32_t uVar2;
-  iVar1 = FUN_104ce65e((int)(*(uint32_t *)(param_1 + 0x34)));
+  iVar1 = imaging_ctx_extract_low_byte((int)(*(uint32_t *)(param_1 + 0x34)));
   uVar2 = 1;
   if (iVar1 != 0) {
     alloc_and_init_seven_word_struct(&_cfg_24.uStack_24);

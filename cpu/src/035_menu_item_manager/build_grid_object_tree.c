@@ -270,7 +270,7 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
     do {
       uVar5 = (uint32_t)(gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)(iStack_1b4), (char *)(param_1->field_0x3c + *(int *)&param_1->field_0x44 * (iStack_1c4 % (int)param_1->field_0x58) & 0xffff),(char *)(param_1->field_0x40 + param_1->field_0x48 * (iStack_1c4 / (int)param_1->field_0x58) & 0xffff)));
       *(uint32_t *)(puStack_19c + -0x70) = uVar5;
-      call_helper_and_set_flag_104cf6c8((int *)(uVar5),(uint16_t)(8));
+      imaging_ctx_call_helper_and_set_flag((int *)(uVar5),(uint16_t)(8));
       iStack_1c4 = iStack_1c4 + 1;
       iStack_1b4 = iStack_1b4 + 1;
       puStack_19c = puStack_19c + 4;
@@ -407,7 +407,7 @@ void build_grid_object_tree(cls_105586cc *param_1,uint32_t param_2,void *param_3
   puVar26 = (uint8_t *)0x78;
   pvVar21 = (void *)0xa0;
   pvVar20 = (void *)gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)0x3000049,(void *)0x78,(void *)0xa0);
-  call_helper_and_set_flag_104cf6c8(pvVar20,8);
+  imaging_ctx_call_helper_and_set_flag(pvVar20,8);
   gui_container_add_child(pvVar19,pvVar20,puVar26,pvVar21);
   gui_container_add_child(pvVar19,pvVar16,puVar26,pvVar21);
   gui_container_add_child(pvVar19,pvVar18,puVar26,pvVar21);

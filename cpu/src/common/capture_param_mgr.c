@@ -827,7 +827,7 @@ void exif_ext_tag_visitor_delete(ExifExtTagVisitor *self, uint32_t flags)
     if (self != (ExifExtTagVisitor *)0) {
         self->visitor_base.vtable = (const vtbl_entry *)0x1061e22cU;
         self->record_handler.field_0x4 = 0x1061e25cU;
-        reset_vtable_and_free_if_flagged_104cee74(&self->record_handler, 0U);
+        imaging_ctx_reset_vtable_and_free_if_flagged(&self->record_handler, 0U);
         exif_tag_visitor_base_delete(&self->visitor_base, 0U);
         if ((flags & 1U) != 0U) {
             heap_free((void *)self);

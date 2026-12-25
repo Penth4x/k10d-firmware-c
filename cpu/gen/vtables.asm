@@ -7238,13 +7238,13 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105b9634_delete
 	.DATA.L	0x00000000
-	.DATA.L	_allocate_and_init_subobject_104ce348
+	.DATA.L	_imaging_ctx_allocate_and_init_subobject
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_two_with_zero_104ce38c
+	.DATA.L	_imaging_ctx_invoke_vtable_slot2_with_zero
 	.DATA.L	0x00000000
-	.DATA.L	_release_child_object_slot4_104ce3aa
+	.DATA.L	_imaging_ctx_release_child_object_slot4
 	.DATA.L	0x00000000
-	.DATA.L	_call_helper_with_offset_arg_104ce3f0
+	.DATA.L	_imaging_ctx_call_helper_with_offset_arg
 	.SECTION	VT_105b9664, CONST, LOCATE=0x105b9664
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
@@ -7284,7 +7284,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
-	.DATA.L	_reset_vtable_and_free_if_flagged_104cee74
+	.DATA.L	_imaging_ctx_reset_vtable_and_free_if_flagged
 	.DATA.L	0x00000000
 	.DATA.L	_call_lens_update_helper_10547090
 	.DATA.L	0x00000000
@@ -7297,11 +7297,11 @@
 	.DATA.L	0x00000000
 	.DATA.L	_cls_105b979c_delete
 	.DATA.L	0x00000000
-	.DATA.L	_init_object_fields_with_helpers_104cf056
+	.DATA.L	_imaging_ctx_init_object_fields_with_helpers
 	.DATA.L	0x00000000
 	.DATA.L	_initialize_subsystem_with_four_channels
 	.DATA.L	0x00000000
-	.DATA.L	_invoke_virtual_slot_on_nested_object_104cf21e
+	.DATA.L	_imaging_ctx_invoke_vtable_on_nested_object
 	.DATA.L	0x00000000
 	.DATA.L	_poll_display_state_and_dispatch
 	.SECTION	VT_105b989c, CONST, LOCATE=0x105b989c

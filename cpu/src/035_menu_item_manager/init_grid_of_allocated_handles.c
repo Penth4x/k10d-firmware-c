@@ -264,7 +264,7 @@ void init_grid_of_allocated_handles(cls_10559448 *param_1,uint32_t param_2,void 
     do {
       uVar5 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)(frame_.iStack_1c8), (char *)(param_1->field_0x68 + param_1->field_0x70 * (frame_.iStack_1e4 % *(int *)&param_1->field_0x84) & 0xffff),(char *)(param_1->field_0x6c + param_1->field_0x74 * (frame_.iStack_1e4 / *(int *)&param_1->field_0x84) & 0xffff));
       *(uint32_t *)(frame_.puStack_1bc + -0x24) = (uintptr_t)uVar5;
-      call_helper_and_set_flag_104cf6c8((int *)(uVar5),(uint16_t)(8));
+      imaging_ctx_call_helper_and_set_flag((int *)(uVar5),(uint16_t)(8));
       frame_.iStack_1e4 = frame_.iStack_1e4 + 1;
       frame_.iStack_1c8 = frame_.iStack_1c8 + 1;
       frame_.puStack_1bc = frame_.puStack_1bc + 4;

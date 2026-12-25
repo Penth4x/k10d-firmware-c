@@ -83,7 +83,7 @@ void exif_makernote_visitor_delete(ExifMakerNoteVisitor *self, uint flags)
   if (self != NULL) {
     self->vtable = EXIF_MN_VISITOR_VTABLE;
     self->sub_vtable = EXIF_MN_VISITOR_SUB_VTABLE;
-    reset_vtable_and_free_if_flagged_104cee74(&self->image_rec, 0);
+    imaging_ctx_reset_vtable_and_free_if_flagged(&self->image_rec, 0);
     exif_tag_visitor_base_delete((ExifTagVisitorBase *)self, 0);
     if ((flags & 1u) != 0) {
       heap_free(self);

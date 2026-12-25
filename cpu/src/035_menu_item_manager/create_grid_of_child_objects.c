@@ -276,7 +276,7 @@ void create_grid_of_child_objects(cls_105590b8 *param_1,uint32_t param_2,void *p
     do {
       uVar5 = gui_factory_create_component((GuiComponentFactory *)(param_1->field_0x24),(void *)(frame_.iStack_2d4), (char *)(param_1->field_0x88 + param_1->field_0x90 * (frame_.iStack_2f4 % (int)param_1->field_0xa4) & 0xffff), (char *)(param_1->field_0x8c + param_1->field_0x94 * (frame_.iStack_2f4 / (int)param_1->field_0xa4) & 0xffff));
       *(uint32_t *)(frame_.puStack_2cc + -0x40) = (uintptr_t)uVar5;
-      call_helper_and_set_flag_104cf6c8((int *)(uVar5),(uint16_t)(8));
+      imaging_ctx_call_helper_and_set_flag((int *)(uVar5),(uint16_t)(8));
       frame_.iStack_2f4 = frame_.iStack_2f4 + 1;
       frame_.iStack_2d4 = frame_.iStack_2d4 + 1;
       frame_.puStack_2cc = frame_.puStack_2cc + 4;

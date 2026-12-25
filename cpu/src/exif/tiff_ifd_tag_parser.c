@@ -49,7 +49,7 @@ void tiff_ifd_tag_parser_delete(TiffIfdTagParser *self, uint flags)
   if (self != (TiffIfdTagParser *)0x0) {
     self->vtable = 0x105b5668/*ROM*/;
     exif_tag_value_decoder_delete(&self->tag_helper, 2U);
-    reset_vtable_and_free_if_flagged_104cee74((cls_105b5668 *)self, 0);
+    imaging_ctx_reset_vtable_and_free_if_flagged((cls_105b5668 *)self, 0);
     if ((flags & 1) != 0) {
       heap_free((void *)self);
     }

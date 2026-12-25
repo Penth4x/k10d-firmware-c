@@ -890,7 +890,7 @@ uint compute_clamped_division_value(uint param_1,int param_2,int param_3,uint32_
     else {
       uVar2 = 0;
       if (param_8 <= uVar3) {
-        uVar4 = call_helper_with_three_args_104ce518(iVar1 + 4,param_3 * param_8,param_4);
+        uVar4 = imaging_ctx_call_helper_with_three_args(iVar1 + 4,param_3 * param_8,param_4);
         uVar2 = uVar3 / param_8;
         if (uVar4 <= uVar3 / param_8) {
           uVar2 = uVar4;

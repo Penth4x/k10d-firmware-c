@@ -523,15 +523,15 @@ void set_two_flags_on_object_10435344(int param_1,int param_2,int param_3)
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 124_ui_state_router (unit names are model-proposed)
  * purpose:
- *   Selects a status code based on param_2, sends it via store_value_and_set_flag_104cf23a,
+ *   Selects a status code based on param_2, sends it via imaging_ctx_store_value_and_set_flag,
  *   and waits for a flag with a timeout.
  * summary:
  *   The function branches on param_2 to determine a status value (1, 2, 7, or 0), calling
  *   0x10433ce8 if param_2 is 2. It then calls eventflag_clr_flg on a pointer derived from
- *   param_1, followed by store_value_and_set_flag_104cf23a which likely sends a message or
- *   command. If store_value_and_set_flag_104cf23a succeeds and param_3 is positive, it
+ *   param_1, followed by imaging_ctx_store_value_and_set_flag which likely sends a message or
+ *   command. If imaging_ctx_store_value_and_set_flag succeeds and param_3 is positive, it
  *   calls check_kernel_call_success_10459fea and waits on a flag object (twai_flg_obj) with
- *   a timeout. Finally, it resets the status to 0 via store_value_and_set_flag_104cf23a and
+ *   a timeout. Finally, it resets the status to 0 via imaging_ctx_store_value_and_set_flag and
  *   clears the flag if the wait succeeded.
  * @end */
 
@@ -561,11 +561,11 @@ void dispatch_event_with_timeout_10435380(int param_1,int param_2,int param_3)
   }
   puVar3 = (uint32_t *)(param_1 + 0x38);
   rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x40);
-  iVar1 = store_value_and_set_flag_104cf23a((int)(*(uint32_t *)(param_1 + 0x60)),(char *)(param_1 + 4),(int)(uVar2));
+  iVar1 = imaging_ctx_store_value_and_set_flag((int)(*(uint32_t *)(param_1 + 0x60)),(char *)(param_1 + 4),(int)(uVar2));
   if ((iVar1 != 0) && (rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar3), 0x40, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/), 0 < param_3)) {
     check_kernel_call_success_10459fea(param_3);
     rtos_event_flag_clear((RtosEventFlag *)(void *)(puVar3), 0x40);
-    iVar1 = store_value_and_set_flag_104cf23a((int)(*(uint32_t *)(param_1 + 0x60)),(char *)(param_1 + 4),(int)(0));
+    iVar1 = imaging_ctx_store_value_and_set_flag((int)(*(uint32_t *)(param_1 + 0x60)),(char *)(param_1 + 4),(int)(0));
     if (iVar1 != 0) {
       rtos_event_flag_wait_and((RtosEventFlag *)(void *)(puVar3), 0x40, (uint32_t *)(void *)((void *)0x0), _DAT_105a2af0/*ROM*/);
     }

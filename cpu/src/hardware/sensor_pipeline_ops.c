@@ -474,7 +474,7 @@ void sp_dispatch_state_machine_on_param(int param_1)
     write_array_element_1051e4e2(uVar9,uVar6,uVar1);
     break;
   case 6:
-    configure_sensor_readout_params_104ce0a4(param_1);
+    imaging_ctx_configure_sensor_readout_params(param_1);
     goto LAB_104cbb36;
   case 7:
     *(uint32_t *)(param_1 + 0x214) = 1;
@@ -482,7 +482,7 @@ void sp_dispatch_state_machine_on_param(int param_1)
     uVar1 = 0;
     if (bVar7) {
       *(uint32_t *)(param_1 + 0x80) = 2;
-      iVar2 = configure_sensor_readout_params_104ce0a4(param_1);
+      iVar2 = imaging_ctx_configure_sensor_readout_params(param_1);
       if (iVar2 == 0) {
         cVar8 = read_byte_at_offset_four_1051e508(*(int *)(param_1 + 0x8c));
         if (cVar8 != '\x01') {
@@ -504,7 +504,7 @@ void sp_dispatch_state_machine_on_param(int param_1)
     uVar1 = 0;
     if (bVar7) {
       *(uint32_t *)(param_1 + 0x80) = 1;
-      iVar2 = configure_sensor_readout_params_104ce0a4(param_1);
+      iVar2 = imaging_ctx_configure_sensor_readout_params(param_1);
       if (iVar2 == 0) {
         cVar8 = read_byte_at_offset_four_1051e508(*(int *)(param_1 + 0x8c));
         if (cVar8 != '\x01') {
@@ -526,7 +526,7 @@ void sp_dispatch_state_machine_on_param(int param_1)
     uVar1 = 0;
     if (bVar7) {
       *(uint32_t *)(param_1 + 0x80) = 2;
-      iVar2 = configure_sensor_readout_params_104ce0a4(param_1);
+      iVar2 = imaging_ctx_configure_sensor_readout_params(param_1);
       if (iVar2 == 0) {
         cVar8 = read_byte_at_offset_four_1051e508(*(int *)(param_1 + 0x8c));
         if (cVar8 != '\x01') {
@@ -548,7 +548,7 @@ void sp_dispatch_state_machine_on_param(int param_1)
     uVar1 = 0;
     if (bVar7) {
       *(uint32_t *)(param_1 + 0x80) = 1;
-      iVar2 = configure_sensor_readout_params_104ce0a4(param_1);
+      iVar2 = imaging_ctx_configure_sensor_readout_params(param_1);
       if (iVar2 == 0) {
         cVar8 = read_byte_at_offset_four_1051e508(*(int *)(param_1 + 0x8c));
         if (cVar8 != '\x01') {
@@ -567,7 +567,7 @@ void sp_dispatch_state_machine_on_param(int param_1)
   case 0xb:
     *(uint32_t *)(param_1 + 0x214) = 1;
     *(uint32_t *)(param_1 + 0x80) = 2;
-    iVar2 = configure_sensor_readout_params_104ce0a4(param_1);
+    iVar2 = imaging_ctx_configure_sensor_readout_params(param_1);
     if (iVar2 == 0) {
       uVar1 = 0;
     }
@@ -582,7 +582,7 @@ void sp_dispatch_state_machine_on_param(int param_1)
   case 0xc:
     *(uint32_t *)(param_1 + 0x214) = 1;
     *(uint32_t *)(param_1 + 0x80) = 1;
-    iVar2 = configure_sensor_readout_params_104ce0a4(param_1);
+    iVar2 = imaging_ctx_configure_sensor_readout_params(param_1);
     if (iVar2 == 0) {
       uVar1 = 0;
     }

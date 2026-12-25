@@ -69,7 +69,7 @@ void configure_three_object_regions(void *param_1)
   gui_point_set_y((GuiPoint *)(void *)puVar2, 0x1c8 - uVar6);
   gui_size_set_width((GuiSize *)(void *)puVar5, 0x78);
   gui_size_set_height((GuiSize *)(void *)puVar5, uVar6);
-  call_helper_and_set_flag_104cf6c8((int *)(*(uint32_t *)((int)param_1 + 0xb4)),(uint16_t)(2));
+  imaging_ctx_call_helper_and_set_flag((int *)(*(uint32_t *)((int)param_1 + 0xb4)),(uint16_t)(2));
   iVar8 = *(int *)((int)param_1 + 0xb4);
   iVar4 = *(int *)(iVar8 + 0xc);
   sVar1 = *(short *)(iVar4 + 0x10);
@@ -131,7 +131,7 @@ void configure_three_object_regions(void *param_1)
   uVar10 = iVar13 + 1 + iStack_3c;
   gui_point_set_x((GuiPoint *)(void *)puVar3, (iVar4 + iVar8) - (uVar6 >> 1));
   gui_point_set_y((GuiPoint *)(void *)puVar3, (uVar10 & 0xfffffffe) - (iVar11 + 1U >> 1));
-  call_helper_and_set_flag_104cf6c8((int *)(*(uint32_t *)((int)param_1 + 0xb8)),(uint16_t)(4));
+  imaging_ctx_call_helper_and_set_flag((int *)(*(uint32_t *)((int)param_1 + 0xb8)),(uint16_t)(4));
   iVar8 = *(int *)((int)param_1 + 0xb8);
   iVar4 = *(int *)(iVar8 + 0xc);
   sVar1 = *(short *)(iVar4 + 0x10);
