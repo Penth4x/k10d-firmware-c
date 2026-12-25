@@ -761,6 +761,7 @@ uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
 
 {
   ImagingCtx *ctx = (ImagingCtx *)(uintptr_t)param_1;
+  PlaybackImageCatalog *cat = (PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48);
   int iVar1;
   uint8_t uVar3;
   uint32_t uVar2;
@@ -773,9 +774,9 @@ uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
       return 0;
     }
     iVar1 = playback_catalog_update_cursor_state((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),*(uint32_t *)(param_1 + 0x80));
-    store_byte_at_offset_10(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb90))
+    store_byte_at_offset_10(ctx->field_0x8c,cat->cursor_eb90)
     ;
-    set_byte_at_offset_11(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb91))
+    set_byte_at_offset_11(ctx->field_0x8c,cat->cursor_eb91)
     ;
     if (iVar1 == 0) {
       return 0;
@@ -789,14 +790,14 @@ uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
     uVar2 = 0;
   }
   else {
-    write_byte_at_offset_four(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb8e))
+    write_byte_at_offset_four(ctx->field_0x8c,cat->cursor_eb8e)
     ;
     bVar4 = 0;
-    write_two_bytes_to_offset_six_1051e4ca(ctx->field_0x8c,*(short *)(ctx->field_0x48 + 0xeb8a) + 1);
-    write_two_bytes_at_offset_eight_1051e4d0(ctx->field_0x8c,*(short *)(ctx->field_0x48 + 0xeb8c) + 1);
-    store_byte_at_offset_10(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb90))
+    write_two_bytes_to_offset_six_1051e4ca(ctx->field_0x8c,cat->cursor_eb8a + 1);
+    write_two_bytes_at_offset_eight_1051e4d0(ctx->field_0x8c,cat->cursor_eb8c + 1);
+    store_byte_at_offset_10(ctx->field_0x8c,cat->cursor_eb90)
     ;
-    set_byte_at_offset_11(ctx->field_0x8c,*(uint8_t *)(ctx->field_0x48 + 0xeb91))
+    set_byte_at_offset_11(ctx->field_0x8c,cat->cursor_eb91)
     ;
     do {
       uVar5 = ctx->field_0x8c;
@@ -805,7 +806,7 @@ uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
       bVar4 = bVar4 + 1;
     } while (bVar4 < 0x10);
     if (ctx->field_0x80 == 0) {
-      set_byte_at_offset_five(*(int *)(param_1 + 0x8c),*(uint8_t *)(ctx->field_0x48 + 0xeb8f));
+      set_byte_at_offset_five(*(int *)(param_1 + 0x8c),cat->cursor_eb8f);
     }
     uVar2 = 1;
   }
@@ -832,6 +833,7 @@ void write_params_and_table_to_device(int param_1)
 
 {
   ImagingCtx *ctx = (ImagingCtx *)(uintptr_t)param_1;
+  PlaybackImageCatalog *cat = (PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48);
   uint8_t uVar1;
   int iVar2;
   uint uVar3;
@@ -844,12 +846,12 @@ void write_params_and_table_to_device(int param_1)
     ctx->field_0x214 = 0;
   }
   else {
-    set_byte_at_offset_four(ctx->field_0x94,*(uint8_t *)(ctx->field_0x48 + 0xeb9e))
+    set_byte_at_offset_four(ctx->field_0x94,cat->cursor_eb9e)
     ;
     uVar3 = 0;
-    write_two_bytes_at_offset_six(ctx->field_0x94,*(short *)(ctx->field_0x48 + 0xeb9a) + 1);
-    write_two_bytes_at_offset_eight_1051e8ec(ctx->field_0x94,*(short *)(ctx->field_0x48 + 0xeb9c) + 1);
-    set_byte_at_offset_10(ctx->field_0x94,*(uint8_t *)(ctx->field_0x48 + 0xeba0))
+    write_two_bytes_at_offset_six(ctx->field_0x94,cat->cursor_eb9a + 1);
+    write_two_bytes_at_offset_eight_1051e8ec(ctx->field_0x94,cat->cursor_eb9c + 1);
+    set_byte_at_offset_10(ctx->field_0x94,cat->cursor_eba0)
     ;
     do {
       write_array_element_1051e8f8(ctx->field_0x94,uVar3,
@@ -859,7 +861,7 @@ void write_params_and_table_to_device(int param_1)
     ctx->field_0x214 = 1;
     if (ctx->field_0x80 == 0) {
       write_byte_at_offset_five(ctx->field_0x94,
-                   *(uint8_t *)(ctx->field_0x48 + 0xeb9f));
+                   cat->cursor_eb9f);
     }
   }
   return;
