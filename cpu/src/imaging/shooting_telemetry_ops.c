@@ -235,6 +235,7 @@ void test_mode_state_reset(void *param_1)
   iVar4 = (int)mgr->status_ch;
   mgr = (CpucomChannelMgr *)(uintptr_t)cpucom_channel_mgr_get_instance();
   iVar5 = (int)mgr->batt_ch;
+  ShootingTelemetryState *state = (ShootingTelemetryState *)(uintptr_t)param_1;
   cpucom_status_get_pkt_at((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0x114));
   cpucom_status_get_pkt_a((CpucomStatusChannel *)(uintptr_t)(iVar4),(char *)((int)param_1 + 0xfc));
   cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(iVar4),param_1);
@@ -246,13 +247,13 @@ void test_mode_state_reset(void *param_1)
   iVar1 = camera_settings_mgr_get_instance();
   camera_settings_store_copy_working_copy((CameraSettingsStore *)(uintptr_t)(*(uint32_t *)(iVar1 + 8)),(int)param_1 + 0x164);
   iVar1 = (uint32_t)(uintptr_t)rtc_clock_mgr_get_instance();
-  rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), (char *)((int)param_1 + 0x4a8));
-  cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)(iVar5),(char *)((int)param_1 + 0x4b0));
-  *(uint32_t *)((int)param_1 + 0x500) = 0;
-  *(uint32_t *)((int)param_1 + 0x504) = 0;
+  rtc_clock_get_local_time((RtcClock *)(uintptr_t)(*(uint32_t *)(iVar1 + 4)), (char *)state->field_0x4a8);
+  cpucom_batt_get_info((CpucomBattChannel *)(uintptr_t)(iVar5),(char *)state->field_0x4b0);
+  state->field_0x500 = 0;
+  state->field_0x504 = 0;
   iVar1 = nv_settings_subsystem_get_instance();
   nv_settings_mgr_get_module(*(void **)(iVar1 + 4),0);
-  iVar4 = *(int *)((int)param_1 + 0x4d0);
+  iVar4 = state->field_0x4d0;
   iVar1 = return_sram_address_0x8001e720();
   iVar5 = 0x40;
   do {
@@ -261,11 +262,11 @@ void test_mode_state_reset(void *param_1)
   } while (iVar5 != 0);
   camera_model_info_new((int)&uStack_9);
   uVar2 = camera_model_info_get_hw_rev((uint32_t)(&uStack_9));
-  *(uint32_t *)((int)param_1 + 0x4d4) = uVar2;
+  state->field_0x4d4 = uVar2;
   uVar3 = camera_model_info_get_fw_major();
-  *(uint16_t *)((int)param_1 + 0x4d8) = uVar3;
+  state->field_0x4d8 = uVar3;
   uVar3 = camera_model_info_get_fw_minor((uint32_t)(&uStack_9));
-  *(uint16_t *)((int)param_1 + 0x4da) = uVar3;
+  state->field_0x4da = uVar3;
   camera_model_info_delete(&uStack_9,2);
   return;
 }
@@ -576,15 +577,16 @@ uint32_t update_entry_and_dispatch(int *param_1,int param_2,uint param_3)
 
 {
   uint32_t uVar1;
+  ShootingTelemetryState *state = (ShootingTelemetryState *)(uintptr_t)param_1;
   
   uVar1 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),5,1);
-  *(char *)(param_1 + 9) = (char)uVar1;
+  state->f_0x24.b[0] = (char)uVar1;
   uVar1 = scsi_cdb_base_read_be((ScsiCdbBase *)(uintptr_t)((int)param_1),4,1);
-  *(char *)((int)param_1 + 0x25) = (char)uVar1;
+  state->f_0x24.b[1] = (char)uVar1;
   uVar1 = 0;
-  if ((uint)param_1[0xb] <= param_3) {
-    param_1[10] = param_2;
-    uVar1 = scsi_cdb_base_recv_data((ScsiCdbBase *)(uintptr_t)(param_1),param_2,(uint)*(ushort *)(param_1 + 9),0);
+  if (state->field_0x2c <= param_3) {
+    state->field_0x28 = param_2;
+    uVar1 = scsi_cdb_base_recv_data((ScsiCdbBase *)(uintptr_t)(param_1),param_2,(uint)state->f_0x24.h,0);
   }
   return uVar1;
 }
