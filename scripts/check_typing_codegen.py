@@ -265,19 +265,36 @@ def signature(code):
 
 def classify_change_warnings(base_code, head_code):
     """Flag high-risk typing regressions in a CHANGED function:
-      - OFFSET_BUG: non-stack immediate constant changed (e.g. int* ptr+9 byte offset 0x24 -> 0x9)
-      - CALL_SEQ  : executed call-target sequence changed (resolved per call register)
+      - EXTRA_DEREF: non-stack load count (ld/lduh/ldub) rose (address-of turned dereference, #127B class)
+      - OFFSET_BUG : non-stack immediate constant changed (with uniform-delta frame-resize hint)
+      - CALL_SEQ   : executed call-target sequence changed (resolved per call register)
     """
-    _, _, b_nsc, _, b_call_seq = _split_features(base_code)
-    _, _, h_nsc, _, h_call_seq = _split_features(head_code)
+    b_ops, _, b_nsc, _, b_call_seq = _split_features(base_code)
+    h_ops, _, h_nsc, _, h_call_seq = _split_features(head_code)
     warnings = []
+    b_loads = sum(1 for o in b_ops if o in ('ld', 'lduh', 'ldub'))
+    h_loads = sum(1 for o in h_ops if o in ('ld', 'lduh', 'ldub'))
+    if h_loads > b_loads:
+        warnings.append(
+            'LIKELY EXTRA DEREFERENCE: non-stack loads rose %d -> %d (+%d; check embedded struct vs pointer field!)'
+            % (b_loads, h_loads, h_loads - b_loads)
+        )
     if b_nsc != h_nsc:
         removed = sorted(b_nsc - h_nsc)
         added = sorted(h_nsc - b_nsc)
-        warnings.append(
-            'LIKELY OFFSET/CONSTANT BUG: non-stack immediate(s) changed (-%s +%s; check typed pointer scaling!)'
-            % (removed, added)
-        )
+        r_vals = sorted(int(v, 16) for v in removed)
+        a_vals = sorted(int(v, 16) for v in added)
+        deltas = [a - r for r, a in zip(r_vals, a_vals)] if len(r_vals) == len(a_vals) else []
+        if len(deltas) >= 2 and len(set(deltas)) == 1 and deltas[0] != 0 and (deltas[0] % 4) == 0:
+            warnings.append(
+                'INFO (likely stack-frame resize, uniform delta %+d across %d immediates): -%s +%s'
+                % (deltas[0], len(deltas), removed, added)
+            )
+        else:
+            warnings.append(
+                'LIKELY OFFSET/CONSTANT BUG: non-stack immediate(s) changed (-%s +%s; check typed pointer scaling!)'
+                % (removed, added)
+            )
     if b_call_seq != h_call_seq:
         first_diff = next(
             (k for k in range(min(len(b_call_seq), len(h_call_seq))) if b_call_seq[k] != h_call_seq[k]),
@@ -409,7 +426,23 @@ def self_test(repo):
     if w_spill:
         print('self-test: unit 6 (spilled call target) FALSE POSITIVE:', w_spill); return False
 
-    print('self-test: unit checks PASS (6/6: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call)')
+    # Unit 7: extra non-stack load (address-of turned dereference, #127B / GuiSize* bug class) -> LIKELY EXTRA DEREFERENCE
+    w_deref = classify_change_warnings(
+        ['ldi:8 0x2c,r13', 'addn r4,r13', 'mov r13,r4', 'call @r12', 'ret'],
+        ['ldi:8 0x2c,r13', 'ld @(r13,r4),r4', 'call @r12', 'ret'],
+    )
+    if not any('LIKELY EXTRA DEREFERENCE' in w for w in w_deref):
+        print('self-test: unit 7 (extra dereference load rise) MISSED:', w_deref); return False
+
+    # Unit 8: uniform -4 delta across 3 immediates -> tagged as likely stack-frame resize (not OFFSET BUG)
+    w_unif = classify_change_warnings(
+        ['ldi:20 0x124,r6', 'ldi:20 0x31c,r7', 'ldi:20 0x534,r8', 'ret'],
+        ['ldi:20 0x120,r6', 'ldi:20 0x318,r7', 'ldi:20 0x530,r8', 'ret'],
+    )
+    if not any('likely stack-frame resize' in w for w in w_unif):
+        print('self-test: unit 8 (uniform frame delta hint) MISSED:', w_unif); return False
+
+    print('self-test: unit checks PASS (8/8: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta)')
 
     for rev, must in (('585b99e10', True), ('a8a10602f', False)):
         if run(['git', '-C', repo, 'cat-file', '-e', rev + '^{commit}']).returncode != 0:
