@@ -1486,19 +1486,20 @@ __attribute__((noinline, noipa)) void ae_pipe_set_field_0x54_and_vcall52(int par
 __attribute__((noinline, noipa)) void ae_pipe_init_plane_desc_0x758(int param_1,uint32_t param_2)
 
 {
+  AeMeteringPipeState *st = (AeMeteringPipeState *)(uintptr_t)param_1;
   uint uVar1;
   
   *(uint32_t *)(param_1 + 0x58) = param_2;
-  uVar1 = (uint)*(ushort *)(param_1 + 0x850) * (uint)*(ushort *)(param_1 + 0x852);
-  *(uint32_t *)(param_1 + 0x758) = 2;
-  *(uint32_t *)(param_1 + 0x75c) = *(uint32_t *)(param_1 + 0x58);
-  *(uint *)(param_1 + 0x760) = *(int *)(param_1 + 0x58) + uVar1;
-  *(uint *)(param_1 + 0x764) = *(int *)(param_1 + 0x58) + uVar1 + (uVar1 >> 2);
-  *(uint16_t *)(param_1 + 0x768) = *(uint16_t *)(param_1 + 0x850);
-  *(uint16_t *)(param_1 + 0x76a) = *(uint16_t *)(param_1 + 0x852);
-  *(uint16_t *)(param_1 + 0x76c) = *(uint16_t *)(param_1 + 0x850);
-  *(uint16_t *)(param_1 + 0x76e) = 0;
-  *(uint16_t *)(param_1 + 0x770) = 0;
+  uVar1 = (uint)st->field_0x850 * (uint)st->field_0x852;
+  st->field_0x758 = 2;
+  st->field_0x75c = *(uint32_t *)(param_1 + 0x58);
+  st->field_0x760 = *(int *)(param_1 + 0x58) + uVar1;
+  st->field_0x764 = *(int *)(param_1 + 0x58) + uVar1 + (uVar1 >> 2);
+  st->field_0x768 = st->field_0x850;
+  st->field_0x76a = st->field_0x852;
+  st->field_0x76c = st->field_0x850;
+  st->field_0x76e = 0;
+  st->field_0x770 = 0;
   return;
 }
 
@@ -1574,38 +1575,38 @@ void init_buffer_struct_with_offsets(int param_1,uint32_t *param_2)
   *(uint *)(param_1 + 0x7c) = (uint)uVar1 << 5;
   iVar7 = (uint)*(ushort *)(param_1 + 0x10a) * (uint)uVar1 * 2;
   *(int *)(param_1 + 0x6c) = iVar7;
-  iVar7 = iVar7 + (uint)*(ushort *)(param_1 + 0x848) * (uint)*(ushort *)(param_1 + 0x84a) * 2;
+  iVar7 = iVar7 + (uint)st->field_0x848 * (uint)st->field_0x84a * 2;
   *(int *)(param_1 + 0x6c) = iVar7;
   *(uint *)(param_1 + 0x6c) =
-       iVar7 + (uint)*(ushort *)(param_1 + 0x84c) * (uint)*(ushort *)(param_1 + 0x84e) * 2 +
+       iVar7 + (uint)st->field_0x84c * (uint)st->field_0x84e * 2 +
        (uint)uVar1 * 0x60 + 0x300;
   cls_1059e05c_new(&cStack_c);
   iVar7 = lookup_table_value_minus_offset(&cStack_c,0,0);
   *(int *)(param_1 + 0x130) = iVar7;
-  iVar7 = iVar7 + *(int *)(param_1 + 0x858) + *(int *)(param_1 + 0x860);
+  iVar7 = iVar7 + st->field_0x858 + st->field_0x860;
   *(int *)(param_1 + 0x70) = iVar7;
-  iVar7 = iVar7 + *(int *)(param_1 + 0x868) + 0xc0;
+  iVar7 = iVar7 + st->field_0x868 + 0xc0;
   *(int *)(param_1 + 0x70) = iVar7;
-  iVar7 = iVar7 + *(int *)(param_1 + 0x86c);
+  iVar7 = iVar7 + st->field_0x86c;
   *(int *)(param_1 + 0x70) = iVar7;
   *(int *)(param_1 + 0x74) = iVar7;
   st->field_0x82c = st->field_0x7e4 + 0x60;
   iVar7 = media_root_mgr_get_instance();
   iVar4 = **(int **)(iVar7 + 8);
   uVar6 = (((vtbl_entry*)(iVar4))[6].fn)((int)*(int **)(iVar7 + 8) + (int)((vtbl_entry*)(iVar4))[6].adj,0);
-  *(uint32_t *)(param_1 + 0x870) = uVar6;
+  st->field_0x870 = uVar6;
   iVar7 = media_root_mgr_get_instance();
   iVar4 = **(int **)(iVar7 + 8);
   uVar6 = (((vtbl_entry*)(iVar4))[6].fn)((int)*(int **)(iVar7 + 8) + (int)((vtbl_entry*)(iVar4))[6].adj,1);
-  *(uint32_t *)(param_1 + 0x874) = uVar6;
+  st->field_0x874 = uVar6;
   iVar7 = media_root_mgr_get_instance();
   iVar4 = **(int **)(iVar7 + 8);
   uVar6 = (((vtbl_entry*)(iVar4))[6].fn)((int)*(int **)(iVar7 + 8) + (int)((vtbl_entry*)(iVar4))[6].adj,2);
-  *(uint32_t *)(param_1 + 0x878) = uVar6;
+  st->field_0x878 = uVar6;
   iVar7 = media_root_mgr_get_instance();
   iVar4 = **(int **)(iVar7 + 8);
   uVar6 = (((vtbl_entry*)(iVar4))[6].fn)((int)*(int **)(iVar7 + 8) + (int)((vtbl_entry*)(iVar4))[6].adj,3);
-  *(uint32_t *)(param_1 + 0x87c) = uVar6;
+  st->field_0x87c = uVar6;
   uVar6 = get_sysparam_store_instance();
   iVar7 = get_sysparam_store_byte((void*)(uVar6),0);
   if (iVar7 != 0) {
@@ -1645,7 +1646,7 @@ void test_item_dispatch_capture(int param_1,uint32_t param_2, uint32_t param_3)
                        0=CAPTURE, 1=SYSTEM, 2=AF, 3=STRINGS DISP, 4=AF Area, 5=Focus Corr. Calls
                        test_mode_state_init + exposure_cfg_loader(mode,(int *)(uint32_t)param_2,(uint32_t)param_3), then common tail: zeros
                        state bytes, 6 vtable calls, frame geom calc, sensor arm. */
-  *(uint8_t *)(param_1 + 0x6b8) = 0;
+  st->field_0x6b8 = 0;
   switch(param_2) {
   case 0:
     test_mode_state_reset((char *)(param_1 + 0x148));
@@ -1671,7 +1672,7 @@ void test_item_dispatch_capture(int param_1,uint32_t param_2, uint32_t param_3)
     uVar2 = test_mode_config_singleton();
     exposure_cfg_loader(uVar2,(int *)(param_1 + 0x148),5);
     uVar1 = 1;
-    *(uint8_t *)(param_1 + 0x6b8) = 1;
+    st->field_0x6b8 = 1;
     goto LAB_1050ef36;
   case 5:
     test_mode_state_reset((char *)(param_1 + 0x148));
@@ -1684,9 +1685,9 @@ void test_item_dispatch_capture(int param_1,uint32_t param_2, uint32_t param_3)
     uVar5 = 0;
   }
   exposure_cfg_loader(uVar2,(int *)(param_1 + 0x148),uVar5);
-  uVar1 = *(uint8_t *)(param_1 + 0x6b8);
+  uVar1 = st->field_0x6b8;
 LAB_1050ef36:
-  *(uint8_t *)(param_1 + 0x654) = uVar1;
+  st->field_0x654 = uVar1;
   *(uint8_t *)(param_1 + 0x28) = 0;
   *(uint8_t *)(param_1 + 0x29) = 0;
   *(uint8_t *)(param_1 + 0x2a) = 0;
@@ -1696,11 +1697,11 @@ LAB_1050ef36:
   *(uint8_t *)(param_1 + 0x2e) = 0;
   *(uint8_t *)(param_1 + 0x2f) = 0;
   *(uint8_t *)(param_1 + 0x30) = 0;
-  *(uint8_t *)(param_1 + 0x694) = 0;
+  st->field_0x694 = 0;
   cVar4 = settings_getter(param_1 + 0x2ac,0xc2);
-  *(bool *)(param_1 + 0x695) = cVar4 == '\0';
-  *(uint8_t *)(param_1 + 0x6a4) = 1;
-  *(uint8_t *)(param_1 + 0x6a5) = 0;
+  st->field_0x695 = cVar4 == '\0';
+  st->field_0x6a4 = 1;
+  st->field_0x6a5 = 0;
   (((vtbl_entry*)(st->field_0x8d4))[46].fn)
             (((vtbl_entry*)(st->field_0x8d4))[46].adj + param_1);
   (((vtbl_entry*)(st->field_0x8d4))[44].fn)
@@ -1715,66 +1716,66 @@ LAB_1050ef36:
             (*(short *)(st->field_0x8d4 + 400) + param_1);
   if ((*(char *)(param_1 + 0x2a) == '\0') && (*(char *)(param_1 + 0x2b) == '\x01')) {
     *(int *)(param_1 + 0x70) =
-         *(int *)(param_1 + 0x858) + *(int *)(param_1 + 0x868) + *(int *)(param_1 + 0x860);
+         st->field_0x858 + st->field_0x868 + st->field_0x860;
   }
   else if ((*(char *)(param_1 + 0x2a) == '\x01') && (*(char *)(param_1 + 0x2b) == '\x01')) {
-    iVar7 = *(int *)(param_1 + 0x858) + *(int *)(param_1 + 0x130) + *(int *)(param_1 + 0x860);
+    iVar7 = st->field_0x858 + *(int *)(param_1 + 0x130) + st->field_0x860;
     *(int *)(param_1 + 0x70) = iVar7;
-    *(int *)(param_1 + 0x70) = iVar7 + *(int *)(param_1 + 0x868);
+    *(int *)(param_1 + 0x70) = iVar7 + st->field_0x868;
   }
   else {
     *(int *)(param_1 + 0x70) =
-         *(int *)(param_1 + 0x858) + *(int *)(param_1 + 0x130) + *(int *)(param_1 + 0x860);
+         st->field_0x858 + *(int *)(param_1 + 0x130) + st->field_0x860;
   }
   iVar7 = *(int *)(param_1 + 0x70) + 0xc0;
   *(int *)(param_1 + 0x70) = iVar7;
-  *(int *)(param_1 + 0x70) = iVar7 + *(int *)(param_1 + 0x86c);
+  *(int *)(param_1 + 0x70) = iVar7 + st->field_0x86c;
   if (((*(char *)(param_1 + 0x2a) == '\x01') && (*(char *)(param_1 + 0x2b) == '\x01')) &&
      (iVar7 = compare_two_short_pairs_10511af8(param_1), iVar7 == 1)) {
     *(uint8_t *)(param_1 + 0x2e) = 1;
     *(uint *)(param_1 + 0x78) =
          (uint)*(ushort *)(param_1 + 0x126) * (uint)*(ushort *)(param_1 + 0x124) * 2 + 0x40;
   }
-  if (*(char *)(param_1 + 0x695) == '\0') {
-    *(int *)(param_1 + 0x69c) =
-         *(int *)(param_1 + 0x130) + *(int *)(param_1 + 0x874) + *(int *)(param_1 + 0x85c);
+  if ((char)st->field_0x695 == '\0') {
+    st->field_0x69c =
+         *(int *)(param_1 + 0x130) + st->field_0x874 + st->field_0x85c;
   }
   else {
-    *(int *)(param_1 + 0x69c) =
-         *(int *)(param_1 + 0x130) + *(int *)(param_1 + 0x870) + *(int *)(param_1 + 0x85c);
+    st->field_0x69c =
+         *(int *)(param_1 + 0x130) + st->field_0x870 + st->field_0x85c;
   }
-  if (*(char *)(param_1 + 0x694) == '\0') {
-    *(int *)(param_1 + 0x6a0) =
-         *(int *)(param_1 + 0x85c) + *(int *)(param_1 + 0x104) +
-         *(int *)(param_1 + 0x864) + *(int *)(param_1 + 0x878);
+  if ((char)st->field_0x694 == '\0') {
+    st->field_0x6a0 =
+         st->field_0x85c + *(int *)(param_1 + 0x104) +
+         st->field_0x864 + st->field_0x878;
   }
   else {
-    *(int *)(param_1 + 0x6a0) =
-         *(int *)(param_1 + 0x86c) + *(int *)(param_1 + 0x104) +
-         *(int *)(param_1 + 0x864) + *(int *)(param_1 + 0x87c);
+    st->field_0x6a0 =
+         st->field_0x86c + *(int *)(param_1 + 0x104) +
+         st->field_0x864 + st->field_0x87c;
   }
-  *(uint32_t *)(param_1 + 0x698) = 0;
+  st->field_0x698 = 0;
   if (*(char *)(param_1 + 0x2c) != '\0') {
-    *(uint *)(param_1 + 0x69c) = *(int *)(param_1 + 0x69c) * (uint)*(ushort *)(param_1 + 0x67a);
+    st->field_0x69c = st->field_0x69c * (uint)st->field_0x67a;
   }
   if (*(char *)(param_1 + 0x2a) != '\0') {
-    *(int *)(param_1 + 0x698) = *(int *)(param_1 + 0x698) + *(int *)(param_1 + 0x69c);
+    st->field_0x698 = st->field_0x698 + st->field_0x69c;
   }
   if (*(char *)(param_1 + 0x2b) != '\0') {
-    *(int *)(param_1 + 0x698) = *(int *)(param_1 + 0x698) + *(int *)(param_1 + 0x6a0);
+    st->field_0x698 = st->field_0x698 + st->field_0x6a0;
   }
   iVar7 = *(int *)(param_1 + 0x25c);
   iVar7 = (((vtbl_entry*)(iVar7))[3].fn)(param_1 + 0x25c + (int)((vtbl_entry*)(iVar7))[3].adj,9);
   if (iVar7 != 0) {
-    *(uint32_t *)(param_1 + 0x698) = 0;
-    *(uint32_t *)(param_1 + 0x69c) = 0;
-    *(uint32_t *)(param_1 + 0x6a0) = 0;
+    st->field_0x698 = 0;
+    st->field_0x69c = 0;
+    st->field_0x6a0 = 0;
   }
-  if (*(char *)(param_1 + 0x6b8) == '\0') {
+  if ((char)st->field_0x6b8 == '\0') {
     (((vtbl_entry*)(st->field_0x8d4))[17].fn)
               (((vtbl_entry*)(st->field_0x8d4))[17].adj + param_1);
   }
-  *(uint8_t *)(param_1 + 0x62e) = *(uint8_t *)(param_1 + 0x29);
+  st->field_0x62e = *(uint8_t *)(param_1 + 0x29);
   iVar7 = st->field_0x7f8;
   iVar6 = param_1 + 0x2ac;
   uVar3 = read_two_byte_from_struct(iVar6,0,0);
@@ -1844,7 +1845,7 @@ void test_mode_capture_direct(int param_1)
   *(uint8_t *)(param_1 + 0x2f) = 0;
   (((vtbl_entry*)(st->field_0x8d4))[47].fn)
             (((vtbl_entry*)(st->field_0x8d4))[47].adj + param_1);
-  *(uint8_t *)(param_1 + 0x62e) = *(uint8_t *)(param_1 + 0x29);
+  st->field_0x62e = *(uint8_t *)(param_1 + 0x29);
   return;
 }
 
@@ -1923,10 +1924,10 @@ __attribute__((noinline, noipa)) void populate_exposure_params_and_log(int param
   *(uint *)(iVar25 + 0x30) = (uint)uVar1;
   *(uint *)(iVar25 + 0x34) = (uint)uVar2;
   iVar25 = st->field_0x7e4;
-  uVar14 = *(uint16_t *)(param_1 + 0x842);
-  uVar3 = *(uint16_t *)(param_1 + 0x844);
-  uVar4 = *(uint16_t *)(param_1 + 0x846);
-  *(uint16_t *)(iVar25 + 0x38) = *(uint16_t *)(param_1 + 0x840);
+  uVar14 = st->field_0x842;
+  uVar3 = st->field_0x844;
+  uVar4 = st->field_0x846;
+  *(uint16_t *)(iVar25 + 0x38) = st->field_0x840;
   *(uint16_t *)(iVar25 + 0x3a) = uVar14;
   *(uint16_t *)(iVar25 + 0x3c) = uVar3;
   *(uint16_t *)(iVar25 + 0x3e) = uVar4;
@@ -1969,7 +1970,7 @@ __attribute__((noinline, noipa)) void populate_exposure_params_and_log(int param
   uVar20 = settings_getter(iVar25,0x2b);
   uVar21 = settings_getter(iVar25,0x2e);
   uVar22 = settings_getter(iVar25,0x31);
-  uVar6 = *(uint8_t *)(param_1 + 0x8c4);
+  uVar6 = st->field_0x8c4;
   *puVar26 = 0x1bc000;
   *(uint8_t *)((int)puVar26 + 7) = uVar18;
   *(uint8_t *)((int)puVar26 + 0xb) = uVar19;
@@ -2020,14 +2021,14 @@ __attribute__((noinline, noipa)) void populate_exposure_params_and_log(int param
     parse_and_store_buffered_records(iVar23,*(void **)(st->field_0x838 + 0x24),1,0);
     append_newline_to_buffer(iVar23,0);
   }
-  *(uint8_t *)(st->field_0x7e4 + 0x5e) = *(uint8_t *)(param_1 + 0x6b9);
-  *(uint32_t *)(st->field_0x7e4 + 0x4c) = *(uint32_t *)(param_1 + 0x6bc);
-  *(uint32_t *)(st->field_0x7e4 + 0x50) = *(uint32_t *)(param_1 + 0x6c0);
-  *(uint32_t *)(st->field_0x7e4 + 0x54) = *(uint32_t *)(param_1 + 0x6c4);
-  *(uint32_t *)(st->field_0x7e4 + 0x58) = *(uint32_t *)(param_1 + 0x6c8);
-  *(uint *)(param_1 + 0x668) = uVar13;
-  *(uint32_t *)(param_1 + 0x66c) = auStack_10[0];
-  *(uint32_t *)(param_1 + 0x670) = auStack_10[1];
+  *(uint8_t *)(st->field_0x7e4 + 0x5e) = st->field_0x6b9;
+  *(uint32_t *)(st->field_0x7e4 + 0x4c) = st->field_0x6bc;
+  *(uint32_t *)(st->field_0x7e4 + 0x50) = st->field_0x6c0;
+  *(uint32_t *)(st->field_0x7e4 + 0x54) = st->field_0x6c4;
+  *(uint32_t *)(st->field_0x7e4 + 0x58) = st->field_0x6c8;
+  st->field_0x668 = uVar13;
+  st->field_0x66c = auStack_10[0];
+  st->field_0x670 = auStack_10[1];
   return;
 }
 
@@ -2055,14 +2056,14 @@ void ae_pipe_reset_stats_and_timestamp(int param_1)
   *(uint16_t *)(st->field_0x7f8 + 0x217a) = 0;
   *(uint16_t *)(st->field_0x7f8 + 0x217c) = 0;
   *(uint16_t *)(st->field_0x7f8 + 0x217e) = 0;
-  *(uint16_t *)(param_1 + 0x624) = 0;
-  *(uint16_t *)(param_1 + 0x626) = 0;
-  *(uint16_t *)(param_1 + 0x628) = 0;
-  *(uint16_t *)(param_1 + 0x62a) = 0;
-  *(uint32_t *)(param_1 + 0x650) = *(uint32_t *)(st->field_0x7e4 + 0x48);
+  st->field_0x624 = 0;
+  st->field_0x626 = 0;
+  st->field_0x628 = 0;
+  st->field_0x62a = 0;
+  st->field_0x650 = *(uint32_t *)(st->field_0x7e4 + 0x48);
   __trap_call_kernel_service_with_param(&frame_.uStack_c);
-  *(uint32_t *)(param_1 + 0x6b0) = frame_.uStack_c;
-  *(uint32_t *)(param_1 + 0x6b4) = frame_.uStack_8;
+  st->field_0x6b0 = frame_.uStack_c;
+  st->field_0x6b4 = frame_.uStack_8;
   return;
 }
 
@@ -2126,10 +2127,10 @@ void populate_viewfinder_overlay_struct(int param_1,int param_2)
   *(uint32_t *)(st->field_0x82c + 0x4c) = uVar3;
   *(uint32_t *)(st->field_0x82c + 0x50) = *(uint32_t *)(param_1 + 0x98);
   *(uint32_t *)(st->field_0x82c + 0x54) = *(uint32_t *)(param_1 + 0x9c);
-  *(uint16_t *)(param_1 + 0x624) = 0;
-  *(uint16_t *)(param_1 + 0x626) = 0;
-  *(uint16_t *)(param_1 + 0x628) = 0;
-  *(uint16_t *)(param_1 + 0x62a) = 0;
+  st->field_0x624 = 0;
+  st->field_0x626 = 0;
+  st->field_0x628 = 0;
+  st->field_0x62a = 0;
   uVar1 = (uint16_t)((int)(uint)*(ushort *)(st->field_0x838 + 0x54) >> 5);
   *(uint16_t *)(st->field_0x82c + 0x68) = uVar1;
   *(uint16_t *)(st->field_0x82c + 0x6a) = uVar1;
@@ -2341,15 +2342,15 @@ void fill_descriptor_with_scaled_values(int param_1,int param_2)
     *(uint32_t *)(st->field_0x7f4 + 0x10) = uVar8;
     *(uint32_t *)(st->field_0x7f4 + 0x14) = uVar8;
     *(uint32_t *)(st->field_0x7f4 + 0x18) = *(uint32_t *)(param_1 + 0x84);
-    uVar1 = *(ushort *)(param_1 + 0x8ce);
-    uVar2 = *(ushort *)(param_1 + 0x8d0);
-    uVar3 = *(ushort *)(param_1 + 0x8d2);
-    uVar4 = *(ushort *)(param_1 + 0x8cc);
-    uVar5 = *(ushort *)(param_1 + 0x8ce);
-    uVar6 = *(ushort *)(param_1 + 0x8d0);
-    uVar7 = *(ushort *)(param_1 + 0x8d2);
+    uVar1 = st->field_0x8ce;
+    uVar2 = st->field_0x8d0;
+    uVar3 = st->field_0x8d2;
+    uVar4 = st->field_0x8cc;
+    uVar5 = st->field_0x8ce;
+    uVar6 = st->field_0x8d0;
+    uVar7 = st->field_0x8d2;
     *(short *)(st->field_0x7f4 + 0x24) =
-         (short)((uint)*(ushort *)(param_1 + 0x8cc) * 0x40 >> 8);
+         (short)((uint)st->field_0x8cc * 0x40 >> 8);
     *(short *)(st->field_0x7f4 + 0x26) = (short)((uint)uVar1 * 0x40 >> 8);
     *(short *)(st->field_0x7f4 + 0x28) = (short)((uint)uVar2 * 0x40 >> 8);
     *(short *)(st->field_0x7f4 + 0x2a) = (short)((uint)uVar3 * 0x40 >> 8);
@@ -2391,8 +2392,8 @@ void fill_descriptor_with_scaled_values(int param_1,int param_2)
       uStack_a = 0x80;
       cVar10 = settings_getter(param_1 + 0x2ac,0x61);
       if ((cVar10 == '\x01') &&
-         (uStack_a = (uint16_t)(0x80 / *(ushort *)(param_1 + 0x692)), uStack_12 = uStack_a,
-         *(short *)(param_1 + 0x690) != 1)) {
+         (uStack_a = (uint16_t)(0x80 / st->field_0x692), uStack_12 = uStack_a,
+         st->field_0x690 != 1)) {
         uStack_12 = 0x80;
       }
       *(uint16_t *)(st->field_0x7f4 + 0x24) = uStack_12;
@@ -2403,16 +2404,16 @@ void fill_descriptor_with_scaled_values(int param_1,int param_2)
       *(uint16_t *)(st->field_0x7f4 + 0x2e) = uStack_a;
       *(uint16_t *)(st->field_0x7f4 + 0x30) = uStack_a;
       *(uint16_t *)(st->field_0x7f4 + 0x32) = uStack_a;
-      *(uint16_t *)(param_1 + 0x8cc) = 0x100;
-      *(uint16_t *)(param_1 + 0x8ce) = 0x100;
-      *(uint16_t *)(param_1 + 0x8d0) = 0x100;
-      *(uint16_t *)(param_1 + 0x8d2) = 0x100;
+      st->field_0x8cc = 0x100;
+      st->field_0x8ce = 0x100;
+      st->field_0x8d0 = 0x100;
+      st->field_0x8d2 = 0x100;
       *(uint16_t *)(st->field_0x7f8 + 0x128) = 0x100;
       *(uint16_t *)(st->field_0x7f8 + 0x12a) = 0x100;
       *(uint16_t *)(st->field_0x7f8 + 300) = 0x100;
       *(uint16_t *)(st->field_0x7f8 + 0x12e) = 0x100;
       if (*(char *)(param_1 + 0x2d) != '\0') {
-        *(short *)(param_1 + 0x690) = *(short *)(param_1 + 0x690) + 1;
+        st->field_0x690 = st->field_0x690 + 1;
       }
     }
   }
@@ -2448,7 +2449,7 @@ void populate_exposure_event_struct(int param_1,uint8_t param_2,uint8_t param_3,
   {
     (((vtbl_entry*)(st->field_0x8d4))[49].fn)
               (((vtbl_entry*)(st->field_0x8d4))[49].adj + param_1);
-    *(short *)(param_1 + 0x678) = *(short *)(param_1 + 0x678) + 1;
+    st->field_0x678 = (short)st->field_0x678 + 1;
   }
   *(uint32_t *)(uintptr_t)st->field_0x7f8 = *(uint32_t *)(param_1 + 0xf4);
   *(uint32_t *)(st->field_0x7f8 + 4) = *(uint32_t *)(param_1 + 0xf8);
@@ -2521,12 +2522,12 @@ void populate_exposure_event_struct(int param_1,uint8_t param_2,uint8_t param_3,
   iVar8 = st->field_0x7f8;
   bVar5 = settings_getter(iVar2,0xd);
   *(uint *)(iVar8 + 0x9c) = (uint)bVar5;
-  *(uint *)(st->field_0x7f8 + 0xbc) = (uint)*(ushort *)(param_1 + 0x678);
+  *(uint *)(st->field_0x7f8 + 0xbc) = (uint)st->field_0x678;
   *(uint8_t *)(st->field_0x7f8 + 0xc0) = 0;
   *(uint8_t *)(st->field_0x7f8 + 0xc1) = 0;
   *(uint8_t *)(st->field_0x7f8 + 0xe1) = 0;
   iVar8 = st->field_0x7f8;
-  if (*(char *)(param_1 + 0x6b8) == '\0') {
+  if ((char)st->field_0x6b8 == '\0') {
     uVar9 = 2;
   }
   else {
@@ -2541,7 +2542,7 @@ void populate_exposure_event_struct(int param_1,uint8_t param_2,uint8_t param_3,
     uVar9 = 2;
   }
   uVar4 = 1;
-  if (*(char *)(param_1 + 0x6b8) == '\0') {
+  if ((char)st->field_0x6b8 == '\0') {
     uVar4 = uVar9;
   }
   *(uint *)(st->field_0x7f8 + 0xa0) = uVar4;
@@ -2647,7 +2648,7 @@ void populate_exposure_event_struct(int param_1,uint8_t param_2,uint8_t param_3,
 LAB_10510918:
   *(uint *)(st->field_0x7f8 + 0xb0) = uStack_40;
   *(uint *)(st->field_0x7f8 + 0xac) = uVar9;
-  *(uint8_t *)(st->field_0x7f8 + 0xe0) = *(uint8_t *)(param_1 + 0x8c5);
+  *(uint8_t *)(st->field_0x7f8 + 0xe0) = st->field_0x8c5;
   iVar8 = st->field_0x7f8;
   piVar1 = (int *)(param_1 + 0x148);
   piVar10 = (int *)(param_1 + 0x164);
@@ -2674,7 +2675,7 @@ LAB_10510918:
   if ((cVar6 == '\t') || (cVar6 == '\f')) {
     *(uint32_t *)(st->field_0x7f8 + 0x100) = 0;
   }
-  if ((*(char *)(param_1 + 0x6b8) == '\0') ||
+  if (((char)st->field_0x6b8 == '\0') ||
      (iVar8 = (((vtbl_entry*)(*piVar1))[3].fn)((int)((vtbl_entry*)(*piVar1))[3].adj + (int)piVar1,0x10),
      iVar8 == 0)) {
     *(uint16_t *)(st->field_0x7f8 + 0x2170) = 0x100;
@@ -2838,8 +2839,8 @@ __attribute__((noinline, noipa)) void init_subobject_with_pointers(int param_1,u
   }
   *piVar4 = param_1 + 0x6a8;
   compute_centered_range_bounds(&frame_.uStack_9,iVar1,param_1 + 0x704,(short *)(param_1 + 0x6a6),(short *)*piVar4);
-  *(short *)(param_1 + 0x6aa) = (short)((int)(uint)*(ushort *)(param_1 + 0x6a6) >> 1);
-  *(short *)(param_1 + 0x6ac) = (short)((int)(uint)*(ushort *)(param_1 + 0x6a8) >> 1);
+  st->field_0x6aa = (short)((int)(uint)st->field_0x6a6 >> 1);
+  st->field_0x6ac = (short)((int)(uint)st->field_0x6a8 >> 1);
   return;
 }
 
@@ -2879,42 +2880,43 @@ void ae_pipe_bind_eight_slots_0x800(int param_1)
 void ae_pipe_accumulate_totals_0x69c_0x6a0(int param_1)
 
 {
-  *(uint32_t *)(param_1 + 0x134) = *(uint32_t *)(param_1 + 0x780);
-  *(uint32_t *)(param_1 + 0x138) = *(uint32_t *)(param_1 + 0x79c);
-  *(uint32_t *)(param_1 + 0x13c) = *(uint32_t *)(param_1 + 0x7b8);
-  *(uint32_t *)(param_1 + 0x140) = *(uint32_t *)(param_1 + 0x7d4);
+  AeMeteringPipeState *st = (AeMeteringPipeState *)(uintptr_t)param_1;
+  *(uint32_t *)(param_1 + 0x134) = st->field_0x780;
+  *(uint32_t *)(param_1 + 0x138) = st->field_0x79c;
+  *(uint32_t *)(param_1 + 0x13c) = st->field_0x7b8;
+  *(uint32_t *)(param_1 + 0x140) = st->field_0x7d4;
   if (*(char *)(param_1 + 0x2c) == '\0') {
-    if (*(char *)(param_1 + 0x695) == '\0') {
-      *(int *)(param_1 + 0x69c) =
-           *(int *)(param_1 + 0x134) + *(int *)(param_1 + 0x874) + *(int *)(param_1 + 0x13c);
+    if ((char)st->field_0x695 == '\0') {
+      st->field_0x69c =
+           *(int *)(param_1 + 0x134) + st->field_0x874 + *(int *)(param_1 + 0x13c);
     }
     else {
-      *(int *)(param_1 + 0x69c) =
-           *(int *)(param_1 + 0x134) + *(int *)(param_1 + 0x870) + *(int *)(param_1 + 0x13c);
+      st->field_0x69c =
+           *(int *)(param_1 + 0x134) + st->field_0x870 + *(int *)(param_1 + 0x13c);
     }
-    if (*(char *)(param_1 + 0x694) == '\0') {
+    if ((char)st->field_0x694 == '\0') {
       if ((*(char *)(param_1 + 0x30) == '\0') || (*(char *)(param_1 + 0x28) == '\0')) {
-        *(int *)(param_1 + 0x6a0) =
+        st->field_0x6a0 =
              *(int *)(param_1 + 0x13c) + *(int *)(param_1 + 0x104) +
-             *(int *)(param_1 + 0x140) + *(int *)(param_1 + 0x878);
+             *(int *)(param_1 + 0x140) + st->field_0x878;
       }
       else {
-        *(int *)(param_1 + 0x6a0) =
+        st->field_0x6a0 =
              *(int *)(param_1 + 0x13c) + *(int *)(param_1 + 0x144) +
-             *(int *)(param_1 + 0x140) + *(int *)(param_1 + 0x878);
+             *(int *)(param_1 + 0x140) + st->field_0x878;
       }
     }
     else {
-      *(int *)(param_1 + 0x6a0) =
-           *(int *)(param_1 + 0x86c) + *(int *)(param_1 + 0x104) +
-           *(int *)(param_1 + 0x140) + *(int *)(param_1 + 0x87c);
+      st->field_0x6a0 =
+           st->field_0x86c + *(int *)(param_1 + 0x104) +
+           *(int *)(param_1 + 0x140) + st->field_0x87c;
     }
-    *(uint32_t *)(param_1 + 0x698) = 0;
+    st->field_0x698 = 0;
     if (*(char *)(param_1 + 0x2a) != '\0') {
-      *(int *)(param_1 + 0x698) = *(int *)(param_1 + 0x698) + *(int *)(param_1 + 0x69c);
+      st->field_0x698 = st->field_0x698 + st->field_0x69c;
     }
     if (*(char *)(param_1 + 0x2b) != '\0') {
-      *(int *)(param_1 + 0x698) = *(int *)(param_1 + 0x698) + *(int *)(param_1 + 0x6a0);
+      st->field_0x698 = st->field_0x698 + st->field_0x6a0;
     }
   }
   return;
@@ -2956,7 +2958,7 @@ void build_event_record_and_dispatch(int param_1,int param_2,int param_3,int par
   }
   if (param_3 != 0) {
     if (*(char *)(param_1 + 0x2c) != '\0') {
-      *(int *)(param_1 + 0x64c) = *(int *)(param_1 + 0x64c) + 1;
+      st->field_0x64c = st->field_0x64c + 1;
     }
     (((vtbl_entry*)(st->field_0x8d4))[35].fn)
               (((vtbl_entry*)(st->field_0x8d4))[35].adj + param_1,
@@ -2973,7 +2975,7 @@ void build_event_record_and_dispatch(int param_1,int param_2,int param_3,int par
   *(uint8_t *)(st->field_0x804 + 9) = 0;
   *(uint8_t *)(st->field_0x804 + 0x14) = 0;
   *(uint8_t *)(st->field_0x804 + 0x15) = 0;
-  if (*(char *)(param_1 + 0x6a4) != '\0') {
+  if ((char)st->field_0x6a4 != '\0') {
     if (param_2 == 0) {
       uVar3 = 0;
     }
@@ -2989,7 +2991,7 @@ void build_event_record_and_dispatch(int param_1,int param_2,int param_3,int par
     }
     *(uint8_t *)(st->field_0x804 + 9) = uVar3;
   }
-  if (*(char *)(param_1 + 0x6a5) != '\0') {
+  if ((char)st->field_0x6a5 != '\0') {
     if (param_2 == 0) {
       uVar3 = 0;
     }
@@ -3075,8 +3077,9 @@ void build_event_record_and_dispatch(int param_1,int param_2,int param_3,int par
 __attribute__((noinline, noipa)) void populate_struct_from_source_offsets(int param_1,uint *param_2)
 
 {
+  AeMeteringPipeState *st = (AeMeteringPipeState *)(uintptr_t)param_1;
   FUN_10508af0((int)(param_2));
-  *param_2 = (uint)(*(char *)(param_1 + 0x695) == '\0');
+  *param_2 = (uint)((char)st->field_0x695 == '\0');
   param_2[0x39] = param_1 + 0x148;
   param_2[1] = (uint)*(ushort *)(param_1 + 0x124);
   param_2[2] = (uint)*(ushort *)(param_1 + 0x126);
@@ -3090,24 +3093,24 @@ __attribute__((noinline, noipa)) void populate_struct_from_source_offsets(int pa
   *(uint16_t *)(param_2 + 10) = 8;
   param_2[0xb] = 1;
   param_2[0xc] = *(uint *)(param_1 + 0xdc);
-  param_2[0xf] = (uint)*(ushort *)(param_1 + 0x848);
-  param_2[0x10] = (uint)*(ushort *)(param_1 + 0x84a);
+  param_2[0xf] = (uint)st->field_0x848;
+  param_2[0x10] = (uint)st->field_0x84a;
   param_2[0x11] = 0;
-  param_2[0x12] = (uint)*(ushort *)(param_1 + 0x6a6);
-  param_2[0x13] = (uint)*(ushort *)(param_1 + 0x848);
-  param_2[0x14] = (uint)*(ushort *)(param_1 + 0x6a8);
+  param_2[0x12] = (uint)st->field_0x6a6;
+  param_2[0x13] = (uint)st->field_0x848;
+  param_2[0x14] = (uint)st->field_0x6a8;
   param_2[0x15] = *(uint *)(param_1 + 0x138);
   param_2[0x16] = 1;
   param_2[0x17] = 1;
   *(uint16_t *)(param_2 + 0x18) = 8;
   param_2[0x19] = 1;
   param_2[0x1a] = *(uint *)(param_1 + 0xe0);
-  param_2[0x1d] = (uint)*(ushort *)(param_1 + 0x84c);
-  param_2[0x1e] = (uint)*(ushort *)(param_1 + 0x84e);
+  param_2[0x1d] = (uint)st->field_0x84c;
+  param_2[0x1e] = (uint)st->field_0x84e;
   param_2[0x1f] = 0;
-  param_2[0x20] = (uint)*(ushort *)(param_1 + 0x6aa);
-  param_2[0x21] = (uint)*(ushort *)(param_1 + 0x84c);
-  param_2[0x22] = (uint)*(ushort *)(param_1 + 0x6ac);
+  param_2[0x20] = (uint)st->field_0x6aa;
+  param_2[0x21] = (uint)st->field_0x84c;
+  param_2[0x22] = (uint)st->field_0x6ac;
   param_2[0x23] = *(uint *)(param_1 + 0x13c);
   param_2[0x24] = 1;
   param_2[0x25] = 1;
@@ -3127,29 +3130,30 @@ __attribute__((noinline, noipa)) void populate_struct_from_source_offsets(int pa
 void ae_pipe_scale_total_0x69c_to_0x698(int param_1)
 
 {
+  AeMeteringPipeState *st = (AeMeteringPipeState *)(uintptr_t)param_1;
   int iVar1;
   
   if (*(char *)(param_1 + 0x2c) == '\0') {
-    *(uint32_t *)(param_1 + 0x69c) = 0;
+    st->field_0x69c = 0;
     if (*(char *)(param_1 + 0x2b) == '\0') {
       iVar1 = 0;
     }
     else {
-      iVar1 = *(int *)(param_1 + 0x6a0);
+      iVar1 = st->field_0x6a0;
     }
   }
   else {
-    *(uint *)(param_1 + 0x69c) =
-         *(int *)(param_1 + 0x69c) *
-         ((uint)*(ushort *)(param_1 + 0x67a) - (uint)*(ushort *)(param_1 + 0x678));
+    st->field_0x69c =
+         st->field_0x69c *
+         ((uint)st->field_0x67a - (uint)st->field_0x678);
     if (*(char *)(param_1 + 0x2b) == '\0') {
-      iVar1 = *(int *)(param_1 + 0x69c);
+      iVar1 = st->field_0x69c;
     }
     else {
-      iVar1 = *(int *)(param_1 + 0x6a0) + *(int *)(param_1 + 0x69c);
+      iVar1 = st->field_0x6a0 + st->field_0x69c;
     }
   }
-  *(int *)(param_1 + 0x698) = iVar1;
+  st->field_0x698 = iVar1;
   return;
 }
 
@@ -3161,11 +3165,12 @@ void ae_pipe_scale_total_0x69c_to_0x698(int param_1)
 __attribute__((noinline, noipa)) void populate_mode_config_struct(int param_1,int *param_2)
 
 {
+  AeMeteringPipeState *st = (AeMeteringPipeState *)(uintptr_t)param_1;
   int iVar1;
   
   FUN_10508af0((int)(param_2));
   if (*(char *)(param_1 + 0x28) == '\0') {
-    if (*(char *)(param_1 + 0x694) == '\0') {
+    if ((char)st->field_0x694 == '\0') {
       *param_2 = 3;
     }
     else {
@@ -3188,12 +3193,12 @@ __attribute__((noinline, noipa)) void populate_mode_config_struct(int param_1,in
   *(uint16_t *)(param_2 + 10) = 8;
   param_2[0xb] = 1;
   param_2[0xc] = *(int *)(param_1 + 0xe8);
-  param_2[0xf] = (uint)*(ushort *)(param_1 + 0x848);
-  param_2[0x10] = (uint)*(ushort *)(param_1 + 0x84a);
+  param_2[0xf] = (uint)st->field_0x848;
+  param_2[0x10] = (uint)st->field_0x84a;
   param_2[0x11] = 0;
-  param_2[0x12] = (uint)*(ushort *)(param_1 + 0x6a6);
-  param_2[0x13] = (uint)*(ushort *)(param_1 + 0x848);
-  param_2[0x14] = (uint)*(ushort *)(param_1 + 0x6a8);
+  param_2[0x12] = (uint)st->field_0x6a6;
+  param_2[0x13] = (uint)st->field_0x848;
+  param_2[0x14] = (uint)st->field_0x6a8;
   param_2[0x15] = *(int *)(param_1 + 0x138);
   param_2[0x16] = 1;
   param_2[0x17] = 1;
@@ -3201,13 +3206,13 @@ __attribute__((noinline, noipa)) void populate_mode_config_struct(int param_1,in
   param_2[0x19] = 1;
   param_2[0x1a] = *(int *)(param_1 + 0xe0);
   if (*param_2 == 4) {
-    param_2[0x1d] = (uint)*(ushort *)(param_1 + 0x84c);
-    param_2[0x1e] = (uint)*(ushort *)(param_1 + 0x84e);
+    param_2[0x1d] = (uint)st->field_0x84c;
+    param_2[0x1e] = (uint)st->field_0x84e;
     param_2[0x1f] = 0;
-    param_2[0x20] = (uint)*(ushort *)(param_1 + 0x6aa);
-    param_2[0x21] = (uint)*(ushort *)(param_1 + 0x84c);
-    param_2[0x22] = (uint)*(ushort *)(param_1 + 0x6ac);
-    param_2[0x23] = *(int *)(param_1 + 0x86c);
+    param_2[0x20] = (uint)st->field_0x6aa;
+    param_2[0x21] = (uint)st->field_0x84c;
+    param_2[0x22] = (uint)st->field_0x6ac;
+    param_2[0x23] = st->field_0x86c;
     param_2[0x24] = 0;
     param_2[0x25] = 0;
     *(uint16_t *)(param_2 + 0x26) = 8;
@@ -3215,12 +3220,12 @@ __attribute__((noinline, noipa)) void populate_mode_config_struct(int param_1,in
     iVar1 = 0xf0;
   }
   else {
-    param_2[0x1d] = (uint)*(ushort *)(param_1 + 0x84c);
-    param_2[0x1e] = (uint)*(ushort *)(param_1 + 0x84e);
+    param_2[0x1d] = (uint)st->field_0x84c;
+    param_2[0x1e] = (uint)st->field_0x84e;
     param_2[0x1f] = 0;
-    param_2[0x20] = (uint)*(ushort *)(param_1 + 0x6aa);
-    param_2[0x21] = (uint)*(ushort *)(param_1 + 0x84c);
-    param_2[0x22] = (uint)*(ushort *)(param_1 + 0x6ac);
+    param_2[0x20] = (uint)st->field_0x6aa;
+    param_2[0x21] = (uint)st->field_0x84c;
+    param_2[0x22] = (uint)st->field_0x6ac;
     param_2[0x23] = *(int *)(param_1 + 0x13c);
     param_2[0x24] = 1;
     param_2[0x25] = 1;
@@ -3277,16 +3282,17 @@ __attribute__((noinline, noipa)) void populate_mode_config_struct(int param_1,in
 void ae_pipe_reset_0x6a0_and_select_0x698(int param_1)
 
 {
+  AeMeteringPipeState *st = (AeMeteringPipeState *)(uintptr_t)param_1;
   uint32_t uVar1;
   
-  *(uint32_t *)(param_1 + 0x6a0) = 0;
+  st->field_0x6a0 = 0;
   if (*(char *)(param_1 + 0x2a) == '\0') {
     uVar1 = 0;
   }
   else {
-    uVar1 = *(uint32_t *)(param_1 + 0x69c);
+    uVar1 = (uint32_t)st->field_0x69c;
   }
-  *(uint32_t *)(param_1 + 0x698) = uVar1;
+  st->field_0x698 = uVar1;
   return;
 }
 
@@ -3418,22 +3424,22 @@ void ae_pipe_commit_0x828_and_sum_0x6a0(int param_1)
   *(uint8_t *)(param_1 + 0x30) = 1;
   if (*(char *)(param_1 + 0x28) != '\0') {
     if (*(int *)(param_1 + 0x140) == 0) {
-      *(int *)(param_1 + 0x6a0) =
-           *(int *)(param_1 + 0x85c) + *(int *)(param_1 + 0x144) +
-           *(int *)(param_1 + 0x864) + *(int *)(param_1 + 0x878);
+      st->field_0x6a0 =
+           st->field_0x85c + *(int *)(param_1 + 0x144) +
+           st->field_0x864 + st->field_0x878;
     }
     else {
-      *(int *)(param_1 + 0x6a0) =
+      st->field_0x6a0 =
            *(int *)(param_1 + 0x13c) + *(int *)(param_1 + 0x144) +
-           *(int *)(param_1 + 0x140) + *(int *)(param_1 + 0x878);
+           *(int *)(param_1 + 0x140) + st->field_0x878;
     }
   }
-  *(uint32_t *)(param_1 + 0x698) = 0;
+  st->field_0x698 = 0;
   if (*(char *)(param_1 + 0x2a) != '\0') {
-    *(int *)(param_1 + 0x698) = *(int *)(param_1 + 0x698) + *(int *)(param_1 + 0x69c);
+    st->field_0x698 = st->field_0x698 + st->field_0x69c;
   }
   if (*(char *)(param_1 + 0x2b) != '\0') {
-    *(int *)(param_1 + 0x698) = *(int *)(param_1 + 0x698) + *(int *)(param_1 + 0x6a0);
+    st->field_0x698 = st->field_0x698 + st->field_0x6a0;
   }
   return;
 }
