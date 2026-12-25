@@ -12718,23 +12718,23 @@
 	.SECTION	FP_105d5100, CONST, LOCATE=0x105d5100
 	.DATA.L	_prime_imgpb_client_dispatch
 	.SECTION	FP_105d5128, CONST, LOCATE=0x105d5128
-	.DATA.L	_empty_stub_10506afc
+	.DATA.L	_shooting_telem_vtable_identity_a
 	.SECTION	FP_105d5130, CONST, LOCATE=0x105d5130
-	.DATA.L	_return_0_stub_10506afe
+	.DATA.L	_shooting_telem_vtable_ret0_a
 	.SECTION	FP_105d5138, CONST, LOCATE=0x105d5138
-	.DATA.L	_return_1_stub_10506b02
+	.DATA.L	_shooting_telem_vtable_ret1_b
 	.SECTION	FP_105d5140, CONST, LOCATE=0x105d5140
 	.DATA.L	_spc_dispatch_event_to_subobject
 	.SECTION	FP_105d5150, CONST, LOCATE=0x105d5150
 	.DATA.L	_cls_105d5104_delete
 	.SECTION	FP_105d5158, CONST, LOCATE=0x105d5158
-	.DATA.L	_return_1_stub_10506b02
+	.DATA.L	_shooting_telem_vtable_ret1_b
 	.SECTION	FP_105d5160, CONST, LOCATE=0x105d5160
 	.DATA.L	_spc_dispatch_event_to_subobject
 	.SECTION	FP_105d5170, CONST, LOCATE=0x105d5170
 	.DATA.L	_cls_105d5104_delete
 	.SECTION	FP_105d5178, CONST, LOCATE=0x105d5178
-	.DATA.L	_return_0_stub_10506afe
+	.DATA.L	_shooting_telem_vtable_ret0_a
 	.SECTION	FP_105d5180, CONST, LOCATE=0x105d5180
 	.DATA.L	_irq_source_slot_set_listener
 	.SECTION	FP_105d5188, CONST, LOCATE=0x105d5188
@@ -13606,7 +13606,7 @@
 	.SECTION	FP_105d8b6c, CONST, LOCATE=0x105d8b6c
 	.DATA.L	_cls_105d8b38_delete
 	.SECTION	FP_105d8b7c, CONST, LOCATE=0x105d8b7c
-	.DATA.L	_call_single_helper_and_return_zero_105226ba
+	.DATA.L	_shooting_telem_vtable_call_helper_ret0_a
 	.SECTION	FP_105d8b84, CONST, LOCATE=0x105d8b84
 	.DATA.L	_dispatch_param_based_on_two_flags
 	.SECTION	FP_105d8b8c, CONST, LOCATE=0x105d8b8c
@@ -13616,21 +13616,21 @@
 	.SECTION	FP_105d8b9c, CONST, LOCATE=0x105d8b9c
 	.DATA.L	_update_entry_and_dispatch
 	.SECTION	FP_105d8ba4, CONST, LOCATE=0x105d8ba4
-	.DATA.L	_call_single_helper_and_return_zero_1052287e
+	.DATA.L	_shooting_telem_vtable_call_helper_ret0_b
 	.SECTION	FP_105d8bac, CONST, LOCATE=0x105d8bac
-	.DATA.L	_call_single_helper_and_return_zero_105228ec
+	.DATA.L	_shooting_telem_vtable_call_helper_ret0_c
 	.SECTION	FP_105d8bb4, CONST, LOCATE=0x105d8bb4
-	.DATA.L	_call_single_helper_and_return_zero_105228ec
+	.DATA.L	_shooting_telem_vtable_call_helper_ret0_c
 	.SECTION	FP_105d8bbc, CONST, LOCATE=0x105d8bbc
-	.DATA.L	_call_single_helper_and_return_zero_105228ec
+	.DATA.L	_shooting_telem_vtable_call_helper_ret0_c
 	.SECTION	FP_105d8bc4, CONST, LOCATE=0x105d8bc4
 	.DATA.L	_build_and_send_two_byte_command
 	.SECTION	FP_105d8c1c, CONST, LOCATE=0x105d8c1c
-	.DATA.L	_return_1_stub_10522934
+	.DATA.L	_shooting_telem_vtable_ret1_c
 	.SECTION	FP_105d8c24, CONST, LOCATE=0x105d8c24
-	.DATA.L	_return_1_stub_10522938
+	.DATA.L	_shooting_telem_vtable_ret1_d
 	.SECTION	FP_105d8c2c, CONST, LOCATE=0x105d8c2c
-	.DATA.L	_empty_stub_1052293c
+	.DATA.L	_shooting_telem_vtable_identity_b
 	.SECTION	FP_105d917c, CONST, LOCATE=0x105d917c
 	.DATA.L	_empty_stub_105263bc
 	.SECTION	FP_105f91d4, CONST, LOCATE=0x105f91d4

@@ -416,7 +416,7 @@ uint32_t update_object_pointer_and_notify(cls_105d5104 *param_1)
  * unit: 267_test_mode_state (unit names are model-proposed)
  * @end */
 
-__attribute__((noinline, noipa)) uint32_t return_constant_one_10506af8(void)
+__attribute__((noinline, noipa)) uint32_t shooting_telem_vtable_ret1_a(void)
 
 {
   return 1;
@@ -424,12 +424,12 @@ __attribute__((noinline, noipa)) uint32_t return_constant_one_10506af8(void)
 
 /* @k10d empty_stub_10506afc @ 0x10506afc
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 2 bytes)
- * unit: 267_test_mode_state (address-natural: after return_constant_one_10506af8 0x10506af8)
+ * unit: 267_test_mode_state (address-natural: after shooting_telem_vtable_ret1_a 0x10506af8)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_10506afc(uint32_t param_1)
+uint32_t shooting_telem_vtable_identity_a(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -437,12 +437,12 @@ uint32_t empty_stub_10506afc(uint32_t param_1)
 
 /* @k10d return_0_stub_10506afe @ 0x10506afe
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 267_test_mode_state (address-natural: after return_constant_one_10506af8 0x10506af8)
+ * unit: 267_test_mode_state (address-natural: after shooting_telem_vtable_ret1_a 0x10506af8)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_0_stub_10506afe(void)
+uint32_t shooting_telem_vtable_ret0_a(void)
 
 {
   return 0;
@@ -450,12 +450,12 @@ uint32_t return_0_stub_10506afe(void)
 
 /* @k10d return_1_stub_10506b02 @ 0x10506b02
  * name: by shape (Ghidra decompile of a previously uncatalogued stock function; 4 bytes)
- * unit: 267_test_mode_state (address-natural: after return_constant_one_10506af8 0x10506af8)
+ * unit: 267_test_mode_state (address-natural: after shooting_telem_vtable_ret1_a 0x10506af8)
  * purpose:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_10506b02(void)
+uint32_t shooting_telem_vtable_ret1_b(void)
 
 {
   return 1;
@@ -493,7 +493,7 @@ uint find_index_in_byte_table(uint32_t param_1,uint param_2)
  *   wrapper's specific subsystem cannot be determined.
  * @end */
 
-uint32_t call_single_helper_and_return_zero_105226ba(void *param_1)
+uint32_t shooting_telem_vtable_call_helper_ret0_a(void *param_1)
 
 {
   scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(param_1));
@@ -641,7 +641,7 @@ uint32_t extract_and_dispatch_two_byte_pairs(int *param_1,void *param_2)
  *   wrapper's behavior is described mechanically.
  * @end */
 
-uint32_t call_single_helper_and_return_zero_1052287e(void *param_1)
+uint32_t shooting_telem_vtable_call_helper_ret0_b(void *param_1)
 
 {
   scsi_cmd_base_set_sense_invalid_cdb((ScsiCmdBase *)(uintptr_t)(param_1));
@@ -695,7 +695,7 @@ uint32_t build_and_send_two_byte_command(void *param_1)
  *   wrapper's behavior is described mechanically.
  * @end */
 
-uint32_t call_single_helper_and_return_zero_105228ec(void *param_1)
+uint32_t shooting_telem_vtable_call_helper_ret0_c(void *param_1)
 
 {
   scsi_cmd_base_set_sense_ok((ScsiCmdBase *)(uintptr_t)(param_1));
@@ -738,7 +738,7 @@ __attribute__((noinline, noipa)) uint32_t test_mode_config_singleton(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_10522934(void)
+uint32_t shooting_telem_vtable_ret1_c(void)
 
 {
   return 1;
@@ -751,7 +751,7 @@ uint32_t return_1_stub_10522934(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t return_1_stub_10522938(void)
+uint32_t shooting_telem_vtable_ret1_d(void)
 
 {
   return 1;
@@ -764,7 +764,7 @@ uint32_t return_1_stub_10522938(void)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint32_t empty_stub_1052293c(uint32_t param_1)
+uint32_t shooting_telem_vtable_identity_b(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -1486,7 +1486,7 @@ __attribute__((noinline, noipa)) void apply_setting_pair_to_target(int param_1,u
  *   Reached from the candidate only through indirect calls; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-uint8_t FUN_1052482c(int param_1)
+uint8_t read_byte_at_offset_4(int param_1)
 
 {
   return *(uint8_t *)(param_1 + 4);

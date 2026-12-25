@@ -2373,7 +2373,7 @@ void smc_process_mode_event_flags_10416f34(int param_1)
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffdff;
   }
   if ((uVar5 & 0x400) != 0) {
-    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
+    iVar1 = read_byte_at_offset_4((int)test_mode_config_singleton());
     uVar2 = test_mode_config_singleton();
     apply_setting_pair_to_target(uVar2,iVar1 == 0,0);
     iVar1 = cpucom_channel_mgr_get_instance();
@@ -2401,7 +2401,7 @@ void smc_process_mode_event_flags_10416f34(int param_1)
     *(uint *)(param_1 + 0x1530) = *(uint *)(param_1 + 0x1530) & 0xfffffbff;
   }
   if ((uVar5 & 0x800) != 0) {
-    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
+    iVar1 = read_byte_at_offset_4((int)test_mode_config_singleton());
     if (iVar1 != 0) {
       uVar2 = test_mode_config_singleton();
       apply_setting_pair_to_target(uVar2,0,0);
@@ -2425,7 +2425,7 @@ void smc_process_mode_event_flags_10416f34(int param_1)
   }
   if ((uVar5 & 0x2000) != 0) {
     *(uint8_t *)(param_1 + 0x1522) = 0;
-    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
+    iVar1 = read_byte_at_offset_4((int)test_mode_config_singleton());
     if (((iVar1 != 0) && (iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(*(int *)(param_1 + 0x7c)),0xc9), iVar1 == 0)) &&
        (iVar1 = check_object_property_15(*(uint32_t *)(param_1 + 0x5c)), iVar1 == 0)) {
       uVar2 = test_mode_config_singleton();
@@ -3061,7 +3061,7 @@ void smc_compute_image_size_divisor(int param_1,uint8_t param_2)
   if (iVar8 != 10) {
     iVar12 = iVar7;
   }
-  iVar7 = FUN_1052482c((int)test_mode_config_singleton());
+  iVar7 = read_byte_at_offset_4((int)test_mode_config_singleton());
   if (iVar7 != 0) {
     iVar9 = 2;
   }
@@ -3208,7 +3208,7 @@ void smc_send_exposure_timer_command(int param_1)
   update_camera_state_flags(pvVar1,0x19,uVar4);
   if (*(char *)(param_1 + 0x1520) != '\0') {
     uVar2 = test_mode_config_singleton();
-    uVar3 = FUN_1052482c((int)test_mode_config_singleton());
+    uVar3 = read_byte_at_offset_4((int)test_mode_config_singleton());
     apply_setting_pair_to_target(uVar2,uVar3,0);
     *(uint8_t *)(param_1 + 0x1520) = 0;
   }
@@ -3672,7 +3672,7 @@ void smc_check_mode_transition_preconditions(int param_1,uint32_t param_2)
   int *piVar4;
   
   if (*(char *)(param_1 + 0x1522) == '\0') {
-    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
+    iVar1 = read_byte_at_offset_4((int)test_mode_config_singleton());
     if (iVar1 == 0) {
       return;
     }
@@ -3699,7 +3699,7 @@ void smc_check_mode_transition_preconditions(int param_1,uint32_t param_2)
     }
   }
   else {
-    iVar1 = FUN_1052482c((int)test_mode_config_singleton());
+    iVar1 = read_byte_at_offset_4((int)test_mode_config_singleton());
     if (iVar1 == 0) {
       return;
     }

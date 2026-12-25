@@ -8468,7 +8468,7 @@
 	.DATA.L	0x00000000
 	.DATA.L	_update_object_pointer_and_notify
 	.DATA.L	0x00000000
-	.DATA.L	_return_constant_one_10506af8
+	.DATA.L	_shooting_telem_vtable_ret1_a
 	.SECTION	VT_105d518c, CONST, LOCATE=0x105d518c
 	.DATA.L	0x00000000
 	.DATA.L	0x00000000
