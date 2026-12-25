@@ -4909,86 +4909,86 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
       *(uint32_t *)(iVar7 + (int)(puVar1 + 0xab)) = *(uint32_t *)(iVar7 + param_5 + 0x164);
     } while (iVar7 != 0);
     field_setter((int)(puVar1 + 0xab),0x51,0);
-    empty_noop_stub_1050d3b0((uint32_t)(piVar6),param_5);
+    ae_pipe_noop_return_arg0((uint32_t)(piVar6),param_5);
     iVar7 = 0x17;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x14b) = *(uint8_t *)(iVar8 + param_5 + 4);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x59),param_5 + 0x1c);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x59),param_5 + 0x1c);
     iVar7 = 0x10;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x167) = *(uint8_t *)(iVar8 + param_5 + 0x20);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x5e),param_5 + 0x30);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x5e),param_5 + 0x30);
     iVar7 = 0x45;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x17b) = *(uint8_t *)(iVar8 + param_5 + 0x34);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x71),param_5 + 0x7c);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x71),param_5 + 0x7c);
     iVar7 = 0x1b;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x1c7) = *(uint8_t *)(iVar8 + param_5 + 0x80);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x79),param_5 + 0x9c);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x79),param_5 + 0x9c);
     *(uint8_t *)(puVar1 + 0x7a) = *(uint8_t *)(param_5 + 0xa0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x7b),param_5 + 0xa4);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x7b),param_5 + 0xa4);
     iVar7 = 8;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x1ef) = *(uint8_t *)(iVar8 + param_5 + 0xa8);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x7e),param_5 + 0xb0);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x7e),param_5 + 0xb0);
     iVar7 = 0x10;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x1fb) = *(uint8_t *)(iVar8 + param_5 + 0xb4);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x83),param_5 + 0xc4);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x83),param_5 + 0xc4);
     iVar7 = 0x10;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x20f) = *(uint8_t *)(iVar8 + param_5 + 200);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x88),param_5 + 0xd8);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x88),param_5 + 0xd8);
     iVar7 = 0x10;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x223) = *(uint8_t *)(iVar8 + param_5 + 0xdc);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x8d),param_5 + 0xec);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x8d),param_5 + 0xec);
     iVar7 = 0xc;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x237) = *(uint8_t *)(iVar8 + param_5 + 0xf0);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x95),param_5 + 0x10c);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x95),param_5 + 0x10c);
     iVar7 = 4;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 599) = *(uint8_t *)(iVar8 + param_5 + 0x110);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x17e),param_5 + 0x4b0);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x17e),param_5 + 0x4b0);
     iVar7 = 6;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x5fb) = *(uint8_t *)(iVar8 + param_5 + 0x4b4);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x181),param_5 + 0x4bc);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x181),param_5 + 0x4bc);
     iVar7 = 4;
     do {
       iVar8 = iVar7 + -1;
@@ -5003,28 +5003,28 @@ bool initialize_sensor_object_from_config(int param_1,int param_2,int param_3,in
       iVar9 = iVar9 + -4;
       *(uint32_t *)(iVar9 + iVar8) = *(uint32_t *)(iVar9 + iVar7);
     } while (iVar9 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x97),param_5 + 0x114);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x97),param_5 + 0x114);
     iVar7 = 4;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x25f) = *(uint8_t *)(iVar8 + param_5 + 0x118);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x99),param_5 + 0x11c);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x99),param_5 + 0x11c);
     iVar7 = 0x20;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x267) = *(uint8_t *)(iVar8 + param_5 + 0x120);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0xa2),param_5 + 0x140);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0xa2),param_5 + 0x140);
     iVar7 = 0x20;
     do {
       iVar8 = iVar7 + -1;
       *(uint8_t *)((int)puVar1 + iVar7 + 0x28b) = *(uint8_t *)(iVar8 + param_5 + 0x144);
       iVar7 = iVar8;
     } while (iVar8 != 0);
-    empty_noop_stub_1050d3b0((uint32_t)(puVar1 + 0x91),param_5 + 0xfc);
+    ae_pipe_noop_return_arg0((uint32_t)(puVar1 + 0x91),param_5 + 0xfc);
     iVar7 = 9;
     do {
       iVar8 = iVar7 + -1;

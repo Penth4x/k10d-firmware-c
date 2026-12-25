@@ -113,7 +113,7 @@ void cls_105d5584_delete(cls_105d5584 *param_1,uint param_2)
  * unit: 270_test_mode_screen (unit names are model-proposed)
  * @end */
 
-uint32_t empty_noop_stub_1050d3b0(uint32_t param_x0, uint32_t param_x1)
+uint32_t ae_pipe_noop_return_arg0(uint32_t param_x0, uint32_t param_x1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_x0;
@@ -124,7 +124,7 @@ uint32_t empty_noop_stub_1050d3b0(uint32_t param_x0, uint32_t param_x1)
  * unit: 270_test_mode_screen (unit names are model-proposed)
  * @end */
 
-void alloc_and_zero_twelve_bytes_1050d3b2(uint32_t *param_1)
+void ae_pipe_alloc_zero_12b(uint32_t *param_1)
 
 {
   if ((param_1 != (uint32_t *)0x0) ||
@@ -141,7 +141,7 @@ void alloc_and_zero_twelve_bytes_1050d3b2(uint32_t *param_1)
  * unit: 270_test_mode_screen (unit names are model-proposed)
  * @end */
 
-void free_heap_if_flag_set_1050d3d8(int param_1,uint param_2)
+void ae_pipe_free_if_flagged(int param_1,uint param_2)
 
 {
   if ((param_1 != 0) && ((param_2 & 1) != 0)) {
@@ -1308,7 +1308,7 @@ __attribute__((noinline, noipa)) void dispatch_state_change_virtual(int param_1,
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1050e9e0(int param_1,uint32_t param_2)
+void ae_pipe_set_field_0x38(int param_1,uint32_t param_2)
 
 {
   *(uint32_t *)(param_1 + 0x38) = param_2;
@@ -1444,7 +1444,7 @@ void store_param_and_call_virtual_slot(int param_1,uint32_t param_2)
  * unit: 271_test_mode_manager (unit names are model-proposed)
  * @end */
 
-void set_field_and_invoke_virtual_1050eb28(int param_1,int param_2)
+void ae_pipe_set_field_0x50_and_vcall51(int param_1,int param_2)
 
 {
   *(int *)(param_1 + 0x50) = param_2;
@@ -1460,7 +1460,7 @@ void set_field_and_invoke_virtual_1050eb28(int param_1,int param_2)
  * unit: 271_test_mode_manager (unit names are model-proposed)
  * @end */
 
-__attribute__((noinline, noipa)) void set_field_and_invoke_virtual_1050eb50(int param_1,int param_2)
+__attribute__((noinline, noipa)) void ae_pipe_set_field_0x54_and_vcall52(int param_1,int param_2)
 
 {
   *(int *)(param_1 + 0x54) = param_2;
@@ -1478,7 +1478,7 @@ __attribute__((noinline, noipa)) void set_field_and_invoke_virtual_1050eb50(int 
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-__attribute__((noinline, noipa)) void FUN_1050eb78(int param_1,uint32_t param_2)
+__attribute__((noinline, noipa)) void ae_pipe_init_plane_desc_0x758(int param_1,uint32_t param_2)
 
 {
   uint uVar1;
@@ -1504,7 +1504,7 @@ __attribute__((noinline, noipa)) void FUN_1050eb78(int param_1,uint32_t param_2)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1050ebde(int param_1,uint32_t param_2)
+void ae_pipe_set_field_0x5c(int param_1,uint32_t param_2)
 
 {
   *(uint32_t *)(param_1 + 0x5c) = param_2;
@@ -2029,7 +2029,7 @@ __attribute__((noinline, noipa)) void populate_exposure_params_and_log(int param
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1050f814(int param_1)
+void ae_pipe_reset_stats_and_timestamp(int param_1)
 
 {
   /* stock frame offsets 0xc..0x4: these locals are one region in stock (a callee fills past the first one), laid out as there (frame_struct.py) */
@@ -2157,7 +2157,7 @@ void populate_viewfinder_overlay_struct(int param_1,int param_2)
  * unit: 271_test_mode_manager (unit names are model-proposed)
  * @end */
 
-__attribute__((noinline, noipa)) void dispatch_two_virtual_flags_1050fac2(int param_1,int param_2)
+__attribute__((noinline, noipa)) void ae_pipe_dispatch_two_vcall_flags(int param_1,int param_2)
 
 {
   *(uint8_t *)(*(int *)(param_1 + 0x7e8) + 8) = 0;
@@ -2182,7 +2182,7 @@ __attribute__((noinline, noipa)) void dispatch_two_virtual_flags_1050fac2(int pa
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_1050fb46(int param_1,int param_2)
+void ae_pipe_step_strip_window_0x7ec(int param_1,int param_2)
 
 {
   int iVar1;
@@ -2680,7 +2680,7 @@ LAB_10510918:
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-__attribute__((noinline, noipa)) void FUN_10510ad2(int param_1)
+__attribute__((noinline, noipa)) void ae_pipe_config_subobj_0x7f8_from_0xa8(int param_1)
 
 {
   ushort uVar1;
@@ -2720,7 +2720,7 @@ __attribute__((noinline, noipa)) void FUN_10510ad2(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-__attribute__((noinline, noipa)) uint32_t empty_stub_10510ba8(uint32_t param_1)
+__attribute__((noinline, noipa)) uint32_t ae_pipe_noop_stub_b(uint32_t param_1)
 {
   /* a bare ret: r4 (the first argument) comes back unchanged, and stock callers may read it */
   return (uint32_t)param_1;
@@ -2733,7 +2733,7 @@ __attribute__((noinline, noipa)) uint32_t empty_stub_10510ba8(uint32_t param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10510baa(int param_1)
+void ae_pipe_init_desc_0x830(int param_1)
 
 {
   **(uint32_t **)(param_1 + 0x830) = 3;
@@ -2758,7 +2758,7 @@ void FUN_10510baa(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10510c54(int param_1,uint32_t param_2)
+void ae_pipe_init_desc_0x834(int param_1,uint32_t param_2)
 
 {
   **(uint32_t **)(param_1 + 0x834) = param_2;
@@ -2830,7 +2830,7 @@ __attribute__((noinline, noipa)) void init_subobject_with_pointers(int param_1,u
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10510d86(int param_1)
+void ae_pipe_bind_eight_slots_0x800(int param_1)
 
 {
   **(int **)(param_1 + 0x800) = param_1 + 0x6e8;
@@ -2855,7 +2855,7 @@ void FUN_10510d86(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10510e34(int param_1)
+void ae_pipe_accumulate_totals_0x69c_0x6a0(int param_1)
 
 {
   *(uint32_t *)(param_1 + 0x134) = *(uint32_t *)(param_1 + 0x780);
@@ -3102,7 +3102,7 @@ __attribute__((noinline, noipa)) void populate_struct_from_source_offsets(int pa
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_105113d6(int param_1)
+void ae_pipe_scale_total_0x69c_to_0x698(int param_1)
 
 {
   int iVar1;
@@ -3252,7 +3252,7 @@ __attribute__((noinline, noipa)) void populate_mode_config_struct(int param_1,in
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10511686(int param_1)
+void ae_pipe_reset_0x6a0_and_select_0x698(int param_1)
 
 {
   uint32_t uVar1;
@@ -3286,7 +3286,7 @@ void FUN_10511686(int param_1)
 /* WARNING: Instruction at (ram,0x105116bc) overlaps instruction at (ram,0x105116ba)
     */
 
-void dispatch_event_by_type_105116a8(int param_1,void *param_2,uint32_t param_3,void *param_4)
+void ae_pipe_dispatch_case_to_0x818(int param_1,void *param_2,uint32_t param_3,void *param_4)
 
 {
   uint32_t uVar1;
@@ -3362,7 +3362,7 @@ void dispatch_event_by_type_105116a8(int param_1,void *param_2,uint32_t param_3,
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10511880(int param_1)
+void ae_pipe_config_0x828_mode0(int param_1)
 
 {
   *(uint16_t *)(*(int *)(param_1 + 0x828) + 0x34) = *(uint16_t *)(param_1 + 0xfe);
@@ -3381,7 +3381,7 @@ void FUN_10511880(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_105118d8(int param_1)
+void ae_pipe_commit_0x828_and_sum_0x6a0(int param_1)
 
 {
   if (*(int *)(*(int *)(param_1 + 0x828) + 0x48) == 1) {
@@ -3420,7 +3420,7 @@ void FUN_105118d8(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_10511984(int param_1)
+void ae_pipe_config_0x828_mode1(int param_1)
 
 {
   *(uint16_t *)(*(int *)(param_1 + 0x828) + 0x34) = *(uint16_t *)(param_1 + 0xfe);
@@ -3439,7 +3439,7 @@ void FUN_10511984(int param_1)
  *   Reached from the candidate only through 1 vtable slot; recovered to C so the original code region
  *   is no longer executed.
  * @end */
-void FUN_105119dc(int param_1)
+void ae_pipe_init_desc_0x83c(int param_1)
 
 {
   **(uint32_t **)(param_1 + 0x83c) = *(uint32_t *)(param_1 + 0x84);

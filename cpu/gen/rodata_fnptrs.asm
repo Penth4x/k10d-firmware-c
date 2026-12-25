@@ -12830,7 +12830,7 @@
 	.SECTION	FP_105d5918, CONST, LOCATE=0x105d5918
 	.DATA.L	_dispatch_state_change_virtual
 	.SECTION	FP_105d5920, CONST, LOCATE=0x105d5920
-	.DATA.L	_FUN_1050e9e0
+	.DATA.L	_ae_pipe_set_field_0x38
 	.SECTION	FP_105d5928, CONST, LOCATE=0x105d5928
 	.DATA.L	_update_three_offsets_from_base
 	.SECTION	FP_105d5930, CONST, LOCATE=0x105d5930
@@ -12842,13 +12842,13 @@
 	.SECTION	FP_105d5948, CONST, LOCATE=0x105d5948
 	.DATA.L	_store_param_and_call_virtual_slot
 	.SECTION	FP_105d5950, CONST, LOCATE=0x105d5950
-	.DATA.L	_set_field_and_invoke_virtual_1050eb28
+	.DATA.L	_ae_pipe_set_field_0x50_and_vcall51
 	.SECTION	FP_105d5958, CONST, LOCATE=0x105d5958
-	.DATA.L	_set_field_and_invoke_virtual_1050eb50
+	.DATA.L	_ae_pipe_set_field_0x54_and_vcall52
 	.SECTION	FP_105d5960, CONST, LOCATE=0x105d5960
-	.DATA.L	_FUN_1050eb78
+	.DATA.L	_ae_pipe_init_plane_desc_0x758
 	.SECTION	FP_105d5968, CONST, LOCATE=0x105d5968
-	.DATA.L	_FUN_1050ebde
+	.DATA.L	_ae_pipe_set_field_0x5c
 	.SECTION	FP_105d5970, CONST, LOCATE=0x105d5970
 	.DATA.L	_init_buffer_struct_with_offsets
 	.SECTION	FP_105d5978, CONST, LOCATE=0x105d5978
@@ -12860,13 +12860,13 @@
 	.SECTION	FP_105d5990, CONST, LOCATE=0x105d5990
 	.DATA.L	_populate_exposure_params_and_log
 	.SECTION	FP_105d5998, CONST, LOCATE=0x105d5998
-	.DATA.L	_FUN_1050f814
+	.DATA.L	_ae_pipe_reset_stats_and_timestamp
 	.SECTION	FP_105d59a0, CONST, LOCATE=0x105d59a0
 	.DATA.L	_populate_viewfinder_overlay_struct
 	.SECTION	FP_105d59a8, CONST, LOCATE=0x105d59a8
-	.DATA.L	_dispatch_two_virtual_flags_1050fac2
+	.DATA.L	_ae_pipe_dispatch_two_vcall_flags
 	.SECTION	FP_105d59b0, CONST, LOCATE=0x105d59b0
-	.DATA.L	_FUN_1050fb46
+	.DATA.L	_ae_pipe_step_strip_window_0x7ec
 	.SECTION	FP_105d59b8, CONST, LOCATE=0x105d59b8
 	.DATA.L	_populate_struct_from_params_and_table
 	.SECTION	FP_105d59c0, CONST, LOCATE=0x105d59c0
@@ -12874,39 +12874,39 @@
 	.SECTION	FP_105d59c8, CONST, LOCATE=0x105d59c8
 	.DATA.L	_populate_exposure_event_struct
 	.SECTION	FP_105d59d0, CONST, LOCATE=0x105d59d0
-	.DATA.L	_FUN_10510ad2
+	.DATA.L	_ae_pipe_config_subobj_0x7f8_from_0xa8
 	.SECTION	FP_105d59d8, CONST, LOCATE=0x105d59d8
-	.DATA.L	_empty_stub_10510ba8
+	.DATA.L	_ae_pipe_noop_stub_b
 	.SECTION	FP_105d59e0, CONST, LOCATE=0x105d59e0
-	.DATA.L	_FUN_10510baa
+	.DATA.L	_ae_pipe_init_desc_0x830
 	.SECTION	FP_105d59e8, CONST, LOCATE=0x105d59e8
-	.DATA.L	_FUN_10510c54
+	.DATA.L	_ae_pipe_init_desc_0x834
 	.SECTION	FP_105d59f0, CONST, LOCATE=0x105d59f0
 	.DATA.L	_init_subobject_with_pointers
 	.SECTION	FP_105d59f8, CONST, LOCATE=0x105d59f8
-	.DATA.L	_FUN_10510d86
+	.DATA.L	_ae_pipe_bind_eight_slots_0x800
 	.SECTION	FP_105d5a00, CONST, LOCATE=0x105d5a00
-	.DATA.L	_FUN_10510e34
+	.DATA.L	_ae_pipe_accumulate_totals_0x69c_0x6a0
 	.SECTION	FP_105d5a08, CONST, LOCATE=0x105d5a08
 	.DATA.L	_build_event_record_and_dispatch
 	.SECTION	FP_105d5a10, CONST, LOCATE=0x105d5a10
 	.DATA.L	_populate_struct_from_source_offsets
 	.SECTION	FP_105d5a18, CONST, LOCATE=0x105d5a18
-	.DATA.L	_FUN_105113d6
+	.DATA.L	_ae_pipe_scale_total_0x69c_to_0x698
 	.SECTION	FP_105d5a20, CONST, LOCATE=0x105d5a20
 	.DATA.L	_populate_mode_config_struct
 	.SECTION	FP_105d5a28, CONST, LOCATE=0x105d5a28
-	.DATA.L	_FUN_10511686
+	.DATA.L	_ae_pipe_reset_0x6a0_and_select_0x698
 	.SECTION	FP_105d5a30, CONST, LOCATE=0x105d5a30
-	.DATA.L	_dispatch_event_by_type_105116a8
+	.DATA.L	_ae_pipe_dispatch_case_to_0x818
 	.SECTION	FP_105d5a38, CONST, LOCATE=0x105d5a38
-	.DATA.L	_FUN_10511880
+	.DATA.L	_ae_pipe_config_0x828_mode0
 	.SECTION	FP_105d5a40, CONST, LOCATE=0x105d5a40
-	.DATA.L	_FUN_105118d8
+	.DATA.L	_ae_pipe_commit_0x828_and_sum_0x6a0
 	.SECTION	FP_105d5a48, CONST, LOCATE=0x105d5a48
-	.DATA.L	_FUN_10511984
+	.DATA.L	_ae_pipe_config_0x828_mode1
 	.SECTION	FP_105d5a50, CONST, LOCATE=0x105d5a50
-	.DATA.L	_FUN_105119dc
+	.DATA.L	_ae_pipe_init_desc_0x83c
 	.SECTION	FP_105d5a58, CONST, LOCATE=0x105d5a58
 	.DATA.L	_copy_object_fields_to_target
 	.SECTION	FP_105d5a60, CONST, LOCATE=0x105d5a60
