@@ -8,6 +8,7 @@
 #include "lens_bus_io.h"
 #include "adc_flash_sr.h"
 #include "cpucom_companion.h"
+#include "boot_companion.h"
 uint32_t companion_read_ps(void);        /* gen/crt0.asm: MOV PS,R4 */
 void companion_write_ps(uint32_t ps);   /* gen/crt0.asm: MOV R4,PS */
 
