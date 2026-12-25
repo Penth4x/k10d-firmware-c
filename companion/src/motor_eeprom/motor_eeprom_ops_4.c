@@ -842,10 +842,10 @@ LAB_000ec61c:
 /* @k10d initialize_state_flags @ 0x000ec628
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Sets several global variables to specific initial values and conditionally adjusts one
+ *   Sets several global variables to specific initial ae_values and conditionally adjusts one
  *   based on a flag.
  * summary:
- *   The function writes fixed values to DAT_000000d4, DAT_000000ee, DAT_000000e6,
+ *   The function writes fixed ae_values to DAT_000000d4, DAT_000000ee, DAT_000000e6,
  *   DAT_0003c206, and DAT_000000d7. It checks if bit 3 of DAT_0003c1ed is set and
  *   DAT_0003c447 equals 4; if so, it sets DAT_0003c206 to 0x14 and clears bit 3 of
  *   DAT_0003c1ed. No MMIO or complex logic is present.
@@ -916,7 +916,7 @@ void set_flag_from_state_bits(void)
 /* @k10d update_flag_bit_from_state_000ec6e2 @ 0x000ec6e2
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Clears bit 3 of DAT_0003c1eb and conditionally sets it based on values in DAT_0003c46d
+ *   Clears bit 3 of DAT_0003c1eb and conditionally sets it based on ae_values in DAT_0003c46d
  *   and DAT_0003c58b.
  * summary:
  *   The function first clears bit 3 (mask 0x08) of the global variable DAT_0003c1eb. It
@@ -1187,7 +1187,7 @@ uint32_t me_set_3c1ea_b0(void)
 /* @k10d set_flag_bits_and_copy_globals @ 0x000ecb0e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Sets bit 3 in two global variables and copies values from three other globals into four
+ *   Sets bit 3 in two global variables and copies ae_values from three other globals into four
  *   destination globals.
  * summary:
  *   The function performs a series of global variable updates: it ORs 8 into DAT_0000000f

@@ -4,10 +4,10 @@
  *   Computes a clamped byte value from param_1 and DAT_0003c566, storing the result in
  *   DAT_0003c484.
  * summary:
- *   The function branches on the sign of param_1. For positive values it adds a small
+ *   The function branches on the sign of param_1. For positive ae_values it adds a small
  *   offset (1-4) to DAT_0003c566 based on its low 3 bits, then adds a lookup value from a
  *   table near 0x000fa1e8, and clamps the result to a maximum defined by DAT_0003f324 (0x40
- *   or 0x48). For negative values it performs a similar subtraction and lookup, clamping
+ *   or 0x48). For negative ae_values it performs a similar subtraction and lookup, clamping
  *   the result to a minimum of 0x20. The final value is stored as a signed char in
  *   DAT_0003c484. No callees are invoked.
  * @end */

@@ -1,7 +1,7 @@
 /* @k10d update_flag_bit_from_state_000c7488 @ 0x000c7488
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Clears bit 6 of DAT_0003c4d3 and conditionally sets it based on values in DAT_0003c390,
+ *   Clears bit 6 of DAT_0003c4d3 and conditionally sets it based on ae_values in DAT_0003c390,
  *   DAT_0003c393, DAT_0003c394, DAT_0003c396, DAT_0003c3c3, and DAT_0003c410.
  * summary:
  *   The function first clears bit 6 (0x40) of the global variable DAT_0003c4d3. It then

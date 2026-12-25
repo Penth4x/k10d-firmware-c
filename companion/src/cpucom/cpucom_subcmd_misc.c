@@ -89,7 +89,7 @@ void __attribute__((noinline, noipa)) cc_map_mode_index_to_flags(void)
  * purpose:
  *   Sets a status byte based on a mode selector and combines it with a shifted flag.
  * summary:
- *   Checks DAT_0003c44c for values 1 or 2 to set DAT_0003c377 to 3 or 5 respectively,
+ *   Checks DAT_0003c44c for ae_values 1 or 2 to set DAT_0003c377 to 3 or 5 respectively,
  *   otherwise 0. Copies DAT_0003c569 to DAT_0003c380 in the first two cases. Finally ORs
  *   DAT_0003c377 with DAT_0003c041 shifted left by 4 bits. No callees are invoked.
  * @end */
@@ -234,7 +234,7 @@ void __attribute__((noinline, noipa)) cc_compute_status_flag_bits(void)
  * summary:
  *   The function reads multiple flag bytes (DAT_0003c126, DAT_0003c127, DAT_0003c128,
  *   DAT_0003c101, DAT_0003c12d) and uses a nested if-else chain to set the lower 4 bits of
- *   DAT_0003c388 to values 0-8. It also sets bits 4, 5, and 6 of DAT_0003c388 based on bits
+ *   DAT_0003c388 to ae_values 0-8. It also sets bits 4, 5, and 6 of DAT_0003c388 based on bits
  *   4, 6, and 7 of DAT_0003c128, and conditionally sets bit 7. Finally, it stores a 3-bit
  *   value derived from DAT_0003c126 into DAT_0003c389. No external functions are called.
  * @end */

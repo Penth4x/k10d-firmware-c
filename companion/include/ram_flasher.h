@@ -7,7 +7,7 @@
  * data block stock copies to 0x3f308. Its image is kept in the emulator XROM until the companion code fits
  * the stock flash layout.
  *
- * companion/link.sh and scripts/companion_image.py read these three values from this file. */
+ * companion/link.sh and scripts/companion_image.py read these three ae_values from this file. */
 #ifndef RAM_FLASHER_H
 #define RAM_FLASHER_H
 #define FLASHER_RUN   0x0003EA00   /* run address: the entry FUN_000f8274 is linked first, at this address */

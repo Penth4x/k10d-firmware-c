@@ -4,11 +4,11 @@
  *   Updates the global value at DAT_0003c47e by adding or subtracting a lookup-table entry
  *   based on param_1, with clamping.
  * summary:
- *   The function branches on the sign of param_1. For negative values, it calls
+ *   The function branches on the sign of param_1. For negative ae_values, it calls
  *   clamp_value_by_flags_000c7ea4, adjusts the result by 1-4 based on the lower 3 bits,
  *   subtracts a value from a lookup table (DAT_000fa1e8/000fa1f1/000fa1f7) indexed by the
  *   absolute value of param_1, and stores the result in DAT_0003c47e with a minimum clamp
- *   of 0x1c. For positive values, it adds a similar offset to the current DAT_0003c47e,
+ *   of 0x1c. For positive ae_values, it adds a similar offset to the current DAT_0003c47e,
  *   adds a lookup table value, clamps against DAT_0003c578, and passes the result to
  *   clamp_value_by_flags_000c7e7e. The logic manages a signed offset value with direction-
  *   dependent adjustments and bounds checking.

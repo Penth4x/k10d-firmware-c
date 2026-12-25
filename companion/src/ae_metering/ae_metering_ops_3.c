@@ -60,7 +60,7 @@ void __attribute__((noinline, noipa)) ae_compute_signed_offset_value(void)
  *   of three calculation paths based on flags in DAT_0003c126 and DAT_0003c127. The
  *   calculations involve calling helper functions (ae_compute_shifted_byte_value,
  *   ae_compute_signed_offset_from_tables, ae_scale_table_value_by_mode,
- *   ae_compute_indexed_sized_value, ae_compute_signed_offset_from_table) and using values from
+ *   ae_compute_indexed_sized_value, ae_compute_signed_offset_from_table) and using ae_values from
  *   various DAT globals. The specific role of the destination memory and the helper
  *   functions is not determinable from the provided context.
  * @end */
@@ -343,13 +343,13 @@ uint __attribute__((noinline, noipa)) ae_scale_table_value_by_mode(int param_1)
 /* @k10d compute_indexed_sized_value @ 0x000c3264
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
- *   Selects four per-index byte values and two sub-function results based on two threshold
+ *   Selects four per-index byte ae_values and two sub-function results based on two threshold
  *   comparisons, then combines them into a single integer.
  * summary:
- *   The function indexes into six byte arrays at param_1, choosing which set of values and
+ *   The function indexes into six byte arrays at param_1, choosing which set of ae_values and
  *   which pair of helper functions (ae_compute_weighted_average/aa, ae_compute_divided_difference/f8,
  *   or ae_return_zero_stub/10) to use based on whether two of the bytes are less than
- *   param_2. It applies sign-extension-like corrections to the byte values and helper
+ *   param_2. It applies sign-extension-like corrections to the byte ae_values and helper
  *   results, calls divide_two_integers with a scaled sum and a constant of 0x10 (16), and
  *   returns a composite integer. The specific meaning of the indexed data and the helper
  *   functions is not determinable from the pseudocode alone.
@@ -411,10 +411,10 @@ int __attribute__((noinline, noipa)) ae_compute_indexed_sized_value(int param_1,
 /* @k10d compute_weighted_average_000c3374 @ 0x000c3374
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Computes the average of two values derived from param_1, one scaled by a lookup table
+ *   Computes the average of two ae_values derived from param_1, one scaled by a lookup table
  *   entry.
  * summary:
- *   Calls ae_compute_divided_difference and ae_negate_double_of_callee with param_1 to obtain two values. The
+ *   Calls ae_compute_divided_difference and ae_negate_double_of_callee with param_1 to obtain two ae_values. The
  *   first value is multiplied by a byte from the table at DAT_000f9d58 indexed by param_1,
  *   then passed to divide_two_integers with a shift amount of 0x10. The final result is the
  *   integer average of the scaled first value and the second value.
@@ -524,7 +524,7 @@ int __attribute__((noinline, noipa)) ae_compute_byte_difference(int param_1)
  *   comparison with a byte at DAT_000f9d88+param_1. It performs arithmetic on signed bytes
  *   from several adjacent table entries (DAT_000f9d88 through DAT_000f9dc8), calling
  *   divide_two_integers in one path. The result is a signed integer derived from these
- *   table values and the input parameters.
+ *   table ae_values and the input parameters.
  * @end */
 uint __attribute__((noinline, noipa)) ae_compute_signed_offset_from_table(int param_1,uint param_2)
 
@@ -744,14 +744,14 @@ void __attribute__((noinline, noipa)) ae_conditional_dispatch_and_adjust(uint32_
     }
   }
   else if ((BITS8(0x3c4de).b2 != 0)) {
-    dispatch_state_handler_000c599c();
+    ae_dispatch_state_handler();
     if (IO8(0x3c440) == '\a') {
       ae_adjust_clamped_value_and_notify();
     }
     if (((BITS8(0x3c127).b3 != 0)) && (IO8(0x3c565) <= IO8(0x3c576))) {
       IO16(0x3c57c) = ae_quantize_value_to_steps();
       IO16(0x3c562) = IO16(0x3c562) + IO16(0x3c57c);
-      dispatch_state_handler_000c599c();
+      ae_dispatch_state_handler();
       if (IO8(0x3c440) == '\a') {
         ae_adjust_clamped_value_and_notify();
       }
@@ -785,11 +785,11 @@ void __attribute__((noinline, noipa)) ae_set_flag_bits_in_dat(int param_1)
 /* @k10d dispatch_on_state_value_000c3740 @ 0x000c3740
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Clears two status bits in DAT_0003c581, calls FUN_000c3d86, then branches to one of ten
+ *   Clears two status bits in DAT_0003c581, calls ae_compute_and_update_status, then branches to one of ten
  *   handlers based on DAT_0003c440.
  * summary:
  *   The function first zeroes DAT_0003c58c and masks DAT_0003c581 with 0xfc (clearing the
- *   low two bits). It then invokes FUN_000c3d86 unconditionally. A switch statement on the
+ *   low two bits). It then invokes ae_compute_and_update_status unconditionally. A switch statement on the
  *   value of DAT_0003c440 (ranging from 0 to 0x11) selects one of ten distinct callee
  *   functions to execute. The specific roles of the callees and the meaning of the state
  *   variable are not determinable from the provided pseudocode.
@@ -799,7 +799,7 @@ void __attribute__((noinline, noipa)) ae_dispatch_on_state_value(void)
 {
   IO8(0x3c58c) = 0;
   IO8(0x3c581) = IO8(0x3c581) & 0xfc;
-  FUN_000c3d86();
+  ae_compute_and_update_status();
   switch(IO8(0x3c440)) {
   case 0:
   case 1:
@@ -807,16 +807,16 @@ void __attribute__((noinline, noipa)) ae_dispatch_on_state_value(void)
     ae_compute_and_store_offset_pair();
     break;
   case 2:
-    copy_or_compute_state_word();
+    ae_copy_or_compute_state_word();
     break;
   case 3:
-    compute_two_derived_values_000c39d0();
+    ae_compute_two_derived_values_a();
     break;
   case 4:
-    copy_two_globals_conditionally();
+    ae_copy_two_globals_conditionally();
     break;
   case 5:
-    compute_two_derived_values_000c3a0e();
+    ae_compute_two_derived_values_b();
     break;
   case 7:
     ae_update_pair_from_flagged_source();
@@ -832,7 +832,7 @@ void __attribute__((noinline, noipa)) ae_dispatch_on_state_value(void)
   case 0xe:
   case 0xf:
   case 0x10:
-    update_dat_0003c564();
+    ae_update_dat();
     break;
   case 0x11:
     ae_set_flag_from_two_bit_conditions();
@@ -843,10 +843,10 @@ void __attribute__((noinline, noipa)) ae_dispatch_on_state_value(void)
 /* @k10d branch_on_flag_bit0 @ 0x000c3792
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * purpose:
- *   Checks bit 0 of DAT_0003c4de and either calls update_pair_from_flagged_source or writes
+ *   Checks bit 0 of DAT_0003c4de and either calls ae_update_pair_from_flagged_source_b or writes
  *   two bytes to DAT_0003c564/565.
  * summary:
- *   Reads the low bit of DAT_0003c4de. If clear, invokes update_pair_from_flagged_source.
+ *   Reads the low bit of DAT_0003c4de. If clear, invokes ae_update_pair_from_flagged_source_b.
  *   If set, stores 0x74 into DAT_0003c564 and copies DAT_0003c480 into DAT_0003c565. No
  *   other side effects are visible.
  * @end */
@@ -854,7 +854,7 @@ void __attribute__((noinline, noipa)) ae_branch_on_flag_bit0(void)
 
 {
   if ((BITS8(0x3c4de).b0 == 0)) {
-    update_pair_from_flagged_source();
+    ae_update_pair_from_flagged_source_b();
   }
   else {
     IO8(0x3c564) = 0x74;
@@ -866,12 +866,12 @@ void __attribute__((noinline, noipa)) ae_branch_on_flag_bit0(void)
 /* @k10d set_flag_from_two_bit_conditions @ 0x000c37b8
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Sets DAT_0003c564 to 0x80, 0x74, or calls select_and_store_value_000c3b8e based on bits
+ *   Sets DAT_0003c564 to 0x80, 0x74, or calls ae_select_and_store_value based on bits
  *   of DAT_0003c4de and DAT_0003c4df.
  * summary:
  *   Checks bit 0 of DAT_0003c4de and bit 3 of DAT_0003c4df. If bit 0 of DAT_0003c4de is
  *   set, writes 0x74 to DAT_0003c564. If bit 0 is clear and bit 3 of DAT_0003c4df is clear,
- *   calls select_and_store_value_000c3b8e. If bit 0 is clear and bit 3 of DAT_0003c4df is
+ *   calls ae_select_and_store_value. If bit 0 is clear and bit 3 of DAT_0003c4df is
  *   set, writes 0x80 to DAT_0003c564. The role of the DAT globals and the callee is not
  *   determinable from the provided information.
  * @end */
@@ -880,7 +880,7 @@ void __attribute__((noinline, noipa)) ae_set_flag_from_two_bit_conditions(void)
 {
   if ((BITS8(0x3c4de).b0 == 0)) {
     if ((BITS8(0x3c4df).b3 == 0)) {
-      select_and_store_value_000c3b8e();
+      ae_select_and_store_value();
     }
     else {
       IO8(0x3c564) = 0x80;
@@ -898,7 +898,7 @@ void __attribute__((noinline, noipa)) ae_set_flag_from_two_bit_conditions(void)
 void __attribute__((noinline, noipa)) ae_update_pair_from_flagged_source(void)
 
 {
-  update_pair_from_flagged_source();
+  ae_update_pair_from_flagged_source_b();
   return;
 }
 
@@ -985,7 +985,7 @@ void __attribute__((noinline, noipa)) ae_compute_and_store_offset_pair(void)
     }
   }
   else {
-    IO8(0x3c565) = compute_and_check_range();
+    IO8(0x3c565) = ae_compute_and_check_range();
     IO8(0x3c564) = clamp_value_and_set_flags_000c6682(IO8(0x3c565),IO8(0x3c570),IO8(0x3c571));
     if (((IO8(0x3c127) & 8) == 0) && (((IO8(0x3c127) & 4) == 0 || ((BITS8(0x3c589).b5 == 0))))) {
       IO8(0x3c564) = IO8(0x3c571);

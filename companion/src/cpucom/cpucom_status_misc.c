@@ -629,7 +629,7 @@ void __attribute__((noinline, noipa)) cc_write_big_endian_short_pair(uint32_t pa
  *   Executes a 1000-iteration loop followed by a 512-iteration loop, calling a fixed
  *   sequence of helper functions in each pass.
  * summary:
- *   The function first calls set_bit_1_and_5_in_three_flags and captures three values from
+ *   The function first calls set_bit_1_and_5_in_three_flags and captures three ae_values from
  *   read_short_from_table_000f2178, read_short_from_table_000f2186, and
  *   read_short_from_table_000f2194. It then runs a loop 1000 times, calling FUN_000d5642,
  *   compute_position_deltas, afs_step_toward_target_values(with different arguments on the
@@ -1006,7 +1006,7 @@ void __attribute__((noinline, noipa)) cc_afs_step_position_io_read(void)
  *   compute_position_deltas, and alternating step_3d_offset_by_table calls based on a local
  *   flag. It then waits in a while loop on DAT_00000001 bit 0, calling a sequence of
  *   functions including store_shifted_params_to_globals with parameters from
- *   _DAT_0003c810/12. Finally, it restores the saved global values and calls
+ *   _DAT_0003c810/12. Finally, it restores the saved global ae_values and calls
  *   dispatch_three_subcalls.
  * @end */
 void __attribute__((noinline, noipa)) cc_run_timed_flag_toggle_sequence(void)

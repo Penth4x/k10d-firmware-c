@@ -63,13 +63,13 @@ void __attribute__((noinline, noipa)) afs_update_bitmask_from_params(uint32_t pa
 /* @k10d compute_position_deltas @ 0x000dd68c
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
- *   Reads 16-bit position values, applies scaling and sign corrections, and stores the
- *   resulting deltas relative to reference values.
+ *   Reads 16-bit position ae_values, applies scaling and sign corrections, and stores the
+ *   resulting deltas relative to reference ae_values.
  * summary:
  *   The function polls status bits in DAT_00000079 and DAT_00000085 to synchronize with a
- *   hardware state change. It reads 16-bit values from DAT_0000008a-0x90, optionally
- *   scaling them via unsigned_divide. It then calculates differences between current values
- *   and reference values stored in DAT_0003f370-0x7c, applying sign flips based on flags in
+ *   hardware state change. It reads 16-bit ae_values from DAT_0000008a-0x90, optionally
+ *   scaling them via unsigned_divide. It then calculates differences between current ae_values
+ *   and reference ae_values stored in DAT_0003f370-0x7c, applying sign flips based on flags in
  *   DAT_0003f363. Finally, it applies a linear transformation using coefficients in
  *   DAT_0003f374 and DAT_0003f376 to the first two deltas before returning.
  * @end */
@@ -589,7 +589,7 @@ void __attribute__((noinline, noipa)) afs_update_bitmask_and_notify_2(void)
  *   Executes four sequential timed loops that toggle a state flag and issue movement
  *   commands with alternating directions.
  * summary:
- *   The function reads two signed 16-bit values from DAT_0003c816 and DAT_0003c818 to
+ *   The function reads two signed 16-bit ae_values from DAT_0003c816 and DAT_0003c818 to
  *   determine a direction flag (uVar4). It then performs four sequential loops (65, 50, 50,
  *   and 50 iterations) that call FUN_000d5642, compute_position_deltas,
  *   step_3d_offset_by_table, and clamp_and_flag_range_limits. The second, third, and fourth
@@ -993,7 +993,7 @@ void __attribute__((noinline, noipa)) afs_update_status_flags_and_counters(int p
  *   unnamed helpers. It modifies several global flag variables (DAT_0003c804, DAT_0003f55e,
  *   DAT_0003c07e) based on bit tests. Depending on the value of DAT_0003c8c8, it either
  *   calls update_status_flags_and_counters_000de274 or sets DAT_0003c800 to one of three
- *   values (0x42, 0x22, 0x82) and calls dispatch_state_machine_000de49c. Finally, it clears
+ *   ae_values (0x42, 0x22, 0x82) and calls dispatch_state_machine_000de49c. Finally, it clears
  *   several other global variables.
  * @end */
 void __attribute__((noinline, noipa)) afs_update_global_state_flags(int param_1)
@@ -1197,12 +1197,12 @@ void __attribute__((noinline, noipa)) afs_dispatch_state_machine(void)
 /* @k10d store_three_short_values @ 0x000df02e
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Saves three 16-bit values from a parameter-derived buffer into global variables.
+ *   Saves three 16-bit ae_values from a parameter-derived buffer into global variables.
  * summary:
  *   The function takes a parameter, doubles it, and uses it as a base address to read three
- *   16-bit values at offsets 0x3d000, 0x3d400, and 0x3d800. Each value is left-shifted by 8
+ *   16-bit ae_values at offsets 0x3d000, 0x3d400, and 0x3d800. Each value is left-shifted by 8
  *   bits and stored into the global variables _DAT_0003c830, _DAT_0003c834, and
- *   _DAT_0003c880 respectively. The original 16-bit values are also written back to the
+ *   _DAT_0003c880 respectively. The original 16-bit ae_values are also written back to the
  *   same buffer locations from the constants _DAT_0003c814, _DAT_0003c816, and
  *   _DAT_0003c818.
  * @end */
@@ -1227,7 +1227,7 @@ void __attribute__((noinline, noipa)) afs_store_three_short_values(int param_1)
  *   fixed offsets.
  * summary:
  *   The function takes a pointer in param_1, doubles it to get a byte address, and stores
- *   three 16-bit values (_DAT_0003c81a, _DAT_0003c81c, _DAT_0003c81e) at offsets 0x3dc00,
+ *   three 16-bit ae_values (_DAT_0003c81a, _DAT_0003c81c, _DAT_0003c81e) at offsets 0x3dc00,
  *   0x3e000, and 0x3e400 relative to that base. There are no callees, and the role of the
  *   target buffer or the constants is not determinable from the pseudocode alone.
  * @end */
@@ -1299,7 +1299,7 @@ int __attribute__((noinline, noipa)) afs_read_short_from_table_2(int param_1)
  *   0x3d400, and 0x3d800.
  * summary:
  *   The function takes a base pointer (param_1), doubles it, and writes three specific
- *   16-bit values (_DAT_0003c814, _DAT_0003c816, _DAT_0003c818) to fixed offsets within the
+ *   16-bit ae_values (_DAT_0003c814, _DAT_0003c816, _DAT_0003c818) to fixed offsets within the
  *   resulting address space. No other operations or side effects are visible.
  * @end */
 void __attribute__((noinline, noipa)) afs_write_three_words_to_buffer(int param_1)

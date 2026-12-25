@@ -18,7 +18,7 @@
  *   The function calculates the difference between bRam000000b6 and DAT_0003c04e, and
  *   between DAT_000000b5 and DAT_0003c04f, storing the results divided by 2 into
  *   DAT_0003c043 and DAT_0003c044. If either delta is non-zero, it sets bit 5 (0x20) in
- *   DAT_0003c021. It then conditionally updates the baseline values (DAT_0003c04e and
+ *   DAT_0003c021. It then conditionally updates the baseline ae_values (DAT_0003c04e and
  *   DAT_0003c04f) based on the LSB of the source counters and specific bits in
  *   DAT_00000003, potentially resetting associated control bytes (DAT_000000b5/b7 and
  *   DAT_000000b9/bb).
@@ -78,9 +78,9 @@ void update_two_counter_deltas(void)
 /* @k10d clamp_two_byte_counters @ 0x000e619e
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Clamps two byte-sized state variables to be within one unit of two RAM input values.
+ *   Clamps two byte-sized state variables to be within one unit of two RAM input ae_values.
  * summary:
- *   The function reads two byte values from RAM (cRam000000b6 and _DAT_000000b2) and
+ *   The function reads two byte ae_values from RAM (cRam000000b6 and _DAT_000000b2) and
  *   compares them against two stored byte variables (DAT_0003c04e and DAT_0003c04f). It
  *   updates each stored variable to match the input value if the difference exceeds one
  *   unit in either direction. No callees are invoked, and the function only performs local
@@ -768,7 +768,7 @@ uint32_t pa_set_f6_b7(void)
  *   DAT_0003c038 accordingly.
  * summary:
  *   The function checks multiple bit flags in DAT_0003c000, DAT_0003c410, and other
- *   DAT_0003cxxx globals, along with return values from check_two_flag_conditions_000e6c7e
+ *   DAT_0003cxxx globals, along with return ae_values from check_two_flag_conditions_000e6c7e
  *   and check_three_flag_conditions. If the combined condition is true, it returns 1 and
  *   conditionally sets bit 1 (if DAT_0003c000 bit 2 is set) or bit 0 (if DAT_0003c000 bit 1
  *   is clear or DAT_0003c410 bit 2 is clear) in DAT_0003c038. It also clears bit 1 of
@@ -886,7 +886,7 @@ void pa_set_3c000_b1(void)
       pa_set_3c022_b2();
       lens_call_four_helpers_seq1();
       afs_dispatch_status_and_write_nibbles();
-      process_camera_state_flags_000c4a56();
+      ae_process_camera_state_flags();
       afs_dispatch_mode_transition_sequence();
       if ((BITS8(0x3f504).b2 != 0)) {
         poll_keypad_until_release();

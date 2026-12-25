@@ -40,7 +40,7 @@ void __attribute__((noinline, noipa)) cc_set_bit2_if_param_is_0x50(int param_1)
  *   Takes a single integer parameter and dispatches to one of several handler functions
  *   based on its value (0x60-0x68, 99, 100). In every case, it calls FUN_000d5b38 with the
  *   same code value after the specific handler. For code 100, it also clears bit 1 of
- *   DAT_0003f3f2 and calls copy_two_byte_value. The function returns 0.
+ *   DAT_0003f3f2 and calls ae_copy_two_byte_value. The function returns 0.
  * @end */
 uint32_t __attribute__((noinline, noipa)) cc_dispatch_event_by_code(uint32_t param_1)
 
@@ -65,7 +65,7 @@ uint32_t __attribute__((noinline, noipa)) cc_dispatch_event_by_code(uint32_t par
   case 100:
     initialize_buffer_pair();
     BITS8(0x3f3f2).b1 = 0;
-    copy_two_byte_value();
+    ae_copy_two_byte_value();
     cc_init_globals_and_dispatch_event(100);
     break;
   case 0x65:
@@ -480,7 +480,7 @@ void __attribute__((noinline, noipa)) cc_dispatch_pending_event_flags(void)
       cc_toggle_bit_and_dispatch_a();
       initialize_buffer_pair();
       BITS8(0x3f3f2).b1 = 0;
-      copy_two_byte_value();
+      ae_copy_two_byte_value();
     }
   }
   return;
@@ -640,7 +640,7 @@ void __attribute__((noinline, noipa)) cc_wait_and_copy_byte_to_dat(uint8_t param
  *   The function iterates through bits 0-7 of DAT_0003c33b and DAT_0003c33a. For each set
  *   bit, it clears the bit in the register and invokes a corresponding callee function
  *   (e.g., FUN_000d6396 for bit 0 of the first register). Some branches also update state
- *   variables like _DAT_0003c2ca or manipulate stack values before calling the handler. The
+ *   variables like _DAT_0003c2ca or manipulate stack ae_values before calling the handler. The
  *   pattern is consistent with a software interrupt or event queue dispatcher.
  * @end */
 void __attribute__((noinline, noipa)) cc_dispatch_pending_event_flags_1(void)
@@ -696,12 +696,12 @@ void __attribute__((noinline, noipa)) cc_dispatch_pending_event_flags_1(void)
   if ((IO8(0x3c33b) & 0x40) != 0) {
     IO8(0x3c33b) = IO8(0x3c33b) & 0xbf;
     afs_dispatch_status_and_write_nibbles();
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     cc_call_subroutine_with_ten();
     afs_dispatch_mode_transition_sequence();
     cc_call_subroutine_with_ten();
     afs_dispatch_status_and_write_nibbles();
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     cc_call_subroutine_with_ten();
     afs_dispatch_mode_transition_sequence();
     cc_toggle_bit_and_dispatch_az();
@@ -740,7 +740,7 @@ void __attribute__((noinline, noipa)) cc_dispatch_pending_event_flags_1(void)
   if ((IO8(0x3c33a) & 0x10) != 0) {
     IO8(0x3c33a) = IO8(0x3c33a) & 0xef;
     lens_set_6_b6_1();
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     IO16(0x3c2ca) = *(ushort *)((uint)IO8(0x3c40f) * 4 + 0x3c500);
     IO16(0x3c2cc) = *(undefined2 *)(((uint)IO8(0x3c40f) * 2 + 1) * 2 + 0x3c500);
     cc_toggle_bit_and_dispatch_be();
@@ -798,7 +798,7 @@ void __attribute__((noinline, noipa)) cc_read_status_and_dispatch_mode(void)
   IO8(0x3c48a) = 0x40;
   IO8(0x3c483) = 0x18;
   IO8(0x3f324) = 3;
-  process_camera_state_flags_000c4a56();
+  ae_process_camera_state_flags();
   call_e31d6_with_0x1b_and_low_nibble();
   IO16(0x3c010) = IO16(0x3c56c) & 0x3ff;
   call_e30ec_with_e_and_dat_3c010();
@@ -877,7 +877,7 @@ void __attribute__((noinline, noipa)) cc_branch_on_flag_and_call_two_routines(vo
  *   Checks the global DAT_0003c3ed. If it is 1, calls
  *   pa_read_3c008(1); if 2, calls
  *   pa_read_3c008(2); otherwise calls
- *   pa_read_3c008(0). The specific meaning of the state values and
+ *   pa_read_3c008(0). The specific meaning of the state ae_values and
  *   the handler's role are unknown.
  * @end */
 void __attribute__((noinline, noipa)) cc_dispatch_state_to_handler(void)
@@ -905,7 +905,7 @@ void __attribute__((noinline, noipa)) cc_dispatch_state_to_handler(void)
  *   The function first calls call_subroutine_with_arg_9 unconditionally. It then reads the
  *   byte at DAT_0003c3ee and dispatches to different callees based on its value: 0 calls
  *   two functions, 1 calls one, 2 sets a bit in DAT_0003c00a and calls
- *   write_byte_to_ram_and_call_two_routines, 3 calls another, and values 10-21 call
+ *   write_byte_to_ram_and_call_two_routines, 3 calls another, and ae_values 10-21 call
  *   update_value_if_flags_set, set a bit in DAT_0003c023, and call forward_byte_with_flag
  *   with a value from a table. No verified names are available for the callees or the state
  *   variable, so the specific subsystem is unknown.
@@ -1028,7 +1028,7 @@ void __attribute__((noinline, noipa)) cc_empty_stub(void)
  *   Switches on DAT_0003c3f4 to call one of several unverified functions and toggle bits in
  *   nearby globals.
  * summary:
- *   The function reads DAT_0003c3f4 and branches on values 0,1,4,5,6,7,8,9. Each case calls
+ *   The function reads DAT_0003c3f4 and branches on ae_values 0,1,4,5,6,7,8,9. Each case calls
  *   an unverified callee (e.g. run_timed_polling_loop, wait_for_status_flag) and often sets
  *   then clears a bit in a nearby global (DAT_0003c214, DAT_0003c1ed, DAT_0003c1ea) or
  *   clears bit 0 of DAT_00000002. No callee names are verified, so the subsystem is
@@ -1131,7 +1131,7 @@ void __attribute__((noinline, noipa)) cc_dispatch_on_state_index(void)
  * summary:
  *   The function inspects DAT_0003c3f7. If it is 0, it clears the low two bits of
  *   DAT_00000002 and calls clear_bit_3_of_global_a. If 1 or 2, it sets bit 0 or bit 1 of
- *   DAT_00000002 respectively. If 3, it calls set_bit5_in_global_flag. No other values are
+ *   DAT_00000002 respectively. If 3, it calls set_bit5_in_global_flag. No other ae_values are
  *   handled.
  * @end */
 void __attribute__((noinline, noipa)) cc_dispatch_on_byte_flag_1(void)
@@ -1208,7 +1208,7 @@ void __attribute__((noinline, noipa)) cc_dispatch_on_byte_flag_2(void)
 /* @k10d unpack_and_write_byte_pairs @ 0x000d784c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Decodes 16-bit packed values into separate high/low byte arrays and writes them to
+ *   Decodes 16-bit packed ae_values into separate high/low byte arrays and writes them to
  *   memory via a helper.
  * summary:
  *   The function branches on a flag (DAT_0003c3f9) to select one of two source/destination
@@ -1338,7 +1338,7 @@ void __attribute__((noinline, noipa)) cc_unpack_and_write_byte_pairs(void)
  *   sub-functions for each state.
  * summary:
  *   The function acts as a central dispatcher, checking the state variable DAT_0003c084
- *   (values 0, 1, 2, -0x80) to determine which set of operations to perform. For states 0,
+ *   (ae_values 0, 1, 2, -0x80) to determine which set of operations to perform. For states 0,
  *   1, and 2, it calls various initialization or update functions (e.g.,
  *   clear_flag_bit1_in_global, clear_bit7_and_call_helper) and concludes with FUN_000d62b6.
  *   For state -0x80, it enters a loop that repeatedly calls update_low_address_byte_state,
@@ -1461,7 +1461,7 @@ void __attribute__((noinline, noipa)) cc_dispatch_mode_state_machine(void)
 /* @k10d write_32_shorts_via_mmio @ 0x000d7e60
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Writes 32 short values into a buffer at param_1 by reading them from MMIO registers in
+ *   Writes 32 short ae_values into a buffer at param_1 by reading them from MMIO registers in
  *   a 4x8 loop.
  * summary:
  *   The function iterates 4 times over an outer loop and 8 times over an inner loop. In
@@ -1539,13 +1539,13 @@ void __attribute__((noinline, noipa)) cc_write_32_shorts_via_mmio(int param_1)
 /* @k10d poll_and_average_status_bytes @ 0x000d7f5c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Polls status registers 32 times, stores byte pairs, and writes 16 averaged values to
+ *   Polls status registers 32 times, stores byte pairs, and writes 16 averaged ae_values to
  *   memory.
  * summary:
  *   The function iterates 4 times, reading 8 samples per iteration by polling bit 6 of
  *   DAT_00000079 and _DAT_00000082. It stores the low and high bytes of these registers
  *   into a local buffer indexed by a lookup table. After collecting all samples, it sums
- *   the values for each of 16 columns and stores the averaged results ((sum + 4) >> 3) to
+ *   the ae_values for each of 16 columns and stores the averaged results ((sum + 4) >> 3) to
  *   memory at 0x3c500. The function calls busy_wait_on_mode_flag with arguments 2 and 7,
  *   likely to configure the hardware for reading.
  * @end */

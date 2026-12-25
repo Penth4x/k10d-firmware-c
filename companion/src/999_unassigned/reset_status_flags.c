@@ -7,7 +7,7 @@
  *   The function zeroes out a sequence of bytes starting at DAT_0003c370, preserving only
  *   bits 3 and 4 of DAT_0003c37d. It calls a series of unknown helper functions
  *   (compute_state_from_mode_index through cc_update_two_flag_bits). It then updates
- *   DAT_0003c373 and DAT_0003c37d based on the values of DAT_0003c037, DAT_0003c464,
+ *   DAT_0003c373 and DAT_0003c37d based on the ae_values of DAT_0003c037, DAT_0003c464,
  *   DAT_0003c467, DAT_0003c07e, DAT_0003c4d7, and DAT_0003c4a3. The specific meaning of
  *   these flags and the helper functions is not determinable from the provided context.
  * @end */

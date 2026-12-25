@@ -48,7 +48,7 @@ uint __attribute__((noinline, noipa)) ae_compute_adjusted_offset(int param_1,int
  * summary:
  *   The function checks multiple bit flags in DAT_0003c126 and DAT_0003c127 to determine a
  *   code path. It uses indices from DAT_0003c12b and DAT_0003c12a to access lookup tables
- *   at 0x000f9230, 0x000f9130, and 0x000f911f. Depending on the values found, it calls
+ *   at 0x000f9230, 0x000f9130, and 0x000f911f. Depending on the ae_values found, it calls
  *   ae_map_index_to_byte_pair or ae_interpolate_table_values to obtain a result, or performs a bit-shift
  *   calculation on DAT_0003c3a4. The final result is stored in DAT_0003c594 and returned.
  * @end */
@@ -158,7 +158,7 @@ uint __attribute__((noinline, noipa)) ae_interpolate_table_values(int param_1)
  *   It uses a series of switch statements to map the global value to a small integer (0-15)
  *   based on the index. It then calculates an offset (index * 16) and reads two bytes from
  *   a global array (_DAT_0003c592) at positions offset+0xf9f7a and offset+0xf9fca. Finally,
- *   it calls ae_clamp_offset_with_alignment with the base address and these two byte values.
+ *   it calls ae_clamp_offset_with_alignment with the base address and these two byte ae_values.
  * @end */
 uint32_t __attribute__((noinline, noipa)) ae_map_index_to_byte_pair(int param_1)
 
@@ -481,7 +481,7 @@ void __attribute__((noinline, noipa)) ae_update_flag_based_on_state(void)
  *   arithmetic on DAT_0003c560/0x561/0x565.
  * summary:
  *   The function branches on DAT_0003c129 bit 0. In the zero case it checks combinations of
- *   DAT_0003c440 (values 2,4,8,7) against DAT_0003c480 and DAT_0003c565 relative to
+ *   DAT_0003c440 (ae_values 2,4,8,7) against DAT_0003c480 and DAT_0003c565 relative to
  *   DAT_0003c576, often zeroing DAT_0003c579. Otherwise it computes iVar1 from
  *   DAT_0003f323, DAT_0003c565, DAT_0003c560, and DAT_0003c561, clamps a derived uVar2
  *   using DAT_000f9dde, and stores the sum as a char into DAT_0003c579. In the non-zero
@@ -631,7 +631,7 @@ void __attribute__((noinline, noipa)) ae_assemble_and_dispatch_status(void)
 
 {
   ae_assemble_status_word();
-  dispatch_on_flag_and_index();
+  ae_dispatch_on_flag_and_index();
   return;
 }
 
@@ -642,7 +642,7 @@ void __attribute__((noinline, noipa)) ae_assemble_status_and_set_flags(void)
 
 {
   ae_assemble_status_word();
-  set_two_flag_bits_if_enabled();
+  ae_set_two_flag_bits_if_enabled();
   return;
 }
 
@@ -690,7 +690,7 @@ void __attribute__((noinline, noipa)) ae_assemble_status_word(void)
  * summary:
  *   The function initializes a return value from DAT_0003c182. If specific bits in
  *   DAT_0003c127 and DAT_0003c126 are set, it calls ae_compute_signed_fixed_point_value and
- *   maps the result to one of seven discrete values (0x20 to 0xe0) using a series of
+ *   maps the result to one of seven discrete ae_values (0x20 to 0xe0) using a series of
  *   threshold checks. It then ORs in a shifted value from DAT_0003c565 if that global is
  *   non-zero, and returns the result masked to 8 bits.
  * @end */
@@ -851,7 +851,7 @@ uint32_t __attribute__((noinline, noipa)) ae_map_status_bits_to_code(void)
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * purpose:
  *   Computes a delta based on a mode selector, adds it to a clamped offset variable, and
- *   derives three related values.
+ *   derives three related ae_values.
  * summary:
  *   The function checks several status flags and a mode selector (DAT_0003c440). If
  *   conditions are met, it calls ae_compute_and_write_scaled_value to get a value, adjusts it,
@@ -859,7 +859,7 @@ uint32_t __attribute__((noinline, noipa)) ae_map_status_bits_to_code(void)
  *   (clamped between DAT_0003c3ad and DAT_0003c3ae) and derives DAT_0003c568, DAT_0003c56a,
  *   and DAT_0003c56b from this new offset. Finally, it clears a bit in DAT_0003c580 and
  *   calls three other functions (ae_clear_flag_and_conditional_call, ae_compute_buffer_status_value,
- *   dispatch_state_handler_000c599c).
+ *   ae_dispatch_state_handler).
  * @end */
 void __attribute__((noinline, noipa)) ae_adjust_clamped_offset_value(void)
 
@@ -933,7 +933,7 @@ void __attribute__((noinline, noipa)) ae_adjust_clamped_offset_value(void)
       IO8(0x3c580) = IO8(0x3c580) & 0xf3;
       ae_clear_flag_and_conditional_call();
       ae_compute_buffer_status_value();
-      dispatch_state_handler_000c599c();
+      ae_dispatch_state_handler();
     }
   }
   return;
@@ -999,8 +999,8 @@ void __attribute__((noinline, noipa)) ae_compute_clamped_offset_and_update_regis
  *   ae_clamp_offset_to_range to get a value, computes a signed offset relative to 0x40, and
  *   clamps it against DAT_0003c3ad. It then updates DAT_0003c566 with this offset, clamping
  *   it between DAT_0003c3ad and DAT_0003c3ae, setting bits 2 or 3 in DAT_0003c581 if limits
- *   are hit. Finally, it updates several derived values (DAT_0003c568, 0x56a, 0x56b) and
- *   calls ae_compute_buffer_status_value and dispatch_state_handler_000c599c.
+ *   are hit. Finally, it updates several derived ae_values (DAT_0003c568, 0x56a, 0x56b) and
+ *   calls ae_compute_buffer_status_value and ae_dispatch_state_handler.
  * @end */
 void __attribute__((noinline, noipa)) ae_adjust_clamped_value_and_notify(void)
 
@@ -1046,14 +1046,14 @@ void __attribute__((noinline, noipa)) ae_adjust_clamped_value_and_notify(void)
         }
         IO8(0x3c580) = IO8(0x3c580) & 0xf3;
         ae_compute_buffer_status_value();
-        dispatch_state_handler_000c599c();
+        ae_dispatch_state_handler();
       }
     }
     else {
       IO8(0x3c566) = IO8(0x3c57f);
       IO8(0x3c580) = IO8(0x3c580) & 0xf3;
       ae_compute_buffer_status_value();
-      dispatch_state_handler_000c599c();
+      ae_dispatch_state_handler();
     }
   }
   return;
@@ -1068,7 +1068,7 @@ void __attribute__((noinline, noipa)) ae_adjust_clamped_value_and_notify(void)
  *   The function checks a bit in DAT_0003c129 and a bit in DAT_0003c581. If conditions are
  *   met, it calculates a difference between DAT_0003c564 and DAT_0003c565, clamps it
  *   against limits in DAT_0003c3ad and DAT_0003c3ae, and stores the result in DAT_0003c566.
- *   It then computes three related values (DAT_0003c568, DAT_0003c56a, DAT_0003c56b) based
+ *   It then computes three related ae_values (DAT_0003c568, DAT_0003c56a, DAT_0003c56b) based
  *   on DAT_0003c566 and other globals, clearing bits 4 and 5 in DAT_0003c580 and
  *   DAT_0003c581 before calling ae_compute_buffer_status_value and ae_dispatch_on_state_value.
  * @end */
@@ -1160,9 +1160,9 @@ int __attribute__((noinline, noipa)) ae_clamp_offset_to_range(int param_1,int pa
  * purpose:
  *   Clamps input to 0-255 and applies a piecewise linear scaling transformation.
  * summary:
- *   The function takes an unsigned integer, clamps negative values to 0 and values >= 0x3f9
- *   to 0xff. For values in [0x80, 0x3f9), it performs a right shift by 3, left shift by 1,
- *   and OR with 1, then masks to 8 bits. For values in [0, 0x80), it left shifts by 1 and
+ *   The function takes an unsigned integer, clamps negative ae_values to 0 and ae_values >= 0x3f9
+ *   to 0xff. For ae_values in [0x80, 0x3f9), it performs a right shift by 3, left shift by 1,
+ *   and OR with 1, then masks to 8 bits. For ae_values in [0, 0x80), it left shifts by 1 and
  *   masks to 8 bits. No callees are invoked.
  * @end */
 uint __attribute__((noinline, noipa)) ae_clamp_and_scale_byte(uint param_1)
@@ -1243,13 +1243,13 @@ int __attribute__((noinline, noipa)) ae_multiply_two_integers(int param_1,int pa
 /* @k10d compute_flagged_offset_values @ 0x000c2a06
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
- *   Computes integer offsets and character values from configuration bytes and stores them
+ *   Computes integer offsets and character ae_values from configuration bytes and stores them
  *   in global variables.
  * summary:
  *   The function reads multiple bytes from the 0x0003c1xx range and performs arithmetic to
- *   derive values stored in globals 0x0003f580-0x0003f588 and 0x0003c575-0x0003c577. It
+ *   derive ae_values stored in globals 0x0003f580-0x0003f588 and 0x0003c575-0x0003c577. It
  *   conditionally calls ae_set_flag_from_state_byte and ae_compute_char_from_flag_bits based on
- *   bits in DAT_0003c126 and DAT_0003c127. The specific meaning of the computed values is
+ *   bits in DAT_0003c126 and DAT_0003c127. The specific meaning of the computed ae_values is
  *   not determinable from the pseudocode alone.
  * @end */
 void __attribute__((noinline, noipa)) ae_compute_flagged_offset_values(void)

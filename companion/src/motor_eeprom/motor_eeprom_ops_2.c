@@ -291,7 +291,7 @@ byte advance_seven_state_counter(void)
  * summary:
  *   The function splits the 16-bit input into high and low bytes using FUN_000e9fd2. It
  *   iterates twice, calling check_and_run_two_routines with alternating 0x5aa5 and 0xffff
- *   values, and compares the result of FUN_000e9fd2 against the expected byte. If a
+ *   ae_values, and compares the result of FUN_000e9fd2 against the expected byte. If a
  *   mismatch is found, it returns 1; otherwise, it returns 0. The final call to
  *   check_and_run_two_routines restores the original high byte value.
  * @end */

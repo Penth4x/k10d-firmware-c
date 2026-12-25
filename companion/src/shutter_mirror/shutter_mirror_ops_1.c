@@ -600,7 +600,7 @@ void __attribute__((noinline, noipa)) sm_dispatch_state_machine_1(void)
  *   Processes a state change request based on the input parameter and updates internal
  *   status flags.
  * summary:
- *   The function branches on param_1 to handle specific state transitions (values 8, 9,
+ *   The function branches on param_1 to handle specific state transitions (ae_values 8, 9,
  *   0xa, 0xb). It modifies global status flags at DAT_0003ce06 and DAT_0003ce08, calls
  *   various initialization or update routines (e.g., compute_and_dispatch_adjusted_value,
  *   check_and_clear_state_flags_000ce88c), and finally calls
@@ -756,7 +756,7 @@ void __attribute__((noinline, noipa)) sm_dispatch_state_transition_1(void)
 /* @k10d update_status_flag_bits_000cba34 @ 0x000cba34
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Sets specific bits in DAT_0003ce06 based on the return values of helper functions and
+ *   Sets specific bits in DAT_0003ce06 based on the return ae_values of helper functions and
  *   other flag states.
  * summary:
  *   The function checks a gate flag in DAT_0003cb80. If set, it calls
@@ -966,7 +966,7 @@ int __attribute__((noinline, noipa)) sm_process_state_machine_event(void)
  *   (check_and_set_flag_bit2_000cbd12, FUN_000cbd90, etc.) based on the value of param_1.
  *   It updates param_1 with the return value of the handler to determine the next state,
  *   continuing until the state becomes 0. It also performs specific side effects in certain
- *   states, such as setting bits in DAT_0003ce06 and storing values in DAT_0003ce10.
+ *   states, such as setting bits in DAT_0003ce06 and storing ae_values in DAT_0003ce10.
  * @end */
 uint32_t __attribute__((noinline, noipa)) sm_dispatch_state_machine_2(int param_1)
 
@@ -1125,7 +1125,7 @@ uint32_t __attribute__((noinline, noipa)) sm_dispatch_state_transition_2(void)
  *   it checks bit 2 of DAT_0003ce03 and bit 2 of DAT_0000005f to potentially invoke
  *   clear_bit1_of_dat_0003ce01. Finally, it calls poll_event_and_dispatch_000cbe84(1, 0);
  *   if that call returns non-zero, the function returns 0, otherwise it returns one of the
- *   intermediate values (9, 5, or 7).
+ *   intermediate ae_values (9, 5, or 7).
  * @end */
 uint32_t __attribute__((noinline, noipa)) sm_evaluate_state_flags_and_dispatch(void)
 

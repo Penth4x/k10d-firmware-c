@@ -87,7 +87,7 @@ void lens_read_bytes_ready_wait(volatile uint8_t *param_1,short param_2)
  *   The function checks the lower two bits of DAT_00000484 to conditionally call
  *   busy_wait_on_mode_flag and set _DAT_00000064 to either 0x7f or 7. It unconditionally
  *   calls set_two_byte_state_pair_000d5828, lens_wait_for_flag_and_store_byte, and
- *   poll_status_flag_and_set_ready, and writes specific values to globals like
+ *   poll_status_flag_and_set_ready, and writes specific ae_values to globals like
  *   DAT_00000063, DAT_00000062, DAT_00000060, DAT_00000420, and DAT_00000067. It also
  *   clears bit 3 of bRam00000000 and conditionally increments DAT_0003c122 before calling
  *   lens_reset_state_block.
@@ -160,7 +160,7 @@ int lens_subtract_popcount(uint param_1,int param_2)
  *   The function checks the value of _DAT_0003c126 to determine which branch to execute. It
  *   calls different subroutines (lens_set_flag_based_byte, lens_set_state_flag_char,
  *   lens_update_state_flags_condition, etc.) depending on whether the state is 4, 1, or other
- *   values. It also manipulates flags in DAT_0003c023 and DAT_0000000d based on bit
+ *   ae_values. It also manipulates flags in DAT_0003c023 and DAT_0000000d based on bit
  *   patterns in the state variable and other globals.
  * @end */
 void lens_dispatch_state_machine(void)
@@ -583,7 +583,7 @@ signed char lens_read_bytes_if_enabled(uint param_1,volatile uint8_t *param_2,sh
  *   The function performs a series of bitwise AND operations on global variables
  *   (DAT_00000400, bRam00000000) to clear specific bits (0x05 and 0x40 respectively). It
  *   also sets several other global variables (DAT_00000067, DAT_00000420, DAT_00000060) to
- *   0 and initializes DAT_00000063 and DAT_00000062 to specific values. It calls
+ *   0 and initializes DAT_00000063 and DAT_00000062 to specific ae_values. It calls
  *   pa_read_3c012 and update_ram_byte_bits with constant arguments, likely to reset internal
  *   state or hardware registers. The logic involving DAT_00000484 and the stack appears to
  *   be a complex bit-manipulation or state-check sequence that writes a result to
@@ -633,7 +633,7 @@ void lens_set_503_b4(void)
  *   argument 0x32.
  * summary:
  *   Checks three global conditions (DAT_0003c122, DAT_00000060, DAT_0003c127). If all pass,
- *   it sets bit 6 of bRam00000000, writes specific values to DAT_00000063, DAT_00000062,
+ *   it sets bit 6 of bRam00000000, writes specific ae_values to DAT_00000063, DAT_00000062,
  *   DAT_00000060, and DAT_00000420, and sets bit 0 and 1 of DAT_00000400. It conditionally
  *   sets _DAT_00000064 based on DAT_00000484, sets DAT_00000067 to 2, and finally calls
  *   cc_busy_wait_on_mode_flag(0x32).

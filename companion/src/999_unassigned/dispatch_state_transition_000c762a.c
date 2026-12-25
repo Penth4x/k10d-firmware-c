@@ -2,7 +2,7 @@
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Selects and calls a specific handler function based on a complex set of state flags and
- *   mode values.
+ *   mode ae_values.
  * summary:
  *   The function checks a pointer at DAT_0003c498 and, if valid, calls
  *   call_d9ac0_with_fixed_args. It then evaluates a large decision tree using several byte-
@@ -10,7 +10,7 @@
  *   which of several handler functions (dispatch_on_flag_zero_000c8252,
  *   clear_flags_and_dispatch, dispatch_state_update, etc.) to invoke. The logic appears to
  *   manage transitions between different operational modes or states, with specific sub-
- *   states determined by values in DAT_0003c3bd, DAT_0003c3bf, and others.
+ *   states determined by ae_values in DAT_0003c3bd, DAT_0003c3bf, and others.
  * @end */
 #include "frv_intrinsics.h"
 #include "globals.h"

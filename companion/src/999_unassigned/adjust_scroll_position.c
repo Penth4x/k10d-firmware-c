@@ -8,7 +8,7 @@
  *   or decrement based on the sign of param_1 and the lower 3 bits of the current offset.
  *   It consults several state flags (DAT_0003c440, DAT_0003c58a, DAT_0003c58b) to determine
  *   if the adjustment is allowed. It uses lookup tables at 0x000fa1e8, 0x000fa1f1, and
- *   0x000fa1f7 to add or subtract additional values when param_1 is greater than 1. The
+ *   0x000fa1f7 to add or subtract additional ae_values when param_1 is greater than 1. The
  *   result is clamped between DAT_0003c575 and DAT_0003c577 (or DAT_0003c576) and stored in
  *   DAT_0003c481.
  * @end */

@@ -138,7 +138,7 @@ void me_write_f_2(void)
 /* @k10d copy_and_mask_four_bytes @ 0x000ed732
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Copies four byte values to a destination block and then masks/sets bits in the source
+ *   Copies four byte ae_values to a destination block and then masks/sets bits in the source
  *   bytes.
  * summary:
  *   The function reads four bytes from DAT_00000401, DAT_00000501, DAT_00000403, and
@@ -171,9 +171,9 @@ void copy_and_mask_four_bytes(void)
 /* @k10d copy_four_bytes_between_dat @ 0x000ed784
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Copies four 16-bit values from DAT_0003c208-0003c20b to DAT_00000401-00000503.
+ *   Copies four 16-bit ae_values from DAT_0003c208-0003c20b to DAT_00000401-00000503.
  * summary:
- *   The function performs four direct 16-bit assignments, moving values from the source
+ *   The function performs four direct 16-bit assignments, moving ae_values from the source
  *   block at 0x0003c208 to the destination block at 0x00000401. No callees are invoked and
  *   no control flow is present. The specific roles of the DAT globals are not determinable
  *   from the pseudocode alone.
@@ -203,7 +203,7 @@ void me_write_3c207(void)
 /* @k10d copy_and_send_two_values @ 0x000ed7ec
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Copies DAT_0003c207 into DAT_0003c007 and sends both values via
+ *   Copies DAT_0003c207 into DAT_0003c007 and sends both ae_values via
  *   write_masked_field_and_call_two_routines with fixed first arguments.
  * summary:
  *   The function performs a simple copy of the global DAT_0003c207 into DAT_0003c007. It
@@ -378,7 +378,7 @@ void set_bit5_in_global_flag(void)
 /* @k10d compute_sixteen_byte_table @ 0x000ed9fa
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Populates a 16-byte region with values derived from a base counter and fixed
+ *   Populates a 16-byte region with ae_values derived from a base counter and fixed
  *   multipliers.
  * summary:
  *   The function checks a mode flag (DAT_0003c25b) and, if it is 1 or 2, calls
@@ -652,7 +652,7 @@ void toggle_bit7_with_delay(void)
  *   calls clear_bit2_of_dat_00000005, executes a fixed 5-iteration loop calling
  *   increment_counter_and_toggle_flags, and then polls DAT_00000005 bit 2 (value 4) in two
  *   separate while loops, calling increment_counter_and_toggle_flags during the wait.
- *   Finally, it restores the original values of the modified globals and calls
+ *   Finally, it restores the original ae_values of the modified globals and calls
  *   FUN_000ed66c.
  * @end */
 void __attribute__((noipa)) me_set_401_b0(void)

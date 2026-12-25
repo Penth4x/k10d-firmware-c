@@ -114,7 +114,7 @@ void __attribute__((noinline, noipa)) sm_call_single_function_with_global(void)
 /* @k10d initialize_state_and_call_routines @ 0x000ce584
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Resets several global variables to specific values and invokes two other functions.
+ *   Resets several global variables to specific ae_values and invokes two other functions.
  * summary:
  *   The function sets DAT_000000ea, DAT_000000e8, DAT_000000ec, and DAT_000000db to 0, 0,
  *   3, and 0xf respectively. It clears the lower two bits of DAT_00000401. It then calls
@@ -365,9 +365,9 @@ uint __attribute__((noinline, noipa)) sm_clamp_shifted_value_to_16_bits(int para
  *   pointer offsets.
  * summary:
  *   The function checks a flag in DAT_0003f282 and a pointer in _DAT_0003ce42. If valid, it
- *   iterates twice, copying 6 bytes (three undefined2 values) from a source address derived
+ *   iterates twice, copying 6 bytes (three undefined2 ae_values) from a source address derived
  *   from a table at 0x3ce44 to a destination address derived from _DAT_0003ce42. It then
- *   updates _DAT_0003ce42 to point past the copied data and writes values from
+ *   updates _DAT_0003ce42 to point past the copied data and writes ae_values from
  *   _DAT_0003ce34 and _DAT_0003ce60 into the destination buffer. Finally, it clears
  *   _DAT_0003ce50.
  * @end */
@@ -443,7 +443,7 @@ uint32_t __attribute__((noinline, noipa)) sm_check_and_update_flag_bits(void)
  * purpose:
  *   Returns 1 if bit 1 of DAT_00000001 is clear or bit 1 of DAT_0003c330 is set, else 0.
  * summary:
- *   Reads two global byte-sized values and tests bit 1 of each. The result is 1 when the
+ *   Reads two global byte-sized ae_values and tests bit 1 of each. The result is 1 when the
  *   first bit is 0 or the second bit is 1, otherwise 0. No callees or side effects are
  *   visible.
  * @end */
@@ -469,7 +469,7 @@ uint32_t __attribute__((noinline, noipa)) sm_check_two_flag_bits(void)
  *   flag bits is met.
  * summary:
  *   Checks a complex condition involving bits in DAT_0003c066, DAT_0003c395, DAT_0003c022,
- *   and the values of _DAT_0003ce84/_DAT_0003ce86. If the condition is true, it zeroes
+ *   and the ae_values of _DAT_0003ce84/_DAT_0003ce86. If the condition is true, it zeroes
  *   _DAT_0003ce82, _DAT_0003ce84, and _DAT_0003ce86, then invokes FUN_000d5fe6. The role of
  *   the globals and the callee is not determinable from the provided context.
  * @end */
@@ -674,7 +674,7 @@ uint sm_compute_clamped_offset_value_1(void)
  *   _DAT_0003f24c using two calls to unsigned_divide.
  * summary:
  *   The function branches on whether _DAT_0003f24c is zero, negative, or positive. For non-
- *   zero values, it calls unsigned_divide with constants 2500000 and 4000000, passing the
+ *   zero ae_values, it calls unsigned_divide with constants 2500000 and 4000000, passing the
  *   magnitude of _DAT_0003f24c (with sign adjustment) and an offset of +/-2000. The result
  *   is stored in _DAT_0003ce8a, with sign inversion applied for negative inputs. The final
  *   value is returned.

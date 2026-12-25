@@ -444,7 +444,7 @@ LAB_000e51c8:
       }
       sm_adjust_and_call_subroutine_wrapper();
       afs_dispatch_status_and_write_nibbles();
-      process_camera_state_flags_000c4a56();
+      ae_process_camera_state_flags();
       afs_dispatch_mode_transition_sequence();
       if (((IO8(0x3c392) == '\x02') && ((IO8(0x3c066) & 1) != 0)) &&
          ((IO16(0x3c024) & 0x1ff) == 0x1ff)) {
@@ -456,7 +456,7 @@ LAB_000e51c8:
       }
     }
     else {
-      process_camera_state_flags_000c4a56();
+      ae_process_camera_state_flags();
     }
     check_state_and_dispatch();
     if ((((BITS8(0x3c038).b7 == 0)) || ((BITS8(0x3f3e1).b7 != 0))) || ((IO8(0x3c066) & 1) == 0))
@@ -515,9 +515,9 @@ LAB_000e51c8:
  *   The function sets bit 2 of DAT_0003c07f and calls FUN_000cdeb8. It then checks several
  *   flag bits in DAT_0003ce01, DAT_0003ce05, and DAT_0003ce06. If the conditions are met,
  *   it calls update_state_flag_and_dispatch_000db35a and
- *   process_camera_state_flags_000c4a56. If update_state_flag_and_dispatch_000db35a returns
+ *   ae_process_camera_state_flags. If update_state_flag_and_dispatch_000db35a returns
  *   1, it enters a loop that repeatedly calls update_state_flag_and_dispatch_000db35a,
- *   process_camera_state_flags_000c4a56, check_and_run_gated_sequence, and FUN_000cdeb8,
+ *   ae_process_camera_state_flags, check_and_run_gated_sequence, and FUN_000cdeb8,
  *   checking evaluate_state_transition and flag bits to determine when to exit. It clears
  *   bit 6 of DAT_000000ed and bit 2 of DAT_0003c07f before returning the last value from
  *   update_state_flag_and_dispatch_000db35a.
@@ -534,7 +534,7 @@ int poll_status_until_clear(void)
   sm_adjust_and_call_subroutine_wrapper();
   if ((((BITS8(0x3ce01).b0 == 0)) || ((BITS8(0x3ce05).b0 != 0))) && ((BITS8(0x3ce06).b0 == 0))) {
     iVar3 = afs_update_state_flag_and_dispatch();
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     if (iVar3 == 1) {
       bVar1 = IO8(0xed);
       if ((((bVar1 & 0x40) != 0) && (iVar2 = evaluate_state_transition(), iVar2 == 4)) &&
@@ -547,7 +547,7 @@ int poll_status_until_clear(void)
         bVar1 = IO8(0xed);
         while ((bVar1 & 0x40) == 0) {
           iVar3 = afs_update_state_flag_and_dispatch();
-          process_camera_state_flags_000c4a56();
+          ae_process_camera_state_flags();
           check_and_run_gated_sequence();
           sm_adjust_and_call_subroutine_wrapper();
           iVar2 = evaluate_state_transition();
@@ -630,7 +630,7 @@ void pa_write_3c01e(void)
 /* @k10d set_flags_if_bit3_set @ 0x000e5322
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Sets three global variables to specific values if bit 3 of DAT_0003f50e is set.
+ *   Sets three global variables to specific ae_values if bit 3 of DAT_0003f50e is set.
  * summary:
  *   Checks if bit 3 (value 8) of the global variable DAT_0003f50e is set. If it is, it sets
  *   DAT_00007004 to 1, DAT_00000486 to 1, DAT_00000487 to 0xf0, and DAT_0000048a to 0. No
@@ -651,7 +651,7 @@ void set_flags_if_bit3_set(void)
 /* @k10d initialize_global_state @ 0x000e534c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Writes a large set of constant values to global data variables and calls two helper
+ *   Writes a large set of constant ae_values to global data variables and calls two helper
  *   functions.
  * summary:
  *   The function sets numerous DAT_ globals to specific constants, including zeros and
@@ -755,7 +755,7 @@ void pa_write_9a(void)
 /* @k10d initialize_ram_control_words @ 0x000e554c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Writes a fixed set of constants and conditionally masked values to a block of RAM
+ *   Writes a fixed set of constants and conditionally masked ae_values to a block of RAM
  *   control/status words.
  * summary:
  *   The function performs a series of direct stores to addresses in the
@@ -883,7 +883,7 @@ void initialize_ram_control_words(void)
  * summary:
  *   The function reads several state flags from DAT_0003c0xx and calls
  *   write_byte_to_ram_and_call_two_routines and write_masked_field_and_call_two_routines
- *   with computed values. It appears to configure output levels or directions for a byte-
+ *   with computed ae_values. It appears to configure output levels or directions for a byte-
  *   addressed GPIO port, likely the key port at 0x40060000, by masking and combining flag
  *   bits. The final call to pa_read_3c008(0) may trigger an update or
  *   interrupt.
@@ -925,7 +925,7 @@ void configure_gpio_port_bits(void)
 /* @k10d update_low_address_byte_state @ 0x000e58ea
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * purpose:
- *   Conditionally writes a set of byte values to low-address globals based on state flags.
+ *   Conditionally writes a set of byte ae_values to low-address globals based on state flags.
  * summary:
  *   The function checks bit 3 of DAT_0003c395 and, if clear, updates several bytes at
  *   addresses 0x401, 0x403, 0x501, and 0x503. It calls call_d5678_with_0x14 three times and
@@ -985,13 +985,13 @@ void __attribute__((noinline)) update_low_address_byte_state(void)
 /* @k10d configure_timer_channels @ 0x000e59e4
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
- *   Configures multiple timer channels by writing control values and copying state
+ *   Configures multiple timer channels by writing control ae_values and copying state
  *   registers.
  * summary:
  *   The function checks a flag in DAT_0003c395 and, if clear, calls
  *   write_masked_field_and_call_two_routines and write_byte_to_ram_and_call_two_routines
  *   with various parameters to configure timer-like hardware. It copies several
- *   DAT_0003c0xx values to other locations and calls lens_set_0_b6 with indices 0, 1, and 2.
+ *   DAT_0003c0xx ae_values to other locations and calls lens_set_0_b6 with indices 0, 1, and 2.
  *   The specific hardware subsystem is not identified in the brief, so the name reflects
  *   the mechanical pattern of configuring multiple channels.
  * @end */

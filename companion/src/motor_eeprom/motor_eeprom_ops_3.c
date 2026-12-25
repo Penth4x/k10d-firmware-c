@@ -456,7 +456,7 @@ void decrement_timer_and_advance_state(void)
 /* @k10d adjust_value_by_comparison @ 0x000ea6fc
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Selects a byte from a comparison of two values and adjusts it based on a range check.
+ *   Selects a byte from a comparison of two ae_values and adjusts it based on a range check.
  * summary:
  *   The function checks if DAT_0003c1f4 equals 3. If so, it calls
  *   me_write_5_2, then selects a byte (bVar1) from DAT_0003f3d2,
@@ -623,7 +623,7 @@ void me_set_3c1e7_b4(void)
       afs_initialize_state_block(IO32(0x3c268));
     }
     IO8(0x3c1eb) = IO8(0x3c1eb) | 2;
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     afs_process_camera_state_flags();
   }
   BITS8(0x57).b0 = 0;
@@ -656,7 +656,7 @@ void me_set_3c1e7_b4(void)
  *   incrementing _DAT_0003c1e8. Every 5 iterations it triggers a delay via
  *   update_status_flags_and_counters_000de274. After the loop exits, it calls
  *   busy_wait_on_mode_flag with a delay value (800, 600, 400, or 200) selected by the final
- *   value of _DAT_0003c1e8, followed by a series of cleanup calls including FUN_000c4e4c,
+ *   value of _DAT_0003c1e8, followed by a series of cleanup calls including ae_clear_block_and_dispatch,
  *   dispatch_mode_transition_000da2c4, and set_flag_from_state_bits.
  * @end */
 void run_timed_polling_loop(void)
@@ -754,7 +754,7 @@ void run_timed_polling_loop(void)
       me_write_4e_2();
       afs_update_status_flags_and_counters(1000);
     }
-    FUN_000c4e4c();
+    ae_clear_block_and_dispatch();
     if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
       IO16(0x56) = 0;
       bVar1 = IO8(0x4f);

@@ -165,7 +165,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_state_transition_2(void)
 /* @k10d read_and_classify_two_samples @ 0x000db4ac
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
- *   Reads two values via average_four_reads, classifies each against three thresholds, and
+ *   Reads two ae_values via average_four_reads, classifies each against three thresholds, and
  *   returns a status code.
  * summary:
  *   Toggles bit 6 of DAT_0003c193 and clears bit 7 if bit 7 was set. Calls
@@ -336,7 +336,7 @@ uint __attribute__((noinline, noipa)) afs_average_four_reads(void)
  * summary:
  *   The function reads DAT_0003c193 and returns 1 if bit 7 is set, otherwise 0. It clears
  *   bit 7 of DAT_0003c193 and resets DAT_0000013a, DAT_0000013c, and DAT_0000013e to fixed
- *   values. It masks DAT_0000000b with 0xfc and calls
+ *   ae_values. It masks DAT_0000000b with 0xfc and calls
  *   cc_check_flag_and_call_subroutine_b if the remaining value is negative. Finally, it
  *   clears DAT_0003c199 and calls pa_fn_0e7944.
  * @end */
@@ -599,14 +599,14 @@ void __attribute__((noinline, noipa)) afs_map_byte_to_three_level_code(void)
 /* @k10d select_entry_by_threshold_000db89a @ 0x000db89a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Selects one of eight data pairs based on comparing a threshold against six byte values.
+ *   Selects one of eight data pairs based on comparing a threshold against six byte ae_values.
  * summary:
  *   The function uses the value in DAT_0003c19e as an index into a series of byte arrays
  *   starting at 0x000fc347. It performs a nested series of comparisons between param_1 and
  *   these indexed bytes. Depending on which comparison fails first, it writes a specific
  *   16-bit value from an array at 0x000fc308 (indexed by DAT_0003c19e * 0xe) to
  *   DAT_0000013a and a byte from an array at 0x000fc332 (indexed by DAT_0003c19e * 7) to
- *   DAT_0000013c. The logic effectively selects one of eight possible pairs of values based
+ *   DAT_0000013c. The logic effectively selects one of eight possible pairs of ae_values based
  *   on the magnitude of param_1 relative to the indexed bytes.
  * @end */
 void __attribute__((noinline, noipa)) afs_select_entry_by_threshold(int param_1)
@@ -695,7 +695,7 @@ void __attribute__((noinline, noipa)) afs_poll_average_and_transform_blocks(void
  *   update_state_flag_and_dispatch_000db35a and cc_wait_for_mode_flag_and_toggle(1) up to 8000 times. Exits
  *   early if bit 2 of DAT_0003c198 is set, returning 0 (failure) in that case, or 1
  *   (success) if the loop completes. Also clears bits 0-1 of DAT_0000000b and sets specific
- *   values in DAT_0000013a-c.
+ *   ae_values in DAT_0000013a-c.
  * @end */
 uint32_t __attribute__((noinline, noipa)) afs_poll_until_flag_or_timeout(void)
 

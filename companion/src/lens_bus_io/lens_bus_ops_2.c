@@ -19,7 +19,7 @@
  *   The function initializes state via configure_timer_channels and
  *   write_masked_field_and_call_two_routines, then conditionally sets bits in DAT_00000001,
  *   DAT_00000004, and bRam00000000 based on flags in DAT_0003c003, DAT_0003c004, and
- *   DAT_00000005. It calls busy_wait_on_mode_flag with delay values (100, 500, 0x78) to
+ *   DAT_00000005. It calls busy_wait_on_mode_flag with delay ae_values (100, 500, 0x78) to
  *   create a timed sequence where the bits are set, held, and then cleared, suggesting a
  *   blinking or pulsing indicator behavior.
  * @end */
@@ -150,7 +150,7 @@ void __attribute__((noinline, noipa)) toggle_bit_7_and_wait(void)
 /* @k10d toggle_two_register_states @ 0x000ef416
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Writes two distinct sets of values to a group of control registers and memory
+ *   Writes two distinct sets of ae_values to a group of control registers and memory
  *   locations.
  * summary:
  *   The function executes a two-phase sequence. In the first phase, it sets DAT_0003c00a to
@@ -199,13 +199,13 @@ void __attribute__((noinline, noipa)) toggle_two_register_states(void)
 /* @k10d wait_for_bit_toggle_sequence @ 0x000ef510
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
- *   Writes configuration values, polls a status bit until it toggles, and clears the bit.
+ *   Writes configuration ae_values, polls a status bit until it toggles, and clears the bit.
  * summary:
- *   The function writes several values to DAT_0003c00d and DAT_0003c010 via
+ *   The function writes several ae_values to DAT_0003c00d and DAT_0003c010 via
  *   write_byte_to_ram_and_call_two_routines and write_masked_field_and_call_two_routines.
  *   It then sets bit 7 of DAT_0000000a and polls DAT_00000005 bit 2 in two loops (waiting
  *   for it to clear, then for it to set), calling FUN_000ef5dc during the waits. Finally,
- *   it clears bit 7 of DAT_0000000a and writes additional values via
+ *   it clears bit 7 of DAT_0000000a and writes additional ae_values via
  *   write_masked_field_and_call_two_routines.
  * @end */
 void __attribute__((noinline, noipa)) wait_for_bit_toggle_sequence(void)
@@ -733,7 +733,7 @@ void __attribute__((noinline, noipa)) lbus_update_state_and_wait(void)
 /* @k10d copy_two_globals_and_set_flag @ 0x000efc92
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Copies two 16-bit values from DAT_0003f3de/df into globals and sets bit 3 of
+ *   Copies two 16-bit ae_values from DAT_0003f3de/df into globals and sets bit 3 of
  *   DAT_00000425.
  * summary:
  *   The function performs a small block of global assignments: DAT_0003c1ff and
@@ -840,7 +840,7 @@ uint32_t __attribute__((noinline, noipa)) run_gated_state_loop(void)
       pa_set_3c022_b2();
       lens_call_four_helpers_seq1();
       afs_dispatch_status_and_write_nibbles();
-      process_camera_state_flags_000c4a56();
+      ae_process_camera_state_flags();
       afs_dispatch_mode_transition_sequence();
       if ((BITS8(0x3f504).b2 != 0)) {
         cc_process_pending_event_flags();

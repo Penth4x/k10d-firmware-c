@@ -1,11 +1,11 @@
 /* @k10d quantize_state_value @ 0x000c846a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Clamps and quantizes DAT_0003c454 to specific discrete values based on DAT_0003c3ac.
+ *   Clamps and quantizes DAT_0003c454 to specific discrete ae_values based on DAT_0003c3ac.
  * summary:
  *   The function reads DAT_0003c3ac as a mode selector. If zero, it maps DAT_0003c454 to
- *   even values (0, 4, 8, 0xc, 0x10) or resets it to 0. If non-zero, it maps DAT_0003c454
- *   to odd values (0, 3, 5, 8, 0xb, 0xd, 0x10) or resets it to 0. Finally, it copies the
+ *   even ae_values (0, 4, 8, 0xc, 0x10) or resets it to 0. If non-zero, it maps DAT_0003c454
+ *   to odd ae_values (0, 3, 5, 8, 0xb, 0xd, 0x10) or resets it to 0. Finally, it copies the
  *   resulting value to DAT_0003c453 and DAT_0003c452. No external calls are made.
  * @end */
 #include "frv_intrinsics.h"

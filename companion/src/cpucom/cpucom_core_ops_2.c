@@ -178,7 +178,7 @@ void __attribute__((noinline, noipa)) cc_clear_two_flag_bits_and_call(void)
  * summary:
  *   The function performs a sequence of bitwise AND and OR operations on multiple global
  *   variables (DAT_00000402, DAT_00000003, etc.) to modify their bit patterns. It also
- *   assigns specific constant values to several other globals (e.g., DAT_00000423 = 0,
+ *   assigns specific constant ae_values to several other globals (e.g., DAT_00000423 = 0,
  *   DAT_000000c2 = 0x10). No callees are invoked, and the specific role of these globals is
  *   not determinable from the pseudocode alone.
  * @end */
@@ -266,7 +266,7 @@ void __attribute__((noinline, noipa)) cc_clear_and_set_flag_bits(void)
 /* @k10d clear_flag_bits_in_globals_000d5a9e @ 0x000d5a9e
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Clears specific bits in several global byte variables and sets others to fixed values.
+ *   Clears specific bits in several global byte variables and sets others to fixed ae_values.
  * summary:
  *   The function performs a series of bitwise AND and OR operations on global variables at
  *   low addresses (DAT_00000402, DAT_00000003, etc.). It clears bit 7 of DAT_00000402,
@@ -361,7 +361,7 @@ uint8_t __attribute__((noinline, noipa)) cc_init_globals_and_dispatch_event(uint
 /* @k10d initialize_several_globals @ 0x000d5b8a
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Sets a small group of global variables to fixed initial values.
+ *   Sets a small group of global variables to fixed initial ae_values.
  * summary:
  *   Writes the constant 2 to DAT_000000c7, 3 to DAT_0003c31a, 0 to DAT_000000c0, and 3 to
  *   DAT_00000423. It also modifies the upper bytes of the 32-bit value at DAT_000000c1 by
@@ -389,7 +389,7 @@ void __attribute__((noinline, noipa)) cc_initialize_several_globals(void)
 /* @k10d initialize_seven_byte_globals @ 0x000d5bc2
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Sets seven global byte variables to fixed initial values and modifies two bit flags.
+ *   Sets seven global byte variables to fixed initial ae_values and modifies two bit flags.
  * summary:
  *   The function writes specific constants to DAT_000000c2, DAT_000000c0, DAT_000000c3,
  *   DAT_000000c7, and DAT_00000423. It also sets bit 1 of DAT_00000003 and sets bits 0 and
@@ -532,8 +532,8 @@ signed char __attribute__((noinline, noipa)) cc_process_buffer_state_flag(void)
  *   Calculates a value based on param_1 and stores it in two global variables.
  * summary:
  *   The function takes an integer parameter and computes a result using a switch-like
- *   logic. For specific values (0x60, 0x62, 0x67), it performs arithmetic on _DAT_0003c328.
- *   For other values, it uses param_1 as an index into a byte array at 0x000fb40c. The
+ *   logic. For specific ae_values (0x60, 0x62, 0x67), it performs arithmetic on _DAT_0003c328.
+ *   For other ae_values, it uses param_1 as an index into a byte array at 0x000fb40c. The
  *   result is clamped to 0 if it exceeds 0xfe, then stored in _DAT_0003c314 and
  *   _DAT_0003c280.
  * @end */
@@ -710,7 +710,7 @@ void __attribute__((noinline, noipa)) cc_dispatch_pending_event(void)
  * summary:
  *   The function loops while a global flag (DAT_00000005) is set and another flag
  *   (DAT_0000014f) is not. It reads a byte from DAT_0003c085 and dispatches to
- *   FUN_000cdeb8, cc_conditional_af_init, or cc_dispatch_delayed_action based on values 1, 2, or 3. If
+ *   FUN_000cdeb8, cc_conditional_af_init, or cc_dispatch_delayed_action based on ae_values 1, 2, or 3. If
  *   the loop exits due to the flag, it calls check_low_nibble_flag; if that returns 0, it
  *   sets DAT_0003c319 to 3.
  * @end */

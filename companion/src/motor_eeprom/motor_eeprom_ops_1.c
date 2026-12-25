@@ -251,7 +251,7 @@ void me_read_1(void)
 /* @k10d accumulate_ten_sample_values_000e9304 @ 0x000e9304
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Reads ten values from a sequence of MMIO registers and passes their sum to a post-
+ *   Reads ten ae_values from a sequence of MMIO registers and passes their sum to a post-
  *   processing function.
  * summary:
  *   The function loops 10 times, selecting one of five register groups based on the value
@@ -559,7 +559,7 @@ void dispatch_by_state_range(void)
  * summary:
  *   Reads the byte at DAT_0003c219 and performs a switch-like dispatch: 0 calls
  *   FUN_000e9a62, 1 calls write_three_values_to_dat_0003c21e, 8 calls
- *   poll_status_bit_sequence twice then write_byte_to_ram_and_call_two_routines with values
+ *   poll_status_bit_sequence twice then write_byte_to_ram_and_call_two_routines with ae_values
  *   from _DAT_0003c21e, 9 calls poll_status_bit_sequence, lens_set_0_b6, and FUN_000e9d46,
  *   and 10 calls update_low_address_byte_state, configure_timer_channels, and
  *   lens_update_state_machine_flags. No other branches are present. The role of the flag and the
@@ -621,12 +621,12 @@ void me_write_3c219_2(void)
   }
   else if (IO8(0x3c219) == '\r') {
     afs_dispatch_status_and_write_nibbles();
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     cc_call_subroutine_with_ten();
     afs_dispatch_mode_transition_sequence();
     cc_call_subroutine_with_ten();
     afs_dispatch_status_and_write_nibbles();
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     cc_call_subroutine_with_ten();
     afs_dispatch_mode_transition_sequence();
   }
@@ -645,7 +645,7 @@ void me_write_3c219_2(void)
  * purpose:
  *   Switches on DAT_0003c219 and calls one of several handlers based on the value.
  * summary:
- *   Reads the 16-bit state word at DAT_0003c219 and branches on values 0x10-0x16. For 0x10
+ *   Reads the 16-bit state word at DAT_0003c219 and branches on ae_values 0x10-0x16. For 0x10
  *   it checks bit 4 of DAT_0003c003 to choose between reset_state_by_mode and
  *   update_state_flags_and_dispatch. For 0x13 it updates _DAT_0003c21e via
  *   check_and_run_two_routines. Other cases call single handlers. No MMIO or known
@@ -667,7 +667,7 @@ void dispatch_on_state_word(void)
     lens_call_four_helpers_seq1();
     break;
   case 0x12:
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     break;
   case 0x13:
     IO16(0x3c21e) = check_and_run_two_routines(IO16(0x3c21a),IO16(0x3c21e));
@@ -688,9 +688,9 @@ void dispatch_on_state_word(void)
  * summary:
  *   Checks the byte at DAT_0003c219. If it equals 0x1d, calls
  *   pa_write_3c21e_4. If it equals 0x1f, calls
- *   lens_set_6_b6_1 and process_camera_state_flags_000c4a56, copies
+ *   lens_set_6_b6_1 and ae_process_camera_state_flags, copies
  *   DAT_0003c520 to DAT_0003c21f, clears DAT_0003c21e, and calls FUN_000e9d46. No other
- *   values are handled.
+ *   ae_values are handled.
  * @end */
 void me_write_3c219_3(void)
 
@@ -700,7 +700,7 @@ void me_write_3c219_3(void)
   }
   else if (IO8(0x3c219) == '\x1f') {
     lens_set_6_b6_1();
-    process_camera_state_flags_000c4a56();
+    ae_process_camera_state_flags();
     IO8(0x3c21f) = IO8(0x3c520);
     IO8(0x3c21e) = 0;
     me_read_3c218();
@@ -979,7 +979,7 @@ void me_set_40a_b0(void)
 /* @k10d write_initial_state_flags @ 0x000e9ca4
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Sets a fixed set of global variables to specific initial values and toggles two bits.
+ *   Sets a fixed set of global variables to specific initial ae_values and toggles two bits.
  * summary:
  *   The function writes the constant 0xf to DAT_00000064, 2 to DAT_00000067, 0xb2 to
  *   DAT_00000063, 0x13 to DAT_00000062, 0 to DAT_00000060, and 6 to DAT_00000420. It also

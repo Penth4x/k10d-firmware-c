@@ -16,7 +16,7 @@
  * summary:
  *   The function processes an array of `param_1` shorts pointed to by `param_2`. It
  *   conditionally left-shifts the input data by 1 bit based on the low bit of DAT_0003cd2c,
- *   then accumulates adjacent pairs into the output buffer while counting how many values
+ *   then accumulates adjacent pairs into the output buffer while counting how many ae_values
  *   exceed the threshold in DAT_0003f252. Finally, it conditionally sets bit 7 of
  *   DAT_0003cb9b if the count meets a condition derived from DAT_0003cd47 and DAT_0003f19c.
  * @end */
@@ -319,9 +319,9 @@ void reverse_ushort_array_in_place(int param_1,int param_2,uint param_3)
  *   scheme.
  * summary:
  *   The function takes a base pointer (param_1), a count (param_2), and a pivot index
- *   (param_3). It compares 16-bit values at offsets relative to the pivot and recursively
+ *   (param_3). It compares 16-bit ae_values at offsets relative to the pivot and recursively
  *   calls bubble_sort_ushort_array on sub-ranges, which is characteristic of a quicksort or
- *   similar sorting algorithm. The specific comparison logic (checking values before and
+ *   similar sorting algorithm. The specific comparison logic (checking ae_values before and
  *   after the pivot) suggests partitioning steps. No external hardware or specific
  *   subsystem is referenced, only memory operations and recursive calls.
  * @end */
@@ -371,7 +371,7 @@ void __attribute__((noipa)) recursive_sort_ushort_array(int param_1,int param_2,
  *   Sorts an array of 16-bit unsigned integers in ascending order using bubble sort.
  * summary:
  *   The function iterates through the array pointed to by param_1, which has param_2
- *   elements. It performs a standard bubble sort, comparing adjacent 16-bit values and
+ *   elements. It performs a standard bubble sort, comparing adjacent 16-bit ae_values and
  *   swapping them (as 32-bit words) if they are out of order. The loop structure and
  *   comparison logic (local_14[0] < *(ushort *)...) are characteristic of a bubble sort
  *   implementation.
@@ -424,7 +424,7 @@ void __attribute__((noipa)) bubble_sort_ushort_array(int param_1,int param_2)
  *   DAT_0003cd47. It first performs a forward pass where each element is replaced by
  *   (element - element[4]) + 0x4000, which is a circular subtraction with wrap-around for a
  *   16-bit value. It then performs a backward pass copying elements to shift the array, and
- *   finally restores the first two original values to complete the rotation. No callees are
+ *   finally restores the first two original ae_values to complete the rotation. No callees are
  *   invoked.
  * @end */
 void rotate_short_array_in_place(short *param_1)
@@ -462,7 +462,7 @@ void rotate_short_array_in_place(short *param_1)
  *   buffers.
  * summary:
  *   The function reads a count from the global variable DAT_0003cd47. If the count is non-
- *   zero, it iterates that many times, copying 16-bit values from a source location
+ *   zero, it iterates that many times, copying 16-bit ae_values from a source location
  *   (param_1 - 0xdf0) to param_1 and from (param_2 - 0xdf0) to param_2. It effectively
  *   performs a block copy of 2*DAT_0003cd47 bytes from a region offset by -0xdf0 to two
  *   separate destination regions.
@@ -535,7 +535,7 @@ void update_state_and_call_handler(void)
 /* @k10d adjust_char_based_on_state @ 0x000d2f86
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Modifies a character variable based on the values of two adjacent state bytes.
+ *   Modifies a character variable based on the ae_values of two adjacent state bytes.
  * summary:
  *   The function initializes several global variables, including a pointer to DAT_000fb0d4
  *   and a value of 0x16. It calls lookup_next_byte_in_table to update DAT_0003c12b.
@@ -699,7 +699,7 @@ void af_safox_write_3c117(void)
  *   The function reads a mode code from DAT_0003c12a and a 16-bit value from
  *   DAT_0003c105/06. It initializes globals DAT_0003cd62, DAT_0003cd63, and _DAT_0003cd68,
  *   then calls lookup_next_byte_in_table. It iterates through a small table to potentially
- *   update these globals, then branches on the mode code to set specific values in
+ *   update these globals, then branches on the mode code to set specific ae_values in
  *   DAT_0003cd62, DAT_0003cd63, _DAT_0003cd68, DAT_0003c117, or DAT_0003c115 based on the
  *   mode code and the 16-bit value.
  * @end */
@@ -764,7 +764,7 @@ void branch_on_mode_code_and_value(void)
  *   The function reads a mode identifier from DAT_0003c12b and uses it to index into lookup
  *   tables to update global variables DAT_0003cd62, DAT_0003cd63, and _DAT_0003cd68. It
  *   then performs a large switch statement on the mode identifier to calculate and write
- *   specific values into a block of global bytes (DAT_0003c115 through DAT_0003c118) using
+ *   specific ae_values into a block of global bytes (DAT_0003c115 through DAT_0003c118) using
  *   bitwise operations on other global data fields. It calls lookup_next_byte_in_table with
  *   pointers to these global data structures.
  * @end */
@@ -970,7 +970,7 @@ void af_safox_write_3c100(void)
  *   The function reads a global value, calls sum_absolute_diffs_of_two_arrays three times
  *   with offsets -1, 0, and +1 to populate adjacent globals. It sets bit 2 of DAT_0003cbd4.
  *   It then calls update_state_flag_and_dispatch_000d38e4 and branches on the result: if 2,
- *   it copies values and calls iterate_and_store_values; if 3, it clears bit 7 of
+ *   it copies ae_values and calls iterate_and_store_values; if 3, it clears bit 7 of
  *   DAT_0003cb80 and sets bit 0 of DAT_0003cbd4; otherwise, it conditionally sets or clears
  *   bit 7 of DAT_0003cb80 based on bit 5 of DAT_0003cbd4, calling copy_cd30_block_to_ccb0
  *   in one case.
@@ -1050,7 +1050,7 @@ void initialize_state_flags_and_buffers(void)
 /* @k10d fill_two_entry_blocks @ 0x000d361a
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Writes two 4-word blocks into param_1 using values from
+ *   Writes two 4-word blocks into param_1 using ae_values from
  *   sum_absolute_diffs_of_two_arrays and iterate_and_store_values.
  * summary:
  *   Clears bit 1 of DAT_0003cbd4 and resets DAT_0003cc94. Populates the first block at
@@ -1155,7 +1155,7 @@ int __attribute__((noipa)) iterate_and_store_values(volatile uint16_t *param_1)
  * purpose:
  *   Computes the sum of absolute differences between two 16-bit arrays, clamped to 0xffff.
  * summary:
- *   The function iterates over a range of 16-bit values from two base pointers
+ *   The function iterates over a range of 16-bit ae_values from two base pointers
  *   (_DAT_0003cc88 and _DAT_0003cc8c), accumulating the absolute difference of each pair.
  *   The iteration count and pointer offsets are determined by param_1 and global state
  *   flags (DAT_0003cbd4, DAT_0003cd47, DAT_0003cc92). The final sum is clamped to a maximum
@@ -1306,9 +1306,9 @@ void __attribute__((noipa)) copy_cd30_block_to_ccb0(void)
 /* @k10d update_state_flag_and_dispatch_000d38e4 @ 0x000d38e4
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Updates a status flag based on three 16-bit values and conditionally calls subroutines.
+ *   Updates a status flag based on three 16-bit ae_values and conditionally calls subroutines.
  * summary:
- *   The function reads three unsigned short values from global memory, selecting between
+ *   The function reads three unsigned short ae_values from global memory, selecting between
  *   two sets based on bit 2 of DAT_0003cbd4. It sets or clears bit 7 of DAT_0003cb80
  *   depending on whether the first value is strictly less than the other two. If bit 7 is
  *   cleared, it calls accumulate_pairwise_differences and
@@ -1359,7 +1359,7 @@ uint32_t __attribute__((noipa)) af_safox_write_3cb80_1(uint32_t param_1)
 /* @k10d accumulate_pairwise_differences @ 0x000d3964
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Computes the sum of absolute differences between consecutive 16-bit values in two
+ *   Computes the sum of absolute differences between consecutive 16-bit ae_values in two
  *   arrays and stores the clamped results.
  * summary:
  *   The function iterates through two arrays of 16-bit integers, calculating the sum of
@@ -1434,9 +1434,9 @@ void accumulate_pairwise_differences(int param_1)
 /* @k10d update_status_flags_from_counters @ 0x000d3a1c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Reads counter values and updates a status byte based on threshold comparisons.
+ *   Reads counter ae_values and updates a status byte based on threshold comparisons.
  * summary:
- *   The function selects one of two sets of 32-bit values based on bit 2 of DAT_0003cbd4.
+ *   The function selects one of two sets of 32-bit ae_values based on bit 2 of DAT_0003cbd4.
  *   It calls compute_clamped_offset_000d3adc with the middle 16 bits of the selected value.
  *   It then compares the result against DAT_0003ccd4 (which is updated in-place) to set or
  *   clear bits 1, 3, and 6 of DAT_0003cb80. Finally, it performs a second comparison
@@ -1558,11 +1558,11 @@ uint af_safox_write_3cb80_2(int param_1)
 /* @k10d compute_signed_delta_and_store @ 0x000d3b68
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Computes a signed difference between two 16-bit values, applies a scaling lookup, and
+ *   Computes a signed difference between two 16-bit ae_values, applies a scaling lookup, and
  *   stores the result.
  * summary:
- *   The function reads two 16-bit values from DAT_0003ccb0/4 or DAT_0003ccba/6 based on bit
- *   2 of DAT_0003cbd4. It calculates the difference between these values and a third value
+ *   The function reads two 16-bit ae_values from DAT_0003ccb0/4 or DAT_0003ccba/6 based on bit
+ *   2 of DAT_0003cbd4. It calculates the difference between these ae_values and a third value
  *   from DAT_0003ccb2/8. If the difference is non-zero, it calls unsigned_divide with the
  *   difference shifted left by 7 bits. The result is added to or subtracted from a base
  *   value (DAT_0003cc95 * 0x100) depending on the sign of the difference, and the final

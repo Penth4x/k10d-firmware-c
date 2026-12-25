@@ -532,7 +532,7 @@ void clear_and_set_state_flags(void)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Increments four global counters and conditionally clears two status bits based on
- *   counter values.
+ *   counter ae_values.
  * summary:
  *   The function unconditionally increments four global variables (DAT_0003c199,
  *   DAT_0003c028, _DAT_0003c026, _DAT_0003c024). It also checks if DAT_0003c022 has bit 0
@@ -634,7 +634,7 @@ void clear_multiple_status_flags(void)
  *   value.
  * summary:
  *   Reads the byte at DAT_0003c3b7 and sets DAT_0003c05a to 0x50, 0x18, or 0xf0 based on
- *   whether the input is 0, 1, or 2, defaulting to 0x50 for other values. It then stores
+ *   whether the input is 0, 1, or 2, defaulting to 0x50 for other ae_values. It then stores
  *   the upper 7 bits of DAT_0003c05a into DAT_0003c05b. No callees are invoked.
  * @end */
 void map_mode_byte_to_value(void)
@@ -710,7 +710,7 @@ uint32_t decrement_and_check_counter(void)
  *   Resets a block of global status variables and sets specific bits based on conditions in
  *   other globals.
  * summary:
- *   The function writes fixed values to a series of global variables (DAT_000000f5 through
+ *   The function writes fixed ae_values to a series of global variables (DAT_000000f5 through
  *   DAT_000000fe and DAT_0003c048-4a). It then conditionally modifies DAT_000000f6 by
  *   setting bits 3 and 5 if corresponding globals (DAT_0003c072-74) are non-zero. Finally,
  *   it sets bit 5 of DAT_0003c066, bit 0 of DAT_000000f7, and sets DAT_000000f5 to 1. No
@@ -1161,13 +1161,13 @@ void __attribute__((noipa)) set_flag_and_notify(void)
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets specific bits in several global status variables and calls helper functions with
- *   those values.
+ *   those ae_values.
  * summary:
  *   The function performs a series of bitwise OR operations on global variables
  *   (DAT_0000000a, DAT_0003c006, DAT_0003c00b, etc.) to set specific flags. It interleaves
  *   these updates with calls to write_masked_field_and_call_two_routines, FUN_000d5642,
  *   write_byte_to_ram_and_call_two_routines, and configure_timer_channels, passing the
- *   modified values or constants as arguments. It also conditionally sets bits in
+ *   modified ae_values or constants as arguments. It also conditionally sets bits in
  *   DAT_00000403 and DAT_00000003 based on the state of DAT_0003c035.
  * @end */
 void __attribute__((noipa)) set_multiple_status_flags(void)

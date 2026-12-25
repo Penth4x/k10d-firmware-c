@@ -16,7 +16,7 @@
  *   The function checks bit 7 of DAT_0003c127 and bit 0 of DAT_0003c02f to determine which
  *   branch to take. It conditionally calls lens_clear_flag_call_handler or
  *   lens_check_set_flag_pair and then sets or clears bits 7 and 5 of DAT_0003c123 based on
- *   values in DAT_0003c12d, DAT_0003f283, and DAT_0003c128. Finally, it returns bit 0 of
+ *   ae_values in DAT_0003c12d, DAT_0003f283, and DAT_0003c128. Finally, it returns bit 0 of
  *   DAT_0003c133.
  * @end */
 byte lens_update_status_flag_bits(void)
@@ -345,9 +345,9 @@ void lens_read_3c008_2(void)
  *   conditionally calls busy_wait_on_mode_flag based on DAT_00000484, and invokes
  *   pa_read_3c012 and toggle_ram_flag_bit5. It then sets several global variables
  *   (DAT_00000067, DAT_00000063, DAT_00000062, DAT_00000060, _DAT_00000064) to specific
- *   values and modifies bit flags in DAT_00000420, bRam00000000, and DAT_00000400. The
+ *   ae_values and modifies bit flags in DAT_00000420, bRam00000000, and DAT_00000400. The
  *   logic branches on the lower two bits of DAT_00000484 to determine specific register
- *   values.
+ *   ae_values.
  * @end */
 void lens_initialize_system_state(void)
 
@@ -423,7 +423,7 @@ void lens_write_zero(void)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets specific bits in two RAM flags and initializes several adjacent RAM variables to
- *   fixed values.
+ *   fixed ae_values.
  * summary:
  *   The function performs a series of direct writes to RAM addresses. It sets bit 6 of
  *   bRam00000000 and bits 0 and 2 of DAT_00000400. It then zeroes DAT_00000420,
@@ -453,7 +453,7 @@ void lens_set_ram_flags_counters(void)
  *   Writes a fixed set of small integer constants to several low-address global variables.
  * summary:
  *   The function unconditionally sets DAT_00000063, DAT_00000062, DAT_00000060,
- *   DAT_00000420, and DAT_00000067 to specific values. It conditionally sets _DAT_00000064
+ *   DAT_00000420, and DAT_00000067 to specific ae_values. It conditionally sets _DAT_00000064
  *   to either 0x1f or 3 based on the lower two bits of DAT_00000484. No memory-mapped I/O,
  *   function calls, or complex logic are present, suggesting a simple state or
  *   configuration initialization routine.

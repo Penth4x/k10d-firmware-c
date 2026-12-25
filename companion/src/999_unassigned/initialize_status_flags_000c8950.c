@@ -3,7 +3,7 @@
  * purpose:
  *   Resets a block of byte flags and calls six helper functions to set initial state.
  * summary:
- *   The function writes specific values (0x40, 0, etc.) to a contiguous block of globals
+ *   The function writes specific ae_values (0x40, 0, etc.) to a contiguous block of globals
  *   starting at DAT_0003c37f, preserving bit 5 of DAT_0003c383. It then invokes six unnamed
  *   helper functions (cc_update_status_flags, compute_state_from_mode_index,
  *   cc_update_status_flag_bits, pack_status_byte_fields,

@@ -112,7 +112,7 @@ uint __attribute__((noipa)) check_and_dispatch_state_flags(void)
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks multiple global flag bits and conditionally calls a sequence of subroutines
- *   based on their values.
+ *   based on their ae_values.
  * summary:
  *   The function evaluates a nested set of conditions on global variables DAT_0003c126,
  *   DAT_0003c143, DAT_0003c02f, DAT_00000008, and DAT_0003c00f. Depending on these flags,
@@ -580,11 +580,11 @@ void __attribute__((noipa)) lens_set_79_b7_2(void)
 /* @k10d sample_eight_channel_min_max_000e267a @ 0x000e267a
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Reads eight channels repeatedly to compute per-channel min/max and average values.
+ *   Reads eight channels repeatedly to compute per-channel min/max and average ae_values.
  * summary:
  *   The function initializes state flags and then performs a loop of 0x30 or 0x60
  *   iterations, each reading 8 channels via wait_for_bit6_and_return_word. It tracks the
- *   minimum and maximum values for each of the 8 channels in arrays at 0x3c700-0x3c730.
+ *   minimum and maximum ae_values for each of the 8 channels in arrays at 0x3c700-0x3c730.
  *   After sampling, it calculates the average of min/max for each channel and stores them
  *   at 0x3c500. It also performs a secondary pass to find the global minimum across a
  *   subset of channels if a specific flag is set.

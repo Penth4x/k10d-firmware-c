@@ -220,7 +220,7 @@ void __attribute__((noinline, noipa)) ae_compute_shift_parameter(int param_1)
  *   into a local array. It then iterates 6 times, each time scanning 8 consecutive uints to
  *   find the minimum value and storing it in a 6-element result array. The minimum-finding
  *   logic sets the corresponding source element to 0xffff after selection. Finally, it sums
- *   the 6 minimum values and passes the sum and the constant 6 to unsigned_divide. The role
+ *   the 6 minimum ae_values and passes the sum and the constant 6 to unsigned_divide. The role
  *   of unsigned_divide is unknown.
  * @end */
 uint32_t __attribute__((noinline, noipa)) ae_find_min_per_group_and_sum(int param_1)
@@ -463,7 +463,7 @@ uint32_t __attribute__((noinline, noipa)) ae_map_mode_to_group(uint32_t param_1)
  *   selector.
  * summary:
  *   The function switches on the global variable DAT_0003cc6e to determine which index of
- *   the array pointed to by param_1 to return. It maps several mode values (1, 3, 4, 5, 6,
+ *   the array pointed to by param_1 to return. It maps several mode ae_values (1, 3, 4, 5, 6,
  *   7, 9 and their high-bit variants) to specific array offsets (0xb, 10, 7, 0, 6, 3, 2
  *   respectively). The selected value is returned in r4, overriding the second argument
  *   param_2.
@@ -566,7 +566,7 @@ int __attribute__((noinline, noipa)) ae_clamp_index_by_dat_limits(int param_1)
  * summary:
  *   The function reads 16 32-bit integers from param_1, subtracts the global constant
  *   _DAT_0003c5a0 from each, and stores them in a local array. It then iterates through the
- *   array to find the minimum and maximum values. If the sum of the minimum and maximum is
+ *   array to find the minimum and maximum ae_values. If the sum of the minimum and maximum is
  *   negative, it calls divide_two_integers with that sum and the constant 4; otherwise, it
  *   returns 0.
  * @end */
@@ -656,7 +656,7 @@ uint32_t __attribute__((noinline, noipa)) ae_clamp_and_sum_16_values(int param_1
  *   Sums a variable number of offsets from param_1 based on comparisons of DAT_0003f503
  *   against a table of thresholds.
  * summary:
- *   The function compares the value at DAT_0003f503 against a series of threshold values
+ *   The function compares the value at DAT_0003f503 against a series of threshold ae_values
  *   stored in DAT_0003c520 through DAT_0003c52f. Depending on whether the value is less
  *   than or greater than each threshold, it accumulates corresponding offsets from the
  *   array pointed to by param_1 into iVar1 and sets bits in the status words DAT_0003c5a3
@@ -765,7 +765,7 @@ void __attribute__((noinline, noipa)) ae_accumulate_threshold_offsets(int *param
  *   Converts four 16-bit input samples into 6-bit and 2-bit quantized outputs using a
  *   lookup table and helper functions.
  * summary:
- *   Iterates four times, reading 16-bit values from param_1 and comparing them against
+ *   Iterates four times, reading 16-bit ae_values from param_1 and comparing them against
  *   table entries at 0x3f2e0-0x3f313. It calls unsigned_divide and ae_clamp_and_call_helper to
  *   process the differences, then writes the high 6 bits to param_2 and low 2 bits to
  *   param_3. The function performs fixed-point arithmetic with sign correction before the
@@ -882,7 +882,7 @@ uint32_t __attribute__((noinline, noipa)) ae_clamp_and_call_helper(uint param_1)
  *   Calculates a size by summing conditional fields and sets two status bits based on the
  *   result.
  * summary:
- *   The function sums a series of values from DAT_0003c520 through DAT_0003c52d,
+ *   The function sums a series of ae_values from DAT_0003c520 through DAT_0003c52d,
  *   conditionally adding some based on comparisons with DAT_0003f503. It passes the total
  *   and a count to unsigned_divide. If the result times 4 exceeds 0x350, it sets bit 1 of
  *   DAT_0003c581; if it is less than 0x90, it sets bit 0.
@@ -1111,7 +1111,7 @@ uint __attribute__((noinline, noipa)) ae_read_shifted_status_field(void)
  * summary:
  *   The function extracts a base value from DAT_0003c108 using a shift-and-multiply pattern
  *   typical of Q-format fixed-point decoding. If bit 4 of DAT_0003c126 is set, it decodes
- *   three additional signed values from DAT_0003c144, DAT_0003c145, and DAT_0003c146 using
+ *   three additional signed ae_values from DAT_0003c144, DAT_0003c145, and DAT_0003c146 using
  *   similar bit-field extraction and sign-extension logic. It calls divide_two_integers
  *   with a computed index and the third decoded value, then stores the final accumulated
  *   results as 16-bit shorts in DAT_0003c590 and DAT_0003c592, returning the first result.
@@ -1240,9 +1240,9 @@ uint __attribute__((noinline, noipa)) ae_update_mode_indexed_state(void)
  *   value from ae_compute_flag_based_value, storing the result in _DAT_0003c59a.
  * summary:
  *   Calls ae_update_mode_indexed_state and ae_compute_flag_based_value to obtain two integer
- *   values. The first value is right-shifted by 1 after adding 0xa0. If the scaled value is
+ *   ae_values. The first value is right-shifted by 1 after adding 0xa0. If the scaled value is
  *   less than the second value, _DAT_0003c59a is set to 0; otherwise, it is set to the
- *   difference between the two values (cast to short).
+ *   difference between the two ae_values (cast to short).
  * @end */
 int __attribute__((noinline, noipa)) ae_compute_offset_difference(void)
 
@@ -1289,7 +1289,7 @@ uint32_t __attribute__((noinline, noipa)) ae_compute_and_write_scaled_value(void
 /* @k10d compute_flag_adjusted_offsets @ 0x000c16b2
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * purpose:
- *   Computes and stores four derived values into DAT_0003c566 through DAT_0003c56b based on
+ *   Computes and stores four derived ae_values into DAT_0003c566 through DAT_0003c56b based on
  *   flag bits and offset constants.
  * summary:
  *   The function reads a base value from DAT_0003c483 and stores it in DAT_0003c566. It
@@ -1427,7 +1427,7 @@ void __attribute__((noinline, noipa)) ae_apply_signed_value_mode(int param_1)
  *   globals to modify. It adjusts DAT_0003c568, DAT_0003c56a, DAT_0003c56b, DAT_0003c496,
  *   and DAT_0003c497 by adding or subtracting the low byte of param_2 (sign determined by
  *   param_1). When specific flags are set, it calls clamp_value_to_range_000d9ac0 to clamp
- *   the resulting values against limits stored in other globals (e.g., 0x1c, 0xa4,
+ *   the resulting ae_values against limits stored in other globals (e.g., 0x1c, 0xa4,
  *   DAT_0003c576, DAT_0003c577).
  * @end */
 void __attribute__((noinline, noipa)) ae_adjust_clamped_counters(int param_1,uint param_2)

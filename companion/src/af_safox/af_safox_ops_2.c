@@ -609,7 +609,7 @@ int compute_state_index_value(void)
  * summary:
  *   The function performs a series of arithmetic operations using param_1 and multiple
  *   DAT_0003ceXX globals. It calls clamp_product_to_16bit_000ce692 and
- *   clamp_shifted_value_to_16_bits to derive intermediate values, then conditionally
+ *   clamp_shifted_value_to_16_bits to derive intermediate ae_values, then conditionally
  *   adjusts the result based on bit flags in DAT_0003ce02, DAT_0003ce05, and DAT_0003ce06.
  *   It also calls FUN_000d1c10 and FUN_000d1cb8 to add further offsets before clamping the
  *   final value to zero if it exceeds a threshold derived from DAT_0003ce12 and

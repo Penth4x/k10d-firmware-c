@@ -12,10 +12,10 @@
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Writes four byte parameters to a specific DAT memory region, optionally swapping with
- *   existing values first.
+ *   existing ae_values first.
  * summary:
  *   The function takes four byte parameters and a short selector. If the selector is 2, it
- *   swaps the incoming bytes with the current values at DAT_0003c6e0 through DAT_0003c6eb.
+ *   swaps the incoming bytes with the current ae_values at DAT_0003c6e0 through DAT_0003c6eb.
  *   It then writes the four bytes to the same DAT addresses. No other side effects or MMIO
  *   operations are visible.
  * @end */
@@ -92,7 +92,7 @@ void __attribute__((noinline, noipa)) afs_clamp_and_load_table_value(void)
  *   several state flags.
  * summary:
  *   The function initializes DAT_0003c6f2 to DAT_0003c56b and then conditionally adds 6, 8,
- *   or 12 depending on the values of DAT_0003c19f, DAT_0003c493, DAT_0003c492, and bit 7 of
+ *   or 12 depending on the ae_values of DAT_0003c19f, DAT_0003c493, DAT_0003c492, and bit 7 of
  *   DAT_0003c181. It also uses param_1 to select between adding 6 or 12 in one branch. No
  *   external functions are called.
  * @end */
@@ -451,7 +451,7 @@ void __attribute__((noinline, noipa)) afs_process_camera_state_flags(void)
  * summary:
  *   The function evaluates a combination of flags in DAT_0003c589 and DAT_0003c58b. If the
  *   conditions are met, it switches on DAT_0003c492 to call FUN_000dabe6 for specific mode
- *   values. For a subset of modes, it performs a sequence of operations involving
+ *   ae_values. For a subset of modes, it performs a sequence of operations involving
  *   me_write_4e_2, update_status_flags_and_counters_000de274, and a polling
  *   loop on DAT_0000004f. It concludes by calling set_flag_bits_and_clear_counters
  *   unconditionally.
@@ -520,13 +520,13 @@ void __attribute__((noinline, noipa)) afs_dispatch_mode_transition_2(void)
 /* @k10d dispatch_event_by_code_000da3b8 @ 0x000da3b8
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Routes execution to one of three handlers based on byte values in DAT_0003c492 and
+ *   Routes execution to one of three handlers based on byte ae_values in DAT_0003c492 and
  *   DAT_0003c493.
  * summary:
  *   The function checks specific bit flags in DAT_0003c589 and DAT_0003c58b to determine
- *   which branch to take. It compares byte values at DAT_0003c492 and DAT_0003c493 against
+ *   which branch to take. It compares byte ae_values at DAT_0003c492 and DAT_0003c493 against
  *   constants like 0x0a, 0x0d, 0x06, 0x16, 0x10, 0x04, and 0x05. Depending on the match, it
- *   calls compute_clamped_index_000c4a06, initialize_interrupt_context, or FUN_000dab0e,
+ *   calls ae_compute_clamped_index, initialize_interrupt_context, or FUN_000dab0e,
  *   and always calls set_flag_bits_and_clear_counters at the end.
  * @end */
 void __attribute__((noinline, noipa)) afs_dispatch_event_by_code(void)
@@ -534,7 +534,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_event_by_code(void)
 {
   if ((((BITS8(0x3c589).b0 == 0)) || ((BITS8(0x3c58b).b1 == 0))) || ((BITS8(0x3c58b).b3 != 0))) {
     if (IO8(0x3c493) == '\n') {
-      IO16(0x3c19c) = compute_clamped_index_000c4a06();
+      IO16(0x3c19c) = ae_compute_clamped_index();
     }
     else if ((((BITS8(0x3c193).b0 != 0)) && ((BITS8(0x3c58b).b1 != 0))) && ((BITS8(0x3c58b).b3 == 0)))
     {
@@ -542,7 +542,7 @@ void __attribute__((noinline, noipa)) afs_dispatch_event_by_code(void)
     }
   }
   else if (((IO8(0x3c492) == '\r') || (IO8(0x3c492) == '\x06')) || (IO8(0x3c492) == '\x16')) {
-    IO16(0x3c19c) = compute_clamped_index_000c4a06();
+    IO16(0x3c19c) = ae_compute_clamped_index();
   }
   else if (IO8(0x3c492) != '\x10') {
     if ((IO8(0x3c492) == '\x04') || (IO8(0x3c492) == '\x05')) {

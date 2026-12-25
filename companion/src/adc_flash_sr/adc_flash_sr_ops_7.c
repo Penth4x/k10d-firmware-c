@@ -11,9 +11,9 @@
 /* @k10d copy_three_values_by_index @ 0x000df134
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Copies three source values into a destination triple selected by the input index.
+ *   Copies three source ae_values into a destination triple selected by the input index.
  * summary:
- *   The function checks param_1 against eight specific values (0x1e, 0x32, 0x46, 0x5a,
+ *   The function checks param_1 against eight specific ae_values (0x1e, 0x32, 0x46, 0x5a,
  *   0x6e, 0x82, 0x96, 0xaa). For each match, it copies three consecutive bytes from
  *   DAT_0003c814/16/18 into a corresponding triple of destination bytes
  *   (DAT_0003c8d0/14/18, etc.). The destination offsets increase by 2 for each successive
@@ -104,7 +104,7 @@ void __attribute__((noinline, noipa)) afs_write_halfword_to_array(int param_1,ui
 /* @k10d copy_two_shorts_to_globals_000df27a @ 0x000df27a
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Reads two 16-bit values from an array indexed by param_1 and stores them into three
+ *   Reads two 16-bit ae_values from an array indexed by param_1 and stores them into three
  *   global variables.
  * summary:
  *   The function computes an offset using param_1 * 2 and reads a short from 0x3d000 plus
@@ -249,7 +249,7 @@ void __attribute__((noinline, noipa)) afs_write_two_words_to_param_offset(int pa
 /* @k10d clamp_and_store_two_shorts_000df3aa @ 0x000df3aa
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Reads two 32-bit globals, clamps derived values to a signed 15-bit range, and stores
+ *   Reads two 32-bit globals, clamps derived ae_values to a signed 15-bit range, and stores
  *   them as shorts at offsets 0x3d000 and 0x3d800 scaled by param_1.
  * summary:
  *   The function computes a value from _DAT_0003c830 by combining a right-shifted high byte
@@ -335,9 +335,9 @@ void __attribute__((noinline, noipa)) afs_update_status_and_dispatch_subcalls(vo
  *   Sets a control byte and bit, waits for a status bit to toggle, then clears the bit and
  *   resets a counter.
  * summary:
- *   The function writes 4 to DAT_0003f362 and 0xe0 to DAT_0003f363, then sets three values
+ *   The function writes 4 to DAT_0003f362 and 0xe0 to DAT_0003f363, then sets three ae_values
  *   to 0x180. It calls set_bit_1_and_5_in_three_flags and dispatch_three_subcalls with
- *   negative values, then cc_wait_for_mode_flag_and_toggle(5). It polls DAT_00000005 until bit 2 (value 4) is
+ *   negative ae_values, then cc_wait_for_mode_flag_and_toggle(5). It polls DAT_00000005 until bit 2 (value 4) is
  *   set, then waits until it is cleared. Finally, it clears bit 7 of DAT_0000000a and calls
  *   afs_dispatch_three_subcalls(0,0,0). The pattern suggests a hardware handshake or pin toggle
  *   operation.
@@ -480,7 +480,7 @@ void __attribute__((noinline, noipa)) afs_accumulate_and_threshold_and_notify(vo
  * summary:
  *   The function saves the state of several global variables (DAT_0003f3xx, DAT_00000401,
  *   _DAT_00000001), modifies bits in DAT_00000400, DAT_0000040a, DAT_00000401, and
- *   _DAT_00000001, and sets values in DAT_0003f3xx. It calls
+ *   _DAT_00000001, and sets ae_values in DAT_0003f3xx. It calls
  *   call_three_times_with_constants, FUN_000ddc7e, clear_bit7_and_notify, and loops calling
  *   accumulate_and_flag_five_values while waiting on bits in DAT_00000005. Finally, it
  *   restores the saved state of the modified globals.
@@ -585,7 +585,7 @@ void __attribute__((noinline, noipa)) afs_toggle_bit_in_global_flags(void)
 /* @k10d accumulate_and_threshold_five_values @ 0x000df8de
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Accumulates five values over five iterations, applies a threshold check to each, and
+ *   Accumulates five ae_values over five iterations, applies a threshold check to each, and
  *   sets/clears corresponding bits in two global flags.
  * summary:
  *   The function loops five times, calling compute_position_deltas and adding five distinct
@@ -679,7 +679,7 @@ void __attribute__((noinline, noipa)) afs_accumulate_and_threshold_five_values(v
 /* @k10d accumulate_and_flag_five_values @ 0x000dfa80
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Accumulates five 16-bit values over five iterations, normalizes them, and sets/clears
+ *   Accumulates five 16-bit ae_values over five iterations, normalizes them, and sets/clears
  *   status bits based on thresholds.
  * summary:
  *   The function loops five times, calling compute_position_deltas and adding constants
@@ -953,7 +953,7 @@ void __attribute__((noinline, noipa)) afs_wait_for_status_and_update_bit_2(void)
  * summary:
  *   Iterates over 16 indices (0-15). For each index, it compares the byte at destination
  *   offset 0x3c4e0+index with the byte at source offset 0x3c4b0+index. If param_1 is 0, it
- *   only calls select_entry_and_apply and updates the destination if the values differ. If
+ *   only calls select_entry_and_apply and updates the destination if the ae_values differ. If
  *   param_1 is 1, it always calls select_entry_and_apply and updates the destination. The
  *   function appears to synchronize a 16-byte state block, possibly triggering a callback
  *   (select_entry_and_apply) for each byte processed.

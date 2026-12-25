@@ -1,7 +1,7 @@
 /* @k10d copy_and_update_flag_bytes @ 0x000c72dc
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Copies several byte values between adjacent DAT globals and conditionally sets or
+ *   Copies several byte ae_values between adjacent DAT globals and conditionally sets or
  *   clears specific bits in two flag bytes.
  * summary:
  *   The function performs a series of byte-wise assignments from one DAT address to another

@@ -11,7 +11,7 @@
 /* @k10d poll_four_word_sequence @ 0x000cbf3e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Writes four 16-bit values to an unknown global and polls a status flag in a nested
+ *   Writes four 16-bit ae_values to an unknown global and polls a status flag in a nested
  *   loop.
  * summary:
  *   The function checks bit 1 of DAT_0003c391 and bit 3 of DAT_0003c33b to gate its

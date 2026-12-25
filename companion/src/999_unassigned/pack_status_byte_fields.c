@@ -1,12 +1,12 @@
 /* @k10d pack_status_byte_fields @ 0x000c8e90
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Packs multiple 4-bit status fields from global variables into composite byte values.
+ *   Packs multiple 4-bit status fields from global variables into composite byte ae_values.
  * summary:
  *   The function reads several global variables (DAT_0003c471, DAT_0003c46d, DAT_0003c46e,
  *   DAT_0003c493, DAT_0003c492) and combines their lower 4 bits into higher-order nibbles
  *   of target globals (DAT_0003c37c, DAT_0003c384, DAT_0003c372, DAT_0003c38d,
- *   DAT_0003c38e). It applies specific conditional overrides for certain values (e.g., -1,
+ *   DAT_0003c38e). It applies specific conditional overrides for certain ae_values (e.g., -1,
  *   0x12, 0x15) and sets flag bits based on other global states (DAT_0003c589,
  *   DAT_0003c193, DAT_0003c004). It also sets DAT_0003c37b to specific constants (0xf3,
  *   0x9c, 0xfc) based on the value of DAT_0003c440.

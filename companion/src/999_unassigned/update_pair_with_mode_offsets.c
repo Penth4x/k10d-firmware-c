@@ -1,13 +1,13 @@
 /* @k10d update_pair_with_mode_offsets @ 0x000c6190
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
- *   Updates two byte values in DAT_0003c496/0003c497 based on mode flags and offset
+ *   Updates two byte ae_values in DAT_0003c496/0003c497 based on mode flags and offset
  *   calculations.
  * summary:
  *   The function reads state flags from DAT_0003c4d0, DAT_0003c4d2, and DAT_0003c4d3 to
  *   determine how to process input parameters. It calculates differences between
- *   DAT_0003c47d/0003c480 and the stored values, then applies these offsets to update
- *   DAT_0003c496 and DAT_0003c497. It calls dispatch_mode_change_event with values from
+ *   DAT_0003c47d/0003c480 and the stored ae_values, then applies these offsets to update
+ *   DAT_0003c496 and DAT_0003c497. It calls dispatch_mode_change_event with ae_values from
  *   DAT_0003c47d/0003c480 or param_1, and store_and_dispatch_event in one branch, and
  *   clears bit 4 of DAT_0003c4d2 upon completion.
  * @end */

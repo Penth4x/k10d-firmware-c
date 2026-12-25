@@ -5,11 +5,11 @@
  *   with a mode code.
  * summary:
  *   The function writes param_1 and param_2 to DAT_0003c564 and DAT_0003c565, potentially
- *   overwriting them with return values from FUN_000c66b0 or call_callee_with_fixed_args
+ *   overwriting them with return ae_values from FUN_000c66b0 or call_callee_with_fixed_args
  *   based on flags in DAT_0003c4df and range checks. It then calls
  *   check_counter_delta_and_set_flags with either 1 or 2, followed by either
  *   update_byte_from_two_callees or update_state_pointer. The specific logic branches on
- *   bit 1 and bit 2 of DAT_0003c4df and compares param_2 against values in DAT_0003c576 and
+ *   bit 1 and bit 2 of DAT_0003c4df and compares param_2 against ae_values in DAT_0003c576 and
  *   DAT_0003c577.
  * @end */
 #include "frv_intrinsics.h"

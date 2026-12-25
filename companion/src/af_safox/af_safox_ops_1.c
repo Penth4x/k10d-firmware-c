@@ -742,7 +742,7 @@ void af_safox_write_3cf0a(void)
  *   Selects a 16-bit offset based on a flag bit and stores the sum with a base value into a
  *   global.
  * summary:
- *   Reads a flag bit (bit 3) from DAT_0003c023 to choose between two adjacent 16-bit values
+ *   Reads a flag bit (bit 3) from DAT_0003c023 to choose between two adjacent 16-bit ae_values
  *   at 0x0003f498 and 0x0003f49a. Adds the selected value to the 16-bit content of
  *   DAT_000000d8 and stores the result in DAT_0003ce70. Sets DAT_0003ce72 to zero. No
  *   callees are invoked.
@@ -844,11 +844,11 @@ void call_d05b8_with_fffb(void)
 /* @k10d build_structured_message_buffer @ 0x000d0a08
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
- *   Constructs a multi-part data buffer by allocating segments and filling them with values
+ *   Constructs a multi-part data buffer by allocating segments and filling them with ae_values
  *   from a source.
  * summary:
  *   The function selects a base size and offset based on param_1, then allocates memory
- *   segments using read_fifo_count_and_fill_buffer. It populates the buffer with values
+ *   segments using read_fifo_count_and_fill_buffer. It populates the buffer with ae_values
  *   retrieved from wait_flag_and_return_masked_value and data from param_3, while
  *   manipulating flags in DAT_00000079 and DAT_00000002. It concludes by calling
  *   accumulate_four_sample_values on the buffer segments and returning the final allocated
@@ -930,7 +930,7 @@ uint32_t build_structured_message_buffer(int param_1,uint param_2,uint16_t *para
 /* @k10d read_five_words_with_status_waits @ 0x000d0afa
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
- *   Reads five 16-bit values into param_1, waiting on DAT_00000070 status bits between
+ *   Reads five 16-bit ae_values into param_1, waiting on DAT_00000070 status bits between
  *   reads.
  * summary:
  *   The function stores the low byte of DAT_0003cf08 into DAT_00000071, then calls
@@ -1010,7 +1010,7 @@ uint wait_flag_and_return_masked_value(void)
 /* @k10d generate_tone_ramp_values @ 0x000d0bc6
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Fills an array with a linearly interpolated ramp of 16-bit values based on a global
+ *   Fills an array with a linearly interpolated ramp of 16-bit ae_values based on a global
  *   counter and slope parameters.
  * summary:
  *   The function iterates param_1 times, waiting for bit 6 of DAT_00000079 to be set before
@@ -1085,11 +1085,11 @@ void generate_tone_ramp_values(uint param_1,ushort *param_2)
 /* @k10d accumulate_four_sample_values @ 0x000d0c5c
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Reads four 10-bit values from a buffer, sums them, and stores the average into a global
+ *   Reads four 10-bit ae_values from a buffer, sums them, and stores the average into a global
  *   variable.
  * summary:
  *   The function waits for a flag bit (0x40) in DAT_00000079 to be set before reading each
- *   of four consecutive ushort values from param_1. Each value is masked to 10 bits (0x3ff)
+ *   of four consecutive ushort ae_values from param_1. Each value is masked to 10 bits (0x3ff)
  *   and inverted (XOR 0xffff) before being added to a running sum. After the loop, if bit 6
  *   of DAT_0003f285 is set, the sum is right-shifted by 2 (divided by 4) and stored in
  *   _DAT_0003cfa8; otherwise, _DAT_0003cfa8 is cleared to 0.

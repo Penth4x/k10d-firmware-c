@@ -1,7 +1,7 @@
 /* @k10d dispatch_state_update @ 0x000c7b88
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Conditionally invokes state handlers and updates derived values based on flag bits and
+ *   Conditionally invokes state handlers and updates derived ae_values based on flag bits and
  *   a mode byte.
  * summary:
  *   The function checks flag bits in DAT_0003c58a and the input parameter to determine if

@@ -9,12 +9,12 @@
 
 /* stock 0xf9ba4, 23 entries */
 companion_handler const TBL_000f9ba4[23] = {
-  (companion_handler)empty_stub_000c4620, (companion_handler)FUN_000c462e, (companion_handler)FUN_000c462e, (companion_handler)FUN_000c464e,
-  (companion_handler)FUN_000c466e, (companion_handler)FUN_000c46a2, (companion_handler)FUN_000c46da, (companion_handler)FUN_000c4720,
-  (companion_handler)empty_stub_000c4620, (companion_handler)empty_stub_000c4620, (companion_handler)empty_stub_000c4620, (companion_handler)FUN_000c472e,
-  (companion_handler)FUN_000c472e, (companion_handler)FUN_000c475c, (companion_handler)FUN_000c479c, (companion_handler)FUN_000c47c0,
-  (companion_handler)FUN_000c466e, (companion_handler)empty_stub_000c4620, (companion_handler)empty_stub_000c4620, (companion_handler)FUN_000c47ee,
-  (companion_handler)FUN_000c47fc, (companion_handler)empty_stub_000c4620, (companion_handler)FUN_000c4820,
+  (companion_handler)ae_empty_stub, (companion_handler)ae_set_b5_and_conditional_or, (companion_handler)ae_set_b5_and_conditional_or, (companion_handler)ae_clear_b5_and_conditional_or,
+  (companion_handler)ae_set_b5_clamp_and_store, (companion_handler)ae_clear_b5_set_flag_and_store, (companion_handler)ae_set_b6_map_and_store, (companion_handler)ae_or_0x80_into_status_byte,
+  (companion_handler)ae_empty_stub, (companion_handler)ae_empty_stub, (companion_handler)ae_empty_stub, (companion_handler)ae_set_bit7_conditional_store,
+  (companion_handler)ae_set_bit7_conditional_store, (companion_handler)ae_or_0xc0_conditional_set, (companion_handler)ae_set_b7_or_b4_and_or_0x80, (companion_handler)ae_set_bit4_conditional_store,
+  (companion_handler)ae_set_b5_clamp_and_store, (companion_handler)ae_empty_stub, (companion_handler)ae_empty_stub, (companion_handler)ae_or_0xa0_into_flag_byte,
+  (companion_handler)ae_set_b7_or_b4_and_or_0xa0, (companion_handler)ae_empty_stub, (companion_handler)ae_or_0x50_conditional_store,
 };
 
 /* stock 0xfa130, 2 entries */

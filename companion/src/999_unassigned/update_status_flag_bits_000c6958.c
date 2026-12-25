@@ -7,7 +7,7 @@
  *   Calls compute_adjusted_byte_value to get a value, compares it against a masked counter
  *   in DAT_0003c564. If the counter is below the value and under 0x80, it sets bits 4 and 5
  *   (0x30) in DAT_0003c58c. It then clears those same bits if DAT_0003c440 is 0x08, 0x11,
- *   or 0x07. The role of the specific status bits and mode values is not determinable from
+ *   or 0x07. The role of the specific status bits and mode ae_values is not determinable from
  *   the code alone.
  * @end */
 #include "frv_intrinsics.h"

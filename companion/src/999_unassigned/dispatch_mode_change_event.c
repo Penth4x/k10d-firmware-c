@@ -8,7 +8,7 @@
  *   bit 3 of DAT_0003c4df is set, it processes param_1 via FUN_000c66b0 and calls
  *   update_byte_from_two_callees. If state is 1, it processes param_2 via
  *   call_callee_with_fixed_args and calls update_state_pointer. Otherwise, it calls
- *   compute_and_store_clamped_value and FUN_000c64ce. It also calls
+ *   ae_compute_and_store_clamped_value and FUN_000c64ce. It also calls
  *   check_counter_delta_and_set_flag with a mode indicator (1 or 2) in the first two
  *   branches.
  * @end */
@@ -37,7 +37,7 @@ void dispatch_mode_change_event(uint32_t param_1,uint32_t param_2)
     check_counter_delta_and_set_flag(2);
   }
   else {
-    compute_and_store_clamped_value();
+    ae_compute_and_store_clamped_value();
     FUN_000c64ce();
   }
   return;

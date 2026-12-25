@@ -157,12 +157,12 @@ void __attribute__((noinline, noipa)) process_status_and_poll_input(void)
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks a flag and state value to invoke subroutines and update a linked list of state
- *   values.
+ *   ae_values.
  * summary:
  *   The function is gated by bit 6 of DAT_0003c128. If the low 3 bits of _DAT_0003ce22 are
  *   1, it calls clamp_products_and_send_command and increments _DAT_0003ce22. It always calls
  *   check_and_update_byte_flag if the initial flag is set. It then conditionally shifts
- *   values from _DAT_0003ce24 to _DAT_0003ce30 and _DAT_0003ce30 to _DAT_0003ce36, and
+ *   ae_values from _DAT_0003ce24 to _DAT_0003ce30 and _DAT_0003ce30 to _DAT_0003ce36, and
  *   manipulates bits in DAT_0003ce05.
  * @end */
 void __attribute__((noinline, noipa)) process_state_transition(void)
@@ -1030,10 +1030,10 @@ void __attribute__((noinline, noipa)) clear_bit_2_of_global_flag(void)
 /* @k10d multiply_two_floats_000f76e4 @ 0x000f76e4
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Multiplies two 32-bit IEEE 754 single-precision floating-point values and returns the
+ *   Multiplies two 32-bit IEEE 754 single-precision floating-point ae_values and returns the
  *   64-bit result.
  * summary:
- *   The function takes four 32-bit parameters representing two float values
+ *   The function takes four 32-bit parameters representing two float ae_values
  *   (param_1/param_2 and param_3/param_4) and performs floating-point multiplication. It
  *   handles special cases like zero, infinity, and NaN, and implements the core
  *   multiplication logic with exponent adjustment and mantissa multiplication. The result
@@ -1419,7 +1419,7 @@ LAB_000f7b3a:
 /* @k10d multiply_two_floats_000f7a44 @ 0x000f7a44
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Performs IEEE 754 double-precision multiplication of two 64-bit floating-point values.
+ *   Performs IEEE 754 double-precision multiplication of two 64-bit floating-point ae_values.
  * summary:
  *   The function takes four 32-bit parameters representing the high and low 32-bit halves
  *   of two double-precision floating-point numbers (param_1/param_2 and param_3/param_4).

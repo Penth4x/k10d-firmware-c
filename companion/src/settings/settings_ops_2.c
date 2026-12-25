@@ -11,7 +11,7 @@
 /* @k10d write_ram_config_bytes @ 0x000f30e6
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Writes a fixed set of values to low RAM globals and adjusts two bit flags.
+ *   Writes a fixed set of ae_values to low RAM globals and adjusts two bit flags.
  * summary:
  *   Sets DAT_00000063, DAT_00000062, DAT_00000060, DAT_00000420, and DAT_00000067 to
  *   constants. Sets _DAT_00000064 to 0x1f or 3 based on bits 0-1 of DAT_00000484. Clears
@@ -426,7 +426,7 @@ uint __attribute__((noinline, noipa)) add_byte_offset_by_mode(uint param_1,int p
  *   The function branches on DAT_0003c4d6; if bit 0 is clear, it calls a fixed sequence of
  *   initialization functions. Otherwise, it iterates through bits in DAT_0003c412 through
  *   DAT_0003c41b, calling specific handlers (e.g., map_key_state_to_flag,
- *   copy_dat_0003c46c_to_0003c46b) or copying values between adjacent globals for each set
+ *   copy_dat_0003c46c_to_0003c46b) or copying ae_values between adjacent globals for each set
  *   bit. It clears the flag bytes and sets bit 4 of DAT_0003c4d6 upon completion. Finally,
  *   it compares DAT_0003c447 and DAT_0003c448, resetting _DAT_0003c024 if they differ.
  * @end */
@@ -854,7 +854,7 @@ void __attribute__((noinline, noipa)) map_key_state_to_flag(void)
 /* @k10d copy_dat_values_by_mode @ 0x000f3c3c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Copies values from DAT_0003c48b/e and conditionally sets DAT_0003c483 based on
+ *   Copies ae_values from DAT_0003c48b/e and conditionally sets DAT_0003c483 based on
  *   DAT_0003c440.
  * summary:
  *   The function unconditionally copies DAT_0003c48b to DAT_0003c48a and DAT_0003c48e to
@@ -938,7 +938,7 @@ void __attribute__((noinline, noipa)) update_flag_bit_from_byte(void)
 /* @k10d update_state_flags_and_counters_000f3cc6 @ 0x000f3cc6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Clears a flag, conditionally calls a helper, and sets two derived byte values based on
+ *   Clears a flag, conditionally calls a helper, and sets two derived byte ae_values based on
  *   a state variable.
  * summary:
  *   The function first clears DAT_0003c041. If DAT_0003c44d is 1, it calls

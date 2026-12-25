@@ -1,5 +1,5 @@
 /* @k10d companion_init_tables_000c5852 @ 0x000c5852
- * Default values for the tables at 0x3c44e..0x3c578.
+ * Default ae_values for the tables at 0x3c44e..0x3c578.
  * Recovered from stock: Ghidra folded this entry into the preceding function and emitted no C.
  * @end */
 #include "frv_intrinsics.h"

@@ -392,7 +392,7 @@ void __attribute__((noinline, noipa)) update_four_byte_flags(byte param_1,byte p
  *   DAT_0003c3ef (0-3) to call either clear_state_flags_and_set_bit or
  *   fill_four_bytes_with_pattern with specific arguments, followed by
  *   compare_four_byte_blocks and afs_dispatch_mode_transition_3(1,0), returning 1. For
- *   other values, it clears bit 1 of DAT_0003c41d and returns 0.
+ *   other ae_values, it clears bit 1 of DAT_0003c41d and returns 0.
  * @end */
 uint32_t __attribute__((noinline, noipa)) dispatch_mode_transition(void)
 

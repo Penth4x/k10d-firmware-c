@@ -131,9 +131,9 @@ void __attribute__((noinline, noipa)) decode_two_nibble_indices(int param_1)
  * summary:
  *   The function unconditionally sets bit 7 of DAT_0003c4b9 and bit 3 of DAT_0003c4b7 and
  *   DAT_0003c4bb. It then branches on DAT_0003c3ac to select one of two sets of four byte
- *   values from lookup tables at 0x000fab72 or 0x000fabb2, sets additional bits in
+ *   ae_values from lookup tables at 0x000fab72 or 0x000fabb2, sets additional bits in
  *   DAT_0003c4b1, DAT_0003c4b5, and DAT_0003c4bd, and finally calls update_four_byte_flags
- *   with the selected values.
+ *   with the selected ae_values.
  * @end */
 void __attribute__((noinline, noipa)) set_flags_and_call_handler(int param_1, uint32_t param_x1)
 
@@ -276,7 +276,7 @@ void __attribute__((noinline, noipa)) update_mode_flags_and_params(void)
  *   table lookups.
  * summary:
  *   The function reads and modifies several byte-sized state variables (DAT_0003c4b1,
- *   DAT_0003c4b5, etc.) based on the values of DAT_0003c3ac and DAT_0003c44e. It calculates
+ *   DAT_0003c4b5, etc.) based on the ae_values of DAT_0003c3ac and DAT_0003c44e. It calculates
  *   three indices (param_1, iVar9, iVar7) which are clamped to the range 0-15 and adjusted
  *   based on combinations of DAT_0003c3c4 and DAT_0003c041. Finally, it calls
  *   update_four_byte_flags with four arguments derived from OR-ing bytes at these indices
@@ -633,7 +633,7 @@ void __attribute__((noinline, noipa)) compute_clamped_index_and_dispatch(void)
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Selects one of two byte pairs from indexed tables based on a flag, then calls a helper
- *   with the selected values.
+ *   with the selected ae_values.
  * summary:
  *   The function checks the flag at DAT_0003c3ac to choose between two sets of four byte
  *   tables (DAT_000fabf2..DAT_000fac62). It indexes these tables with param_1 to retrieve
@@ -701,7 +701,7 @@ void __attribute__((noinline, noipa)) select_and_apply_byte_pair(int param_1,int
  *   to determine a base offset and a 16-bit index from lookup tables at 0x000fa916,
  *   0x000fa926, or 0x000fa942. It extracts four 4-bit nibbles from this index and uses them
  *   to index into four separate arrays of 4-byte structures. Each of these four 4-byte
- *   values is passed to or_bytes_into_four_globals_1. The function also sets bits in
+ *   ae_values is passed to or_bytes_into_four_globals_1. The function also sets bits in
  *   DAT_0003c4bb or DAT_0003c4b8 depending on DAT_0003f327.
  * @end */
 void __attribute__((noinline, noipa)) select_and_apply_nibble_params(void)
@@ -835,9 +835,9 @@ void __attribute__((noinline, noipa)) clear_state_flags_and_set_bit(void)
  * summary:
  *   The function reads a mode value from DAT_0003c440 and conditionally modifies bits 5 and
  *   6 of DAT_0003c4b3 and DAT_0003c4b7 based on various other state flags. It writes these
- *   modified values back to the globals and then calls ten subsequent functions
+ *   modified ae_values back to the globals and then calls ten subsequent functions
  *   (set_status_flags_by_mode through update_flag_byte_from_state). The specific meaning of
- *   the mode values and flags is not determinable from the pseudocode alone.
+ *   the mode ae_values and flags is not determinable from the pseudocode alone.
  * @end */
 void __attribute__((noinline, noipa)) update_mode_dependent_flags(void)
 

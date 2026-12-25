@@ -17,7 +17,7 @@
  * summary:
  *   The function initializes several state flags in DAT_0003c0xx and DAT_0000000x, then
  *   enters a do-while loop that never terminates. Inside the loop, it branches on
- *   DAT_0003c392 (values 1 or 4) to select between two sequences of handler calls (e.g.,
+ *   DAT_0003c392 (ae_values 1 or 4) to select between two sequences of handler calls (e.g.,
  *   update_low_address_byte_state, pa_set_3c066_b4_1,
  *   check_and_run_shutdown_sequence). It updates counters like _DAT_0003f54c and calls
  *   increment_state_counters at the end of each iteration. The function returns early (with

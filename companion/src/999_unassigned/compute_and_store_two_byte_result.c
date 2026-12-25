@@ -8,7 +8,7 @@
  *   DAT_0003c58b. It passes this to clamp_value_with_offset, then the result to
  *   FUN_000c66b0. Depending on bits 2 and 3 of DAT_0003c58a, it sets bit 6 or 7 of
  *   DAT_0003c4d7 and calls clamp_value_and_set_flags_000c6682 with the intermediate results
- *   and constant 0x1c. Finally, it stores the low bytes of the last two return values into
+ *   and constant 0x1c. Finally, it stores the low bytes of the last two return ae_values into
  *   DAT_0003c565 and DAT_0003c564.
  * @end */
 #include "frv_intrinsics.h"

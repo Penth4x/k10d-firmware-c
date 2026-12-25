@@ -1,6 +1,6 @@
 #ifndef UITRON_H
 #define UITRON_H
-/* uITRON 4.0 main error codes (standard values).
+/* uITRON 4.0 main error codes (standard ae_values).
  * Used by the REALOS kernel (unit 0); * = seen returned by a kernel parameter check. */
 #define E_OK 0
 #define E_SYS (-5)

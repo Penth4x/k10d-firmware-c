@@ -4,8 +4,8 @@
  *   Writes a value to DAT_0003c453 based on param_1 and the state of DAT_0003c3ac.
  * summary:
  *   The function checks the value of DAT_0003c3ac. If it is zero, it maps param_1 (0-3) to
- *   values 4, 8, 0xc, or 0x10 respectively, otherwise 0. If DAT_0003c3ac is non-zero, it
- *   maps param_1 (0-5) to values 3, 5, 8, 0xb, 0xd, or 0x10 respectively, otherwise 0. The
+ *   ae_values 4, 8, 0xc, or 0x10 respectively, otherwise 0. If DAT_0003c3ac is non-zero, it
+ *   maps param_1 (0-5) to ae_values 3, 5, 8, 0xb, 0xd, or 0x10 respectively, otherwise 0. The
  *   result is stored in DAT_0003c453. No other side effects are visible.
  * @end */
 #include "frv_intrinsics.h"

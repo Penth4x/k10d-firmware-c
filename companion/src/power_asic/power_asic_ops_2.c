@@ -551,7 +551,7 @@ void pa_set_3c020_b3(void)
  *   functions like write_byte_to_ram_and_call_two_routines and
  *   write_masked_field_and_call_two_routines to configure specific hardware channels or
  *   modes, and includes a conditional loop that adjusts state based on flags in
- *   DAT_0003c066 and DAT_0003c030. The function concludes by setting final state values in
+ *   DAT_0003c066 and DAT_0003c030. The function concludes by setting final state ae_values in
  *   DAT_00000401 and DAT_00000501.
  * @end */
 void initialize_camera_state(void)

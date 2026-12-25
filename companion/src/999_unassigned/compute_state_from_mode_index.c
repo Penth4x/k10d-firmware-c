@@ -1,11 +1,11 @@
 /* @k10d compute_state_from_mode_index @ 0x000c8d18
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
- *   Computes new values for two byte state variables based on a switch over a mode index
+ *   Computes new ae_values for two byte state variables based on a switch over a mode index
  *   and auxiliary flag bytes.
  * summary:
  *   The function reads a mode index from DAT_0003c440 and a base state byte from
- *   DAT_0003c382. It performs a large switch statement to compute new values for
+ *   DAT_0003c382. It performs a large switch statement to compute new ae_values for
  *   DAT_0003c370 and DAT_0003c382, incorporating bits from DAT_0003c444, DAT_0003c3bd,
  *   DAT_0003c4de, and DAT_0003c4df. The final computed value is written back to
  *   DAT_0003c382, while DAT_0003c370 is updated in most cases. No external functions are

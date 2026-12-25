@@ -93,7 +93,7 @@ void __attribute__((noinline, noipa)) afs_set_low_seven_bits_of_0x400(void)
 /* @k10d write_initial_state_to_dat_block @ 0x000dad1a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Writes a fixed set of constant and bit-manipulated values to a cluster of DAT_0000xxxx
+ *   Writes a fixed set of constant and bit-manipulated ae_values to a cluster of DAT_0000xxxx
  *   globals.
  * summary:
  *   The function performs a series of direct stores to low-address DAT globals. It sets
@@ -371,7 +371,7 @@ void __attribute__((noinline, noipa)) afs_call_e31d6_with_masked_dat(void)
 /* @k10d wait_for_flag_and_set_bits @ 0x000daf30
  * name: model (proposed by the local model from the decompile, confidence 0.55)
  * purpose:
- *   Writes configuration values to DAT_00000050-0x56, polls DAT_000000cf for bit 2, then
+ *   Writes configuration ae_values to DAT_00000050-0x56, polls DAT_000000cf for bit 2, then
  *   sets bit 0 in two registers.
  * summary:
  *   Calls write_byte_to_ram_and_call_two_routines with a computed value derived from
@@ -554,9 +554,9 @@ void __attribute__((noinline, noipa)) afs_build_status_word_and_dispatch(void)
   undefined4 uVar5;
   
   uVar2 = 0;
-  uVar1 = clamp_and_scale_value_000c4a26(1);
+  uVar1 = ae_clamp_and_scale_value(1);
   if ((IO8(0x3c493) == '\b') || (IO8(0x3c493) == '\n')) {
-    uVar2 = clamp_and_scale_value_000c4a26(2);
+    uVar2 = ae_clamp_and_scale_value(2);
   }
   if (((BITS8(0x3c396).b4 == 0)) && ((BITS8(0x3f3e1).b6 == 0))) {
     IO8(0xdb) = 0x11;

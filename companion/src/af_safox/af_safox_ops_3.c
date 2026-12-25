@@ -187,10 +187,10 @@ void compute_signed_product_with_offset(void)
 /* @k10d clamp_product_to_16bit_000d1ef8 @ 0x000d1ef8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Multiplies two 16-bit values, shifts right by 8, clamps to 0xffff, and stores the
+ *   Multiplies two 16-bit ae_values, shifts right by 8, clamps to 0xffff, and stores the
  *   result.
  * summary:
- *   Reads two 16-bit values from DAT_0003cc30 and DAT_0003ce0e, computes their product
+ *   Reads two 16-bit ae_values from DAT_0003cc30 and DAT_0003ce0e, computes their product
  *   shifted right by 8 bits. If the result exceeds 0xffff, it is clamped to 0xffff. The
  *   final 16-bit value is written to DAT_0003cc6a. No callees are invoked.
  * @end */
@@ -321,10 +321,10 @@ void compute_clamped_scaled_value(void)
 /* @k10d update_scroll_position_state @ 0x000d2058
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Calculates and updates scroll offset and limit values based on current index and size
+ *   Calculates and updates scroll offset and limit ae_values based on current index and size
  *   parameters.
  * summary:
- *   The function reads values from ae_update_mode_indexed_state and
+ *   The function reads ae_values from ae_update_mode_indexed_state and
  *   ae_compute_signed_fixed_point_value, performs arithmetic to determine a new offset (stored
  *   in DAT_0003cd57) and a limit (stored in DAT_0003cd5c). It uses a lookup table at
  *   DAT_000fb304 indexed by DAT_0003c102 to adjust the calculation. If the state changes
@@ -664,7 +664,7 @@ void set_dat_0003cd5c_to_0x7f(void)
 /* @k10d sum_abs_short_differences @ 0x000d2534
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Computes the sum of absolute differences between consecutive 16-bit values in an array.
+ *   Computes the sum of absolute differences between consecutive 16-bit ae_values in an array.
  * summary:
  *   Iterates over a count (from DAT_0003cd4d) of 16-bit elements in param_1, accumulating
  *   the absolute difference between each element and the next. The running sum is clamped
@@ -697,7 +697,7 @@ uint sum_abs_short_differences(ushort *param_1)
 /* @k10d update_two_pointer_pairs @ 0x000d256c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Reads two values from memory locations derived from base pointers and stores them into
+ *   Reads two ae_values from memory locations derived from base pointers and stores them into
  *   four global variables.
  * summary:
  *   The function takes two base pointers (_DAT_0003cc88 and _DAT_0003cc8c), adds 8 to each,
@@ -725,9 +725,9 @@ void update_two_pointer_pairs(void)
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Reads a 16-bit flag array and updates specific bits in a status byte based on their
- *   values.
+ *   ae_values.
  * summary:
- *   Iterates through 16 unsigned short values starting at DAT_0003ccc8, comparing each
+ *   Iterates through 16 unsigned short ae_values starting at DAT_0003ccc8, comparing each
  *   against a threshold at DAT_0003ccc4. It constructs a bitmask (uVar2) where bit i is set
  *   if the i-th flag exceeds the threshold. The resulting mask is masked with 0x2f or 0x1f
  *   depending on lower bits, and the result is written to the lower 7 bits of DAT_0003cb9b,
@@ -826,7 +826,7 @@ void compute_max_pair_diff(void)
 /* @k10d find_max_pairwise_diff_index @ 0x000d26ac
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Scans a fixed 11-entry array of 16-bit values to find the index with the largest
+ *   Scans a fixed 11-entry array of 16-bit ae_values to find the index with the largest
  *   absolute difference from the element four positions ahead.
  * summary:
  *   Iterates over 11 consecutive ushort elements starting at a computed offset within the
@@ -910,9 +910,9 @@ void af_safox_write_3cc92(void)
  *   Calls compute_mean_deviation four times on two base pointers and their offset variants,
  *   storing results in four consecutive globals.
  * summary:
- *   Reads two 16-bit values from DAT_0003cc88 and DAT_0003cc8c, and their counterparts
+ *   Reads two 16-bit ae_values from DAT_0003cc88 and DAT_0003cc8c, and their counterparts
  *   offset by DAT_0003cd4f*2. Passes each to compute_mean_deviation and stores the four
- *   return values into DAT_0003ccc8, DAT_0003ccca, DAT_0003cccc, and DAT_0003ccce. No other
+ *   return ae_values into DAT_0003ccc8, DAT_0003ccca, DAT_0003cccc, and DAT_0003ccce. No other
  *   side effects are visible.
  * @end */
 void compute_four_derived_values(void)
@@ -928,7 +928,7 @@ void compute_four_derived_values(void)
 /* @k10d compute_mean_deviation @ 0x000d27a0
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Computes the mean absolute deviation of a series of values from their local midpoints.
+ *   Computes the mean absolute deviation of a series of ae_values from their local midpoints.
  * summary:
  *   Iterates over a count (DAT_0003cd4d) of 3-element records in param_1. For each record,
  *   it calculates the absolute difference between the second element and the average of the
@@ -964,10 +964,10 @@ uint compute_mean_deviation(ushort *param_1)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Performs a left-shift and 3-tap averaging operation on an array of unsigned short
- *   values.
+ *   ae_values.
  * summary:
- *   The function processes an array of param_1 unsigned short values pointed to by param_2.
- *   It conditionally left-shifts the input values by 1 bit based on the state of
+ *   The function processes an array of param_1 unsigned short ae_values pointed to by param_2.
+ *   It conditionally left-shifts the input ae_values by 1 bit based on the state of
  *   DAT_0003cd2c. It then computes a new value for each element as the average of the
  *   current element and its two neighbors (offset by param_1), effectively applying a
  *   simple smoothing or interpolation filter. It also counts how many elements exceed a

@@ -585,7 +585,7 @@ void __attribute__((noinline, noipa)) afs_clear_byte_array_if_flag_unset(void)
  *   Computes 16 histogram bins from two input buffers and stores results in fixed memory
  *   locations.
  * summary:
- *   Iterates 16 times to calculate a sum of 8 masked 10-bit values from param_1 and
+ *   Iterates 16 times to calculate a sum of 8 masked 10-bit ae_values from param_1 and
  *   param_2, storing the results at 0x3c600 and 0x3c620. It then processes 8 blocks of data
  *   using ae_quantize_four_sample_deltas, averages adjacent bytes, and calls
  *   return_r7_passthrough to generate 16 bytes stored at 0x3c660. If param_3 is 1, it
@@ -689,7 +689,7 @@ uint32_t __attribute__((noinline, noipa)) afs_return_r7_passthrough(uint32_t par
  * summary:
  *   The function reads multiple global state variables and calls helpers
  *   clamp_value_to_range_000d9ac0, compute_signed_half_sum, abs_value_via_helper,
- *   float32_subtract, and count_leading_zeros to derive intermediate values. It applies
+ *   float32_subtract, and count_leading_zeros to derive intermediate ae_values. It applies
  *   conditional adjustments based on flags in DAT_0003c127, DAT_0003c493, and DAT_0003c589,
  *   then clamps the final result between -0x60 and 0x31. The result is stored in
  *   DAT_0003c6ec (or DAT_0003c6ed if param_1 is 2) and returned.
@@ -815,9 +815,9 @@ int __attribute__((noinline, noipa)) afs_compute_clamped_offset_value(short para
  *   Calculates timing parameters from 16 bytes of input data and helper function results.
  * summary:
  *   The function reads 16 bytes from memory offsets 0x3c6c0 or 0x3c6d0 based on param_1. It
- *   processes these bytes along with values from helper functions (compute_16_byte_deltas,
+ *   processes these bytes along with ae_values from helper functions (compute_16_byte_deltas,
  *   count_valid_entries_in_array, etc.) using arithmetic operations (division,
- *   multiplication, clamping) to derive several short values. These values are passed to
+ *   multiplication, clamping) to derive several short ae_values. These ae_values are passed to
  *   store_four_bytes_to_dat_block, and the function returns the result of
  *   compute_16_byte_deltas.
  * @end */
@@ -1143,7 +1143,7 @@ int __attribute__((noinline, noipa)) afs_clamp_and_compute_half_sum(short param_
 /* @k10d compute_16_byte_deltas @ 0x000d9420
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Iterates over 16 entries, computes a signed difference between two scaled values, and
+ *   Iterates over 16 entries, computes a signed difference between two scaled ae_values, and
  *   stores a result byte per entry.
  * summary:
  *   The function loops 16 times (iVar6 < 0x10). For each iteration, it reads a byte from
@@ -1266,13 +1266,13 @@ void __attribute__((noinline, noipa)) afs_update_status_flags_and_value(void)
 /* @k10d accumulate_range_masked_values @ 0x000d957e
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Iterates 16 slots, sums values within a range, and builds a bitmask of processed slots.
+ *   Iterates 16 slots, sums ae_values within a range, and builds a bitmask of processed slots.
  * summary:
  *   Loops 16 times, checking bits in param_5. For each active bit, it reads a short from
  *   param_2. If the value is 0xff and param_6 is 1, it writes param_1-0xc to that slot. It
- *   sums values that fall within the range [param_1-param_3, param_1+param_4] and counts
+ *   sums ae_values that fall within the range [param_1-param_3, param_1+param_4] and counts
  *   them. It sets bits in _DAT_0003c6e4 for processed slots and increments DAT_0003c6f3 for
- *   non-0xff values outside the range. Finally, it calls divide_two_integers with the sum
+ *   non-0xff ae_values outside the range. Finally, it calls divide_two_integers with the sum
  *   and count, and if param_6 is 0, calls compute_signed_half_sum with accumulated byte
  *   sums.
  * @end */
@@ -1336,13 +1336,13 @@ __attribute__((noinline, noipa)) afs_accumulate_range_masked_values(short param_
 /* @k10d select_top_three_values @ 0x000d9696
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Filters and sorts an array of 16 unsigned short values, returning the sum of the top
+ *   Filters and sorts an array of 16 unsigned short ae_values, returning the sum of the top
  *   three.
  * summary:
- *   The function initializes two local arrays from static data, then processes 16 values
- *   from param_2. It zeroes out values that are 0xff, set in the param_3 bitmask, or exceed
- *   param_1 - 0x38. If fewer than 13 values are zeroed, it extracts the three largest
- *   remaining values and passes their sum to divide_two_integers. If 13 or more values are
+ *   The function initializes two local arrays from static data, then processes 16 ae_values
+ *   from param_2. It zeroes out ae_values that are 0xff, set in the param_3 bitmask, or exceed
+ *   param_1 - 0x38. If fewer than 13 ae_values are zeroed, it extracts the three largest
+ *   remaining ae_values and passes their sum to divide_two_integers. If 13 or more ae_values are
  *   zeroed, it returns 0xff.
  * @end */
 uint16_t __attribute__((noinline, noipa)) afs_select_top_three_values(int param_1,int param_2,int param_3)
@@ -1434,13 +1434,13 @@ uint16_t __attribute__((noinline, noipa)) afs_select_top_three_values(int param_
 /* @k10d compute_weighted_average_000d9810 @ 0x000d9810
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Calculates the average of 16 selected 16-bit values based on a bitmask and a threshold
+ *   Calculates the average of 16 selected 16-bit ae_values based on a bitmask and a threshold
  *   comparison.
  * summary:
  *   The function initializes a 16-bit mask from a global constant and combines it with bits
- *   from param_3. It iterates through 16 16-bit values pointed to by param_2, summing those
+ *   from param_3. It iterates through 16 16-bit ae_values pointed to by param_2, summing those
  *   that are not 0xff and satisfy a threshold condition (<= or < param_1) controlled by
- *   param_4. If any values are selected, it calls divide_two_integers to compute the
+ *   param_4. If any ae_values are selected, it calls divide_two_integers to compute the
  *   average (likely sum/count) and returns the result.
  * @end */
 short __attribute__((noinline, noipa)) afs_compute_weighted_average(int param_1,int param_2,int param_3,int param_4)
@@ -1503,12 +1503,12 @@ short __attribute__((noinline, noipa)) afs_compute_weighted_average(int param_1,
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Iterates over a 16-element short array, counting entries within a range and setting a
- *   bitmask for out-of-range values.
+ *   bitmask for out-of-range ae_values.
  * summary:
  *   The function checks a global flag (DAT_0003c6f7) and, if clear, processes 16 short
- *   values from param_1. It counts how many values fall between (DAT_0003c6f4 - 0x30) and
+ *   ae_values from param_1. It counts how many ae_values fall between (DAT_0003c6f4 - 0x30) and
  *   param_2 (adjusted by param_3). Values outside this range set bits in the return value.
- *   If fewer than 3 values are valid, it sets the global flag and returns 0. No callees are
+ *   If fewer than 3 ae_values are valid, it sets the global flag and returns 0. No callees are
  *   invoked.
  * @end */
 uint __attribute__((noinline, noipa)) afs_count_valid_entries_in_array(int param_1,short param_2,int param_3)

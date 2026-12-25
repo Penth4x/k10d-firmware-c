@@ -142,9 +142,9 @@ uint32_t __attribute__((noinline, noipa)) sm_advance_state_machine_counter(void)
  *   Updates a 16-bit state word based on buffer head/tail pointers and calls a handler if a
  *   condition is met.
  * summary:
- *   The function checks a flag in DAT_0003ce01 and compares two 16-bit values (DAT_0003ce24
+ *   The function checks a flag in DAT_0003ce01 and compares two 16-bit ae_values (DAT_0003ce24
  *   and DAT_0003ce28) that resemble buffer indices. It sets or clears specific bits in
- *   DAT_0003ce03 (a state/flags word) depending on the relationship between these values.
+ *   DAT_0003ce03 (a state/flags word) depending on the relationship between these ae_values.
  *   If a specific condition involving the indices and flags is true, it sets bit 3 and
  *   calls compute_clamped_delta; otherwise, it calls clear_flag_if_check_zero and clears
  *   bit 3. Finally, it clears bit 2 or bit 4 based on whether the second index is less than
@@ -363,7 +363,7 @@ void __attribute__((noinline, noipa)) sm_compute_and_dispatch_adjusted_value(voi
  *   global state.
  * summary:
  *   The function branches on param_1. If 0, it checks a complex combination of bits in
- *   DAT_0003c128, DAT_0003ce04, DAT_0003c102, DAT_0003ce02, and values in DAT_0003f4a6/7
+ *   DAT_0003c128, DAT_0003ce04, DAT_0003c102, DAT_0003ce02, and ae_values in DAT_0003f4a6/7
  *   and _DAT_0003cc6a to set bit 7 of DAT_0003ce04. If param_1 is 3, it updates
  *   DAT_0003ce0e to the value of DAT_0003ce0c if DAT_0003ce0c is non-zero and less than
  *   DAT_0003ce0e. No callees are invoked.
@@ -770,7 +770,7 @@ void __attribute__((noinline, noipa)) sm_merge_mask_bits_and_notify(uint param_1
  *   and DAT_0003ce07, potentially calling merge_mask_bits_and_notify and
  *   dispatch_mode_transition_000dfc72. If zero, it sets bit 0x20 in DAT_0003ce06 and may
  *   call build_status_word_from_flags or maybe_call_e3ae0 depending on other flags. It
- *   finally stores truncated values from DAT_0003cc30 and DAT_0003cf2e into DAT_0003ce8c
+ *   finally stores truncated ae_values from DAT_0003cc30 and DAT_0003cf2e into DAT_0003ce8c
  *   and DAT_0003ce8d.
  * @end */
 void __attribute__((noinline, noipa)) sm_update_status_flags(int param_1)

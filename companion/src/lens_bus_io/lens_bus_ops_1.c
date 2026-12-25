@@ -78,14 +78,14 @@ void __attribute__((noinline, noipa)) increment_counter_and_toggle_flags(void)
  *   Saves state, toggles specific bits in multiple global variables, calls helper
  *   functions, waits for a condition, and restores state.
  * summary:
- *   The function saves the values of several global variables (DAT_00000004-0000000c,
+ *   The function saves the ae_values of several global variables (DAT_00000004-0000000c,
  *   DAT_00000401-0000042c) to local variables. It then modifies these globals by clearing
  *   or setting specific bits (e.g., DAT_00000401 & 0xbf, DAT_00000403 | 0xfc). It calls
  *   me_write_5_3, then loops calling increment_counter_and_update_registers
  *   five times. It sets a bit in DAT_0000000a, waits in a loop calling
  *   increment_counter_and_update_registers until bit 2 of DAT_00000005 is set, then waits
  *   until it is cleared. Finally, it calls me_write_f_1 and restores all saved global
- *   values.
+ *   ae_values.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_bit_flags_and_wait(void)
 
@@ -190,9 +190,9 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_flags_and_wait(void)
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Increments a global counter, conditionally calls three sub-functions at specific
- *   values, and writes a sequence of values to a block of globals.
+ *   ae_values, and writes a sequence of ae_values to a block of globals.
  * summary:
- *   The function increments _DAT_0003c1e8 and checks for values 5, 10, 15, and 20 to
+ *   The function increments _DAT_0003c1e8 and checks for ae_values 5, 10, 15, and 20 to
  *   trigger calls to me_write_5_4, me_write_f_1, and
  *   me_write_5_3. It then performs two sets of bitwise OR and AND operations
  *   on globals DAT_00000003 through DAT_0000000c, calling cc_busy_wait_on_mode_flag(0x1ef)
@@ -423,7 +423,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_a(void)
  *   (0xdb). It calls toggle_status_bits_based_on_flags_000ee73a five times, then sets bit 7
  *   of DAT_0000000a. It waits for bit 2 of DAT_00000005 to clear, then waits for it to set,
  *   calling toggle_status_bits_based_on_flags_000ee73a in both loops. Finally, it restores
- *   DAT_00000401 and DAT_0000000a to their original values.
+ *   DAT_00000401 and DAT_0000000a to their original ae_values.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_a(void)
 
@@ -562,7 +562,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_b(void)
  *   bit 7 of DAT_0000000a. It enters two polling loops calling
  *   toggle_status_bits_based_on_flags_000ee8a0: first waiting for bit 2 of DAT_00000005 to
  *   clear, then waiting for it to set. Finally, it restores DAT_00000401 and DAT_0000000a
- *   to their original values.
+ *   to their original ae_values.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_b(void)
 
@@ -835,7 +835,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_d(void)
  *   and calls toggle_status_bits_based_on_flags_000eeb6c five times. It then sets bit 7 of
  *   DAT_0000000a and polls DAT_00000005 for bit 2 to clear, then for bit 2 to set, calling
  *   toggle_status_bits_based_on_flags_000eeb6c during each wait. Finally, it restores the
- *   original values of DAT_00000401, _DAT_00000001, and clears bit 7 of DAT_0000000a.
+ *   original ae_values of DAT_00000401, _DAT_00000001, and clears bit 7 of DAT_0000000a.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_c(void)
 
@@ -1103,14 +1103,14 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_f(void)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets bits in DAT_00000401 and DAT_0000000a, polls DAT_00000005 bit 2, and restores
- *   original values.
+ *   original ae_values.
  * summary:
  *   The function saves the current state of DAT_00000401 and _DAT_00000001. It sets bits 0,
  *   1, 3, 6, and 7 of DAT_00000401 (OR with 0xdb) and bit 7 of DAT_0000000a. It calls
  *   toggle_status_bits_based_on_flags_000eee38 five times, then waits in a loop for bit 2
  *   of DAT_00000005 to clear, and then waits for it to set, calling
  *   toggle_status_bits_based_on_flags_000eee38 during both waits. Finally, it restores the
- *   original values of DAT_00000401, _DAT_00000001, and clears bit 7 of DAT_0000000a.
+ *   original ae_values of DAT_00000401, _DAT_00000001, and clears bit 7 of DAT_0000000a.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_e(void)
 
@@ -1240,7 +1240,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_g(void)
  *   DAT_00000001. It calls FUN_000eef82 five times in a loop. It then sets bit 7 of
  *   DAT_0000000a and enters two polling loops: first waiting for bit 2 of DAT_00000005 to
  *   clear, then waiting for it to set, calling FUN_000eef82 in each iteration. Finally, it
- *   restores the original values of DAT_00000401, DAT_00000001, and clears bit 7 of
+ *   restores the original ae_values of DAT_00000401, DAT_00000001, and clears bit 7 of
  *   DAT_0000000a.
  * @end */
 void __attribute__((noinline, noipa)) wait_for_flag_transition(void)
@@ -1359,7 +1359,7 @@ void __attribute__((noinline, noipa)) lbus_fn_ef82(void)
  *   The function saves and modifies DAT_00000401 and _DAT_00000001, then calls
  *   toggle_status_flags_with_delays five times. It sets bit 7 of DAT_0000000a and enters
  *   two polling loops that call toggle_status_flags_with_delays while waiting for bit 2 of
- *   DAT_00000005 to change state. Finally, it restores the saved values and clears bit 7 of
+ *   DAT_00000005 to change state. Finally, it restores the saved ae_values and clears bit 7 of
  *   DAT_0000000a.
  * @end */
 void __attribute__((noinline, noipa)) wait_for_bit4_toggle(void)
@@ -1505,7 +1505,7 @@ void __attribute__((noinline, noipa)) toggle_status_flags_with_delays(void)
  *   The function saves the current value of DAT_00000401, sets bits 0, 1, 3, and 6 (0xdb),
  *   and calls blink_status_flags five times. It then sets bit 7 of DAT_0000000a and enters
  *   two polling loops on bit 2 of DAT_00000005, calling blink_status_flags in each
- *   iteration. Finally, it restores the original values of DAT_00000401, _DAT_00000001, and
+ *   iteration. Finally, it restores the original ae_values of DAT_00000401, _DAT_00000001, and
  *   clears bit 7 of DAT_0000000a.
  * @end */
 void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_f(void)

@@ -56,7 +56,7 @@ void adjust_byte_counter_by_mode(void)
 /* @k10d accumulate_signed_delta @ 0x000d3c6c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Computes a signed offset from two DAT values and adds it to a running accumulator.
+ *   Computes a signed offset from two DAT ae_values and adds it to a running accumulator.
  * summary:
  *   The function calculates the difference between _DAT_0003f24e and _DAT_0003cd78,
  *   adjusting the sign based on the state of DAT_0003f1b2. It applies scaling factors
@@ -122,13 +122,13 @@ void accumulate_signed_delta(void)
 /* @k10d compute_two_derived_values_000d3d56 @ 0x000d3d56
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * purpose:
- *   Computes two 16-bit values from global state and passes them to a helper function.
+ *   Computes two 16-bit ae_values from global state and passes them to a helper function.
  * summary:
  *   The function reads flags and data from the 0x0003c1xx region. It performs arithmetic
- *   operations involving multiplication, shifting, and addition to derive two 16-bit values
+ *   operations involving multiplication, shifting, and addition to derive two 16-bit ae_values
  *   stored at 0x0003cc70 and 0x0003cc72. It also stores offsets at 0x0003cc78 and
  *   0x0003cc7a. Finally, it calls apply_signed_offset_pair twice with pointers to the
- *   computed values.
+ *   computed ae_values.
  * @end */
 void af_safox_write_3cc70(void)
 
@@ -189,8 +189,8 @@ void af_safox_write_3cc70(void)
  *   shorts of a 4-short structure.
  * summary:
  *   Reads the first two shorts of param_1, computes their signed difference, and scales it
- *   by the low and high nibbles of DAT_0003f476 to produce two offset values. These offsets
- *   are added back to the original values and stored in param_1[2] and param_1[3]. The
+ *   by the low and high nibbles of DAT_0003f476 to produce two offset ae_values. These offsets
+ *   are added back to the original ae_values and stored in param_1[2] and param_1[3]. The
  *   function has no callees and only modifies the input structure.
  * @end */
 void apply_signed_offset_pair(volatile short *param_1)
@@ -245,7 +245,7 @@ void af_safox_write_3cc2a(void)
  * summary:
  *   The function initializes a local accumulator (_DAT_0003cc2c) from _DAT_0003cd40. It
  *   performs two conditional adjustments: first, a table-driven lookup based on flags in
- *   DAT_0003cbef and values in a 0x10-byte table at 0x3f1a0, calling clamp_signed_value;
+ *   DAT_0003cbef and ae_values in a 0x10-byte table at 0x3f1a0, calling clamp_signed_value;
  *   second, a calculation involving DAT_0003cd47 and DAT_0003ccd6, calling
  *   divide_two_integers if a specific condition is met. The final accumulated value is
  *   added to _DAT_0003cbf0. The specific hardware or subsystem context is not determinable
@@ -340,7 +340,7 @@ void accumulate_signed_offset(void)
  * summary:
  *   The function checks several flag bits in DAT_0003cbef and DAT_0003c021. If a specific
  *   condition is met, it calls clear_six_word_globals_000d41b0. It then extracts a shift
- *   amount from DAT_0003f258, rotates a 4-slot buffer of 16-bit values (DAT_0003cc80-0x86),
+ *   amount from DAT_0003f258, rotates a 4-slot buffer of 16-bit ae_values (DAT_0003cc80-0x86),
  *   and sums a number of slots determined by the shift amount. The sum is right-shifted by
  *   the shift amount and stored in DAT_0003cbf0. This pattern is characteristic of a moving
  *   average or low-pass filter implementation.
@@ -408,13 +408,13 @@ void __attribute__((noipa)) af_safox_write_3cc80(void)
 /* @k10d rotate_and_average_four_values @ 0x000d41dc
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Rotates a 4-element 16-bit ring buffer and stores the average of the four values.
+ *   Rotates a 4-element 16-bit ring buffer and stores the average of the four ae_values.
  * summary:
  *   Selects a source value from DAT_0003c056 or DAT_0003c07a based on the flag at
  *   DAT_0003f1b2. If the buffer at DAT_0003cd70 is zero, it initializes all four slots with
  *   the source value. It then shifts the buffer contents (cd74->cd76, cd72->cd74,
  *   cd70->cd72) and inserts the new source value at cd70. Finally, it calculates the
- *   arithmetic mean of the four values and stores it at DAT_0003cd78. No MMIO or external
+ *   arithmetic mean of the four ae_values and stores it at DAT_0003cd78. No MMIO or external
  *   calls are made.
  * @end */
 void rotate_and_average_four_values(void)
@@ -467,13 +467,13 @@ void clear_four_word_block(void)
 /* @k10d rotate_and_average_three_values @ 0x000d425e
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Rotates three 16-bit values stored in consecutive globals and stores their average in a
+ *   Rotates three 16-bit ae_values stored in consecutive globals and stores their average in a
  *   fourth global.
  * summary:
  *   If the first of three globals (_DAT_0003cee8) is zero, all three are initialized from
- *   _DAT_0003c07c. The function then shifts the three values down by one position
+ *   _DAT_0003c07c. The function then shifts the three ae_values down by one position
  *   (cee8<-c07c, ceea<-cee8, ceec<-ceea, ceee<-old ceec) and computes the arithmetic mean
- *   of the three original values, storing the result in _DAT_0003cef0. No callees are
+ *   of the three original ae_values, storing the result in _DAT_0003cef0. No callees are
  *   invoked; the operation is purely on these adjacent 16-bit data words.
  * @end */
 void rotate_and_average_three_values(void)
@@ -583,17 +583,17 @@ void reset_state_and_dispatch(void)
 /* @k10d compare_two_16bit_values @ 0x000d4380
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Reads two 16-bit values from a table, compares them, and calls a handler if they differ
+ *   Reads two 16-bit ae_values from a table, compares them, and calls a handler if they differ
  *   by more than 0x18.
  * summary:
  *   The function loads two indices from DAT_0003cf0c and DAT_0003cf0d, uses
- *   update_status_flags_and_write_state to resolve them, and reads 16-bit values from a
+ *   update_status_flags_and_write_state to resolve them, and reads 16-bit ae_values from a
  *   table at 0x3cc32. It applies conditional overrides based on flags in DAT_0003cb80,
- *   DAT_0003cbb7, and DAT_0003cb9b. If both values are negative, it calls
+ *   DAT_0003cbb7, and DAT_0003cb9b. If both ae_values are negative, it calls
  *   clear_six_word_globals_000d41b0; otherwise, it calculates the absolute difference and
  *   calls update_short_at_offset_0x3cbf2, load_two_byte_pair_from_table,
  *   update_state_flags_and_copy_params, and compute_signed_product_with_offset if the
- *   difference is significant or the values are ordered in a specific way.
+ *   difference is significant or the ae_values are ordered in a specific way.
  * @end */
 void compare_two_16bit_values(int param_1)
 
@@ -680,12 +680,12 @@ void compare_two_16bit_values(int param_1)
 /* @k10d iterate_and_call_subroutine @ 0x000d44bc
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Calls update_status_flags_and_write_state for a sequence of 20 values (0-19) if
+ *   Calls update_status_flags_and_write_state for a sequence of 20 ae_values (0-19) if
  *   specific flag conditions are met.
  * summary:
  *   The function checks three global flags (DAT_0003c3b1, DAT_0003f286, DAT_0003cbef). If
  *   the condition is true, it loops 4 times, calling update_status_flags_and_write_state
- *   with arguments 0 through 19 (skipping values stored in DAT_0003cf0c and DAT_0003cf0d
+ *   with arguments 0 through 19 (skipping ae_values stored in DAT_0003cf0c and DAT_0003cf0d
  *   under certain conditions). It finally clears DAT_0003cb80. The specific role of
  *   update_status_flags_and_write_state is unknown.
  * @end */
@@ -842,9 +842,9 @@ LAB_000d4698:
  *   Iterates through a table of 17 entries to find the index of the minimum value based on
  *   a comparison with a threshold.
  * summary:
- *   The function loops through 17 items, reading values from a table at DAT_0003cc30 and
+ *   The function loops through 17 items, reading ae_values from a table at DAT_0003cc30 and
  *   applying conditional logic based on flags in DAT_0003cb80. It stores intermediate
- *   results in a local array. In a second phase, it compares these stored values against a
+ *   results in a local array. In a second phase, it compares these stored ae_values against a
  *   threshold (DAT_0003f471) to determine a final index, which is then passed to
  *   select_entry_by_threshold_000d4884. The logic appears to be a selection or minimization
  *   algorithm over a fixed-size dataset.
@@ -1042,13 +1042,13 @@ int af_safox_write_3cc6c(int param_1)
 /* @k10d update_state_flags_and_copy_params @ 0x000d4910
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Updates a status byte based on a counter match and copies several parameter values from
+ *   Updates a status byte based on a counter match and copies several parameter ae_values from
  *   indexed tables into global state variables.
  * summary:
  *   The function checks if DAT_0003cc6f equals param_1 + 1; if true, it clears bit 6 of
  *   DAT_0003cbef, otherwise it sets bit 6. It then updates the lower nibble of DAT_0003cbef
  *   using a lookup table at 0x000fb334. It stores param_1 + 1 into DAT_0003cc6e and copies
- *   multiple 1-byte and 2-byte values from arrays indexed by param_1 into various global
+ *   multiple 1-byte and 2-byte ae_values from arrays indexed by param_1 into various global
  *   variables (DAT_0003cbf0, DAT_0003cc30, DAT_0003cb80, DAT_0003cbd4, DAT_0003cb9b).
  *   Finally, it calls accumulate_shifted_samples.
  * @end */
@@ -1098,13 +1098,13 @@ uint __attribute__((noipa)) load_two_byte_pair_from_table(int param_1)
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * purpose:
  *   Copies a 160-byte block to the stack and populates a series of global variables with
- *   derived values based on param_1.
+ *   derived ae_values based on param_1.
  * summary:
  *   The function initializes a local 160-byte array by copying data from 0xfb368. It calls
  *   load_two_byte_pair_from_table with param_1 to obtain a base pointer, then uses this
  *   pointer to read various bytes and words into global variables (DAT_0003ccxx,
  *   DAT_0003cdxx). It calculates an offset (iVar5) based on specific ranges of param_1
- *   (0,3,6; 0xb,0xd,0xf; 0x11-0x13) and adds it to values from the local array to update
+ *   (0,3,6; 0xb,0xd,0xf; 0x11-0x13) and adds it to ae_values from the local array to update
  *   globals. It also calls FUN_000d42d6 with a value derived from the base pointer.
  * @end */
 void populate_global_state_from_index(int param_1)
@@ -1175,8 +1175,8 @@ void populate_global_state_from_index(int param_1)
  *   The function initializes a global flag (DAT_0003cb80) and conditionally updates several
  *   other global bytes (DAT_0003cbd4, DAT_0003cbb7, DAT_0003cbd2, DAT_0003cbd3) based on
  *   the value of param_1 and calls to helper functions. It then writes these computed
- *   values back to memory locations relative to param_1 (e.g., param_1 + 0x3cb9c). The
- *   logic involves bit manipulation and conditional branching based on the return values of
+ *   ae_values back to memory locations relative to param_1 (e.g., param_1 + 0x3cb9c). The
+ *   logic involves bit manipulation and conditional branching based on the return ae_values of
  *   FUN_000d51a2, FUN_000d5236, and dispatch_state_machine_000d52dc.
  * @end */
 void __attribute__((noipa)) update_status_flags_and_write_state(int param_1)
@@ -1374,7 +1374,7 @@ void process_flagged_buffer_groups(void)
 /* @k10d update_two_signed_offsets @ 0x000d4ece
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Conditionally computes and stores two clamped signed 8-bit offset values into a per-
+ *   Conditionally computes and stores two clamped signed 8-bit offset ae_values into a per-
  *   instance structure.
  * summary:
  *   Gated by bit 5 of DAT_0003cbef, the function calls populate_global_state_from_index

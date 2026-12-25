@@ -61,7 +61,7 @@ uint write_nibble_to_ram_region(uint param_1)
  *   The function saves and clears DAT_00000420, writes param_2 into either a byte array at
  *   0x3c001, a short array at 0x3bff4, or a specific word at 0x3c012 depending on param_1.
  *   It then modifies the low 5 bits of bRam00000000 and calls toggle_ram_flag_bit5 and
- *   FUN_000e33b0, with additional calls for certain param_1 values. The original value of
+ *   FUN_000e33b0, with additional calls for certain param_1 ae_values. The original value of
  *   DAT_00000420 is restored before returning.
  * @end */
 void write_byte_to_ram_and_call_two_routines(int param_1,uint param_2)
@@ -122,7 +122,7 @@ void write_byte_to_ram_and_call_two_routines(int param_1,uint param_2)
  * name: model (proposed by the local model from the decompile, confidence 0.80)
  * purpose:
  *   Writes a masked field to memory based on param_1 and calls two output routines with
- *   derived values.
+ *   derived ae_values.
  * summary:
  *   The function saves and clears a flag at DAT_00000420. It calculates a byte offset based
  *   on param_1 and writes a masked portion of param_2 into memory at 0x3c001 or 0x3bff4. It
@@ -401,18 +401,18 @@ void handle_flag_0x40_event(void)
 /* @k10d update_value_if_flags_set @ 0x000e34e6
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Copies the return value of compute_clamped_byte_value into two globals when two
+ *   Copies the return value of ae_compute_clamped_byte_value into two globals when two
  *   specific flag bits are set.
  * summary:
  *   Checks bit 3 of DAT_0003f504 and bit 6 of DAT_0003c021. If both are set, it calls
- *   compute_clamped_byte_value and stores the result in DAT_00000096 and DAT_0003c054. The
+ *   ae_compute_clamped_byte_value and stores the result in DAT_00000096 and DAT_0003c054. The
  *   function has no other side effects and returns void.
  * @end */
 void update_value_if_flags_set(void)
 
 {
   if (((BITS8(0x3f504).b3 != 0)) && ((BITS8(0x3c021).b6 != 0))) {
-    IO8(0x3c054) = compute_clamped_byte_value();
+    IO8(0x3c054) = ae_compute_clamped_byte_value();
     IO8(0x96) = IO8(0x3c054);
   }
   return;
@@ -566,12 +566,12 @@ void branch_on_state_byte(void)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Replaces bits 4-5 of DAT_00000006 with the low two bits of a value returned by
- *   classify_value_by_thresholds.
+ *   ae_classify_value_by_thresholds.
  * summary:
  *   Extracts bits 4-5 of the global DAT_00000006 and passes them as an argument to
- *   classify_value_by_thresholds. The low two bits of the return value are then written
+ *   ae_classify_value_by_thresholds. The low two bits of the return value are then written
  *   back into bits 4-5 of DAT_00000006, leaving other bits unchanged. The role of
- *   DAT_00000006 and classify_value_by_thresholds is not determinable from the provided
+ *   DAT_00000006 and ae_classify_value_by_thresholds is not determinable from the provided
  *   context.
  * @end */
 void update_nibble_via_callback(void)
@@ -581,7 +581,7 @@ void update_nibble_via_callback(void)
   byte bVar2;
   
   bVar1 = IO8(0x6);
-  bVar2 = classify_value_by_thresholds((bVar1 & 0x3f) >> 4);
+  bVar2 = ae_classify_value_by_thresholds((bVar1 & 0x3f) >> 4);
   bVar1 = IO8(0x6);
   IO8(0x6) = bVar1 & 0xcf | (bVar2 & 3) << 4;
   return;
@@ -610,9 +610,9 @@ void pa_write_6_1(void)
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Conditionally sets or clears bit 1 of DAT_0003c00a based on a call to
- *   check_two_flag_bits_000c5838 and bit 6 of DAT_0003c4d3.
+ *   ae_check_two_flag_bits and bit 6 of DAT_0003c4d3.
  * summary:
- *   Gated by bit 0 of DAT_0003c086, the function calls check_two_flag_bits_000c5838 with a
+ *   Gated by bit 0 of DAT_0003c086, the function calls ae_check_two_flag_bits with a
  *   value derived from bit 1 of DAT_0003c00a. It then sets or clears bit 1 of DAT_0003c00a
  *   based on the return value and bit 6 of DAT_0003c4d3. Finally, it calls
  *   write_byte_to_ram_and_call_two_routines with arguments 9 and the updated value of
@@ -624,7 +624,7 @@ void update_bit1_of_0x3c00a(void)
   uint uVar1;
   
   if ((BITS8(0x3c086).b0 == 0)) {
-    uVar1 = check_two_flag_bits_000c5838((IO8(0x3c00a) & 3) >> 1 ^ 0xffffffff);
+    uVar1 = ae_check_two_flag_bits((IO8(0x3c00a) & 3) >> 1 ^ 0xffffffff);
     if ((uVar1 & 1) == 0) {
       BITS8(0x3c00a).b1 = 0;
     }
@@ -679,9 +679,9 @@ void update_flag_and_notify(void)
  *   The function checks if bit 4 (0x10) of DAT_0003c038 is set. If so, it modifies
  *   DAT_00000501 and DAT_00000401, calls write_masked_field_and_call_two_routines and
  *   call_d5678_with_0x14, and potentially enters a loop that calls forward_byte_with_flag
- *   with values from a table at 0xfc5e0. It updates bits in DAT_0003c030 and DAT_0003c038
+ *   with ae_values from a table at 0xfc5e0. It updates bits in DAT_0003c030 and DAT_0003c038
  *   based on the state of _DAT_00000001 and other flags. Finally, it restores the original
- *   values of DAT_00000501 and DAT_00000401 and calls
+ *   ae_values of DAT_00000501 and DAT_00000401 and calls
  *   write_masked_field_and_call_two_routines again.
  * @end */
 void process_flag_0x10_event(void)

@@ -419,7 +419,7 @@ uint __attribute__((noinline, noipa)) sm_xor_with_low_nibble_shifted(uint param_
  *   DAT_0003ce04, DAT_0003ce08) using bitwise operations. It calls
  *   reset_state_and_dispatch, update_indexed_counter_state, and accumulate_signed_offsets
  *   unconditionally, and conditionally calls adjust_counter_by_flag based on specific flag
- *   combinations. It also updates counter-like values in DAT_0003cc30 and DAT_0003ce60
+ *   combinations. It also updates counter-like ae_values in DAT_0003cc30 and DAT_0003ce60
  *   under certain conditions.
  * @end */
 void __attribute__((noinline, noipa)) sm_update_status_flags_and_counters(void)
@@ -864,11 +864,11 @@ int sm_update_status_flags_1(int param_1)
 /* @k10d adjust_gain_parameter @ 0x000ce196
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Updates a gain-like parameter based on a comparison of computed values, clamping the
+ *   Updates a gain-like parameter based on a comparison of computed ae_values, clamping the
  *   result between 0x40 and 0xc0.
  * summary:
  *   The function checks if DAT_0003f49e and DAT_0003ce0b are non-zero. It calls
- *   divide_two_integers and clamp_product_to_16bit_000ce692 to compute values, then
+ *   divide_two_integers and clamp_product_to_16bit_000ce692 to compute ae_values, then
  *   compares them. If a condition is met, it calls unsigned_divide, clamps the result to
  *   the range [0x40, 0xc0], and updates _DAT_0003cc6a. Finally, it stores the clamped value
  *   in DAT_0003ce0b and copies _DAT_0003cc6a to _DAT_0003ce1a. The specific hardware or
@@ -945,7 +945,7 @@ void __attribute__((noinline, noipa)) sm_adjust_counter_by_flag(void)
 /* @k10d accumulate_signed_offsets @ 0x000ce2b4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Sums two conditionally-signed offset values into a signed accumulator and stores the
+ *   Sums two conditionally-signed offset ae_values into a signed accumulator and stores the
  *   result and its absolute value.
  * summary:
  *   Reads a base value from DAT_0003cc30 and applies two gated corrections. The first

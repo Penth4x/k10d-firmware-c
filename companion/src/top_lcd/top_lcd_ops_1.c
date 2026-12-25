@@ -10,10 +10,10 @@
 /* @k10d sample_eight_channel_min_max_000e2a42 @ 0x000e2a42
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Reads 8 channels repeatedly to compute min/max values and stores them in a 0x3c700
+ *   Reads 8 channels repeatedly to compute min/max ae_values and stores them in a 0x3c700
  *   array.
  * summary:
- *   The function initializes a 0x3c700 array with 0x3ff/0 values, then loops 0x30 times
+ *   The function initializes a 0x3c700 array with 0x3ff/0 ae_values, then loops 0x30 times
  *   reading 8 channels via wait_for_bit6_and_return_word. It tracks the minimum and maximum
  *   value for each of the 8 channels in the 0x3c700 array. Finally, it calculates averages
  *   of the min/max pairs and stores them at 0x3c500. It also performs a preliminary check

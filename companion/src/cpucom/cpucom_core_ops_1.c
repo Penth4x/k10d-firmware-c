@@ -15,7 +15,7 @@
  *   Returns a small integer (2 or 3) based on input value and two global flag bits.
  * summary:
  *   The function initializes a return value to 3. It checks bit 5 of DAT_0003ce01; if set,
- *   it compares param_1 against specific values (0xc, 0xd, 0x12, or >8) or checks bit 5 of
+ *   it compares param_1 against specific ae_values (0xc, 0xd, 0x12, or >8) or checks bit 5 of
  *   DAT_0003cbd2 to potentially return 2 instead. The specific meaning of the input
  *   parameter and the global flags is not determinable from the code alone.
  * @end */
@@ -353,7 +353,7 @@ void __attribute__((noinline, noipa)) cc_accumulate_flag_based_offset(void)
 /* @k10d sum_four_dat_words @ 0x000d54fe
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Returns the sum of four 32-bit values stored at consecutive DAT addresses.
+ *   Returns the sum of four 32-bit ae_values stored at consecutive DAT addresses.
  * summary:
  *   The function reads four global variables (_DAT_0003ccc8, _DAT_0003ccca, _DAT_0003cccc,
  *   _DAT_0003ccce), casts them to unsigned integers, and returns their arithmetic sum. No

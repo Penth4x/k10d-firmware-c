@@ -58,7 +58,7 @@ void __attribute__((noinline, noipa)) initialize_512_entry_table(void)
 /* @k10d swap_three_short_values @ 0x000f209c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Reads three 16-bit values from offsets 0x3d000, 0x3d400, 0x3d800 in a buffer and swaps
+ *   Reads three 16-bit ae_values from offsets 0x3d000, 0x3d400, 0x3d800 in a buffer and swaps
  *   them with three global constants.
  * summary:
  *   The function takes a pointer (param_1), doubles it to get a byte offset, and performs
@@ -88,7 +88,7 @@ void __attribute__((noinline, noipa)) swap_three_short_values(int param_1)
  *   Writes three 16-bit constants from a source table into a destination buffer at fixed
  *   offsets.
  * summary:
- *   The function doubles the input pointer and writes three undefined2 values from
+ *   The function doubles the input pointer and writes three undefined2 ae_values from
  *   DAT_0003c814, DAT_0003c816, and DAT_0003c818 to offsets 0x3d000, 0x3d400, and 0x3d800
  *   relative to the scaled pointer. No callees are invoked. The role of the destination
  *   buffer and the constants is not determinable from the provided pseudocode.
@@ -110,7 +110,7 @@ void __attribute__((noinline, noipa)) write_three_words_to_buffer(int param_1)
  *   0x3e000, and 0x3e400.
  * summary:
  *   The function takes a pointer (param_1), doubles it to compute a base address, and
- *   stores three specific 16-bit values (_DAT_0003c81a, _DAT_0003c81c, _DAT_0003c81e) at
+ *   stores three specific 16-bit ae_values (_DAT_0003c81a, _DAT_0003c81c, _DAT_0003c81e) at
  *   fixed offsets within that structure. It has no callees and performs no other side
  *   effects. The role of the target structure and the meaning of the stored constants are
  *   not determinable from the provided code.
@@ -176,7 +176,7 @@ int __attribute__((noinline, noipa)) read_short_from_table_2(int param_1)
 /* @k10d copy_two_shorts_to_globals_000f21a2 @ 0x000f21a2
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Reads two 16-bit values from an array indexed by param_1 and stores them into three
+ *   Reads two 16-bit ae_values from an array indexed by param_1 and stores them into three
  *   global variables.
  * summary:
  *   The function computes an offset using param_1 * 2 and reads a short from 0x3d000 plus
@@ -284,7 +284,7 @@ void __attribute__((noinline, noipa)) write_halfword_to_array(int param_1,uint16
  *   Writes two 16-bit constants to memory at param_1*2+0x3d000 and param_1*2+0x3d800.
  * summary:
  *   The function takes a single integer parameter and uses it as an index to compute two
- *   memory addresses separated by 0x800 bytes. It stores the 16-bit values from
+ *   memory addresses separated by 0x800 bytes. It stores the 16-bit ae_values from
  *   _DAT_0003c810 and _DAT_0003c812 at these computed locations. No other operations or
  *   side effects are visible in the pseudocode.
  * @end */
@@ -331,7 +331,7 @@ int __attribute__((noinline, noipa)) read_short_from_table_4(int param_1)
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Reads two 32-bit globals, clamps each to a signed 15-bit range, and stores them as
- *   16-bit values at offsets derived from param_1.
+ *   16-bit ae_values at offsets derived from param_1.
  * summary:
  *   The function extracts a value from _DAT_0003c830 and _DAT_0003c834 using a bit-shift
  *   and add sequence, then clamps the result to the range [-0x7fff, 0x7fff]. It writes the
@@ -367,7 +367,7 @@ void __attribute__((noinline, noipa)) clamp_and_store_two_values(int param_1)
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Reads two 32-bit globals, clamps each to a signed 15-bit range, and stores them as
- *   16-bit values at offsets derived from param_1.
+ *   16-bit ae_values at offsets derived from param_1.
  * summary:
  *   The function extracts a value from _DAT_0003c830 and _DAT_0003c834 using a bit-shift
  *   and add sequence, then clamps the result to the range [-0x7fff, 0x7fff]. It writes the
@@ -582,13 +582,13 @@ void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
 /* @k10d clamp_and_store_two_shorts_000f2676 @ 0x000f2676
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Clamps two 16-bit values to [-32767, 32767] and stores them at offsets 0x3d000 and
+ *   Clamps two 16-bit ae_values to [-32767, 32767] and stores them at offsets 0x3d000 and
  *   0x3d800 relative to param_1*2.
  * summary:
  *   Reads globals _DAT_0003c820 and _DAT_0003c824, clamps each to the signed 16-bit range,
  *   and writes the results as shorts to memory locations param_1*2+0x3d000 and
  *   param_1*2+0x3d800. No callees are invoked. The target memory region is not identified
- *   in the brief, so the semantic role of the stored values is unknown.
+ *   in the brief, so the semantic role of the stored ae_values is unknown.
  * @end */
 void __attribute__((noinline, noipa)) clamp_and_store_two_shorts(int param_1)
 
@@ -655,7 +655,7 @@ uint8_t __attribute__((noinline, noipa)) wait_and_write_byte(uint8_t param_1)
  *   The function first checks if bit 5 of DAT_0003c126 and bit 6 of DAT_0003c143 are set.
  *   If both conditions are met, it calls a series of functions
  *   (write_masked_field_and_call_two_routines, busy_wait_on_mode_flag, etc.) with various
- *   parameters, likely configuring or triggering hardware components. It then reads values
+ *   parameters, likely configuring or triggering hardware components. It then reads ae_values
  *   from DAT_0003c100 and DAT_0003c10f, processes them via lens_subtract_popcount, and sets
  *   DAT_0003c122 to 0x11 if the results are non-zero. Finally, it sets bit 6 of
  *   DAT_0003c143 and returns the value of DAT_0003c122. The function also preserves the

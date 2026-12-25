@@ -53,7 +53,7 @@ uint32_t check_state_condition(void)
  *   events via write_byte_to_ram_and_call_two_routines.
  * summary:
  *   The function manipulates several global variables (DAT_0003c0xx) and calls
- *   reset_state_by_mode to derive new values for them. It conditionally invokes
+ *   reset_state_by_mode to derive new ae_values for them. It conditionally invokes
  *   write_byte_to_ram_and_call_two_routines with a constant first argument (10) and a
  *   modified flag byte, suggesting an event or notification mechanism. The function returns
  *   the updated value of DAT_0003c06b.
@@ -223,7 +223,7 @@ byte update_state_flags_and_dispatch(void)
  *   The function first checks if specific bits in DAT_0003c066, DAT_0003c067, or
  *   DAT_0003c391 are set; if so, it forces DAT_0003c061 to 0. Otherwise, it evaluates the
  *   state of bit 7 in DAT_0003c02b. If that bit is clear, it maps the combination of bits 7
- *   and 6 in DAT_0003c391 to values 0, 1, 2, or 3. If bit 7 of DAT_0003c02b is set, it sets
+ *   and 6 in DAT_0003c391 to ae_values 0, 1, 2, or 3. If bit 7 of DAT_0003c02b is set, it sets
  *   DAT_0003c061 to 4. No external functions are called.
  * @end */
 void compute_status_code_from_flags(void)
@@ -261,7 +261,7 @@ void compute_status_code_from_flags(void)
  *   The function checks a flag at DAT_0003f3f2; if set, it initializes DAT_0003c06b and
  *   related bytes to 4. It then branches on the value of DAT_0003c06b (1-4) to set
  *   corresponding bits (1, 2, 4, 8) in DAT_0003c02f. For code 1, it also clears three
- *   adjacent bytes. For other values, it clears bit 1 of DAT_0003c066. No callees are
+ *   adjacent bytes. For other ae_values, it clears bit 1 of DAT_0003c066. No callees are
  *   invoked.
  * @end */
 void update_status_flags_from_code(void)
@@ -427,7 +427,7 @@ void pa_write_48c(void)
  *   specific bits in several DAT_0003cxxx globals. It conditionally calls FUN_000d60cc and
  *   check_and_clear_state_flags_000e6ca2 based on flag states. It then enters a wait loop
  *   polling DAT_0003c066 and DAT_0003c068, eventually calling call_d5678_with_0x14 and
- *   clear_status_flag_bits_000e63c2 before restoring the initial flag values.
+ *   clear_status_flag_bits_000e63c2 before restoring the initial flag ae_values.
  * @end */
 void toggle_status_flags_and_wait(void)
 
@@ -1185,7 +1185,7 @@ void pa_write_3c21e_1(void)
  * summary:
  *   Reads the global _DAT_0003c21e and branches to me_set_f_b3,
  *   me_write_5_1, me_write_5_2, or clear_bit_23_after_call for
- *   values 0 through 3 respectively. No other side effects or data modifications are
+ *   ae_values 0 through 3 respectively. No other side effects or data modifications are
  *   visible in this function. The specific meaning of the state index and the handlers'
  *   roles are not determinable from the provided pseudocode and unnamed callees.
  * @end */
@@ -1214,7 +1214,7 @@ void pa_write_3c21e_2(void)
  *   _DAT_0003c21e.
  * summary:
  *   Checks the integer value of _DAT_0003c21e and calls a specific handler function for
- *   values 4 through 7. For value 8, it updates _DAT_0003c21e by calling
+ *   ae_values 4 through 7. For value 8, it updates _DAT_0003c21e by calling
  *   check_and_run_two_routines with _DAT_0003c21a and 8 as arguments. The function acts as
  *   a simple switch statement dispatcher for a state machine.
  * @end */
@@ -1289,7 +1289,7 @@ void pa_write_3c00a(void)
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
  *   Sets bit 0 of two byte globals, masks a third to 2 bits, and calls two notification
- *   functions with the updated values.
+ *   functions with the updated ae_values.
  * summary:
  *   The function ORs 1 into DAT_0003c009 and DAT_0003c00b, ANDs DAT_0003c00a with 3, then
  *   calls write_byte_to_ram_and_call_two_routines with arguments (8, DAT_0003c009) and (9,

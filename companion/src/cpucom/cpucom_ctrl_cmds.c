@@ -252,7 +252,7 @@ void cpucom_cmd_88_set_flag_3c332_b0(void)
 void cpucom_cmd_89_set_flag_3c332_b1_process_camera_state(void)
 {
   BITS8(0x3c332).b1 = 1;
-  process_camera_state_flags_000c4a56();
+  ae_process_camera_state_flags();
   return;
 }
 

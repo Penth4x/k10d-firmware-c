@@ -15,7 +15,7 @@
  *   adjustment.
  * summary:
  *   The function performs 32-bit additions on _DAT_0003c894 and _DAT_0003c898 using deltas
- *   from _DAT_0003c820 and _DAT_0003c824. It processes these values through a series of
+ *   from _DAT_0003c820 and _DAT_0003c824. It processes these ae_values through a series of
  *   arithmetic helper functions (abs_uint_via_helper, multiply_two_floats_000f7a44,
  *   normalize_double_precision, multiply_two_floats_000f76e4, compute_scaled_offset) to
  *   compute clamped results stored in _DAT_0003c828 and _DAT_0003c82c. If the results
@@ -128,7 +128,7 @@ void __attribute__((noinline, noipa)) afs_clamp_accumulated_values(void)
  * summary:
  *   Selects one of three DAT_0003f3xx parameters based on whether DAT_0003c564 is below
  *   0x54, below 100, or above. Calls divide_two_integers twice with that parameter to
- *   produce values stored at DAT_0003c850 and DAT_0003c858. Computes differences against
+ *   produce ae_values stored at DAT_0003c850 and DAT_0003c858. Computes differences against
  *   DAT_0003c828 and DAT_0003c82c, stores them at DAT_0003c830/834/880, and increments
  *   DAT_0003c854 and DAT_0003c85c by those differences.
  * @end */
@@ -161,11 +161,11 @@ void __attribute__((noinline, noipa)) afs_update_two_offset_values(void)
 /* @k10d clamp_and_flag_range_limits @ 0x000dc68e
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Compares limit values against scaled thresholds, updates the limits, and sets
+ *   Compares limit ae_values against scaled thresholds, updates the limits, and sets
  *   corresponding bits in a status word.
  * summary:
- *   The function performs six comparisons between values at 0x0003f380-0x0003f386 (scaled
- *   by 0x100) and limit values at 0x0003c830, 0x0003c834, and 0x0003c880. When a limit is
+ *   The function performs six comparisons between ae_values at 0x0003f380-0x0003f386 (scaled
+ *   by 0x100) and limit ae_values at 0x0003c830, 0x0003c834, and 0x0003c880. When a limit is
  *   outside the scaled range, it updates the limit to the scaled value and sets a specific
  *   bit (1, 2, 4, or 8) in the status word at 0x0003c805. No callees are invoked; the
  *   function only reads and writes to these global variables.
@@ -204,11 +204,11 @@ void __attribute__((noinline, noipa)) afs_clamp_and_flag_range_limits(void)
 /* @k10d call_two_unnamed_helpers @ 0x000dc710
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Invokes two unnamed helper functions, passing three consecutive 16-bit values to the
+ *   Invokes two unnamed helper functions, passing three consecutive 16-bit ae_values to the
  *   second.
  * summary:
  *   The function has no local logic. It calls accumulate_three_fixed_point_values with no
- *   arguments, then calls dispatch_three_subcalls with three 16-bit values loaded from
+ *   arguments, then calls dispatch_three_subcalls with three 16-bit ae_values loaded from
  *   DAT_0003c81a, DAT_0003c81c, and DAT_0003c81e. No side effects or flags are visible in
  *   this function itself.
  * @end */
@@ -224,7 +224,7 @@ void __attribute__((noinline, noipa)) afs_call_two_unnamed_helpers(void)
 /* @k10d accumulate_three_fixed_point_values @ 0x000dc736
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Accumulates three separate fixed-point values using a shared helper and stores the
+ *   Accumulates three separate fixed-point ae_values using a shared helper and stores the
  *   results in global variables.
  * summary:
  *   The function performs three nearly identical blocks of arithmetic. In each block, it
@@ -322,14 +322,14 @@ void __attribute__((noinline, noipa)) afs_compute_pid_loop_and_store(void)
 /* @k10d step_toward_target_values @ 0x000dc9bc
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Increments or decrements three state variables by one to approach target values, then
+ *   Increments or decrements three state variables by one to approach target ae_values, then
  *   shifts them left by 8 bits into output globals.
  * summary:
  *   If param_1 is zero, the function initializes three state variables (_DAT_0003f596,
  *   _DAT_0003f598, _DAT_0003f59a) from source globals (_DAT_0003c814, _DAT_0003c816,
  *   _DAT_0003c818). Otherwise, it adjusts each state variable by +1 or -1 to move it toward
  *   the corresponding target parameter (param_2, param_3, param_4). Finally, it writes the
- *   shifted values (<< 8) to output globals _DAT_0003c830, _DAT_0003c834, and
+ *   shifted ae_values (<< 8) to output globals _DAT_0003c830, _DAT_0003c834, and
  *   _DAT_0003c880. No callees are invoked.
  * @end */
 void __attribute__((noinline, noipa)) afs_step_toward_target_values(int param_1,int param_2,int param_3,int param_4)
@@ -402,7 +402,7 @@ void __attribute__((noinline, noipa)) afs_store_shifted_params_to_globals(int pa
  *   0x0003c814-0x0003c818 minus the input parameters. It then increments the counter up to
  *   0x3d, looks up a short factor from a table at 0x000fc390, and applies a fixed-point
  *   multiplication (factor/256) to each delta, accumulating the result. The final
- *   accumulated values are left-shifted by 8 and written to globals at 0x0003c830,
+ *   accumulated ae_values are left-shifted by 8 and written to globals at 0x0003c830,
  *   0x0003c834, and 0x0003c880. No callees are invoked.
  * @end */
 void __attribute__((noinline, noipa)) afs_step_3d_offset_by_table(int param_1,int param_2,int param_3,int param_4)
@@ -442,7 +442,7 @@ void __attribute__((noinline, noipa)) afs_step_3d_offset_by_table(int param_1,in
 /* @k10d copy_three_words_if_flag_clear @ 0x000dcca0
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Copies three 16-bit values from DAT_0003c814 into DAT_0003f558 when bit 4 of
+ *   Copies three 16-bit ae_values from DAT_0003c814 into DAT_0003f558 when bit 4 of
  *   DAT_0003f55e is clear.
  * summary:
  *   Checks bit 4 (0x10) of the global DAT_0003f55e. If that bit is not set, it copies three
@@ -465,7 +465,7 @@ void __attribute__((noinline, noipa)) afs_copy_three_words_if_flag_clear(void)
 /* @k10d apply_fixed_point_transform @ 0x000dccd4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Applies a fixed-point arithmetic transform to three input values using a lookup table
+ *   Applies a fixed-point arithmetic transform to three input ae_values using a lookup table
  *   and stores the results.
  * summary:
  *   The function performs a series of fixed-point multiplications and additions on param_2,
@@ -650,9 +650,9 @@ uint32_t __attribute__((noinline, noipa)) afs_return_zero_stub(void)
  *   comparisons.
  * summary:
  *   The function checks if specific pairs of bits (0,1 and 2,3) are set in DAT_0003c805 and
- *   sets bit 4 (0x10) if so. It then compares values in DAT_0003f36e against differences of
+ *   sets bit 4 (0x10) if so. It then compares ae_values in DAT_0003f36e against differences of
  *   other globals, incrementing counters (DAT_0003c88a-d) and setting bit 5 (0x20) if the
- *   counter exceeds DAT_0003f36f. Finally, it updates two global pointers/values.
+ *   counter exceeds DAT_0003f36f. Finally, it updates two global pointers/ae_values.
  * @end */
 void __attribute__((noinline, noipa)) afs_update_flag_and_counters(void)
 
@@ -688,10 +688,10 @@ void __attribute__((noinline, noipa)) afs_update_flag_and_counters(void)
 /* @k10d update_range_overflow_flags @ 0x000dd0c6
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
- *   Sets bits 0x40 and 0x80 in a status word if input values exceed signed bounds, and
+ *   Sets bits 0x40 and 0x80 in a status word if input ae_values exceed signed bounds, and
  *   toggles a related flag based on those results.
  * summary:
- *   The function compares two signed values (_DAT_0003f36a) against upper and lower bounds
+ *   The function compares two signed ae_values (_DAT_0003f36a) against upper and lower bounds
  *   (_DAT_0003c820, _DAT_0003c824). If the value is outside the range, it sets bit 0x40 or
  *   0x80 in DAT_0003c80f. It then checks bit 0x10 of DAT_0003f362; if set, it sets or
  *   clears bit 0x40 of DAT_0003c805 depending on whether the overflow flags were triggered.
@@ -795,11 +795,11 @@ void __attribute__((noinline, noipa)) afs_update_status_byte_from_flags(void)
 /* @k10d write_config_constants_and_call_helper @ 0x000dd1b4
  * name: model (proposed by the local model from the decompile, confidence 0.80)
  * purpose:
- *   Writes a set of constant values to global data structures and conditionally calls a
+ *   Writes a set of constant ae_values to global data structures and conditionally calls a
  *   helper function.
  * summary:
  *   The function sets multiple global variables (DAT_0003f540 through DAT_0003f54f) to
- *   specific constant values. It modifies a flag in DAT_0003c80f. If a specific condition
+ *   specific constant ae_values. It modifies a flag in DAT_0003c80f. If a specific condition
  *   on DAT_0003f360 is met, it initializes a larger block of parameters in the
  *   0x0003f360-0x0003f3bb range and calls initialize_dat_0003f368_block. It calls
  *   initialize_dat_0003f368_block again if a specific bit in DAT_0003f362 is clear.
@@ -864,10 +864,10 @@ void __attribute__((noinline, noipa)) afs_write_config_constants_and_call_helper
 /* @k10d initialize_dat_0003f368_block @ 0x000dd36c
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
- *   Writes a fixed set of constant values to a contiguous block of DAT_0003f3xx globals.
+ *   Writes a fixed set of constant ae_values to a contiguous block of DAT_0003f3xx globals.
  * summary:
  *   The function performs a series of direct stores to globals in the 0x0003f368-0x0003f3bf
- *   range, setting specific byte, short, and word values. It has no callees and no
+ *   range, setting specific byte, short, and word ae_values. It has no callees and no
  *   parameters, acting as a pure initialization routine for this memory region. The caller
  *   is write_config_constants_and_call_helper, but the specific role of these globals is
  *   not determinable from the pseudocode alone.
@@ -947,7 +947,7 @@ void __attribute__((noinline, noipa)) afs_write_three_pair_values_to_dat_block(v
  *   Zeros eight global variables and sets specific bits in three other global variables.
  * summary:
  *   The function performs a series of direct memory writes to global variables. It clears
- *   eight 16-bit or 32-bit values at addresses 0x122 through 0x136. It then modifies three
+ *   eight 16-bit or 32-bit ae_values at addresses 0x122 through 0x136. It then modifies three
  *   other globals by setting bits: ORing 7 into DAT_00000424, ANDing 0xc6 into DAT_00000008
  *   (clearing bits 0, 1, 5, 6), and ORing 0x39 into DAT_00000408. No callees are invoked.
  * @end */

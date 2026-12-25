@@ -132,7 +132,7 @@ void __attribute__((noinline, noipa)) dispatch_on_flag_zero_b(void)
     else if (((IO8(0x3c440) == 8 || IO8(0x3c440) == 7)) && ((IO8(0x3c4d3) & 4) != 0)) {
       IO8(0x3c47e) = afs_clamp_value_to_range(IO8(0x3c47e),0x1c,IO8(0x3c578));
       IO8(0x3c4df) = IO8(0x3c4df) | 2;
-      process_camera_state_flags_000c4a56();
+      ae_process_camera_state_flags();
       IO8(0x3c4df) = IO8(0x3c4df) & 0xfd;
     }
     else {
@@ -223,7 +223,7 @@ void __attribute__((noinline, noipa)) clear_flag_bits_if_condition_met_b(void)
     else if (((IO8(0x3c440) == '\b' || IO8(0x3c440) == '\a')) && ((BITS8(0x3c4d3).b2 != 0))) {
       IO8(0x3c481) = afs_clamp_value_to_range(uVar2 & 0xff,IO8(0x3c576),IO8(0x3c577));
       IO8(0x3c4df) = IO8(0x3c4df) | 4;
-      process_camera_state_flags_000c4a56();
+      ae_process_camera_state_flags();
       IO8(0x3c4df) = IO8(0x3c4df) & 0xfb;
     }
     else {
@@ -286,7 +286,7 @@ void __attribute__((noinline, noipa)) clear_flag_bits_if_condition_met(void)
  * summary:
  *   The function clears two flags, then conditionally sets or clears specific bits in
  *   several status bytes (DAT_0003c4d7, DAT_0003c4df, DAT_0003c4d6, DAT_0003c491,
- *   DAT_0003c48b) based on the values of other status registers. It calls
+ *   DAT_0003c48b) based on the ae_values of other status registers. It calls
  *   compute_state_and_update_flags and four other functions
  *   (select_table_by_masked_index_000c6d7a, select_table_entry_by_mask,
  *   select_table_by_masked_index_000c6d4a, select_indexed_value) at the end.
@@ -575,7 +575,7 @@ void __attribute__((noinline, noipa)) select_and_store_mode_value(void)
 /* @k10d update_state_flag_based_on_mode_000f4694 @ 0x000f4694
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Sets DAT_0003c440 to 4 or 0 based on the values of DAT_0003c3bd and DAT_0003c4d2.
+ *   Sets DAT_0003c440 to 4 or 0 based on the ae_values of DAT_0003c3bd and DAT_0003c4d2.
  * summary:
  *   Checks if DAT_0003c3bd is 0 or 4. If so, it checks bit 1 of DAT_0003c4d2. If bit 1 is
  *   clear, it further checks bits in DAT_0003c4df against the value of DAT_0003c3bd. If the
@@ -608,7 +608,7 @@ void __attribute__((noinline, noipa)) update_state_flag_based_on_mode(void)
 /* @k10d update_state_flag_based_on_mode_000f46f2 @ 0x000f46f2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Sets DAT_0003c440 to 5 or 0 based on the values of DAT_0003c3bd and bit flags in
+ *   Sets DAT_0003c440 to 5 or 0 based on the ae_values of DAT_0003c3bd and bit flags in
  *   DAT_0003c4d2 and DAT_0003c4df.
  * summary:
  *   The function checks if DAT_0003c3bd is 0 or 4. If so, it inspects bit 1 of
@@ -650,7 +650,7 @@ void __attribute__((noinline, noipa)) update_state_flag_based_on_mode_1(void)
  *   select_status_code_by_param or dispatch_state_update_by_param to get an offset (iVar2).
  *   Using this offset, it indexes into three different lookup tables to extract two 4-bit
  *   indices (uVar3, uVar4). Finally, it calls or_bytes_into_four_globals twice
- *   with 4-byte values retrieved from arrays at these indices.
+ *   with 4-byte ae_values retrieved from arrays at these indices.
  * @end */
 void __attribute__((noinline, noipa)) compute_and_apply_state_params(void)
 
@@ -741,7 +741,7 @@ void __attribute__((noinline, noipa)) compute_and_apply_state_params(void)
  *   clamp_value_with_flags to retrieve a value. For param_1 2 and others, it sets the value
  *   to constants (0x1b, 0x1c, 0x28, 0x29) based on flags in DAT_0003c3ac and DAT_0003c028,
  *   and modifies DAT_0003c4b6. Finally, it calls select_status_code_by_flags with the
- *   computed value. The specific meaning of the values and flags is not determinable from
+ *   computed value. The specific meaning of the ae_values and flags is not determinable from
  *   the pseudocode.
  * @end */
 uint32_t __attribute__((noinline, noipa)) dispatch_state_update_by_param(int param_1)
@@ -793,10 +793,10 @@ uint32_t __attribute__((noinline, noipa)) dispatch_state_update_by_param(int par
  * purpose:
  *   Returns a small integer code (0x1b-0x29) based on param_1 and two global flags.
  * summary:
- *   The function branches on param_1 (0,1,2,4) and the values of DAT_0003c3ac and
+ *   The function branches on param_1 (0,1,2,4) and the ae_values of DAT_0003c3ac and
  *   DAT_0003c028 to select a return value. For param_1 0 or 4, it clears bit 4 of
  *   DAT_0003c4b6 and returns 0x1c or 0x29. For param_1 1, it calls clamp_value_and_set_flag
- *   and clamp_value_with_flags. For other values, it returns 0x1b or 0x28, with conditional
+ *   and clamp_value_with_flags. For other ae_values, it returns 0x1b or 0x28, with conditional
  *   adjustments if param_1 is 2 and bit 1 of DAT_0003c028 is clear.
  * @end */
 uint32_t __attribute__((noinline, noipa)) select_status_code_by_param(int param_1)
@@ -962,7 +962,7 @@ int __attribute__((noinline, noipa)) clamp_index_with_overflow_flag(uint param_1
  * summary:
  *   The function checks a complex combination of bits in DAT_0003c58b, DAT_0003c580,
  *   DAT_0003c581, and DAT_0003c4d4. If these conditions are met and bit 1 of DAT_0003c028
- *   is clear, it clears bit 4 of DAT_0003c4b6 and returns one of three hardcoded values
+ *   is clear, it clears bit 4 of DAT_0003c4b6 and returns one of three hardcoded ae_values
  *   depending on bits in DAT_0003c4d4 and DAT_0003c3ac. Otherwise, it returns the input
  *   parameter unchanged.
  * @end */
@@ -1235,11 +1235,11 @@ int __attribute__((noinline, noipa)) compute_clamped_index(uint param_1)
  *   Sets bit 0x40 in two state variables based on multiple conditional checks of other
  *   state variables.
  * summary:
- *   The function reads two values from compute_clamped_value_from_ram and compute_and_dispatch_value. It then
+ *   The function reads two ae_values from compute_clamped_value_from_ram and compute_and_dispatch_value. It then
  *   performs a series of checks on various DAT_0003cxxx globals. Depending on the state, it
  *   sets bit 0x40 in DAT_0003c4bd and/or DAT_0003c4b1. It conditionally calls
  *   decode_two_nibble_indices, set_flags_and_call_handler, compute_and_emit_indexed_values,
- *   or compute_indexed_lookup_or with the retrieved values.
+ *   or compute_indexed_lookup_or with the retrieved ae_values.
  * @end */
 void __attribute__((noinline, noipa)) set_state_flag_0x40(void)
 

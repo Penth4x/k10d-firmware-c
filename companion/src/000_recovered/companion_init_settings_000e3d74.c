@@ -1,5 +1,5 @@
 /* @k10d companion_init_settings_000e3d74 @ 0x000e3d74
- * Default values for the settings block at 0x3f500.
+ * Default ae_values for the settings block at 0x3f500.
  * Recovered from stock: Ghidra folded this entry into the preceding function and emitted no C.
  * @end */
 #include "frv_intrinsics.h"

@@ -326,7 +326,7 @@ uint32_t sm_update_status_flags_and_dispatch_1(void)
  *   The function calls af_safox_read_3cf04, dispatch_param_to_callees, af_safox_write_3cf0a, and
  *   clear_flag_if_bit6_set. It sets _DAT_0003cf00 to 0, sets bit 0 of DAT_0003ce06, and
  *   writes 0xff and 0x13 to DAT_00000048 and DAT_0000004e respectively. It also copies
- *   values between several _DAT_ globals.
+ *   ae_values between several _DAT_ globals.
  * @end */
 void __attribute__((noinline, noipa)) sm_initialize_state_variables(void)
 
@@ -488,11 +488,11 @@ uint32_t __attribute__((noinline, noipa)) sm_process_status_flags_and_dispatch(v
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
  *   Derives a 16-bit state word from global flags and populates associated lookup-table
- *   values.
+ *   ae_values.
  * summary:
  *   The function reads multiple global flag bytes to compute a 16-bit value stored in
  *   DAT_0003cf0e. It uses the low byte of this value as an index into a table at 0xfaf00 to
- *   populate DAT_0003cf0c and DAT_0003cf0d. It also computes additional values stored in
+ *   populate DAT_0003cf0c and DAT_0003cf0d. It also computes additional ae_values stored in
  *   _DAT_0003cf04 and _DAT_0003cfa0/_DAT_0003cfa4 using tables at 0xfafa8 and 0xfaf18,
  *   masked by _DAT_0003f2bc. Finally, it calls mask_value_by_flag_table with the low byte
  *   of the state word and update_status_flags_000cf38e.
@@ -568,13 +568,13 @@ void __attribute__((noinline, noipa)) sm_compute_state_word_and_lookup_values(vo
 /* @k10d update_status_flags_000cf38e @ 0x000cf38e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
- *   Updates two status byte globals based on comparisons between integer values and a
+ *   Updates two status byte globals based on comparisons between integer ae_values and a
  *   threshold.
  * summary:
  *   The function clears bit 0 of DAT_0003cfd0 and then conditionally sets bits 0, 6, and 7
  *   of DAT_0003cf0e and bit 0 of DAT_0003cfd0. The logic branches on whether DAT_0003f1b2
- *   is zero, comparing values in DAT_0003cd78, DAT_0003f24e, DAT_0003f486, and DAT_0003f487
- *   against differences or scaled values of DAT_0003f1b4 and DAT_0003f1b5. No external
+ *   is zero, comparing ae_values in DAT_0003cd78, DAT_0003f24e, DAT_0003f486, and DAT_0003f487
+ *   against differences or scaled ae_values of DAT_0003f1b4 and DAT_0003f1b5. No external
  *   functions are called.
  * @end */
 void __attribute__((noinline, noipa)) sm_update_status_flags_2(void)
@@ -684,7 +684,7 @@ void __attribute__((noinline, noipa)) sm_mask_value_by_flag_table(int param_1)
  *   a flag based on threshold comparisons.
  * summary:
  *   The function increments the global byte at 0x3cf2c using a value derived from 0x4a. It
- *   iterates through a 32-bit mask (0x3cf00) to update 16-bit values at 0x3cf30 and
+ *   iterates through a 32-bit mask (0x3cf00) to update 16-bit ae_values at 0x3cf30 and
  *   0x3cf6c, calling FUN_000cf6d8 for each set bit. It then compares the computed value
  *   against thresholds in 0x3f48e and 0x3f48a to set or clear bit 5 (0x20) of the flag word
  *   at 0x3cf0e. Finally, it calls af_safox_read_3f250 with the computed value.
@@ -823,7 +823,7 @@ int __attribute__((noinline, noipa)) sm_copy_entry_and_update_status_flags(int p
  *   The function validates that param_1 is between 10 and 15 and that DAT_0003cf0d is
  *   greater than 0x10. It calculates a destination index based on param_1 and checks if a
  *   specific bit in _DAT_0003cfa4 is set and present in _DAT_0003cf00. If the condition is
- *   met, it copies two 16-bit values and two 8-bit values from the source table (base
+ *   met, it copies two 16-bit ae_values and two 8-bit ae_values from the source table (base
  *   0x3cf30/0x3cf6c/0x3cf21/0x3f238) to the destination table (base
  *   0x3cf30/0x3cf6c/0x3cf21/0x3f249). If the bit is not set but DAT_0003cf0d matches the
  *   destination index, it clears the bit in _DAT_0003cfa0.
@@ -1037,7 +1037,7 @@ void __attribute__((noinline, noipa)) sm_update_indexed_counter_state(void)
  *   The function clears bits in DAT_000000d1 and DAT_000000f6, then branches based on the
  *   return value of poll_flag_and_return_bits and the 0x80 bit of DAT_0003ce09. It
  *   repeatedly calls dispatch_mode_transition_000cfe18 or build_structured_message_buffer
- *   with varying parameters to initialize structures, using values from globals like
+ *   with varying parameters to initialize structures, using ae_values from globals like
  *   DAT_0003f274. Finally, it restores the cleared bits and returns a stack value.
  * @end */
 uint32_t __attribute__((noinline, noipa)) sm_configure_parameter_blocks(void)

@@ -178,7 +178,7 @@ void set_two_byte_state_flags(void)
 /* @k10d set_two_byte_state_pair_000ecd94 @ 0x000ecd94
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Writes the constant values 0 and 3 to two adjacent global memory locations.
+ *   Writes the constant ae_values 0 and 3 to two adjacent global memory locations.
  * summary:
  *   The function unconditionally sets DAT_000000d8 to 0 and DAT_000000db to 3. It has no
  *   parameters, no return value, and no callees. The specific role of these globals is not
@@ -199,7 +199,7 @@ void me_write_db(void)
  *   Writes 0x90 to DAT_00000048, 0x12 to DAT_0000004e, and sets bit 0 of DAT_0000004f.
  * summary:
  *   The function performs three simple memory writes to low-address globals (0x48, 0x4e,
- *   0x4f). It sets specific byte values and ORs bit 0 into the third location. No callees
+ *   0x4f). It sets specific byte ae_values and ORs bit 0 into the third location. No callees
  *   are invoked, and the roles of these globals are not determinable from the pseudocode
  *   alone.
  * @end */
@@ -219,7 +219,7 @@ void me_write_4e_1(void)
 /* @k10d set_three_byte_flags_000ecde4 @ 0x000ecde4
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Writes fixed values to two global bytes and sets the low bit of a third global byte.
+ *   Writes fixed ae_values to two global bytes and sets the low bit of a third global byte.
  * summary:
  *   The function performs three simple memory writes: it stores 0xd0 into DAT_00000048,
  *   stores 0x12 into DAT_0000004e, and ORs the value 1 into DAT_0000004f. There are no
@@ -266,7 +266,7 @@ void write_three_bytes_to_low_memory(void)
 /* @k10d accumulate_ten_sample_values_000ece5c @ 0x000ece5c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Reads ten 16-bit values from a memory-mapped register, sums them, and passes the total
+ *   Reads ten 16-bit ae_values from a memory-mapped register, sums them, and passes the total
  *   to a helper function.
  * summary:
  *   The function sets a flag in DAT_0000042c and initializes a counter. It loops ten times,
@@ -472,7 +472,7 @@ void me_write_4f(int param_1)
 /* @k10d compute_signed_delta_pair @ 0x000ed19e
  * name: model (proposed by the local model from the decompile, confidence 0.55)
  * purpose:
- *   Computes a signed difference between two 16-bit values and stores the result and sign
+ *   Computes a signed difference between two 16-bit ae_values and stores the result and sign
  *   in adjacent globals.
  * summary:
  *   Calls FUN_000ed26e first. Then branches on bit 0 of DAT_0003c066. In one branch it
@@ -564,7 +564,7 @@ void me_set_3c00b_b0(void)
  *   The function calls write_masked_field_and_call_two_routines and busy_wait_on_mode_flag
  *   with varying arguments based on flags in DAT_0003c1ec, DAT_0003c396, and DAT_0003f3e1.
  *   It may enter a busy-wait loop checking bit 2 of DAT_0000004f, then clears that bit.
- *   Finally, it copies values from DAT_0003c210 and DAT_0003c242 into several global
+ *   Finally, it copies ae_values from DAT_0003c210 and DAT_0003c242 into several global
  *   variables and calls unsigned_divide with a calculated offset.
  * @end */
 void update_state_and_wait(void)
@@ -613,7 +613,7 @@ void update_state_and_wait(void)
  * summary:
  *   The function checks several global flags to determine a wait strategy, using busy-wait
  *   loops on DAT_0000004f bit 2 and calling delay functions with varying millisecond
- *   values. It then copies a value from DAT_0003c210 to several globals and calls
+ *   ae_values. It then copies a value from DAT_0003c210 to several globals and calls
  *   unsigned_divide with a scaled value.
  * @end */
 void wait_and_update_state_flags(void)
@@ -666,7 +666,7 @@ void wait_and_update_state_flags(void)
 /* @k10d select_value_by_index @ 0x000ed484
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
- *   Copies one of five consecutive 4-byte values into a global based on a 0-4 index.
+ *   Copies one of five consecutive 4-byte ae_values into a global based on a 0-4 index.
  * summary:
  *   The function takes an integer index and, if it is between 0 and 4, assigns the
  *   corresponding 4-byte value from the block starting at 0x0003c22c to the global at
