@@ -207,7 +207,7 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
                   iVar4 = compute_buffer_size_and_init(*(void **)(param_1 + 0x1e4),(uint32_t *)(param_1 + 0x1e8),2
                                       );
                   if (iVar4 == 0) {
-                    if (*(int *)(ctx->field_0x1e4 + 0x10) == 2) {
+                    if (ctx->field_0x1e4->field_0x10 == 2) {
                       ctx->field_0x214 = 3;
                     }
                     else {
@@ -231,15 +231,15 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
                   _cfg_40.uStack_10 = 0;
                   _cfg_40.uStack_e = 0;
                   _cfg_40.uStack_c = 0;
-                  _cfg_40.auStack_24[1] = *(uint32_t *)(ctx->field_0x1e4 + 0x20);
-                  _cfg_40.auStack_24[2] = *(uint32_t *)(ctx->field_0x1e4 + 0x24);
-                  _cfg_40.auStack_24[3] = *(uint32_t *)(ctx->field_0x1e4 + 0x28);
-                  _cfg_40.auStack_24[0] = *(uint32_t *)(ctx->field_0x1e4 + 0x1c);
-                  uVar3 = gui_size_get_width((const GuiSize *)(const void *)(ctx->field_0x1e4 + 0x2c));
+                  _cfg_40.auStack_24[1] = *&ctx->field_0x1e4->field_0x20;
+                  _cfg_40.auStack_24[2] = *&ctx->field_0x1e4->field_0x24;
+                  _cfg_40.auStack_24[3] = *&ctx->field_0x1e4->field_0x28;
+                  _cfg_40.auStack_24[0] = *&ctx->field_0x1e4->field_0x1c;
+                  uVar3 = gui_size_get_width(&ctx->field_0x1e4->field_0x2c);
                   _cfg_40.uStack_10 = (short)uVar3;
-                  uVar3 = gui_size_get_width((const GuiSize *)(const void *)(ctx->field_0x1e4 + 0x2c));
+                  uVar3 = gui_size_get_width(&ctx->field_0x1e4->field_0x2c);
                   _cfg_40.uStack_14 = (short)uVar3;
-                  uVar3 = gui_size_get_height((const GuiSize *)(const void *)(ctx->field_0x1e4 + 0x2c));
+                  uVar3 = gui_size_get_height(&ctx->field_0x1e4->field_0x2c);
                   _cfg_40.uStack_12 = (short)uVar3;
                   _cfg_40.uStack_e = 0;
                   _cfg_40.uStack_c = 0;
@@ -267,30 +267,30 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
                   uVar13 = rt_itod(uVar7 & 0xffff);
                   uVar7 = gui_size_get_width((const GuiSize *)(const void *)ppuVar11);
                   uVar14 = rt_itod(uVar7 & 0xffff);
-                  uVar7 = gui_size_get_height((const GuiSize *)(const void *)(ctx->field_0x1e4 + 0x2c));
+                  uVar7 = gui_size_get_height(&ctx->field_0x1e4->field_0x2c);
                   uVar15 = rt_itod(uVar7 & 0xffff);
                   uVar13 = multiply_fixed_point_values_105445a2((int)((ulonglong)uVar15 >> 0x20),(int)uVar15,
                                         (int)((ulonglong)uVar13 >> 0x20),(int)uVar13);
                   d_tmp = (uint64_t)multiply_two_floats((uint)((ulonglong)uVar13 >> 0x20),(uint)uVar13,
                                (uint)((ulonglong)uVar14 >> 0x20),(uint)uVar14);
                   uVar7 = normalize_fixed_point_value_105448ac((uint)(d_tmp >> 32),(uint)d_tmp);
-                  uVar8 = gui_size_get_width((const GuiSize *)(const void *)(ctx->field_0x1e4 + 0x2c));
-                  _cfg_40.auStack_24[1] = *(uint32_t *)(ctx->field_0x1e4 + 0x20);
-                  _cfg_40.auStack_24[2] = *(uint32_t *)(ctx->field_0x1e4 + 0x24);
-                  _cfg_40.auStack_24[3] = *(uint32_t *)(ctx->field_0x1e4 + 0x28);
-                  _cfg_40.auStack_24[0] = *(uint32_t *)(ctx->field_0x1e4 + 0x1c);
-                  uVar3 = gui_size_get_width((const GuiSize *)(const void *)(ctx->field_0x1e4 + 0x2c));
+                  uVar8 = gui_size_get_width(&ctx->field_0x1e4->field_0x2c);
+                  _cfg_40.auStack_24[1] = *&ctx->field_0x1e4->field_0x20;
+                  _cfg_40.auStack_24[2] = *&ctx->field_0x1e4->field_0x24;
+                  _cfg_40.auStack_24[3] = *&ctx->field_0x1e4->field_0x28;
+                  _cfg_40.auStack_24[0] = *&ctx->field_0x1e4->field_0x1c;
+                  uVar3 = gui_size_get_width(&ctx->field_0x1e4->field_0x2c);
                   _cfg_40.uStack_14 = (uint16_t)(uVar7 & 0xfffe);
                   _cfg_40.uStack_10 = (short)uVar3;
-                  uVar3 = gui_size_get_height((const GuiSize *)(const void *)(ctx->field_0x1e4 + 0x2c));
+                  uVar3 = gui_size_get_height(&ctx->field_0x1e4->field_0x2c);
                   _cfg_40.uStack_c = 0;
                   _cfg_40.uStack_12 = (short)uVar3;
                   _cfg_40.uStack_e = (ushort)((int)((uVar8 & 0xffff) - (uVar7 & 0xfffe)) / 2) & 0xfffe;
                   iVar4 = register_two_pointers_with_flags(ctx->field_0x4c,&_cfg_40.auStack_40[0],&_cfg_40.auStack_24[0]);
                   if (iVar4 != 0) {
-                    *(uint8_t *)(ctx->field_0x1e4 + 0x210) = 1;
-                    copy_large_struct((uint32_t *)(ctx->field_0x1e4 + 0x34),puVar5);
-                    *(uint32_t *)(ctx->field_0x1e4 + 0x18) = 3;
+                    ctx->field_0x1e4->field_0x210 = 1;
+                    copy_large_struct(ctx->field_0x1e4->field_0x34,puVar5);
+                    *&ctx->field_0x1e4->field_0x18 = 3;
                   }
                 }
                 cls_105b9458_delete(&cStack_254,2);

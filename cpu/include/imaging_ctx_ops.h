@@ -3,6 +3,7 @@
 
 #include "frv_intrinsics.h"
 #include "structs.h"
+#include "gui_size.h"
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -13,6 +14,38 @@
  * Consolidated from 237_menu_settings_manager, 240_menu_event_system, 244_menu_context_builder (47 functions).
  * VA range: 0x104ccbe0..0x104d3c50.
  */
+
+/*
+ * ImagingCtxConfigSubObj — the config sub-object at ctx->field_0x1e4.
+ * Offsets verified against raw cast-soup expressions in imaging_ctx_ops.c.
+ * NOTE: field_0x1e4 is typed as 'void*' in ImagingCtx (byte arithmetic).
+ * When retyped to this struct, ALL 'ctx->field_0x1e4 + 0xNN' must become
+ * 'ctx->field_0x1e4->field_0xNN' in the SAME commit (pointer scaling trap).
+ */
+typedef struct ImagingCtxConfigSubObj {
+  uint8_t  _pad_0x0[0x10];
+  int      field_0x10;             /* +0x10: mode (checked == 2) */
+  uint8_t  _pad_0x14[4];
+  uint32_t field_0x18;             /* +0x18: set to 3 */
+  uint32_t field_0x1c;             /* +0x1c: config value */
+  uint32_t field_0x20;             /* +0x20: config value */
+  uint32_t field_0x24;             /* +0x24: config value */
+  uint32_t field_0x28;             /* +0x28: config value */
+  GuiSize field_0x2c;              /* +0x2c..+0x33: embedded GuiSize (width u32 @0, height u32 @4) */
+  uint32_t field_0x34[0x77];       /* +0x34..+0x20f: embedded data array (decays to uint32_t*) */
+  uint8_t  field_0x210;            /* +0x210: flag byte (set to 1) */
+} ImagingCtxConfigSubObj;
+
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x10) == 0x10, "ImagingCtxConfigSubObj.field_0x10 offset");
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x18) == 0x18, "ImagingCtxConfigSubObj.field_0x18 offset");
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x1c) == 0x1c, "ImagingCtxConfigSubObj.field_0x1c offset");
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x20) == 0x20, "ImagingCtxConfigSubObj.field_0x20 offset");
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x24) == 0x24, "ImagingCtxConfigSubObj.field_0x24 offset");
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x28) == 0x28, "ImagingCtxConfigSubObj.field_0x28 offset");
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x2c) == 0x2c, "ImagingCtxConfigSubObj.field_0x2c offset");
+_Static_assert(sizeof(GuiSize) == 8, "GuiSize must be 8 bytes (width u32 + height u32)");
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x34) == 0x34, "ImagingCtxConfigSubObj.field_0x34 offset");
+_Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x210) == 0x210, "ImagingCtxConfigSubObj.field_0x210 offset");
 
 /*
  * ImagingCtx — the imaging context object (param_1 in most functions).
@@ -29,15 +62,13 @@ typedef struct ImagingCtx {
   uint32_t field_0x4c;              /* +0x4c: handle/ID */
   uint8_t  _pad_0x50[0x190];
   uint32_t field_0x1e0;             /* +0x1e0: source object pointer */
-  void     *field_0x1e4;            /* +0x1e4: config struct pointer */
+  ImagingCtxConfigSubObj *field_0x1e4; /* +0x1e4: config sub-object */
   uint32_t *field_0x1e8;            /* +0x1e8: buffer */
   uint8_t  _pad_0x1ec[4];
   int      field_0x1f0;             /* +0x1f0: count */
   uint8_t  _pad_0x1f4[0x1c];
   uint32_t field_0x210;             /* +0x210: status code */
-  uint8_t  _pad_0x214[0];           /* (no pad needed, next field is at 0x214) */
   uint32_t field_0x214;             /* +0x214: state flag */
-  uint8_t  _pad_0x218[0];           /* (no pad needed, next field is at 0x218) */
   char     field_0x218;             /* +0x218: flag byte */
   char     field_0x219;             /* +0x219: flag byte */
 } ImagingCtx;
