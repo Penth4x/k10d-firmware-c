@@ -200,6 +200,23 @@ def _analyze_cfg_calls(code):
                 sym = s
         return sym
 
+    def _long_jmp_target(idx):
+        """FR30 GCC emits `ldi:32 .L<tgt>, rN; [delay-slot]; jmp[:d] @rN` for >256B branches."""
+        m_j = re.match(r'^jmp(?::d)?\s+@(r\d+)$', bundles[idx]['insn'])
+        if not m_j:
+            return None
+        jreg = m_j.group(1)
+        for k in range(idx - 1, max(-1, idx - 4), -1):
+            bk = bundles[k]
+            if bk['insn'].startswith('ldi:32 ') and bk['insn'].endswith(',' + jreg):
+                for _, sym in bk['relocs']:
+                    if sym in label_to_idx:
+                        return label_to_idx[sym]
+                return None
+            if bk['labels'] or re.search(r',' + jreg + r'$', bk['insn']):
+                break
+        return None
+
     succs = [[] for _ in range(m)]
     preds = [[] for _ in range(m)]
     jmp_idxs = []
@@ -210,8 +227,12 @@ def _analyze_cfg_calls(code):
         if op in ('ret', 'reti'):
             edges = []
         elif op == 'jmp':
-            edges = []
-            jmp_idxs.append(idx)
+            ltgt = _long_jmp_target(idx)
+            if ltgt is not None:
+                edges = [ltgt]
+            else:
+                edges = []
+                jmp_idxs.append(idx)
             has_branches = True
         elif op == 'bra':
             edges = [tgt] if tgt is not None else []
@@ -383,8 +404,12 @@ def _split_features(code):
             while j < len(code) and code[j].startswith('  reloc'): j += 1
             if j < len(code): code[k:j + 1] = [code[j]] + code[k:j]; k = j + 1; continue
         k += 1
-    # Identify registers loaded solely to compute an r14/r15 stack-frame address:
-    # `ldi:8/20/32 <imm>, rK` followed (possibly after extsb/extsh rK) by `addn r14/r15, rK`.
+    # Identify registers loaded solely to compute a stack-frame address:
+    # `ldi:8/20/32 <imm>, rK` followed (possibly after extsb/extsh rK) by `addn r15, rK`
+    # (and `addn r14, rK` ONLY when the function uses a frame pointer via `enter`, since
+    # under `-fomit-frame-pointer` GCC allocates r14 as a normal callee-saved pointer reg).
+    has_fp = any(x.startswith('enter ') for x in code)
+    sp_pat = r'^addn?\s+r1[45],' if has_fp else r'^addn?\s+r15,'
     frame_ldi_idxs = set()
     for idx, x in enumerate(code):
         m = re.match(r'^ldi:(?:8|20|32)\s+\S+,(r\d+)$', x)
@@ -392,7 +417,7 @@ def _split_features(code):
             continue
         reg = m.group(1)
         for nxt in code[idx + 1:idx + 6]:
-            if re.match(r'^addn?\s+r1[45],' + reg + r'$', nxt):
+            if re.match(sp_pat + reg + r'$', nxt):
                 frame_ldi_idxs.add(idx)
                 break
             if re.search(r',' + reg + r'$', nxt) and not nxt.startswith(('extsb', 'extsh', 'extub', 'extuh')):
@@ -716,7 +741,36 @@ def self_test(repo):
     if not any('LIKELY SIGNEDNESS CHANGE' in w for w in w_sign):
         print('self-test: unit 12 (extsh->extuh signedness swap) MISSED:', w_sign); return False
 
-    print('self-test: unit checks PASS (12/12: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta, cfg-spill, block-reorder, cross-jump, signedness)')
+    # Unit 13: FR30 long jump (`ldi:32 .L<tgt>, r0; jmp @r0`) wires ONLY to .L<tgt> and does not
+    # pollute unrelated 0-pred labels (while a true indirect switch `jmp @r1` still fans out)
+    w_ljmp = classify_change_warnings(
+        ['ldi:32 0x0,r11', '  reloc R_FR30_48 fn_keep',
+         'beq ADDR', '  reloc R_FR30_9_PCREL .L_other',
+         'ldi:32 0x0,r0', '  reloc R_FR30_48 .L_cold', 'jmp @r0',
+         '  label .L_other',
+         'ldi:32 0x0,r11', '  reloc R_FR30_48 fn_clobber', 'call @r11',
+         'ldi:32 0x0,r0', '  reloc R_FR30_48 .L_done', 'jmp @r0',
+         '  label .L_cold',
+         'call @r11',
+         '  label .L_done', 'ret'],
+        ['ldi:32 0x0,r12', '  reloc R_FR30_48 fn_keep',
+         'beq ADDR', '  reloc R_FR30_9_PCREL .L_other',
+         'call @r12', 'ret',
+         '  label .L_other',
+         'ldi:32 0x0,r12', '  reloc R_FR30_48 fn_clobber', 'call @r12', 'ret'],
+    )
+    if any('CALL SEQUENCE CHANGED' in w for w in w_ljmp):
+        print('self-test: unit 13 (FR30 long-jump CFG edge) FALSE POSITIVE:', w_ljmp); return False
+
+    # Unit 14: `-fomit-frame-pointer` (no `enter`): r14 is a normal pointer reg, not stack frame
+    w_r14 = classify_change_warnings(
+        ['ldi:20 0x200,r3', 'addn r14,r3', 'ld @r3,r4', 'ret'],
+        ['ldi:20 0x200,r3', 'addn r9,r3', 'ld @r3,r4', 'ret'],
+    )
+    if w_r14:
+        print('self-test: unit 14 (omit-frame-pointer r14 offset) FALSE POSITIVE:', w_r14); return False
+
+    print('self-test: unit checks PASS (14/14: offset-bug, dropped-call, stack-resize, preloaded-regs, swapped-calls, spilled-call, extra-deref, uniform-delta, cfg-spill, block-reorder, cross-jump, signedness, long-jump, omit-fp-r14)')
 
     for rev, must in (('585b99e10', True), ('a8a10602f', False)):
         if run(['git', '-C', repo, 'cat-file', '-e', rev + '^{commit}']).returncode != 0:
