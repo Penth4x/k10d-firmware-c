@@ -9,9 +9,13 @@
 #include <stdint.h>
 #include <stddef.h>
 
-/* Forward declaration — full definition in camera_settings_store.h */
+/* Forward declarations — full definitions in camera_settings_store.h / cpucom_*.h */
 struct CameraSettingsStore;
 typedef struct CameraSettingsStore CameraSettingsStore;
+struct CpucomStatusChannel;
+typedef struct CpucomStatusChannel CpucomStatusChannel;
+struct CpucomCamCtrl;
+typedef struct CpucomCamCtrl CpucomCamCtrl;
 
 /*
  * #219 ImagingCtxOps (47 imaging/EXIF/settings context helpers from 237_/240_/244_): clean Phase-A consolidation
@@ -59,8 +63,11 @@ _Static_assert(offsetof(ImagingCtxConfigSubObj, field_0x210) == 0x210, "ImagingC
  * Field names are neutral (field_0xNNN) — domain meanings not proven by callers/registers.
  */
 typedef struct ImagingCtx {
-  uint8_t  _pad_0x0[0x14];
-  CameraSettingsStore *field_0x14;     /* +0x14: CameraSettingsStore pointer (value, not address) */
+  uint8_t  _pad_0x0[0x08];
+  CpucomStatusChannel *field_0x08;  /* +0x08: CpucomStatusChannel pointer */
+  CpucomCamCtrl *field_0x0c;        /* +0x0c: CpucomCamCtrl pointer */
+  uint8_t  _pad_0x10[4];
+  CameraSettingsStore *field_0x14;  /* +0x14: CameraSettingsStore pointer (value, not address) */
   uint8_t  _pad_0x18[4];
   int      *field_0x1c;             /* +0x1c: vtable pointer (int**) */
   uint8_t  _pad_0x20[0x28];
@@ -75,8 +82,7 @@ typedef struct ImagingCtx {
   uint8_t  _pad_0x98[0x148];
   uint32_t field_0x1e0;             /* +0x1e0: source object pointer */
   ImagingCtxConfigSubObj *field_0x1e4; /* +0x1e4: config sub-object */
-  uint32_t *field_0x1e8;            /* +0x1e8: buffer */
-  uint8_t  _pad_0x1ec[4];
+  uint32_t field_0x1e8[2];          /* +0x1e8..+0x1ef: embedded buffer info passed by address */
   int      field_0x1f0;             /* +0x1f0: count */
   char     field_0x1f4;             /* +0x1f4: flag byte (decimal 500) */
   uint8_t  _pad_0x1f5[3];
@@ -92,6 +98,8 @@ typedef struct ImagingCtx {
   char     field_0x219;             /* +0x219: flag byte */
 } ImagingCtx;
 
+_Static_assert(offsetof(ImagingCtx, field_0x08) == 0x08, "ImagingCtx.field_0x08 offset");
+_Static_assert(offsetof(ImagingCtx, field_0x0c) == 0x0c, "ImagingCtx.field_0x0c offset");
 _Static_assert(offsetof(ImagingCtx, field_0x14) == 0x14, "ImagingCtx.field_0x14 offset");
 _Static_assert(offsetof(ImagingCtx, field_0x1c) == 0x1c, "ImagingCtx.field_0x1c offset");
 _Static_assert(offsetof(ImagingCtx, field_0x48) == 0x48, "ImagingCtx.field_0x48 offset");

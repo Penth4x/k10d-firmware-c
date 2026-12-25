@@ -140,7 +140,7 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
       if (ctx->field_0x218 == '\0') {
         playback_catalog_clear_cached_entries((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48));
         cls_105b9458_new(&cStack_4e0);
-        iVar6 = compute_buffer_size_and_init(&cStack_4e0,(uint32_t *)(param_1 + 0x1e8),2);
+        iVar6 = compute_buffer_size_and_init(&cStack_4e0,ctx->field_0x1e8,2);
         if (iVar6 == 0) {
           uVar3 = 3;
           if (cStack_4e0.field_0x10 != 2) {
@@ -186,7 +186,7 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
           bVar10 = initialize_sensor_object_from_config(iVar4,iStack_514,uVar7,(int)&_cfg_2cc.auStack_2cc[0],*piVar12);
           if (bVar10) {
             if (ctx->field_0x1f4 == '\0') {
-              iVar4 = compare_two_structs_by_mode(param_1,0,&cStack_4e0,*(void **)(param_1 + 0x1e4));
+              iVar4 = compare_two_structs_by_mode(param_1,0,&cStack_4e0,ctx->field_0x1e4);
             }
             else {
               cStack_4e0.field_0x210 = 1;
@@ -195,7 +195,7 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
               playback_viewport_new((PlaybackViewport *)(uintptr_t)(auStack_2b0));
               iVar4 = playback_viewport_exif_orient_to_rot((uint32_t)read_struct_field_at_index_104c2890(puVar5,0));
               if ((iVar4 == 0) || (iVar4 == 2)) {
-                iVar4 = compare_two_structs_by_mode(param_1,iVar4,&cStack_4e0,*(void **)(param_1 + 0x1e4));
+                iVar4 = compare_two_structs_by_mode(param_1,iVar4,&cStack_4e0,ctx->field_0x1e4);
               }
               else {
                 cls_105b9458_new(&cStack_254);
@@ -204,7 +204,7 @@ void imaging_ctx_process_sensor_readout_event_a(int param_1)
                   iVar4 = 0;
                 }
                 else {
-                  iVar4 = compute_buffer_size_and_init(*(void **)(param_1 + 0x1e4),(uint32_t *)(param_1 + 0x1e8),2
+                  iVar4 = compute_buffer_size_and_init(ctx->field_0x1e4,ctx->field_0x1e8,2
                                       );
                   if (iVar4 == 0) {
                     if (ctx->field_0x1e4->field_0x10 == 2) {
@@ -367,9 +367,9 @@ void imaging_ctx_process_sensor_readout_event_b(int param_1)
       return;
     }
     ctx->field_0x214 = 10;
-    iVar6 = **(int **)(param_1 + 0x1c);
+    iVar6 = *ctx->field_0x1c;
     (((vtbl_entry*)(iVar6))[2].fn)
-              ((int)*(int **)(param_1 + 0x1c) + (int)((vtbl_entry*)(iVar6))[2].adj,
+              ((int)ctx->field_0x1c + (int)((vtbl_entry*)(iVar6))[2].adj,
                ctx->field_0x210,10);
     iVar6 = FUN_1052d61c((int)(ctx->field_0x1e0));
     if ((*(int *)(iVar6 + 4) == 0) && (iVar6 = sp_process_sensor_readout_status(param_1), iVar6 == 0)) {
@@ -563,7 +563,7 @@ void process_sensor_readout_buffers(int param_1)
   }
   cls_105b9458_new(&_cfg_304.cStack_304);
   gui_size_new((GuiSize *)(void *)(uintptr_t)(&_cfg_304.auStack_f0[0]), frame_.uStack_38c, frame_.uStack_388);
-  iVar13 = sp_process_two_point_event(param_1,&_cfg_304.auStack_f0[0],*(uint8_t **)(param_1 + 0x1f8),&_cfg_304.cStack_304);
+  iVar13 = sp_process_two_point_event(param_1,&_cfg_304.auStack_f0[0],(uint8_t *)(uintptr_t)ctx->field_0x1f8,&_cfg_304.cStack_304);
   if (iVar13 != 0) {
     if (((ctx->field_0x1fc & 1) != 0) && (ctx->field_0x200 != 0)) {
       uVar3 = ctx->field_0x4c;
@@ -578,7 +578,7 @@ void process_sensor_readout_buffers(int param_1)
       build_exposure_param_block(uVar3,_cfg_304.cStack_304.field_0x20,_cfg_304.auStack_88 + 3,piVar7,(uint16_t *)*piVar17);
       gui_size_delete((GuiSize *)(void *)(uintptr_t)(_cfg_304.auStack_88 + 3), 2);
       uVar11 = piVar7[frame_.auStack_10[0]];
-      puVar14 = *(uint32_t **)(param_1 + 0x200);
+      puVar14 = (uint32_t *)(uintptr_t)ctx->field_0x200;
       uVar1 = *(uint16_t *)(puVar14 + 1);
       uVar2 = *(uint16_t *)((int)puVar14 + 6);
       *piVar17 = *puVar14;
@@ -645,7 +645,7 @@ void process_sensor_readout_buffers(int param_1)
           }
         }
         if (((ctx->field_0x1fc & 2) != 0) &&
-           (puVar14 = *(uint32_t **)(param_1 + 0x204), puVar14 != (uint32_t *)0x0)) {
+           (puVar14 = (uint32_t *)(uintptr_t)ctx->field_0x204, puVar14 != (uint32_t *)0x0)) {
           uVar1 = *(uint16_t *)(puVar14 + 1);
           uVar2 = *(uint16_t *)((int)puVar14 + 6);
           *piVar17 = *puVar14;
@@ -655,7 +655,7 @@ void process_sensor_readout_buffers(int param_1)
                        *(ushort *)((int)piVar17 + 6),*(ushort *)((int)piVar17 + 10));
         }
         if (((ctx->field_0x1fc & 4) != 0) &&
-           (puVar14 = *(uint32_t **)(param_1 + 0x208), puVar14 != (uint32_t *)0x0)) {
+           (puVar14 = (uint32_t *)(uintptr_t)ctx->field_0x208, puVar14 != (uint32_t *)0x0)) {
           uVar1 = *(uint16_t *)(puVar14 + 1);
           uVar2 = *(uint16_t *)((int)puVar14 + 6);
           *piVar17 = *puVar14;
@@ -665,7 +665,7 @@ void process_sensor_readout_buffers(int param_1)
                        *(ushort *)((int)piVar17 + 6),*(ushort *)((int)piVar17 + 10));
         }
         if (((ctx->field_0x1fc & 8) != 0) &&
-           (puVar14 = *(uint32_t **)(param_1 + 0x20c), puVar14 != (uint32_t *)0x0)) {
+           (puVar14 = (uint32_t *)(uintptr_t)ctx->field_0x20c, puVar14 != (uint32_t *)0x0)) {
           uVar1 = *(uint16_t *)(puVar14 + 1);
           uVar2 = *(uint16_t *)((int)puVar14 + 6);
           *piVar17 = *puVar14;
@@ -686,39 +686,39 @@ void process_sensor_readout_buffers(int param_1)
   heap_free_2((void *)piVar10);
   if (iVar13 == 0) {
     if ((((ctx->field_0x1fc & 1) != 0) &&
-        (piVar7 = *(int **)(param_1 + 0x200), piVar7 != (int *)0x0)) &&
+        (piVar7 = (int *)(uintptr_t)ctx->field_0x200, piVar7 != (int *)0x0)) &&
        (iVar13 = 0, *(short *)((int)piVar7 + 6) != 0)) {
       do {
         *(uint8_t *)(*piVar7 + iVar13) = 0;
-        piVar7 = *(int **)(param_1 + 0x200);
+        piVar7 = (int *)(uintptr_t)ctx->field_0x200;
         iVar13 = iVar13 + 1;
       } while (iVar13 < (int)(uint)*(ushort *)((int)piVar7 + 6));
     }
     if ((ctx->field_0x1fc & 0xe) != 0) {
       if ((((ctx->field_0x1fc & 2) != 0) &&
-          (piVar7 = *(int **)(param_1 + 0x204), piVar7 != (int *)0x0)) &&
+          (piVar7 = (int *)(uintptr_t)ctx->field_0x204, piVar7 != (int *)0x0)) &&
          (iVar13 = 0, *(short *)((int)piVar7 + 6) != 0)) {
         do {
           *(uint8_t *)(*piVar7 + iVar13) = 0;
-          piVar7 = *(int **)(param_1 + 0x204);
+          piVar7 = (int *)(uintptr_t)ctx->field_0x204;
           iVar13 = iVar13 + 1;
         } while (iVar13 < (int)(uint)*(ushort *)((int)piVar7 + 6));
       }
       if ((((ctx->field_0x1fc & 4) != 0) &&
-          (piVar7 = *(int **)(param_1 + 0x208), piVar7 != (int *)0x0)) &&
+          (piVar7 = (int *)(uintptr_t)ctx->field_0x208, piVar7 != (int *)0x0)) &&
          (iVar13 = 0, *(short *)((int)piVar7 + 6) != 0)) {
         do {
           *(uint8_t *)(*piVar7 + iVar13) = 0;
-          piVar7 = *(int **)(param_1 + 0x208);
+          piVar7 = (int *)(uintptr_t)ctx->field_0x208;
           iVar13 = iVar13 + 1;
         } while (iVar13 < (int)(uint)*(ushort *)((int)piVar7 + 6));
       }
       if ((((ctx->field_0x1fc & 8) != 0) &&
-          (piVar7 = *(int **)(param_1 + 0x20c), piVar7 != (int *)0x0)) &&
+          (piVar7 = (int *)(uintptr_t)ctx->field_0x20c, piVar7 != (int *)0x0)) &&
          (iVar13 = 0, *(short *)((int)piVar7 + 6) != 0)) {
         do {
           *(uint8_t *)(*piVar7 + iVar13) = 0;
-          piVar7 = *(int **)(param_1 + 0x20c);
+          piVar7 = (int *)(uintptr_t)ctx->field_0x20c;
           iVar13 = iVar13 + 1;
         } while (iVar13 < (int)(uint)*(ushort *)((int)piVar7 + 6));
       }
@@ -773,7 +773,7 @@ uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
     if ((iVar1 != 0) && (iVar1 = read_byte_at_offset_10_1051e520(ctx->field_0x8c), iVar1 == 0)) {
       return 0;
     }
-    iVar1 = playback_catalog_update_cursor_state((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),*(uint32_t *)(param_1 + 0x80));
+    iVar1 = playback_catalog_update_cursor_state((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),(uint32_t)ctx->field_0x80);
     store_byte_at_offset_10(ctx->field_0x8c,cat->cursor_eb90)
     ;
     set_byte_at_offset_11(ctx->field_0x8c,cat->cursor_eb91)
@@ -784,8 +784,8 @@ uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
   }
   iVar1 = ctx->field_0x48;
   uVar3 = read_byte_at_offset_one_1051e4f6(ctx->field_0x8c);
-  *(uint8_t *)(iVar1 + 0xeb88) = uVar3;
-  iVar1 = playback_catalog_advance_cursor((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),*(uint32_t *)(param_1 + 0x80));
+  ((PlaybackImageCatalog *)(uintptr_t)iVar1)->cursor_eb88 = uVar3;
+  iVar1 = playback_catalog_advance_cursor((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),(uint32_t)ctx->field_0x80);
   if (iVar1 == 0) {
     uVar2 = 0;
   }
@@ -806,7 +806,7 @@ uint32_t imaging_ctx_configure_sensor_readout_params(int param_1)
       bVar4 = bVar4 + 1;
     } while (bVar4 < 0x10);
     if (ctx->field_0x80 == 0) {
-      set_byte_at_offset_five(*(int *)(param_1 + 0x8c),cat->cursor_eb8f);
+      set_byte_at_offset_five((int)ctx->field_0x8c,cat->cursor_eb8f);
     }
     uVar2 = 1;
   }
@@ -840,8 +840,8 @@ void write_params_and_table_to_device(int param_1)
   
   iVar2 = ctx->field_0x48;
   uVar1 = read_byte_at_offset_one_1051e90c(ctx->field_0x94);
-  *(uint8_t *)(iVar2 + 0xeb98) = uVar1;
-  iVar2 = playback_catalog_step_index((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),*(uint32_t *)(param_1 + 0x80));
+  ((PlaybackImageCatalog *)(uintptr_t)iVar2)->cursor_eb98 = uVar1;
+  iVar2 = playback_catalog_step_index((PlaybackImageCatalog *)(uintptr_t)(ctx->field_0x48),(uint32_t)ctx->field_0x80);
   if (iVar2 == 0) {
     ctx->field_0x214 = 0;
   }
@@ -1950,7 +1950,7 @@ uint32_t imaging_ctx_build_mode_settings_snapshot(int param_1,int *param_2)
   settings_refresh_working_copy(ctx->field_0x14);
   uVar2 = get_or_init_heap_block();
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_ac));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_ac);
+  cpucom_status_get_pkt_b(ctx->field_0x08,acStack_ac);
   uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 3);
   uVar3 = uVar3 & 0xff;
   uVar4 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0x29);
@@ -1962,13 +1962,13 @@ uint32_t imaging_ctx_build_mode_settings_snapshot(int param_1,int *param_2)
   iVar9 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0xc);
   iVar10 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0xd);
   iVar11 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_ac), 0xe);
-  iVar9 = cpucom_cam_ctrl_mode_params_to_idx((CpucomCamCtrl *)(uintptr_t)(*(uint32_t *)(param_1 + 0xc)),iVar9,iVar10,iVar11);
+  iVar9 = cpucom_cam_ctrl_mode_params_to_idx(ctx->field_0x0c,iVar9,iVar10,iVar11);
   cpucom_ae_info_new((CpucomAeInfo *)(acStack_90));
-  cpucom_status_get_pkt_c((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_90);
+  cpucom_status_get_pkt_c(ctx->field_0x08,acStack_90);
   cpucom_lens_info_new((CpucomLensInfo *)(uintptr_t)(acStack_7c));
-  cpucom_status_get_pkt_fh((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_7c);
+  cpucom_status_get_pkt_fh(ctx->field_0x08,acStack_7c);
   cpucom_strobe_info_new((CpucomStrobeInfo *)(uintptr_t)(acStack_30));
-  cpucom_status_get_pkt_gi((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
+  cpucom_status_get_pkt_gi(ctx->field_0x08,acStack_30);
   uVar18 = (uint8_t)uVar6;
   if (0 < iVar8) {
     iVar10 = (iVar8 + -1) * 0x80;
@@ -2457,7 +2457,7 @@ uint32_t build_settings_output_array(int param_1,int *param_2)
   iVar1 = *(int *)(iVar1 + 4);
   uVar2 = get_or_init_heap_block();
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
+  cpucom_status_get_pkt_b(ctx->field_0x08,acStack_24);
   uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
   iVar1 = setting_get((CameraSettingsStore *)(uintptr_t)(iVar1),0xb3);
   iVar4 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0);
@@ -2559,7 +2559,7 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   
   piVar7 = (int *)local_6c;
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_30));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_30);
+  cpucom_status_get_pkt_b(ctx->field_0x08,acStack_30);
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_30), 0x2b);
   iVar2 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_30), 0);
   uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_30), 3);
@@ -2604,46 +2604,46 @@ uint32_t apply_three_setting_groups(int param_1,uint param_2,uint param_3,uint p
   if (iVar1 < 1) {
     if (iVar2 == 0xf) {
       if (0 < (int)param_2) {
-        setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),0x69,iStack_50);
+        setting_set(ctx->field_0x14,0x69,iStack_50);
       }
     }
     else {
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),4,(uint)auStack_11[0]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),7,(uint)auStack_11[1]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),10,(uint)auStack_11[2]);
+      setting_set(ctx->field_0x14,4,(uint)auStack_11[0]);
+      setting_set(ctx->field_0x14,7,(uint)auStack_11[1]);
+      setting_set(ctx->field_0x14,10,(uint)auStack_11[2]);
     }
     if (0 < (int)param_3) {
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),5,(uint)auStack_11[3]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),8,(uint)auStack_11[4]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),0xb,(uint)auStack_11[5]);
+      setting_set(ctx->field_0x14,5,(uint)auStack_11[3]);
+      setting_set(ctx->field_0x14,8,(uint)auStack_11[4]);
+      setting_set(ctx->field_0x14,0xb,(uint)auStack_11[5]);
     }
     if (0 < (int)param_4) {
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),6,(uint)auStack_11[6]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),9,(uint)auStack_11[7]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),0xc,(uint)auStack_11[8]);
+      setting_set(ctx->field_0x14,6,(uint)auStack_11[6]);
+      setting_set(ctx->field_0x14,9,(uint)auStack_11[7]);
+      setting_set(ctx->field_0x14,0xc,(uint)auStack_11[8]);
     }
   }
   else {
     iVar1 = (iVar1 + -1) * 0x80;
     if (iVar2 == 0xf) {
       if (0 < (int)param_2) {
-        setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x179,iStack_50);
+        setting_set(ctx->field_0x14,iVar1 + 0x179,iStack_50);
       }
     }
     else {
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 300,(uint)auStack_11[0]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x12f,(uint)auStack_11[1]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x132,(uint)auStack_11[2]);
+      setting_set(ctx->field_0x14,iVar1 + 300,(uint)auStack_11[0]);
+      setting_set(ctx->field_0x14,iVar1 + 0x12f,(uint)auStack_11[1]);
+      setting_set(ctx->field_0x14,iVar1 + 0x132,(uint)auStack_11[2]);
     }
     if (0 < (int)param_3) {
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x12d,(uint)auStack_11[3]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x130,(uint)auStack_11[4]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x133,(uint)auStack_11[5]);
+      setting_set(ctx->field_0x14,iVar1 + 0x12d,(uint)auStack_11[3]);
+      setting_set(ctx->field_0x14,iVar1 + 0x130,(uint)auStack_11[4]);
+      setting_set(ctx->field_0x14,iVar1 + 0x133,(uint)auStack_11[5]);
     }
     if (0 < (int)param_4) {
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x12e,(uint)auStack_11[6]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x131,(uint)auStack_11[7]);
-      setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x134,(uint)auStack_11[8]);
+      setting_set(ctx->field_0x14,iVar1 + 0x12e,(uint)auStack_11[6]);
+      setting_set(ctx->field_0x14,iVar1 + 0x131,(uint)auStack_11[7]);
+      setting_set(ctx->field_0x14,iVar1 + 0x134,(uint)auStack_11[8]);
     }
   }
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_30), 2);
@@ -2680,7 +2680,7 @@ uint32_t imaging_ctx_compute_and_store_setting_a(int param_1,short param_2,int p
   }
   else {
     cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-    cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
+    cpucom_status_get_pkt_b(ctx->field_0x08,acStack_24);
     iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
     uVar2 = get_or_init_heap_block();
     uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
@@ -2691,7 +2691,7 @@ uint32_t imaging_ctx_compute_and_store_setting_a(int param_1,short param_2,int p
     else {
       iVar1 = (iVar1 + -1) * 0x80 + 0x178;
     }
-    setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1,uVar3);
+    setting_set(ctx->field_0x14,iVar1,uVar3);
     cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
     uVar2 = 0;
   }
@@ -2720,7 +2720,7 @@ uint32_t imaging_ctx_compute_and_store_setting_b(int param_1,uint param_2)
   cls_105a6d8c acStack_24 [7];
   
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
+  cpucom_status_get_pkt_b(ctx->field_0x08,acStack_24);
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   if (iVar1 < 1) {
     iVar1 = 0;
@@ -2728,7 +2728,7 @@ uint32_t imaging_ctx_compute_and_store_setting_b(int param_1,uint param_2)
   else {
     iVar1 = (iVar1 + -1) * 0x80 + 0x128;
   }
-  setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1,param_2 & 0xff);
+  setting_set(ctx->field_0x14,iVar1,param_2 & 0xff);
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return 0;
 }
@@ -2756,7 +2756,7 @@ uint32_t imaging_ctx_compute_and_store_setting_c(int param_1,uint param_2)
   cls_105a6d8c acStack_24 [7];
   
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
+  cpucom_status_get_pkt_b(ctx->field_0x08,acStack_24);
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   if (iVar1 < 1) {
     iVar1 = 1;
@@ -2764,7 +2764,7 @@ uint32_t imaging_ctx_compute_and_store_setting_c(int param_1,uint param_2)
   else {
     iVar1 = (iVar1 + -1) * 0x80 + 0x129;
   }
-  setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1,param_2 & 0xff);
+  setting_set(ctx->field_0x14,iVar1,param_2 & 0xff);
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return 0;
 }
@@ -2804,23 +2804,23 @@ uint32_t write_setting_entry_with_index(int param_1,uint param_2,uint32_t param_
   cls_105a6d8c acStack_24 [7];
   
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
+  cpucom_status_get_pkt_b(ctx->field_0x08,acStack_24);
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   uVar2 = get_or_init_heap_block();
   uVar3 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 3);
   uVar2 = ev_quantize_exposure_value(uVar2,param_3,param_4,uVar3 & 0xff);
   if (iVar1 < 1) {
-    setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),0x6a,param_2 & 0xff);
-    setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),0x6b,uVar2);
+    setting_set(ctx->field_0x14,0x6a,param_2 & 0xff);
+    setting_set(ctx->field_0x14,0x6b,uVar2);
     iVar1 = 0x6c;
   }
   else {
     iVar1 = (iVar1 + -1) * 0x80;
-    setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x17a,param_2 & 0xff);
-    setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x17b,uVar2);
+    setting_set(ctx->field_0x14,iVar1 + 0x17a,param_2 & 0xff);
+    setting_set(ctx->field_0x14,iVar1 + 0x17b,uVar2);
     iVar1 = iVar1 + 0x17c;
   }
-  setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1,param_5 & 0xff);
+  setting_set(ctx->field_0x14,iVar1,param_5 & 0xff);
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return 0;
 }
@@ -2850,11 +2850,11 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
   cls_105a6d8c acStack_24 [7];
   
   cpucom_body_status_new((CpucomBodyStatus *)(uintptr_t)(acStack_24));
-  cpucom_status_get_pkt_b((CpucomStatusChannel *)(uintptr_t)(*(int *)(param_1 + 8)),acStack_24);
+  cpucom_status_get_pkt_b(ctx->field_0x08,acStack_24);
   iVar1 = cpucom_body_status_get_field((CpucomBodyStatus *)(uintptr_t)(acStack_24), 0x2b);
   uVar2 = param_2 & 0xff;
   if (iVar1 < 1) {
-    setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),0xd,uVar2);
+    setting_set(ctx->field_0x14,0xd,uVar2);
     if (((param_2 == 0xc) || (param_2 == 0xd)) || (param_2 == 0xe)) {
       iVar1 = 0x10;
     }
@@ -2865,7 +2865,7 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
   }
   else {
     iVar1 = (iVar1 + -1) * 0x80;
-    setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1 + 0x135,uVar2);
+    setting_set(ctx->field_0x14,iVar1 + 0x135,uVar2);
     if (((param_2 == 0xc) || (param_2 == 0xd)) || (param_2 == 0xe)) {
       iVar1 = iVar1 + 0x138;
     }
@@ -2874,7 +2874,7 @@ uint32_t write_setting_by_index_and_value(int param_1,uint param_2)
       iVar1 = iVar1 + 0x136;
     }
   }
-  setting_set((CameraSettingsStore *)(uintptr_t)((int)(uintptr_t)(ctx->field_0x14)),iVar1,uVar2);
+  setting_set(ctx->field_0x14,iVar1,uVar2);
 LAB_104d3d10:
   cpucom_body_status_delete((CpucomBodyStatus *)(uintptr_t)(acStack_24), 2);
   return 0;
