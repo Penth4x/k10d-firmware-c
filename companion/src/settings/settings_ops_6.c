@@ -43,7 +43,7 @@ uint32_t __attribute__((noinline, noipa)) check_status_and_return_code(void)
   return uVar1;
 }
 
-/* @k10d process_byte_flag_and_dispatch @ 0x000f6ffe
+/* @k10d FUN_000f6ffe @ 0x000f6ffe
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) process_byte_flag_and_dispatch(void)
@@ -84,7 +84,7 @@ uint32_t __attribute__((noinline, noipa)) call_with_low_two_bits(void)
   return uVar1;
 }
 
-/* @k10d poll_input_and_return_value @ 0x000f7078
+/* @k10d FUN_000f7078 @ 0x000f7078
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint16_t __attribute__((noinline, noipa)) poll_input_and_return_value(void)
@@ -94,7 +94,7 @@ uint16_t __attribute__((noinline, noipa)) poll_input_and_return_value(void)
   return IO16(0x3c13c);
 }
 
-/* @k10d clamp_products_and_send_command @ 0x000f7094
+/* @k10d FUN_000f7094 @ 0x000f7094
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) clamp_products_and_send_command(void)
@@ -132,7 +132,7 @@ void __attribute__((noinline, noipa)) clamp_products_and_send_command(void)
   return;
 }
 
-/* @k10d process_status_and_poll_input @ 0x000f7164
+/* @k10d FUN_000f7164 @ 0x000f7164
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) process_status_and_poll_input(void)
@@ -153,7 +153,7 @@ void __attribute__((noinline, noipa)) process_status_and_poll_input(void)
   return;
 }
 
-/* @k10d process_state_transition @ 0x000f71a6
+/* @k10d process_state_transition_000f71a6 @ 0x000f71a6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks a flag and state value to invoke subroutines and update a linked list of state
@@ -520,7 +520,7 @@ uint __attribute__((noinline, noipa)) abs_value_via_helper(uint param_1)
   return uVar1 | uVar2;
 }
 
-/* @k10d compute_modulo @ 0x000f79a8
+/* @k10d compute_modulo_000f79a8 @ 0x000f79a8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns the remainder of param_1 divided by param_2.
@@ -635,7 +635,7 @@ int __attribute__((noinline, noipa)) compute_log2_index(uint param_1)
   return 0;
 }
 
-/* @k10d compute_modulo_1 @ 0x000f7ca0
+/* @k10d compute_modulo_000f7ca0 @ 0x000f7ca0
  * name: model (proposed by the local model from the decompile, confidence 0.99)
  * purpose:
  *   Returns the remainder of param_1 divided by param_2.
@@ -674,7 +674,7 @@ void __attribute__((noinline, noipa)) branch_on_flag_bit7(void)
   return;
 }
 
-/* @k10d poll_status_and_dispatch @ 0x000f8014
+/* @k10d poll_status_and_dispatch_000f8014 @ 0x000f8014
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
  *   Polls a status flag in DAT_00000005 and conditionally invokes a sequence of handler
@@ -776,7 +776,7 @@ int __attribute__((noinline, noipa)) poll_status_and_dispatch(void)
   return iVar3;
 }
 
-/* @k10d poll_status_and_dispatch_1 @ 0x000f80d6
+/* @k10d poll_status_and_dispatch_000f80d6 @ 0x000f80d6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Polls a status flag in DAT_00000005 and dispatches to different handler routines based
@@ -895,7 +895,7 @@ bool __attribute__((noinline, noipa)) test_bit_2_of_dat_0003c030(void)
   return (int)((uint)IO8(0x3c030) << 0x1d) < 0;
 }
 
-/* @k10d toggle_bit_and_wait_for_flag @ 0x000f81d2
+/* @k10d toggle_bit_and_wait_for_flag_000f81d2 @ 0x000f81d2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Sets bit 2 of DAT_00000501, clears bit 2 of DAT_00000401, and waits for bit 2 of
@@ -933,7 +933,7 @@ void __attribute__((noinline, noipa)) toggle_bit_and_wait_for_flag(void)
   return;
 }
 
-/* @k10d infinite_loop @ 0x000f8214
+/* @k10d infinite_loop_000f8214 @ 0x000f8214
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Executes an infinite loop with no operations.
@@ -1027,7 +1027,7 @@ void __attribute__((noinline, noipa)) clear_bit_2_of_global_flag(void)
   return;
 }
 
-/* @k10d multiply_two_floats @ 0x000f76e4
+/* @k10d multiply_two_floats_000f76e4 @ 0x000f76e4
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Multiplies two 32-bit IEEE 754 single-precision floating-point values and returns the
@@ -1416,7 +1416,7 @@ LAB_000f7b3a:
   return CONCAT44(0xffffffff,param_2);
 }
 
-/* @k10d multiply_two_floats_1 @ 0x000f7a44
+/* @k10d multiply_two_floats_000f7a44 @ 0x000f7a44
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Performs IEEE 754 double-precision multiplication of two 64-bit floating-point values.

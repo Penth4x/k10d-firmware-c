@@ -8,7 +8,7 @@
 #include "bits8.h"
 #include "cpucom_companion.h"
 
-/* @k10d cpucom_cmd_70_set_flag_3c331_b0_2flags @ 0x000d6642
+/* @k10d FUN_000d6642 @ 0x000d6642
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_70_set_flag_3c331_b0_2flags(void)
@@ -19,7 +19,7 @@ void cpucom_cmd_70_set_flag_3c331_b0_2flags(void)
   return;
 }
 
-/* @k10d cpucom_cmd_71_set_flag_3c331_b1 @ 0x000d665a
+/* @k10d FUN_000d665a @ 0x000d665a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_71_set_flag_3c331_b1(void)
@@ -34,7 +34,7 @@ void cpucom_cmd_71_set_flag_3c331_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_72_set_flag_3c331_b2 @ 0x000d6678
+/* @k10d FUN_000d6678 @ 0x000d6678
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_72_set_flag_3c331_b2(void)
@@ -44,7 +44,7 @@ void cpucom_cmd_72_set_flag_3c331_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_73_set_flag_3c331_b3 @ 0x000d668a
+/* @k10d FUN_000d668a @ 0x000d668a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_73_set_flag_3c331_b3(void)
@@ -54,7 +54,7 @@ void cpucom_cmd_73_set_flag_3c331_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_74_set_flag_3c331_b4 @ 0x000d669c
+/* @k10d FUN_000d669c @ 0x000d669c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_74_set_flag_3c331_b4(void)
@@ -63,7 +63,7 @@ void cpucom_cmd_74_set_flag_3c331_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_75_set_flag_3c331_b5 @ 0x000d66a4
+/* @k10d FUN_000d66a4 @ 0x000d66a4
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_75_set_flag_3c331_b5(void)
@@ -72,7 +72,7 @@ void cpucom_cmd_75_set_flag_3c331_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_76_set_flag_3c331_b6 @ 0x000d66ac
+/* @k10d FUN_000d66ac @ 0x000d66ac
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_76_set_flag_3c331_b6(void)
@@ -81,7 +81,7 @@ void cpucom_cmd_76_set_flag_3c331_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_77_set_flag_3c331_b7 @ 0x000d66b4
+/* @k10d FUN_000d66b4 @ 0x000d66b4
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_77_set_flag_3c331_b7(void)
@@ -91,7 +91,7 @@ void cpucom_cmd_77_set_flag_3c331_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_78_set_flag_3c330_b0 @ 0x000d66c6
+/* @k10d FUN_000d66c6 @ 0x000d66c6
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_78_set_flag_3c330_b0(void)
@@ -100,7 +100,7 @@ void cpucom_cmd_78_set_flag_3c330_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_79_set_flag_3c330_b1 @ 0x000d66ce
+/* @k10d FUN_000d66ce @ 0x000d66ce
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_79_set_flag_3c330_b1(void)
@@ -110,7 +110,7 @@ void cpucom_cmd_79_set_flag_3c330_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_7a_set_flag_3c330_b2 @ 0x000d66dc
+/* @k10d FUN_000d66dc @ 0x000d66dc
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_7a_set_flag_3c330_b2(void)
@@ -120,7 +120,7 @@ void cpucom_cmd_7a_set_flag_3c330_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_7b_set_flag_3c330_b3_toggle_bit5_of_dat_0003c410 @ 0x000d66ea
+/* @k10d FUN_000d66ea @ 0x000d66ea
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_7b_set_flag_3c330_b3_toggle_bit5_of_dat_0003c410(void)
@@ -130,7 +130,7 @@ void cpucom_cmd_7b_set_flag_3c330_b3_toggle_bit5_of_dat_0003c410(void)
   return;
 }
 
-/* @k10d cpucom_cmd_7d_call_d5b38_40 @ 0x000d66fc
+/* @k10d FUN_000d66fc @ 0x000d66fc
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_7d_call_d5b38_40(void)
@@ -139,7 +139,7 @@ void cpucom_cmd_7d_call_d5b38_40(void)
   return;
 }
 
-/* @k10d cpucom_cmd_7e_set_flag_3c330_b6 @ 0x000d670a
+/* @k10d FUN_000d670a @ 0x000d670a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_7e_set_flag_3c330_b6(void)
@@ -148,7 +148,7 @@ void cpucom_cmd_7e_set_flag_3c330_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_7f_set_flag_3c330_b7 @ 0x000d6712
+/* @k10d FUN_000d6712 @ 0x000d6712
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_7f_set_flag_3c330_b7(void)
@@ -157,7 +157,7 @@ void cpucom_cmd_7f_set_flag_3c330_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_noop_noop @ 0x000d693a
+/* @k10d FUN_000d693a @ 0x000d693a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_noop_noop(void)
@@ -165,7 +165,7 @@ void cpucom_cmd_noop_noop(void)
   return;
 }
 
-/* @k10d cpucom_cmd_80_set_flag_3c333_b0 @ 0x000d693c
+/* @k10d FUN_000d693c @ 0x000d693c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_80_set_flag_3c333_b0(void)
@@ -174,7 +174,7 @@ void cpucom_cmd_80_set_flag_3c333_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_81_set_flag_3c333_b1 @ 0x000d6944
+/* @k10d FUN_000d6944 @ 0x000d6944
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_81_set_flag_3c333_b1(void)
@@ -183,7 +183,7 @@ void cpucom_cmd_81_set_flag_3c333_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_82_set_flag_3c333_b2 @ 0x000d694c
+/* @k10d FUN_000d694c @ 0x000d694c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_82_set_flag_3c333_b2(void)
@@ -192,7 +192,7 @@ void cpucom_cmd_82_set_flag_3c333_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_83_set_flag_3c333_b3 @ 0x000d6954
+/* @k10d FUN_000d6954 @ 0x000d6954
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_83_set_flag_3c333_b3(void)
@@ -201,7 +201,7 @@ void cpucom_cmd_83_set_flag_3c333_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_84_set_flag_3c333_b4 @ 0x000d695c
+/* @k10d FUN_000d695c @ 0x000d695c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_84_set_flag_3c333_b4(void)
@@ -210,7 +210,7 @@ void cpucom_cmd_84_set_flag_3c333_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_85_set_flag_3c333_b5 @ 0x000d6964
+/* @k10d FUN_000d6964 @ 0x000d6964
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_85_set_flag_3c333_b5(void)
@@ -219,7 +219,7 @@ void cpucom_cmd_85_set_flag_3c333_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_86_set_flag_3c333_b6 @ 0x000d696c
+/* @k10d FUN_000d696c @ 0x000d696c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_86_set_flag_3c333_b6(void)
@@ -228,7 +228,7 @@ void cpucom_cmd_86_set_flag_3c333_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_87_set_flag_3c333_b7 @ 0x000d6974
+/* @k10d FUN_000d6974 @ 0x000d6974
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_87_set_flag_3c333_b7(void)
@@ -237,7 +237,7 @@ void cpucom_cmd_87_set_flag_3c333_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_88_set_flag_3c332_b0 @ 0x000d697c
+/* @k10d FUN_000d697c @ 0x000d697c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_88_set_flag_3c332_b0(void)
@@ -246,7 +246,7 @@ void cpucom_cmd_88_set_flag_3c332_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_89_set_flag_3c332_b1_process_camera_state @ 0x000d6984
+/* @k10d FUN_000d6984 @ 0x000d6984
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_89_set_flag_3c332_b1_process_camera_state(void)
@@ -256,7 +256,7 @@ void cpucom_cmd_89_set_flag_3c332_b1_process_camera_state(void)
   return;
 }
 
-/* @k10d cpucom_cmd_8a_set_flag_3c332_b2 @ 0x000d6996
+/* @k10d FUN_000d6996 @ 0x000d6996
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_8a_set_flag_3c332_b2(void)
@@ -265,7 +265,7 @@ void cpucom_cmd_8a_set_flag_3c332_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_8b_set_flag_3c332_b3 @ 0x000d699e
+/* @k10d FUN_000d699e @ 0x000d699e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_8b_set_flag_3c332_b3(void)
@@ -274,7 +274,7 @@ void cpucom_cmd_8b_set_flag_3c332_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_8c_set_flag_3c332_b4 @ 0x000d69a6
+/* @k10d FUN_000d69a6 @ 0x000d69a6
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_8c_set_flag_3c332_b4(void)
@@ -283,7 +283,7 @@ void cpucom_cmd_8c_set_flag_3c332_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_8d_set_flag_3c332_b5 @ 0x000d69ae
+/* @k10d FUN_000d69ae @ 0x000d69ae
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_8d_set_flag_3c332_b5(void)
@@ -292,7 +292,7 @@ void cpucom_cmd_8d_set_flag_3c332_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_8e_set_flag_3c332_b6 @ 0x000d69b6
+/* @k10d FUN_000d69b6 @ 0x000d69b6
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_8e_set_flag_3c332_b6(void)
@@ -301,7 +301,7 @@ void cpucom_cmd_8e_set_flag_3c332_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_8f_set_flag_3c332_b7 @ 0x000d69be
+/* @k10d FUN_000d69be @ 0x000d69be
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_8f_set_flag_3c332_b7(void)
@@ -310,7 +310,7 @@ void cpucom_cmd_8f_set_flag_3c332_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_90_set_flag_3c335_b0 @ 0x000d69c6
+/* @k10d FUN_000d69c6 @ 0x000d69c6
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_90_set_flag_3c335_b0(void)
@@ -319,7 +319,7 @@ void cpucom_cmd_90_set_flag_3c335_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_91_set_flag_3c335_b1 @ 0x000d69ce
+/* @k10d FUN_000d69ce @ 0x000d69ce
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_91_set_flag_3c335_b1(void)
@@ -328,7 +328,7 @@ void cpucom_cmd_91_set_flag_3c335_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_92_set_flag_3c335_b2 @ 0x000d69d6
+/* @k10d FUN_000d69d6 @ 0x000d69d6
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_92_set_flag_3c335_b2(void)
@@ -337,7 +337,7 @@ void cpucom_cmd_92_set_flag_3c335_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_93_set_flag_3c335_b3 @ 0x000d69de
+/* @k10d FUN_000d69de @ 0x000d69de
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_93_set_flag_3c335_b3(void)
@@ -346,7 +346,7 @@ void cpucom_cmd_93_set_flag_3c335_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_94_set_flag_3c335_b4 @ 0x000d69e6
+/* @k10d FUN_000d69e6 @ 0x000d69e6
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_94_set_flag_3c335_b4(void)
@@ -355,7 +355,7 @@ void cpucom_cmd_94_set_flag_3c335_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_95_set_flag_3c335_b5 @ 0x000d69ee
+/* @k10d FUN_000d69ee @ 0x000d69ee
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_95_set_flag_3c335_b5(void)
@@ -364,7 +364,7 @@ void cpucom_cmd_95_set_flag_3c335_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_96_set_flag_3c335_b6 @ 0x000d69f6
+/* @k10d FUN_000d69f6 @ 0x000d69f6
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_96_set_flag_3c335_b6(void)
@@ -373,7 +373,7 @@ void cpucom_cmd_96_set_flag_3c335_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_97_set_flag_3c335_b7 @ 0x000d69fe
+/* @k10d FUN_000d69fe @ 0x000d69fe
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_97_set_flag_3c335_b7(void)
@@ -382,7 +382,7 @@ void cpucom_cmd_97_set_flag_3c335_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_98_set_flag_3c334_b0 @ 0x000d6a06
+/* @k10d FUN_000d6a06 @ 0x000d6a06
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_98_set_flag_3c334_b0(void)
@@ -391,7 +391,7 @@ void cpucom_cmd_98_set_flag_3c334_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_99_set_flag_3c334_b1 @ 0x000d6a0e
+/* @k10d FUN_000d6a0e @ 0x000d6a0e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_99_set_flag_3c334_b1(void)
@@ -400,7 +400,7 @@ void cpucom_cmd_99_set_flag_3c334_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_9a_set_flag_3c334_b2 @ 0x000d6a16
+/* @k10d FUN_000d6a16 @ 0x000d6a16
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_9a_set_flag_3c334_b2(void)
@@ -409,7 +409,7 @@ void cpucom_cmd_9a_set_flag_3c334_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_9b_set_flag_3c334_b3 @ 0x000d6a1e
+/* @k10d FUN_000d6a1e @ 0x000d6a1e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_9b_set_flag_3c334_b3(void)
@@ -418,7 +418,7 @@ void cpucom_cmd_9b_set_flag_3c334_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_9c_set_flag_3c334_b4 @ 0x000d6a26
+/* @k10d FUN_000d6a26 @ 0x000d6a26
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_9c_set_flag_3c334_b4(void)
@@ -427,7 +427,7 @@ void cpucom_cmd_9c_set_flag_3c334_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_9d_set_flag_3c334_b5 @ 0x000d6a2e
+/* @k10d FUN_000d6a2e @ 0x000d6a2e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_9d_set_flag_3c334_b5(void)
@@ -436,7 +436,7 @@ void cpucom_cmd_9d_set_flag_3c334_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_9e_set_flag_3c334_b6 @ 0x000d6a36
+/* @k10d FUN_000d6a36 @ 0x000d6a36
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_9e_set_flag_3c334_b6(void)
@@ -445,7 +445,7 @@ void cpucom_cmd_9e_set_flag_3c334_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_9f_set_flag_3c334_b7 @ 0x000d6a3e
+/* @k10d FUN_000d6a3e @ 0x000d6a3e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_9f_set_flag_3c334_b7(void)
@@ -454,7 +454,7 @@ void cpucom_cmd_9f_set_flag_3c334_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a0_set_flag_3c337_b0 @ 0x000d6a46
+/* @k10d FUN_000d6a46 @ 0x000d6a46
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a0_set_flag_3c337_b0(void)
@@ -463,7 +463,7 @@ void cpucom_cmd_a0_set_flag_3c337_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a1_set_flag_3c337_b1 @ 0x000d6a4e
+/* @k10d FUN_000d6a4e @ 0x000d6a4e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a1_set_flag_3c337_b1(void)
@@ -472,7 +472,7 @@ void cpucom_cmd_a1_set_flag_3c337_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a2_set_flag_3c337_b2 @ 0x000d6a56
+/* @k10d FUN_000d6a56 @ 0x000d6a56
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a2_set_flag_3c337_b2(void)
@@ -481,7 +481,7 @@ void cpucom_cmd_a2_set_flag_3c337_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a3_set_flag_3c337_b3 @ 0x000d6a5e
+/* @k10d FUN_000d6a5e @ 0x000d6a5e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a3_set_flag_3c337_b3(void)
@@ -490,7 +490,7 @@ void cpucom_cmd_a3_set_flag_3c337_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a4_set_flag_3c337_b4 @ 0x000d6a66
+/* @k10d FUN_000d6a66 @ 0x000d6a66
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a4_set_flag_3c337_b4(void)
@@ -500,7 +500,7 @@ void cpucom_cmd_a4_set_flag_3c337_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a5_set_flag_3c337_b5 @ 0x000d6a7a
+/* @k10d FUN_000d6a7a @ 0x000d6a7a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a5_set_flag_3c337_b5(void)
@@ -509,7 +509,7 @@ void cpucom_cmd_a5_set_flag_3c337_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a6_set_flag_3c337_b6 @ 0x000d6a82
+/* @k10d FUN_000d6a82 @ 0x000d6a82
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a6_set_flag_3c337_b6(void)
@@ -518,7 +518,7 @@ void cpucom_cmd_a6_set_flag_3c337_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a7_set_flag_3c337_b7 @ 0x000d6a8a
+/* @k10d FUN_000d6a8a @ 0x000d6a8a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a7_set_flag_3c337_b7(void)
@@ -528,7 +528,7 @@ void cpucom_cmd_a7_set_flag_3c337_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a8_set_flag_3c336_b0 @ 0x000d6a9e
+/* @k10d FUN_000d6a9e @ 0x000d6a9e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a8_set_flag_3c336_b0(void)
@@ -538,7 +538,7 @@ void cpucom_cmd_a8_set_flag_3c336_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_a9_set_flag_3c336_b1 @ 0x000d6ab2
+/* @k10d FUN_000d6ab2 @ 0x000d6ab2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_a9_set_flag_3c336_b1(void)
@@ -547,7 +547,7 @@ void cpucom_cmd_a9_set_flag_3c336_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b0_set_flag_3c339_b0 @ 0x000d6aba
+/* @k10d FUN_000d6aba @ 0x000d6aba
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b0_set_flag_3c339_b0(void)
@@ -556,7 +556,7 @@ void cpucom_cmd_b0_set_flag_3c339_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b1_set_flag_3c339_b1 @ 0x000d6ac2
+/* @k10d FUN_000d6ac2 @ 0x000d6ac2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b1_set_flag_3c339_b1(void)
@@ -565,7 +565,7 @@ void cpucom_cmd_b1_set_flag_3c339_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b2_set_flag_3c339_b2 @ 0x000d6aca
+/* @k10d FUN_000d6aca @ 0x000d6aca
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b2_set_flag_3c339_b2(void)
@@ -574,7 +574,7 @@ void cpucom_cmd_b2_set_flag_3c339_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b3_set_flag_3c339_b3 @ 0x000d6ad2
+/* @k10d FUN_000d6ad2 @ 0x000d6ad2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b3_set_flag_3c339_b3(void)
@@ -583,7 +583,7 @@ void cpucom_cmd_b3_set_flag_3c339_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b4_set_flag_3c339_b4 @ 0x000d6ada
+/* @k10d FUN_000d6ada @ 0x000d6ada
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b4_set_flag_3c339_b4(void)
@@ -592,7 +592,7 @@ void cpucom_cmd_b4_set_flag_3c339_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b5_set_flag_3c339_b5 @ 0x000d6ae2
+/* @k10d FUN_000d6ae2 @ 0x000d6ae2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b5_set_flag_3c339_b5(void)
@@ -601,7 +601,7 @@ void cpucom_cmd_b5_set_flag_3c339_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b6_set_flag_3c339_b6 @ 0x000d6aea
+/* @k10d FUN_000d6aea @ 0x000d6aea
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b6_set_flag_3c339_b6(void)
@@ -610,7 +610,7 @@ void cpucom_cmd_b6_set_flag_3c339_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b7_set_flag_3c339_b7 @ 0x000d6af2
+/* @k10d FUN_000d6af2 @ 0x000d6af2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b7_set_flag_3c339_b7(void)
@@ -619,7 +619,7 @@ void cpucom_cmd_b7_set_flag_3c339_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b8_set_flag_3c338_b0 @ 0x000d6afa
+/* @k10d FUN_000d6afa @ 0x000d6afa
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b8_set_flag_3c338_b0(void)
@@ -628,7 +628,7 @@ void cpucom_cmd_b8_set_flag_3c338_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_b9_set_flag_3c338_b1 @ 0x000d6b02
+/* @k10d FUN_000d6b02 @ 0x000d6b02
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_b9_set_flag_3c338_b1(void)
@@ -637,7 +637,7 @@ void cpucom_cmd_b9_set_flag_3c338_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_ba_set_flag_3c338_b2 @ 0x000d6b0a
+/* @k10d FUN_000d6b0a @ 0x000d6b0a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_ba_set_flag_3c338_b2(void)
@@ -646,7 +646,7 @@ void cpucom_cmd_ba_set_flag_3c338_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_bb_set_flag_3c338_b3 @ 0x000d6b12
+/* @k10d FUN_000d6b12 @ 0x000d6b12
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_bb_set_flag_3c338_b3(void)
@@ -655,7 +655,7 @@ void cpucom_cmd_bb_set_flag_3c338_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_bc_set_flag_3c338_b4 @ 0x000d6b1a
+/* @k10d FUN_000d6b1a @ 0x000d6b1a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_bc_set_flag_3c338_b4(void)
@@ -664,7 +664,7 @@ void cpucom_cmd_bc_set_flag_3c338_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_bd_set_flag_3c338_b5 @ 0x000d6b22
+/* @k10d FUN_000d6b22 @ 0x000d6b22
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_bd_set_flag_3c338_b5(void)
@@ -673,7 +673,7 @@ void cpucom_cmd_bd_set_flag_3c338_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_be_set_flag_3c338_b6 @ 0x000d6b2a
+/* @k10d FUN_000d6b2a @ 0x000d6b2a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_be_set_flag_3c338_b6(void)
@@ -682,7 +682,7 @@ void cpucom_cmd_be_set_flag_3c338_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_bf_set_flag_3c338_b7 @ 0x000d6b32
+/* @k10d FUN_000d6b32 @ 0x000d6b32
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_bf_set_flag_3c338_b7(void)
@@ -691,7 +691,7 @@ void cpucom_cmd_bf_set_flag_3c338_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c0_set_flag_3c33b_b0 @ 0x000d6b3a
+/* @k10d FUN_000d6b3a @ 0x000d6b3a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c0_set_flag_3c33b_b0(void)
@@ -700,7 +700,7 @@ void cpucom_cmd_c0_set_flag_3c33b_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c1_set_flag_3c33b_b1 @ 0x000d6b42
+/* @k10d FUN_000d6b42 @ 0x000d6b42
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c1_set_flag_3c33b_b1(void)
@@ -709,7 +709,7 @@ void cpucom_cmd_c1_set_flag_3c33b_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c2_set_flag_3c33b_b2 @ 0x000d6b4a
+/* @k10d FUN_000d6b4a @ 0x000d6b4a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c2_set_flag_3c33b_b2(void)
@@ -718,7 +718,7 @@ void cpucom_cmd_c2_set_flag_3c33b_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c3_set_flag_3c33b_b3 @ 0x000d6b52
+/* @k10d FUN_000d6b52 @ 0x000d6b52
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c3_set_flag_3c33b_b3(void)
@@ -727,7 +727,7 @@ void cpucom_cmd_c3_set_flag_3c33b_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c4_set_flag_3c33b_b4 @ 0x000d6b5a
+/* @k10d FUN_000d6b5a @ 0x000d6b5a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c4_set_flag_3c33b_b4(void)
@@ -736,7 +736,7 @@ void cpucom_cmd_c4_set_flag_3c33b_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c5_set_flag_3c33b_b5 @ 0x000d6b62
+/* @k10d FUN_000d6b62 @ 0x000d6b62
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c5_set_flag_3c33b_b5(void)
@@ -745,7 +745,7 @@ void cpucom_cmd_c5_set_flag_3c33b_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c6_set_flag_3c33b_b6 @ 0x000d6b6a
+/* @k10d FUN_000d6b6a @ 0x000d6b6a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c6_set_flag_3c33b_b6(void)
@@ -754,7 +754,7 @@ void cpucom_cmd_c6_set_flag_3c33b_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c7_set_flag_3c33b_b7 @ 0x000d6b72
+/* @k10d FUN_000d6b72 @ 0x000d6b72
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c7_set_flag_3c33b_b7(void)
@@ -763,7 +763,7 @@ void cpucom_cmd_c7_set_flag_3c33b_b7(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c8_set_flag_3c33a_b0 @ 0x000d6b7a
+/* @k10d FUN_000d6b7a @ 0x000d6b7a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c8_set_flag_3c33a_b0(void)
@@ -772,7 +772,7 @@ void cpucom_cmd_c8_set_flag_3c33a_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_c9_set_flag_3c33a_b1 @ 0x000d6b82
+/* @k10d FUN_000d6b82 @ 0x000d6b82
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_c9_set_flag_3c33a_b1(void)
@@ -781,7 +781,7 @@ void cpucom_cmd_c9_set_flag_3c33a_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_ca_set_flag_3c33a_b2 @ 0x000d6b8a
+/* @k10d FUN_000d6b8a @ 0x000d6b8a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_ca_set_flag_3c33a_b2(void)
@@ -790,7 +790,7 @@ void cpucom_cmd_ca_set_flag_3c33a_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_cb_set_flag_3c33a_b3 @ 0x000d6b92
+/* @k10d FUN_000d6b92 @ 0x000d6b92
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_cb_set_flag_3c33a_b3(void)
@@ -799,7 +799,7 @@ void cpucom_cmd_cb_set_flag_3c33a_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_cc_set_flag_3c33a_b4 @ 0x000d6b9a
+/* @k10d FUN_000d6b9a @ 0x000d6b9a
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_cc_set_flag_3c33a_b4(void)
@@ -808,7 +808,7 @@ void cpucom_cmd_cc_set_flag_3c33a_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_cf_call_d5b38_50 @ 0x000d6ba2
+/* @k10d FUN_000d6ba2 @ 0x000d6ba2
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_cf_call_d5b38_50(void)
@@ -817,7 +817,7 @@ void cpucom_cmd_cf_call_d5b38_50(void)
   return;
 }
 
-/* @k10d cpucom_cmd_d0_set_flag_3c33d_b0 @ 0x000d6bb0
+/* @k10d FUN_000d6bb0 @ 0x000d6bb0
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_d0_set_flag_3c33d_b0(void)
@@ -826,7 +826,7 @@ void cpucom_cmd_d0_set_flag_3c33d_b0(void)
   return;
 }
 
-/* @k10d cpucom_cmd_d1_set_flag_3c33d_b1 @ 0x000d6bb8
+/* @k10d FUN_000d6bb8 @ 0x000d6bb8
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_d1_set_flag_3c33d_b1(void)
@@ -835,7 +835,7 @@ void cpucom_cmd_d1_set_flag_3c33d_b1(void)
   return;
 }
 
-/* @k10d cpucom_cmd_d2_set_flag_3c33d_b2 @ 0x000d6bc0
+/* @k10d FUN_000d6bc0 @ 0x000d6bc0
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_d2_set_flag_3c33d_b2(void)
@@ -844,7 +844,7 @@ void cpucom_cmd_d2_set_flag_3c33d_b2(void)
   return;
 }
 
-/* @k10d cpucom_cmd_d3_set_flag_3c33d_b3 @ 0x000d6bc8
+/* @k10d FUN_000d6bc8 @ 0x000d6bc8
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_d3_set_flag_3c33d_b3(void)
@@ -853,7 +853,7 @@ void cpucom_cmd_d3_set_flag_3c33d_b3(void)
   return;
 }
 
-/* @k10d cpucom_cmd_d4_set_flag_3c33d_b4 @ 0x000d6bd0
+/* @k10d FUN_000d6bd0 @ 0x000d6bd0
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_d4_set_flag_3c33d_b4(void)
@@ -862,7 +862,7 @@ void cpucom_cmd_d4_set_flag_3c33d_b4(void)
   return;
 }
 
-/* @k10d cpucom_cmd_d5_set_flag_3c33d_b5 @ 0x000d6bd8
+/* @k10d FUN_000d6bd8 @ 0x000d6bd8
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_d5_set_flag_3c33d_b5(void)
@@ -871,7 +871,7 @@ void cpucom_cmd_d5_set_flag_3c33d_b5(void)
   return;
 }
 
-/* @k10d cpucom_cmd_d6_set_flag_3c33d_b6 @ 0x000d6be0
+/* @k10d FUN_000d6be0 @ 0x000d6be0
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_d6_set_flag_3c33d_b6(void)
@@ -880,7 +880,7 @@ void cpucom_cmd_d6_set_flag_3c33d_b6(void)
   return;
 }
 
-/* @k10d cpucom_cmd_d7_set_flag_3c33d_b7 @ 0x000d6be8
+/* @k10d FUN_000d6be8 @ 0x000d6be8
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void cpucom_cmd_d7_set_flag_3c33d_b7(void)

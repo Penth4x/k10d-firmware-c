@@ -7,7 +7,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d lens_update_status_flag_bits @ 0x000e0776
+/* @k10d update_status_flag_bits_000e0776 @ 0x000e0776
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Updates specific bits in DAT_0003c123 based on conditions in other status bytes and
@@ -51,7 +51,7 @@ byte lens_update_status_flag_bits(void)
   return IO8(0x3c133) & 1;
 }
 
-/* @k10d lens_clear_flag_and_call_handler @ 0x000e07d8
+/* @k10d FUN_000e07d8 @ 0x000e07d8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_clear_flag_and_call_handler(void)
@@ -62,7 +62,7 @@ void lens_clear_flag_and_call_handler(void)
   return;
 }
 
-/* @k10d lens_clear_flag_three_conditions @ 0x000e07e2
+/* @k10d clear_flag_if_three_conditions_met @ 0x000e07e2
  * name: model (proposed by the local model from the decompile, confidence 0.55)
  * purpose:
  *   Checks three bit flags in DAT_0003c127/128/132 and clears DAT_0003c132 while calling
@@ -83,7 +83,7 @@ void lens_clear_flag_three_conditions(void)
   return;
 }
 
-/* @k10d lens_clear_flag_call_handler @ 0x000e0812
+/* @k10d clear_flag_and_call_handler_000e0812 @ 0x000e0812
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Checks three global flag bits and, if all set, clears one and calls
@@ -104,7 +104,7 @@ void lens_clear_flag_call_handler(void)
   return;
 }
 
-/* @k10d lens_check_set_flag_bits_pair @ 0x000e0842
+/* @k10d FUN_000e0842 @ 0x000e0842
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_check_set_flag_bits_pair(void)
@@ -115,7 +115,7 @@ void lens_check_set_flag_bits_pair(void)
   return;
 }
 
-/* @k10d lens_check_set_flag_bits @ 0x000e084c
+/* @k10d check_and_set_flag_bits @ 0x000e084c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks three specific bits in global variables and sets a flag if conditions are met.
@@ -136,7 +136,7 @@ void lens_check_set_flag_bits(void)
   return;
 }
 
-/* @k10d lens_check_set_flag_pair @ 0x000e087c
+/* @k10d check_and_set_flag_pair @ 0x000e087c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks two high-bit flags and a low-bit state, then sets the state to 3 and calls a
@@ -157,7 +157,7 @@ void lens_check_set_flag_pair(void)
   return;
 }
 
-/* @k10d lens_call_four_helpers @ 0x000e092c
+/* @k10d call_four_unnamed_helpers @ 0x000e092c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Invokes four other functions in sequence with no local logic.
@@ -178,7 +178,7 @@ void lens_call_four_helpers(void)
   return;
 }
 
-/* @k10d lens_read_3c008 @ 0x000e0944
+/* @k10d FUN_000e0944 @ 0x000e0944
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_read_3c008(void)
@@ -194,7 +194,7 @@ void lens_read_3c008(void)
   return;
 }
 
-/* @k10d lens_reset_state_block @ 0x000e098a
+/* @k10d reset_state_block_by_mode @ 0x000e098a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Clears a block of state variables based on the value of param_1.
@@ -266,7 +266,7 @@ void lens_reset_state_block(int param_1)
 }
 
 
-/* @k10d lens_update_status_flags_call @ 0x000e0b78
+/* @k10d update_status_flags_and_call_helpers @ 0x000e0b78
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Modifies several global flag bytes based on bit tests and calls four helper functions
@@ -324,7 +324,7 @@ void lens_update_status_flags_call(void)
   return;
 }
 
-/* @k10d lens_read_3c008_2 @ 0x000e0c4e
+/* @k10d FUN_000e0c4e @ 0x000e0c4e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_read_3c008_2(void)
@@ -335,7 +335,7 @@ void lens_read_3c008_2(void)
   return;
 }
 
-/* @k10d lens_initialize_system_state @ 0x000e0c6e
+/* @k10d initialize_system_state_000e0c6e @ 0x000e0c6e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Resets multiple global state variables and calls initialization routines to prepare the
@@ -390,7 +390,7 @@ void lens_initialize_system_state(void)
   return;
 }
 
-/* @k10d lens_write_zero @ 0x000e0d2a
+/* @k10d FUN_000e0d2a @ 0x000e0d2a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_write_zero(void)
@@ -419,7 +419,7 @@ void lens_write_zero(void)
 }
 
 
-/* @k10d lens_set_ram_flags_counters @ 0x000e0dd8
+/* @k10d set_ram_flags_and_counters @ 0x000e0dd8
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets specific bits in two RAM flags and initializes several adjacent RAM variables to
@@ -447,7 +447,7 @@ void lens_set_ram_flags_counters(void)
   return;
 }
 
-/* @k10d lens_initialize_unknown_state @ 0x000e0e08
+/* @k10d initialize_unknown_state_flags @ 0x000e0e08
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes a fixed set of small integer constants to several low-address global variables.
@@ -479,7 +479,7 @@ void lens_initialize_unknown_state(void)
   return;
 }
 
-/* @k10d lens_dispatch_on_status_flags @ 0x000e0e4c
+/* @k10d dispatch_on_status_flags @ 0x000e0e4c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Reads a status byte and branches to one of two handler routines based on flag
@@ -511,7 +511,7 @@ void lens_dispatch_on_status_flags(void)
   return;
 }
 
-/* @k10d lens_init_state_fill_buffer_3c113 @ 0x000e0eb0
+/* @k10d FUN_000e0eb0 @ 0x000e0eb0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_init_state_fill_buffer_3c113(void)
@@ -523,7 +523,7 @@ void lens_init_state_fill_buffer_3c113(void)
   return;
 }
 
-/* @k10d lens_init_state_fill_buffer_3c100 @ 0x000e0ec6
+/* @k10d FUN_000e0ec6 @ 0x000e0ec6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_init_state_fill_buffer_3c100(void)

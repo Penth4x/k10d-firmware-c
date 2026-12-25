@@ -9,7 +9,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d pa_write_401 @ 0x000e49a4
+/* @k10d poll_status_with_retry_000e49a4 @ 0x000e49a4
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
  *   Polls a status flag via update_state_flag_and_dispatch_000db35a up to four times,
@@ -71,7 +71,7 @@ uint32_t pa_write_401(void)
   return uVar4;
 }
 
-/* @k10d pa_set_0_b0 @ 0x000e4a6c
+/* @k10d poll_status_with_retry_000e4a6c @ 0x000e4a6c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Polls a status condition with a retry loop, updating control flags and calling helper
@@ -274,7 +274,7 @@ uint32_t wait_for_status_bit_7(void)
   return 0;
 }
 
-/* @k10d pa_set_3c020_b5 @ 0x000e4d52
+/* @k10d FUN_000e4d52 @ 0x000e4d52
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t pa_set_3c020_b5(void)
@@ -347,7 +347,7 @@ uint32_t pa_set_3c020_b5(void)
   return uVar3;
 }
 
-/* @k10d pa_set_3c020_b6 @ 0x000e4eaa
+/* @k10d run_camera_state_loop_000e4eaa @ 0x000e4eaa
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
  *   Executes a continuous state machine loop that updates camera status flags and calls
@@ -587,7 +587,7 @@ void conditional_call_on_flag_bit2(void)
   return;
 }
 
-/* @k10d pa_set_3c020_b7 @ 0x000e52be
+/* @k10d FUN_000e52be @ 0x000e52be
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_set_3c020_b7(void)
@@ -608,7 +608,7 @@ void pa_set_3c020_b7(void)
   return;
 }
 
-/* @k10d pa_write_3c01e @ 0x000e5314
+/* @k10d clear_dat_0003c01e @ 0x000e5314
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Sets the global variable DAT_0003c01e to zero.
@@ -735,7 +735,7 @@ void initialize_global_state(void)
   return;
 }
 
-/* @k10d pa_write_9a @ 0x000e5524
+/* @k10d FUN_000e5524 @ 0x000e5524
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_write_9a(void)
@@ -1044,7 +1044,7 @@ void configure_timer_channels(void)
   return;
 }
 
-/* @k10d pa_set_3c022_b2 @ 0x000e5cc2
+/* @k10d update_status_flags_000e5cc2 @ 0x000e5cc2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Clears and conditionally sets bits in a cluster of status/control bytes based on
@@ -1190,7 +1190,7 @@ void clear_and_reset_flag_bytes(void)
   return;
 }
 
-/* @k10d pa_set_3_b3 @ 0x000e5f86
+/* @k10d clear_flag_bits_in_globals_000e5f86 @ 0x000e5f86
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Clears specific bits in several global byte variables and zeroes a small block of

@@ -72,7 +72,7 @@ void __attribute__((noipa)) poll_status_bit_sequence(void)
   return;
 }
 
-/* @k10d me_read_3c218 @ 0x000e9d46
+/* @k10d FUN_000e9d46 @ 0x000e9d46
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noipa)) me_read_3c218(void)
@@ -125,7 +125,7 @@ void toggle_ram_flag_and_call_sequence(void)
   return;
 }
 
-/* @k10d me_set_0_b7_2 @ 0x000e9db2
+/* @k10d FUN_000e9db2 @ 0x000e9db2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_0_b7_2(void)
@@ -164,7 +164,7 @@ void set_global_to_eight_and_call_helper(void)
   return;
 }
 
-/* @k10d me_write_3c217_1 @ 0x000e9e08
+/* @k10d set_flag_and_call_helper_000e9e08 @ 0x000e9e08
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes 0xd to DAT_0003c217 and then calls FUN_000e9e28.
@@ -182,7 +182,7 @@ void me_write_3c217_1(void)
   return;
 }
 
-/* @k10d me_write_3c217_2 @ 0x000e9e18
+/* @k10d set_flag_and_call_helper_000e9e18 @ 0x000e9e18
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes 0xc to DAT_0003c217 and then calls FUN_000e9e28.
@@ -200,7 +200,7 @@ void me_write_3c217_2(void)
   return;
 }
 
-/* @k10d me_set_0_b7_3 @ 0x000e9e28
+/* @k10d FUN_000e9e28 @ 0x000e9e28
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_0_b7_3(void)
@@ -369,7 +369,7 @@ void copy_words_via_callback(uint param_1,volatile uint16_t *param_2,uint param_
   return;
 }
 
-/* @k10d me_clear_flags_update_status_reverse_bits @ 0x000e9fd2
+/* @k10d FUN_000e9fd2 @ 0x000e9fd2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t __attribute__((noipa)) me_clear_flags_update_status_reverse_bits(uint32_t param_1)
@@ -413,7 +413,7 @@ bool __attribute__((noipa)) check_and_run_two_routines(uint32_t param_x0, uint32
   return iVar1 != 0;
 }
 
-/* @k10d me_check_value_match_or_compute @ 0x000ea04e
+/* @k10d compare_and_adjust_value_000ea04e @ 0x000ea04e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks if a value from param_1 matches param_2, returning 0 if equal or calling a
@@ -440,7 +440,7 @@ uint32_t __attribute__((noipa)) me_check_value_match_or_compute(uint32_t param_1
   return uVar2;
 }
 
-/* @k10d me_read_status_update_bitmask_reverse @ 0x000ea0d2
+/* @k10d FUN_000ea0d2 @ 0x000ea0d2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t __attribute__((noipa)) me_read_status_update_bitmask_reverse(uint32_t param_1,uint32_t param_2)
@@ -481,7 +481,7 @@ void __attribute__((noipa)) wait_for_ram_flag_bit0(void)
   return;
 }
 
-/* @k10d me_read_3c01c @ 0x000ea136
+/* @k10d FUN_000ea136 @ 0x000ea136
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_read_3c01c(void)
@@ -493,7 +493,7 @@ void me_read_3c01c(void)
   return;
 }
 
-/* @k10d me_clear_flags_update_bitmask_4 @ 0x000ea14a
+/* @k10d FUN_000ea14a @ 0x000ea14a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noipa)) me_clear_flags_update_bitmask_4(void)

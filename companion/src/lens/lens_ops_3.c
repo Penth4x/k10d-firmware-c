@@ -7,7 +7,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d lens_init_state_and_fill_buffer @ 0x000e0edc
+/* @k10d FUN_000e0edc @ 0x000e0edc
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_init_state_and_fill_buffer(void)
@@ -19,7 +19,7 @@ void lens_init_state_and_fill_buffer(void)
   return;
 }
 
-/* @k10d lens_fill_buffer_repeated_byte @ 0x000e0ef2
+/* @k10d fill_buffer_with_repeated_byte @ 0x000e0ef2
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
  *   Writes the return value of wait_for_flag_and_store_byte(0xff) into param_1 repeatedly
@@ -46,7 +46,7 @@ void lens_fill_buffer_repeated_byte(volatile uint8_t *param_1,short param_2)
   return;
 }
 
-/* @k10d lens_read_bytes_ready_wait @ 0x000e0f1a
+/* @k10d read_bytes_with_ready_wait @ 0x000e0f1a
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
  *   Reads a sequence of bytes into a buffer, waiting for a ready flag before each read.
@@ -78,7 +78,7 @@ void lens_read_bytes_ready_wait(volatile uint8_t *param_1,short param_2)
   return;
 }
 
-/* @k10d lens_initialize_state_variables @ 0x000e0f4a
+/* @k10d initialize_state_variables_000e0f4a @ 0x000e0f4a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes a set of small integer constants to global variables and calls several
@@ -133,7 +133,7 @@ signed char lens_initialize_state_variables(void)
   return IO8(0x3c122);
 }
 
-/* @k10d lens_subtract_popcount @ 0x000e1058
+/* @k10d subtract_popcount @ 0x000e1058
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Subtracts the number of set bits in param_1 from param_2.
@@ -151,7 +151,7 @@ int lens_subtract_popcount(uint param_1,int param_2)
   return param_2;
 }
 
-/* @k10d lens_dispatch_state_machine @ 0x000e1072
+/* @k10d dispatch_state_machine_000e1072 @ 0x000e1072
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Routes execution to specific handler functions based on the value of a global state
@@ -222,7 +222,7 @@ void lens_dispatch_state_machine(void)
   return;
 }
 
-/* @k10d lens_set_flag_state_matches @ 0x000e113c
+/* @k10d set_flag_if_state_matches @ 0x000e113c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets bit 3 of DAT_0003c126 if the lower 5 bits of DAT_0003c110 equal 0x48.
@@ -240,7 +240,7 @@ void lens_set_flag_state_matches(void)
   return;
 }
 
-/* @k10d lens_update_state_flags_condition @ 0x000e1154
+/* @k10d update_state_flags_on_condition @ 0x000e1154
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Updates flag bits in DAT_0003c126 and DAT_0003c129 based on the value of DAT_0003c100.
@@ -272,7 +272,7 @@ void __attribute__((noinline, noipa)) lens_update_state_flags_condition(void)
   return;
 }
 
-/* @k10d lens_poll_byte_until_change @ 0x000e11aa
+/* @k10d poll_byte_until_change @ 0x000e11aa
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
  *   Polls a byte at DAT_0003c128 via poll_input_and_fill_buffer until it changes or a retry
@@ -317,7 +317,7 @@ void lens_poll_byte_until_change(void)
   return;
 }
 
-/* @k10d lens_set_3c130_b3_2 @ 0x000e1210
+/* @k10d FUN_000e1210 @ 0x000e1210
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_set_3c130_b3_2(void)
@@ -342,7 +342,7 @@ void lens_set_3c130_b3_2(void)
   return;
 }
 
-/* @k10d lens_write_3c12a @ 0x000e1268
+/* @k10d FUN_000e1268 @ 0x000e1268
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_write_3c12a(void)
@@ -388,7 +388,7 @@ void lens_write_3c12a(void)
   return;
 }
 
-/* @k10d lens_dispatch_on_state_bits @ 0x000e1320
+/* @k10d dispatch_on_state_bits @ 0x000e1320
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Checks a state word and calls one of two handlers based on bits 3-5 of DAT_0003c100.
@@ -412,7 +412,7 @@ void lens_dispatch_on_state_bits(void)
   return;
 }
 
-/* @k10d lens_set_flag_based_byte @ 0x000e135a
+/* @k10d set_flag_based_on_byte @ 0x000e135a
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Writes 2 or 4 to a global byte based on the value of another global byte.
@@ -432,7 +432,7 @@ void lens_set_flag_based_byte(void)
   return;
 }
 
-/* @k10d lens_set_state_flag_char @ 0x000e1374
+/* @k10d set_state_flag_by_char @ 0x000e1374
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets a small state byte and adjacent flags based on whether a global char is 'w'.
@@ -455,7 +455,7 @@ void lens_set_state_flag_char(void)
   return;
 }
 
-/* @k10d lens_clear_32_byte_buffer_1 @ 0x000e13f0
+/* @k10d clear_32_byte_buffer_000e13f0 @ 0x000e13f0
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Zeroes out 32 consecutive bytes starting at DAT_0003c100.
@@ -477,7 +477,7 @@ void lens_clear_32_byte_buffer_1(void)
   return;
 }
 
-/* @k10d lens_clear_32_byte_buffer_2 @ 0x000e1404
+/* @k10d clear_32_byte_buffer_000e1404 @ 0x000e1404
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Zeroes out a 32-byte region starting at DAT_0003c140.
@@ -499,7 +499,7 @@ void lens_clear_32_byte_buffer_2(void)
   return;
 }
 
-/* @k10d lens_set_flag_byte_eq_8 @ 0x000e1458
+/* @k10d set_flag_if_byte_equals_8 @ 0x000e1458
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Sets bits 3 and 7 of DAT_0003c10f if DAT_0003c12a equals 8.
@@ -516,7 +516,7 @@ void lens_set_flag_byte_eq_8(void)
   return;
 }
 
-/* @k10d lens_read_bytes_if_enabled @ 0x000e14be
+/* @k10d read_bytes_if_enabled @ 0x000e14be
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Conditionally reads param_3 bytes into param_2 based on a global enable flag and
@@ -574,7 +574,7 @@ signed char lens_read_bytes_if_enabled(uint param_1,volatile uint8_t *param_2,sh
   return IO8(0x3c122);
 }
 
-/* @k10d lens_clear_status_reset_counters @ 0x000e166c
+/* @k10d clear_status_flags_and_reset_counters @ 0x000e166c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Clears specific bits in global status registers and resets several counter/flag
@@ -609,7 +609,7 @@ void lens_clear_status_reset_counters(void)
   BITS8(0x0).b6 = 0;
 }
 
-/* @k10d lens_set_503_b4 @ 0x000e16d8
+/* @k10d FUN_000e16d8 @ 0x000e16d8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_set_503_b4(void)
@@ -626,7 +626,7 @@ void lens_set_503_b4(void)
   companion_write_ps(IO32(0x3c014));
 }
 
-/* @k10d lens_set_state_flags_call @ 0x000e171e
+/* @k10d set_state_flags_and_call_handler @ 0x000e171e
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Conditionally sets multiple global state flags and calls busy_wait_on_mode_flag with
@@ -667,7 +667,7 @@ void lens_set_state_flags_call(void)
   return;
 }
 
-/* @k10d lens_clear_flags_and_reset_state @ 0x000e1798
+/* @k10d FUN_000e1798 @ 0x000e1798
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_clear_flags_and_reset_state(void)
@@ -680,7 +680,7 @@ void lens_clear_flags_and_reset_state(void)
   return;
 }
 
-/* @k10d lens_retry_two_times_status @ 0x000e17b8
+/* @k10d retry_two_times_and_return_status @ 0x000e17b8
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Attempts an operation up to two times, setting a failure flag if both attempts fail,

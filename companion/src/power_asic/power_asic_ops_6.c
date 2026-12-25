@@ -294,7 +294,7 @@ void update_status_flags_from_code(void)
   return;
 }
 
-/* @k10d pa_set_3c086_b2 @ 0x000e8302
+/* @k10d update_status_flag_bits_000e8302 @ 0x000e8302
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Synchronizes multiple status flag bytes based on input condition bits and calls helper
@@ -377,7 +377,7 @@ void pa_set_3c086_b2(void)
   return;
 }
 
-/* @k10d pa_write_48c @ 0x000e8460
+/* @k10d check_and_run_state_transitions_000e8460 @ 0x000e8460
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Evaluates multiple global flag bits to conditionally invoke a sequence of state-change
@@ -576,7 +576,7 @@ void __attribute__((noipa)) clear_status_bits_and_dispatch(void)
   return;
 }
 
-/* @k10d pa_set_3c067_b4 @ 0x000e86ce
+/* @k10d clear_status_flag_bytes_000e86ce @ 0x000e86ce
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Zeroes a block of 7 bytes and clears specific bits in three adjacent flag bytes.
@@ -720,7 +720,7 @@ void configure_and_wait_status_flags(void)
   return;
 }
 
-/* @k10d pa_read_5 @ 0x000e8966
+/* @k10d FUN_000e8966 @ 0x000e8966
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint pa_read_5(void)
@@ -915,7 +915,7 @@ int __attribute__((noipa)) poll_until_nonzero_seven_times(void)
   return iVar1;
 }
 
-/* @k10d pa_poll_transfer_complete_loop @ 0x000e8afe
+/* @k10d FUN_000e8afe @ 0x000e8afe
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t __attribute__((noipa)) pa_poll_transfer_complete_loop(void)
@@ -1070,7 +1070,7 @@ void dispatch_on_flag_state(void)
   return;
 }
 
-/* @k10d pa_set_2_b0 @ 0x000e8c68
+/* @k10d dispatch_state_machine_000e8c68 @ 0x000e8c68
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Executes a state machine by switching on a global state variable and calling specific
@@ -1149,7 +1149,7 @@ void pa_set_2_b0(void)
   return;
 }
 
-/* @k10d pa_write_3c21e_1 @ 0x000e8d7c
+/* @k10d dispatch_on_state_value_000e8d7c @ 0x000e8d7c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Calls a common routine then branches to one of three handlers based on the value of
@@ -1177,7 +1177,7 @@ void pa_write_3c21e_1(void)
   return;
 }
 
-/* @k10d pa_write_3c21e_2 @ 0x000e8db2
+/* @k10d dispatch_on_state_index_000e8db2 @ 0x000e8db2
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Selects and calls one of four handler functions based on the value of a 4-state index
@@ -1207,7 +1207,7 @@ void pa_write_3c21e_2(void)
   return;
 }
 
-/* @k10d pa_write_3c21e_3 @ 0x000e8df4
+/* @k10d dispatch_state_machine_000e8df4 @ 0x000e8df4
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Routes execution to one of five handlers based on the value of global state variable
@@ -1239,7 +1239,7 @@ void pa_write_3c21e_3(void)
   return;
 }
 
-/* @k10d pa_write_3c00a @ 0x000e8e52
+/* @k10d FUN_000e8e52 @ 0x000e8e52
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_write_3c00a(void)
@@ -1308,7 +1308,7 @@ void set_three_flag_bits_and_notify(void)
   return;
 }
 
-/* @k10d pa_write_3c21e_4 @ 0x000e8fc0
+/* @k10d dispatch_mode_transition_000e8fc0 @ 0x000e8fc0
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Calls a sequence of initialization routines and branches on a mode index to invoke a

@@ -245,7 +245,7 @@ void __attribute__((noinline, noipa)) wait_for_bit_toggle_sequence(void)
   return;
 }
 
-/* @k10d lbus_poll_and_dispatch_a @ 0x000ef5dc
+/* @k10d FUN_000ef5dc @ 0x000ef5dc
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) lbus_poll_and_dispatch_a(void)
@@ -264,7 +264,7 @@ void __attribute__((noinline, noipa)) lbus_poll_and_dispatch_a(void)
   return;
 }
 
-/* @k10d lbus_poll_and_dispatch_b @ 0x000ef65e
+/* @k10d FUN_000ef65e @ 0x000ef65e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) lbus_poll_and_dispatch_b(void)
@@ -644,7 +644,7 @@ void __attribute__((noinline, noipa)) decrement_timer_and_update_state(void)
   return;
 }
 
-/* @k10d lbus_dispatch_on_state_flag @ 0x000efbb2
+/* @k10d dispatch_on_state_flag_000efbb2 @ 0x000efbb2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks a state byte and calls one of two handlers based on a secondary flag, then
@@ -672,7 +672,7 @@ void __attribute__((noinline, noipa)) lbus_dispatch_on_state_flag(void)
   return;
 }
 
-/* @k10d lbus_update_timer_state_flags @ 0x000efbec
+/* @k10d update_timer_state_flags_000efbec @ 0x000efbec
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Updates a counter and state flags based on a condition bit in DAT_0003c003.
@@ -711,7 +711,7 @@ void __attribute__((noinline, noipa)) lbus_update_timer_state_flags(void)
   return;
 }
 
-/* @k10d lbus_update_state_and_wait @ 0x000efc4a
+/* @k10d FUN_000efc4a @ 0x000efc4a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) lbus_update_state_and_wait(void)
@@ -920,7 +920,7 @@ void __attribute__((noinline, noipa)) set_flag_if_conditions_met(ushort *param_1
   return;
 }
 
-/* @k10d lbus_check_exit_condition @ 0x000efee0
+/* @k10d FUN_000efee0 @ 0x000efee0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t __attribute__((noinline, noipa)) lbus_check_exit_condition(uint param_1)

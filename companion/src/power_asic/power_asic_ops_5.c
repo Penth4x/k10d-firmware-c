@@ -9,7 +9,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d pa_check_and_clear_state_flags @ 0x000e6ca2
+/* @k10d check_and_clear_state_flags_000e6ca2 @ 0x000e6ca2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks two global flag bits and conditionally calls three helper functions before
@@ -321,7 +321,7 @@ void update_status_flags_from_dat(void)
   return;
 }
 
-/* @k10d pa_set_3c07f_b4 @ 0x000e70d2
+/* @k10d update_status_flags_and_dispatch_000e70d2 @ 0x000e70d2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Updates bit flags in DAT_0003c07f and DAT_0003c022 based on state variables and
@@ -704,7 +704,7 @@ uint32_t decrement_and_check_counter(void)
   return uVar1;
 }
 
-/* @k10d pa_set_f5_b0 @ 0x000e759a
+/* @k10d initialize_status_flags_000e759a @ 0x000e759a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Resets a block of global status variables and sets specific bits based on conditions in
@@ -857,7 +857,7 @@ void call_e7714_with_arg_e(void)
   return;
 }
 
-/* @k10d pa_read_484 @ 0x000e7846
+/* @k10d dispatch_on_flag_bits_000e7846 @ 0x000e7846
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Returns a value from FUN_000e786a if bit 6 of DAT_0003c00f is set, otherwise
@@ -887,7 +887,7 @@ uint32_t pa_read_484(void)
   return uVar2;
 }
 
-/* @k10d pa_set_b_b3 @ 0x000e786a
+/* @k10d FUN_000e786a @ 0x000e786a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t __attribute__((noipa)) pa_set_b_b3(void)
@@ -940,7 +940,7 @@ uint32_t __attribute__((noipa)) pa_set_b_b3(void)
   return 3;
 }
 
-/* @k10d pa_check_bit6_and_call_helper @ 0x000e7944
+/* @k10d check_flag_and_call_helper_000e7944 @ 0x000e7944
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Returns 0 if bit 6 of DAT_0003c00f is clear, otherwise returns the result of
@@ -993,7 +993,7 @@ void check_state_and_dispatch(void)
   return;
 }
 
-/* @k10d pa_write_484_1 @ 0x000e79ec
+/* @k10d infinite_loop_000e79ec @ 0x000e79ec
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Executes an infinite loop with no operations.
@@ -1024,7 +1024,7 @@ void pa_write_484_1(void)
   }
 }
 
-/* @k10d pa_write_484_2 @ 0x000e7a46
+/* @k10d infinite_loop_000e7a46 @ 0x000e7a46
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Executes an infinite loop that never returns.
@@ -1080,7 +1080,7 @@ void __attribute__((noipa)) clear_flags_and_update_state(void)
   return;
 }
 
-/* @k10d pa_set_3c32c_b1_2 @ 0x000e7ade
+/* @k10d update_status_flag_bits_000e7ade @ 0x000e7ade
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Conditionally clears and sets specific bits in several status byte globals based on
@@ -1197,7 +1197,7 @@ void __attribute__((noipa)) set_multiple_status_flags(void)
   return;
 }
 
-/* @k10d pa_set_3c067_b1 @ 0x000e7c0a
+/* @k10d FUN_000e7c0a @ 0x000e7c0a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint8_t __attribute__((noipa)) pa_set_3c067_b1(void)

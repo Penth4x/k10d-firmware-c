@@ -85,7 +85,7 @@ void clear_state_flags_and_notify(void)
   return;
 }
 
-/* @k10d pa_write_6_2 @ 0x000e3a60
+/* @k10d clear_bit7_of_dat_00000006 @ 0x000e3a60
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Clears bit 7 of the global variable DAT_00000006.
@@ -105,7 +105,7 @@ void pa_write_6_2(void)
   return;
 }
 
-/* @k10d pa_write_6_3 @ 0x000e3a68
+/* @k10d update_bit7_from_dat_0003c00f @ 0x000e3a68
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Conditionally sets bit 7 of DAT_00000006 based on bit 6 of DAT_0003c00f if bit 3 of
@@ -148,7 +148,7 @@ void dispatch_on_flag_bit2(void)
   return;
 }
 
-/* @k10d pa_write_3c021_1 @ 0x000e3aac
+/* @k10d clear_bit_5_of_0x3c021_000e3aac @ 0x000e3aac
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Calls pa_read_3c008(0) and clears bit 5 of the byte at
@@ -267,7 +267,7 @@ void manage_flag_8_state(void)
   return;
 }
 
-/* @k10d pa_write_3c021_2 @ 0x000e3b8e
+/* @k10d clear_bit_5_of_0x3c021_000e3b8e @ 0x000e3b8e
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Calls pa_read_3c008(0) and clears bit 5 of the global byte at
@@ -285,7 +285,7 @@ void __attribute__((noinline)) pa_write_3c021_2(void)
   return;
 }
 
-/* @k10d pa_set_3c021_b2_1 @ 0x000e3ba8
+/* @k10d FUN_000e3ba8 @ 0x000e3ba8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_set_3c021_b2_1(void)
@@ -300,7 +300,7 @@ void pa_set_3c021_b2_1(void)
   return;
 }
 
-/* @k10d pa_set_3c021_b2_2 @ 0x000e3bd0
+/* @k10d check_and_set_flag_bit2_000e3bd0 @ 0x000e3bd0
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets bit 2 of DAT_0003c021 if specific state flags are clear, then calls
@@ -375,7 +375,7 @@ void wait_for_state_flag_clear(void)
   return;
 }
 
-/* @k10d pa_set_3c020_b2 @ 0x000e3e90
+/* @k10d FUN_000e3e90 @ 0x000e3e90
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_set_3c020_b2(void)
@@ -439,7 +439,7 @@ void pa_set_3c020_b2(void)
   return;
 }
 
-/* @k10d pa_set_3c020_b3 @ 0x000e3fe0
+/* @k10d process_state_transition_000e3fe0 @ 0x000e3fe0
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Updates multiple status flags and enters a polling loop until a condition is met.
@@ -775,7 +775,7 @@ LAB_000e45b4:
   return;
 }
 
-/* @k10d pa_set_3c07f_b7 @ 0x000e45f4
+/* @k10d FUN_000e45f4 @ 0x000e45f4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_set_3c07f_b7(void)

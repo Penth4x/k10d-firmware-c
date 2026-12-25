@@ -8,7 +8,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d divide_and_or_digits_to_globals @ 0x000f66a6
+/* @k10d FUN_000f66a6 @ 0x000f66a6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) divide_and_or_digits_to_globals(void)
@@ -33,7 +33,7 @@ void __attribute__((noinline, noipa)) divide_and_or_digits_to_globals(void)
   return;
 }
 
-/* @k10d clear_flag_and_call_two_routines @ 0x000f6722
+/* @k10d clear_flag_and_call_two_routines_000f6722 @ 0x000f6722
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Clears bit 3 of DAT_0003c4bf and calls or_bytes_into_four_globals_1 twice with
@@ -156,7 +156,7 @@ void __attribute__((noinline, noipa)) update_flag_byte_from_state(void)
   return;
 }
 
-/* @k10d read_ram_byte_and_or_to_globals @ 0x000f683c
+/* @k10d FUN_000f683c @ 0x000f683c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) read_ram_byte_and_or_to_globals(void)
@@ -235,7 +235,7 @@ void __attribute__((noinline, noipa)) dispatch_nibble_table_entries(void)
   return;
 }
 
-/* @k10d read_ram_and_modulo_or_to_globals @ 0x000f69ca
+/* @k10d FUN_000f69ca @ 0x000f69ca
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) read_ram_and_modulo_or_to_globals(void)
@@ -256,7 +256,7 @@ void __attribute__((noinline, noipa)) read_ram_and_modulo_or_to_globals(void)
   return;
 }
 
-/* @k10d read_byte_from_ram @ 0x000f6a56
+/* @k10d FUN_000f6a56 @ 0x000f6a56
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 byte __attribute__((noinline, noipa)) read_byte_from_ram(void)
@@ -264,7 +264,7 @@ byte __attribute__((noinline, noipa)) read_byte_from_ram(void)
   return IO8(0x3c4dd) & 1;
 }
 
-/* @k10d read_int_from_ram @ 0x000f6a62
+/* @k10d FUN_000f6a62 @ 0x000f6a62
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 uint __attribute__((noinline, noipa)) read_int_from_ram(void)
@@ -272,7 +272,7 @@ uint __attribute__((noinline, noipa)) read_int_from_ram(void)
   return (IO8(0x3c4dd) & 3) >> 1;
 }
 
-/* @k10d read_int_from_ram_1 @ 0x000f6a6e
+/* @k10d FUN_000f6a6e @ 0x000f6a6e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 uint __attribute__((noinline, noipa)) read_int_from_ram_1(void)
@@ -280,7 +280,7 @@ uint __attribute__((noinline, noipa)) read_int_from_ram_1(void)
   return (IO8(0x3c4dd) & 7) >> 2;
 }
 
-/* @k10d or_bytes_into_four_globals @ 0x000f6a7a
+/* @k10d or_bytes_into_four_globals_000f6a7a @ 0x000f6a7a
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   ORs four byte parameters into four separate global byte variables.
@@ -320,7 +320,7 @@ void __attribute__((noinline, noipa)) set_four_flag_bytes(byte param_1,byte para
   return;
 }
 
-/* @k10d or_bytes_into_four_globals_1 @ 0x000f6ad6
+/* @k10d or_bytes_into_four_globals_000f6ad6 @ 0x000f6ad6
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   ORs four byte parameters into four consecutive global byte variables.
@@ -381,7 +381,7 @@ void __attribute__((noinline, noipa)) update_four_byte_flags(byte param_1,byte p
   return;
 }
 
-/* @k10d dispatch_mode_transition @ 0x000f6b70
+/* @k10d dispatch_mode_transition_000f6b70 @ 0x000f6b70
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks a state flag and dispatches to one of several handler functions based on a mode
@@ -515,7 +515,7 @@ uint __attribute__((noinline, noipa)) increment_counter_if_flag_set(int param_1,
   return param_2;
 }
 
-/* @k10d check_flag_and_call_helper @ 0x000f6cb2
+/* @k10d check_flag_and_call_helper_000f6cb2 @ 0x000f6cb2
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Tests bit 6 of DAT_0003c128 and calls poll_keypad_with_retry with arguments 0x80 and
@@ -619,7 +619,7 @@ void __attribute__((noinline, noipa)) check_flag_and_copy_word(void)
   return;
 }
 
-/* @k10d check_flag_and_call_helper_1 @ 0x000f6dea
+/* @k10d check_flag_and_call_helper_000f6dea @ 0x000f6dea
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Tests bit 6 of DAT_0003c128 and calls send_two_byte_command_with_payload with fixed
@@ -659,7 +659,7 @@ uint __attribute__((noinline, noipa)) read_and_clear_flag_pair(void)
   return (IO8(0x3c128) & 0x7f) >> 6;
 }
 
-/* @k10d poll_keypad_and_return_status @ 0x000f6e4c
+/* @k10d FUN_000f6e4c @ 0x000f6e4c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint __attribute__((noinline, noipa)) poll_keypad_and_return_status(void)
@@ -671,7 +671,7 @@ uint __attribute__((noinline, noipa)) poll_keypad_and_return_status(void)
   return (IO8(0x3c128) & 0x7f) >> 6;
 }
 
-/* @k10d check_flag_and_call_subroutine @ 0x000f6eac
+/* @k10d check_flag_and_call_subroutine_000f6eac @ 0x000f6eac
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Checks bit 6 of DAT_0003c128 and calls poll_keypad_with_retry with arguments 0x80 and
@@ -745,7 +745,7 @@ void __attribute__((noinline, noipa)) conditional_copy_and_send_byte(void)
   return;
 }
 
-/* @k10d check_flag_and_call_helper_2 @ 0x000f6f56
+/* @k10d check_flag_and_call_helper_000f6f56 @ 0x000f6f56
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Tests bit 6 of DAT_0003c128 and calls poll_input_and_fill_buffer with fixed arguments
@@ -765,7 +765,7 @@ void __attribute__((noinline, noipa)) check_flag_and_call_helper_2(void)
   return;
 }
 
-/* @k10d check_byte_flag_condition @ 0x000f6f74
+/* @k10d FUN_000f6f74 @ 0x000f6f74
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 bool __attribute__((noinline, noipa)) check_byte_flag_condition(uint32_t param_x0)

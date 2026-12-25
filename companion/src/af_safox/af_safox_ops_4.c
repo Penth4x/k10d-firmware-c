@@ -486,7 +486,7 @@ void copy_two_byte_words_from_offset(int param_1,int param_2)
   return;
 }
 
-/* @k10d af_safox_write_3cd63 @ 0x000d2ecc
+/* @k10d FUN_000d2ecc @ 0x000d2ecc
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_write_3cd63(void)
@@ -658,7 +658,7 @@ void set_state_byte_from_flags(int param_1)
   return;
 }
 
-/* @k10d af_safox_write_3c117 @ 0x000d314e
+/* @k10d dispatch_state_transition_000d314e @ 0x000d314e
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * purpose:
  *   Checks a state index and flag bits, then calls one of two handlers based on the current
@@ -928,7 +928,7 @@ void __attribute__((noinline)) lookup_next_byte_in_table(volatile uint8_t *param
   return;
 }
 
-/* @k10d af_safox_write_3c100 @ 0x000d34fe
+/* @k10d dispatch_on_state_flags_000d34fe @ 0x000d34fe
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Selects and calls one of four handler functions based on bit flags in two global bytes.
@@ -1303,7 +1303,7 @@ void __attribute__((noipa)) copy_cd30_block_to_ccb0(void)
   return;
 }
 
-/* @k10d af_safox_write_3cb80_1 @ 0x000d38e4
+/* @k10d update_state_flag_and_dispatch_000d38e4 @ 0x000d38e4
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Updates a status flag based on three 16-bit values and conditionally calls subroutines.
@@ -1497,7 +1497,7 @@ void update_status_flags_from_counters(void)
   return;
 }
 
-/* @k10d af_safox_write_3cb80_2 @ 0x000d3adc
+/* @k10d compute_clamped_offset_000d3adc @ 0x000d3adc
  * name: model (proposed by the local model from the decompile, confidence 0.72)
  * purpose:
  *   Computes a clamped 16-bit value by adjusting param_1 with several conditional offsets

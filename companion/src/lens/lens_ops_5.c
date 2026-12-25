@@ -266,7 +266,7 @@ signed char __attribute__((noipa)) poll_status_flag_and_set_ready(void)
   return IO8(0x3c122);
 }
 
-/* @k10d lens_set_3c130_b4_1 @ 0x000e1af0
+/* @k10d update_status_byte_and_send_000e1af0 @ 0x000e1af0
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Conditionally sets or clears bits 4, 5, and 6 of DAT_0003c130 based on other status
@@ -309,7 +309,7 @@ void __attribute__((noipa)) lens_set_3c130_b4_1(void)
   return;
 }
 
-/* @k10d lens_set_3c130_b4_2 @ 0x000e1b62
+/* @k10d update_status_byte_and_send_000e1b62 @ 0x000e1b62
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Conditionally sets or clears bits 4, 5, and 6 of a status byte based on other flags,
@@ -348,7 +348,7 @@ void __attribute__((noipa)) lens_set_3c130_b4_2(void)
   return;
 }
 
-/* @k10d lens_write_3c122_1 @ 0x000e1c04
+/* @k10d process_state_transition_000e1c04 @ 0x000e1c04
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
  *   Updates a state counter and toggles control flags based on status bits and helper
@@ -474,7 +474,7 @@ uint8_t __attribute__((noipa)) poll_flag_and_set_status(uint32_t param_x0)
   return 6;
 }
 
-/* @k10d lens_write_3c122_2 @ 0x000e1d14
+/* @k10d wait_for_flag_and_set_state_000e1d14 @ 0x000e1d14
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Polls two global flags and returns a state value, setting it to 8 if both conditions
@@ -505,7 +505,7 @@ uint8_t __attribute__((noipa)) lens_write_3c122_2(uint32_t param_x0)
   return 8;
 }
 
-/* @k10d lens_poll_flags_and_return_state @ 0x000e1d48
+/* @k10d wait_for_flag_and_set_state_000e1d48 @ 0x000e1d48
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Polls two global flags in a loop and returns a state value (9) once both conditions are
@@ -561,7 +561,7 @@ uint8_t __attribute__((noipa)) check_bit_and_set_flag(void)
   return IO8(0x3c122);
 }
 
-/* @k10d lens_empty_stub_1 @ 0x000e1dd8
+/* @k10d empty_stub_000e1dd8 @ 0x000e1dd8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns immediately with no side effects.
@@ -576,7 +576,7 @@ void __attribute__((noipa)) lens_empty_stub_1(void)
   return;
 }
 
-/* @k10d lens_read_3c122 @ 0x000e1dda
+/* @k10d FUN_000e1dda @ 0x000e1dda
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noipa)) lens_read_3c122(void)
@@ -851,7 +851,7 @@ signed char __attribute__((noipa)) send_two_bytes_if_flag_set(uint8_t param_1,ui
   return IO8(0x3c122);
 }
 
-/* @k10d lens_empty_stub_2 @ 0x000e2100
+/* @k10d empty_stub_000e2100 @ 0x000e2100
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns immediately with no side effects.
@@ -867,7 +867,7 @@ void __attribute__((noipa)) lens_empty_stub_2(void)
   return;
 }
 
-/* @k10d lens_set_0_b3_1 @ 0x000e2102
+/* @k10d FUN_000e2102 @ 0x000e2102
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 signed char __attribute__((noipa)) lens_set_0_b3_1(uint32_t param_1)

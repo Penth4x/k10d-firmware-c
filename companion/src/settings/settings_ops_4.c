@@ -8,7 +8,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d compute_clamped_value_from_ram @ 0x000f5090
+/* @k10d FUN_000f5090 @ 0x000f5090
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t __attribute__((noinline, noipa)) compute_clamped_value_from_ram(void)
@@ -1171,7 +1171,7 @@ void __attribute__((noinline, noipa)) set_bit_7_of_0x3c4bd(void)
   return;
 }
 
-/* @k10d update_status_flag_bits @ 0x000f618a
+/* @k10d update_status_flag_bits_000f618a @ 0x000f618a
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Clears bit 3 of a status word and conditionally sets or clears bits in two related flag
@@ -1369,7 +1369,7 @@ void __attribute__((noinline, noipa)) set_flag_if_bit1_set(void)
   return;
 }
 
-/* @k10d update_status_byte_flags @ 0x000f639c
+/* @k10d update_status_byte_flags_000f639c @ 0x000f639c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Updates a status byte by setting specific bits based on the state of three global flag
@@ -1461,7 +1461,7 @@ void __attribute__((noinline, noipa)) clear_bit_and_branch_on_flags(void)
   return;
 }
 
-/* @k10d split_and_or_bytes_to_globals @ 0x000f641a
+/* @k10d FUN_000f641a @ 0x000f641a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) split_and_or_bytes_to_globals(void)
@@ -1567,7 +1567,7 @@ void __attribute__((noinline, noipa)) split_value_into_digits(int param_1,uint32
   return;
 }
 
-/* @k10d update_status_byte_flags_1 @ 0x000f661c
+/* @k10d update_status_byte_flags_000f661c @ 0x000f661c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Updates three global byte fields based on bit tests of two other global status words.
@@ -1622,7 +1622,7 @@ void __attribute__((noinline, noipa)) update_status_byte_flags_1(void)
   return;
 }
 
-/* @k10d read_ram_and_or_to_globals @ 0x000f667c
+/* @k10d FUN_000f667c @ 0x000f667c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) read_ram_and_or_to_globals(void)

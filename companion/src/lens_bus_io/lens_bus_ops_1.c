@@ -72,7 +72,7 @@ void __attribute__((noinline, noipa)) increment_counter_and_toggle_flags(void)
   return;
 }
 
-/* @k10d lbus_toggle_bit_flags_and_wait @ 0x000ee246
+/* @k10d toggle_bit_flags_and_wait_000ee246 @ 0x000ee246
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Saves state, toggles specific bits in multiple global variables, calls helper
@@ -326,7 +326,7 @@ void __attribute__((noinline, noipa)) wait_for_bit2_toggle(void)
   return;
 }
 
-/* @k10d lbus_toggle_status_bits_flags_a @ 0x000ee5d4
+/* @k10d toggle_status_bits_based_on_flags_000ee5d4 @ 0x000ee5d4
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Sets and clears specific bits in three RAM variables based on the state of bits in
@@ -413,7 +413,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_a(void)
   return;
 }
 
-/* @k10d lbus_toggle_bit_wait_flag_a @ 0x000ee6d4
+/* @k10d toggle_bit_and_wait_for_flag_000ee6d4 @ 0x000ee6d4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets a bit in a control register, waits for a status flag to toggle, then restores the
@@ -463,7 +463,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_a(void)
   return;
 }
 
-/* @k10d lbus_toggle_status_bits_flags_b @ 0x000ee73a
+/* @k10d toggle_status_bits_based_on_flags_000ee73a @ 0x000ee73a
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets and clears specific bits in DAT_00000001, DAT_00000004, and bRam00000000 based on
@@ -551,7 +551,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_b(void)
   return;
 }
 
-/* @k10d lbus_toggle_bit_wait_flag_b @ 0x000ee83a
+/* @k10d toggle_bit_and_wait_for_flag_000ee83a @ 0x000ee83a
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets a bit in a control word, polls a status flag until it clears then sets, and
@@ -602,7 +602,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_b(void)
   return;
 }
 
-/* @k10d lbus_toggle_status_bits_flags_c @ 0x000ee8a0
+/* @k10d toggle_status_bits_based_on_flags_000ee8a0 @ 0x000ee8a0
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Sets and clears specific bits in three global variables based on the state of bits in
@@ -739,7 +739,7 @@ void __attribute__((noinline, noipa)) wait_for_bit_toggle(void)
   return;
 }
 
-/* @k10d lbus_toggle_status_bits_flags_d @ 0x000eea06
+/* @k10d toggle_status_bits_based_on_flags_000eea06 @ 0x000eea06
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Sets and clears specific bits in three global variables based on the state of bits in
@@ -825,7 +825,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_d(void)
   return;
 }
 
-/* @k10d lbus_toggle_bit_wait_flag_c @ 0x000eeb06
+/* @k10d toggle_bit_and_wait_for_flag_000eeb06 @ 0x000eeb06
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets a bit in a control register, waits for a status flag to toggle, then restores the
@@ -875,7 +875,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_c(void)
   return;
 }
 
-/* @k10d lbus_toggle_status_bits_flags_e @ 0x000eeb6c
+/* @k10d toggle_status_bits_based_on_flags_000eeb6c @ 0x000eeb6c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets and clears specific bits in three global variables based on the state of bits in
@@ -962,7 +962,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_e(void)
   return;
 }
 
-/* @k10d lbus_toggle_bit_wait_flag_d @ 0x000eec6c
+/* @k10d toggle_bit_and_wait_for_flag_000eec6c @ 0x000eec6c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets a bit in a control register, waits for a status flag to toggle, then restores the
@@ -1013,7 +1013,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_d(void)
   return;
 }
 
-/* @k10d lbus_toggle_status_bits_flags_f @ 0x000eecd2
+/* @k10d toggle_status_bits_based_on_flags_000eecd2 @ 0x000eecd2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Sets and clears specific bits in three RAM variables based on the state of bits in
@@ -1099,7 +1099,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_status_bits_flags_f(void)
   return;
 }
 
-/* @k10d lbus_toggle_bit_wait_flag_e @ 0x000eedd2
+/* @k10d toggle_bit_and_wait_for_flag_000eedd2 @ 0x000eedd2
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets bits in DAT_00000401 and DAT_0000000a, polls DAT_00000005 bit 2, and restores
@@ -1150,7 +1150,7 @@ void __attribute__((noinline, noipa)) lbus_toggle_bit_wait_flag_e(void)
   return;
 }
 
-/* @k10d lbus_toggle_status_bits_flags_g @ 0x000eee38
+/* @k10d toggle_status_bits_based_on_flags_000eee38 @ 0x000eee38
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets and then clears specific bits in two global variables based on the state of bits
@@ -1281,7 +1281,7 @@ void __attribute__((noinline, noipa)) wait_for_flag_transition(void)
   return;
 }
 
-/* @k10d lbus_fn_ef82 @ 0x000eef82
+/* @k10d FUN_000eef82 @ 0x000eef82
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) lbus_fn_ef82(void)
@@ -1496,7 +1496,7 @@ void __attribute__((noinline, noipa)) toggle_status_flags_with_delays(void)
   return;
 }
 
-/* @k10d lbus_toggle_bit_wait_flag_f @ 0x000ef1fa
+/* @k10d toggle_bit_and_wait_for_flag_000ef1fa @ 0x000ef1fa
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets a bit in a control register, polls a status flag until it clears then sets, and

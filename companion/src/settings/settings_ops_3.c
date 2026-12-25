@@ -8,7 +8,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d copy_byte_to_two_globals @ 0x000f3d86
+/* @k10d copy_byte_to_two_globals_000f3d86 @ 0x000f3d86
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Copies the value of DAT_0003c479 into DAT_0003c478 and DAT_0003c477.
@@ -26,7 +26,7 @@ void __attribute__((noinline, noipa)) copy_byte_to_two_globals(void)
   return;
 }
 
-/* @k10d copy_byte_to_two_globals_1 @ 0x000f3d9c
+/* @k10d copy_byte_to_two_globals_000f3d9c @ 0x000f3d9c
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Copies the value of DAT_0003c47c into DAT_0003c47b and DAT_0003c47a.
@@ -67,7 +67,7 @@ void __attribute__((noinline, noipa)) select_and_store_result(void)
   return;
 }
 
-/* @k10d select_and_store_value @ 0x000f3df0
+/* @k10d select_and_store_value_000f3df0 @ 0x000f3df0
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Selects a value from one of two functions based on a flag and stores it in multiple
@@ -95,7 +95,7 @@ void __attribute__((noinline, noipa)) select_and_store_value(void)
   return;
 }
 
-/* @k10d dispatch_on_flag_zero_b @ 0x000f3e40
+/* @k10d FUN_000f3e40 @ 0x000f3e40
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) dispatch_on_flag_zero_b(void)
@@ -144,7 +144,7 @@ void __attribute__((noinline, noipa)) dispatch_on_flag_zero_b(void)
   return;
 }
 
-/* @k10d dispatch_on_flag_zero @ 0x000f3f7a
+/* @k10d dispatch_on_flag_zero_000f3f7a @ 0x000f3f7a
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Calls one of two helper functions based on whether a global flag is zero.
@@ -167,7 +167,7 @@ uint32_t __attribute__((noinline, noipa)) dispatch_on_flag_zero(uint32_t param_1
   return uVar1;
 }
 
-/* @k10d clear_flag_bits_if_condition_met_b @ 0x000f3fa0
+/* @k10d FUN_000f3fa0 @ 0x000f3fa0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) clear_flag_bits_if_condition_met_b(void)
@@ -257,7 +257,7 @@ int __attribute__((noinline, noipa)) dispatch_based_on_flag(int param_1)
   return param_1;
 }
 
-/* @k10d clear_flag_bits_if_condition_met @ 0x000f4184
+/* @k10d clear_flag_bits_if_condition_met_000f4184 @ 0x000f4184
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Conditionally clears specific bits in two global byte variables and resets two other
@@ -279,7 +279,7 @@ void __attribute__((noinline, noipa)) clear_flag_bits_if_condition_met(void)
   return;
 }
 
-/* @k10d update_status_flags_1 @ 0x000f41ac
+/* @k10d update_status_flags_000f41ac @ 0x000f41ac
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Updates multiple byte-level status flags based on current state conditions.
@@ -572,7 +572,7 @@ void __attribute__((noinline, noipa)) select_and_store_mode_value(void)
   return;
 }
 
-/* @k10d update_state_flag_based_on_mode @ 0x000f4694
+/* @k10d update_state_flag_based_on_mode_000f4694 @ 0x000f4694
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Sets DAT_0003c440 to 4 or 0 based on the values of DAT_0003c3bd and DAT_0003c4d2.
@@ -605,7 +605,7 @@ void __attribute__((noinline, noipa)) update_state_flag_based_on_mode(void)
   return;
 }
 
-/* @k10d update_state_flag_based_on_mode_1 @ 0x000f46f2
+/* @k10d update_state_flag_based_on_mode_000f46f2 @ 0x000f46f2
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Sets DAT_0003c440 to 5 or 0 based on the values of DAT_0003c3bd and bit flags in
@@ -902,7 +902,7 @@ int __attribute__((noinline, noipa)) clamp_value_with_flags(int param_1)
   return iVar1;
 }
 
-/* @k10d clamp_value_to_range @ 0x000f4a34
+/* @k10d clamp_value_to_range_000f4a34 @ 0x000f4a34
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Clamps a computed value between 0 and 0x1a, setting a flag in DAT_0003c4d4 if the upper
@@ -1106,7 +1106,7 @@ void __attribute__((noinline, noipa)) select_and_apply_nibble_pattern(void)
   return;
 }
 
-/* @k10d compute_clamped_index_b @ 0x000f4cd2
+/* @k10d FUN_000f4cd2 @ 0x000f4cd2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t __attribute__((noinline, noipa)) compute_clamped_index_b(int param_1)
@@ -1191,7 +1191,7 @@ uint32_t __attribute__((noinline, noipa)) select_value_by_param_and_flag(int par
   return uVar1;
 }
 
-/* @k10d compute_clamped_index @ 0x000f4db6
+/* @k10d compute_clamped_index_000f4db6 @ 0x000f4db6
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Computes a clamped integer value based on param_1 and a flag, using divide_two_integers

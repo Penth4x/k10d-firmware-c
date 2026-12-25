@@ -9,7 +9,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d me_write_5_2 @ 0x000ed6a6
+/* @k10d clear_bit1_of_dat_00000005 @ 0x000ed6a6
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Calls FUN_000ed66c then clears bit 1 of the global DAT_00000005.
@@ -50,7 +50,7 @@ void clear_bit_23_after_call(void)
   return;
 }
 
-/* @k10d me_write_f_1 @ 0x000ed6c8
+/* @k10d FUN_000ed6c8 @ 0x000ed6c8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_f_1(void)
@@ -66,7 +66,7 @@ void me_write_f_1(void)
   return;
 }
 
-/* @k10d me_write_5_3 @ 0x000ed6ee
+/* @k10d clear_bit_5_of_dat_00000005 @ 0x000ed6ee
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Calls FUN_000ed6c8 then clears bit 5 of the global DAT_00000005.
@@ -86,7 +86,7 @@ void me_write_5_3(void)
   return;
 }
 
-/* @k10d me_write_5_4 @ 0x000ed6fc
+/* @k10d clear_bit3_of_dat_00000005 @ 0x000ed6fc
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Calls FUN_000ed6c8 then clears bit 3 of the global DAT_00000005.
@@ -107,7 +107,7 @@ void me_write_5_4(void)
   return;
 }
 
-/* @k10d me_write_5_5 @ 0x000ed70a
+/* @k10d FUN_000ed70a @ 0x000ed70a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_5_5(void)
@@ -121,7 +121,7 @@ void me_write_5_5(void)
   return;
 }
 
-/* @k10d me_write_f_2 @ 0x000ed71e
+/* @k10d FUN_000ed71e @ 0x000ed71e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_f_2(void)
@@ -188,7 +188,7 @@ void copy_four_bytes_between_dat(void)
   return;
 }
 
-/* @k10d me_write_3c207 @ 0x000ed7b6
+/* @k10d FUN_000ed7b6 @ 0x000ed7b6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_3c207(void)
@@ -296,7 +296,7 @@ void clear_low_nibble_and_write(void)
   return;
 }
 
-/* @k10d me_write_3c00d @ 0x000ed88e
+/* @k10d FUN_000ed88e @ 0x000ed88e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_3c00d(void)
@@ -307,7 +307,7 @@ void me_write_3c00d(void)
   return;
 }
 
-/* @k10d me_read_3c00b_1 @ 0x000ed8b8
+/* @k10d FUN_000ed8b8 @ 0x000ed8b8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_read_3c00b_1(void)
@@ -317,7 +317,7 @@ void me_read_3c00b_1(void)
   return;
 }
 
-/* @k10d me_read_3c00b_2 @ 0x000ed8d2
+/* @k10d clear_bit_in_dat_0003c00b @ 0x000ed8d2
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Clears bit 4 of DAT_0003c00b and passes the result to
@@ -469,7 +469,7 @@ void compute_sixteen_byte_table(void)
   return;
 }
 
-/* @k10d me_set_a_b7 @ 0x000ede2c
+/* @k10d dispatch_event_by_code_000ede2c @ 0x000ede2c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Clears two flag bits in global state and dispatches to a handler based on the event
@@ -641,7 +641,7 @@ void toggle_bit7_with_delay(void)
   return;
 }
 
-/* @k10d me_set_401_b0 @ 0x000edfdc
+/* @k10d toggle_bit_flags_and_wait_000edfdc @ 0x000edfdc
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets and clears specific bits in global flag variables while polling a status bit with

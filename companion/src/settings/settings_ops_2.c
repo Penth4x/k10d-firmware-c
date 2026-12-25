@@ -133,7 +133,7 @@ void __attribute__((noinline, noipa)) write_conditional_byte_to_0x89(void)
   return;
 }
 
-/* @k10d reset_state_flags_and_call_initializers @ 0x000f3220
+/* @k10d reset_state_flags_and_call_initializers_000f3220 @ 0x000f3220
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Calls three helper functions and clears or masks several global state variables.
@@ -181,7 +181,7 @@ void __attribute__((noinline, noipa)) clear_and_mask_state_flags(void)
   return;
 }
 
-/* @k10d clear_status_flag_bytes @ 0x000f329e
+/* @k10d clear_status_flag_bytes_000f329e @ 0x000f329e
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
  *   Zeroes a set of byte fields in two DAT blocks while preserving specific bits in two
@@ -417,7 +417,7 @@ uint __attribute__((noinline, noipa)) add_byte_offset_by_mode(uint param_1,int p
   return param_1 + iVar1 & 0xff;
 }
 
-/* @k10d process_pending_event_flags @ 0x000f35d6
+/* @k10d process_pending_event_flags_000f35d6 @ 0x000f35d6
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Checks a multi-byte flag structure and executes corresponding handler functions or
@@ -543,7 +543,7 @@ void __attribute__((noinline, noipa)) process_pending_event_flags(void)
   return;
 }
 
-/* @k10d update_state_flags @ 0x000f37ec
+/* @k10d update_state_flags_000f37ec @ 0x000f37ec
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Updates a set of global state variables and flag bits based on the value of a mode
@@ -593,7 +593,7 @@ void __attribute__((noinline, noipa)) update_state_flags(void)
   return;
 }
 
-/* @k10d update_status_flags @ 0x000f3880
+/* @k10d update_status_flags_000f3880 @ 0x000f3880
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Evaluates multiple DAT flag conditions to update a set of status bytes and clear
@@ -666,7 +666,7 @@ void __attribute__((noinline, noipa)) update_status_flags(void)
   return;
 }
 
-/* @k10d update_status_flag_bits @ 0x000f3996
+/* @k10d update_status_flag_bits_000f3996 @ 0x000f3996
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Updates a status flag byte and a related state byte based on the value of a control
@@ -935,7 +935,7 @@ void __attribute__((noinline, noipa)) update_flag_bit_from_byte(void)
   return;
 }
 
-/* @k10d update_state_flags_and_counters @ 0x000f3cc6
+/* @k10d update_state_flags_and_counters_000f3cc6 @ 0x000f3cc6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Clears a flag, conditionally calls a helper, and sets two derived byte values based on

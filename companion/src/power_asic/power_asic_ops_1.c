@@ -178,7 +178,7 @@ void write_masked_field_and_call_two_routines(uint param_1,uint param_2)
   return;
 }
 
-/* @k10d pa_read_3c008 @ 0x000e32d0
+/* @k10d write_two_bit_field_to_dat_0003c008 @ 0x000e32d0
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Masks the low two bits of DAT_0003c008 and ORs in param_1 before passing to
@@ -197,7 +197,7 @@ void __attribute__((noipa)) pa_read_3c008(ushort param_1)
   return;
 }
 
-/* @k10d pa_read_3c012 @ 0x000e32ec
+/* @k10d FUN_000e32ec @ 0x000e32ec
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_read_3c012(ushort param_1)
@@ -262,7 +262,7 @@ void toggle_ram_flag_bit5(void)
   BITS8(0x0).b5 = 1;
 }
 
-/* @k10d pa_set_0_b6 @ 0x000e33b0
+/* @k10d FUN_000e33b0 @ 0x000e33b0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_set_0_b6(void)
@@ -272,7 +272,7 @@ void pa_set_0_b6(void)
   BITS8(0x0).b6 = 1;
 }
 
-/* @k10d pa_delay_32_nops @ 0x000e33c4
+/* @k10d empty_stub_000e33c4 @ 0x000e33c4
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns immediately with no side effects.
@@ -587,7 +587,7 @@ void update_nibble_via_callback(void)
   return;
 }
 
-/* @k10d pa_write_6_1 @ 0x000e36dc
+/* @k10d set_bits_4_and_5_of_global_000e36dc @ 0x000e36dc
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Sets bits 4 and 5 of the global variable at DAT_00000006.

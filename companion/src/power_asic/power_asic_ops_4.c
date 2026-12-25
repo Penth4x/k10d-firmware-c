@@ -161,7 +161,7 @@ uint32_t check_and_clear_status_bits(void)
   return uVar1;
 }
 
-/* @k10d pa_set_3c07e_b4 @ 0x000e62be
+/* @k10d FUN_000e62be @ 0x000e62be
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t pa_set_3c07e_b4(void)
@@ -183,7 +183,7 @@ uint32_t pa_set_3c07e_b4(void)
   return uVar2;
 }
 
-/* @k10d pa_set_3c066_b4_1 @ 0x000e62f4
+/* @k10d update_status_flags_000e62f4 @ 0x000e62f4
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Conditionally sets and clears bits in several global status variables based on current
@@ -219,7 +219,7 @@ void pa_set_3c066_b4_1(void)
   return;
 }
 
-/* @k10d pa_set_3c066_b4_2 @ 0x000e6376
+/* @k10d check_and_set_state_flag_000e6376 @ 0x000e6376
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Checks a combination of four global state flags and sets bit 4 of DAT_0003c066 if
@@ -266,7 +266,7 @@ uint32_t check_two_flag_bits_clear(void)
   return uVar1;
 }
 
-/* @k10d pa_set_3c32c_b1_1 @ 0x000e63c2
+/* @k10d clear_status_flag_bits_000e63c2 @ 0x000e63c2
  * name: model (proposed by the local model from the decompile, confidence 0.75)
  * purpose:
  *   Clears specific bits in several status/control words and zeroes a small group of
@@ -292,7 +292,7 @@ void pa_set_3c32c_b1_1(void)
   return;
 }
 
-/* @k10d pa_set_3c030_b2 @ 0x000e640a
+/* @k10d check_and_clear_flag_bit_000e640a @ 0x000e640a
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Checks if bit 2 of DAT_0003c030 or bit 6 of DAT_0003c066 is set, clears bit 2 of
@@ -315,7 +315,7 @@ uint32_t __attribute__((noipa)) pa_set_3c030_b2(void)
   return uVar1;
 }
 
-/* @k10d pa_write_3c081 @ 0x000e6426
+/* @k10d check_and_run_state_transitions_000e6426 @ 0x000e6426
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Evaluates a complex set of bit flags in DAT_0003c0xx globals to determine if a state
@@ -389,7 +389,7 @@ uint32_t check_and_run_shutdown_sequence(void)
   return uVar2;
 }
 
-/* @k10d pa_set_3c086_b0 @ 0x000e6514
+/* @k10d clear_status_flag_bits_000e6514 @ 0x000e6514
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Clears specific bits in several global flag variables and resets a few to zero.
@@ -448,7 +448,7 @@ uint32_t check_and_set_flag_if_idle(void)
   return uVar2;
 }
 
-/* @k10d pa_read_3c003 @ 0x000e65a4
+/* @k10d check_bit7_of_dat_0003c003 @ 0x000e65a4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Reads bit 7 of DAT_0003c003 and returns true if it is clear, after calling three helper
@@ -473,7 +473,7 @@ bool __attribute__((noipa)) pa_read_3c003(void)
   return bVar1 == 0;
 }
 
-/* @k10d pa_return_zero @ 0x000e65e0
+/* @k10d return_zero_stub_000e65e0 @ 0x000e65e0
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns the constant value 0 with no side effects.
@@ -689,7 +689,7 @@ uint32_t clear_flag_and_run_cleanup(void)
   return uVar3;
 }
 
-/* @k10d pa_return_zero_2 @ 0x000e68c6
+/* @k10d return_zero_stub_000e68c6 @ 0x000e68c6
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns the constant value 0 with no side effects.
@@ -704,7 +704,7 @@ uint32_t __attribute__((noipa)) pa_return_zero_2(void)
   return 0;
 }
 
-/* @k10d pa_set_f6_b7 @ 0x000e68ca
+/* @k10d FUN_000e68ca @ 0x000e68ca
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t pa_set_f6_b7(void)
@@ -809,7 +809,7 @@ uint32_t __attribute__((noipa)) evaluate_state_gate_flags(void)
   return uVar3;
 }
 
-/* @k10d pa_write_3c4a4 @ 0x000e6ab2
+/* @k10d check_two_flag_conditions_000e6ab2 @ 0x000e6ab2
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns 1 if a global equals 1 and at least one of two other global bit flags is clear.
@@ -857,7 +857,7 @@ uint32_t check_status_flag_condition(void)
   return uVar3;
 }
 
-/* @k10d pa_set_3c000_b1 @ 0x000e6b00
+/* @k10d FUN_000e6b00 @ 0x000e6b00
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void pa_set_3c000_b1(void)
@@ -966,7 +966,7 @@ void __attribute__((noipa)) call_single_helper(void)
   return;
 }
 
-/* @k10d pa_check_flag_bits_3c395 @ 0x000e6c7e
+/* @k10d check_two_flag_conditions_000e6c7e @ 0x000e6c7e
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Returns 1 if specific bits in two unknown flag words are set, otherwise 0.

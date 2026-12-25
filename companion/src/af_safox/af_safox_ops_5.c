@@ -119,7 +119,7 @@ void accumulate_signed_delta(void)
   return;
 }
 
-/* @k10d af_safox_write_3cc70 @ 0x000d3d56
+/* @k10d compute_two_derived_values_000d3d56 @ 0x000d3d56
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * purpose:
  *   Computes two 16-bit values from global state and passes them to a helper function.
@@ -219,7 +219,7 @@ void apply_signed_offset_pair(volatile short *param_1)
   return;
 }
 
-/* @k10d af_safox_write_3cc2a @ 0x000d3efc
+/* @k10d accumulate_dat_0003cbf0 @ 0x000d3efc
  * name: model (proposed by the local model from the decompile, confidence 0.70)
  * purpose:
  *   Adds DAT_0003cc2a to DAT_0003cbf0 after updating DAT_0003cc2a via clamp_signed_value.
@@ -384,7 +384,7 @@ void __attribute__((noinline)) accumulate_shifted_samples(void)
   return;
 }
 
-/* @k10d af_safox_write_3cc80 @ 0x000d41b0
+/* @k10d clear_six_word_globals_000d41b0 @ 0x000d41b0
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Zeroes six consecutive 16-bit/32-bit global variables at 0x3cc80-0x3cc91.
@@ -518,7 +518,7 @@ void clear_four_word_globals(void)
   return;
 }
 
-/* @k10d af_safox_write_3c565 @ 0x000d42d6
+/* @k10d FUN_000d42d6 @ 0x000d42d6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 int __attribute__((noinline)) af_safox_write_3c565(int param_1)
@@ -989,7 +989,7 @@ uint32_t __attribute__((noipa)) check_keypad_state(void)
   return uVar1;
 }
 
-/* @k10d af_safox_write_3cc6c @ 0x000d4884
+/* @k10d select_entry_by_threshold_000d4884 @ 0x000d4884
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Scans a table of 17 entries to find the best match based on a threshold comparison.

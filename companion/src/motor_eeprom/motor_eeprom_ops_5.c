@@ -40,7 +40,7 @@ void increment_and_check_counter(void)
   return;
 }
 
-/* @k10d me_write_14e @ 0x000ecbac
+/* @k10d FUN_000ecbac @ 0x000ecbac
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_14e(void)
@@ -83,7 +83,7 @@ uint32_t check_and_set_flag_if_conditions_met(void)
   return uVar1;
 }
 
-/* @k10d me_set_3c4bf_b3 @ 0x000ecc26
+/* @k10d FUN_000ecc26 @ 0x000ecc26
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_3c4bf_b3(void)
@@ -114,7 +114,7 @@ void me_set_3c4bf_b3(void)
   return;
 }
 
-/* @k10d me_write_3c1e2 @ 0x000ecd00
+/* @k10d FUN_000ecd00 @ 0x000ecd00
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_3c1e2(void)
@@ -138,7 +138,7 @@ void me_write_3c1e2(void)
   return;
 }
 
-/* @k10d me_write_d7 @ 0x000ecd6c
+/* @k10d set_two_byte_state_pair_000ecd6c @ 0x000ecd6c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes 0 to DAT_000000d4 and 3 to DAT_000000d7.
@@ -175,7 +175,7 @@ void set_two_byte_state_flags(void)
   return;
 }
 
-/* @k10d me_write_db @ 0x000ecd94
+/* @k10d set_two_byte_state_pair_000ecd94 @ 0x000ecd94
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes the constant values 0 and 3 to two adjacent global memory locations.
@@ -193,7 +193,7 @@ void me_write_db(void)
   return;
 }
 
-/* @k10d me_write_4e_1 @ 0x000ecda8
+/* @k10d set_three_byte_flags_000ecda8 @ 0x000ecda8
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes 0x90 to DAT_00000048, 0x12 to DAT_0000004e, and sets bit 0 of DAT_0000004f.
@@ -216,7 +216,7 @@ void me_write_4e_1(void)
   return;
 }
 
-/* @k10d me_write_4e_2 @ 0x000ecde4
+/* @k10d set_three_byte_flags_000ecde4 @ 0x000ecde4
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes fixed values to two global bytes and sets the low bit of a third global byte.
@@ -263,7 +263,7 @@ void write_three_bytes_to_low_memory(void)
   return;
 }
 
-/* @k10d me_write_adc_init_sequence @ 0x000ece5c
+/* @k10d accumulate_ten_sample_values_000ece5c @ 0x000ece5c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Reads ten 16-bit values from a memory-mapped register, sums them, and passes the total
@@ -418,7 +418,7 @@ int reset_state_by_mode(uint16_t param_1,int param_2)
   return iVar3;
 }
 
-/* @k10d me_write_4f @ 0x000ed122
+/* @k10d dispatch_state_transition_000ed122 @ 0x000ed122
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Performs a state transition based on param_1, executing a timed sequence of operations
@@ -540,7 +540,7 @@ void compute_signed_delta_from_flag(void)
   return;
 }
 
-/* @k10d me_set_3c00b_b0 @ 0x000ed26e
+/* @k10d FUN_000ed26e @ 0x000ed26e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_3c00b_b0(void)
@@ -804,7 +804,7 @@ int select_index_from_flags(void)
   return iVar3;
 }
 
-/* @k10d me_set_0_b6_2 @ 0x000ed620
+/* @k10d FUN_000ed620 @ 0x000ed620
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_0_b6_2(void)
@@ -826,7 +826,7 @@ void me_set_0_b6_2(void)
   return;
 }
 
-/* @k10d me_set_f_b3 @ 0x000ed66c
+/* @k10d FUN_000ed66c @ 0x000ed66c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_f_b3(void)
@@ -843,7 +843,7 @@ void me_set_f_b3(void)
   return;
 }
 
-/* @k10d me_write_5_1 @ 0x000ed698
+/* @k10d clear_bit2_of_dat_00000005 @ 0x000ed698
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Calls FUN_000ed66c then clears bit 2 of the global DAT_00000005.

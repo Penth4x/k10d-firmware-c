@@ -82,7 +82,7 @@ void __attribute__((noinline, noipa)) swap_three_short_values(int param_1)
   return;
 }
 
-/* @k10d write_three_words_to_buffer @ 0x000f2100
+/* @k10d write_three_words_to_buffer_000f2100 @ 0x000f2100
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Writes three 16-bit constants from a source table into a destination buffer at fixed
@@ -125,7 +125,7 @@ void __attribute__((noinline, noipa)) write_three_words_to_struct(int param_1)
   return;
 }
 
-/* @k10d read_short_from_table @ 0x000f2178
+/* @k10d read_short_from_table_000f2178 @ 0x000f2178
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns the 16-bit value at index param_1 in a table located at 0x3d000.
@@ -141,7 +141,7 @@ int __attribute__((noinline, noipa)) read_short_from_table(int param_1)
   return (int)*(short *)(param_1 * 2 + 0x3d000);
 }
 
-/* @k10d read_short_from_table_1 @ 0x000f2186
+/* @k10d read_short_from_table_000f2186 @ 0x000f2186
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns the 16-bit value at an offset computed from param_1 times 2 plus a fixed base.
@@ -157,7 +157,7 @@ int __attribute__((noinline, noipa)) read_short_from_table_1(int param_1)
   return (int)*(short *)(param_1 * 2 + 0x3d400);
 }
 
-/* @k10d read_short_from_table_2 @ 0x000f2194
+/* @k10d read_short_from_table_000f2194 @ 0x000f2194
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Returns the 16-bit value at an offset computed from param_1 times 2 plus a fixed base.
@@ -173,7 +173,7 @@ int __attribute__((noinline, noipa)) read_short_from_table_2(int param_1)
   return (int)*(short *)(param_1 * 2 + 0x3d800);
 }
 
-/* @k10d copy_two_shorts_to_globals @ 0x000f21a2
+/* @k10d copy_two_shorts_to_globals_000f21a2 @ 0x000f21a2
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Reads two 16-bit values from an array indexed by param_1 and stores them into three
@@ -262,7 +262,7 @@ void __attribute__((noinline, noipa)) set_three_word_pattern(int param_1,uint32_
   return;
 }
 
-/* @k10d write_halfword_to_array @ 0x000f2298
+/* @k10d write_halfword_to_array_000f2298 @ 0x000f2298
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Writes a 16-bit value into an array at an index computed from param_1.
@@ -278,7 +278,7 @@ void __attribute__((noinline, noipa)) write_halfword_to_array(int param_1,uint16
   return;
 }
 
-/* @k10d write_two_words_to_param_offset @ 0x000f22a4
+/* @k10d write_two_words_to_param_offset_000f22a4 @ 0x000f22a4
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Writes two 16-bit constants to memory at param_1*2+0x3d000 and param_1*2+0x3d800.
@@ -296,7 +296,7 @@ void __attribute__((noinline, noipa)) write_two_words_to_param_offset(int param_
   return;
 }
 
-/* @k10d read_short_from_table_3 @ 0x000f22ce
+/* @k10d read_short_from_table_000f22ce @ 0x000f22ce
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns the 16-bit value at an offset computed from param_1 times 2 plus a fixed base.
@@ -311,7 +311,7 @@ int __attribute__((noinline, noipa)) read_short_from_table_3(int param_1)
   return (int)*(short *)(param_1 * 2 + 0x3d000);
 }
 
-/* @k10d read_short_from_table_4 @ 0x000f22dc
+/* @k10d read_short_from_table_000f22dc @ 0x000f22dc
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns the 16-bit value at index param_1 in a table located at 0x3d800.
@@ -327,7 +327,7 @@ int __attribute__((noinline, noipa)) read_short_from_table_4(int param_1)
   return (int)*(short *)(param_1 * 2 + 0x3d800);
 }
 
-/* @k10d clamp_and_store_two_values @ 0x000f22ea
+/* @k10d clamp_and_store_two_values_000f22ea @ 0x000f22ea
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Reads two 32-bit globals, clamps each to a signed 15-bit range, and stores them as
@@ -363,7 +363,7 @@ void __attribute__((noinline, noipa)) clamp_and_store_two_values(int param_1)
   return;
 }
 
-/* @k10d clamp_and_store_two_values_1 @ 0x000f2358
+/* @k10d clamp_and_store_two_values_000f2358 @ 0x000f2358
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Reads two 32-bit globals, clamps each to a signed 15-bit range, and stores them as
@@ -534,7 +534,7 @@ void __attribute__((noinline, noipa)) write_two_halfwords_to_array(int param_1)
   return;
 }
 
-/* @k10d run_sequenced_state_initialization @ 0x000f25be
+/* @k10d FUN_000f25be @ 0x000f25be
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
@@ -579,7 +579,7 @@ void __attribute__((noinline, noipa)) run_sequenced_state_initialization(void)
   return;
 }
 
-/* @k10d clamp_and_store_two_shorts @ 0x000f2676
+/* @k10d clamp_and_store_two_shorts_000f2676 @ 0x000f2676
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Clamps two 16-bit values to [-32767, 32767] and stores them at offsets 0x3d000 and
@@ -614,7 +614,7 @@ void __attribute__((noinline, noipa)) clamp_and_store_two_shorts(int param_1)
   return;
 }
 
-/* @k10d wait_and_write_byte @ 0x000f2912
+/* @k10d wait_and_write_byte_000f2912 @ 0x000f2912
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Waits for a status flag, writes a byte to a data register, then waits for a second
@@ -931,7 +931,7 @@ signed char __attribute__((noinline, noipa)) send_two_byte_command_with_payload(
   return IO8(0x3c122);
 }
 
-/* @k10d update_status_flags_and_counters_a @ 0x000f3072
+/* @k10d FUN_000f3072 @ 0x000f3072
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noinline, noipa)) update_status_flags_and_counters_a(void)

@@ -7,7 +7,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d lens_set_6_b6_2 @ 0x000e2a42
+/* @k10d sample_eight_channel_min_max_000e2a42 @ 0x000e2a42
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Reads 8 channels repeatedly to compute min/max values and stores them in a 0x3c700
@@ -404,7 +404,7 @@ uint __attribute__((noipa)) read_byte_from_fifo(int param_1,uint param_2)
   return param_2;
 }
 
-/* @k10d lens_set_0_b6 @ 0x000e2fc2
+/* @k10d FUN_000e2fc2 @ 0x000e2fc2
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 signed char __attribute__((noipa)) lens_set_0_b6(int param_1)

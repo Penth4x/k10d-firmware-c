@@ -7,7 +7,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d af_safox_set_3ce62_b0 @ 0x000d0cfe
+/* @k10d check_and_set_state_flag_000d0cfe @ 0x000d0cfe
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Evaluates multiple global flag conditions and sets DAT_0003ce10 or modifies
@@ -176,7 +176,7 @@ uint8_t poll_status_and_clear_flags(uint32_t param_1)
   return uVar2;
 }
 
-/* @k10d af_safox_set_3ce62_b2 @ 0x000d0eea
+/* @k10d FUN_000d0eea @ 0x000d0eea
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_set_3ce62_b2(void)
@@ -213,7 +213,7 @@ void af_safox_set_3ce62_b2(void)
   return;
 }
 
-/* @k10d af_safox_set_3ce62_b1 @ 0x000d0f84
+/* @k10d set_bit1_of_dat_0003ce62 @ 0x000d0f84
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets or clears bit 1 of DAT_0003ce62 based on param_1, then calls
@@ -237,7 +237,7 @@ void __attribute__((noipa)) af_safox_set_3ce62_b1(uint param_1)
   return;
 }
 
-/* @k10d af_safox_set_400_b4 @ 0x000d0fa6
+/* @k10d FUN_000d0fa6 @ 0x000d0fa6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noipa)) af_safox_set_400_b4(uint16_t param_1)
@@ -308,7 +308,7 @@ int check_mode_transition_allowed(int param_1,int param_2)
   return param_1;
 }
 
-/* @k10d af_safox_set_3ce06_b1 @ 0x000d10a0
+/* @k10d FUN_000d10a0 @ 0x000d10a0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_set_3ce06_b1(void)
@@ -368,7 +368,7 @@ uint8_t __attribute__((noipa)) clamp_index_and_return_table_byte(int param_1)
   return (&DAT_000fb084)[param_1];
 }
 
-/* @k10d af_safox_read_3cd5a @ 0x000d1156
+/* @k10d FUN_000d1156 @ 0x000d1156
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t __attribute__((noipa)) af_safox_read_3cd5a(uint32_t param_1,uint param_2)
@@ -434,7 +434,7 @@ void process_flag_gated_state_update(void)
   return;
 }
 
-/* @k10d af_safox_set_3ce02_b7 @ 0x000d1212
+/* @k10d process_state_transition_000d1212 @ 0x000d1212
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Evaluates a state machine based on flags in DAT_0003ce05 and DAT_0003ce01 to trigger
@@ -601,7 +601,7 @@ int compute_state_index_value(void)
   return iStack_20;
 }
 
-/* @k10d af_safox_write_3ce3a @ 0x000d1564
+/* @k10d compute_adjusted_value_000d1564 @ 0x000d1564
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Calculates a clamped integer result by combining param_1 with several DAT globals and
@@ -664,7 +664,7 @@ uint af_safox_write_3ce3a(uint param_1)
   return uVar6;
 }
 
-/* @k10d af_safox_set_3ce05_b3 @ 0x000d1668
+/* @k10d compute_signed_offset_value_000d1668 @ 0x000d1668
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Computes and returns a signed offset value based on flag bits and a call to
@@ -798,7 +798,7 @@ uint scale_value_by_mode_factor(uint param_1,int param_2)
   return param_1;
 }
 
-/* @k10d af_safox_write_3ce22 @ 0x000d184e
+/* @k10d FUN_000d184e @ 0x000d184e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_write_3ce22(void)
@@ -937,7 +937,7 @@ void clear_state_flags_and_call_initializers(void)
   return;
 }
 
-/* @k10d af_safox_write_3ce05 @ 0x000d19f0
+/* @k10d FUN_000d19f0 @ 0x000d19f0
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_write_3ce05(void)
@@ -1115,7 +1115,7 @@ uint compute_clamped_delta_value(uint param_1,uint32_t param_2)
   return uVar3;
 }
 
-/* @k10d af_safox_write_3ce38 @ 0x000d1c10
+/* @k10d FUN_000d1c10 @ 0x000d1c10
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t af_safox_write_3ce38(uint32_t param_1,int param_2)

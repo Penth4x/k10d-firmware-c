@@ -42,7 +42,7 @@ signed char __attribute__((noipa)) increment_counter_and_flag(uint8_t *param_1)
   return IO8(0x3c122);
 }
 
-/* @k10d lens_set_0_b3_2 @ 0x000e2196
+/* @k10d FUN_000e2196 @ 0x000e2196
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 signed char __attribute__((noipa)) lens_set_0_b3_2(uint32_t param_1)
@@ -108,7 +108,7 @@ uint __attribute__((noipa)) check_and_dispatch_state_flags(void)
   return (bVar1 & 7) >> 2;
 }
 
-/* @k10d lens_check_flags_and_dispatch @ 0x000e223e
+/* @k10d dispatch_on_state_flags_000e223e @ 0x000e223e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks multiple global flag bits and conditionally calls a sequence of subroutines
@@ -172,7 +172,7 @@ uint __attribute__((noipa)) check_two_flags_and_return_shifted_value(void)
   return (bVar1 & 7) >> 2;
 }
 
-/* @k10d lens_set_8_b1 @ 0x000e22da
+/* @k10d wait_for_flag_with_timeout_000e22da @ 0x000e22da
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Polls an unknown status function until it returns non-zero or a counter expires,
@@ -299,7 +299,7 @@ uint32_t __attribute__((noipa)) clear_flag_bit1_in_global(void)
   return 0;
 }
 
-/* @k10d lens_read_8 @ 0x000e2378
+/* @k10d test_bit2_of_dat_00000008 @ 0x000e2378
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns true if bit 2 of the global DAT_00000008 is clear.
@@ -317,7 +317,7 @@ bool __attribute__((noipa)) lens_read_8(void)
   return (bVar1 & 4) == 0;
 }
 
-/* @k10d lens_read_3c219 @ 0x000e238a
+/* @k10d FUN_000e238a @ 0x000e238a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noipa)) lens_read_3c219(void)
@@ -329,7 +329,7 @@ void __attribute__((noipa)) lens_read_3c219(void)
   return;
 }
 
-/* @k10d lens_read_3c21e_1 @ 0x000e23b0
+/* @k10d FUN_000e23b0 @ 0x000e23b0
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void __attribute__((noipa)) lens_read_3c21e_1(void)
@@ -340,7 +340,7 @@ void __attribute__((noipa)) lens_read_3c21e_1(void)
   return;
 }
 
-/* @k10d lens_write_3c21e_1 @ 0x000e23d0
+/* @k10d FUN_000e23d0 @ 0x000e23d0
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void __attribute__((noipa)) lens_write_3c21e_1(void)
@@ -372,7 +372,7 @@ void __attribute__((noipa)) lens_write_3c21e_1(void)
   return;
 }
 
-/* @k10d lens_read_3c21e_2 @ 0x000e243c
+/* @k10d FUN_000e243c @ 0x000e243c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void __attribute__((noipa)) lens_read_3c21e_2(void)
@@ -397,7 +397,7 @@ void __attribute__((noipa)) lens_read_3c21e_2(void)
   return;
 }
 
-/* @k10d lens_write_3c13c_1 @ 0x000e249c
+/* @k10d FUN_000e249c @ 0x000e249c
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void __attribute__((noipa)) lens_write_3c13c_1(void)
@@ -419,7 +419,7 @@ void __attribute__((noipa)) lens_write_3c13c_1(void)
   return;
 }
 
-/* @k10d lens_write_3c13c_2 @ 0x000e2508
+/* @k10d FUN_000e2508 @ 0x000e2508
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void __attribute__((noipa)) lens_write_3c13c_2(void)
@@ -441,7 +441,7 @@ void __attribute__((noipa)) lens_write_3c13c_2(void)
   return;
 }
 
-/* @k10d lens_read_3c21e_3 @ 0x000e2574
+/* @k10d FUN_000e2574 @ 0x000e2574
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void __attribute__((noipa)) lens_read_3c21e_3(void)
@@ -451,7 +451,7 @@ void __attribute__((noipa)) lens_read_3c21e_3(void)
   return;
 }
 
-/* @k10d lens_write_3c21e_2 @ 0x000e258e
+/* @k10d FUN_000e258e @ 0x000e258e
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void __attribute__((noipa)) lens_write_3c21e_2(void)
@@ -466,7 +466,7 @@ void __attribute__((noipa)) lens_write_3c21e_2(void)
   return;
 }
 
-/* @k10d lens_call_four_helpers_seq1 @ 0x000e25aa
+/* @k10d call_four_initialization_routines_000e25aa @ 0x000e25aa
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sequentially invokes four adjacent helper functions with no arguments or data
@@ -488,7 +488,7 @@ void __attribute__((noipa)) lens_call_four_helpers_seq1(void)
   return;
 }
 
-/* @k10d lens_call_four_helpers_seq2 @ 0x000e25b8
+/* @k10d call_four_initialization_routines_000e25b8 @ 0x000e25b8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Invokes four consecutive helper functions with no arguments, passing 1 to the final
@@ -510,7 +510,7 @@ void __attribute__((noipa)) lens_call_four_helpers_seq2(void)
   return;
 }
 
-/* @k10d lens_empty_stub_3 @ 0x000e25c8
+/* @k10d empty_stub_000e25c8 @ 0x000e25c8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Returns immediately with no side effects.
@@ -525,7 +525,7 @@ void __attribute__((noipa)) lens_empty_stub_3(void)
   return;
 }
 
-/* @k10d lens_set_79_b7_1 @ 0x000e25ca
+/* @k10d enter_infinite_loop_000e25ca @ 0x000e25ca
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Calls two setup functions then spins in an infinite loop.
@@ -551,7 +551,7 @@ void __attribute__((noipa)) lens_set_79_b7_1(void)
   write_masked_field_and_call_two_routines(0xf, 0);
 }
 
-/* @k10d lens_set_79_b7_2 @ 0x000e2622
+/* @k10d enter_infinite_loop_000e2622 @ 0x000e2622
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Calls two setup functions then spins in an infinite loop.
@@ -577,7 +577,7 @@ void __attribute__((noipa)) lens_set_79_b7_2(void)
   write_masked_field_and_call_two_routines(0xf, 0);
 }
 
-/* @k10d lens_set_6_b6_1 @ 0x000e267a
+/* @k10d sample_eight_channel_min_max_000e267a @ 0x000e267a
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Reads eight channels repeatedly to compute per-channel min/max and average values.

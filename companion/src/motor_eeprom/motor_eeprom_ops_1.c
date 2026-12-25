@@ -220,7 +220,7 @@ uint32_t poll_status_bit_and_loop(void)
   return uVar2;
 }
 
-/* @k10d me_read_1 @ 0x000e92b6
+/* @k10d FUN_000e92b6 @ 0x000e92b6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_read_1(void)
@@ -248,7 +248,7 @@ void me_read_1(void)
   return;
 }
 
-/* @k10d me_set_79_b7 @ 0x000e9304
+/* @k10d accumulate_ten_sample_values_000e9304 @ 0x000e9304
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Reads ten values from a sequence of MMIO registers and passes their sum to a post-
@@ -364,7 +364,7 @@ void set_flag_and_write_two_bytes(void)
   return;
 }
 
-/* @k10d me_set_3_b4 @ 0x000e94a2
+/* @k10d wait_for_status_bit_clear_000e94a2 @ 0x000e94a2
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Polls a status flag in DAT_00000001 until bit 2 is cleared, performing periodic
@@ -552,7 +552,7 @@ void dispatch_by_state_range(void)
   return;
 }
 
-/* @k10d me_write_3c219_1 @ 0x000e9798
+/* @k10d dispatch_on_byte_flag_000e9798 @ 0x000e9798
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Branches on the value of DAT_0003c219 to call one of several handler functions.
@@ -597,7 +597,7 @@ void me_write_3c219_1(void)
   return;
 }
 
-/* @k10d me_write_3c219_2 @ 0x000e9812
+/* @k10d dispatch_state_transition_000e9812 @ 0x000e9812
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Dispatches to different handler functions based on the value of a state variable.
@@ -681,7 +681,7 @@ void dispatch_on_state_word(void)
   return;
 }
 
-/* @k10d me_write_3c219_3 @ 0x000e9924
+/* @k10d dispatch_on_state_byte_000e9924 @ 0x000e9924
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Branches on the value of DAT_0003c219 to call one of two handler routines.
@@ -708,7 +708,7 @@ void me_write_3c219_3(void)
   return;
 }
 
-/* @k10d me_write_3c219_4 @ 0x000e996a
+/* @k10d dispatch_state_transition_000e996a @ 0x000e996a
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Dispatches actions based on the value of DAT_0003c219, calling specific handlers and
@@ -766,7 +766,7 @@ uint32_t me_write_3c219_4(void)
   return uVar1;
 }
 
-/* @k10d me_write_3c21e @ 0x000e9a36
+/* @k10d write_three_values_to_dat_0003c21e @ 0x000e9a36
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Sets DAT_0003c21e to three distinct constants in sequence, calling FUN_000e9d46 after
@@ -789,7 +789,7 @@ void __attribute__((noipa)) me_write_3c21e(void)
   return;
 }
 
-/* @k10d me_poll_status_and_read_3c218 @ 0x000e9a62
+/* @k10d FUN_000e9a62 @ 0x000e9a62
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void __attribute__((noipa)) me_poll_status_and_read_3c218(void)
@@ -929,7 +929,7 @@ void poll_status_and_transfer_bytes(void)
   }
 }
 
-/* @k10d me_set_0_b7_1 @ 0x000e9c42
+/* @k10d clear_and_set_status_flags_000e9c42 @ 0x000e9c42
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Resets a global counter, clears bit 0 of a status word, and sets bits in two other
@@ -957,7 +957,7 @@ void me_set_0_b7_1(void)
   return;
 }
 
-/* @k10d me_set_40a_b0 @ 0x000e9c7a
+/* @k10d FUN_000e9c7a @ 0x000e9c7a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_40a_b0(void)

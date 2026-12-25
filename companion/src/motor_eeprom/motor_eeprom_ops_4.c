@@ -9,7 +9,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d me_set_cf_b0 @ 0x000eb9a4
+/* @k10d FUN_000eb9a4 @ 0x000eb9a4
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_cf_b0(void)
@@ -434,7 +434,7 @@ void poll_event_loop_until_exit(void)
   } while( true );
 }
 
-/* @k10d me_write_3c579 @ 0x000ebf80
+/* @k10d FUN_000ebf80 @ 0x000ebf80
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_3c579(void)
@@ -512,7 +512,7 @@ void wait_and_clear_flag_bit2(void)
   return;
 }
 
-/* @k10d me_write_3c46d @ 0x000ec0d6
+/* @k10d dispatch_on_state_flags_000ec0d6 @ 0x000ec0d6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks a state byte and conditionally calls one of three sub-functions based on flag
@@ -546,7 +546,7 @@ void me_write_3c46d(void)
   return;
 }
 
-/* @k10d me_set_0_b4 @ 0x000ec14a
+/* @k10d FUN_000ec14a @ 0x000ec14a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_0_b4(void)
@@ -866,7 +866,7 @@ void initialize_state_flags(void)
   return;
 }
 
-/* @k10d me_set_2_b1 @ 0x000ec670
+/* @k10d FUN_000ec670 @ 0x000ec670
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_2_b1(void)
@@ -913,7 +913,7 @@ void set_flag_from_state_bits(void)
   return;
 }
 
-/* @k10d me_write_3c1eb @ 0x000ec6e2
+/* @k10d update_flag_bit_from_state_000ec6e2 @ 0x000ec6e2
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Clears bit 3 of DAT_0003c1eb and conditionally sets it based on values in DAT_0003c46d
@@ -935,7 +935,7 @@ void me_write_3c1eb(void)
   return;
 }
 
-/* @k10d me_set_3c00c_b6 @ 0x000ec718
+/* @k10d FUN_000ec718 @ 0x000ec718
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_3c00c_b6(void)
@@ -1078,7 +1078,7 @@ void handle_status_flag_transition(void)
   return;
 }
 
-/* @k10d me_set_0_b6_1 @ 0x000ec986
+/* @k10d FUN_000ec986 @ 0x000ec986
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_0_b6_1(void)
@@ -1155,7 +1155,7 @@ void copy_global_and_call_helper(void)
   return;
 }
 
-/* @k10d me_set_3c1ea_b0 @ 0x000eca86
+/* @k10d FUN_000eca86 @ 0x000eca86
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t me_set_3c1ea_b0(void)

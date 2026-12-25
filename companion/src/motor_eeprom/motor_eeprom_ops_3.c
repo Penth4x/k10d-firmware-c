@@ -87,7 +87,7 @@ void count_short_sentinel_values(uint32_t param_1,short *param_2,uint param_3)
   return;
 }
 
-/* @k10d me_write_403 @ 0x000ea316
+/* @k10d FUN_000ea316 @ 0x000ea316
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_403(void)
@@ -112,7 +112,7 @@ void me_write_403(void)
   return;
 }
 
-/* @k10d me_set_2_b0 @ 0x000ea36c
+/* @k10d FUN_000ea36c @ 0x000ea36c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_2_b0(void)
@@ -144,7 +144,7 @@ void me_set_2_b0(void)
   return;
 }
 
-/* @k10d me_set_3c1eb_b4 @ 0x000ea3d4
+/* @k10d wait_for_flag_with_timeout_000ea3d4 @ 0x000ea3d4
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Polls a status flag with a 500-iteration timeout, calling helper functions each cycle.
@@ -187,7 +187,7 @@ void me_set_3c1eb_b4(void)
   return;
 }
 
-/* @k10d me_write_3c1fe_1 @ 0x000ea43c
+/* @k10d dispatch_state_machine_000ea43c @ 0x000ea43c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Executes a state machine step based on the value of DAT_0003c1fe.
@@ -265,7 +265,7 @@ void decrement_timer_and_dispatch_state(void)
   return;
 }
 
-/* @k10d me_write_3c1f4_1 @ 0x000ea4fc
+/* @k10d check_and_set_state_flag_000ea4fc @ 0x000ea4fc
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Checks if a global byte equals 3, and if so calls a helper and updates two adjacent
@@ -288,7 +288,7 @@ void me_write_3c1f4_1(void)
   return;
 }
 
-/* @k10d me_write_3c1f4_2 @ 0x000ea526
+/* @k10d FUN_000ea526 @ 0x000ea526
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_write_3c1f4_2(void)
@@ -369,7 +369,7 @@ void run_timed_wait_loop(void)
   return;
 }
 
-/* @k10d me_write_3c1fe_2 @ 0x000ea630
+/* @k10d dispatch_state_machine_000ea630 @ 0x000ea630
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Executes a state machine based on DAT_0003c1fe, calling different functions for each
@@ -558,7 +558,7 @@ void clear_three_flag_bits(void)
   return;
 }
 
-/* @k10d me_set_3c1e7_b4 @ 0x000eaf7a
+/* @k10d FUN_000eaf7a @ 0x000eaf7a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void me_set_3c1e7_b4(void)
@@ -807,7 +807,7 @@ void run_timed_polling_loop(void)
   return;
 }
 
-/* @k10d me_set_3c1ed_b1 @ 0x000eb4de
+/* @k10d dispatch_state_machine_000eb4de @ 0x000eb4de
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Executes a state machine based on DAT_0003c1fe, calling different subroutines for each
@@ -917,7 +917,7 @@ void decrement_state_timer(void)
   return;
 }
 
-/* @k10d me_write_3c1f4_3 @ 0x000eb62e
+/* @k10d dispatch_on_state_flag_000eb62e @ 0x000eb62e
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks a state byte and calls one of two handlers based on a secondary flag, then

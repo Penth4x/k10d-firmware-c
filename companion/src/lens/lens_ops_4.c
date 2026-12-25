@@ -8,7 +8,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d lens_update_state_machine_flags @ 0x000e0a8a
+/* @k10d update_state_machine_flags @ 0x000e0a8a
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Evaluates multiple status flags to set a state variable and calls associated handlers.
@@ -88,7 +88,7 @@ void __attribute__((noinline, noipa)) lens_update_state_machine_flags(void)
   return;
 }
 
-/* @k10d lens_dispatch_on_flag_bits @ 0x000e0d92
+/* @k10d dispatch_on_flag_bits_000e0d92 @ 0x000e0d92
  * name: model (proposed by the local model from the decompile, confidence 0.55)
  * purpose:
  *   Calls a setup routine then branches to one of three handlers based on bits in two flag

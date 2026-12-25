@@ -7,7 +7,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d af_safox_read_5a @ 0x000d1cb8
+/* @k10d FUN_000d1cb8 @ 0x000d1cb8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 int af_safox_read_5a(uint32_t param_1)
@@ -28,7 +28,7 @@ int af_safox_read_5a(uint32_t param_1)
   return iVar3 - (IO16(0x3ce1c) - uVar4);
 }
 
-/* @k10d af_safox_clamp_product_to_16bit @ 0x000d1cf8
+/* @k10d FUN_000d1cf8 @ 0x000d1cf8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t af_safox_clamp_product_to_16bit(uint32_t param_1,uint32_t param_2,uint32_t param_3)
@@ -44,7 +44,7 @@ uint32_t af_safox_clamp_product_to_16bit(uint32_t param_1,uint32_t param_2,uint3
   return uVar3;
 }
 
-/* @k10d af_safox_set_3ce05_b4 @ 0x000d1d30
+/* @k10d clear_flag_and_call_two_routines_000d1d30 @ 0x000d1d30
  * name: model (proposed by the local model from the decompile, confidence 0.55)
  * purpose:
  *   If a global flag bit is set and another bit is clear, clears two flag bits and calls
@@ -184,7 +184,7 @@ void compute_signed_product_with_offset(void)
   return;
 }
 
-/* @k10d af_safox_write_3cc6a @ 0x000d1ef8
+/* @k10d clamp_product_to_16bit_000d1ef8 @ 0x000d1ef8
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Multiplies two 16-bit values, shifts right by 8, clamps to 0xffff, and stores the
@@ -381,7 +381,7 @@ void update_scroll_position_state(void)
   return;
 }
 
-/* @k10d af_safox_write_3cd56 @ 0x000d21a6
+/* @k10d clamp_and_scale_value_000d21a6 @ 0x000d21a6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Clamps an input to a 0-63 range, applies a lookup-table-based scaling, and returns a
@@ -426,7 +426,7 @@ uint af_safox_write_3cd56(int param_1)
   return uVar1;
 }
 
-/* @k10d af_safox_write_3cd50 @ 0x000d2222
+/* @k10d update_timer_state_flags_000d2222 @ 0x000d2222
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Updates internal state variables based on flag bits and a counter value.
@@ -881,7 +881,7 @@ void find_max_pairwise_diff_index(void)
   return;
 }
 
-/* @k10d af_safox_write_3cc92 @ 0x000d2730
+/* @k10d clamp_and_store_byte_000d2730 @ 0x000d2730
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Clamps a value between 10 and DAT_0003cd47-0x10, subtracts 2, and stores the result in

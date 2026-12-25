@@ -89,7 +89,7 @@ int poll_status_and_set_flags(void)
   return iVar3;
 }
 
-/* @k10d af_safox_set_3cf09_b3 @ 0x000d014c
+/* @k10d set_flag_and_call_helper_000d014c @ 0x000d014c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets bit 3 of a global flag word and then calls an adjacent helper function.
@@ -323,7 +323,7 @@ signed char scan_key_matrix_for_active_key(void)
   return cVar4;
 }
 
-/* @k10d af_safox_set_3ce08_b1 @ 0x000d0458
+/* @k10d FUN_000d0458 @ 0x000d0458
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint32_t af_safox_set_3ce08_b1(void)
@@ -351,7 +351,7 @@ uint32_t af_safox_set_3ce08_b1(void)
   return 0x10;
 }
 
-/* @k10d af_safox_set_3c180_b3 @ 0x000d04ba
+/* @k10d FUN_000d04ba @ 0x000d04ba
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_set_3c180_b3(int param_1)
@@ -593,7 +593,7 @@ uint32_t wait_for_status_bits_and_copy(void)
   return IO32(0x3cf00);
 }
 
-/* @k10d af_safox_read_3cf04 @ 0x000d0720
+/* @k10d FUN_000d0720 @ 0x000d0720
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_read_3cf04(void)
@@ -628,7 +628,7 @@ void dispatch_param_to_callees(uint param_1)
   return;
 }
 
-/* @k10d af_safox_read_3f250 @ 0x000d0770
+/* @k10d compute_adjusted_value_000d0770 @ 0x000d0770
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Calculates a value by adding a scaled offset to a base, with the offset derived from a
@@ -695,7 +695,7 @@ void set_flags_and_call_helpers(void)
   return;
 }
 
-/* @k10d af_safox_write_3cf0a @ 0x000d084e
+/* @k10d FUN_000d084e @ 0x000d084e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_write_3cf0a(void)
@@ -1131,7 +1131,7 @@ void accumulate_four_sample_values(ushort *param_1)
   return;
 }
 
-/* @k10d af_safox_write_3ce62 @ 0x000d0cb6
+/* @k10d FUN_000d0cb6 @ 0x000d0cb6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void af_safox_write_3ce62(void)

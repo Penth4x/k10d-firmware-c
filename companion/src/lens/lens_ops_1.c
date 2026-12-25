@@ -7,7 +7,7 @@
 #include "bits8.h"
 #include "mb91f362_io.h"
 
-/* @k10d lens_clear_set_flag_403_b4 @ 0x000e00cc
+/* @k10d clear_and_set_flag_bits_000e00cc @ 0x000e00cc
  * name: model (proposed by the local model from the decompile, confidence 0.95)
  * purpose:
  *   Clears specific bits in two memory locations and sets bits in a third.
@@ -31,7 +31,7 @@ void lens_clear_set_flag_403_b4(void)
   return;
 }
 
-/* @k10d lens_dispatch_status_branch @ 0x000e00e6
+/* @k10d dispatch_status_branch @ 0x000e00e6
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Routes execution to one of several handler functions based on bit flags in DAT_0003c126
@@ -72,7 +72,7 @@ void lens_dispatch_status_branch(void)
   return;
 }
 
-/* @k10d lens_dispatch_status_or_read_bytes @ 0x000e016a
+/* @k10d FUN_000e016a @ 0x000e016a
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_dispatch_status_or_read_bytes(int param_1)
@@ -90,7 +90,7 @@ void lens_dispatch_status_or_read_bytes(int param_1)
   return;
 }
 
-/* @k10d lens_check_state_flags_and_clear_flag @ 0x000e01a4
+/* @k10d FUN_000e01a4 @ 0x000e01a4
  * name: ghidra (handler reached through a stock code-pointer table; function created d349, FixBoundaries.java)
  * @end */
 void lens_check_state_flags_and_clear_flag(void)
@@ -101,7 +101,7 @@ void lens_check_state_flags_and_clear_flag(void)
   return;
 }
 
-/* @k10d lens_check_set_state_flag @ 0x000e01b0
+/* @k10d check_and_set_state_flag_000e01b0 @ 0x000e01b0
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Evaluates multiple bit flags in global state variables and conditionally sets a
@@ -133,7 +133,7 @@ void lens_check_set_state_flag(void)
   return;
 }
 
-/* @k10d lens_clear_flag_set_bit @ 0x000e0202
+/* @k10d clear_flag_and_set_bit_on_condition @ 0x000e0202
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Clears bit 5 of DAT_00000403 and sets bit 4 of DAT_00000503 when two specific bits in
@@ -161,7 +161,7 @@ void lens_clear_flag_set_bit(void)
   return;
 }
 
-/* @k10d lens_check_two_state_flags @ 0x000e0238
+/* @k10d check_two_state_flags_and_act @ 0x000e0238
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Evaluates two independent bit-flag conditions and calls associated handlers if they are
@@ -212,7 +212,7 @@ void lens_check_two_state_flags(void)
   return;
 }
 
-/* @k10d lens_dispatch_pending_status @ 0x000e02bc
+/* @k10d dispatch_pending_status_flags @ 0x000e02bc
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks a set of global status flags and conditionally invokes handler functions based
@@ -264,7 +264,7 @@ void lens_dispatch_pending_status(void)
   return;
 }
 
-/* @k10d lens_write_3c1ec @ 0x000e035c
+/* @k10d FUN_000e035c @ 0x000e035c
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_write_3c1ec(void)
@@ -302,7 +302,7 @@ void lens_write_3c1ec(void)
   return;
 }
 
-/* @k10d lens_check_dispatch_state_flags @ 0x000e03e8
+/* @k10d FUN_000e03e8 @ 0x000e03e8
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_check_dispatch_state_flags(void)
@@ -323,7 +323,7 @@ void lens_check_dispatch_state_flags(void)
   return;
 }
 
-/* @k10d lens_wait_status_bit_clear @ 0x000e042c
+/* @k10d wait_for_status_bit_clear_000e042c @ 0x000e042c
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Polls a status byte until bit 4 clears or a 400-iteration timeout expires, issuing
@@ -366,7 +366,7 @@ void lens_wait_status_bit_clear(void)
   return;
 }
 
-/* @k10d lens_wait_flag_clear_timeout @ 0x000e0488
+/* @k10d wait_for_flag_clear_with_timeout @ 0x000e0488
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * purpose:
  *   Polls a status byte until bit 7 clears, with a 4000-iteration timeout and periodic
@@ -402,7 +402,7 @@ void lens_wait_flag_clear_timeout(void)
   return;
 }
 
-/* @k10d lens_set_flag_two_bits @ 0x000e0506
+/* @k10d set_flag_if_two_bits_set @ 0x000e0506
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Sets bit 3 of DAT_0003c130 and calls lens_set_3c130_b4_1 when bits 5
@@ -422,7 +422,7 @@ void lens_set_flag_two_bits(void)
   return;
 }
 
-/* @k10d lens_set_3c130_b3 @ 0x000e0528
+/* @k10d FUN_000e0528 @ 0x000e0528
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 void lens_set_3c130_b3(void)
@@ -436,7 +436,7 @@ void lens_set_3c130_b3(void)
   return;
 }
 
-/* @k10d lens_clear_flag_both_bits @ 0x000e054a
+/* @k10d clear_flag_if_both_bits_set @ 0x000e054a
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Clears bit 3 of DAT_0003c130 and calls lens_set_3c130_b4_1 if specific
@@ -457,7 +457,7 @@ void lens_clear_flag_both_bits(void)
   return;
 }
 
-/* @k10d lens_handle_flag_80_event @ 0x000e056c
+/* @k10d handle_flag_0x80_event @ 0x000e056c
  * name: model (proposed by the local model from the decompile, confidence 0.60)
  * purpose:
  *   Checks bit 7 of DAT_0003c127 and, if set, clears bit 3 of DAT_0003c130 and calls three
@@ -484,7 +484,7 @@ void lens_handle_flag_80_event(void)
   return;
 }
 
-/* @k10d lens_update_low_nibble @ 0x000e063c
+/* @k10d update_low_nibble_if_flags_set @ 0x000e063c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Updates the lower 3 bits of a global byte if two specific flag bits are set in other
@@ -505,7 +505,7 @@ void lens_update_low_nibble(byte param_1)
   return;
 }
 
-/* @k10d lens_update_low_three_bits @ 0x000e0672
+/* @k10d update_low_three_bits_if_flag_set @ 0x000e0672
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Merges the low 3 bits of param_1 into DAT_0003c130 if bit 7 of DAT_0003c127 is set,
@@ -526,7 +526,7 @@ void lens_update_low_three_bits(byte param_1)
   return;
 }
 
-/* @k10d lens_check_two_flag_conditions @ 0x000e06a0
+/* @k10d check_two_flag_conditions_000e06a0 @ 0x000e06a0
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * purpose:
  *   Tests specific bits in two global byte variables and conditionally calls one of two
@@ -564,7 +564,7 @@ uint lens_check_two_flag_conditions(void)
   return (bVar1 & 7) >> 2;
 }
 
-/* @k10d lens_read_byte_1 @ 0x000e06f6
+/* @k10d FUN_000e06f6 @ 0x000e06f6
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint lens_read_byte_1(void)
@@ -596,7 +596,7 @@ uint lens_read_byte_1(void)
   return (bVar1 & 3) >> 1;
 }
 
-/* @k10d lens_read_byte_2 @ 0x000e074e
+/* @k10d FUN_000e074e @ 0x000e074e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * @end */
 uint lens_read_byte_2(void)
