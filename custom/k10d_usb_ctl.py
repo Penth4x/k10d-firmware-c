@@ -177,6 +177,15 @@ def cmd_single(tr, line: str) -> str:
     return tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
 
 
+def cmd_diag(tr) -> int:
+    tr.write(b"!diag\n")
+    while True:
+        ln = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
+        print(ln)
+        if ln == "=== END DIAG ===":
+            return 0
+
+
 def cmd_ls(tr, directory: str):
     tr.write(f"!ls {directory}\n".encode("utf-8"))
     hdr = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
@@ -240,6 +249,8 @@ def cmd_repl(tr):
             cmd_ls(tr, parts[1] if len(parts) > 1 else "C:\\")
         elif line.strip().startswith("!cat "):
             cmd_cat(tr, line.strip().split(None, 1)[1])
+        elif line.strip() == "!diag":
+            cmd_diag(tr)
         else:
             print(cmd_single(tr, line))
 
@@ -251,6 +262,7 @@ def main():
     g.add_argument("--port", help="Real K10D CDC-ACM serial device (e.g. /dev/ttyACM0)")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("info")
+    sub.add_parser("diag")
     sub.add_parser("mem")
     sp_ls = sub.add_parser("ls")
     sp_ls.add_argument("dir", nargs="?", default="C:\\")
@@ -275,6 +287,8 @@ def main():
         if args.cmd == "info":
             print(cmd_single(tr, "!info"))
             return 0
+        if args.cmd == "diag":
+            return cmd_diag(tr)
         if args.cmd == "mem":
             print(cmd_single(tr, "!mem"))
             return 0

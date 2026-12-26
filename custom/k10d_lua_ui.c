@@ -4345,6 +4345,7 @@ static void k10d_probe_boot_safe_mode(void) {
         for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
         if (any_nz != 0U) {
             memcpy(g_prev_btn, pkt.data, 9);
+            if ((pkt.data[0] & 0x04U) == 0U) g_pwr_was_on = 1U;
             g_btn_inited = 1U;
             if ((pkt.data[2] & 0x02U) == 0U) {
                 g_safe_mode = 1U;

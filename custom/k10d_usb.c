@@ -637,11 +637,22 @@ static void usb_send_cfg_desc(uint8_t dtype, uint16_t wLength)
     usb_ep0_send(buf, len, wLength);
 }
 
+static int usb_ep_ctrl_for_windex(uint16_t wIndex, uint32_t *ctrl_off, uint32_t *rstval, uint32_t *stall_bit)
+{
+    uint8_t ep = (uint8_t)(wIndex & 0xFFu);
+    if (ep == 0x81u) { *ctrl_off = USB_EP1_CTRL; *rstval = USB_EP1_CTRL_RSTVAL; *stall_bit = USB_EPX_CTRL_STALL; return 1; }
+    if (ep == 0x02u) { *ctrl_off = USB_EP2_CTRL; *rstval = USB_EP2_CTRL_RSTVAL; *stall_bit = USB_EPX_CTRL_STALL; return 1; }
+    if (ep == 0x83u) { *ctrl_off = USB_EP3_CTRL; *rstval = USB_EP3_CTRL_RSTVAL; *stall_bit = USB_EPX_CTRL_STALL; return 1; }
+    if (ep == 0x00u || ep == 0x80u) { *ctrl_off = USB_EP0_CTRL; *rstval = USB_EP0_CTRL_RSTVAL; *stall_bit = USB_EP0_CTRL_STALL; return 0; }
+    return -1;
+}
+
 static void usb_handle_setup(const uint8_t s[8])
 {
     uint8_t  bmReqType = s[0];
     uint8_t  bRequest  = s[1];
     uint16_t wValue    = (uint16_t)s[2] | ((uint16_t)s[3] << 8);
+    uint16_t wIndex    = (uint16_t)s[4] | ((uint16_t)s[5] << 8);
     uint16_t wLength   = (uint16_t)s[6] | ((uint16_t)s[7] << 8);
     uint8_t  reqType   = (bmReqType >> 5) & 0x03u;
 
@@ -651,12 +662,51 @@ static void usb_handle_setup(const uint8_t s[8])
         /* Standard USB Device/Interface/Endpoint Requests */
         switch (bRequest) {
         case 0x00u: { /* GET_STATUS */
-            uint8_t st[2] = { (bmReqType == 0x80u) ? 0x01u : 0x00u, 0x00u };
+            uint8_t st[2] = { 0x00u, 0x00u };
+            if (bmReqType == 0x80u) {
+                st[0] = 0x01u; /* Self-powered */
+            } else if (bmReqType == 0x82u) {
+                uint32_t ctrl_off = 0u, rstval = 0u, stall_bit = 0u;
+                if (usb_ep_ctrl_for_windex(wIndex, &ctrl_off, &rstval, &stall_bit) >= 0) {
+                    st[0] = (USB_REG32(ctrl_off) & stall_bit) ? 0x01u : 0x00u;
+                }
+            }
             usb_ep0_send(st, 2u, wLength);
             return;
         }
-        case 0x01u: /* CLEAR_FEATURE */
-        case 0x03u: /* SET_FEATURE */
+        case 0x01u: { /* CLEAR_FEATURE */
+            if (bmReqType == 0x02u && wValue == 0x0000u) { /* ENDPOINT_HALT (U3 silicon fix) */
+                uint32_t ctrl_off = 0u, rstval = 0u, stall_bit = 0u;
+                int kind = usb_ep_ctrl_for_windex(wIndex, &ctrl_off, &rstval, &stall_bit);
+                if (kind == 1) {
+                    /* Clear persistent F_USB20HDC bulk/int STALL + reset FIFO & DATA0 toggle */
+                    USB_REG32(ctrl_off) = rstval | USB_EPX_CTRL_RST;
+                    USB_REG32(ctrl_off) = rstval;
+                    USB_REG32(ctrl_off + 4u) = 0u;
+                } else if (kind == 0) {
+                    USB_REG32(USB_EP0_CTRL) = USB_EP0_CTRL_RSTVAL;
+                } else {
+                    usb_ep0_stall();
+                    return;
+                }
+            }
+            usb_ep0_send(NULL, 0u, 0u);
+            return;
+        }
+        case 0x03u: { /* SET_FEATURE */
+            if (bmReqType == 0x02u && wValue == 0x0000u) { /* ENDPOINT_HALT */
+                uint32_t ctrl_off = 0u, rstval = 0u, stall_bit = 0u;
+                int kind = usb_ep_ctrl_for_windex(wIndex, &ctrl_off, &rstval, &stall_bit);
+                if (kind >= 0) {
+                    USB_REG32(ctrl_off) = rstval | stall_bit;
+                } else {
+                    usb_ep0_stall();
+                    return;
+                }
+            }
+            usb_ep0_send(NULL, 0u, 0u);
+            return;
+        }
         case 0x0Bu: /* SET_INTERFACE */
             usb_ep0_send(NULL, 0u, 0u);
             return;
