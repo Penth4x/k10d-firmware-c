@@ -61,7 +61,7 @@ static void fill_u32_bytes(uintptr_t addr, uint8_t val, size_t nbytes) {
 #define K10D_LAYER_A_FALLBACK 0x8fa7ac00U
 
 static uint32_t  g_fb_addrs[2];
-static uint32_t  g_layer_a_base = K10D_LAYER_A_FALLBACK;
+static uint32_t  g_layer_a_base; /* .bss in SDRAM (never .data in NOR ROM!); 0 -> K10D_LAYER_A_FALLBACK */
 static uint8_t   g_back_idx;
 static uint8_t   g_double_buffered;
 static uint32_t  g_fb_base;
@@ -128,7 +128,7 @@ uint32_t k10d_lvgl_get_front_fb(void) {
 }
 
 uint32_t k10d_lvgl_get_layer_a_fb(void) {
-    return g_layer_a_base;
+    return g_layer_a_base ? g_layer_a_base : K10D_LAYER_A_FALLBACK;
 }
 
 int k10d_lvgl_display_is_on(void) {

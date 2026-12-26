@@ -918,7 +918,7 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
     return 1;
 }
 
-static uint16_t g_b2y_active_h = 2592U;
+static uint16_t g_b2y_active_h; /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 2592U */
 
 /* ---- Stage 2: B2Y Bayer -> Planar YCbCr 4:2:2 Develop (0x40100000 / 0x40128000) ---- */
 int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
@@ -1056,11 +1056,12 @@ int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,
     static const uint16_t desq_heights[5] = { 2592U, 1936U, 1728U, 1440U, 1296U };
     if (desq_idx > 4U) desq_idx = 0U;
     uint16_t dst_h = desq_heights[desq_idx];
-    if (desq_idx == 0U || dst_h >= g_b2y_active_h) {
-        if (h_out) *h_out = g_b2y_active_h;
+    uint16_t cur_h = (g_b2y_active_h >= 240U && g_b2y_active_h <= 2592U) ? g_b2y_active_h : 2592U;
+    if (desq_idx == 0U || dst_h >= cur_h) {
+        if (h_out) *h_out = cur_h;
         return 1;
     }
-    uint32_t src_h = g_b2y_active_h;
+    uint32_t src_h = cur_h;
     desqueeze_plane_inplace((uint8_t *)(uintptr_t)K10D_CAP_Y_BUF,  3872U, src_h, dst_h);
     desqueeze_plane_inplace((uint8_t *)(uintptr_t)K10D_CAP_CB_BUF, 1936U, src_h, dst_h);
     desqueeze_plane_inplace((uint8_t *)(uintptr_t)K10D_CAP_CR_BUF, 1936U, src_h, dst_h);

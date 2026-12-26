@@ -445,6 +445,23 @@ def main():
         print("\n".join(l for l in r.stderr.splitlines() if "orphan section" not in l)[:2000])
         return 1
 
+    # HARD GATE: Refuse to pack if ANY .data / .data.* section lands in NOR ROM (0x10xxxxxx)!
+    # Because custom/lua/lvgl has no ROM->RAM .data copy loop, non-zero initialized mutable globals
+    # placed in 0x10xxxxxx silently drop every runtime write on real NOR flash silicon!
+    ip_map_txt = (OUT / "ip.map").read_text()
+    rom_data_hits = re.findall(
+        r"^\s*(\.data(?:\.[^\s]+)?)\s+(0x10[0-9a-f]+)\s+(0x[0-9a-f]+)\s+(.*)$",
+        ip_map_txt, re.M
+    )
+    rom_data_nonzero = [(sec, addr, int(sz, 16), obj) for sec, addr, sz, obj in rom_data_hits if int(sz, 16) > 0]
+    if rom_data_nonzero:
+        print(f"ERROR: {len(rom_data_nonzero)} WRITABLE .data SECTION(S) PLACED IN READ-ONLY NOR ROM (0x10xxxxxx)!")
+        for sec, addr, sz, obj in rom_data_nonzero:
+            print(f"  {addr} ({sz}B) {sec} <- {obj}")
+        print("Move mutable globals to .bss (zero-init + runtime init) or make read-only tables 'const'!")
+        return 1
+    print("NOR ROM .data gate PASS: 0 writable .data sections in 0x10xxxxxx")
+
     out_bin = OUT / "k10d_custom_lvgl_lua.BIN"
     env = dict(os.environ, FR30_TOOLCHAIN=str(TOOLCHAIN.parent))
     subprocess.check_call([

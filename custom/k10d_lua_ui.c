@@ -498,14 +498,14 @@ static int k10d_sdfs_read(void *sd_fs, uint32_t handle, void *buf, uint32_t size
  * 0 when physical SD lock slider is LOCKED (write-protected) and non-zero when writable. */
 static int sd_is_write_protected(void *sd_fs) {
     if (!sd_fs) return 0;
-    static char drv[] = "C";
+    char drv[2] = { 'C', '\0' };
     if (!sdfs_locked_is_mounted(sd_fs, drv)) return 0;
     return (sdfs_locked_is_write_protected(sd_fs, (uint32_t)(uintptr_t)drv) == 0U) ? 1 : 0;
 }
 
 static void ensure_sd_mounted(void *sd_fs) {
     if (!sd_fs) return;
-    static char drv[] = "C";
+    char drv[2] = { 'C', '\0' };
     /* Note: sdfs_locked_is_mounted() queries media_drv card-detect (present in slot),
      * not whether FATFS has mounted C: yet. Unmount cleanly when card leaves slot so
      * hot-swapped cards never see stale FAT cache, and retry mount (500ms cooldown). */
@@ -2056,7 +2056,7 @@ static int l_cam_sd_free_kb(lua_State *L) {
     }
     ensure_sd_mounted(sd_fs);
     uint32_t info[3] = {0, 0, 0}; /* [0]=cluster_bytes, [1]=total_clusters, [2]=free_clusters */
-    static char drv[] = "C";
+    char drv[2] = { 'C', '\0' };
     if (!sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
         lua_pushinteger(L, 0);
         lua_pushinteger(L, 0);
@@ -2079,7 +2079,7 @@ static int l_cam_sd_info(lua_State *L) {
     label[0] = '\0';
     if (sd_fs) {
         ensure_sd_mounted(sd_fs);
-        static char drv[] = "C";
+        char drv[2] = { 'C', '\0' };
         mounted = sdfs_locked_is_mounted(sd_fs, drv) ? 1 : 0;
         lua_pushboolean(L, sd_is_write_protected(sd_fs)); lua_setfield(L, -2, "write_protected");
         uint32_t info[3] = {0, 0, 0};
@@ -2184,7 +2184,7 @@ static int l_cam_format_sd(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
-    static char drv[] = "C";
+    char drv[2] = { 'C', '\0' };
     set_sd_activity_led(1);
     (void)sdfs_locked_unmount(sd_fs, drv);
     uint32_t ok = format_service_format_drive(fmt_svc, (uint32_t)(uintptr_t)drv);
@@ -2405,7 +2405,7 @@ static int l_cam_sleep(lua_State *L) {
  */
 static int l_cam_input_health(lua_State *L) {
     void *sd_fs = get_sdfs();
-    static char drv[] = "C";
+    char drv[2] = { 'C', '\0' };
     int sd_mnt = (sd_fs && sdfs_locked_is_mounted(sd_fs, drv)) ? 1 : 0;
     int stack_ok = (g_ui_stack_base && *g_ui_stack_base == 0x5aa55aa5U) ? 1 : 0;
     lua_newtable(L);
@@ -4248,7 +4248,7 @@ static void k10d_try_run_sd_boot_lua(lua_State *L) {
     if (g_boot_lua_done || g_safe_mode || !L) return;
     void *sd_fs = get_sdfs();
     if (!sd_fs) return;
-    static char drv[] = "C";
+    char drv[2] = { 'C', '\0' };
     ensure_sd_mounted(sd_fs);
     if (!sdfs_locked_is_mounted(sd_fs, drv)) return;
     uint32_t sp_info[3] = {0, 0, 0};

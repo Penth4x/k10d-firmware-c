@@ -249,7 +249,7 @@ static struct {
 
 static volatile int      g_usb_tid = 0;
 static uint32_t         *g_usb_stack_base = NULL;
-static k10d_usb_mode_t   g_usb_initial_mode = K10D_USB_MODE_CDC;
+static k10d_usb_mode_t   g_usb_initial_mode; /* .bss in SDRAM (set in k10d_usb_start_task before task start) */
 static volatile uint8_t  g_usb_ext_mode_req = 0u; /* 0=none, 1=OFF, 2=CDC, 3=MSC */
 static char              g_usb_diag_buf[3072];
 
