@@ -386,11 +386,14 @@ def main():
     # 4. Generate custom link script (pointing INCLUDE at custom-out/syms_linker.inc)
     custom_lk = OUT / "k10d-custom.lk"
     lk_txt = (REPO / "k10d-gnu.lk").read_text().replace("gnu-out/syms_linker.inc", "custom-out/syms_linker.inc")
+    # Relocate custom .bss to verified-untouched SDRAM gap 0x80080000..0x800e0000
+    # (150 KB above stock .bss end 0x8005b498, 64 KB below 0x800f0000, 100% outside all 7 REALOS pools;
+    # previously 0x8fc00000 overlapped unallocated inside POOL[1] 0x80d00000..0x90000000!).
     lk_txt = lk_txt.replace(
         "KERNEL_RAM (rwx) : ORIGIN = 0x6a000000, LENGTH = 0x10000",
-        "KERNEL_RAM (rwx) : ORIGIN = 0x8fc00000, LENGTH = 0x100000",
+        "KERNEL_RAM (rwx) : ORIGIN = 0x80080000, LENGTH = 0x60000",
     )
-    lk_txt += "\nPROVIDE(___custom_bss_start = 0x8fc00000);\nPROVIDE(___custom_bss_end = 0x8fc00000);\n"
+    lk_txt += "\nPROVIDE(___custom_bss_start = 0x80080000);\nPROVIDE(___custom_bss_end = 0x80080000);\n"
     custom_lk.write_text(lk_txt)
 
     link_cmd = OUT / "link.cmd"
@@ -422,11 +425,12 @@ def main():
         str(obj_lst), str(elf), str(link_cmd), str(inplace_lk), str(ip_cmd)
     ], cwd=str(REPO))
     # Ensure inplace.lk references custom-out/syms_linker.inc and puts custom .bss in
-    # dedicated SDRAM (0x8fc00000, above Layer B) so we NEVER clobber stock RTOS KERNEL_RAM (0x6a000000)!
+    # verified-untouched SDRAM gap 0x80080000..0x800e0000 (100% outside stock .bss, all 7 REALOS pools,
+    # and stock RTOS KERNEL_RAM 0x6a000000)!
     ip_txt = inplace_lk.read_text().replace("gnu-out/syms_linker.inc", "custom-out/syms_linker.inc")
     ip_txt = ip_txt.replace(
         "KERNEL_RAM (rwx) : ORIGIN = 0x6a000000, LENGTH = 0x10000",
-        "KERNEL_RAM (rwx) : ORIGIN = 0x8fc00000, LENGTH = 0x100000",
+        "KERNEL_RAM (rwx) : ORIGIN = 0x80080000, LENGTH = 0x60000",
     )
     ip_txt = ip_txt.replace(
         ".bss (NOLOAD) : { ",
@@ -461,6 +465,19 @@ def main():
         print("Move mutable globals to .bss (zero-init + runtime init) or make read-only tables 'const'!")
         return 1
     print("NOR ROM .data gate PASS: 0 writable .data sections in 0x10xxxxxx")
+
+    # HARD GATE 2 (Overnight K1 fix): Refuse to pack if ___custom_bss ever drifts outside
+    # verified-untouched SDRAM gap 0x80080000..0x800e0000 (outside stock .bss 0x8005b498 and all 7 REALOS pools)!
+    m_bs = re.search(r"^\s*(0x[0-9a-f]+)\s+___custom_bss_start\s*=", ip_map_txt, re.M)
+    m_be = re.search(r"^\s*(0x[0-9a-f]+)\s+___custom_bss_end\s*=", ip_map_txt, re.M)
+    if not (m_bs and m_be):
+        print("ERROR: Could not locate ___custom_bss_start / ___custom_bss_end in ip.map!")
+        return 1
+    bss_start, bss_end = int(m_bs.group(1), 16), int(m_be.group(1), 16)
+    if not (0x80080000 <= bss_start < bss_end <= 0x800e0000):
+        print(f"ERROR: ___custom_bss ({bss_start:#x}..{bss_end:#x}) OUTSIDE safe SDRAM gap 0x80080000..0x800e0000!")
+        return 1
+    print(f"Custom .bss range gate PASS: {bss_start:#x}..{bss_end:#x} ({bss_end - bss_start} B, outside all 7 REALOS pools)")
 
     out_bin = OUT / "k10d_custom_lvgl_lua.BIN"
     env = dict(os.environ, FR30_TOOLCHAIN=str(TOOLCHAIN.parent))
