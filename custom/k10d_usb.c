@@ -346,9 +346,10 @@ static void usb_ep0_stall(void)
     USB_REG32(USB_EP0_CTRL) = USB_EP0_CTRL_RSTVAL | USB_EP0_CTRL_STALL;
 }
 
-static void usb_ep0_send(const uint8_t *data, uint32_t len)
+static void usb_ep0_send(const uint8_t *data, uint32_t len, uint16_t wLength)
 {
     uint32_t off = 0;
+    if (len > wLength) len = wLength;
     if (len == 0u) {
         if (!usb_wait_in_ready(USB_EP0_STAT, USB_EP0_STAT_IN_GO)) {
             g_u.ep0_expect_out = 0;
@@ -373,6 +374,14 @@ static void usb_ep0_send(const uint8_t *data, uint32_t len)
         USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK | USB_EP0_STAT_IN_GO;
         g_u.tx_pkts++;
         off += chunk;
+    }
+    /* USB 2.0 section 8.5.3.2: terminate with ZLP when exact multiple of EP0 MPS (64B) < wLength */
+    if (len < wLength && (len & 63u) == 0u) {
+        if (usb_wait_in_ready(USB_EP0_STAT, USB_EP0_STAT_IN_GO)) {
+            USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK & ~0x00010000u;
+            USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK | USB_EP0_STAT_IN_GO;
+            g_u.tx_pkts++;
+        }
     }
 }
 
@@ -598,8 +607,34 @@ static void usb_send_string_desc(uint8_t idx, uint16_t wlen)
             buf[2u + i * 2u + 1] = 0x00;
         }
     }
-    if (len > wlen) len = wlen;
-    usb_ep0_send(buf, len);
+    usb_ep0_send(buf, len, wlen);
+}
+
+static void usb_send_cfg_desc(uint8_t dtype, uint16_t wLength)
+{
+    /* Build speed-accurate CONFIGURATION (0x02) or OTHER_SPEED_CONFIGURATION (0x07)
+     * on the stack: Full-Speed Bulk endpoints MUST declare wMaxPacketSize=64 (never 512)
+     * or Linux/Windows/macOS reject enumeration on FS hubs/ports. */
+    uint8_t buf[67];
+    const uint8_t *src = (g_u.mode == K10D_USB_MODE_MSC) ? k_msc_cfg_desc : k_cdc_cfg_desc;
+    uint32_t len = (g_u.mode == K10D_USB_MODE_MSC) ? sizeof(k_msc_cfg_desc) : sizeof(k_cdc_cfg_desc);
+    memcpy(buf, src, len);
+    buf[1] = dtype;
+
+    int show_fs = (dtype == 0x07u) ? (g_u.speed != 1u) : (g_u.speed == 1u);
+    uint8_t mps_lo = show_fs ? 0x40u : 0x00u;
+    uint8_t mps_hi = show_fs ? 0x00u : 0x02u;
+    uint32_t pos = 0u;
+    while (pos + 2u <= len) {
+        uint8_t dlen = buf[pos];
+        if (dlen < 2u || pos + dlen > len) break;
+        if (buf[pos + 1u] == 0x05u && dlen >= 7u && (buf[pos + 3u] & 0x03u) == 0x02u) {
+            buf[pos + 4u] = mps_lo;
+            buf[pos + 5u] = mps_hi;
+        }
+        pos += dlen;
+    }
+    usb_ep0_send(buf, len, wLength);
 }
 
 static void usb_handle_setup(const uint8_t s[8])
@@ -617,33 +652,28 @@ static void usb_handle_setup(const uint8_t s[8])
         switch (bRequest) {
         case 0x00u: { /* GET_STATUS */
             uint8_t st[2] = { (bmReqType == 0x80u) ? 0x01u : 0x00u, 0x00u };
-            usb_ep0_send(st, wLength < 2u ? wLength : 2u);
+            usb_ep0_send(st, 2u, wLength);
             return;
         }
         case 0x01u: /* CLEAR_FEATURE */
         case 0x03u: /* SET_FEATURE */
         case 0x0Bu: /* SET_INTERFACE */
-            usb_ep0_send(NULL, 0u);
+            usb_ep0_send(NULL, 0u, 0u);
             return;
         case 0x05u: /* SET_ADDRESS: F_USB20HDC hardware latches address; stock sends ZLP without writing +0xf0 */
             g_u.dev_addr = (uint8_t)(wValue & 0x7Fu);
-            usb_ep0_send(NULL, 0u);
+            usb_ep0_send(NULL, 0u, 0u);
             return;
         case 0x06u: { /* GET_DESCRIPTOR */
             uint8_t dtype = (uint8_t)(wValue >> 8);
             uint8_t didx  = (uint8_t)(wValue & 0xFFu);
             if (dtype == 0x01u) {
                 const uint8_t *d = (g_u.mode == K10D_USB_MODE_MSC) ? k_msc_dev_desc : k_cdc_dev_desc;
-                uint32_t n = 18u;
-                if (n > wLength) n = wLength;
-                usb_ep0_send(d, n);
+                usb_ep0_send(d, 18u, wLength);
                 return;
             }
-            if (dtype == 0x02u) {
-                const uint8_t *c = (g_u.mode == K10D_USB_MODE_MSC) ? k_msc_cfg_desc : k_cdc_cfg_desc;
-                uint32_t n = (g_u.mode == K10D_USB_MODE_MSC) ? sizeof(k_msc_cfg_desc) : sizeof(k_cdc_cfg_desc);
-                if (n > wLength) n = wLength;
-                usb_ep0_send(c, n);
+            if (dtype == 0x02u || dtype == 0x07u) {
+                usb_send_cfg_desc(dtype, wLength);
                 return;
             }
             if (dtype == 0x03u) {
@@ -651,9 +681,7 @@ static void usb_handle_setup(const uint8_t s[8])
                 return;
             }
             if (dtype == 0x06u) {
-                uint32_t n = sizeof(k_dev_qual_desc);
-                if (n > wLength) n = wLength;
-                usb_ep0_send(k_dev_qual_desc, n);
+                usb_ep0_send(k_dev_qual_desc, sizeof(k_dev_qual_desc), wLength);
                 return;
             }
             usb_ep0_stall();
@@ -661,17 +689,17 @@ static void usb_handle_setup(const uint8_t s[8])
         }
         case 0x08u: { /* GET_CONFIGURATION */
             uint8_t cfg = g_u.configured;
-            usb_ep0_send(&cfg, wLength < 1u ? wLength : 1u);
+            usb_ep0_send(&cfg, 1u, wLength);
             return;
         }
         case 0x09u: /* SET_CONFIGURATION */
             g_u.configured = (uint8_t)(wValue & 0xFFu);
             g_u.msc_stage = MSC_STAGE_CBW;
-            usb_ep0_send(NULL, 0u);
+            usb_ep0_send(NULL, 0u, 0u);
             return;
         case 0x0Au: { /* GET_INTERFACE */
             uint8_t alt = 0;
-            usb_ep0_send(&alt, wLength < 1u ? wLength : 1u);
+            usb_ep0_send(&alt, 1u, wLength);
             return;
         }
         default:
@@ -687,30 +715,28 @@ static void usb_handle_setup(const uint8_t s[8])
                     g_u.ep0_expect_out = 1u;
                     g_u.ep0_out_req = 0x20u;
                 } else {
-                    usb_ep0_send(NULL, 0u);
+                    usb_ep0_send(NULL, 0u, 0u);
                 }
                 return;
             }
             if (bRequest == 0x21u) { /* GET_LINE_CODING */
-                uint32_t n = 7u;
-                if (n > wLength) n = wLength;
-                usb_ep0_send(g_u.cdc_line_coding, n);
+                usb_ep0_send(g_u.cdc_line_coding, 7u, wLength);
                 return;
             }
             if (bRequest == 0x22u || bRequest == 0x23u) { /* SET_CONTROL_LINE_STATE / SEND_BREAK */
                 if (bRequest == 0x22u) g_u.cdc_ctrl_line_state = wValue;
-                usb_ep0_send(NULL, 0u);
+                usb_ep0_send(NULL, 0u, 0u);
                 return;
             }
         } else if (g_u.mode == K10D_USB_MODE_MSC) {
             if (bRequest == 0xFFu) { /* BULK-ONLY MASS STORAGE RESET */
                 g_u.msc_stage = MSC_STAGE_CBW;
-                usb_ep0_send(NULL, 0u);
+                usb_ep0_send(NULL, 0u, 0u);
                 return;
             }
             if (bRequest == 0xFEu) { /* GET_MAX_LUN -> 0 (1 LUN) */
                 uint8_t max_lun = 0;
-                usb_ep0_send(&max_lun, wLength < 1u ? wLength : 1u);
+                usb_ep0_send(&max_lun, 1u, wLength);
                 return;
             }
         }
@@ -954,7 +980,14 @@ static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
 static void cdc_flush_tx(void)
 {
     if (g_u.cdc_tx_len > 0u) {
-        usb_ep1_send((const uint8_t *)g_u.cdc_tx_buf, g_u.cdc_tx_len);
+        uint32_t n = g_u.cdc_tx_len;
+        uint32_t mps = g_u.bulk_mps ? g_u.bulk_mps : 512u;
+        usb_ep1_send((const uint8_t *)g_u.cdc_tx_buf, n);
+        /* USB 2.0 Bulk IN short-packet termination: if exact multiple of MPS (64B FS or 512B HS),
+         * emit a trailing ZLP so Linux cdc_acm / macOS / Windows delivers the message immediately. */
+        if ((n % mps) == 0u) {
+            usb_ep1_send(NULL, 0u);
+        }
         g_u.cdc_tx_len = 0;
     }
 }
@@ -1800,7 +1833,7 @@ void k10d_usb_poll(void *lua_state)
                 memcpy(g_u.cdc_line_coding, buf, 7u);
             }
             g_u.ep0_expect_out = 0;
-            usb_ep0_send(NULL, 0u); /* Status Stage ZLP */
+            usb_ep0_send(NULL, 0u, 0u); /* Status Stage ZLP */
             did_work = 1;
         }
 
@@ -1810,6 +1843,8 @@ void k10d_usb_poll(void *lua_state)
             uint8_t pkt[512];
             uint32_t n = USB_REG32(USB_EP2_CMD) & 0x7FFu;
             if (n > sizeof(pkt)) n = sizeof(pkt);
+            /* Real F_USB20HDC silicon W0C clear of EP2 PIO_IRQ (bit 16) before FIFO read */
+            USB_REG32(USB_EP2_STAT) = USB_EP2_STAT_SETMASK & ~0x00010000u;
             usb_fifo_read(USB_EP2_OUT_FIFO, pkt, n);
             USB_REG32(USB_EP2_STAT) = USB_EP2_STAT_SETMASK | USB_EP2_STAT_OUT_RDY; /* release EP2 OUT */
             g_u.configured = 1u;

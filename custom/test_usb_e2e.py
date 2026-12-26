@@ -193,6 +193,12 @@ def main():
         assert (vid, pid) == (0x0A17, 0x006E), f"Bad CDC VID/PID {vid:#x}/{pid:#x}"
         cfg = host.ctrl_in(0x80, 0x06, 0x0200, 0, 67)
         assert len(cfg) == 67 and cfg[1] == 0x02
+        # Wave 2 U1b: verify OTHER_SPEED_CONFIGURATION (0x07) returns opposite-speed Bulk MPS=64
+        osc = host.ctrl_in(0x80, 0x06, 0x0700, 0, 67)
+        assert len(osc) == 67 and osc[1] == 0x07, f"Bad OTHER_SPEED_CONFIGURATION: len={len(osc)} type={osc[1]:#x}"
+        ep1_mps = struct.unpack_from("<H", osc, 67 - 14 + 4)[0]
+        ep2_mps = struct.unpack_from("<H", osc, 67 - 7 + 4)[0]
+        assert (ep1_mps, ep2_mps) == (64, 64), f"Expected FS MPS (64,64) in OTHER_SPEED_CONFIG, got ({ep1_mps},{ep2_mps})"
         prod = host.ctrl_in(0x80, 0x06, 0x0302, 0x0409, 64)[2:].decode("utf-16le")
         host.ctrl_out(0x00, 0x05, 7, 0)       # SET_ADDRESS(7)
         host.ctrl_out(0x00, 0x09, 1, 0)       # SET_CONFIGURATION(1)
@@ -265,13 +271,21 @@ def main():
             ('local o1=cam.prime_deint(); local o2=cam.prime_b2y({wb=1,ba=2,gm=-1}); local o3,rl=cam.prime_jpeg_encode({w=1824,h=1216,quality=1}); local o4,p2,sz2=cam.prime_write_dcim_jpeg(rl,{iso=200,desc="LUA_ORCH"}); local lk=cam.set_file_protect(p2,true); local d1=cam.delete_file(p2); cam.set_file_protect(p2,false); local d2=cam.delete_file(p2); print("ORCH_OK", o1, o2, o3, o4, sz2>1000, lk, d1, d2)\n', "ORCH_OK\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\tfalse\ttrue"),
             ('local ms=cam.uptime_ms(); print("UP_OK", ms>=0)\n', "UP_OK\ttrue"),
             ('local ok,n=cam.dump_diag("C:\\\\DIAG.TXT"); local s=cam.read_sd_file("C:\\\\DIAG.TXT") or ""; local del=cam.delete_file("C:\\\\DIAG.TXT"); print("SLICE8_DIAG", ok, n>400, s:find("F_USB20HDC")~=nil, s:find("GPIO107")~=nil, s:find("SDHCI")~=nil, s:find("FR30_ICR")~=nil, s:find("STUB_HITS=3")~=nil, del)\n', "SLICE8_DIAG\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue"),
-            ('local u0=cam.mmio_read32(0x68000000); local p16=cam.mmio_read16(0x40100402); local p32=cam.mmio_read32(0x40040004); local deny=(cam.mmio_read32(0x680001c0)==nil and cam.mmio_read32(0x67000020)==nil and cam.mmio_read32(0x40000000)==nil and cam.mmio_read16(0x40000000)==nil); print("SLICE8_MMIO", u0~=nil, p16~=nil, p32~=nil, deny)\n', "SLICE8_MMIO\ttrue\ttrue\ttrue\ttrue"),
+            ('local a,b,c=cam.mmio_read32,cam.mmio_read16,cam.mmio_read8; local deny=(a(0x680001c0)==nil and a(0x680000f0)==nil and a(0x67000020)==nil and a(0x50000100)==nil and a(0x440)==nil and a(0x40040004)==nil and b(0x40000000)==nil); print("SLICE12_MMIO", a(0x68000000)~=nil, b(0x40100402)~=nil, b(0x67000030)~=nil, c(0x50000107)~=nil, c(0x460)~=nil, deny)\n', "SLICE12_MMIO\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue"),
             ('local st=cam.usb_stats(); print("SLICE9_TASKS", st.usb_tid>0, st.ui_tid>0, st.usb_tid~=st.ui_tid, st.ui_stage, cam.input_health().ctx_violations)\n', "SLICE9_TASKS\ttrue\ttrue\ttrue\trunning\t0"),
         ]:
             host.bulk_out(cmd.encode())
             resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
             print(f"  CDC> {cmd.strip()}  =>  {resp.splitlines()[0]}")
             assert expect in resp, f"Expected {expect!r} in {resp!r}"
+
+        # Wave 2 U1c: exact 512-byte CDC reply MUST be terminated by a trailing ZLP (0-byte packet)
+        host.bulk_out(b'=string.rep("A",510)\n')
+        p512 = host.bulk_in_pkt()
+        zlp = host.bulk_in_pkt()
+        assert len(p512) == 512 and p512 == b"A" * 510 + b"\r\n", f"Bad 512B CDC pkt: len={len(p512)}"
+        assert len(zlp) == 0, f"Expected trailing ZLP after 512B CDC pkt, got {len(zlp)} B"
+        print("  PASS: Exact-512B CDC Bulk IN trailing ZLP verified!")
 
         # Slice #9: Zero-Lua lock-free !diag served directly by the independent USB REALOS task
         host.bulk_out(b"!diag\n")

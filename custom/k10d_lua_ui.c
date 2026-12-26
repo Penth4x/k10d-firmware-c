@@ -3135,6 +3135,15 @@ static void diag_appendf(char *buf, size_t *pos, size_t cap, const char *fmt, ..
 /* Lock-free, read-only Day-1 hardware & task diagnostic snapshot callable from the
  * independent USB task (!diag) even if the UI task hung in display/RTC/Lua init.
  * Uses ZERO Lua, ZERO Companion/RTC mutexes, and avoids all FIFO data ports. */
+static uint32_t k10d_read_gpio_word8(uint32_t base) {
+    /* Stock accesses 0x50000100..0x5000010F strictly as 8-bit bytes (ldub); never 32-bit! */
+    uint32_t b0 = *(const volatile uint8_t *)(uintptr_t)(base + 0U);
+    uint32_t b1 = *(const volatile uint8_t *)(uintptr_t)(base + 1U);
+    uint32_t b2 = *(const volatile uint8_t *)(uintptr_t)(base + 2U);
+    uint32_t b3 = *(const volatile uint8_t *)(uintptr_t)(base + 3U);
+    return (b0 << 24) | (b1 << 16) | (b2 << 8) | b3;
+}
+
 size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
     if (!buf || cap == 0U) return 0U;
     size_t pos = 0U;
@@ -3178,12 +3187,11 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
 
     uint8_t gpio107 = *(const volatile uint8_t *)(uintptr_t)0x50000107U;
     diag_appendf(buf, &pos, cap,
-        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X 110=%08X GPIO107=0x%02X(TV=%d)\n",
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000100U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000104U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000108U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x5000010CU,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000110U,
+        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X GPIO107=0x%02X(TV=%d)\n",
+        (unsigned)k10d_read_gpio_word8(0x50000100U),
+        (unsigned)k10d_read_gpio_word8(0x50000104U),
+        (unsigned)k10d_read_gpio_word8(0x50000108U),
+        (unsigned)k10d_read_gpio_word8(0x5000010CU),
         (unsigned)gpio107, ((gpio107 & 0x20U) == 0U) ? 1 : 0);
 
     uint32_t urx = 0U, utx = 0U, umr = 0U, umw = 0U, ucd = 0U;
@@ -3191,7 +3199,7 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
     k10d_usb_mode_t um = k10d_usb_get_mode();
     diag_appendf(buf, &pos, cap,
         "F_USB20HDC: sw_mode=%s cfg=%d rx=%u tx=%u cdc=%u msc_r=%u msc_w=%u\n"
-        "  CONF=%08X MODE=%08X INTS=%08X EPINTEN=%08X EPINTS=%08X F0=%08X DMA400=%08X\n"
+        "  CONF=%08X MODE=%08X INTS=%08X EPINTEN=%08X EPINTS=%08X DMA400=%08X\n"
         "  EP0=%08X/%08X EP1=%08X/%08X EP2=%08X/%08X EP3=%08X/%08X\n",
         (um == K10D_USB_MODE_CDC) ? "cdc" : ((um == K10D_USB_MODE_MSC) ? "msc" : "off"),
         k10d_usb_is_configured(), (unsigned)urx, (unsigned)utx, (unsigned)ucd, (unsigned)umr, (unsigned)umw,
@@ -3200,7 +3208,6 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000008U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800000CU,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000010U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x680000F0U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000400U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000100U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000104U,
@@ -3212,15 +3219,15 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800011CU);
 
     diag_appendf(buf, &pos, cap,
-        "SDHCI: PRES=%08X HOST=%08X CLK=%08X INTST=%08X INTEN=%08X SIGEN=%08X\n"
+        "SDHCI: PRES=%08X HOST=%02X CLK=%04X INTST=%04X INTEN=%04X SIGEN=%04X\n"
         "LCD_PRIME: TIM04=%04X D00=%04X D02=%04X D04=%04X D06=%04X\n"
         "FR30_ICR:",
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000024U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000028U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6700002CU,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000030U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000034U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000038U,
+        (unsigned)*(const volatile uint8_t  *)(uintptr_t)0x67000028U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x6700002CU,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000030U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000034U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000038U,
         (unsigned)*(const volatile uint16_t *)(uintptr_t)0x40040004U,
         (unsigned)*(const volatile uint16_t *)(uintptr_t)0x40080000U,
         (unsigned)*(const volatile uint16_t *)(uintptr_t)0x40080002U,
@@ -3389,24 +3396,23 @@ static int l_cam_dump_diag(lua_State *L) {
         (unsigned)blvl, (unsigned)bnoload, (unsigned)bload, (unsigned)bkind,
         temp_c, (unsigned)rc_val, (unsigned)lens_id, (unsigned)mpin, (unsigned)sr_st);
 
-    /* Main-CPU GPIO (0x50000100..0x50000110) */
+    /* Main-CPU GPIO (0x50000100..0x5000010F — strictly 8-bit ldub reads per stock!) */
     uint8_t gpio107 = *(const volatile uint8_t *)(uintptr_t)0x50000107U;
     diag_appendf(buf, &pos, cap,
-        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X 110=%08X GPIO107=0x%02X(TV=%d)\n",
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000100U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000104U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000108U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x5000010CU,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x50000110U,
+        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X GPIO107=0x%02X(TV=%d)\n",
+        (unsigned)k10d_read_gpio_word8(0x50000100U),
+        (unsigned)k10d_read_gpio_word8(0x50000104U),
+        (unsigned)k10d_read_gpio_word8(0x50000108U),
+        (unsigned)k10d_read_gpio_word8(0x5000010CU),
         (unsigned)gpio107, ((gpio107 & 0x20U) == 0U) ? 1 : 0);
 
-    /* Fujitsu F_USB20HDC (0x68000000) — control/status/EPBUF only, NO FIFO reads! */
+    /* Fujitsu F_USB20HDC (0x68000000) — control/status/EPBUF only, NO FIFO or +0xF0 reads! */
     uint32_t urx = 0U, utx = 0U, umr = 0U, umw = 0U, ucd = 0U;
     k10d_usb_get_stats(&urx, &utx, &umr, &umw, &ucd);
     k10d_usb_mode_t um = k10d_usb_get_mode();
     diag_appendf(buf, &pos, cap,
         "F_USB20HDC: sw_mode=%s cfg=%d rx=%u tx=%u cdc=%u msc_r=%u msc_w=%u\n"
-        "  CONF=%08X MODE=%08X INTS=%08X EPINTEN=%08X EPINTS=%08X F0=%08X DMA400=%08X\n"
+        "  CONF=%08X MODE=%08X INTS=%08X EPINTEN=%08X EPINTS=%08X DMA400=%08X\n"
         "  EP0=%08X/%08X EP1=%08X/%08X EP2=%08X/%08X EP3=%08X/%08X\n"
         "  EPBUF=%08X,%08X,%08X,%08X,%08X\n",
         (um == K10D_USB_MODE_CDC) ? "cdc" : ((um == K10D_USB_MODE_MSC) ? "msc" : "off"),
@@ -3416,7 +3422,6 @@ static int l_cam_dump_diag(lua_State *L) {
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000008U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800000CU,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000010U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x680000F0U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000400U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000100U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000104U,
@@ -3432,17 +3437,17 @@ static int l_cam_dump_diag(lua_State *L) {
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800020CU,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000210U);
 
-    /* SDHCI (0x67000000) — skip +0x20 data port! */
+    /* SDHCI (0x67000000) — exact stock access widths (sdhc_regs.c), skip +0x20 data port! */
     diag_appendf(buf, &pos, cap,
-        "SDHCI: PRES=%08X HOST=%08X CLK=%08X INTST=%08X INTEN=%08X SIGEN=%08X CAP=%08X VER=%08X\n",
+        "SDHCI: PRES=%08X HOST=%02X CLK=%04X INTST=%04X INTEN=%04X SIGEN=%04X CAP=%08X VER=%04X\n",
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000024U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000028U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6700002CU,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000030U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000034U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000038U,
+        (unsigned)*(const volatile uint8_t  *)(uintptr_t)0x67000028U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x6700002CU,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000030U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000034U,
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000038U,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000040U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x670000FCU);
+        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x670000FEU);
 
     /* LCD Timing / Display / PRIME CCM */
     diag_appendf(buf, &pos, cap,
@@ -3702,9 +3707,34 @@ static int k10d_mmio_prime_allowed(uint32_t addr, uint32_t width) {
         (addr >= 0x401C0100U && end <= 0x401C0130U);
 }
 
+static int l_cam_mmio_read8(lua_State *L) {
+    uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
+    /* True 8-bit stock-verified peripheral bridges (FR30 INTC, GPIO PDR0..F, I2C status, JPEG core) */
+    int allowed =
+        (addr >= 0x00000440U && addr <= 0x0000046FU) ||
+        (addr >= 0x50000100U && addr <= 0x5000010FU) ||
+        (addr == 0x5C005000U) ||
+        (addr >= 0x40030000U && addr <= 0x4003001FU);
+    if (!allowed) {
+        lua_pushnil(L);
+        return 1;
+    }
+    uint8_t val = *(volatile uint8_t *)(uintptr_t)addr;
+    lua_pushinteger(L, (lua_Integer)val);
+    return 1;
+}
+
 static int l_cam_mmio_read16(lua_State *L) {
     uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
-    if ((addr & 1U) != 0U || !k10d_mmio_prime_allowed(addr, 2U)) {
+    if ((addr & 1U) != 0U) {
+        lua_pushnil(L);
+        return 1;
+    }
+    int allowed =
+        k10d_mmio_prime_allowed(addr, 2U) ||
+        (addr >= 0x6700002CU && addr <= 0x6700003EU) ||
+        (addr == 0x670000FCU || addr == 0x670000FEU);
+    if (!allowed) {
         lua_pushnil(L);
         return 1;
     }
@@ -3719,21 +3749,14 @@ static int l_cam_mmio_read32(lua_State *L) {
         lua_pushnil(L);
         return 1;
     }
-    /* Read-only MMIO allow-list limited to stock-polled status/config ranges
-     * (FIFO/data ports and uncharacterised PRIME sub-blocks excluded):
-     *   0x00000440..0x0000046C : FR30 INTC ICR00..ICR47
-     *   k10d_mmio_prime_allowed: stock-polled PRIME status/config sub-blocks
-     *   0x50000100..0x5000011C : Main-CPU GPIO ports & DDR
-     *   0x5C005000..0x5C00500C : I2C RTC master
-     *   0x67000000..0x670000FC : SDHCI (excluding +0x20 BUFFER_DATA_PORT)
-     *   0x68000000..0x68000404 : Fujitsu F_USB20HDC (excluding +0x180..+0x1FC FIFOs) */
+    /* Strictly 32-bit stock-verified peripheral bridges only (8-bit ICR/GPIO/I2C and
+     * 16-bit PRIME blocks MUST use mmio_read8 / mmio_read16 — never 32-bit!).
+     *   0x67000024, 0x67000040..0x67000048 : SDHCI 32-bit status/capability regs
+     *   0x68000000..0x68000404             : Fujitsu F_USB20HDC (excl. FIFOs & +0xF0) */
     int allowed =
-        (addr >= 0x00000440U && addr <= 0x0000046CU) ||
-        k10d_mmio_prime_allowed(addr, 4U) ||
-        (addr >= 0x50000100U && addr <= 0x5000011CU) ||
-        (addr >= 0x5C005000U && addr <= 0x5C00500CU) ||
-        (addr >= 0x67000000U && addr <= 0x670000FCU && addr != 0x67000020U) ||
-        (addr >= 0x68000000U && addr <= 0x68000404U && (addr < 0x68000180U || addr >= 0x68000200U));
+        (addr == 0x67000024U || (addr >= 0x67000040U && addr <= 0x67000048U)) ||
+        (addr >= 0x68000000U && addr <= 0x68000404U &&
+         addr != 0x680000F0U && (addr < 0x68000180U || addr >= 0x68000200U));
     if (!allowed) {
         lua_pushnil(L);
         return 1;
@@ -4104,6 +4127,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"sr_info",           l_cam_sr_info},
     {"ev_code_to_tenths", l_cam_ev_code_to_tenths},
     {"ev_index_to_code",  l_cam_ev_index_to_code},
+    {"mmio_read8",        l_cam_mmio_read8},
     {"mmio_read16",       l_cam_mmio_read16},
     {"mmio_read32",       l_cam_mmio_read32},
     {"prime_set_ccm",     l_cam_prime_set_ccm},

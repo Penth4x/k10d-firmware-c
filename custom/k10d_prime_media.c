@@ -1363,6 +1363,7 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
     mmio_wr16(0x40030f20U, 0x0000U);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr16(0x40030ff6U, 0xe000U);
     mmio_wr8(0x4003000eU, 0x00U);
     mmio_wr16(0x40030f04U, 640U);
     mmio_wr16(0x40030f06U, 480U);
@@ -1389,6 +1390,7 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
 
     int ok = wait_u16_mask(0x40030402U, 0x0080U, 600U);
     mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr16(0x40030ff6U, 0xe000U);
     mmio_wr8(0x4003000fU, 0x00U);
     prime_jpeg_teardown();
     mmio_wr8(K10D_ICR_JPEG, sv_jpg);
