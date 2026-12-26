@@ -753,24 +753,10 @@ uint32_t k10d_stripped_stub_get_stats(uint32_t callers_out[8]) {
 }
 
 void k10d_libc_shim_init(void) {
-    /* Preserve any pre-init _k10d_stripped_stub hits (e.g. boot static constructors @ 0x100080c2)
-     * across custom SDRAM .bss zeroing. */
-    k10d_stub_log_t saved_stub;
-    saved_stub.magic = g_stub_log.magic;
-    saved_stub.hits  = g_stub_log.hits;
-    for (int i = 0; i < 8; i++) saved_stub.callers[i] = g_stub_log.callers[i];
-
-    /* Zero custom SDRAM .bss segment before any LVGL/Lua static globals are read */
-    uint8_t *p = __custom_bss_start;
-    while (p < __custom_bss_end) {
-        *p++ = 0;
-    }
-
-    if (saved_stub.magic == K10D_STUB_LOG_MAGIC) {
-        g_stub_log.magic = K10D_STUB_LOG_MAGIC;
-        g_stub_log.hits  = saved_stub.hits;
-        for (int i = 0; i < 8; i++) g_stub_log.callers[i] = saved_stub.callers[i];
-    } else {
+    /* Wave 4 W4-1: ___custom_bss_start..___custom_bss_end is now zeroed at cold boot
+     * inside _k10d_custom_early_bss_zero_and_enter (before static constructors @ 0x100080c2),
+     * so g_stub_log and all custom .bss globals are already clean with zero uninitialized reads. */
+    if (g_stub_log.magic != K10D_STUB_LOG_MAGIC) {
         g_stub_log.magic = K10D_STUB_LOG_MAGIC;
         g_stub_log.hits  = 0U;
     }
@@ -786,6 +772,9 @@ void *malloc(size_t n) {
     if (!hdr) return NULL;
     hdr[0] = (uint32_t)n;
     hdr[1] = 0x4B313044u; /* 'K10D' */
+    /* Wave 4 W4-7: Zero-initialize all custom Lua/LVGL/C heap allocations so cold-boot
+     * SDRAM garbage can never leak through partial-struct copies or realloc() growth. */
+    memset((void *)(hdr + 2), 0, n);
     g_heap_allocs++;
     g_heap_cur_bytes += (uint32_t)n;
     if (g_heap_cur_bytes > g_heap_peak_bytes) {

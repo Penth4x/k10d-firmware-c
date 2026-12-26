@@ -247,8 +247,26 @@ def main():
         o_out = OUT / "genobj" / asm.with_suffix(".o").name
         o_out.parent.mkdir(parents=True, exist_ok=True)
         gen_objs.append(o_out)
-        if not (o_out.exists() and o_out.stat().st_mtime >= asm.stat().st_mtime):
-            subprocess.check_call(["python3", "scripts/fasm2gas.py", str(asm), str(s_out)], cwd=str(REPO))
+        # Wave 4 W4-1: Redirect initialize_rtos_kernel's tail-jump through our early
+        # ___custom_bss zeroing trampoline (keeps 0x10008000 byte-identical 152 B and
+        # leaves cpu/gen/initialize_rtos_kernel.asm untouched on master!).
+        if asm.name == "initialize_rtos_kernel.asm":
+            patched_asm = OUT / "genobj" / "custom_initialize_rtos_kernel.asm"
+            txt = asm.read_text()
+            assert "#_initialize_rtos_kernel_state_1000ea00" in txt
+            patched_txt = txt.replace(
+                "#_initialize_rtos_kernel_state_1000ea00",
+                "#_k10d_custom_early_bss_zero_and_enter",
+            )
+            if not patched_asm.exists() or patched_asm.read_text() != patched_txt:
+                patched_asm.write_text(patched_txt)
+                if o_out.exists():
+                    o_out.unlink()
+            src_asm = patched_asm
+        else:
+            src_asm = asm
+        if not (o_out.exists() and o_out.stat().st_mtime >= src_asm.stat().st_mtime):
+            subprocess.check_call(["python3", "scripts/fasm2gas.py", str(src_asm), str(s_out)], cwd=str(REPO))
             subprocess.check_call([AS, "-o", str(o_out), str(s_out)], cwd=str(REPO))
 
     # Build defined + undefined symbol sets from all compiled objects (fast batch nm)
@@ -434,11 +452,11 @@ def main():
     )
     ip_txt = ip_txt.replace(
         ".bss (NOLOAD) : { ",
-        ".bss (NOLOAD) : { ___custom_bss_start = .; ",
+        ".bss (NOLOAD) : { . = ALIGN(4); ___custom_bss_start = .; ",
     )
     ip_txt = ip_txt.replace(
         "*(COMMON) } > KERNEL_RAM",
-        "*(COMMON) ___custom_bss_end = .; } > KERNEL_RAM",
+        "*(COMMON) . = ALIGN(4); ___custom_bss_end = .; } > KERNEL_RAM",
     )
     inplace_lk.write_text(ip_txt)
 

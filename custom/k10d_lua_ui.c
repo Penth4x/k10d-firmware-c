@@ -506,6 +506,15 @@ static int sd_is_write_protected(void *sd_fs) {
 static void ensure_sd_mounted(void *sd_fs) {
     if (!sd_fs) return;
     char drv[2] = { 'C', '\0' };
+    /* Wave 4 W4-3: While USB MSC owns raw SD block I/O, keep SDFS unmounted so host
+     * MSC writes and camera FAT cache can never collide and corrupt the SD filesystem. */
+    if (k10d_usb_get_mode() == K10D_USB_MODE_MSC) {
+        if (g_sd_mount_tried == 2U) {
+            (void)sdfs_locked_unmount(sd_fs, drv);
+        }
+        g_sd_mount_tried = 0U;
+        return;
+    }
     /* Note: sdfs_locked_is_mounted() queries media_drv card-detect (present in slot),
      * not whether FATFS has mounted C: yet. Unmount cleanly when card leaves slot so
      * hot-swapped cards never see stale FAT cache, and retry mount (500ms cooldown). */
@@ -3096,8 +3105,11 @@ static int l_cam_backup_per_unit(lua_State *L) {
         return 2;
     }
     set_sd_activity_led(1);
-    uint32_t c_pu1 = 0U, c_pu2 = 0U, c_nv = 0U, c_boot = 0U;
+    /* Wave 4 W4-5: Back up ALL THREE per-unit factory calibration blocks (cal0 @ 0x10006000,
+     * cal1 @ 0x100e0000, cal2 @ 0x107e0000) + NV settings + boot block with CRC32 readback. */
+    uint32_t c_pu1 = 0U, c_cal1 = 0U, c_pu2 = 0U, c_nv = 0U, c_boot = 0U;
     int ok = k10d_backup_nor_region(sd_fs, "C:\\PER_UNIT.BIN", 0x10006000U, 0x2000U, bounce, &c_pu1) &&
+             k10d_backup_nor_region(sd_fs, "C:\\PER_UNI1.BIN", 0x100e0000U, 0x10000U, bounce, &c_cal1) &&
              k10d_backup_nor_region(sd_fs, "C:\\PER_UNI2.BIN", 0x107e0000U, 0x10000U, bounce, &c_pu2) &&
              k10d_backup_nor_region(sd_fs, "C:\\NV_SAVE.BIN",  0x10004000U, 0x2000U, bounce, &c_nv) &&
              k10d_backup_nor_region(sd_fs, "C:\\BOOTBLK.BIN",  0x100f0000U, 0x10000U, bounce, &c_boot);
@@ -3111,9 +3123,10 @@ static int l_cam_backup_per_unit(lua_State *L) {
     }
     lua_pushboolean(L, 1);
     lua_newtable(L);
-    lua_pushinteger(L, (lua_Integer)(0x2000U + 0x10000U + 0x2000U + 0x10000U)); lua_setfield(L, -2, "total_bytes");
+    lua_pushinteger(L, (lua_Integer)(0x2000U + 0x10000U + 0x10000U + 0x2000U + 0x10000U)); lua_setfield(L, -2, "total_bytes");
     lua_pushboolean(L, 1);                   lua_setfield(L, -2, "verified");
     lua_pushinteger(L, (lua_Integer)c_pu1);  lua_setfield(L, -2, "crc_pu1");
+    lua_pushinteger(L, (lua_Integer)c_cal1); lua_setfield(L, -2, "crc_cal1");
     lua_pushinteger(L, (lua_Integer)c_pu2);  lua_setfield(L, -2, "crc_pu2");
     lua_pushinteger(L, (lua_Integer)c_nv);   lua_setfield(L, -2, "crc_nv");
     lua_pushinteger(L, (lua_Integer)c_boot); lua_setfield(L, -2, "crc_boot");
@@ -3437,17 +3450,17 @@ static int l_cam_dump_diag(lua_State *L) {
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x6800020CU,
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x68000210U);
 
-    /* SDHCI (0x67000000) — exact stock access widths (sdhc_regs.c), skip +0x20 data port! */
+    /* SDHCI (0x67000000) — exact stock-verified registers & access widths (sdhc_regs.c),
+     * skipping +0x20 data port and unproved +0xFE (Wave 4 W4-2). */
     diag_appendf(buf, &pos, cap,
-        "SDHCI: PRES=%08X HOST=%02X CLK=%04X INTST=%04X INTEN=%04X SIGEN=%04X CAP=%08X VER=%04X\n",
+        "SDHCI: PRES=%08X HOST=%02X CLK=%04X INTST=%04X INTEN=%04X SIGEN=%04X CAP=%08X\n",
         (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000024U,
         (unsigned)*(const volatile uint8_t  *)(uintptr_t)0x67000028U,
         (unsigned)*(const volatile uint16_t *)(uintptr_t)0x6700002CU,
         (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000030U,
         (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000034U,
         (unsigned)*(const volatile uint16_t *)(uintptr_t)0x67000038U,
-        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000040U,
-        (unsigned)*(const volatile uint16_t *)(uintptr_t)0x670000FEU);
+        (unsigned)*(const volatile uint32_t *)(uintptr_t)0x67000040U);
 
     /* LCD Timing / Display / PRIME CCM */
     diag_appendf(buf, &pos, cap,
@@ -3869,6 +3882,14 @@ static int l_cam_power_off(lua_State *L) {
     }
 
     g_ui_boot_stage = K10D_UI_STAGE_POWER_OFF;
+    /* Wave 4 W4-6: Unmount SDFS cleanly before cutting power so FAT cache is flushed. */
+    {
+        void *sd_fs = get_sdfs();
+        if (sd_fs && g_sd_mount_tried == 2U) {
+            (void)sdfs_locked_unmount(sd_fs, "C");
+            g_sd_mount_tried = 0U;
+        }
+    }
     k10d_usb_set_mode(K10D_USB_MODE_OFF);
     k10d_lvgl_display_shutdown();
 
@@ -4056,9 +4077,21 @@ static int l_ui_render(lua_State *L) {
 static int l_cam_usb_mode(lua_State *L) {
     if (lua_gettop(L) >= 1 && lua_isstring(L, 1)) {
         const char *m = lua_tostring(L, 1);
-        if (strcmp(m, "msc") == 0) k10d_usb_set_mode(K10D_USB_MODE_MSC);
-        else if (strcmp(m, "cdc") == 0) k10d_usb_set_mode(K10D_USB_MODE_CDC);
-        else if (strcmp(m, "off") == 0) k10d_usb_set_mode(K10D_USB_MODE_OFF);
+        if (strcmp(m, "msc") == 0) {
+            /* Wave 4 W4-3: Unmount SDFS BEFORE handing raw SD block I/O to USB MSC. */
+            void *sd_fs = get_sdfs();
+            if (sd_fs && g_sd_mount_tried == 2U) {
+                (void)sdfs_locked_unmount(sd_fs, "C");
+                g_sd_mount_tried = 0U;
+            }
+            k10d_usb_set_mode(K10D_USB_MODE_MSC);
+        } else if (strcmp(m, "cdc") == 0) {
+            k10d_usb_set_mode(K10D_USB_MODE_CDC);
+            g_sd_mount_tried = 0U; /* force fresh FAT remount after any host MSC writes */
+        } else if (strcmp(m, "off") == 0) {
+            k10d_usb_set_mode(K10D_USB_MODE_OFF);
+            g_sd_mount_tried = 0U;
+        }
     }
     k10d_usb_mode_t cur = k10d_usb_get_mode();
     lua_pushstring(L, cur == K10D_USB_MODE_MSC ? "msc" :
@@ -4087,6 +4120,21 @@ static int l_cam_usb_stats(lua_State *L) {
     return 1;
 }
 
+void k10d_sdfs_unmount_from_ui(void) {
+    void *sd_fs = get_sdfs();
+    if (sd_fs && g_sd_mount_tried == 2U) {
+        (void)sdfs_locked_unmount(sd_fs, "C");
+        g_sd_mount_tried = 0U;
+    }
+}
+
+static int l_cam_sd_unmount(lua_State *L) {
+    int was = (g_sd_mount_tried == 2U) ? 1 : 0;
+    k10d_sdfs_unmount_from_ui();
+    lua_pushboolean(L, was);
+    return 1;
+}
+
 static int l_cam_usb_cdc_write(lua_State *L) {
     size_t len = 0;
     const char *s = luaL_checklstring(L, 1, &len);
@@ -4105,6 +4153,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"sync_companion",    l_cam_sync_companion},
     {"set_iso",           l_cam_set_iso},
     {"format_sd",         l_cam_format_sd},
+    {"sd_unmount",        l_cam_sd_unmount},
     {"delete_file",       l_cam_delete_file},
     {"set_file_protect",  l_cam_set_file_protect},
     {"get_file_attr",     l_cam_get_file_attr},

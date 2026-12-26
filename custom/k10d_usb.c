@@ -36,6 +36,7 @@ extern int      __trap_check_task_state_transition(int task_id, uint32_t exinf);
 extern int      k10d_ui_get_tid(void);
 extern int      k10d_ui_is_running(void);
 extern const char *k10d_ui_stage_name(void);
+extern void     k10d_sdfs_unmount_from_ui(void);
 extern size_t   k10d_format_lockfree_diag(char *buf, size_t cap);
 
 /* K10D cleaned hardware services */
@@ -261,8 +262,9 @@ typedef enum {
 } usb_rpc_state_t;
 
 typedef enum {
-    USB_RPC_KIND_LINE = 1,
-    USB_RPC_KIND_PUT  = 2,
+    USB_RPC_KIND_LINE       = 1,
+    USB_RPC_KIND_PUT        = 2,
+    USB_RPC_KIND_SD_UNMOUNT = 3,
 } usb_rpc_kind_t;
 
 static struct {
@@ -1465,7 +1467,7 @@ static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
     __trap_call_kernel_service_at_0x1000d3e8();
 
     if (got_done) {
-        if (rlen > 0u) {
+        if (rlen > 0u && kind != USB_RPC_KIND_SD_UNMOUNT) {
             k10d_usb_cdc_write(g_rpc.reply, rlen);
         }
         __trap_call_kernel_service_at_0x1000d3ce();
@@ -1473,15 +1475,19 @@ static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
         g_rpc.state = USB_RPC_IDLE;
         __trap_call_kernel_service_at_0x1000d3e8();
         if (free_put) free(free_put);
-        cdc_flush_tx();
+        if (kind != USB_RPC_KIND_SD_UNMOUNT) {
+            cdc_flush_tx();
+        }
     } else {
         if (free_put) free(free_put);
-        char msg[144];
-        int n = snprintf(msg, sizeof(msg),
-                         "ERR: UI task unresponsive (stage=%s) -- !info, !diag, !mode msc work\r\n",
-                         k10d_ui_stage_name());
-        if (n > 0) k10d_usb_cdc_write(msg, (size_t)n);
-        cdc_flush_tx();
+        if (kind != USB_RPC_KIND_SD_UNMOUNT) {
+            char msg[144];
+            int n = snprintf(msg, sizeof(msg),
+                             "ERR: UI task unresponsive (stage=%s) -- !info, !diag, !mode msc work\r\n",
+                             k10d_ui_stage_name());
+            if (n > 0) k10d_usb_cdc_write(msg, (size_t)n);
+            cdc_flush_tx();
+        }
     }
 }
 
@@ -1500,6 +1506,8 @@ void k10d_usb_service_ui_rpc(void *lua_state)
         cdc_exec_lua_line_on_ui(L, g_rpc.line);
     } else if (g_rpc.kind == USB_RPC_KIND_PUT) {
         cdc_finish_put_on_ui(L, g_rpc.put_path, g_rpc.put_buf, g_rpc.put_total);
+    } else if (g_rpc.kind == USB_RPC_KIND_SD_UNMOUNT) {
+        k10d_sdfs_unmount_from_ui();
     }
 
     __trap_call_kernel_service_at_0x1000d3ce();
@@ -1592,6 +1600,10 @@ static void cdc_exec_line(lua_State *L, const char *line)
         return;
     }
     if (strcmp(line, "!mode msc") == 0) {
+        /* Wave 4 W4-3: Silently unmount SDFS on UI task BEFORE handing raw SD block I/O to USB MSC! */
+        if (g_usb_tid > 0 && k10d_ui_is_running()) {
+            usb_dispatch_ui_rpc(USB_RPC_KIND_SD_UNMOUNT, NULL, NULL, NULL, 0u);
+        }
         k10d_usb_cdc_write("OK: switching USB to MSC\r\n", 26u);
         cdc_flush_tx();
         g_u.cdc_pending_mode_switch = 1u;
