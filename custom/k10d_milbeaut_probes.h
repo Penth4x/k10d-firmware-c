@@ -16,5 +16,6 @@
 int k10d_probe_400a(char *out_buf, size_t out_cap);
 int k10d_probe_rescon(char *out_buf, size_t out_cap);
 int k10d_probe_b2y(char *out_buf, size_t out_cap);
+int k10d_bench_prime(char *out_buf, size_t out_cap);
 
 #endif /* K10D_MILBEAUT_PROBES_H */

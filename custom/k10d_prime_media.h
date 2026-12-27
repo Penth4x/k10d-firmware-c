@@ -114,6 +114,12 @@ void k10d_layer_a_compute_luma_hist(uint8_t hist16[16]);
 void k10d_layer_a_snapshot_orig(void);
 void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y);
 
+/* Slice #50: Fast (~15 ms) direct downsample of the already-developed planar 4:2:2
+ * SDRAM capture buffer (K10D_CAP_Y/CB/CR) straight into Layer A (640x480 YCbCr420),
+ * bypassing the 1.2s full-resolution JPEG decode round-trip on Instant Review. */
+int k10d_prime_blit_cap_ycbcr_to_layer_a(void);
+uint32_t k10d_prime_get_arena_base(void);
+
 /* Clear Layer A to dark matte and hardware-decode a JPEG into a (dx,dy,dw,dh) thumbnail on Layer A. */
 void k10d_layer_a_clear_dark(void);
 int  k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,

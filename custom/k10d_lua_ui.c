@@ -1815,6 +1815,12 @@ static int l_cam_raw_exif(lua_State *L) {
 }
 
 static int l_cam_prime_decode_last_layer_a(lua_State *L) {
+    /* Slice #50: Fast (~15 ms) direct blit from warm SDRAM YCbCr 4:2:2 capture buffer,
+     * skipping the 1.2 s full-res JPEG decode round-trip on Instant Review! */
+    if (k10d_prime_blit_cap_ycbcr_to_layer_a()) {
+        lua_pushboolean(L, 1);
+        return 1;
+    }
     uint32_t jpg_len = 0;
     const uint8_t *jpg = k10d_prime_get_last_final_jpeg(&jpg_len);
     if (!jpg || jpg_len == 0U) { lua_pushboolean(L, 0); return 1; }
@@ -4392,6 +4398,14 @@ static int l_cam_probe_b2y(lua_State *L) {
     return 2;
 }
 
+static int l_cam_bench_prime(lua_State *L) {
+    char buf[512];
+    int ok = k10d_bench_prime(buf, sizeof(buf));
+    lua_pushboolean(L, ok);
+    lua_pushstring(L, buf);
+    return 2;
+}
+
 static int l_cam_telemetry(lua_State *L) {
     lua_newtable(L);
     void *st = get_status_channel();
@@ -5152,6 +5166,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"probe_400a",        l_cam_probe_400a},
     {"probe_rescon",      l_cam_probe_rescon},
     {"probe_b2y",         l_cam_probe_b2y},
+    {"bench_prime",       l_cam_bench_prime},
     {"boot_status",       l_cam_boot_status},
     {"boot_unlock",       l_cam_boot_unlock},
     {"boot_relock",       l_cam_boot_relock},

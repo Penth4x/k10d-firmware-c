@@ -305,12 +305,13 @@ static uint32_t ccd_observer_on_event(void *self, uint32_t event_id, uint32_t ar
     case 0xd00002U: /* Request capture seq_ctx descriptor with CCD SDRAM destination */
         if (g_ccd_buf_raw == 0U) return 0U;
         return ccd_prepare_seq_ctx();
-    case 0xd00006U: /* 2-field Sony ICX493AQA CCD DMA readout COMPLETE! */
+    case 0xd00005U: /* ALL 4 CCD DMA ch0..3 (Field 0 a6=1 + Field 1 a7=1) COMPLETE in SDRAM! */
         g_shoot.ccd_frame_seq++;
         g_shoot.ccd_busy = 0U;
         return 0U;
-    case 0xd0000cU: /* Post-readout cleanup complete */
-        g_shoot.ccd_busy = 0U;
+    case 0xd00006U: /* Field-1 VSYNC / release_capture_resources (Field-1 DMA still in flight!) */
+        return 0U;
+    case 0xd0000cU: /* Post-readout CPUCOM cleanup complete (Field-1 DMA may still be finishing) */
         return 0U;
     case 0xd0000bU: /* Suspended / aborted mid-capture */
         g_shoot.ccd_busy = 0U;

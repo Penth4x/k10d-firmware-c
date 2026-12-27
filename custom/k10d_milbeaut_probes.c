@@ -16,6 +16,8 @@
 extern void    *get_system_heap(void);
 extern uint32_t mempool_get_block(void *heap, void *size, int pool_idx);
 extern int      k10d_sdfs_write_buf(const char *path, const void *buf, uint32_t len);
+extern uint32_t k10d_prime_get_arena_base(void);
+extern uint32_t k10d_uptime_ms_low(void);
 
 /* FR30 ICR addresses (priority 0x1f = masked) */
 #define K10D_ICR_DCT     0x00000455U /* vec 37: 0x400A0000 */
@@ -530,4 +532,163 @@ int k10d_probe_b2y(char *out_buf, size_t out_cap) {
              rd16(0x40100560U), rd16(0x40100562U), rd16(0x40100568U), rd16(0x40100570U),
              rd16(0x40100b02U), rd16(0x40100b04U), rd16(0x40100b06U));
     return 1;
+}
+
+/* =========================================================================
+ * BENCHMARK 4 (Slice #50): Full 10.04 MP Real-Silicon Timing for:
+ *   1. 0x400A0000 Mode-3 8x8 2D-DCT (1x 3872x2592 single-shot + 4x 3872x648)
+ *   2. 0x40020000 RESCON0 single-unit (4x 3872x648 4-plane LUT(M*x) = 10.04 MP)
+ *   3. 0x40020000 + 0x400F0000 Dual-RESCON parallel (2x2 strips = 10.04 MP)
+ * Reuses existing Pool-1 PRIME media arena (zero extra alloc, strictly non-destructive to NOR/SD).
+ * ========================================================================= */
+static int dct_wait_long(uint32_t max_polls, uint32_t *polls_out) {
+    uint32_t p = 0U;
+    for (p = 1U; p <= max_polls; p++) {
+        if ((rd16(0x400a0032U) & 0x8000U) != 0U) break;
+        if ((p & 4095U) == 0U && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+    }
+    wr16(0x400a0000U, 0x0000U);
+    wr16(0x400a0032U, 0x8000U);
+    wr16(0x400a0030U, 0x0000U);
+    if (polls_out) *polls_out = p;
+    return p <= max_polls;
+}
+
+static int rescon_wait_long(uint32_t rc, uint32_t max_polls) {
+    uint32_t p = 0U;
+    for (p = 1U; p <= max_polls; p++) {
+        if ((rd16(rc + 0x1ffeU) & 0x8000U) != 0U || (rd16(rc + 0x000eU) & 0x0008U) != 0U) break;
+        if ((p & 4095U) == 0U && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+    }
+    wr16(rc + 0x1ffcU, 0x0000U);
+    wr16(rc + 0x0010U, 0x0000U);
+    wr16(rc + 0x1000U, rd16(rc + 0x1000U) & 0x007fU);
+    wr16(rc + 0x0000U, rd16(rc + 0x0000U) & 0x00e7U);
+    wr16(rc + 0x1ffeU, 0x8000U);
+    wr16(rc + 0x000eU, 0x0008U);
+    return p <= max_polls;
+}
+
+int k10d_bench_prime(char *out_buf, size_t out_cap) {
+    uint32_t arena = k10d_prime_get_arena_base();
+    if (!arena) {
+        snprintf(out_buf, out_cap, "ERR: PRIME arena alloc failed");
+        return 0;
+    }
+    /* Non-overlapping 10.04 MB regions inside 60.75 MB arena:
+     *   bufA = arena + 0x0000000 (16 MB RAW region)
+     *   bufB = arena + 0x1000000 (20 MB Y+Cb+Cr region) */
+    uint32_t bufA = arena;
+    uint32_t bufB = arena + 0x1000000U;
+    const uint16_t W = 3872U, H_FULL = 2592U, H_STRIP = 648U;
+    const uint32_t PLANE_STRIP = (uint32_t)W * (uint32_t)H_STRIP; /* 2,509,056 B (~2.39 MB) */
+
+    /* ---- 1. 0x400A0000 Mode-3 8x8 DCT (3872x2592 single-shot + 4x 3872x648) ---- */
+    uint8_t sv_dct = rd8(K10D_ICR_DCT);
+    wr8(K10D_ICR_DCT, 0x1fU);
+    for (int i = 0; i < 64; i++) {
+        wr16(0x400a0100U + (uint32_t)i * 2U, 0x100U);
+        wr16(0x400a0200U + (uint32_t)i * 2U, 0x000U);
+    }
+    for (int i = 0; i < 17; i++) wr16(0x400a0180U + (uint32_t)i * 2U, 0x000U);
+
+    uint32_t t0 = k10d_uptime_ms_low();
+    wr16(0x400a0000U, 0x0000U);
+    wr16(0x400a0030U, 0x0000U);
+    wr16(0x400a0032U, 0x8000U);
+    wr16(0x400a0002U, W & 0x1ff0U);
+    wr16(0x400a0004U, W & 0x1ff8U);
+    wr16(0x400a0006U, H_FULL & 0x0ff8U);
+    wr32(0x400a0008U, bufA & 0x3ffffff0U);
+    wr16(0x400a0012U, W & 0x1ff0U);
+    wr32(0x400a0018U, bufB & 0x3ffffff0U);
+    wr16(0x400a0020U, 0x8000U);
+    wr16(0x400a0030U, 0x8000U);
+    wr16(0x400a0000U, 0x4000U);
+    int ok_dct1 = dct_wait_long(2000000U, NULL);
+    uint32_t dt_dct1 = k10d_uptime_ms_low() - t0;
+
+    t0 = k10d_uptime_ms_low();
+    int ok_dct4 = 1;
+    for (uint32_t s = 0U; s < 4U; s++) {
+        uint32_t off = s * PLANE_STRIP;
+        wr16(0x400a0000U, 0x0000U);
+        wr16(0x400a0030U, 0x0000U);
+        wr16(0x400a0032U, 0x8000U);
+        wr16(0x400a0002U, W & 0x1ff0U);
+        wr16(0x400a0004U, W & 0x1ff8U);
+        wr16(0x400a0006U, H_STRIP & 0x0ff8U);
+        wr32(0x400a0008U, (bufA + off) & 0x3ffffff0U);
+        wr16(0x400a0012U, W & 0x1ff0U);
+        wr32(0x400a0018U, (bufB + off) & 0x3ffffff0U);
+        wr16(0x400a0020U, 0x8000U);
+        wr16(0x400a0030U, 0x8000U);
+        wr16(0x400a0000U, 0x4000U);
+        if (!dct_wait_long(1000000U, NULL)) { ok_dct4 = 0; break; }
+    }
+    uint32_t dt_dct4 = k10d_uptime_ms_low() - t0;
+    wr8(K10D_ICR_DCT, sv_dct);
+
+    /* ---- 2. RESCON0 single (4x 3872x648 4-plane) & Dual RESCON0+1 parallel ---- */
+    uint8_t sv0 = rd8(K10D_ICR_RC0), sv1 = rd8(K10D_ICR_RC1);
+    wr8(K10D_ICR_RC0, 0x1fU);
+    wr8(K10D_ICR_RC1, 0x1fU);
+    const uint32_t RC0 = 0x40020000U, RC1 = 0x400f0000U;
+
+    uint8_t lut_id[256];
+    for (int i = 0; i < 256; i++) lut_id[i] = (uint8_t)i;
+    static const uint16_t mat_id[16] = {
+        0x100U, 0U, 0U, 0U,  0U, 0x100U, 0U, 0U,
+        0U, 0U, 0x100U, 0U,  0U, 0U, 0U, 0x100U
+    };
+    const uint32_t PSTR = (PLANE_STRIP + 255U) & ~255U; /* 2,509,056 aligned */
+    uint32_t in0[4]  = { bufA + 0U * PSTR, bufA + 1U * PSTR, bufA + 2U * PSTR, bufA + 3U * PSTR };
+    uint32_t out0[4] = { bufB + 0U * PSTR, bufB + 1U * PSTR, bufB + 2U * PSTR, bufB + 3U * PSTR };
+    uint32_t out1[4] = { bufB + 4U * PSTR, bufB + 5U * PSTR, bufB + 6U * PSTR, bufB + 7U * PSTR };
+
+    rescon_load_luts(RC0, lut_id, lut_id, lut_id, lut_id);
+    rescon_load_mat16(RC0, mat_id);
+    rescon_load_luts(RC1, lut_id, lut_id, lut_id, lut_id);
+    rescon_load_mat16(RC1, mat_id);
+
+    t0 = k10d_uptime_ms_low();
+    int ok_rc1 = 1;
+    for (uint32_t s = 0U; s < 4U; s++) {
+        rescon_program_rect(RC0, W, H_STRIP, in0, out0, 0x006cU, 0x0007U, 0x4567U);
+        rescon_start(RC0, 0U);
+        if (!rescon_wait_long(RC0, 2000000U)) { ok_rc1 = 0; break; }
+    }
+    uint32_t dt_rc1 = k10d_uptime_ms_low() - t0;
+
+    t0 = k10d_uptime_ms_low();
+    int ok_rc2 = 1;
+    for (uint32_t s = 0U; s < 2U; s++) {
+        rescon_program_rect(RC0, W, H_STRIP, in0, out0, 0x006cU, 0x0007U, 0x4567U);
+        rescon_program_rect(RC1, W, H_STRIP, in0, out1, 0x006cU, 0x0007U, 0x4567U);
+        rescon_start(RC0, 0U);
+        rescon_start(RC1, 0U);
+        int a = rescon_wait_long(RC0, 2000000U);
+        int b = rescon_wait_long(RC1, 2000000U);
+        if (!a || !b) { ok_rc2 = 0; break; }
+    }
+    uint32_t dt_rc2 = k10d_uptime_ms_low() - t0;
+
+    wr8(K10D_ICR_RC0, sv0);
+    wr8(K10D_ICR_RC1, sv1);
+
+    snprintf(out_buf, out_cap,
+             "=== 10.04 MP PRIME HW BENCHMARK (3872x2592) ===\n"
+             "DCT_400A_1SHOT: ok=%d ms=%lu\n"
+             "DCT_400A_4STRIP: ok=%d ms=%lu\n"
+             "RESCON0_10MP_4P: ok=%d ms=%lu\n"
+             "RESCON_DUAL_10MP_4P: ok=%d ms=%lu",
+             ok_dct1, (unsigned long)dt_dct1,
+             ok_dct4, (unsigned long)dt_dct4,
+             ok_rc1, (unsigned long)dt_rc1,
+             ok_rc2, (unsigned long)dt_rc2);
+    return (ok_dct1 || ok_rc1) ? 1 : 0;
 }
