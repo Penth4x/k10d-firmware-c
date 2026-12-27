@@ -97,6 +97,8 @@ class QemuUsbCdcTransport:
     def write(self, data: bytes):
         for off in range(0, len(data), 512):
             self._send_msg(MSG_BULK_OUT, 2, data[off:off + 512])
+            if len(data) > 1024 and ((off >> 9) & 1) == 1:
+                time.sleep(0.004)
 
     def read_chunk(self) -> bytes:
         return self._recv_expect(MSG_BULK_IN)
@@ -269,6 +271,25 @@ def cmd_upload(tr, local_path: str, sd_path: str, reload_ui: bool):
     return 0
 
 
+def cmd_sync_recipes(tr, local_dir: str):
+    import glob
+    files = sorted(glob.glob(os.path.join(local_dir, "*.K10")) + glob.glob(os.path.join(local_dir, "*.k10")))
+    if not files:
+        print(f"ERR: no *.K10 files found in {local_dir}", file=sys.stderr)
+        return 1
+    ok_cnt = 0
+    for fp in files:
+        bn = os.path.basename(fp).upper()
+        sd_path = f"C:\\RECIPES\\{bn}"
+        rc = cmd_upload(tr, fp, sd_path, False)
+        if rc != 0:
+            return rc
+        ok_cnt += 1
+    print(cmd_single(tr, "if rescan_recipes then print('SCANNED', rescan_recipes()) end"))
+    print(f"OK: synced {ok_cnt} .K10 recipes -> C:\\RECIPES\\")
+    return 0
+
+
 def cmd_repl(tr):
     print("Connected to PENTAX K10D PentH4X USB CDC-ACM Lua 5.4 REPL (Ctrl-D to exit, !help for commands)")
     while True:
@@ -310,6 +331,8 @@ def main():
     sp_up.add_argument("local_file")
     sp_up.add_argument("sd_path")
     sp_up.add_argument("--reload", action="store_true")
+    sp_sr = sub.add_parser("sync-recipes")
+    sp_sr.add_argument("local_dir")
     sp_run = sub.add_parser("run")
     sp_run.add_argument("sd_path")
     sub.add_parser("reload")
@@ -338,6 +361,8 @@ def main():
             return cmd_pull(tr, args.sd_path, args.local_file)
         if args.cmd == "upload":
             return cmd_upload(tr, args.local_file, args.sd_path, args.reload)
+        if args.cmd == "sync-recipes":
+            return cmd_sync_recipes(tr, args.local_dir)
         if args.cmd == "run":
             print(cmd_single(tr, f"!run {args.sd_path}"))
             return 0

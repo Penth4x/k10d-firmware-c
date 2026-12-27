@@ -100,6 +100,10 @@ local function load_recipe_state()
         recipe_idx = i; break
       end
     end
+    local asp = tonumber(string.match(txt, 'aspect=(%d+)'))
+    if asp and asp >= 1 and asp <= 6 and tabs[1].items[15] then
+      tabs[1].items[15].idx = asp
+    end
   end
   apply_recipe_hw()
 end
@@ -107,8 +111,17 @@ end
 function recipes.save_state()
   local r = recipes[recipe_idx] or recipes[1]
   apply_recipe_hw()
+  local asp = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
   local extra = r.k10_path and (' path=' .. r.k10_path) or ''
-  cam.write_sd_file('C:\\RECIPE.TXT', r.name .. ' [' .. r.tag .. '] desq=' .. r.desq .. extra .. '\n')
+  cam.write_sd_file('C:\\RECIPE.TXT', r.name .. ' [' .. r.tag .. '] desq=' .. r.desq .. ' aspect=' .. tostring(asp) .. extra .. '\n')
+end
+
+function on_aspect_changed()
+  recipes.save_state()
+end
+
+function rescan_recipes()
+  return recipes.scan_k10()
 end
 
 local function draw_lut_menu()

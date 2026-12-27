@@ -128,5 +128,8 @@ int      k10d_prime_get_ycbcr_planes(uint8_t **y_out, uint8_t **cb_out, uint8_t 
                                      uint16_t *w_out, uint16_t *h_out);
 int      k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
                                uint16_t *w_out, uint16_t *h_out, const char **err_out);
+int      k10d_prime_contact_sheet_init(uint16_t *w_out, uint16_t *h_out);
+int      k10d_prime_contact_sheet_tile(uint8_t slot, const char *caption);
+int      k10d_prime_contact_sheet_commit(void);
 
 #endif /* K10D_PRIME_MEDIA_H */

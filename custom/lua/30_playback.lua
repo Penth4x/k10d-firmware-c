@@ -429,7 +429,7 @@ local function draw_play_palette()
   chrome.header('PLAYBACK MODE PALETTE', nm, T.play, T.value)
   chrome.body(T.play)
   local cards = {
-    { title = 'Mini Darktable',  sub = has_ram and 'RAM RAW / Save .DNG' or (is_raw_file and '.DNG/.PEF -> JPEG' or 'RAW / RAM shots'), accent = can_dev and T.pro or T.border, disabled = not can_dev },
+    { title = 'Mini Darktable',  sub = has_ram and 'RAM RAW / .DNG' or (is_raw_file and '.DNG/.PEF -> JPEG' or 'RAW / RAM shots'), accent = can_dev and T.pro or T.border, disabled = not can_dev },
     { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm',     accent = T.play },
     { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
       sub = (entry and entry.protected) and 'Allow deleting' or 'Prevent deleting', accent = T.warn },
@@ -452,8 +452,72 @@ local function draw_play_palette()
   end
   local um = cam.usb_mode and cam.usb_mode() or 'cdc'
   local otg_lbl = (um == 'msc') and 'G:OTG[MSC]' or 'G:OTG'
-  chrome.footer('4-Way | OK | ' .. otg_lbl .. ' | RAW:Batch RAW | MENU:Back')
+  chrome.footer('4-Way | OK | ' .. otg_lbl .. ' | RAW:Batch | INFO:Contact 2x2')
   ui.render()
+end
+
+-- ---- Slice #30: In-Camera 2x2 Analog Film Contact Sheet Generator (1920x1440 JPEG) ----
+function pz.make_contact_sheet()
+  if not cam.contact_sheet_init or not cam.contact_sheet_tile then return false end
+  load_shot_log()
+  local total = #shot_lines
+  if total == 0 then
+    photo_dev_msg = 'No photos on SD card for contact sheet'
+    return false
+  end
+  cam.sd_led(true)
+  local ok_init, cw, ch = cam.contact_sheet_init()
+  if not ok_init then cam.sd_led(false); photo_dev_msg = 'Contact sheet alloc failed'; return false end
+  local start_i = math.max(1, math.min(total, shot_sel or 1))
+  local n_tiles = math.min(4, total)
+  for slot = 0, n_tiles - 1 do
+    local idx = ((start_i - 1 + slot) % total) + 1
+    local e = shot_lines[idx]
+    local loaded = false
+    if e.kind == 'jpg' then
+      loaded = cam.load_jpeg_layer_a(e.path) and true or false
+    elseif e.kind == 'dng' or e.kind == 'pef' then
+      local rok = false
+      if cam.raw_ring_has and cam.raw_ring_has(e.path) then
+        rok = cam.raw_ring_load(e.path) and true or false
+      end
+      if not rok then rok = cam.prime_load_raw(e.path) and true or false end
+      if rok and cam.lab_analyze_raw and cam.lab_preview_raw then
+        local sc = cam.lab_analyze_raw() or {}
+        loaded = cam.lab_preview_raw({
+          ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
+          contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
+          highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
+          clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
+        }) and true or false
+      end
+    end
+    if not loaded then cam.layer_a_clear() end
+    local cap = string.format('%dA  %s', slot + 1, string.sub(e.name or '', 1, 16))
+    cam.contact_sheet_tile(slot, cap)
+  end
+  if cam.contact_sheet_commit then cam.contact_sheet_commit() end
+  local ok, raw_len, err = cam.prime_jpeg_encode({ w = cw, h = ch, quality = 0 })
+  if not ok then
+    cam.sd_led(false)
+    photo_dev_msg = 'Contact JPEG ERR: ' .. tostring(err)
+    return false
+  end
+  local jpath, jsz
+  ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
+    w = cw, h = ch, iso = 200, exp_num = 1, exp_den = 125, fnum_x10 = 28, focal_mm = 50,
+    desc = string.format('PentH4X 2x2 Contact Sheet (%d frames)', n_tiles),
+  })
+  cam.sd_led(false)
+  if not ok then
+    photo_dev_msg = 'Contact Save ERR: ' .. tostring(err)
+    return false
+  end
+  load_shot_log()
+  open_shot_by_path(jpath)
+  local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
+  photo_dev_msg = string.format('Saved 2x2 Contact Sheet: %s (%s)!', nm, fmt_bytes(jsz or 0))
+  return true
 end
 
 -- ---- Side-by-Side 2-Up Hardware-Decoded Photo Comparison (Layer A Dual Thumbnails!) ----

@@ -54,14 +54,18 @@ function capture_single_frame(cap_ev)
   local wb_idx   = (get_item_idx(fn_items.left) - 1)
   local res      = CAP_RES_TABLE[sz_idx] or CAP_RES_TABLE[0]
   local desq_idx = math.max(0, math.min(4, (lab.desq_i or 1) - 1))
-  local out_w    = res.w
-  local out_h    = m42_cfg.desq_h(res.h, desq_idx)
+  local asp_i    = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
+  local asp_tbl  = (rdev and rdev.aspect_presets) or { {name='3:2 Full',w=3872,h=2592} }
+  local asp_p    = asp_tbl[asp_i] or asp_tbl[1]
+  local use_asp  = (fmt_idx ~= 1 and asp_i > 1 and cam.prime_crop ~= nil)
+  local out_w    = use_asp and asp_p.w or res.w
+  local out_h    = use_asp and asp_p.h or m42_cfg.desq_h(res.h, desq_idx)
   local prev_w   = 1824
   local prev_h   = m42_cfg.desq_h(1216, desq_idx)
   local rec_nm   = recipes[recipe_idx].name
   local raw_ext  = (raw_idx == 0) and 'PEF' or 'DNG'
   local adpt     = m42_cfg.adapter()
-  local adpt_tag = (desq_idx > 0) and (' + ' .. ((adpt.short ~= '') and adpt.short or (lab_desq[lab.desq_i] or '2.00x'))) or ''
+  local adpt_tag = use_asp and (' [' .. asp_p.name .. ']') or ((desq_idx > 0) and (' + ' .. ((adpt.short ~= '') and adpt.short or (lab_desq[lab.desq_i] or '2.00x'))) or '')
   local desc     = string.sub(string.format('%s | %s F%s%s', rec_nm, lens.fl or '58mm', f_str, adpt_tag), 1, 63)
 
   local meta = {
@@ -144,13 +148,22 @@ function capture_single_frame(cap_ev)
       return cap_abort(err, nil, out_w, out_h, nil)
     end
 
+    -- Stage 2-crop (Slice #30): Direct Field Aspect Ratio Crop (65:24 XPan, 1:1, 4:5, 16:9, 4:3)
+    -- Keeps full 3:2 12-bit RAW intact in SDRAM Warm Ring while JPEG exports native cropped aspect!
+    if use_asp then
+      local cok, cw, ch, cerr = cam.prime_crop(asp_p.w, asp_p.h)
+      if not cok then return cap_abort(cerr, nil, out_w, out_h, nil) end
+      enc_w, enc_h, out_w, out_h = cw, ch, cw, ch
+      meta.w, meta.h = cw, ch
+    end
+
     -- Stage 2a (Slice #22): Execute K10F v3 ordered post-B2Y ops (17^3 3D LUT, RESCON KAN, Grain, Vignette, Quartz Date)
     if use_k10 and cam.k10f_run_post then
       cam.k10f_run_post(recipes.rtc_ymd())
     end
 
     -- Stage 2b: In-place vertical anamorphic desqueeze when an adapter/squeeze is active
-    if desq_idx > 0 then
+    if desq_idx > 0 and not use_asp then
       ok, _, err = cam.prime_desqueeze(desq_idx)
       if not ok then
         return cap_abort(err, nil, out_w, out_h, nil)

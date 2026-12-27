@@ -236,7 +236,8 @@ function on_input(ev)
 
   -- ---- Playback Mode Palette (Fn during Playback: 3x2 = 6 Tools) ----
   if screen == 'play_palette' then
-    if ev.menu or ev.fn or ev.info then screen = 'photo'; on_draw(); return end
+    if ev.menu or ev.fn then screen = 'photo'; on_draw(); return end
+    if ev.info then pz.make_contact_sheet(); screen = 'photo'; on_draw(); return end
     if ev.raw then rdev.batch.open(); screen = 'batch_dev'; on_draw(); return end
     if ev.green and cam.usb_mode then
       local cur_m = cam.usb_mode()
@@ -1125,6 +1126,8 @@ function on_input(ev)
       load_shot_log(); screen = 'shots'; on_draw(); return
     elseif act == 'thumb_grid' then
       load_shot_log(); screen = 'thumb_grid'; on_draw(); return
+    elseif act == 'contact_sheet' then
+      pz.make_contact_sheet(); screen = 'photo'; on_draw(); return
     elseif act == 'compare_2up' then
       load_shot_log(); pz.cmp_a = 1; pz.cmp_b = math.min(2, math.max(1, #shot_lines))
       pz.cmp_side = 1; pz.cmp_key = ''; screen = 'compare_2up'; on_draw(); return

@@ -2146,6 +2146,27 @@ static int l_cam_prime_crop(lua_State *L) {
     return 4;
 }
 
+static int l_cam_contact_sheet_init(lua_State *L) {
+    uint16_t ow = 0U, oh = 0U;
+    int ok = k10d_prime_contact_sheet_init(&ow, &oh);
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushinteger(L, ow);
+    lua_pushinteger(L, oh);
+    return 3;
+}
+
+static int l_cam_contact_sheet_tile(lua_State *L) {
+    uint8_t slot = (uint8_t)luaL_checkinteger(L, 1);
+    const char *cap = luaL_optstring(L, 2, "");
+    lua_pushboolean(L, k10d_prime_contact_sheet_tile(slot, cap) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_contact_sheet_commit(lua_State *L) {
+    lua_pushboolean(L, k10d_prime_contact_sheet_commit() ? 1 : 0);
+    return 1;
+}
+
 /* Real Milbeaut M-4 Hardware Capture:
  * CCD Deinterlace -> B2Y (live WB + live Film Recipe CCM) -> Hardware JPEG Encode ->
  * EXIF 2.21 APP1 -> C:\DCIM\100PENTX\IMGPxxxx.JPG + hardware quick-review decode to Layer A! */
@@ -4835,6 +4856,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_split_before",  l_cam_lab_split_before},
     {"lab_aspect_mask",   l_cam_lab_aspect_mask},
     {"prime_crop",        l_cam_prime_crop},
+    {"contact_sheet_init",l_cam_contact_sheet_init},
+    {"contact_sheet_tile",l_cam_contact_sheet_tile},
+    {"contact_sheet_commit",l_cam_contact_sheet_commit},
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},

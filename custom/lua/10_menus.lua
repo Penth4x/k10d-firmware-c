@@ -22,6 +22,7 @@ local tabs = {
       { name = 'Film Recipes & LUT',  action = 'lut',     vals = {'Open ->'}, idx = 1 },
       { name = 'M42 Manual Lenses',   action = 'm42',     vals = {'Configure ->'}, idx = 1 },
       { name = 'Digital Preview',     action = 'preview', vals = {'Open ->'}, idx = 1 },
+      { name = 'Aspect Ratio',        aspect = true, vals = {'3:2 Full', '4:3 Medium', '4:5 Portrait', '1:1 Square', '16:9 Cinema', '65:24 XPan'}, idx = 1 },
     }
   },
   {
@@ -39,6 +40,7 @@ local tabs = {
       { name = 'Auto Image Rotation', sid = 0xc9, vals = {'Off', 'On'}, idx = 2, offset = 0 },
       { name = 'Slideshow Interval',  sid = 0x7f, vals = {'3 sec', '5 sec', '10 sec', '30 sec'}, idx = 1, offset = 0 },
       { name = 'Quick Zoom',          sid = 0x7e, vals = {'Off', '4x', '8x', '12x', '20x'}, idx = 2, offset = 0 },
+      { name = '2x2 Contact Sheet',   action = 'contact_sheet', vals = {'Build 2x2 JPG ->'}, idx = 1 },
     }
   },
   {
@@ -296,6 +298,10 @@ local function step_item(it, delta)
   it.idx = nxt
   if it.usb then
     cam.usb_mode(nxt == 1 and 'cdc' or (nxt == 2 and 'msc' or 'off'))
+    return
+  end
+  if it.aspect then
+    if on_aspect_changed then on_aspect_changed() end
     return
   end
   if it.sid then

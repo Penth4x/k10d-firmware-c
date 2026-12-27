@@ -146,6 +146,9 @@ local function draw_info()
   local us = cam.usb_stats()
   local usb_tag = (us.mode == 'off') and 'OFF' or (string.upper(us.mode) .. (us.configured and ' OK' or ''))
   local ff_short = (ff == 'RAW+JPEG') and 'RAW+J' or ff
+  local asp_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
+  local asp_short = ({ '', '4:3', '4:5', '1:1', '16:9', '65:24' })[asp_i] or ''
+  local fmt_val = (asp_i > 1 and asp_short ~= '') and (ff_short .. ' ' .. asp_short) or (ff_short .. ' ' .. px)
   local cur_rec = recipes[recipe_idx] or recipes[1]
   local rec_val
   if (lab.desq_i or 1) > 1 then
@@ -157,7 +160,7 @@ local function draw_info()
     rec_val = (#cur_rec.name <= 10) and cur_rec.name or cur_rec.tag
   end
   local tiles = {
-    { lbl = 'FORMAT', val = ff_short .. ' ' .. px, col = T.text },
+    { lbl = 'FORMAT', val = fmt_val,               col = (asp_i > 1) and T.value or T.text },
     { lbl = 'DRIVE',  val = drv_txt,               col = T.value, is_drv = true },
     { lbl = 'FLASH',  val = fl_txt,                col = T.text },
     { lbl = 'SR',     val = (sr_on and 'ON ' or 'OFF ') .. lens.fl, col = sr_on and T.ok or T.muted },

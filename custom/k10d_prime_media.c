@@ -1362,6 +1362,176 @@ int k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
     return 1;
 }
 
+/* ---- Slice #30: In-Camera 2x2 Analog Film Contact Sheet (1920x1440 Planar 4:2:2) ---- */
+static void cs_draw_char(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
+                         uint32_t W, uint32_t H, int x0, int y0, char c) {
+    /* Compact 3x5 bitmap glyphs (3 bits/row x 5 rows = 15 bits) for 0-9, A-Z, '.', '-', ':', '/' */
+    static const uint16_t k_dig[10] = {
+        0x7b6f, 0x2492, 0x73e7, 0x73cf, 0x5bc9, 0x79cf, 0x79ef, 0x7249, 0x7bef, 0x7bcf
+    };
+    static const uint16_t k_alp[26] = {
+        0x2bed, 0x6bae, 0x7927, 0x6b6e, 0x79e7, 0x79e4, 0x796f, 0x5bed, 0x7497, 0x126f,
+        0x5bad, 0x4927, 0x5fed, 0x7b6d, 0x7b6f, 0x7be4, 0x7b6b, 0x7bad, 0x79cf, 0x7492,
+        0x5b6f, 0x5b6a, 0x5b7d, 0x5aad, 0x5aa2, 0x72a7
+    };
+    uint16_t bits = 0U;
+    if (c >= 'a' && c <= 'z') c = (char)(c - 32);
+    if (c >= '0' && c <= '9') bits = k_dig[c - '0'];
+    else if (c >= 'A' && c <= 'Z') bits = k_alp[c - 'A'];
+    else if (c == '.') bits = 0x0002U;
+    else if (c == '-') bits = 0x01c0U;
+    else if (c == ':') bits = 0x0410U;
+    else if (c == '#') bits = 0x5f5fU;
+    else return;
+
+    const int sc = 4; /* 12x20px crisp amber film-edge typography */
+    for (int gy = 0; gy < 5; gy++) {
+        for (int gx = 0; gx < 3; gx++) {
+            int bit = (4 - gy) * 3 + (2 - gx);
+            if (!((bits >> bit) & 1U)) continue;
+            for (int sy = 0; sy < sc; sy++) {
+                int pyi = y0 + gy * sc + sy;
+                if (pyi < 0 || (uint32_t)pyi >= H) continue;
+                for (int sx = 0; sx < sc; sx++) {
+                    int pxi = x0 + gx * sc + sx;
+                    if (pxi < 0 || (uint32_t)pxi >= W) continue;
+                    py[(size_t)pyi * W + (size_t)pxi] = 204U;
+                    pcb[(size_t)pyi * (W >> 1) + (size_t)(pxi >> 1)] = 68U;
+                    pcr[(size_t)pyi * (W >> 1) + (size_t)(pxi >> 1)] = 168U;
+                }
+            }
+        }
+    }
+}
+
+static void cs_draw_text(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
+                         uint32_t W, uint32_t H, int x0, int y0, const char *s) {
+    if (!s) return;
+    for (int i = 0; s[i] && i < 48; i++) {
+        cs_draw_char(py, pcb, pcr, W, H, x0 + i * 16, y0, s[i]);
+    }
+}
+
+/* Compose 1920x1440 planar 4:2:2 contact sheet in K10D_CAP_JPG_FINAL (6 MB scratch,
+ * 5.53 MB used) so 1:1 HW JPEG decode into K10D_CAP_Y/Cb/Cr never clobbers the matte! */
+#define CS_W 1920U
+#define CS_H 1440U
+#define CS_Y_BYTES  (CS_W * CS_H)
+#define CS_C_BYTES  ((CS_W >> 1) * CS_H)
+
+int k10d_prime_contact_sheet_init(uint16_t *w_out, uint16_t *h_out) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    const uint32_t W = CS_W, H = CS_H;
+    uint8_t *py  = (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    uint8_t *pcb = py + CS_Y_BYTES;
+    uint8_t *pcr = pcb + CS_C_BYTES;
+
+    memset(py,  16,  CS_Y_BYTES);
+    memset(pcb, 128, CS_C_BYTES);
+    memset(pcr, 128, CS_C_BYTES);
+
+    /* Authentic 35mm film sprocket holes along top and bottom film edges */
+    for (uint32_t sx = 28U; sx + 48U < W; sx += 96U) {
+        for (uint32_t y = 14U; y < 40U; y++) {
+            memset(py + y * W + sx, 210, 48U);
+            memset(py + (H - 14U - (y - 14U) - 1U) * W + sx, 210, 48U);
+        }
+    }
+    /* Warm Pentax Gold film rail hairlines */
+    for (uint32_t k = 0U; k < 2U; k++) {
+        uint32_t ry_t = 52U + k, ry_b = H - 54U + k;
+        memset(py  + ry_t * W,        168, W);
+        memset(pcb + ry_t * (W >> 1), 76,  W >> 1);
+        memset(pcr + ry_t * (W >> 1), 158, W >> 1);
+        memset(py  + ry_b * W,        168, W);
+        memset(pcb + ry_b * (W >> 1), 76,  W >> 1);
+        memset(pcr + ry_b * (W >> 1), 158, W >> 1);
+    }
+    cs_draw_text(py, pcb, pcr, W, H, 656, 1358, "PENTAX K10D PENTH4X  2X2 CONTACT SHEET");
+
+    g_b2y_active_w = (uint16_t)W;
+    g_b2y_active_h = (uint16_t)H;
+    if (w_out) *w_out = (uint16_t)W;
+    if (h_out) *h_out = (uint16_t)H;
+    return 1;
+}
+
+int k10d_prime_contact_sheet_tile(uint8_t slot, const char *caption) {
+    if (slot > 3U || !k10d_prime_ensure_buffers()) return 0;
+    const uint32_t W = CS_W, H = CS_H;
+    uint8_t *dy  = (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    uint8_t *dcb = dy + CS_Y_BYTES;
+    uint8_t *dcr = dcb + CS_C_BYTES;
+    const uint8_t *sy  = (const uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    const uint8_t *scb = sy + K10D_FB_CB_OFF;
+    const uint8_t *scr = sy + K10D_FB_CR_OFF;
+
+    uint32_t col = slot & 1U;
+    uint32_t row = slot >> 1;
+    uint32_t tx0 = col ? 992U : 48U;
+    uint32_t ty0 = row ? 718U : 68U;
+    const uint32_t tw = 880U, th = 600U;
+
+    /* Crisp 2px Pentax Gold hairline border around tile */
+    for (uint32_t bx = tx0 - 4U; bx < tx0 + tw + 4U; bx++) {
+        for (uint32_t b = 0U; b < 2U; b++) {
+            uint32_t yt = ty0 - 4U + b, yb = ty0 + th + 2U + b;
+            dy[yt * W + bx] = 196U; dcb[yt * (W >> 1) + (bx >> 1)] = 70U; dcr[yt * (W >> 1) + (bx >> 1)] = 160U;
+            dy[yb * W + bx] = 196U; dcb[yb * (W >> 1) + (bx >> 1)] = 70U; dcr[yb * (W >> 1) + (bx >> 1)] = 160U;
+        }
+    }
+    for (uint32_t by = ty0 - 4U; by < ty0 + th + 4U; by++) {
+        for (uint32_t b = 0U; b < 2U; b++) {
+            uint32_t xl = tx0 - 4U + b, xr = tx0 + tw + 2U + b;
+            dy[by * W + xl] = 196U; dcb[by * (W >> 1) + (xl >> 1)] = 70U; dcr[by * (W >> 1) + (xl >> 1)] = 160U;
+            dy[by * W + xr] = 196U; dcb[by * (W >> 1) + (xr >> 1)] = 70U; dcr[by * (W >> 1) + (xr >> 1)] = 160U;
+        }
+    }
+
+    uint16_t map_x[880];
+    for (uint32_t x = 0U; x < tw; x++) map_x[x] = (uint16_t)((x * 640U) / tw);
+
+    for (uint32_t y = 0U; y < th; y++) {
+        if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t s_y  = (y * 480U) / th;
+        uint32_t s_cy = s_y >> 1;
+        const uint8_t *syr  = sy  + s_y  * 640U;
+        const uint8_t *scbr = scb + s_cy * 320U;
+        const uint8_t *scrr = scr + s_cy * 320U;
+        uint8_t *dyr  = dy  + (ty0 + y) * W + tx0;
+        uint8_t *dcbr = dcb + (ty0 + y) * (W >> 1) + (tx0 >> 1);
+        uint8_t *dcrr = dcr + (ty0 + y) * (W >> 1) + (tx0 >> 1);
+        for (uint32_t x = 0U; x < tw; x += 2U) {
+            uint16_t sx0 = map_x[x];
+            uint16_t sx1 = map_x[x + 1U];
+            dyr[x]      = syr[sx0];
+            dyr[x + 1U] = syr[sx1];
+            uint16_t scx = sx0 >> 1;
+            dcbr[x >> 1] = scbr[scx];
+            dcrr[x >> 1] = scrr[scx];
+        }
+    }
+    if (caption && caption[0]) {
+        cs_draw_text(dy, dcb, dcr, W, H, (int)tx0 + 4, (int)(ty0 + th + 12U), caption);
+    }
+    return 1;
+}
+
+int k10d_prime_contact_sheet_commit(void) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    const uint8_t *sy  = (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    const uint8_t *scb = sy + CS_Y_BYTES;
+    const uint8_t *scr = scb + CS_C_BYTES;
+    memcpy((void *)(uintptr_t)K10D_CAP_Y_BUF,  sy,  CS_Y_BYTES);
+    memcpy((void *)(uintptr_t)K10D_CAP_CB_BUF, scb, CS_C_BYTES);
+    memcpy((void *)(uintptr_t)K10D_CAP_CR_BUF, scr, CS_C_BYTES);
+    g_b2y_active_w = (uint16_t)CS_W;
+    g_b2y_active_h = (uint16_t)CS_H;
+    return 1;
+}
+
 /* ---- Stage 2b: In-Place Vertical Anamorphic Desqueeze on Planar YCbCr 4:2:2 ----
  * Downscales Y (3872 x 2592) and Cb/Cr (1936 x 2592) strictly top-to-bottom in-place
  * (zero extra SDRAM; since sy0 = floor(dy*src_h/dst_h) >= dy and sy0(dy+1) > dy, no
