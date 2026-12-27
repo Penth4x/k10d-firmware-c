@@ -526,6 +526,10 @@ int k10d_sdfs_write_buf(const char *path, const void *buf, uint32_t len) {
     char drv[2] = { 'C', '\0' };
     if (!sdfs_locked_is_mounted(sd_fs, drv)) return 0;
     if (sdfs_locked_is_write_protected(sd_fs, (uint32_t)(uintptr_t)drv) == 0) return 0;
+    char pbuf[64];
+    snprintf(pbuf, sizeof(pbuf), "%s", path);
+    /* sdfs_driver mode 0 is O_CREAT|O_RDWR without O_TRUNC: remove old file first so shorter overwrites truncate cleanly */
+    (void)sdfs_locked_remove(sd_fs, pbuf);
     uint32_t handle = 0U;
     if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
     int wr = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)buf, len);
@@ -824,6 +828,11 @@ static int l_cam_write_sd_file(lua_State *L) {
                 pdir[i] = sv;
             }
         }
+    }
+    /* sdfs_driver mode 0 is O_CREAT|O_RDWR (0x102) without O_TRUNC: unlink any existing file first
+     * so overwriting a longer file (ARTIST.TXT, RECIPE.TXT, BOOT.LUA, .K10) with a shorter one never leaves stale tail bytes. */
+    if (plen < sizeof(pdir)) {
+        (void)sdfs_locked_remove(sd_fs, pdir);
     }
     uint32_t handle = 0;
     /* mode 0 -> O_CREAT | O_RDWR (sdfs_driver_map_open_mode) */

@@ -591,17 +591,35 @@ static void wr_be32(uint8_t *p, uint32_t v) {
 typedef struct {
     uint8_t *tiff;
     uint32_t data_pos;
+    uint32_t data_cap;
 } exif_wr_t;
 
-static uint32_t exif_add_ascii(exif_wr_t *w, const char *s, uint32_t *cnt_out) {
-    uint32_t n = (uint32_t)strlen(s) + 1U;
-    *cnt_out = n;
+static uint32_t exif_add_ascii_max(exif_wr_t *w, const char *s, uint32_t max_chars, uint32_t *cnt_out) {
+    uint32_t slen = s ? (uint32_t)strlen(s) : 0U;
+    if (max_chars > 0U && slen > max_chars) slen = max_chars;
     uint32_t off = w->data_pos;
-    memcpy(w->tiff + off, s, n);
-    w->data_pos += (n + 1U) & ~1U;
+    if (w->data_cap > 0U) {
+        if (off >= w->data_cap) {
+            *cnt_out = 1U;
+            return (w->data_cap > 0U) ? (w->data_cap - 1U) : 0U;
+        }
+        uint32_t avail = w->data_cap - off;
+        if (slen + 1U > avail) slen = avail - 1U;
+    }
+    uint32_t n = slen + 1U;
+    *cnt_out = n;
+    if (slen > 0U) memcpy(w->tiff + off, s, slen);
+    w->tiff[off + slen] = '\0';
+    uint32_t step = (n + 1U) & ~1U;
+    if (w->data_cap > 0U && off + step > w->data_cap) step = w->data_cap - off;
+    w->data_pos += step;
     return off;
 }
+static uint32_t exif_add_ascii(exif_wr_t *w, const char *s, uint32_t *cnt_out) {
+    return exif_add_ascii_max(w, s, 0U, cnt_out);
+}
 static uint32_t exif_add_rat(exif_wr_t *w, uint32_t num, uint32_t den) {
+    if (w->data_cap > 0U && w->data_pos + 8U > w->data_cap) return 0U;
     uint32_t off = w->data_pos;
     wr_be32(w->tiff + off, num);
     wr_be32(w->tiff + off + 4U, den ? den : 1U);
@@ -609,6 +627,7 @@ static uint32_t exif_add_rat(exif_wr_t *w, uint32_t num, uint32_t den) {
     return off;
 }
 static uint32_t exif_add_srat(exif_wr_t *w, int32_t num, int32_t den) {
+    if (w->data_cap > 0U && w->data_pos + 8U > w->data_cap) return 0U;
     uint32_t off = w->data_pos;
     wr_be32(w->tiff + off, (uint32_t)num);
     wr_be32(w->tiff + off + 4U, (uint32_t)(den ? den : 1));
@@ -671,6 +690,7 @@ static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
     exif_wr_t w;
     w.tiff = tiff;
     w.data_pos = exif_off + 2U + (uint32_t)n_exif * 12U + 4U;
+    w.data_cap = 4096U;
 
     const char *desc = (p->description && p->description[0]) ? p->description : "K10D PentH4X";
     const char *dt   = (p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
@@ -2228,17 +2248,19 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     exif_wr_t w;
     w.tiff = hdr_buf;
     w.data_pos = ifd1_off + ((preview_jpg_len > 0U) ? (2U + 11U * 12U + 4U) : 0U);
+    w.data_cap = 1024U;
 
     const char *desc = (p && p->description && p->description[0]) ? p->description : "PENTAX K10D RAW";
     const char *dt   = (p && p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
     uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_artist = 0U, c_lens = 0U, c_umod = 0U;
-    uint32_t o_desc   = exif_add_ascii(&w, desc, &c_desc);
+    /* Clamp variable-length strings so worst-case DNG (IFD0+Exif+IFD1+CM1+DefaultScale) always fits in 1024 B */
+    uint32_t o_desc   = exif_add_ascii_max(&w, desc, 48U, &c_desc);
     uint32_t o_make   = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
     uint32_t o_model  = exif_add_ascii(&w, "PENTAX K10D", &c_model);
     uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.31", &c_sw);
-    uint32_t o_dt     = exif_add_ascii(&w, dt, &c_dt);
-    uint32_t o_artist = has_artist ? exif_add_ascii(&w, s_exif_artist, &c_artist) : 0U;
-    uint32_t o_lens   = has_lens   ? exif_add_ascii(&w, p->lens_model, &c_lens) : 0U;
+    uint32_t o_dt     = exif_add_ascii_max(&w, dt, 20U, &c_dt);
+    uint32_t o_artist = has_artist ? exif_add_ascii_max(&w, s_exif_artist, 39U, &c_artist) : 0U;
+    uint32_t o_lens   = has_lens   ? exif_add_ascii_max(&w, p->lens_model, 48U, &c_lens) : 0U;
     uint32_t o_exp   = exif_add_rat(&w, (p && p->exp_num) ? p->exp_num : 1U, (p && p->exp_den) ? p->exp_den : 250U);
     uint32_t o_fnum  = exif_add_rat(&w, (p && p->fnum_num) ? p->fnum_num : 28U, (p && p->fnum_den) ? p->fnum_den : 10U);
     uint32_t o_focal = exif_add_rat(&w, (p && p->focal_mm) ? p->focal_mm * 10U : 580U, 10U);
