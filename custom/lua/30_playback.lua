@@ -1143,6 +1143,12 @@ function rdev.batch.run()
     if lok then
       if use_k10 then
         cam.k10f_apply_b2y()
+        if cam.lab_analyze_raw and cam.prime_set_awb then
+          local sc = cam.lab_analyze_raw()
+          if sc and (sc.awb_r or 0) >= 0x80 and (sc.awb_b or 0) >= 0x80 then
+            cam.prime_set_awb(sc.awb_r, sc.awb_b)
+          end
+        end
       else
         cam.prime_set_ccm(1, rr.ccm)
         cam.prime_set_chroma(true, rr.chr)

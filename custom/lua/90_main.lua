@@ -497,12 +497,39 @@ function on_input(ev)
 
   -- ---- Film Recipes & Custom CCM Lab ----
   if screen == 'lut' then
-    if ev.menu or ev.info then screen = 'info'; on_draw(); return end
-    if ev.right then lab_msg = ''; apply_lab_hw(); screen = 'lab'; on_draw(); return end
-    if ev.green then recipes.scan_k10(); built_screen = nil; apply_recipe_hw(); on_draw(); return end
-    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
-    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
-    if ev.ok then recipes.save_state(); screen = 'info'; on_draw(); return end
+    if ev.menu or ev.info then recipes.del_confirm_idx = nil; recipes.status_msg = nil; screen = 'info'; on_draw(); return end
+    if ev.right then recipes.del_confirm_idx = nil; recipes.status_msg = nil; lab_msg = ''; apply_lab_hw(); screen = 'lab'; on_draw(); return end
+    if ev.green then recipes.del_confirm_idx = nil; local n = recipes.scan_k10(); recipes.status_msg = string.format('Scanned %d .K10 files', n); built_screen = nil; apply_recipe_hw(); on_draw(); return end
+    if ev.erase then
+      local cur = recipes[recipe_idx]
+      if cur and cur.k10_path then
+        if recipes.del_confirm_idx == recipe_idx then
+          local sdi = cam.sd_info()
+          if sdi and sdi.write_protected then
+            recipes.status_msg = 'SD card write-protected!'
+          elseif cam.delete_file and cam.delete_file(cur.k10_path) then
+            local fn = string.match(cur.k10_path, '([^\\]+)$') or cur.name
+            recipes.status_msg = 'Deleted ' .. fn
+            recipes.scan_k10()
+            built_screen = nil
+            apply_recipe_hw()
+          else
+            recipes.status_msg = 'Delete failed!'
+          end
+          recipes.del_confirm_idx = nil
+        else
+          recipes.del_confirm_idx = recipe_idx
+          recipes.status_msg = nil
+        end
+      else
+        recipes.del_confirm_idx = nil
+        recipes.status_msg = 'Built-in cannot be erased'
+      end
+      on_draw(); return
+    end
+    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipes.del_confirm_idx = nil; recipes.status_msg = nil; recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
+    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipes.del_confirm_idx = nil; recipes.status_msg = nil; recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
+    if ev.ok then recipes.del_confirm_idx = nil; recipes.status_msg = nil; recipes.save_state(); screen = 'info'; on_draw(); return end
     return
   end
   if screen == 'lab' then

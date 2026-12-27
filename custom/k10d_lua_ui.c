@@ -4296,6 +4296,13 @@ static int l_cam_mmio_read32(lua_State *L) {
     return 1;
 }
 
+static int l_cam_prime_set_awb(lua_State *L) {
+    uint16_t r = (uint16_t)luaL_checkinteger(L, 1);
+    uint16_t b = (uint16_t)luaL_checkinteger(L, 2);
+    k10d_prime_set_awb_gains(r, b);
+    return 0;
+}
+
 static int l_cam_prime_set_ccm(lua_State *L) {
     uint16_t ctrl = (uint16_t)luaL_checkinteger(L, 1);
     luaL_checktype(L, 2, LUA_TTABLE);
@@ -4701,6 +4708,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"mmio_read8",        l_cam_mmio_read8},
     {"mmio_read16",       l_cam_mmio_read16},
     {"mmio_read32",       l_cam_mmio_read32},
+    {"prime_set_awb",     l_cam_prime_set_awb},
     {"prime_set_ccm",     l_cam_prime_set_ccm},
     {"prime_set_chroma",  l_cam_prime_set_chroma},
     {"prime_eval_ccm",    l_cam_prime_eval_ccm},

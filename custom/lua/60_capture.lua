@@ -70,6 +70,12 @@ function capture_single_frame(cap_ev)
     desq_idx = desq_idx,
   }
 
+  local function cap_abort(err_msg, p, w, h, rp)
+    cam.sd_led(false)
+    if cam.arm_ccd then cam.arm_ccd(true) end
+    return false, p, 0, w or out_w, h or out_h, err_msg, fmt_idx, rp
+  end
+
   cam.sd_led(true)
   -- Stage 0 (Real Silicon / Companion): wait up to 2.5s for Stock Task 7 Sony ICX493AQA
   -- 2-field CCD readout triggered by Companion INT0 (vec 30) on physical shutter release.
@@ -85,9 +91,7 @@ function capture_single_frame(cap_ev)
   -- Stage 1: CCD Deinterlace -> 3936x2624 12-bit packed RGGB RAW in SDRAM
   local ok, _, _, _, err = cam.prime_deint()
   if not ok then
-    cam.sd_led(false)
-    if cam.arm_ccd then cam.arm_ccd(true) end
-    return false, nil, 0, 0, 0, err, fmt_idx, nil
+    return cap_abort(err, nil, 0, 0, nil)
   end
 
   -- Fast RAW-only burst path (Andrew directive): when shooting RAW-only with Instant Review OFF,
@@ -105,6 +109,14 @@ function capture_single_frame(cap_ev)
     if use_k10 then
       -- Stage 1b (Slice #22 K10F v3 Binary Recipe): load exact 20.7 KB Milbeaut M-4 B2Y blob!
       cam.k10f_apply_b2y()
+      -- In Auto WB (wb_idx == 0), measure real scene Grey-World AWB from 12-bit CCD frame
+      -- so .K10 film stocks balance cleanly indoors (tungsten) AND outdoors (daylight)!
+      if wb_idx == 0 and cam.lab_analyze_raw and cam.prime_set_awb then
+        local sc = cam.lab_analyze_raw()
+        if sc and (sc.awb_r or 0) >= 0x80 and (sc.awb_b or 0) >= 0x80 then
+          cam.prime_set_awb(sc.awb_r, sc.awb_b)
+        end
+      end
     elseif cam.lab_analyze_raw and cam.lab_apply_dev then
       -- Stage 1b (Slice #21 Great-by-Default JPEG Engine): analyze 12-bit RAW scene histogram
       -- (black/midtone/highlight + Grey-World AWB) and load Darktable-style Filmic RGB tone LUTs
@@ -129,8 +141,7 @@ function capture_single_frame(cap_ev)
     -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe + Filmic LUTs
     ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
     if not ok then
-      cam.sd_led(false)
-      return false, nil, 0, out_w, out_h, err, fmt_idx, nil
+      return cap_abort(err, nil, out_w, out_h, nil)
     end
 
     -- Stage 2a (Slice #22): Execute K10F v3 ordered post-B2Y ops (17^3 3D LUT, RESCON KAN, Grain, Vignette, Quartz Date)
@@ -142,8 +153,7 @@ function capture_single_frame(cap_ev)
     if desq_idx > 0 then
       ok, _, err = cam.prime_desqueeze(desq_idx)
       if not ok then
-        cam.sd_led(false)
-        return false, nil, 0, out_w, out_h, err, fmt_idx, nil
+        return cap_abort(err, nil, out_w, out_h, nil)
       end
     end
 
@@ -151,8 +161,7 @@ function capture_single_frame(cap_ev)
     local enc_q = (fmt_idx == 1) and 1 or q_idx
     ok, raw_len, err = cam.prime_jpeg_encode({ w = enc_w, h = enc_h, quality = enc_q })
     if not ok then
-      cam.sd_led(false)
-      return false, nil, 0, out_w, out_h, err, fmt_idx, nil
+      return cap_abort(err, nil, out_w, out_h, nil)
     end
   end
 
@@ -163,10 +172,13 @@ function capture_single_frame(cap_ev)
     meta.preview_h = enc_h
     local rok, rp, rsz, fnum, rerr = cam.prime_write_dcim_raw(meta)
     if not rok then
-      cam.sd_led(false)
-      return false, rp, 0, 3936, 2624, rerr, fmt_idx, nil
+      return cap_abort(rerr, rp, 3936, 2624, nil)
     end
     raw_path, raw_sz, frame_num = rp, rsz or 0, fnum
+    if fmt_idx == 1 and not raw_fast_slam then
+      -- Instant Review ON in RAW-only mode: decode in-RAM preview JPEG directly to Layer A!
+      cam.prime_decode_last_layer_a()
+    end
   end
 
   local jpg_path, jpg_sz = nil, 0
@@ -175,8 +187,7 @@ function capture_single_frame(cap_ev)
     meta.frame_num = frame_num
     ok, jpg_path, jpg_sz, err = cam.prime_write_dcim_jpeg(raw_len, meta)
     if not ok then
-      cam.sd_led(false)
-      return false, jpg_path, 0, out_w, out_h, err, fmt_idx, raw_path
+      return cap_abort(err, jpg_path, out_w, out_h, raw_path)
     end
     -- Stage 5: Hardware JPEG Decode -> Layer A instant review
     cam.prime_decode_last_layer_a()

@@ -1,5 +1,7 @@
 recipes.base_count = #recipes
 recipes.loaded_k10_path = nil
+recipes.del_confirm_idx = nil
+recipes.status_msg = nil
 
 function recipes.rtc_ymd()
   local rt = cam.rtc_table and cam.rtc_table() or nil
@@ -39,7 +41,7 @@ function recipes.scan_k10()
   for _, rt in ipairs(roots) do
     local list = cam.list_dir(rt[1], '*.K10', false) or {}
     for _, f in ipairs(list) do
-      if added >= 16 then break end
+      if added >= 32 then break end
       local fn = tostring(f.name or '')
       local key = string.upper(fn)
       if fn ~= '' and not seen[key] and (f.size or 0) >= 64 and (f.size or 0) <= 65536 then
@@ -117,6 +119,16 @@ local function draw_lut_menu()
   local top = math.max(1, math.min(math.max(1, n_tot - vis + 1), recipe_idx - 3))
   local hdr_r = string.format('%d/%d  %s', recipe_idx, n_tot, cur.k10_path and 'SD .K10' or 'BUILTIN')
 
+  local hint_txt = 'Drop *.K10 in C:\\RECIPES\\'
+  local hint_col = T.ok
+  if recipes.del_confirm_idx == recipe_idx and cur.k10_path then
+    hint_txt = 'DEL again: Erase .K10!'
+    hint_col = T.warn
+  elseif recipes.status_msg and recipes.status_msg ~= '' then
+    hint_txt = string.sub(recipes.status_msg, 1, 26)
+    hint_col = T.info
+  end
+
   if built_screen == 'lut' and lut_ui and lut_ui.n_tot == n_tot then
     ui.set_text(lut_ui.hdr_r, hdr_r)
     for slot = 1, vis do
@@ -143,6 +155,8 @@ local function draw_lut_menu()
     ui.set_text(lut_ui.desq_lbl, 'De-Squeeze:  ' .. cur.desq)
     ui.set_text(lut_ui.desc_lbl, string.sub(cur.desc or '', 1, 25))
     ui.set_text(lut_ui.desc2_lbl, string.sub(cur.desc2 or '', 1, 25))
+    ui.set_text(lut_ui.hint_lbl, hint_txt)
+    ui.set_color(lut_ui.hint_lbl, hint_col)
     ui.render()
     return
   end
@@ -178,8 +192,8 @@ local function draw_lut_menu()
   lut_ui.desq_lbl = ui.label('De-Squeeze:  ' .. cur.desq, 380, 268, T.value, 16)
   lut_ui.desc_lbl = ui.label(string.sub(cur.desc or '', 1, 25), 380, 304, T.info, 14)
   lut_ui.desc2_lbl = ui.label(string.sub(cur.desc2 or '', 1, 25), 380, 326, T.info, 14)
-  ui.label('Drop *.K10 in C:\\RECIPES\\', 380, 382, T.ok, 14)
-  chrome.footer('U/D:Pick | R:Lab | G:Scan .K10 | OK:Save | MENU:Back')
+  lut_ui.hint_lbl = ui.label(hint_txt, 380, 382, hint_col, 14)
+  chrome.footer('U/D | R:Lab | G:Scan | DEL:Erase .K10 | OK:Save')
   built_screen = 'lut'
   ui.render()
 end

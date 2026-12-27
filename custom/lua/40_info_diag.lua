@@ -70,8 +70,8 @@ local function draw_info()
   local sd_brief = (sdi.total_kb > 0) and (fmt_kb(sdi.free_kb) .. (sdi.write_protected and ' LOCK' or '')) or 'No SD'
   local shot_noun = (#shot_lines == 1) and ' shot' or ' shots'
   local ri = cam.raw_ring_info and cam.raw_ring_info() or nil
-  local ram_tag = (ri and (ri.count or 0) > 0) and string.format('  |  RAM %d/%d', ri.count, ri.capacity or 4) or ''
-  local hw_summary = string.sub(lens_short .. '  |  SD ' .. sd_brief .. '  |  ' .. tostring(#shot_lines) .. shot_noun .. ram_tag, 1, 48)
+  local ram_tag = (ri and (ri.count or 0) > 0) and string.format(' | RAM %d/%d', ri.count, ri.capacity or 6) or ''
+  local hw_summary = string.sub(lens_short .. ' | SD ' .. sd_brief .. ' | ' .. tostring(#shot_lines) .. shot_noun .. ram_tag, 1, 52)
   local has_toast = (last_shot_msg ~= '')
   local shot_txt = has_toast and string.sub(last_shot_msg, 1, 48) or hw_summary
   local shot_col = has_toast and T.ok or T.info
@@ -154,7 +154,7 @@ local function draw_info()
     local stem = string.match(cur_rec.k10_path, '([^\\]+)%.%w+$') or cur_rec.name
     rec_val = string.upper(string.sub(stem, 1, 10))
   else
-    rec_val = string.sub(cur_rec.name, 1, 11)
+    rec_val = (#cur_rec.name <= 10) and cur_rec.name or cur_rec.tag
   end
   local tiles = {
     { lbl = 'FORMAT', val = ff_short .. ' ' .. px, col = T.text },
