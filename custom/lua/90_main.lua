@@ -976,7 +976,7 @@ function on_input(ev)
       elseif rdev.row == 11 then rdev.grain_i = ((rdev.grain_i - 1 + d) % #rdev.grain_presets) + 1
       elseif rdev.row == 12 then rdev.vig_i = ((rdev.vig_i - 1 + d) % #rdev.vig_presets) + 1
       elseif rdev.row == 13 then rdev.date_on = not rdev.date_on
-      elseif rdev.row == 14 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1; dirty_prev = false
+      elseif rdev.row == 14 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1
       elseif rdev.row == 15 then rdev.aspect_i = ((rdev.aspect_i - 1 + d) % #rdev.aspect_presets) + 1
       elseif rdev.row == 16 then
         if ev.front_dial and ev.front_dial ~= 0 then rdev.q_i = ((rdev.q_i - 1 + d) % 3) + 1

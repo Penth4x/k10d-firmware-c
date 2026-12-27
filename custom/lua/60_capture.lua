@@ -51,7 +51,7 @@ function capture_single_frame(cap_ev)
   local iso_auto = (iso_i == 1)
   local ar = auto_iso.ranges[auto_iso.idx] or auto_iso.ranges[2]
   local iso_val = iso_auto and math.max(ar.lo, math.min(ar.hi, 200)) or (tonumber(string.match(fn_items.right.vals[iso_i] or 'ISO 200', '(%d+)')) or 200)
-  local iso_step = iso_auto and 2 or (iso_i - 1)
+  local iso_step = iso_auto and 2 or (iso_i - 2)
   local bias_ev = m42_cfg.ev_bias(lens)
   local eff_ev = math.max(-9, math.min(9, (cap_ev or 0) + bias_ev))
   local ae_live = cam.ae_info and cam.ae_info() or nil
@@ -80,10 +80,18 @@ function capture_single_frame(cap_ev)
   local rec_nm   = recipes[recipe_idx].name
   local bw_f     = math.max(0, math.min(5, ((tabs[1].items[16] and tabs[1].items[16].idx) or 1) - 1))
   local bw_tag   = ({ '', ' BW:Y8', ' BW:O21', ' BW:R25', ' BW:G11', ' BW:B47' })[bw_f + 1] or ''
+  -- Slice #45: Proto #2 High-ISO NR mode (1=Auto ISO>=1600, 2=Off, 3=4-Pass Fast, 4=16-Pass Col-4)
+  local nr_i     = (tabs[1].items[17] and tabs[1].items[17].idx) or 1
+  local nr_mode  = 0
+  if nr_i == 1 then
+    nr_mode = (iso_val >= 3200) and 3 or ((iso_val >= 1600) and 2 or 0)
+  elseif nr_i == 3 then nr_mode = 2
+  elseif nr_i == 4 then nr_mode = 3 end
+  local nr_tag   = (nr_mode == 3) and ' NR:16P' or ((nr_mode == 2) and ' NR:4P' or '')
   local raw_ext  = (raw_idx == 0) and 'PEF' or 'DNG'
   local adpt     = m42_cfg.adapter()
   local adpt_tag = use_asp and (' [' .. asp_p.name .. ']') or ((desq_idx > 0) and (' + ' .. ((adpt.short ~= '') and adpt.short or (lab_desq[lab.desq_i] or '2.00x'))) or '')
-  local desc     = string.sub(string.format('%s%s | %s F%s%s', rec_nm, bw_tag, lens.fl or '58mm', f_str, adpt_tag), 1, 63)
+  local desc     = string.sub(string.format('%s%s%s | %s F%s%s', rec_nm, bw_tag, nr_tag, lens.fl or '58mm', f_str, adpt_tag), 1, 63)
 
   local lens_tag = string.sub(lens.name .. ((desq_idx > 0 and adpt.short ~= '') and (' + ' .. adpt.short) or ''), 1, 43)
   local meta = {
@@ -154,12 +162,13 @@ function capture_single_frame(cap_ev)
         if bw_f >= 1 and aev > 2 then aev = aev - 1 end -- protect bright B&W channel highlights
         cam.lab_apply_dev({
           ev         = aev,
-          black_pt   = sc.auto_black or 0,
+          black_pt   = (iso_val >= 1600) and math.max(-2, sc.auto_black or 0) or (sc.auto_black or 0),
           contrast   = sc.auto_contrast or 5,
           shadows    = sc.auto_shadows or 3,
           highlights = sc.auto_highlights or 4,
           vibrance   = sc.auto_vibrance or 6,
           clarity    = 2,
+          dct_mode   = nr_mode,
           bw_filter  = bw_f,
           wb         = wb_idx,
           ba         = wb_fine.ba,
@@ -186,6 +195,11 @@ function capture_single_frame(cap_ev)
     -- Stage 2a (Slice #22): Execute K10F v3 ordered post-B2Y ops (17^3 3D LUT, RESCON KAN, Grain, Vignette, Quartz Date)
     if use_k10 and cam.k10f_run_post then
       cam.k10f_run_post(recipes.rtc_ymd())
+    end
+
+    -- Stage 2a-nr (Slice #45): Record-Holder Proto #2 High-ISO NR (4-Pass Garrote / 16-Pass Stride-2 Col-4 + L4 Chroma NR + FineSharp)
+    if nr_mode > 0 and cam.lab_run_dct then
+      cam.lab_run_dct(nr_mode, iso_val)
     end
 
     -- Stage 2b: In-place vertical anamorphic desqueeze when an adapter/squeeze is active

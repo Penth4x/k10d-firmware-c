@@ -1060,7 +1060,7 @@ local rdev = {
     { name = '16:9 Cinema',  w = 3872, h = 2176 },
     { name = '65:24 XPan',   w = 3872, h = 1424 },
   },
-  dct_names = { 'Off', 'Crisp Micro+', 'Fine NR', 'Pushed HP5 NR' },
+  dct_names = { 'Off', 'Crisp Micro+', '4-Pass Fast NR', '16-Pass Col-4 NR' },
   bw_presets = {
     { name = 'Off (Recipe Native)', tag = nil,   ccm = nil },
     { name = 'Yellow #8 (Natural)', tag = 'Y8',  ccm = { 123,113,20, 123,113,20, 123,113,20 } },
@@ -1119,6 +1119,10 @@ function rdev.preview()
       local ok, h = cam.lab_preview_raw(rdev.opts())
       if ok then rdev.hist = h end
     end
+  end
+  if (rdev.dct_i or 1) > 1 and cam.lab_run_nr_layer_a then
+    local ex = rdev.src_meta or {}
+    cam.lab_run_nr_layer_a(rdev.dct_i - 1, ex.iso or 1600)
   end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
@@ -1243,8 +1247,14 @@ local function run_raw_develop()
   end
   if use_k10 and cam.k10f_run_post then
     cam.k10f_run_post(recipes.rtc_ymd())
-  elseif rdev.dct_i > 1 and cam.lab_run_dct then
-    cam.lab_run_dct(rdev.dct_i - 1)
+  end
+  if rdev.dct_i > 1 and cam.lab_run_dct then
+    local ex_nr = rdev.src_meta or {}
+    cam.lab_run_dct(rdev.dct_i - 1, ex_nr.iso or 1600)
+  end
+  if (rdev.dct_i or 1) > 1 and cam.lab_run_nr_layer_a then
+    local ex = rdev.src_meta or {}
+    cam.lab_run_nr_layer_a(rdev.dct_i - 1, ex.iso or 1600)
   end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
@@ -1313,6 +1323,10 @@ function rdev.save_k10()
   local wb_r = (rdev.scene and rdev.scene.awb_r) or 0x01b8
   local wb_b = (rdev.scene and rdev.scene.awb_b) or 0x018c
   local force_mono = (rr.tag == 'B&W') or (bw.ccm ~= nil)
+  if (rdev.dct_i or 1) > 1 and cam.lab_run_nr_layer_a then
+    local ex = rdev.src_meta or {}
+    cam.lab_run_nr_layer_a(rdev.dct_i - 1, ex.iso or 1600)
+  end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
   local ok, nb = cam.k10f_save(path, disp_name, wb_r, wb_b, use_k10, force_mono, g_amt, v_amt, rdev.date_on)
@@ -1680,7 +1694,7 @@ local function draw_raw_dev()
     { lbl = 'Film Grain',      val = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[1] },
     { lbl = 'Radial Vignette', val = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[1] },
     { lbl = '90s Quartz Date', val = rdev.date_on and "ON ('YY MM DD)" or 'Off' },
-    { lbl = '0x400A DCT',      val = rdev.dct_names[rdev.dct_i] or 'Off' },
+    { lbl = 'Proto #2 NR',     val = rdev.dct_names[rdev.dct_i] or 'Off' },
     { lbl = 'Aspect Crop',     val = (rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]).name },
     { lbl = 'Export Size',     val = ((rdev.aspect_i or 1) > 1) and string.format('%dx%d %s', (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).w, (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).h, q_names[rdev.q_i] or '***') or ((sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***')) },
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },

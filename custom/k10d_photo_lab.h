@@ -11,7 +11,7 @@
  *      - 4096-entry Highlight Neutralization LUT (0x4010B000)
  *      - Skin-Protected 12-Sector MCAS Vibrance (0x40100560..0x401006DF)
  *      - 5x5 Clarity Edge Enhancement (0x40100800..0x4010080E) + YNR (0x40100700)
- *      - Optional 0x400A0000 8x8 DCT micro-contrast / Pushed-HP5 Garrote NR pass
+ *      - Optional 0x400A0000 8x8 DCT micro-contrast / Proto #2 High-ISO Garrote NR pass
  *   4. Interactive ~150 ms 640x480 RAW-to-Layer-A WYSIWYG Live Preview (uses the exact
  *      same 4096-entry Filmic LUTs + live 3x3 CCM + MCAS Vibrance as 10.2 MP B2Y!)
  *   5. Mode 0 0x400A0000 8x8 2D-DCT Focus Peaking Overlay & Sharpness Score (0..100)
@@ -66,7 +66,7 @@ typedef struct {
     int8_t  clarity;         /* -5..+10  (5x5 EE clarity & YNR; default +2) */
     int8_t  split_sh;        /* -10..+10 (shadow cool<->warm tint; default 0) */
     int8_t  split_hi;        /* -10..+10 (highlight cool<->warm tint; default 0) */
-    uint8_t dct_mode;        /* 0=Off, 1=Crisp Micro+, 2=Fine NR, 3=Pushed HP5 NR */
+    uint8_t dct_mode;        /* 0=Off, 1=Crisp Micro+, 2=Proto #2 4-Pass Fast, 3=Proto #2 16-Pass Col-4 */
     uint8_t wb_mode;         /* 0=Auto(RAW), 1=Daylight..6=Flash */
     int8_t  wb_ba;           /* -7..+7 Blue-Amber fine tune */
     int8_t  wb_gm;           /* -7..+7 Green-Magenta fine tune */
@@ -82,12 +82,15 @@ int  k10d_raw_ring_count(void);
 int  k10d_raw_ring_capacity(void);
 const k10d_raw_ring_slot_t *k10d_raw_ring_get(int slot);
 
+extern uint32_t g_k10d_ext_iso_target;
+
 /* ---- 12-bit RAW Scene Analyzer & Filmic/MCAS Hardware Loader ---- */
 int  k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out);
 void k10d_lab_default_dev(k10d_lab_dev_t *out);
 void k10d_lab_dev_from_scene(const k10d_raw_scene_stats_t *sc, k10d_lab_dev_t *out);
 void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats_t *sc);
-int  k10d_lab_run_dct_post(uint8_t dct_mode);
+int  k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso);
+int  k10d_lab_run_nr_layer_a(uint8_t dct_mode, uint16_t iso);
 
 /* ---- Interactive 640x480 RAW -> Layer A Live Preview (WYSIWYG Mini Darktable) ---- */
 int  k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,

@@ -38,7 +38,7 @@ local function draw_info()
   local lens = m42_lenses[m42_idx]
   local mode_str = mode_names[tel.mode_code or 4] or 'Av'
   local iso_i = get_item_idx(fn_items.right)
-  local iso_step = (iso_i == 1) and 2 or (iso_i - 1)
+  local iso_step = (iso_i == 1) and 2 or (iso_i - 2)
   local wb_i  = get_item_idx(fn_items.left)
   local drv_i = get_item_idx(fn_items.up)
   local fl_i  = get_item_idx(fn_items.down)

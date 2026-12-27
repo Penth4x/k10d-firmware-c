@@ -1979,7 +1979,16 @@ static int l_cam_lab_preview_raw(lua_State *L) {
 
 static int l_cam_lab_run_dct(lua_State *L) {
     uint8_t mode = (uint8_t)luaL_optinteger(L, 1, 0);
-    int ok = k10d_lab_run_dct_post(mode);
+    uint16_t iso = (uint16_t)luaL_optinteger(L, 2, 1600);
+    int ok = k10d_lab_run_dct_post(mode, iso);
+    lua_pushboolean(L, ok ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_lab_run_nr_layer_a(lua_State *L) {
+    uint8_t mode = (uint8_t)luaL_optinteger(L, 1, 0);
+    uint16_t iso = (uint16_t)luaL_optinteger(L, 2, 1600);
+    int ok = k10d_lab_run_nr_layer_a(mode, iso);
     lua_pushboolean(L, ok ? 1 : 0);
     return 1;
 }
@@ -2807,23 +2816,38 @@ static int l_cam_sync_companion(lua_State *L) {
     return 1;
 }
 
-/* Thin C driver: send ISO (0 = AUTO -> companion 0xFF, or 100..1600) and optional
- * Auto ISO lower/upper range (e.g. 100, 800) directly to the companion MCU via
- * stock CPUCOM 0x1F subcommands 0x02 / 0x10 / 0x11. */
+/* Thin C driver: send ISO (0 = AUTO -> companion 0xFF, or 50..12800 unlocked!) and optional
+ * Auto ISO lower/upper range (e.g. 100..6400) directly to the companion MCU via
+ * stock CPUCOM 0x1F subcommands 0x02 / 0x10 / 0x11, plus arm g_k10d_ext_iso_target
+ * for NuCORE 22-bit AFE PGA gain at ISO 50 / 3200 / 6400 / 12,800! */
 static int l_cam_set_iso(lua_State *L) {
     uint32_t iso_val  = (uint32_t)luaL_optinteger(L, 1, 0);
     uint32_t auto_min = (uint32_t)luaL_optinteger(L, 2, 0);
     uint32_t auto_max = (uint32_t)luaL_optinteger(L, 3, 0);
+    g_k10d_ext_iso_target = (iso_val == 50U || iso_val >= 3200U) ? iso_val : 0U;
+    uint32_t send_iso = (iso_val > 6400U) ? 6400U : iso_val;
     uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
     void *ctrl = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
     int rc = 0;
     if (ctrl && k10d_rtos_dispatch_legal()) {
-        rc = cpucom_cam_ctrl_disp1f_02_payload(ctrl, iso_val, 0);
-        if (auto_min >= 100U && auto_max >= auto_min && auto_max <= 1600U) {
+        rc = cpucom_cam_ctrl_disp1f_02_payload(ctrl, send_iso, 0);
+        if (auto_min >= 50U && auto_max >= auto_min && auto_max <= 6400U) {
             (void)cpucom_cam_ctrl_disp1f_10_11(ctrl, (uint16_t)auto_min, (uint16_t)auto_max, 0);
         }
     }
     lua_pushboolean(L, rc != 0);
+    return 1;
+}
+
+extern uint32_t ev_map_keycode_to_index(uint32_t unused_first_arg, uint32_t raw_keycode);
+static int l_cam_ext_iso(lua_State *L) {
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)g_k10d_ext_iso_target); lua_setfield(L, -2, "target");
+    lua_pushinteger(L, (lua_Integer)ev_map_keycode_to_index(0U, 50U));    lua_setfield(L, -2, "svd_50");
+    lua_pushinteger(L, (lua_Integer)ev_map_keycode_to_index(0U, 1600U));  lua_setfield(L, -2, "svd_1600");
+    lua_pushinteger(L, (lua_Integer)ev_map_keycode_to_index(0U, 3200U));  lua_setfield(L, -2, "svd_3200");
+    lua_pushinteger(L, (lua_Integer)ev_map_keycode_to_index(0U, 6400U));  lua_setfield(L, -2, "svd_6400");
+    lua_pushinteger(L, (lua_Integer)ev_map_keycode_to_index(0U, 12800U)); lua_setfield(L, -2, "svd_12800");
     return 1;
 }
 
@@ -4459,7 +4483,9 @@ static int k10d_mmio_prime_allowed(uint32_t addr, uint32_t width) {
         (addr >= 0x40040000U && end <= 0x40040010U) ||
         (addr >= 0x40040300U && end <= 0x40040400U) ||
         (addr >= 0x40080000U && end <= 0x40080020U) ||
+        (addr >= 0x400A0100U && end <= 0x400A0280U) ||
         (addr >= 0x40100400U && end <= 0x40100420U) ||
+        (addr == 0x40100700U && end <= 0x40100702U) ||
         (addr >= 0x40100B00U && end <= 0x40100B20U) ||
         (addr >= 0x401C0100U && end <= 0x401C0130U);
 }
@@ -4955,6 +4981,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_apply_dev",     l_cam_lab_apply_dev},
     {"lab_preview_raw",   l_cam_lab_preview_raw},
     {"lab_run_dct",       l_cam_lab_run_dct},
+    {"lab_run_nr_layer_a",l_cam_lab_run_nr_layer_a},
+    {"ext_iso",           l_cam_ext_iso},
     {"dct_focus_peak",    l_cam_dct_focus_peak},
     {"k10f_load",         l_cam_k10f_load},
     {"k10f_clear",        l_cam_k10f_clear},

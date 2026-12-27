@@ -24,6 +24,7 @@ local tabs = {
       { name = 'Digital Preview',     action = 'preview', vals = {'Open ->'}, idx = 1 },
       { name = 'Aspect Ratio',        aspect = true, vals = {'3:2 Full', '4:3 Medium', '4:5 Portrait', '1:1 Square', '16:9 Cinema', '65:24 XPan'}, idx = 1 },
       { name = 'B&W Lens Filter',     bw_shoot = true, vals = {'Off', 'Yellow #8', 'Orange #21', 'Red #25', 'Green #11', 'Blue #47'}, idx = 1 },
+      { name = 'High-ISO NR',         nr_cfg = true, vals = {'Auto (ISO>=1600)', 'Off', '4-Pass Fast', '16-Pass Col-4'}, idx = 1 },
     }
   },
   {
@@ -284,6 +285,9 @@ local function get_item_idx(it)
     local m = cam.usb_mode()
     if m == 'cdc' then return 1 elseif m == 'msc' then return 2 else return 3 end
   end
+  if it.iso_ext then
+    return it.idx
+  end
   if it.sid then
     local raw = cam.setting_get(it.sid)
     if raw then
@@ -303,7 +307,14 @@ local function step_item(it, delta)
     cam.usb_mode(nxt == 1 and 'cdc' or (nxt == 2 and 'msc' or 'off'))
     return
   end
-  if it.aspect or it.bw_shoot then
+  if it.iso_ext then
+    -- Keep stock NOR sid 0x0f (0=AUTO, 1..5=100..1600) valid for stock 1.31 compatibility
+    local stock_map = { 0, 1, 1, 2, 3, 4, 5, 5, 5, 5 }
+    if it.sid then cam.setting_set(it.sid, stock_map[nxt] or 0) end
+    if on_aspect_changed then on_aspect_changed() end
+    return
+  end
+  if it.aspect or it.bw_shoot or it.nr_cfg then
     if on_aspect_changed then on_aspect_changed() end
     return
   end

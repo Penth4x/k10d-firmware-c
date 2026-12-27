@@ -7,7 +7,7 @@ local fn_items = {
   up    = { title = 'Drive Mode',    sub = 'drive_pick', sid = 0x00, vals = {'Single', 'Continuous', 'Self-Timer 12s', 'Self-Timer 2s', 'Remote', 'AEB 3-Shot', 'Interval 3x'}, idx = 1, offset = 0 },
   left  = { title = 'White Balance', sub = 'wb_tune',    sid = 0x68, vals = {'AWB', 'Daylight', 'Shade', 'Cloudy', 'Tungsten', 'Fluorescent', 'Flash', 'Manual K'}, idx = 1, offset = 0 },
   down  = { title = 'Flash Mode',    sub = 'flash_pick', sid = 0x10, vals = {'Auto', 'Flash On', 'Slow Sync', 'Wireless', 'Off'}, idx = 5, offset = 0 },
-  right = { title = 'ISO Speed',     sub = 'iso_pick',   sid = 0x0f, vals = {'AUTO', 'ISO 100', 'ISO 200', 'ISO 400', 'ISO 800', 'ISO 1600'}, idx = 1, offset = 0 },
+  right = { title = 'ISO Speed',     sub = 'iso_pick',   sid = 0x0f, iso_ext = true, vals = {'AUTO', 'ISO 50', 'ISO 100', 'ISO 200', 'ISO 400', 'ISO 800', 'ISO 1600', 'ISO 3200', 'ISO 6400', 'ISO 12800'}, idx = 1, offset = 0 },
 }
 local fn_sel = 'right'
 local auto_iso = {
@@ -15,8 +15,8 @@ local auto_iso = {
     { lo = 100, hi = 400,  tag = '100-400'  },
     { lo = 100, hi = 800,  tag = '100-800'  },
     { lo = 100, hi = 1600, tag = '100-1600' },
-    { lo = 200, hi = 800,  tag = '200-800'  },
-    { lo = 200, hi = 1600, tag = '200-1600' },
+    { lo = 100, hi = 3200, tag = '100-3200' },
+    { lo = 100, hi = 6400, tag = '100-6400' },
   },
   idx = 2, -- Pentax K10D default Auto ISO range: 100-800
 }
@@ -191,11 +191,15 @@ local function draw_iso_pick()
   local auto_on = (cur == 1)
   local notes = {
     'Auto ISO (' .. ar.tag .. ') - Camera adjusts ISO automatically within range',
+    'Unlocked ISO 50 (Pull -1 EV) - Lowest gain for bright daylight & wide f-stops',
     'Base ISO 100 - Maximum dynamic range & lowest noise',
     'ISO 200 - Ideal everyday daylight sensitivity',
     'ISO 400 - Fast shutter / overcast / indoor balance',
     'ISO 800 - Low-light handheld shooting',
-    'ISO 1600 - Maximum K10D hardware analog gain',
+    'ISO 1600 - Stock K10D ceiling + Proto #2 Auto 4-Pass NR',
+    'Unlocked ISO 3200 (SvD 0x48 AFE) + Proto #2 16-Pass NR',
+    'Unlocked ISO 6400 (SvD 0x50 AFE) + Proto #2 16-Pass NR',
+    'Unlocked ISO 12800 (Max AFE+PreGain) + Proto #2 16-Pass NR',
   }
   local sel_txt = 'Selected: ' .. fn_item_display('right')
   local note_txt = notes[cur] or ''
@@ -206,10 +210,11 @@ local function draw_iso_pick()
       local c = u.cards[i]
       local sel = (i == cur)
       local is_auto = (i == 1)
+      local is_ext = (i == 2 or i >= 8)
       if c.sel ~= sel then
-        ui.set_box(c.box, sel and T.sel_bg or T.card, sel and T.sel_bd or (is_auto and T.info or T.border_hi), sel and 3 or 1)
-        ui.set_color(c.tlbl, sel and T.sel_fg or (is_auto and T.info or T.muted))
-        ui.set_color(c.vlbl, sel and T.white or (is_auto and T.info or T.value))
+        ui.set_box(c.box, sel and T.sel_bg or T.card, sel and T.sel_bd or (is_auto and T.info or (is_ext and T.pro or T.border_hi)), sel and 3 or 1)
+        ui.set_color(c.tlbl, sel and T.sel_fg or (is_auto and T.info or (is_ext and T.pro or T.muted)))
+        ui.set_color(c.vlbl, sel and T.white or (is_auto and T.info or (is_ext and T.value or T.text)))
         c.sel = sel
       end
     end
@@ -237,28 +242,32 @@ local function draw_iso_pick()
   end
 
   chrome.begin()
-  local step_lbl = (cam.setting_get(0xb3) == 1) and 'Step: As EV' or 'Step: 1 EV'
+  local step_lbl = (cam.setting_get(0xb3) == 1) and 'Step: As EV | UNLOCKED' or '50..12800 UNLOCKED'
   chrome.header('ISO SENSITIVITY', step_lbl, T.custom, T.info)
   chrome.body(T.custom)
-  -- 6 horizontal ISO cards: AUTO + ISO 100..1600 (6 * 92 + 5 * 7 = 587px inside 24..616)
+  -- 5x2 Extended ISO Card Grid: AUTO, 50, 100, 200, 400 / 800, 1600, 3200, 6400, 12800
   local ucards = {}
   for i, nm in ipairs(it.vals) do
-    local x = 24 + (i - 1) * 99
+    local col = (i - 1) % 5
+    local row = (i - 1) // 5
+    local x = 24 + col * 120
+    local y = 84 + row * 68
     local sel = (i == cur)
     local is_auto = (i == 1)
-    local bx = ui.box(x, 96, 92, 114, sel and T.sel_bg or T.card, sel and T.sel_bd or (is_auto and T.info or T.border_hi), 8, sel and 3 or 1)
+    local is_ext = (i == 2 or i >= 8)
+    local bx = ui.box(x, y, 112, 60, sel and T.sel_bg or T.card, sel and T.sel_bd or (is_auto and T.info or (is_ext and T.pro or T.border_hi)), 6, sel and 3 or 1)
     local tl, vl
     if is_auto then
-      tl = ui.label('ISO', x + 30, 114, sel and T.sel_fg or T.info, 14)
-      vl = ui.label('AUTO', x + 16, 146, sel and T.white or T.info, 20)
+      tl = ui.label('ISO', x + 40, y + 7, sel and T.sel_fg or T.info, 14)
+      vl = ui.label('AUTO', x + 26, y + 28, sel and T.white or T.info, 20)
     else
       local num = string.match(nm, '(%d+)') or nm
-      tl = ui.label('ISO', x + 30, 114, sel and T.sel_fg or T.muted, 14)
-      vl = ui.label(num, x + ((#num >= 4) and 14 or 24), 146, sel and T.white or T.value, 20)
+      tl = ui.label(is_ext and 'EXT ISO' or 'ISO', x + (is_ext and 24 or 40), y + 7, sel and T.sel_fg or (is_ext and T.pro or T.muted), 14)
+      vl = ui.label(num, x + ((#num >= 5) and 16 or ((#num >= 4) and 24 or 34)), y + 28, sel and T.white or (is_ext and T.value or T.text), 20)
     end
     ucards[i] = { box = bx, tlbl = tl, vlbl = vl, sel = sel }
   end
-  -- Authentic Pentax K10D Auto ISO Range selector strip
+  -- Authentic Pentax K10D Auto ISO Range selector strip (100-400 .. 100-6400)
   local rbox = ui.box(24, 224, 592, 68, T.card, auto_on and T.info or T.border, 6, auto_on and 2 or 1)
   local rhdr = ui.label('AUTO ISO RANGE (UP / DOWN):', 38, 232, auto_on and T.info or T.muted, 14)
   local urboxes = {}
@@ -275,7 +284,7 @@ local function draw_iso_pick()
   ui.box(24, 304, 592, 66, T.card, T.border, 6, 1)
   local slbl = ui.label(sel_txt, 38, 316, T.value, 16)
   local nlbl = ui.label(note_txt, 38, 342, T.text, 14)
-  chrome.footer('L/R / Dial: ISO (AUTO..1600)  |  U/D: Auto Range  |  OK: Apply  |  MENU: ' .. tr('back'))
+  chrome.footer('L/R: ISO (AUTO..12800) | U/D: Auto Range | OK: Apply | MENU: ' .. tr('back'))
   auto_iso.ui = {
     cards = ucards,
     range_box = rbox, range_hdr = rhdr, rboxes = urboxes,
