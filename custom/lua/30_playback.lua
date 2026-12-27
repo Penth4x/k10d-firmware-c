@@ -522,6 +522,30 @@ function pz.make_contact_sheet()
 end
 
 -- ---- Side-by-Side 2-Up Hardware-Decoded Photo Comparison (Layer A Dual Thumbnails!) ----
+function pz.draw_thumb_any(e, x, y, w, h)
+  if not e then return false end
+  if e.kind ~= 'jpg' and e.kind ~= 'dng' and e.kind ~= 'pef' then return false end
+  if cam.layer_a_draw_thumb(e.path, x, y, w, h) then return true end
+  if (e.kind == 'dng' or e.kind == 'pef') and cam.layer_a_thumb_save and cam.layer_a_thumb_commit
+      and cam.prime_load_raw and cam.lab_analyze_raw and cam.lab_preview_raw then
+    local rok = (cam.raw_ring_has and cam.raw_ring_has(e.path) and cam.raw_ring_load(e.path)) or cam.prime_load_raw(e.path)
+    if rok and cam.layer_a_thumb_save() then
+      local sc = cam.lab_analyze_raw() or {}
+      local pok = cam.lab_preview_raw({
+        ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
+        contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
+        highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
+        clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
+      })
+      if pok then
+        return cam.layer_a_thumb_commit(x, y, w, h) and true or false
+      end
+      cam.layer_a_thumb_commit(0, 0, 0, 0) -- restore saved Layer A on fail
+    end
+  end
+  return false
+end
+
 function pz.export_diptych()
   if #shot_lines == 0 or not cam.diptych_init then return false end
   local ea = shot_lines[pz.cmp_a] or shot_lines[1]
@@ -596,8 +620,8 @@ local function draw_compare_2up()
   local key = string.format('%s|%s|%d', ea.path, eb.path, total)
   if pz.cmp_key ~= key then
     cam.layer_a_clear()
-    pz.cmp_ok_a = (ea.kind == 'jpg' or ea.kind == 'dng' or ea.kind == 'pef') and cam.layer_a_draw_thumb(ea.path, 24, 86, 286, 214) or false
-    pz.cmp_ok_b = (eb.kind == 'jpg' or eb.kind == 'dng' or eb.kind == 'pef') and cam.layer_a_draw_thumb(eb.path, 330, 86, 286, 214) or false
+    pz.cmp_ok_a = pz.draw_thumb_any(ea, 24, 86, 286, 214)
+    pz.cmp_ok_b = pz.draw_thumb_any(eb, 330, 86, 286, 214)
     pz.cmp_key = key
   end
 
@@ -754,7 +778,7 @@ local function draw_thumb_grid()
         local e = shot_lines[idx]
         if e.kind == 'jpg' or e.kind == 'dng' or e.kind == 'pef' then
           local c = coords[slot]
-          pz.thumb_ok[slot] = cam.layer_a_draw_thumb(e.path, c.x + 4, c.y + 4, 274, 118) and true or false
+          pz.thumb_ok[slot] = pz.draw_thumb_any(e, c.x + 4, c.y + 4, 274, 118)
         end
       end
     end

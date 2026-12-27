@@ -1228,6 +1228,20 @@ static int l_cam_layer_a_draw_thumb(lua_State *L) {
     return 1;
 }
 
+static int l_cam_layer_a_thumb_save(lua_State *L) {
+    lua_pushboolean(L, k10d_layer_a_thumb_save() ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_layer_a_thumb_commit(lua_State *L) {
+    int dx = (int)luaL_checkinteger(L, 1);
+    int dy = (int)luaL_checkinteger(L, 2);
+    int dw = (int)luaL_checkinteger(L, 3);
+    int dh = (int)luaL_checkinteger(L, 4);
+    lua_pushboolean(L, k10d_layer_a_thumb_commit(dx, dy, dw, dh) ? 1 : 0);
+    return 1;
+}
+
 static void push_exif_table(lua_State *L, const k10d_exif_info_t *ex) {
     lua_newtable(L);
     lua_pushinteger(L, (lua_Integer)ex->width);       lua_setfield(L, -2, "width");
@@ -4957,6 +4971,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"layer_a_zoom",      l_cam_layer_a_zoom},
     {"layer_a_clear",     l_cam_layer_a_clear},
     {"layer_a_draw_thumb",l_cam_layer_a_draw_thumb},
+    {"layer_a_thumb_save",l_cam_layer_a_thumb_save},
+    {"layer_a_thumb_commit",l_cam_layer_a_thumb_commit},
     {"rtc_now",           l_cam_rtc_now},
     {"rtc_table",         l_cam_rtc_table},
     {"rtc_set",           l_cam_rtc_set},

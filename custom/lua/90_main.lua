@@ -938,6 +938,23 @@ function on_input(ev)
 
   -- ---- M42 Lenses, SD Browser & Diagnostics (opened via Main Menu) ----
   if screen == 'm42' then
+    if ev.raw then
+      m42_cfg.dof_mode = not m42_cfg.dof_mode
+      built_screen = nil; on_draw(); return
+    end
+    if m42_cfg.dof_mode then
+      if ev.menu or ev.info then m42_cfg.dof_mode = false; built_screen = nil; on_draw(); return end
+      if ev.down then m42_idx = (m42_idx % #m42_lenses) + 1; m42_cfg.row = m42_idx; on_draw(); return end
+      if ev.up   then m42_idx = ((m42_idx - 2) % #m42_lenses) + 1; m42_cfg.row = m42_idx; on_draw(); return end
+      if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+        local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+        local l = m42_lenses[m42_idx]
+        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d))
+        on_draw(); return
+      end
+      if ev.ok then save_m42_state(); m42_cfg.dof_mode = false; screen = 'info'; on_draw(); return end
+      return
+    end
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down then
       m42_cfg.row = (m42_cfg.row >= #m42_lenses) and 0 or (m42_cfg.row + 1)

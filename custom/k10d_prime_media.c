@@ -1050,6 +1050,34 @@ int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
     return 1;
 }
 
+/* Slice #37: Save/restore Layer A around on-demand 12-bit RAW Filmic thumbnail rendering
+ * so Compare 2-Up and 4-Up Gallery display live thumbnails for pure 12-bit DNG/PEF files. */
+int k10d_layer_a_thumb_save(void) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    memcpy((void *)(uintptr_t)K10D_CAP_JPG_FINAL,
+           (const void *)(uintptr_t)K10D_LAYER_A_BASE,
+           K10D_LAYER_A_BYTES);
+    return 1;
+}
+
+int k10d_layer_a_thumb_commit(int dx, int dy, int dw, int dh) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    memcpy((void *)(uintptr_t)K10D_PLAY_ORIG_BUF,
+           (const void *)(uintptr_t)K10D_LAYER_A_BASE,
+           K10D_LAYER_A_BYTES);
+    memcpy((void *)(uintptr_t)K10D_LAYER_A_BASE,
+           (const void *)(uintptr_t)K10D_CAP_JPG_FINAL,
+           K10D_LAYER_A_BYTES);
+    dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
+    if (dx < 0) dx = 0;
+    if (dy < 0) dy = 0;
+    if (dw < 4 || dh < 4) return 0;
+    if (dx + dw > 640) dw = (640 - dx) & ~1;
+    if (dy + dh > 480) dh = (480 - dy) & ~1;
+    layer_a_blit_from_orig_rect(dx, dy, dw, dh);
+    return 1;
+}
+
 static uint32_t g_last_final_jpg_len = 0U;
 
 const uint8_t *k10d_prime_get_last_final_jpeg(uint32_t *len_out) {

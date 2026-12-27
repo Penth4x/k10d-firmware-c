@@ -857,7 +857,65 @@ local function save_m42_state()
   if m42_cfg.dirty then m42_cfg.save_catalog() end
 end
 
+function m42_cfg.fmt_dist(m)
+  if not m or m <= 0 or m > 999 then return 'INF' end
+  if m >= 100 then return string.format('%d m', math.floor(m + 0.5)) end
+  local cm = math.floor(m * 100 + 0.5)
+  if cm >= 1000 then
+    local dm = math.floor(m * 10 + 0.5)
+    return string.format('%d.%d m', dm // 10, dm % 10)
+  end
+  return string.format('%d.%02d m', cm // 100, cm % 100)
+end
+
+function m42_cfg.draw_dof_card()
+  local l = m42_lenses[m42_idx] or m42_lenses[1]
+  local fl = tonumber(string.match(l.fl or '58mm', '(%d+)')) or 58
+  local fnum = tonumber(l.stops[l.stop_i] or '2.8') or 2.8
+  local eq_fl = math.floor(fl * 1.53 + 0.5)
+  -- Authentic Pentax K10D APS-C (23.5x15.7mm) Circle of Confusion = 0.019 mm
+  local H_mm = (fl * fl) / (fnum * 0.019) + fl
+  local H_m  = H_mm / 1000.0
+  local zone_near = H_m * 0.5
+
+  chrome.begin()
+  chrome.header('APS-C HYPERFOCAL & DOF CARD', string.format('%dmm (%dmm eq)  F%s', fl, eq_fl, l.stops[l.stop_i]), T.pro, T.value)
+  chrome.body(T.pro)
+
+  -- Top lens + hyperfocal zone-focus banner
+  ui.box(24, 76, 592, 66, T.card, T.sel_bd, 6, 2)
+  ui.label(string.sub(l.name, 1, 32) .. '  @  < F' .. l.stops[l.stop_i] .. ' >', 38, 84, T.white, 18)
+  ui.label('Hyperfocal H: ' .. m42_cfg.fmt_dist(H_m) .. '   |   Zone Focus: ' .. m42_cfg.fmt_dist(zone_near) .. ' -> INF   (CoC 0.019mm)', 38, 114, T.ok, 14)
+
+  -- Table header
+  ui.box(24, 152, 592, 28, T.surface, T.border_hi, 4, 1)
+  ui.label('SUBJECT', 42, 159, T.muted, 14)
+  ui.label('NEAR SHARP', 180, 159, T.muted, 14)
+  ui.label('FAR SHARP', 336, 159, T.muted, 14)
+  ui.label('TOTAL DOF', 488, 159, T.muted, 14)
+
+  local dists = { 1.0, 1.5, 2.0, 3.0, 5.0, 10.0 }
+  for i, s_m in ipairs(dists) do
+    local y = 186 + (i - 1) * 37
+    local s_mm = s_m * 1000.0
+    local dn_m = (H_mm * s_mm) / (H_mm + (s_mm - fl)) / 1000.0
+    local is_inf = (s_mm >= H_mm)
+    local df_m = is_inf and -1 or ((H_mm * s_mm) / (H_mm - (s_mm - fl)) / 1000.0)
+    local dof_s = is_inf and 'INFINITE' or m42_cfg.fmt_dist(df_m - dn_m)
+    ui.box(24, y, 592, 32, (i % 2 == 0) and T.card or T.card_alt, is_inf and T.ok or T.border, 4, 1)
+    ui.label(m42_cfg.fmt_dist(s_m), 42, y + 7, T.value, 16)
+    ui.label(m42_cfg.fmt_dist(dn_m), 180, y + 7, T.text, 16)
+    ui.label(is_inf and 'INF' or m42_cfg.fmt_dist(df_m), 336, y + 7, is_inf and T.ok or T.text, 16)
+    ui.label(dof_s, 488, y + 7, is_inf and T.ok or T.info, 14)
+  end
+
+  chrome.footer('U/D: Lens | L/R: F-Stop | RAW / MENU: Back to Lenses')
+  built_screen = nil
+  ui.render()
+end
+
 local function draw_m42_menu()
+  if m42_cfg.dof_mode then m42_cfg.draw_dof_card(); return end
   local total = #m42_lenses
   local ps = m42_cfg.page_size
   local total_pages = math.max(1, (total + ps - 1) // ps)
@@ -954,7 +1012,7 @@ local function draw_m42_menu()
   ui.box(24, 372, rw_w, 38, T.card, T.border_hi, 5, 1)
   local slbl = ui.label(sum, 38, 383, T.info, 14)
 
-  chrome.footer('U/D:Row | L/R:Set | Rear:EV Bias | G:Bias0 | OK:Save | MENU:' .. tr('back'))
+  chrome.footer('U/D:Row | L/R:F-Stop | RAW:DoF Card | Rear:EV | OK:Save')
   m42_cfg.ui = {
     page = page, total = total, src = m42_cfg.src,
     adpt_box = abox, adpt_nlbl = anlbl, adpt_vlbl = avlbl, adpt_sel = adpt_sel, adpt_txt = atxt, adpt_col = acol,
