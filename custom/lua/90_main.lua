@@ -51,17 +51,23 @@ local idle_ticks = 0
 local AUTO_OFF_TICKS = { 500, 1500, 2500, 5000, 15000, 0 } -- 1m, 3m, 5m, 10m, 30m, Off (@ ~120ms/tick)
 
 function on_tick()
-  -- Auto-LCD-Off honoring Set-up -> Auto Power Off (sid 0x9d); never sleep during USB session or slideshow
+  -- True Auto Power Off honoring Set-up -> Auto Power Off (sid 0x9d); never sleep during USB session or slideshow
   local aoi = (cam.setting_get(0x9d) or 1) + 1
   local lim = AUTO_OFF_TICKS[aoi] or 1500
   if lim > 0 and screen ~= 'slideshow' and screen ~= 'splash' then
     local us = cam.usb_stats()
     if us and us.configured then
       idle_ticks = 0
-    elseif cam.lcd_is_on() then
+    else
       idle_ticks = idle_ticks + 1
-      if idle_ticks >= lim then
+      if cam.lcd_is_on() and idle_ticks >= lim then
         cam.set_lcd_power(false)
+        return
+      elseif (not cam.lcd_is_on()) and idle_ticks >= (lim + 150) then
+        -- Stage 2: ~18s after rear LCD auto-off, save settings and sleep Main CPU + Companion MCU cleanly!
+        local bs = chrome.battery_status(false)
+        if bs and bs.ok_write then cam.settings_save() end
+        cam.power_off(true)
         return
       end
     end

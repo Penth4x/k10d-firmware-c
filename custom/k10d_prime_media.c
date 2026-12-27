@@ -1234,10 +1234,11 @@ static void prime_b2y_init_hw_once(void) {
     g_b2y_hw_inited = 1U;
 
     /* Exact Stock 1.31 B2Y baseline (ae_spi_transfer.c prime_sensor_readout_ctrl_start_readout):
-     * 0x40128202=0x0001 (4:2:2 planar), 0x40128102=0x0000 (RGGB phase 0), 0x40100002=0x0000 (12-bit). */
+     * 0x40128202=0x0001 (4:2:2 planar), 0x40128102=0x0000 (RGGB phase 0),
+     * 0x40100002=0x0300 (cfg[1]=0: 12-bit packed big-endian RAW!). */
     mmio_wr16(0x40128202U, 0x0001U);
     mmio_wr16(0x40128102U, 0x0000U);
-    mmio_wr16(0x40100002U, 0x0000U);
+    mmio_wr16(0x40100002U, 0x0300U);
     mmio_wr16(0x40100100U, 0x0000U);
     mmio_wr16(0x40100102U, 0x0000U);
     mmio_wr16(0x40100104U, 0x0000U);
@@ -1264,10 +1265,12 @@ static void prime_b2y_init_hw_once(void) {
     mmio_wr16(0x40100a02U, 0x0fffU);
     mmio_wr16(0x40100a04U, 0x0fffU);
     mmio_wr16(0x40100a06U, 0x0fffU);
-    mmio_wr16(0x40100c00U, 0x8800U);
+    /* Stock display_channel_manager.c:3348 reset_six_config_slots:
+     * 0x40100c00 = 0x0800 (bit 15 = 0 disables 0x40106000 tone/chroma remap; bit 11 = 1). */
+    mmio_wr16(0x40100c00U, 0x0800U);
     mmio_wr16(0x40100c02U, 0x8080U);
-    mmio_wr16(0x40100c04U, 0x8800U);
-    mmio_wr16(0x40100c06U, 0x0301U);
+    mmio_wr16(0x40100c04U, 0x0000U);
+    mmio_wr16(0x40100c06U, 0x0000U);
     mmio_wr16(0x40100d00U, 0x0011U);
     for (uint32_t a = 0x40100d02U; a <= 0x40100d20U; a += 2U) mmio_wr16(a, 0x0000U);
 
@@ -1305,12 +1308,24 @@ static void prime_b2y_init_hw_once(void) {
         mmio_wr16(base + 0x10U, 0x0400U);
     }
 
-    /* Stock edge/NR curve (0x40103000..3ffe), neutral chroma (0x4010b000..bfff),
-     * and integer sRGB gamma approximation (0x4010c000..cfff: 12-bit -> 8-bit). */
+    /* Initialize ALL 6 B2Y SRAM LUT regions (prime_b2y_lut_driver.c:898..950, 1881) so no
+     * cold-boot SRAM garbage can ever corrupt edges, tone, or color on real silicon:
+     *   - 0x40103000..3ffe (2048 x u16) & 0x40104000..4ffe (2048 x u16): edge/NR curves
+     *   - 0x40105000..5ffe (2048 x u16): neutral unity curve (0x0100)
+     *   - 0x40106000..60ff (256 x u8):   identity 0..255
+     *   - 0x4010b000..bfff (4096 x u8):  Stock 0x1060d03c flat 0x80 neutral chroma table
+     *   - 0x4010c000..cfff (4096 x u8):  12-bit -> 8-bit sRGB gamma curve */
     for (uint32_t i = 0U; i < 1024U; i++) {
         uint16_t v = (uint16_t)(0x0030U + ((0x00cfU * (1024U - i)) / (1024U + i * 2U)));
         mmio_wr16(0x40103000U + i * 2U, v);
         mmio_wr16(0x40103800U + i * 2U, v);
+        mmio_wr16(0x40104000U + i * 2U, v);
+        mmio_wr16(0x40104800U + i * 2U, v);
+        mmio_wr16(0x40105000U + i * 2U, 0x0100U);
+        mmio_wr16(0x40105800U + i * 2U, 0x0100U);
+    }
+    for (uint32_t i = 0U; i < 256U; i++) {
+        mmio_wr8(0x40106000U + i, (uint8_t)i);
     }
     for (uint32_t i = 0U; i < 4096U; i++) {
         mmio_wr8(0x4010b000U + i, 0x80U);
@@ -1397,12 +1412,14 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     }
 
     /* Exact Stock 1.31 Sensor FE + B2Y LUT control & DMA setup (ae_spi_transfer.c:291-417):
+     *   cfg[1]=0 (12-bit packed big-endian RAW, verified on real K10D silicon!):
+     *     0x40128100=0x0000 -> 0x4000 (bits 5:4 = 00 = 12-bit packed; 0x20 is 16-bit unpacked!),
+     *     0x40100002=0x0300 (matches cfg[1]=0 case in ae_spi_transfer.c:335!),
      *   0x40128202=0x0001 (4:2:2 planar), 0x40128102=0x0000 (RGGB phase 0),
-     *   0x40128100=0x0020 (12-bit packed RAW input, bit 5), 0x40100002=0x0000 (12-bit B2Y),
      *   0x40128108=0x0007 (left border / phase), 0x40128302=0 (single-plane RAW),
      *   0x40100b00=0 (chroma_en=0, use main 0x40100500 matrix), 0x40100e00=0x8122 (4:2:2 out),
      *   0x40100d00=0x0011 (1:1 rescaler), then enable order:
-     *   0x40128200=0x4000 (out DMA) -> 0x40100000=0x0040 (B2Y ISP) -> 0x40128100=0x4020 (in DMA). */
+     *   0x40128200=0x4000 (out DMA) -> 0x40100000=0x0040 (B2Y ISP) -> 0x40128100=0x4000 (in DMA). */
     mmio_wr16(0x40128002U, 0x0300U);
     mmio_wr16(0x40128004U, 0x0300U);
     mmio_wr16(0x40128202U, 0x0001U);
@@ -1412,8 +1429,8 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr16(0x40128212U, (uint16_t)((strip_w & 0x0780U) | ((out_strips & 0x7U) << 13)));
     mmio_wr16(0x40128214U, (uint16_t)(last_w & 0x07e0U));
     mmio_wr16(0x40128102U, 0x0000U);
-    mmio_wr16(0x40128100U, 0x0020U);
-    mmio_wr16(0x40100002U, 0x0000U);
+    mmio_wr16(0x40128100U, 0x0000U);
+    mmio_wr16(0x40100002U, 0x0300U);
     mmio_wr16(0x40128302U, 0x0000U);
     mmio_wr32(0x40128104U, K10D_CAP_RAW_BUF & 0x3fffffffU);
     mmio_wr16(0x40128108U, 0x0007U);
@@ -1427,12 +1444,12 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr16(0x40100d00U, 0x0011U);
     mmio_wr16(0x40128200U, 0x4000U);
     mmio_wr16(0x40100000U, 0x0040U);
-    mmio_wr16(0x40128100U, 0x4020U);
+    mmio_wr16(0x40128100U, 0x4000U);
 
     int ok = wait_u16_mask(0x40128004U, 0x0100U, 2000U);
     mmio_wr16(0x40128004U, 0x0300U);
     mmio_wr16(0x40128200U, 0x0000U);
-    mmio_wr16(0x40128100U, 0x0020U);
+    mmio_wr16(0x40128100U, 0x0000U);
     mmio_wr16(0x40100000U, 0x0000U);
     mmio_wr8(K10D_ICR_B2Y, sv_b2y);
     if (!ok) {
@@ -2485,6 +2502,11 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
     mmio_wr8(0x40030001U, 0x01U);
 
     int ok = wait_u16_mask(0x40030402U, 0x0080U, 600U);
+    /* CRITICAL (verified live on K10D silicon): prime_jpeg_teardown() soft-resets the JPEG
+     * core and zeroes 0x4003000b..0d! Must read raw_sz BEFORE teardown! */
+    uint32_t raw_sz = ((uint32_t)mmio_rd8(0x4003000bU) << 16) |
+                      ((uint32_t)mmio_rd8(0x4003000cU) << 8)  |
+                      (uint32_t)mmio_rd8(0x4003000dU);
     mmio_wr16(0x40030402U, 0x00bcU);
     mmio_wr16(0x40030ff6U, 0xe000U);
     mmio_wr8(0x4003000fU, 0x00U);
@@ -2495,9 +2517,6 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
         return 0;
     }
 
-    uint32_t raw_sz = ((uint32_t)mmio_rd8(0x4003000bU) << 16) |
-                      ((uint32_t)mmio_rd8(0x4003000cU) << 8)  |
-                      (uint32_t)mmio_rd8(0x4003000dU);
     if (raw_sz < 128U || raw_sz > K10D_JPG_MAX_BYTES - 1024U) {
         if (err_out) *err_out = "PRIME JPEG bad byte count";
         return 0;

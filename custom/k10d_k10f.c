@@ -488,10 +488,17 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
                 }
             }
         } else if ((op == K10F_OP_RESCON_TONE || op == K10F_OP_RESCON_444_MAT) && (plen == 800U || plen == 1056U)) {
+            /* Real-silicon Milbeaut RESCON order (verified on physical K10D silicon in Slice #20):
+             *   LUT_k( clamp_0_255( (sum_j M[k][j] * x_j + 128) >> 8 ) )
+             * Signed 10-bit Q8 matrix FIRST with round-half-up, THEN per-output 256-entry LUT! */
             const uint8_t *rlut = g_k10f_buf + poff;
             const uint8_t *mp = g_k10f_buf + poff + ((plen == 1056U) ? 1024U : 768U);
             int32_t mat[16];
-            for (uint32_t k = 0U; k < 16U; k++) mat[k] = (int16_t)rd_be16(mp + k * 2U);
+            for (uint32_t k = 0U; k < 16U; k++) {
+                int32_t w10 = (int32_t)(rd_be16(mp + k * 2U) & 0x3ffU);
+                if (w10 & 0x200) w10 -= 0x400;
+                mat[k] = w10;
+            }
             for (uint32_t y = 0U; y < h; y++) {
                 if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
                 uint8_t *py  = py_base + y * w;
@@ -500,20 +507,20 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
                 uint8_t *pcr = pcr_base + cy * cw;
                 int wr_c = (!is_420) || ((y & 1U) == 0U);
                 for (uint32_t cx = 0U; cx < cw; cx++) {
-                    int32_t l0 = rlut[py[cx * 2U]];
-                    int32_t l1 = rlut[py[cx * 2U + 1U]];
-                    int32_t lc = rlut[256U + pcb[cx]];
-                    int32_t lr = rlut[512U + pcr[cx]];
-                    int32_t oy0 = (mat[0] * l0 + mat[1] * lc + mat[2] * lr + mat[3] * 255 + 128) >> 8;
-                    int32_t oy1 = (mat[0] * l1 + mat[1] * lc + mat[2] * lr + mat[3] * 255 + 128) >> 8;
-                    py[cx * 2U]      = (uint8_t)clamp_i(oy0, 0, 255);
-                    py[cx * 2U + 1U] = (uint8_t)clamp_i(oy1, 0, 255);
+                    int32_t y0 = py[cx * 2U];
+                    int32_t y1 = py[cx * 2U + 1U];
+                    int32_t cb = pcb[cx];
+                    int32_t cr = pcr[cx];
+                    int32_t my0 = clamp_i((mat[0] * y0 + mat[1] * cb + mat[2] * cr + mat[3] * 255 + 128) >> 8, 0, 255);
+                    int32_t my1 = clamp_i((mat[0] * y1 + mat[1] * cb + mat[2] * cr + mat[3] * 255 + 128) >> 8, 0, 255);
+                    py[cx * 2U]      = rlut[my0];
+                    py[cx * 2U + 1U] = rlut[my1];
                     if (wr_c) {
-                        int32_t lm = (l0 + l1) >> 1;
-                        int32_t ocb = (mat[4] * lm + mat[5] * lc + mat[6] * lr + mat[7] * 255 + 128) >> 8;
-                        int32_t ocr = (mat[8] * lm + mat[9] * lc + mat[10] * lr + mat[11] * 255 + 128) >> 8;
-                        pcb[cx] = (uint8_t)clamp_i(ocb, 0, 255);
-                        pcr[cx] = (uint8_t)clamp_i(ocr, 0, 255);
+                        int32_t ym  = (y0 + y1) >> 1;
+                        int32_t mcb = clamp_i((mat[4] * ym + mat[5] * cb + mat[6] * cr + mat[7] * 255 + 128) >> 8, 0, 255);
+                        int32_t mcr = clamp_i((mat[8] * ym + mat[9] * cb + mat[10] * cr + mat[11] * 255 + 128) >> 8, 0, 255);
+                        pcb[cx] = rlut[256U + mcb];
+                        pcr[cx] = rlut[512U + mcr];
                     }
                 }
             }

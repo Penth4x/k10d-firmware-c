@@ -4563,10 +4563,10 @@ static int k10d_mmio_prime_allowed(uint32_t addr, uint32_t width) {
         (addr >= 0x40040000U && end <= 0x40040010U) ||
         (addr >= 0x40040300U && end <= 0x40040400U) ||
         (addr >= 0x40080000U && end <= 0x40080020U) ||
+        (addr >= 0x400A0000U && end <= 0x400A0040U) ||
         (addr >= 0x400A0100U && end <= 0x400A0280U) ||
-        (addr >= 0x40100400U && end <= 0x40100420U) ||
-        (addr == 0x40100700U && end <= 0x40100702U) ||
-        (addr >= 0x40100B00U && end <= 0x40100B20U) ||
+        (addr >= 0x40100000U && end <= 0x40100F00U) ||
+        (addr >= 0x40128000U && end <= 0x40128400U) ||
         (addr >= 0x401C0100U && end <= 0x401C0130U);
 }
 
@@ -4732,8 +4732,9 @@ static int l_cam_power_off(lua_State *L) {
     memset(&pkt, 0, sizeof(pkt));
     cpucom_button_status_new(&pkt);
     cpucom_status_get_pkt_a(st, &pkt);
-    if ((pkt.data[0] & 0x04U) == 0U) {
-        /* Physical switch is ON — refuse to cut power */
+    int force_sleep = lua_toboolean(L, 1);
+    if (!force_sleep && (pkt.data[0] & 0x04U) == 0U) {
+        /* Physical switch is ON — refuse to cut power unless explicit force=true (Auto Power Off / remote sleep) */
         lua_pushboolean(L, 0);
         return 1;
     }
@@ -4747,11 +4748,24 @@ static int l_cam_power_off(lua_State *L) {
             g_sd_mount_tried = 0U;
         }
     }
+    /* Slice #49: Exit active shooting/metering mode + disarm Task 7 CCD + assert
+     * Companion power-off pending flag (status_ctx field 10 = 1 via top_lcd_ctrl_set_backlight,
+     * matching Stock ecm_mode_ctrl_on_status_h_104329b0 -> ecm_execute_power_off_sequence_10432a9c)
+     * BEFORE issuing cmd 0x70 ('p') via top_lcd_ctrl_flush, so the Companion MCU cleanly
+     * cuts the Main-CPU rail and enters deep sleep! */
+    (void)k10d_shooting_arm_ccd(0);
+    (void)k10d_shooting_leave(4U); /* mode 4 (!=2, !=3 per Companion power_asic_ops_4.c:210) */
+    uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
+    void *top_lcd = sub ? *(void **)(uintptr_t)(sub + 4U) : NULL;
+    if (top_lcd) {
+        top_lcd_ctrl_set_backlight(top_lcd, 0U, 1); /* sets mode_flag=0 + status_ctx field 10 = 1 */
+        (void)k10d_shooting_set_field14(1);         /* resubmits status_ctx with field 10=1, mode!=2 */
+        check_kernel_call_success_10459fea(25U);
+    }
+
     k10d_usb_set_mode(K10D_USB_MODE_OFF);
     k10d_lvgl_display_shutdown();
 
-    uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
-    void *top_lcd = sub ? *(void **)(uintptr_t)(sub + 4U) : NULL;
     if (top_lcd) {
         top_lcd_ctrl_flush(top_lcd);
         for (;;) {

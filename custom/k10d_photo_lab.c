@@ -587,12 +587,17 @@ static int32_t proto2_tau_for_iso(uint16_t iso) {
 }
 
 /* Silicon-verified 0x400A0000 Mode 3 (0x8000) hardware DCT -> LUT(A/B/C) -> IDCT strip accelerator!
- * Returns 1 ONLY if real Milbeaut silicon fired IRQ status bit 15 AND overwrote dst sentinel bytes. */
+ * Returns 1 ONLY if real Milbeaut silicon fired IRQ status bit 15 AND overwrote dst sentinel bytes.
+ * CRITICAL (verified live on K10D silicon): MUST mask FR30 ICR 0x00000455 (vec 37) before starting
+ * 0x400A, otherwise Stock REALOS's DCT ISR intercepts the IRQ and clears 0x400a0032 bit 15! */
 static int proto2_try_hw_400a_mode3_strip(const uint8_t *src_aligned, uint8_t *dst_aligned,
                                           uint16_t stride, uint16_t width_px, uint16_t height_px) {
     if (!src_aligned || !dst_aligned || width_px < 16U || height_px < 8U) return 0;
     volatile uint8_t *sent = (volatile uint8_t *)dst_aligned;
     sent[0] = 0x5aU; sent[1] = 0xa5U; sent[2] = 0x5aU; sent[3] = 0xa5U;
+
+    uint8_t sv_icr = *(volatile uint8_t *)(uintptr_t)0x00000455U;
+    *(volatile uint8_t *)(uintptr_t)0x00000455U = 0x1fU;
 
     mmio_wr16(0x400a0000U, 0x0000U);
     mmio_wr16(0x400a0030U, 0x0000U);
@@ -608,12 +613,13 @@ static int proto2_try_hw_400a_mode3_strip(const uint8_t *src_aligned, uint8_t *d
     mmio_wr16(0x400a0000U, 0x4000U);
 
     uint32_t polls = 0U;
-    while (polls < 32768U && (mmio_rd16(0x400a0032U) & 0x8000U) == 0U) polls++;
+    while (polls < 100000U && (mmio_rd16(0x400a0032U) & 0x8000U) == 0U) polls++;
     mmio_wr16(0x400a0000U, 0x0000U);
     mmio_wr16(0x400a0032U, 0x8000U);
     mmio_wr16(0x400a0030U, 0x0000U);
+    *(volatile uint8_t *)(uintptr_t)0x00000455U = sv_icr;
 
-    return (polls < 32768U &&
+    return (polls < 100000U &&
             (sent[0] != 0x5aU || sent[1] != 0xa5U || sent[2] != 0x5aU || sent[3] != 0xa5U)) ? 1 : 0;
 }
 
@@ -1315,10 +1321,14 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
 static int try_hw_dct_mode0_strip(uint32_t src_y_va, uint32_t dst_coeff_va,
                                   uint16_t src_stride, uint16_t width_px) {
     /* Hardware Mode 0 (0x400A0020 = 0x0800): raw forward 8x8 2D-DCT -> 16-bit BE
-     * 12-bit signed coefficients in SDRAM (silicon-proven in Slice #17!). */
+     * 12-bit signed coefficients in SDRAM (silicon-proven in Slice #17!).
+     * Mask FR30 ICR 0x00000455 (vec 37) so Stock REALOS ISR never eats bit 15! */
     volatile uint16_t *sentinel = (volatile uint16_t *)(uintptr_t)dst_coeff_va;
     sentinel[0] = 0x5a5aU;
     sentinel[1] = 0x5a5aU;
+
+    uint8_t sv_icr = *(volatile uint8_t *)(uintptr_t)0x00000455U;
+    *(volatile uint8_t *)(uintptr_t)0x00000455U = 0x1fU;
 
     mmio_wr16(0x400a0000U, 0x0000U);
     mmio_wr16(0x400a0030U, 0x0000U);
@@ -1334,13 +1344,14 @@ static int try_hw_dct_mode0_strip(uint32_t src_y_va, uint32_t dst_coeff_va,
     mmio_wr16(0x400a0000U, 0x4000U);
 
     uint32_t polls = 0U;
-    while (polls < 4096U && (mmio_rd16(0x400a0032U) & 0x8000U) == 0U) polls++;
+    while (polls < 32768U && (mmio_rd16(0x400a0032U) & 0x8000U) == 0U) polls++;
     mmio_wr16(0x400a0000U, 0x0000U);
     mmio_wr16(0x400a0032U, 0x8000U);
     mmio_wr16(0x400a0030U, 0x0000U);
+    *(volatile uint8_t *)(uintptr_t)0x00000455U = sv_icr;
 
     /* Confirm silicon actually wrote DCT coefficients (sentinel overwritten) */
-    return (polls < 4096U && (sentinel[0] != 0x5a5aU || sentinel[1] != 0x5a5aU)) ? 1 : 0;
+    return (polls < 32768U && (sentinel[0] != 0x5a5aU || sentinel[1] != 0x5a5aU)) ? 1 : 0;
 }
 
 int k10d_lab_dct_focus_peak(int threshold, int *score_out, int *blocks_out, int *hw_dct_out) {
