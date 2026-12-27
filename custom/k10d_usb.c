@@ -1563,6 +1563,14 @@ static void cdc_exec_line(lua_State *L, const char *line)
         cdc_flush_tx();
         return;
     }
+    if (strncmp(line, "!pull ", 6) == 0 || strncmp(line, "!cat ", 5) == 0) {
+        extern int k10d_sdfs_stream_to_cdc(const char *path);
+        const char *arg = (line[1] == 'p') ? (line + 6) : (line + 5);
+        while (*arg == ' ') arg++;
+        k10d_sdfs_stream_to_cdc(arg);
+        cdc_flush_tx();
+        return;
+    }
     if (strncmp(line, "!put ", 5) == 0) {
         const char *p = line + 5;
         while (*p == ' ') p++;

@@ -207,13 +207,48 @@ def cmd_cat(tr, path: str):
         print(hdr, file=sys.stderr)
         return 1
     nbytes = int(hdr.split()[1])
-    data = tr.read_exact(nbytes)
+    rem = nbytes
+    while rem > 0:
+        if tr._buf:
+            take = min(rem, len(tr._buf))
+            sys.stdout.buffer.write(tr._buf[:take])
+            del tr._buf[:take]
+            rem -= take
+        else:
+            tr._buf.extend(tr.read_chunk())
     tail = tr.read_line()  # \r\n
     end = tr.read_line().decode("utf-8", "replace").strip()
     if end != "END":
         print(f"Warning: expected END, got {end!r} (tail={tail!r})", file=sys.stderr)
-    sys.stdout.buffer.write(data)
     sys.stdout.buffer.flush()
+    return 0
+
+
+def cmd_pull(tr, sd_path: str, local_path: str):
+    t0 = time.monotonic()
+    tr.write(f"!pull {sd_path}\n".encode("utf-8"))
+    hdr = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
+    if not hdr.startswith("OK "):
+        print(hdr, file=sys.stderr)
+        return 1
+    nbytes = int(hdr.split()[1])
+    got = 0
+    with open(local_path, "wb") as f:
+        while got < nbytes:
+            if tr._buf:
+                take = min(nbytes - got, len(tr._buf))
+                f.write(tr._buf[:take])
+                del tr._buf[:take]
+                got += take
+            else:
+                tr._buf.extend(tr.read_chunk())
+    tail = tr.read_line()  # \r\n
+    end = tr.read_line().decode("utf-8", "replace").strip()
+    if end != "END":
+        print(f"Warning: expected END, got {end!r} (tail={tail!r})", file=sys.stderr)
+        return 1
+    dt = max(1e-3, time.monotonic() - t0)
+    print(f"OK: pulled {nbytes} B ({nbytes / (1024.0 * dt):.1f} KB/s) -> {local_path}")
     return 0
 
 
@@ -268,6 +303,9 @@ def main():
     sp_ls.add_argument("dir", nargs="?", default="C:\\")
     sp_cat = sub.add_parser("cat")
     sp_cat.add_argument("path")
+    sp_pull = sub.add_parser("pull")
+    sp_pull.add_argument("sd_path")
+    sp_pull.add_argument("local_file")
     sp_up = sub.add_parser("upload")
     sp_up.add_argument("local_file")
     sp_up.add_argument("sd_path")
@@ -296,6 +334,8 @@ def main():
             return cmd_ls(tr, args.dir)
         if args.cmd == "cat":
             return cmd_cat(tr, args.path)
+        if args.cmd == "pull":
+            return cmd_pull(tr, args.sd_path, args.local_file)
         if args.cmd == "upload":
             return cmd_upload(tr, args.local_file, args.sd_path, args.reload)
         if args.cmd == "run":

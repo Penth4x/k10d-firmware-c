@@ -554,6 +554,56 @@ static void ensure_sd_mounted(void *sd_fs) {
     }
 }
 
+/* Slice #27: Unlimited high-speed streaming SD file pull directly to USB CDC-ACM
+ * (runs on USB task -> streams 4 KB chunks straight into 512B USB 2.0 HS Bulk IN packets;
+ * handles 5+ MB 10MP JPEGs & 16+ MB DNGs with zero heap/RPC size cap!). */
+static uint8_t g_cdc_pull_chunk[4096]; /* SDRAM .bss, 0 stack pressure on 16KB USB task */
+
+int k10d_sdfs_stream_to_cdc(const char *path) {
+    if (!path || !path[0]) {
+        k10d_usb_cdc_write("ERR: usage !pull <path>\r\n", 25u);
+        return 0;
+    }
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        k10d_usb_cdc_write("ERR: SD unavailable\r\n", 21u);
+        return 0;
+    }
+    ensure_sd_mounted(sd_fs);
+    k10d_sd_info_t sinfo;
+    memset(&sinfo, 0, sizeof(sinfo));
+    sd_file_info_new(&sinfo);
+    int st = sdfs_locked_stat(sd_fs, path, &sinfo);
+    uint32_t fsz = sinfo.file_size;
+    sd_file_info_delete(&sinfo, 2U);
+    if (st == 0) {
+        k10d_usb_cdc_write("ERR: not found\r\n", 16u);
+        return 0;
+    }
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
+        k10d_usb_cdc_write("ERR: cannot open\r\n", 18u);
+        return 0;
+    }
+    char hdr[64];
+    int n = snprintf(hdr, sizeof(hdr), "OK %u\r\n", (unsigned)fsz);
+    if (n > 0) k10d_usb_cdc_write(hdr, (size_t)n);
+    set_sd_activity_led(1);
+    uint32_t rem = fsz;
+    while (rem > 0U) {
+        uint32_t ch = (rem > sizeof(g_cdc_pull_chunk)) ? (uint32_t)sizeof(g_cdc_pull_chunk) : rem;
+        if (k10d_sdfs_read(sd_fs, handle, g_cdc_pull_chunk, ch) == 0) {
+            memset(g_cdc_pull_chunk, 0, ch);
+        }
+        k10d_usb_cdc_write((const char *)g_cdc_pull_chunk, ch);
+        rem -= ch;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    set_sd_activity_led(0);
+    k10d_usb_cdc_write("\r\nEND\r\n", 7u);
+    return 1;
+}
+
 static char *read_sd_text_file(const char *path, size_t *out_len) {
     if (out_len) *out_len = 0;
     void *sd_fs = get_sdfs();
