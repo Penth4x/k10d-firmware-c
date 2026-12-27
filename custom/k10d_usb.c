@@ -201,6 +201,7 @@ static struct {
     /* EP0 OUT pending class data stage (e.g. CDC SET_LINE_CODING 7B) */
     uint8_t  ep0_expect_out;
     uint8_t  ep0_out_req;
+    uint8_t  ep1_tx_pending;
     uint8_t  cdc_line_coding[7];
     uint16_t cdc_ctrl_line_state;
 
@@ -322,23 +323,23 @@ static void usb_fifo_read(uint32_t fifo_off, uint8_t *dst, uint32_t len)
     }
 }
 
-static int usb_wait_in_ready(uint32_t stat_off, uint32_t busy_mask)
+static int usb_wait_tx_done(uint32_t stat_off, uint32_t done_irq_mask)
 {
-    /* Fast-poll for immediate transfers, then yield 1ms RTOS ticks up to 100ms
-     * ONLY when in legal task context (spin-only bounded fallback otherwise),
-     * so unplugging or host stall never spins CPU or violates uITRON context rules. */
+    /* Exact stock Fujitsu F_USB20HDC TX-complete wait (usb_rx_ep_on_irq @ 0x104ac522):
+     * wait for PIO_IRQ bit 16 (0x00010000) == 1 (never poll IN_GO bit 3/2 == 0, which
+     * caused 100ms timeout -> EP0 STALL -32 on real K10D silicon!). */
     for (uint32_t i = 0; i < 2048u; i++) {
-        if ((USB_REG32(stat_off) & busy_mask) == 0u) return 1;
+        if ((USB_REG32(stat_off) & done_irq_mask) != 0u) return 1;
     }
     if (!k10d_rtos_dispatch_legal()) {
         for (uint32_t i = 0; i < 40000u; i++) {
-            if ((USB_REG32(stat_off) & busy_mask) == 0u) return 1;
+            if ((USB_REG32(stat_off) & done_irq_mask) != 0u) return 1;
         }
         return 0;
     }
     for (uint32_t ms = 0; ms < 100u; ms++) {
         check_kernel_call_success_10459fea(1u);
-        if ((USB_REG32(stat_off) & busy_mask) == 0u) return 1;
+        if ((USB_REG32(stat_off) & done_irq_mask) != 0u) return 1;
     }
     return 0;
 }
@@ -353,23 +354,19 @@ static void usb_ep0_send(const uint8_t *data, uint32_t len, uint16_t wLength)
     uint32_t off = 0;
     if (len > wLength) len = wLength;
     if (len == 0u) {
-        if (!usb_wait_in_ready(USB_EP0_STAT, USB_EP0_STAT_IN_GO)) {
-            g_u.ep0_expect_out = 0;
-            usb_ep0_stall();
-            return;
-        }
-        USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK & ~0x00010000u; /* clear IN IRQ, preserve OUT IRQ */
-        USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK | USB_EP0_STAT_IN_GO; /* ZLP commit */
+        /* Exact stock usb_rx_ep_start_xfer (0x104ac69a): clear bit 16, commit ZLP via bit 3. */
+        USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK & ~0x00010000u;
+        USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK | USB_EP0_STAT_IN_GO;
         g_u.tx_pkts++;
         return;
     }
     while (off < len) {
         uint32_t chunk = len - off;
         if (chunk > 64u) chunk = 64u;
-        if (!usb_wait_in_ready(USB_EP0_STAT, USB_EP0_STAT_IN_GO)) {
-            g_u.ep0_expect_out = 0;
-            usb_ep0_stall();
-            return;
+        if (off > 0u) {
+            if (!usb_wait_tx_done(USB_EP0_STAT, 0x00010000u)) {
+                return; /* host aborted or reset; never emit bogus STALL */
+            }
         }
         USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK & ~0x00010000u;
         usb_fifo_write(USB_EP0_IN_FIFO, data + off, chunk);
@@ -379,7 +376,7 @@ static void usb_ep0_send(const uint8_t *data, uint32_t len, uint16_t wLength)
     }
     /* USB 2.0 section 8.5.3.2: terminate with ZLP when exact multiple of EP0 MPS (64B) < wLength */
     if (len < wLength && (len & 63u) == 0u) {
-        if (usb_wait_in_ready(USB_EP0_STAT, USB_EP0_STAT_IN_GO)) {
+        if (usb_wait_tx_done(USB_EP0_STAT, 0x00010000u)) {
             USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK & ~0x00010000u;
             USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK | USB_EP0_STAT_IN_GO;
             g_u.tx_pkts++;
@@ -392,27 +389,27 @@ static void usb_ep1_send(const uint8_t *data, uint32_t len)
     uint32_t mps = g_u.bulk_mps ? g_u.bulk_mps : 512u;
     uint32_t off = 0;
     if (len == 0u) {
-        if (!usb_wait_in_ready(USB_EP1_STAT, USB_EP1_STAT_IN_GO)) {
-            USB_REG32(USB_EP1_CTRL) = USB_EP1_CTRL_RSTVAL | USB_EPX_CTRL_STALL; /* STALL EP1 for clean BOT reset */
-            g_u.msc_stage = MSC_STAGE_CBW;
+        if (g_u.ep1_tx_pending && !usb_wait_tx_done(USB_EP1_STAT, 0x00010000u)) {
+            g_u.ep1_tx_pending = 0u;
             return;
         }
         USB_REG32(USB_EP1_STAT) = USB_EP1_STAT_SETMASK & ~0x00010000u;
         USB_REG32(USB_EP1_STAT) = USB_EP1_STAT_SETMASK | USB_EP1_STAT_IN_GO;
+        g_u.ep1_tx_pending = 1u;
         g_u.tx_pkts++;
         return;
     }
     while (off < len) {
         uint32_t chunk = len - off;
         if (chunk > mps) chunk = mps;
-        if (!usb_wait_in_ready(USB_EP1_STAT, USB_EP1_STAT_IN_GO)) {
-            USB_REG32(USB_EP1_CTRL) = USB_EP1_CTRL_RSTVAL | USB_EPX_CTRL_STALL; /* STALL EP1 for clean BOT reset */
-            g_u.msc_stage = MSC_STAGE_CBW;
+        if (g_u.ep1_tx_pending && !usb_wait_tx_done(USB_EP1_STAT, 0x00010000u)) {
+            g_u.ep1_tx_pending = 0u;
             return;
         }
         USB_REG32(USB_EP1_STAT) = USB_EP1_STAT_SETMASK & ~0x00010000u;
         usb_fifo_write(USB_EP1_IN_FIFO, data + off, chunk);
         USB_REG32(USB_EP1_STAT) = USB_EP1_STAT_SETMASK | USB_EP1_STAT_IN_GO;
+        g_u.ep1_tx_pending = 1u;
         g_u.tx_pkts++;
         off += chunk;
     }
@@ -421,10 +418,8 @@ static void usb_ep1_send(const uint8_t *data, uint32_t len)
 static void usb_reset_endpoints(int reset_ep0_out)
 {
     /* Exact stock reset sequence (usb_rx_ep_reset @ 0x104ac4a0, usb_tx_ep_reset @ 0x104ac0b0,
-     * reset_sysparam_store_state @ 0x10534cfe): pulse FIFO reset bitmasks[0], write reset_val
-     * (all endpoint sub-IRQs masked), then zero status_reg.
-     * In polled mode, if SETUP arrived in the same poll interval as BUS_RESET (host TRSTRCY
-     * < UI frame time), preserve EP0 OUT FIFO/STAT so the initial GET_DESCRIPTOR is not dropped. */
+     * reset_sysparam_store_state @ 0x10534cfe): pulse FIFO reset bitmasks[0], write reset_val,
+     * clear EP0_CTRL bit 17 (stock cls_106210ec), then zero status_reg. */
     uint32_t ep0_rst = USB_EP0_CTRL_IN_RST | (reset_ep0_out ? USB_EP0_CTRL_OUT_RST : 0u);
     USB_REG32(USB_EP0_CTRL) = USB_EP0_CTRL_RSTVAL | ep0_rst;
     USB_REG32(USB_EP0_CTRL) = USB_EP0_CTRL_RSTVAL;
@@ -442,6 +437,7 @@ static void usb_reset_endpoints(int reset_ep0_out)
     USB_REG32(USB_EP3_CTRL) = USB_EP3_CTRL_RSTVAL | USB_EPX_CTRL_RST;
     USB_REG32(USB_EP3_CTRL) = USB_EP3_CTRL_RSTVAL;
     USB_REG32(USB_EP3_STAT) = 0u;
+    g_u.ep1_tx_pending = 0u;
 }
 
 static void usb_apply_epbuf(uint8_t speed)
@@ -477,6 +473,7 @@ static void usb_hdc_disconnect(void)
     g_u.configured = 0;
     g_u.dev_addr = 0;
     g_u.ep0_expect_out = 0;
+    g_u.ep1_tx_pending = 0;
     g_u.msc_stage = MSC_STAGE_CBW;
 }
 
@@ -523,6 +520,7 @@ static void usb_hdc_connect(void)
         USB_REG32(USB_EP0_CTRL) = USB_EP0_CTRL_RSTVAL;
         g_u.speed = 2u;
         g_u.bulk_mps = 512u;
+        g_u.ep1_tx_pending = 0u;
     } else {
         USB_REG32(USB_MODE) = USB_REG32(USB_MODE) | 0xFF000000u;
         USB_REG32(USB_INTS) = USB_REG32(USB_INTS) & 0x00FFFFFFu;
@@ -1851,9 +1849,9 @@ void k10d_usb_poll(void *lua_state)
         uint32_t ints = USB_REG32(USB_INTS);
         int did_work = 0;
 
-        /* 1. Bus Reset (INTS bit 28, W0C) */
+        /* 1. Bus Reset (INTS bit 28, W0C: clear ONLY bit 28 via 0xEF000000) */
         if (ints & 0x10000000u) {
-            USB_REG32(USB_INTS) = ints & ~0x10000000u & 0x18000000u;
+            USB_REG32(USB_INTS) = 0xEF000000u;
             uint8_t sp = ((ints & 0x00030000u) == 0x00010000u) ? 1u : 2u;
             usb_apply_epbuf(sp);
             usb_reset_endpoints((ints & 0x08000000u) == 0u);
@@ -1861,13 +1859,18 @@ void k10d_usb_poll(void *lua_state)
             g_u.configured = 0;
             g_u.dev_addr = 0;
             g_u.ep0_expect_out = 0;
+            g_u.ep1_tx_pending = 0;
             g_u.msc_stage = MSC_STAGE_CBW;
             did_work = 1;
         }
 
-        /* 2. SETUP packet arrived on EP0 (INTS bit 27) */
-        if (ints & 0x08000000u) {
-            USB_REG32(USB_INTS) = ints & ~0x08000000u & 0x18000000u;
+        /* 2. SETUP packet arrived on EP0 (INTS bit 27, or EP0 OUT PIO_IRQ+OUT_RDY when !expect_out) */
+        uint32_t ep0_st_pre = USB_REG32(USB_EP0_STAT);
+        if ((ints & 0x08000000u) ||
+            (!g_u.ep0_expect_out && ((ep0_st_pre & 0x00020010u) == 0x00020010u))) {
+            if (ints & 0x08000000u) {
+                USB_REG32(USB_INTS) = 0xF7000000u; /* W0C: clear ONLY bit 27 */
+            }
             uint32_t ep0_st = USB_REG32(USB_EP0_STAT);
             if (ep0_st & USB_EP0_STAT_OUT_RDY) {
                 uint8_t setup[8];

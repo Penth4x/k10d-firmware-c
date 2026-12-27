@@ -792,29 +792,29 @@ lv_display_t *k10d_lvgl_display_init(void) {
         g_layer_a_base = K10D_LAYER_A_FALLBACK;
     }
 
-    /* Allocate display LUT (256 KB), tear-free Layer B back buffer (600 KB), and
-     * LVGL 640x240 partial draw buffer (300 KB) legitimately from OG Pool 1 (slot 0). */
-    size_t draw_bytes = (size_t)K10D_LCD_W * K10D_BUF_LINES * 2U; /* 307,200 B */
-    size_t lut_bytes  = 65536U * 4U;                              /* 262,144 B */
-    size_t fb1_bytes  = K10D_FB_TOTAL;                            /* 614,400 B */
-    size_t disp_arena_sz = lut_bytes + fb1_bytes + draw_bytes + 1024U;
+    /* Slice #15 real-silicon fix (d360): Physical K10D SDRAM is 128 MiB (0x40070014=0x07FFFFFF).
+     * Stock Layer B (0x8FB10C00 -> phys 0x07B10C00) is a proven quiet page that renders crisp
+     * LVGL on real silicon, whereas a Pool-0 fb1 above 128 MiB (0x8FD43400) aliased/collided
+     * causing 1 Hz green static. Use single-buffered stock fb0 (band-hash skip keeps updates
+     * fast and glitch-free) and allocate LUT (256 KB) + 64-line draw buffer (80 KB) from
+     * low SDRAM Pool 1 (pool_idx=1, 0x80700000..0x80CFFFFF, well below 128 MiB). */
+    size_t draw_bytes = (size_t)K10D_LCD_W * 64U * 2U; /* 81,920 B (64-line partial buffer) */
+    size_t lut_bytes  = 65536U * 4U;                   /* 262,144 B */
+    size_t disp_arena_sz = lut_bytes + draw_bytes + 512U;
     void *sys_heap = get_system_heap();
-    uint32_t raw_arena = sys_heap ? mempool_get_block(sys_heap, (void *)(uintptr_t)disp_arena_sz, 0) : 0U;
+    uint32_t raw_arena = sys_heap ? mempool_get_block(sys_heap, (void *)(uintptr_t)disp_arena_sz, 1) : 0U;
     void *draw_buf = NULL;
     uint32_t lut_addr = 0U;
 
     g_fb_addrs[0] = fb;
-    if (raw_arena >= 0x80100000U && raw_arena <= 0x8fe00000U) {
+    g_fb_addrs[1] = fb;
+    g_double_buffered = 0U;
+    if (raw_arena >= 0x80100000U && raw_arena < 0x87F00000U) {
         uint32_t base = (raw_arena + 255U) & ~255U;
         lut_addr      = base;
-        g_fb_addrs[1] = (base + (uint32_t)lut_bytes + 255U) & ~255U;
-        draw_buf      = (void *)(uintptr_t)((g_fb_addrs[1] + (uint32_t)fb1_bytes + 255U) & ~255U);
-        g_double_buffered = 1U;
+        draw_buf      = (void *)(uintptr_t)((base + (uint32_t)lut_bytes + 255U) & ~255U);
     } else {
-        /* Defensive fallback: single-buffered on stock fb0; NULL-checked heap allocs
-         * falling back to static 640x4 emergency draw buffer & direct RGB565 conversion. */
-        g_fb_addrs[1] = fb;
-        g_double_buffered = 0U;
+        /* Defensive fallback: NULL-checked heap allocs -> static 640x4 emergency draw buffer. */
         void *lut_mem = malloc(lut_bytes);
         lut_addr = lut_mem ? (uint32_t)(uintptr_t)lut_mem : 0U;
         draw_bytes = (size_t)K10D_LCD_W * 32U * 2U;
@@ -828,7 +828,7 @@ lv_display_t *k10d_lvgl_display_init(void) {
     g_back_idx = 0U;
     g_fb_base = g_fb_addrs[0];
     memset(g_band_valid, 0, sizeof(g_band_valid));
-    g_diff_band_mask = g_double_buffered ? 0x3fffffffU : 0U;
+    g_diff_band_mask = 0U;
     g_cur_band_mask = 0U;
     g_full_redraw_pending = 1U;
     g_frame_started = 0U;
@@ -836,7 +836,12 @@ lv_display_t *k10d_lvgl_display_init(void) {
         k10d_init_rgb565_lut(lut_addr);
     }
 
-    /* Clear front buffer fb0 to opaque black BEFORE powering on the physical LCD panel/backlight */
+    /* Clear BOTH Layer A (dark neutral Y=16, Cb=128, Cr=128) and Layer B fb0 (opaque black)
+     * BEFORE powering on the physical LCD panel/backlight so cold SDRAM never shows green static! */
+    fill_u32_bytes(g_layer_a_base + K10D_FB_Y_OFF,  0x10, 0x4b000U);
+    fill_u32_bytes(g_layer_a_base + K10D_FB_CB_OFF, 0x80, 0x12c00U);
+    fill_u32_bytes(g_layer_a_base + K10D_FB_CR_OFF, 0x80, 0x12c00U);
+
     fill_u32_bytes(g_fb_addrs[0] + K10D_FB_Y_OFF,  0x00, 0x4b000U);
     fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CB_OFF, 0x80, 0x12c00U);
     fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CR_OFF, 0x80, 0x12c00U);
@@ -849,11 +854,6 @@ lv_display_t *k10d_lvgl_display_init(void) {
          * loads NV module 7 panel calibration over SPI, powers on TFT panel, sets brightness
          * from setting 0x98, releases panel reset pin, and turns ON the rear backlight GPIO! */
         osd_display_driver_enable(drv);
-    }
-
-    if (g_double_buffered) {
-        g_back_idx = 1U;
-        g_fb_base = g_fb_addrs[1];
     }
 
     lv_init();
