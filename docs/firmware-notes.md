@@ -343,6 +343,18 @@ Module map: `0xC0080–0xCA7xx` AE / exposure and main→CPU post-handlers; **AF
     carrying **12-bit signed two's-complement** in bits `[11:0]` (bits `[15:12] = 0`, row-major
     `(v, u)`, 16 B/row = 128 B/block; `dst_stride` at `0x400A0012` must be `2 * W` bytes for
     multi-block rows).
+  - **`0x400A0020` full 6-mode hardware dispatch** (`prime_resize_dma_sched_start_job`
+    @`0x10506E52`, `cpu/src/imaging/display_channel_manager.c`):
+    - Case 0 (`0x0800`): no LUTs — **silicon-proven** standalone forward 8×8 2D-DCT
+    - Case 1 (`0x0400`): no LUTs — standalone inverse 8×8 2D-IDCT candidate (queued for silicon round-trip)
+    - Case 2 (`0x0000`): loads `lut_a` + `lut_b` + `lut_c`
+    - Case 3 (`0x8000`): loads `lut_a` + `lut_b` + `lut_c` — **silicon-proven** full DCT → filter → IDCT
+    - Case 4 (`0x0100`): loads `lut_a` + `lut_b` only (skips `lut_c`)
+    - Case 5 (`0x0200`): loads `lut_c` only (skips `lut_a` + `lut_b`)
+    - Bits `[13:12]` select bank `0..3`; bit 14 (`0x4000`) is `prime_resize_dma_set_mode_flag_bit14`.
+    - Geometry register masks (`prime_resize_dma_driver.c`): `0x400A0002` `src_stride` (`&0x1FF0`),
+      `0x400A0004` `src_width` (`&0x1FF8`), `0x400A0006` `src_height` (`&0x0FF8`), `0x400A0012`
+      `dst_stride` (`&0x1FF0`).
 
 ### 4. Milbeaut M-4 `RESCON0` (`0x40020000`) & `RESCON1` (`0x400F0000`) [silicon + static]
 - Hardware start is a strict **AND-gate**: requires BOTH `+0x1000` bit 14 (`0x4000`, DMA arm) AND
