@@ -451,16 +451,23 @@ function on_input(ev)
 
   -- ---- 4-Up Thumbnail Index Grid (Gallery View: Rear E-Dial CW -> Photo, CCW -> DCIM Folders!) ----
   if screen == 'thumb_grid' then
-    if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
-    if ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; screen = 'info'; on_draw(); return end
+    if ev.menu then tab_idx = 2; row_idx = 1; photo_dev_msg = ''; screen = 'menu'; on_draw(); return end
+    if ev.info then pz.dir_path = nil; pz.dir_name = 'ALL'; photo_dev_msg = ''; screen = 'info'; on_draw(); return end
     if ev.rear_dial and ev.rear_dial < 0 then load_dcim_dirs(); screen = 'dcim_dirs'; on_draw(); return end
     if ev.rear_dial and ev.rear_dial > 0 and #shot_lines > 0 then if open_shot_photo(shot_sel) then on_draw(); return end end
     if ev.fn   and #shot_lines > 0 then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
+    if ev.green and #shot_lines > 0 then
+      local page = ((shot_sel - 1) // 4) + 1
+      local first_i = (page - 1) * 4 + 1
+      pz.make_contact_sheet(first_i)
+      pz.thumb_page = -1
+      on_draw(); return
+    end
     if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
-    if ev.right and shot_sel < #shot_lines then shot_sel = shot_sel + 1; on_draw(); return end
-    if ev.left  and shot_sel > 1 then shot_sel = shot_sel - 1; on_draw(); return end
-    if ev.down  and shot_sel + 2 <= #shot_lines then shot_sel = shot_sel + 2; on_draw(); return end
-    if ev.up    and shot_sel - 2 >= 1 then shot_sel = shot_sel - 2; on_draw(); return end
+    if ev.right and shot_sel < #shot_lines then shot_sel = shot_sel + 1; photo_dev_msg = ''; on_draw(); return end
+    if ev.left  and shot_sel > 1 then shot_sel = shot_sel - 1; photo_dev_msg = ''; on_draw(); return end
+    if ev.down  and shot_sel + 2 <= #shot_lines then shot_sel = shot_sel + 2; photo_dev_msg = ''; on_draw(); return end
+    if ev.up    and shot_sel - 2 >= 1 then shot_sel = shot_sel - 2; photo_dev_msg = ''; on_draw(); return end
     if ev.ok    and #shot_lines > 0 then if open_shot_photo(shot_sel) then on_draw(); return end end
     return
   end
@@ -700,6 +707,43 @@ function on_input(ev)
     return
   end
   if screen == 'about' then
+    if dt_edit.artist.open then
+      local ed = dt_edit.artist
+      local n_a = #ed.alpha
+      if ev.menu or ev.info then ed.open = false; built_screen = nil; on_draw(); return end
+      if ev.ok then dt_edit.artist_save(); built_screen = nil; on_draw(); return end
+      if ev.up or ev.down or (ev.rear_dial and ev.rear_dial ~= 0) then
+        local delta = (ev.rear_dial and ev.rear_dial ~= 0) and ev.rear_dial or (ev.up and 1 or -1)
+        ed.chars[ed.cur] = (((ed.chars[ed.cur] or 1) - 1 + delta) % n_a) + 1; on_draw(); return
+      end
+      if ev.right or (ev.front_dial and ev.front_dial > 0) then
+        if ed.cur < #ed.chars then
+          ed.cur = ed.cur + 1
+        elseif #ed.chars < 24 then
+          ed.chars[#ed.chars + 1] = 1
+          ed.cur = #ed.chars
+        end
+        on_draw(); return
+      end
+      if ev.left or (ev.front_dial and ev.front_dial < 0) then
+        if ed.cur > 1 then ed.cur = ed.cur - 1 end
+        on_draw(); return
+      end
+      if ev.erase then
+        if #ed.chars > 1 then
+          table.remove(ed.chars, ed.cur)
+          if ed.cur > #ed.chars then ed.cur = #ed.chars end
+        else
+          ed.chars = { 37 } -- space (clears to empty on OK)
+        end
+        on_draw(); return
+      end
+      if ev.green then
+        ed.chars = { 37 }; ed.cur = 1; on_draw(); return
+      end
+      return
+    end
+    if ev.raw then dt_edit.artist_begin(); on_draw(); return end
     if ev.menu or ev.info or ev.ok then screen = 'menu'; on_draw(); return end
     return
   end

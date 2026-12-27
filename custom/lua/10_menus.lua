@@ -518,8 +518,112 @@ local function draw_dust_removal()
     det, dust_confirm, 'Start', T.setup, dust_msg)
 end
 
--- ---- Firmware & System About ----
+-- ---- Firmware & System About + Slice #38 In-Camera EXIF Artist Editor ----
+dt_edit.artist = {
+  open = false,
+  alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .-',
+  chars = { 1 },
+  cur = 1,
+}
+
+function dt_edit.artist_begin()
+  local ed = dt_edit.artist
+  local cur_s = (cam.artist and cam.artist()) or ''
+  ed.chars = {}
+  for i = 1, math.min(#cur_s, 24) do
+    local ch = string.upper(string.sub(cur_s, i, i))
+    local pos = string.find(ed.alpha, ch, 1, true)
+    ed.chars[#ed.chars + 1] = pos or 37 -- space fallback
+  end
+  if #ed.chars == 0 then ed.chars = { 1 } end
+  ed.cur = #ed.chars
+  ed.open = true
+end
+
+function dt_edit.artist_str()
+  local ed = dt_edit.artist
+  local out = {}
+  for i = 1, #ed.chars do
+    local idx = ed.chars[i] or 1
+    out[i] = string.sub(ed.alpha, idx, idx)
+  end
+  return table.concat(out)
+end
+
+function dt_edit.artist_save()
+  local s = string.gsub(dt_edit.artist_str(), '^%s*(.-)%s*$', '%1')
+  if cam.artist then cam.artist(s) end
+  cam.write_sd_file('C:\\ARTIST.TXT', s .. '\n')
+  dt_edit.artist.open = false
+end
+
+function dt_edit.artist_draw()
+  local ed = dt_edit.artist
+  local s = dt_edit.artist_str()
+  local trim = string.gsub(s, '^%s*(.-)%s*$', '%1')
+  local ci = ed.chars[ed.cur] or 1
+  local n_a = #ed.alpha
+  local prev_c = string.sub(ed.alpha, ((ci - 2) % n_a) + 1, ((ci - 2) % n_a) + 1)
+  local cur_c  = string.sub(ed.alpha, ci, ci)
+  local next_c = string.sub(ed.alpha, (ci % n_a) + 1, (ci % n_a) + 1)
+  local prev_title = (trim ~= '') and ('PENTAX K10D  -  ' .. trim) or 'PENTAX K10D  -  IMGPxxxx.JPG'
+
+  if built_screen == 'artist_ed' and ed.ui and ed.ui.n == #ed.chars and ed.ui.cur == ed.cur then
+    local u = ed.ui
+    local ch_disp = (cur_c == ' ') and '_' or cur_c
+    if u.cur_lbl then ui.set_text(u.cur_lbl, ch_disp) end
+    ui.set_text(u.prev_w, prev_c == ' ' and 'SPC' or prev_c)
+    ui.set_text(u.cur_w,  cur_c  == ' ' and 'SPC' or cur_c)
+    ui.set_text(u.next_w, next_c == ' ' and 'SPC' or next_c)
+    ui.set_text(u.preview, prev_title)
+    ui.render()
+    return
+  end
+
+  chrome.begin()
+  chrome.header('EXIF PHOTOGRAPHER CREDIT', string.format('%d / 24 chars', #ed.chars), T.setup, T.value)
+  chrome.body(T.setup)
+
+  -- Live string display with highlighted cursor cell
+  ui.box(24, 86, 592, 86, T.card, T.sel_bd, 6, 2)
+  ui.label('C:\\ARTIST.TXT  ->  EXIF 0x013B Artist Tag:', 38, 96, T.muted, 14)
+  local vis_start = math.max(1, ed.cur - 15)
+  local vis_end = math.min(#ed.chars, vis_start + 17)
+  local cur_tile_lbl = nil
+  for i = vis_start, vis_end do
+    local slot = i - vis_start
+    local x = 36 + slot * 31
+    local sel = (i == ed.cur)
+    local cidx = ed.chars[i] or 1
+    local ch = string.sub(ed.alpha, cidx, cidx)
+    if ch == ' ' then ch = '_' end
+    ui.box(x, 122, 28, 38, sel and T.sel_bg or T.surface, sel and T.white or T.border_hi, 4, sel and 2 or 1)
+    local lbl = ui.label(ch, x + 7, 130, sel and T.sel_fg or T.text, 18)
+    if sel then cur_tile_lbl = lbl end
+  end
+
+  -- Active character wheel preview (prev / CURRENT / next)
+  ui.box(24, 188, 592, 66, T.card_alt, T.border, 6, 1)
+  ui.label('ACTIVE CHARACTER (UP / DOWN):', 38, 211, T.muted, 14)
+  local pw = ui.label(prev_c == ' ' and 'SPC' or prev_c, 344, 210, T.muted, 16)
+  ui.box(396, 198, 56, 46, T.sel_bg, T.white, 6, 2)
+  local cw = ui.label(cur_c == ' ' and 'SPC' or cur_c, cur_c == ' ' and 406 or 416, 210, T.sel_fg, 20)
+  local nw = ui.label(next_c == ' ' and 'SPC' or next_c, 474, 210, T.muted, 16)
+
+  -- Live Gallery Print & EXIF preview card
+  ui.box(24, 270, 592, 118, T.card, T.border_hi, 6, 1)
+  ui.label('GALLERY PRINT & EXIF PREVIEW:', 38, 284, T.info, 14)
+  local pv = ui.label(prev_title, 38, 314, T.value, 18)
+  ui.label('Embedded in all JPEGs, DNG/PEF RAWs, Gallery Prints & Diptychs.', 38, 352, T.muted, 14)
+
+  chrome.footer('U/D:Char | L/R:Move/Add | DEL:Bksp | G:Clear | OK:Save | MENU:Cancel')
+  ed.ui = { n = #ed.chars, cur = ed.cur, cur_lbl = cur_tile_lbl, prev_w = pw, cur_w = cw, next_w = nw, preview = pv }
+  built_screen = 'artist_ed'
+  ui.render()
+end
+
 local function draw_about()
+  if dt_edit.artist.open then dt_edit.artist_draw(); return end
   chrome.begin()
   local art = (cam.artist and cam.artist()) or ''
   chrome.header('FIRMWARE & SYSTEM INFO', art ~= '' and art or 'PENTAX K10D', T.setup, T.value)
@@ -542,7 +646,7 @@ local function draw_about()
     ui.label(r[1], 38, y + 14, T.muted, 14)
     ui.label(r[2], 174, y + 14, (i == 1) and T.value or T.text, 14)
   end
-  chrome.footer('OK / MENU: ' .. tr('back'))
+  chrome.footer('OK / MENU: ' .. tr('back') .. '  |  RAW: Edit EXIF Artist')
   ui.render()
 end
 
@@ -879,7 +983,7 @@ function m42_cfg.draw_dof_card()
   local zone_near = H_m * 0.5
 
   chrome.begin()
-  chrome.header('APS-C HYPERFOCAL & DOF CARD', string.format('%dmm (%dmm eq)  F%s', fl, eq_fl, l.stops[l.stop_i]), T.pro, T.value)
+  chrome.header('HYPERFOCAL & DOF CARD', string.format('%dmm (%dmm eq)  F%s', fl, eq_fl, l.stops[l.stop_i]), T.pro, T.value)
   chrome.body(T.pro)
 
   -- Top lens + hyperfocal zone-focus banner

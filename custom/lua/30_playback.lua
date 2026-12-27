@@ -458,7 +458,7 @@ local function draw_play_palette()
 end
 
 -- ---- Slice #30: In-Camera 2x2 Analog Film Contact Sheet Generator (1920x1440 JPEG) ----
-function pz.make_contact_sheet()
+function pz.make_contact_sheet(start_idx)
   if not cam.contact_sheet_init or not cam.contact_sheet_tile then return false end
   load_shot_log()
   local total = #shot_lines
@@ -469,7 +469,7 @@ function pz.make_contact_sheet()
   cam.sd_led(true)
   local ok_init, cw, ch = cam.contact_sheet_init()
   if not ok_init then cam.sd_led(false); photo_dev_msg = 'Contact sheet alloc failed'; return false end
-  local start_i = math.max(1, math.min(total, shot_sel or 1))
+  local start_i = math.max(1, math.min(total, start_idx or shot_sel or 1))
   local n_tiles = math.min(4, total)
   for slot = 0, n_tiles - 1 do
     local idx = ((start_i - 1 + slot) % total) + 1
@@ -829,7 +829,11 @@ local function draw_thumb_grid()
       end
     end
   end
-  chrome.footer('Dial: Photo/Dirs | 4-Way: Tile | OK: View | DEL: Erase | PLAY: Exit')
+  if photo_dev_msg and photo_dev_msg ~= '' then
+    chrome.footer(string.sub(photo_dev_msg, 1, 66))
+  else
+    chrome.footer('Dial:View/Dirs | 4-Way:Tile | OK:Open | G:2x2 Sheet | DEL:Del')
+  end
   ui.render()
 end
 
