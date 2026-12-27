@@ -1027,7 +1027,7 @@ end
 local rdev = {
   row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1,
   ev = 0, contrast = 5, shadows = 3, highlights = 4, black_pt = 0,
-  vibrance = 5, clarity = 2, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1,
+  vibrance = 5, clarity = 2, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1, bw_i = 1,
   preview_only = false, raw_loaded = false, src_is_ram = false,
   src_name = '', src_path = '', src_meta = nil, scene = nil, hist = nil, msg = '',
   split_presets = {
@@ -1048,6 +1048,14 @@ local rdev = {
     { name = '65:24 XPan',   w = 3872, h = 1424 },
   },
   dct_names = { 'Off', 'Crisp Micro+', 'Fine NR', 'Pushed HP5 NR' },
+  bw_presets = {
+    { name = 'Off (Recipe Native)', tag = nil,   ccm = nil },
+    { name = 'Yellow #8 (Natural)', tag = 'Y8',  ccm = { 123,113,20, 123,113,20, 123,113,20 } },
+    { name = 'Orange #21 (Street)', tag = 'O21', ccm = { 166,77,13,  166,77,13,  166,77,13 } },
+    { name = 'Red #25 (Black Sky)', tag = 'R25', ccm = { 200,51,5,   200,51,5,   200,51,5 } },
+    { name = 'Green #11 (Foliage)', tag = 'G11', ccm = { 46,174,36,  46,174,36,  46,174,36 } },
+    { name = 'Blue #47 (Ortho)',    tag = 'B47', ccm = { 20,92,144,  20,92,144,  20,92,144 } },
+  },
 }
 
 local function find_active_raw_entry()
@@ -1079,6 +1087,7 @@ function rdev.opts()
     wb         = rdev.wb_i - 1,
     ba         = wb_fine.ba,
     gm         = wb_fine.gm,
+    bw_filter  = (rdev.bw_i or 1) - 1,
   }
 end
 
@@ -1140,6 +1149,7 @@ function rdev.open(entry)
   rdev.vig_i = 1
   rdev.date_on = false
   rdev.aspect_i = 1
+  rdev.bw_i = 1
   rdev.preview_only = false
   rdev.split_cmp = false
   rdev.raw_loaded = false
@@ -1196,11 +1206,16 @@ local function run_raw_develop()
 
   cam.sd_led(true)
   local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
+  local bw = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
   if use_k10 then
     cam.k10f_apply_b2y()
+    if bw.ccm then
+      cam.prime_set_ccm(1, bw.ccm)
+      cam.prime_set_chroma(true, { 0, 0, 0, 0 })
+    end
   else
-    cam.prime_set_ccm(1, rr.ccm)
-    cam.prime_set_chroma(true, rr.chr)
+    cam.prime_set_ccm(1, bw.ccm or rr.ccm)
+    cam.prime_set_chroma(true, bw.ccm and { 0, 0, 0, 0 } or rr.chr)
     if cam.lab_apply_dev then
       cam.lab_apply_dev(rdev.opts(), rdev.scene)
     end
@@ -1231,7 +1246,8 @@ local function run_raw_develop()
   local raw_len
   ok, raw_len, err = cam.prime_jpeg_encode({ w = out_w, h = out_h, quality = rdev.q_i - 1 })
   if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'JPEG ERR: ' .. tostring(err); return false end
-  local dq_tag = (desq_idx > 0) and (' ' .. (lab_desq[rdev.desq_i] or '')) or ''
+  local dq_tag = ((desq_idx > 0) and (' ' .. (lab_desq[rdev.desq_i] or '')) or '')
+    .. (bw.tag and (' BW:' .. bw.tag) or '')
   local jpath, jsz
   ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
     w = out_w, h = out_h,
@@ -1255,14 +1271,19 @@ function rdev.save_k10()
   if not cam.k10f_save then rdev.msg = 'K10F save unavailable'; return false end
   local rr = recipes[rdev.rec_i] or recipes[1]
   local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
+  local bw = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
   if use_k10 then
     cam.k10f_apply_b2y()
   else
-    cam.prime_set_ccm(1, rr.ccm)
-    cam.prime_set_chroma(true, rr.chr)
+    cam.prime_set_ccm(1, bw.ccm or rr.ccm)
+    cam.prime_set_chroma(true, bw.ccm and { 0, 0, 0, 0 } or rr.chr)
   end
   if cam.lab_apply_dev then
     cam.lab_apply_dev(rdev.opts(), rdev.scene)
+  end
+  if bw.ccm then
+    cam.prime_set_ccm(1, bw.ccm)
+    cam.prime_set_chroma(true, { 0, 0, 0, 0 })
   end
 
   local existing = {}
@@ -1272,11 +1293,13 @@ function rdev.save_k10()
   while slot < 99 and existing[string.format('MYLOOK%02d.K10', slot)] do slot = slot + 1 end
   local fname = string.format('MYLOOK%02d.K10', slot)
   local path  = 'C:\\RECIPES\\' .. fname
-  local short_base = string.sub(rr.name or 'Custom', 1, 12)
-  local disp_name = string.format('My %s #%02d', short_base, slot)
+  local short_base = string.sub(rr.name or 'Custom', 1, 10)
+  local disp_name = bw.tag
+    and string.format('My %s %s #%02d', short_base, bw.tag, slot)
+    or  string.format('My %s #%02d', short_base, slot)
   local wb_r = (rdev.scene and rdev.scene.awb_r) or 0x01b8
   local wb_b = (rdev.scene and rdev.scene.awb_b) or 0x018c
-  local force_mono = (rr.tag == 'B&W')
+  local force_mono = (rr.tag == 'B&W') or (bw.ccm ~= nil)
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
   local ok, nb = cam.k10f_save(path, disp_name, wb_r, wb_b, use_k10, force_mono, g_amt, v_amt, rdev.date_on)
@@ -1292,6 +1315,7 @@ function rdev.save_k10()
       recipe_idx = i
       rdev.grain_i = 1
       rdev.vig_i = 1
+      rdev.bw_i = 1
       rdev.date_on = false
       recipes.save_state()
       break
@@ -1546,6 +1570,7 @@ local function draw_raw_dev()
     { lbl = 'Export Size',     val = ((rdev.aspect_i or 1) > 1) and string.format('%dx%d %s', (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).w, (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).h, q_names[rdev.q_i] or '***') or ((sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***')) },
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
     { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
+    { lbl = 'B&W Lens Filter', val = (rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]).name },
   }
   if rdev.src_is_ram then
     rows[#rows + 1] = { lbl = 'Archive RAM RAW', val = 'Save 12-bit .DNG ->' }
@@ -1561,7 +1586,7 @@ local function draw_raw_dev()
     local r = rows[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
-    local is_act = (idx >= 17)
+    local is_act = (idx == 17 or idx == 18 or idx == 20)
     ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
     ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
     local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val

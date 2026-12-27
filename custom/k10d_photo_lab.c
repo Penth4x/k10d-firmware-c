@@ -538,6 +538,26 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
     uint16_t ynr_ctl = (cl < 0) ? 0x7020U : 0x7000U;
     mmio_wr16(0x4010080eU, ee_gain);
     mmio_wr16(0x40100700U, ynr_ctl);
+
+    /* Slice #40: Optical B&W Contrast Filter Wheel via 0ms Milbeaut B2Y 3x3 CCM channel mixer.
+     * Each row sums to 256 (Q8 unity) producing R==G==B luma before Filmic/Split-Tone LUTs! */
+    if (d.bw_filter >= 1U && d.bw_filter <= 5U) {
+        static const int16_t k_bw_wt[6][3] = {
+            {   0,   0,   0 },
+            { 123, 113,  20 }, /* 1: Yellow #8  (48R / 44G /  8B) */
+            { 166,  77,  13 }, /* 2: Orange #21 (65R / 30G /  5B) */
+            { 200,  51,   5 }, /* 3: Red #25    (78R / 20G /  2B) */
+            {  46, 174,  36 }, /* 4: Green #11  (18R / 68G / 14B) */
+            {  20,  92, 144 }, /* 5: Blue #47   ( 8R / 36G / 56B) */
+        };
+        const int16_t *w = k_bw_wt[d.bw_filter];
+        mmio_wr16(0x40100400U, 0x0100U); /* enable CCM */
+        for (uint32_t row = 0U; row < 3U; row++) {
+            mmio_wr16(0x40100402U + (row * 3U + 0U) * 2U, (uint16_t)((uint16_t)w[0] & 0x0fffU));
+            mmio_wr16(0x40100402U + (row * 3U + 1U) * 2U, (uint16_t)((uint16_t)w[1] & 0x0fffU));
+            mmio_wr16(0x40100402U + (row * 3U + 2U) * 2U, (uint16_t)((uint16_t)w[2] & 0x0fffU));
+        }
+    }
 }
 
 /* Optional 0x400A0000 8x8 2D-DCT post-B2Y micro-contrast / Pushed-HP5 NR pass on Y/Cb/Cr.
@@ -685,6 +705,24 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
     int32_t m[9], m2[9];
     if (!k10d_k10f_copy_luts(g_lab_lut_r, g_lab_lut_g, g_lab_lut_b)) return 0;
     if (!k10d_k10f_get_matrices(m, m2)) return 0;
+    if (d.bw_filter >= 1U && d.bw_filter <= 5U) {
+        static const int16_t k_bw_wt[6][3] = {
+            {   0,   0,   0 },
+            { 123, 113,  20 },
+            { 166,  77,  13 },
+            { 200,  51,   5 },
+            {  46, 174,  36 },
+            {  20,  92, 144 },
+        };
+        const int16_t *w = k_bw_wt[d.bw_filter];
+        for (int row = 0; row < 3; row++) {
+            m[row * 3 + 0] = w[0];
+            m[row * 3 + 1] = w[1];
+            m[row * 3 + 2] = w[2];
+        }
+        m2[3] = 0; m2[4] = 0; m2[5] = 0;
+        m2[6] = 0; m2[7] = 0; m2[8] = 0;
+    }
     g_lab_luts_valid = 1U;
 
     const k10d_k10f_info_t *ki = k10d_k10f_get_info();

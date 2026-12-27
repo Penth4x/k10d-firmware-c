@@ -70,6 +70,7 @@ typedef struct {
     uint8_t wb_mode;         /* 0=Auto(RAW), 1=Daylight..6=Flash */
     int8_t  wb_ba;           /* -7..+7 Blue-Amber fine tune */
     int8_t  wb_gm;           /* -7..+7 Green-Magenta fine tune */
+    uint8_t bw_filter;       /* Slice #40: 0=Off, 1=Yellow#8, 2=Orange#21, 3=Red#25, 4=Green#11, 5=Blue#47 */
 } k10d_lab_dev_t;
 
 /* ---- Warm-RAW 256 MiB SDRAM Ring Buffer ---- */

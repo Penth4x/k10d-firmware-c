@@ -1833,6 +1833,7 @@ static void lab_parse_dev_opts(lua_State *L, int idx, k10d_lab_dev_t *d) {
     lua_getfield(L, idx, "wb");         if (lua_isinteger(L, -1)) d->wb_mode       = (uint8_t)lua_tointeger(L, -1); lua_pop(L, 1);
     lua_getfield(L, idx, "ba");         if (lua_isinteger(L, -1)) d->wb_ba         = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
     lua_getfield(L, idx, "gm");         if (lua_isinteger(L, -1)) d->wb_gm         = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "bw_filter");  if (lua_isinteger(L, -1)) d->bw_filter     = (uint8_t)lua_tointeger(L, -1); lua_pop(L, 1);
 }
 
 static void push_ring_slot_table(lua_State *L, int slot_idx, const k10d_raw_ring_slot_t *sl) {
