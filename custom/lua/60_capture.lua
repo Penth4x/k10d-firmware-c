@@ -78,10 +78,12 @@ function capture_single_frame(cap_ev)
   local prev_w   = 1824
   local prev_h   = m42_cfg.desq_h(1216, desq_idx)
   local rec_nm   = recipes[recipe_idx].name
+  local bw_f     = math.max(0, math.min(5, ((tabs[1].items[16] and tabs[1].items[16].idx) or 1) - 1))
+  local bw_tag   = ({ '', ' BW:Y8', ' BW:O21', ' BW:R25', ' BW:G11', ' BW:B47' })[bw_f + 1] or ''
   local raw_ext  = (raw_idx == 0) and 'PEF' or 'DNG'
   local adpt     = m42_cfg.adapter()
   local adpt_tag = use_asp and (' [' .. asp_p.name .. ']') or ((desq_idx > 0) and (' + ' .. ((adpt.short ~= '') and adpt.short or (lab_desq[lab.desq_i] or '2.00x'))) or '')
-  local desc     = string.sub(string.format('%s | %s F%s%s', rec_nm, lens.fl or '58mm', f_str, adpt_tag), 1, 63)
+  local desc     = string.sub(string.format('%s%s | %s F%s%s', rec_nm, bw_tag, lens.fl or '58mm', f_str, adpt_tag), 1, 63)
 
   local lens_tag = string.sub(lens.name .. ((desq_idx > 0 and adpt.short ~= '') and (' + ' .. adpt.short) or ''), 1, 43)
   local meta = {
@@ -129,6 +131,11 @@ function capture_single_frame(cap_ev)
     if use_k10 then
       -- Stage 1b (Slice #22 K10F v3 Binary Recipe): load exact 20.7 KB Milbeaut M-4 B2Y blob!
       cam.k10f_apply_b2y()
+      -- Slice #44: Live Shooting Optical B&W Contrast Filter composes cleanly over .K10 stocks!
+      if bw_f >= 1 and bw_f <= 5 then
+        local bwt = ({ {123,113,20}, {166,77,13}, {200,51,5}, {46,174,36}, {20,92,144} })[bw_f]
+        cam.prime_set_ccm(1, { bwt[1],bwt[2],bwt[3], bwt[1],bwt[2],bwt[3], bwt[1],bwt[2],bwt[3] })
+      end
       -- In Auto WB (wb_idx == 0), measure real scene Grey-World AWB from 12-bit CCD frame
       -- so .K10 film stocks balance cleanly indoors (tungsten) AND outdoors (daylight)!
       if wb_idx == 0 and cam.lab_analyze_raw and cam.prime_set_awb then
@@ -143,14 +150,17 @@ function capture_single_frame(cap_ev)
       -- (0x4010C000/B000) + skin-protected 12-sector MCAS vibrance (0x40100560) + 5x5 Clarity EE!
       local sc = cam.lab_analyze_raw()
       if sc then
+        local aev = sc.auto_ev or 0
+        if bw_f >= 1 and aev > 2 then aev = aev - 1 end -- protect bright B&W channel highlights
         cam.lab_apply_dev({
-          ev         = sc.auto_ev or 0,
+          ev         = aev,
           black_pt   = sc.auto_black or 0,
           contrast   = sc.auto_contrast or 5,
           shadows    = sc.auto_shadows or 3,
           highlights = sc.auto_highlights or 4,
           vibrance   = sc.auto_vibrance or 6,
           clarity    = 2,
+          bw_filter  = bw_f,
           wb         = wb_idx,
           ba         = wb_fine.ba,
           gm         = wb_fine.gm,
@@ -233,9 +243,9 @@ function capture_single_frame(cap_ev)
   local saved_p = (fmt_idx == 1) and raw_path or ((fmt_idx == 2) and (raw_path .. '+' .. (string.match(jpg_path or '', '([^\\]+)$') or 'JPG')) or jpg_path)
   local dim_str = (fmt_idx == 1) and '3936x2624 RAW' or string.format('%dx%d', out_w, out_h)
   local iso_log = iso_auto and string.format('AUTO(%d)', iso_val) or string.format('ISO%d', iso_val)
-  local rec = string.format('#%04d %s | %s%s F%s %s %s %s | %s | %s (%s)\n',
+  local rec = string.format('#%04d %s | %s%s F%s %s %s %s | %s%s | %s (%s)\n',
     shot_count, cam.rtc_now(), lens.name, adpt_tag, f_str, tv_str, iso_log,
-    ev_tag, rec_nm, tostring(saved_p), dim_str)
+    ev_tag, rec_nm, bw_tag, tostring(saved_p), dim_str)
   cam.append_sd_file('C:\\SHOTLOG.TXT', rec)
   local out_sz = (fmt_idx == 1) and raw_sz or jpg_sz
   local out_p  = (fmt_idx == 1) and raw_path or jpg_path

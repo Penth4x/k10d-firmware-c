@@ -161,9 +161,13 @@ local function draw_info()
   local asp_short = ({ '', '4:3', '4:5', '1:1', '16:9', '65:24' })[asp_i] or ''
   local fmt_val = (asp_i > 1 and asp_short ~= '') and (ff_short .. ' ' .. asp_short) or (ff_short .. ' ' .. px)
   local cur_rec = recipes[recipe_idx] or recipes[1]
+  local bw_i = (tabs[1].items[16] and tabs[1].items[16].idx) or 1
+  local bw_short = ({ '', '+Y8', '+O21', '+R25', '+G11', '+B47' })[bw_i] or ''
   local rec_val
   if (lab.desq_i or 1) > 1 then
     rec_val = cur_rec.tag .. ' ' .. lab_desq[lab.desq_i]
+  elseif bw_i > 1 and bw_short ~= '' then
+    rec_val = string.sub(cur_rec.tag, 1, 6) .. ' ' .. bw_short
   elseif cur_rec.k10_path then
     local stem = string.match(cur_rec.k10_path, '([^\\]+)%.%w+$') or cur_rec.name
     rec_val = string.upper(string.sub(stem, 1, 10))

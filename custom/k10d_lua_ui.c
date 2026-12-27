@@ -507,6 +507,14 @@ static void set_sd_activity_led(int on) {
 }
 
 static int k10d_sdfs_open(void *sd_fs, const char *path, int mode, uint32_t *handle_out) {
+    /* Stock sdfs_driver mode 0 maps to O_CREAT|O_RDWR without O_TRUNC.
+     * Unlink any pre-existing file on mode 0 so ALL shorter overwrites across the firmware
+     * (.K10 recipes, BOOT.LOG, DIAG.TXT, ARTIST.TXT, RECIPE.TXT, JPEGs) truncate cleanly! */
+    if (mode == 0 && sd_fs && path && path[0] != '\0') {
+        char pbuf[64];
+        snprintf(pbuf, sizeof(pbuf), "%s", path);
+        (void)sdfs_locked_remove(sd_fs, pbuf);
+    }
     const k10d_vtbl_entry *vt = *(const k10d_vtbl_entry *const *)sd_fs;
     return vt[5].fn((uint8_t *)sd_fs + vt[5].adj, path, mode, handle_out);
 }

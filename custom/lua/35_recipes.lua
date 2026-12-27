@@ -104,6 +104,10 @@ local function load_recipe_state()
     if asp and asp >= 1 and asp <= 6 and tabs[1].items[15] then
       tabs[1].items[15].idx = asp
     end
+    local bwf = tonumber(string.match(txt, 'bw=(%d+)'))
+    if bwf and bwf >= 1 and bwf <= 6 and tabs[1].items[16] then
+      tabs[1].items[16].idx = bwf
+    end
   end
   if cam.artist then
     local art = cam.read_sd_file('C:\\ARTIST.TXT')
@@ -116,8 +120,9 @@ function recipes.save_state()
   local r = recipes[recipe_idx] or recipes[1]
   apply_recipe_hw()
   local asp = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
+  local bwf = (tabs[1].items[16] and tabs[1].items[16].idx) or 1
   local extra = r.k10_path and (' path=' .. r.k10_path) or ''
-  cam.write_sd_file('C:\\RECIPE.TXT', r.name .. ' [' .. r.tag .. '] desq=' .. r.desq .. ' aspect=' .. tostring(asp) .. extra .. '\n')
+  cam.write_sd_file('C:\\RECIPE.TXT', r.name .. ' [' .. r.tag .. '] desq=' .. r.desq .. ' aspect=' .. tostring(asp) .. ' bw=' .. tostring(bwf) .. extra .. '\n')
 end
 
 function on_aspect_changed()

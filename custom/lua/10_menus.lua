@@ -23,6 +23,7 @@ local tabs = {
       { name = 'M42 Manual Lenses',   action = 'm42',     vals = {'Configure ->'}, idx = 1 },
       { name = 'Digital Preview',     action = 'preview', vals = {'Open ->'}, idx = 1 },
       { name = 'Aspect Ratio',        aspect = true, vals = {'3:2 Full', '4:3 Medium', '4:5 Portrait', '1:1 Square', '16:9 Cinema', '65:24 XPan'}, idx = 1 },
+      { name = 'B&W Lens Filter',     bw_shoot = true, vals = {'Off', 'Yellow #8', 'Orange #21', 'Red #25', 'Green #11', 'Blue #47'}, idx = 1 },
     }
   },
   {
@@ -302,7 +303,7 @@ local function step_item(it, delta)
     cam.usb_mode(nxt == 1 and 'cdc' or (nxt == 2 and 'msc' or 'off'))
     return
   end
-  if it.aspect then
+  if it.aspect or it.bw_shoot then
     if on_aspect_changed then on_aspect_changed() end
     return
   end
