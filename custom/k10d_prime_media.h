@@ -27,6 +27,8 @@ typedef struct {
     char     software[40];
     char     datetime[24];
     char     description[64];
+    char     artist[40];
+    char     lens_model[48];
 } k10d_exif_info_t;
 
 typedef struct {
@@ -44,6 +46,7 @@ typedef struct {
     uint32_t focal_mm;
     const char *datetime;     /* "YYYY:MM:DD HH:MM:SS" */
     const char *description;  /* Film recipe + lens metadata */
+    const char *lens_model;   /* EXIF 2.3 0xA434 LensModel (e.g. "Helios 44-2 58mm f/2.0") */
 } k10d_capture_params_t;
 
 /* Parse SOF0/SOF2 dimensions + APP1 EXIF IFD0/ExifIFD from a JPEG buffer. */

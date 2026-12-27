@@ -1246,6 +1246,8 @@ static void push_exif_table(lua_State *L, const k10d_exif_info_t *ex) {
     lua_pushstring(L, ex->software);                  lua_setfield(L, -2, "software");
     lua_pushstring(L, ex->datetime);                  lua_setfield(L, -2, "datetime");
     lua_pushstring(L, ex->description);               lua_setfield(L, -2, "description");
+    lua_pushstring(L, ex->artist);                    lua_setfield(L, -2, "artist");
+    lua_pushstring(L, ex->lens_model);                lua_setfield(L, -2, "lens_model");
 }
 
 static int parse_imgp_num(const char *nm) {
@@ -1375,7 +1377,8 @@ static int write_raw_with_preview_to_sdfs(void *sd_fs, const char *path,
 
 static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
                                          k10d_capture_params_t *cp,
-                                         char dt_buf[24], char desc_buf[64]) {
+                                         char dt_buf[24], char desc_buf[64],
+                                         char lens_buf[44]) {
     memset(cp, 0, sizeof(*cp));
     /* Resolution & Quality & WB from real CameraSettingsStore */
     void *store = get_settings_store();
@@ -1408,6 +1411,8 @@ static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
     cp->datetime = dt_buf;
     snprintf(desc_buf, 64, "K10D PentH4X");
     cp->description = desc_buf;
+    lens_buf[0] = '\0';
+    cp->lens_model = NULL;
 
     if (lua_istable(L, arg_idx)) {
         lua_getfield(L, arg_idx, "w");
@@ -1433,6 +1438,15 @@ static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
         lua_pop(L, 1);
         lua_getfield(L, arg_idx, "desc");
         if (lua_isstring(L, -1)) snprintf(desc_buf, 64, "%s", lua_tostring(L, -1));
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "lens");
+        if (lua_isstring(L, -1)) {
+            const char *ls = lua_tostring(L, -1);
+            if (ls && ls[0]) {
+                snprintf(lens_buf, 44, "%s", ls);
+                cp->lens_model = lens_buf;
+            }
+        }
         lua_pop(L, 1);
         lua_getfield(L, arg_idx, "desq_idx");
         if (lua_isinteger(L, -1)) {
@@ -1530,8 +1544,8 @@ static int l_cam_prime_write_dcim_jpeg(lua_State *L) {
     }
     ensure_sd_mounted(sd_fs);
     k10d_capture_params_t cp;
-    char dt_buf[24], desc_buf[64];
-    fill_capture_params_from_lua(L, 2, &cp, dt_buf, desc_buf);
+    char dt_buf[24], desc_buf[64], lens_buf[44];
+    fill_capture_params_from_lua(L, 2, &cp, dt_buf, desc_buf, lens_buf);
     const uint8_t *jpg_buf = NULL;
     uint32_t jpg_len = 0;
     const char *err = NULL;
@@ -1633,8 +1647,8 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
     }
 
     k10d_capture_params_t cp;
-    char dt_buf[24], desc_buf[64];
-    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf);
+    char dt_buf[24], desc_buf[64], lens_buf[44];
+    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf, lens_buf);
 
     uint8_t hdr[1024];
     uint32_t raw_bytes = 0;
@@ -2225,8 +2239,8 @@ static int l_cam_capture_jpeg(lua_State *L) {
     ensure_sd_mounted(sd_fs);
 
     k10d_capture_params_t cp;
-    char dt_buf[24], desc_buf[64];
-    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf);
+    char dt_buf[24], desc_buf[64], lens_buf[44];
+    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf, lens_buf);
 
     /* Turn on SD/capture activity LED during hardware pipeline + SD write */
     uint32_t reg = service_registry_get_instance();
@@ -2285,8 +2299,8 @@ static int l_cam_save_layer_a_jpeg(lua_State *L) {
     }
     ensure_sd_mounted(sd_fs);
     k10d_capture_params_t cp;
-    char dt_buf[24], desc_buf[64];
-    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf);
+    char dt_buf[24], desc_buf[64], lens_buf[44];
+    fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf, lens_buf);
     cp.out_w = 640U; cp.out_h = 480U;
 
     const uint8_t *jpg_buf = NULL;

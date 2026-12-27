@@ -369,6 +369,10 @@ static void parse_ifd(const uint8_t *tiff, uint32_t tiff_len, uint32_t ifd_off,
         } else if ((tag == 0x0132U || tag == 0x9003U) && type == 2U) {
             if (out->datetime[0] == '\0' || tag == 0x9003U)
                 copy_exif_str(out->datetime, sizeof(out->datetime), tiff, tiff_len, cnt, val, vin);
+        } else if (tag == 0x013bU && type == 2U) {
+            copy_exif_str(out->artist, sizeof(out->artist), tiff, tiff_len, cnt, val, vin);
+        } else if (tag == 0xa434U && type == 2U) {
+            copy_exif_str(out->lens_model, sizeof(out->lens_model), tiff, tiff_len, cnt, val, vin);
         } else if (tag == 0x8769U && exif_ifd_out) {
             *exif_ifd_out = val;
         } else if (tag == 0x829aU && type == 5U && val + 8U <= tiff_len) {
@@ -641,13 +645,13 @@ const char *k10d_prime_get_artist(void) {
     return s_exif_artist;
 }
 
-/* Package raw hardware JPEG (starting with FF D8) with a standard EXIF 2.21 APP1 header. */
+/* Package raw hardware JPEG (starting with FF D8) with a standard EXIF 2.21/2.3 APP1 header. */
 static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
                                        const k10d_capture_params_t *p,
                                        uint8_t *dst_buf) {
     if (raw_len < 4U || raw_jpg[0] != 0xffU || raw_jpg[1] != 0xd8U) return 0;
 
-    uint8_t app1[576];
+    uint8_t app1[640];
     memset(app1, 0, sizeof(app1));
     app1[0] = 0xffU; app1[1] = 0xe1U;
     /* [2..3] = APP1 length filled at end */
@@ -659,23 +663,25 @@ static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
 
     /* IFD0: 7 entries (+ optional 0x013B Artist = 8) */
     const uint16_t has_artist = (s_exif_artist[0] != '\0') ? 1U : 0U;
+    const uint16_t has_lens   = (p->lens_model && p->lens_model[0] != '\0') ? 1U : 0U;
     const uint16_t n_ifd0 = (uint16_t)(7U + has_artist);
+    const uint16_t n_exif = (uint16_t)(7U + has_lens);
     const uint32_t ifd0_off = 8U;
     const uint32_t exif_off = ifd0_off + 2U + (uint32_t)n_ifd0 * 12U + 4U;
-    /* ExifIFD: 7 entries = 2 + 7*12 + 4 = 90 bytes */
     exif_wr_t w;
     w.tiff = tiff;
-    w.data_pos = exif_off + 90U;
+    w.data_pos = exif_off + 2U + (uint32_t)n_exif * 12U + 4U;
 
     const char *desc = (p->description && p->description[0]) ? p->description : "K10D PentH4X";
     const char *dt   = (p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
-    uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_artist = 0U;
+    uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_artist = 0U, c_lens = 0U;
     uint32_t o_desc   = exif_add_ascii(&w, desc, &c_desc);
     uint32_t o_make   = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
     uint32_t o_model  = exif_add_ascii(&w, "PENTAX K10D", &c_model);
     uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.31 Lua/LVGL", &c_sw);
     uint32_t o_dt     = exif_add_ascii(&w, dt, &c_dt);
     uint32_t o_artist = has_artist ? exif_add_ascii(&w, s_exif_artist, &c_artist) : 0U;
+    uint32_t o_lens   = has_lens   ? exif_add_ascii(&w, p->lens_model, &c_lens) : 0U;
     uint32_t o_exp    = exif_add_rat(&w, p->exp_num ? p->exp_num : 1U, p->exp_den ? p->exp_den : 250U);
     uint32_t o_fnum   = exif_add_rat(&w, p->fnum_num ? p->fnum_num : 28U, p->fnum_den ? p->fnum_den : 10U);
     uint32_t o_focal  = exif_add_rat(&w, p->focal_mm ? p->focal_mm * 10U : 580U, 10U);
@@ -695,7 +701,7 @@ static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
     wr_be32(e, 0U); /* next IFD = 0 */
 
     e = tiff + exif_off;
-    wr_be16(e, 7U); e += 2U;
+    wr_be16(e, n_exif); e += 2U;
     exif_entry(e, 0x829aU, 5U, 1U, o_exp);  e += 12U;
     exif_entry(e, 0x829dU, 5U, 1U, o_fnum); e += 12U;
     exif_entry(e, 0x8827U, 3U, 1U, ((uint32_t)(p->iso ? p->iso : 200U)) << 16); e += 12U;
@@ -703,6 +709,9 @@ static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
     exif_entry(e, 0x9003U, 2U, c_dt, o_dt); e += 12U;
     exif_entry(e, 0x920aU, 5U, 1U, o_focal);e += 12U;
     exif_entry(e, 0xa001U, 3U, 1U, 1U << 16); e += 12U; /* ColorSpace = sRGB */
+    if (has_lens) {
+        exif_entry(e, 0xa434U, 2U, c_lens, o_lens); e += 12U; /* EXIF 2.3 LensModel */
+    }
     wr_be32(e, 0U);
 
     uint32_t app1_len = 2U + 6U + w.data_pos; /* length field includes its own 2 bytes */
@@ -2032,11 +2041,12 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     const uint8_t desq_idx = (p && p->desq_idx <= 4U) ? p->desq_idx : 0U;
     const uint16_t has_dscale = (is_dng && desq_idx > 0U) ? 1U : 0U;
     const uint16_t has_artist = (s_exif_artist[0] != '\0') ? 1U : 0U;
+    const uint16_t has_lens   = (p && p->lens_model && p->lens_model[0] != '\0') ? 1U : 0U;
     const uint16_t n_ifd0 = (uint16_t)((is_dng ? (30U + has_dscale) : 20U) + has_artist);
+    const uint16_t n_exif = (uint16_t)(6U + has_lens);
     const uint32_t ifd0_off = 8U;
     const uint32_t exif_off = ifd0_off + 2U + (uint32_t)n_ifd0 * 12U + 4U;
-    /* ExifIFD: 6 entries = 2 + 6*12 + 4 = 78 bytes */
-    const uint32_t ifd1_off = exif_off + 2U + 6U * 12U + 4U;
+    const uint32_t ifd1_off = exif_off + 2U + (uint32_t)n_exif * 12U + 4U;
     /* Optional IFD1 (embedded JPEG preview): 11 entries = 2 + 11*12 + 4 = 138 bytes */
     exif_wr_t w;
     w.tiff = hdr_buf;
@@ -2044,13 +2054,14 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
 
     const char *desc = (p && p->description && p->description[0]) ? p->description : "PENTAX K10D RAW";
     const char *dt   = (p && p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
-    uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_artist = 0U, c_umod = 0U;
+    uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_artist = 0U, c_lens = 0U, c_umod = 0U;
     uint32_t o_desc   = exif_add_ascii(&w, desc, &c_desc);
     uint32_t o_make   = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
     uint32_t o_model  = exif_add_ascii(&w, "PENTAX K10D", &c_model);
     uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.31", &c_sw);
     uint32_t o_dt     = exif_add_ascii(&w, dt, &c_dt);
     uint32_t o_artist = has_artist ? exif_add_ascii(&w, s_exif_artist, &c_artist) : 0U;
+    uint32_t o_lens   = has_lens   ? exif_add_ascii(&w, p->lens_model, &c_lens) : 0U;
     uint32_t o_exp   = exif_add_rat(&w, (p && p->exp_num) ? p->exp_num : 1U, (p && p->exp_den) ? p->exp_den : 250U);
     uint32_t o_fnum  = exif_add_rat(&w, (p && p->fnum_num) ? p->fnum_num : 28U, (p && p->fnum_den) ? p->fnum_den : 10U);
     uint32_t o_focal = exif_add_rat(&w, (p && p->focal_mm) ? p->focal_mm * 10U : 580U, 10U);
@@ -2131,15 +2142,18 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     }
     wr_be32(e, (preview_jpg_len > 0U) ? ifd1_off : 0U); /* next IFD = IFD1 preview (or 0) */
 
-    /* Write ExifIFD (6 entries, strictly ascending) */
+    /* Write ExifIFD (6 entries + optional 0xA434 LensModel, strictly ascending) */
     e = hdr_buf + exif_off;
-    wr_be16(e, 6U); e += 2U;
+    wr_be16(e, n_exif); e += 2U;
     exif_entry(e, 0x829aU, 5U, 1U, o_exp);   e += 12U;
     exif_entry(e, 0x829dU, 5U, 1U, o_fnum);  e += 12U;
     exif_entry(e, 0x8827U, 3U, 1U, ((uint32_t)((p && p->iso) ? p->iso : 200U)) << 16); e += 12U;
     exif_entry(e, 0x9000U, 7U, 4U, 0x30323231U); e += 12U; /* ExifVersion 0221 */
     exif_entry(e, 0x9003U, 2U, c_dt, o_dt);  e += 12U;
     exif_entry(e, 0x920aU, 5U, 1U, o_focal); e += 12U;
+    if (has_lens) {
+        exif_entry(e, 0xa434U, 2U, c_lens, o_lens); e += 12U; /* EXIF 2.3 LensModel */
+    }
     wr_be32(e, 0U);
 
     /* Write IFD1 (embedded JPEG preview at offset 1024, 11 entries strictly ascending) */

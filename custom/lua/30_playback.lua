@@ -302,14 +302,15 @@ local function draw_photo_view()
     ui.label(string.format('Hi-Clip: %d%%  Shad: %d%%', photo_rgb.clip_pct or 0, photo_rgb.shad_pct or 0), 456, 238, T.value, 14)
     ui.label('Zebras: Red / Cyan', 456, 264, T.ok, 14)
   elseif photo_view_mode == 3 then
-    -- Detailed EXIF metadata overlay sheet
-    ui.box(24, 58, 592, 350, T.frost, T.setup, 6, 1)
-    ui.label('EXIF 2.21 METADATA & FILE DETAILS', 40, 70, T.value, 16)
+    -- Detailed EXIF 2.21/2.3 metadata overlay sheet (with Artist 0x013B & LensModel 0xA434)
+    ui.box(24, 56, 592, 356, T.frost, T.setup, 6, 1)
+    ui.label('EXIF 2.3 METADATA & FILE DETAILS', 40, 66, T.value, 16)
     local ex = photo_exif or {}
     local rows = {
       { 'File Path',   photo_path .. lock_tag },
-      { 'Camera',      ((ex.make and ex.make ~= '') and ex.make or 'PENTAX') .. '  /  ' .. ((ex.model and ex.model ~= '') and ex.model or 'K10D') },
-      { 'Software',    (ex.software and ex.software ~= '') and ex.software or 'K10D PentH4X' },
+      { 'Camera',      ((ex.make and ex.make ~= '') and ex.make or 'PENTAX') .. ' / ' .. ((ex.model and ex.model ~= '') and ex.model or 'K10D') },
+      { 'Lens',        (ex.lens_model and ex.lens_model ~= '') and ex.lens_model or '(unspecified)' },
+      { 'Artist',      (ex.artist and ex.artist ~= '') and ex.artist or '(unset - C:\\ARTIST.TXT)' },
       { 'Captured',    (ex.datetime and ex.datetime ~= '') and ex.datetime or '(no timestamp)' },
       { 'Dimensions',  string.format('%d x %d px  (%d bytes)', ex.width or 0, ex.height or 0, photo_bytes or 0) },
       { 'Exposure',    string.format('%s  %s  ISO%d  %dmm',
@@ -321,9 +322,9 @@ local function draw_photo_view()
       { 'Protect',     photo_protected and 'LOCKED (Protected - Fn Palette to unlock)' or 'Unlocked (Fn Palette to protect)' },
     }
     for i, r in ipairs(rows) do
-      local y = 102 + (i - 1) * 36
+      local y = 94 + (i - 1) * 34
       ui.label(r[1] .. ':', 40, y, T.muted, 14)
-      ui.label(string.sub(r[2], 1, 52), 166, y, (i == 8 and photo_protected) and T.warn or T.text, 14)
+      ui.label(string.sub(r[2], 1, 52), 160, y, (i == 9 and photo_protected) and T.warn or ((i == 3 or i == 4) and T.info or T.text), 14)
     end
   else
     -- Mode 1: Compact Luma Histogram overlay
@@ -850,21 +851,23 @@ local function apply_play_filter()
     cam.sd_led(true)
     local ex = (entry.kind == 'jpg') and cam.jpeg_exif(entry.path) or ((entry.kind == 'dng' or entry.kind == 'pef') and cam.raw_exif(entry.path) or {})
     ex = ex or {}
-    local fl = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 50
-    local fn = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and string.format('F%.1f', ex.fnum_num / ex.fnum_den) or 'F2.8'
+    local fl = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 50
+    local f10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10 + (ex.fnum_den // 2)) // ex.fnum_den) or 28
+    local fn = string.format('F%d.%d', f10 // 10, f10 % 10)
     local tv = (ex.exp_num and ex.exp_den and ex.exp_den > 0) and (ex.exp_num < ex.exp_den and string.format('1/%dS', math.floor(ex.exp_den / ex.exp_num + 0.5)) or string.format('%dS', ex.exp_num // ex.exp_den)) or '1/125S'
     local iso = (ex.iso and ex.iso > 0) and ex.iso or 200
     local dt_s = (ex.datetime and ex.datetime ~= '') and string.gsub(string.sub(ex.datetime, 1, 10), ':', '-') or string.sub(cam.rtc_now(), 1, 10)
-    local artist = (cam.artist and cam.artist()) or ''
+    local artist = (ex.artist and ex.artist ~= '') and ex.artist or ((cam.artist and cam.artist()) or '')
     local fname_u = string.upper(string.sub(entry.name or 'PHOTO', 1, 16))
+    local lens_u = (ex.lens_model and ex.lens_model ~= '') and (string.upper(string.sub(string.gsub(ex.lens_model, ' %d+mm f/[%d%.]+', ''), 1, 18)) .. '  ') or ''
     local iso_part = (ex.iso and ex.iso > 0) and string.format('  ISO %d', ex.iso) or ''
     local title, meta_s
     if artist ~= '' then
       title  = 'PENTAX K10D  -  ' .. string.upper(string.sub(artist, 1, 24))
-      meta_s = string.format('%s  %dMM  %s  %s%s  %s', fname_u, fl, fn, tv, iso_part, dt_s)
+      meta_s = string.format('%s%dMM  %s  %s%s  %s', lens_u ~= '' and lens_u or (fname_u .. '  '), fl, fn, tv, iso_part, dt_s)
     else
       title  = 'PENTAX K10D  -  ' .. fname_u
-      meta_s = string.format('%dMM  %s  %s%s  %s', fl, fn, tv, iso_part, dt_s)
+      meta_s = string.format('%s%dMM  %s  %s%s  %s', lens_u, fl, fn, tv, iso_part, dt_s)
     end
     local gstyle = (pfilt.gallery_style == 2) and 1 or 0
     local okf, gw, gh = cam.gallery_frame(title, meta_s, gstyle)
@@ -874,8 +877,8 @@ local function apply_play_filter()
     local style_lbl = (gstyle == 1) and 'Obsidian' or 'Museum White'
     local wok, jpath, jsz, werr = cam.prime_write_dcim_jpeg(rlen, {
       w = gw, h = gh, iso = iso, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 125,
-      fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
-      focal_mm = fl, desc = string.sub('Gallery ' .. style_lbl .. ' (' .. entry.name .. ')', 1, 63),
+      fnum_x10 = f10, focal_mm = fl, lens = ex.lens_model,
+      desc = string.sub('Gallery ' .. style_lbl .. ' (' .. entry.name .. ')', 1, 63),
     })
     cam.sd_led(false)
     if wok then
@@ -1144,8 +1147,9 @@ local function run_raw_develop()
   ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
     w = out_w, h = out_h,
     iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
-    fnum_x10 = ex.fnum_x10 or ((ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28),
-    focal_mm = ex.focal_mm or ((ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 58),
+    fnum_x10 = ex.fnum_x10 or ((ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10 + (ex.fnum_den // 2)) // ex.fnum_den) or 28),
+    focal_mm = ex.focal_mm or ((ex.focal_num and ex.focal_den and ex.focal_den > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 58),
+    lens = ex.lens_model,
     desc = string.sub(string.format('Darktable %s EV%+.1f%s (%s)', rr.name, rdev.ev / 10.0, dq_tag, rdev.src_name), 1, 63),
   })
   apply_recipe_hw()
@@ -1355,8 +1359,9 @@ function rdev.batch.run()
           local wok = cam.prime_write_dcim_jpeg(rlen, {
             w = ow, h = oh,
             iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
-            fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
-            focal_mm = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 58,
+            fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10 + (ex.fnum_den // 2)) // ex.fnum_den) or 28,
+            focal_mm = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 58,
+            lens = ex.lens_model,
             desc = string.sub(string.format('Batch %s%s (%s)', rr.name, use_asp and (' [' .. ap.name .. ']') or '', e.name), 1, 63),
           })
           if wok then ok_cnt = ok_cnt + 1 end

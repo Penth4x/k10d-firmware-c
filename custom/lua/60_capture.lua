@@ -68,10 +68,11 @@ function capture_single_frame(cap_ev)
   local adpt_tag = use_asp and (' [' .. asp_p.name .. ']') or ((desq_idx > 0) and (' + ' .. ((adpt.short ~= '') and adpt.short or (lab_desq[lab.desq_i] or '2.00x'))) or '')
   local desc     = string.sub(string.format('%s | %s F%s%s', rec_nm, lens.fl or '58mm', f_str, adpt_tag), 1, 63)
 
+  local lens_tag = string.sub(lens.name .. ((desq_idx > 0 and adpt.short ~= '') and (' + ' .. adpt.short) or ''), 1, 43)
   local meta = {
     w = out_w, h = out_h, iso = iso_val, exp_num = 1, exp_den = exp_den,
     fnum_x10 = f_num_x10, focal_mm = focal_mm, desc = desc, ext = raw_ext,
-    desq_idx = desq_idx,
+    desq_idx = desq_idx, lens = lens_tag,
   }
 
   local function cap_abort(err_msg, p, w, h, rp)
