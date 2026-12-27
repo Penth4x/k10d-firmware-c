@@ -21,6 +21,7 @@ function on_draw()
   elseif screen == 'compare_2up' then draw_compare_2up()
   elseif screen == 'slideshow' then draw_slideshow()
   elseif screen == 'raw_dev' then draw_raw_dev()
+  elseif screen == 'batch_dev' then rdev.batch.draw()
   elseif screen == 'sd' then draw_sd_browser()
   elseif screen == 'm42' then draw_m42_menu()
   elseif screen == 'lut' then draw_lut_menu()
@@ -210,7 +211,7 @@ function on_input(ev)
     if screen == 'photo' or screen == 'thumb_grid' or screen == 'shots'
         or screen == 'dcim_dirs' or screen == 'play_palette'
         or screen == 'compare_2up' or screen == 'slideshow'
-        or screen == 'delete_photo' or screen == 'play_filter' or screen == 'raw_dev' then
+        or screen == 'delete_photo' or screen == 'play_filter' or screen == 'raw_dev' or screen == 'batch_dev' then
       pz.zi = 1; pz.px = 0; pz.py = 0
       pz.dir_path = nil; pz.dir_name = 'ALL'
       screen = 'info'
@@ -236,6 +237,7 @@ function on_input(ev)
   -- ---- Playback Mode Palette (Fn during Playback: 3x2 = 6 Tools) ----
   if screen == 'play_palette' then
     if ev.menu or ev.fn or ev.info then screen = 'photo'; on_draw(); return end
+    if ev.raw then rdev.batch.open(); screen = 'batch_dev'; on_draw(); return end
     if ev.green and cam.usb_mode then
       local cur_m = cam.usb_mode()
       cam.usb_mode((cur_m == 'msc') and 'cdc' or 'msc')
@@ -500,7 +502,7 @@ function on_input(ev)
     if ev.green then recipes.scan_k10(); built_screen = nil; apply_recipe_hw(); on_draw(); return end
     if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
     if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
-    if ev.ok then save_recipe_state(); screen = 'info'; on_draw(); return end
+    if ev.ok then recipes.save_state(); screen = 'info'; on_draw(); return end
     return
   end
   if screen == 'lab' then
@@ -815,13 +817,29 @@ function on_input(ev)
     if ev.ok then apply_play_filter(); on_draw(); return end
     return
   end
+  if screen == 'batch_dev' then
+    local bd = rdev.batch
+    if bd.running then return end
+    if ev.menu or ev.info then screen = 'play_palette'; on_draw(); return end
+    if ev.down then bd.row = (bd.row % 4) + 1; on_draw(); return end
+    if ev.up   then bd.row = ((bd.row - 2) % 4) + 1; on_draw(); return end
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      if bd.row == 1 then bd.rec_i = ((bd.rec_i - 1 + d) % #recipes) + 1
+      elseif bd.row == 2 then bd.sz_i = ((bd.sz_i - 1 + d) % 3) + 1
+      elseif bd.row == 3 then bd.q_i = ((bd.q_i - 1 + d) % 3) + 1 end
+      on_draw(); return
+    end
+    if ev.ok then bd.run(); on_draw(); return end
+    return
+  end
   if screen == 'raw_dev' then
     if ev.menu then apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
     if ev.raw  then rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
     if ev.green then rdev.auto(); on_draw(); return end
-    if ev.down then rdev.row = (rdev.row % 13) + 1; on_draw(); return end
-    if ev.up   then rdev.row = ((rdev.row - 2) % 13) + 1; on_draw(); return end
+    if ev.down then rdev.row = (rdev.row % 14) + 1; on_draw(); return end
+    if ev.up   then rdev.row = ((rdev.row - 2) % 14) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       local dirty_prev = true
@@ -847,7 +865,10 @@ function on_input(ev)
       if dirty_prev then rdev.preview() end
       on_draw(); return
     end
-    if ev.ok then run_raw_develop(); on_draw(); return end
+    if ev.ok then
+      if rdev.row == 14 then rdev.save_k10() else run_raw_develop() end
+      on_draw(); return
+    end
     return
   end
 

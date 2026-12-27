@@ -19,6 +19,8 @@ extern uint32_t k10d_lvgl_get_layer_a_fb(void);
 
 static inline void mmio_wr8(uint32_t a, uint8_t v)   { *(volatile uint8_t *)(uintptr_t)a = v; }
 static inline void mmio_wr16(uint32_t a, uint16_t v) { *(volatile uint16_t *)(uintptr_t)a = v; }
+static inline uint8_t  mmio_rd8(uint32_t a)          { return *(volatile uint8_t *)(uintptr_t)a; }
+static inline uint16_t mmio_rd16(uint32_t a)         { return *(volatile uint16_t *)(uintptr_t)a; }
 
 static inline uint16_t rd_be16(const uint8_t *p) {
     return (uint16_t)(((uint16_t)p[0] << 8) | (uint16_t)p[1]);
@@ -26,6 +28,13 @@ static inline uint16_t rd_be16(const uint8_t *p) {
 static inline uint32_t rd_be32(const uint8_t *p) {
     return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
            ((uint32_t)p[2] << 8)  | (uint32_t)p[3];
+}
+static inline void wr_be16(uint8_t *p, uint16_t v) {
+    p[0] = (uint8_t)(v >> 8); p[1] = (uint8_t)(v & 0xffU);
+}
+static inline void wr_be32(uint8_t *p, uint32_t v) {
+    p[0] = (uint8_t)(v >> 24); p[1] = (uint8_t)((v >> 16) & 0xffU);
+    p[2] = (uint8_t)((v >> 8) & 0xffU); p[3] = (uint8_t)(v & 0xffU);
 }
 static inline int32_t clamp_i(int32_t v, int32_t lo, int32_t hi) {
     return (v < lo) ? lo : ((v > hi) ? hi : v);
@@ -497,4 +506,154 @@ int k10d_k10f_apply_post_layer_a(uint32_t rtc_ymd) {
     exec_post_ops_on_planes(py, py + K10D_FB_CB_OFF, py + K10D_FB_CR_OFF, 640U, 480U, 1, rtc_ymd);
     k10d_layer_a_snapshot_orig();
     return 1;
+}
+
+/* ---- Slice #24: On-Camera K10F v3 (.K10) Recipe Serializer ---- */
+uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,
+                                uint16_t wb_r, uint16_t wb_b,
+                                int inherit_loaded_ops, int force_mono) {
+    if (!out || cap < 64U + K10F_B2Y_BLOCK + 128U) return 0U;
+
+    uint32_t op_count = 2U; /* YNR + EE */
+    uint32_t pay_total = 0U;
+    int has_loaded = (inherit_loaded_ops && g_k10f_info.loaded && g_k10f_buf != NULL);
+    int has_mono_op = 0;
+
+    if (has_loaded) {
+        for (uint32_t i = 0U; i < g_k10f_info.op_count; i++) {
+            const uint8_t *e = g_k10f_buf + g_k10f_info.ops_off + i * 16U;
+            uint8_t op = e[0];
+            if (op == K10F_OP_YNR || op == K10F_OP_EE) continue;
+            if (op == K10F_OP_MONO_LOCK) has_mono_op = 1;
+            op_count++;
+            pay_total += rd_be32(e + 12U);
+        }
+    }
+    if (force_mono && !has_mono_op) op_count++;
+    if (op_count > 64U) return 0U;
+
+    uint32_t b2y_off = 64U;
+    uint32_t ops_off = b2y_off + K10F_B2Y_BLOCK;
+    uint32_t pay_off = ops_off + op_count * 16U;
+    uint32_t total_len = pay_off + pay_total;
+    if (total_len > cap || total_len > K10F_MAX_BYTES) return 0U;
+
+    memset(out, 0, 64U);
+    uint16_t gmactl = mmio_rd16(0x40100a00U);
+    int is_shared = ((gmactl & 0x0800U) != 0U) ? 1 : 0;
+    uint16_t hdr_flags = K10F_HDR_HN_B000 | K10F_HDR_MCAS_EN;
+    if (is_shared) hdr_flags |= K10F_HDR_GMACTL_SHARED;
+
+    if (wb_r < 0x80U) wb_r = (has_loaded && g_k10f_info.wb_r >= 0x80U) ? g_k10f_info.wb_r : 0x01b8U;
+    if (wb_b < 0x80U) wb_b = (has_loaded && g_k10f_info.wb_b >= 0x80U) ? g_k10f_info.wb_b : 0x018cU;
+
+    /* 64-byte big-endian K10F v3 header */
+    out[0] = 0x4bU; out[1] = 0x31U; out[2] = 0x30U; out[3] = 0x46U; /* "K10F" */
+    wr_be16(out + 4U,  3U);
+    wr_be16(out + 6U,  hdr_flags);
+    wr_be16(out + 8U,  wb_r);
+    wr_be16(out + 10U, wb_b);
+    wr_be16(out + 12U, 256U);
+    wr_be16(out + 14U, 0U);
+    wr_be16(out + 16U, (uint16_t)op_count);
+    wr_be16(out + 18U, 0U);
+    wr_be32(out + 20U, b2y_off);
+    wr_be32(out + 24U, ops_off);
+    wr_be32(out + 28U, pay_off);
+    if (name && name[0]) {
+        for (uint32_t i = 0U; i < 31U && name[i]; i++) {
+            out[32U + i] = (uint8_t)name[i];
+        }
+    }
+
+    /* 20,732-byte Milbeaut M-4 B2Y hardware block */
+    uint8_t *p = out + b2y_off;
+
+    /* 1. 3x3 CCM (0x40100402..412, 12-bit signed Q8) */
+    for (uint32_t i = 0U; i < 9U; i++) {
+        wr_be16(p, mmio_rd16(0x40100402U + i * 2U) & 0x0fffU);
+        p += 2U;
+    }
+
+    /* 2. M2 RGB->YCbCr matrix (9-bit signed Q8) */
+    static const int16_t k_bt601[9] = { 77, 150, 29, -43, -85, 128, 128, -107, -21 };
+    static const int16_t k_mono[9]  = { 77, 150, 29,   0,   0,   0,   0,    0,   0 };
+    if (has_loaded && !force_mono) {
+        memcpy(p, g_k10f_buf + g_k10f_info.b2y_off + 18U, 18U);
+        p += 18U;
+    } else {
+        const int16_t *ms = force_mono ? k_mono : k_bt601;
+        for (uint32_t i = 0U; i < 9U; i++) {
+            wr_be16(p, (uint16_t)(ms[i] & 0x01ff));
+            p += 2U;
+        }
+    }
+
+    /* 3. 12-Sector MCAS (0x40100560..6DF, stride 0x20, 9 u16 per sector) */
+    for (uint32_t s = 0U; s < 12U; s++) {
+        uint32_t base = 0x40100560U + s * 0x20U;
+        for (uint32_t k = 0U; k < 9U; k++) {
+            wr_be16(p, mmio_rd16(base + k * 2U) & 0x3ffcU);
+            p += 2U;
+        }
+    }
+
+    /* 4. 4096B Highlight Neutralization LUT (0x4010B000..BFFF) */
+    for (uint32_t i = 0U; i < 4096U; i++) p[i] = mmio_rd8(0x4010b000U + i);
+    p += 4096U;
+
+    /* 5. 4096B Shared Tone Curve (0x4010C000..CFFF) */
+    uint8_t *sh_ptr = p;
+    for (uint32_t i = 0U; i < 4096U; i++) p[i] = mmio_rd8(0x4010c000U + i);
+    p += 4096U;
+
+    /* 6. 12288B Independent R/G/B Tone Curves (0x4010D000..FFFF) */
+    if (!is_shared) {
+        for (uint32_t i = 0U; i < 12288U; i++) p[i] = mmio_rd8(0x4010d000U + i);
+    } else {
+        memcpy(p,         sh_ptr, 4096U);
+        memcpy(p + 4096U, sh_ptr, 4096U);
+        memcpy(p + 8192U, sh_ptr, 4096U);
+    }
+
+    /* Ops directory + rebased payloads */
+    uint8_t *oe = out + ops_off;
+    uint32_t cur_pay = pay_off;
+
+    /* Op 0: YNR */
+    memset(oe, 0, 16U);
+    oe[0] = K10F_OP_YNR;
+    wr_be16(oe + 2U, mmio_rd16(0x40100700U));
+    oe += 16U;
+
+    /* Op 1: 5x5 EE gain */
+    memset(oe, 0, 16U);
+    oe[0] = K10F_OP_EE;
+    wr_be16(oe + 2U, mmio_rd16(0x4010080eU));
+    oe += 16U;
+
+    if (has_loaded) {
+        for (uint32_t i = 0U; i < g_k10f_info.op_count; i++) {
+            const uint8_t *se = g_k10f_buf + g_k10f_info.ops_off + i * 16U;
+            uint8_t op = se[0];
+            if (op == K10F_OP_YNR || op == K10F_OP_EE) continue;
+            memcpy(oe, se, 16U);
+            uint32_t spoff = rd_be32(se + 8U);
+            uint32_t splen = rd_be32(se + 12U);
+            if (splen > 0U) {
+                wr_be32(oe + 8U, cur_pay);
+                memcpy(out + cur_pay, g_k10f_buf + spoff, splen);
+                cur_pay += splen;
+            }
+            oe += 16U;
+        }
+    }
+
+    if (force_mono && !has_mono_op) {
+        memset(oe, 0, 16U);
+        oe[0] = K10F_OP_MONO_LOCK;
+        oe += 16U;
+    }
+
+    return total_len;
 }

@@ -300,7 +300,7 @@ local function draw_photo_view()
     end
     ui.label(string.format('Mean Y: %d / 255', photo_rgb.mean_y or 0), 456, 214, T.text, 14)
     ui.label(string.format('Hi-Clip: %d%%  Shad: %d%%', photo_rgb.clip_pct or 0, photo_rgb.shad_pct or 0), 456, 238, T.value, 14)
-    ui.label('Zebra: Hi=Red Lo=Cyn', 456, 264, T.ok, 14)
+    ui.label('Zebras: Red / Cyan', 456, 264, T.ok, 14)
   elseif photo_view_mode == 3 then
     -- Detailed EXIF metadata overlay sheet
     ui.box(24, 58, 592, 350, T.frost, T.setup, 6, 1)
@@ -451,8 +451,8 @@ local function draw_play_palette()
     if sel then ui.label(dis and 'Select a RAW file' or 'OK: Open', x + 12, y + 106, dis and T.muted or T.sel_fg, 14) end
   end
   local um = cam.usb_mode and cam.usb_mode() or 'cdc'
-  local otg_lbl = (um == 'msc') and 'G:OTG[MSC ON]' or 'G:OTG Card'
-  chrome.footer('4-Way:Pick | OK:Run | ' .. otg_lbl .. ' | Fn/MENU:Back')
+  local otg_lbl = (um == 'msc') and 'G:OTG[MSC]' or 'G:OTG'
+  chrome.footer('4-Way | OK | ' .. otg_lbl .. ' | RAW:Batch RAW | MENU:Back')
   ui.render()
 end
 
@@ -1000,6 +1000,169 @@ local function run_raw_develop()
   return true
 end
 
+function rdev.save_k10()
+  if not cam.k10f_save then rdev.msg = 'K10F save unavailable'; return false end
+  local rr = recipes[rdev.rec_i] or recipes[1]
+  local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
+  if use_k10 then
+    cam.k10f_apply_b2y()
+  else
+    cam.prime_set_ccm(1, rr.ccm)
+    cam.prime_set_chroma(true, rr.chr)
+  end
+  if cam.lab_apply_dev then
+    cam.lab_apply_dev(rdev.opts(), rdev.scene)
+  end
+
+  local existing = {}
+  local flist = cam.list_dir('C:\\RECIPES', '*.K10', false) or {}
+  for _, f in ipairs(flist) do existing[string.upper(tostring(f.name or ''))] = true end
+  local slot = 1
+  while slot < 99 and existing[string.format('MYLOOK%02d.K10', slot)] do slot = slot + 1 end
+  local fname = string.format('MYLOOK%02d.K10', slot)
+  local path  = 'C:\\RECIPES\\' .. fname
+  local short_base = string.sub(rr.name or 'Custom', 1, 12)
+  local disp_name = string.format('My %s #%02d', short_base, slot)
+  local wb_r = (rdev.scene and rdev.scene.awb_r) or 0x01b8
+  local wb_b = (rdev.scene and rdev.scene.awb_b) or 0x018c
+  local force_mono = (rr.tag == 'B&W')
+  local ok, nb = cam.k10f_save(path, disp_name, wb_r, wb_b, use_k10, force_mono)
+  apply_recipe_hw()
+  if not ok then
+    rdev.msg = 'Save .K10 ERR: ' .. tostring(nb)
+    return false
+  end
+  recipes.scan_k10()
+  for i = recipes.base_count + 1, #recipes do
+    if recipes[i].k10_path and string.upper(recipes[i].k10_path) == string.upper(path) then
+      rdev.rec_i = i
+      recipe_idx = i
+      recipes.save_state()
+      break
+    end
+  end
+  rdev.msg = string.format('Saved %s (%.1f KB) -> Film Recipes!', fname, (tonumber(nb) or 0) / 1024.0)
+  return true
+end
+
+-- ---- Slice #24: One-Click Batch RAW-to-JPEG Develop Queue ----
+rdev.batch = { row = 1, rec_i = 1, sz_i = 1, q_i = 1, running = false, done = 0, total = 0, cur = '', msg = '' }
+
+function rdev.batch.collect_raws()
+  local list = {}
+  for _, e in ipairs(shot_lines) do
+    if e.kind == 'dng' or e.kind == 'pef' then list[#list + 1] = e end
+  end
+  return list
+end
+
+function rdev.batch.open()
+  local bd = rdev.batch
+  load_shot_log()
+  bd.row = 1
+  bd.rec_i = recipe_idx or 1
+  bd.sz_i = 1
+  bd.q_i = 1
+  bd.running = false
+  bd.done = 0
+  bd.total = #bd.collect_raws()
+  bd.cur = ''
+  bd.msg = (bd.total > 0) and string.format('Ready: %d RAW file(s) on SD card', bd.total) or 'No .DNG / .PEF RAW files found on SD'
+end
+
+function rdev.batch.draw()
+  local bd = rdev.batch
+  chrome.begin()
+  local rr = recipes[bd.rec_i] or recipes[1]
+  chrome.header('BATCH RAW DEVELOP', string.format('%d RAWs', bd.total), T.pro, T.value)
+  chrome.body(T.pro)
+  local sz_names = { '10M (3872x2592)', '6M (3008x2000)', '2M (1824x1216)' }
+  local q_names  = { '*** Best', '** Better', '* Good' }
+  local rows = {
+    { lbl = 'Film Recipe',   val = rr.name },
+    { lbl = 'Export Size',   val = sz_names[bd.sz_i] or sz_names[1] },
+    { lbl = 'JPEG Quality',  val = q_names[bd.q_i] or q_names[1] },
+    { lbl = 'Start Batch',   val = string.format('Develop All %d RAWs ->', bd.total) },
+  }
+  for idx, r in ipairs(rows) do
+    local y = 88 + (idx - 1) * 52
+    local sel = (idx == bd.row) and (not bd.running)
+    ui.box(24, y, 592, 44, sel and T.sel_bg or ((idx % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
+    ui.label(r.lbl, 38, y + 12, sel and T.sel_fg or T.text, 18)
+    local vtxt = (sel and idx < #rows) and ('< ' .. r.val .. ' >') or r.val
+    ui.label(string.sub(vtxt, 1, 26), 270, y + 12, sel and T.white or (idx == #rows and T.ok or T.value), 18)
+  end
+  local pct = (bd.total > 0) and math.min(100, (bd.done * 100) // bd.total) or 0
+  ui.box(24, 308, 592, 92, T.surface, bd.running and T.pro or T.border, 6, 2)
+  ui.label(bd.running and ('Developing: ' .. bd.cur) or string.sub(bd.msg, 1, 56), 38, 320, bd.running and T.value or T.ok, 16)
+  ui.bar(38, 354, 470, 22, pct, T.pro)
+  ui.label(string.format('%d/%d', bd.done, bd.total), 520, 354, T.white, 18)
+  chrome.footer('U/D:Row | L/R:Pick | OK:Develop All | MENU:Back')
+  ui.render()
+end
+
+function rdev.batch.run()
+  local bd = rdev.batch
+  local raws = bd.collect_raws()
+  bd.total = #raws
+  if bd.total == 0 then bd.msg = 'No .DNG / .PEF RAW files to develop!'; return false end
+  local sz_tbl = { {3872, 2592}, {3008, 2000}, {1824, 1216} }
+  local res = sz_tbl[bd.sz_i] or sz_tbl[1]
+  local rr  = recipes[bd.rec_i] or recipes[1]
+  local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
+  local ok_cnt = 0
+  bd.running = true
+  bd.done = 0
+  for i, e in ipairs(raws) do
+    bd.cur = string.format('%s [%s]', e.name, rr.name)
+    bd.draw()
+    cam.sd_led(true)
+    local lok = cam.prime_load_raw(e.path)
+    if lok then
+      if use_k10 then
+        cam.k10f_apply_b2y()
+      else
+        cam.prime_set_ccm(1, rr.ccm)
+        cam.prime_set_chroma(true, rr.chr)
+        if cam.lab_analyze_raw and cam.lab_apply_dev then
+          local sc = cam.lab_analyze_raw()
+          if sc then
+            cam.lab_apply_dev({
+              ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
+              contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 0,
+              highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
+              clarity = 2, wb = 0, ba = 0, gm = 0,
+            }, sc)
+          end
+        end
+      end
+      local bok = cam.prime_b2y({ wb = 0, ba = 0, gm = 0 })
+      if bok then
+        if use_k10 and cam.k10f_run_post then cam.k10f_run_post(recipes.rtc_ymd()) end
+        local eok, rlen = cam.prime_jpeg_encode({ w = res[1], h = res[2], quality = bd.q_i - 1 })
+        if eok then
+          local ex = cam.raw_exif(e.path) or {}
+          local wok = cam.prime_write_dcim_jpeg(rlen, {
+            w = res[1], h = res[2],
+            iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
+            fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
+            focal_mm = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 58,
+            desc = string.sub(string.format('Batch %s (%s)', rr.name, e.name), 1, 63),
+          })
+          if wok then ok_cnt = ok_cnt + 1 end
+        end
+      end
+    end
+    cam.sd_led(false)
+    bd.done = i
+  end
+  apply_recipe_hw()
+  bd.running = false
+  load_shot_log()
+  bd.msg = string.format('Batch done: %d/%d JPEGs saved [%s]!', ok_cnt, bd.total, rr.name)
+  return ok_cnt > 0
+end
+
 local function draw_raw_dev()
   local src_tag = rdev.src_is_ram and ('[RAM] ' .. rdev.src_name) or rdev.src_name
   if rdev.preview_only and rdev.raw_loaded then
@@ -1072,6 +1235,7 @@ local function draw_raw_dev()
     { lbl = '0x400A DCT',      val = rdev.dct_names[rdev.dct_i] or 'Off' },
     { lbl = 'Export Size',     val = (sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***') },
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
+    { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
   }
   local total = #rows
   local vis = 5
@@ -1084,10 +1248,11 @@ local function draw_raw_dev()
     local r = rows[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
+    local is_act = (idx >= total - 1)
     ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
     ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
-    local vtxt = (sel and idx < total) and ('< ' .. r.val .. ' >') or r.val
-    ui.label(vtxt, 300, y + 7, sel and T.white or (idx == total and T.ok or T.value), 16)
+    local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val
+    ui.label(vtxt, 300, y + 7, sel and T.white or (is_act and T.ok or T.value), 16)
   end
   if rdev.msg ~= '' then
     ui.label(string.sub(rdev.msg, 1, 68), 22, 392, T.ok, 16)

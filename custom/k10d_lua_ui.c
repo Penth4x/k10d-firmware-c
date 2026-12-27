@@ -1965,6 +1965,51 @@ static int l_cam_k10f_preview_layer_a(lua_State *L) {
     return 1;
 }
 
+static int l_cam_k10f_save(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    const char *name = luaL_optstring(L, 2, "My Custom Look");
+    uint16_t wb_r    = (uint16_t)luaL_optinteger(L, 3, 0);
+    uint16_t wb_b    = (uint16_t)luaL_optinteger(L, 4, 0);
+    int inherit_ops  = lua_toboolean(L, 5);
+    int force_mono   = lua_toboolean(L, 6);
+
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SD unavailable"); return 2; }
+    ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "SD card write-protected"); return 2;
+    }
+
+    uint32_t cap = 0U;
+    uint8_t *tmp = k10d_prime_get_play_buf(&cap);
+    if (!tmp || cap < K10F_MAX_BYTES) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "Media buffer unavailable"); return 2;
+    }
+
+    uint32_t nbytes = k10d_k10f_serialize_hw(tmp, cap, name, wb_r, wb_b, inherit_ops, force_mono);
+    if (nbytes < 64U) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "K10F serialize failed"); return 2;
+    }
+
+    static const char k_rec_dir[] = "C:\\RECIPES";
+    sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)k_rec_dir);
+
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "Cannot create .K10"); return 2;
+    }
+    set_sd_activity_led(1);
+    uint32_t ok = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)tmp, nbytes);
+    k10d_sdfs_close(sd_fs, handle);
+    set_sd_activity_led(0);
+    if (!ok) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "SD write failed"); return 2;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushinteger(L, (lua_Integer)nbytes);
+    return 2;
+}
+
 /* ---- Slice #23: Clipping Zebras, 1:1 10.2MP RAW Loupe & 50/50 Darktable Split Wipe ---- */
 static int l_cam_lab_zebra_overlay(lua_State *L) {
     int hi_thr = (int)luaL_optinteger(L, 1, 248);
@@ -4664,6 +4709,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"k10f_run_post",     l_cam_k10f_run_post},
     {"k10f_preview_raw",  l_cam_k10f_preview_raw},
     {"k10f_preview_layer_a", l_cam_k10f_preview_layer_a},
+    {"k10f_save",         l_cam_k10f_save},
     {"lab_zebra_overlay", l_cam_lab_zebra_overlay},
     {"lab_raw_loupe",     l_cam_lab_raw_loupe},
     {"lab_split_before",  l_cam_lab_split_before},

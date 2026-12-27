@@ -73,4 +73,9 @@ int  k10d_k10f_run_post_ops(uint32_t rtc_ymd);
 /* Fast 640x480 preview of K10F v3 post-ops directly on Hardware Layer A (YCbCr 4:2:0) */
 int  k10d_k10f_apply_post_layer_a(uint32_t rtc_ymd);
 
+/* Serialize live Milbeaut M-4 B2Y MMIO registers (+ optional inherited post-ops) into K10F v3 binary */
+uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,
+                                uint16_t wb_r, uint16_t wb_b,
+                                int inherit_loaded_ops, int force_mono);
+
 #endif /* K10D_K10F_H */

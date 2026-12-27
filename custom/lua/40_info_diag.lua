@@ -69,7 +69,9 @@ local function draw_info()
   local lens_short = (((hs.lens_id or 0) == 0) and (string.match(lens.name, '^([^%s]+%s+[^%s]+)') or lens.fl) or string.format('K#%02X', hs.lens_id or 0)) .. adpt_s
   local sd_brief = (sdi.total_kb > 0) and (fmt_kb(sdi.free_kb) .. (sdi.write_protected and ' LOCK' or '')) or 'No SD'
   local shot_noun = (#shot_lines == 1) and ' shot' or ' shots'
-  local hw_summary = string.sub(lens_short .. '  |  SD ' .. sd_brief .. '  |  ' .. tostring(#shot_lines) .. shot_noun, 1, 48)
+  local ri = cam.raw_ring_info and cam.raw_ring_info() or nil
+  local ram_tag = (ri and (ri.count or 0) > 0) and string.format('  |  RAM %d/%d', ri.count, ri.capacity or 4) or ''
+  local hw_summary = string.sub(lens_short .. '  |  SD ' .. sd_brief .. '  |  ' .. tostring(#shot_lines) .. shot_noun .. ram_tag, 1, 48)
   local has_toast = (last_shot_msg ~= '')
   local shot_txt = has_toast and string.sub(last_shot_msg, 1, 48) or hw_summary
   local shot_col = has_toast and T.ok or T.info
@@ -144,12 +146,22 @@ local function draw_info()
   local us = cam.usb_stats()
   local usb_tag = (us.mode == 'off') and 'OFF' or (string.upper(us.mode) .. (us.configured and ' OK' or ''))
   local ff_short = (ff == 'RAW+JPEG') and 'RAW+J' or ff
+  local cur_rec = recipes[recipe_idx] or recipes[1]
+  local rec_val
+  if (lab.desq_i or 1) > 1 then
+    rec_val = cur_rec.tag .. ' ' .. lab_desq[lab.desq_i]
+  elseif cur_rec.k10_path then
+    local stem = string.match(cur_rec.k10_path, '([^\\]+)%.%w+$') or cur_rec.name
+    rec_val = string.upper(string.sub(stem, 1, 10))
+  else
+    rec_val = string.sub(cur_rec.name, 1, 11)
+  end
   local tiles = {
     { lbl = 'FORMAT', val = ff_short .. ' ' .. px, col = T.text },
     { lbl = 'DRIVE',  val = drv_txt,               col = T.value, is_drv = true },
     { lbl = 'FLASH',  val = fl_txt,                col = T.text },
     { lbl = 'SR',     val = (sr_on and 'ON ' or 'OFF ') .. lens.fl, col = sr_on and T.ok or T.muted },
-    { lbl = 'RECIPE', val = recipes[recipe_idx].tag .. ' ' .. lab_desq[lab.desq_i], col = T.pro },
+    { lbl = 'RECIPE', val = rec_val,               col = T.pro },
     { lbl = 'USB',    val = usb_tag,               col = us.configured and T.ok or T.muted },
   }
   local drv_l = nil

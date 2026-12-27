@@ -102,7 +102,7 @@ local function load_recipe_state()
   apply_recipe_hw()
 end
 
-local function save_recipe_state()
+function recipes.save_state()
   local r = recipes[recipe_idx] or recipes[1]
   apply_recipe_hw()
   local extra = r.k10_path and (' path=' .. r.k10_path) or ''
