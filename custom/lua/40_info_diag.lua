@@ -457,15 +457,16 @@ local function draw_mem_stats()
     end
   end
 
-  -- Slot 8: Alloc/Free counters + live Lua GC freed banner
+  -- Slot 8: Warm-RAW 256 MiB SDRAM Ring Buffer + Alloc/Free / Lua GC banner
   local sx, sy = 36 + 290, 237 + 3 * 45
-  ui.box(sx, sy, 278, 40, T.card_alt, (mem_gc_msg ~= '') and T.ok or T.border, 4, 1)
+  local ri = cam.raw_ring_info and cam.raw_ring_info() or { count = 0, capacity = 6 }
+  ui.box(sx, sy, 278, 40, T.card_alt, (mem_gc_msg ~= '') and T.ok or ((ri.count or 0) > 0 and T.pro or T.border), 4, 1)
   if mem_gc_msg ~= '' then
     ui.label(mem_gc_msg, sx + 8, sy + 4, T.ok, 14)
-    ui.label(string.format('Allocs:%d  Frees:%d', m.heap_allocs or 0, m.heap_frees or 0), sx + 8, sy + 21, T.muted, 14)
+    ui.label(string.format('RAW Ring:%d/%d  A:%d F:%d', ri.count or 0, ri.capacity or 6, m.heap_allocs or 0, m.heap_frees or 0), sx + 8, sy + 21, T.muted, 14)
   else
-    ui.label(string.format('C Heap Allocs: %d', m.heap_allocs or 0), sx + 8, sy + 4, T.text, 14)
-    ui.label(string.format('C Heap Frees:  %d', m.heap_frees or 0), sx + 8, sy + 21, T.muted, 14)
+    ui.label(string.format('Warm-RAW Ring: %d/%d (%d MB)', ri.count or 0, ri.capacity or 6, (ri.count or 0) * 15), sx + 8, sy + 4, (ri.count or 0) > 0 and T.pro or T.text, 14)
+    ui.label(string.format('Heap A:%d  F:%d', m.heap_allocs or 0, m.heap_frees or 0), sx + 8, sy + 21, T.muted, 14)
   end
 
   chrome.footer('OK: Refresh  |  GREEN: Run Lua GC  |  LEFT: HW Diag  |  MENU: ' .. tr('back'))

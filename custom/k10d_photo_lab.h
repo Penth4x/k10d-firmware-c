@@ -93,6 +93,11 @@ int  k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
                                      const k10d_raw_scene_stats_t *sc,
                                      uint8_t hist16_out[16]);
 
+/* WYSIWYG 640x480 preview of loaded K10F v3 (.K10) binary (exact B2Y LUTs + CCM + post-ops!) */
+int  k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
+                                      uint32_t rtc_ymd,
+                                      uint8_t hist16_out[16]);
+
 /* ---- Mode 0 0x400A0000 8x8 2D-DCT Focus Peaking & Sharpness Metering ---- */
 int  k10d_lab_dct_focus_peak(int threshold, int *score_out, int *blocks_out, int *hw_dct_out);
 

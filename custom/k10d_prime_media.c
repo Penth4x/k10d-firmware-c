@@ -467,18 +467,14 @@ int k10d_tiff_find_preview_jpeg(const uint8_t *tiff, uint32_t tlen,
     return 0;
 }
 
-int k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t tlen,
-                             uint32_t *strip_off_out, uint32_t *strip_len_out) {
-    if (!tiff || tlen < 16U) return 0;
-    int le = (tiff[0] == 'I' && tiff[1] == 'I');
-    int be = (tiff[0] == 'M' && tiff[1] == 'M');
-    if ((!le && !be) || rd_u16_e(tiff + 2U, le) != 0x002aU) return 0;
-    uint32_t ifd0 = rd_u32_e(tiff + 4U, le);
-    if (ifd0 < 8U || ifd0 + 2U > tlen) return 0;
-    uint16_t cnt = rd_u16_e(tiff + ifd0, le);
-    if (cnt > 64U) cnt = 64U;
-    uint32_t soff = 0U, slen = 0U;
-    uint32_t pos = ifd0 + 2U;
+static int scan_ifd_for_raw_strip(const uint8_t *tiff, uint32_t tlen, uint32_t ifd_off,
+                                  int le, uint32_t *strip_off_out, uint32_t *strip_len_out,
+                                  uint32_t *next_ifd_out, uint32_t sub_ifds[4], int *n_sub) {
+    if (ifd_off < 8U || ifd_off + 2U > tlen) return 0;
+    uint16_t cnt = rd_u16_e(tiff + ifd_off, le);
+    if (cnt > 96U) cnt = 96U;
+    uint32_t w = 0U, comp = 1U, bps = 12U, soff = 0U, slen = 0U;
+    uint32_t pos = ifd_off + 2U;
     for (uint16_t i = 0; i < cnt; i++, pos += 12U) {
         if (pos + 12U > tlen) break;
         uint16_t tag = rd_u16_e(tiff + pos, le);
@@ -486,13 +482,56 @@ int k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t tlen,
         uint32_t num = rd_u32_e(tiff + pos + 4U, le);
         uint32_t val = (typ == 3U && num == 1U) ? (uint32_t)rd_u16_e(tiff + pos + 8U, le)
                                                 : rd_u32_e(tiff + pos + 8U, le);
-        if (tag == 0x0111U) soff = val;
+        if (tag == 0x0100U) w = val;
+        else if (tag == 0x0102U && num == 1U) bps = val;
+        else if (tag == 0x0103U) comp = val;
+        else if (tag == 0x0111U) soff = val;
         else if (tag == 0x0117U) slen = val;
+        else if (tag == 0x014aU && sub_ifds && n_sub) {
+            if (num == 1U) {
+                if (*n_sub < 4) sub_ifds[(*n_sub)++] = val;
+            } else if (num >= 2U && val >= 8U && val + 4U <= tlen) {
+                for (uint32_t k = 0; k < num && k < 4U && *n_sub < 4; k++) {
+                    if (val + (k + 1U) * 4U <= tlen)
+                        sub_ifds[(*n_sub)++] = rd_u32_e(tiff + val + k * 4U, le);
+                }
+            }
+        }
     }
-    if (soff >= 1024U && slen > 0U) {
+    if (next_ifd_out) {
+        uint32_t noff_pos = ifd_off + 2U + (uint32_t)rd_u16_e(tiff + ifd_off, le) * 12U;
+        *next_ifd_out = (noff_pos + 4U <= tlen) ? rd_u32_e(tiff + noff_pos, le) : 0U;
+    }
+    /* Match full-resolution uncompressed 12-bit RAW strip (skip 160x120 RGB IFD0 thumbnails!) */
+    if (soff >= 1024U && slen >= 10000000U && comp == 1U && bps == 12U && (w == 0U || w >= 3000U)) {
         if (strip_off_out) *strip_off_out = soff;
         if (strip_len_out) *strip_len_out = slen;
         return 1;
+    }
+    return 0;
+}
+
+int k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t tlen,
+                             uint32_t *strip_off_out, uint32_t *strip_len_out) {
+    if (!tiff || tlen < 16U) return 0;
+    int le = (tiff[0] == 'I' && tiff[1] == 'I');
+    int be = (tiff[0] == 'M' && tiff[1] == 'M');
+    if ((!le && !be) || rd_u16_e(tiff + 2U, le) != 0x002aU) return 0;
+    uint32_t ifd = rd_u32_e(tiff + 4U, le);
+    uint32_t sub_ifds[4] = {0U, 0U, 0U, 0U};
+    int n_sub = 0;
+    for (int step = 0; step < 4 && ifd >= 8U && ifd < tlen; step++) {
+        uint32_t nxt = 0U;
+        if (scan_ifd_for_raw_strip(tiff, tlen, ifd, le, strip_off_out, strip_len_out,
+                                   &nxt, (step == 0) ? sub_ifds : NULL, (step == 0) ? &n_sub : NULL))
+            return 1;
+        if (nxt == ifd) break;
+        ifd = nxt;
+    }
+    for (int s = 0; s < n_sub; s++) {
+        if (scan_ifd_for_raw_strip(tiff, tlen, sub_ifds[s], le, strip_off_out, strip_len_out,
+                                   NULL, NULL, NULL))
+            return 1;
     }
     return 0;
 }
@@ -1207,14 +1246,14 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr8(K10D_ICR_B2Y, 0x1fU);
 
     static const uint16_t wb_table[8][2] = {
-        { 0x01a4U, 0x0120U }, /* 0: AWB */
-        { 0x01a4U, 0x0120U }, /* 1: Daylight */
-        { 0x01c8U, 0x0104U }, /* 2: Shade */
-        { 0x01b8U, 0x0110U }, /* 3: Cloudy */
-        { 0x0140U, 0x0180U }, /* 4: Tungsten */
-        { 0x0184U, 0x0148U }, /* 5: Fluorescent */
-        { 0x01b0U, 0x0118U }, /* 6: Flash */
-        { 0x01a4U, 0x0120U }, /* 7: Manual K */
+        { 0x01b8U, 0x018cU }, /* 0: AWB (ICX493AQA Daylight baseline) */
+        { 0x01b8U, 0x018cU }, /* 1: Daylight */
+        { 0x01e0U, 0x0160U }, /* 2: Shade */
+        { 0x01ccU, 0x0174U }, /* 3: Cloudy */
+        { 0x0138U, 0x0210U }, /* 4: Tungsten */
+        { 0x0190U, 0x01b8U }, /* 5: Fluorescent */
+        { 0x01c4U, 0x0180U }, /* 6: Flash */
+        { 0x01b8U, 0x018cU }, /* 7: Manual K */
     };
     uint8_t wbi = (wb_mode < 8U) ? wb_mode : 0U;
     int32_t base_r = (wbi == 0U && g_awb_r_override >= 0x80U) ? (int32_t)g_awb_r_override : (int32_t)wb_table[wbi][0];
@@ -1530,6 +1569,17 @@ uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out) {
     }
     if (len_out) *len_out = (3936U * 2624U * 3U) / 2U; /* 15,492,096 B */
     return (uint8_t *)(uintptr_t)K10D_CAP_RAW_BUF;
+}
+
+int k10d_prime_get_ycbcr_planes(uint8_t **y_out, uint8_t **cb_out, uint8_t **cr_out,
+                                uint16_t *w_out, uint16_t *h_out) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    if (y_out)  *y_out  = (uint8_t *)(uintptr_t)K10D_CAP_Y_BUF;
+    if (cb_out) *cb_out = (uint8_t *)(uintptr_t)K10D_CAP_CB_BUF;
+    if (cr_out) *cr_out = (uint8_t *)(uintptr_t)K10D_CAP_CR_BUF;
+    if (w_out)  *w_out  = 3872U;
+    if (h_out)  *h_out  = (g_b2y_active_h >= 240U && g_b2y_active_h <= 2592U) ? g_b2y_active_h : 2592U;
+    return 1;
 }
 
 const uint8_t *k10d_prime_get_raw_jpg_buf(void) {

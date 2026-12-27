@@ -407,7 +407,9 @@ local function draw_play_palette()
     ui.label(c.sub, x + 12, y + 68, dis and T.muted or (sel and T.sel_fg or T.muted), 14)
     if sel then ui.label(dis and 'Select a RAW file' or 'OK: Open', x + 12, y + 106, dis and T.muted or T.sel_fg, 14) end
   end
-  chrome.footer('4-Way: Select  |  OK: Run  |  Fn / MENU: Back to Photo  |  PLAY: Exit')
+  local um = cam.usb_mode and cam.usb_mode() or 'cdc'
+  local otg_lbl = (um == 'msc') and 'G:OTG[MSC ON]' or 'G:OTG Card'
+  chrome.footer('4-Way:Pick | OK:Run | ' .. otg_lbl .. ' | Fn/MENU:Back')
   ui.render()
 end
 
@@ -815,6 +817,13 @@ end
 function rdev.preview()
   if not rdev.raw_loaded then return end
   local rr = recipes[rdev.rec_i] or recipes[1]
+  if rr.k10_path and recipes.ensure_k10(rr.k10_path) and cam.k10f_preview_raw then
+    local ok, h = cam.k10f_preview_raw(rdev.opts(), recipes.rtc_ymd())
+    if ok then rdev.hist = h end
+    return
+  end
+  if cam.k10f_clear then cam.k10f_clear() end
+  recipes.loaded_k10_path = nil
   cam.prime_set_ccm(1, rr.ccm)
   cam.prime_set_chroma(true, rr.chr)
   if cam.lab_preview_raw then
@@ -901,14 +910,21 @@ local function run_raw_develop()
   local ex  = rdev.src_meta or {}
 
   cam.sd_led(true)
-  cam.prime_set_ccm(1, rr.ccm)
-  cam.prime_set_chroma(true, rr.chr)
-  if cam.lab_apply_dev then
-    cam.lab_apply_dev(rdev.opts(), rdev.scene)
+  local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
+  if use_k10 then
+    cam.k10f_apply_b2y()
+  else
+    cam.prime_set_ccm(1, rr.ccm)
+    cam.prime_set_chroma(true, rr.chr)
+    if cam.lab_apply_dev then
+      cam.lab_apply_dev(rdev.opts(), rdev.scene)
+    end
   end
   local ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm })
   if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'B2Y ERR: ' .. tostring(err); return false end
-  if rdev.dct_i > 1 and cam.lab_run_dct then
+  if use_k10 and cam.k10f_run_post then
+    cam.k10f_run_post(recipes.rtc_ymd())
+  elseif rdev.dct_i > 1 and cam.lab_run_dct then
     cam.lab_run_dct(rdev.dct_i - 1)
   end
   if desq_idx > 0 then

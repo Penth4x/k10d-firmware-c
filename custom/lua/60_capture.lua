@@ -100,10 +100,15 @@ function capture_single_frame(cap_ev)
   local enc_h = (fmt_idx == 1) and prev_h or out_h
 
   if not raw_fast_slam then
-    -- Stage 1b (Slice #21 Great-by-Default JPEG Engine): analyze 12-bit RAW scene histogram
-    -- (black/midtone/highlight + Grey-World AWB) and load Darktable-style Filmic RGB tone LUTs
-    -- (0x4010C000/B000) + skin-protected 12-sector MCAS vibrance (0x40100560) + 5x5 Clarity EE!
-    if cam.lab_analyze_raw and cam.lab_apply_dev then
+    local act_rec = recipes[recipe_idx] or recipes[1]
+    local use_k10 = (act_rec.k10_path ~= nil) and recipes.ensure_k10(act_rec.k10_path)
+    if use_k10 then
+      -- Stage 1b (Slice #22 K10F v3 Binary Recipe): load exact 20.7 KB Milbeaut M-4 B2Y blob!
+      cam.k10f_apply_b2y()
+    elseif cam.lab_analyze_raw and cam.lab_apply_dev then
+      -- Stage 1b (Slice #21 Great-by-Default JPEG Engine): analyze 12-bit RAW scene histogram
+      -- (black/midtone/highlight + Grey-World AWB) and load Darktable-style Filmic RGB tone LUTs
+      -- (0x4010C000/B000) + skin-protected 12-sector MCAS vibrance (0x40100560) + 5x5 Clarity EE!
       local sc = cam.lab_analyze_raw()
       if sc then
         cam.lab_apply_dev({
@@ -126,6 +131,11 @@ function capture_single_frame(cap_ev)
     if not ok then
       cam.sd_led(false)
       return false, nil, 0, out_w, out_h, err, fmt_idx, nil
+    end
+
+    -- Stage 2a (Slice #22): Execute K10F v3 ordered post-B2Y ops (17^3 3D LUT, RESCON KAN, Grain, Vignette, Quartz Date)
+    if use_k10 and cam.k10f_run_post then
+      cam.k10f_run_post(recipes.rtc_ymd())
     end
 
     -- Stage 2b: In-place vertical anamorphic desqueeze when an adapter/squeeze is active

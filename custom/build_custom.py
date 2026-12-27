@@ -206,6 +206,7 @@ def main():
         REPO / "custom/k10d_lvgl_display.c",
         REPO / "custom/k10d_prime_media.c",
         REPO / "custom/k10d_photo_lab.c",
+        REPO / "custom/k10d_k10f.c",
         REPO / "custom/k10d_usb.c",
         REPO / "custom/k10d_shooting.c",
         REPO / "custom/k10d_milbeaut_probes.c",
@@ -213,7 +214,7 @@ def main():
     ]:
         obj = OUT / "custom" / src.with_suffix(".o").name
         custom_objs.append(obj)
-        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c", "k10d_photo_lab.c") else CUSTOM_CFLAGS
+        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c", "k10d_photo_lab.c", "k10d_k10f.c") else CUSTOM_CFLAGS
         jobs.append(([CC] + flags + ["-c", "-o", str(obj), str(src)], obj, src))
 
     setjmp_s = REPO / "custom/fr30_setjmp.S"
@@ -431,7 +432,11 @@ def main():
 
     link_cmd = OUT / "link.cmd"
     r = subprocess.run(["python3", "scripts/gen_link_cmd.py", "0x10840000"], cwd=str(REPO), capture_output=True, text=True, check=True)
-    link_cmd.write_text(r.stdout.replace("k10d-gnu.lk", "custom-out/k10d-custom.lk"))
+    link_cmd.write_text(
+        r.stdout
+         .replace("k10d-gnu.lk", "custom-out/k10d-custom.lk")
+         .replace("SYSTRAP=10a40000", "SYSTRAP=10b00000")
+    )
 
     all_objs = sorted(set(str(o) for o in (base_objs + gen_objs + [stub_o])))
     obj_lst = OUT / "objects.lst"

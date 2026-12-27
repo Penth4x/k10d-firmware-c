@@ -23,6 +23,7 @@
 #include "lvgl.h"
 #include "k10d_prime_media.h"
 #include "k10d_photo_lab.h"
+#include "k10d_k10f.h"
 #include "k10d_usb.h"
 #include "k10d_rtos_bridge.h"
 #include "k10d_shooting.h"
@@ -1572,8 +1573,9 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
 
 /* Load a 12-bit packed RGGB Bayer RAW (.DNG / .PEF) off SD directly into the Pool 1
  * RAW buffer so Lua can orchestrate in-camera RAW->JPEG development via cam.prime_b2y()!
- * Honors IFD0 StripOffsets (0x0111) so RAWs with embedded JPEG previews load seamlessly.
- * Returns (ok, raw_bytes, err). */
+ * Parses IFD0 AND DNG SubIFDs (0x014A) up to 128 KB deep so both PentH4X RAWs
+ * (StripOffsets=1024) AND real stock Pentax K10D DNGs (SubIFD[0] @ ~78 KB -> StripOffsets ~137 KB)
+ * load pixel-perfectly with zero horizontal phase wrap! Returns (ok, raw_bytes, err). */
 static int l_cam_prime_load_raw(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
     void *sd_fs = get_sdfs();
@@ -1587,26 +1589,46 @@ static int l_cam_prime_load_raw(lua_State *L) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Cannot open RAW");
         return 3;
     }
-    uint8_t hdr[1024];
-    if (k10d_sdfs_read(sd_fs, handle, hdr, sizeof(hdr)) == 0 ||
-        hdr[0] != 'M' || hdr[1] != 'M' || hdr[2] != 0x00U || hdr[3] != 0x2aU) {
+    uint32_t play_cap = 0U;
+    uint8_t *hdr_buf = k10d_prime_get_play_buf(&play_cap);
+    if (!hdr_buf || play_cap < 131072U) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Media buffer unavailable");
+        return 3;
+    }
+    /* Read 128 KB TIFF/DNG header window in 32 KB chunks so SubIFD[0] (~78 KB in stock K10D DNG) is visible */
+    const uint32_t hdr_n = 131072U;
+    for (uint32_t p = 0U; p < hdr_n; p += 32768U) {
+        if (k10d_sdfs_read(sd_fs, handle, hdr_buf + p, 32768U) == 0) {
+            k10d_sdfs_close(sd_fs, handle);
+            lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "RAW header read failed");
+            return 3;
+        }
+    }
+    if (!((hdr_buf[0] == 'M' && hdr_buf[1] == 'M' && hdr_buf[2] == 0x00U && hdr_buf[3] == 0x2aU) ||
+          (hdr_buf[0] == 'I' && hdr_buf[1] == 'I' && hdr_buf[2] == 0x2aU && hdr_buf[3] == 0x00U))) {
         k10d_sdfs_close(sd_fs, handle);
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Unsupported RAW header");
         return 3;
     }
     uint32_t strip_off = 1024U, strip_len = 0U;
-    (void)k10d_tiff_find_raw_strip(hdr, sizeof(hdr), &strip_off, &strip_len);
-    if (strip_off > 1024U) {
-        uint8_t *skip_buf = k10d_prime_get_play_buf(NULL);
-        if (!skip_buf) {
-            k10d_sdfs_close(sd_fs, handle);
-            lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Media buffer unavailable");
-            return 3;
-        }
-        uint32_t skip = strip_off - 1024U;
+    (void)k10d_tiff_find_raw_strip(hdr_buf, hdr_n, &strip_off, &strip_len);
+
+    uint32_t raw_len = 0;
+    uint8_t *raw_dst = k10d_prime_get_raw_buf_mut(&raw_len);
+    uint32_t off = 0;
+
+    if (strip_off < hdr_n) {
+        /* Copy the already-read RAW prefix from hdr_buf before continuing sequential read */
+        uint32_t avail = hdr_n - strip_off;
+        if (avail > raw_len) avail = raw_len;
+        memcpy(raw_dst, hdr_buf + strip_off, avail);
+        off = avail;
+    } else if (strip_off > hdr_n) {
+        uint32_t skip = strip_off - hdr_n;
         while (skip > 0U) {
             uint32_t ch = (skip > 32768U) ? 32768U : skip;
-            if (k10d_sdfs_read(sd_fs, handle, skip_buf, ch) == 0) {
+            if (k10d_sdfs_read(sd_fs, handle, hdr_buf, ch) == 0) {
                 k10d_sdfs_close(sd_fs, handle);
                 lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "RAW seek failed");
                 return 3;
@@ -1615,9 +1637,7 @@ static int l_cam_prime_load_raw(lua_State *L) {
             if ((skip & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
         }
     }
-    uint32_t raw_len = 0;
-    uint8_t *raw_dst = k10d_prime_get_raw_buf_mut(&raw_len);
-    uint32_t off = 0;
+
     int ok = 1;
     while (off < raw_len) {
         uint32_t chunk = raw_len - off;
@@ -1836,6 +1856,113 @@ static int l_cam_dct_focus_peak(lua_State *L) {
     lua_pushinteger(L, blocks);      lua_setfield(L, -2, "blocks");
     lua_pushboolean(L, hw_dct != 0); lua_setfield(L, -2, "hw_dct");
     return 2;
+}
+
+/* ---- Slice #22: On-Camera K10F v3 (.K10) Binary Film Recipe Interpreter ---- */
+static void push_k10f_info_table(lua_State *L, const k10d_k10f_info_t *ki) {
+    lua_newtable(L);
+    lua_pushstring(L, ki->name);          lua_setfield(L, -2, "name");
+    lua_pushstring(L, ki->summary);       lua_setfield(L, -2, "summary");
+    lua_pushinteger(L, ki->op_count);     lua_setfield(L, -2, "ops");
+    lua_pushinteger(L, ki->file_len);     lua_setfield(L, -2, "bytes");
+    lua_pushinteger(L, ki->hdr_flags);    lua_setfield(L, -2, "flags");
+    lua_pushinteger(L, ki->wb_r);         lua_setfield(L, -2, "wb_r");
+    lua_pushinteger(L, ki->wb_b);         lua_setfield(L, -2, "wb_b");
+    lua_pushinteger(L, ki->exposure_q8);  lua_setfield(L, -2, "exp_q8");
+    lua_pushinteger(L, ki->ob_pedestal);  lua_setfield(L, -2, "ob_pedestal");
+}
+
+static int l_cam_k10f_load(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SD unavailable"); return 2; }
+    ensure_sd_mounted(sd_fs);
+    k10d_sd_info_t sinfo;
+    memset(&sinfo, 0, sizeof(sinfo));
+    sd_file_info_new(&sinfo);
+    int st = sdfs_locked_stat(sd_fs, path, &sinfo);
+    uint32_t fsz = sinfo.file_size;
+    sd_file_info_delete(&sinfo, 2U);
+    if (st == 0 || fsz < 64U || fsz > K10F_MAX_BYTES) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "Invalid K10 size"); return 2;
+    }
+    uint32_t cap = 0U;
+    uint8_t *tmp = k10d_prime_get_play_buf(&cap);
+    if (!tmp || cap < fsz) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "Media buffer unavailable"); return 2;
+    }
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "Cannot open K10"); return 2;
+    }
+    uint32_t off = 0U;
+    int rok = 1;
+    while (off < fsz) {
+        uint32_t ch = fsz - off;
+        if (ch > 32768U) ch = 32768U;
+        if (k10d_sdfs_read(sd_fs, handle, tmp + off, ch) == 0) { rok = 0; break; }
+        off += ch;
+    }
+    k10d_sdfs_close(sd_fs, handle);
+    if (!rok) { lua_pushboolean(L, 0); lua_pushstring(L, "K10 read failed"); return 2; }
+
+    /* Fallback display name = basename without .K10 */
+    const char *bn = path;
+    for (const char *p = path; *p; p++) if (*p == '\\' || *p == '/') bn = p + 1;
+    if (!k10d_k10f_load_buf(tmp, fsz, bn)) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "Malformed K10F v3"); return 2;
+    }
+    const k10d_k10f_info_t *ki = k10d_k10f_get_info();
+    lua_pushboolean(L, 1);
+    if (ki) push_k10f_info_table(L, ki); else lua_pushnil(L);
+    return 2;
+}
+
+static int l_cam_k10f_clear(lua_State *L) {
+    (void)L;
+    k10d_k10f_clear();
+    return 0;
+}
+
+static int l_cam_k10f_info(lua_State *L) {
+    const k10d_k10f_info_t *ki = k10d_k10f_get_info();
+    if (!ki) { lua_pushnil(L); return 1; }
+    push_k10f_info_table(L, ki);
+    return 1;
+}
+
+static int l_cam_k10f_apply_b2y(lua_State *L) {
+    lua_pushboolean(L, k10d_k10f_apply_b2y() ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_k10f_run_post(lua_State *L) {
+    uint32_t ymd = (uint32_t)luaL_optinteger(L, 1, 0);
+    lua_pushboolean(L, k10d_k10f_run_post_ops(ymd) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_k10f_preview_raw(lua_State *L) {
+    k10d_lab_dev_t d;
+    lab_parse_dev_opts(L, 1, &d);
+    uint32_t ymd = (uint32_t)luaL_optinteger(L, 2, 0);
+    uint8_t hist16[16];
+    memset(hist16, 0, sizeof(hist16));
+    int ok = k10d_lab_preview_k10f_to_layer_a(&d, ymd, hist16);
+    if (!ok) { lua_pushboolean(L, 0); return 1; }
+    lua_pushboolean(L, 1);
+    lua_newtable(L);
+    for (int i = 0; i < 16; i++) {
+        lua_pushinteger(L, hist16[i]);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 2;
+}
+
+static int l_cam_k10f_preview_layer_a(lua_State *L) {
+    uint32_t ymd = (uint32_t)luaL_optinteger(L, 1, 0);
+    lua_pushboolean(L, k10d_k10f_apply_post_layer_a(ymd) ? 1 : 0);
+    return 1;
 }
 
 /* Real Milbeaut M-4 Hardware Capture:
@@ -4504,6 +4631,13 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_preview_raw",   l_cam_lab_preview_raw},
     {"lab_run_dct",       l_cam_lab_run_dct},
     {"dct_focus_peak",    l_cam_dct_focus_peak},
+    {"k10f_load",         l_cam_k10f_load},
+    {"k10f_clear",        l_cam_k10f_clear},
+    {"k10f_info",         l_cam_k10f_info},
+    {"k10f_apply_b2y",    l_cam_k10f_apply_b2y},
+    {"k10f_run_post",     l_cam_k10f_run_post},
+    {"k10f_preview_raw",  l_cam_k10f_preview_raw},
+    {"k10f_preview_layer_a", l_cam_k10f_preview_layer_a},
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},

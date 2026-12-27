@@ -236,6 +236,11 @@ function on_input(ev)
   -- ---- Playback Mode Palette (Fn during Playback: 3x2 = 6 Tools) ----
   if screen == 'play_palette' then
     if ev.menu or ev.fn or ev.info then screen = 'photo'; on_draw(); return end
+    if ev.green and cam.usb_mode then
+      local cur_m = cam.usb_mode()
+      cam.usb_mode((cur_m == 'msc') and 'cdc' or 'msc')
+      on_draw(); return
+    end
     if ev.right then pz.pal_sel = (pz.pal_sel % 6) + 1; on_draw(); return end
     if ev.left  then pz.pal_sel = ((pz.pal_sel - 2) % 6) + 1; on_draw(); return end
     if ev.down  then pz.pal_sel = ((pz.pal_sel + 2) % 6) + 1; on_draw(); return end
@@ -492,6 +497,7 @@ function on_input(ev)
   if screen == 'lut' then
     if ev.menu or ev.info then screen = 'info'; on_draw(); return end
     if ev.right then lab_msg = ''; apply_lab_hw(); screen = 'lab'; on_draw(); return end
+    if ev.green then recipes.scan_k10(); built_screen = nil; apply_recipe_hw(); on_draw(); return end
     if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
     if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
     if ev.ok then save_recipe_state(); screen = 'info'; on_draw(); return end
@@ -1081,6 +1087,7 @@ function on_input(ev)
       if act == 'mem_stats' then mem_gc_msg = '' end
       if act == 'diag' then hw_tools.backup_msg = '' end
       if act == 'm42' then m42_cfg.row = m42_idx end
+      if act == 'lut' then recipes.scan_k10(); built_screen = nil end
       screen = act; on_draw(); return
     elseif act == 'sd' then
       scan_sd_scripts(); sd_msg = ''; screen = 'sd'; on_draw(); return

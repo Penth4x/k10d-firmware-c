@@ -5,6 +5,7 @@
  * Pure 32-bit integer arithmetic (zero soft-float!) for blazing FR60 speed.
  */
 #include "k10d_photo_lab.h"
+#include "k10d_k10f.h"
 #include "k10d_prime_media.h"
 #include "k10d_rtos_bridge.h"
 #include <stddef.h>
@@ -174,17 +175,18 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
         if (!got99 && acc >= t99) { p99 = (uint16_t)((i << 4) + 15U); got99 = 1; }
     }
 
-    /* Conservative Grey-World AWB blended 60/40 toward K10D Daylight (0x1a4 / 0x120)
-     * so single-color scenes stay natural while tungsten/shade casts correct cleanly. */
-    uint16_t awb_r = 0x01a4U;
-    uint16_t awb_b = 0x0120U;
+    /* Conservative Grey-World AWB blended 50/50 toward calibrated K10D Daylight
+     * (AsShotNeutral from real ICX493AQA DNGs: R=0x1b8 ~1.72x, B=0x18c ~1.55x)
+     * so skies stay rich Pentax blue and daylight foliage pops instead of turning grey! */
+    uint16_t awb_r = 0x01b8U;
+    uint16_t awb_b = 0x018cU;
     if (wb_cnt >= 128U && r_sum > 0U && b_sum > 0U) {
         uint32_t gw_r = (g_sum * 256U) / r_sum;
         uint32_t gw_b = (g_sum * 256U) / b_sum;
-        if (gw_r < 0x0110U) gw_r = 0x0110U; else if (gw_r > 0x0240U) gw_r = 0x0240U;
-        if (gw_b < 0x00d0U) gw_b = 0x00d0U; else if (gw_b > 0x01d0U) gw_b = 0x01d0U;
-        awb_r = (uint16_t)((gw_r * 6U + 0x01a4U * 4U) / 10U);
-        awb_b = (uint16_t)((gw_b * 6U + 0x0120U * 4U) / 10U);
+        if (gw_r < 0x0130U) gw_r = 0x0130U; else if (gw_r > 0x0260U) gw_r = 0x0260U;
+        if (gw_b < 0x0110U) gw_b = 0x0110U; else if (gw_b > 0x0240U) gw_b = 0x0240U;
+        awb_r = (uint16_t)((gw_r * 5U + 0x01b8U * 5U) / 10U);
+        awb_b = (uint16_t)((gw_b * 5U + 0x018cU * 5U) / 10U);
     }
 
     /* Auto-Filmic exposure & tone derivation:
@@ -217,15 +219,15 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
     sc.awb_r = awb_r;
     sc.awb_b = awb_b;
     sc.auto_ev_tenths = best_ev;
-    /* Set subtle crisp black anchor when scene blacks are lifted/hazy */
-    sc.auto_black = (p01 > 200U) ? 3 : ((p01 > 96U) ? 1 : 0);
-    /* Boost Filmic contrast gently on flat/low-DR scenes, ease off on high-DR scenes */
-    sc.auto_contrast = (span < 1600) ? 7 : ((span > 3200) ? 4 : 5);
-    /* Lift deep shadows slightly on contrasty backlit scenes */
-    sc.auto_shadows = (p50 < 480U && p99 > 2600U) ? 6 : 3;
+    /* Crisp black anchor to eliminate hazy lifted shadows on RAWs */
+    sc.auto_black = (p01 > 160U) ? 4 : ((p01 > 64U) ? 2 : 1);
+    /* Punchy Filmic S-curve contrast */
+    sc.auto_contrast = (span < 1800) ? 8 : ((span > 3300) ? 5 : 6);
+    /* Only lift shadows on truly dark backlit scenes — keep normal shadows deep & velvety */
+    sc.auto_shadows = (p50 < 400U && p99 > 2600U) ? 5 : 0;
     /* Stronger Filmic shoulder roll-off when bright speculars/skies are present */
-    sc.auto_highlights = (p99 > 3100U) ? 7 : 4;
-    sc.auto_vibrance = 6; /* Lively, skin-protected modern CCD color */
+    sc.auto_highlights = (p99 > 3000U) ? 6 : 3;
+    sc.auto_vibrance = 7; /* Rich, skin-protected modern Pentax CCD color */
 
     g_last_scene = sc;
     g_last_scene_valid = 1U;
@@ -424,9 +426,9 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
     int32_t ev_i = clamp_i32(d.exp_ev_tenths, -30, 30) + 30;
     uint32_t exp_q8 = k_exp_q8[ev_i];
 
-    /* Scene black floor + user black point anchor (0..320 ADU in 12-bit) */
-    int32_t base_blk = (sc && sc->p01 < 384U) ? (int32_t)(sc->p01 * 7U / 10U) : 0;
-    int32_t blk = clamp_i32(base_blk + (int32_t)d.black_pt * 14, 0, 420);
+    /* Scene black floor + user black point anchor (0..480 ADU in 12-bit) */
+    int32_t base_blk = (sc && sc->p01 < 420U) ? (int32_t)(sc->p01 * 85U / 100U) : 0;
+    int32_t blk = clamp_i32(base_blk + (int32_t)d.black_pt * 18, 0, 480);
 
     /* Filmic shoulder parameter: higher highlights param -> softer highlight compression */
     int32_t hi_p = clamp_i32(d.highlights, -15, 15);
@@ -472,8 +474,8 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
         if (con_p != 0) {
             int32_t env = (int32_t)(((uint32_t)y12 * (uint32_t)(4095 - y12)) >> 12); /* 0..1024 */
             int32_t centered = y12 - 2048; /* -2048..+2047 */
-            int32_t s_delta = (env * centered) >> 12; /* -512..+512 */
-            y12 += (con_p * s_delta) / 14;
+            int32_t s_delta = (env * centered) >> 11; /* -1024..+1024 */
+            y12 = clamp_i32(y12 + (con_p * s_delta) / 10, 0, 4095);
         }
 
         int32_t y8 = clamp_i32((y12 + 8) >> 4, 0, 255);
@@ -588,8 +590,8 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
 
     /* Compute exact WB gains matching k10d_prime_stage_b2y() */
     static const uint16_t wb_table[8][2] = {
-        { 0x01a4U, 0x0120U }, { 0x01a4U, 0x0120U }, { 0x01c8U, 0x0104U }, { 0x01b8U, 0x0110U },
-        { 0x0140U, 0x0180U }, { 0x0184U, 0x0148U }, { 0x01b0U, 0x0118U }, { 0x01a4U, 0x0120U }
+        { 0x01b8U, 0x018cU }, { 0x01b8U, 0x018cU }, { 0x01e0U, 0x0160U }, { 0x01ccU, 0x0174U },
+        { 0x0138U, 0x0210U }, { 0x0190U, 0x01b8U }, { 0x01c4U, 0x0180U }, { 0x01b8U, 0x018cU }
     };
     uint8_t wbi = (d.wb_mode < 8U) ? d.wb_mode : 0U;
     int32_t base_r = (wbi == 0U && use_sc && use_sc->awb_r >= 0x80U) ? (int32_t)use_sc->awb_r : (int32_t)wb_table[wbi][0];
@@ -605,8 +607,8 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
         m[i] = (raw_c & 0x0800U) ? (int32_t)(raw_c | 0xfffff000U) : (int32_t)raw_c;
     }
 
-    /* Vibrance chroma multiplier in Q8 (256 = 1.0x) */
-    int32_t chroma_q8 = clamp_i32(256 + (int32_t)d.vibrance * 10, 96, 420);
+    /* Vibrance chroma multiplier in Q8 (256 = 1.0x) matching MCAS boost */
+    int32_t chroma_q8 = clamp_i32(256 + (int32_t)d.vibrance * 14, 96, 460);
 
     uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
     uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
@@ -663,6 +665,101 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
     }
 
     k10d_layer_a_snapshot_orig();
+    if (hist16_out) k10d_layer_a_compute_luma_hist(hist16_out);
+    return 1;
+}
+
+int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
+                                     uint32_t rtc_ymd,
+                                     uint8_t hist16_out[16]) {
+    if (!k10d_k10f_is_loaded()) return 0;
+    uint32_t raw_len = 0U;
+    const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
+    if (!raw || raw_len < K10D_RAW_FRAME_BYTES) return 0;
+
+    k10d_lab_dev_t d;
+    if (dev) d = *dev; else k10d_lab_default_dev(&d);
+    const k10d_raw_scene_stats_t *use_sc = g_last_scene_valid ? &g_last_scene : NULL;
+
+    /* Read K10F v3 4096-entry LUTs & 3x3 CCM/M2 straight from cached SDRAM (0 MMIO churn per slider drag!) */
+    int32_t m[9], m2[9];
+    if (!k10d_k10f_copy_luts(g_lab_lut_r, g_lab_lut_g, g_lab_lut_b)) return 0;
+    if (!k10d_k10f_get_matrices(m, m2)) return 0;
+    g_lab_luts_valid = 1U;
+
+    const k10d_k10f_info_t *ki = k10d_k10f_get_info();
+    /* Exposure gain: recipe exposure_q8 * user EV shift */
+    int ev_idx = clamp_i32((int32_t)d.exp_ev_tenths + 30, 0, 60);
+    uint32_t exp_q8 = ((uint32_t)(ki ? ki->exposure_q8 : 256U) * (uint32_t)k_exp_q8[ev_idx]) >> 8;
+    if (exp_q8 < 32U) exp_q8 = 32U;
+    if (exp_q8 > 2048U) exp_q8 = 2048U;
+
+    static const uint16_t wb_table[8][2] = {
+        { 0x01b8U, 0x018cU }, { 0x01b8U, 0x018cU }, { 0x01e0U, 0x0160U }, { 0x01ccU, 0x0174U },
+        { 0x0138U, 0x0210U }, { 0x0190U, 0x01b8U }, { 0x01c4U, 0x0180U }, { 0x01b8U, 0x018cU }
+    };
+    uint8_t wbi = (d.wb_mode < 8U) ? d.wb_mode : 0U;
+    int32_t base_r = (wbi == 0U && use_sc && use_sc->awb_r >= 0x80U)
+        ? (int32_t)use_sc->awb_r
+        : ((wbi == 0U && ki && ki->wb_r >= 0x80U) ? (int32_t)ki->wb_r : (int32_t)wb_table[wbi][0]);
+    int32_t base_b = (wbi == 0U && use_sc && use_sc->awb_b >= 0x80U)
+        ? (int32_t)use_sc->awb_b
+        : ((wbi == 0U && ki && ki->wb_b >= 0x80U) ? (int32_t)ki->wb_b : (int32_t)wb_table[wbi][1]);
+    int32_t wb_r = clamp_i32(base_r + (int32_t)d.wb_ba * 6 - (int32_t)d.wb_gm * 4, 0x80, 0x380);
+    int32_t wb_b = clamp_i32(base_b - (int32_t)d.wb_ba * 6 - (int32_t)d.wb_gm * 4, 0x80, 0x380);
+    int32_t wb_g = clamp_i32(0x0100 + (int32_t)d.wb_gm * 4, 0x80, 0x200);
+
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    uint16_t sx_tbl[320];
+    for (int x = 0; x < 320; x++) {
+        sx_tbl[x] = (uint16_t)((32U + ((uint32_t)x * 1936U) / 320U * 2U) & ~1U);
+    }
+
+    for (int hy = 0; hy < 240; hy++) {
+        if ((hy & 63) == 63 && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t sy = (16U + ((uint32_t)hy * 1296U) / 240U * 2U) & ~1U;
+        const uint8_t *row0 = raw + sy * K10D_RAW_STRIDE;
+        const uint8_t *row1 = row0 + K10D_RAW_STRIDE;
+        uint8_t *dy0 = dst_y + (size_t)(hy * 2) * 640U;
+        uint8_t *dy1 = dy0 + 640U;
+        uint8_t *dcb = dst_cb + (size_t)hy * 320U;
+        uint8_t *dcr = dst_cr + (size_t)hy * 320U;
+
+        for (int hx = 0; hx < 320; hx++) {
+            uint16_t r0 = 0U, g0 = 0U, g1 = 0U, b0 = 0U;
+            read_bayer12_pair(row0, sx_tbl[hx], &r0, &g0);
+            read_bayer12_pair(row1, sx_tbl[hx], &g1, &b0);
+
+            int32_t rr = ((((int32_t)r0 * wb_r) >> 8) * (int32_t)exp_q8) >> 8;
+            int32_t gg = ((((((int32_t)g0 + (int32_t)g1) >> 1) * wb_g) >> 8) * (int32_t)exp_q8) >> 8;
+            int32_t bb = ((((int32_t)b0 * wb_b) >> 8) * (int32_t)exp_q8) >> 8;
+
+            int32_t cr = clamp_i32((m[0] * rr + m[1] * gg + m[2] * bb) >> 8, 0, 4095);
+            int32_t cg = clamp_i32((m[3] * rr + m[4] * gg + m[5] * bb) >> 8, 0, 4095);
+            int32_t cb = clamp_i32((m[6] * rr + m[7] * gg + m[8] * bb) >> 8, 0, 4095);
+
+            int32_t R = (int32_t)g_lab_lut_r[cr];
+            int32_t G = (int32_t)g_lab_lut_g[cg];
+            int32_t B = (int32_t)g_lab_lut_b[cb];
+
+            uint8_t Y  = (uint8_t)clamp_i32((m2[0] * R + m2[1] * G + m2[2] * B) >> 8, 0, 255);
+            int32_t Cb = (m2[3] * R + m2[4] * G + m2[5] * B) >> 8;
+            int32_t Cr = (m2[6] * R + m2[7] * G + m2[8] * B) >> 8;
+            int x2 = hx << 1;
+            dy0[x2] = Y; dy0[x2 + 1] = Y;
+            dy1[x2] = Y; dy1[x2 + 1] = Y;
+            dcb[hx] = (uint8_t)clamp_i32(128 + Cb, 0, 255);
+            dcr[hx] = (uint8_t)clamp_i32(128 + Cr, 0, 255);
+        }
+    }
+
+    /* Now run K10F v3 ordered post-B2Y ops (3D LUT, RESCON KAN, Grain, Vignette, Mono, Quartz Date) live! */
+    k10d_k10f_apply_post_layer_a(rtc_ymd);
     if (hist16_out) k10d_layer_a_compute_luma_hist(hist16_out);
     return 1;
 }
