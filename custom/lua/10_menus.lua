@@ -42,6 +42,7 @@ local tabs = {
       { name = 'Quick Zoom',          sid = 0x7e, vals = {'Off', '4x', '8x', '12x', '20x'}, idx = 2, offset = 0 },
       { name = '2x2 Contact Sheet',   action = 'contact_sheet', vals = {'Build 2x2 JPG ->'}, idx = 1 },
       { name = 'Film Roll Journal',   action = 'roll_log',      vals = {'SHOTLOG.TXT ->'}, idx = 1 },
+      { name = '4-Look Film Proof',   action = 'proof_sheet',   vals = {'Color+BW Proof ->', 'BW 4-Filter ->'}, idx = 1 },
     }
   },
   {

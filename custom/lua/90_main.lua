@@ -938,6 +938,7 @@ function on_input(ev)
     if ev.menu then apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
     if ev.raw  then rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
+    if ev.fn   then rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
     if ev.green then rdev.auto(); on_draw(); return end
     local max_r = rdev.src_is_ram and 20 or 19
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
@@ -1245,6 +1246,12 @@ function on_input(ev)
       load_shot_log(); screen = 'thumb_grid'; on_draw(); return
     elseif act == 'contact_sheet' then
       pz.make_contact_sheet(); screen = 'photo'; on_draw(); return
+    elseif act == 'proof_sheet' then
+      local bw_pack = ((items[row_idx].idx or 1) == 2)
+      rdev.raw_loaded = false
+      local ok, jpath = rdev.make_proof_sheet(bw_pack)
+      if ok and jpath then open_shot_by_path(jpath) end
+      screen = 'photo'; on_draw(); return
     elseif act == 'roll_log' then
       pz.roll.open('menu'); screen = 'roll_log'; on_draw(); return
     elseif act == 'compare_2up' then

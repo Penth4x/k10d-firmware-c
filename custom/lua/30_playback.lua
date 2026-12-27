@@ -1325,6 +1325,98 @@ function rdev.save_k10()
   return true
 end
 
+-- ---- Slice #41: 1-Click 4-Look Darkroom Film Proof Sheet (1920x1440 2x2 Test Strip) ----
+function rdev.make_proof_sheet(bw_pack)
+  if not cam.contact_sheet_init or not cam.contact_sheet_tile then
+    rdev.msg = 'Proof sheet unavailable'
+    return false
+  end
+  if not rdev.raw_loaded then
+    load_shot_log()
+    if not rdev.open() then return false end
+  end
+  cam.sd_led(true)
+  local ok_i, cw, ch = cam.contact_sheet_init()
+  if not ok_i then cam.sd_led(false); rdev.msg = 'Proof alloc ERR'; return false end
+
+  local base_opts = rdev.opts()
+  local ymd = recipes.rtc_ymd()
+  local function find_k10(fname_u)
+    for i = 1, #recipes do
+      local kp = recipes[i] and recipes[i].k10_path
+      if kp and string.find(string.upper(kp), fname_u, 1, true) then return kp end
+    end
+    return nil
+  end
+
+  local tiles
+  if bw_pack then
+    tiles = {
+      { cap = '1A  YELLOW 8',  bw = 1 },
+      { cap = '2A  ORANGE 21', bw = 2 },
+      { cap = '3A  RED 25',    bw = 3 },
+      { cap = '4A  GREEN 11',  bw = 4 },
+    }
+  else
+    tiles = {
+      { cap = '1A  AUTO FILMIC', bw = 0, rec = 1 },
+      { cap = '2A  VELVIA 50',   bw = 0, k10 = find_k10('VELVIA50.K10'), rec = 2 },
+      { cap = '3A  PORTRA 400',  bw = 0, k10 = find_k10('PORTRA40.K10'), rec = 3 },
+      { cap = '4A  RED 25 BW',   bw = 3, rec = 1 },
+    }
+  end
+
+  local orig_ev = base_opts.ev or 0
+  for slot = 0, 3 do
+    local t = tiles[slot + 1]
+    base_opts.bw_filter = t.bw or 0
+    -- Protect specular highlight texture on high-gain B&W channel-mixer tiles (-0.6 EV)
+    base_opts.ev = (t.bw and t.bw > 0) and math.max(-30, orig_ev - 6) or orig_ev
+    if t.k10 and recipes.ensure_k10(t.k10) and cam.k10f_preview_raw then
+      cam.k10f_preview_raw(base_opts, ymd)
+    else
+      if cam.k10f_clear then cam.k10f_clear() end
+      recipes.loaded_k10_path = nil
+      local rr = recipes[t.rec or 1] or recipes[1]
+      local bwp = rdev.bw_presets[(t.bw or 0) + 1]
+      cam.prime_set_ccm(1, (bwp and bwp.ccm) or rr.ccm)
+      cam.prime_set_chroma(true, (bwp and bwp.ccm) and { 0, 0, 0, 0 } or rr.chr)
+      if cam.lab_preview_raw then cam.lab_preview_raw(base_opts) end
+    end
+    cam.contact_sheet_tile(slot, t.cap)
+  end
+
+  if cam.contact_sheet_commit then cam.contact_sheet_commit() end
+  local eok, rlen, eerr = cam.prime_jpeg_encode({ w = cw, h = ch, quality = 0 })
+  if not eok then
+    cam.sd_led(false)
+    rdev.preview()
+    rdev.msg = 'Proof JPEG ERR: ' .. tostring(eerr)
+    return false
+  end
+  local ex = rdev.src_meta or {}
+  local pack_lbl = bw_pack and 'BW 4-Filter' or 'Color+BW'
+  local wok, jpath, jsz, werr = cam.prime_write_dcim_jpeg(rlen, {
+    w = cw, h = ch,
+    iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
+    fnum_x10 = ex.fnum_x10 or ((ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10 + (ex.fnum_den // 2)) // ex.fnum_den) or 28),
+    focal_mm = ex.focal_mm or ((ex.focal_num and ex.focal_den and ex.focal_den > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 58),
+    lens = ex.lens_model,
+    desc = string.sub(string.format('Film Proof %s (%s)', pack_lbl, rdev.src_name or 'RAW'), 1, 63),
+  })
+  cam.sd_led(false)
+  rdev.preview()
+  if not wok then
+    rdev.msg = 'Proof Save ERR: ' .. tostring(werr)
+    return false
+  end
+  load_shot_log()
+  local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
+  rdev.msg = string.format('Saved %s Proof: %s (%s)!', pack_lbl, nm, fmt_bytes(jsz or 0))
+  photo_dev_msg = rdev.msg
+  return true, jpath
+end
+
 function rdev.save_ram_dng()
   if not rdev.src_is_ram or not rdev.raw_loaded then
     rdev.msg = 'Already on SD card (only needed for Warm RAM shots)'
@@ -1597,7 +1689,7 @@ local function draw_raw_dev()
   else
     ui.label('Live 640x480 preview above | OK: Save 10MP JPEG for OTG', 22, 392, T.info, 16)
   end
-  chrome.footer('U/D:Row | L/R:Adj | INFO:Full | RAW:Split | G:Auto | OK:Exp')
+  chrome.footer('U/D:Row | L/R:Adj | INFO:Full | RAW:Split | Fn:Proof | OK:Exp')
   ui.render()
 end
 
