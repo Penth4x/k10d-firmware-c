@@ -927,8 +927,10 @@ function on_input(ev)
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       if bd.row == 1 then bd.rec_i = ((bd.rec_i - 1 + d) % #recipes) + 1
       elseif bd.row == 2 then bd.aspect_i = ((bd.aspect_i - 1 + d) % #rdev.aspect_presets) + 1
-      elseif bd.row == 3 then bd.sz_i = ((bd.sz_i - 1 + d) % 3) + 1
-      elseif bd.row == 4 then bd.q_i = ((bd.q_i - 1 + d) % 3) + 1 end
+      elseif bd.row == 3 then
+        if ev.front_dial and ev.front_dial ~= 0 then bd.q_i = ((bd.q_i - 1 + d) % 3) + 1
+        else bd.sz_i = ((bd.sz_i - 1 + d) % 3) + 1 end
+      elseif bd.row == 4 then bd.bw_i = ((bd.bw_i - 1 + d) % #rdev.bw_presets) + 1 end
       on_draw(); return
     end
     if ev.ok then bd.run(); on_draw(); return end
@@ -990,7 +992,19 @@ function on_input(ev)
       built_screen = nil; on_draw(); return
     end
     if m42_cfg.dof_mode then
-      if ev.menu or ev.info then m42_cfg.dof_mode = false; built_screen = nil; on_draw(); return end
+      if ev.menu or ev.info then m42_cfg.dof_mode = false; m42_cfg.nd_mode = false; built_screen = nil; on_draw(); return end
+      if ev.green then m42_cfg.nd_mode = not m42_cfg.nd_mode; built_screen = nil; on_draw(); return end
+      if m42_cfg.nd_mode then
+        if ev.down then m42_cfg.nd_tv_i = (m42_cfg.nd_tv_i % #m42_cfg.nd_tvs) + 1; on_draw(); return end
+        if ev.up   then m42_cfg.nd_tv_i = ((m42_cfg.nd_tv_i - 2) % #m42_cfg.nd_tvs) + 1; on_draw(); return end
+        if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+          local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+          m42_cfg.nd_stop_i = ((m42_cfg.nd_stop_i - 1 + d) % #m42_cfg.nd_stops) + 1
+          on_draw(); return
+        end
+        if ev.ok then m42_cfg.dof_mode = false; m42_cfg.nd_mode = false; screen = 'info'; on_draw(); return end
+        return
+      end
       if ev.down then m42_idx = (m42_idx % #m42_lenses) + 1; m42_cfg.row = m42_idx; on_draw(); return end
       if ev.up   then m42_idx = ((m42_idx - 2) % #m42_lenses) + 1; m42_cfg.row = m42_idx; on_draw(); return end
       if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then

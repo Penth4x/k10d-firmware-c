@@ -1448,7 +1448,7 @@ function rdev.save_ram_dng()
 end
 
 -- ---- Slice #24/#31: One-Click Batch RAW-to-JPEG Develop Queue (with Aspect Crop & Warm RAM!) ----
-rdev.batch = { row = 1, rec_i = 1, aspect_i = 1, sz_i = 1, q_i = 1, running = false, done = 0, total = 0, cur = '', msg = '' }
+rdev.batch = { row = 1, rec_i = 1, aspect_i = 1, sz_i = 1, q_i = 1, bw_i = 1, running = false, done = 0, total = 0, cur = '', msg = '' }
 
 function rdev.batch.collect_raws()
   local list = {}
@@ -1466,6 +1466,7 @@ function rdev.batch.open()
   bd.aspect_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
   bd.sz_i = 1
   bd.q_i = 1
+  bd.bw_i = 1
   bd.running = false
   bd.done = 0
   bd.total = #bd.collect_raws()
@@ -1480,15 +1481,18 @@ function rdev.batch.draw()
   local ap = rdev.aspect_presets[bd.aspect_i or 1] or rdev.aspect_presets[1]
   chrome.header('BATCH RAW DEVELOP', string.format('%d RAWs', bd.total), T.pro, T.value)
   chrome.body(T.pro)
-  local sz_names = { '10M (3872x2592)', '6M (3008x2000)', '2M (1824x1216)' }
+  local sz_names = { '10M', '6M', '2M' }
   local q_names  = { '*** Best', '** Better', '* Good' }
-  local sz_lbl = ((bd.aspect_i or 1) > 1) and string.format('%dx%d (Cropped)', ap.w, ap.h) or (sz_names[bd.sz_i] or sz_names[1])
+  local sz_lbl = ((bd.aspect_i or 1) > 1)
+    and string.format('%dx%d %s', ap.w, ap.h, q_names[bd.q_i] or '***')
+    or  ((sz_names[bd.sz_i] or '10M') .. ' ' .. (q_names[bd.q_i] or '***'))
+  local bw = rdev.bw_presets[bd.bw_i or 1] or rdev.bw_presets[1]
   local rows = {
-    { lbl = 'Film Recipe',   val = rr.name },
-    { lbl = 'Aspect Crop',   val = ap.name },
-    { lbl = 'Export Size',   val = sz_lbl },
-    { lbl = 'JPEG Quality',  val = q_names[bd.q_i] or q_names[1] },
-    { lbl = 'Start Batch',   val = string.format('Develop All %d RAWs ->', bd.total) },
+    { lbl = 'Film Recipe',     val = rr.name },
+    { lbl = 'Aspect Crop',     val = ap.name },
+    { lbl = 'Size / Quality',  val = sz_lbl },
+    { lbl = 'B&W Lens Filter', val = bw.name },
+    { lbl = 'Start Batch',     val = string.format('Develop All %d RAWs ->', bd.total) },
   }
   for idx, r in ipairs(rows) do
     local y = 84 + (idx - 1) * 44
@@ -1517,18 +1521,23 @@ function rdev.batch.run()
   local ap  = rdev.aspect_presets[bd.aspect_i or 1] or rdev.aspect_presets[1]
   local use_asp = ((bd.aspect_i or 1) > 1 and cam.prime_crop ~= nil)
   local rr  = recipes[bd.rec_i] or recipes[1]
+  local bw  = rdev.bw_presets[bd.bw_i or 1] or rdev.bw_presets[1]
   local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
   local ok_cnt = 0
   bd.running = true
   bd.done = 0
   for i, e in ipairs(raws) do
-    bd.cur = string.format('%s [%s%s]', e.name, rr.name, use_asp and (' ' .. ap.name) or '')
+    bd.cur = string.format('%s [%s%s%s]', e.name, rr.name, use_asp and (' ' .. ap.name) or '', bw.tag and (' ' .. bw.tag) or '')
     bd.draw()
     cam.sd_led(true)
     local lok = (cam.raw_ring_has and cam.raw_ring_has(e.path) and cam.raw_ring_load(e.path)) or cam.prime_load_raw(e.path)
     if lok then
       if use_k10 then
         cam.k10f_apply_b2y()
+        if bw.ccm then
+          cam.prime_set_ccm(1, bw.ccm)
+          cam.prime_set_chroma(true, { 0, 0, 0, 0 })
+        end
         if cam.lab_analyze_raw and cam.prime_set_awb then
           local sc = cam.lab_analyze_raw()
           if sc and (sc.awb_r or 0) >= 0x80 and (sc.awb_b or 0) >= 0x80 then
@@ -1536,8 +1545,8 @@ function rdev.batch.run()
           end
         end
       else
-        cam.prime_set_ccm(1, rr.ccm)
-        cam.prime_set_chroma(true, rr.chr)
+        cam.prime_set_ccm(1, bw.ccm or rr.ccm)
+        cam.prime_set_chroma(true, bw.ccm and { 0, 0, 0, 0 } or rr.chr)
         if cam.lab_analyze_raw and cam.lab_apply_dev then
           local sc = cam.lab_analyze_raw()
           if sc then
@@ -1545,7 +1554,7 @@ function rdev.batch.run()
               ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
               contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
               highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
-              clarity = 2, wb = 0, ba = 0, gm = 0,
+              clarity = 2, wb = 0, ba = 0, gm = 0, bw_filter = (bd.bw_i or 1) - 1,
             }, sc)
           end
         end
@@ -1561,13 +1570,14 @@ function rdev.batch.run()
         local eok, rlen = cam.prime_jpeg_encode({ w = ow, h = oh, quality = bd.q_i - 1 })
         if eok then
           local ex = cam.raw_exif(e.path) or {}
+          local bw_tag = bw.tag and (' BW:' .. bw.tag) or ''
           local wok = cam.prime_write_dcim_jpeg(rlen, {
             w = ow, h = oh,
             iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
             fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10 + (ex.fnum_den // 2)) // ex.fnum_den) or 28,
             focal_mm = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 58,
             lens = ex.lens_model,
-            desc = string.sub(string.format('Batch %s%s (%s)', rr.name, use_asp and (' [' .. ap.name .. ']') or '', e.name), 1, 63),
+            desc = string.sub(string.format('Batch %s%s%s (%s)', rr.name, use_asp and (' [' .. ap.name .. ']') or '', bw_tag, e.name), 1, 63),
           })
           if wok then ok_cnt = ok_cnt + 1 end
         end
