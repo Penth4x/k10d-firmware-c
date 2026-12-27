@@ -14,7 +14,7 @@ local CAP_RES_TABLE = {
   [2] = { w = 1824, h = 1216, tag = '2M'  },
 }
 local last_captured_path = nil
-local last_ccd_seq = 0
+-- last_ccd_seq is declared earlier in 50_preview_splash.lua so capture & PRV share it!
 
 -- User-overridable hook: SD scripts can replace capture_single_frame() or add pre/post hooks!
 function capture_single_frame(cap_ev)

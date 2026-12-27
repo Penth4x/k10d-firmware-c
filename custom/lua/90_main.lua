@@ -240,11 +240,22 @@ function on_input(ev)
       if run_custom_action(keymap_action('play_prv')) then return end
       return
     end
-    if screen == 'preview' then
+    -- Stock setting 0xCC (Preview Method): 0 = Optical DOF Preview (Companion stops down
+    -- lens aperture optically only; do not hijack rear LCD), 1 = Digital Preview (Companion
+    -- fires real mechanical mirror + shutter + INT0 -> Task 7 CCD readout, zero SD write!).
+    local prv_method = (cam.setting_get and cam.setting_get(0xcc)) or 1
+    if prv_method == 0 then
+      return
+    end
+    local _, fresh = capture_digital_preview(true)
+    if screen == 'preview' and not fresh then
       screen = 'info'
     else
-      capture_digital_preview(true)
       screen = 'preview'
+      if fresh then
+        last_shot_msg = 'Digital Preview captured (RAM only, 0 SD write)'
+        last_shot_ttl = 30
+      end
     end
     on_draw()
     return
@@ -1357,6 +1368,7 @@ function on_input(ev)
     elseif act == 'preview' or act == 'lut' or act == 'm42' or act == 'about'
         or act == 'diag' or act == 'mem_stats' or act == 'af_points' or act == 'image_tone'
         or act == 'aeb_cfg' or act == 'interval_cfg' then
+      if act == 'preview' then capture_digital_preview(false) end
       if act == 'mem_stats' then mem_gc_msg = '' end
       if act == 'diag' then hw_tools.backup_msg = '' end
       if act == 'm42' then m42_cfg.row = m42_idx end

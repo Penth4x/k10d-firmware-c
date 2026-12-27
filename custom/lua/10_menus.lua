@@ -84,6 +84,7 @@ local tabs = {
       { name = 'Focus Confirm (MF)',  sid = 0xc4, vals = {'Off', 'On (SAFOX)'}, idx = 2, offset = 0 },
       { name = 'Catch-in Focus',      sid = 0xc5, vals = {'Off', 'On'}, idx = 1, offset = 0 },
       { name = 'Using Aperture Ring', sid = 0xd2, vals = {'Prohibited', 'Permitted'}, idx = 2, offset = 0 },
+      { name = 'Preview Method',      sid = 0xcc, vals = {'Optical', 'Digital'}, idx = 2, offset = 0 },
       { name = 'SR Focal Length',     action = 'sr_focal',  vals = {'Input mm ->'}, idx = 1 },
       { name = 'AF Micro-Adjust',     action = 'af_adjust', vals = {'Lens Trim ->'}, idx = 1 },
       { name = 'Custom Buttons',      action = 'btn_cfg',   vals = {'Unused Keys ->'}, idx = 1 },
@@ -341,6 +342,7 @@ local function step_item(it, delta)
     cam.setting_set(it.sid, val)
     if it.sid == 0x98 then cam.set_lcd_brightness(val) end
     if it.sid == 0xa9 then built_screen = nil end -- force full redraw for live i18n switch!
+    if it.sid >= 0xb1 and it.sid <= 0xd7 then cam.sync_companion() end
   end
 end
 

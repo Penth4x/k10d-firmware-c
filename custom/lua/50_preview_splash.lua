@@ -4,6 +4,8 @@ local prev_aspect_names = { '4:3 FULL', '1.33x 16:9', '1.50x CINE', '1.80x 2.40:
 local prev_matte_y      = { 44, 60, 80, 106, 120 }
 local prev_zoom2x       = false
 local prev_is_real      = false
+local last_ccd_seq      = 0
+function is_preview_real() return prev_is_real end
 local drive_mode        = 1 -- 1=SINGLE, 2=AEB3 (-1/0/+1 EV), 3=TL3 (3-Frame Timelapse)
 local drive_tags        = { '', 'AEB3 ', 'TL3 ' }
 
@@ -16,7 +18,7 @@ local function capture_digital_preview(try_wait_ccd)
   if cam.ccd_seq and cam.prime_deint and cam.prime_b2y and cam.prime_blit_cap_layer_a then
     local cur_seq = cam.ccd_seq() or 0
     if try_wait_ccd and cur_seq == last_ccd_seq and cam.wait_ccd then
-      local got, ns = cam.wait_ccd(last_ccd_seq, 450)
+      local got, ns = cam.wait_ccd(last_ccd_seq, 5000)
       if got then cur_seq = ns or cur_seq end
     end
     if cur_seq ~= last_ccd_seq then
@@ -38,7 +40,7 @@ local function capture_digital_preview(try_wait_ccd)
         if cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm }) then
           if cam.prime_blit_cap_layer_a() then
             prev_is_real = true
-            return true
+            return true, true
           end
         end
       end
@@ -46,7 +48,7 @@ local function capture_digital_preview(try_wait_ccd)
   end
   if cam.prime_blit_cap_layer_a and cam.prime_blit_cap_layer_a() then
     prev_is_real = true
-    return true
+    return true, false
   end
   -- Also try loading the latest DCIM shot onto Layer A if SDRAM capture buffer is cold
   if #shot_lines > 0 then
@@ -54,7 +56,7 @@ local function capture_digital_preview(try_wait_ccd)
     if last_e and last_e.path then
       if last_e.kind == 'jpg' and cam.load_jpeg_layer_a(last_e.path) then
         prev_is_real = true
-        return true
+        return true, false
       elseif (last_e.kind == 'dng' or last_e.kind == 'pef') and cam.prime_load_raw(last_e.path) then
         local sc = cam.lab_analyze_raw and cam.lab_analyze_raw() or nil
         if cam.lab_preview_raw and cam.lab_preview_raw({
@@ -66,13 +68,13 @@ local function capture_digital_preview(try_wait_ccd)
           vibrance = sc and sc.auto_vibrance or 8,
         }) then
           prev_is_real = true
-          return true
+          return true, false
         end
       end
     end
   end
   prev_is_real = false
-  return false
+  return false, false
 end
 
 local function draw_preview()

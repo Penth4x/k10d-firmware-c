@@ -40,6 +40,8 @@ extern void    *get_system_heap(void);
 extern uint32_t mempool_get_block(void *heap, void *size, int pool_idx);
 
 extern void     settings_refresh_working_copy(void *store);
+extern uint32_t setting_get(void *store, int id);
+extern void     setting_set(void *store, int id, uint32_t val);
 extern void     cpucom_cam_ctrl_build_snapshot(void *cam_ctrl, void *store);
 extern uint32_t cpucom_cam_ctrl_disp05_rx(void *cam_ctrl, uint32_t is_mode12, uint32_t flag);
 extern int      cpucom_cam_ctrl_disp2f_var_b(void *cam_ctrl, uint32_t p2, uint32_t p3, int p4);
@@ -66,6 +68,7 @@ extern uint32_t playback_disp_state_ctrl_set_run_request(void *self, uint8_t run
 /* All mutable state lives in .bss (zero-initialized SDRAM; NEVER initialized .data in NOR ROM!) */
 static k10d_shooting_status_t g_shoot;
 static uint8_t                g_fwinfo_sent;
+static uint8_t                g_prv_boot_inited;
 static uint32_t               g_ccd_buf_raw;     /* 16-byte aligned SDRAM address (0x8xxxxxxx) */
 static uint8_t                g_cap_seq_ctx[512];/* Capture sequence descriptor returned on 0xd00002 */
 static uint8_t                g_cap_telem[128];  /* Zeroed debug ring struct at seq_ctx + 0xf4 */
@@ -174,7 +177,17 @@ int k10d_shooting_enter(uint16_t rem_shots, uint8_t buf_slots) {
         check_kernel_call_success_10459fea(20U);
     }
 
-    /* 2. Send 61-byte shooting settings snapshot (cmd 0x05) */
+    /* 2. Default Preview Method (stock setting 0xCC -> cmd 0x05 byte 0x1e -> Companion
+     * 0x3c3bb/0x3c4a4) to 1 (Digital Preview) on cold boot so turning the physical PRV
+     * lever triggers a real Companion mirror + shutter + INT0 -> Task 7 CCD readout with
+     * zero SD card writes (user can still toggle Optical/Digital live in Custom Setting). */
+    if (!g_prv_boot_inited) {
+        g_prv_boot_inited = 1U;
+        setting_set(store, 0xb0, 1U);
+        setting_set(store, 0xcc, 1U);
+    }
+
+    /* Send 61-byte shooting settings snapshot (cmd 0x05) */
     settings_refresh_working_copy(store);
     cpucom_cam_ctrl_build_snapshot(cam_ctrl, store);
     (void)cpucom_cam_ctrl_disp05_rx(cam_ctrl, 0U, 1U);

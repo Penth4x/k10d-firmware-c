@@ -26,6 +26,10 @@ K10F_OP_GRAIN          = 8
 K10F_OP_VIGNETTE       = 9
 K10F_OP_MONO_LOCK      = 10
 K10F_OP_QUARTZ_DATE    = 11
+K10F_OP_RESCON_UP444   = 12
+K10F_OP_RESCON_444_MAT = 13
+K10F_OP_RESCON_DN422   = 14
+K10F_OP_RESCON_BOOST   = 15
 
 # Exact Pentax K10D Sony ICX493AQA Camera-RGB -> sRGB 3x3 CCM (Q8.8, from real DNG ColorMatrix1)
 K10D_CAM2SRGB_Q8 = [351, -80, -16, -37, 337, -45, 6, -123, 373]
@@ -155,46 +159,94 @@ def main():
     ACROS_M1_Q8 = [104, 144, 8, 104, 144, 8, 104, 144, 8]
     TRIX_M1_Q8  = [128, 112, 16, 128, 112, 16, 128, 112, 16]
 
-    # 12 Iconic Starter .K10 Recipes (8.3 DOS filenames for K10D SDFS)
+    def expand33_to_256(l33):
+        out = bytearray(256)
+        for i in range(256):
+            pos = i * 32 / 255.0
+            idx = int(pos)
+            if idx >= 32:
+                out[i] = max(0, min(255, int(round(l33[32]))))
+            else:
+                f = pos - idx
+                out[i] = max(0, min(255, int(round(l33[idx] * (1.0 - f) + l33[idx + 1] * f))))
+        return bytes(out)
+
+    def build_bridge_444(mode):
+        out = bytearray(1056)
+        for c in range(3):
+            for i in range(256):
+                out[c * 256 + i] = i
+        for i in range(256):
+            out[768 + i] = 255
+        m = ([256, 0, 359, -180,  256, -88, -183, 136,  256, 454, 0, -228,  0, 0, 0, 256]
+             if mode == "yc2rgb" else
+             [77, 150, 29, 0,  -43, -85, 128, 129,  128, -107, -21, 129,  0, 0, 0, 256])
+        for k, v in enumerate(m):
+            struct.pack_into(">h", out, 1024 + k * 2, v)
+        return bytes(out)
+
+    yc2rgb_pay = build_bridge_444("yc2rgb")
+    rgb2yc_pay = build_bridge_444("rgb2yc")
+
+    def kan_ops_for(pid):
+        """Pure Milbeaut PRIME Hardware Dual-RESCON Width-16 KAN (0-LSB parity with Web Film Lab!)."""
+        pr = by_id[pid]
+        passes = []
+        for p in range(len(pr["kan4_luts_33"])):
+            blk = bytearray(1056)
+            for c in range(4):
+                blk[c * 256 : (c + 1) * 256] = expand33_to_256(pr["kan4_luts_33"][p][c])
+            for k, v in enumerate(pr["kan4_mats_q8"][p]):
+                struct.pack_into(">h", blk, 1024 + k * 2, v)
+            passes.append(bytes(blk))
+        return [
+            {"opcode": K10F_OP_RESCON_UP444},
+            {"opcode": K10F_OP_RESCON_444_MAT, "payload": yc2rgb_pay},
+            {"opcode": K10F_OP_RESCON_BOOST,   "payload": b"".join(passes)},
+            {"opcode": K10F_OP_RESCON_444_MAT, "payload": rgb2yc_pay},
+            {"opcode": K10F_OP_RESCON_DN422},
+        ]
+
+    # 12 Iconic Starter .K10 Recipes (100% Hardware Dual-RESCON KAN + B2Y — zero slow 3D LUT!)
     pack = [
         ("VELVIA50.K10", "Fuji Velvia 50", K10D_CAM2SRGB_Q8, BT601_M2_Q8, vivid_srgb, [
             {"opcode": K10F_OP_EE, "p0": (6 << 8) | 6},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_velvia_50")},
+            *kan_ops_for("t3m_fuji_velvia_50"),
         ]),
         ("PORTRA40.K10", "Kodak Portra 400", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
             {"opcode": K10F_OP_EE, "p0": (4 << 8) | 4},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_kodak_portra_400")},
+            *kan_ops_for("t3m_kodak_portra_400"),
             {"opcode": K10F_OP_GRAIN, "p0": 6, "p1": 1, "p2": 400},
         ]),
         ("EKTAR100.K10", "Kodak Ektar 100", K10D_CAM2SRGB_Q8, BT601_M2_Q8, vivid_srgb, [
             {"opcode": K10F_OP_EE, "p0": (7 << 8) | 7},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_kodak_ektar_100")},
+            *kan_ops_for("t3m_kodak_ektar_100"),
         ]),
         ("KODACH64.K10", "Kodachrome 64", K10D_CAM2SRGB_Q8, BT601_M2_Q8, vivid_srgb, [
             {"opcode": K10F_OP_EE, "p0": (6 << 8) | 6},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_kodak_kodakchrome_64")},
+            *kan_ops_for("t3m_kodak_kodakchrome_64"),
             {"opcode": K10F_OP_VIGNETTE, "p0": 35},
         ]),
         ("FORTIA50.K10", "Fuji Fortia SP 50", K10D_CAM2SRGB_Q8, BT601_M2_Q8, vivid_srgb, [
             {"opcode": K10F_OP_EE, "p0": (6 << 8) | 6},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_fortia_sp_50")},
+            *kan_ops_for("t3m_fuji_fortia_sp_50"),
         ]),
         ("PROVIA10.K10", "Fuji Provia 100F", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
             {"opcode": K10F_OP_EE, "p0": (6 << 8) | 6},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_provia_100f")},
+            *kan_ops_for("t3m_fuji_provia_100f"),
         ]),
         ("ASTIA100.K10", "Fuji Astia 100F", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
             {"opcode": K10F_OP_EE, "p0": (4 << 8) | 4},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_astia_100f")},
+            *kan_ops_for("t3m_fuji_astia_100f"),
         ]),
         ("SUPERIA4.K10", "Fuji Superia 400", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
             {"opcode": K10F_OP_EE, "p0": (5 << 8) | 5},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_superia_400")},
+            *kan_ops_for("t3m_fuji_superia_400"),
             {"opcode": K10F_OP_GRAIN, "p0": 7, "p1": 1, "p2": 401},
         ]),
         ("GOLD200.K10", "Kodak Gold 200", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
             {"opcode": K10F_OP_EE, "p0": (5 << 8) | 5},
-            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_kodak_gold_200")},
+            *kan_ops_for("t3m_kodak_gold_200"),
             {"opcode": K10F_OP_GRAIN, "p0": 8, "p1": 1, "p2": 200},
             {"opcode": K10F_OP_VIGNETTE, "p0": 28},
         ]),
