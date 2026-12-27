@@ -254,6 +254,75 @@ def cmd_pull(tr, sd_path: str, local_path: str):
     return 0
 
 
+def cmd_pull_all(tr, local_dir: str, ext_filter: str = "all", sd_dir: str = r"C:\DCIM\100PENTX"):
+    os.makedirs(local_dir, exist_ok=True)
+    esc_dir = sd_dir.replace("\\", "\\\\")
+    raw = cmd_single(
+        tr,
+        f"local l=cam.list_dir('{esc_dir}','*.*',false) or {{}}; "
+        "local t={}; for _,f in ipairs(l) do "
+        "if f.name and not f.is_dir then t[#t+1]=f.name..'='..tostring(f.size or 0) end "
+        "end; print(table.concat(t,' '))",
+    )
+    if raw.startswith("ERR:"):
+        print(raw, file=sys.stderr)
+        return 1
+    want = None
+    ef = ext_filter.lower()
+    if ef == "jpg":
+        want = (".jpg", ".jpeg")
+    elif ef == "dng":
+        want = (".dng",)
+    elif ef == "pef":
+        want = (".pef",)
+    elif ef == "raw":
+        want = (".dng", ".pef")
+
+    entries = []
+    for tok in raw.split():
+        if "=" not in tok:
+            continue
+        nm, sz_s = tok.rsplit("=", 1)
+        try:
+            sz = int(sz_s)
+        except ValueError:
+            continue
+        if want and not nm.lower().endswith(want):
+            continue
+        entries.append((nm, sz))
+    entries.sort()
+    if not entries:
+        print(f"No matching files in {sd_dir} (filter={ext_filter})")
+        return 0
+
+    pulled = 0
+    skipped = 0
+    total_bytes = 0
+    t0 = time.monotonic()
+    for nm, sz in entries:
+        dst = os.path.join(local_dir, nm)
+        if os.path.exists(dst) and os.path.getsize(dst) == sz and sz > 0:
+            print(f"SKIP: {nm} ({sz} B already synced)")
+            skipped += 1
+            continue
+        sd_p = sd_dir.rstrip("\\") + "\\" + nm
+        rc = cmd_pull(tr, sd_p, dst)
+        if rc != 0:
+            return rc
+        pulled += 1
+        total_bytes += os.path.getsize(dst)
+
+    # Also sync Film Roll Journal C:\SHOTLOG.TXT if present on SD card
+    has_log = cmd_single(tr, "print(cam.read_sd_file('C:\\\\SHOTLOG.TXT') and 'YES' or 'NO')")
+    if has_log.strip() == "YES":
+        cmd_pull(tr, r"C:\SHOTLOG.TXT", os.path.join(local_dir, "SHOTLOG.TXT"))
+
+    dt = max(1e-3, time.monotonic() - t0)
+    mb_s = total_bytes / (1024.0 * 1024.0 * dt)
+    print(f"OK: pull-all complete -> {local_dir} ({pulled} pulled, {skipped} skipped, {total_bytes} B @ {mb_s:.2f} MB/s)")
+    return 0
+
+
 def cmd_upload(tr, local_path: str, sd_path: str, reload_ui: bool):
     with open(local_path, "rb") as f:
         data = f.read()
@@ -348,6 +417,10 @@ def main():
     sp_pull = sub.add_parser("pull")
     sp_pull.add_argument("sd_path")
     sp_pull.add_argument("local_file")
+    sp_pa = sub.add_parser("pull-all", help="Sync all photos from C:\\DCIM\\100PENTX (+ SHOTLOG.TXT) to a local directory")
+    sp_pa.add_argument("local_dir")
+    sp_pa.add_argument("--ext", choices=["all", "jpg", "dng", "pef", "raw"], default="all")
+    sp_pa.add_argument("--dir", default=r"C:\DCIM\100PENTX", dest="sd_dir")
     sp_up = sub.add_parser("upload")
     sp_up.add_argument("local_file")
     sp_up.add_argument("sd_path")
@@ -382,6 +455,8 @@ def main():
             return cmd_cat(tr, args.path)
         if args.cmd == "pull":
             return cmd_pull(tr, args.sd_path, args.local_file)
+        if args.cmd == "pull-all":
+            return cmd_pull_all(tr, args.local_dir, args.ext, args.sd_dir)
         if args.cmd == "upload":
             return cmd_upload(tr, args.local_file, args.sd_path, args.reload)
         if args.cmd == "sync-recipes":
