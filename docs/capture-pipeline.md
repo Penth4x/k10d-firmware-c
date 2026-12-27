@@ -126,14 +126,42 @@ Items verified on physical Pentax K10D hardware and in `companion/src/`:
 2. **Task 7 CCD readout on real silicon [silicon]:** Entering shooting mode via `cmd 0x01` +
    `cmd 0x03` drives Top LCD, optical viewfinder, SAFOX VIII half-press AF, and stock Task 7
    10 MP Sony ICX493AQA CCD readout (`buf=0x8B564000`, `aborts=0`).
-3. **RESCON0/1 (`0x40020000` / `0x400F0000`) hardware start AND-gate [silicon + static]:**
-   Real silicon requires BOTH `+0x1000` bit 14 (`0x4000`) AND `+0x0000` bit 3 (`0x0008`,
-   `prime_isp_sub28b4_set_ctrl_bit3`), non-zero Q8.8 V/H step (`+0x000a/+0x000c`, `0x0100` = 1.0×),
-   H-phase `+0x0004 = 0`, and per-channel LUT enable bits in `+0x0016` (`0x4567` for all 4 ch).
-4. **`0x400A0000` 8×8 2D-DCT engine [silicon]:** Operational on physical K10D silicon in both
-   Mode 1 (`0x400A0020 = 0x8000`: DCT → `lut_a` weight + `lut_c` additive AC bias → IDCT) and
-   Mode 0 (`0x400A0020 = 0x0800`: raw forward 8×8 2D DCT-II written to SDRAM as BE 16-bit
-   halfwords with 12-bit signed two's-complement in `[11:0]`).
-5. **PRIME JPEG encode (`0x40030000`) [static + silicon]:** Stock ENCODE (`field_0x3c == 0` in
-   `settings_entry_mgr_264.c`) sets DRI `0x40030005/06 = 0`, `0x40030402 = 0x8000`, and ignores
-   `0x40030ff6` bit 14 (`0x4000`, which is enabled only for DECODE/ANALYZE in `sensor_sync_ctx.c`).
+3. **RESCON0/1 (`0x40020000` / `0x400F0000`) hardware start AND-gate & plane setup [silicon + static + emu]:**
+   - Real silicon requires BOTH `+0x1000` bit 14 (`0x4000`) AND `+0x0000` bit 3 (`0x0008`,
+     `prime_isp_sub28b4_set_ctrl_bit3`), non-zero Q8.8 V/H step (`+0x000a/+0x000c`, `0x0100` = 1.0×),
+     H-phase `+0x0004 = 0`, and per-channel LUT enable bits in `+0x0016` (`0x4567` for all 4 ch).
+   - Bit 15 (`0x8000`) on `+0x0000` is **NOT** required: stock `font_expand_plane` arms RESCON1
+     with `+0x1000 = 0x406c` and `+0x0000 = 0x000f` (bit 15 clear), `+0x1004 = 0x0123`
+     (`plane_sel`), and chroma strides `+0x1034/+0x1036 = 0`.
+   - The 4×4 matrix coefficients (`+0x0040..0x005e`) are **10-bit signed Q2.8** (`-512..+511`,
+     `256 = 1.0`): verified in stock YCbCr→RGB setup (`ae_ev_offset_control_ops.c:1703-1714`,
+     loading `0xfe99 & 0x3ff = -359`, `0xffa8 & 0x3ff = -88`, `0xff49 & 0x3ff = -183`,
+     `0xfe3a & 0x3ff = -454`).
+4. **`0x400A0000` 8×8 2D-DCT engine [silicon + static]:** Operational on physical K10D silicon.
+   Mode selector `0x400A0020` supports 6 cases (`prime_isp_sub28b4_config_mode` /
+   `prime_isp_sub28b4_run`): `0x0800` (raw forward 8×8 2D DCT-II written to SDRAM as BE 16-bit
+   halfwords with 12-bit signed two's-complement in `[11:0]`), `0x0400` (inverse 8×8 IDCT),
+   `0x0000` (full LUT), `0x8000` (DCT → `lut_a` weight + `lut_c` additive AC bias → IDCT),
+   `0x0100` (`lut_a`+`lut_b`), and `0x0200` (`lut_c` only); per-coeff AC bias LUT is at
+   `0x400A0200..0x400A027E` (`lut_c[64]`), while `lut_b[17]` is at `0x400A0180..0x400A01A0`.
+5. **PRIME JPEG encode & 1:1 decode (`0x40030000`) [static + silicon]:**
+   - Stock ENCODE (`field_0x3c == 0` in `settings_entry_mgr_264.c`) sets DRI `0x40030005/06 = 0`
+     and `0x40030402 = 0x8000`; real silicon completion sets `0x40030ff6 = 0xC081` (including
+     bit 14 on valid encodes!) and `0x40030402 = 0x8080`, so overflow is checked by comparing
+     encoded byte count (`0x4003000b/c/d`) against `0x40030f24 * 512`.
+   - Real hardware JPEG DECODE (`sensor_sync_ctx.c:103-197`) is **1:1 at the JPEG SOF dimensions**:
+     `0x40030f04/0f06` MUST be programmed to the exact SOF `w × h` (programming `640×480` for a
+     `3872×2592` JPEG fails on real silicon), with `prime_jpeg_if_104531a2(0)` setting bit 12
+     (`0x1000`) on `0x40030400`, `0x40030ff4 = 0x4000`, `0x40030402 = 0x80bc`, and
+     `0x40030000 = 0x88|sub` enabled AFTER `0x40030001 = 0x04`.
+6. **Task 7 `seq_ctx` CCD Front-End digital gain, DMA ring bases & B2Y CCM enable [static + silicon + emu]:**
+   - `write_fourteen_mmio_values` programs CCD Front-End 4-channel digital gain registers
+     `0x400040d4..da` and `0x400080d4..da` from `seq_ctx[+0x28..+0x34] >> 5`. Stock passes
+     `0x00002000` (`0x0100 = 1.0×` unity gain); leaving them `0` multiplies every sensor pixel by
+     zero on real silicon! `seq_ctx[+0x10]` (uint16 `0x0055`) enables `0x40004004` bit 5 (`0x8a20`).
+   - `seq_ctx[2]` (`+0x08`) and `seq_ctx[3]` (`+0x0c`) must hold `g_ccd_buf_raw` (stock
+     `0x090d1000`): `configure_sensor_readout_channels` writes them to CCD DMA ring/guard base
+     registers `0x4000c268/c26c..c568/c56c`. Leaving them `0` corrupts/blanks Field 0 & splits
+     Field 1 at col 1968 on real silicon.
+   - B2Y 3×3 color matrix (`0x40100402..0x40100412`, Q8.8 `0x0100 = 1.0×`) requires CCM enable
+     bit 8 (`0x40100400 = 0x0100`).
