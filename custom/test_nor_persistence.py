@@ -23,9 +23,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 import frames as FR
 
-QEMU = os.environ.get("K10D_QEMU", "/tmp/k10d-run/qemu-system-frn")
+QEMU = os.environ.get("K10D_QEMU", "/home/memorai/qemu-frn/build/qemu-system-frn")
 FW   = os.environ.get("K10D_FW", os.path.join(REPO, "custom-out", "k10d_custom_lvgl_lua.BIN"))
-SD_SRC = os.environ.get("K10D_SD", "/tmp/k10d-run/custom_card.img")
+SD_SRC = os.environ.get("K10D_SD", "/home/memorai/k10d-silicon-captures/s48_s49_diff_card.img")
 
 
 def check_nor_diff(label: str, orig: bytes, after: bytes):
@@ -72,7 +72,7 @@ def verify_cold_boot_reload(label: str, saved_bin: str, orig_fw: str, sd_path: s
                 FRN_CARD_SLOT="1",
                 FRN_FRAMES=fdir,
             )
-            script = "insns=150000000~160000000:key=m;"
+            script = "insns=220000000~230000000:key=m;"
             if extra_key:
                 script += f"insns=60000000~70000000:{extra_key};"
             script += "insns=60000000~70000000:exit"
@@ -138,20 +138,20 @@ def run_path(label: str, script: str):
 def main():
     # Path A: Custom -> Save Settings (cam.settings_save())
     script_a = (
-        "insns=150000000~160000000:key=m;"
-        "insns=60000000~70000000:key=ret;"
-        "insns=60000000~70000000:key=left;"
-        "insns=60000000~70000000:key=up;"
-        "insns=60000000~70000000:key=ret;"
+        "insns=220000000~230000000:key=m;"
+        "insns=80000000~90000000:key=ret;"
+        "insns=80000000~90000000:key=left;"
+        "insns=80000000~90000000:key=up;"
+        "insns=80000000~90000000:key=ret;"
         "insns=120000000~130000000:exit"
     )
     run_path("CUSTOM_SAVE_SETTINGS", script_a)
 
     # Path B: Hardware Power Switch P -> stock power_off_save_settings()
     script_b = (
-        "insns=150000000~160000000:key=m;"
-        "insns=60000000~70000000:key=ret;"
-        "insns=60000000~70000000:key=p;"
+        "insns=220000000~230000000:key=m;"
+        "insns=80000000~90000000:key=ret;"
+        "insns=80000000~90000000:key=p;"
         "insns=250000000~260000000:exit"
     )
     run_path("HW_POWER_OFF_P", script_b)
