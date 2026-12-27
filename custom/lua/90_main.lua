@@ -128,7 +128,7 @@ local function run_custom_action(act)
       local cur = shot_lines[shot_sel]
       local ok_src = cur and ((cur.kind == 'dng' or cur.kind == 'pef') or (cam.raw_ring_has and cam.raw_ring_has(cur.path)))
       if not ok_src then
-        photo_dev_msg = 'Mini Darktable needs a .DNG/.PEF or warm RAM-buffered shot'
+        photo_dev_msg = 'Film Lab needs a .DNG/.PEF or warm RAM-buffered shot'
         on_draw(); return true
       end
       rdev.open(cur); screen = 'raw_dev'; on_draw(); return true

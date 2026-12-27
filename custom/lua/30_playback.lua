@@ -430,7 +430,7 @@ local function draw_play_palette()
   chrome.header('PLAYBACK MODE PALETTE', nm, T.play, T.value)
   chrome.body(T.play)
   local cards = {
-    { title = 'Mini Darktable',  sub = has_ram and 'RAM RAW / .DNG' or (is_raw_file and '.DNG/.PEF -> JPEG' or 'RAW / RAM shots'), accent = can_dev and T.pro or T.border, disabled = not can_dev },
+    { title = 'Film Lab',        sub = has_ram and 'RAM RAW / .DNG' or (is_raw_file and '.DNG/.PEF -> JPEG' or 'RAW / RAM shots'), accent = can_dev and T.pro or T.border, disabled = not can_dev },
     { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm',     accent = T.play },
     { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
       sub = (entry and entry.protected) and 'Allow deleting' or 'Prevent deleting', accent = T.warn },
@@ -1278,7 +1278,7 @@ local function run_raw_develop()
     fnum_x10 = ex.fnum_x10 or ((ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10 + (ex.fnum_den // 2)) // ex.fnum_den) or 28),
     focal_mm = ex.focal_mm or ((ex.focal_num and ex.focal_den and ex.focal_den > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 58),
     lens = ex.lens_model,
-    desc = string.sub(string.format('Darktable %s EV%+.1f%s (%s)', rr.name, rdev.ev / 10.0, dq_tag, rdev.src_name), 1, 63),
+    desc = string.sub(string.format('Film Lab %s EV%+.1f%s (%s)', rr.name, rdev.ev / 10.0, dq_tag, rdev.src_name), 1, 63),
   })
   apply_recipe_hw()
   cam.sd_led(false)
@@ -1633,7 +1633,7 @@ local function draw_raw_dev()
       ui.label('BEFORE: RAW', 14, 11, T.info, 16)
       ui.label('AFTER: ' .. string.sub((recipes[rdev.rec_i] or recipes[1]).name, 1, 20), 336, 11, T.value, 16)
     else
-      ui.label('MINI DARKTABLE PREVIEW', 14, 11, T.pro, 16)
+      ui.label('FILM LAB PREVIEW', 14, 11, T.pro, 16)
       ui.label(src_tag, 330, 11, T.value, 16)
     end
     if rdev.hist then
@@ -1653,11 +1653,11 @@ local function draw_raw_dev()
     return
   end
 
-  -- Split Live Preview + Compact Translucent Mini Darktable Control Deck!
+  -- Split Live Preview + Compact Translucent Film Lab Control Deck!
   ui.clear()
   ui.set_bg(rdev.raw_loaded and T.key_trans or T.bg)
   ui.box(0, 0, 640, 44, T.frost, T.pro, 0, 1)
-  ui.label('MINI DARKTABLE', 14, 12, T.white, 18)
+  ui.label('FILM LAB', 14, 12, T.white, 18)
   ui.label(src_tag, 240, 13, rdev.src_is_ram and T.info or T.value, 16)
 
   -- Compact live histogram badge (top-right over live Layer A preview)
