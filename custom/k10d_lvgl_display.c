@@ -522,7 +522,10 @@ static void k10d_init_rgb565_lut(uint32_t lut_addr) {
                 uint32_t yv  = clamp_u8((yrg + 29 * b) >> 8);
                 uint32_t cbv = clamp_u8(((cbrg + 128 * b) >> 8) + 128);
                 uint32_t crv = clamp_u8(((crrg - 21 * b) >> 8) + 128);
-                uint32_t av  = (px == 0xf81fU) ? 0x0U : ((px == 0x0842U) ? 0xbU : 0xfU);
+                /* Milbeaut M-4 Layer B 4-bit alpha (silicon-proven d361 + stock osd_blitter.c:900-965):
+                 * bit 0 (0x1) is the HARDWARE ~1 Hz BLINK bit; bits [3:1] are 3-bit opacity.
+                 * Use strictly EVEN nibbles: 0x0=transparent, 0xA=translucent, 0xE=solid opaque! */
+                uint32_t av  = (px == 0xf81fU) ? 0x0U : ((px == 0x0842U) ? 0xaU : 0xeU);
                 lut[px] = (yv << 24) | (cbv << 16) | (crv << 8) | av;
             }
         }
@@ -546,7 +549,7 @@ static inline uint32_t k10d_rgb565_to_ycbcra_slow(uint16_t px) {
     int32_t  cr  = ((128 * (int32_t)r - 107 * (int32_t)g - 21 * (int32_t)b) >> 8) + 128;
     uint32_t cbv = (cb < 0) ? 0U : ((cb > 255) ? 255U : (uint32_t)cb);
     uint32_t crv = (cr < 0) ? 0U : ((cr > 255) ? 255U : (uint32_t)cr);
-    uint32_t av  = (px == 0xf81fU) ? 0U : ((px == 0x0842U) ? 0x0bU : 0x0fU);
+    uint32_t av  = (px == 0xf81fU) ? 0U : ((px == 0x0842U) ? 0x0aU : 0x0eU);
     return (yv << 24) | (cbv << 16) | (crv << 8) | av;
 }
 
@@ -845,7 +848,7 @@ lv_display_t *k10d_lvgl_display_init(void) {
     fill_u32_bytes(g_fb_addrs[0] + K10D_FB_Y_OFF,  0x00, 0x4b000U);
     fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CB_OFF, 0x80, 0x12c00U);
     fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CR_OFF, 0x80, 0x12c00U);
-    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_A_OFF,  0xff, 0x25800U);
+    fill_u32_bytes(g_fb_addrs[0] + K10D_FB_A_OFF,  0xee, 0x25800U);
 
     if (drv) {
         osd_display_driver_set_mode_lcd(drv, g_fb_addrs[0] & 0x3fffffffU, g_layer_a_base & 0x3fffffffU);

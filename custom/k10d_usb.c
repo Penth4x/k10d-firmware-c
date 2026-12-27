@@ -216,6 +216,11 @@ static struct {
     uint32_t cdc_put_got;
     uint32_t cdc_put_last_ms;
     uint8_t *cdc_put_buf;
+    uint8_t  cdc_fb_active;
+    uint32_t cdc_fb_off;
+    uint32_t cdc_fb_total;
+    uint32_t cdc_fb_got;
+    uint32_t cdc_fb_last_ms;
     uint8_t  cdc_pending_mode_switch;
     k10d_usb_mode_t cdc_next_mode;
 
@@ -1083,6 +1088,9 @@ static void cdc_put_abort(void)
     g_u.cdc_put_active = 0;
     g_u.cdc_put_total = 0;
     g_u.cdc_put_got = 0;
+    g_u.cdc_fb_active = 0;
+    g_u.cdc_fb_total = 0;
+    g_u.cdc_fb_got = 0;
 }
 
 static void cdc_cmd_ls(lua_State *L, const char *dir)
@@ -1525,12 +1533,12 @@ static void cdc_exec_line(lua_State *L, const char *line)
     if (strcmp(line, "!help") == 0) {
         static const char k_help[] =
             "K10D PentH4X USB CDC-ACM Commands:\r\n"
-            "  !info                 Device/SD/USB/task counters (no UI)\r\n"
-            "  !diag                 Lock-free HW/MMIO/ICR diag (no UI)\r\n"
-            "  !mode <cdc|msc>       Switch USB class live (no UI)\r\n"
-            "  !mem                  Lua/Heap/RTOS pool telemetry\r\n"
+            "  !info | !diag | !mem  Device/HW/RTOS telemetry\r\n"
+            "  !mode <cdc|msc>       Switch USB class live\r\n"
             "  !ls [dir] | !cat <p>  List or read SD files\r\n"
             "  !put <path> <bytes>   Upload raw bytes to SD\r\n"
+            "  !fb <off> <bytes>     Stream YCbCr420 -> Layer A\r\n"
+            "  !peek <hex> [n]       Read SDRAM/ROM (1..16 words)\r\n"
             "  !run <p> | !reload    Run SD Lua or hot-reload UI\r\n"
             "  =<expr> | <lua>       Evaluate Lua 5.4 live\r\n";
         k10d_usb_cdc_write(k_help, sizeof(k_help) - 1u);
@@ -1597,6 +1605,100 @@ static void cdc_exec_line(lua_State *L, const char *line)
         cdc_flush_tx();
         return;
     }
+    if (strncmp(line, "!fb ", 4) == 0) {
+        extern uint32_t k10d_lvgl_get_layer_a_fb(void);
+        const char *p = line + 4;
+        while (*p == ' ') p++;
+        unsigned long off = 0, nbytes = 0;
+        if (*p < '0' || *p > '9') {
+            k10d_usb_cdc_write("ERR: usage !fb <offset> <bytes>\r\n", 33u);
+            cdc_flush_tx();
+            return;
+        }
+        while (*p >= '0' && *p <= '9') {
+            off = off * 10ul + (unsigned long)(*p - '0');
+            if (off > 0x70800ul) break;
+            p++;
+        }
+        while (*p == ' ') p++;
+        if (*p < '0' || *p > '9') {
+            k10d_usb_cdc_write("ERR: usage !fb <offset> <bytes>\r\n", 33u);
+            cdc_flush_tx();
+            return;
+        }
+        while (*p >= '0' && *p <= '9') {
+            nbytes = nbytes * 10ul + (unsigned long)(*p - '0');
+            if (nbytes > 0x70800ul) break;
+            p++;
+        }
+        if (nbytes == 0ul || off > 0x70800ul || nbytes > (0x70800ul - off)) {
+            k10d_usb_cdc_write("ERR: fb range must fit in 0..460800\r\n", 37u);
+            cdc_flush_tx();
+            return;
+        }
+        uint32_t fb_a = k10d_lvgl_get_layer_a_fb();
+        if (fb_a < 0x80100000u || fb_a > 0x8ff00000u) {
+            k10d_usb_cdc_write("ERR: layer A base invalid\r\n", 27u);
+            cdc_flush_tx();
+            return;
+        }
+        cdc_put_abort();
+        g_u.cdc_fb_off = (uint32_t)off;
+        g_u.cdc_fb_total = (uint32_t)nbytes;
+        g_u.cdc_fb_got = 0u;
+        g_u.cdc_fb_last_ms = k10d_uptime_ms_low();
+        g_u.cdc_fb_active = 1u;
+        char rdy[64];
+        int n = snprintf(rdy, sizeof(rdy), "READY %u\r\n", (unsigned)nbytes);
+        if (n > 0) k10d_usb_cdc_write(rdy, (size_t)n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strncmp(line, "!peek ", 6) == 0) {
+        const char *p = line + 6;
+        while (*p == ' ') p++;
+        if (p[0] == '0' && (p[1] == 'x' || p[1] == 'X')) p += 2;
+        uint32_t addr = 0u;
+        int digits = 0;
+        while ((*p >= '0' && *p <= '9') || (*p >= 'a' && *p <= 'f') || (*p >= 'A' && *p <= 'F')) {
+            uint32_t d = (*p <= '9') ? (uint32_t)(*p - '0') :
+                         ((*p >= 'a') ? (uint32_t)(*p - 'a' + 10) : (uint32_t)(*p - 'A' + 10));
+            addr = (addr << 4) | d;
+            digits++;
+            p++;
+        }
+        while (*p == ' ') p++;
+        uint32_t cnt = 1u;
+        if (*p >= '0' && *p <= '9') {
+            cnt = 0u;
+            while (*p >= '0' && *p <= '9') {
+                cnt = cnt * 10u + (uint32_t)(*p - '0');
+                if (cnt > 16u) { cnt = 16u; break; }
+                p++;
+            }
+            if (cnt == 0u) cnt = 1u;
+        }
+        uint32_t end = addr + cnt * 4u;
+        int ok_sdram = (addr >= 0x80000000u && end <= 0x90000000u && end > addr);
+        int ok_rom   = (addr >= 0x10000000u && end <= 0x10800000u && end > addr);
+        if (digits == 0 || (addr & 3u) != 0u || (!ok_sdram && !ok_rom)) {
+            k10d_usb_cdc_write("ERR: !peek <aligned SDRAM/ROM hex> [1..16]\r\n", 44u);
+            cdc_flush_tx();
+            return;
+        }
+        char out[256];
+        int pos = snprintf(out, sizeof(out), "PEEK %08X:", (unsigned)addr);
+        for (uint32_t j = 0u; j < cnt && pos > 0 && (size_t)pos + 12u < sizeof(out); j++) {
+            uint32_t v = *(const volatile uint32_t *)(uintptr_t)(addr + j * 4u);
+            pos += snprintf(out + pos, sizeof(out) - (size_t)pos, " %08X", (unsigned)v);
+        }
+        if (pos > 0 && (size_t)pos + 3u < sizeof(out)) {
+            out[pos++] = '\r'; out[pos++] = '\n';
+            k10d_usb_cdc_write(out, (size_t)pos);
+        }
+        cdc_flush_tx();
+        return;
+    }
     if (strcmp(line, "!mode msc") == 0) {
         /* Wave 4 W4-3: Silently unmount SDFS on UI task BEFORE handing raw SD block I/O to USB MSC! */
         if (g_usb_tid > 0 && k10d_ui_is_running()) {
@@ -1629,6 +1731,27 @@ static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
 {
     uint32_t i = 0;
     while (i < len) {
+        if (g_u.cdc_fb_active) {
+            extern uint32_t k10d_lvgl_get_layer_a_fb(void);
+            uint32_t rem = g_u.cdc_fb_total - g_u.cdc_fb_got;
+            uint32_t take = (len - i) < rem ? (len - i) : rem;
+            uint8_t *dst = (uint8_t *)(uintptr_t)(k10d_lvgl_get_layer_a_fb() + g_u.cdc_fb_off + g_u.cdc_fb_got);
+            memcpy(dst, pkt + i, take);
+            g_u.cdc_fb_got += take;
+            g_u.cdc_fb_last_ms = k10d_uptime_ms_low();
+            i += take;
+            if (g_u.cdc_fb_got >= g_u.cdc_fb_total) {
+                char okm[64];
+                int n = snprintf(okm, sizeof(okm), "OK: fb %u %u\r\n",
+                                 (unsigned)g_u.cdc_fb_off, (unsigned)g_u.cdc_fb_total);
+                g_u.cdc_fb_active = 0u;
+                g_u.cdc_fb_total = 0u;
+                g_u.cdc_fb_got = 0u;
+                if (n > 0) k10d_usb_cdc_write(okm, (size_t)n);
+                cdc_flush_tx();
+            }
+            continue;
+        }
         if (g_u.cdc_put_active) {
             uint32_t rem = g_u.cdc_put_total - g_u.cdc_put_got;
             uint32_t take = (len - i) < rem ? (len - i) : rem;
@@ -1834,7 +1957,15 @@ void k10d_usb_poll(void *lua_state)
 
     if (g_u.mode == K10D_USB_MODE_OFF) return;
 
-    /* Auto-abort a stalled !put upload if USB cable was yanked mid-transfer (10s timeout) */
+    /* Auto-abort a stalled !fb or !put upload if USB cable was yanked mid-transfer (10s timeout) */
+    if (g_u.cdc_fb_active) {
+        uint32_t now = k10d_uptime_ms_low();
+        if ((uint32_t)(now - g_u.cdc_fb_last_ms) > 10000u) {
+            g_u.cdc_fb_active = 0u;
+            g_u.cdc_fb_total = 0u;
+            g_u.cdc_fb_got = 0u;
+        }
+    }
     if (g_u.cdc_put_active) {
         uint32_t now = k10d_uptime_ms_low();
         if ((uint32_t)(now - g_u.cdc_put_last_ms) > 10000u) {
