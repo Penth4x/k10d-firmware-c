@@ -200,8 +200,12 @@ int k10d_shooting_enter(uint16_t rem_shots, uint8_t buf_slots) {
     if (buf_slots == 0U) buf_slots = 13U;
     (void)k10d_shooting_update_rem(rem_shots, buf_slots);
 
-    /* 6. Finalize cmd 0x01 with field 14 = 1 (01 05 02 00 00 10 00) -> Top LCD + Viewfinder ON! */
-    cpucom_status_ctx_set_field(status_ctx, 14, 1U);
+    /* 6. Keep field 14 = 0 (01 05 02 00 00 00 00) in active shooting mode!
+     * Verified from Companion firmware (shutter_mirror_ops_1.c:153, ae_metering_ops_7.c:1031-1110,
+     * settings_ops_3.c:310-1265): 0x3c393 bit 4 (cmd 0x01 field 14) is the rear-LCD-overlay
+     * shutter-release inhibit flag. Clearing it keeps Top LCD + viewfinder + AF LIVE AND
+     * unlocks physical mechanical mirror/shutter release across P/Tv/Av/M/Sv/TAv/X/B modes! */
+    cpucom_status_ctx_set_field(status_ctx, 14, 0U);
     resubmit_status_ctx(status_ctx);
 
     g_shoot.shooting_active = 1U;

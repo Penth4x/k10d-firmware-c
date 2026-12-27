@@ -82,6 +82,10 @@ def run_job(args):
             hm = hdr.stat().st_mtime
             if hm > dep_mtime:
                 dep_mtime = hm
+    elif (REPO / "third_party/lvgl") in src.parents:
+        lv_conf = REPO / "custom/lv_conf.h"
+        if lv_conf.exists() and lv_conf.stat().st_mtime > dep_mtime:
+            dep_mtime = lv_conf.stat().st_mtime
     if dst.exists() and dst.stat().st_mtime >= dep_mtime:
         return (True, "")
     r = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True)

@@ -8,7 +8,7 @@ local T = {
   card      = 0x1B212C,
   card_alt  = 0x171C26,
   chrome_bg = 0x141923,
-  frost     = 0x080810, -- RGB565 0x0842 -> hardware 4-bit alpha 0xB over Layer A
+  frost     = 0x080810, -- RGB565 0x0842 -> hardware 4-bit alpha 0xA (even, non-blink) over Layer A
   key_trans = 0xFF00FF, -- RGB565 0xF81F -> hardware 4-bit alpha 0x0 (transparent)
 
   -- Borders
@@ -24,8 +24,8 @@ local T = {
   diag      = 0x38BDF8, -- Hardware Telemetry Cyan
 
   -- Selection & Semantic States
-  sel_bg    = 0xC97A10,
-  sel_bd    = 0xFFD27D,
+  sel_bg    = 0xE29A1A,
+  sel_bd    = 0xFFE299,
   sel_fg    = 0x0C0F14,
   text      = 0xF1F5F9,
   muted     = 0x8E9AAF,
@@ -128,18 +128,18 @@ function chrome.begin(bg)
   ui.set_bg(bg or T.bg)
 end
 
--- Unified 50px top header bar with crisp left accent rail + optional right badge
+-- Unified 54px top header bar with crisp left accent rail + optional right badge
 -- Returns badge label handle (if badge is non-empty) so in-place screens can update it.
 function chrome.header(title, badge, accent, badge_col, fixed_bw)
   local ac = accent or T.setup
-  ui.box(12, 10, 616, 50, T.chrome_bg, ac, 6, 2)
-  ui.box(14, 16, 5, 38, ac, ac, 2, 0)
-  ui.label(title, 28, 24, T.white, 20)
+  ui.box(12, 8, 616, 54, T.chrome_bg, ac, 6, 2)
+  ui.box(14, 14, 6, 42, ac, ac, 2, 0)
+  ui.label(title, 28, 21, T.white, 24)
   if badge and badge ~= '' then
-    local bw = fixed_bw or math.min(240, math.max(96, #badge * 9 + 18))
+    local bw = fixed_bw or math.min(256, math.max(108, #badge * 11 + 24))
     local bx = 620 - bw
-    ui.box(bx, 19, bw, 32, T.card, T.border_hi, 5, 1)
-    return ui.label(badge, bx + 10, 27, badge_col or T.value, 14)
+    ui.box(bx, 17, bw, 36, T.card, T.border_hi, 5, 1)
+    return ui.label(badge, bx + 10, 25, badge_col or T.value, 18)
   end
   return nil
 end
@@ -149,10 +149,12 @@ function chrome.body(accent)
   ui.box(12, 68, 616, 356, T.surface, accent or T.border, 6, 2)
 end
 
--- Unified 38px bottom key-legend bar
+-- Unified 42px bottom key-legend bar (18px high-contrast text for 2.5" TFT legibility)
 function chrome.footer(hint)
-  ui.box(12, 432, 616, 38, T.chrome_bg, T.border, 6, 1)
-  ui.label(hint, 24, 443, T.muted, 14)
+  ui.box(12, 430, 616, 42, T.chrome_bg, T.border, 6, 1)
+  local fsz = (#(hint or '') > 56) and 16 or 18
+  local fy = (fsz == 16) and 442 or 441
+  ui.label(hint, 22, fy, T.text, fsz)
 end
 
 -- Vertical page scrollbar on right edge of body frame
@@ -242,13 +244,13 @@ end
 cam.eval_battery = chrome.eval_battery
 cam.battery_status = chrome.battery_status
 
--- Unified battery meter widget (matches K10D stock 1..4 bars + AC indicator)
+-- Unified battery meter widget (matches K10D stock 1..4 bars + AC indicator, bold for 2.5" TFT)
 function chrome.battery_widget(x, y, lvl, kind)
   local lv = lvl or 0
   local kd = kind or 0
   if kd == 4 then
-    ui.box(x, y, 40, 18, T.bg, T.ok, 3, 1)
-    ui.label('AC', x + 9, y + 1, T.ok, 14)
+    ui.box(x, y, 48, 24, T.bg, T.ok, 4, 2)
+    ui.label('AC', x + 10, y + 3, T.ok, 18)
     return
   end
   local col, bars
@@ -263,9 +265,9 @@ function chrome.battery_widget(x, y, lvl, kind)
   else
     col, bars = T.value, 3
   end
-  ui.box(x, y, 36, 18, T.bg, col, 3, 1)
-  ui.box(x + 36, y + 5, 4, 8, col, col, 1, 0)
+  ui.box(x, y, 46, 24, T.bg, col, 4, 2)
+  ui.box(x + 46, y + 6, 5, 12, col, col, 1, 0)
   for i = 0, bars - 1 do
-    ui.box(x + 3 + i * 10, y + 3, 8, 12, col, col, 1, 0)
+    ui.box(x + 4 + i * 13, y + 4, 10, 16, col, col, 1, 0)
   end
 end

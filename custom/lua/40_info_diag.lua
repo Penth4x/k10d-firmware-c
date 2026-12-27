@@ -26,7 +26,7 @@ end
 
 local ae_locked = false
 
--- ---- Authentic Pentax K10D Shooting Status Screen ----
+-- ---- Authentic Pentax K10D Big-Typography 2.5" DSLR Shooting Status Screen ----
 local function draw_info()
   local tel = cam.telemetry()
   local ae  = cam.ae_info()
@@ -48,25 +48,36 @@ local function draw_info()
   local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local tv_txt = live_tv or tv_table[tv_i]
-  local f_txt = 'F ' .. f_str
-  local iso_txt = (iso_i == 1) and 'ISO AUTO' or (fn_items.right.vals[iso_i] or 'ISO 200')
+  local f_txt = 'F' .. f_str
+  local iso_raw = (iso_i == 1) and 'AUTO' or (fn_items.right.vals[iso_i] or '200')
+  local iso_txt = string.gsub(iso_raw, '^ISO%s+', '')
   local wb_tag = fn_items.left.vals[wb_i] or 'AWB'
   if wb_fine.ba ~= 0 or wb_fine.gm ~= 0 then
     wb_tag = wb_tag .. ' ' .. fmt_signed(wb_fine.ba) .. '/' .. fmt_signed(wb_fine.gm)
   end
-  local bias_tag = (bias_ev ~= 0) and (' (L' .. m42_cfg.fmt_ev(bias_ev) .. ')') or ''
-  local ev_txt = 'EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. bias_tag .. (ae_locked and ' [AE-L]' or '') .. '  WB: ' .. wb_tag
+  local bias_tag = (bias_ev ~= 0) and (' L' .. m42_cfg.fmt_ev(bias_ev)) or ''
+  local ev_txt = string.sub('EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. bias_tag .. (ae_locked and ' AE-L' or '') .. '  WB: ' .. wb_tag, 1, 30)
   local bar_v = 50 + eff_ev * 8
   if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end
   local af_locked = mf_locked or ((af.af_mask0 or 0) ~= 0)
-  local mf_txt = af_locked and 'SAFOX FOCUS LOCK [OK]' or ('AF-Pt: ' .. (tel.af_point or 'Center') .. '  |  MF Confirm')
+  local mf_txt = af_locked and 'AF LOCK [OK]' or ('AF: ' .. (tel.af_point or 'Center'))
   local drv_txt = fn_items.up.vals[drv_i] or 'Single'
-  local shot_txt = (last_shot_msg ~= '') and last_shot_msg or 'Front: F-Stop  |  Rear: EV  |  Half-Press: AF  |  Shutter: Shoot'
-  local shot_col = (last_shot_msg ~= '') and T.ok or T.muted
+
+  local sdi = cam.sd_info()
+  local adpt = m42_cfg.adapter()
+  local adpt_s = (adpt.short ~= '') and ('+' .. adpt.short) or ''
+  local lens_short = (((hs.lens_id or 0) == 0) and (string.match(lens.name, '^([^%s]+%s+[^%s]+)') or lens.fl) or string.format('K#%02X', hs.lens_id or 0)) .. adpt_s
+  local sd_brief = (sdi.total_kb > 0) and (fmt_kb(sdi.free_kb) .. (sdi.write_protected and ' LOCK' or '')) or 'No SD'
+  local shot_noun = (#shot_lines == 1) and ' shot' or ' shots'
+  local hw_summary = string.sub(lens_short .. '  |  SD ' .. sd_brief .. '  |  ' .. tostring(#shot_lines) .. shot_noun, 1, 48)
+  local has_toast = (last_shot_msg ~= '')
+  local shot_txt = has_toast and string.sub(last_shot_msg, 1, 48) or hw_summary
+  local shot_col = has_toast and T.ok or T.info
 
   if built_screen == 'info' and info_ui then
     if info_ui.mf ~= af_locked then
       ui.set_box(info_ui.exp_box, T.surface, af_locked and T.ok or T.border_hi, 2)
+      ui.set_box(info_ui.mf_box, af_locked and 0x103018 or T.card, af_locked and T.ok or T.border, af_locked and 2 or 1)
       ui.set_color(info_ui.mf_lbl, af_locked and T.ok or T.info)
       info_ui.mf = af_locked
     end
@@ -76,8 +87,9 @@ local function draw_info()
     if info_ui.ev ~= ev_txt then ui.set_text(info_ui.ev_lbl, ev_txt); info_ui.ev = ev_txt end
     if info_ui.bar_v ~= bar_v then ui.set_bar(info_ui.ev_bar, bar_v); info_ui.bar_v = bar_v end
     if info_ui.mf_txt ~= mf_txt then ui.set_text(info_ui.mf_lbl, mf_txt); info_ui.mf_txt = mf_txt end
-    if info_ui.drv ~= drv_txt then ui.set_text(info_ui.drv_lbl, drv_txt); info_ui.drv = drv_txt end
+    if info_ui.drv ~= drv_txt then ui.set_text(info_ui.drv_lbl, string.sub(drv_txt, 1, 11)); info_ui.drv = drv_txt end
     if info_ui.shot ~= shot_txt then
+      ui.set_box(info_ui.shot_box, T.surface, has_toast and T.ok or T.border, has_toast and 2 or 1)
       ui.set_text(info_ui.shot_lbl, shot_txt)
       ui.set_color(info_ui.shot_lbl, shot_col)
       info_ui.shot = shot_txt
@@ -87,38 +99,44 @@ local function draw_info()
   end
 
   chrome.begin()
-  local sdi = cam.sd_info()
   local est_rem = math.min(999, math.max(0, (sdi.free_kb or 0) // 250))
-  -- Unified top status bar with Mode badge, Battery icon, and Remaining shots!
-  ui.box(12, 10, 616, 50, T.chrome_bg, T.setup, 6, 2)
-  ui.box(14, 16, 5, 38, T.setup, T.setup, 2, 0)
+
+  -- Top status bar (56px tall, bold 28px camera/mode badges, high-contrast dark-on-gold mode pill!)
+  ui.box(12, 8, 616, 56, T.chrome_bg, T.setup, 6, 2)
+  ui.box(14, 14, 6, 44, T.setup, T.setup, 2, 0)
   local ih = cam.input_health and cam.input_health() or {}
   local low_batt = bs.is_low
-  local status_hdr = cam.model() .. '  ' .. (ih.safe_mode and 'SAFE' or (low_batt and 'LOW BATT' or tr('info')))
-  ui.label(status_hdr, 28, 24, ih.safe_mode and T.warn or (low_batt and T.danger or T.white), 20)
-  -- Mode dial pill
-  ui.box(286, 18, 66, 34, T.sel_bg, T.sel_bd, 6, 1)
-  ui.label(mode_str, 302, 26, T.white, 16)
-  -- Remaining shots + graphical battery + FW
-  ui.label(string.format('[%03d]', est_rem), 368, 26, T.info, 16)
-  chrome.battery_widget(438, 26, blvl, bkind)
-  ui.label('FW ' .. cam.fw_version(), 492, 27, T.value, 14)
+  local hdr_lbl = ih.safe_mode and 'SAFE' or (low_batt and 'LOW!' or 'K10D')
+  ui.label(hdr_lbl, 28, 20, ih.safe_mode and T.warn or (low_batt and T.danger or T.white), 28)
+  -- High-contrast Mode dial pill (dark text on bright Pentax gold)
+  ui.box(142, 15, 108, 42, 0xF5B731, T.white, 6, 2)
+  local mfsz = (#mode_str >= 4) and 24 or 28
+  local mx = 142 + math.max(8, (108 - #mode_str * ((mfsz == 28) and 18 or 14)) // 2)
+  local my = (mfsz == 28) and 21 or 23
+  ui.label(mode_str, mx, my, T.sel_fg, mfsz)
+  -- Remaining shots + bold graphical battery + FW
+  ui.label(string.format('[%03d]', est_rem), 268, 23, T.info, 24)
+  chrome.battery_widget(386, 24, blvl, bkind)
+  ui.label('FW ' .. cam.fw_version(), 492, 25, T.value, 20)
 
-  -- Left Card: Primary Exposure Triangle + Authentic -2..0..+2 Scale
-  local exp_bx = ui.box(12, 68, 356, 206, T.surface, af_locked and T.ok or T.border_hi, 6, 2)
-  ui.label('SHUTTER', 28, 78, T.muted, 14)
-  ui.label('APERTURE', 142, 78, T.muted, 14)
-  ui.label('ISO', 248, 78, T.muted, 14)
-  local tv_l  = ui.label(tv_txt, 28, 100, T.white, 20)
-  local f_l   = ui.label(f_txt, 142, 100, T.value, 20)
-  local iso_l = ui.label(iso_txt, 248, 100, T.info, 20)
-  local ev_l  = ui.label(ev_txt, 28, 142, T.text, 14)
-  local ev_b  = ui.bar(28, 168, 322, 18, bar_v, T.setup)
-  ui.label('-2      -1       0      +1      +2', 28, 194, T.muted, 14)
-  ui.box(28, 224, 322, 36, T.card, af_locked and T.ok or T.border, 5, 1)
-  local mf_l  = ui.label(mf_txt, 38, 234, af_locked and T.ok or T.info, 14)
+  -- Full-Width Hero Exposure Card (616x144, giant 36px Shutter / Aperture / ISO)
+  local exp_bx = ui.box(12, 70, 616, 144, T.surface, af_locked and T.ok or T.border_hi, 6, 2)
+  ui.label('SHUTTER',  30, 80, T.muted, 18)
+  ui.label('APERTURE', 244, 80, T.muted, 18)
+  ui.label('ISO',      446, 80, T.muted, 18)
+  local tv_l  = ui.label(tv_txt,  30, 104, T.white, 36)
+  local f_l   = ui.label(f_txt,   244, 104, T.value, 36)
+  local iso_l = ui.label(iso_txt, 446, 104, T.info,  36)
+  -- EV / WB + Exposure Meter Bar + AF Status Pill
+  local ev_l = ui.label(ev_txt, 30, 154, T.text, 20)
+  ui.label('-2', 30, 184, T.muted, 18)
+  local ev_b = ui.bar(64, 186, 294, 18, bar_v, T.setup)
+  ui.box(210, 182, 2, 26, T.white, T.white, 0, 0)
+  ui.label('+2', 366, 184, T.muted, 18)
+  local mf_bx = ui.box(418, 154, 196, 48, af_locked and 0x103018 or T.card, af_locked and T.ok or T.border, 6, af_locked and 2 or 1)
+  local mf_l  = ui.label(mf_txt, 430, 167, af_locked and T.ok or T.info, 20)
 
-  -- Right 2x3 Pentax Quick-Status Grid (Format, Drive, Flash, SR, Film LUT, USB)
+  -- Big 3x2 Pentax Quick-Status Grid (6 wide 198x72 tiles, 18px label + 24px value!)
   local ff = tabs[1].items[1].vals[get_item_idx(tabs[1].items[1])]
   local px = string.match(tabs[1].items[3].vals[get_item_idx(tabs[1].items[3])], '^(%S+)') or '10M'
   local fl_txt = fn_items.down.vals[fl_i] or 'Off'
@@ -128,46 +146,38 @@ local function draw_info()
   local ff_short = (ff == 'RAW+JPEG') and 'RAW+J' or ff
   local tiles = {
     { lbl = 'FORMAT', val = ff_short .. ' ' .. px, col = T.text },
-    { lbl = 'DRIVE',  val = drv_txt,         col = T.value, is_drv = true },
-    { lbl = 'FLASH',  val = fl_txt,          col = T.text },
+    { lbl = 'DRIVE',  val = drv_txt,               col = T.value, is_drv = true },
+    { lbl = 'FLASH',  val = fl_txt,                col = T.text },
     { lbl = 'SR',     val = (sr_on and 'ON ' or 'OFF ') .. lens.fl, col = sr_on and T.ok or T.muted },
     { lbl = 'RECIPE', val = recipes[recipe_idx].tag .. ' ' .. lab_desq[lab.desq_i], col = T.pro },
-    { lbl = 'USB',    val = usb_tag,         col = us.configured and T.ok or T.muted },
+    { lbl = 'USB',    val = usb_tag,               col = us.configured and T.ok or T.muted },
   }
   local drv_l = nil
   for idx, tl in ipairs(tiles) do
-    local col_i = (idx - 1) % 2
-    local row_i = (idx - 1) // 2
-    local tx = 378 + col_i * 127
-    local ty = 68 + row_i * 70
-    ui.box(tx, ty, 121, 64, T.surface, T.border, 6, 1)
-    ui.label(tl.lbl, tx + 10, ty + 8, T.muted, 14)
-    local vl = ui.label(string.sub(tl.val, 1, 12), tx + 10, ty + 32, tl.col, 14)
+    local col_i = (idx - 1) % 3
+    local row_i = (idx - 1) // 3
+    local tx = 12 + col_i * 209
+    local ty = 222 + row_i * 80
+    ui.box(tx, ty, 198, 72, T.surface, T.border, 6, 1)
+    ui.label(tl.lbl, tx + 12, ty + 8, T.muted, 18)
+    local vstr = string.sub(tl.val, 1, 11)
+    local vsz = (#vstr > 9) and 20 or 24
+    local vy = (vsz == 24) and (ty + 36) or (ty + 38)
+    local vl = ui.label(vstr, tx + 12, vy, tl.col, vsz)
     if tl.is_drv then drv_l = vl end
   end
 
-  -- Bottom Hardware Status Strip
-  ui.box(12, 282, 616, 142, T.surface, T.border, 6, 1)
-  local adpt = m42_cfg.adapter()
-  local adpt_s = (adpt.short ~= '') and (' + ' .. adpt.short) or ''
-  local lens_tag = (((hs.lens_id or 0) == 0) and lens.name or string.format('K-Mount Lens #%02X', hs.lens_id or 0)) .. adpt_s
-  ui.label(string.sub('Lens: ' .. lens_tag .. '  |  Meter: ' .. (tel.metering or 'Multi'), 1, 72), 26, 294, T.value, 14)
-  local sd_wp = sdi.write_protected and ' [LOCK]' or ''
-  local sd_str = (sdi.total_kb > 0) and (fmt_sd_pair(sdi.free_kb, sdi.total_kb) .. (sdi.label ~= '' and (' [' .. sdi.label .. ']') or '') .. sd_wp) or 'No SD Card'
-  ui.label('SD: ' .. sd_str .. '   |   Time: ' .. cam.rtc_now(), 26, 322, T.info, 14)
-  ui.label(string.format('Custom: EV=%s | ApRing=%s | Tone=%s | Photos=%d',
-    (cam.setting_get(0xb2) == 0) and '1/2' or '1/3',
-    (cam.setting_get(0xd2) == 1) and 'OK' or 'Off',
-    (cam.setting_get(0x55) == 0) and 'Bright' or 'Natural',
-    #shot_lines), 26, 350, T.text, 14)
-  local shot_l = ui.label(string.sub(shot_txt, 1, 74), 26, 386, shot_col, 14)
+  -- Clean Single-Line Hardware Telemetry / Capture Toast Strip (20px)
+  local shot_bx = ui.box(12, 382, 616, 42, T.surface, has_toast and T.ok or T.border, 6, has_toast and 2 or 1)
+  local shot_l = ui.label(shot_txt, 24, 392, shot_col, 20)
 
   local se = keymap_short('shoot_erase')
-  local ft = 'MENU:Menu | Fn:Quick | PLAY:View | RAW:Fmt | PRV:Prev' .. (se and (' | DEL:' .. se) or ' | G:0')
+  local ft = 'MENU | Fn:Quick | PLAY | RAW | PRV' .. (se and (' | DEL:' .. se) or '')
   chrome.footer(ft)
 
   info_ui = {
-    exp_box = exp_bx, tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
+    exp_box = exp_bx, mf_box = mf_bx, shot_box = shot_bx,
+    tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
     ev_bar = ev_b, mf_lbl = mf_l, drv_lbl = drv_l, shot_lbl = shot_l,
     mf = af_locked, tv = tv_txt, f = f_txt, iso = iso_txt, ev = ev_txt,
     bar_v = bar_v, mf_txt = mf_txt, drv = drv_txt, shot = shot_txt,

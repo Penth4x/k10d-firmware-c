@@ -1,7 +1,7 @@
 -- Pentax K10D Authentic 4-Tab Multi-Page Main Menu + Set-up/System Sub-Screens + M42 Lenses
 -- All screens share 05_theme.lua chrome, palette, scrollbar, and i18n strings.
 
-local MENU_PAGE_SIZE = 7
+local MENU_PAGE_SIZE = 5
 local menu_built_page = 0
 
 local tabs = {
@@ -560,7 +560,7 @@ local function draw_menu()
         local bd = sel and T.sel_bd or T.border
         ui.set_box(rw.box, bg, bd, sel and 2 or 1)
         ui.set_color(rw.nlbl, sel and T.sel_fg or T.text)
-        ui.set_color(rw.vlbl, sel and T.white or (it.action and T.info or T.value))
+        ui.set_color(rw.vlbl, sel and T.sel_fg or (it.action and T.info or T.value))
         rw.sel = sel
       end
       if rw.vtxt ~= vtxt then
@@ -573,26 +573,26 @@ local function draw_menu()
   end
 
   chrome.begin()
-  -- Top K10D 4-tab bar (unified 50px height at y=10!)
+  -- Top K10D 4-tab bar (unified 54px height at y=8, bold 20px tab labels!)
   for i, tb in ipairs(tabs) do
     local x = 12 + (i - 1) * 155
     local w = (i == 4) and 151 or 149
     local active = (i == tab_idx)
     local bg = active and tb.accent or T.chrome_bg
     local bd = active and T.white or T.border
-    ui.box(x, 10, w, 50, bg, bd, 6, active and 2 or 1)
+    ui.box(x, 8, w, 54, bg, bd, 6, active and 2 or 1)
     if not active then
-      ui.box(x + 2, 16, 4, 38, tb.accent, tb.accent, 2, 0)
+      ui.box(x + 2, 14, 5, 42, tb.accent, tb.accent, 2, 0)
     end
     local tlbl = tr(tb.key)
-    local tsz = (#tlbl > 9) and 14 or 16
-    local ty = (tsz == 14) and 28 or 26
-    ui.label(tlbl, x + (active and 10 or 12), ty, active and T.white or T.muted, tsz)
+    local tsz = (#tlbl > 8) and 18 or 20
+    local ty = (tsz == 18) and 25 or 23
+    ui.label(tlbl, x + (active and 10 or 13), ty, active and T.white or T.muted, tsz)
     if active and total_pages > 1 then
-      ui.label(string.format('%d/%d', page, total_pages), x + w - 34, 28, T.white, 14)
+      ui.label(string.format('%d/%d', page, total_pages), x + w - 34, 27, T.white, 16)
     end
   end
-  -- Main menu body panel + scrollbar
+  -- Main menu body panel + scrollbar (5 big legible 60px rows per page!)
   chrome.body(t.accent)
   chrome.scrollbar(page, total_pages, t.accent)
   menu_rows_ui = {}
@@ -600,15 +600,19 @@ local function draw_menu()
   for slot = 1, (last_i - first_i + 1) do
     local i = first_i + slot - 1
     local it = t.items[i]
-    local y = 78 + (slot - 1) * 48
+    local y = 78 + (slot - 1) * 68
     local sel = (i == row_idx)
     local bg = sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt)
     local bd = sel and T.sel_bd or T.border
-    local bx = ui.box(24, y, row_w, 42, bg, bd, 5, sel and 2 or 1)
-    local nl = ui.label(it.name, 38, y + 11, sel and T.sel_fg or T.text, 16)
+    local bx = ui.box(24, y, row_w, 60, bg, bd, 6, sel and 2 or 1)
+    local nsz = (#it.name > 18) and 20 or 24
+    local ny = (nsz == 24) and (y + 16) or (y + 19)
+    local nl = ui.label(it.name, 36, ny, sel and T.sel_fg or T.text, nsz)
     local val = it.vals[get_item_idx(it)] or '?'
     local vtxt = (sel and not it.action) and ('< ' .. val .. ' >') or val
-    local vl = ui.label(vtxt, 356, y + 11, sel and T.white or (it.action and T.info or T.value), 16)
+    local vsz = (#vtxt > 14) and 20 or 24
+    local vy = (vsz == 24) and (y + 16) or (y + 19)
+    local vl = ui.label(vtxt, 336, vy, sel and T.sel_fg or (it.action and T.info or T.value), vsz)
     menu_rows_ui[slot] = { box = bx, nlbl = nl, vlbl = vl, sel = sel, vtxt = vtxt }
   end
   local mr = keymap_short('menu_raw')
@@ -616,7 +620,7 @@ local function draw_menu()
   local mft = 'L/R:Tab U/D:Row OK:Set'
     .. (mr and (' | RAW:' .. mr) or '')
     .. (me and (' | DEL:' .. me) or '')
-    .. ' | AEL:Diag | G:Def'
+    .. ' | AEL:Diag'
   chrome.footer(mft)
   built_screen = 'menu'
   menu_built_tab = tab_idx

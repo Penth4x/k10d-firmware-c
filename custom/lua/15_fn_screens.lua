@@ -40,13 +40,13 @@ local wb_fine = { ba = 0, gm = 0 } -- Blue(-7)..Amber(+7), Magenta(-7)..Green(+7
 local wb_kelvin = { 'Auto', '5200K', '7500K', '6000K', '3200K', '4000K', '5500K', '5600K' }
 local flash_ev = 0 -- -2.0 .. +1.0 in 0.5 EV steps
 
--- ---- Authentic 4-Way Fn Compass ----
+-- ---- Authentic 4-Way Fn Compass (Big 2.5" TFT Cards) ----
 local function draw_fn()
   local layout = {
-    { key = 'up',    x = 176, y = 82,  w = 288, h = 94, tag = 'UP' },
-    { key = 'left',  x = 24,  y = 196, w = 282, h = 94, tag = 'LEFT' },
-    { key = 'right', x = 334, y = 196, w = 282, h = 94, tag = 'RIGHT' },
-    { key = 'down',  x = 176, y = 310, w = 288, h = 94, tag = 'DOWN' },
+    { key = 'up',    x = 152, y = 78,  w = 336, h = 104, tag = 'UP' },
+    { key = 'left',  x = 22,  y = 194, w = 292, h = 104, tag = 'LEFT' },
+    { key = 'right', x = 326, y = 194, w = 292, h = 104, tag = 'RIGHT' },
+    { key = 'down',  x = 152, y = 310, w = 336, h = 104, tag = 'DOWN' },
   }
   if built_screen == 'fn' then
     for _, b in ipairs(layout) do
@@ -58,7 +58,7 @@ local function draw_fn()
       if uiw.sel ~= sel then
         ui.set_box(uiw.box, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, sel and 3 or 1)
         ui.set_color(uiw.tlbl, sel and T.sel_fg or T.muted)
-        ui.set_color(uiw.vlbl, sel and T.white or T.value)
+        ui.set_color(uiw.vlbl, sel and T.sel_fg or T.value)
         uiw.sel = sel
       end
       if uiw.vtxt ~= vtxt then
@@ -70,20 +70,22 @@ local function draw_fn()
     return
   end
   chrome.begin()
-  chrome.header(cam.model() .. '  ' .. tr('fn'), 'OK: Sub-Screen', T.setup, T.value)
+  chrome.header(cam.model() .. '  ' .. tr('fn'), 'OK: Detail', T.setup, T.value)
   chrome.body(T.setup)
   fn_cards_ui = {}
   for _, b in ipairs(layout) do
     local it = fn_items[b.key]
     local sel = (fn_sel == b.key)
     local bx = ui.box(b.x, b.y, b.w, b.h, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
-    local tl = ui.label('[' .. b.tag .. ']  ' .. it.title, b.x + 14, b.y + 14, sel and T.sel_fg or T.muted, 14)
+    local tl = ui.label('[' .. b.tag .. ']  ' .. it.title, b.x + 16, b.y + 12, sel and T.sel_fg or T.muted, 18)
     local v = fn_item_display(b.key)
     local vtxt = sel and ('< ' .. v .. ' >') or v
-    local vl = ui.label(vtxt, b.x + 14, b.y + 46, sel and T.white or T.value, 20)
+    local vsz = (#vtxt > 12) and 24 or 28
+    local vy = (vsz == 28) and (b.y + 48) or (b.y + 52)
+    local vl = ui.label(vtxt, b.x + 16, vy, sel and T.sel_fg or T.value, vsz)
     fn_cards_ui[b.key] = { box = bx, tlbl = tl, vlbl = vl, sel = sel, vtxt = vtxt }
   end
-  chrome.footer('4-Way: Select  |  E-Dial: Quick Step  |  OK: Detailed Picker  |  Fn/MENU: Status')
+  chrome.footer('4-Way:Pick | Dial:Step | OK:Detail | MENU:Back')
   built_screen = 'fn'
   ui.render()
 end

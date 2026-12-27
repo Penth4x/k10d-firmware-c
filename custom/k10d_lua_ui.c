@@ -4098,19 +4098,26 @@ static int l_ui_box(lua_State *L) {
     return 1;
 }
 
+static const lv_font_t *k10d_pick_font(int32_t fsz) {
+    if (fsz >= 36) return &lv_font_montserrat_36;
+    if (fsz >= 28) return &lv_font_montserrat_28;
+    if (fsz >= 24) return &lv_font_montserrat_24;
+    if (fsz >= 20) return &lv_font_montserrat_20;
+    if (fsz >= 18) return &lv_font_montserrat_18;
+    return &lv_font_montserrat_16;
+}
+
 static int l_ui_label(lua_State *L) {
     const char *txt = luaL_checkstring(L, 1);
     int32_t x = (int32_t)luaL_checkinteger(L, 2);
     int32_t y = (int32_t)luaL_checkinteger(L, 3);
     uint32_t color = (uint32_t)luaL_optinteger(L, 4, 0xF0F0F0);
-    int32_t fsz = (int32_t)luaL_optinteger(L, 5, 16);
+    int32_t fsz = (int32_t)luaL_optinteger(L, 5, 20);
     lv_obj_t *lbl = lv_label_create(lv_screen_active());
     lv_label_set_text(lbl, txt);
     lv_obj_set_pos(lbl, x, y);
     lv_obj_set_style_text_color(lbl, lv_color_hex(color), 0);
-    if (fsz >= 20) lv_obj_set_style_text_font(lbl, &lv_font_montserrat_20, 0);
-    else if (fsz <= 14) lv_obj_set_style_text_font(lbl, &lv_font_montserrat_14, 0);
-    else lv_obj_set_style_text_font(lbl, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_font(lbl, k10d_pick_font(fsz), 0);
     lua_pushlightuserdata(L, lbl);
     return 1;
 }
@@ -4119,13 +4126,11 @@ static int l_ui_label_center(lua_State *L) {
     const char *txt = luaL_checkstring(L, 1);
     int32_t y = (int32_t)luaL_checkinteger(L, 2);
     uint32_t color = (uint32_t)luaL_optinteger(L, 3, 0xF0F0F0);
-    int32_t fsz = (int32_t)luaL_optinteger(L, 4, 16);
+    int32_t fsz = (int32_t)luaL_optinteger(L, 4, 20);
     lv_obj_t *lbl = lv_label_create(lv_screen_active());
     lv_label_set_text(lbl, txt);
     lv_obj_set_style_text_color(lbl, lv_color_hex(color), 0);
-    if (fsz >= 20) lv_obj_set_style_text_font(lbl, &lv_font_montserrat_20, 0);
-    else if (fsz <= 14) lv_obj_set_style_text_font(lbl, &lv_font_montserrat_14, 0);
-    else lv_obj_set_style_text_font(lbl, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_font(lbl, k10d_pick_font(fsz), 0);
     lv_obj_align(lbl, LV_ALIGN_TOP_MID, 0, y);
     lua_pushlightuserdata(L, lbl);
     return 1;

@@ -66,11 +66,14 @@
 #define LV_USE_OBJ_ID           0
 #define LV_USE_OBJ_PROPERTY     0
 
-/* Fonts: crisp, compact UI typography for 640x480 / 320x240 LCD */
-#define LV_FONT_MONTSERRAT_14   1
+/* Fonts: high-legibility DSLR typography for physical 2.5" 320x240-stripe TFT (640x480 FB) */
 #define LV_FONT_MONTSERRAT_16   1
+#define LV_FONT_MONTSERRAT_18   1
 #define LV_FONT_MONTSERRAT_20   1
-#define LV_FONT_DEFAULT         &lv_font_montserrat_16
+#define LV_FONT_MONTSERRAT_24   1
+#define LV_FONT_MONTSERRAT_28   1
+#define LV_FONT_MONTSERRAT_36   1
+#define LV_FONT_DEFAULT         &lv_font_montserrat_20
 
 /* Layout engines */
 #define LV_USE_FLEX             1
