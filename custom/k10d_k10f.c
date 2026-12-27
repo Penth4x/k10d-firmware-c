@@ -296,6 +296,108 @@ static inline void lut3d_eval(const uint8_t *lut, int R, int G, int B, int *oY, 
     *oCr = (w0 * p000[2] + wa * pa[2] + wb * pb[2] + w1 * p111[2] + 8) >> 4;
 }
 
+/* ---- Shared Pure-Integer Analog Film FX Helpers (Zero Duplication!) ---- */
+static void fx_apply_grain(uint8_t *py_base, uint32_t w, uint32_t h, uint16_t amt, uint16_t seed_id) {
+    if (amt == 0U) return;
+    int32_t a = clamp_i((int32_t)amt, 0, 80);
+    uint32_t s = 0x51a7c0deU ^ ((uint32_t)seed_id * 0x9e3779b9U);
+    if (s == 0U) s = 0x73a1b9d5U;
+    for (uint32_t y = 0U; y < h; y++) {
+        if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        uint8_t *py = py_base + y * w;
+        for (uint32_t x = 0U; x < w; x++) {
+            s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+            int32_t n0 = (int32_t)((s & 0x3fU) + ((s >> 8) & 0x3fU) + ((s >> 16) & 0x3fU)) - 95;
+            int32_t yv = py[x];
+            int32_t env = (yv * (272 - yv)) >> 7;
+            if (env > 144) env = 144;
+            py[x] = (uint8_t)clamp_i(yv + ((n0 * a * env) >> 13), 0, 255);
+        }
+    }
+}
+
+static void fx_apply_vignette(uint8_t *py_base, uint32_t w, uint32_t h, uint16_t amt) {
+    if (amt == 0U) return;
+    int32_t a = clamp_i((int32_t)amt, 0, 220);
+    int32_t cx = (int32_t)(w >> 1), cy = (int32_t)(h >> 1);
+    uint32_t r2_max = (uint32_t)(((cx >> 2) * (cx >> 2)) + ((cy >> 2) * (cy >> 2)));
+    if (r2_max == 0U) r2_max = 1U;
+    /* Precompute fixed-point reciprocal ONCE (eliminates 10M software divides on FR60!) */
+    uint32_t inv_r2 = (1U << 24) / r2_max;
+    for (uint32_t y = 0U; y < h; y++) {
+        if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        int32_t dy = ((int32_t)y - cy) >> 2;
+        uint32_t dy2 = (uint32_t)(dy * dy);
+        uint8_t *py = py_base + y * w;
+        for (uint32_t x = 0U; x < w; x++) {
+            int32_t dx = ((int32_t)x - cx) >> 2;
+            uint32_t rn2 = (((uint32_t)(dx * dx) + dy2) * inv_r2) >> 16;
+            if (rn2 > 256U) rn2 = 256U;
+            uint32_t fall = (rn2 * rn2) >> 8;
+            int32_t gain = 256 - (int32_t)((fall * (uint32_t)a) >> 8);
+            if (gain < 32) gain = 32;
+            py[x] = (uint8_t)(((int32_t)py[x] * gain + 128) >> 8);
+        }
+    }
+}
+
+static void fx_apply_quartz_date(uint8_t *py_base, uint8_t *pcb_base, uint8_t *pcr_base,
+                                 uint32_t w, uint32_t h, int is_420, uint32_t ymd) {
+    if (ymd == 0U || w < 160U || h < 80U) return;
+    static const uint8_t font[12][7] = {
+        {0x0E,0x11,0x11,0x11,0x11,0x11,0x0E}, {0x04,0x0C,0x04,0x04,0x04,0x04,0x0E},
+        {0x0E,0x11,0x01,0x06,0x08,0x10,0x1F}, {0x0E,0x11,0x01,0x06,0x01,0x11,0x0E},
+        {0x02,0x06,0x0A,0x12,0x1F,0x02,0x02}, {0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E},
+        {0x06,0x08,0x10,0x1E,0x11,0x11,0x0E}, {0x1F,0x01,0x02,0x04,0x08,0x08,0x08},
+        {0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E}, {0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C},
+        {0x06,0x06,0x04,0x00,0x00,0x00,0x00}, {0x00,0x00,0x00,0x00,0x00,0x00,0x00},
+    };
+    uint32_t cw = w >> 1;
+    uint32_t yy = (ymd / 10000U) % 100U;
+    uint32_t mm = (ymd / 100U) % 100U; if (mm < 1U || mm > 12U) mm = 12U;
+    uint32_t dd = ymd % 100U;          if (dd < 1U || dd > 31U) dd = 27U;
+    uint8_t msg[9] = { 10, (uint8_t)(yy / 10U), (uint8_t)(yy % 10U), 11,
+                       (uint8_t)(mm / 10U), (uint8_t)(mm % 10U), 11,
+                       (uint8_t)(dd / 10U), (uint8_t)(dd % 10U) };
+    uint32_t scale = w / 260U; if (scale < 2U) scale = 2U; if (scale > 10U) scale = 10U;
+    uint32_t x0 = w - 54U * scale - scale * 8U;
+    uint32_t y0 = h - 7U * scale - scale * 8U;
+    for (int pass = 0; pass < 2; pass++) {
+        int rad = (pass == 0) ? (int)scale : 0;
+        for (uint32_t ci = 0U; ci < 9U; ci++) {
+            const uint8_t *g = font[msg[ci]];
+            for (uint32_t gy = 0U; gy < 7U; gy++) {
+                uint8_t bits = g[gy];
+                for (uint32_t gx = 0U; gx < 5U; gx++) {
+                    if (!(bits & (1U << (4U - gx)))) continue;
+                    int px0 = (int)(x0 + (ci * 6U + gx) * scale) - rad;
+                    int py0 = (int)(y0 + gy * scale) - rad;
+                    int px1 = px0 + (int)scale + 2 * rad;
+                    int py1 = py0 + (int)scale + 2 * rad;
+                    for (int py = py0; py < py1; py++) {
+                        if (py < 0 || py >= (int)h) continue;
+                        uint32_t cy = is_420 ? ((uint32_t)py >> 1) : (uint32_t)py;
+                        for (int px = px0; px < px1; px++) {
+                            if (px < 0 || px >= (int)w) continue;
+                            uint32_t idx  = (uint32_t)py * w + (uint32_t)px;
+                            uint32_t cidx = cy * cw + ((uint32_t)px >> 1);
+                            if (pass == 0) {
+                                py_base[idx]   = (uint8_t)clamp_i(py_base[idx] + 42, 0, 255);
+                                pcr_base[cidx] = (uint8_t)clamp_i(pcr_base[cidx] + 48, 0, 255);
+                                pcb_base[cidx] = (uint8_t)clamp_i(pcb_base[cidx] - 34, 0, 255);
+                            } else {
+                                py_base[idx]   = (uint8_t)clamp_i((py_base[idx] * 40 + 210 * 216) >> 8, 0, 255);
+                                pcr_base[cidx] = (uint8_t)clamp_i((pcr_base[cidx] * 40 + 232 * 216) >> 8, 0, 255);
+                                pcb_base[cidx] = (uint8_t)clamp_i((pcb_base[cidx] * 40 + 42 * 216) >> 8, 0, 255);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t *pcr_base,
                                     uint32_t w, uint32_t h, int is_420, uint32_t rtc_ymd) {
     uint32_t cw = w >> 1;
@@ -393,101 +495,37 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
                 }
             }
         } else if (op == K10F_OP_GRAIN && p0 > 0U) {
-            int32_t a = clamp_i((int32_t)p0, 0, 80);
-            uint32_t s = 0x51a7c0deU ^ ((uint32_t)p2 * 0x9e3779b9U);
-            if (s == 0U) s = 0x73a1b9d5U;
-            for (uint32_t y = 0U; y < h; y++) {
-                if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                uint8_t *py = py_base + y * w;
-                for (uint32_t x = 0U; x < w; x++) {
-                    s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-                    int32_t n0 = (int32_t)((s & 0x3fU) + ((s >> 8) & 0x3fU) + ((s >> 16) & 0x3fU)) - 95;
-                    int32_t yv = py[x];
-                    int32_t env = (yv * (272 - yv)) >> 7;
-                    if (env > 144) env = 144;
-                    py[x] = (uint8_t)clamp_i(yv + ((n0 * a * env) >> 13), 0, 255);
-                }
-            }
+            fx_apply_grain(py_base, w, h, p0, p2);
         } else if (op == K10F_OP_VIGNETTE && p0 > 0U) {
-            int32_t a = clamp_i((int32_t)p0, 0, 220);
-            int32_t cx = (int32_t)(w >> 1), cy = (int32_t)(h >> 1);
-            uint32_t r2_max = (uint32_t)(((cx >> 2) * (cx >> 2)) + ((cy >> 2) * (cy >> 2)));
-            if (r2_max == 0U) r2_max = 1U;
-            /* Precompute fixed-point reciprocal ONCE (eliminates 10M software divides on FR60!) */
-            uint32_t inv_r2 = (1U << 24) / r2_max;
-            for (uint32_t y = 0U; y < h; y++) {
-                if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                int32_t dy = ((int32_t)y - cy) >> 2;
-                uint32_t dy2 = (uint32_t)(dy * dy);
-                uint8_t *py = py_base + y * w;
-                for (uint32_t x = 0U; x < w; x++) {
-                    int32_t dx = ((int32_t)x - cx) >> 2;
-                    uint32_t rn2 = (((uint32_t)(dx * dx) + dy2) * inv_r2) >> 16;
-                    if (rn2 > 256U) rn2 = 256U;
-                    uint32_t fall = (rn2 * rn2) >> 8;
-                    int32_t gain = 256 - (int32_t)((fall * (uint32_t)a) >> 8);
-                    if (gain < 32) gain = 32;
-                    py[x] = (uint8_t)(((int32_t)py[x] * gain + 128) >> 8);
-                }
-            }
+            fx_apply_vignette(py_base, w, h, p0);
         } else if (op == K10F_OP_MONO_LOCK) {
             memset(pcb_base, 128, (size_t)cw * ch);
             memset(pcr_base, 128, (size_t)cw * ch);
-        } else if (op == K10F_OP_QUARTZ_DATE && w >= 160U && h >= 80U) {
-            static const uint8_t font[12][7] = {
-                {0x0E,0x11,0x11,0x11,0x11,0x11,0x0E}, {0x04,0x0C,0x04,0x04,0x04,0x04,0x0E},
-                {0x0E,0x11,0x01,0x06,0x08,0x10,0x1F}, {0x0E,0x11,0x01,0x06,0x01,0x11,0x0E},
-                {0x02,0x06,0x0A,0x12,0x1F,0x02,0x02}, {0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E},
-                {0x06,0x08,0x10,0x1E,0x11,0x11,0x0E}, {0x1F,0x01,0x02,0x04,0x08,0x08,0x08},
-                {0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E}, {0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C},
-                {0x06,0x06,0x04,0x00,0x00,0x00,0x00}, {0x00,0x00,0x00,0x00,0x00,0x00,0x00},
-            };
+        } else if (op == K10F_OP_QUARTZ_DATE) {
             uint32_t ymd = rtc_ymd ? rtc_ymd : (poff ? poff : 261227U);
-            uint32_t yy = (ymd / 10000U) % 100U;
-            uint32_t mm = (ymd / 100U) % 100U; if (mm < 1U || mm > 12U) mm = 12U;
-            uint32_t dd = ymd % 100U;          if (dd < 1U || dd > 31U) dd = 27U;
-            uint8_t msg[9] = { 10, (uint8_t)(yy / 10U), (uint8_t)(yy % 10U), 11,
-                               (uint8_t)(mm / 10U), (uint8_t)(mm % 10U), 11,
-                               (uint8_t)(dd / 10U), (uint8_t)(dd % 10U) };
-            uint32_t scale = w / 260U; if (scale < 2U) scale = 2U; if (scale > 10U) scale = 10U;
-            uint32_t x0 = w - 54U * scale - scale * 8U;
-            uint32_t y0 = h - 7U * scale - scale * 8U;
-            for (int pass = 0; pass < 2; pass++) {
-                int rad = (pass == 0) ? (int)scale : 0;
-                for (uint32_t ci = 0U; ci < 9U; ci++) {
-                    const uint8_t *g = font[msg[ci]];
-                    for (uint32_t gy = 0U; gy < 7U; gy++) {
-                        uint8_t bits = g[gy];
-                        for (uint32_t gx = 0U; gx < 5U; gx++) {
-                            if (!(bits & (1U << (4U - gx)))) continue;
-                            int px0 = (int)(x0 + (ci * 6U + gx) * scale) - rad;
-                            int py0 = (int)(y0 + gy * scale) - rad;
-                            int px1 = px0 + (int)scale + 2 * rad;
-                            int py1 = py0 + (int)scale + 2 * rad;
-                            for (int py = py0; py < py1; py++) {
-                                if (py < 0 || py >= (int)h) continue;
-                                uint32_t cy = is_420 ? ((uint32_t)py >> 1) : (uint32_t)py;
-                                for (int px = px0; px < px1; px++) {
-                                    if (px < 0 || px >= (int)w) continue;
-                                    uint32_t idx  = (uint32_t)py * w + (uint32_t)px;
-                                    uint32_t cidx = cy * cw + ((uint32_t)px >> 1);
-                                    if (pass == 0) {
-                                        py_base[idx]   = (uint8_t)clamp_i(py_base[idx] + 42, 0, 255);
-                                        pcr_base[cidx] = (uint8_t)clamp_i(pcr_base[cidx] + 48, 0, 255);
-                                        pcb_base[cidx] = (uint8_t)clamp_i(pcb_base[cidx] - 34, 0, 255);
-                                    } else {
-                                        py_base[idx]   = (uint8_t)clamp_i((py_base[idx] * 40 + 210 * 216) >> 8, 0, 255);
-                                        pcr_base[cidx] = (uint8_t)clamp_i((pcr_base[cidx] * 40 + 232 * 216) >> 8, 0, 255);
-                                        pcb_base[cidx] = (uint8_t)clamp_i((pcb_base[cidx] * 40 + 42 * 216) >> 8, 0, 255);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            fx_apply_quartz_date(py_base, pcb_base, pcr_base, w, h, is_420, ymd);
         }
     }
+}
+
+int k10d_k10f_apply_fx_layer_a(uint16_t grain_amt, uint16_t vig_amt, uint32_t date_ymd) {
+    uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    if (!py) return 0;
+    if (grain_amt > 0U) fx_apply_grain(py, 640U, 480U, grain_amt, 7U);
+    if (vig_amt > 0U)   fx_apply_vignette(py, 640U, 480U, vig_amt);
+    if (date_ymd > 0U)  fx_apply_quartz_date(py, py + K10D_FB_CB_OFF, py + K10D_FB_CR_OFF, 640U, 480U, 1, date_ymd);
+    k10d_layer_a_snapshot_orig();
+    return 1;
+}
+
+int k10d_k10f_apply_fx_capture(uint16_t grain_amt, uint16_t vig_amt, uint32_t date_ymd) {
+    uint8_t *py = NULL, *pcb = NULL, *pcr = NULL;
+    uint16_t w = 0U, h = 0U;
+    if (!k10d_prime_get_ycbcr_planes(&py, &pcb, &pcr, &w, &h)) return 0;
+    if (grain_amt > 0U) fx_apply_grain(py, w, h, grain_amt, 7U);
+    if (vig_amt > 0U)   fx_apply_vignette(py, w, h, vig_amt);
+    if (date_ymd > 0U)  fx_apply_quartz_date(py, pcb, pcr, w, h, 0, date_ymd);
+    return 1;
 }
 
 int k10d_k10f_run_post_ops(uint32_t rtc_ymd) {
@@ -508,28 +546,35 @@ int k10d_k10f_apply_post_layer_a(uint32_t rtc_ymd) {
     return 1;
 }
 
-/* ---- Slice #24: On-Camera K10F v3 (.K10) Recipe Serializer ---- */
+/* ---- Slice #24/#25: On-Camera K10F v3 (.K10) Recipe Serializer (incl. Grain/Vig/Date!) ---- */
 uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,
                                 uint16_t wb_r, uint16_t wb_b,
-                                int inherit_loaded_ops, int force_mono) {
+                                int inherit_loaded_ops, int force_mono,
+                                uint16_t extra_grain, uint16_t extra_vig, int extra_date) {
     if (!out || cap < 64U + K10F_B2Y_BLOCK + 128U) return 0U;
 
     uint32_t op_count = 2U; /* YNR + EE */
     uint32_t pay_total = 0U;
     int has_loaded = (inherit_loaded_ops && g_k10f_info.loaded && g_k10f_buf != NULL);
-    int has_mono_op = 0;
+    int has_mono_op = 0, has_grain_op = 0, has_vig_op = 0, has_date_op = 0;
 
     if (has_loaded) {
         for (uint32_t i = 0U; i < g_k10f_info.op_count; i++) {
             const uint8_t *e = g_k10f_buf + g_k10f_info.ops_off + i * 16U;
             uint8_t op = e[0];
             if (op == K10F_OP_YNR || op == K10F_OP_EE) continue;
-            if (op == K10F_OP_MONO_LOCK) has_mono_op = 1;
+            if (op == K10F_OP_MONO_LOCK)   has_mono_op = 1;
+            if (op == K10F_OP_GRAIN)       has_grain_op = 1;
+            if (op == K10F_OP_VIGNETTE)    has_vig_op = 1;
+            if (op == K10F_OP_QUARTZ_DATE) has_date_op = 1;
             op_count++;
             pay_total += rd_be32(e + 12U);
         }
     }
-    if (force_mono && !has_mono_op) op_count++;
+    if (force_mono && !has_mono_op)   op_count++;
+    if (extra_grain > 0U && !has_grain_op) op_count++;
+    if (extra_vig > 0U && !has_vig_op)     op_count++;
+    if (extra_date && !has_date_op)        op_count++;
     if (op_count > 64U) return 0U;
 
     uint32_t b2y_off = 64U;
@@ -638,6 +683,8 @@ uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,
             uint8_t op = se[0];
             if (op == K10F_OP_YNR || op == K10F_OP_EE) continue;
             memcpy(oe, se, 16U);
+            if (op == K10F_OP_GRAIN && extra_grain > 0U) wr_be16(oe + 2U, extra_grain);
+            if (op == K10F_OP_VIGNETTE && extra_vig > 0U) wr_be16(oe + 2U, extra_vig);
             uint32_t spoff = rd_be32(se + 8U);
             uint32_t splen = rd_be32(se + 12U);
             if (splen > 0U) {
@@ -652,6 +699,24 @@ uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,
     if (force_mono && !has_mono_op) {
         memset(oe, 0, 16U);
         oe[0] = K10F_OP_MONO_LOCK;
+        oe += 16U;
+    }
+    if (extra_grain > 0U && !has_grain_op) {
+        memset(oe, 0, 16U);
+        oe[0] = K10F_OP_GRAIN;
+        wr_be16(oe + 2U, extra_grain);
+        wr_be16(oe + 6U, 7U);
+        oe += 16U;
+    }
+    if (extra_vig > 0U && !has_vig_op) {
+        memset(oe, 0, 16U);
+        oe[0] = K10F_OP_VIGNETTE;
+        wr_be16(oe + 2U, extra_vig);
+        oe += 16U;
+    }
+    if (extra_date && !has_date_op) {
+        memset(oe, 0, 16U);
+        oe[0] = K10F_OP_QUARTZ_DATE;
         oe += 16U;
     }
 

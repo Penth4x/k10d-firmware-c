@@ -812,7 +812,7 @@ end
 local rdev = {
   row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1,
   ev = 0, contrast = 5, shadows = 3, highlights = 4, black_pt = 0,
-  vibrance = 5, clarity = 2, split_i = 1, dct_i = 1,
+  vibrance = 5, clarity = 2, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1,
   preview_only = false, raw_loaded = false, src_is_ram = false,
   src_name = '', src_path = '', src_meta = nil, scene = nil, hist = nil, msg = '',
   split_presets = {
@@ -822,6 +822,8 @@ local rdev = {
     { name = 'Cool Cinema', sh = -5, hi = -2 },
     { name = 'Sepia Glow',  sh =  6, hi =  7 },
   },
+  grain_presets = { { 'Off', 0 }, { 'Fine', 14 }, { 'Medium', 28 }, { 'Heavy', 46 } },
+  vig_presets   = { { 'Off', 0 }, { 'Subtle', 48 }, { 'Medium', 88 }, { 'Strong', 136 } },
   dct_names = { 'Off', 'Crisp Micro+', 'Fine NR', 'Pushed HP5 NR' },
 }
 
@@ -873,6 +875,12 @@ function rdev.preview()
       if ok then rdev.hist = h end
     end
   end
+  local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
+  local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
+  local d_ymd = rdev.date_on and recipes.rtc_ymd() or 0
+  if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_layer_a then
+    cam.k10f_apply_fx_layer_a(g_amt, v_amt, d_ymd)
+  end
   if rdev.split_cmp and cam.lab_split_before then
     cam.lab_split_before(320)
   end
@@ -902,6 +910,9 @@ function rdev.open(entry)
   rdev.row = 1
   rdev.desq_i = lab.desq_i or 1
   rdev.rec_i = recipe_idx or 1
+  rdev.grain_i = 1
+  rdev.vig_i = 1
+  rdev.date_on = false
   rdev.preview_only = false
   rdev.split_cmp = false
   rdev.raw_loaded = false
@@ -974,6 +985,12 @@ local function run_raw_develop()
   elseif rdev.dct_i > 1 and cam.lab_run_dct then
     cam.lab_run_dct(rdev.dct_i - 1)
   end
+  local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
+  local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
+  local d_ymd = rdev.date_on and recipes.rtc_ymd() or 0
+  if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_capture then
+    cam.k10f_apply_fx_capture(g_amt, v_amt, d_ymd)
+  end
   if desq_idx > 0 then
     ok, _, err = cam.prime_desqueeze(desq_idx)
     if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'Desq ERR: ' .. tostring(err); return false end
@@ -1026,7 +1043,9 @@ function rdev.save_k10()
   local wb_r = (rdev.scene and rdev.scene.awb_r) or 0x01b8
   local wb_b = (rdev.scene and rdev.scene.awb_b) or 0x018c
   local force_mono = (rr.tag == 'B&W')
-  local ok, nb = cam.k10f_save(path, disp_name, wb_r, wb_b, use_k10, force_mono)
+  local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
+  local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
+  local ok, nb = cam.k10f_save(path, disp_name, wb_r, wb_b, use_k10, force_mono, g_amt, v_amt, rdev.date_on)
   apply_recipe_hw()
   if not ok then
     rdev.msg = 'Save .K10 ERR: ' .. tostring(nb)
@@ -1037,6 +1056,9 @@ function rdev.save_k10()
     if recipes[i].k10_path and string.upper(recipes[i].k10_path) == string.upper(path) then
       rdev.rec_i = i
       recipe_idx = i
+      rdev.grain_i = 1
+      rdev.vig_i = 1
+      rdev.date_on = false
       recipes.save_state()
       break
     end
@@ -1232,6 +1254,9 @@ local function draw_raw_dev()
     { lbl = 'Vibrance (MCAS)', val = string.format('%+d', rdev.vibrance) },
     { lbl = 'Clarity (5x5 EE)',val = string.format('%+d', rdev.clarity) },
     { lbl = 'Split Tone',      val = sp.name },
+    { lbl = 'Film Grain',      val = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[1] },
+    { lbl = 'Radial Vignette', val = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[1] },
+    { lbl = '90s Quartz Date', val = rdev.date_on and "ON ('YY MM DD)" or 'Off' },
     { lbl = '0x400A DCT',      val = rdev.dct_names[rdev.dct_i] or 'Off' },
     { lbl = 'Export Size',     val = (sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***') },
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },

@@ -838,8 +838,8 @@ function on_input(ev)
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
     if ev.raw  then rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
     if ev.green then rdev.auto(); on_draw(); return end
-    if ev.down then rdev.row = (rdev.row % 14) + 1; on_draw(); return end
-    if ev.up   then rdev.row = ((rdev.row - 2) % 14) + 1; on_draw(); return end
+    if ev.down then rdev.row = (rdev.row % 17) + 1; on_draw(); return end
+    if ev.up   then rdev.row = ((rdev.row - 2) % 17) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       local dirty_prev = true
@@ -853,8 +853,11 @@ function on_input(ev)
       elseif rdev.row == 8 then rdev.vibrance = math.max(-10, math.min(15, rdev.vibrance + d))
       elseif rdev.row == 9 then rdev.clarity = math.max(-5, math.min(10, rdev.clarity + d))
       elseif rdev.row == 10 then rdev.split_i = ((rdev.split_i - 1 + d) % #rdev.split_presets) + 1
-      elseif rdev.row == 11 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1; dirty_prev = false
-      elseif rdev.row == 12 then
+      elseif rdev.row == 11 then rdev.grain_i = ((rdev.grain_i - 1 + d) % #rdev.grain_presets) + 1
+      elseif rdev.row == 12 then rdev.vig_i = ((rdev.vig_i - 1 + d) % #rdev.vig_presets) + 1
+      elseif rdev.row == 13 then rdev.date_on = not rdev.date_on
+      elseif rdev.row == 14 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1; dirty_prev = false
+      elseif rdev.row == 15 then
         if ev.front_dial and ev.front_dial ~= 0 then rdev.q_i = ((rdev.q_i - 1 + d) % 3) + 1
         else rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1 end
         dirty_prev = false
@@ -866,7 +869,7 @@ function on_input(ev)
       on_draw(); return
     end
     if ev.ok then
-      if rdev.row == 14 then rdev.save_k10() else run_raw_develop() end
+      if rdev.row == 17 then rdev.save_k10() else run_raw_develop() end
       on_draw(); return
     end
     return

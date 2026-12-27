@@ -1965,6 +1965,22 @@ static int l_cam_k10f_preview_layer_a(lua_State *L) {
     return 1;
 }
 
+static int l_cam_k10f_apply_fx_layer_a(lua_State *L) {
+    uint16_t grain = (uint16_t)luaL_optinteger(L, 1, 0);
+    uint16_t vig   = (uint16_t)luaL_optinteger(L, 2, 0);
+    uint32_t ymd   = (uint32_t)luaL_optinteger(L, 3, 0);
+    lua_pushboolean(L, k10d_k10f_apply_fx_layer_a(grain, vig, ymd) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_k10f_apply_fx_capture(lua_State *L) {
+    uint16_t grain = (uint16_t)luaL_optinteger(L, 1, 0);
+    uint16_t vig   = (uint16_t)luaL_optinteger(L, 2, 0);
+    uint32_t ymd   = (uint32_t)luaL_optinteger(L, 3, 0);
+    lua_pushboolean(L, k10d_k10f_apply_fx_capture(grain, vig, ymd) ? 1 : 0);
+    return 1;
+}
+
 static int l_cam_k10f_save(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
     const char *name = luaL_optstring(L, 2, "My Custom Look");
@@ -1972,6 +1988,9 @@ static int l_cam_k10f_save(lua_State *L) {
     uint16_t wb_b    = (uint16_t)luaL_optinteger(L, 4, 0);
     int inherit_ops  = lua_toboolean(L, 5);
     int force_mono   = lua_toboolean(L, 6);
+    uint16_t grain   = (uint16_t)luaL_optinteger(L, 7, 0);
+    uint16_t vig     = (uint16_t)luaL_optinteger(L, 8, 0);
+    int date_on      = lua_toboolean(L, 9);
 
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SD unavailable"); return 2; }
@@ -1986,7 +2005,7 @@ static int l_cam_k10f_save(lua_State *L) {
         lua_pushboolean(L, 0); lua_pushstring(L, "Media buffer unavailable"); return 2;
     }
 
-    uint32_t nbytes = k10d_k10f_serialize_hw(tmp, cap, name, wb_r, wb_b, inherit_ops, force_mono);
+    uint32_t nbytes = k10d_k10f_serialize_hw(tmp, cap, name, wb_r, wb_b, inherit_ops, force_mono, grain, vig, date_on);
     if (nbytes < 64U) {
         lua_pushboolean(L, 0); lua_pushstring(L, "K10F serialize failed"); return 2;
     }
@@ -4709,6 +4728,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"k10f_run_post",     l_cam_k10f_run_post},
     {"k10f_preview_raw",  l_cam_k10f_preview_raw},
     {"k10f_preview_layer_a", l_cam_k10f_preview_layer_a},
+    {"k10f_apply_fx_layer_a", l_cam_k10f_apply_fx_layer_a},
+    {"k10f_apply_fx_capture", l_cam_k10f_apply_fx_capture},
     {"k10f_save",         l_cam_k10f_save},
     {"lab_zebra_overlay", l_cam_lab_zebra_overlay},
     {"lab_raw_loupe",     l_cam_lab_raw_loupe},
