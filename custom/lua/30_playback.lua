@@ -810,6 +810,7 @@ local pfilt = {
     { name = 'Cool Cyanotype',     tag = 'CYAN',  desc = 'Deep blueprint cobalt/cyan tonal shift',    ccm = {0x0c8,0x008,0x010, 0x000,0x104,0x014, 0x000,0x018,0x128} },
     { name = 'High-Contrast Vivid',tag = 'VIVID', desc = 'Punchy slide-film saturation boost',        ccm = {0x128,0x000,0x000, 0x000,0x11c,0x000, 0x000,0x000,0x124} },
     { name = 'Soft Pastel',        tag = 'SOFT',  desc = 'Gentle low-contrast muted film palette',    ccm = {0x0dc,0x016,0x00e, 0x014,0x0dc,0x010, 0x012,0x014,0x0da} },
+    { name = 'Gallery Matte + EXIF',tag = 'FRAME',gallery = true, desc = 'Museum white border + EXIF print', ccm = {0x100,0,0, 0,0x100,0, 0,0,0x100} },
   }
 }
 
@@ -819,17 +820,62 @@ local function apply_play_filter()
     return false
   end
   local entry = shot_lines[shot_sel] or shot_lines[1]
-  if entry.kind == 'jpg' or entry.kind == 'dng' or entry.kind == 'pef' then
-    local ok = cam.load_jpeg_layer_a(entry.path)
-    if not ok then pfilt.msg = 'Decode failed: ' .. entry.name; return false end
+  local loaded = false
+  if entry.kind == 'jpg' then
+    loaded = cam.load_jpeg_layer_a(entry.path) and true or false
+  elseif entry.kind == 'dng' or entry.kind == 'pef' then
+    loaded = cam.load_jpeg_layer_a(entry.path) and true or false
+    if not loaded and cam.prime_load_raw and cam.lab_analyze_raw and cam.lab_preview_raw then
+      local rok = (cam.raw_ring_has and cam.raw_ring_has(entry.path) and cam.raw_ring_load(entry.path)) or cam.prime_load_raw(entry.path)
+      if rok then
+        local sc = cam.lab_analyze_raw() or {}
+        loaded = cam.lab_preview_raw({
+          ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
+          contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
+          highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
+          clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
+        }) and true or false
+      end
+    end
   elseif entry.kind == 'bmp' then
-    local ok = cam.load_bmp_layer_a(entry.path)
-    if not ok then pfilt.msg = 'BMP load failed: ' .. entry.name; return false end
+    loaded = cam.load_bmp_layer_a(entry.path) and true or false
   else
-    pfilt.msg = 'Select a JPEG/BMP photo for Digital Filter'
+    pfilt.msg = 'Select a JPEG/RAW/BMP photo for Digital Filter'
     return false
   end
+  if not loaded then pfilt.msg = 'Decode failed: ' .. entry.name; return false end
   local f = pfilt.list[pfilt.idx]
+  if f.gallery and cam.gallery_frame then
+    cam.sd_led(true)
+    local ex = (entry.kind == 'jpg') and cam.jpeg_exif(entry.path) or ((entry.kind == 'dng' or entry.kind == 'pef') and cam.raw_exif(entry.path) or {})
+    ex = ex or {}
+    local fl = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 50
+    local fn = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and string.format('F%.1f', ex.fnum_num / ex.fnum_den) or 'F2.8'
+    local tv = (ex.exp_num and ex.exp_den and ex.exp_den > 0) and (ex.exp_num < ex.exp_den and string.format('1/%dS', math.floor(ex.exp_den / ex.exp_num + 0.5)) or string.format('%dS', ex.exp_num // ex.exp_den)) or '1/125S'
+    local iso = (ex.iso and ex.iso > 0) and ex.iso or 200
+    local dt_s = (ex.datetime and ex.datetime ~= '') and string.gsub(string.sub(ex.datetime, 1, 10), ':', '-') or string.sub(cam.rtc_now(), 1, 10)
+    local title = 'PENTAX K10D  -  ' .. string.upper(string.sub(entry.name or 'PHOTO', 1, 16))
+    local iso_part = (ex.iso and ex.iso > 0) and string.format('  ISO %d', ex.iso) or ''
+    local meta_s = string.format('%dMM  %s  %s%s  %s', fl, fn, tv, iso_part, dt_s)
+    local okf, gw, gh = cam.gallery_frame(title, meta_s)
+    if not okf then cam.sd_led(false); pfilt.msg = 'Gallery frame alloc ERR'; return false end
+    local eok, rlen, eerr = cam.prime_jpeg_encode({ w = gw, h = gh, quality = 0 })
+    if not eok then cam.sd_led(false); pfilt.msg = 'Gallery JPEG ERR: ' .. tostring(eerr); return false end
+    local wok, jpath, jsz, werr = cam.prime_write_dcim_jpeg(rlen, {
+      w = gw, h = gh, iso = iso, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 125,
+      fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
+      focal_mm = fl, desc = string.sub('Gallery Matte (' .. entry.name .. ')', 1, 63),
+    })
+    cam.sd_led(false)
+    if wok then
+      load_shot_log()
+      local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
+      pfilt.msg = string.format('Saved Gallery Print: %s (%s)!', nm, fmt_bytes(jsz or 0))
+      return true
+    end
+    pfilt.msg = 'Gallery save ERR: ' .. tostring(werr)
+    return false
+  end
   cam.prime_set_ccm(1, f.ccm)
   photo_hist = cam.layer_a_redevelop()
   photo_rgb  = cam.layer_a_rgb_stats()
@@ -853,11 +899,11 @@ local function draw_play_filter()
   chrome.header('PLAYBACK DIGITAL FILTER', src_lbl, T.play, T.value)
   chrome.body(T.play)
   for i, f in ipairs(pfilt.list) do
-    local y = 78 + (i - 1) * 46
+    local y = 74 + (i - 1) * 39
     local sel = (i == pfilt.idx)
-    ui.box(24, y, 592, 40, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(f.name, 38, y + 10, sel and T.sel_fg or T.text, 16)
-    ui.label(f.desc, 268, y + 11, sel and T.white or T.muted, 14)
+    ui.box(24, y, 592, 34, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(f.name, 38, y + 7, sel and T.sel_fg or T.text, 16)
+    ui.label(f.desc, 268, y + 8, sel and T.white or T.muted, 14)
   end
   ui.box(24, 360, 592, 52, T.card, (pfilt.msg ~= '') and T.ok or T.border_hi, 6, 1)
   if pfilt.msg ~= '' then

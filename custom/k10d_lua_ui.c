@@ -2167,6 +2167,17 @@ static int l_cam_contact_sheet_commit(lua_State *L) {
     return 1;
 }
 
+static int l_cam_gallery_frame(lua_State *L) {
+    const char *title = luaL_optstring(L, 1, "PENTAX K10D");
+    const char *meta  = luaL_optstring(L, 2, "");
+    uint16_t ow = 0U, oh = 0U;
+    int ok = k10d_prime_gallery_frame(title, meta, &ow, &oh);
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushinteger(L, ow);
+    lua_pushinteger(L, oh);
+    return 3;
+}
+
 /* Real Milbeaut M-4 Hardware Capture:
  * CCD Deinterlace -> B2Y (live WB + live Film Recipe CCM) -> Hardware JPEG Encode ->
  * EXIF 2.21 APP1 -> C:\DCIM\100PENTX\IMGPxxxx.JPG + hardware quick-review decode to Layer A! */
@@ -4859,6 +4870,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"contact_sheet_init",l_cam_contact_sheet_init},
     {"contact_sheet_tile",l_cam_contact_sheet_tile},
     {"contact_sheet_commit",l_cam_contact_sheet_commit},
+    {"gallery_frame",     l_cam_gallery_frame},
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},

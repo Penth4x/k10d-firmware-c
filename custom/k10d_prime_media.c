@@ -1362,10 +1362,11 @@ int k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
     return 1;
 }
 
-/* ---- Slice #30: In-Camera 2x2 Analog Film Contact Sheet (1920x1440 Planar 4:2:2) ---- */
-static void cs_draw_char(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
-                         uint32_t W, uint32_t H, int x0, int y0, char c) {
-    /* Compact 3x5 bitmap glyphs (3 bits/row x 5 rows = 15 bits) for 0-9, A-Z, '.', '-', ':', '/' */
+/* ---- Slice #30/#33: Shared 3x5 Bitmap Typography & 1920x1440 Print Compositors ---- */
+static void cs_draw_char_ex(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
+                            uint32_t W, uint32_t H, int x0, int y0, char c,
+                            int sc, uint8_t cy, uint8_t ccb, uint8_t ccr) {
+    /* Compact 3x5 bitmap glyphs (3 bits/row x 5 rows = 15 bits) for 0-9, A-Z, '.', '-', ':', '/', '#' */
     static const uint16_t k_dig[10] = {
         0x7b6f, 0x2492, 0x73e7, 0x73cf, 0x5bc9, 0x79cf, 0x79ef, 0x7249, 0x7bef, 0x7bcf
     };
@@ -1381,10 +1382,10 @@ static void cs_draw_char(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
     else if (c == '.') bits = 0x0002U;
     else if (c == '-') bits = 0x01c0U;
     else if (c == ':') bits = 0x0410U;
+    else if (c == '/') bits = 0x12a4U;
     else if (c == '#') bits = 0x5f5fU;
     else return;
 
-    const int sc = 4; /* 12x20px crisp amber film-edge typography */
     for (int gy = 0; gy < 5; gy++) {
         for (int gx = 0; gx < 3; gx++) {
             int bit = (4 - gy) * 3 + (2 - gx);
@@ -1395,21 +1396,28 @@ static void cs_draw_char(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
                 for (int sx = 0; sx < sc; sx++) {
                     int pxi = x0 + gx * sc + sx;
                     if (pxi < 0 || (uint32_t)pxi >= W) continue;
-                    py[(size_t)pyi * W + (size_t)pxi] = 204U;
-                    pcb[(size_t)pyi * (W >> 1) + (size_t)(pxi >> 1)] = 68U;
-                    pcr[(size_t)pyi * (W >> 1) + (size_t)(pxi >> 1)] = 168U;
+                    py[(size_t)pyi * W + (size_t)pxi] = cy;
+                    pcb[(size_t)pyi * (W >> 1) + (size_t)(pxi >> 1)] = ccb;
+                    pcr[(size_t)pyi * (W >> 1) + (size_t)(pxi >> 1)] = ccr;
                 }
             }
         }
     }
 }
 
+static void cs_draw_text_ex(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
+                            uint32_t W, uint32_t H, int x0, int y0, const char *s,
+                            int sc, uint8_t cy, uint8_t ccb, uint8_t ccr) {
+    if (!s) return;
+    int adv = sc * 4;
+    for (int i = 0; s[i] && i < 64; i++) {
+        cs_draw_char_ex(py, pcb, pcr, W, H, x0 + i * adv, y0, s[i], sc, cy, ccb, ccr);
+    }
+}
+
 static void cs_draw_text(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
                          uint32_t W, uint32_t H, int x0, int y0, const char *s) {
-    if (!s) return;
-    for (int i = 0; s[i] && i < 48; i++) {
-        cs_draw_char(py, pcb, pcr, W, H, x0 + i * 16, y0, s[i]);
-    }
+    cs_draw_text_ex(py, pcb, pcr, W, H, x0, y0, s, 4, 204U, 68U, 168U);
 }
 
 /* Compose 1920x1440 planar 4:2:2 contact sheet in K10D_CAP_JPG_FINAL (6 MB scratch,
@@ -1529,6 +1537,92 @@ int k10d_prime_contact_sheet_commit(void) {
     memcpy((void *)(uintptr_t)K10D_CAP_CR_BUF, scr, CS_C_BYTES);
     g_b2y_active_w = (uint16_t)CS_W;
     g_b2y_active_h = (uint16_t)CS_H;
+    return 1;
+}
+
+/* ---- Slice #33: Museum White Gallery Matte Frame + EXIF Caption (1920x1440) ---- */
+int k10d_prime_gallery_frame(const char *title, const char *meta,
+                             uint16_t *w_out, uint16_t *h_out) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    const uint32_t W = CS_W, H = CS_H;
+    uint8_t *dy  = (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    uint8_t *dcb = dy + CS_Y_BYTES;
+    uint8_t *dcr = dcb + CS_C_BYTES;
+    const uint8_t *sy  = (const uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    const uint8_t *scb = sy + K10D_FB_CB_OFF;
+    const uint8_t *scr = sy + K10D_FB_CR_OFF;
+
+    /* Warm archival cotton-paper white matte */
+    memset(dy,  244, CS_Y_BYTES);
+    memset(dcb, 126, CS_C_BYTES);
+    memset(dcr, 130, CS_C_BYTES);
+
+    /* Centered 1560x1170 (exact 4:3 matching Layer A) photo window + generous 204px bottom chin */
+    const uint32_t tx0 = 180U, ty0 = 66U, tw = 1560U, th = 1170U;
+
+    /* Subtle gallery drop shadow (right & bottom) + crisp 2px charcoal hairline keyline */
+    for (uint32_t y = ty0 + 4U; y < ty0 + th + 6U; y++) {
+        memset(dy + y * W + tx0 + tw + 2U, 206, 5U);
+    }
+    for (uint32_t y = ty0 + th + 2U; y < ty0 + th + 7U; y++) {
+        memset(dy + y * W + tx0 + 4U, 206, tw + 3U);
+    }
+    for (uint32_t b = 0U; b < 2U; b++) {
+        memset(dy + (ty0 - 2U + b) * W + tx0 - 2U, 64, tw + 4U);
+        memset(dy + (ty0 + th + b) * W + tx0 - 2U, 64, tw + 4U);
+    }
+    for (uint32_t y = ty0 - 2U; y < ty0 + th + 2U; y++) {
+        dy[y * W + tx0 - 2U] = 64U; dy[y * W + tx0 - 1U] = 64U;
+        dy[y * W + tx0 + tw] = 64U; dy[y * W + tx0 + tw + 1U] = 64U;
+    }
+
+    uint16_t map_x[1560];
+    for (uint32_t x = 0U; x < tw; x++) map_x[x] = (uint16_t)((x * 640U) / tw);
+
+    for (uint32_t y = 0U; y < th; y++) {
+        if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t s_y  = (y * 480U) / th;
+        uint32_t s_cy = s_y >> 1;
+        const uint8_t *syr  = sy  + s_y  * 640U;
+        const uint8_t *scbr = scb + s_cy * 320U;
+        const uint8_t *scrr = scr + s_cy * 320U;
+        uint8_t *dyr  = dy  + (ty0 + y) * W + tx0;
+        uint8_t *dcbr = dcb + (ty0 + y) * (W >> 1) + (tx0 >> 1);
+        uint8_t *dcrr = dcr + (ty0 + y) * (W >> 1) + (tx0 >> 1);
+        for (uint32_t x = 0U; x < tw; x += 2U) {
+            uint16_t sx0 = map_x[x];
+            uint16_t sx1 = map_x[x + 1U];
+            dyr[x]      = syr[sx0];
+            dyr[x + 1U] = syr[sx1];
+            uint16_t scx = sx0 >> 1;
+            dcbr[x >> 1] = scbr[scx];
+            dcrr[x >> 1] = scrr[scx];
+        }
+    }
+
+    /* Centered museum typography on bottom chin */
+    if (title && title[0]) {
+        int n = (int)strlen(title);
+        if (n > 56) n = 56;
+        int x_t = ((int)W - n * 20) >> 1;
+        if (x_t < 40) x_t = 40;
+        cs_draw_text_ex(dy, dcb, dcr, W, H, x_t, 1278, title, 5, 28U, 128U, 128U);
+    }
+    /* Subtle 220px centered accent hairline */
+    memset(dy + 1320U * W + 850U, 168, 220U);
+    if (meta && meta[0]) {
+        int n = (int)strlen(meta);
+        if (n > 64) n = 64;
+        int x_m = ((int)W - n * 12) >> 1;
+        if (x_m < 40) x_m = 40;
+        cs_draw_text_ex(dy, dcb, dcr, W, H, x_m, 1340, meta, 3, 84U, 128U, 128U);
+    }
+
+    k10d_prime_contact_sheet_commit();
+    if (w_out) *w_out = (uint16_t)W;
+    if (h_out) *h_out = (uint16_t)H;
     return 1;
 }
 
