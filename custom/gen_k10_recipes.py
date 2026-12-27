@@ -182,14 +182,24 @@ def main():
     rgb2yc_pay = build_bridge_444("rgb2yc")
 
     def kan_ops_for(pid):
-        """Pure Milbeaut PRIME Hardware Dual-RESCON Width-16 KAN (0-LSB parity with Web Film Lab!)."""
+        """Pure Milbeaut PRIME Hardware Dual-RESCON Width-16 KAN (0-LSB parity with Web Film Lab!).
+        Hard-enforces the real physical K10D 18-bit signed RESCON accumulator bound (|s| <= 500
+        across all [0,255]^4 corners so +512/-512 signed 10-bit wrap can never reach camera)."""
         pr = by_id[pid]
         passes = []
         for p in range(len(pr["kan4_luts_33"])):
             blk = bytearray(1056)
             for c in range(4):
                 blk[c * 256 : (c + 1) * 256] = expand33_to_256(pr["kan4_luts_33"][p][c])
-            for k, v in enumerate(pr["kan4_mats_q8"][p]):
+            ms = pr["kan4_mats_q8"][p]
+            for r in range(4):
+                row = ms[r * 4 : (r + 1) * 4]
+                hi = (sum(max(0, v) * 255 for v in row) + 128) >> 8
+                lo = (sum(min(0, v) * 255 for v in row) + 128) >> 8
+                assert abs(lo) <= 504 and abs(hi) <= 504, (
+                    f"18-bit RESCON accumulator overflow in {pid} pass {p} row {r}: [{lo}, {hi}]"
+                )
+            for k, v in enumerate(ms):
                 struct.pack_into(">h", blk, 1024 + k * 2, v)
             passes.append(bytes(blk))
         return [
