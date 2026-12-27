@@ -290,6 +290,27 @@ def cmd_sync_recipes(tr, local_dir: str):
     return 0
 
 
+def cmd_artist(tr, name):
+    if name is None:
+        print(cmd_single(tr, "print(cam.artist and cam.artist() or '')"))
+        return 0
+    clean = "".join(ch for ch in name.strip() if 32 <= ord(ch) <= 126)[:39]
+    payload = (clean + "\n").encode("ascii")
+    resp = cmd_single(tr, f"!put C:\\ARTIST.TXT {len(payload)}")
+    if not resp.startswith("READY "):
+        print(resp, file=sys.stderr)
+        return 1
+    tr.write(payload)
+    done = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
+    if not done.startswith("OK:"):
+        print(done, file=sys.stderr)
+        return 1
+    esc = clean.replace("\\", "\\\\").replace("'", "\\'")
+    cur = cmd_single(tr, f"print(cam.artist('{esc}'))")
+    print(f"OK: EXIF Artist set -> {cur!r} (saved to C:\\ARTIST.TXT)")
+    return 0
+
+
 def cmd_repl(tr):
     print("Connected to PENTAX K10D PentH4X USB CDC-ACM Lua 5.4 REPL (Ctrl-D to exit, !help for commands)")
     while True:
@@ -333,6 +354,8 @@ def main():
     sp_up.add_argument("--reload", action="store_true")
     sp_sr = sub.add_parser("sync-recipes")
     sp_sr.add_argument("local_dir")
+    sp_art = sub.add_parser("artist")
+    sp_art.add_argument("name", nargs="?", default=None)
     sp_run = sub.add_parser("run")
     sp_run.add_argument("sd_path")
     sub.add_parser("reload")
@@ -363,6 +386,8 @@ def main():
             return cmd_upload(tr, args.local_file, args.sd_path, args.reload)
         if args.cmd == "sync-recipes":
             return cmd_sync_recipes(tr, args.local_dir)
+        if args.cmd == "artist":
+            return cmd_artist(tr, args.name)
         if args.cmd == "run":
             print(cmd_single(tr, f"!run {args.sd_path}"))
             return 0

@@ -618,13 +618,36 @@ static void exif_entry(uint8_t *e, uint16_t tag, uint16_t type, uint32_t cnt, ui
     wr_be32(e + 8U, val);
 }
 
+/* Optional photographer credit embedded as standard EXIF/TIFF tag 0x013B Artist.
+ * Stored in .bss (0 NOR .data), loaded at boot from C:\ARTIST.TXT or set via cam.artist(). */
+static char s_exif_artist[40];
+
+void k10d_prime_set_artist(const char *name) {
+    memset(s_exif_artist, 0, sizeof(s_exif_artist));
+    if (!name) return;
+    while (*name == ' ' || *name == '\t' || *name == '\r' || *name == '\n') name++;
+    size_t n = 0U;
+    while (name[n] != '\0' && n + 1U < sizeof(s_exif_artist)) {
+        unsigned char c = (unsigned char)name[n];
+        if (c == '\r' || c == '\n') break;
+        s_exif_artist[n] = (c >= 0x20U && c <= 0x7eU) ? (char)c : ' ';
+        n++;
+    }
+    while (n > 0U && s_exif_artist[n - 1U] == ' ') n--;
+    s_exif_artist[n] = '\0';
+}
+
+const char *k10d_prime_get_artist(void) {
+    return s_exif_artist;
+}
+
 /* Package raw hardware JPEG (starting with FF D8) with a standard EXIF 2.21 APP1 header. */
 static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
                                        const k10d_capture_params_t *p,
                                        uint8_t *dst_buf) {
     if (raw_len < 4U || raw_jpg[0] != 0xffU || raw_jpg[1] != 0xd8U) return 0;
 
-    uint8_t app1[512];
+    uint8_t app1[576];
     memset(app1, 0, sizeof(app1));
     app1[0] = 0xffU; app1[1] = 0xe1U;
     /* [2..3] = APP1 length filled at end */
@@ -634,34 +657,40 @@ static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
     wr_be16(tiff + 2U, 0x002aU);
     wr_be32(tiff + 4U, 8U); /* IFD0 at offset 8 */
 
-    /* IFD0: 7 entries = 2 + 7*12 + 4 = 90 bytes -> ends at 8 + 90 = 98 */
+    /* IFD0: 7 entries (+ optional 0x013B Artist = 8) */
+    const uint16_t has_artist = (s_exif_artist[0] != '\0') ? 1U : 0U;
+    const uint16_t n_ifd0 = (uint16_t)(7U + has_artist);
     const uint32_t ifd0_off = 8U;
-    const uint32_t exif_off = 98U;
-    /* ExifIFD: 7 entries = 2 + 7*12 + 4 = 90 bytes -> ends at 98 + 90 = 188 */
+    const uint32_t exif_off = ifd0_off + 2U + (uint32_t)n_ifd0 * 12U + 4U;
+    /* ExifIFD: 7 entries = 2 + 7*12 + 4 = 90 bytes */
     exif_wr_t w;
     w.tiff = tiff;
-    w.data_pos = 188U;
+    w.data_pos = exif_off + 90U;
 
     const char *desc = (p->description && p->description[0]) ? p->description : "K10D PentH4X";
     const char *dt   = (p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
-    uint32_t c_desc, c_make, c_model, c_sw, c_dt;
-    uint32_t o_desc  = exif_add_ascii(&w, desc, &c_desc);
-    uint32_t o_make  = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
-    uint32_t o_model = exif_add_ascii(&w, "PENTAX K10D", &c_model);
-    uint32_t o_sw    = exif_add_ascii(&w, "K10D PentH4X 1.31 Lua/LVGL", &c_sw);
-    uint32_t o_dt    = exif_add_ascii(&w, dt, &c_dt);
-    uint32_t o_exp   = exif_add_rat(&w, p->exp_num ? p->exp_num : 1U, p->exp_den ? p->exp_den : 250U);
-    uint32_t o_fnum  = exif_add_rat(&w, p->fnum_num ? p->fnum_num : 28U, p->fnum_den ? p->fnum_den : 10U);
-    uint32_t o_focal = exif_add_rat(&w, p->focal_mm ? p->focal_mm * 10U : 580U, 10U);
+    uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_artist = 0U;
+    uint32_t o_desc   = exif_add_ascii(&w, desc, &c_desc);
+    uint32_t o_make   = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
+    uint32_t o_model  = exif_add_ascii(&w, "PENTAX K10D", &c_model);
+    uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.31 Lua/LVGL", &c_sw);
+    uint32_t o_dt     = exif_add_ascii(&w, dt, &c_dt);
+    uint32_t o_artist = has_artist ? exif_add_ascii(&w, s_exif_artist, &c_artist) : 0U;
+    uint32_t o_exp    = exif_add_rat(&w, p->exp_num ? p->exp_num : 1U, p->exp_den ? p->exp_den : 250U);
+    uint32_t o_fnum   = exif_add_rat(&w, p->fnum_num ? p->fnum_num : 28U, p->fnum_den ? p->fnum_den : 10U);
+    uint32_t o_focal  = exif_add_rat(&w, p->focal_mm ? p->focal_mm * 10U : 580U, 10U);
 
     uint8_t *e = tiff + ifd0_off;
-    wr_be16(e, 7U); e += 2U;
+    wr_be16(e, n_ifd0); e += 2U;
     exif_entry(e, 0x010eU, 2U, c_desc,  o_desc);  e += 12U;
     exif_entry(e, 0x010fU, 2U, c_make,  o_make);  e += 12U;
     exif_entry(e, 0x0110U, 2U, c_model, o_model); e += 12U;
     exif_entry(e, 0x0112U, 3U, 1U,      1U << 16);e += 12U; /* Orientation = 1 (Normal) */
     exif_entry(e, 0x0131U, 2U, c_sw,    o_sw);    e += 12U;
     exif_entry(e, 0x0132U, 2U, c_dt,    o_dt);    e += 12U;
+    if (has_artist) {
+        exif_entry(e, 0x013bU, 2U, c_artist, o_artist); e += 12U; /* Artist */
+    }
     exif_entry(e, 0x8769U, 4U, 1U,      exif_off);e += 12U;
     wr_be32(e, 0U); /* next IFD = 0 */
 
@@ -1540,11 +1569,38 @@ int k10d_prime_contact_sheet_commit(void) {
     return 1;
 }
 
-/* ---- Slice #33: Museum White Gallery Matte Frame + EXIF Caption (1920x1440) ---- */
-int k10d_prime_gallery_frame(const char *title, const char *meta,
+/* ---- Slice #33/#34: Aspect-Aware Gallery Matte Frame + EXIF Caption (1920x1440) ----
+ * style=0: Museum White archival cotton paper + charcoal hairline + drop shadow
+ * style=1: Obsidian Darkroom black matte + Pentax Gold hairline + champagne/silver caption
+ * Automatically trims solid letterbox/pillarbox bars from Layer A so 65:24 XPan,
+ * 16:9 Cinema, 1:1 Square, and 4:5 Portrait prints are hugged cleanly with zero black bars. */
+static int gallery_row_is_bar(const uint8_t *sy, const uint8_t *scb, const uint8_t *scr, uint32_t y) {
+    const uint8_t *yr  = sy  + y * 640U;
+    const uint8_t *cbr = scb + (y >> 1) * 320U;
+    const uint8_t *crr = scr + (y >> 1) * 320U;
+    for (uint32_t x = 64U; x < 576U; x += 8U) {
+        if (yr[x] > 18U) return 0;
+        uint8_t cb = cbr[x >> 1], cr = crr[x >> 1];
+        if (cb < 126U || cb > 130U || cr < 126U || cr > 130U) return 0;
+    }
+    return 1;
+}
+
+static int gallery_col_is_bar(const uint8_t *sy, const uint8_t *scb, const uint8_t *scr, uint32_t x) {
+    uint32_t cx = x >> 1;
+    for (uint32_t y = 48U; y < 432U; y += 8U) {
+        if (sy[y * 640U + x] > 18U) return 0;
+        uint8_t cb = scb[(y >> 1) * 320U + cx], cr = scr[(y >> 1) * 320U + cx];
+        if (cb < 126U || cb > 130U || cr < 126U || cr > 130U) return 0;
+    }
+    return 1;
+}
+
+int k10d_prime_gallery_frame(const char *title, const char *meta, int style,
                              uint16_t *w_out, uint16_t *h_out) {
     if (!k10d_prime_ensure_buffers()) return 0;
     const uint32_t W = CS_W, H = CS_H;
+    const int dark = (style != 0);
     uint8_t *dy  = (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
     uint8_t *dcb = dy + CS_Y_BYTES;
     uint8_t *dcr = dcb + CS_C_BYTES;
@@ -1552,38 +1608,81 @@ int k10d_prime_gallery_frame(const char *title, const char *meta,
     const uint8_t *scb = sy + K10D_FB_CB_OFF;
     const uint8_t *scr = sy + K10D_FB_CR_OFF;
 
-    /* Warm archival cotton-paper white matte */
-    memset(dy,  244, CS_Y_BYTES);
-    memset(dcb, 126, CS_C_BYTES);
-    memset(dcr, 130, CS_C_BYTES);
+    /* Archival matte paper fill */
+    memset(dy,  dark ?  18 : 244, CS_Y_BYTES);
+    memset(dcb, dark ? 128 : 126, CS_C_BYTES);
+    memset(dcr, dark ? 128 : 130, CS_C_BYTES);
 
-    /* Centered 1560x1170 (exact 4:3 matching Layer A) photo window + generous 204px bottom chin */
-    const uint32_t tx0 = 180U, ty0 = 66U, tw = 1560U, th = 1170U;
+    /* Auto-detect active image bounds inside Layer A (trims XPan/16:9 letterbox & 1:1/4:5 pillarbox) */
+    uint32_t sy0 = 0U, sy1 = 480U, sx0 = 0U, sx1 = 640U;
+    while (sy0 < 180U && gallery_row_is_bar(sy, scb, scr, sy0)) sy0++;
+    while (sy1 > 300U && gallery_row_is_bar(sy, scb, scr, sy1 - 1U)) sy1--;
+    while (sx0 < 200U && gallery_col_is_bar(sy, scb, scr, sx0)) sx0++;
+    while (sx1 > 440U && gallery_col_is_bar(sy, scb, scr, sx1 - 1U)) sx1--;
+    if (sy0 > 0U && sy0 + 2U < sy1) sy0 += 2U;
+    if (sy1 < 480U && sy1 > sy0 + 2U) sy1 -= 2U;
+    if (sx0 > 0U && sx0 + 2U < sx1) sx0 += 2U;
+    if (sx1 < 640U && sx1 > sx0 + 2U) sx1 -= 2U;
+    sx0 &= ~1U; sx1 &= ~1U;
+    uint32_t sw = (sx1 > sx0) ? (sx1 - sx0) : 640U;
+    uint32_t sh = (sy1 > sy0) ? (sy1 - sy0) : 480U;
+    if (sw < 160U || sh < 120U) { sx0 = 0U; sy0 = 0U; sw = 640U; sh = 480U; }
 
-    /* Subtle gallery drop shadow (right & bottom) + crisp 2px charcoal hairline keyline */
-    for (uint32_t y = ty0 + 4U; y < ty0 + th + 6U; y++) {
-        memset(dy + y * W + tx0 + tw + 2U, 206, 5U);
+    /* Fit active aspect inside gallery safe window (wider 1680px budget for panoramic crops) */
+    const uint32_t max_w = (sw * 2U > sh * 3U) ? 1680U : 1560U;
+    const uint32_t max_h = 1170U;
+    uint32_t tw, th;
+    if (sw * max_h >= sh * max_w) {
+        tw = max_w;
+        th = (max_w * sh) / sw;
+    } else {
+        th = max_h;
+        tw = (max_h * sw) / sh;
     }
-    for (uint32_t y = ty0 + th + 2U; y < ty0 + th + 7U; y++) {
-        memset(dy + y * W + tx0 + 4U, 206, tw + 3U);
+    tw &= ~1U;
+    if (tw < 200U) tw = 200U;
+    if (th < 160U) th = 160U;
+    const uint32_t tx0 = ((W - tw) >> 1) & ~1U;
+    const uint32_t ty0 = 66U + ((max_h - th) >> 1);
+
+    /* Subtle drop shadow on Museum White; crisp 2px charcoal (White) or Pentax Gold (Obsidian) keyline */
+    if (!dark) {
+        for (uint32_t y = ty0 + 4U; y < ty0 + th + 6U; y++) {
+            memset(dy + y * W + tx0 + tw + 2U, 206, 5U);
+        }
+        for (uint32_t y = ty0 + th + 2U; y < ty0 + th + 7U; y++) {
+            memset(dy + y * W + tx0 + 4U, 206, tw + 3U);
+        }
     }
+    const uint8_t ky  = dark ? 176U : 64U;
+    const uint8_t kcb = dark ?  78U : 128U;
+    const uint8_t kcr = dark ? 158U : 128U;
     for (uint32_t b = 0U; b < 2U; b++) {
-        memset(dy + (ty0 - 2U + b) * W + tx0 - 2U, 64, tw + 4U);
-        memset(dy + (ty0 + th + b) * W + tx0 - 2U, 64, tw + 4U);
+        uint32_t yt = ty0 - 2U + b, yb = ty0 + th + b;
+        memset(dy  + yt * W + tx0 - 2U, ky,  tw + 4U);
+        memset(dy  + yb * W + tx0 - 2U, ky,  tw + 4U);
+        memset(dcb + yt * (W >> 1) + ((tx0 - 2U) >> 1), kcb, (tw + 4U) >> 1);
+        memset(dcb + yb * (W >> 1) + ((tx0 - 2U) >> 1), kcb, (tw + 4U) >> 1);
+        memset(dcr + yt * (W >> 1) + ((tx0 - 2U) >> 1), kcr, (tw + 4U) >> 1);
+        memset(dcr + yb * (W >> 1) + ((tx0 - 2U) >> 1), kcr, (tw + 4U) >> 1);
     }
     for (uint32_t y = ty0 - 2U; y < ty0 + th + 2U; y++) {
-        dy[y * W + tx0 - 2U] = 64U; dy[y * W + tx0 - 1U] = 64U;
-        dy[y * W + tx0 + tw] = 64U; dy[y * W + tx0 + tw + 1U] = 64U;
+        dy[y * W + tx0 - 2U] = ky; dy[y * W + tx0 - 1U] = ky;
+        dy[y * W + tx0 + tw] = ky; dy[y * W + tx0 + tw + 1U] = ky;
+        dcb[y * (W >> 1) + ((tx0 - 2U) >> 1)] = kcb;
+        dcb[y * (W >> 1) + ((tx0 + tw) >> 1)] = kcb;
+        dcr[y * (W >> 1) + ((tx0 - 2U) >> 1)] = kcr;
+        dcr[y * (W >> 1) + ((tx0 + tw) >> 1)] = kcr;
     }
 
-    uint16_t map_x[1560];
-    for (uint32_t x = 0U; x < tw; x++) map_x[x] = (uint16_t)((x * 640U) / tw);
+    uint16_t map_x[1680];
+    for (uint32_t x = 0U; x < tw; x++) map_x[x] = (uint16_t)(sx0 + (x * sw) / tw);
 
     for (uint32_t y = 0U; y < th; y++) {
         if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) {
             check_kernel_call_success_10459fea(1U);
         }
-        uint32_t s_y  = (y * 480U) / th;
+        uint32_t s_y  = sy0 + (y * sh) / th;
         uint32_t s_cy = s_y >> 1;
         const uint8_t *syr  = sy  + s_y  * 640U;
         const uint8_t *scbr = scb + s_cy * 320U;
@@ -1592,11 +1691,11 @@ int k10d_prime_gallery_frame(const char *title, const char *meta,
         uint8_t *dcbr = dcb + (ty0 + y) * (W >> 1) + (tx0 >> 1);
         uint8_t *dcrr = dcr + (ty0 + y) * (W >> 1) + (tx0 >> 1);
         for (uint32_t x = 0U; x < tw; x += 2U) {
-            uint16_t sx0 = map_x[x];
-            uint16_t sx1 = map_x[x + 1U];
-            dyr[x]      = syr[sx0];
-            dyr[x + 1U] = syr[sx1];
-            uint16_t scx = sx0 >> 1;
+            uint16_t sx_0 = map_x[x];
+            uint16_t sx_1 = map_x[x + 1U];
+            dyr[x]      = syr[sx_0];
+            dyr[x + 1U] = syr[sx_1];
+            uint16_t scx = sx_0 >> 1;
             dcbr[x >> 1] = scbr[scx];
             dcrr[x >> 1] = scrr[scx];
         }
@@ -1608,16 +1707,22 @@ int k10d_prime_gallery_frame(const char *title, const char *meta,
         if (n > 56) n = 56;
         int x_t = ((int)W - n * 20) >> 1;
         if (x_t < 40) x_t = 40;
-        cs_draw_text_ex(dy, dcb, dcr, W, H, x_t, 1278, title, 5, 28U, 128U, 128U);
+        cs_draw_text_ex(dy, dcb, dcr, W, H, x_t, 1278, title, 5,
+                        dark ? 232U : 28U, dark ? 124U : 128U, dark ? 132U : 128U);
     }
     /* Subtle 220px centered accent hairline */
-    memset(dy + 1320U * W + 850U, 168, 220U);
+    memset(dy + 1320U * W + 850U, dark ? 148 : 168, 220U);
+    if (dark) {
+        memset(dcb + 1320U * (W >> 1) + 425U, 88, 110U);
+        memset(dcr + 1320U * (W >> 1) + 425U, 152, 110U);
+    }
     if (meta && meta[0]) {
         int n = (int)strlen(meta);
-        if (n > 64) n = 64;
+        if (n > 68) n = 68;
         int x_m = ((int)W - n * 12) >> 1;
         if (x_m < 40) x_m = 40;
-        cs_draw_text_ex(dy, dcb, dcr, W, H, x_m, 1340, meta, 3, 84U, 128U, 128U);
+        cs_draw_text_ex(dy, dcb, dcr, W, H, x_m, 1340, meta, 3,
+                        dark ? 172U : 84U, 128U, 128U);
     }
 
     k10d_prime_contact_sheet_commit();
@@ -1926,7 +2031,8 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
 
     const uint8_t desq_idx = (p && p->desq_idx <= 4U) ? p->desq_idx : 0U;
     const uint16_t has_dscale = (is_dng && desq_idx > 0U) ? 1U : 0U;
-    const uint16_t n_ifd0 = is_dng ? (uint16_t)(30U + has_dscale) : 20U;
+    const uint16_t has_artist = (s_exif_artist[0] != '\0') ? 1U : 0U;
+    const uint16_t n_ifd0 = (uint16_t)((is_dng ? (30U + has_dscale) : 20U) + has_artist);
     const uint32_t ifd0_off = 8U;
     const uint32_t exif_off = ifd0_off + 2U + (uint32_t)n_ifd0 * 12U + 4U;
     /* ExifIFD: 6 entries = 2 + 6*12 + 4 = 78 bytes */
@@ -1938,12 +2044,13 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
 
     const char *desc = (p && p->description && p->description[0]) ? p->description : "PENTAX K10D RAW";
     const char *dt   = (p && p->datetime && p->datetime[0]) ? p->datetime : "2026:01:01 12:00:00";
-    uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_umod = 0;
-    uint32_t o_desc  = exif_add_ascii(&w, desc, &c_desc);
-    uint32_t o_make  = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
-    uint32_t o_model = exif_add_ascii(&w, "PENTAX K10D", &c_model);
-    uint32_t o_sw    = exif_add_ascii(&w, "K10D PentH4X 1.31", &c_sw);
-    uint32_t o_dt    = exif_add_ascii(&w, dt, &c_dt);
+    uint32_t c_desc, c_make, c_model, c_sw, c_dt, c_artist = 0U, c_umod = 0U;
+    uint32_t o_desc   = exif_add_ascii(&w, desc, &c_desc);
+    uint32_t o_make   = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
+    uint32_t o_model  = exif_add_ascii(&w, "PENTAX K10D", &c_model);
+    uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.31", &c_sw);
+    uint32_t o_dt     = exif_add_ascii(&w, dt, &c_dt);
+    uint32_t o_artist = has_artist ? exif_add_ascii(&w, s_exif_artist, &c_artist) : 0U;
     uint32_t o_exp   = exif_add_rat(&w, (p && p->exp_num) ? p->exp_num : 1U, (p && p->exp_den) ? p->exp_den : 250U);
     uint32_t o_fnum  = exif_add_rat(&w, (p && p->fnum_num) ? p->fnum_num : 28U, (p && p->fnum_den) ? p->fnum_den : 10U);
     uint32_t o_focal = exif_add_rat(&w, (p && p->focal_mm) ? p->focal_mm * 10U : 580U, 10U);
@@ -2001,6 +2108,9 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     exif_entry(e, 0x011cU, 3U, 1U, 1U << 16);                   e += 12U; /* PlanarConfiguration = Chunky */
     exif_entry(e, 0x0131U, 2U, c_sw, o_sw);                     e += 12U; /* Software */
     exif_entry(e, 0x0132U, 2U, c_dt, o_dt);                     e += 12U; /* DateTime */
+    if (has_artist) {
+        exif_entry(e, 0x013bU, 2U, c_artist, o_artist);         e += 12U; /* Artist */
+    }
     exif_entry(e, 0x828dU, 3U, 2U, (2U << 16) | 2U);            e += 12U; /* CFARepeatPatternDim = 2x2 */
     exif_entry(e, 0x828eU, 1U, 4U, 0x00010102U);                e += 12U; /* CFAPattern = R,G,G,B */
     exif_entry(e, 0x8769U, 4U, 1U, exif_off);                   e += 12U; /* ExifIFD */

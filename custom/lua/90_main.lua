@@ -845,6 +845,9 @@ function on_input(ev)
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down or (ev.rear_dial and ev.rear_dial > 0) then pfilt.idx = (pfilt.idx % #pfilt.list) + 1; pfilt.msg = ''; on_draw(); return end
     if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then pfilt.idx = ((pfilt.idx - 2) % #pfilt.list) + 1; pfilt.msg = ''; on_draw(); return end
+    if (ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0)) and pfilt.list[pfilt.idx] and pfilt.list[pfilt.idx].gallery then
+      pfilt.gallery_style = (pfilt.gallery_style == 2) and 1 or 2; pfilt.msg = ''; on_draw(); return
+    end
     if ev.ok then apply_play_filter(); on_draw(); return end
     return
   end

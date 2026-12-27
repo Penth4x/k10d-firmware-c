@@ -303,7 +303,11 @@ static uint8_t   g_sd_mount_tried;
 static uint32_t  g_sd_last_mount_ms;
 static char      g_sd_override_status[64];
 
-uint32_t k10d_uptime_ms_low(void) {
+static uint32_t  g_mono_last_raw;
+static uint32_t  g_mono_uptime_ms;
+static uint8_t   g_mono_inited;
+
+static uint32_t read_raw_sys_ms_lo(void) {
     uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
     void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
     struct {
@@ -315,6 +319,23 @@ uint32_t k10d_uptime_ms_low(void) {
         rtc_clock_get_sys_ms_fwd(clk, &ms48.hi16);
     }
     return ms48.lo32;
+}
+
+uint32_t k10d_uptime_ms_low(void) {
+    uint32_t raw = read_raw_sys_ms_lo();
+    if (raw == 0U) return g_mono_uptime_ms;
+    if (!g_mono_inited) {
+        g_mono_last_raw = raw;
+        g_mono_inited = 1U;
+        return g_mono_uptime_ms;
+    }
+    uint32_t delta = (uint32_t)(raw - g_mono_last_raw);
+    g_mono_last_raw = raw;
+    /* Absorb wall-clock set_tim jumps (Ricoh R2025S boot sync / user rtc_set) */
+    if (delta < 60000U) {
+        g_mono_uptime_ms += delta;
+    }
+    return g_mono_uptime_ms;
 }
 
 #define K10D_LUA_YIELD_QUANTUM 4096
@@ -2170,12 +2191,21 @@ static int l_cam_contact_sheet_commit(lua_State *L) {
 static int l_cam_gallery_frame(lua_State *L) {
     const char *title = luaL_optstring(L, 1, "PENTAX K10D");
     const char *meta  = luaL_optstring(L, 2, "");
+    int style = (int)luaL_optinteger(L, 3, 0);
     uint16_t ow = 0U, oh = 0U;
-    int ok = k10d_prime_gallery_frame(title, meta, &ow, &oh);
+    int ok = k10d_prime_gallery_frame(title, meta, style, &ow, &oh);
     lua_pushboolean(L, ok ? 1 : 0);
     lua_pushinteger(L, ow);
     lua_pushinteger(L, oh);
     return 3;
+}
+
+static int l_cam_artist(lua_State *L) {
+    if (lua_gettop(L) >= 1 && !lua_isnil(L, 1)) {
+        k10d_prime_set_artist(luaL_checkstring(L, 1));
+    }
+    lua_pushstring(L, k10d_prime_get_artist());
+    return 1;
 }
 
 /* Real Milbeaut M-4 Hardware Capture:
@@ -3392,18 +3422,9 @@ static int l_cam_world_city_info(lua_State *L) {
 }
 
 static int l_cam_uptime_ms(lua_State *L) {
-    uint8_t *mgr = (uint8_t *)rtc_clock_mgr_get_instance();
-    void *clk = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
-    struct {
-        uint16_t hi16;
-        uint16_t pad;
-        uint32_t lo32;
-    } ms48 = { 0U, 0U, 0U };
-    if (clk) {
-        rtc_clock_get_sys_ms_fwd(clk, &ms48.hi16);
-    }
-    lua_pushinteger(L, (lua_Integer)ms48.lo32);
-    lua_pushinteger(L, (lua_Integer)ms48.hi16);
+    uint32_t up = k10d_uptime_ms_low();
+    lua_pushinteger(L, (lua_Integer)(up & 0x7fffffffU));
+    lua_pushinteger(L, 0);
     return 2;
 }
 
@@ -4871,6 +4892,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"contact_sheet_tile",l_cam_contact_sheet_tile},
     {"contact_sheet_commit",l_cam_contact_sheet_commit},
     {"gallery_frame",     l_cam_gallery_frame},
+    {"artist",            l_cam_artist},
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},

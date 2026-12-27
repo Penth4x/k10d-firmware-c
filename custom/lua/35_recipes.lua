@@ -105,6 +105,10 @@ local function load_recipe_state()
       tabs[1].items[15].idx = asp
     end
   end
+  if cam.artist then
+    local art = cam.read_sd_file('C:\\ARTIST.TXT')
+    if art and art ~= '' then cam.artist(art) end
+  end
   apply_recipe_hw()
 end
 

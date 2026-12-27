@@ -802,6 +802,7 @@ end
 -- ---- Authentic Pentax K10D Playback Digital Filters (PRIME HW Redevelop -> Save EXIF JPEG) ----
 local pfilt = {
   idx = 1,
+  gallery_style = 1,
   msg = '',
   list = {
     { name = 'B&W Monochrome',     tag = 'BW',    desc = 'Classic neutral luminance monochrome',      ccm = {0x04d,0x096,0x01d, 0x04d,0x096,0x01d, 0x04d,0x096,0x01d} },
@@ -810,7 +811,7 @@ local pfilt = {
     { name = 'Cool Cyanotype',     tag = 'CYAN',  desc = 'Deep blueprint cobalt/cyan tonal shift',    ccm = {0x0c8,0x008,0x010, 0x000,0x104,0x014, 0x000,0x018,0x128} },
     { name = 'High-Contrast Vivid',tag = 'VIVID', desc = 'Punchy slide-film saturation boost',        ccm = {0x128,0x000,0x000, 0x000,0x11c,0x000, 0x000,0x000,0x124} },
     { name = 'Soft Pastel',        tag = 'SOFT',  desc = 'Gentle low-contrast muted film palette',    ccm = {0x0dc,0x016,0x00e, 0x014,0x0dc,0x010, 0x012,0x014,0x0da} },
-    { name = 'Gallery Matte + EXIF',tag = 'FRAME',gallery = true, desc = 'Museum white border + EXIF print', ccm = {0x100,0,0, 0,0x100,0, 0,0,0x100} },
+    { name = 'Gallery Matte + EXIF',tag = 'FRAME',gallery = true, desc = 'Museum White / Obsidian border + EXIF', ccm = {0x100,0,0, 0,0x100,0, 0,0,0x100} },
   }
 }
 
@@ -854,23 +855,33 @@ local function apply_play_filter()
     local tv = (ex.exp_num and ex.exp_den and ex.exp_den > 0) and (ex.exp_num < ex.exp_den and string.format('1/%dS', math.floor(ex.exp_den / ex.exp_num + 0.5)) or string.format('%dS', ex.exp_num // ex.exp_den)) or '1/125S'
     local iso = (ex.iso and ex.iso > 0) and ex.iso or 200
     local dt_s = (ex.datetime and ex.datetime ~= '') and string.gsub(string.sub(ex.datetime, 1, 10), ':', '-') or string.sub(cam.rtc_now(), 1, 10)
-    local title = 'PENTAX K10D  -  ' .. string.upper(string.sub(entry.name or 'PHOTO', 1, 16))
+    local artist = (cam.artist and cam.artist()) or ''
+    local fname_u = string.upper(string.sub(entry.name or 'PHOTO', 1, 16))
     local iso_part = (ex.iso and ex.iso > 0) and string.format('  ISO %d', ex.iso) or ''
-    local meta_s = string.format('%dMM  %s  %s%s  %s', fl, fn, tv, iso_part, dt_s)
-    local okf, gw, gh = cam.gallery_frame(title, meta_s)
+    local title, meta_s
+    if artist ~= '' then
+      title  = 'PENTAX K10D  -  ' .. string.upper(string.sub(artist, 1, 24))
+      meta_s = string.format('%s  %dMM  %s  %s%s  %s', fname_u, fl, fn, tv, iso_part, dt_s)
+    else
+      title  = 'PENTAX K10D  -  ' .. fname_u
+      meta_s = string.format('%dMM  %s  %s%s  %s', fl, fn, tv, iso_part, dt_s)
+    end
+    local gstyle = (pfilt.gallery_style == 2) and 1 or 0
+    local okf, gw, gh = cam.gallery_frame(title, meta_s, gstyle)
     if not okf then cam.sd_led(false); pfilt.msg = 'Gallery frame alloc ERR'; return false end
     local eok, rlen, eerr = cam.prime_jpeg_encode({ w = gw, h = gh, quality = 0 })
     if not eok then cam.sd_led(false); pfilt.msg = 'Gallery JPEG ERR: ' .. tostring(eerr); return false end
+    local style_lbl = (gstyle == 1) and 'Obsidian' or 'Museum White'
     local wok, jpath, jsz, werr = cam.prime_write_dcim_jpeg(rlen, {
       w = gw, h = gh, iso = iso, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 125,
       fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
-      focal_mm = fl, desc = string.sub('Gallery Matte (' .. entry.name .. ')', 1, 63),
+      focal_mm = fl, desc = string.sub('Gallery ' .. style_lbl .. ' (' .. entry.name .. ')', 1, 63),
     })
     cam.sd_led(false)
     if wok then
       load_shot_log()
       local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
-      pfilt.msg = string.format('Saved Gallery Print: %s (%s)!', nm, fmt_bytes(jsz or 0))
+      pfilt.msg = string.format('Saved %s Print: %s (%s)!', style_lbl, nm, fmt_bytes(jsz or 0))
       return true
     end
     pfilt.msg = 'Gallery save ERR: ' .. tostring(werr)
@@ -901,18 +912,20 @@ local function draw_play_filter()
   for i, f in ipairs(pfilt.list) do
     local y = 74 + (i - 1) * 39
     local sel = (i == pfilt.idx)
+    local dtxt = f.gallery and ((pfilt.gallery_style == 2) and '< Obsidian Dark + Gold EXIF >' or '< Museum White + EXIF print >') or f.desc
     ui.box(24, y, 592, 34, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
     ui.label(f.name, 38, y + 7, sel and T.sel_fg or T.text, 16)
-    ui.label(f.desc, 268, y + 8, sel and T.white or T.muted, 14)
+    ui.label(dtxt, 268, y + 8, sel and T.white or T.muted, 14)
   end
   ui.box(24, 360, 592, 52, T.card, (pfilt.msg ~= '') and T.ok or T.border_hi, 6, 1)
   if pfilt.msg ~= '' then
     ui.label(string.sub(pfilt.msg, 1, 70), 38, 378, T.ok, 14)
   else
     local f = pfilt.list[pfilt.idx]
-    ui.label(f.name .. ': ' .. f.desc .. '  |  OK: Save Copy', 38, 378, T.info, 14)
+    local hint = f.gallery and 'L/R: White/Obsidian Matte  |  Auto-crops XPan/1:1  |  OK: Print' or (f.name .. ': ' .. f.desc .. '  |  OK: Save Copy')
+    ui.label(hint, 38, 378, T.info, 14)
   end
-  chrome.footer('U/D: Filter  |  OK: Apply & Save JPEG  |  MENU: ' .. tr('back'))
+  chrome.footer('U/D: Filter  |  L/R: Matte Style  |  OK: Apply & Save  |  MENU: ' .. tr('back'))
   ui.render()
 end
 

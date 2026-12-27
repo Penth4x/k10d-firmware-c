@@ -521,7 +521,8 @@ end
 -- ---- Firmware & System About ----
 local function draw_about()
   chrome.begin()
-  chrome.header('FIRMWARE & SYSTEM INFO', 'PENTAX K10D', T.setup, T.value)
+  local art = (cam.artist and cam.artist()) or ''
+  chrome.header('FIRMWARE & SYSTEM INFO', art ~= '' and art or 'PENTAX K10D', T.setup, T.value)
   chrome.body(T.setup)
   local m = cam.mem_info()
   local hs = cam.hw_sensors()
