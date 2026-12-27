@@ -1421,6 +1421,7 @@ static void cs_draw_char_ex(uint8_t *py, uint8_t *pcb, uint8_t *pcr,
     else if (c == '-') bits = 0x01c0U;
     else if (c == ':') bits = 0x0410U;
     else if (c == '/') bits = 0x12a4U;
+    else if (c == '+') bits = 0x05d0U;
     else if (c == '#') bits = 0x5f5fU;
     else return;
 
@@ -1737,6 +1738,154 @@ int k10d_prime_gallery_frame(const char *title, const char *meta, int style,
     k10d_prime_contact_sheet_commit();
     if (w_out) *w_out = (uint16_t)W;
     if (h_out) *h_out = (uint16_t)H;
+    return 1;
+}
+
+/* ---- Slice #36: Side-by-Side Archival Diptych Story Print (1920x1440) ----
+ * Composes two paired frames side-by-side (832x1040 safe box each, 88px center gutter)
+ * inside K10D_CAP_JPG_FINAL in Museum White (style=0) or Obsidian Dark + Pentax Gold (style=1). */
+int k10d_prime_diptych_init(int style, uint16_t *w_out, uint16_t *h_out) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    const int dark = (style != 0);
+    uint8_t *dy  = (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    uint8_t *dcb = dy + CS_Y_BYTES;
+    uint8_t *dcr = dcb + CS_C_BYTES;
+    memset(dy,  dark ?  18 : 244, CS_Y_BYTES);
+    memset(dcb, dark ? 128 : 126, CS_C_BYTES);
+    memset(dcr, dark ? 128 : 130, CS_C_BYTES);
+    if (w_out) *w_out = (uint16_t)CS_W;
+    if (h_out) *h_out = (uint16_t)CS_H;
+    return 1;
+}
+
+int k10d_prime_diptych_slot(uint8_t slot, int style) {
+    if (slot > 1U || !k10d_prime_ensure_buffers()) return 0;
+    const uint32_t W = CS_W;
+    const int dark = (style != 0);
+    uint8_t *dy  = (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    uint8_t *dcb = dy + CS_Y_BYTES;
+    uint8_t *dcr = dcb + CS_C_BYTES;
+    const uint8_t *sy  = (const uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    const uint8_t *scb = sy + K10D_FB_CB_OFF;
+    const uint8_t *scr = sy + K10D_FB_CR_OFF;
+
+    uint32_t sy0 = 0U, sy1 = 480U, sx0 = 0U, sx1 = 640U;
+    while (sy0 < 180U && gallery_row_is_bar(sy, scb, scr, sy0)) sy0++;
+    while (sy1 > 300U && gallery_row_is_bar(sy, scb, scr, sy1 - 1U)) sy1--;
+    while (sx0 < 200U && gallery_col_is_bar(sy, scb, scr, sx0)) sx0++;
+    while (sx1 > 440U && gallery_col_is_bar(sy, scb, scr, sx1 - 1U)) sx1--;
+    if (sy0 > 0U && sy0 + 2U < sy1) sy0 += 2U;
+    if (sy1 < 480U && sy1 > sy0 + 2U) sy1 -= 2U;
+    if (sx0 > 0U && sx0 + 2U < sx1) sx0 += 2U;
+    if (sx1 < 640U && sx1 > sx0 + 2U) sx1 -= 2U;
+    sx0 &= ~1U; sx1 &= ~1U;
+    uint32_t sw = (sx1 > sx0) ? (sx1 - sx0) : 640U;
+    uint32_t sh = (sy1 > sy0) ? (sy1 - sy0) : 480U;
+    if (sw < 160U || sh < 120U) { sx0 = 0U; sy0 = 0U; sw = 640U; sh = 480U; }
+
+    const uint32_t bx0 = (slot == 0U) ? 84U : 1004U;
+    const uint32_t by0 = 140U, max_w = 832U, max_h = 1040U;
+    uint32_t tw, th;
+    if (sw * max_h >= sh * max_w) {
+        tw = max_w;
+        th = (max_w * sh) / sw;
+    } else {
+        th = max_h;
+        tw = (max_h * sw) / sh;
+    }
+    tw &= ~1U;
+    if (tw < 160U) tw = 160U;
+    if (th < 120U) th = 120U;
+    const uint32_t tx0 = (bx0 + ((max_w - tw) >> 1)) & ~1U;
+    const uint32_t ty0 = by0 + ((max_h - th) >> 1);
+
+    if (!dark) {
+        for (uint32_t y = ty0 + 4U; y < ty0 + th + 6U; y++) {
+            memset(dy + y * W + tx0 + tw + 2U, 206, 5U);
+        }
+        for (uint32_t y = ty0 + th + 2U; y < ty0 + th + 7U; y++) {
+            memset(dy + y * W + tx0 + 4U, 206, tw + 3U);
+        }
+    }
+    const uint8_t ky  = dark ? 176U : 64U;
+    const uint8_t kcb = dark ?  78U : 128U;
+    const uint8_t kcr = dark ? 158U : 128U;
+    for (uint32_t b = 0U; b < 2U; b++) {
+        uint32_t yt = ty0 - 2U + b, yb = ty0 + th + b;
+        memset(dy  + yt * W + tx0 - 2U, ky,  tw + 4U);
+        memset(dy  + yb * W + tx0 - 2U, ky,  tw + 4U);
+        memset(dcb + yt * (W >> 1) + ((tx0 - 2U) >> 1), kcb, (tw + 4U) >> 1);
+        memset(dcb + yb * (W >> 1) + ((tx0 - 2U) >> 1), kcb, (tw + 4U) >> 1);
+        memset(dcr + yt * (W >> 1) + ((tx0 - 2U) >> 1), kcr, (tw + 4U) >> 1);
+        memset(dcr + yb * (W >> 1) + ((tx0 - 2U) >> 1), kcr, (tw + 4U) >> 1);
+    }
+    for (uint32_t y = ty0 - 2U; y < ty0 + th + 2U; y++) {
+        dy[y * W + tx0 - 2U] = ky; dy[y * W + tx0 - 1U] = ky;
+        dy[y * W + tx0 + tw] = ky; dy[y * W + tx0 + tw + 1U] = ky;
+        dcb[y * (W >> 1) + ((tx0 - 2U) >> 1)] = kcb;
+        dcb[y * (W >> 1) + ((tx0 + tw) >> 1)] = kcb;
+        dcr[y * (W >> 1) + ((tx0 - 2U) >> 1)] = kcr;
+        dcr[y * (W >> 1) + ((tx0 + tw) >> 1)] = kcr;
+    }
+
+    uint16_t map_x[832];
+    for (uint32_t x = 0U; x < tw; x++) map_x[x] = (uint16_t)(sx0 + (x * sw) / tw);
+
+    for (uint32_t y = 0U; y < th; y++) {
+        if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t s_y  = sy0 + (y * sh) / th;
+        uint32_t s_cy = s_y >> 1;
+        const uint8_t *syr  = sy  + s_y  * 640U;
+        const uint8_t *scbr = scb + s_cy * 320U;
+        const uint8_t *scrr = scr + s_cy * 320U;
+        uint8_t *dyr  = dy  + (ty0 + y) * W + tx0;
+        uint8_t *dcbr = dcb + (ty0 + y) * (W >> 1) + (tx0 >> 1);
+        uint8_t *dcrr = dcr + (ty0 + y) * (W >> 1) + (tx0 >> 1);
+        for (uint32_t x = 0U; x < tw; x += 2U) {
+            uint16_t sx_0 = map_x[x];
+            uint16_t sx_1 = map_x[x + 1U];
+            dyr[x]      = syr[sx_0];
+            dyr[x + 1U] = syr[sx_1];
+            uint16_t scx = sx_0 >> 1;
+            dcbr[x >> 1] = scbr[scx];
+            dcrr[x >> 1] = scrr[scx];
+        }
+    }
+    return 1;
+}
+
+int k10d_prime_diptych_finish(const char *title, const char *meta, int style) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    const uint32_t W = CS_W, H = CS_H;
+    const int dark = (style != 0);
+    uint8_t *dy  = (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    uint8_t *dcb = dy + CS_Y_BYTES;
+    uint8_t *dcr = dcb + CS_C_BYTES;
+
+    if (title && title[0]) {
+        int n = (int)strlen(title);
+        if (n > 56) n = 56;
+        int x_t = ((int)W - n * 20) >> 1;
+        if (x_t < 40) x_t = 40;
+        cs_draw_text_ex(dy, dcb, dcr, W, H, x_t, 1278, title, 5,
+                        dark ? 232U : 28U, dark ? 124U : 128U, dark ? 132U : 128U);
+    }
+    memset(dy + 1320U * W + 850U, dark ? 148 : 168, 220U);
+    if (dark) {
+        memset(dcb + 1320U * (W >> 1) + 425U, 88, 110U);
+        memset(dcr + 1320U * (W >> 1) + 425U, 152, 110U);
+    }
+    if (meta && meta[0]) {
+        int n = (int)strlen(meta);
+        if (n > 68) n = 68;
+        int x_m = ((int)W - n * 12) >> 1;
+        if (x_m < 40) x_m = 40;
+        cs_draw_text_ex(dy, dcb, dcr, W, H, x_m, 1340, meta, 3,
+                        dark ? 172U : 84U, 128U, 128U);
+    }
+    k10d_prime_contact_sheet_commit();
     return 1;
 }
 

@@ -522,6 +522,62 @@ function pz.make_contact_sheet()
 end
 
 -- ---- Side-by-Side 2-Up Hardware-Decoded Photo Comparison (Layer A Dual Thumbnails!) ----
+function pz.export_diptych()
+  if #shot_lines == 0 or not cam.diptych_init then return false end
+  local ea = shot_lines[pz.cmp_a] or shot_lines[1]
+  local eb = shot_lines[pz.cmp_b] or shot_lines[1]
+  local style = (pz.cmp_style == 2) and 1 or 0
+  cam.sd_led(true)
+  local ok_i, dw, dh = cam.diptych_init(style)
+  if not ok_i then cam.sd_led(false); pz.cmp_msg = 'Diptych alloc ERR'; return false end
+  local pair = { ea, eb }
+  for si, e in ipairs(pair) do
+    local loaded = false
+    if e.kind == 'jpg' or e.kind == 'dng' or e.kind == 'pef' then
+      loaded = cam.load_jpeg_layer_a(e.path) and true or false
+      if not loaded and (e.kind == 'dng' or e.kind == 'pef') and cam.prime_load_raw and cam.lab_analyze_raw and cam.lab_preview_raw then
+        local rok = (cam.raw_ring_has and cam.raw_ring_has(e.path) and cam.raw_ring_load(e.path)) or cam.prime_load_raw(e.path)
+        if rok then
+          local sc = cam.lab_analyze_raw() or {}
+          loaded = cam.lab_preview_raw({
+            ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
+            contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
+            highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
+            clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
+          }) and true or false
+        end
+      end
+    elseif e.kind == 'bmp' then
+      loaded = cam.load_bmp_layer_a(e.path) and true or false
+    end
+    if not loaded or not cam.diptych_slot(si - 1, style) then
+      cam.sd_led(false); pz.cmp_key = ''; pz.cmp_msg = 'Diptych decode ERR: ' .. tostring(e.name); return false
+    end
+  end
+  local artist = (cam.artist and cam.artist()) or ''
+  local title = (artist ~= '') and ('PENTAX K10D  -  ' .. string.upper(string.sub(artist, 1, 24))) or 'PENTAX K10D  -  DIPTYCH'
+  local dt_s = string.sub(cam.rtc_now(), 1, 10)
+  local meta_s = string.format('%s  +  %s   %s', string.upper(string.sub(ea.name, 1, 14)), string.upper(string.sub(eb.name, 1, 14)), dt_s)
+  cam.diptych_finish(title, meta_s, style)
+  local eok, rlen, eerr = cam.prime_jpeg_encode({ w = dw, h = dh, quality = 0 })
+  if not eok then cam.sd_led(false); pz.cmp_key = ''; pz.cmp_msg = 'Diptych JPEG ERR: ' .. tostring(eerr); return false end
+  local slbl = (style == 1) and 'Obsidian' or 'White'
+  local wok, jpath, jsz, werr = cam.prime_write_dcim_jpeg(rlen, {
+    w = dw, h = dh, iso = 200, exp_num = 1, exp_den = 125, fnum_x10 = 28, focal_mm = 50,
+    desc = string.sub('Diptych ' .. slbl .. ' (' .. ea.name .. '+' .. eb.name .. ')', 1, 63),
+  })
+  cam.sd_led(false)
+  pz.cmp_key = '' -- refresh 2-up thumbnails
+  if wok then
+    load_shot_log()
+    local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
+    pz.cmp_msg = string.format('Saved %s Diptych: %s (%s)!', slbl, nm, fmt_bytes(jsz or 0))
+    return true
+  end
+  pz.cmp_msg = 'Diptych save ERR: ' .. tostring(werr)
+  return false
+end
+
 local function draw_compare_2up()
   local total = #shot_lines
   if total == 0 then
@@ -547,7 +603,8 @@ local function draw_compare_2up()
 
   ui.clear()
   ui.set_bg(T.bg)
-  chrome.header('COMPARE PHOTOS', string.format('A:#%d vs B:#%d', pz.cmp_a, pz.cmp_b), T.custom, T.value)
+  local slbl = (pz.cmp_style == 2) and 'Obsidian' or 'White'
+  chrome.header('COMPARE & DIPTYCH', string.format('A:#%d B:#%d [%s]', pz.cmp_a, pz.cmp_b, slbl), T.custom, T.value)
   chrome.body(T.custom)
   local panes = {
     { tag = 'A', idx = pz.cmp_a, e = ea, x = 20,  active = (pz.cmp_side == 1), has_img = pz.cmp_ok_a },
@@ -574,7 +631,11 @@ local function draw_compare_2up()
     local exp_s = string.gsub(string.gsub(format_exif_summary(ex, e.size), '  ', ' '), ' %d%d%d%d:.*$', '')
     ui.label(string.sub(exp_s, 1, 34), pn.x + 10, 366, pn.active and T.white or T.muted, 14)
   end
-  chrome.footer('U/D: Side A/B | L/R: Step Photo | OK: Swap A/B | MENU: Back | PLAY: Exit')
+  if pz.cmp_msg and pz.cmp_msg ~= '' then
+    chrome.footer(string.sub(pz.cmp_msg, 1, 66))
+  else
+    chrome.footer('U/D:Side | L/R:Pick | OK:Swap | RAW:Matte | G:Save Diptych')
+  end
   ui.render()
 end
 

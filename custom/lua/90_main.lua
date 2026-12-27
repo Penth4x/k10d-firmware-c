@@ -275,12 +275,14 @@ function on_input(ev)
 
   -- ---- Compare 2-Up Side-by-Side Hardware Photo Comparison ----
   if screen == 'compare_2up' then
-    if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
-    if ev.info then screen = 'info'; on_draw(); return end
-    if ev.up or ev.down then pz.cmp_side = (pz.cmp_side == 1) and 2 or 1; on_draw(); return end
+    if ev.menu then tab_idx = 2; row_idx = 1; pz.cmp_msg = ''; screen = 'menu'; on_draw(); return end
+    if ev.info then pz.cmp_msg = ''; screen = 'info'; on_draw(); return end
+    if ev.up or ev.down then pz.cmp_side = (pz.cmp_side == 1) and 2 or 1; pz.cmp_msg = ''; on_draw(); return end
+    if ev.raw then pz.cmp_style = (pz.cmp_style == 2) and 1 or 2; pz.cmp_msg = ''; on_draw(); return end
+    if ev.green then pz.export_diptych(); on_draw(); return end
     if ev.ok then
       local tmp = pz.cmp_a; pz.cmp_a = pz.cmp_b; pz.cmp_b = tmp
-      pz.cmp_key = ''; on_draw(); return
+      pz.cmp_key = ''; pz.cmp_msg = ''; on_draw(); return
     end
     if #shot_lines > 0 and (ev.left or ev.right or (ev.rear_dial and ev.rear_dial ~= 0)) then
       local d = (ev.left or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
@@ -289,6 +291,7 @@ function on_input(ev)
       else
         pz.cmp_b = ((pz.cmp_b - 1 + d) % #shot_lines) + 1
       end
+      pz.cmp_msg = ''
       on_draw(); return
     end
     return

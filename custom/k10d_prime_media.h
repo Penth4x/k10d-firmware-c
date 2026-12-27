@@ -136,6 +136,9 @@ int      k10d_prime_contact_sheet_tile(uint8_t slot, const char *caption);
 int      k10d_prime_contact_sheet_commit(void);
 int      k10d_prime_gallery_frame(const char *title, const char *meta, int style,
                                   uint16_t *w_out, uint16_t *h_out);
+int      k10d_prime_diptych_init(int style, uint16_t *w_out, uint16_t *h_out);
+int      k10d_prime_diptych_slot(uint8_t slot, int style);
+int      k10d_prime_diptych_finish(const char *title, const char *meta, int style);
 void     k10d_prime_set_artist(const char *name);
 const char *k10d_prime_get_artist(void);
 

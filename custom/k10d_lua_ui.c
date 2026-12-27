@@ -2214,6 +2214,31 @@ static int l_cam_gallery_frame(lua_State *L) {
     return 3;
 }
 
+static int l_cam_diptych_init(lua_State *L) {
+    int style = (int)luaL_optinteger(L, 1, 0);
+    uint16_t ow = 0U, oh = 0U;
+    int ok = k10d_prime_diptych_init(style, &ow, &oh);
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushinteger(L, ow);
+    lua_pushinteger(L, oh);
+    return 3;
+}
+
+static int l_cam_diptych_slot(lua_State *L) {
+    uint8_t slot = (uint8_t)luaL_optinteger(L, 1, 0);
+    int style = (int)luaL_optinteger(L, 2, 0);
+    lua_pushboolean(L, k10d_prime_diptych_slot(slot, style) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_diptych_finish(lua_State *L) {
+    const char *title = luaL_optstring(L, 1, "PENTAX K10D  -  DIPTYCH");
+    const char *meta  = luaL_optstring(L, 2, "");
+    int style = (int)luaL_optinteger(L, 3, 0);
+    lua_pushboolean(L, k10d_prime_diptych_finish(title, meta, style) ? 1 : 0);
+    return 1;
+}
+
 static int l_cam_artist(lua_State *L) {
     if (lua_gettop(L) >= 1 && !lua_isnil(L, 1)) {
         k10d_prime_set_artist(luaL_checkstring(L, 1));
@@ -4906,6 +4931,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"contact_sheet_tile",l_cam_contact_sheet_tile},
     {"contact_sheet_commit",l_cam_contact_sheet_commit},
     {"gallery_frame",     l_cam_gallery_frame},
+    {"diptych_init",      l_cam_diptych_init},
+    {"diptych_slot",      l_cam_diptych_slot},
+    {"diptych_finish",    l_cam_diptych_finish},
     {"artist",            l_cam_artist},
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
