@@ -153,6 +153,8 @@ function capture_single_frame(cap_ev)
         end
       end
     elseif cam.lab_analyze_raw and cam.lab_apply_dev then
+      -- Always clear any prior .K10 B&W matrix/state before built-in color develop!
+      if cam.k10f_clear then cam.k10f_clear() end
       -- Stage 1b (Slice #21 Great-by-Default JPEG Engine): analyze 12-bit RAW scene histogram
       -- (black/midtone/highlight + Grey-World AWB) and load Darktable-style Filmic RGB tone LUTs
       -- (0x4010C000/B000) + skin-protected 12-sector MCAS vibrance (0x40100560) + 5x5 Clarity EE!

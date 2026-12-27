@@ -57,6 +57,10 @@ uint32_t k10d_prime_get_arena_base(void) {
     return g_prime_arena_base;
 }
 
+uint32_t k10d_prime_get_arena_size(void) {
+    return K10D_PRIME_ARENA_BYTES;
+}
+
 int k10d_prime_ensure_buffers(void) {
     if (g_prime_arena_base != 0U) return 1;
     void *hp = get_system_heap();
@@ -1330,16 +1334,31 @@ static void prime_b2y_init_hw_once(void) {
     if (g_b2y_hw_inited) return;
     g_b2y_hw_inited = 1U;
 
-    /* Exact Stock 1.31 B2Y baseline (ae_spi_transfer.c prime_sensor_readout_ctrl_start_readout):
+    /* Exact Stock 1.31 B2Y baseline (shooting_mode_ctrl.c:1102 + ae_spi_transfer.c:331):
      * 0x40128202=0x0001 (4:2:2 planar), 0x40128102=0x0000 (RGGB phase 0),
-     * 0x40100002=0x0300 (cfg[1]=0: 12-bit packed big-endian RAW!). */
+     * cfg[1]=4 -> 0x40128100 bits5:4=0x20, 0x40100002=0x0000 (12-bit packed BE RAW!).
+     * Also initialize 0x40100200..21A defect/clip limits cleanly (camera_mode_ops_c.c:438). */
     mmio_wr16(0x40128202U, 0x0001U);
     mmio_wr16(0x40128102U, 0x0000U);
-    mmio_wr16(0x40100002U, 0x0300U);
+    mmio_wr16(0x40100002U, 0x0000U);
     mmio_wr16(0x40100100U, 0x0000U);
     mmio_wr16(0x40100102U, 0x0000U);
     mmio_wr16(0x40100104U, 0x0000U);
     mmio_wr16(0x40100106U, 0x0000U);
+    mmio_wr16(0x40100200U, 0x0055U);
+    mmio_wr16(0x40100202U, 0x0fffU);
+    mmio_wr16(0x40100204U, 0x0fffU);
+    mmio_wr16(0x40100206U, 0x0fffU);
+    mmio_wr16(0x40100208U, 0x0fffU);
+    mmio_wr16(0x4010020aU, 0x0000U);
+    mmio_wr16(0x4010020cU, 0x0000U);
+    mmio_wr16(0x4010020eU, 0x0000U);
+    mmio_wr16(0x40100210U, 0x0000U);
+    mmio_wr16(0x40100212U, 0x0000U);
+    mmio_wr16(0x40100214U, 0x0fffU);
+    mmio_wr16(0x40100216U, 0x0fffU);
+    mmio_wr16(0x40100218U, 0x0fffU);
+    mmio_wr16(0x4010021aU, 0x0fffU);
     mmio_wr16(0x40100300U, 0x0008U);
     mmio_wr16(0x40100302U, 0x0900U);
     mmio_wr16(0x40100304U, 0x43ffU);
@@ -1446,13 +1465,16 @@ void k10d_prime_ensure_b2y_hw_inited(void) {
 }
 
 /* ---- Stage 2: B2Y Bayer -> Planar YCbCr 4:2:2 Develop (0x40100000 / 0x40128000) ---- */
-int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
-                         uint16_t *w_out, uint16_t *h_out, const char **err_out) {
+int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                            const k10d_prime_b2y_opts_t *opts,
+                            uint16_t *w_out, uint16_t *h_out, const char **err_out) {
     if (!k10d_prime_ensure_buffers()) {
         if (err_out) *err_out = "Pool 1 media buffer alloc failed";
         return 0;
     }
-    prime_b2y_init_hw_once();
+    if (!opts || !opts->skip_init) {
+        prime_b2y_init_hw_once();
+    }
     uint8_t sv_b2y = mmio_rd8(K10D_ICR_B2Y);
     mmio_wr8(K10D_ICR_B2Y, 0x1fU);
 
@@ -1476,13 +1498,15 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     if (wb_b < 0x80) wb_b = 0x80; else if (wb_b > 0x380) wb_b = 0x380;
     if (wb_g < 0x80) wb_g = 0x80; else if (wb_g > 0x200) wb_g = 0x200;
 
-    mmio_wr16(0x40100140U, (uint16_t)wb_r);
-    mmio_wr16(0x40100142U, (uint16_t)wb_b);
-    mmio_wr16(0x40100144U, (uint16_t)wb_g);
-    mmio_wr16(0x40100146U, (uint16_t)wb_g);
-    /* Always ensure B2Y 3x3 CCM enable bit 8 (0x0100) is active before firing B2Y
-     * (stock prime_set_ccm helper writes 0x0001 which clears bit 8 on real silicon!). */
-    mmio_wr16(0x40100400U, 0x0100U);
+    if (!opts || !opts->skip_init) {
+        mmio_wr16(0x40100140U, (uint16_t)wb_r);
+        mmio_wr16(0x40100142U, (uint16_t)wb_b);
+        mmio_wr16(0x40100144U, (uint16_t)wb_g);
+        mmio_wr16(0x40100146U, (uint16_t)wb_g);
+        /* Always ensure B2Y 3x3 CCM enable bit 8 (0x0100) is active before firing B2Y
+         * (stock prime_set_ccm helper writes 0x0001 which clears bit 8 on real silicon!). */
+        mmio_wr16(0x40100400U, 0x0100U);
+    }
 
     const uint16_t b2y_w = 3872U;
     const uint16_t b2y_h = 2592U;
@@ -1508,15 +1532,19 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
         last_w = strip_w;
     }
 
-    /* Exact Stock 1.31 Sensor FE + B2Y LUT control & DMA setup (ae_spi_transfer.c:291-417):
-     *   cfg[1]=0 (12-bit packed big-endian RAW, verified on real K10D silicon!):
-     *     0x40128100=0x0000 -> 0x4000 (bits 5:4 = 00 = 12-bit packed; 0x20 is 16-bit unpacked!),
-     *     0x40100002=0x0300 (matches cfg[1]=0 case in ae_spi_transfer.c:335!),
-     *   0x40128202=0x0001 (4:2:2 planar), 0x40128102=0x0000 (RGGB phase 0),
-     *   0x40128108=0x0007 (left border / phase), 0x40128302=0 (single-plane RAW),
-     *   0x40100b00=0 (chroma_en=0, use main 0x40100500 matrix), 0x40100e00=0x8122 (4:2:2 out),
-     *   0x40100d00=0x0011 (1:1 rescaler), then enable order:
-     *   0x40128200=0x4000 (out DMA) -> 0x40100000=0x0040 (B2Y ISP) -> 0x40128100=0x4000 (in DMA). */
+    /* Exact Stock 1.31 Sensor FE + B2Y LUT control & DMA setup:
+     *   shooting_mode_ctrl.c:1102 (cls_1059d9d0.field_0x14=2 -> 8 -> cfg[1]=4, w=stride*2/3=3936):
+     *     cfg[1]=4 -> 0x40128100=0x0020->0x4020, 0x40100002=0x0000 (12-bit packed BE RAW!).
+     *     (cfg[1]=0 -> 0x4000/0x0300 was proven 8-bit 1B/px via period-3 FFT on Slice #50!)
+     *   Optional opts allow live USB register sweeps without reflashing NOR. */
+    uint16_t fe_mode  = (opts && opts->fe_8100  >= 0) ? (uint16_t)(opts->fe_8100  & 0x0030) : 0x0020U;
+    uint16_t fe_phase = (opts && opts->fe_8102  >= 0) ? (uint16_t)(opts->fe_8102  & 0xc030) : 0x0000U;
+    uint16_t lut_mode = (opts && opts->lut_0002 >= 0) ? (uint16_t)(opts->lut_0002 & 0xffff) : 0x0000U;
+    uint16_t fe_bord  = (opts && opts->fe_8108  >= 0) ? (uint16_t)(opts->fe_8108  & 0x07ff) : 0x0007U;
+    if (opts && opts->b2y_c00 >= 0) {
+        mmio_wr16(0x40100c00U, (uint16_t)(opts->b2y_c00 & 0xffff));
+    }
+
     mmio_wr16(0x40128002U, 0x0300U);
     mmio_wr16(0x40128004U, 0x0300U);
     mmio_wr16(0x40128202U, 0x0001U);
@@ -1525,12 +1553,12 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr16(0x40128110U, (uint16_t)(16U + b2y_h));
     mmio_wr16(0x40128212U, (uint16_t)((strip_w & 0x0780U) | ((out_strips & 0x7U) << 13)));
     mmio_wr16(0x40128214U, (uint16_t)(last_w & 0x07e0U));
-    mmio_wr16(0x40128102U, 0x0000U);
-    mmio_wr16(0x40128100U, 0x0000U);
-    mmio_wr16(0x40100002U, 0x0300U);
+    mmio_wr16(0x40128102U, fe_phase);
+    mmio_wr16(0x40128100U, fe_mode);
+    mmio_wr16(0x40100002U, lut_mode);
     mmio_wr16(0x40128302U, 0x0000U);
     mmio_wr32(0x40128104U, K10D_CAP_RAW_BUF & 0x3fffffffU);
-    mmio_wr16(0x40128108U, 0x0007U);
+    mmio_wr16(0x40128108U, fe_bord);
     mmio_wr16(0x4012810aU, raw_stride & 0x7ff0U);
     mmio_wr32(0x40128204U, K10D_CAP_Y_BUF & 0x3ffffff0U);
     mmio_wr32(0x40128208U, K10D_CAP_CB_BUF & 0x3ffffff0U);
@@ -1541,12 +1569,12 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr16(0x40100d00U, 0x0011U);
     mmio_wr16(0x40128200U, 0x4000U);
     mmio_wr16(0x40100000U, 0x0040U);
-    mmio_wr16(0x40128100U, 0x4000U);
+    mmio_wr16(0x40128100U, (uint16_t)(0x4000U | fe_mode));
 
     int ok = wait_u16_mask(0x40128004U, 0x0100U, 2000U);
     mmio_wr16(0x40128004U, 0x0300U);
     mmio_wr16(0x40128200U, 0x0000U);
-    mmio_wr16(0x40128100U, 0x0000U);
+    mmio_wr16(0x40128100U, fe_mode);
     mmio_wr16(0x40100000U, 0x0000U);
     mmio_wr8(K10D_ICR_B2Y, sv_b2y);
     if (!ok) {
@@ -1559,6 +1587,11 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     if (w_out) *w_out = b2y_w;
     if (h_out) *h_out = b2y_h;
     return 1;
+}
+
+int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                         uint16_t *w_out, uint16_t *h_out, const char **err_out) {
+    return k10d_prime_stage_b2y_ex(wb_mode, wb_ba, wb_gm, NULL, w_out, h_out, err_out);
 }
 
 /* Slice #29: In-place centered aspect-ratio crop of planar 4:2:2 YCbCr capture buffers

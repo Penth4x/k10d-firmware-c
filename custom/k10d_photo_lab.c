@@ -515,8 +515,20 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
     }
     g_lab_luts_valid = 1U;
 
-    /* GMACTL 0x40100A00: bit15=gamma en, bit11=shared C000 (0=indep D/E/F000), bit10=HN B000 */
-    mmio_wr16(0x40100a00U, use_indep ? 0x8400U : 0x8c00U);
+    /* GMACTL 0x40100A00: Stock prime_b2y_lut_set_reg_0a00 uses bit15 (0x8000=en) and
+     * bit11 (0x0800=shared C000, 0=indep D/E/F000); bit10 is unused on silicon. */
+    mmio_wr16(0x40100a00U, use_indep ? 0x8000U : 0x8800U);
+
+    /* Always restore BT.601 RGB->YCbCr matrix (0x40100500..510) and disable 0x40106000
+     * tone remap (0x40100c00=0x0800) so switching out of a .K10 B&W recipe never leaks
+     * zeroed chroma rows into built-in color recipes! */
+    static const uint16_t k_bt601[9] = {
+        0x004dU, 0x0096U, 0x001dU, 0x01d5U, 0x01abU, 0x0080U, 0x0080U, 0x0195U, 0x01ebU
+    };
+    for (uint32_t i = 0U; i < 9U; i++) {
+        mmio_wr16(0x40100500U + i * 2U, k_bt601[i]);
+    }
+    mmio_wr16(0x40100c00U, 0x0800U);
 
     /* Skin-Protected 12-Sector MCAS (0x40100560..0x401006DF):
      * Sectors 1, 2 (red-orange / skin tones) get 45% vibrance weight;
@@ -534,9 +546,10 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
         mmio_wr16(base + 0x10U, (uint16_t)gain);
     }
 
-    /* Clarity -> B2Y 5x5 Edge Enhancement (0x4010080E) + YNR (0x40100700) */
+    /* Clarity -> B2Y 5x5 Edge Enhancement (0x4010080E: 5-bit hi + 5-bit lo per Stock 0x1f1f mask) + YNR */
     int32_t cl = clamp_i32(d.clarity, -5, 10);
-    uint16_t ee_gain = (uint16_t)clamp_i32(0x0110 + cl * 0x24, 0x0040, 0x0340);
+    uint16_t ee_lo = (uint16_t)clamp_i32(0x10 + cl, 0x04, 0x1f);
+    uint16_t ee_gain = (uint16_t)(0x0100U | ee_lo);
     uint16_t ynr_ctl = (d.dct_mode >= 2U) ? 0x7028U : ((cl < 0) ? 0x7020U : 0x7000U);
     mmio_wr16(0x4010080eU, ee_gain);
     mmio_wr16(0x40100700U, ynr_ctl);

@@ -1510,14 +1510,28 @@ static int l_cam_prime_deint(lua_State *L) {
 static int l_cam_prime_b2y(lua_State *L) {
     uint8_t wb = 0;
     int8_t ba = 0, gm = 0;
+    k10d_prime_b2y_opts_t opts;
+    opts.fe_8100   = -1;
+    opts.fe_8102   = -1;
+    opts.lut_0002  = -1;
+    opts.fe_8108   = -1;
+    opts.b2y_c00   = -1;
+    opts.skip_init = 0U;
+    int has_opts = 0;
     if (lua_istable(L, 1)) {
         lua_getfield(L, 1, "wb"); if (lua_isinteger(L, -1)) wb = (uint8_t)lua_tointeger(L, -1); lua_pop(L, 1);
         lua_getfield(L, 1, "ba"); if (lua_isinteger(L, -1)) ba = (int8_t)lua_tointeger(L, -1);  lua_pop(L, 1);
         lua_getfield(L, 1, "gm"); if (lua_isinteger(L, -1)) gm = (int8_t)lua_tointeger(L, -1);  lua_pop(L, 1);
+        lua_getfield(L, 1, "fe_8100");   if (lua_isinteger(L, -1)) { opts.fe_8100   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
+        lua_getfield(L, 1, "fe_8102");   if (lua_isinteger(L, -1)) { opts.fe_8102   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
+        lua_getfield(L, 1, "lut_0002");  if (lua_isinteger(L, -1)) { opts.lut_0002  = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
+        lua_getfield(L, 1, "fe_8108");   if (lua_isinteger(L, -1)) { opts.fe_8108   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
+        lua_getfield(L, 1, "b2y_c00");   if (lua_isinteger(L, -1)) { opts.b2y_c00   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
+        lua_getfield(L, 1, "skip_init"); if (lua_toboolean(L, -1)) { opts.skip_init = 1U;                            has_opts = 1; } lua_pop(L, 1);
     }
     uint16_t w = 0, h = 0;
     const char *err = NULL;
-    if (!k10d_prime_stage_b2y(wb, ba, gm, &w, &h, &err)) {
+    if (!k10d_prime_stage_b2y_ex(wb, ba, gm, has_opts ? &opts : NULL, &w, &h, &err)) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0);
         lua_pushstring(L, err ? err : "b2y failed");
         return 4;
@@ -3030,10 +3044,11 @@ static int l_cam_mem_info(lua_State *L) {
     return 1;
 }
 
-static const char K10D_STOCK_MENUS_LUA[];
+static const unsigned char K10D_STOCK_MENUS_LUA[];
+static size_t k10d_rom_lua_len(void);
 
 static int l_cam_reload_default_ui(lua_State *L) {
-    int st = luaL_loadbuffer(L, K10D_STOCK_MENUS_LUA, strlen(K10D_STOCK_MENUS_LUA), "=rom_ui");
+    int st = luaL_loadbuffer(L, (const char *)K10D_STOCK_MENUS_LUA, k10d_rom_lua_len(), "=rom_ui");
     if (st == LUA_OK) st = k10d_lua_pcall_guarded(L, 0, 0, 1500000);
     if (st != LUA_OK) {
         lua_pushboolean(L, 0);
@@ -4567,31 +4582,41 @@ static int l_cam_sr_info(lua_State *L) {
  *   0x40100400..0x4010041F : PRIME B2Y CCM matrix (prime_b2y_lut.c)
  *   0x40100B00..0x40100B1F : PRIME B2Y chroma matrix (prime_b2y_lut.c)
  *   0x401C0100..0x401C012F : PRIME sys/RTC IRQ status/mask (prime_sys_irq_driver.c) */
+static int k10d_mmio_prime_write_allowed(uint32_t addr, uint32_t width) {
+    uint32_t end = addr + width;
+    if (end < addr) return 0;
+    /* Strictly PRIME imaging/ISP/FE/B2Y/DCT/RESCON/JPEG/DEINT/OSD & B2Y SRAM LUTs.
+     * NEVER NOR flash (0x10xxxxxx), power/Companion/GPIO (0x50/0x5C), ICRs, or kernel RAM! */
+    return
+        (addr >= 0x40030000U && end <= 0x40031000U) ||
+        (addr >= 0x40040000U && end <= 0x40040400U) ||
+        (addr >= 0x40080000U && end <= 0x40080100U) ||
+        (addr >= 0x40090000U && end <= 0x40090100U) ||
+        (addr >= 0x400A0000U && end <= 0x400A0400U) ||
+        (addr >= 0x400D0000U && end <= 0x400D0100U) ||
+        (addr >= 0x400E0000U && end <= 0x400E0100U) ||
+        (addr >= 0x40100000U && end <= 0x40110000U) ||
+        (addr >= 0x40128000U && end <= 0x40128400U) ||
+        (addr >= 0x40140000U && end <= 0x40141000U) ||
+        (addr >= 0x40160000U && end <= 0x40161000U) ||
+        (addr >= 0x40180000U && end <= 0x40181000U);
+}
+
 static int k10d_mmio_prime_allowed(uint32_t addr, uint32_t width) {
     uint32_t end = addr + width;
     if (end < addr) return 0;
     return
-        (addr >= 0x40030000U && end <= 0x40030020U) ||
-        (addr >= 0x40030400U && end <= 0x40030410U) ||
-        (addr >= 0x40030FF0U && end <= 0x40031000U) ||
-        (addr >= 0x40040000U && end <= 0x40040010U) ||
-        (addr >= 0x40040300U && end <= 0x40040400U) ||
-        (addr >= 0x40080000U && end <= 0x40080020U) ||
-        (addr >= 0x400A0000U && end <= 0x400A0040U) ||
-        (addr >= 0x400A0100U && end <= 0x400A0280U) ||
-        (addr >= 0x40100000U && end <= 0x40100F00U) ||
-        (addr >= 0x40128000U && end <= 0x40128400U) ||
+        k10d_mmio_prime_write_allowed(addr, width) ||
         (addr >= 0x401C0100U && end <= 0x401C0130U);
 }
 
 static int l_cam_mmio_read8(lua_State *L) {
     uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
-    /* True 8-bit stock-verified peripheral bridges (FR30 INTC, GPIO PDR0..F, I2C status, JPEG core) */
     int allowed =
         (addr >= 0x00000440U && addr <= 0x0000046FU) ||
         (addr >= 0x50000100U && addr <= 0x5000010FU) ||
         (addr == 0x5C005000U) ||
-        (addr >= 0x40030000U && addr <= 0x4003001FU);
+        k10d_mmio_prime_allowed(addr, 1U);
     if (!allowed) {
         lua_pushnil(L);
         return 1;
@@ -4626,11 +4651,8 @@ static int l_cam_mmio_read32(lua_State *L) {
         lua_pushnil(L);
         return 1;
     }
-    /* Strictly 32-bit stock-verified peripheral bridges only (8-bit ICR/GPIO/I2C and
-     * 16-bit PRIME blocks MUST use mmio_read8 / mmio_read16 — never 32-bit!).
-     *   0x67000024, 0x67000040..0x67000048 : SDHCI 32-bit status/capability regs
-     *   0x68000000..0x68000404             : Fujitsu F_USB20HDC (excl. FIFOs & +0xF0) */
     int allowed =
+        k10d_mmio_prime_allowed(addr, 4U) ||
         (addr == 0x67000024U || (addr >= 0x67000040U && addr <= 0x67000048U)) ||
         (addr >= 0x68000000U && addr <= 0x68000404U &&
          addr != 0x680000F0U && (addr < 0x68000180U || addr >= 0x68000200U));
@@ -4640,6 +4662,92 @@ static int l_cam_mmio_read32(lua_State *L) {
     }
     uint32_t val = *(volatile uint32_t *)(uintptr_t)addr;
     lua_pushinteger(L, (lua_Integer)val);
+    return 1;
+}
+
+static int l_cam_mmio_write8(lua_State *L) {
+    uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
+    uint8_t  val  = (uint8_t)(luaL_checkinteger(L, 2) & 0xff);
+    if (!k10d_mmio_prime_write_allowed(addr, 1U)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "mmio_write8 blocked");
+        return 2;
+    }
+    *(volatile uint8_t *)(uintptr_t)addr = val;
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_mmio_write16(lua_State *L) {
+    uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
+    uint16_t val  = (uint16_t)(luaL_checkinteger(L, 2) & 0xffff);
+    if ((addr & 1U) != 0U || !k10d_mmio_prime_write_allowed(addr, 2U)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "mmio_write16 blocked or unaligned");
+        return 2;
+    }
+    *(volatile uint16_t *)(uintptr_t)addr = val;
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_mmio_write32(lua_State *L) {
+    uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
+    uint32_t val  = (uint32_t)luaL_checkinteger(L, 2);
+    if ((addr & 3U) != 0U || !k10d_mmio_prime_write_allowed(addr, 4U)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "mmio_write32 blocked or unaligned");
+        return 2;
+    }
+    *(volatile uint32_t *)(uintptr_t)addr = val;
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_arena_info(lua_State *L) {
+    uint32_t base = k10d_prime_get_arena_base();
+    uint32_t size = k10d_prime_get_arena_size();
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)base);       lua_setfield(L, -2, "base");
+    lua_pushinteger(L, (lua_Integer)size);       lua_setfield(L, -2, "size");
+    lua_pushinteger(L, (lua_Integer)0x0000000U); lua_setfield(L, -2, "raw_off");
+    lua_pushinteger(L, (lua_Integer)0x1000000U); lua_setfield(L, -2, "y_off");
+    lua_pushinteger(L, (lua_Integer)0x1a00000U); lua_setfield(L, -2, "cb_off");
+    lua_pushinteger(L, (lua_Integer)0x1f00000U); lua_setfield(L, -2, "cr_off");
+    lua_pushinteger(L, (lua_Integer)0x2400000U); lua_setfield(L, -2, "jpg_raw_off");
+    lua_pushinteger(L, (lua_Integer)0x2c00000U); lua_setfield(L, -2, "jpg_final_off");
+    lua_pushinteger(L, (lua_Integer)0x3400000U); lua_setfield(L, -2, "play_jpg_off");
+    lua_pushinteger(L, (lua_Integer)k10d_lvgl_get_layer_a_fb()); lua_setfield(L, -2, "layer_a");
+    return 1;
+}
+
+static int l_cam_arena_peek(lua_State *L) {
+    uint32_t base = k10d_prime_get_arena_base();
+    uint32_t size = k10d_prime_get_arena_size();
+    lua_Integer off = luaL_checkinteger(L, 1);
+    lua_Integer len = luaL_checkinteger(L, 2);
+    if (!base || off < 0 || len <= 0 || len > 4096 || (uint32_t)off + (uint32_t)len > size) {
+        lua_pushnil(L);
+        lua_pushstring(L, "arena_peek out of bounds (max 4096 B)");
+        return 2;
+    }
+    lua_pushlstring(L, (const char *)(uintptr_t)(base + (uint32_t)off), (size_t)len);
+    return 1;
+}
+
+static int l_cam_arena_poke(lua_State *L) {
+    uint32_t base = k10d_prime_get_arena_base();
+    uint32_t size = k10d_prime_get_arena_size();
+    lua_Integer off = luaL_checkinteger(L, 1);
+    size_t len = 0;
+    const char *data = luaL_checklstring(L, 2, &len);
+    if (!base || off < 0 || len == 0 || len > 4096U || (uint32_t)off + (uint32_t)len > size) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "arena_poke out of bounds (max 4096 B)");
+        return 2;
+    }
+    memcpy((void *)(uintptr_t)(base + (uint32_t)off), data, len);
+    lua_pushboolean(L, 1);
     return 1;
 }
 
@@ -5069,6 +5177,12 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"mmio_read8",        l_cam_mmio_read8},
     {"mmio_read16",       l_cam_mmio_read16},
     {"mmio_read32",       l_cam_mmio_read32},
+    {"mmio_write8",       l_cam_mmio_write8},
+    {"mmio_write16",      l_cam_mmio_write16},
+    {"mmio_write32",      l_cam_mmio_write32},
+    {"arena_info",        l_cam_arena_info},
+    {"arena_peek",        l_cam_arena_peek},
+    {"arena_poke",        l_cam_arena_poke},
     {"prime_set_awb",     l_cam_prime_set_awb},
     {"prime_set_ccm",     l_cam_prime_set_ccm},
     {"prime_set_chroma",  l_cam_prime_set_chroma},
@@ -5201,6 +5315,10 @@ static const luaL_Reg k10d_ui_lib[] = {
 /* Built-in Lua UI auto-generated from custom/lua/*.lua by custom/build_custom.py */
 #include "builtin_lua.inc"
 
+static size_t k10d_rom_lua_len(void) {
+    return (size_t)K10D_STOCK_MENUS_LUA_LEN;
+}
+
 static char *read_sd_override_script(size_t *out_len, const char **used_path) {
     static const char *const paths[2] = { "C:\\LUA\\MENU.LUA", "C:\\MENU.LUA" };
     for (int i = 0; i < 2; i++) {
@@ -5215,7 +5333,7 @@ static char *read_sd_override_script(size_t *out_len, const char **used_path) {
 }
 
 static void k10d_load_rom_ui_safe(lua_State *L) {
-    int st = luaL_loadbuffer(L, K10D_STOCK_MENUS_LUA, strlen(K10D_STOCK_MENUS_LUA), "=rom_ui");
+    int st = luaL_loadbuffer(L, (const char *)K10D_STOCK_MENUS_LUA, K10D_STOCK_MENUS_LUA_LEN, "=rom_ui");
     if (st == LUA_OK) st = k10d_lua_pcall_guarded(L, 0, 0, 1500000);
     if (st != LUA_OK) {
         const char *err = lua_tostring(L, -1);

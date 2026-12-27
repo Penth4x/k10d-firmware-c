@@ -65,10 +65,22 @@ int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
  *   Stage 2: B2Y Bayer->YCbCr422 (0x40100000/0x40128000) with WB + 2D fine-tune + live CCM
  *   Stage 3: Hardware JPEG Encode (0x40030000) -> raw JPEG bitstream in SDRAM
  *   Stage 4: Standard EXIF 2.21 APP1 packaging -> final JPEG in SDRAM */
+typedef struct {
+    int32_t fe_8100;   /* >=0: override 0x40128100 low mode bits (e.g. 0x00/0x10/0x20/0x30) */
+    int32_t fe_8102;   /* >=0: override 0x40128102 Bayer phase (0x0000/0x4000/0x8000/0xC000) */
+    int32_t lut_0002;  /* >=0: override 0x40100002 input mode (0x0000/0x0200/0x0300) */
+    int32_t fe_8108;   /* >=0: override 0x40128108 left border (default 0x0007) */
+    int32_t b2y_c00;   /* >=0: override 0x40100c00 control */
+    uint8_t skip_init; /* 1: keep caller's manual MMIO/LUT state untouched */
+} k10d_prime_b2y_opts_t;
+
 int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_out,
                            const char **err_out);
 int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                          uint16_t *w_out, uint16_t *h_out, const char **err_out);
+int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                            const k10d_prime_b2y_opts_t *opts,
+                            uint16_t *w_out, uint16_t *h_out, const char **err_out);
 int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,
                                      const char **err_out);
 int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality_idx,
@@ -119,6 +131,7 @@ void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y);
  * bypassing the 1.2s full-resolution JPEG decode round-trip on Instant Review. */
 int k10d_prime_blit_cap_ycbcr_to_layer_a(void);
 uint32_t k10d_prime_get_arena_base(void);
+uint32_t k10d_prime_get_arena_size(void);
 
 /* Clear Layer A to dark matte and hardware-decode a JPEG into a (dx,dy,dw,dh) thumbnail on Layer A. */
 void k10d_layer_a_clear_dark(void);

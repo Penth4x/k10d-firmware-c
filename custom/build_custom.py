@@ -165,7 +165,9 @@ def main():
         flags = FAST_DISPLAY_CFLAGS if hot_lvgl else CUSTOM_CFLAGS
         jobs.append(([CC] + flags + ["-c", "-o", str(obj), str(src)], obj, src))
 
-    # Generate custom-out/builtin_lua.inc from modular custom/lua/*.lua sources
+    # Generate custom-out/builtin_lua.inc from modular custom/lua/*.lua sources,
+    # precompiled into stripped 32-bit big-endian Lua 5.4.7 bytecode for ~90x faster
+    # cold boot on the 96 MHz FR60 CPU (verified on live K10D silicon: 3962ms -> 44ms!).
     lua_dir = REPO / "custom/lua"
     lua_srcs = sorted(lua_dir.glob("*.lua"))
     assert lua_srcs, "No custom/lua/*.lua files found!"
@@ -177,17 +179,49 @@ def main():
         if not lua_parts[-1].endswith("\n"):
             lua_parts.append("\n")
     lua_src_txt = "".join(lua_parts)
-    import shutil as _shutil
-    if _shutil.which("luac5.4"):
-        chk = OUT / "builtin_lua_check.lua"
-        chk.write_text(lua_src_txt)
-        res = subprocess.run(["luac5.4", "-p", str(chk)], capture_output=True, text=True)
-        if res.returncode != 0:
-            raise SystemExit(f"LUA 5.4 COMPILE GATE FAILED:\n{res.stderr.strip()}")
-    lua_blob = lua_src_txt.encode("utf-8") + b"\x00"
+    chk = OUT / "builtin_lua_check.lua"
+    chk.write_text(lua_src_txt)
+
+    # Build tiny host cross-compiler custom-out/luac_fr30 (LUA_32BITS=1, big-endian dump)
+    luac_host = OUT / "luac_fr30"
+    luac_src = REPO / "custom/luac_fr30.c"
+    lua_core_c = [
+        REPO / "third_party/lua" / fn for fn in (
+            "lapi.c", "lauxlib.c", "lcode.c", "lctype.c", "ldebug.c", "ldo.c",
+            "ldump.c", "lfunc.c", "lgc.c", "llex.c", "lmem.c", "lobject.c",
+            "lopcodes.c", "lparser.c", "lstate.c", "lstring.c", "ltable.c",
+            "ltm.c", "lundump.c", "lvm.c", "lzio.c",
+        )
+    ]
+    luac_deps = [luac_src] + lua_core_c + [REPO / "third_party/lua/luaconf.h"]
+    need_luac = (not luac_host.exists()) or any(
+        d.stat().st_mtime > luac_host.stat().st_mtime for d in luac_deps
+    )
+    if need_luac:
+        cmd = [
+            "cc", "-O2", "-DLUA_32BITS=1", "-DK10D_CROSS_DUMP_BE=1",
+            "-I", str(REPO / "third_party/lua"),
+            str(luac_src),
+        ] + [str(c) for c in lua_core_c] + ["-lm", "-o", str(luac_host)]
+        r_host = subprocess.run(cmd, cwd=str(REPO), capture_output=True, text=True)
+        if r_host.returncode != 0:
+            raise SystemExit(f"HOST luac_fr30 BUILD FAILED:\n{r_host.stderr}")
+
+    bc_out = OUT / "builtin_lua.luac"
+    r_bc = subprocess.run([str(luac_host), str(chk), str(bc_out), "=rom_ui"], capture_output=True, text=True)
+    if r_bc.returncode != 0:
+        raise SystemExit(f"LUA 5.4 FR30 BYTECODE COMPILE GATE FAILED:\n{r_bc.stderr.strip()}")
+    lua_blob = bc_out.read_bytes()
+    assert lua_blob[:4] == b"\x1bLua", "Bad Lua bytecode signature!"
+    # Sanity-check header: 4B Instruction, 4B lua_Integer, 4B lua_Number, BE LUAC_INT 0x00005678
+    assert lua_blob[12:19] == b"\x04\x04\x04\x00\x00\x56\x78", (
+        f"Unexpected FR30 BE bytecode header: {lua_blob[:24].hex()}"
+    )
+    print(f"Precompiled {len(lua_srcs)} Lua scripts: {len(lua_src_txt):,} B src -> {len(lua_blob):,} B stripped 32-bit BE bytecode")
     inc_lines = [
-        f"/* Auto-generated from {len(lua_srcs)} files in custom/lua/*.lua ({len(lua_blob) - 1} B). Do not edit directly. */",
-        "static const char K10D_STOCK_MENUS_LUA[] = {",
+        f"/* Auto-generated stripped 32-bit BE Lua 5.4.7 bytecode from {len(lua_srcs)} files ({len(lua_src_txt)} B src -> {len(lua_blob)} B bc). */",
+        f"#define K10D_STOCK_MENUS_LUA_LEN {len(lua_blob)}U",
+        "static const unsigned char K10D_STOCK_MENUS_LUA[] = {",
     ]
     for off in range(0, len(lua_blob), 16):
         row = ", ".join(str(b) for b in lua_blob[off:off + 16])

@@ -79,6 +79,24 @@ static void dumpInt (DumpState *D, int x) {
 }
 
 
+#ifdef K10D_CROSS_DUMP_BE
+static void dumpSwapped (DumpState *D, const void *p, size_t sz) {
+  const lu_byte *src = (const lu_byte *)p;
+  lu_byte rev[16];
+  size_t i;
+  for (i = 0; i < sz; i++) rev[i] = src[sz - 1u - i];
+  dumpBlock(D, rev, sz);
+}
+
+static void dumpNumber (DumpState *D, lua_Number x) {
+  dumpSwapped(D, &x, sizeof(x));
+}
+
+
+static void dumpInteger (DumpState *D, lua_Integer x) {
+  dumpSwapped(D, &x, sizeof(x));
+}
+#else
 static void dumpNumber (DumpState *D, lua_Number x) {
   dumpVar(D, x);
 }
@@ -87,6 +105,7 @@ static void dumpNumber (DumpState *D, lua_Number x) {
 static void dumpInteger (DumpState *D, lua_Integer x) {
   dumpVar(D, x);
 }
+#endif
 
 
 static void dumpString (DumpState *D, const TString *s) {
@@ -103,7 +122,16 @@ static void dumpString (DumpState *D, const TString *s) {
 
 static void dumpCode (DumpState *D, const Proto *f) {
   dumpInt(D, f->sizecode);
+#ifdef K10D_CROSS_DUMP_BE
+  {
+    int i;
+    for (i = 0; i < f->sizecode; i++) {
+      dumpSwapped(D, &f->code[i], sizeof(f->code[i]));
+    }
+  }
+#else
   dumpVector(D, f->code, f->sizecode);
+#endif
 }
 
 

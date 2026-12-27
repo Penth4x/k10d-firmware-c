@@ -1228,11 +1228,10 @@ local function run_raw_develop()
     cam.k10f_apply_b2y()
     if bw.ccm then
       cam.prime_set_ccm(1, bw.ccm)
-      cam.prime_set_chroma(true, { 0, 0, 0, 0 })
     end
   else
+    if cam.k10f_clear then cam.k10f_clear() end
     cam.prime_set_ccm(1, bw.ccm or rr.ccm)
-    cam.prime_set_chroma(true, bw.ccm and { 0, 0, 0, 0 } or rr.chr)
     if cam.lab_apply_dev then
       cam.lab_apply_dev(rdev.opts(), rdev.scene)
     end
@@ -1251,10 +1250,6 @@ local function run_raw_develop()
   if rdev.dct_i > 1 and cam.lab_run_dct then
     local ex_nr = rdev.src_meta or {}
     cam.lab_run_dct(rdev.dct_i - 1, ex_nr.iso or 1600)
-  end
-  if (rdev.dct_i or 1) > 1 and cam.lab_run_nr_layer_a then
-    local ex = rdev.src_meta or {}
-    cam.lab_run_nr_layer_a(rdev.dct_i - 1, ex.iso or 1600)
   end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
