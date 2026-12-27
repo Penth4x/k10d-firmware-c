@@ -324,7 +324,7 @@ function on_input(ev)
       if ev.rear_dial > 0 then
         if photo_has_img and pz.zi < #pz.levels then
           pz.zi = pz.zi + 1
-          cam.layer_a_zoom(pz.levels[pz.zi], pz.px, pz.py)
+          pz.apply_zoom()
           on_draw()
         end
         return
@@ -332,7 +332,7 @@ function on_input(ev)
         if pz.zi > 1 then
           pz.zi = pz.zi - 1
           if pz.zi == 1 then pz.px = 0; pz.py = 0 end
-          cam.layer_a_zoom(pz.levels[pz.zi], pz.px, pz.py)
+          pz.apply_zoom()
           on_draw()
           return
         else
@@ -343,8 +343,8 @@ function on_input(ev)
     end
     -- When zoomed in (>1x): 4-way D-pad pans; Front E-Dial steps prev/next photo keeping zoom (stock K10D!); OK/GREEN resets to 1x
     if z > 1 then
-      if ev.menu then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
-      if ev.ok or ev.green then pz.zi = 1; pz.px = 0; pz.py = 0; cam.layer_a_zoom(1, 0, 0); on_draw(); return end
+      if ev.menu then pz.zi = 1; pz.px = 0; pz.py = 0; pz.apply_zoom(); tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
+      if ev.ok or ev.green then pz.zi = 1; pz.px = 0; pz.py = 0; pz.apply_zoom(); on_draw(); return end
       if ev.front_dial and ev.front_dial ~= 0 and #shot_lines > 1 then
         local d = (ev.front_dial < 0) and -1 or 1
         local nxt = shot_sel + d
@@ -352,21 +352,21 @@ function on_input(ev)
           local sv_zi, sv_px, sv_py = pz.zi, pz.px, pz.py
           if open_shot_photo(nxt) and photo_has_img then
             pz.zi = sv_zi; pz.px = sv_px; pz.py = sv_py
-            cam.layer_a_zoom(pz.levels[pz.zi] or 1, pz.px, pz.py)
+            pz.apply_zoom()
           end
           on_draw()
         end
         return
       end
-      if ev.left  then pz.px = math.max(-100, pz.px - 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
-      if ev.right then pz.px = math.min( 100, pz.px + 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
-      if ev.up    then pz.py = math.max(-100, pz.py - 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
-      if ev.down  then pz.py = math.min( 100, pz.py + 25); cam.layer_a_zoom(z, pz.px, pz.py); on_draw(); return end
+      if ev.left  then pz.px = math.max(-100, pz.px - 25); pz.apply_zoom(); on_draw(); return end
+      if ev.right then pz.px = math.min( 100, pz.px + 25); pz.apply_zoom(); on_draw(); return end
+      if ev.up    then pz.py = math.max(-100, pz.py - 25); pz.apply_zoom(); on_draw(); return end
+      if ev.down  then pz.py = math.min( 100, pz.py + 25); pz.apply_zoom(); on_draw(); return end
       return
     end
     -- Authentic Pentax K10D Playback controls at 1x + unused-in-playback shortcuts (RAW/AE-L/PRV):
     if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
-    if ev.info then photo_view_mode = (photo_view_mode % 4) + 1; on_draw(); return end
+    if ev.info then photo_view_mode = (photo_view_mode % 4) + 1; pz.sync_view_overlay(); on_draw(); return end
     if ev.green then pz.toggle_peak(); on_draw(); return end
     if ev.fn   then
       local cur = shot_lines[shot_sel]
@@ -818,6 +818,7 @@ function on_input(ev)
   if screen == 'raw_dev' then
     if ev.menu then apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
+    if ev.raw  then rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
     if ev.green then rdev.auto(); on_draw(); return end
     if ev.down then rdev.row = (rdev.row % 13) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % 13) + 1; on_draw(); return end

@@ -101,4 +101,14 @@ int  k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
 /* ---- Mode 0 0x400A0000 8x8 2D-DCT Focus Peaking & Sharpness Metering ---- */
 int  k10d_lab_dct_focus_peak(int threshold, int *score_out, int *blocks_out, int *hw_dct_out);
 
+/* ---- Slice #23: Pro Mobile Darktable & Playback Tools ---- */
+/* Highlight (>=hi_thr, red) & Shadow (<=lo_thr, cyan) diagonal clipping zebras on Layer A */
+int  k10d_lab_zebra_overlay(int hi_thr, int lo_thr, int *hi_pct_out, int *lo_pct_out);
+
+/* Razor-sharp 1:1 native sensor-pixel crop (640x480 or 320x240->2x) straight from 12-bit Bayer RAW */
+int  k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x);
+
+/* Render neutral Stock RAW on the left [0..split_x) of Layer A for 50/50 Before/After Darktable compare */
+int  k10d_lab_split_before_left(int split_x);
+
 #endif /* K10D_PHOTO_LAB_H */

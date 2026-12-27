@@ -901,3 +901,240 @@ int k10d_lab_dct_focus_peak(int threshold, int *score_out, int *blocks_out, int 
     if (hw_dct_out) *hw_dct_out = use_hw;
     return 1;
 }
+
+/* ============================================================================
+ * 6. Slice #23: Clipping Zebras, True 1:1 10.2 MP RAW Focus Loupe, & 50/50 Split Wipe
+ * ============================================================================ */
+int k10d_lab_zebra_overlay(int hi_thr, int lo_thr, int *hi_pct_out, int *lo_pct_out) {
+    if (!k10d_prime_ensure_buffers()) return 0;
+    const uint8_t *orig = k10d_prime_get_play_orig_buf();
+    if (!orig) return 0;
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    memcpy(dst_y, orig, K10D_FB_CB_OFF + 0x25800U);
+    if (hi_thr < 200 || hi_thr > 255) hi_thr = 248;
+    if (lo_thr < 0   || lo_thr > 40)  lo_thr = 6;
+
+    uint32_t hi_cnt = 0U, lo_cnt = 0U;
+    for (int y = 0; y < 480; y++) {
+        if ((y & 127) == 127 && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        const uint8_t *sy = orig + (size_t)y * 640U;
+        uint8_t *dy = dst_y + (size_t)y * 640U;
+        uint8_t *dcb = dst_cb + (size_t)(y >> 1) * 320U;
+        uint8_t *dcr = dst_cr + (size_t)(y >> 1) * 320U;
+        int even_y = ((y & 1) == 0);
+        for (int x = 0; x < 640; x++) {
+            uint8_t v = sy[x];
+            if (v >= (uint8_t)hi_thr) {
+                hi_cnt++;
+                /* Diagonal 45-deg crimson highlight-clipping zebra stripes */
+                if (((x + y) & 7) < 3) {
+                    dy[x] = 150U;
+                    if (even_y) { dcb[x >> 1] = 84U; dcr[x >> 1] = 242U; }
+                }
+            } else if (v <= (uint8_t)lo_thr) {
+                lo_cnt++;
+                /* Diagonal 45-deg cyan shadow-crush zebra stripes */
+                if (((x - y) & 7) < 3) {
+                    dy[x] = 172U;
+                    if (even_y) { dcb[x >> 1] = 228U; dcr[x >> 1] = 64U; }
+                }
+            }
+        }
+    }
+    if (hi_pct_out) *hi_pct_out = (int)((hi_cnt * 100U) / (640U * 480U));
+    if (lo_pct_out) *lo_pct_out = (int)((lo_cnt * 100U) / (640U * 480U));
+    return 1;
+}
+
+/* True 1:1 (or 2:1 magnified) native sensor-pixel crop straight from 3936x2624 12-bit RGGB RAW!
+ * pan_x, pan_y in [-100..+100] matching Playback zoom minimap coordinates. */
+int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x) {
+    uint32_t raw_len = 0U;
+    const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
+    if (!raw || raw_len < K10D_RAW_FRAME_BYTES) return 0;
+
+    pan_x = clamp_i32(pan_x, -100, 100);
+    pan_y = clamp_i32(pan_y, -100, 100);
+
+    /* Active sensor crop: x in [32..3903] (3872px), y in [16..2607] (2592px).
+     * At 1:1 (zoom_2x==0), we sample 320x240 Bayer quads = 640x480 native sensor pixels!
+     * At 2:1 (zoom_2x!=0), we sample 160x120 Bayer quads = 320x240 sensor pixels -> 2x crisp! */
+    const uint32_t span_x = zoom_2x ? 320U : 640U;
+    const uint32_t span_y = zoom_2x ? 240U : 480U;
+    uint32_t max_x0 = 3872U - span_x;
+    uint32_t max_y0 = 2592U - span_y;
+    uint32_t x0 = (32U + (uint32_t)((pan_x + 100) * (int32_t)max_x0) / 200U) & ~1U;
+    uint32_t y0 = (16U + (uint32_t)((pan_y + 100) * (int32_t)max_y0) / 200U) & ~1U;
+
+    const k10d_raw_scene_stats_t *sc = g_last_scene_valid ? &g_last_scene : NULL;
+    int32_t wb_r = (sc && sc->awb_r >= 0x80U) ? (int32_t)sc->awb_r : 0x01b8;
+    int32_t wb_b = (sc && sc->awb_b >= 0x80U) ? (int32_t)sc->awb_b : 0x018c;
+
+    /* Calibrated K10D cam2srgb 3x3 CCM */
+    static const int32_t m[9] = { 351, -80, -16,  -37, 337, -45,  6, -123, 373 };
+
+    /* Ensure Filmic LUTs are populated (use Auto-Filmic if none built yet) */
+    if (!g_lab_luts_valid) {
+        k10d_lab_dev_t d;
+        k10d_lab_default_dev(&d);
+        k10d_lab_apply_dev_hw(&d, sc);
+    }
+
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    if (!zoom_2x) {
+        /* Exact 1:1 sensor pixels: 640x480 Bayer pixels -> full 640x480 Y (individual green luma!) + 320x240 Cb/Cr */
+        for (uint32_t qy = 0U; qy < 240U; qy++) {
+            if ((qy & 63U) == 63U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            const uint8_t *row0 = raw + (y0 + qy * 2U) * K10D_RAW_STRIDE;
+            const uint8_t *row1 = row0 + K10D_RAW_STRIDE;
+            uint8_t *dy0 = dst_y + (size_t)(qy * 2U) * 640U;
+            uint8_t *dy1 = dy0 + 640U;
+            uint8_t *dcb = dst_cb + (size_t)qy * 320U;
+            uint8_t *dcr = dst_cr + (size_t)qy * 320U;
+
+            for (uint32_t qx = 0U; qx < 320U; qx++) {
+                uint16_t r0 = 0U, g0 = 0U, g1 = 0U, b0 = 0U;
+                read_bayer12_pair(row0, x0 + qx * 2U, &r0, &g0);
+                read_bayer12_pair(row1, x0 + qx * 2U, &g1, &b0);
+
+                int32_t rr = ((int32_t)r0 * wb_r) >> 8;
+                int32_t ga = ((int32_t)g0 + (int32_t)g1) >> 1;
+                int32_t bb = ((int32_t)b0 * wb_b) >> 8;
+
+                int32_t cr = clamp_i32((m[0] * rr + m[1] * ga + m[2] * bb) >> 8, 0, 4095);
+                int32_t cg = clamp_i32((m[3] * rr + m[4] * ga + m[5] * bb) >> 8, 0, 4095);
+                int32_t cb = clamp_i32((m[6] * rr + m[7] * ga + m[8] * bb) >> 8, 0, 4095);
+
+                int32_t R = g_lab_lut_r[cr];
+                int32_t G = g_lab_lut_g[cg];
+                int32_t B = g_lab_lut_b[cb];
+                /* Preserve per-pixel green micro-detail inside each 2x2 Bayer quad for razor-sharp 1:1 focus! */
+                int32_t Ybase = (77 * R + 150 * G + 29 * B) >> 8;
+                int32_t dg0 = (int32_t)g_lab_lut_g[clamp_i32(g0, 0, 4095)] - G;
+                int32_t dg1 = (int32_t)g_lab_lut_g[clamp_i32(g1, 0, 4095)] - G;
+                uint32_t x2 = qx << 1;
+                dy0[x2]      = (uint8_t)clamp_i32(Ybase, 0, 255);
+                dy0[x2 + 1U] = (uint8_t)clamp_i32(Ybase + (dg0 >> 1), 0, 255);
+                dy1[x2]      = (uint8_t)clamp_i32(Ybase + (dg1 >> 1), 0, 255);
+                dy1[x2 + 1U] = (uint8_t)clamp_i32(Ybase, 0, 255);
+                dcb[qx] = (uint8_t)clamp_i32(128 + ((-43 * R - 85 * G + 128 * B) >> 8), 0, 255);
+                dcr[qx] = (uint8_t)clamp_i32(128 + ((128 * R - 107 * G - 21 * B) >> 8), 0, 255);
+            }
+        }
+    } else {
+        /* 2:1 sensor pixel magnification: 160x120 Bayer quads -> 4x4 screen blocks */
+        for (uint32_t qy = 0U; qy < 120U; qy++) {
+            if ((qy & 31U) == 31U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            const uint8_t *row0 = raw + (y0 + qy * 2U) * K10D_RAW_STRIDE;
+            const uint8_t *row1 = row0 + K10D_RAW_STRIDE;
+            uint8_t *dy_b = dst_y + (size_t)(qy * 4U) * 640U;
+            uint8_t *dcb0 = dst_cb + (size_t)(qy * 2U) * 320U;
+            uint8_t *dcb1 = dcb0 + 320U;
+            uint8_t *dcr0 = dst_cr + (size_t)(qy * 2U) * 320U;
+            uint8_t *dcr1 = dcr0 + 320U;
+
+            for (uint32_t qx = 0U; qx < 160U; qx++) {
+                uint16_t r0 = 0U, g0 = 0U, g1 = 0U, b0 = 0U;
+                read_bayer12_pair(row0, x0 + qx * 2U, &r0, &g0);
+                read_bayer12_pair(row1, x0 + qx * 2U, &g1, &b0);
+
+                int32_t rr = ((int32_t)r0 * wb_r) >> 8;
+                int32_t ga = ((int32_t)g0 + (int32_t)g1) >> 1;
+                int32_t bb = ((int32_t)b0 * wb_b) >> 8;
+
+                int32_t cr = clamp_i32((m[0] * rr + m[1] * ga + m[2] * bb) >> 8, 0, 4095);
+                int32_t cg = clamp_i32((m[3] * rr + m[4] * ga + m[5] * bb) >> 8, 0, 4095);
+                int32_t cb = clamp_i32((m[6] * rr + m[7] * ga + m[8] * bb) >> 8, 0, 4095);
+
+                int32_t R = g_lab_lut_r[cr];
+                int32_t G = g_lab_lut_g[cg];
+                int32_t B = g_lab_lut_b[cb];
+                uint8_t Y  = (uint8_t)clamp_i32((77 * R + 150 * G + 29 * B) >> 8, 0, 255);
+                uint8_t Cb = (uint8_t)clamp_i32(128 + ((-43 * R - 85 * G + 128 * B) >> 8), 0, 255);
+                uint8_t Cr = (uint8_t)clamp_i32(128 + ((128 * R - 107 * G - 21 * B) >> 8), 0, 255);
+
+                uint32_t x4 = qx << 2;
+                for (int dy = 0; dy < 4; dy++) {
+                    uint8_t *p = dy_b + (size_t)dy * 640U + x4;
+                    p[0] = Y; p[1] = Y; p[2] = Y; p[3] = Y;
+                }
+                uint32_t cx2 = qx << 1;
+                dcb0[cx2] = Cb; dcb0[cx2 + 1U] = Cb; dcb1[cx2] = Cb; dcb1[cx2 + 1U] = Cb;
+                dcr0[cx2] = Cr; dcr0[cx2 + 1U] = Cr; dcr1[cx2] = Cr; dcr1[cx2 + 1U] = Cr;
+            }
+        }
+    }
+    return 1;
+}
+
+/* Render flat/neutral Stock RAW onto the left [0..split_x) of Layer A for 50/50 Before/After wipe! */
+int k10d_lab_split_before_left(int split_x) {
+    uint32_t raw_len = 0U;
+    const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
+    if (!raw || raw_len < K10D_RAW_FRAME_BYTES) return 0;
+
+    int half_q = clamp_i32(split_x >> 1, 16, 304); /* 320x240 quads: default 160 -> x=320 */
+    const k10d_raw_scene_stats_t *sc = g_last_scene_valid ? &g_last_scene : NULL;
+    int32_t wb_r = (sc && sc->awb_r >= 0x80U) ? (int32_t)sc->awb_r : 0x01b8;
+    int32_t wb_b = (sc && sc->awb_b >= 0x80U) ? (int32_t)sc->awb_b : 0x018c;
+    static const int32_t m[9] = { 351, -80, -16,  -37, 337, -45,  6, -123, 373 };
+
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    uint16_t sx_tbl[320];
+    for (int x = 0; x < half_q; x++) {
+        sx_tbl[x] = (uint16_t)((32U + ((uint32_t)x * 1936U) / 320U * 2U) & ~1U);
+    }
+
+    for (int hy = 0; hy < 240; hy++) {
+        if ((hy & 63) == 63 && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        uint32_t sy = (16U + ((uint32_t)hy * 1296U) / 240U * 2U) & ~1U;
+        const uint8_t *row0 = raw + sy * K10D_RAW_STRIDE;
+        const uint8_t *row1 = row0 + K10D_RAW_STRIDE;
+        uint8_t *dy0 = dst_y + (size_t)(hy * 2) * 640U;
+        uint8_t *dy1 = dy0 + 640U;
+        uint8_t *dcb = dst_cb + (size_t)hy * 320U;
+        uint8_t *dcr = dst_cr + (size_t)hy * 320U;
+
+        for (int hx = 0; hx < half_q; hx++) {
+            uint16_t r0 = 0U, g0 = 0U, g1 = 0U, b0 = 0U;
+            read_bayer12_pair(row0, sx_tbl[hx], &r0, &g0);
+            read_bayer12_pair(row1, sx_tbl[hx], &g1, &b0);
+
+            int32_t rr = ((int32_t)r0 * wb_r) >> 8;
+            int32_t gg = ((int32_t)g0 + (int32_t)g1) >> 1;
+            int32_t bb = ((int32_t)b0 * wb_b) >> 8;
+
+            int32_t cr = clamp_i32((m[0] * rr + m[1] * gg + m[2] * bb) >> 8, 0, 4095);
+            int32_t cg = clamp_i32((m[3] * rr + m[4] * gg + m[5] * bb) >> 8, 0, 4095);
+            int32_t cb = clamp_i32((m[6] * rr + m[7] * gg + m[8] * bb) >> 8, 0, 4095);
+
+            /* Plain un-graded linear sRGB baseline (exact Before reference!) */
+            int32_t R = (int32_t)(srgb_u12_to_u12((uint32_t)cr) >> 4);
+            int32_t G = (int32_t)(srgb_u12_to_u12((uint32_t)cg) >> 4);
+            int32_t B = (int32_t)(srgb_u12_to_u12((uint32_t)cb) >> 4);
+
+            uint8_t Y = (uint8_t)clamp_i32((77 * R + 150 * G + 29 * B) >> 8, 0, 255);
+            int x2 = hx << 1;
+            dy0[x2] = Y; dy0[x2 + 1] = Y;
+            dy1[x2] = Y; dy1[x2 + 1] = Y;
+            dcb[hx] = (uint8_t)clamp_i32(128 + ((-43 * R - 85 * G + 128 * B) >> 8), 0, 255);
+            dcr[hx] = (uint8_t)clamp_i32(128 + ((128 * R - 107 * G - 21 * B) >> 8), 0, 255);
+        }
+        /* Crisp 2px Pentax Gold vertical divider line at split_x */
+        int sx2 = half_q << 1;
+        dy0[sx2] = 220U; dy0[sx2 + 1] = 220U;
+        dy1[sx2] = 220U; dy1[sx2 + 1] = 220U;
+        dcb[half_q] = 56U;
+        dcr[half_q] = 160U;
+    }
+    return 1;
+}

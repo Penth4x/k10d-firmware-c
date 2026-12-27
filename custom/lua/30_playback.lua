@@ -186,7 +186,12 @@ local function open_shot_photo(idx)
     end
     photo_dev_msg = ''
     pz.peak_info = nil
+    pz.raw_loupe = false
+    pz.raw_ready = (prev_ok == true)
     pz.zi = 1; pz.px = 0; pz.py = 0
+    if photo_view_mode == 2 and photo_has_img and cam.lab_zebra_overlay then
+      cam.lab_zebra_overlay(248, 6)
+    end
     screen = 'photo'
     return true
   else
@@ -254,10 +259,10 @@ local function draw_photo_view()
     'RGB HISTOGRAM',
     (photo_kind == 'dng' or photo_kind == 'pef') and ('RAW ' .. string.upper(photo_kind) .. ' INFO') or 'PHOTO INFO',
   }
-  local hdr_title = (z > 1) and string.format('ZOOM %dx  (PAN %s,%s)', z, fmt_signed(pz.px), fmt_signed(pz.py))
+  local hdr_title = (z > 1) and string.format('%s %dx (PAN %s,%s)', pz.raw_loupe and ((z >= 12) and '2:1 RAW' or '1:1 RAW') or 'ZOOM', z, fmt_signed(pz.px), fmt_signed(pz.py))
     or (pz.peak_info and string.format('PEAK %d/100 (%d%s)', pz.peak_info.score or 0, pz.peak_info.blocks or 0, pz.peak_info.hw_dct and ' HW' or ''))
     or ((pz.ir_ttl and pz.ir_ttl > 0) and 'INSTANT REVIEW' or (mode_titles[photo_view_mode] or 'PLAYBACK'))
-  ui.label(hdr_title, 14, 12, (z > 1 or pz.peak_info or (pz.ir_ttl and pz.ir_ttl > 0)) and T.value or T.ok, 16)
+  ui.label(hdr_title, 14, 12, (pz.raw_loupe and T.pro) or ((z > 1 or pz.peak_info or (pz.ir_ttl and pz.ir_ttl > 0)) and T.value or T.ok), 16)
   ui.label(string.format('%d/%d %s%s%s', shot_sel, #shot_lines, short_name, ram_tag, lock_tag),
     264, 12, (has_ram_raw and T.info) or (photo_protected and T.warn) or T.value, 16)
 
@@ -295,7 +300,7 @@ local function draw_photo_view()
     end
     ui.label(string.format('Mean Y: %d / 255', photo_rgb.mean_y or 0), 456, 214, T.text, 14)
     ui.label(string.format('Hi-Clip: %d%%  Shad: %d%%', photo_rgb.clip_pct or 0, photo_rgb.shad_pct or 0), 456, 238, T.value, 14)
-    ui.label('INFO: Cycle Overlay', 456, 264, T.ok, 14)
+    ui.label('Zebra: Hi=Red Lo=Cyn', 456, 264, T.ok, 14)
   elseif photo_view_mode == 3 then
     -- Detailed EXIF metadata overlay sheet
     ui.box(24, 58, 592, 350, T.frost, T.setup, 6, 1)
@@ -355,6 +360,44 @@ local function draw_photo_view()
   end
   ui.label(pft, 14, 456, T.muted, 14)
   ui.render()
+end
+
+function pz.apply_zoom()
+  local z = pz.levels[pz.zi] or 1
+  if z <= 1 then
+    pz.raw_loupe = false
+    cam.layer_a_zoom(1, 0, 0)
+    if photo_view_mode == 2 and photo_has_img and cam.lab_zebra_overlay then
+      cam.lab_zebra_overlay(248, 6)
+    end
+    return
+  end
+  -- True 1:1 / 2:1 native 10.2 MP Bayer RAW Loupe at >= 6x zoom when RAW is available!
+  if z >= 6 and cam.lab_raw_loupe then
+    if not pz.raw_ready then
+      if cam.raw_ring_has and cam.raw_ring_has(photo_path) and cam.raw_ring_load(photo_path) then
+        pz.raw_ready = true
+      elseif (photo_kind == 'dng' or photo_kind == 'pef') and cam.prime_load_raw(photo_path) then
+        pz.raw_ready = true
+      end
+    end
+    if pz.raw_ready and cam.lab_raw_loupe(pz.px, pz.py, z >= 12) then
+      pz.raw_loupe = true
+      return
+    end
+  end
+  pz.raw_loupe = false
+  cam.layer_a_zoom(z, pz.px, pz.py)
+end
+
+function pz.sync_view_overlay()
+  if not photo_has_img then return end
+  pz.peak_info = nil
+  if photo_view_mode == 2 and cam.lab_zebra_overlay then
+    cam.lab_zebra_overlay(248, 6)
+  else
+    cam.layer_a_zoom(1, 0, 0)
+  end
 end
 
 function pz.toggle_peak()
@@ -820,15 +863,18 @@ function rdev.preview()
   if rr.k10_path and recipes.ensure_k10(rr.k10_path) and cam.k10f_preview_raw then
     local ok, h = cam.k10f_preview_raw(rdev.opts(), recipes.rtc_ymd())
     if ok then rdev.hist = h end
-    return
+  else
+    if cam.k10f_clear then cam.k10f_clear() end
+    recipes.loaded_k10_path = nil
+    cam.prime_set_ccm(1, rr.ccm)
+    cam.prime_set_chroma(true, rr.chr)
+    if cam.lab_preview_raw then
+      local ok, h = cam.lab_preview_raw(rdev.opts())
+      if ok then rdev.hist = h end
+    end
   end
-  if cam.k10f_clear then cam.k10f_clear() end
-  recipes.loaded_k10_path = nil
-  cam.prime_set_ccm(1, rr.ccm)
-  cam.prime_set_chroma(true, rr.chr)
-  if cam.lab_preview_raw then
-    local ok, h = cam.lab_preview_raw(rdev.opts())
-    if ok then rdev.hist = h end
+  if rdev.split_cmp and cam.lab_split_before then
+    cam.lab_split_before(320)
   end
 end
 
@@ -857,6 +903,7 @@ function rdev.open(entry)
   rdev.desq_i = lab.desq_i or 1
   rdev.rec_i = recipe_idx or 1
   rdev.preview_only = false
+  rdev.split_cmp = false
   rdev.raw_loaded = false
   rdev.src_is_ram = false
   rdev.msg = ''
@@ -960,8 +1007,13 @@ local function draw_raw_dev()
     ui.clear()
     ui.set_bg(T.key_trans)
     ui.box(0, 0, 640, 42, T.frost, T.pro, 0, 1)
-    ui.label('MINI DARKTABLE PREVIEW', 14, 11, T.pro, 16)
-    ui.label(src_tag, 330, 11, T.value, 16)
+    if rdev.split_cmp then
+      ui.label('BEFORE: RAW', 14, 11, T.info, 16)
+      ui.label('AFTER: ' .. string.sub((recipes[rdev.rec_i] or recipes[1]).name, 1, 20), 336, 11, T.value, 16)
+    else
+      ui.label('MINI DARKTABLE PREVIEW', 14, 11, T.pro, 16)
+      ui.label(src_tag, 330, 11, T.value, 16)
+    end
     if rdev.hist then
       ui.box(464, 354, 164, 60, T.frost, T.pro, 0, 1)
       ui.label('LIVE HIST', 470, 358, T.value, 14)
@@ -974,7 +1026,7 @@ local function draw_raw_dev()
     ui.label(string.format('EV %+.1f | Con %+d | Sh %+d | Hi %+d | Vib %+d | %s',
       rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance,
       (recipes[rdev.rec_i] or recipes[1]).name), 14, 434, T.white, 14)
-    ui.label('INFO: Sliders | G: Auto Filmic | OK: Export 10MP | MENU: Exit', 14, 456, T.muted, 14)
+    ui.label('INFO:Sliders | RAW:Split | G:Auto | OK:Export | MENU:Exit', 14, 456, T.muted, 14)
     ui.render()
     return
   end
@@ -1042,6 +1094,6 @@ local function draw_raw_dev()
   else
     ui.label('Live 640x480 preview above | OK: Save 10MP JPEG for OTG', 22, 392, T.info, 16)
   end
-  chrome.footer('U/D:Row | L/R:Adjust | INFO:Full | G:Auto | OK:Export | MENU:Back')
+  chrome.footer('U/D:Row | L/R:Adj | INFO:Full | RAW:Split | G:Auto | OK:Exp')
   ui.render()
 end

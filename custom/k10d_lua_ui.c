@@ -1965,6 +1965,32 @@ static int l_cam_k10f_preview_layer_a(lua_State *L) {
     return 1;
 }
 
+/* ---- Slice #23: Clipping Zebras, 1:1 10.2MP RAW Loupe & 50/50 Darktable Split Wipe ---- */
+static int l_cam_lab_zebra_overlay(lua_State *L) {
+    int hi_thr = (int)luaL_optinteger(L, 1, 248);
+    int lo_thr = (int)luaL_optinteger(L, 2, 6);
+    int hi_pct = 0, lo_pct = 0;
+    int ok = k10d_lab_zebra_overlay(hi_thr, lo_thr, &hi_pct, &lo_pct);
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushinteger(L, hi_pct);
+    lua_pushinteger(L, lo_pct);
+    return 3;
+}
+
+static int l_cam_lab_raw_loupe(lua_State *L) {
+    int px = (int)luaL_optinteger(L, 1, 0);
+    int py = (int)luaL_optinteger(L, 2, 0);
+    int z2 = lua_toboolean(L, 3);
+    lua_pushboolean(L, k10d_lab_raw_loupe(px, py, z2) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_lab_split_before(lua_State *L) {
+    int sx = (int)luaL_optinteger(L, 1, 320);
+    lua_pushboolean(L, k10d_lab_split_before_left(sx) ? 1 : 0);
+    return 1;
+}
+
 /* Real Milbeaut M-4 Hardware Capture:
  * CCD Deinterlace -> B2Y (live WB + live Film Recipe CCM) -> Hardware JPEG Encode ->
  * EXIF 2.21 APP1 -> C:\DCIM\100PENTX\IMGPxxxx.JPG + hardware quick-review decode to Layer A! */
@@ -4638,6 +4664,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"k10f_run_post",     l_cam_k10f_run_post},
     {"k10f_preview_raw",  l_cam_k10f_preview_raw},
     {"k10f_preview_layer_a", l_cam_k10f_preview_layer_a},
+    {"lab_zebra_overlay", l_cam_lab_zebra_overlay},
+    {"lab_raw_loupe",     l_cam_lab_raw_loupe},
+    {"lab_split_before",  l_cam_lab_split_before},
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},

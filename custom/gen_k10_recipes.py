@@ -148,12 +148,14 @@ def main():
             out[i] = max(0, min(255, int(round(k129[i0] * (1.0 - f) + k129[i0 + 1] * f))))
         return bytes(out)
 
-    # Acros 100 authentic 4096-entry B2Y hardware curve (0ms HW tone curve — no 3D LUT needed for B&W!)
+    # Acros 100 & Tri-X 400 authentic 4096-entry B2Y hardware curves (0ms HW tone curve — no 3D LUT needed!)
     acros_lut = expand_129_to_4096(by_id["t3m_fuji_neopan_acros_100"]["luts_129"][0], 2.2)
+    trix_lut  = expand_129_to_4096(by_id["t3m_kodak_tri_x_400"]["luts_129"][0], 2.2)
     # Classic yellow-green orthopanchromatic B&W mix composed with K10D cam2srgb
     ACROS_M1_Q8 = [104, 144, 8, 104, 144, 8, 104, 144, 8]
+    TRIX_M1_Q8  = [128, 112, 16, 128, 112, 16, 128, 112, 16]
 
-    # 8 Iconic Starter .K10 Recipes (8.3 DOS filenames for K10D SDFS)
+    # 12 Iconic Starter .K10 Recipes (8.3 DOS filenames for K10D SDFS)
     pack = [
         ("VELVIA50.K10", "Fuji Velvia 50", K10D_CAM2SRGB_Q8, BT601_M2_Q8, vivid_srgb, [
             {"opcode": K10F_OP_EE, "p0": (6 << 8) | 6},
@@ -177,6 +179,19 @@ def main():
             {"opcode": K10F_OP_EE, "p0": (6 << 8) | 6},
             {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_fortia_sp_50")},
         ]),
+        ("PROVIA10.K10", "Fuji Provia 100F", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
+            {"opcode": K10F_OP_EE, "p0": (6 << 8) | 6},
+            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_provia_100f")},
+        ]),
+        ("ASTIA100.K10", "Fuji Astia 100F", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
+            {"opcode": K10F_OP_EE, "p0": (4 << 8) | 4},
+            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_astia_100f")},
+        ]),
+        ("SUPERIA4.K10", "Fuji Superia 400", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
+            {"opcode": K10F_OP_EE, "p0": (5 << 8) | 5},
+            {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_fuji_superia_400")},
+            {"opcode": K10F_OP_GRAIN, "p0": 7, "p1": 1, "p2": 401},
+        ]),
         ("GOLD200.K10", "Kodak Gold 200", K10D_CAM2SRGB_Q8, BT601_M2_Q8, clean_srgb, [
             {"opcode": K10F_OP_EE, "p0": (5 << 8) | 5},
             {"opcode": K10F_OP_LUT3D_17, "payload": get_3dlut("t3m_kodak_gold_200")},
@@ -186,6 +201,12 @@ def main():
         ("ACROS100.K10", "Fuji Acros 100 B&W", ACROS_M1_Q8, MONO_M2_Q8, acros_lut, [
             {"opcode": K10F_OP_EE, "p0": (7 << 8) | 7},
             {"opcode": K10F_OP_GRAIN, "p0": 9, "p1": 1, "p2": 100},
+            {"opcode": K10F_OP_MONO_LOCK},
+        ]),
+        ("TRIX400.K10", "Kodak Tri-X 400 B&W", TRIX_M1_Q8, MONO_M2_Q8, trix_lut, [
+            {"opcode": K10F_OP_EE, "p0": (8 << 8) | 8},
+            {"opcode": K10F_OP_GRAIN, "p0": 15, "p1": 1, "p2": 400},
+            {"opcode": K10F_OP_VIGNETTE, "p0": 32},
             {"opcode": K10F_OP_MONO_LOCK},
         ]),
         ("GR_DATE.K10", "GR Street Mono+Date", ACROS_M1_Q8, MONO_M2_Q8, acros_lut, [
