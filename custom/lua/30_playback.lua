@@ -1179,8 +1179,8 @@ function rdev.save_ram_dng()
   return true
 end
 
--- ---- Slice #24: One-Click Batch RAW-to-JPEG Develop Queue ----
-rdev.batch = { row = 1, rec_i = 1, sz_i = 1, q_i = 1, running = false, done = 0, total = 0, cur = '', msg = '' }
+-- ---- Slice #24/#31: One-Click Batch RAW-to-JPEG Develop Queue (with Aspect Crop & Warm RAM!) ----
+rdev.batch = { row = 1, rec_i = 1, aspect_i = 1, sz_i = 1, q_i = 1, running = false, done = 0, total = 0, cur = '', msg = '' }
 
 function rdev.batch.collect_raws()
   local list = {}
@@ -1195,6 +1195,7 @@ function rdev.batch.open()
   load_shot_log()
   bd.row = 1
   bd.rec_i = recipe_idx or 1
+  bd.aspect_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
   bd.sz_i = 1
   bd.q_i = 1
   bd.running = false
@@ -1208,27 +1209,30 @@ function rdev.batch.draw()
   local bd = rdev.batch
   chrome.begin()
   local rr = recipes[bd.rec_i] or recipes[1]
+  local ap = rdev.aspect_presets[bd.aspect_i or 1] or rdev.aspect_presets[1]
   chrome.header('BATCH RAW DEVELOP', string.format('%d RAWs', bd.total), T.pro, T.value)
   chrome.body(T.pro)
   local sz_names = { '10M (3872x2592)', '6M (3008x2000)', '2M (1824x1216)' }
   local q_names  = { '*** Best', '** Better', '* Good' }
+  local sz_lbl = ((bd.aspect_i or 1) > 1) and string.format('%dx%d (Cropped)', ap.w, ap.h) or (sz_names[bd.sz_i] or sz_names[1])
   local rows = {
     { lbl = 'Film Recipe',   val = rr.name },
-    { lbl = 'Export Size',   val = sz_names[bd.sz_i] or sz_names[1] },
+    { lbl = 'Aspect Crop',   val = ap.name },
+    { lbl = 'Export Size',   val = sz_lbl },
     { lbl = 'JPEG Quality',  val = q_names[bd.q_i] or q_names[1] },
     { lbl = 'Start Batch',   val = string.format('Develop All %d RAWs ->', bd.total) },
   }
   for idx, r in ipairs(rows) do
-    local y = 88 + (idx - 1) * 52
+    local y = 84 + (idx - 1) * 44
     local sel = (idx == bd.row) and (not bd.running)
-    ui.box(24, y, 592, 44, sel and T.sel_bg or ((idx % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
-    ui.label(r.lbl, 38, y + 12, sel and T.sel_fg or T.text, 18)
+    ui.box(24, y, 592, 38, sel and T.sel_bg or ((idx % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
+    ui.label(r.lbl, 38, y + 9, sel and T.sel_fg or T.text, 16)
     local vtxt = (sel and idx < #rows) and ('< ' .. r.val .. ' >') or r.val
-    ui.label(string.sub(vtxt, 1, 26), 270, y + 12, sel and T.white or (idx == #rows and T.ok or T.value), 18)
+    ui.label(string.sub(vtxt, 1, 28), 270, y + 9, sel and T.white or (idx == #rows and T.ok or T.value), 16)
   end
   local pct = (bd.total > 0) and math.min(100, (bd.done * 100) // bd.total) or 0
-  ui.box(24, 308, 592, 92, T.surface, bd.running and T.pro or T.border, 6, 2)
-  ui.label(bd.running and ('Developing: ' .. bd.cur) or string.sub(bd.msg, 1, 56), 38, 320, bd.running and T.value or T.ok, 16)
+  ui.box(24, 310, 592, 90, T.surface, bd.running and T.pro or T.border, 6, 2)
+  ui.label(bd.running and ('Developing: ' .. bd.cur) or string.sub(bd.msg, 1, 56), 38, 322, bd.running and T.value or T.ok, 16)
   ui.bar(38, 354, 470, 22, pct, T.pro)
   ui.label(string.format('%d/%d', bd.done, bd.total), 520, 354, T.white, 18)
   chrome.footer('U/D:Row | L/R:Pick | OK:Develop All | MENU:Back')
@@ -1242,16 +1246,18 @@ function rdev.batch.run()
   if bd.total == 0 then bd.msg = 'No .DNG / .PEF RAW files to develop!'; return false end
   local sz_tbl = { {3872, 2592}, {3008, 2000}, {1824, 1216} }
   local res = sz_tbl[bd.sz_i] or sz_tbl[1]
+  local ap  = rdev.aspect_presets[bd.aspect_i or 1] or rdev.aspect_presets[1]
+  local use_asp = ((bd.aspect_i or 1) > 1 and cam.prime_crop ~= nil)
   local rr  = recipes[bd.rec_i] or recipes[1]
   local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
   local ok_cnt = 0
   bd.running = true
   bd.done = 0
   for i, e in ipairs(raws) do
-    bd.cur = string.format('%s [%s]', e.name, rr.name)
+    bd.cur = string.format('%s [%s%s]', e.name, rr.name, use_asp and (' ' .. ap.name) or '')
     bd.draw()
     cam.sd_led(true)
-    local lok = cam.prime_load_raw(e.path)
+    local lok = (cam.raw_ring_has and cam.raw_ring_has(e.path) and cam.raw_ring_load(e.path)) or cam.prime_load_raw(e.path)
     if lok then
       if use_k10 then
         cam.k10f_apply_b2y()
@@ -1269,7 +1275,7 @@ function rdev.batch.run()
           if sc then
             cam.lab_apply_dev({
               ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
-              contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 0,
+              contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
               highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
               clarity = 2, wb = 0, ba = 0, gm = 0,
             }, sc)
@@ -1278,16 +1284,21 @@ function rdev.batch.run()
       end
       local bok = cam.prime_b2y({ wb = 0, ba = 0, gm = 0 })
       if bok then
+        local ow, oh = res[1], res[2]
+        if use_asp then
+          local cok, cw, ch = cam.prime_crop(ap.w, ap.h)
+          if cok then ow, oh = cw, ch end
+        end
         if use_k10 and cam.k10f_run_post then cam.k10f_run_post(recipes.rtc_ymd()) end
-        local eok, rlen = cam.prime_jpeg_encode({ w = res[1], h = res[2], quality = bd.q_i - 1 })
+        local eok, rlen = cam.prime_jpeg_encode({ w = ow, h = oh, quality = bd.q_i - 1 })
         if eok then
           local ex = cam.raw_exif(e.path) or {}
           local wok = cam.prime_write_dcim_jpeg(rlen, {
-            w = res[1], h = res[2],
+            w = ow, h = oh,
             iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
             fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
             focal_mm = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 58,
-            desc = string.sub(string.format('Batch %s (%s)', rr.name, e.name), 1, 63),
+            desc = string.sub(string.format('Batch %s%s (%s)', rr.name, use_asp and (' [' .. ap.name .. ']') or '', e.name), 1, 63),
           })
           if wok then ok_cnt = ok_cnt + 1 end
         end
@@ -1299,7 +1310,7 @@ function rdev.batch.run()
   apply_recipe_hw()
   bd.running = false
   load_shot_log()
-  bd.msg = string.format('Batch done: %d/%d JPEGs saved [%s]!', ok_cnt, bd.total, rr.name)
+  bd.msg = string.format('Batch done: %d/%d JPEGs saved [%s]!', ok_cnt, bd.total, use_asp and ap.name or rr.name)
   return ok_cnt > 0
 end
 

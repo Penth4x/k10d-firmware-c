@@ -481,6 +481,8 @@ function on_input(ev)
   -- ---- Live Preview ----
   if screen == 'preview' then
     if ev.menu or ev.info then screen = 'info'; on_draw(); return end
+    if ev.fn    then pz.grid_mode = ((pz.grid_mode or 0) + 1) % 3; on_draw(); return end
+    if ev.raw and tabs[1].items[15] then step_item(tabs[1].items[15], 1); on_draw(); return end
     if ev.right then prev_assist_idx = (prev_assist_idx % #prev_assist_names) + 1; on_draw(); return end
     if ev.left  then prev_assist_idx = ((prev_assist_idx - 2) % #prev_assist_names) + 1; on_draw(); return end
     if ev.ok    then lab.desq_i = (lab.desq_i % #lab_desq) + 1; m42_cfg.sync_from_desq(); on_draw(); return end
@@ -849,13 +851,14 @@ function on_input(ev)
     local bd = rdev.batch
     if bd.running then return end
     if ev.menu or ev.info then screen = 'play_palette'; on_draw(); return end
-    if ev.down then bd.row = (bd.row % 4) + 1; on_draw(); return end
-    if ev.up   then bd.row = ((bd.row - 2) % 4) + 1; on_draw(); return end
+    if ev.down then bd.row = (bd.row % 5) + 1; on_draw(); return end
+    if ev.up   then bd.row = ((bd.row - 2) % 5) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       if bd.row == 1 then bd.rec_i = ((bd.rec_i - 1 + d) % #recipes) + 1
-      elseif bd.row == 2 then bd.sz_i = ((bd.sz_i - 1 + d) % 3) + 1
-      elseif bd.row == 3 then bd.q_i = ((bd.q_i - 1 + d) % 3) + 1 end
+      elseif bd.row == 2 then bd.aspect_i = ((bd.aspect_i - 1 + d) % #rdev.aspect_presets) + 1
+      elseif bd.row == 3 then bd.sz_i = ((bd.sz_i - 1 + d) % 3) + 1
+      elseif bd.row == 4 then bd.q_i = ((bd.q_i - 1 + d) % 3) + 1 end
       on_draw(); return
     end
     if ev.ok then bd.run(); on_draw(); return end

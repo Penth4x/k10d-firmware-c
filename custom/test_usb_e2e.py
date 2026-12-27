@@ -40,7 +40,7 @@ MSG_BULK_IN   = 0x83
 MSG_INT_IN    = 0x84
 MSG_STALL     = 0x85
 
-QEMU = os.environ.get("K10D_QEMU", "/home/memorai/qemu-frn-usb/build/qemu-system-frn")
+QEMU = os.environ.get("K10D_QEMU", "/home/memorai/qemu-frn/build/qemu-system-frn")
 FW   = os.environ.get("K10D_FW", "/home/memorai/k10d-worktrees/lvgl-lua-poc/custom-out/k10d_custom_lvgl_lua.BIN")
 
 

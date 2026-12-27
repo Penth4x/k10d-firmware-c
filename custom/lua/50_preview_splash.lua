@@ -8,6 +8,10 @@ local drive_tags        = { '', 'AEB3 ', 'TL3 ' }
 
 local function draw_preview()
   local hist = cam.layer_a_preview(prev_assist_idx - 1, lab.desq_i - 1, ev_steps, prev_zoom2x)
+  local asp_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
+  if asp_i > 1 and cam.lab_aspect_mask then
+    cam.lab_aspect_mask(asp_i - 1)
+  end
   ui.clear()
   ui.set_bg(T.key_trans) -- 0xF81F -> 4-bit hardware alpha 0x0 (transparent Layer A viewport!)
   local lens = m42_lenses[m42_idx]
@@ -17,6 +21,19 @@ local function draw_preview()
   local tv_i = 2 + lens.stop_i + (iso_step - 2) + (ev_steps // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local ev_str = (ev_labels[ev_steps + 7] or '0.0') .. 'EV'
+  -- Optional composition grid overlay (Fn toggles: Off / 3x3 Thirds / Golden Ratio Phi)
+  local gm = pz.grid_mode or 0
+  if gm == 1 then
+    ui.box(213, 44, 1, 380, T.border_hi, T.border_hi, 0, 0)
+    ui.box(426, 44, 1, 380, T.border_hi, T.border_hi, 0, 0)
+    ui.box(0, 170, 640, 1, T.border_hi, T.border_hi, 0, 0)
+    ui.box(0, 297, 640, 1, T.border_hi, T.border_hi, 0, 0)
+  elseif gm == 2 then
+    ui.box(244, 44, 1, 380, T.value, T.value, 0, 0)
+    ui.box(396, 44, 1, 380, T.value, T.value, 0, 0)
+    ui.box(0, 189, 640, 1, T.value, T.value, 0, 0)
+    ui.box(0, 279, 640, 1, T.value, T.value, 0, 0)
+  end
   -- Top frosted-glass HUD bar (T.frost -> 4-bit alpha 0xB over Layer A!)
   ui.box(0, 0, 640, 44, T.frost, T.setup, 0, 1)
   ui.label(prev_zoom2x and 'MF LOUPE [2.0x]' or 'DIGITAL PREVIEW', 16, 12, prev_zoom2x and T.ok or T.white, 16)
@@ -24,19 +41,22 @@ local function draw_preview()
   ui.label(prev_assist_names[prev_assist_idx], 208, 12, acol, 16)
   local dcol = (drive_mode == 2) and T.diag or ((drive_mode == 3) and T.ok or T.value)
   ui.label((drive_tags[drive_mode] or '') .. r.tag .. '  ' .. ev_str, 412, 12, dcol, 16)
-  -- Dynamic cinema frame-guide bars & aspect badge synced with Anamorphic De-Squeeze
-  local gy = prev_matte_y[lab.desq_i] or 100
-  if lab.desq_i > 1 then
+  -- Dynamic cinema frame-guide bars & aspect badge synced with Field Aspect Ratio / Anamorphic De-Squeeze
+  local gy = prev_matte_y[lab.desq_i] or 44
+  if asp_i == 1 and lab.desq_i > 1 then
     ui.box(0, gy, 640, 2, T.value, T.value, 0, 0)
     ui.box(0, 480 - gy - 2, 640, 2, T.value, T.value, 0, 0)
   end
-  ui.box(10, gy + 5, 132, 22, T.frost, T.value, 0, 1)
-  ui.label(prev_aspect_names[lab.desq_i], 16, gy + 8, T.value, 14)
+  local asp_badge = (asp_i > 1 and tabs[1].items[15]) and string.upper(tabs[1].items[15].vals[asp_i] or '') or prev_aspect_names[lab.desq_i]
+  local g_tag = (gm == 1) and ' [3x3]' or ((gm == 2) and ' [PHI]' or '')
+  local b_y = (asp_i > 1) and 50 or (gy + 5)
+  ui.box(10, b_y, 178, 22, T.frost, T.value, 0, 1)
+  ui.label(string.sub(asp_badge .. g_tag, 1, 20), 16, b_y + 3, T.value, 14)
   -- Picture-in-Picture 2x Loupe crop minimap when 2x MF Loupe is active
   if prev_zoom2x then
-    ui.box(10, gy + 32, 84, 60, T.frost, T.muted, 0, 1)
-    ui.box(31, gy + 45, 42, 30, T.frost, T.ok, 0, 2)
-    ui.label('2x', 44, gy + 52, T.ok, 14)
+    ui.box(10, b_y + 28, 84, 60, T.frost, T.muted, 0, 1)
+    ui.box(31, b_y + 41, 42, 30, T.frost, T.ok, 0, 2)
+    ui.label('2x', 44, b_y + 48, T.ok, 14)
   end
   -- Center SAFOX MF focus confirmation bracket
   ui.box(296, 216, 48, 48, T.key_trans, mf_locked and T.ok or T.value, 0, 2)
@@ -59,7 +79,7 @@ local function draw_preview()
   if last_shot_msg ~= '' and last_shot_ttl > 0 then
     ui.label(last_shot_msg, 16, 456, T.ok, 14)
   else
-    ui.label('Half-S:2x | SHT:Shoot | L/R:Peak/Zeb | OK:Desq | G:EV0 | PRV:Exit', 16, 456, T.muted, 14)
+    ui.label('L/R:Peak | Fn:Grid | RAW:Crop | OK:Desq | G:EV0 | PRV:Exit', 16, 456, T.muted, 14)
   end
   ui.render()
 end
