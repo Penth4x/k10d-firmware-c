@@ -677,11 +677,13 @@ static inline void k10f_eval_444_chain_px(uint32_t i_start, uint32_t i_end,
 }
 
 static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_t *pcr_base,
-                                     uint32_t w, uint32_t h, uint32_t i_start, uint32_t i_end,
+                                     uint32_t w, uint32_t h, int is_420, uint32_t i_start, uint32_t i_end,
                                      uint32_t scr_base) {
-    const uint32_t H_STRIP = 128U;
     const uint32_t cw = w >> 1;
-    const uint32_t pstr = (w * H_STRIP + 255U) & ~255U; /* <= 495,872 B -> 23 planes = 10.87 MB < 16 MB (JPG_RAW+JPG_FINAL) */
+    const uint32_t pw = is_420 ? cw : w;
+    const uint32_t ph = is_420 ? (h >> 1) : h;
+    const uint32_t H_STRIP = is_420 ? ph : 128U;
+    const uint32_t pstr = (pw * H_STRIP + 255U) & ~255U; /* <= 495,872 B -> 23 planes = 10.87 MB < 16 MB (JPG_RAW+JPG_FINAL) */
     uint32_t bufA[4], bufB[4], bufC[4], bufD[4], bufE[4], accV[3];
     for (uint32_t k = 0U; k < 4U; k++) {
         bufA[k] = scr_base + (0U  + k) * pstr;
@@ -696,33 +698,44 @@ static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_
     mmio_wr8(K10F_ICR_RC0, 0x1fU);
     mmio_wr8(K10F_ICR_RC1, 0x1fU);
 
-    for (uint32_t y0 = 0U; y0 < h; y0 += H_STRIP) {
+    for (uint32_t y0 = 0U; y0 < ph; y0 += H_STRIP) {
         if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-        uint32_t rh = (y0 + H_STRIP <= h) ? H_STRIP : (h - y0);
-        uint32_t npix = w * rh;
+        uint32_t rh = (y0 + H_STRIP <= ph) ? H_STRIP : (ph - y0);
+        uint32_t npix = pw * rh;
 
-        /* 1. UP444 into bufA[0..3] (bit-exact with stage_rescon_up444 in prime_isp_core.c) */
+        /* 1. Pack 4:4:4 into bufA[0..3] (native 320x240 quad-subsample for Layer A 4:2:0,
+         * or full-res UP444 bit-exact with stage_rescon_up444 for 10 MP 4:2:2 capture) */
         uint8_t *a0 = (uint8_t *)(uintptr_t)bufA[0];
         uint8_t *a1 = (uint8_t *)(uintptr_t)bufA[1];
         uint8_t *a2 = (uint8_t *)(uintptr_t)bufA[2];
         uint8_t *a3 = (uint8_t *)(uintptr_t)bufA[3];
-        memcpy(a0, py_base + y0 * w, npix);
         memset(a3, 255, npix);
-        for (uint32_t r = 0U; r < rh; r++) {
-            const uint8_t *scb = pcb_base + (y0 + r) * cw;
-            const uint8_t *scr = pcr_base + (y0 + r) * cw;
-            uint8_t *dcb = a1 + r * w;
-            uint8_t *dcr = a2 + r * w;
-            for (uint32_t cx = 0U; cx < cw; cx++) {
-                uint32_t x = cx << 1;
-                dcb[x] = scb[cx];
-                dcr[x] = scr[cx];
-                if (cx + 1U < cw) {
-                    dcb[x + 1U] = (uint8_t)(((int)scb[cx] + (int)scb[cx + 1U] + 1) >> 1);
-                    dcr[x + 1U] = (uint8_t)(((int)scr[cx] + (int)scr[cx + 1U] + 1) >> 1);
-                } else {
-                    dcb[x + 1U] = scb[cx];
-                    dcr[x + 1U] = scr[cx];
+        if (is_420) {
+            for (uint32_t r = 0U; r < rh; r++) {
+                const uint8_t *sy = py_base + ((y0 + r) << 1) * w;
+                uint8_t *dy = a0 + r * pw;
+                for (uint32_t cx = 0U; cx < pw; cx++) dy[cx] = sy[cx << 1];
+            }
+            memcpy(a1, pcb_base + y0 * cw, npix);
+            memcpy(a2, pcr_base + y0 * cw, npix);
+        } else {
+            memcpy(a0, py_base + y0 * w, npix);
+            for (uint32_t r = 0U; r < rh; r++) {
+                const uint8_t *scb = pcb_base + (y0 + r) * cw;
+                const uint8_t *scr = pcr_base + (y0 + r) * cw;
+                uint8_t *dcb = a1 + r * w;
+                uint8_t *dcr = a2 + r * w;
+                for (uint32_t cx = 0U; cx < cw; cx++) {
+                    uint32_t x = cx << 1;
+                    dcb[x] = scb[cx];
+                    dcr[x] = scr[cx];
+                    if (cx + 1U < cw) {
+                        dcb[x + 1U] = (uint8_t)(((int)scb[cx] + (int)scb[cx + 1U] + 1) >> 1);
+                        dcr[x + 1U] = (uint8_t)(((int)scr[cx] + (int)scr[cx + 1U] + 1) >> 1);
+                    } else {
+                        dcb[x + 1U] = scb[cx];
+                        dcr[x + 1U] = scr[cx];
+                    }
                 }
             }
         }
@@ -737,7 +750,7 @@ static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_
             uint32_t poff   = rd_be32(e + 8U);
             uint32_t plen   = rd_be32(e + 12U);
             if (op == K10F_OP_RESCON_444_MAT && (plen == 800U || plen == 1056U)) {
-                k10f_rc_program(K10F_RC0_BASE, (uint16_t)w, (uint16_t)rh, curA, curB);
+                k10f_rc_program(K10F_RC0_BASE, (uint16_t)pw, (uint16_t)rh, curA, curB);
                 k10f_rc_load_block(K10F_RC0_BASE, g_k10f_buf + poff, plen);
                 k10f_rc_start(K10F_RC0_BASE);
                 (void)k10f_rc_wait(K10F_RC0_BASE);
@@ -756,10 +769,10 @@ static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_
                     const uint8_t *b0a = g_k10f_buf + poff + (b * 2U) * 1056U;
                     const uint8_t *b0b = b0a + 1056U;
                     /* Pass A: RC0 + RC1 concurrently on curA -> curB / bufC */
-                    k10f_rc_program(K10F_RC0_BASE, (uint16_t)w, (uint16_t)rh, curA, curB);
+                    k10f_rc_program(K10F_RC0_BASE, (uint16_t)pw, (uint16_t)rh, curA, curB);
                     k10f_rc_load_block(K10F_RC0_BASE, b0a, 1056U);
                     if (has2) {
-                        k10f_rc_program(K10F_RC1_BASE, (uint16_t)w, (uint16_t)rh, curA, bufC);
+                        k10f_rc_program(K10F_RC1_BASE, (uint16_t)pw, (uint16_t)rh, curA, bufC);
                         k10f_rc_load_block(K10F_RC1_BASE, b0b + 1056U, 1056U);
                     }
                     k10f_rc_start(K10F_RC0_BASE);
@@ -768,10 +781,10 @@ static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_
                     if (has2) (void)k10f_rc_wait(K10F_RC1_BASE);
 
                     /* Pass B: RC0 + RC1 concurrently on curB / bufC -> bufD / bufE */
-                    k10f_rc_program(K10F_RC0_BASE, (uint16_t)w, (uint16_t)rh, curB, bufD);
+                    k10f_rc_program(K10F_RC0_BASE, (uint16_t)pw, (uint16_t)rh, curB, bufD);
                     k10f_rc_load_block(K10F_RC0_BASE, b0b, 1056U);
                     if (has2) {
-                        k10f_rc_program(K10F_RC1_BASE, (uint16_t)w, (uint16_t)rh, bufC, bufE);
+                        k10f_rc_program(K10F_RC1_BASE, (uint16_t)pw, (uint16_t)rh, bufC, bufE);
                         k10f_rc_load_block(K10F_RC1_BASE, b0b + 2112U, 1056U);
                     }
                     k10f_rc_start(K10F_RC0_BASE);
@@ -812,20 +825,36 @@ static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_
             }
         }
 
-        /* 3. DN422 back to py_base, pcb_base, pcr_base (bit-exact with stage_rescon_dn422) */
+        /* 3. Unpack back to py_base, pcb_base, pcr_base */
         const uint8_t *o0 = (const uint8_t *)(uintptr_t)curA[0];
         const uint8_t *o1 = (const uint8_t *)(uintptr_t)curA[1];
         const uint8_t *o2 = (const uint8_t *)(uintptr_t)curA[2];
-        memcpy(py_base + y0 * w, o0, npix);
-        for (uint32_t r = 0U; r < rh; r++) {
-            const uint8_t *scb = o1 + r * w;
-            const uint8_t *scr = o2 + r * w;
-            uint8_t *dcb = pcb_base + (y0 + r) * cw;
-            uint8_t *dcr = pcr_base + (y0 + r) * cw;
-            for (uint32_t cx = 0U; cx < cw; cx++) {
-                uint32_t x = cx << 1;
-                dcb[cx] = (uint8_t)(((int)scb[x] + (int)scb[x + 1U] + 1) >> 1);
-                dcr[cx] = (uint8_t)(((int)scr[x] + (int)scr[x + 1U] + 1) >> 1);
+        if (is_420) {
+            for (uint32_t r = 0U; r < rh; r++) {
+                const uint8_t *sy = o0 + r * pw;
+                uint8_t *py0 = py_base + ((y0 + r) << 1) * w;
+                uint8_t *py1 = py0 + w;
+                for (uint32_t cx = 0U; cx < pw; cx++) {
+                    uint8_t yu = sy[cx];
+                    uint32_t x2 = cx << 1;
+                    py0[x2] = yu; py0[x2 + 1U] = yu;
+                    py1[x2] = yu; py1[x2 + 1U] = yu;
+                }
+            }
+            memcpy(pcb_base + y0 * cw, o1, npix);
+            memcpy(pcr_base + y0 * cw, o2, npix);
+        } else {
+            memcpy(py_base + y0 * w, o0, npix);
+            for (uint32_t r = 0U; r < rh; r++) {
+                const uint8_t *scb = o1 + r * w;
+                const uint8_t *scr = o2 + r * w;
+                uint8_t *dcb = pcb_base + (y0 + r) * cw;
+                uint8_t *dcr = pcr_base + (y0 + r) * cw;
+                for (uint32_t cx = 0U; cx < cw; cx++) {
+                    uint32_t x = cx << 1;
+                    dcb[cx] = (uint8_t)(((int)scb[x] + (int)scb[x + 1U] + 1) >> 1);
+                    dcr[cx] = (uint8_t)(((int)scr[x] + (int)scr[x + 1U] + 1) >> 1);
+                }
             }
         }
     }
@@ -856,8 +885,15 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
                 j_end++;
                 if (nop == K10F_OP_RESCON_DN422) break;
             }
-            if (is_420) {
-                /* 4x faster native 320x240 TFT preview (exact fused 4:4:4 chain per 2x2 quad!) */
+            /* Slice #56: Run BOTH 320x240 Film Lab preview (is_420=1) AND 10.04 MP capture
+             * on real Milbeaut Dual-RESCON Hardware DMA (~25 ms vs ~10,000 ms FR60 SW!). */
+            uint32_t arena = k10d_prime_get_arena_base();
+            uint32_t scr = arena ? (arena + K10F_ARENA_SCR) : 0U;
+            uint32_t hw_w = is_420 ? cw : w;
+            if (hw_w <= 3872U && (hw_w & 15U) == 0U && scr != 0U && k10f_rc_hw_ready(scr)) {
+                exec_rescon_444_block_hw(py_base, pcb_base, pcr_base, w, h, is_420, i, j_end, scr);
+            } else if (is_420) {
+                /* SW fallback for 320x240 TFT preview */
                 for (uint32_t hy = 0U; hy < ch; hy++) {
                     if ((hy & 31U) == 31U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
                     uint8_t *py0 = py_base + (hy << 1) * w;
@@ -876,12 +912,7 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
                     }
                 }
             } else {
-                uint32_t arena = k10d_prime_get_arena_base();
-                uint32_t scr = arena ? (arena + K10F_ARENA_SCR) : 0U;
-                if (w <= 3872U && (w & 15U) == 0U && scr != 0U && k10f_rc_hw_ready(scr)) {
-                    exec_rescon_444_block_hw(py_base, pcb_base, pcr_base, w, h, i, j_end, scr);
-                } else {
-                    for (uint32_t y = 0U; y < h; y++) {
+                for (uint32_t y = 0U; y < h; y++) {
                         if ((y & 63U) == 63U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
                         uint8_t *py  = py_base + y * w;
                         uint8_t *pcb = pcb_base + y * cw;
@@ -899,7 +930,6 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
                             pcb[cx] = (uint8_t)((a1 + b1 + 1) >> 1);
                             pcr[cx] = (uint8_t)((a2 + b2 + 1) >> 1);
                         }
-                    }
                 }
             }
             i = j_end - 1U;

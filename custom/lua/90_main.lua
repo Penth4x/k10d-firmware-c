@@ -82,6 +82,16 @@ function on_tick()
     return
   end
 
+  -- Slice #56: Debounced, interruptible Film Lab preview render (~150ms settle after rapid L/R taps)
+  if screen == 'raw_dev' and rdev.prev_dirty and rdev.prev_dirty > 0 then
+    rdev.prev_dirty = rdev.prev_dirty - 1
+    if rdev.prev_dirty == 0 then
+      rdev.preview()
+      on_draw()
+      return
+    end
+  end
+
   -- Auto-clear transient capture toast banner after ~3 seconds
   if last_shot_ttl > 0 then
     last_shot_ttl = last_shot_ttl - 1
@@ -1004,11 +1014,11 @@ function on_input(ev)
     return
   end
   if screen == 'raw_dev' then
-    if ev.menu then apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
+    if ev.menu then rdev.prev_dirty = 0; apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
-    if ev.raw  then rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
-    if ev.fn   then rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
-    if ev.green then rdev.auto(); on_draw(); return end
+    if ev.raw  then rdev.prev_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
+    if ev.fn   then rdev.prev_dirty = 0; rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
+    if ev.green then rdev.prev_dirty = 0; rdev.auto(); on_draw(); return end
     local max_r = rdev.src_is_ram and 19 or 18
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
@@ -1039,10 +1049,11 @@ function on_input(ev)
         dirty_prev = false
       end
       rdev.msg = ''
-      if dirty_prev then rdev.preview() end
+      if dirty_prev then rdev.prev_dirty = 2 end
       on_draw(); return
     end
     if ev.ok then
+      rdev.prev_dirty = 0
       if rdev.row == 17 then rdev.save_k10()
       elseif rdev.row == 19 and rdev.src_is_ram then rdev.save_ram_dng()
       else run_raw_develop() end
