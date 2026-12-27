@@ -225,6 +225,15 @@ int k10d_shooting_leave(uint8_t mode_code) {
     return 1;
 }
 
+int k10d_shooting_set_field14(int enable) {
+    if (!k10d_rtos_dispatch_legal()) return 0;
+    void *status_ctx = get_status_ctx();
+    if (!status_ctx) return 0;
+    cpucom_status_ctx_set_field(status_ctx, 14, enable ? 1U : 0U);
+    resubmit_status_ctx(status_ctx);
+    return 1;
+}
+
 /* ---- Stage 3B: Stock Task 7 (CaptureSequenceCtrl) Event Observer ---- */
 static uint32_t ccd_prepare_seq_ctx(void) {
     memset(g_cap_seq_ctx, 0, sizeof(g_cap_seq_ctx));
@@ -253,6 +262,8 @@ static uint32_t ccd_prepare_seq_ctx(void) {
 static uint32_t ccd_observer_on_event(void *self, uint32_t event_id, uint32_t arg) {
     (void)self; (void)arg;
     g_shoot.ccd_last_ev = event_id;
+    g_shoot.ccd_ev_hist[g_shoot.ccd_ev_count & 7U] = event_id;
+    g_shoot.ccd_ev_count++;
 
     switch (event_id) {
     case 0xd00001U: /* Startup complete / post-capture idle */

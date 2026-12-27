@@ -5,6 +5,7 @@
 #ifndef K10D_PRIME_MEDIA_H
 #define K10D_PRIME_MEDIA_H
 
+#include <stddef.h>
 #include <stdint.h>
 
 typedef struct {
@@ -118,6 +119,7 @@ int  k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
 int      k10d_prime_ensure_buffers(void);
 uint8_t *k10d_prime_get_play_buf(uint32_t *max_len_out);
 uint8_t *k10d_prime_get_hdr_scratch(void);
+int      k10d_prime_format_cap_diag(char *buf, size_t cap);
 uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out);
 
 #endif /* K10D_PRIME_MEDIA_H */

@@ -3605,6 +3605,18 @@ static int l_cam_wait_ccd(lua_State *L) {
 static int l_cam_shooting_status(lua_State *L) {
     k10d_shooting_status_t st;
     k10d_shooting_get_status(&st);
+    char hist[96];
+    int pos = 0;
+    uint32_t cnt = st.ccd_ev_count;
+    uint32_t n = (cnt < 8U) ? cnt : 8U;
+    uint32_t start = (cnt >= 8U) ? (cnt - 8U) : 0U;
+    hist[0] = '\0';
+    for (uint32_t i = 0U; i < n; i++) {
+        uint32_t ev = st.ccd_ev_hist[(start + i) & 7U];
+        pos += snprintf(hist + pos, sizeof(hist) - (size_t)pos, "%s%lX",
+                        i ? "," : "", (unsigned long)ev);
+        if ((size_t)pos >= sizeof(hist) - 1U) break;
+    }
     lua_newtable(L);
     lua_pushboolean(L, st.shooting_active); lua_setfield(L, -2, "shooting");
     lua_pushboolean(L, st.ccd_inited);      lua_setfield(L, -2, "ccd_inited");
@@ -3614,9 +3626,24 @@ static int l_cam_shooting_status(lua_State *L) {
     lua_pushinteger(L, st.ccd_aborts);      lua_setfield(L, -2, "ccd_aborts");
     lua_pushinteger(L, st.ccd_suspends);    lua_setfield(L, -2, "ccd_suspends");
     lua_pushinteger(L, st.ccd_last_ev);     lua_setfield(L, -2, "ccd_last_ev");
+    lua_pushinteger(L, st.ccd_ev_count);    lua_setfield(L, -2, "ccd_ev_count");
+    lua_pushstring(L, hist);                lua_setfield(L, -2, "ccd_ev_hist");
     lua_pushinteger(L, st.ccd_buf_addr);    lua_setfield(L, -2, "ccd_buf");
     lua_pushinteger(L, st.rem_shots);       lua_setfield(L, -2, "rem_shots");
     lua_pushinteger(L, st.mode_code);       lua_setfield(L, -2, "mode_code");
+    return 1;
+}
+
+static int l_cam_shooting_set_field14(lua_State *L) {
+    int on = lua_toboolean(L, 1);
+    lua_pushboolean(L, k10d_shooting_set_field14(on));
+    return 1;
+}
+
+static int l_cam_cap_diag(lua_State *L) {
+    char buf[256];
+    k10d_prime_format_cap_diag(buf, sizeof(buf));
+    lua_pushstring(L, buf);
     return 1;
 }
 
@@ -4334,6 +4361,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"ccd_seq",           l_cam_ccd_seq},
     {"wait_ccd",          l_cam_wait_ccd},
     {"shooting_status",   l_cam_shooting_status},
+    {"shooting_set_field14", l_cam_shooting_set_field14},
+    {"cap_diag",          l_cam_cap_diag},
     {"probe_400a",        l_cam_probe_400a},
     {"probe_rescon",      l_cam_probe_rescon},
     {"probe_b2y",         l_cam_probe_b2y},

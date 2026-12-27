@@ -22,6 +22,7 @@
 #include "k10d_prime_media.h"
 #include "k10d_rtos_bridge.h"
 #include <stddef.h>
+#include <stdio.h>
 #include <string.h>
 
 extern void    *get_system_heap(void);
@@ -1222,6 +1223,48 @@ int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,
     return 1;
 }
 
+/* Last capture pipeline diagnostics (.bss in SDRAM — never .data in NOR ROM!) */
+static uint16_t g_last_jpg_ff6;
+static uint16_t g_last_jpg_st402;
+static uint32_t g_last_jpg_raw_sz;
+static uint8_t  g_last_jpg_hdr[4];
+static uint8_t  g_last_jpg_tail[2];
+static char     g_last_jpg_err[96];
+
+int k10d_prime_format_cap_diag(char *buf, size_t cap) {
+    uint32_t ccd_va = k10d_shooting_get_ccd_buf();
+    uint32_t c0 = 0U, c1 = 0U, r0 = 0U, r1 = 0U;
+    uint32_t y_min = 255U, y_max = 0U, y_sum = 0U, y_cnt = 0U;
+    if (ccd_va >= 0x80100000U && ccd_va < 0x8f000000U) {
+        const volatile uint32_t *cp = (const volatile uint32_t *)(uintptr_t)ccd_va;
+        c0 = cp[0]; c1 = cp[1];
+    }
+    if (g_prime_arena_base != 0U) {
+        const volatile uint32_t *rp = (const volatile uint32_t *)(uintptr_t)K10D_CAP_RAW_BUF;
+        r0 = rp[0]; r1 = rp[1];
+        const volatile uint8_t *yp = (const volatile uint8_t *)(uintptr_t)K10D_CAP_Y_BUF;
+        for (uint32_t i = 0U; i < 3872U * 64U; i += 64U) {
+            uint8_t v = yp[i];
+            if (v < y_min) y_min = v;
+            if (v > y_max) y_max = v;
+            y_sum += v;
+            y_cnt++;
+        }
+    }
+    uint32_t y_mean = y_cnt ? (y_sum / y_cnt) : 0U;
+    return snprintf(buf, cap,
+                    "CAP_DIAG: jpg_sz=%lu ff6=%04X st402=%04X hdr=%02X%02X%02X%02X tail=%02X%02X "
+                    "Y[min=%lu max=%lu mean=%lu] RAW=%08lX/%08lX CCD=%08lX/%08lX",
+                    (unsigned long)g_last_jpg_raw_sz,
+                    (unsigned)g_last_jpg_ff6, (unsigned)g_last_jpg_st402,
+                    (unsigned)g_last_jpg_hdr[0], (unsigned)g_last_jpg_hdr[1],
+                    (unsigned)g_last_jpg_hdr[2], (unsigned)g_last_jpg_hdr[3],
+                    (unsigned)g_last_jpg_tail[0], (unsigned)g_last_jpg_tail[1],
+                    (unsigned long)y_min, (unsigned long)y_max, (unsigned long)y_mean,
+                    (unsigned long)r0, (unsigned long)r1,
+                    (unsigned long)c0, (unsigned long)c1);
+}
+
 /* ---- Stage 3: Hardware JPEG Encode (0x40030000) ---- */
 int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality_idx,
                                  uint32_t *raw_len_out, const char **err_out) {
@@ -1237,13 +1280,16 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     uint16_t ew = (out_w >= 640U && out_w <= b2y_w) ? out_w : b2y_w;
     uint16_t eh = (out_h >= 240U && out_h <= b2y_h) ? out_h : b2y_h;
 
-    /* Exact stock Milbeaut M-4 JPEG encode sequence (configure_sensor_readout_params_10500602 @ 0x10500602):
-     * DMA off -> masked 30-bit addrs -> IF reset/enable -> core reset -> Huffman+Quant tables -> DMA on -> start. */
+    /* Exact stock Milbeaut M-4 JPEG encode sequence (configure_object_with_mode_flags +
+     * configure_sensor_readout_params_10500602 @ 0x10500602):
+     * DMA off -> masked 30-bit addrs -> IF reset/enable -> en402=0x8000 -> core reset ->
+     * Huffman+Quant tables -> DRI=0 -> dims -> DMA on -> start. */
     mmio_wr16(0x40030f00U, 0x0000U);    /* DMA disabled, encode 4:2:2 */
     mmio_wr16(0x40030f20U, 0x0000U);    /* Stream DMA disabled, encode */
     mmio_wr8(0x4003000fU, 0x00U);
-    mmio_wr16(0x40030402U, 0x00ffU);
-    mmio_wr16(0x40030ff6U, 0xe000U);    /* Clear stale stream-limit overflow bit */
+    mmio_wr16(0x40030402U, 0x00bcU);    /* Clear IF IRQ status bits */
+    mmio_wr16(0x40030ff4U, 0x0000U);    /* Mask stream DMA IRQs (stock encode masks 0x2000 & ignores 0x4000) */
+    mmio_wr16(0x40030ff6U, 0xe000U);    /* Clear stale stream DMA status bits */
     mmio_wr8(0x4003000eU, 0x00U);
     mmio_wr16(0x40030f04U, b2y_w);
     mmio_wr16(0x40030f06U, b2y_h);
@@ -1255,11 +1301,14 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     mmio_wr32(0x40030f28U, K10D_CAP_JPG_RAW & 0x3ffffff0U);
     mmio_wr16(0x40030f24U, (uint16_t)((K10D_JPG_MAX_BYTES >> 9) & 0x7fffU));
     prime_jpeg_if_prepare(1);
+    mmio_wr16(0x40030402U, 0x80bcU);    /* Enable JPEG DONE bit 15 (stock en402=0x8000) + W1C low bits */
     mmio_wr8(0x40030001U, 0x80U);
     mmio_wr8(0x40030001U, 0x04U);
     mmio_wr8(0x40030000U, 0x81U);       /* bit7=en, bit3=0 encode, sub=1 (4:2:2) */
     load_jpeg_huffman_tables();
     load_jpeg_quant_tables(quality_idx);
+    mmio_wr8(0x40030005U, 0x00U);       /* DRI restart interval = 0 (stock prime_jpeg_core_104535dc) */
+    mmio_wr8(0x40030006U, 0x00U);
     mmio_wr8(0x40030007U, (uint8_t)(eh >> 8));
     mmio_wr8(0x40030008U, (uint8_t)(eh & 0xffU));
     mmio_wr8(0x40030009U, (uint8_t)(ew >> 8));
@@ -1269,26 +1318,47 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     mmio_wr8(0x40030001U, 0x01U);
 
     int jpg_ok = wait_u16_mask(0x40030402U, 0x0080U, 1000U);
-    uint16_t ff6 = mmio_rd16(0x40030ff6U);
-    mmio_wr16(0x40030402U, 0x00ffU);
+    uint16_t st402 = mmio_rd16(0x40030402U);
+    uint16_t ff6   = mmio_rd16(0x40030ff6U);
+    uint32_t raw_sz = ((uint32_t)mmio_rd8(0x4003000bU) << 16) |
+                      ((uint32_t)mmio_rd8(0x4003000cU) << 8)  |
+                      (uint32_t)mmio_rd8(0x4003000dU);
+    mmio_wr16(0x40030402U, 0x00bcU);
     mmio_wr16(0x40030ff6U, 0xe000U);
     mmio_wr8(0x4003000fU, 0x00U);
     prime_jpeg_teardown();
     mmio_wr8(K10D_ICR_JPEG, sv_jpg);
-    if (!jpg_ok) {
-        if (err_out) *err_out = "PRIME JPEG encode timeout";
-        return 0;
-    }
-    if ((ff6 & 0x4000U) != 0U) {
-        if (err_out) *err_out = "PRIME JPEG stream buffer overflow";
-        return 0;
+
+    const volatile uint8_t *jb = (const volatile uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW;
+    g_last_jpg_ff6    = ff6;
+    g_last_jpg_st402  = st402;
+    g_last_jpg_raw_sz = raw_sz;
+    g_last_jpg_hdr[0] = jb[0]; g_last_jpg_hdr[1] = jb[1];
+    g_last_jpg_hdr[2] = jb[2]; g_last_jpg_hdr[3] = jb[3];
+    if (raw_sz >= 2U && raw_sz <= K10D_JPG_MAX_BYTES) {
+        g_last_jpg_tail[0] = jb[raw_sz - 2U];
+        g_last_jpg_tail[1] = jb[raw_sz - 1U];
+    } else {
+        g_last_jpg_tail[0] = 0U;
+        g_last_jpg_tail[1] = 0U;
     }
 
-    uint32_t raw_sz = ((uint32_t)mmio_rd8(0x4003000bU) << 16) |
-                      ((uint32_t)mmio_rd8(0x4003000cU) << 8)  |
-                      (uint32_t)mmio_rd8(0x4003000dU);
-    if (raw_sz < 128U || raw_sz > K10D_JPG_MAX_BYTES - 1024U) {
-        if (err_out) *err_out = "PRIME JPEG bad byte count";
+    if (!jpg_ok) {
+        snprintf(g_last_jpg_err, sizeof(g_last_jpg_err),
+                 "JPEG timeout (st402=%04X ff6=%04X sz=%lu)",
+                 (unsigned)st402, (unsigned)ff6, (unsigned long)raw_sz);
+        if (err_out) *err_out = g_last_jpg_err;
+        return 0;
+    }
+    /* Stock encode (settings_entry_mgr_264.c:277, field_0x3c==0) ignores 0x40030ff6 bit 14
+     * (stream DMA completion/EOF flag on silicon); validate actual byte count & SOI marker. */
+    if (raw_sz < 128U || raw_sz > K10D_JPG_MAX_BYTES - 1024U ||
+        g_last_jpg_hdr[0] != 0xffU || g_last_jpg_hdr[1] != 0xd8U) {
+        snprintf(g_last_jpg_err, sizeof(g_last_jpg_err),
+                 "JPEG bad stream (sz=%lu ff6=%04X hdr=%02X%02X)",
+                 (unsigned long)raw_sz, (unsigned)ff6,
+                 (unsigned)g_last_jpg_hdr[0], (unsigned)g_last_jpg_hdr[1]);
+        if (err_out) *err_out = g_last_jpg_err;
         return 0;
     }
     if (raw_len_out) *raw_len_out = raw_sz;

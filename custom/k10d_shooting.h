@@ -12,6 +12,8 @@ typedef struct {
     uint32_t ccd_aborts;
     uint32_t ccd_suspends;
     uint32_t ccd_last_ev;
+    uint32_t ccd_ev_hist[8];
+    uint32_t ccd_ev_count;
     uint32_t ccd_buf_addr;
     uint16_t rem_shots;
     uint8_t  buf_slots;
@@ -24,6 +26,7 @@ int  k10d_shooting_enter(uint16_t rem_shots, uint8_t buf_slots);
 int  k10d_shooting_leave(uint8_t mode_code);
 int  k10d_shooting_update_rem(uint16_t rem_shots, uint8_t buf_slots);
 int  k10d_shooting_sync_settings(void);
+int  k10d_shooting_set_field14(int enable);
 
 /* Stage 3B: Stock Task 7 (CaptureSequenceCtrl) Real Sony ICX493AQA 10 MP 2-Field CCD Readout.
  * Hooks CaptureSequenceCtrl's event_observer so Companion INT0 (vec 30) triggers the exact
