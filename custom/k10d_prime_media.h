@@ -69,8 +69,9 @@ typedef struct {
     int32_t fe_8100;   /* >=0: override 0x40128100 low mode bits (e.g. 0x00/0x10/0x20/0x30) */
     int32_t fe_8102;   /* >=0: override 0x40128102 Bayer phase (0x0000/0x4000/0x8000/0xC000) */
     int32_t lut_0002;  /* >=0: override 0x40100002 input mode (0x0000/0x0200/0x0300) */
-    int32_t fe_8108;   /* >=0: override 0x40128108 left border (default 0x0007) */
-    int32_t b2y_c00;   /* >=0: override 0x40100c00 control */
+    int32_t fe_8108;   /* >=0: override 0x40128108 input shift (default 0x0007 = 0 EV; 0 = +2 EV) */
+    int32_t b2y_c00;   /* >=0: override 0x40100c00 control (default 0x0800) */
+    int32_t b2y_b00;   /* >=0: override 0x40100b00 YCbCr enable (default 0x8000) */
     uint8_t skip_init; /* 1: keep caller's manual MMIO/LUT state untouched */
 } k10d_prime_b2y_opts_t;
 
@@ -130,6 +131,8 @@ void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y);
  * SDRAM capture buffer (K10D_CAP_Y/CB/CR) straight into Layer A (640x480 YCbCr420),
  * bypassing the 1.2s full-resolution JPEG decode round-trip on Instant Review. */
 int k10d_prime_blit_cap_ycbcr_to_layer_a(void);
+int k10d_prime_has_cap_ycbcr(void);
+void k10d_layer_a_apply_preview_assist(int assist_mode, int desq_idx, int zoom2x, uint8_t hist16[16]);
 uint32_t k10d_prime_get_arena_base(void);
 uint32_t k10d_prime_get_arena_size(void);
 uint16_t *k10d_prime_get_thumb_rgb_buf(void);

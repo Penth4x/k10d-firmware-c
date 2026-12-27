@@ -132,8 +132,24 @@ local setup_wiz = {
   langs = {'English','Francais','Deutsch','Espanol','Portugues','Italiano','Japanese'},
   msg = '',
 }
-function setup_wiz.open(from_boot)
-  setup_wiz.step = 1
+function setup_wiz.save_clock_sd(y, mo, da, hr, mi)
+  if cam.write_sd_file then
+    pcall(cam.write_sd_file, 'C:\\PENTH4X\\CLOCK.TXT', string.format('%04d-%02d-%02d %02d:%02d\n', y, mo, da, hr, mi))
+  end
+end
+function setup_wiz.try_restore_clock_sd()
+  if not cam.read_sd_file then return false end
+  local s = cam.read_sd_file('C:\\PENTH4X\\CLOCK.TXT')
+  if not s then return false end
+  local y, mo, da, hr, mi = string.match(s, '(%d%d%d%d)%-(%d%d)%-(%d%d)%s+(%d%d):(%d%d)')
+  y, mo, da, hr, mi = tonumber(y), tonumber(mo), tonumber(da), tonumber(hr), tonumber(mi)
+  if y and y >= 2006 and y <= 2099 and mo and mo >= 1 and mo <= 12 and da and da >= 1 and da <= 31 and hr and hr <= 23 and mi and mi <= 59 then
+    return cam.rtc_set(y, mo, da, hr, mi, 0) and true or false
+  end
+  return false
+end
+function setup_wiz.open(from_boot, start_step)
+  setup_wiz.step = start_step or 1
   setup_wiz.from_boot = from_boot and true or false
   setup_wiz.tz_row = 1
   setup_wiz.msg = ''
@@ -268,6 +284,7 @@ function setup_wiz.handle(ev)
     if ev.ok then
       local ok = cam.rtc_set(dt_edit.year, dt_edit.month, dt_edit.day, dt_edit.hour, dt_edit.minute, 0)
       if ok then
+        setup_wiz.save_clock_sd(dt_edit.year, dt_edit.month, dt_edit.day, dt_edit.hour, dt_edit.minute)
         local bs = chrome.battery_status(true)
         if bs.ok_write then cam.settings_save() end
         screen = setup_wiz.from_boot and 'info' or 'menu'

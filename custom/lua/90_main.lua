@@ -194,6 +194,9 @@ function on_input(ev)
   if ev.shutter_full then
     pz.ir_ttl = 0
     trigger_shutter_capture()
+    if screen == 'preview' and cam.prime_blit_cap_layer_a then
+      if cam.prime_blit_cap_layer_a() then prev_is_real = true end
+    end
     local ir_idx = get_item_idx(tabs[2].items[7]) -- 1=1s (K10D default), 2=3s, 3=5s, 4=Off
     local ir_ticks = ({ 8, 25, 42, 0 })[ir_idx] or 0
     if screen ~= 'preview' and ir_ticks > 0 and #shot_lines > 0
@@ -237,7 +240,12 @@ function on_input(ev)
       if run_custom_action(keymap_action('play_prv')) then return end
       return
     end
-    screen = (screen == 'preview') and 'info' or 'preview'
+    if screen == 'preview' then
+      screen = 'info'
+    else
+      capture_digital_preview(true)
+      screen = 'preview'
+    end
     on_draw()
     return
   end
@@ -644,6 +652,7 @@ function on_input(ev)
     end
     if ev.ok then
       local ok, ts = cam.rtc_set(dt_edit.year, dt_edit.month, dt_edit.day, dt_edit.hour, dt_edit.minute, 0)
+      if ok then setup_wiz.save_clock_sd(dt_edit.year, dt_edit.month, dt_edit.day, dt_edit.hour, dt_edit.minute) end
       dt_edit.msg = ok and ('Date & Time saved to RTC: ' .. tostring(ts)) or 'Date & Time save failed'
       on_draw(); return
     end
@@ -1445,8 +1454,15 @@ if not (cam.input_health and cam.input_health().safe_mode) then
 end
 local rt_boot = cam.rtc_table()
 if rt_boot and rt_boot.rtc_cleared then
-  setup_wiz.open(true)
-  screen = 'setup_wiz'
+  -- Slice #53: Avoid nagging Language/Date/Time after reflashing!
+  -- 1. Try restoring C:\PENTH4X\CLOCK.TXT automatically (zero wizard!).
+  -- 2. Otherwise if NOR already has first_run_a, skip Language/City and jump straight to Step 3 (Clock).
+  if setup_wiz.try_restore_clock_sd() then
+    screen = 'info'
+  else
+    setup_wiz.open(true, rt_boot.first_run_a and 3 or 1)
+    screen = 'setup_wiz'
+  end
 else
   screen = 'info'
 end

@@ -152,8 +152,9 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
             hist[bin]++;
             total++;
 
-            /* Grey-world AWB accumulator excluding deep black & near-clipped pixels */
-            if (r > 64U && r < 3700U && g > 64U && g < 3700U && b > 64U && b < 3700U) {
+            /* Grey-world AWB accumulator excluding deep sensor floor & near-clipped pixels
+             * (Slice #53: lower floor 64 -> 12 so dark indoor RAWs still get proper tungsten AWB!) */
+            if (r > 12U && r < 3700U && g > 12U && g < 3700U && b > 12U && b < 3700U) {
                 r_sum += r;
                 g_sum += g;
                 b_sum += b;
@@ -177,38 +178,39 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
         if (!got99 && acc >= t99) { p99 = (uint16_t)((i << 4) + 15U); got99 = 1; }
     }
 
-    /* Conservative Grey-World AWB blended 50/50 toward calibrated K10D Daylight
+    /* Conservative Grey-World AWB blended 60/40 toward calibrated K10D Daylight
      * (AsShotNeutral from real ICX493AQA DNGs: R=0x1b8 ~1.72x, B=0x18c ~1.55x)
-     * so skies stay rich Pentax blue and daylight foliage pops instead of turning grey! */
+     * so indoor tungsten neutralizes cleanly while skies stay rich Pentax blue! */
     uint16_t awb_r = 0x01b8U;
     uint16_t awb_b = 0x018cU;
-    if (wb_cnt >= 128U && r_sum > 0U && b_sum > 0U) {
+    if (wb_cnt >= 64U && r_sum > 0U && b_sum > 0U) {
         uint32_t gw_r = (g_sum * 256U) / r_sum;
         uint32_t gw_b = (g_sum * 256U) / b_sum;
-        if (gw_r < 0x0130U) gw_r = 0x0130U; else if (gw_r > 0x0260U) gw_r = 0x0260U;
-        if (gw_b < 0x0110U) gw_b = 0x0110U; else if (gw_b > 0x0240U) gw_b = 0x0240U;
-        awb_r = (uint16_t)((gw_r * 5U + 0x01b8U * 5U) / 10U);
-        awb_b = (uint16_t)((gw_b * 5U + 0x018cU * 5U) / 10U);
+        if (gw_r < 0x0100U) gw_r = 0x0100U; else if (gw_r > 0x02a0U) gw_r = 0x02a0U;
+        if (gw_b < 0x0100U) gw_b = 0x0100U; else if (gw_b > 0x02a0U) gw_b = 0x02a0U;
+        awb_r = (uint16_t)((gw_r * 6U + 0x01b8U * 4U) / 10U);
+        awb_b = (uint16_t)((gw_b * 6U + 0x018cU * 4U) / 10U);
     }
 
-    /* Auto-Filmic exposure & tone derivation:
-     * Target 18% linear mid-grey (~740/4095) with highlight protection (never blow p99). */
+    /* Auto-Filmic exposure & tone derivation (Slice #53):
+     * Target lively ~21.5% linear mid-grey (~880/4095) with full -2.0..+3.0 EV auto range
+     * so underexposed indoor RAWs pop immediately, while strictly protecting p99 highlights! */
     int32_t span = (int32_t)p99 - (int32_t)p01;
     int32_t mid  = (int32_t)p50 - (int32_t)p01;
-    if (mid < 32) mid = 32;
-    int32_t target_mid = 740;
-    /* Desired ratio Q8 = target_mid * 256 / mid, capped so p99*ratio <= 3850 */
+    if (mid < 24) mid = 24;
+    int32_t target_mid = 880;
+    /* Desired ratio Q8 = target_mid * 256 / mid, capped so p99*ratio <= 3900 */
     int32_t ratio_q8 = (target_mid * 256) / mid;
-    if (p99 > 256U) {
-        int32_t max_hi_q8 = (3850 * 256) / (int32_t)p99;
+    if (p99 > 128U) {
+        int32_t max_hi_q8 = (3900 * 256) / (int32_t)p99;
         if (ratio_q8 > max_hi_q8) ratio_q8 = max_hi_q8;
     }
-    ratio_q8 = clamp_i32(ratio_q8, 96, 640); /* -1.4 EV .. +1.3 EV auto safety range */
+    ratio_q8 = clamp_i32(ratio_q8, 64, 2048); /* -2.0 EV .. +3.0 EV auto safety range */
 
-    /* Map ratio_q8 to nearest tenth-EV in k_exp_q8 */
+    /* Map ratio_q8 to nearest tenth-EV in k_exp_q8 (indices 10..60 = -2.0..+3.0 EV) */
     int8_t best_ev = 0;
     int32_t best_err = 99999;
-    for (int i = 16; i <= 44; i++) {
+    for (int i = 10; i <= 60; i++) {
         int32_t err = (int32_t)k_exp_q8[i] - ratio_q8;
         if (err < 0) err = -err;
         if (err < best_err) { best_err = err; best_ev = (int8_t)(i - 30); }
@@ -222,14 +224,14 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
     sc.awb_b = awb_b;
     sc.auto_ev_tenths = best_ev;
     /* Crisp black anchor to eliminate hazy lifted shadows on RAWs */
-    sc.auto_black = (p01 > 160U) ? 4 : ((p01 > 64U) ? 2 : 1);
-    /* Punchy Filmic S-curve contrast */
-    sc.auto_contrast = (span < 1800) ? 8 : ((span > 3300) ? 5 : 6);
+    sc.auto_black = (p01 > 120U) ? 3 : ((p01 > 32U) ? 2 : 1);
+    /* Punchy Filmic S-curve contrast (stronger on flat/low-contrast indoor scenes) */
+    sc.auto_contrast = (span < 1200) ? 10 : ((span < 2400) ? 8 : 6);
     /* Only lift shadows on truly dark backlit scenes — keep normal shadows deep & velvety */
-    sc.auto_shadows = (p50 < 400U && p99 > 2600U) ? 5 : 0;
-    /* Stronger Filmic shoulder roll-off when bright speculars/skies are present */
-    sc.auto_highlights = (p99 > 3000U) ? 6 : 3;
-    sc.auto_vibrance = 7; /* Rich, skin-protected modern Pentax CCD color */
+    sc.auto_shadows = (p50 < 400U && p99 > 2600U) ? 4 : 0;
+    /* Only compress highlights strongly when bright speculars/skies approach clipping */
+    sc.auto_highlights = (p99 > 3100U) ? 5 : 1;
+    sc.auto_vibrance = 8; /* Rich, skin-protected Pentax CCD color */
 
     g_last_scene = sc;
     g_last_scene_valid = 1U;
@@ -524,20 +526,23 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
 
     if (!write_hw_mmio) return;
 
-    /* GMACTL 0x40100A00: Stock prime_b2y_lut_set_reg_0a00 uses bit15 (0x8000=en) and
-     * bit11 (0x0800=shared C000, 0=indep D/E/F000); bit10 is unused on silicon. */
-    mmio_wr16(0x40100a00U, use_indep ? 0x8000U : 0x8800U);
+    /* GMACTL 0x40100A00: Real-silicon verified -- bit 11 (0x0800) MUST stay set to enable
+     * the 4096-byte 0x4010C000 gamma LUT (clearing bit 11 bypasses gamma completely!). */
+    mmio_wr16(0x40100a00U, 0x8800U);
 
-    /* Always restore BT.601 RGB->YCbCr matrix (0x40100500..510) and disable 0x40106000
-     * tone remap (0x40100c00=0x0800) so switching out of a .K10 B&W recipe never leaks
-     * zeroed chroma rows into built-in color recipes! */
+    /* Always restore BT.601 RGB->YCbCr matrix (BOTH 0x40100500..510 AND 0x40100b02..b12!),
+     * enable RGB->YCbCr via 0x40100b00=0x8000, keep 0x40100c00=0x0800 (unsigned offset-128),
+     * and keep 0x40100800=0x0000 so switching out of a .K10 recipe never leaks stale state! */
     static const uint16_t k_bt601[9] = {
         0x004dU, 0x0096U, 0x001dU, 0x01d5U, 0x01abU, 0x0080U, 0x0080U, 0x0195U, 0x01ebU
     };
     for (uint32_t i = 0U; i < 9U; i++) {
         mmio_wr16(0x40100500U + i * 2U, k_bt601[i]);
+        mmio_wr16(0x40100b02U + i * 2U, k_bt601[i]);
     }
+    mmio_wr16(0x40100b00U, 0x8000U);
     mmio_wr16(0x40100c00U, 0x0800U);
+    mmio_wr16(0x40100800U, 0x0000U);
 
     /* Skin-Protected 12-Sector MCAS (0x40100560..0x401006DF):
      * Sectors 1, 2 (red-orange / skin tones) get 45% vibrance weight;
@@ -1237,6 +1242,11 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
         for (int i = 0; i < 9; i++) {
             uint16_t raw_c = mmio_rd16(0x40100402U + (uint32_t)i * 2U) & 0x0fffU;
             m[i] = (raw_c & 0x0800U) ? (int32_t)(raw_c | 0xfffff000U) : (int32_t)raw_c;
+        }
+        /* Cold-boot safety: if MMIO CCM is still uninitialized (0), use Stock K10D ROM CCM */
+        if (m[0] == 0 && m[4] == 0 && m[8] == 0) {
+            static const int32_t k_def_ccm[9] = { 321, -51, -14, 4, 307, -55, 23, -9, 242 };
+            for (int i = 0; i < 9; i++) m[i] = k_def_ccm[i];
         }
     }
 

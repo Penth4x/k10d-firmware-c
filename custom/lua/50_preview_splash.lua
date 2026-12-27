@@ -3,11 +3,85 @@ local prev_assist_names = { 'CLEAN', 'PEAKING [RED]', 'ZEBRAS [90%+]' }
 local prev_aspect_names = { '4:3 FULL', '1.33x 16:9', '1.50x CINE', '1.80x 2.40:1', '2.00x SCOPE' }
 local prev_matte_y      = { 44, 60, 80, 106, 120 }
 local prev_zoom2x       = false
+local prev_is_real      = false
 local drive_mode        = 1 -- 1=SINGLE, 2=AEB3 (-1/0/+1 EV), 3=TL3 (3-Frame Timelapse)
 local drive_tags        = { '', 'AEB3 ', 'TL3 ' }
 
+-- Slice #53: Real Digital Preview capture/refresh onto Layer A (ZERO SD card writes!).
+-- 1. If a fresh CCD readout arrived from Companion (or after shutter), deinterlace ->
+--    Auto-Filmic B2Y -> direct Layer A blit (~250 ms).
+-- 2. Otherwise if a real capture/developed frame already sits in SDRAM, show IT (not the
+--    fake synthetic test scene!) with live peaking/zebras/2x loupe/histogram.
+local function capture_digital_preview(try_wait_ccd)
+  if cam.ccd_seq and cam.prime_deint and cam.prime_b2y and cam.prime_blit_cap_layer_a then
+    local cur_seq = cam.ccd_seq() or 0
+    if try_wait_ccd and cur_seq == last_ccd_seq and cam.wait_ccd then
+      local got, ns = cam.wait_ccd(last_ccd_seq, 450)
+      if got then cur_seq = ns or cur_seq end
+    end
+    if cur_seq ~= last_ccd_seq then
+      last_ccd_seq = cur_seq
+      if cam.prime_deint() then
+        local sc = cam.lab_analyze_raw and cam.lab_analyze_raw() or nil
+        if sc and cam.lab_apply_dev then
+          cam.lab_apply_dev({
+            ev = (sc.auto_ev or 0) + ev_steps * 3,
+            black_pt = sc.auto_black or 1,
+            contrast = sc.auto_contrast or 8,
+            shadows = sc.auto_shadows or 0,
+            highlights = sc.auto_highlights or 1,
+            vibrance = sc.auto_vibrance or 8,
+            clarity = 2,
+          }, sc)
+        end
+        local wb_idx = (get_item_idx(fn_items.left) or 1) - 1
+        if cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm }) then
+          if cam.prime_blit_cap_layer_a() then
+            prev_is_real = true
+            return true
+          end
+        end
+      end
+    end
+  end
+  if cam.prime_blit_cap_layer_a and cam.prime_blit_cap_layer_a() then
+    prev_is_real = true
+    return true
+  end
+  -- Also try loading the latest DCIM shot onto Layer A if SDRAM capture buffer is cold
+  if #shot_lines > 0 then
+    local last_e = shot_lines[#shot_lines]
+    if last_e and last_e.path then
+      if last_e.kind == 'jpg' and cam.load_jpeg_layer_a(last_e.path) then
+        prev_is_real = true
+        return true
+      elseif (last_e.kind == 'dng' or last_e.kind == 'pef') and cam.prime_load_raw(last_e.path) then
+        local sc = cam.lab_analyze_raw and cam.lab_analyze_raw() or nil
+        if cam.lab_preview_raw and cam.lab_preview_raw({
+          ev = (sc and sc.auto_ev or 0) + ev_steps * 3,
+          black_pt = sc and sc.auto_black or 1,
+          contrast = sc and sc.auto_contrast or 8,
+          shadows = sc and sc.auto_shadows or 0,
+          highlights = sc and sc.auto_highlights or 1,
+          vibrance = sc and sc.auto_vibrance or 8,
+        }) then
+          prev_is_real = true
+          return true
+        end
+      end
+    end
+  end
+  prev_is_real = false
+  return false
+end
+
 local function draw_preview()
-  local hist = cam.layer_a_preview(prev_assist_idx - 1, lab.desq_i - 1, ev_steps, prev_zoom2x)
+  local hist
+  if prev_is_real and cam.layer_a_preview_real then
+    hist = cam.layer_a_preview_real(prev_assist_idx - 1, lab.desq_i - 1, prev_zoom2x)
+  else
+    hist = cam.layer_a_preview(prev_assist_idx - 1, lab.desq_i - 1, ev_steps, prev_zoom2x)
+  end
   local asp_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
   if asp_i > 1 and cam.lab_aspect_mask then
     cam.lab_aspect_mask(asp_i - 1)
@@ -36,7 +110,8 @@ local function draw_preview()
   end
   -- Top frosted-glass HUD bar (T.frost -> 4-bit alpha 0xB over Layer A!)
   ui.box(0, 0, 640, 44, T.frost, T.setup, 0, 1)
-  ui.label(prev_zoom2x and 'MF LOUPE [2.0x]' or 'DIGITAL PREVIEW', 16, 12, prev_zoom2x and T.ok or T.white, 16)
+  local p_title = prev_zoom2x and 'MF LOUPE [2.0x]' or (prev_is_real and 'DIGITAL PREVIEW' or 'TEST PREVIEW')
+  ui.label(p_title, 16, 12, prev_zoom2x and T.ok or T.white, 16)
   local acol = (prev_assist_idx == 2) and T.danger or ((prev_assist_idx == 3) and T.value or T.ok)
   ui.label(prev_assist_names[prev_assist_idx], 208, 12, acol, 16)
   local dcol = (drive_mode == 2) and T.diag or ((drive_mode == 3) and T.ok or T.value)

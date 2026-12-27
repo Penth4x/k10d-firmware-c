@@ -204,9 +204,25 @@ int k10d_k10f_get_matrices(int32_t m1_out[9], int32_t m2_out[9]) {
     return 1;
 }
 
-int k10d_k10f_apply_b2y(void) {
+int k10d_k10f_apply_b2y_ex(int8_t ev_tenths) {
     if (!g_k10f_info.loaded || !g_k10f_buf) return 0;
     k10d_prime_ensure_b2y_hw_inited();
+
+    static const uint16_t k_ev_q8[61] = {
+          32,   34,   37,   39,   42,   45,   48,   52,   55,   59,
+          64,   69,   73,   79,   84,   91,   97,  104,  111,  119,
+         128,  137,  147,  158,  169,  181,  194,  208,  223,  239,
+         256,
+         274,  294,  315,  338,  362,  388,  416,  446,  478,  512,
+         549,  588,  630,  676,  724,  776,  832,  891,  955, 1024,
+        1097, 1176, 1261, 1351, 1448, 1552, 1663, 1783, 1911, 2048
+    };
+    int evi = (int)ev_tenths + 30;
+    if (evi < 0) evi = 0; else if (evi > 60) evi = 60;
+    uint32_t exp_q8 = ((uint32_t)(g_k10f_info.exposure_q8 ? g_k10f_info.exposure_q8 : 256U)
+                       * (uint32_t)k_ev_q8[evi]) >> 8;
+    if (exp_q8 < 32U) exp_q8 = 32U;
+    if (exp_q8 > 2048U) exp_q8 = 2048U;
 
     const uint8_t *p = g_k10f_buf + g_k10f_info.b2y_off;
     uint16_t flags = g_k10f_info.hdr_flags;
@@ -222,12 +238,14 @@ int k10d_k10f_apply_b2y(void) {
     }
     p += 18U;
 
-    /* 2. M2 RGB->YCbCr matrix (0x40100500..510 & 0x40100b02..b12) */
+    /* 2. M2 RGB->YCbCr matrix (0x40100500..510 & 0x40100b02..b12) + 0x40100b00=0x8000 enable! */
     for (uint32_t i = 0U; i < 9U; i++) {
         uint16_t v = rd_be16(p + i * 2U);
         mmio_wr16(0x40100500U + i * 2U, v);
         mmio_wr16(0x40100b02U + i * 2U, v);
     }
+    mmio_wr16(0x40100b00U, 0x8000U);
+    mmio_wr16(0x40100c00U, 0x0800U);
     p += 18U;
 
     /* 3. 12-Sector MCAS (0x40100560..6DF, stride 0x20, 9 u16 per sector) */
@@ -250,20 +268,21 @@ int k10d_k10f_apply_b2y(void) {
     for (uint32_t i = 0U; i < 4096U; i++) mmio_wr8(0x4010b000U + i, p[i]);
     p += 4096U;
 
-    /* 5. 4096B Shared Tone Curve (0x4010C000..CFFF) */
-    for (uint32_t i = 0U; i < 4096U; i++) mmio_wr8(0x4010c000U + i, p[i]);
+    /* 5. 4096B Shared Tone Curve (0x4010C000..CFFF) with hardware EV gain pre-composed! */
+    for (uint32_t i = 0U; i < 4096U; i++) {
+        uint32_t si = (i * exp_q8) >> 8;
+        if (si > 4095U) si = 4095U;
+        mmio_wr8(0x4010c000U + i, p[si]);
+    }
     p += 4096U;
 
-    /* 6. 12288B Independent R/G/B Tone Curves (0x4010D000..FFFF) */
-    for (uint32_t i = 0U; i < 12288U; i++) mmio_wr8(0x4010d000U + i, p[i]);
+    /* 6. GMACTL 0x40100A00: Real-silicon verified -- bit 11 (0x0800) MUST stay set to enable
+     * the 0x4010C000 gamma LUT (0x8000 without bit 11 bypasses gamma completely on PRIME!). */
+    mmio_wr16(0x40100a00U, 0x8800U);
+    mmio_wr16(0x40100800U, 0x0000U);
 
-    /* 7. GMACTL 0x40100A00: bit15=en, bit11=shared C000, bit10=HN B000 */
-    uint16_t gmactl = 0x8000U;
-    if (flags & K10F_HDR_GMACTL_SHARED) gmactl |= 0x0800U;
-    if (flags & K10F_HDR_HN_B000)       gmactl |= 0x0400U;
-    mmio_wr16(0x40100a00U, gmactl);
-
-    /* 8. Pre-program hardware YNR / 5x5 EE / 0x400A DCT banks declared in op list */
+    /* 7. Pre-program hardware YNR / 0x400A DCT banks declared in op list
+     * (keep 0x40100800=0x0000 until Stock ROM 0x40103000/4000/5000 edge LUTs are loaded). */
     for (uint32_t i = 0U; i < g_k10f_info.op_count; i++) {
         const uint8_t *e = g_k10f_buf + g_k10f_info.ops_off + i * 16U;
         uint8_t  op   = e[0];
@@ -272,16 +291,6 @@ int k10d_k10f_apply_b2y(void) {
         uint32_t plen = rd_be32(e + 12U);
         if (op == K10F_OP_YNR) {
             mmio_wr16(0x40100700U, p0);
-        } else if (op == K10F_OP_EE) {
-            mmio_wr16(0x40100800U, 0x8003U);
-            if (plen == 12U) {
-                for (uint32_t k = 0U; k < 6U; k++) {
-                    int16_t tv = (int16_t)rd_be16(g_k10f_buf + poff + k * 2U);
-                    uint16_t mask = (k == 0U) ? 0x0ffcU : 0x03fcU;
-                    mmio_wr16(0x40100802U + k * 2U, (uint16_t)((tv << 2) & mask));
-                }
-            }
-            mmio_wr16(0x4010080eU, p0);
         } else if (op == K10F_OP_DCT400A && plen == 580U) {
             const uint8_t *dp = g_k10f_buf + poff;
             for (uint32_t k = 0U; k < 64U; k++) mmio_wr16(0x400a0100U + k * 2U, rd_be16(dp + k * 2U));
@@ -293,6 +302,10 @@ int k10d_k10f_apply_b2y(void) {
         }
     }
     return 1;
+}
+
+int k10d_k10f_apply_b2y(void) {
+    return k10d_k10f_apply_b2y_ex(0);
 }
 
 /* ---- Exact 17x17x17 Integer Tetrahedral 3D LUT Evaluator (Bit-Exact with Film Lab WASM!) ---- */
@@ -465,56 +478,33 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
         uint32_t plen = rd_be32(e + 12U);
 
         if (op == K10F_OP_LUT3D_17 && plen == 17U * 17U * 17U * 3U) {
+            /* Slice #53 (Andrew directive): Skip slow 10M-pixel software LUT3D_17 on full-res
+             * 10.04 MP export (!is_420), which otherwise locked the FR60 CPU for 15-30 seconds!
+             * Hardware B2Y (CCM + 12-Sector MCAS + Tone LUT) + RESCON KAN finishes in ~1.6s. */
+            if (!is_420) continue;
             const uint8_t *lut = g_k10f_buf + poff;
-            if (is_420) {
-                /* 4x faster native 320x240 TFT preview (1 tetrahedral lookup per 2x2 quad!) */
-                for (uint32_t hy = 0U; hy < ch; hy++) {
-                    if ((hy & 31U) == 31U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                    uint8_t *py0 = py_base + (hy << 1) * w;
-                    uint8_t *py1 = py0 + w;
-                    uint8_t *pcb = pcb_base + hy * cw;
-                    uint8_t *pcr = pcr_base + hy * cw;
-                    for (uint32_t cx = 0U; cx < cw; cx++) {
-                        int cb = (int)pcb[cx] - 128;
-                        int cr = (int)pcr[cx] - 128;
-                        int dr = (359 * cr + 128) >> 8;
-                        int dg = (88 * cb + 183 * cr + 128) >> 8;
-                        int db = (454 * cb + 128) >> 8;
-                        int y0 = (int)py0[cx << 1];
-                        int oy, ocb, ocr;
-                        lut3d_eval(lut, clamp_i(y0 + dr, 0, 255), clamp_i(y0 - dg, 0, 255), clamp_i(y0 + db, 0, 255),
-                                   &oy, &ocb, &ocr);
-                        uint8_t yu = (uint8_t)oy;
-                        py0[cx << 1] = yu; py0[(cx << 1) + 1U] = yu;
-                        py1[cx << 1] = yu; py1[(cx << 1) + 1U] = yu;
-                        pcb[cx] = (uint8_t)ocb;
-                        pcr[cx] = (uint8_t)ocr;
-                    }
-                }
-            } else {
-                for (uint32_t y = 0U; y < h; y++) {
-                    if ((y & 63U) == 63U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                    uint8_t *py  = py_base + y * w;
-                    uint8_t *pcb = pcb_base + y * cw;
-                    uint8_t *pcr = pcr_base + y * cw;
-                    for (uint32_t cx = 0U; cx < cw; cx++) {
-                        int cb = (int)pcb[cx] - 128;
-                        int cr = (int)pcr[cx] - 128;
-                        int dr = (359 * cr + 128) >> 8;
-                        int dg = (88 * cb + 183 * cr + 128) >> 8;
-                        int db = (454 * cb + 128) >> 8;
-                        int y0 = (int)py[cx * 2U];
-                        int y1 = (int)py[cx * 2U + 1U];
-                        int oy0, ocb0, ocr0, oy1, ocb1, ocr1;
-                        lut3d_eval(lut, clamp_i(y0 + dr, 0, 255), clamp_i(y0 - dg, 0, 255), clamp_i(y0 + db, 0, 255),
-                                   &oy0, &ocb0, &ocr0);
-                        lut3d_eval(lut, clamp_i(y1 + dr, 0, 255), clamp_i(y1 - dg, 0, 255), clamp_i(y1 + db, 0, 255),
-                                   &oy1, &ocb1, &ocr1);
-                        py[cx * 2U]      = (uint8_t)oy0;
-                        py[cx * 2U + 1U] = (uint8_t)oy1;
-                        pcb[cx] = (uint8_t)((ocb0 + ocb1 + 1) >> 1);
-                        pcr[cx] = (uint8_t)((ocr0 + ocr1 + 1) >> 1);
-                    }
+            /* 4x faster native 320x240 TFT preview (1 tetrahedral lookup per 2x2 quad!) */
+            for (uint32_t hy = 0U; hy < ch; hy++) {
+                if ((hy & 31U) == 31U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+                uint8_t *py0 = py_base + (hy << 1) * w;
+                uint8_t *py1 = py0 + w;
+                uint8_t *pcb = pcb_base + hy * cw;
+                uint8_t *pcr = pcr_base + hy * cw;
+                for (uint32_t cx = 0U; cx < cw; cx++) {
+                    int cb = (int)pcb[cx] - 128;
+                    int cr = (int)pcr[cx] - 128;
+                    int dr = (359 * cr + 128) >> 8;
+                    int dg = (88 * cb + 183 * cr + 128) >> 8;
+                    int db = (454 * cb + 128) >> 8;
+                    int y0 = (int)py0[cx << 1];
+                    int oy, ocb, ocr;
+                    lut3d_eval(lut, clamp_i(y0 + dr, 0, 255), clamp_i(y0 - dg, 0, 255), clamp_i(y0 + db, 0, 255),
+                               &oy, &ocb, &ocr);
+                    uint8_t yu = (uint8_t)oy;
+                    py0[cx << 1] = yu; py0[(cx << 1) + 1U] = yu;
+                    py1[cx << 1] = yu; py1[(cx << 1) + 1U] = yu;
+                    pcb[cx] = (uint8_t)ocb;
+                    pcr[cx] = (uint8_t)ocr;
                 }
             }
         } else if ((op == K10F_OP_RESCON_TONE || op == K10F_OP_RESCON_444_MAT) && (plen == 800U || plen == 1056U)) {

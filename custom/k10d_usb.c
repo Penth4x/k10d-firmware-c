@@ -1533,8 +1533,8 @@ static void cdc_exec_line(lua_State *L, const char *line)
     if (strcmp(line, "!help") == 0) {
         static const char k_help[] =
             "K10D PentH4X USB CDC-ACM Commands:\r\n"
-            "  !info | !diag | !mem  Device/HW/RTOS telemetry\r\n"
-            "  !mode <cdc|msc>       Switch USB class live\r\n"
+            "  !info | !diag | !tcb  Device/HW/RTOS telemetry (lock-free)\r\n"
+            "  !mem  | !mode <cdc|msc> Heap or switch USB class live\r\n"
             "  !ls [dir] | !cat <p>  List or read SD files\r\n"
             "  !put <path> <bytes>   Upload raw bytes to SD\r\n"
             "  !fb <off> <bytes>     Stream YCbCr420 -> Layer A\r\n"
@@ -1560,6 +1560,17 @@ static void cdc_exec_line(lua_State *L, const char *line)
     if (strcmp(line, "!diag") == 0) {
         size_t n = k10d_format_lockfree_diag(g_usb_diag_buf, sizeof(g_usb_diag_buf));
         if (n > 0u) k10d_usb_cdc_write(g_usb_diag_buf, n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!tcb") == 0) {
+        char buf[224];
+        int n = snprintf(buf, sizeof(buf),
+                         "TCB: usb_tid=%d ui_tid=%d stage=%s rpc_state=%u rpc_kind=%u abandoned=%u up_ms=%u\r\n",
+                         g_usb_tid, k10d_ui_get_tid(), k10d_ui_stage_name(),
+                         (unsigned)g_rpc.state, (unsigned)g_rpc.kind, (unsigned)g_rpc.abandoned,
+                         (unsigned)k10d_uptime_ms_low());
+        if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
         cdc_flush_tx();
         return;
     }

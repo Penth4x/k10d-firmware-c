@@ -1120,6 +1120,96 @@ static void downsample_422_to_640x480(const uint8_t *src_y, const uint8_t *src_c
     }
 }
 
+int k10d_prime_has_cap_ycbcr(void) {
+    return (g_cap_ycbcr_valid != 0U) ? 1 : 0;
+}
+
+/* Slice #53: Apply real-time Digital Preview assists (anamorphic de-squeeze matte,
+ * 2x center MF loupe, red focus peaking, 90%+ highlight zebras, and 16-bin luma histogram)
+ * directly onto a REAL captured photo stored in K10D_PLAY_ORIG_BUF -> Layer A! */
+void k10d_layer_a_apply_preview_assist(int assist_mode, int desq_idx, int zoom2x, uint8_t hist16[16]) {
+    if (!k10d_prime_ensure_buffers()) return;
+    if (!g_layer_a_has_orig) k10d_layer_a_snapshot_orig();
+
+    static const int32_t y_scale_q8[5] = { 256, 341, 384, 458, 512 };
+    static const int32_t matte_top[5]  = {   0,  60,  80, 106, 120 };
+    static const int32_t matte_bot[5]  = { 480, 420, 400, 374, 360 };
+    if (desq_idx < 0) desq_idx = 0; else if (desq_idx > 4) desq_idx = 4;
+    int32_t y_scale = y_scale_q8[desq_idx];
+    int32_t m_top   = matte_top[desq_idx];
+    int32_t m_bot   = matte_bot[desq_idx];
+
+    const uint8_t *sy  = (const uint8_t *)(uintptr_t)K10D_PLAY_ORIG_BUF;
+    const uint8_t *scb = sy + K10D_FB_CB_OFF;
+    const uint8_t *scr = sy + K10D_FB_CR_OFF;
+    uint8_t *dy  = (uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    uint8_t *dcb = dy + K10D_FB_CB_OFF;
+    uint8_t *dcr = dy + K10D_FB_CR_OFF;
+
+    uint32_t bins[16];
+    memset(bins, 0, sizeof(bins));
+    uint8_t prev_row_y[320];
+    memset(prev_row_y, 0, sizeof(prev_row_y));
+
+    for (int32_t y = 0; y < 480; y += 2) {
+        uint8_t *y0 = dy + (size_t)y * 640U;
+        uint8_t *y1 = y0 + 640U;
+        uint8_t *cb = dcb + (size_t)(y >> 1) * 320U;
+        uint8_t *cr = dcr + (size_t)(y >> 1) * 320U;
+        int in_matte = (y < m_top || y >= m_bot);
+        uint8_t prev_yv = 0;
+
+        int32_t src_y0 = in_matte ? 0 : (((y - m_top) * y_scale) >> 8);
+        if (zoom2x) src_y0 = 240 + ((src_y0 - 240) >> 1);
+        if (src_y0 < 0) src_y0 = 0; else if (src_y0 > 478) src_y0 = 478;
+        int32_t src_y1 = (src_y0 + 1 < 480) ? (src_y0 + 1) : 479;
+        const uint8_t *srow0 = sy  + (size_t)src_y0 * 640U;
+        const uint8_t *srow1 = sy  + (size_t)src_y1 * 640U;
+        const uint8_t *scbr  = scb + (size_t)(src_y0 >> 1) * 320U;
+        const uint8_t *scrr  = scr + (size_t)(src_y0 >> 1) * 320U;
+
+        for (int32_t x = 0; x < 640; x += 2) {
+            int32_t hx = x >> 1;
+            if (in_matte) {
+                y0[x] = 12; y0[x + 1] = 12; y1[x] = 12; y1[x + 1] = 12;
+                cb[hx] = 128; cr[hx] = 128;
+                prev_yv = 12; prev_row_y[hx] = 12;
+                continue;
+            }
+            int32_t sx0 = zoom2x ? (320 + ((x - 320) >> 1)) : x;
+            if (sx0 < 0) sx0 = 0; else if (sx0 > 638) sx0 = 638;
+            int32_t sx1 = zoom2x ? sx0 : (sx0 + 1);
+            uint8_t y00 = srow0[sx0], y01 = srow0[sx1];
+            uint8_t y10 = srow1[sx0], y11 = srow1[sx1];
+            uint8_t yv  = y00;
+            uint8_t cbv = scbr[sx0 >> 1];
+            uint8_t crv = scrr[sx0 >> 1];
+            bins[yv >> 4]++;
+
+            if (assist_mode == 1 && x > 0 && y > m_top) {
+                int32_t gx = (int32_t)yv - (int32_t)prev_yv;
+                if (gx < 0) gx = -gx;
+                int32_t gy = (int32_t)yv - (int32_t)prev_row_y[hx];
+                if (gy < 0) gy = -gy;
+                if (gx + gy > 26) {
+                    y00 = y01 = y10 = y11 = 92;
+                    cbv = 80; crv = 250;
+                }
+            } else if (assist_mode == 2 && yv >= 224) {
+                uint8_t zv = (((x + y) & 8) == 0) ? 248 : 24;
+                y00 = y01 = y10 = y11 = zv;
+                cbv = 128; crv = 128;
+            }
+            prev_yv = yv;
+            prev_row_y[hx] = yv;
+            y0[x] = y00; y0[x + 1] = y01;
+            y1[x] = y10; y1[x + 1] = y11;
+            cb[hx] = cbv; cr[hx] = crv;
+        }
+    }
+    if (hist16) k10d_layer_a_normalize_hist(bins, hist16);
+}
+
 int k10d_prime_blit_cap_ycbcr_to_layer_a(void) {
     if (!g_cap_ycbcr_valid || !k10d_prime_ensure_buffers()) return 0;
     uint32_t w = (g_b2y_active_w >= 640U && g_b2y_active_w <= 3872U) ? g_b2y_active_w : 3872U;
@@ -1347,10 +1437,8 @@ static void prime_b2y_init_hw_once(void) {
     mmio_wr16(0x40128202U, 0x0001U);
     mmio_wr16(0x40128102U, 0x0000U);
     mmio_wr16(0x40100002U, 0x0000U);
-    mmio_wr16(0x40100100U, 0x0000U);
-    mmio_wr16(0x40100102U, 0x0000U);
-    mmio_wr16(0x40100104U, 0x0000U);
-    mmio_wr16(0x40100106U, 0x0000U);
+    /* Zero all 5 Stock black-level subtraction banks (0x40100100..0x40100126) */
+    for (uint32_t a = 0x40100100U; a <= 0x40100126U; a += 2U) mmio_wr16(a, 0x0000U);
     mmio_wr16(0x40100200U, 0x0055U);
     mmio_wr16(0x40100202U, 0x0fffU);
     mmio_wr16(0x40100204U, 0x0fffU);
@@ -1369,7 +1457,9 @@ static void prime_b2y_init_hw_once(void) {
     mmio_wr16(0x40100302U, 0x0900U);
     mmio_wr16(0x40100304U, 0x43ffU);
     mmio_wr16(0x40100700U, 0x7000U);
-    mmio_wr16(0x40100800U, 0x8003U);
+    /* Slice #53 real-silicon verified: disable synthetic 0x40103000/4000/5000 edge-coring
+     * LUTs (0x40100800=0x0000) which otherwise injected heavy HF noise (7.8MB -> clean 1.67MB). */
+    mmio_wr16(0x40100800U, 0x0000U);
     mmio_wr16(0x40100802U, 0x0580U);
     mmio_wr16(0x40100804U, 0x0330U);
     mmio_wr16(0x40100806U, 0x0000U);
@@ -1387,8 +1477,11 @@ static void prime_b2y_init_hw_once(void) {
     mmio_wr16(0x40100a02U, 0x0fffU);
     mmio_wr16(0x40100a04U, 0x0fffU);
     mmio_wr16(0x40100a06U, 0x0fffU);
+    /* Slice #53 real-silicon verified: 0x40100b00=0x8000 enables 0x40100b02 BT.601 RGB->YCbCr!
+     * (0x0000 bypasses it and dumps raw G/B^0x80/R^0x80 into Y/Cb/Cr planes.) */
+    mmio_wr16(0x40100b00U, 0x8000U);
     /* Stock display_channel_manager.c:3348 reset_six_config_slots:
-     * 0x40100c00 = 0x0800 (bit 15 = 0 disables 0x40106000 tone/chroma remap; bit 11 = 1). */
+     * 0x40100c00 = 0x0800 (bit 11 = 1 converts signed Cb/Cr to unsigned offset-128). */
     mmio_wr16(0x40100c00U, 0x0800U);
     mmio_wr16(0x40100c02U, 0x8080U);
     mmio_wr16(0x40100c04U, 0x0000U);
@@ -1397,13 +1490,13 @@ static void prime_b2y_init_hw_once(void) {
     for (uint32_t a = 0x40100d02U; a <= 0x40100d20U; a += 2U) mmio_wr16(a, 0x0000U);
 
     /* Enable B2Y 3x3 CCM (0x40100400 bit 8 = 0x0100, verified from stock FRN_CAP_LOG)
-     * and seed stock K10D Bright/Natural CCM if no Film Recipe CCM has been loaded yet. */
+     * and seed Stock K10D ROM 0x105fb402 CCM if no Film Recipe CCM has been loaded yet. */
     mmio_wr16(0x40100400U, 0x0100U);
     if (mmio_rd16(0x40100402U) == 0U && mmio_rd16(0x4010040aU) == 0U) {
         static const uint16_t k_stock_ccm[9] = {
-            0x0189U, 0x0f87U, 0x0ff0U,
-            0x0fe4U, 0x0162U, 0x0fbaU,
-            0x0ffdU, 0x0fbfU, 0x0144U
+            0x0141U, 0x0fcdU, 0x0ff2U,
+            0x0004U, 0x0133U, 0x0fc9U,
+            0x0017U, 0x0ff7U, 0x00f2U
         };
         for (uint32_t i = 0U; i < 9U; i++) {
             mmio_wr16(0x40100402U + i * 2U, k_stock_ccm[i]);
@@ -1547,6 +1640,7 @@ int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     uint16_t fe_phase = (opts && opts->fe_8102  >= 0) ? (uint16_t)(opts->fe_8102  & 0xc030) : 0x0000U;
     uint16_t lut_mode = (opts && opts->lut_0002 >= 0) ? (uint16_t)(opts->lut_0002 & 0xffff) : 0x0000U;
     uint16_t fe_bord  = (opts && opts->fe_8108  >= 0) ? (uint16_t)(opts->fe_8108  & 0x07ff) : 0x0007U;
+    uint16_t b2y_b00  = (opts && opts->b2y_b00  >= 0) ? (uint16_t)(opts->b2y_b00  & 0x8000) : 0x8000U;
     if (opts && opts->b2y_c00 >= 0) {
         mmio_wr16(0x40100c00U, (uint16_t)(opts->b2y_c00 & 0xffff));
     }
@@ -1570,7 +1664,8 @@ int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr32(0x40128208U, K10D_CAP_CB_BUF & 0x3ffffff0U);
     mmio_wr32(0x4012820cU, K10D_CAP_CR_BUF & 0x3ffffff0U);
     mmio_wr16(0x40128210U, b2y_w & 0x3fe0U);
-    mmio_wr16(0x40100b00U, 0x0000U);
+    /* Slice #53 real-silicon verified: 0x40100b00=0x8000 enables 0x40100b02 RGB->YCbCr! */
+    mmio_wr16(0x40100b00U, b2y_b00);
     mmio_wr16(0x40100e00U, 0x8122U);
     mmio_wr16(0x40100d00U, 0x0011U);
     mmio_wr16(0x40128200U, 0x4000U);

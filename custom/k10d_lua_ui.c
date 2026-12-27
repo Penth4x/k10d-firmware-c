@@ -917,6 +917,26 @@ static int l_cam_layer_a_preview(lua_State *L) {
     return 1;
 }
 
+static int l_cam_layer_a_preview_real(lua_State *L) {
+    int assist_mode = (int)luaL_optinteger(L, 1, 0);
+    int desq_idx    = (int)luaL_optinteger(L, 2, 0);
+    int zoom2x      = lua_toboolean(L, 3) ? 1 : 0;
+    uint8_t hist16[16];
+    memset(hist16, 0, sizeof(hist16));
+    k10d_layer_a_apply_preview_assist(assist_mode, desq_idx, zoom2x, hist16);
+    lua_createtable(L, 16, 0);
+    for (int i = 0; i < 16; i++) {
+        lua_pushinteger(L, (lua_Integer)hist16[i]);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
+}
+
+static int l_cam_prime_blit_cap_layer_a(lua_State *L) {
+    lua_pushboolean(L, k10d_prime_blit_cap_ycbcr_to_layer_a() ? 1 : 0);
+    return 1;
+}
+
 static void put_le16(uint8_t *p, uint16_t v) {
     p[0] = (uint8_t)(v & 0xffU);
     p[1] = (uint8_t)((v >> 8) & 0xffU);
@@ -1516,6 +1536,7 @@ static int l_cam_prime_b2y(lua_State *L) {
     opts.lut_0002  = -1;
     opts.fe_8108   = -1;
     opts.b2y_c00   = -1;
+    opts.b2y_b00   = -1;
     opts.skip_init = 0U;
     int has_opts = 0;
     if (lua_istable(L, 1)) {
@@ -1527,6 +1548,7 @@ static int l_cam_prime_b2y(lua_State *L) {
         lua_getfield(L, 1, "lut_0002");  if (lua_isinteger(L, -1)) { opts.lut_0002  = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
         lua_getfield(L, 1, "fe_8108");   if (lua_isinteger(L, -1)) { opts.fe_8108   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
         lua_getfield(L, 1, "b2y_c00");   if (lua_isinteger(L, -1)) { opts.b2y_c00   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
+        lua_getfield(L, 1, "b2y_b00");   if (lua_isinteger(L, -1)) { opts.b2y_b00   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
         lua_getfield(L, 1, "skip_init"); if (lua_toboolean(L, -1)) { opts.skip_init = 1U;                            has_opts = 1; } lua_pop(L, 1);
     }
     uint16_t w = 0, h = 0;
@@ -2101,7 +2123,9 @@ static int l_cam_k10f_info(lua_State *L) {
 }
 
 static int l_cam_k10f_apply_b2y(lua_State *L) {
-    lua_pushboolean(L, k10d_k10f_apply_b2y() ? 1 : 0);
+    int ev_tenths = (int)luaL_optinteger(L, 1, 0);
+    if (ev_tenths < -30) ev_tenths = -30; else if (ev_tenths > 30) ev_tenths = 30;
+    lua_pushboolean(L, k10d_k10f_apply_b2y_ex((int8_t)ev_tenths) ? 1 : 0);
     return 1;
 }
 
@@ -3288,6 +3312,8 @@ static int l_cam_poll_input(lua_State *L) {
 static uint8_t  g_rtc_hw_status = 0U; /* 0=none, 1=hw_ok, 2=hw_cleared(VLF/err), 3=emu_stub */
 static uint8_t  g_rtc_cleared   = 0U;
 static uint32_t g_rtc_hw_writes = 0U;
+static uint8_t  g_rtc_rx_snap[10];
+static int      g_rtc_last_hw_ok = 0;
 
 static const char *k10d_rtc_hw_status_str(void) {
     if (g_rtc_hw_status == 1U) return "hw_ok";
@@ -3324,14 +3350,16 @@ static void k10d_rtc_boot_sync(void) {
     int hw_ok = 0;
     int emu_echo = 0;
     int bcd_ok = 0;
-    /* Retry up to 3x on transient I2C bus NAK/noise before declaring RTC cleared */
-    for (int attempt = 0; attempt < 3; attempt++) {
+    /* Retry up to 5x on transient I2C bus NAK/noise before declaring RTC cleared */
+    for (int attempt = 0; attempt < 5; attempt++) {
         memset(&d, 0, sizeof(d));
         calendar_date_new(&d, 2006U, 1U, 1U, 0U, 0U, 0U, 0U);
         hw_ok = rtc_clock_hw_write_time(clk, (uint16_t *)&d);
         /* Inspect RtcI2cDriver.rx_buf[16] (+0x24, static-asserted in serial_baud_eeprom_drivers.h)
          * to reject unmodeled QEMU RAM echo (all 0x65 / 0x00 / 0xff) and malformed BCD bytes. */
         const uint8_t *rx = (const uint8_t *)rtc_hw + 0x24U;
+        memcpy(g_rtc_rx_snap, rx, sizeof(g_rtc_rx_snap));
+        g_rtc_last_hw_ok = hw_ok;
         int all_same = 1;
         for (int i = 1; i < 16; i++) {
             if (rx[i] != rx[0]) { all_same = 0; break; }
@@ -3339,17 +3367,17 @@ static void k10d_rtc_boot_sync(void) {
         /* Only classify as unmodeled QEMU RAM echo when I2C transaction actually ACKed (hw_ok != 0);
          * on real silicon an I2C NACK leaves rx_buf zeroed (hw_ok == 0) and MUST retry / open wizard. */
         emu_echo = (hw_ok != 0) && all_same && (rx[0] == 0x65U || rx[0] == 0x00U || rx[0] == 0xffU);
-        bcd_ok = k10d_bcd_in_range(rx[2], 0U, 59U) &&
-                 k10d_bcd_in_range(rx[3], 0U, 59U) &&
-                 k10d_bcd_in_range(rx[4], 0U, 23U) &&
-                 k10d_bcd_in_range(rx[6], 1U, 31U) &&
+        bcd_ok = k10d_bcd_in_range((uint8_t)(rx[2] & 0x7fU), 0U, 59U) &&
+                 k10d_bcd_in_range((uint8_t)(rx[3] & 0x7fU), 0U, 59U) &&
+                 k10d_bcd_in_range((uint8_t)(rx[4] & 0x3fU), 0U, 23U) &&
+                 k10d_bcd_in_range((uint8_t)(rx[6] & 0x3fU), 1U, 31U) &&
                  k10d_bcd_in_range((uint8_t)(rx[7] & 0x1fU), 1U, 12U) &&
                  k10d_bcd_in_range(rx[8], 6U, 99U);
         if ((hw_ok != 0 && !emu_echo && bcd_ok && d.year >= 2006U && d.year <= 2099U) || emu_echo) {
             break;
         }
-        if (attempt < 2) {
-            check_kernel_call_success_10459fea(10U);
+        if (attempt < 4) {
+            check_kernel_call_success_10459fea(20U);
         }
     }
 
@@ -3428,6 +3456,14 @@ static int l_cam_rtc_table(lua_State *L) {
     lua_setfield(L, -2, "first_run_a");
     lua_pushboolean(L, (store && first_run_flag_b_done(store)) ? 1 : 0);
     lua_setfield(L, -2, "first_run_b");
+    lua_pushinteger(L, (lua_Integer)g_rtc_last_hw_ok);
+    lua_setfield(L, -2, "hw_ok");
+    char rxh[32];
+    snprintf(rxh, sizeof(rxh), "%02X%02X%02X%02X%02X%02X%02X%02X%02X%02X",
+             g_rtc_rx_snap[0], g_rtc_rx_snap[1], g_rtc_rx_snap[2], g_rtc_rx_snap[3], g_rtc_rx_snap[4],
+             g_rtc_rx_snap[5], g_rtc_rx_snap[6], g_rtc_rx_snap[7], g_rtc_rx_snap[8], g_rtc_rx_snap[9]);
+    lua_pushstring(L, rxh);
+    lua_setfield(L, -2, "rx_hex");
     return 1;
 }
 
@@ -5196,6 +5232,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_write_dcim_raw",  l_cam_prime_write_dcim_raw},
     {"prime_load_raw",        l_cam_prime_load_raw},
     {"prime_decode_last_layer_a", l_cam_prime_decode_last_layer_a},
+    {"prime_blit_cap_layer_a",    l_cam_prime_blit_cap_layer_a},
     {"raw_ring_push",     l_cam_raw_ring_push},
     {"raw_ring_has",      l_cam_raw_ring_has},
     {"raw_ring_load",     l_cam_raw_ring_load},
@@ -5238,7 +5275,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"power_off",         l_cam_power_off},
     {"hw_sensors",        l_cam_hw_sensors},
     {"sd_led",            l_cam_sd_led},
-    {"layer_a_preview",   l_cam_layer_a_preview},
+    {"layer_a_preview",      l_cam_layer_a_preview},
+    {"layer_a_preview_real", l_cam_layer_a_preview_real},
     {"capture_bmp",       l_cam_capture_bmp},
     {"load_bmp_layer_a",  l_cam_load_bmp_layer_a},
     {"capture_jpeg",      l_cam_capture_jpeg},
@@ -5443,11 +5481,12 @@ static void k10d_try_run_sd_boot_lua(lua_State *L) {
 }
 
 static void k10d_probe_boot_safe_mode(void) {
-    /* Wait up to 125 ms for first Companion Packet 'A': snapshot boot button state
-     * so stuck keys never fire phantom edges, and enter Safe Mode if GREEN is held. */
+    /* Wait up to 400 ms for first Companion Packet 'A' BEFORE turning on the rear LCD:
+     * snapshots boot button state (so stuck keys never fire phantom edges), checks physical
+     * GREEN Safe Mode, and detects Power-Switch-OFF wakeups (e.g. SD card inserted while OFF). */
     void *st = get_status_channel();
     if (!st) return;
-    for (int tries = 0; tries < 25; tries++) {
+    for (int tries = 0; tries < 80; tries++) {
         k10d_btn_pkt_t pkt;
         memset(&pkt, 0, sizeof(pkt));
         cpucom_button_status_new(&pkt);
@@ -5466,6 +5505,56 @@ static void k10d_probe_boot_safe_mode(void) {
             return;
         }
         check_kernel_call_success_10459fea(5U);
+    }
+}
+
+/* Real-silicon silent sleep on Power-Switch-OFF wake (companion power_asic_ops_2.c:758):
+ * Reinserting an SD card while the camera is OFF triggers Companion Port 1 bit 5 wake
+ * (wake reason 0x3c081=1) with Packet 'A' byte 0 bit 0x04 == 1 (power switch OFF).
+ * Stock 1.31 (event_ctx_mgr_ops.c:732 -> ecm_execute_power_off_sequence_1043274e)
+ * NEVER lights the rear LCD on this wake; it immediately sends cmd 0x70 ('p') so
+ * Companion cuts the Main-CPU rail and drops back into STBC=0x91 STOP mode. */
+static void k10d_sleep_if_booted_power_off(void) {
+    if (!g_btn_inited || (g_prev_btn[0] & 0x04U) == 0U) return;
+    void *st = get_status_channel();
+    if (!st) return;
+
+    /* Confirm power switch is steadily OFF over 3 consecutive polls (15 ms) */
+    k10d_btn_pkt_t pkt;
+    for (int k = 0; k < 3; k++) {
+        check_kernel_call_success_10459fea(5U);
+        memset(&pkt, 0, sizeof(pkt));
+        cpucom_button_status_new(&pkt);
+        cpucom_status_get_pkt_a(st, &pkt);
+        if ((pkt.data[0] & 0x04U) == 0U) {
+            memcpy(g_prev_btn, pkt.data, 9);
+            g_pwr_was_on = 1U;
+            return;
+        }
+    }
+
+    g_ui_boot_stage = K10D_UI_STAGE_POWER_OFF;
+    k10d_usb_set_mode(K10D_USB_MODE_OFF);
+    uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
+    void *top_lcd = sub ? *(void **)(uintptr_t)(sub + 4U) : NULL;
+    if (top_lcd) {
+        top_lcd_ctrl_set_backlight(top_lcd, 0U, 1);
+        (void)k10d_shooting_set_field14(1);
+        check_kernel_call_success_10459fea(25U);
+        top_lcd_ctrl_flush(top_lcd);
+        for (;;) {
+            check_kernel_call_success_10459fea(250U);
+            memset(&pkt, 0, sizeof(pkt));
+            cpucom_button_status_new(&pkt);
+            cpucom_status_get_pkt_a(st, &pkt);
+            if ((pkt.data[0] & 0x04U) == 0U) {
+                /* User flipped power switch ON before rail dropped -> resume normal boot */
+                memcpy(g_prev_btn, pkt.data, 9);
+                g_pwr_was_on = 1U;
+                return;
+            }
+            top_lcd_ctrl_flush(top_lcd);
+        }
     }
 }
 
@@ -5579,6 +5668,13 @@ static void k10d_boot_splash_update(const char *stage_txt, int32_t pct) {
 static void k10d_lua_ui_task_entry(uint32_t exinf) {
     (void)exinf;
 
+    /* Probe Companion Packet 'A' BEFORE turning on the rear LCD backlight!
+     * If Companion woke us on SD-card insert while the power switch is OFF,
+     * immediately return to Companion STOP mode with the rear LCD completely dark. */
+    g_ui_boot_stage = K10D_UI_STAGE_SAFE_PROBE;
+    k10d_probe_boot_safe_mode();
+    k10d_sleep_if_booted_power_off();
+
     g_ui_boot_stage = K10D_UI_STAGE_DISPLAY_INIT;
     k10d_lvgl_display_init();
     /* Render instant C-level LVGL splash BEFORE RTC sync, 57 MiB PRIME alloc,
@@ -5610,9 +5706,15 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     luaL_newlib(L, k10d_ui_lib);
     lua_setglobal(L, "ui");
 
-    /* Snapshot boot buttons & check physical GREEN Safe Mode before running any SD Lua */
-    g_ui_boot_stage = K10D_UI_STAGE_SAFE_PROBE;
-    k10d_probe_boot_safe_mode();
+    /* If Companion had not yet delivered Packet 'A' at pre-LCD probe time, retry once now */
+    if (!g_btn_inited) {
+        k10d_probe_boot_safe_mode();
+        if (g_btn_inited && (g_prev_btn[0] & 0x04U) != 0U) {
+            k10d_lvgl_display_shutdown();
+            k10d_sleep_if_booted_power_off();
+            k10d_lvgl_display_init();
+        }
+    }
 
     /* Phase 3 (Option B): when Companion MCU is live, initialize Stock Task 7 real Sony CCD
      * readout, enter Active Shooting Mode (Top LCD + Viewfinder + Metering + AF + Shutter),
@@ -5800,7 +5902,7 @@ void k10d_lua_lvgl_boot_ui(void) {
     tcb.attr      = 0U;
     tcb.exinf     = 0U;
     tcb.task_fn   = (uint32_t)(uintptr_t)k10d_lua_ui_task_entry;
-    tcb.prio_hi16 = 24U << 16; /* UI priority (big-endian lduh) */
+    tcb.prio_hi16 = 20U << 16; /* Slice #53: UI prio 20 (right below USB=19, above low-prio stock tasks!) */
     tcb.stksz     = stk_size;
     tcb.stk       = (uint32_t)(uintptr_t)stk;
 

@@ -1221,11 +1221,17 @@ local function run_raw_develop()
   local rr  = recipes[rdev.rec_i] or recipes[1]
   local ex  = rdev.src_meta or {}
 
+  -- Instant visual feedback so Film Lab export never appears frozen while SD LED is lit!
+  ui.box(120, 196, 400, 88, T.frost, T.sel_bd, 8, 2)
+  ui.label('Developing ' .. res[3] .. ' JPEG (' .. string.sub(rr.name, 1, 18) .. ')...', 142, 214, T.white, 16)
+  ui.label('PRIME HW B2Y -> Hardware JPEG -> SD Card', 142, 246, T.info, 14)
+  ui.render()
+
   cam.sd_led(true)
   local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
   local bw = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
   if use_k10 then
-    cam.k10f_apply_b2y()
+    cam.k10f_apply_b2y(rdev.ev or 0)
     if bw.ccm then
       cam.prime_set_ccm(1, bw.ccm)
     end

@@ -64,8 +64,9 @@ const k10d_k10f_info_t *k10d_k10f_get_info(void);
 int  k10d_k10f_copy_luts(uint8_t r_out[4096], uint8_t g_out[4096], uint8_t b_out[4096]);
 int  k10d_k10f_get_matrices(int32_t m1_out[9], int32_t m2_out[9]);
 
-/* Load K10F v3 20.7 KB B2Y register blob + YNR/EE/DCT tables directly into Milbeaut M-4 MMIO */
+/* Load K10F v3 20.7 KB B2Y register blob + optional user EV shift directly into Milbeaut M-4 MMIO */
 int  k10d_k10f_apply_b2y(void);
+int  k10d_k10f_apply_b2y_ex(int8_t ev_tenths);
 
 /* Execute ordered post-B2Y ops on the live 10.2 MP (or active) planar YCbCr 4:2:2 capture buffers */
 int  k10d_k10f_run_post_ops(uint32_t rtc_ymd);
