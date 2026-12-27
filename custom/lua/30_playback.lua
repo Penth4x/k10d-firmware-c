@@ -159,11 +159,10 @@ local function open_shot_photo(idx)
         local loaded = (cam.raw_ring_has and cam.raw_ring_has(entry.path) and cam.raw_ring_load(entry.path))
           or cam.prime_load_raw(entry.path)
         if loaded then
-          local sc = cam.lab_analyze_raw and cam.lab_analyze_raw() or nil
+          if cam.lab_analyze_raw then cam.lab_analyze_raw() end
           prev_ok, prev_h = cam.lab_preview_raw({
-            ev = sc and sc.auto_ev or 0, black_pt = sc and sc.auto_black or 0,
-            contrast = sc and sc.auto_contrast or 5, shadows = sc and sc.auto_shadows or 3,
-            highlights = sc and sc.auto_highlights or 4, vibrance = sc and sc.auto_vibrance or 6,
+            ev = 0, black_pt = 0, contrast = 0, shadows = 0,
+            highlights = 0, vibrance = 0, clarity = 0,
           })
         end
       end
@@ -932,12 +931,11 @@ local function apply_play_filter()
     if not loaded and cam.prime_load_raw and cam.lab_analyze_raw and cam.lab_preview_raw then
       local rok = (cam.raw_ring_has and cam.raw_ring_has(entry.path) and cam.raw_ring_load(entry.path)) or cam.prime_load_raw(entry.path)
       if rok then
-        local sc = cam.lab_analyze_raw() or {}
+        cam.lab_analyze_raw()
         loaded = cam.lab_preview_raw({
-          ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
-          contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
-          highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
-          clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
+          ev = 0, black_pt = 0, contrast = 0, shadows = 0,
+          highlights = 0, vibrance = 0, clarity = 0,
+          wb = 0, ba = 0, gm = 0, split_mode = 0,
         }) and true or false
       end
     end
@@ -1039,8 +1037,8 @@ end
 -- plus full 10.2 MP Milbeaut M-4 B2Y hardware JPEG export ready for USB OTG to phone!
 local rdev = {
   row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1,
-  ev = 0, contrast = 5, shadows = 3, highlights = 4, black_pt = 0,
-  vibrance = 5, clarity = 2, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1, bw_i = 1,
+  ev = 0, contrast = 0, shadows = 0, highlights = 0, black_pt = 0,
+  vibrance = 0, clarity = 0, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1, bw_i = 1,
   preview_only = false, raw_loaded = false, src_is_ram = false,
   src_name = '', src_path = '', src_meta = nil, scene = nil, hist = nil, msg = '',
   split_presets = {
@@ -1075,6 +1073,17 @@ local function find_active_raw_entry()
   local e = shot_lines[shot_sel]
   if e and ((e.kind == 'dng' or e.kind == 'pef') or (cam.raw_ring_has and cam.raw_ring_has(e.path))) then
     return e
+  end
+  if e and e.name then
+    local stem = string.upper(string.match(e.name, '^([^%.]+)') or '')
+    if stem ~= '' then
+      for _, x in ipairs(shot_lines) do
+        if (x.kind == 'dng' or x.kind == 'pef') and x.name then
+          local xs = string.upper(string.match(x.name, '^([^%.]+)') or '')
+          if xs == stem then return x end
+        end
+      end
+    end
   end
   for _, x in ipairs(shot_lines) do
     if x.kind == 'dng' or x.kind == 'pef' or (cam.raw_ring_has and cam.raw_ring_has(x.path)) then
@@ -1145,11 +1154,11 @@ function rdev.auto()
     rdev.scene      = sc
     rdev.ev         = sc.auto_ev or 0
     rdev.black_pt   = sc.auto_black or 0
-    rdev.contrast   = sc.auto_contrast or 5
-    rdev.shadows    = sc.auto_shadows or 3
-    rdev.highlights = sc.auto_highlights or 4
-    rdev.vibrance   = sc.auto_vibrance or 6
-    rdev.clarity    = 2
+    rdev.contrast   = sc.auto_contrast or 1
+    rdev.shadows    = sc.auto_shadows or 0
+    rdev.highlights = sc.auto_highlights or 0
+    rdev.vibrance   = sc.auto_vibrance or 2
+    rdev.clarity    = 0
     rdev.split_i    = 1
     rdev.msg = string.format('Auto Filmic: EV %+.1f, Con %+d, Sh %+d, Hi %+d, Vib %+d',
       rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance)
@@ -1201,10 +1210,22 @@ function rdev.open(entry)
     end
   end
   if rdev.raw_loaded then
-    rdev.auto()
+    -- Slice #57: Open clean at faithful Stock Natural As-Shot (0 EV/con/blk/vib + DNG AsShotNeutral WB).
+    -- User can press GREEN anytime for gentle Auto Filmic or tweak sliders live.
+    rdev.scene      = cam.lab_analyze_raw and cam.lab_analyze_raw() or nil
+    rdev.wb_i       = 1
+    rdev.ev         = 0
+    rdev.black_pt   = 0
+    rdev.contrast   = 0
+    rdev.shadows    = 0
+    rdev.highlights = 0
+    rdev.vibrance   = 0
+    rdev.clarity    = 0
+    rdev.split_i    = 1
+    rdev.preview()
     rdev.msg = rdev.src_is_ram
-      and ('Loaded warm 12-bit RAW from SDRAM! Adjust sliders live.')
-      or  ('Loaded 12-bit RAW from SD! Adjust sliders live.')
+      and ('Loaded warm 12-bit RAW (As-Shot Natural) | G:Auto')
+      or  ('Loaded 12-bit RAW (As-Shot Natural) | G:Auto')
   end
   return rdev.raw_loaded
 end
@@ -1232,6 +1253,9 @@ local function run_raw_develop()
   local bw = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
   if use_k10 then
     cam.k10f_apply_b2y(rdev.ev or 0)
+    if (rdev.wb_i or 1) == 1 and rdev.scene and (rdev.scene.awb_r or 0) >= 0x80 and (rdev.scene.awb_b or 0) >= 0x80 and cam.prime_set_awb then
+      cam.prime_set_awb(rdev.scene.awb_r, rdev.scene.awb_b)
+    end
     if bw.ccm then
       cam.prime_set_ccm(1, bw.ccm)
     end
@@ -1579,10 +1603,9 @@ function rdev.batch.run()
           local sc = cam.lab_analyze_raw()
           if sc then
             cam.lab_apply_dev({
-              ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
-              contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
-              highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
-              clarity = 2, wb = 0, ba = 0, gm = 0, bw_filter = (bd.bw_i or 1) - 1,
+              ev = 0, black_pt = 0, contrast = 0, shadows = 0,
+              highlights = 0, vibrance = 0, clarity = 0,
+              wb = 0, ba = 0, gm = 0, bw_filter = (bd.bw_i or 1) - 1,
             }, sc)
           end
         end

@@ -45,9 +45,21 @@ static uint8_t  g_lab_lut_g[4096];
 static uint8_t  g_lab_lut_b[4096];
 static uint8_t  g_lab_luts_valid;
 
-/* Last analyzed scene stats cached in .bss */
+/* Last analyzed scene stats + DNG AsShotNeutral WB cached in .bss */
 static k10d_raw_scene_stats_t g_last_scene;
 static uint8_t  g_last_scene_valid;
+static uint16_t g_as_shot_wb_r;
+static uint16_t g_as_shot_wb_b;
+
+void k10d_lab_set_as_shot_wb(uint16_t wb_r, uint16_t wb_b) {
+    if (wb_r >= 0x0080U && wb_r <= 0x0380U && wb_b >= 0x0080U && wb_b <= 0x0380U) {
+        g_as_shot_wb_r = wb_r;
+        g_as_shot_wb_b = wb_b;
+    } else {
+        g_as_shot_wb_r = 0U;
+        g_as_shot_wb_b = 0U;
+    }
+}
 
 /* Exact 2^(ev/10) in Q8 fixed-point (256 = 0.0 EV) for ev = -30..+30 (-3.0..+3.0 EV) */
 static const uint16_t k_exp_q8[61] = {
@@ -178,12 +190,15 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
         if (!got99 && acc >= t99) { p99 = (uint16_t)((i << 4) + 15U); got99 = 1; }
     }
 
-    /* Conservative Grey-World AWB blended 60/40 toward calibrated K10D Daylight
-     * (AsShotNeutral from real ICX493AQA DNGs: R=0x1b8 ~1.72x, B=0x18c ~1.55x)
-     * so indoor tungsten neutralizes cleanly while skies stay rich Pentax blue! */
+    /* Prefer real camera-metered DNG AsShotNeutral WB (TIFF tag 0xC628) when available!
+     * Only fall back to conservative Grey-World AWB (60/40 toward ICX493AQA Daylight) when
+     * developing a RAW without AsShotNeutral metadata (e.g. uncompressed PEF or fresh CCD shot). */
     uint16_t awb_r = 0x01b8U;
     uint16_t awb_b = 0x018cU;
-    if (wb_cnt >= 64U && r_sum > 0U && b_sum > 0U) {
+    if (g_as_shot_wb_r >= 0x0080U && g_as_shot_wb_b >= 0x0080U) {
+        awb_r = g_as_shot_wb_r;
+        awb_b = g_as_shot_wb_b;
+    } else if (wb_cnt >= 64U && r_sum > 0U && b_sum > 0U) {
         uint32_t gw_r = (g_sum * 256U) / r_sum;
         uint32_t gw_b = (g_sum * 256U) / b_sum;
         if (gw_r < 0x0100U) gw_r = 0x0100U; else if (gw_r > 0x02a0U) gw_r = 0x02a0U;
@@ -192,29 +207,32 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
         awb_b = (uint16_t)((gw_b * 6U + 0x018cU * 4U) / 10U);
     }
 
-    /* Auto-Filmic exposure & tone derivation (Slice #53):
-     * Target lively ~21.5% linear mid-grey (~880/4095) with full -2.0..+3.0 EV auto range
-     * so underexposed indoor RAWs pop immediately, while strictly protecting p99 highlights! */
+    /* Slice #57 gentle WB-aware Auto-Filmic derivation (explicit GREEN button):
+     * Account for WB channel gain on p99 so bright flowers/clouds never blow out,
+     * and never crush shadow foliage or oversaturate clouds! */
     int32_t span = (int32_t)p99 - (int32_t)p01;
     int32_t mid  = (int32_t)p50 - (int32_t)p01;
     if (mid < 24) mid = 24;
-    int32_t target_mid = 880;
-    /* Desired ratio Q8 = target_mid * 256 / mid, capped so p99*ratio <= 3900 */
+    uint32_t max_wb = (awb_r > awb_b) ? (uint32_t)awb_r : (uint32_t)awb_b;
+    if (max_wb < 256U) max_wb = 256U;
+    int32_t eff_p99 = (int32_t)(((uint32_t)p99 * max_wb) >> 8);
+    int32_t target_mid = 640;
     int32_t ratio_q8 = (target_mid * 256) / mid;
-    if (p99 > 128U) {
-        int32_t max_hi_q8 = (3900 * 256) / (int32_t)p99;
+    if (eff_p99 > 128) {
+        int32_t max_hi_q8 = (3750 * 256) / eff_p99;
         if (ratio_q8 > max_hi_q8) ratio_q8 = max_hi_q8;
     }
-    ratio_q8 = clamp_i32(ratio_q8, 64, 2048); /* -2.0 EV .. +3.0 EV auto safety range */
+    ratio_q8 = clamp_i32(ratio_q8, 128, 724); /* gentle -1.0 EV .. +1.5 EV auto range */
 
-    /* Map ratio_q8 to nearest tenth-EV in k_exp_q8 (indices 10..60 = -2.0..+3.0 EV) */
+    /* Map ratio_q8 to nearest tenth-EV in k_exp_q8 (indices 20..45 = -1.0..+1.5 EV) */
     int8_t best_ev = 0;
     int32_t best_err = 99999;
-    for (int i = 10; i <= 60; i++) {
+    for (int i = 20; i <= 45; i++) {
         int32_t err = (int32_t)k_exp_q8[i] - ratio_q8;
         if (err < 0) err = -err;
         if (err < best_err) { best_err = err; best_ev = (int8_t)(i - 30); }
     }
+    if (best_ev >= -2 && best_ev <= 2) best_ev = 0; /* snap tiny nudges to clean 0.0 EV */
 
     k10d_raw_scene_stats_t sc;
     sc.p01 = p01;
@@ -222,16 +240,12 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
     sc.p99 = p99;
     sc.awb_r = awb_r;
     sc.awb_b = awb_b;
-    sc.auto_ev_tenths = best_ev;
-    /* Crisp black anchor to eliminate hazy lifted shadows on RAWs */
-    sc.auto_black = (p01 > 120U) ? 3 : ((p01 > 32U) ? 2 : 1);
-    /* Punchy Filmic S-curve contrast (stronger on flat/low-contrast indoor scenes) */
-    sc.auto_contrast = (span < 1200) ? 10 : ((span < 2400) ? 8 : 6);
-    /* Only lift shadows on truly dark backlit scenes — keep normal shadows deep & velvety */
-    sc.auto_shadows = (p50 < 400U && p99 > 2600U) ? 4 : 0;
-    /* Only compress highlights strongly when bright speculars/skies approach clipping */
-    sc.auto_highlights = (p99 > 3100U) ? 5 : 1;
-    sc.auto_vibrance = 8; /* Rich, skin-protected Pentax CCD color */
+    sc.auto_ev_tenths  = best_ev;
+    sc.auto_black      = (p01 > 180U) ? 1 : 0;
+    sc.auto_contrast   = (span < 1600) ? 2 : 1;
+    sc.auto_shadows    = (p50 < 360U && eff_p99 > 2600) ? 3 : 0;
+    sc.auto_highlights = (eff_p99 > 3200) ? 2 : 0;
+    sc.auto_vibrance   = 2;
 
     g_last_scene = sc;
     g_last_scene_valid = 1U;
@@ -291,6 +305,8 @@ int k10d_raw_ring_push(const char *path, uint16_t iso, uint32_t exp_num,
 
     sdram_memcpy_yielding((void *)(uintptr_t)dst_va, src, K10D_RAW_FRAME_BYTES);
 
+    /* Clear any previously loaded DNG's AsShotNeutral so fresh CCD captures analyze cleanly */
+    k10d_lab_set_as_shot_wb(0U, 0U);
     k10d_raw_scene_stats_t sc;
     if (!k10d_lab_analyze_raw(&sc)) {
         memset(&sc, 0, sizeof(sc));
@@ -360,7 +376,8 @@ int k10d_raw_ring_load_to_cap(int slot) {
     uint8_t *dst = k10d_prime_get_raw_buf_mut(&raw_len);
     if (!dst || raw_len < K10D_RAW_FRAME_BYTES) return 0;
     sdram_memcpy_yielding(dst, (const void *)(uintptr_t)g_raw_ring[slot].raw_va, K10D_RAW_FRAME_BYTES);
-    /* Refresh scene cache for this slot */
+    /* Refresh scene cache + WB for this warm-RAM slot */
+    k10d_lab_set_as_shot_wb(g_raw_ring[slot].awb_r, g_raw_ring[slot].awb_b);
     g_last_scene.p01   = g_raw_ring[slot].p01;
     g_last_scene.p50   = g_raw_ring[slot].p50;
     g_last_scene.p99   = g_raw_ring[slot].p99;
@@ -394,12 +411,12 @@ void k10d_lab_default_dev(k10d_lab_dev_t *out) {
     if (!out) return;
     memset(out, 0, sizeof(*out));
     out->exp_ev_tenths = 0;
-    out->contrast      = 5;
-    out->shadows       = 3;
-    out->highlights    = 4;
+    out->contrast      = 0;
+    out->shadows       = 0;
+    out->highlights    = 0;
     out->black_pt      = 0;
-    out->vibrance      = 5;
-    out->clarity       = 2;
+    out->vibrance      = 0;
+    out->clarity       = 0;
     out->split_sh      = 0;
     out->split_hi      = 0;
     out->dct_mode      = 0;
@@ -435,15 +452,14 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
     int32_t ev_i = clamp_i32(d.exp_ev_tenths, -30, 30) + 30;
     uint32_t exp_q8 = k_exp_q8[ev_i];
 
-    /* Scene black floor + user black point anchor (0..480 ADU in 12-bit) */
-    int32_t base_blk = (sc && sc->p01 < 420U) ? (int32_t)(sc->p01 * 85U / 100U) : 0;
-    int32_t blk = clamp_i32(base_blk + (int32_t)d.black_pt * 18, 0, 480);
+    /* User black point anchor ONLY (0 = zero shadow crush, matching Stock K10D Natural-0!) */
+    int32_t blk = clamp_i32((int32_t)d.black_pt * 10, -160, 320);
 
-    /* Filmic shoulder parameter: higher highlights param -> softer highlight compression */
+    /* Highlight recovery/boost: 0 = pure Stock Natural-0 (no forced shoulder distortion!) */
     int32_t hi_p = clamp_i32(d.highlights, -15, 15);
-    /* Reinhard/Filmic rational shoulder knee: shoulder_k in [3600..16000] */
-    uint32_t shoulder_k = (uint32_t)clamp_i32(9600 - hi_p * 360, 3600, 16000);
-    uint32_t norm_num = 4095U + shoulder_k;
+    uint32_t shoulder_k = (hi_p > 0) ? (uint32_t)clamp_i32(24000 / hi_p, 2400, 24000) : 0U;
+    uint32_t norm_num   = 4095U + shoulder_k;
+    uint32_t hi_boost_q8 = (hi_p < 0) ? (uint32_t)(256 + (-hi_p) * 10) : 256U;
 
     int32_t con_p = clamp_i32(d.contrast, -10, 15);
     int32_t sh_p  = clamp_i32(d.shadows, -15, 15);
@@ -451,43 +467,52 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
     int32_t sp_hi = clamp_i32(d.split_hi, -10, 10);
     int use_indep = (sp_sh != 0 || sp_hi != 0);
 
+    /* Stock 1.31 ROM Natural-0 4096-byte tone/gamma LUT (0x1061205A) as true neutral baseline */
+    const volatile uint8_t *stock_nat0_gamma = (const volatile uint8_t *)(uintptr_t)0x1061205aU;
+
     /* Program AWB override if measured scene stats are available */
     if (write_hw_mmio && sc && sc->awb_r >= 0x0080U && sc->awb_b >= 0x0080U) {
         k10d_prime_set_awb_gains(sc->awb_r, sc->awb_b);
     }
 
     for (uint32_t i = 0U; i < 4096U; i++) {
-        /* 1. Linear black subtraction + exposure EV gain */
+        /* 1. Linear black shift + exposure EV gain */
         int32_t lin = (int32_t)i - blk;
         if (lin < 0) lin = 0;
         uint32_t scaled = ((uint32_t)lin * exp_q8) >> 8;
         if (scaled > 16384U) scaled = 16384U;
 
-        /* 2. Smooth monotonic Filmic shoulder roll-off (protects speculars & skies!) */
-        uint32_t rolled = (scaled * norm_num) / (scaled + shoulder_k);
+        /* 2. Optional highlight shoulder compression/lift (exact identity when hi_p == 0) */
+        uint32_t rolled;
+        if (hi_p > 0) {
+            rolled = (scaled * norm_num) / (scaled + shoulder_k);
+        } else if (hi_p < 0) {
+            rolled = (scaled * hi_boost_q8) >> 8;
+        } else {
+            rolled = scaled;
+        }
         if (rolled > 4095U) rolled = 4095U;
 
-        /* 3. Exact perceptual sRGB OETF (0..4095 -> 0..4095) */
-        int32_t y12 = (int32_t)srgb_u12_to_u12(rolled);
+        /* 3. Exact Stock K10D Natural-0 OETF from NOR ROM 0x1061205A (0..4095 -> 0..4080) */
+        int32_t y12 = (int32_t)stock_nat0_gamma[rolled] << 4;
 
         /* 4. Smooth shadow lift/crush (peaks in lower-midtones, zero at 0 and 4095) */
         if (sh_p != 0) {
-            /* w_sh = y * (4095 - y)^2 / 4095^3 -> peaks at y ~ 1365 (33%) */
             int32_t inv = 4095 - y12;
             int32_t w_sh = (int32_t)((((uint32_t)y12 * (uint32_t)inv) >> 12) * (uint32_t)inv >> 12);
-            y12 += (sh_p * w_sh * 3) >> 4;
+            y12 = clamp_i32(y12 + ((sh_p * w_sh * 3) >> 4), 0, 4095);
         }
 
-        /* 5. Filmic S-curve contrast around 50% display mid-grey (y = 2048):
-         *    delta = sin-like cubic y*(4095-y)*(y-2048) -> strictly smooth, zero at 0, 2048, 4095 */
+        /* 5. Filmic S-curve contrast around 50% display mid-grey (y = 2048) */
         if (con_p != 0) {
-            int32_t env = (int32_t)(((uint32_t)y12 * (uint32_t)(4095 - y12)) >> 12); /* 0..1024 */
-            int32_t centered = y12 - 2048; /* -2048..+2047 */
-            int32_t s_delta = (env * centered) >> 11; /* -1024..+1024 */
+            int32_t env = (int32_t)(((uint32_t)y12 * (uint32_t)(4095 - y12)) >> 12);
+            int32_t centered = y12 - 2048;
+            int32_t s_delta = (env * centered) >> 11;
             y12 = clamp_i32(y12 + (con_p * s_delta) / 10, 0, 4095);
         }
 
-        int32_t y8 = clamp_i32((y12 + 8) >> 4, 0, 255);
+        int32_t y8 = (sh_p == 0 && con_p == 0) ? (int32_t)stock_nat0_gamma[rolled]
+                                               : clamp_i32((y12 + 8) >> 4, 0, 255);
         int32_t r8 = y8, g8 = y8, b8 = y8;
 
         if (use_indep) {
@@ -1739,7 +1764,8 @@ int k10d_lab_split_before_left(int split_x) {
     const k10d_raw_scene_stats_t *sc = g_last_scene_valid ? &g_last_scene : NULL;
     int32_t wb_r = (sc && sc->awb_r >= 0x80U) ? (int32_t)sc->awb_r : 0x01b8;
     int32_t wb_b = (sc && sc->awb_b >= 0x80U) ? (int32_t)sc->awb_b : 0x018c;
-    static const int32_t m[9] = { 351, -80, -16,  -37, 337, -45,  6, -123, 373 };
+    static const int32_t m[9] = { 393, -121, -16,  -28, 354, -70,  -3, -65, 324 };
+    const volatile uint8_t *stock_nat0_gamma = (const volatile uint8_t *)(uintptr_t)0x1061205aU;
 
     uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
     uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
@@ -1773,10 +1799,10 @@ int k10d_lab_split_before_left(int split_x) {
             int32_t cg = clamp_i32((m[3] * rr + m[4] * gg + m[5] * bb) >> 8, 0, 4095);
             int32_t cb = clamp_i32((m[6] * rr + m[7] * gg + m[8] * bb) >> 8, 0, 4095);
 
-            /* Plain un-graded linear sRGB baseline (exact Before reference!) */
-            int32_t R = (int32_t)(srgb_u12_to_u12((uint32_t)cr) >> 4);
-            int32_t G = (int32_t)(srgb_u12_to_u12((uint32_t)cg) >> 4);
-            int32_t B = (int32_t)(srgb_u12_to_u12((uint32_t)cb) >> 4);
+            /* True Stock K10D Natural-0 baseline (exact Before reference!) */
+            int32_t R = (int32_t)stock_nat0_gamma[cr];
+            int32_t G = (int32_t)stock_nat0_gamma[cg];
+            int32_t B = (int32_t)stock_nat0_gamma[cb];
 
             uint8_t Y = (uint8_t)clamp_i32((77 * R + 150 * G + 29 * B) >> 8, 0, 255);
             int x2 = hx << 1;

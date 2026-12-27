@@ -160,16 +160,14 @@ function capture_single_frame(cap_ev)
       -- (0x4010C000/B000) + skin-protected 12-sector MCAS vibrance (0x40100560) + 5x5 Clarity EE!
       local sc = cam.lab_analyze_raw()
       if sc then
-        local aev = sc.auto_ev or 0
-        if bw_f >= 1 and aev > 2 then aev = aev - 1 end -- protect bright B&W channel highlights
         cam.lab_apply_dev({
-          ev         = aev,
-          black_pt   = (iso_val >= 1600) and math.max(-2, sc.auto_black or 0) or (sc.auto_black or 0),
-          contrast   = sc.auto_contrast or 5,
-          shadows    = sc.auto_shadows or 3,
-          highlights = sc.auto_highlights or 4,
-          vibrance   = sc.auto_vibrance or 6,
-          clarity    = 2,
+          ev         = 0,
+          black_pt   = 0,
+          contrast   = 0,
+          shadows    = 0,
+          highlights = 0,
+          vibrance   = 0,
+          clarity    = 0,
           dct_mode   = nr_mode,
           bw_filter  = bw_f,
           wb         = wb_idx,

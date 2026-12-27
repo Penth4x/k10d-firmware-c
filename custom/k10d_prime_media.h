@@ -16,6 +16,8 @@ typedef struct {
     uint8_t  sof_marker;   /* 0xC0=Baseline, 0xC2=Progressive, 0xC3=Lossless */
     uint8_t  pad0;
     uint16_t iso;
+    uint16_t as_shot_wb_r; /* DNG tag 0xC628 AsShotNeutral -> Q8 Red gain (0 = absent) */
+    uint16_t as_shot_wb_b; /* DNG tag 0xC628 AsShotNeutral -> Q8 Blue gain (0 = absent) */
     uint32_t exp_num;
     uint32_t exp_den;
     uint32_t fnum_num;

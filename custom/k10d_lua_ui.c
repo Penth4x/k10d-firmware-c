@@ -1329,6 +1329,8 @@ static void push_exif_table(lua_State *L, const k10d_exif_info_t *ex) {
     lua_pushinteger(L, (lua_Integer)ex->subsampling); lua_setfield(L, -2, "subsampling");
     lua_pushboolean(L, ex->has_exif ? 1 : 0);         lua_setfield(L, -2, "has_exif");
     lua_pushinteger(L, (lua_Integer)ex->iso);         lua_setfield(L, -2, "iso");
+    lua_pushinteger(L, (lua_Integer)ex->as_shot_wb_r);lua_setfield(L, -2, "as_shot_wb_r");
+    lua_pushinteger(L, (lua_Integer)ex->as_shot_wb_b);lua_setfield(L, -2, "as_shot_wb_b");
     lua_pushinteger(L, (lua_Integer)ex->exp_num);     lua_setfield(L, -2, "exp_num");
     lua_pushinteger(L, (lua_Integer)ex->exp_den);     lua_setfield(L, -2, "exp_den");
     lua_pushinteger(L, (lua_Integer)ex->fnum_num);    lua_setfield(L, -2, "fnum_num");
@@ -1561,6 +1563,8 @@ static int l_cam_prime_deint(lua_State *L) {
         lua_pushstring(L, err ? err : "deint failed");
         return 5;
     }
+    /* Fresh live CCD frame: clear any previously loaded DNG's AsShotNeutral WB */
+    k10d_lab_set_as_shot_wb(0U, 0U);
     lua_pushboolean(L, 1);
     lua_pushinteger(L, (lua_Integer)raw_addr);
     lua_pushinteger(L, (lua_Integer)w);
@@ -1831,6 +1835,12 @@ static int l_cam_prime_load_raw(lua_State *L) {
     uint32_t strip_off = 1024U, strip_len = 0U;
     (void)k10d_tiff_find_raw_strip(hdr_buf, hdr_n, &strip_off, &strip_len);
 
+    /* Extract DNG AsShotNeutral WB (TIFF tag 0xC628) straight from the header window so
+     * Film Lab & B2Y automatically honor the camera's real shot white balance (0 = clear). */
+    k10d_exif_info_t raw_ex;
+    k10d_tiff_parse_exif(hdr_buf, 4096U, &raw_ex);
+    k10d_lab_set_as_shot_wb(raw_ex.as_shot_wb_r, raw_ex.as_shot_wb_b);
+
     uint32_t raw_len = 0;
     uint8_t *raw_dst = k10d_prime_get_raw_buf_mut(&raw_len);
     uint32_t off = 0;
@@ -1881,7 +1891,7 @@ static int l_cam_raw_exif(lua_State *L) {
     ensure_sd_mounted(sd_fs);
     uint32_t handle = 0;
     if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) { lua_pushnil(L); return 1; }
-    uint8_t hdr[1024];
+    uint8_t hdr[2048];
     memset(hdr, 0, sizeof(hdr));
     int ok = k10d_sdfs_read(sd_fs, handle, hdr, sizeof(hdr));
     k10d_sdfs_close(sd_fs, handle);

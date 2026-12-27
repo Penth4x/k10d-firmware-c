@@ -85,6 +85,7 @@ const k10d_raw_ring_slot_t *k10d_raw_ring_get(int slot);
 extern uint32_t g_k10d_ext_iso_target;
 
 /* ---- 12-bit RAW Scene Analyzer & Filmic/MCAS Hardware Loader ---- */
+void k10d_lab_set_as_shot_wb(uint16_t wb_r, uint16_t wb_b);
 int  k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out);
 void k10d_lab_default_dev(k10d_lab_dev_t *out);
 void k10d_lab_dev_from_scene(const k10d_raw_scene_stats_t *sc, k10d_lab_dev_t *out);

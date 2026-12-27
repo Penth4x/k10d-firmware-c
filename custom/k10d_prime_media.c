@@ -404,6 +404,24 @@ static void parse_ifd(const uint8_t *tiff, uint32_t tiff_len, uint32_t ifd_off,
         } else if (tag == 0x920aU && type == 5U && val + 8U <= tiff_len) {
             out->focal_num = rd_u32_e(tiff + val, le);
             out->focal_den = rd_u32_e(tiff + val + 4U, le);
+        } else if (tag == 0xc628U && type == 5U && cnt == 3U && val + 24U <= tiff_len) {
+            /* DNG AsShotNeutral: 3 RATIONALs (r_inv, g_inv, b_inv) -> Q8 WB gains relative to G=256 */
+            uint32_t rn = rd_u32_e(tiff + val + 0U,  le);
+            uint32_t rd = rd_u32_e(tiff + val + 4U,  le);
+            uint32_t gn = rd_u32_e(tiff + val + 8U,  le);
+            uint32_t gd = rd_u32_e(tiff + val + 12U, le);
+            uint32_t bn = rd_u32_e(tiff + val + 16U, le);
+            uint32_t bd = rd_u32_e(tiff + val + 20U, le);
+            if (rn > 0U && rd > 0U && gn > 0U && gd > 0U && bn > 0U && bd > 0U) {
+                uint64_t r_den = (uint64_t)gd * (uint64_t)rn;
+                uint64_t b_den = (uint64_t)gd * (uint64_t)bn;
+                uint64_t wr = (256ULL * (uint64_t)gn * (uint64_t)rd + (r_den >> 1)) / r_den;
+                uint64_t wb = (256ULL * (uint64_t)gn * (uint64_t)bd + (b_den >> 1)) / b_den;
+                if (wr < 0x0080ULL) wr = 0x0080ULL; else if (wr > 0x0380ULL) wr = 0x0380ULL;
+                if (wb < 0x0080ULL) wb = 0x0080ULL; else if (wb > 0x0380ULL) wb = 0x0380ULL;
+                out->as_shot_wb_r = (uint16_t)wr;
+                out->as_shot_wb_b = (uint16_t)wb;
+            }
         }
     }
 }

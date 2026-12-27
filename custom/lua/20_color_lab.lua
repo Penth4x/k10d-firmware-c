@@ -1,8 +1,8 @@
 -- Authentic Sony ICX493AQA Camera-RGB -> sRGB 3x3 Color Matrices (Q8.8, 12-bit signed)
 -- derived from real Pentax K10D DNG ColorMatrix1 composed with each classic film look!
 local recipes = {
-  { name = 'Stock Neutral',    tag = 'STD',  con = '0',  sat = '+1', desq = '1.00x', c1 = 0xD9534F, c2 = 0x5CB85C, c3 = 0x428BCA, desc = 'True K10D CCD -> sRGB',   desc2 = 'Filmic curve + MCAS color',
-    ccm = {0x15f,0xfb0,0xff0, 0xfdb,0x151,0xfd3, 0x006,0xf85,0x175}, chr = {0x110,0x000,0x000, 0x000,0x110,0x000, 0x000,0x000,0x110} },
+  { name = 'Stock Natural',    tag = 'STD',  con = '0',  sat = '0',  desq = '1.00x', c1 = 0xD9534F, c2 = 0x5CB85C, c3 = 0x428BCA, desc = 'Stock K10D Natural-0',    desc2 = 'True Pentax K10D color',
+    ccm = {0x189,0xf87,0xff0, 0xfe4,0x162,0xfba, 0xffd,0xfbf,0x144}, chr = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100} },
   { name = 'Kodachrome 64',    tag = 'K64',  con = '+2', sat = '+2', desq = '1.00x', c1 = 0xE05A2B, c2 = 0xD4A23A, c3 = 0x2C6B8A, desc = 'Warm amber/red slide',    desc2 = 'Deep Kodachrome contrast',
     ccm = {0x19c,0xfbf,0xfc6, 0xfe0,0x16b,0xfba, 0xff6,0xf79,0x194}, chr = {0x128,0x008,0x000, 0x000,0x118,0x000, 0x000,0x000,0x120} },
   { name = 'Tri-X 400 B&W',    tag = 'BW',   con = '+3', sat = '-4', desq = '1.00x', c1 = 0xE5E5E5, c2 = 0x8C8C8C, c3 = 0x333333, desc = 'High-contrast mono',      desc2 = 'Orange/Red filter B&W',
