@@ -37,12 +37,13 @@ extern uint32_t k10d_lvgl_get_layer_a_fb(void);
 #define K10D_PRIME_OFF_CB        0x1a00000U
 #define K10D_PRIME_OFF_CR        0x1f00000U
 #define K10D_PRIME_OFF_JPG_RAW   0x2400000U
-#define K10D_PRIME_OFF_JPG_FINAL 0x2800000U
-#define K10D_PRIME_OFF_PLAY_JPG  0x2c00000U
-#define K10D_PRIME_OFF_PLAY_ORIG 0x3400000U
-#define K10D_PRIME_ARENA_BYTES   0x3480000U /* 52.5 MB */
+#define K10D_PRIME_OFF_JPG_FINAL 0x2a00000U
+#define K10D_PRIME_OFF_PLAY_JPG  0x3000000U
+#define K10D_PRIME_OFF_PLAY_ORIG 0x3800000U
+#define K10D_PRIME_OFF_DEINT_SCR 0x3880000U /* 256 KB scratch for 0x400d002c stats/defect */
+#define K10D_PRIME_ARENA_BYTES   0x38c0000U /* 56.75 MB */
 
-#define K10D_JPG_MAX_BYTES   (4U * 1024U * 1024U)
+#define K10D_JPG_MAX_BYTES   (6U * 1024U * 1024U)
 #define K10D_PLAY_MAX_BYTES  (8U * 1024U * 1024U - 65536U)
 
 static uint32_t g_prime_arena_base = 0U;
@@ -80,6 +81,9 @@ uint8_t *k10d_prime_get_hdr_scratch(void) {
 #define K10D_CAP_JPG_FINAL   (g_prime_arena_base + K10D_PRIME_OFF_JPG_FINAL)
 #define K10D_PLAY_JPG_BUF    (g_prime_arena_base + K10D_PRIME_OFF_PLAY_JPG)
 #define K10D_PLAY_ORIG_BUF   (g_prime_arena_base + K10D_PRIME_OFF_PLAY_ORIG)
+#define K10D_DEINT_SCR_BUF   (g_prime_arena_base + K10D_PRIME_OFF_DEINT_SCR)
+
+extern uint32_t k10d_shooting_get_ccd_buf(void);
 
 /* Volatile MMIO helpers (big-endian FR30 bus) */
 static inline void mmio_wr8(uint32_t addr, uint8_t v) {
@@ -869,6 +873,37 @@ const uint8_t *k10d_prime_get_last_final_jpeg(uint32_t *len_out) {
 }
 
 /* ---- Stage 1: CCD 2-Field Deinterlace (0x400D0000) -> 3936x2624 12-bit packed RAW ---- */
+static void prime_deint_write_common_regs(void) {
+    mmio_wr16(0x400d0040U, 0x0000U);
+    mmio_wr16(0x400d0042U, 0x0000U);
+    mmio_wr16(0x400d0044U, 0x0000U);
+    mmio_wr16(0x400d0046U, 0x0000U);
+    mmio_wr16(0x400d0048U, 0x0100U);
+    mmio_wr16(0x400d004aU, 0x0100U);
+    mmio_wr16(0x400d004cU, 0x0100U);
+    mmio_wr16(0x400d004eU, 0x0100U);
+    mmio_wr16(0x400d0070U, 0x2526U);
+    mmio_wr16(0x400d0072U, 0x250eU);
+    mmio_wr16(0x400d0050U, 0xffffU);
+    mmio_wr16(0x400d0052U, 0xf000U);
+    mmio_wr16(0x400d0060U, 0xffffU);
+    mmio_wr16(0x400d0062U, 0xffffU);
+    mmio_wr16(0x400d0064U, 0xffffU);
+    mmio_wr16(0x400d0066U, 0xfff0U);
+    mmio_wr16(0x400d0068U, 0x0000U);
+    mmio_wr16(0x400d006aU, 0x0000U);
+    mmio_wr16(0x400d006cU, 0x0000U);
+    mmio_wr16(0x400d006eU, 0x0000U);
+    mmio_wr8(0x400d0074U, 0xfeU);
+    mmio_wr8(0x400d0075U, 0xfeU);
+    mmio_wr8(0x400d0076U, 0xfeU);
+    mmio_wr8(0x400d0077U, 0xfeU);
+    mmio_wr8(0x400d0078U, 0x01U);
+    mmio_wr8(0x400d0079U, 0x01U);
+    mmio_wr8(0x400d007aU, 0x01U);
+    mmio_wr8(0x400d007bU, 0x01U);
+}
+
 int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_out,
                            const char **err_out) {
     if (!k10d_prime_ensure_buffers()) {
@@ -881,35 +916,64 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
     const uint32_t raw_w = 3936U;
     const uint32_t raw_h_half = 1312U;
     const uint32_t raw_stride = (raw_w * 3U) / 2U; /* 5904 B/line */
+    uint32_t ccd_va = k10d_shooting_get_ccd_buf();
+    uint32_t ccd_phys = (ccd_va ? ccd_va : K10D_CAP_RAW_BUF) & 0x3ffffff0U;
+    uint32_t scr_phys = K10D_DEINT_SCR_BUF & 0x3ffffff0U;
 
-    mmio_wr16(0x400d0004U, 0x8000U);
-    mmio_wr16(0x400d0020U, (uint16_t)raw_w);
+    /* Exact Stock 1.31 0x400D0000 2-pass sequence (verified from qemu-frn capture trace):
+     *   Pass 0 (even rows): 0x400d0002=0x0003->0x0001, src0=ccd+0, src1=ccd+0x3a9e00
+     *   Pass 1 (odd rows):  0x400d0002=0x0600->0x0601, src0=ccd+0xafda00, src1=ccd+0x753c00 */
+    mmio_wr16(0x400d0000U, 0x0000U);
+    mmio_wr16(0x400d0002U, 0x0003U);
     mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
-
-    /* Field 0 (even rows) — 30-bit masked DMA addresses per img_engine_400d_set_reg_0024 @ 0x1044d192 */
-    mmio_wr16(0x400d0006U, 0x8000U);
+    mmio_wr16(0x400d0012U, 0x07a0U);
+    mmio_wr32(0x400d0014U, ccd_phys);
+    mmio_wr32(0x400d0018U, (ccd_phys + 0x003a9e00U) & 0x3ffffff0U);
+    mmio_wr16(0x400d0020U, (uint16_t)raw_w);
     mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF & 0x3ffffff0U);
     mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 2U) & 0x3ffffff0U);
+    mmio_wr32(0x400d002cU, scr_phys);
+    prime_deint_write_common_regs();
+    mmio_wr16(0x400d0006U, 0x8000U);
+    mmio_wr16(0x400d0004U, 0x8000U);
     mmio_wr16(0x400d0002U, 0x0001U);
     if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
         mmio_wr16(0x400d0006U, 0x8000U);
+        mmio_wr16(0x400d0004U, 0x0000U);
+        mmio_wr16(0x400d0002U, 0x0000U);
         mmio_wr8(K10D_ICR_DEINT, sv_deint);
         if (err_out) *err_out = "PRIME deint inactive (enable FRN_CAP_MODEL=1)";
         return 0;
     }
+    mmio_wr16(0x400d0006U, 0x8000U);
+    mmio_wr16(0x400d0004U, 0x0000U);
+    mmio_wr16(0x400d0002U, 0x0000U);
 
     /* Field 1 (odd rows) */
-    mmio_wr16(0x400d0006U, 0x8000U);
+    mmio_wr16(0x400d0002U, 0x0600U);
+    mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
+    mmio_wr16(0x400d0012U, 0x07a0U);
+    mmio_wr32(0x400d0014U, (ccd_phys + 0x00afda00U) & 0x3ffffff0U);
+    mmio_wr32(0x400d0018U, (ccd_phys + 0x00753c00U) & 0x3ffffff0U);
+    mmio_wr16(0x400d0020U, (uint16_t)raw_w);
     mmio_wr32(0x400d0024U, (K10D_CAP_RAW_BUF + raw_stride) & 0x3ffffff0U);
     mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 3U) & 0x3ffffff0U);
-    mmio_wr16(0x400d0002U, 0x0001U);
+    mmio_wr32(0x400d002cU, scr_phys);
+    prime_deint_write_common_regs();
+    mmio_wr16(0x400d0006U, 0x8000U);
+    mmio_wr16(0x400d0004U, 0x8000U);
+    mmio_wr16(0x400d0002U, 0x0601U);
     if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
         mmio_wr16(0x400d0006U, 0x8000U);
+        mmio_wr16(0x400d0004U, 0x0000U);
+        mmio_wr16(0x400d0002U, 0x0600U);
         mmio_wr8(K10D_ICR_DEINT, sv_deint);
         if (err_out) *err_out = "PRIME deint field 1 timeout";
         return 0;
     }
     mmio_wr16(0x400d0006U, 0x8000U);
+    mmio_wr16(0x400d0004U, 0x0000U);
+    mmio_wr16(0x400d0002U, 0x0600U);
     mmio_wr8(K10D_ICR_DEINT, sv_deint);
 
     if (raw_addr_out) *raw_addr_out = K10D_CAP_RAW_BUF;
@@ -919,6 +983,93 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
 }
 
 static uint16_t g_b2y_active_h; /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 2592U */
+static uint8_t  g_b2y_hw_inited;
+
+/* Populate stock-verified B2Y baseline registers & SRAM LUTs once on real silicon so
+ * 0x40100000 never reads cold-boot zeroes (live CCM 0x40100402..412 is preserved). */
+static void prime_b2y_init_hw_once(void) {
+    if (g_b2y_hw_inited) return;
+    g_b2y_hw_inited = 1U;
+
+    mmio_wr16(0x40128202U, 0x0003U);
+    mmio_wr16(0x40128102U, 0xc000U);
+    mmio_wr16(0x40100002U, 0x7fffU);
+    mmio_wr16(0x40100100U, 0x0000U);
+    mmio_wr16(0x40100102U, 0x0000U);
+    mmio_wr16(0x40100104U, 0x0000U);
+    mmio_wr16(0x40100106U, 0x0000U);
+    mmio_wr16(0x40100300U, 0x0008U);
+    mmio_wr16(0x40100302U, 0x0900U);
+    mmio_wr16(0x40100304U, 0x43ffU);
+    mmio_wr16(0x40100700U, 0x7000U);
+    mmio_wr16(0x40100800U, 0x8003U);
+    mmio_wr16(0x40100802U, 0x0580U);
+    mmio_wr16(0x40100804U, 0x0330U);
+    mmio_wr16(0x40100806U, 0x0000U);
+    mmio_wr16(0x40100808U, 0x0370U);
+    mmio_wr16(0x4010080aU, 0x0000U);
+    mmio_wr16(0x4010080cU, 0x0000U);
+    mmio_wr16(0x4010080eU, 0x0110U);
+    mmio_wr16(0x40100900U, 0x001cU);
+    mmio_wr16(0x40100902U, 0x0014U);
+    mmio_wr16(0x40100904U, 0x0008U);
+    mmio_wr16(0x40100906U, 0x000fU);
+    mmio_wr16(0x40100908U, 0x0006U);
+    mmio_wr16(0x4010090aU, 0x0002U);
+    mmio_wr16(0x40100a00U, 0x8800U);
+    mmio_wr16(0x40100a02U, 0x0fffU);
+    mmio_wr16(0x40100a04U, 0x0fffU);
+    mmio_wr16(0x40100a06U, 0x0fffU);
+    mmio_wr16(0x40100c00U, 0x8800U);
+    mmio_wr16(0x40100c02U, 0x8080U);
+    mmio_wr16(0x40100c04U, 0x8800U);
+    mmio_wr16(0x40100c06U, 0x0301U);
+    mmio_wr16(0x40100d00U, 0x0011U);
+    for (uint32_t a = 0x40100d02U; a <= 0x40100d20U; a += 2U) mmio_wr16(a, 0x0000U);
+
+    /* BT.601 RGB -> YCbCr matrices at 0x40100500 & 0x40100b02 */
+    static const uint16_t k_yc[9] = {
+        0x004dU, 0x0096U, 0x001dU, 0x01d5U, 0x01abU, 0x0080U, 0x0080U, 0x0195U, 0x01ebU
+    };
+    for (uint32_t i = 0U; i < 9U; i++) {
+        mmio_wr16(0x40100500U + i * 2U, k_yc[i]);
+        mmio_wr16(0x40100b02U + i * 2U, k_yc[i]);
+    }
+    for (uint32_t a = 0x40100520U; a <= 0x4010053eU; a += 2U) mmio_wr16(a, 0x0000U);
+    for (uint32_t a = 0x40100540U; a <= 0x4010054cU; a += 4U) mmio_wr32(a, 0x00000000U);
+
+    /* 12 identity color-sector banks (0x40100560..0x401006dc, stride 0x20) */
+    for (uint32_t b = 0U; b < 12U; b++) {
+        uint32_t base = 0x40100560U + b * 0x20U;
+        for (uint32_t o = 0U; o < 0x1eU; o += 2U) mmio_wr16(base + o, 0x0000U);
+        mmio_wr16(base + 0x00U, 0x0400U);
+        mmio_wr16(base + 0x08U, 0x0400U);
+        mmio_wr16(base + 0x10U, 0x0400U);
+    }
+
+    /* Stock edge/NR curve (0x40103000..3ffe), neutral chroma (0x4010b000..bfff),
+     * and integer sRGB gamma approximation (0x4010c000..cfff: 12-bit -> 8-bit). */
+    for (uint32_t i = 0U; i < 1024U; i++) {
+        uint16_t v = (uint16_t)(0x0030U + ((0x00cfU * (1024U - i)) / (1024U + i * 2U)));
+        mmio_wr16(0x40103000U + i * 2U, v);
+        mmio_wr16(0x40103800U + i * 2U, v);
+    }
+    for (uint32_t i = 0U; i < 4096U; i++) {
+        mmio_wr8(0x4010b000U + i, 0x80U);
+        /* Fast integer sqrt-based gamma (~x^0.4545) mapping 0..4095 -> 0..255 */
+        uint32_t x = i << 4; /* 0..65520 */
+        uint32_t r = 0U, bit = 1U << 14;
+        while (bit > x) bit >>= 2;
+        uint32_t n = x;
+        while (bit != 0U) {
+            if (n >= r + bit) { n -= r + bit; r = (r >> 1) + bit; }
+            else { r >>= 1; }
+            bit >>= 2;
+        }
+        if (r > 255U) r = 255U;
+        mmio_wr8(0x4010c000U + i, (uint8_t)r);
+    }
+}
 
 /* ---- Stage 2: B2Y Bayer -> Planar YCbCr 4:2:2 Develop (0x40100000 / 0x40128000) ---- */
 int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
@@ -927,6 +1078,7 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
         if (err_out) *err_out = "Pool 1 media buffer alloc failed";
         return 0;
     }
+    prime_b2y_init_hw_once();
     uint8_t sv_b2y = mmio_rd8(K10D_ICR_B2Y);
     mmio_wr8(K10D_ICR_B2Y, 0x1fU);
 

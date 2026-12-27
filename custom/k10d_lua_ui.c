@@ -24,6 +24,8 @@
 #include "k10d_prime_media.h"
 #include "k10d_usb.h"
 #include "k10d_rtos_bridge.h"
+#include "k10d_shooting.h"
+#include "k10d_milbeaut_probes.h"
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
@@ -492,6 +494,20 @@ static void k10d_sdfs_close(void *sd_fs, uint32_t handle) {
 static int k10d_sdfs_read(void *sd_fs, uint32_t handle, void *buf, uint32_t size) {
     const k10d_vtbl_entry *vt = *(const k10d_vtbl_entry *const *)sd_fs;
     return vt[7].fn((uint8_t *)sd_fs + vt[7].adj, handle, buf, size);
+}
+
+int k10d_sdfs_write_buf(const char *path, const void *buf, uint32_t len) {
+    if (!path || !buf || len == 0U || !k10d_rtos_dispatch_legal()) return 0;
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return 0;
+    char drv[2] = { 'C', '\0' };
+    if (!sdfs_locked_is_mounted(sd_fs, drv)) return 0;
+    if (sdfs_locked_is_write_protected(sd_fs, (uint32_t)(uintptr_t)drv) == 0) return 0;
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
+    int wr = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)buf, len);
+    k10d_sdfs_close(sd_fs, handle);
+    return wr != 0 ? 1 : 0;
 }
 
 /* Verified from settings_mgr_168.c:746-749: sdfs_locked_is_write_protected returns
@@ -3535,13 +3551,97 @@ static int l_cam_battery(lua_State *L) {
 }
 
 static int l_cam_top_lcd(lua_State *L) {
-    /* SAFETY: Do NOT call top_lcd_ctrl_flush() -> cpucom_ctrl_cmd_0x70 ('p')!
-     * Packet 0x70 ('p') with bit 0x01 is the Companion CPU power-off/standby command
-     * (see event_ctx_mgr_ops.c:503), which shuts down the companion CPUCOM link and
-     * stops all hardware button Packet 'A' delivery! Keep this a safe no-op until the
-     * real top-LCD packet command is verified independently. */
-    (void)L;
-    return 0;
+    /* Safe Top LCD remaining shots update via cmd 0x03 (NEVER cmd 0x70 'p' power-off!) */
+    int rem = (int)luaL_optinteger(L, 1, 200);
+    int buf = (int)luaL_optinteger(L, 2, 13);
+    if (rem < 0) rem = 0;
+    if (rem > 999) rem = 999;
+    if (buf < 1) buf = 13;
+    int ok = k10d_shooting_update_rem((uint16_t)rem, (uint8_t)buf);
+    lua_pushboolean(L, ok);
+    return 1;
+}
+
+static int l_cam_enter_shooting(lua_State *L) {
+    int rem = (int)luaL_optinteger(L, 1, 200);
+    int buf = (int)luaL_optinteger(L, 2, 13);
+    int ok = k10d_shooting_enter((uint16_t)rem, (uint8_t)buf);
+    lua_pushboolean(L, ok);
+    return 1;
+}
+
+static int l_cam_leave_shooting(lua_State *L) {
+    int mode = (int)luaL_optinteger(L, 1, 3);
+    int ok = k10d_shooting_leave((uint8_t)mode);
+    lua_pushboolean(L, ok);
+    return 1;
+}
+
+static int l_cam_sync_shooting_settings(lua_State *L) {
+    lua_pushboolean(L, k10d_shooting_sync_settings());
+    return 1;
+}
+
+static int l_cam_arm_ccd(lua_State *L) {
+    int en = lua_isnone(L, 1) ? 1 : lua_toboolean(L, 1);
+    lua_pushboolean(L, k10d_shooting_arm_ccd(en));
+    return 1;
+}
+
+static int l_cam_ccd_seq(lua_State *L) {
+    lua_pushinteger(L, (lua_Integer)k10d_shooting_get_ccd_seq());
+    return 1;
+}
+
+static int l_cam_wait_ccd(lua_State *L) {
+    uint32_t prev = (uint32_t)luaL_optinteger(L, 1, (lua_Integer)k10d_shooting_get_ccd_seq());
+    uint32_t to_ms = (uint32_t)luaL_optinteger(L, 2, 2500);
+    int ok = k10d_shooting_wait_ccd(prev, to_ms);
+    lua_pushboolean(L, ok);
+    lua_pushinteger(L, (lua_Integer)k10d_shooting_get_ccd_seq());
+    return 2;
+}
+
+static int l_cam_shooting_status(lua_State *L) {
+    k10d_shooting_status_t st;
+    k10d_shooting_get_status(&st);
+    lua_newtable(L);
+    lua_pushboolean(L, st.shooting_active); lua_setfield(L, -2, "shooting");
+    lua_pushboolean(L, st.ccd_inited);      lua_setfield(L, -2, "ccd_inited");
+    lua_pushboolean(L, st.ccd_armed);       lua_setfield(L, -2, "ccd_armed");
+    lua_pushboolean(L, st.ccd_busy);        lua_setfield(L, -2, "ccd_busy");
+    lua_pushinteger(L, st.ccd_frame_seq);   lua_setfield(L, -2, "ccd_seq");
+    lua_pushinteger(L, st.ccd_aborts);      lua_setfield(L, -2, "ccd_aborts");
+    lua_pushinteger(L, st.ccd_suspends);    lua_setfield(L, -2, "ccd_suspends");
+    lua_pushinteger(L, st.ccd_last_ev);     lua_setfield(L, -2, "ccd_last_ev");
+    lua_pushinteger(L, st.ccd_buf_addr);    lua_setfield(L, -2, "ccd_buf");
+    lua_pushinteger(L, st.rem_shots);       lua_setfield(L, -2, "rem_shots");
+    lua_pushinteger(L, st.mode_code);       lua_setfield(L, -2, "mode_code");
+    return 1;
+}
+
+static int l_cam_probe_400a(lua_State *L) {
+    char buf[768];
+    int ok = k10d_probe_400a(buf, sizeof(buf));
+    lua_pushboolean(L, ok);
+    lua_pushstring(L, buf);
+    return 2;
+}
+
+static int l_cam_probe_rescon(lua_State *L) {
+    char buf[512];
+    int ok = k10d_probe_rescon(buf, sizeof(buf));
+    lua_pushboolean(L, ok);
+    lua_pushstring(L, buf);
+    return 2;
+}
+
+static int l_cam_probe_b2y(lua_State *L) {
+    char buf[512];
+    int ok = k10d_probe_b2y(buf, sizeof(buf));
+    lua_pushboolean(L, ok);
+    lua_pushstring(L, buf);
+    return 2;
 }
 
 static int l_cam_telemetry(lua_State *L) {
@@ -4227,6 +4327,16 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"calendar_is_leap",  l_cam_calendar_is_leap},
     {"battery",           l_cam_battery},
     {"top_lcd",           l_cam_top_lcd},
+    {"enter_shooting",    l_cam_enter_shooting},
+    {"leave_shooting",    l_cam_leave_shooting},
+    {"sync_shooting_settings", l_cam_sync_shooting_settings},
+    {"arm_ccd",           l_cam_arm_ccd},
+    {"ccd_seq",           l_cam_ccd_seq},
+    {"wait_ccd",          l_cam_wait_ccd},
+    {"shooting_status",   l_cam_shooting_status},
+    {"probe_400a",        l_cam_probe_400a},
+    {"probe_rescon",      l_cam_probe_rescon},
+    {"probe_b2y",         l_cam_probe_b2y},
     {"usb_mode",          l_cam_usb_mode},
     {"usb_stats",         l_cam_usb_stats},
     {"usb_cdc_write",     l_cam_usb_cdc_write},
@@ -4439,6 +4549,15 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     /* Snapshot boot buttons & check physical GREEN Safe Mode before running any SD Lua */
     g_ui_boot_stage = K10D_UI_STAGE_SAFE_PROBE;
     k10d_probe_boot_safe_mode();
+
+    /* Phase 3 (Option B): when Companion MCU is live, initialize Stock Task 7 real Sony CCD
+     * readout, enter Active Shooting Mode (Top LCD + Viewfinder + Metering + AF + Shutter),
+     * and arm Task 7 for hardware INT0 (vec 30) shutter-release sync. */
+    if (g_btn_inited) {
+        (void)k10d_shooting_ccd_init();
+        (void)k10d_shooting_enter(200U, 13U);
+        (void)k10d_shooting_arm_ccd(1);
+    }
 
     /* Try SD:/LUA/MENU.LUA or SD:/MENU.LUA override (with automatic lua_pcall fallback to built-in UI) */
     g_ui_boot_stage = K10D_UI_STAGE_SD_OVERRIDE;

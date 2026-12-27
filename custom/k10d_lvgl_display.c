@@ -5,7 +5,7 @@
  *   Y     plane: fb + 0x00000  (640 x 480 x 1 B = 0x4b000 B)
  *   Cb    plane: fb + 0x4b000  (320 x 240 x 1 B = 0x12c00 B)
  *   Cr    plane: fb + 0x5dc00  (320 x 240 x 1 B = 0x12c00 B)
- *   Alpha plane: fb + 0x70800  (320 x 480 x 1 B = 0x25800 B, 4-bit per pixel: 0xff = opaque)
+ *   Alpha plane: fb + 0x70800  (320 x 480 x 1 B = 0x25800 B, 4-bit per pixel: bit0=1Hz blink, 0xee=opaque)
  *
  * Uses a compact 640x16 RGB565 partial render buffer (20 KB on SDRAM heap) and converts
  * 2x2 macroblocks directly into Layer B with integer BT.601 math (zero FPU).

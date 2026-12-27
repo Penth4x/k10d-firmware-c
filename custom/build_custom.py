@@ -194,6 +194,8 @@ def main():
         REPO / "custom/k10d_lvgl_display.c",
         REPO / "custom/k10d_prime_media.c",
         REPO / "custom/k10d_usb.c",
+        REPO / "custom/k10d_shooting.c",
+        REPO / "custom/k10d_milbeaut_probes.c",
         REPO / "custom/k10d_lua_ui.c",
     ]:
         obj = OUT / "custom" / src.with_suffix(".o").name

@@ -1,0 +1,365 @@
+/*
+ * Pentax K10D Phase 3 (Option B): Direct Companion Shooting Mode + Real Sony ICX493AQA
+ * 10 MP 2-Field CCD Readout without re-enabling stock GUI / event_ctx_subsys_mgr.
+ *
+ * Stage 3A (Companion Active Shooting Mode):
+ *   Drives the exact Stock 1.31 5-command CPUCOM handshake verified via qemu-frn capture trace:
+ *     1. cmd 0x04 (cpucom_fwinfo_channel_send)           -> ROM FW info
+ *     2. cmd 0x05 (build_snapshot + disp05_rx)           -> 61-byte shooting settings snapshot
+ *     3. cmd 0x01 (02 00 00 10 00)                       -> Byte 0 = 0x02 ACTIVE SHOOTING MODE
+ *     4. cmd 0x2f (10 01)                                -> Shooting mode display/AE flag
+ *     5. cmd 0x03 (00 00 00 <rem_hi> <rem_lo> a9 <buf>)  -> Top LCD remaining shots & burst slots
+ *   Never calls top_lcd_ctrl_flush() / cmd 0x70 ('p') which powers down the Companion link.
+ *
+ * Stage 3B (Real Physical Mirror + Shutter + Sony ICX493AQA 10 MP CCD Readout):
+ *   Attaches a minimal C event_observer to Stock Task 7 (CaptureSequenceCtrl, already launched
+ *   by img_proc_subsys_mgr at boot) and arms it via playback_disp_state_ctrl_set_run_request().
+ *   When the Companion MCU fires the mechanical mirror + shutter and pulses INT0 (vec 30),
+ *   Task 7 executes the 100% stock capture_seq_ctrl_exec_capture() (TG/AFE serial CH2 with
+ *   per-unit factory calibration + 19-tick CH2 sequencer + 4-ch PRIME CCD DMA 0x4000c240..c540
+ *   + vec 32 wait) into our 16 MiB 16-byte-aligned Pool 0 SDRAM buffer and signals completion.
+ */
+#include "k10d_shooting.h"
+#include "k10d_rtos_bridge.h"
+#include <stddef.h>
+#include <string.h>
+
+/* Stock C++ vtable entry (FR30 GCC 2.95 ABI: 2B adj, 2B pad, 4B fn ptr) */
+typedef struct {
+    int16_t  adj;
+    uint16_t pad;
+    uint32_t (*fn)(void *self, uint32_t arg1, uint32_t arg2);
+} k10d_vtbl_entry_t;
+
+/* Stock singletons & CPUCOM channel APIs (already initialized in app_main_boot_mgr.c) */
+extern uint32_t cpucom_channel_mgr_get_instance(void);
+extern uint32_t cpucom_cam_ctrl_mgr_instance(void);
+extern uint32_t camera_settings_mgr_get_instance(void);
+extern uint32_t img_proc_subsys_mgr_get_instance(void);
+extern void    *get_system_heap(void);
+extern uint32_t mempool_get_block(void *heap, void *size, int pool_idx);
+
+extern void     settings_refresh_working_copy(void *store);
+extern void     cpucom_cam_ctrl_build_snapshot(void *cam_ctrl, void *store);
+extern uint32_t cpucom_cam_ctrl_disp05_rx(void *cam_ctrl, uint32_t is_mode12, uint32_t flag);
+extern int      cpucom_cam_ctrl_disp2f_var_b(void *cam_ctrl, uint32_t p2, uint32_t p3, int p4);
+extern int      cpucom_cam_ctrl_config_cmd03(void *cam_ctrl, uint32_t buf_slots, void *param3, int param4);
+extern uint32_t cpucom_fwinfo_channel_send(void *fwinfo_ch, void *reply_ctx);
+extern void     cpucom_status_ctx_set_field(void *status_ctx, int field_idx, uint32_t val);
+extern int      cpucom_ctx_resubmit(void *status_ctx, void *reply_ctx);
+
+extern void     cpucom_cmd03_param_new(void *self);
+extern void     cpucom_cmd03_param_set_val00(void *self, uint16_t val);
+extern void     cpucom_cmd03_param_set_bits_0_1(void *self, uint8_t val);
+extern void     cpucom_cmd03_param_set_bit_2(void *self, uint8_t val);
+extern void     cpucom_cmd03_param_set_bits_3_4(void *self, uint8_t val);
+extern void     cpucom_cmd03_param_set_bit_5(void *self, uint8_t val);
+extern void     cpucom_cmd03_param_set_bits_6_7(void *self, uint8_t val);
+
+/* Stock Task 7 (CaptureSequenceCtrl / PlaybackDispStateCtrl) APIs */
+extern void     playback_disp_state_ctrl_set_observer(void *self, uint32_t observer);
+extern uint32_t playback_disp_state_ctrl_set_run_request(void *self, uint8_t run);
+
+/* 16 MiB raw 2-field CCD buffer (Field 0 @ +0..+0x753c00, Field 1 @ +0x753c00..+0xea7800) */
+#define K10D_CCD_RAW_BYTES   (16U * 1024U * 1024U)
+
+/* All mutable state lives in .bss (zero-initialized SDRAM; NEVER initialized .data in NOR ROM!) */
+static k10d_shooting_status_t g_shoot;
+static uint8_t                g_fwinfo_sent;
+static uint32_t               g_ccd_buf_raw;     /* 16-byte aligned SDRAM address (0x8xxxxxxx) */
+static uint8_t                g_cap_seq_ctx[512];/* Capture sequence descriptor returned on 0xd00002 */
+static uint8_t                g_cap_telem[128];  /* Zeroed debug ring struct at seq_ctx + 0xf4 */
+static volatile uint8_t       g_ccd_init_seen;
+static volatile uint8_t       g_ccd_allow_cap;
+
+/* ---- Minimal no-op reply listener for cpucom_fwinfo_channel_send ---- */
+static uint32_t noop_reply_fn(void *self, uint32_t a1, uint32_t a2) {
+    (void)self; (void)a1; (void)a2;
+    return 0U;
+}
+
+static const k10d_vtbl_entry_t k_noop_vtbl[4] = {
+    { 0, 0, noop_reply_fn },
+    { 0, 0, noop_reply_fn },
+    { 0, 0, noop_reply_fn },
+    { 0, 0, noop_reply_fn },
+};
+
+typedef struct {
+    const k10d_vtbl_entry_t *vtable;
+} k10d_listener_obj_t;
+
+static const k10d_listener_obj_t k_noop_listener = { k_noop_vtbl };
+
+/* ---- Helpers to access stock singletons ---- */
+static void *get_status_ctx(void) {
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    return mgr ? *(void **)(uintptr_t)(mgr + 0x08U) : NULL;
+}
+
+static void *get_fwinfo_ch(void) {
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    return mgr ? *(void **)(uintptr_t)(mgr + 0x10U) : NULL;
+}
+
+static void *get_cam_ctrl(void) {
+    uint32_t cmgr = cpucom_cam_ctrl_mgr_instance();
+    return cmgr ? *(void **)(uintptr_t)(cmgr + 0x04U) : NULL;
+}
+
+static void *get_settings_store(void) {
+    uint32_t smgr = camera_settings_mgr_get_instance();
+    return smgr ? *(void **)(uintptr_t)(smgr + 0x08U) : NULL;
+}
+
+static void *get_capture_seq_ctrl(void) {
+    uint32_t ip = img_proc_subsys_mgr_get_instance();
+    return ip ? *(void **)(uintptr_t)(ip + 0x6cU) : NULL;
+}
+
+static void resubmit_status_ctx(void *status_ctx) {
+    if (!status_ctx) return;
+    /* CpucomStatusCtx->reply_ctx sits at offset +0x04 inside the object (see cpucom_status_ctx.h) */
+    void *reply_ctx = (void *)((uint8_t *)status_ctx + 0x04U);
+    (void)cpucom_ctx_resubmit(status_ctx, reply_ctx);
+}
+
+int k10d_shooting_update_rem(uint16_t rem_shots, uint8_t buf_slots) {
+    void *cam_ctrl = get_cam_ctrl();
+    if (!cam_ctrl) return 0;
+    if (rem_shots > 999U) rem_shots = 999U;
+    if (buf_slots == 0U) buf_slots = 13U;
+    if (buf_slots > 31U) buf_slots = 31U;
+
+    /* CpucomCmd03Param is 8 bytes; zero-init & match Stock 1.31 flags byte 0xa9:
+     * bits_0_1=1 (0x01), bit_2=0, bits_3_4=1 (0x08), bit_5=1 (0x20), bits_6_7=2 (0x80) -> 0xa9 */
+    uint8_t p03[16];
+    memset(p03, 0, sizeof(p03));
+    cpucom_cmd03_param_new(p03);
+    cpucom_cmd03_param_set_val00(p03, rem_shots);
+    cpucom_cmd03_param_set_bits_0_1(p03, 1U);
+    cpucom_cmd03_param_set_bit_2(p03, 0U);
+    cpucom_cmd03_param_set_bits_3_4(p03, 1U);
+    cpucom_cmd03_param_set_bit_5(p03, 1U);
+    cpucom_cmd03_param_set_bits_6_7(p03, 2U);
+
+    int rc = cpucom_cam_ctrl_config_cmd03(cam_ctrl, (uint32_t)buf_slots, p03, 0);
+    g_shoot.rem_shots = rem_shots;
+    g_shoot.buf_slots = buf_slots;
+    return rc ? 1 : 0;
+}
+
+int k10d_shooting_sync_settings(void) {
+    void *cam_ctrl = get_cam_ctrl();
+    void *store    = get_settings_store();
+    if (!cam_ctrl || !store) return 0;
+    settings_refresh_working_copy(store);
+    cpucom_cam_ctrl_build_snapshot(cam_ctrl, store);
+    uint32_t rc = cpucom_cam_ctrl_disp05_rx(cam_ctrl, 0U, 1U);
+    return rc ? 1 : 0;
+}
+
+int k10d_shooting_enter(uint16_t rem_shots, uint8_t buf_slots) {
+    if (!k10d_rtos_dispatch_legal()) return 0;
+    void *status_ctx = get_status_ctx();
+    void *fwinfo_ch  = get_fwinfo_ch();
+    void *cam_ctrl   = get_cam_ctrl();
+    void *store      = get_settings_store();
+    if (!status_ctx || !cam_ctrl || !store) return 0;
+
+    /* 1. Send ROM FW info once (cmd 0x04: 04 05 01 1f 00 13 04) */
+    if (!g_fwinfo_sent && fwinfo_ch) {
+        (void)cpucom_fwinfo_channel_send(fwinfo_ch, (void *)&k_noop_listener);
+        g_fwinfo_sent = 1U;
+        check_kernel_call_success_10459fea(20U);
+    }
+
+    /* 2. Send 61-byte shooting settings snapshot (cmd 0x05) */
+    settings_refresh_working_copy(store);
+    cpucom_cam_ctrl_build_snapshot(cam_ctrl, store);
+    (void)cpucom_cam_ctrl_disp05_rx(cam_ctrl, 0U, 1U);
+    check_kernel_call_success_10459fea(20U);
+
+    /* 3. Transition Companion into ACTIVE SHOOTING MODE (cmd 0x01: 02 01 00 00 00 -> 02 00 00 00 00) */
+    cpucom_status_ctx_set_field(status_ctx, 0, 2U);   /* byte 0 = 0x02 (Shooting Mode) */
+    cpucom_status_ctx_set_field(status_ctx, 2, 1U);   /* byte 1 bit 0 = transitioning */
+    cpucom_status_ctx_set_field(status_ctx, 14, 0U);  /* byte 3 bit 4 = 0 during transition */
+    cpucom_status_ctx_set_field(status_ctx, 20, 0U);  /* byte 4 bit 4 = 0 */
+    resubmit_status_ctx(status_ctx);
+    check_kernel_call_success_10459fea(15U);
+
+    cpucom_status_ctx_set_field(status_ctx, 2, 0U);   /* byte 1 bit 0 = READY */
+    resubmit_status_ctx(status_ctx);
+    check_kernel_call_success_10459fea(15U);
+
+    /* 4. Send cmd 0x2f sub-cmd 0x10 = 0x01 (2f 02 10 01: shooting mode ready flag) */
+    (void)cpucom_cam_ctrl_disp2f_var_b(cam_ctrl, 0U, 0U, 0);
+
+    /* 5. Send cmd 0x03 remaining shots + burst buffer count (03 07 00 00 00 <rem> a9 <buf>) */
+    if (rem_shots == 0U) rem_shots = 200U;
+    if (buf_slots == 0U) buf_slots = 13U;
+    (void)k10d_shooting_update_rem(rem_shots, buf_slots);
+
+    /* 6. Finalize cmd 0x01 with field 14 = 1 (01 05 02 00 00 10 00) -> Top LCD + Viewfinder ON! */
+    cpucom_status_ctx_set_field(status_ctx, 14, 1U);
+    resubmit_status_ctx(status_ctx);
+
+    g_shoot.shooting_active = 1U;
+    g_shoot.mode_code = 2U;
+    return 1;
+}
+
+int k10d_shooting_leave(uint8_t mode_code) {
+    if (!k10d_rtos_dispatch_legal()) return 0;
+    void *status_ctx = get_status_ctx();
+    if (!status_ctx) return 0;
+    if (mode_code == 0U || mode_code == 2U) mode_code = 3U; /* 3=Playback, 4=Menu/Setup */
+
+    cpucom_status_ctx_set_field(status_ctx, 0, (uint32_t)mode_code);
+    cpucom_status_ctx_set_field(status_ctx, 2, 0U);
+    cpucom_status_ctx_set_field(status_ctx, 14, 1U);
+    resubmit_status_ctx(status_ctx);
+
+    g_shoot.shooting_active = 0U;
+    g_shoot.mode_code = mode_code;
+    return 1;
+}
+
+/* ---- Stage 3B: Stock Task 7 (CaptureSequenceCtrl) Event Observer ---- */
+static uint32_t ccd_prepare_seq_ctx(void) {
+    memset(g_cap_seq_ctx, 0, sizeof(g_cap_seq_ctx));
+    memset(g_cap_telem, 0, sizeof(g_cap_telem));
+
+    /* Stock CaptureSequenceCtrl seq_ctx layout (verified from capture_sequence_ctrl.c & capture_seq_ops.c):
+     *   +0x00: Field-0/1 2-field CCD DMA base address (16-byte aligned SDRAM 0x8xxxxxxx)
+     *   +0x04: Secondary CCD DMA base address
+     *   +0x18..+0x24: 4 AFE/exposure gain words (0x4000 -> tier 0 nominal gain)
+     *   +0x4c..+0x58: 4 OB clamp offsets (0)
+     *   +0x5d: cancel flag = 0
+     *   +0x5e: multi/dark flag = 0 (standard single-frame readout)
+     *   +0x60..+0xf0: populated by vslot[28] populate_config_struct_from_object()
+     *   +0xf4: telemetry ring pointer (must be valid; byte at +0x40 == 0 disables logging) */
+    uint32_t *w = (uint32_t *)(void *)g_cap_seq_ctx;
+    w[0x00U >> 2] = g_ccd_buf_raw;
+    w[0x04U >> 2] = g_ccd_buf_raw;
+    w[0x18U >> 2] = 0x00004000U;
+    w[0x1cU >> 2] = 0x00004000U;
+    w[0x20U >> 2] = 0x00004000U;
+    w[0x24U >> 2] = 0x00004000U;
+    w[0xf4U >> 2] = (uint32_t)(uintptr_t)g_cap_telem;
+    return (uint32_t)(uintptr_t)g_cap_seq_ctx;
+}
+
+static uint32_t ccd_observer_on_event(void *self, uint32_t event_id, uint32_t arg) {
+    (void)self; (void)arg;
+    g_shoot.ccd_last_ev = event_id;
+
+    switch (event_id) {
+    case 0xd00001U: /* Startup complete / post-capture idle */
+        g_ccd_init_seen = 1U;
+        g_shoot.ccd_busy = 0U;
+        return 0U;
+    case 0xd0000eU: /* Armed (INT0 vec30 + SPI ready) */
+        g_shoot.ccd_armed = 1U;
+        return 0U;
+    case 0xd0000dU: /* Disarmed / aborted */
+        g_shoot.ccd_armed = 0U;
+        g_shoot.ccd_busy = 0U;
+        g_shoot.ccd_aborts++;
+        return 0U;
+    case 0xd0000fU: /* INT0 vec30 release sync fired — ask permission to run capture */
+        if (g_ccd_allow_cap && g_ccd_buf_raw != 0U) {
+            g_shoot.ccd_busy = 1U;
+            return 1U;
+        }
+        return 0U;
+    case 0xd00002U: /* Request capture seq_ctx descriptor with CCD SDRAM destination */
+        if (g_ccd_buf_raw == 0U) return 0U;
+        return ccd_prepare_seq_ctx();
+    case 0xd00006U: /* 2-field Sony ICX493AQA CCD DMA readout COMPLETE! */
+        g_shoot.ccd_frame_seq++;
+        g_shoot.ccd_busy = 0U;
+        return 0U;
+    case 0xd0000cU: /* Post-readout cleanup complete */
+        g_shoot.ccd_busy = 0U;
+        return 0U;
+    case 0xd0000bU: /* Suspended / aborted mid-capture */
+        g_shoot.ccd_busy = 0U;
+        g_shoot.ccd_suspends++;
+        return 0U;
+    default:
+        return 0U;
+    }
+}
+
+static const k10d_vtbl_entry_t k_ccd_observer_vtbl[4] = {
+    { 0, 0, noop_reply_fn },
+    { 0, 0, noop_reply_fn },
+    { 0, 0, ccd_observer_on_event }, /* vtable[2]: event callback */
+    { 0, 0, noop_reply_fn },
+};
+
+static const k10d_listener_obj_t k_ccd_observer = { k_ccd_observer_vtbl };
+
+int k10d_shooting_ccd_init(void) {
+    if (g_shoot.ccd_inited) return 1;
+    if (!k10d_rtos_dispatch_legal()) return 0;
+
+    void *cap_ctrl = get_capture_seq_ctrl();
+    if (!cap_ctrl) return 0;
+
+    if (g_ccd_buf_raw == 0U) {
+        void *hp = get_system_heap();
+        if (!hp) return 0;
+        uint32_t blk = mempool_get_block(hp, (void *)(uintptr_t)(K10D_CCD_RAW_BYTES + 256U), 0);
+        if (blk < 0x80100000U || blk > 0x8e000000U) return 0;
+        g_ccd_buf_raw = (blk + 255U) & ~255U;
+        g_shoot.ccd_buf_addr = g_ccd_buf_raw;
+    }
+
+    g_ccd_init_seen = 0U;
+    g_ccd_allow_cap = 1U;
+    /* Wake Stock Task 7 (CaptureSequenceCtrl) with our observer */
+    playback_disp_state_ctrl_set_observer(cap_ctrl, (uint32_t)(uintptr_t)&k_ccd_observer);
+
+    /* Wait up to 1.5 s for Task 7's 1-time TG/AFE startup sequence (event 0xd00001) */
+    for (int i = 0; i < 300; i++) {
+        if (g_ccd_init_seen) break;
+        check_kernel_call_success_10459fea(5U);
+    }
+
+    g_shoot.ccd_inited = g_ccd_init_seen ? 1U : 0U;
+    return g_shoot.ccd_inited ? 1 : 0;
+}
+
+int k10d_shooting_arm_ccd(int enable) {
+    if (!g_shoot.ccd_inited || !k10d_rtos_dispatch_legal()) return 0;
+    void *cap_ctrl = get_capture_seq_ctrl();
+    if (!cap_ctrl) return 0;
+    g_ccd_allow_cap = enable ? 1U : 0U;
+    (void)playback_disp_state_ctrl_set_run_request(cap_ctrl, enable ? 1U : 0U);
+    return 1;
+}
+
+int k10d_shooting_wait_ccd(uint32_t prev_seq, uint32_t timeout_ms) {
+    if (!g_shoot.ccd_inited || !k10d_rtos_dispatch_legal()) return 0;
+    uint32_t ticks = (timeout_ms + 4U) / 5U;
+    if (ticks == 0U) ticks = 1U;
+    for (uint32_t i = 0U; i < ticks; i++) {
+        if (g_shoot.ccd_frame_seq != prev_seq) return 1;
+        check_kernel_call_success_10459fea(5U);
+    }
+    return (g_shoot.ccd_frame_seq != prev_seq) ? 1 : 0;
+}
+
+uint32_t k10d_shooting_get_ccd_seq(void) {
+    return g_shoot.ccd_frame_seq;
+}
+
+uint32_t k10d_shooting_get_ccd_buf(void) {
+    return g_ccd_buf_raw;
+}
+
+void k10d_shooting_get_status(k10d_shooting_status_t *out) {
+    if (out) *out = g_shoot;
+}

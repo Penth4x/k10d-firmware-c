@@ -14,6 +14,7 @@ local CAP_RES_TABLE = {
   [2] = { w = 1824, h = 1216, tag = '2M'  },
 }
 local last_captured_path = nil
+local last_ccd_seq = 0
 
 -- User-overridable hook: SD scripts can replace capture_single_frame() or add pre/post hooks!
 function capture_single_frame(cap_ev)
@@ -70,10 +71,22 @@ function capture_single_frame(cap_ev)
   }
 
   cam.sd_led(true)
+  -- Stage 0 (Real Silicon / Companion): wait up to 2.5s for Stock Task 7 Sony ICX493AQA
+  -- 2-field CCD readout triggered by Companion INT0 (vec 30) on physical shutter release.
+  if cam.ccd_seq and cam.wait_ccd then
+    local cur_seq = cam.ccd_seq() or 0
+    if cur_seq == last_ccd_seq then
+      local got, new_seq = cam.wait_ccd(last_ccd_seq, 2500)
+      if got then cur_seq = new_seq or cur_seq end
+    end
+    last_ccd_seq = cur_seq
+  end
+
   -- Stage 1: CCD Deinterlace -> 3936x2624 12-bit packed RGGB RAW in SDRAM
   local ok, _, _, _, err = cam.prime_deint()
   if not ok then
     cam.sd_led(false)
+    if cam.arm_ccd then cam.arm_ccd(true) end
     return false, nil, 0, 0, 0, err, fmt_idx, nil
   end
 
@@ -131,6 +144,12 @@ function capture_single_frame(cap_ev)
     cam.prime_decode_last_layer_a()
   end
   cam.sd_led(false)
+  if cam.arm_ccd then cam.arm_ccd(true) end
+  if cam.top_lcd and sdi and (sdi.free_kb or 0) > 0 then
+    local est_kb = (fmt_idx == 2) and 20480 or ((fmt_idx == 1) and 16384 or 4096)
+    local rem = math.max(1, math.min(999, math.floor((sdi.free_kb or 0) / est_kb)))
+    cam.top_lcd(rem, 13)
+  end
 
   local ev_tag = m42_cfg.fmt_ev(eff_ev) .. 'EV'
   local saved_p = (fmt_idx == 1) and raw_path or ((fmt_idx == 2) and (raw_path .. '+' .. (string.match(jpg_path or '', '([^\\]+)$') or 'JPG')) or jpg_path)
