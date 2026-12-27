@@ -41,6 +41,7 @@ local tabs = {
       { name = 'Slideshow Interval',  sid = 0x7f, vals = {'3 sec', '5 sec', '10 sec', '30 sec'}, idx = 1, offset = 0 },
       { name = 'Quick Zoom',          sid = 0x7e, vals = {'Off', '4x', '8x', '12x', '20x'}, idx = 2, offset = 0 },
       { name = '2x2 Contact Sheet',   action = 'contact_sheet', vals = {'Build 2x2 JPG ->'}, idx = 1 },
+      { name = 'Film Roll Journal',   action = 'roll_log',      vals = {'SHOTLOG.TXT ->'}, idx = 1 },
     }
   },
   {

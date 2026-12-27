@@ -1422,3 +1422,66 @@ local function draw_raw_dev()
   chrome.footer('U/D:Row | L/R:Adj | INFO:Full | RAW:Split | G:Auto | OK:Exp')
   ui.render()
 end
+
+-- ---- Slice #32: In-Camera Analog Film Roll Journal Viewer (C:\SHOTLOG.TXT) ----
+pz.roll = { entries = {}, sel = 1, ret_scr = 'info' }
+
+function pz.roll.open(ret_scr)
+  pz.roll.ret_scr = ret_scr or 'info'
+  pz.roll.entries = {}
+  pz.roll.sel = 1
+  local raw = cam.read_sd_file('C:\\SHOTLOG.TXT')
+  if raw and raw ~= '' then
+    local tmp = {}
+    for ln in string.gmatch(raw, '[^\r\n]+') do
+      if ln ~= '' then tmp[#tmp + 1] = ln end
+    end
+    for i = #tmp, 1, -1 do
+      local ln = tmp[i]
+      local p1, p2, p3, p4 = string.match(ln, '^([^|]+)|([^|]+)|([^|]+)|(.+)$')
+      local fpath = string.match(ln, '(C:\\[^%s%(]+)')
+      pz.roll.entries[#pz.roll.entries + 1] = {
+        head = p1 and string.gsub(p1, '%s+$', '') or string.sub(ln, 1, 28),
+        lens = p2 and string.gsub(p2, '^%s+', '') or '',
+        film = p3 and string.gsub(string.gsub(p3, '^%s+', ''), '%s+$', '') or '',
+        file = p4 and string.gsub(p4, '^%s+', '') or '',
+        path = fpath,
+      }
+      if #pz.roll.entries >= 64 then break end
+    end
+  end
+end
+
+function pz.roll.draw()
+  local rl = pz.roll
+  local n = #rl.entries
+  if rl.sel < 1 then rl.sel = 1 elseif n > 0 and rl.sel > n then rl.sel = n end
+  chrome.begin()
+  chrome.header('FILM ROLL JOURNAL', string.format('%d logged', n), T.play, T.value)
+  chrome.body(T.play)
+  if n == 0 then
+    ui.label('No exposures recorded in C:\\SHOTLOG.TXT yet.', 34, 128, T.value, 18)
+    ui.label('Every shutter release logs lens, aperture, shutter, ISO, film stock & crop.', 34, 166, T.muted, 14)
+    chrome.footer('MENU / OK: Back to Shooting HUD')
+    ui.render()
+    return
+  end
+  local vis = 5
+  local top = math.max(1, math.min(math.max(1, n - vis + 1), rl.sel - 2))
+  for slot = 0, vis - 1 do
+    local idx = top + slot
+    local e = rl.entries[idx]
+    if not e then break end
+    local y = 80 + slot * 64
+    local sel = (idx == rl.sel)
+    ui.box(20, y, 600, 58, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
+    local fnm = e.path and (string.match(e.path, '([^\\]+)$') or e.file) or e.file
+    local ltxt = string.gsub(e.lens, ' %d+mm f/[%d%.]+', '')
+    ui.label(string.sub(e.head, 1, 26), 34, y + 7, sel and T.white or T.value, 16)
+    ui.label(string.sub(e.film, 1, 20), 336, y + 7, sel and T.sel_fg or T.pro, 16)
+    ui.label(string.sub(ltxt, 1, 46), 34, y + 32, sel and T.white or T.text, 14)
+    ui.label(string.sub(fnm, 1, 18), 476, y + 32, sel and T.sel_fg or T.info, 14)
+  end
+  chrome.footer('U/D:Scroll | OK:Open Photo in Playback | MENU:Back')
+  ui.render()
+end

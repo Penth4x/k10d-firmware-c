@@ -22,6 +22,7 @@ function on_draw()
   elseif screen == 'slideshow' then draw_slideshow()
   elseif screen == 'raw_dev' then draw_raw_dev()
   elseif screen == 'batch_dev' then rdev.batch.draw()
+  elseif screen == 'roll_log' then pz.roll.draw()
   elseif screen == 'sd' then draw_sd_browser()
   elseif screen == 'm42' then draw_m42_menu()
   elseif screen == 'lut' then draw_lut_menu()
@@ -211,7 +212,7 @@ function on_input(ev)
     if screen == 'photo' or screen == 'thumb_grid' or screen == 'shots'
         or screen == 'dcim_dirs' or screen == 'play_palette'
         or screen == 'compare_2up' or screen == 'slideshow'
-        or screen == 'delete_photo' or screen == 'play_filter' or screen == 'raw_dev' or screen == 'batch_dev' then
+        or screen == 'delete_photo' or screen == 'play_filter' or screen == 'raw_dev' or screen == 'batch_dev' or screen == 'roll_log' then
       pz.zi = 1; pz.px = 0; pz.py = 0
       pz.dir_path = nil; pz.dir_name = 'ALL'
       screen = 'info'
@@ -847,6 +848,25 @@ function on_input(ev)
     if ev.ok then apply_play_filter(); on_draw(); return end
     return
   end
+  if screen == 'roll_log' then
+    local rl = pz.roll
+    if ev.menu or ev.info then screen = rl.ret_scr or 'info'; built_screen = nil; on_draw(); return end
+    if #rl.entries == 0 then
+      if ev.ok then screen = rl.ret_scr or 'info'; built_screen = nil; on_draw() end
+      return
+    end
+    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then rl.sel = (rl.sel % #rl.entries) + 1; on_draw(); return end
+    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then rl.sel = ((rl.sel - 2) % #rl.entries) + 1; on_draw(); return end
+    if ev.ok then
+      local cur = rl.entries[rl.sel]
+      if cur and cur.path then
+        load_shot_log()
+        if open_shot_by_path(cur.path) then on_draw(); return end
+      end
+      screen = rl.ret_scr or 'info'; built_screen = nil; on_draw(); return
+    end
+    return
+  end
   if screen == 'batch_dev' then
     local bd = rdev.batch
     if bd.running then return end
@@ -1065,6 +1085,31 @@ function on_input(ev)
       -- ERASE is unused in Shooting mode -> run user-configurable shortcut (default: Film Recipes!)
       run_custom_action(keymap_action('shoot_erase')); return
     end
+    if ev.left or ev.right then
+      -- Zero-Menu-Dive Film Stock Quick-Cycle directly from Shooting Status HUD!
+      local d = ev.left and -1 or 1
+      recipe_idx = ((recipe_idx - 1 + d) % #recipes) + 1
+      recipes.save_state()
+      local rr = recipes[recipe_idx] or recipes[1]
+      last_shot_msg = string.format('Film Stock (%d/%d): %s', recipe_idx, #recipes, rr.name)
+      last_shot_ttl = 30
+      built_screen = nil
+      on_draw(); return
+    end
+    if (ev.up or ev.down) and tabs[1].items[15] then
+      -- Zero-Menu-Dive Field Aspect Ratio Quick-Cycle directly from Shooting Status HUD!
+      local d = ev.up and -1 or 1
+      step_item(tabs[1].items[15], d)
+      local ai = tabs[1].items[15].idx or 1
+      local ap = (rdev and rdev.aspect_presets and rdev.aspect_presets[ai]) or { name = '3:2 Full', w = 3872, h = 2592 }
+      last_shot_msg = string.format('Aspect Ratio: %s (%dx%d)', ap.name, ap.w, ap.h)
+      last_shot_ttl = 30
+      built_screen = nil
+      on_draw(); return
+    end
+    if ev.ok then
+      pz.roll.open('info'); screen = 'roll_log'; on_draw(); return
+    end
     if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
     if ev.front_dial and ev.front_dial ~= 0 then
       local l = m42_lenses[m42_idx]
@@ -1131,6 +1176,8 @@ function on_input(ev)
       load_shot_log(); screen = 'thumb_grid'; on_draw(); return
     elseif act == 'contact_sheet' then
       pz.make_contact_sheet(); screen = 'photo'; on_draw(); return
+    elseif act == 'roll_log' then
+      pz.roll.open('menu'); screen = 'roll_log'; on_draw(); return
     elseif act == 'compare_2up' then
       load_shot_log(); pz.cmp_a = 1; pz.cmp_b = math.min(2, math.max(1, #shot_lines))
       pz.cmp_side = 1; pz.cmp_key = ''; screen = 'compare_2up'; on_draw(); return

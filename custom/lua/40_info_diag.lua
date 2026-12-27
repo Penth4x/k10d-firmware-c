@@ -187,7 +187,7 @@ local function draw_info()
   local shot_l = ui.label(shot_txt, 24, 392, shot_col, 20)
 
   local se = keymap_short('shoot_erase')
-  local ft = 'MENU | Fn:Quick | PLAY | RAW | PRV' .. (se and (' | DEL:' .. se) or '')
+  local ft = 'L/R:Film | U/D:Crop | OK:Log | Fn | PLAY' .. (se and (' | DEL:' .. se) or '')
   chrome.footer(ft)
 
   info_ui = {

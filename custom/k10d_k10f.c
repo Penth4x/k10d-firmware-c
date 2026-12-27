@@ -57,7 +57,30 @@ static void append_tag(char *dst, size_t cap, const char *tag) {
 }
 
 void k10d_k10f_clear(void) {
+    int was_loaded = g_k10f_info.loaded;
     memset(&g_k10f_info, 0, sizeof(g_k10f_info));
+    if (was_loaded) {
+        /* Restore stock BT.601 M2 RGB->YCbCr matrix (0x40100500 & 0x40100b02), identity
+         * 12-sector MCAS, and neutral HN-LUT so leaving a monochrome .K10 stock (Acros /
+         * Tri-X / GR Date) never leaves subsequent color recipes stuck in B&W! */
+        static const uint16_t k_yc[9] = {
+            0x004dU, 0x0096U, 0x001dU,
+            0x01d5U, 0x01abU, 0x0080U,
+            0x0080U, 0x0195U, 0x01ebU
+        };
+        for (uint32_t i = 0U; i < 9U; i++) {
+            mmio_wr16(0x40100500U + i * 2U, k_yc[i]);
+            mmio_wr16(0x40100b02U + i * 2U, k_yc[i]);
+        }
+        for (uint32_t s = 0U; s < 12U; s++) {
+            uint32_t base = 0x40100560U + s * 0x20U;
+            for (uint32_t k = 0U; k < 9U; k++) mmio_wr16(base + k * 2U, 0U);
+            mmio_wr16(base + 0x00U, 0x0400U);
+            mmio_wr16(base + 0x08U, 0x0400U);
+            mmio_wr16(base + 0x10U, 0x0400U);
+        }
+        for (uint32_t i = 0U; i < 4096U; i++) mmio_wr8(0x4010b000U + i, 0x80U);
+    }
 }
 
 int k10d_k10f_is_loaded(void) {
