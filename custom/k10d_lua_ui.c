@@ -2535,6 +2535,7 @@ static int l_cam_list_dcim_dirs(lua_State *L) {
     void *sd_fs = get_sdfs();
     if (!sd_fs) return 1;
     ensure_sd_mounted(sd_fs);
+    if (g_sd_mount_tried != 2U) return 1;
 
     int idx = 1;
     char d_dcim[16] = "C:\\DCIM";
@@ -2588,6 +2589,7 @@ static int l_cam_list_dcim(lua_State *L) {
     void *sd_fs = get_sdfs();
     if (!sd_fs) return 1;
     ensure_sd_mounted(sd_fs);
+    if (g_sd_mount_tried != 2U) return 1;
 
     int idx = 1;
     if (dir_opt && dir_opt[0] != '\0') {
@@ -2641,6 +2643,7 @@ static int l_cam_list_dir(lua_State *L) {
     void *sd_fs = get_sdfs();
     if (!sd_fs) return 1;
     ensure_sd_mounted(sd_fs);
+    if (g_sd_mount_tried != 2U) return 1;
 
     char dir_buf[64];
     char pat_buf[24];
@@ -2686,6 +2689,11 @@ static int l_cam_sd_free_kb(lua_State *L) {
         return 2;
     }
     ensure_sd_mounted(sd_fs);
+    if (g_sd_mount_tried != 2U) {
+        lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0);
+        return 2;
+    }
     uint32_t info[3] = {0, 0, 0}; /* [0]=cluster_bytes, [1]=total_clusters, [2]=free_clusters */
     char drv[2] = { 'C', '\0' };
     if (!sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
@@ -2710,18 +2718,22 @@ static int l_cam_sd_info(lua_State *L) {
     label[0] = '\0';
     if (sd_fs) {
         ensure_sd_mounted(sd_fs);
-        char drv[2] = { 'C', '\0' };
-        mounted = sdfs_locked_is_mounted(sd_fs, drv) ? 1 : 0;
-        lua_pushboolean(L, sd_is_write_protected(sd_fs)); lua_setfield(L, -2, "write_protected");
-        uint32_t info[3] = {0, 0, 0};
-        if (sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
-            cluster_b = info[0];
-            uint32_t ckb = info[0] >> 10;
-            free_kb  = (ckb > 0U) ? (info[2] * ckb) : ((info[2] * info[0]) >> 10);
-            total_kb = (ckb > 0U) ? (info[1] * ckb) : ((info[1] * info[0]) >> 10);
-        }
-        if (mounted) {
-            if (fatfs_format_drive(drv, label) < 0) label[0] = '\0';
+        if (g_sd_mount_tried == 2U) {
+            char drv[2] = { 'C', '\0' };
+            mounted = sdfs_locked_is_mounted(sd_fs, drv) ? 1 : 0;
+            lua_pushboolean(L, sd_is_write_protected(sd_fs)); lua_setfield(L, -2, "write_protected");
+            uint32_t info[3] = {0, 0, 0};
+            if (sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
+                cluster_b = info[0];
+                uint32_t ckb = info[0] >> 10;
+                free_kb  = (ckb > 0U) ? (info[2] * ckb) : ((info[2] * info[0]) >> 10);
+                total_kb = (ckb > 0U) ? (info[1] * ckb) : ((info[1] * info[0]) >> 10);
+            }
+            if (mounted) {
+                if (fatfs_format_drive(drv, label) < 0) label[0] = '\0';
+            }
+        } else {
+            lua_pushboolean(L, 0); lua_setfield(L, -2, "write_protected");
         }
     }
     lua_pushboolean(L, mounted);                  lua_setfield(L, -2, "mounted");

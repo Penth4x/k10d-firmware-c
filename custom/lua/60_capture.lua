@@ -19,6 +19,17 @@ local last_ccd_seq = 0
 -- User-overridable hook: SD scripts can replace capture_single_frame() or add pre/post hooks!
 function capture_single_frame(cap_ev)
   local fmt_idx  = cam.setting_get(0x51) or 0 -- 0=JPEG, 1=RAW, 2=RAW+JPEG
+  -- Slice #43: USB OTG (MSC) Safe-Return Guard!
+  -- While USB Mass Storage holds raw SD block I/O, SDFS is intentionally unmounted.
+  -- If a phone/PC is actively mounted (configured), refuse cleanly so host FAT is never corrupted;
+  -- if the OTG cable was already unplugged, automatically reclaim SD to CDC and shoot seamlessly!
+  if cam.usb_mode and cam.usb_mode() == 'msc' then
+    local us = cam.usb_stats and cam.usb_stats() or nil
+    if us and us.configured then
+      return false, nil, 0, 0, 0, 'USB OTG active - eject host or PLAY->G first', fmt_idx, nil
+    end
+    cam.usb_mode('cdc')
+  end
   local sdi = cam.sd_info()
   if not sdi or not sdi.mounted then
     return false, nil, 0, 0, 0, 'No SD card inserted', fmt_idx, nil
@@ -43,10 +54,14 @@ function capture_single_frame(cap_ev)
   local iso_step = iso_auto and 2 or (iso_i - 1)
   local bias_ev = m42_cfg.ev_bias(lens)
   local eff_ev = math.max(-9, math.min(9, (cap_ev or 0) + bias_ev))
+  local ae_live = cam.ae_info and cam.ae_info() or nil
+  local live_tv = (ae_live and m42_cfg and m42_cfg.format_apex_tv) and m42_cfg.format_apex_tv(ae_live.tvd) or nil
   local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
-  local tv_str = tv_table[tv_i]
-  local exp_den = tonumber(string.match(tv_str, '1/(%d+)')) or 250
+  local tv_str = live_tv or tv_table[tv_i]
+  local exp_num, exp_den = 1, tonumber(string.match(tv_str, '1/(%d+)')) or 250
+  local whole_sec = tonumber(string.match(tv_str, '^(%d+)"$'))
+  if whole_sec and whole_sec > 0 then exp_num, exp_den = whole_sec, 1 end
 
   local raw_idx  = cam.setting_get(0x5b) or 1 -- 0=PEF, 1=DNG
   local sz_idx   = cam.setting_get(0x52) or 0
@@ -70,7 +85,7 @@ function capture_single_frame(cap_ev)
 
   local lens_tag = string.sub(lens.name .. ((desq_idx > 0 and adpt.short ~= '') and (' + ' .. adpt.short) or ''), 1, 43)
   local meta = {
-    w = out_w, h = out_h, iso = iso_val, exp_num = 1, exp_den = exp_den,
+    w = out_w, h = out_h, iso = iso_val, exp_num = exp_num, exp_den = exp_den,
     fnum_x10 = f_num_x10, focal_mm = focal_mm, desc = desc, ext = raw_ext,
     desq_idx = desq_idx, lens = lens_tag,
   }

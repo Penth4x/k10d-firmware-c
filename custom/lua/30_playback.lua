@@ -314,7 +314,7 @@ local function draw_photo_view()
       { 'Captured',    (ex.datetime and ex.datetime ~= '') and ex.datetime or '(no timestamp)' },
       { 'Dimensions',  string.format('%d x %d px  (%d bytes)', ex.width or 0, ex.height or 0, photo_bytes or 0) },
       { 'Exposure',    string.format('%s  %s  ISO%d  %dmm',
-                         ((ex.exp_num or 0) > 0 and (ex.exp_den or 0) > 0) and (tostring(ex.exp_num) .. '/' .. tostring(ex.exp_den) .. 's') or '-',
+                         ((ex.exp_num or 0) > 0 and (ex.exp_den or 0) > 0) and ((ex.exp_den == 1) and (tostring(ex.exp_num) .. '"') or (tostring(ex.exp_num) .. '/' .. tostring(ex.exp_den) .. 's')) or '-',
                          ((ex.fnum_num or 0) > 0 and (ex.fnum_den or 0) > 0) and (function() local f10=(ex.fnum_num*10+(ex.fnum_den//2))//ex.fnum_den; return string.format('F%d.%d', f10//10, f10%10) end)() or '-',
                          ex.iso or 0,
                          ((ex.focal_num or 0) > 0 and (ex.focal_den or 0) > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 0) },
@@ -793,8 +793,19 @@ local function draw_thumb_grid()
   chrome.body(T.play)
   chrome.scrollbar(page, total_pages, T.play)
 
+  local is_msc = (cam.usb_mode and cam.usb_mode() == 'msc') and true or false
   if total == 0 then
-    ui.label('No photos on SD card yet (press Shutter to capture).', 34, 114, T.value, 16)
+    if is_msc then
+      ui.box(28, 108, 584, 212, T.card, T.warn, 8, 2)
+      ui.box(44, 126, 6, 40, T.warn, T.warn, 2, 0)
+      ui.label('USB OTG (MASS STORAGE) ACTIVE', 62, 134, T.warn, 20)
+      ui.label('Your SD card is currently handed to the connected phone / PC.', 44, 186, T.text, 16)
+      ui.label('Eject or unplug when finished copying photos, then press:', 44, 216, T.muted, 16)
+      ui.box(44, 254, 552, 46, T.surface, T.ok, 6, 2)
+      ui.label('GREEN: Return SD Card to Camera  (Exit USB OTG)', 68, 268, T.ok, 16)
+    else
+      ui.label('No photos on SD card yet (press Shutter to capture).', 34, 114, T.value, 16)
+    end
   else
     for slot = 1, 4 do
       local idx = first_i + slot - 1
@@ -831,6 +842,8 @@ local function draw_thumb_grid()
   end
   if photo_dev_msg and photo_dev_msg ~= '' then
     chrome.footer(string.sub(photo_dev_msg, 1, 66))
+  elseif total == 0 and is_msc then
+    chrome.footer('GREEN: Return SD to Camera (Exit OTG)  |  MENU: Back  |  INFO: HUD')
   else
     chrome.footer('Dial:View/Dirs | 4-Way:Tile | OK:Open | G:2x2 Sheet | DEL:Del')
   end

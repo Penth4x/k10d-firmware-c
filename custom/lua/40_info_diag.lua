@@ -23,6 +23,7 @@ local function format_apex_tv(tvd)
     return tostring(sec) .. '"'
   end
 end
+m42_cfg.format_apex_tv = format_apex_tv
 
 local ae_locked = false
 
@@ -63,19 +64,25 @@ local function draw_info()
   local mf_txt = af_locked and 'AF LOCK [OK]' or ('AF: ' .. (tel.af_point or 'Center'))
   local drv_txt = fn_items.up.vals[drv_i] or 'Single'
 
+  local is_msc = (cam.usb_mode and cam.usb_mode() == 'msc') and true or false
   local sdi = cam.sd_info()
   local adpt = m42_cfg.adapter()
   local adpt_s = (adpt.short ~= '') and ('+' .. adpt.short) or ''
   local lens_short = (((hs.lens_id or 0) == 0) and (string.match(lens.name, '^([^%s]+%s+[^%s]+)') or lens.fl) or string.format('K#%02X', hs.lens_id or 0)) .. adpt_s
-  local sd_brief = (sdi.total_kb > 0) and (fmt_kb(sdi.free_kb) .. (sdi.write_protected and ' LOCK' or '')) or 'No SD'
+  local sd_brief = is_msc and 'USB OTG' or ((sdi.total_kb > 0) and (fmt_kb(sdi.free_kb) .. (sdi.write_protected and ' LOCK' or '')) or 'No SD')
   local shot_noun = (#shot_lines == 1) and ' shot' or ' shots'
   local ri = cam.raw_ring_info and cam.raw_ring_info() or nil
   local ram_tag = (ri and (ri.count or 0) > 0) and string.format(' | RAM %d/%d', ri.count, ri.capacity or 6) or ''
-  local hw_summary = string.sub(lens_short .. ' | SD ' .. sd_brief .. ' | ' .. tostring(#shot_lines) .. shot_noun .. ram_tag, 1, 52)
+  local hw_summary = is_msc
+    and 'USB OTG [MSC] active - SD on host (PLAY -> GREEN)'
+    or string.sub(lens_short .. ' | SD ' .. sd_brief .. ' | ' .. tostring(#shot_lines) .. shot_noun .. ram_tag, 1, 52)
   local has_toast = (last_shot_msg ~= '')
   local shot_txt = has_toast and string.sub(last_shot_msg, 1, 48) or hw_summary
-  local shot_col = has_toast and T.ok or T.info
+  local shot_col = has_toast and T.ok or (is_msc and T.warn or T.info)
 
+  local us = cam.usb_stats()
+  local usb_tag = (us.mode == 'off') and 'OFF' or ((us.mode == 'msc') and (us.configured and 'OTG OK' or 'OTG MSC') or (string.upper(us.mode) .. (us.configured and ' OK' or '')))
+  local usb_col = (us.mode == 'msc') and T.warn or (us.configured and T.ok or T.muted)
   if built_screen == 'info' and info_ui then
     if info_ui.mf ~= af_locked then
       ui.set_box(info_ui.exp_box, T.surface, af_locked and T.ok or T.border_hi, 2)
@@ -90,8 +97,14 @@ local function draw_info()
     if info_ui.bar_v ~= bar_v then ui.set_bar(info_ui.ev_bar, bar_v); info_ui.bar_v = bar_v end
     if info_ui.mf_txt ~= mf_txt then ui.set_text(info_ui.mf_lbl, mf_txt); info_ui.mf_txt = mf_txt end
     if info_ui.drv ~= drv_txt then ui.set_text(info_ui.drv_lbl, string.sub(drv_txt, 1, 11)); info_ui.drv = drv_txt end
+    if info_ui.usb ~= usb_tag then
+      ui.set_text(info_ui.usb_lbl, usb_tag)
+      ui.set_color(info_ui.usb_lbl, usb_col)
+      info_ui.usb = usb_tag
+    end
     if info_ui.shot ~= shot_txt then
-      ui.set_box(info_ui.shot_box, T.surface, has_toast and T.ok or T.border, has_toast and 2 or 1)
+      local sb_bd = has_toast and T.ok or (is_msc and T.warn or T.border)
+      ui.set_box(info_ui.shot_box, T.surface, sb_bd, (has_toast or is_msc) and 2 or 1)
       ui.set_text(info_ui.shot_lbl, shot_txt)
       ui.set_color(info_ui.shot_lbl, shot_col)
       info_ui.shot = shot_txt
@@ -143,8 +156,6 @@ local function draw_info()
   local px = string.match(tabs[1].items[3].vals[get_item_idx(tabs[1].items[3])], '^(%S+)') or '10M'
   local fl_txt = fn_items.down.vals[fl_i] or 'Off'
   local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
-  local us = cam.usb_stats()
-  local usb_tag = (us.mode == 'off') and 'OFF' or (string.upper(us.mode) .. (us.configured and ' OK' or ''))
   local ff_short = (ff == 'RAW+JPEG') and 'RAW+J' or ff
   local asp_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
   local asp_short = ({ '', '4:3', '4:5', '1:1', '16:9', '65:24' })[asp_i] or ''
@@ -165,9 +176,9 @@ local function draw_info()
     { lbl = 'FLASH',  val = fl_txt,                col = T.text },
     { lbl = 'SR',     val = (sr_on and 'ON ' or 'OFF ') .. lens.fl, col = sr_on and T.ok or T.muted },
     { lbl = 'RECIPE', val = rec_val,               col = T.pro },
-    { lbl = 'USB',    val = usb_tag,               col = us.configured and T.ok or T.muted },
+    { lbl = 'USB',    val = usb_tag,               col = usb_col, is_usb = true },
   }
-  local drv_l = nil
+  local drv_l, usb_l = nil, nil
   for idx, tl in ipairs(tiles) do
     local col_i = (idx - 1) % 3
     local row_i = (idx - 1) // 3
@@ -180,10 +191,11 @@ local function draw_info()
     local vy = (vsz == 24) and (ty + 36) or (ty + 38)
     local vl = ui.label(vstr, tx + 12, vy, tl.col, vsz)
     if tl.is_drv then drv_l = vl end
+    if tl.is_usb then usb_l = vl end
   end
 
   -- Clean Single-Line Hardware Telemetry / Capture Toast Strip (20px)
-  local shot_bx = ui.box(12, 382, 616, 42, T.surface, has_toast and T.ok or T.border, 6, has_toast and 2 or 1)
+  local shot_bx = ui.box(12, 382, 616, 42, T.surface, has_toast and T.ok or (is_msc and T.warn or T.border), 6, (has_toast or is_msc) and 2 or 1)
   local shot_l = ui.label(shot_txt, 24, 392, shot_col, 20)
 
   local se = keymap_short('shoot_erase')
@@ -193,9 +205,9 @@ local function draw_info()
   info_ui = {
     exp_box = exp_bx, mf_box = mf_bx, shot_box = shot_bx,
     tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
-    ev_bar = ev_b, mf_lbl = mf_l, drv_lbl = drv_l, shot_lbl = shot_l,
+    ev_bar = ev_b, mf_lbl = mf_l, drv_lbl = drv_l, usb_lbl = usb_l, shot_lbl = shot_l,
     mf = af_locked, tv = tv_txt, f = f_txt, iso = iso_txt, ev = ev_txt,
-    bar_v = bar_v, mf_txt = mf_txt, drv = drv_txt, shot = shot_txt,
+    bar_v = bar_v, mf_txt = mf_txt, drv = drv_txt, usb = usb_tag, shot = shot_txt,
   }
   built_screen = 'info'
   ui.render()

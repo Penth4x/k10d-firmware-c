@@ -242,7 +242,13 @@ function on_input(ev)
     if ev.raw then rdev.batch.open(); screen = 'batch_dev'; on_draw(); return end
     if ev.green and cam.usb_mode then
       local cur_m = cam.usb_mode()
-      cam.usb_mode((cur_m == 'msc') and 'cdc' or 'msc')
+      local nxt_m = (cur_m == 'msc') and 'cdc' or 'msc'
+      cam.usb_mode(nxt_m)
+      pz.thumb_page = -1
+      load_shot_log()
+      if nxt_m == 'cdc' and #shot_lines > 0 then
+        photo_dev_msg = 'USB OTG closed - SD card returned to camera'
+      end
       on_draw(); return
     end
     if ev.right then pz.pal_sel = (pz.pal_sel % 6) + 1; on_draw(); return end
@@ -456,12 +462,21 @@ function on_input(ev)
     if ev.rear_dial and ev.rear_dial < 0 then load_dcim_dirs(); screen = 'dcim_dirs'; on_draw(); return end
     if ev.rear_dial and ev.rear_dial > 0 and #shot_lines > 0 then if open_shot_photo(shot_sel) then on_draw(); return end end
     if ev.fn   and #shot_lines > 0 then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
-    if ev.green and #shot_lines > 0 then
-      local page = ((shot_sel - 1) // 4) + 1
-      local first_i = (page - 1) * 4 + 1
-      pz.make_contact_sheet(first_i)
-      pz.thumb_page = -1
-      on_draw(); return
+    if ev.green then
+      if cam.usb_mode and cam.usb_mode() == 'msc' then
+        cam.usb_mode('cdc')
+        pz.thumb_page = -1
+        load_shot_log()
+        photo_dev_msg = 'USB OTG closed - SD card returned to camera'
+        on_draw(); return
+      end
+      if #shot_lines > 0 then
+        local page = ((shot_sel - 1) // 4) + 1
+        local first_i = (page - 1) * 4 + 1
+        pz.make_contact_sheet(first_i)
+        pz.thumb_page = -1
+        on_draw(); return
+      end
     end
     if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
     if ev.right and shot_sel < #shot_lines then shot_sel = shot_sel + 1; photo_dev_msg = ''; on_draw(); return end
