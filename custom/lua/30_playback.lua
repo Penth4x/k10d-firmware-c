@@ -812,7 +812,7 @@ end
 local rdev = {
   row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1,
   ev = 0, contrast = 5, shadows = 3, highlights = 4, black_pt = 0,
-  vibrance = 5, clarity = 2, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1,
+  vibrance = 5, clarity = 2, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1,
   preview_only = false, raw_loaded = false, src_is_ram = false,
   src_name = '', src_path = '', src_meta = nil, scene = nil, hist = nil, msg = '',
   split_presets = {
@@ -822,8 +822,16 @@ local rdev = {
     { name = 'Cool Cinema', sh = -5, hi = -2 },
     { name = 'Sepia Glow',  sh =  6, hi =  7 },
   },
-  grain_presets = { { 'Off', 0 }, { 'Fine', 14 }, { 'Medium', 28 }, { 'Heavy', 46 } },
-  vig_presets   = { { 'Off', 0 }, { 'Subtle', 48 }, { 'Medium', 88 }, { 'Strong', 136 } },
+  grain_presets  = { { 'Off', 0 }, { 'Fine', 14 }, { 'Medium', 28 }, { 'Heavy', 46 } },
+  vig_presets    = { { 'Off', 0 }, { 'Subtle', 48 }, { 'Medium', 88 }, { 'Strong', 136 } },
+  aspect_presets = {
+    { name = '3:2 Full',     w = 3872, h = 2592 },
+    { name = '4:3 Medium',   w = 3456, h = 2592 },
+    { name = '4:5 Portrait', w = 2080, h = 2592 },
+    { name = '1:1 Square',   w = 2592, h = 2592 },
+    { name = '16:9 Cinema',  w = 3872, h = 2176 },
+    { name = '65:24 XPan',   w = 3872, h = 1424 },
+  },
   dct_names = { 'Off', 'Crisp Micro+', 'Fine NR', 'Pushed HP5 NR' },
 }
 
@@ -884,6 +892,9 @@ function rdev.preview()
   if rdev.split_cmp and cam.lab_split_before then
     cam.lab_split_before(320)
   end
+  if (rdev.aspect_i or 1) > 1 and cam.lab_aspect_mask then
+    cam.lab_aspect_mask(rdev.aspect_i - 1)
+  end
 end
 
 function rdev.auto()
@@ -913,6 +924,7 @@ function rdev.open(entry)
   rdev.grain_i = 1
   rdev.vig_i = 1
   rdev.date_on = false
+  rdev.aspect_i = 1
   rdev.preview_only = false
   rdev.split_cmp = false
   rdev.raw_loaded = false
@@ -980,6 +992,12 @@ local function run_raw_develop()
   end
   local ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm })
   if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'B2Y ERR: ' .. tostring(err); return false end
+  local ap = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
+  if (rdev.aspect_i or 1) > 1 and cam.prime_crop then
+    local cok, cw, ch, cerr = cam.prime_crop(ap.w, ap.h)
+    if not cok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'Crop ERR: ' .. tostring(cerr); return false end
+    out_w, out_h = cw, ch
+  end
   if use_k10 and cam.k10f_run_post then
     cam.k10f_run_post(recipes.rtc_ymd())
   elseif rdev.dct_i > 1 and cam.lab_run_dct then
@@ -991,7 +1009,7 @@ local function run_raw_develop()
   if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_capture then
     cam.k10f_apply_fx_capture(g_amt, v_amt, d_ymd)
   end
-  if desq_idx > 0 then
+  if desq_idx > 0 and (rdev.aspect_i or 1) == 1 then
     ok, _, err = cam.prime_desqueeze(desq_idx)
     if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'Desq ERR: ' .. tostring(err); return false end
   end
@@ -1222,7 +1240,9 @@ function rdev.batch.run()
 end
 
 local function draw_raw_dev()
-  local src_tag = rdev.src_is_ram and ('[RAM] ' .. rdev.src_name) or rdev.src_name
+  local ap_cur = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
+  local ap_tag = ((rdev.aspect_i or 1) > 1) and (' [' .. ap_cur.name .. ']') or ''
+  local src_tag = (rdev.src_is_ram and ('[RAM] ' .. rdev.src_name) or rdev.src_name) .. ap_tag
   if rdev.preview_only and rdev.raw_loaded then
     -- Clean fullscreen live Layer A preview with compact HUD + histogram
     ui.clear()
@@ -1294,7 +1314,8 @@ local function draw_raw_dev()
     { lbl = 'Radial Vignette', val = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[1] },
     { lbl = '90s Quartz Date', val = rdev.date_on and "ON ('YY MM DD)" or 'Off' },
     { lbl = '0x400A DCT',      val = rdev.dct_names[rdev.dct_i] or 'Off' },
-    { lbl = 'Export Size',     val = (sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***') },
+    { lbl = 'Aspect Crop',     val = (rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]).name },
+    { lbl = 'Export Size',     val = ((rdev.aspect_i or 1) > 1) and string.format('%dx%d %s', (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).w, (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).h, q_names[rdev.q_i] or '***') or ((sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***')) },
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
     { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
   }
@@ -1312,7 +1333,7 @@ local function draw_raw_dev()
     local r = rows[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
-    local is_act = (idx >= 16)
+    local is_act = (idx >= 17)
     ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
     ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
     local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val

@@ -1138,3 +1138,46 @@ int k10d_lab_split_before_left(int split_x) {
     }
     return 1;
 }
+
+/* Slice #29: Aspect-Ratio Crop Preview Mask on 640x480 Layer A (3:2 / 4:3 / 4:5 / 1:1 / 16:9 / 65:24 XPan) */
+int k10d_lab_aspect_mask_layer_a(uint8_t aspect_idx) {
+    if (aspect_idx == 0U || aspect_idx > 5U) return 1;
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    if (!dst_y) return 0;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    /* Active crop box on 640x480 matching 3872x2592 sensor geometry */
+    static const uint16_t k_box[6][4] = {
+        {   0,   0, 640, 480 }, /* 0: 3:2 Full     (3872x2592) */
+        {  34,   0, 606, 480 }, /* 1: 4:3 Medium   (3456x2592) */
+        { 148,   0, 492, 480 }, /* 2: 4:5 Portrait (2080x2592) */
+        { 106,   0, 534, 480 }, /* 3: 1:1 Square   (2592x2592) */
+        {   0,  38, 640, 442 }, /* 4: 16:9 Cinema  (3872x2176) */
+        {   0, 108, 640, 372 }, /* 5: 65:24 XPan   (3872x1424) */
+    };
+    int x0 = k_box[aspect_idx][0], y0 = k_box[aspect_idx][1];
+    int x1 = k_box[aspect_idx][2], y1 = k_box[aspect_idx][3];
+
+    for (int y = 0; y < 480; y++) {
+        uint8_t *py = dst_y + (size_t)y * 640U;
+        uint8_t *pcb = dst_cb + (size_t)(y >> 1) * 320U;
+        uint8_t *pcr = dst_cr + (size_t)(y >> 1) * 320U;
+        int out_y = (y < y0 || y >= y1);
+        int bdr_y = (y0 > 0 && (y == y0 || y == y0 + 1 || y == y1 - 1 || y == y1 - 2));
+        for (int x = 0; x < 640; x++) {
+            int out_x = (x < x0 || x >= x1);
+            if (out_y || out_x) {
+                py[x] = (uint8_t)(py[x] >> 2);
+            } else {
+                int bdr_x = (x0 > 0 && (x == x0 || x == x0 + 1 || x == x1 - 1 || x == x1 - 2));
+                if (bdr_y || bdr_x) {
+                    py[x] = 216U;
+                    pcb[x >> 1] = 60U;
+                    pcr[x >> 1] = 160U;
+                }
+            }
+        }
+    }
+    return 1;
+}

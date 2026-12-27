@@ -865,7 +865,7 @@ function on_input(ev)
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
     if ev.raw  then rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
     if ev.green then rdev.auto(); on_draw(); return end
-    local max_r = rdev.src_is_ram and 18 or 17
+    local max_r = rdev.src_is_ram and 19 or 18
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
@@ -885,7 +885,8 @@ function on_input(ev)
       elseif rdev.row == 12 then rdev.vig_i = ((rdev.vig_i - 1 + d) % #rdev.vig_presets) + 1
       elseif rdev.row == 13 then rdev.date_on = not rdev.date_on
       elseif rdev.row == 14 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1; dirty_prev = false
-      elseif rdev.row == 15 then
+      elseif rdev.row == 15 then rdev.aspect_i = ((rdev.aspect_i - 1 + d) % #rdev.aspect_presets) + 1
+      elseif rdev.row == 16 then
         if ev.front_dial and ev.front_dial ~= 0 then rdev.q_i = ((rdev.q_i - 1 + d) % 3) + 1
         else rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1 end
         dirty_prev = false
@@ -897,8 +898,8 @@ function on_input(ev)
       on_draw(); return
     end
     if ev.ok then
-      if rdev.row == 17 then rdev.save_k10()
-      elseif rdev.row == 18 and rdev.src_is_ram then rdev.save_ram_dng()
+      if rdev.row == 18 then rdev.save_k10()
+      elseif rdev.row == 19 and rdev.src_is_ram then rdev.save_ram_dng()
       else run_raw_develop() end
       on_draw(); return
     end

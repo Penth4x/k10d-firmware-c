@@ -954,6 +954,8 @@ int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
     k10d_exif_parse(jpg, jpg_len, &probe);
     int is_wide = (probe.width > 0U && probe.height > 0U &&
                    (uint32_t)probe.width * 10U > (uint32_t)probe.height * 17U);
+    int is_narrow = (probe.width > 0U && probe.height > 0U &&
+                     (uint32_t)probe.width * 10U < (uint32_t)probe.height * 12U);
     if (is_wide) {
         if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_PLAY_ORIG_BUF, info_out)) return 0;
         int dh = (int)(((uint32_t)640U * probe.height + (probe.width >> 1)) / probe.width) & ~1;
@@ -962,6 +964,14 @@ int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
         int y0 = ((480 - dh) >> 1) & ~1;
         k10d_layer_a_clear_dark();
         layer_a_blit_from_orig_rect(0, y0, 640, dh);
+    } else if (is_narrow) {
+        if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_PLAY_ORIG_BUF, info_out)) return 0;
+        int dw = (int)(((uint32_t)480U * probe.width + (probe.height >> 1)) / probe.height) & ~1;
+        if (dw < 160) dw = 160;
+        if (dw > 640) dw = 640;
+        int x0 = ((640 - dw) >> 1) & ~1;
+        k10d_layer_a_clear_dark();
+        layer_a_blit_from_orig_rect(x0, 0, dw, 480);
     } else {
         if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_LAYER_A_BASE, info_out)) return 0;
     }
@@ -1120,6 +1130,7 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
     return 1;
 }
 
+static uint16_t g_b2y_active_w; /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 3872U */
 static uint16_t g_b2y_active_h; /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 2592U */
 static uint8_t  g_b2y_hw_inited;
 static uint16_t g_awb_r_override;
@@ -1303,9 +1314,51 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
         if (err_out) *err_out = "PRIME B2Y develop timeout";
         return 0;
     }
+    g_b2y_active_w = b2y_w;
     g_b2y_active_h = b2y_h;
     if (w_out) *w_out = b2y_w;
     if (h_out) *h_out = b2y_h;
+    return 1;
+}
+
+/* Slice #29: In-place centered aspect-ratio crop of planar 4:2:2 YCbCr capture buffers
+ * (zero extra RAM! Forward memmove is strictly safe since dst_off <= src_off for all rows). */
+int k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
+                          uint16_t *w_out, uint16_t *h_out, const char **err_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (err_out) *err_out = "Pool 1 media buffer alloc failed";
+        return 0;
+    }
+    uint16_t cur_w = (g_b2y_active_w >= 640U && g_b2y_active_w <= 3872U) ? g_b2y_active_w : 3872U;
+    uint16_t cur_h = (g_b2y_active_h >= 240U && g_b2y_active_h <= 2592U) ? g_b2y_active_h : 2592U;
+    uint16_t cw = (uint16_t)(crop_w & ~15U);
+    uint16_t ch = (uint16_t)(crop_h & ~15U);
+    if (cw < 640U) cw = 640U;
+    if (ch < 240U) ch = 240U;
+    if (cw > cur_w) cw = cur_w;
+    if (ch > cur_h) ch = cur_h;
+    if (cw == cur_w && ch == cur_h) {
+        if (w_out) *w_out = cur_w;
+        if (h_out) *h_out = cur_h;
+        return 1;
+    }
+    uint32_t x0  = ((uint32_t)(cur_w - cw) >> 1) & ~1U; /* even for 4:2:2 chroma alignment */
+    uint32_t y0  = ((uint32_t)(cur_h - ch) >> 1);
+    uint32_t cx0 = x0 >> 1;
+    uint32_t scw = cur_w >> 1;
+    uint32_t dcw = cw >> 1;
+    uint8_t *py  = (uint8_t *)(uintptr_t)K10D_CAP_Y_BUF;
+    uint8_t *pcb = (uint8_t *)(uintptr_t)K10D_CAP_CB_BUF;
+    uint8_t *pcr = (uint8_t *)(uintptr_t)K10D_CAP_CR_BUF;
+    for (uint32_t r = 0U; r < (uint32_t)ch; r++) {
+        memmove(py  + r * (uint32_t)cw,  py  + (y0 + r) * (uint32_t)cur_w + x0,  cw);
+        memmove(pcb + r * dcw,           pcb + (y0 + r) * scw             + cx0, dcw);
+        memmove(pcr + r * dcw,           pcr + (y0 + r) * scw             + cx0, dcw);
+    }
+    g_b2y_active_w = cw;
+    g_b2y_active_h = ch;
+    if (w_out) *w_out = cw;
+    if (h_out) *h_out = ch;
     return 1;
 }
 
@@ -1442,7 +1495,7 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     uint8_t sv_jpg = mmio_rd8(K10D_ICR_JPEG);
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
 
-    const uint16_t b2y_w = 3872U;
+    const uint16_t b2y_w = (g_b2y_active_w >= 640U && g_b2y_active_w <= 3872U) ? g_b2y_active_w : 3872U;
     const uint16_t b2y_h = (g_b2y_active_h >= 240U && g_b2y_active_h <= 2592U) ? g_b2y_active_h : 2592U;
     uint16_t ew = (out_w >= 640U && out_w <= b2y_w) ? out_w : b2y_w;
     uint16_t eh = (out_h >= 240U && out_h <= b2y_h) ? out_h : b2y_h;
@@ -1577,7 +1630,7 @@ int k10d_prime_get_ycbcr_planes(uint8_t **y_out, uint8_t **cb_out, uint8_t **cr_
     if (y_out)  *y_out  = (uint8_t *)(uintptr_t)K10D_CAP_Y_BUF;
     if (cb_out) *cb_out = (uint8_t *)(uintptr_t)K10D_CAP_CB_BUF;
     if (cr_out) *cr_out = (uint8_t *)(uintptr_t)K10D_CAP_CR_BUF;
-    if (w_out)  *w_out  = 3872U;
+    if (w_out)  *w_out  = (g_b2y_active_w >= 640U && g_b2y_active_w <= 3872U) ? g_b2y_active_w : 3872U;
     if (h_out)  *h_out  = (g_b2y_active_h >= 240U && g_b2y_active_h <= 2592U) ? g_b2y_active_h : 2592U;
     return 1;
 }
