@@ -243,10 +243,17 @@ static uint32_t ccd_prepare_seq_ctx(void) {
     memset(g_cap_seq_ctx, 0, sizeof(g_cap_seq_ctx));
     memset(g_cap_telem, 0, sizeof(g_cap_telem));
 
-    /* Stock CaptureSequenceCtrl seq_ctx layout (verified from capture_sequence_ctrl.c & capture_seq_ops.c):
+    /* Stock CaptureSequenceCtrl seq_ctx layout (verified from capture_sequence_ctrl.c,
+     * capture_seq_ops.c, and live stock 1.31 FRN_CAP_LOG capture trace):
      *   +0x00: Field-0/1 2-field CCD DMA base address (16-byte aligned SDRAM 0x8xxxxxxx)
      *   +0x04: Secondary CCD DMA base address
-     *   +0x18..+0x24: 4 AFE/exposure gain words (0x4000 -> tier 0 nominal gain)
+     *   +0x08: CCD DMA ch0..3 ring/guard base 0 (0x4000c268..c568; MUST be g_ccd_buf_raw, NOT 0!)
+     *   +0x0c: CCD DMA ch0..3 ring/guard base 1 (0x4000c26c..c56c; MUST be g_ccd_buf_raw, NOT 0!)
+     *   +0x10: u16 exposure/OB threshold (0x0055 = standard single-frame readout)
+     *   +0x18..+0x24: 4 AFE/exposure gain words (0x4000 -> tier 0 nominal +6dB ISO 200 gain)
+     *   +0x28..+0x34: 4 CCD front-end digital gain words (0x2000 >> 5 = 0x0100 = 1.0x unity gain
+     *                 written to 0x400040d4..da & 0x400080d4..da; 0 multiplies all pixels by 0!)
+     *   +0x38..+0x3e: 4 u16 OB pedestal offsets (0)
      *   +0x4c..+0x58: 4 OB clamp offsets (0)
      *   +0x5d: cancel flag = 0
      *   +0x5e: multi/dark flag = 0 (standard single-frame readout)
@@ -255,10 +262,17 @@ static uint32_t ccd_prepare_seq_ctx(void) {
     uint32_t *w = (uint32_t *)(void *)g_cap_seq_ctx;
     w[0x00U >> 2] = g_ccd_buf_raw;
     w[0x04U >> 2] = g_ccd_buf_raw;
+    w[0x08U >> 2] = g_ccd_buf_raw;
+    w[0x0cU >> 2] = g_ccd_buf_raw;
+    *(uint16_t *)(void *)(g_cap_seq_ctx + 0x10U) = 0x0055U;
     w[0x18U >> 2] = 0x00004000U;
     w[0x1cU >> 2] = 0x00004000U;
     w[0x20U >> 2] = 0x00004000U;
     w[0x24U >> 2] = 0x00004000U;
+    w[0x28U >> 2] = 0x00002000U;
+    w[0x2cU >> 2] = 0x00002000U;
+    w[0x30U >> 2] = 0x00002000U;
+    w[0x34U >> 2] = 0x00002000U;
     w[0xf4U >> 2] = (uint32_t)(uintptr_t)g_cap_telem;
     return (uint32_t)(uintptr_t)g_cap_seq_ctx;
 }

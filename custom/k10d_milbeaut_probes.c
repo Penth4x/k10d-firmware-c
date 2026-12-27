@@ -28,14 +28,14 @@ static inline void wr8(uint32_t a, uint8_t v)   { *(volatile uint8_t *)(uintptr_
 static inline void wr16(uint32_t a, uint16_t v) { *(volatile uint16_t *)(uintptr_t)a = v; }
 static inline void wr32(uint32_t a, uint32_t v) { *(volatile uint32_t *)(uintptr_t)a = v; }
 
-/* Persistent 8 KiB 256-byte-aligned scratch buffer in Pool 0 (.bss pointer in SDRAM) */
+/* Persistent 16 KiB 256-byte-aligned scratch buffer in Pool 0 (.bss pointer in SDRAM) */
 static uint32_t g_probe_scratch_va;
 
 static uint32_t ensure_probe_scratch(void) {
     if (g_probe_scratch_va != 0U) return g_probe_scratch_va;
     void *hp = get_system_heap();
     if (!hp) return 0U;
-    uint32_t blk = mempool_get_block(hp, (void *)(uintptr_t)(8192U + 256U), 0);
+    uint32_t blk = mempool_get_block(hp, (void *)(uintptr_t)(16384U + 256U), 0);
     if (blk < 0x80100000U || blk > 0x8f000000U) return 0U;
     g_probe_scratch_va = (blk + 255U) & ~255U;
     return g_probe_scratch_va;
@@ -67,7 +67,8 @@ static void dct_build_tile(uint8_t dst[256]) {
     }
 }
 
-static int dct_run_pass(uint32_t src_va, uint32_t dst_va, uint16_t mode_bits, uint8_t bank,
+static int dct_run_pass(uint32_t src_va, uint16_t src_stride, uint32_t dst_va, uint16_t dst_stride,
+                        uint16_t mode_bits, uint8_t bank,
                         const uint16_t lut_a[64], const uint16_t lut_b[17], const uint16_t lut_c[64],
                         uint32_t *polls_out, uint16_t *st_out, uint16_t *run_out,
                         uint16_t rb_out[4]) {
@@ -75,11 +76,11 @@ static int dct_run_pass(uint32_t src_va, uint32_t dst_va, uint16_t mode_bits, ui
     wr16(0x400a0030U, 0x0000U);
     wr16(0x400a0032U, 0x8000U);
 
-    wr16(0x400a0002U, 16U);
+    wr16(0x400a0002U, src_stride & 0x1ff0U);
     wr16(0x400a0004U, 16U);
     wr16(0x400a0006U, 16U);
     wr32(0x400a0008U, src_va & 0x3ffffff0U);
-    wr16(0x400a0012U, 16U);
+    wr16(0x400a0012U, dst_stride & 0x1ff0U);
     wr32(0x400a0018U, dst_va & 0x3ffffff0U);
     wr16(0x400a0020U, (uint16_t)((mode_bits & 0x8f00U) | (((uint16_t)(bank & 3U)) << 12)));
 
@@ -141,57 +142,85 @@ int k10d_probe_400a(char *out_buf, size_t out_cap) {
     int pos = snprintf(out_buf, out_cap, "=== 0x400A0000 8x8 DCT PROBE (va=0x%08lX) ===\n",
                        (unsigned long)base);
 
-    /* Pass 1: P1_IDENTITY (A=256, B=256, C=0) -> dst +256 */
+    /* Pass 1: P1_IDENTITY (mode 0x8000, A=256, B=256, C=0) -> dst +256 */
     for (int i = 0; i < 64; i++) { la[i] = 256U; lc[i] = 0U; }
     for (int i = 0; i < 17; i++) { lb[i] = 256U; }
-    dct_run_pass(base, base + 256U, 0x8000U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
+    dct_run_pass(base, 16U, base + 256U, 16U, 0x8000U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
     const uint8_t *o1 = buf + 256U;
     pos += snprintf(out_buf + pos, (pos < (int)out_cap) ? out_cap - (size_t)pos : 0U,
-                    "P1_ID:   polls=%lu st=%04X run=%04X rb=(%u,%u,%u,%u) px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
-                    (unsigned long)polls, st, run_after, rb[0], rb[1], rb[2], rb[3],
+                    "P1_ID:   polls=%lu st=%04X rb=(%u,%u,%u,%u) px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
+                    (unsigned long)polls, st, rb[0], rb[1], rb[2], rb[3],
                     o1[0], o1[1], o1[11], o1[12], o1[8 * 16], o1[8 * 16 + 1]);
 
-    /* Pass 2: P2_HALF_AC (A: DC=256, AC=128; B=256; C=0) -> dst +512 */
+    /* Pass 2: P2_HALF_AC (mode 0x8000, A: DC=256, AC=128; B=256; C=0) -> dst +512 */
     for (int i = 0; i < 64; i++) { la[i] = (i == 0) ? 256U : 128U; lc[i] = 0U; }
     for (int i = 0; i < 17; i++) { lb[i] = 256U; }
-    dct_run_pass(base, base + 512U, 0x8000U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
+    dct_run_pass(base, 16U, base + 512U, 16U, 0x8000U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
     const uint8_t *o2 = buf + 512U;
     pos += snprintf(out_buf + pos, (pos < (int)out_cap) ? out_cap - (size_t)pos : 0U,
-                    "P2_HALF: polls=%lu st=%04X run=%04X rb=(%u,%u,%u,%u) px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
-                    (unsigned long)polls, st, run_after, rb[0], rb[1], rb[2], rb[3],
+                    "P2_HALF: polls=%lu st=%04X px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
+                    (unsigned long)polls, st,
                     o2[0], o2[1], o2[11], o2[12], o2[8 * 16], o2[8 * 16 + 1]);
 
-    /* Pass 3: P3_STOCK_ROM (A=256/192, B=[0,256*16], C=0/2/1) -> dst +768 */
+    /* Pass 3: P3_STOCK_ROM (mode 0x8000, A=256/192, B=[0,256*16], C=0/2/1) -> dst +768 */
     for (int i = 0; i < 64; i++) {
         int u = i & 7, v = i >> 3;
         la[i] = (i == 0) ? 256U : 192U;
         lc[i] = (i == 0) ? 0U : ((u + v <= 7) ? 2U : 1U);
     }
     for (int i = 0; i < 17; i++) { lb[i] = (i == 0) ? 0U : 256U; }
-    dct_run_pass(base, base + 768U, 0x8000U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
+    dct_run_pass(base, 16U, base + 768U, 16U, 0x8000U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
     const uint8_t *o3 = buf + 768U;
     pos += snprintf(out_buf + pos, (pos < (int)out_cap) ? out_cap - (size_t)pos : 0U,
-                    "P3_ROM:  polls=%lu st=%04X run=%04X rb=(%u,%u,%u,%u) px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
-                    (unsigned long)polls, st, run_after, rb[0], rb[1], rb[2], rb[3],
+                    "P3_ROM:  polls=%lu st=%04X px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
+                    (unsigned long)polls, st,
                     o3[0], o3[1], o3[11], o3[12], o3[8 * 16], o3[8 * 16 + 1]);
 
-    /* Pass 4: P4_THR32_CORING (A=256, B=[0,0,0,0,128,256..], C=32) -> dst +1024 */
+    /* Pass 4: P4_THR32 (mode 0x8000, A=256, B=[0,0,0,0,128,256..], C=32) -> dst +1024 */
     for (int i = 0; i < 64; i++) { la[i] = 256U; lc[i] = (i == 0) ? 0U : 32U; }
     for (int i = 0; i < 17; i++) { lb[i] = (i < 4) ? 0U : ((i == 4) ? 128U : 256U); }
-    dct_run_pass(base, base + 1024U, 0x8000U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
+    dct_run_pass(base, 16U, base + 1024U, 16U, 0x8000U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
     const uint8_t *o4 = buf + 1024U;
     pos += snprintf(out_buf + pos, (pos < (int)out_cap) ? out_cap - (size_t)pos : 0U,
-                    "P4_THR:  polls=%lu st=%04X run=%04X rb=(%u,%u,%u,%u) px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
-                    (unsigned long)polls, st, run_after, rb[0], rb[1], rb[2], rb[3],
+                    "P4_THR:  polls=%lu st=%04X px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
+                    (unsigned long)polls, st,
                     o4[0], o4[1], o4[11], o4[12], o4[8 * 16], o4[8 * 16 + 1]);
 
-    /* Pass 5: P5_MODE0_BYPASS (mode 0x0800, no LUTs) -> dst +1280 */
-    dct_run_pass(base, base + 1280U, 0x0800U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
+    /* Pass 5: P5_M0_FDCT (case 0: mode 0x0800, raw forward 8x8 2D-DCT, dst_stride=32B!) -> dst +1280 (512B) */
+    dct_run_pass(base, 16U, base + 1280U, 32U, 0x0800U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
     const uint8_t *o5 = buf + 1280U;
     pos += snprintf(out_buf + pos, (pos < (int)out_cap) ? out_cap - (size_t)pos : 0U,
-                    "P5_M0:   polls=%lu st=%04X run=%04X px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
-                    (unsigned long)polls, st, run_after,
-                    o5[0], o5[1], o5[11], o5[12], o5[8 * 16], o5[8 * 16 + 1]);
+                    "P5_FDCT: polls=%lu st=%04X w0=(%02X%02X,%02X%02X) b1=(%02X%02X) b2=(%02X%02X) b3=(%02X%02X)\n",
+                    (unsigned long)polls, st,
+                    o5[0], o5[1], o5[2], o5[3], o5[16], o5[17], o5[256], o5[257], o5[272], o5[273]);
+
+    /* Pass 6: P6_M1_IDCT (case 1: mode 0x0400, standalone inverse 8x8 2D-IDCT from P5_FDCT!) -> dst +1792 (256B) */
+    dct_run_pass(base + 1280U, 32U, base + 1792U, 16U, 0x0400U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
+    const uint8_t *o6 = buf + 1792U;
+    pos += snprintf(out_buf + pos, (pos < (int)out_cap) ? out_cap - (size_t)pos : 0U,
+                    "P6_IDCT: polls=%lu st=%04X px[imp=%u,%u edg=%u,%u chk=%u,%u] (exp 240,128 64,192 64,192)\n",
+                    (unsigned long)polls, st,
+                    o6[0], o6[1], o6[11], o6[12], o6[8 * 16], o6[8 * 16 + 1]);
+
+    /* Pass 7: P7_M4_AB (case 4: mode 0x0100, lut_a+lut_b only, A=128 AC) -> dst +2048 (256B) */
+    for (int i = 0; i < 64; i++) { la[i] = (i == 0) ? 256U : 128U; lc[i] = 0U; }
+    for (int i = 0; i < 17; i++) { lb[i] = 256U; }
+    dct_run_pass(base, 16U, base + 2048U, 16U, 0x0100U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
+    const uint8_t *o7 = buf + 2048U;
+    pos += snprintf(out_buf + pos, (pos < (int)out_cap) ? out_cap - (size_t)pos : 0U,
+                    "P7_M4AB: polls=%lu st=%04X px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
+                    (unsigned long)polls, st,
+                    o7[0], o7[1], o7[11], o7[12], o7[8 * 16], o7[8 * 16 + 1]);
+
+    /* Pass 8: P8_M5_C (case 5: mode 0x0200, lut_c only, C=32 AC) -> dst +2304 (256B) */
+    for (int i = 0; i < 64; i++) { la[i] = 256U; lc[i] = (i == 0) ? 0U : 32U; }
+    for (int i = 0; i < 17; i++) { lb[i] = 256U; }
+    dct_run_pass(base, 16U, base + 2304U, 16U, 0x0200U, 0U, la, lb, lc, &polls, &st, &run_after, rb);
+    const uint8_t *o8 = buf + 2304U;
+    pos += snprintf(out_buf + pos, (pos < (int)out_cap) ? out_cap - (size_t)pos : 0U,
+                    "P8_M5C:  polls=%lu st=%04X px[imp=%u,%u edg=%u,%u chk=%u,%u]\n",
+                    (unsigned long)polls, st,
+                    o8[0], o8[1], o8[11], o8[12], o8[8 * 16], o8[8 * 16 + 1]);
 
     wr8(K10D_ICR_DCT, sv_icr);
 
@@ -221,64 +250,63 @@ static void rescon_load_mat16(uint32_t rc, const uint16_t m[16]) {
     }
 }
 
-static void rescon_program_16x16(uint32_t rc, const uint32_t in_va[4], const uint32_t out_va[4]) {
+static void rescon_program_rect(uint32_t rc, uint16_t w, uint16_t h,
+                                const uint32_t in_va[4], const uint32_t out_va[4],
+                                uint16_t dma_mode, uint16_t core_mode, uint16_t lut_en) {
     /* Stop core & DMA cleanly before programming */
-    wr16(rc + 0x0000U, 0x0000U);
-    wr16(rc + 0x1000U, 0x0000U);
     wr16(rc + 0x1ffcU, 0x0000U);
+    wr16(rc + 0x0010U, 0x0000U);
+    wr16(rc + 0x1000U, 0x0000U);
+    wr16(rc + 0x0000U, 0x0000U);
     wr16(rc + 0x1ffeU, 0x8000U);
     wr16(rc + 0x000eU, 0x0008U);
 
-    /* Exact Stock case 0x16 (4x4 matrix + 4 LUTs) from prime_rescon_sched_program_ch:
-     *   +0x1000 mode = 0x006c (bit0=0), +0x0000 mode = 0x0007 (4x4 matrix) */
-    wr16(rc + 0x1000U, 0x006cU);
-    wr16(rc + 0x0000U, 0x0007U);
-    wr16(rc + 0x1004U, 0x3210U); /* plane_sel: p3=3,p2=2,p1=1,p0=0 */
-
-    /* Strides & dims (out=+0x1030/+0x1034, in=+0x1032/+0x1036) */
-    wr16(rc + 0x1030U, 16U);
-    wr16(rc + 0x1034U, 16U);
-    wr16(rc + 0x1032U, 16U);
-    wr16(rc + 0x1036U, 16U);
+    /* Exact Stock font_expand_plane / prime_rescon_sched_program_ch register sequence
+     * (verified bit-for-bit against live Stock 1.31 FRN_IMG_LOG trace):
+     *   +0x1000 = 0x006c (case 0x16), +0x0000 = 0x0007 (4x4 matrix, bit15=0!)
+     *   +0x1030 = W (dst stride), +0x1034 = 0 (NOT W!)
+     *   +0x1032 = W (src stride), +0x1036 = 0 (NOT W!)
+     *   +0x1004 = 0x0123 (plane_sel p3=0,p2=1,p1=2,p0=3 — NOT 0x3210!) */
+    wr16(rc + 0x1000U, dma_mode);
+    wr16(rc + 0x0000U, core_mode);
+    wr16(rc + 0x1030U, w & 0x7ff0U);
+    wr16(rc + 0x1034U, 0U);
+    wr16(rc + 0x1032U, w & 0x1ff0U);
+    wr16(rc + 0x1036U, 0U);
 
     /* Addresses: addr_lo (+0x1008+8k) = out, addr_hi (+0x100c+8k) = in (16B-aligned 30-bit) */
     for (int k = 0; k < 4; k++) {
-        wr32(rc + 0x1008U + (uint32_t)k * 8U, out_va[k] & 0x3ffffff0U);
-        wr32(rc + 0x100cU + (uint32_t)k * 8U, in_va[k]  & 0x3ffffff0U);
+        wr32(rc + 0x1008U + (uint32_t)k * 8U, out_va[k] ? (out_va[k] & 0x3ffffff0U) : 0U);
+        wr32(rc + 0x100cU + (uint32_t)k * 8U, in_va[k]  ? (in_va[k]  & 0x3ffffff0U) : 0U);
     }
 
-    /* Core geometry: 16x16 1:1 (exact Stock prime_rescon_sched_start_4x4 case 0x16):
-     *   +0x0002/+0x0004 = V/H initial phase (0, 0)
-     *   +0x0006/+0x0008 = out height (16), out width (16)
-     *   +0x000a/+0x000c = V/H resize step in 8.8 fixed-point (0x0100 = 1.0x!)
-     *   +0x0016         = per-channel LUT enable + select (0x4567 = ch0..3 enabled -> LUT0..3)
-     *   +0x0020..+0x0036, +0x0058 = 0 */
     wr16(rc + 0x0002U, 0U);
     wr16(rc + 0x0004U, 0U);
-    wr16(rc + 0x0006U, 16U);
-    wr16(rc + 0x0008U, 16U);
+    wr16(rc + 0x0006U, h);
+    wr16(rc + 0x0008U, w);
     wr16(rc + 0x000aU, 0x0100U);
     wr16(rc + 0x000cU, 0x0100U);
-    wr16(rc + 0x0016U, 0x4567U);
+    wr16(rc + 0x0016U, lut_en);
+    wr16(rc + 0x0028U, 0U);
     wr16(rc + 0x0020U, 0U);
     wr16(rc + 0x0022U, 0U);
     wr16(rc + 0x0024U, 0U);
     wr16(rc + 0x0026U, 0U);
-    wr16(rc + 0x0028U, 0U);
     wr16(rc + 0x0030U, 0U);
     wr16(rc + 0x0032U, 0U);
     wr16(rc + 0x0034U, 0U);
     wr16(rc + 0x0036U, 0U);
     wr16(rc + 0x0058U, 0U);
+    wr16(rc + 0x1004U, 0x0123U);
 }
 
-static void rescon_start(uint32_t rc) {
+static void rescon_start(uint32_t rc, uint16_t extra_core_bits) {
     wr16(rc + 0x1ffeU, 0x8000U);
     wr16(rc + 0x000eU, 0x0008U);
     wr16(rc + 0x1ffcU, 0x8000U);
     wr16(rc + 0x0010U, 0x0008U);
-    wr16(rc + 0x1000U, rd16(rc + 0x1000U) | 0x4000U); /* DMA run bit 14 (prime_isp_sub2820_set_run) */
-    wr16(rc + 0x0000U, (rd16(rc + 0x0000U) & 0x80e7U) | 0x0008U); /* Core start bit 3 (prime_isp_sub28b4_set_ctrl_bit3!) */
+    wr16(rc + 0x1000U, (uint16_t)((rd16(rc + 0x1000U) & 0x007fU) | 0x4000U));
+    wr16(rc + 0x0000U, (uint16_t)((rd16(rc + 0x0000U) & 0x80e7U) | 0x0008U | extra_core_bits));
 }
 
 static int rescon_wait_stop(uint32_t rc, uint32_t *polls_out, uint16_t *st_hi_out, uint16_t *st_lo_out) {
@@ -297,12 +325,12 @@ static int rescon_wait_stop(uint32_t rc, uint32_t *polls_out, uint16_t *st_hi_ou
     }
     if (st_hi_out) *st_hi_out = st_hi;
     if (st_lo_out) *st_lo_out = st_lo;
+    wr16(rc + 0x1ffcU, 0x0000U);
+    wr16(rc + 0x0010U, 0x0000U);
     wr16(rc + 0x1000U, rd16(rc + 0x1000U) & 0x007fU);
     wr16(rc + 0x0000U, rd16(rc + 0x0000U) & 0x00e7U);
     wr16(rc + 0x1ffeU, 0x8000U);
     wr16(rc + 0x000eU, 0x0008U);
-    wr16(rc + 0x1ffcU, 0x0000U);
-    wr16(rc + 0x0010U, 0x0000U);
     if (polls_out) *polls_out = polls;
     return polls > 0U;
 }
@@ -313,22 +341,24 @@ int k10d_probe_rescon(char *out_buf, size_t out_cap) {
         snprintf(out_buf, out_cap, "ERR: Pool 0 scratch alloc failed");
         return 0;
     }
-    /* Use upper 4 KiB of our 8 KiB scratch buffer (+0x1000..+0x1fff) */
+    /* Use upper 12 KiB of 16 KiB scratch (+0x1000..+0x3fff): 4x512B (32x16) per plane set */
     uint32_t s = base + 0x1000U;
-    uint32_t inA[4]  = { s + 0x000U, s + 0x100U, s + 0x200U, s + 0x300U };
-    uint32_t outA[4] = { s + 0x400U, s + 0x500U, s + 0x600U, s + 0x700U };
-    uint32_t outB[4] = { s + 0x800U, s + 0x900U, s + 0xa00U, s + 0xb00U };
+    uint32_t inA[4]  = { s + 0x0000U, s + 0x0200U, s + 0x0400U, s + 0x0600U };
+    uint32_t outA[4] = { s + 0x0800U, s + 0x0a00U, s + 0x0c00U, s + 0x0e00U };
+    uint32_t outB[4] = { s + 0x1000U, s + 0x1200U, s + 0x1400U, s + 0x1600U };
+    uint32_t hidH[4] = { s + 0x1800U, s + 0x1a00U, s + 0x1c00U, s + 0x1e00U };
 
-    memset((void *)(uintptr_t)inA[0], 200, 256U);
-    memset((void *)(uintptr_t)inA[1],  50, 256U);
-    memset((void *)(uintptr_t)inA[2], 100, 256U);
-    memset((void *)(uintptr_t)inA[3], 255, 256U);
+    memset((void *)(uintptr_t)inA[0], 200, 512U);
+    memset((void *)(uintptr_t)inA[1],  50, 512U);
+    memset((void *)(uintptr_t)inA[2], 100, 512U);
+    memset((void *)(uintptr_t)inA[3], 255, 512U);
 
-    uint8_t lut_id[256], lut_half[256], lut_c200[256];
+    uint8_t lut_id[256], lut_half[256], lut_c200[256], lut_sq[256];
     for (int i = 0; i < 256; i++) {
         lut_id[i]   = (uint8_t)i;
         lut_half[i] = (uint8_t)(i >> 1);
         lut_c200[i] = 200U;
+        lut_sq[i]   = (uint8_t)((i * i) / 255); /* nonlinear quadratic spline */
     }
 
     uint8_t sv0 = rd8(K10D_ICR_RC0);
@@ -338,36 +368,39 @@ int k10d_probe_rescon(char *out_buf, size_t out_cap) {
 
     const uint32_t RC0 = 0x40020000U;
     const uint32_t RC1 = 0x400f0000U;
-    uint32_t pA = 0U, pB = 0U, pC0 = 0U, pC1 = 0U;
-    uint16_t hiA = 0U, loA = 0U, hiB = 0U, loB = 0U, hiC0 = 0U, loC0 = 0U, hiC1 = 0U, loC1 = 0U;
+    uint16_t init0 = rd16(RC0 + 0x0000U), init1000 = rd16(RC0 + 0x1000U), init0e = rd16(RC0 + 0x000eU);
+    uint32_t pA = 0U, pB = 0U, pC0 = 0U, pC1 = 0U, pD0 = 0U, pD1 = 0U;
+    uint16_t hiA = 0U, loA = 0U, hiB = 0U, loB = 0U;
+    uint16_t hiC0 = 0U, loC0 = 0U, hiC1 = 0U, loC1 = 0U;
 
-    /* PROBE A: Signedness of 10-bit matrix (row0 = [+1.0, -1.0 (0x300), 0, 0]) -> 150 if signed, 255 if unsigned */
+    /* PROBE A: Signedness of 10-bit matrix (row0 = [+1.0, -1.0 (0x300), 0, 0]) -> 150=signed10b, 255=unsigned */
     static const uint16_t mat_A[16] = {
         0x100U, 0x300U, 0U, 0U,
         0x100U, 0x100U, 0U, 0U,
         0U,     0U,     0x100U, 0U,
         0U,     0U,     0U,     0x100U
     };
-    memset((void *)(uintptr_t)outA[0], 0x55, 1024U);
-    rescon_program_16x16(RC0, inA, outA);
+    memset((void *)(uintptr_t)outA[0], 0x55, 2048U);
+    rescon_program_rect(RC0, 32U, 16U, inA, outA, 0x006cU, 0x0007U, 0x4567U);
     rescon_load_luts(RC0, lut_id, lut_id, lut_id, lut_id);
     rescon_load_mat16(RC0, mat_A);
-    rescon_start(RC0);
+    rescon_start(RC0, 0U);
+    uint16_t rb0 = rd16(RC0 + 0x0000U), rb1000 = rd16(RC0 + 0x1000U), rb1004 = rd16(RC0 + 0x1004U);
     int okA = rescon_wait_stop(RC0, &pA, &hiA, &loA);
     uint8_t vA0 = rd8(outA[0]), vA1 = rd8(outA[1]);
 
-    /* PROBE B: Execution order: M*LUT(x)=150 vs LUT(M*x)=62 */
+    /* PROBE B: Execution order: M*LUT(x)=150 (native KAN!) vs LUT(M*x)=62 (native MLP) */
     static const uint16_t mat_B[16] = {
         0x080U, 0x080U, 0U, 0U,
         0U,     0x100U, 0U, 0U,
         0U,     0U,     0x100U, 0U,
         0U,     0U,     0U,     0x100U
     };
-    memset((void *)(uintptr_t)outA[0], 0x55, 1024U);
-    rescon_program_16x16(RC0, inA, outA);
+    memset((void *)(uintptr_t)outA[0], 0x55, 2048U);
+    rescon_program_rect(RC0, 32U, 16U, inA, outA, 0x006cU, 0x0007U, 0x4567U);
     rescon_load_luts(RC0, lut_half, lut_c200, lut_id, lut_id);
     rescon_load_mat16(RC0, mat_B);
-    rescon_start(RC0);
+    rescon_start(RC0, 0U);
     int okB = rescon_wait_stop(RC0, &pB, &hiB, &loB);
     uint8_t vB0 = rd8(outA[0]);
 
@@ -378,33 +411,102 @@ int k10d_probe_rescon(char *out_buf, size_t out_cap) {
         0U, 0U, 0x100U, 0U,
         0U, 0U, 0U, 0x100U
     };
-    memset((void *)(uintptr_t)outA[0], 0x55, 1024U);
-    memset((void *)(uintptr_t)outB[0], 0x55, 1024U);
-    rescon_program_16x16(RC0, inA, outA);
+    memset((void *)(uintptr_t)outA[0], 0x55, 2048U);
+    memset((void *)(uintptr_t)outB[0], 0x55, 2048U);
+    rescon_program_rect(RC0, 32U, 16U, inA, outA, 0x006cU, 0x0007U, 0x4567U);
     rescon_load_luts(RC0, lut_id, lut_id, lut_id, lut_id);
     rescon_load_mat16(RC0, mat_id);
-    rescon_program_16x16(RC1, inA, outB);
+    rescon_program_rect(RC1, 32U, 16U, inA, outB, 0x006cU, 0x0007U, 0x4567U);
     rescon_load_luts(RC1, lut_half, lut_id, lut_id, lut_id);
     rescon_load_mat16(RC1, mat_id);
 
-    rescon_start(RC0);
-    rescon_start(RC1);
+    rescon_start(RC0, 0U);
+    rescon_start(RC1, 0U);
     int okC0 = rescon_wait_stop(RC0, &pC0, &hiC0, &loC0);
     int okC1 = rescon_wait_stop(RC1, &pC1, &hiC1, &loC1);
     uint8_t vC0 = rd8(outA[0]), vC1 = rd8(outB[0]);
+
+    /* PROBE D: End-to-End 2-Pass Width-4 Hardware KAN (RC0 layer 0 -> hidH -> RC1 layer 1 -> outB)!
+     *   Layer 0: LUTs=[sq(200)=156, half(50)=25, id(100)=100, id(255)=255],
+     *            H0 = 1.0*156 - 0.5*25 + 0.25*255 = 156 - 12 + 63 = 207; H1 = 0.5*100 + 0.5*156 = 128
+     *   Layer 1: LUTs=[half(207)=103, sq(128)=64, id, id], O0 = 1.0*103 + 0.5*64 = 135 */
+    static const uint16_t mat_kan0[16] = {
+        0x100U, 0x380U, 0x000U, 0x040U,
+        0x080U, 0x000U, 0x080U, 0x000U,
+        0x000U, 0x100U, 0x000U, 0x000U,
+        0x000U, 0x000U, 0x000U, 0x100U
+    };
+    static const uint16_t mat_kan1[16] = {
+        0x100U, 0x080U, 0x000U, 0x000U,
+        0x000U, 0x100U, 0x000U, 0x000U,
+        0x000U, 0x000U, 0x100U, 0x000U,
+        0x000U, 0x000U, 0x000U, 0x100U
+    };
+    memset((void *)(uintptr_t)hidH[0], 0x55, 2048U);
+    memset((void *)(uintptr_t)outB[0], 0x55, 2048U);
+    rescon_program_rect(RC0, 32U, 16U, inA, hidH, 0x006cU, 0x0007U, 0x4567U);
+    rescon_load_luts(RC0, lut_sq, lut_half, lut_id, lut_id);
+    rescon_load_mat16(RC0, mat_kan0);
+    rescon_start(RC0, 0U);
+    int okD0 = rescon_wait_stop(RC0, &pD0, NULL, NULL);
+    uint8_t hD0 = rd8(hidH[0]), hD1 = rd8(hidH[1]);
+
+    rescon_program_rect(RC1, 32U, 16U, hidH, outB, 0x006cU, 0x0007U, 0x4567U);
+    rescon_load_luts(RC1, lut_half, lut_sq, lut_id, lut_id);
+    rescon_load_mat16(RC1, mat_kan1);
+    rescon_start(RC1, 0U);
+    int okD1 = rescon_wait_stop(RC1, &pD1, NULL, NULL);
+    uint8_t oD0 = rd8(outB[0]);
+
+    /* Fallback diagnostics ONLY if okA==0 on silicon: test bit15=1, RC1 single-src, and case-2 resize */
+    char diag_buf[192];
+    diag_buf[0] = '\0';
+    if (!okA) {
+        uint32_t pF1 = 0U, pF2 = 0U, pF3 = 0U;
+        uint16_t hi1 = 0U, lo1 = 0U, hi2 = 0U, lo2 = 0U, hi3 = 0U, lo3 = 0U;
+        /* F1: +0x0000 bit 15 = 1 (0x800f) */
+        rescon_program_rect(RC0, 32U, 16U, inA, outA, 0x006cU, 0x0007U, 0x4567U);
+        rescon_load_luts(RC0, lut_id, lut_id, lut_id, lut_id);
+        rescon_load_mat16(RC0, mat_id);
+        rescon_start(RC0, 0x8000U);
+        int okF1 = rescon_wait_stop(RC0, &pF1, &hi1, &lo1);
+        /* F2: RC1 with exact font_expand_plane pattern (shared src inA[0] on all 4 ch) */
+        uint32_t inS[4] = { inA[0], inA[0], inA[0], inA[0] };
+        rescon_program_rect(RC1, 32U, 16U, inS, outB, 0x006cU, 0x0007U, 0x4567U);
+        rescon_load_luts(RC1, lut_id, lut_id, lut_id, lut_id);
+        rescon_load_mat16(RC1, mat_id);
+        rescon_start(RC1, 0U);
+        int okF2 = rescon_wait_stop(RC1, &pF2, &hi2, &lo2);
+        /* F3: RC0 simple 1-plane resize (case 2: dma=0x0002, core=0x0000, lut=0) */
+        uint32_t in1[4] = { inA[0], 0U, 0U, 0U };
+        uint32_t ou1[4] = { outA[0], 0U, 0U, 0U };
+        rescon_program_rect(RC0, 32U, 16U, in1, ou1, 0x0002U, 0x0000U, 0x0000U);
+        rescon_start(RC0, 0U);
+        int okF3 = rescon_wait_stop(RC0, &pF3, &hi3, &lo3);
+        snprintf(diag_buf, sizeof(diag_buf),
+                 "\nDIAG: init=(%04X,%04X,%04X) rb=(%04X,%04X,%04X) "
+                 "F1_b15=%d(%04X/%04X) F2_rc1=%d(%04X/%04X) F3_rsz=%d(%04X/%04X)",
+                 (unsigned)init0, (unsigned)init1000, (unsigned)init0e,
+                 (unsigned)rb0, (unsigned)rb1000, (unsigned)rb1004,
+                 okF1, (unsigned)hi1, (unsigned)lo1,
+                 okF2, (unsigned)hi2, (unsigned)lo2,
+                 okF3, (unsigned)hi3, (unsigned)lo3);
+    }
 
     wr8(K10D_ICR_RC0, sv0);
     wr8(K10D_ICR_RC1, sv1);
 
     snprintf(out_buf, out_cap,
-             "=== RESCON0/1 PROBE ===\n"
+             "=== RESCON0/1 HARDWARE-KAN PROBE ===\n"
              "A_SIGN: ok=%d p=%lu st=%04X/%04X out0=%u out1=%u (150=signed10b, 255=unsigned)\n"
-             "B_ORD:  ok=%d p=%lu st=%04X/%04X out0=%u (150=M*LUT, 62=LUT*M)\n"
-             "C_DUAL: ok=(%d,%d) p=(%lu,%lu) st=(%04X/%04X,%04X/%04X) rc0=%u(exp200) rc1=%u(exp100)",
+             "B_ORD:  ok=%d p=%lu st=%04X/%04X out0=%u (150=M*LUT KAN, 62=LUT*M MLP)\n"
+             "C_DUAL: ok=(%d,%d) p=(%lu,%lu) st=(%04X/%04X,%04X/%04X) rc0=%u(exp200) rc1=%u(exp100)\n"
+             "D_KAN2: ok=(%d,%d) p=(%lu,%lu) H=(%u,%u) O0=%u (exp H=207,128 O0=135)%s",
              okA, (unsigned long)pA, (unsigned)hiA, (unsigned)loA, vA0, vA1,
              okB, (unsigned long)pB, (unsigned)hiB, (unsigned)loB, vB0,
              okC0, okC1, (unsigned long)pC0, (unsigned long)pC1,
-             (unsigned)hiC0, (unsigned)loC0, (unsigned)hiC1, (unsigned)loC1, vC0, vC1);
+             (unsigned)hiC0, (unsigned)loC0, (unsigned)hiC1, (unsigned)loC1, vC0, vC1,
+             okD0, okD1, (unsigned long)pD0, (unsigned long)pD1, hD0, hD1, oD0, diag_buf);
     return 1;
 }
 

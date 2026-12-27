@@ -590,7 +590,7 @@ local function draw_thumb_grid()
       end
     end
   end
-  chrome.footer('Rear Dial: CW=Photo CCW=Folders | 4-Way: Tile | OK: View | ERASE: Del | PLAY: Exit')
+  chrome.footer('Dial: Photo/Dirs | 4-Way: Tile | OK: View | DEL: Erase | PLAY: Exit')
   ui.render()
 end
 

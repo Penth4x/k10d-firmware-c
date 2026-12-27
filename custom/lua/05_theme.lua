@@ -134,7 +134,9 @@ function chrome.header(title, badge, accent, badge_col, fixed_bw)
   local ac = accent or T.setup
   ui.box(12, 8, 616, 54, T.chrome_bg, ac, 6, 2)
   ui.box(14, 14, 6, 42, ac, ac, 2, 0)
-  ui.label(title, 28, 21, T.white, 24)
+  local tsz = (#(title or '') > 20) and 20 or 24
+  local ty = (tsz == 24) and 21 or 24
+  ui.label(title, 28, ty, T.white, tsz)
   if badge and badge ~= '' then
     local bw = fixed_bw or math.min(256, math.max(108, #badge * 11 + 24))
     local bx = 620 - bw
@@ -149,12 +151,15 @@ function chrome.body(accent)
   ui.box(12, 68, 616, 356, T.surface, accent or T.border, 6, 2)
 end
 
--- Unified 42px bottom key-legend bar (18px high-contrast text for 2.5" TFT legibility)
+-- Unified 42px bottom key-legend bar (18px/16px high-contrast text, auto-compacted to prevent clipping)
 function chrome.footer(hint)
   ui.box(12, 430, 616, 42, T.chrome_bg, T.border, 6, 1)
-  local fsz = (#(hint or '') > 56) and 16 or 18
+  local h = hint or ''
+  if #h > 64 then h = h:gsub('%s%s+', ' ') end
+  if #h > 68 then h = h:gsub(' | ', '|') end
+  local fsz = (#h > 52) and 16 or 18
   local fy = (fsz == 16) and 442 or 441
-  ui.label(hint, 22, fy, T.text, fsz)
+  ui.label(h, 22, fy, T.text, fsz)
 end
 
 -- Vertical page scrollbar on right edge of body frame

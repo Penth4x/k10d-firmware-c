@@ -673,6 +673,64 @@ static uint8_t wait_u8_mask_val(uint32_t addr, uint8_t mask, uint32_t timeout_ms
     return 0U;
 }
 
+/* Downsample arbitrary planar YCbCr 4:2:0 (src_w x src_h, strides ystr/cstr) into 640x480 Layer A/orig */
+static void downsample_420_to_640x480(const uint8_t *src_y, const uint8_t *src_cb, const uint8_t *src_cr,
+                                      uint32_t src_w, uint32_t src_h, uint32_t ystr, uint32_t cstr,
+                                      uint32_t dst_fb) {
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)dst_fb;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    uint16_t sx_y[640];
+    uint16_t sx_c[320];
+    uint32_t step_x = (src_w << 16) / 640U;
+    uint32_t acc = 0U;
+    for (int x = 0; x < 640; x++, acc += step_x) {
+        uint32_t xi = acc >> 16;
+        sx_y[x] = (uint16_t)((xi < src_w) ? xi : (src_w - 1U));
+    }
+    uint32_t cw = (src_w + 1U) >> 1;
+    uint32_t ch = (src_h + 1U) >> 1;
+    uint32_t step_cx = (cw << 16) / 320U;
+    acc = 0U;
+    for (int x = 0; x < 320; x++, acc += step_cx) {
+        uint32_t xi = acc >> 16;
+        sx_c[x] = (uint16_t)((xi < cw) ? xi : (cw - 1U));
+    }
+
+    uint32_t step_y = (src_h << 16) / 480U;
+    acc = 0U;
+    for (int y = 0; y < 480; y++, acc += step_y) {
+        if ((y & 63) == 63 && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t sy = acc >> 16;
+        if (sy >= src_h) sy = src_h - 1U;
+        const uint8_t *srow = src_y + (size_t)sy * ystr;
+        uint8_t *drow = dst_y + (size_t)y * 640U;
+        for (int x = 0; x < 640; x++) drow[x] = srow[sx_y[x]];
+    }
+
+    uint32_t step_cy = (ch << 16) / 240U;
+    acc = 0U;
+    for (int y = 0; y < 240; y++, acc += step_cy) {
+        if ((y & 63) == 63 && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t sy = acc >> 16;
+        if (sy >= ch) sy = ch - 1U;
+        const uint8_t *scb = src_cb + (size_t)sy * cstr;
+        const uint8_t *scr = src_cr + (size_t)sy * cstr;
+        uint8_t *dcb = dst_cb + (size_t)y * 320U;
+        uint8_t *dcr = dst_cr + (size_t)y * 320U;
+        for (int x = 0; x < 320; x++) {
+            uint16_t sx = sx_c[x];
+            dcb[x] = scb[sx];
+            dcr[x] = scr[sx];
+        }
+    }
+}
+
 static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
                                       uint32_t dst_fb, k10d_exif_info_t *info_out) {
     if (!k10d_prime_ensure_buffers()) return 0;
@@ -686,62 +744,97 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
 
     k10d_exif_info_t info;
     k10d_exif_parse(sdram_jpg, jpg_len, &info);
-    /* Reject non-baseline (Progressive SOF2 / Lossless SOF3) or oversized (>8192px)
-     * JPEGs from reused SD cards before programming Milbeaut M-4 0x40030000. */
+    /* Reject non-baseline (Progressive SOF2 / Lossless SOF3) or oversized (>4096x2700)
+     * JPEGs before programming Milbeaut M-4 0x40030000. */
     if (info.sof_marker != 0U && info.sof_marker != 0xc0U && info.sof_marker != 0xc1U) {
         if (info_out) *info_out = info;
         return 0;
     }
-    if (info.width > 8192U || info.height > 8192U) {
+    uint16_t dec_w = info.width;
+    uint16_t dec_h = info.height;
+    if (dec_w < 16U || dec_h < 16U || dec_w > 4096U || dec_h > 3072U) {
         if (info_out) *info_out = info;
         return 0;
     }
 
-    uint16_t lim_blocks = (uint16_t)((jpg_len + 511U) >> 9);
+    /* Real Milbeaut M-4 0x40030000 is a 1:1 hardware decoder at the JPEG's exact SOF w x h!
+     * If SOF is already 640x480, decode straight into dst_fb; otherwise decode 1:1 into
+     * K10D_CAP_Y/CB/CR (10 MB Y + 5 MB Cb + 5 MB Cr — leaves K10D_CAP_RAW_BUF untouched!)
+     * and downsample cleanly to 640x480 dst_fb. */
+    uint16_t ystr = (uint16_t)((dec_w + 15U) & ~15U);
+    uint16_t cstr = (uint16_t)((((dec_w + 1U) >> 1) + 15U) & ~15U);
+    if ((uint32_t)ystr * (uint32_t)dec_h > (10U * 1024U * 1024U)) {
+        if (info_out) *info_out = info;
+        return 0;
+    }
+    int direct_640 = (dec_w == 640U && dec_h == 480U);
+    uint32_t dec_y  = direct_640 ? dst_fb : K10D_CAP_Y_BUF;
+    uint32_t dec_cb = direct_640 ? (dst_fb + K10D_FB_CB_OFF) : K10D_CAP_CB_BUF;
+    uint32_t dec_cr = direct_640 ? (dst_fb + K10D_FB_CR_OFF) : K10D_CAP_CR_BUF;
+    if (direct_640) { ystr = 640U; cstr = 320U; }
+
+    uint16_t lim_blocks = (uint16_t)(((jpg_len + 511U) >> 9) + 1U);
     if (lim_blocks == 0U) lim_blocks = 1U;
 
     uint8_t saved_icr = mmio_rd8(K10D_ICR_JPEG);
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
 
     uint8_t sub = info.subsampling & 0x07U;
-    /* Stock Milbeaut M-4 JPEG decode sequence (init_object_and_dispatch_mode @ 0x10501252
-     * + configure_and_start_sensor_readout @ 0x1050133c): DMA off -> masked 30-bit addrs ->
-     * IF reset/enable (0x40030400) -> core reset -> DMA enable (0x40030f00/0f20) -> start. */
-    mmio_wr16(0x40030f00U, 0x0001U);    /* DMA disabled, bit 0=1 decode direction */
-    mmio_wr16(0x40030f20U, 0x0001U);    /* Stream DMA disabled, bit 0=1 decode */
-    mmio_wr16(0x40030f00U, (sub == 1U) ? 0x00c1U : 0x0101U); /* 4:2:2->4:2:0 or 4:2:0->4:2:0 */
+    /* Exact Stock Milbeaut M-4 1:1 JPEG decode sequence (sensor_sync_ctx.c:103-197
+     * init_object_and_dispatch_mode + configure_and_start_sensor_readout):
+     *   DMA off -> format (4:2:2->4:2:0 0x00c1 or 4:2:0->4:2:0 0x0101) -> ff4=0x4000 ->
+     *   exact SOF 1:1 dims/strides -> IF reset/ready/decode -> en402=0x8000 ->
+     *   core reset (0x80) -> core clear (0x04) -> core enable (0x88|sub) -> out420 (0x02) ->
+     *   core IRQ en (0xe0) -> DMA on -> start (0x01). */
+    mmio_wr16(0x40030f00U, 0x0001U);
+    mmio_wr16(0x40030f20U, 0x0001U);
+    mmio_wr16(0x40030f00U, (sub == 1U) ? 0x00c1U : 0x0101U);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
-    mmio_wr16(0x40030ff6U, 0xe000U);    /* Clear stale stream-limit/DMA status */
+    mmio_wr16(0x40030ff4U, 0x4000U);
+    mmio_wr16(0x40030ff6U, 0xe000U);
     mmio_wr8(0x4003000eU, 0x00U);
-    mmio_wr16(0x40030f04U, 640U);
-    mmio_wr16(0x40030f06U, 480U);
-    mmio_wr16(0x40030f02U, 640U);
-    mmio_wr16(0x40030f08U, 320U);
-    mmio_wr32(0x40030f10U, dst_fb & 0x3ffffff0U);
-    mmio_wr32(0x40030f14U, (dst_fb + K10D_FB_CB_OFF) & 0x3ffffff0U);
-    mmio_wr32(0x40030f18U, (dst_fb + K10D_FB_CR_OFF) & 0x3ffffff0U);
+    mmio_wr16(0x40030f02U, ystr);
+    mmio_wr16(0x40030f08U, cstr);
+    mmio_wr16(0x40030f04U, dec_w);
+    mmio_wr16(0x40030f06U, dec_h);
+    mmio_wr32(0x40030f10U, dec_y  & 0x3ffffff0U);
+    mmio_wr32(0x40030f14U, dec_cb & 0x3ffffff0U);
+    mmio_wr32(0x40030f18U, dec_cr & 0x3ffffff0U);
     mmio_wr32(0x40030f28U, K10D_PLAY_JPG_BUF & 0x3ffffff0U);
     mmio_wr16(0x40030f24U, lim_blocks & 0x7fffU);
     prime_jpeg_if_prepare(0);
-    mmio_wr8(0x40030001U, 0x80U);       /* Core soft-reset (prime_jpeg_core_104534a8) */
-    mmio_wr8(0x40030000U, (uint8_t)(0x88U | sub)); /* bit7=en, bit3=decode, bits2:0=sub */
-    mmio_wr8(0x40030001U, 0x04U);       /* Core clear (prime_jpeg_core_10453492) */
-    mmio_wr8(0x40030012U, 0x02U);       /* 4:2:0 planar output */
-    mmio_wr16(0x40030f00U, (mmio_rd16(0x40030f00U) & 0x03fdU) | 0x4000U); /* Enable JPEG DMA */
+    mmio_wr16(0x40030402U, 0x80bcU);
+    mmio_wr8(0x40030001U, 0x80U);
+    mmio_wr8(0x40030000U, (uint8_t)(0x08U | sub));
+    mmio_wr8(0x40030001U, 0x04U);
+    mmio_wr8(0x40030000U, (uint8_t)(0x88U | sub));
+    mmio_wr8(0x40030012U, 0x02U);
+    mmio_wr8(0x4003000eU, 0xe0U);
+    mmio_wr16(0x40030f00U, (mmio_rd16(0x40030f00U) & 0x03fdU) | 0x4000U);
     mmio_wr16(0x40030f20U, (mmio_rd16(0x40030f20U) & 0x000fU) | 0x4000U);
-    mmio_wr8(0x40030001U, 0x01U);       /* Start JPEG decode */
+    mmio_wr8(0x40030001U, 0x01U);
 
-    /* Poll both done (0x40/0x80) and HW error (0x20 decode err, 0x04 marker err per
-     * dispatch_apex_mode_events @ 0x105001fe) so corrupt JPEGs fail immediately. */
-    uint8_t st = wait_u8_mask_val(0x4003000fU, (uint8_t)(0x40U | 0x80U | 0x20U | 0x04U), 600U);
-    int ok = ((st & (0x40U | 0x80U)) != 0U) && ((st & (0x20U | 0x04U)) == 0U);
+    /* Wait for completion (0x4003000f bits 0x40/0x80 OR 0x40030402 bit 7 0x0080) or HW error */
+    uint8_t st = wait_u8_mask_val(0x4003000fU, (uint8_t)(0x40U | 0x80U | 0x20U | 0x04U), 1500U);
+    uint16_t st402 = mmio_rd16(0x40030402U);
+    int ok = (((st & (0x40U | 0x80U)) != 0U) || ((st402 & 0x0080U) != 0U)) &&
+             ((st & (0x20U | 0x04U)) == 0U);
     mmio_wr8(0x4003000fU, 0x00U);
     mmio_wr16(0x40030402U, 0x00ffU);
+    mmio_wr16(0x40030ff4U, 0x0000U);
     mmio_wr16(0x40030ff6U, 0xe000U);
+    mmio_wr8(0x4003000eU, 0x00U);
     prime_jpeg_teardown();
     mmio_wr8(K10D_ICR_JPEG, saved_icr);
     if (!ok) return 0;
+
+    if (!direct_640) {
+        downsample_420_to_640x480((const uint8_t *)(uintptr_t)dec_y,
+                                  (const uint8_t *)(uintptr_t)dec_cb,
+                                  (const uint8_t *)(uintptr_t)dec_cr,
+                                  dec_w, dec_h, ystr, cstr, dst_fb);
+    }
     if (info_out) *info_out = info;
     return 1;
 }
@@ -1027,6 +1120,20 @@ static void prime_b2y_init_hw_once(void) {
     mmio_wr16(0x40100c06U, 0x0301U);
     mmio_wr16(0x40100d00U, 0x0011U);
     for (uint32_t a = 0x40100d02U; a <= 0x40100d20U; a += 2U) mmio_wr16(a, 0x0000U);
+
+    /* Enable B2Y 3x3 CCM (0x40100400 bit 8 = 0x0100, verified from stock FRN_CAP_LOG)
+     * and seed stock K10D Bright/Natural CCM if no Film Recipe CCM has been loaded yet. */
+    mmio_wr16(0x40100400U, 0x0100U);
+    if (mmio_rd16(0x40100402U) == 0U && mmio_rd16(0x4010040aU) == 0U) {
+        static const uint16_t k_stock_ccm[9] = {
+            0x0189U, 0x0f87U, 0x0ff0U,
+            0x0fe4U, 0x0162U, 0x0fbaU,
+            0x0ffdU, 0x0fbfU, 0x0144U
+        };
+        for (uint32_t i = 0U; i < 9U; i++) {
+            mmio_wr16(0x40100402U + i * 2U, k_stock_ccm[i]);
+        }
+    }
 
     /* BT.601 RGB -> YCbCr matrices at 0x40100500 & 0x40100b02 */
     static const uint16_t k_yc[9] = {

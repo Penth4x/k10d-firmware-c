@@ -4551,15 +4551,127 @@ static void k10d_probe_boot_safe_mode(void) {
     }
 }
 
+static lv_obj_t *g_boot_splash_lbl = NULL;
+static lv_obj_t *g_boot_splash_bar = NULL;
+
+static void k10d_boot_splash_box(lv_obj_t *scr, int32_t x, int32_t y, int32_t w, int32_t h,
+                                 uint32_t bg, uint32_t border, int32_t rad, int32_t bw) {
+    lv_obj_t *obj = lv_obj_create(scr);
+    lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_pos(obj, x, y);
+    lv_obj_set_size(obj, w, h);
+    lv_obj_set_style_bg_color(obj, lv_color_hex(bg), 0);
+    lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_color(obj, lv_color_hex(border), 0);
+    lv_obj_set_style_border_width(obj, bw, 0);
+    lv_obj_set_style_radius(obj, rad, 0);
+    lv_obj_set_style_pad_all(obj, 0, 0);
+}
+
+static void k10d_boot_splash_show(const char *stage_txt, int32_t pct) {
+    lv_obj_t *scr = lv_screen_active();
+    if (!scr) return;
+    lv_obj_clean(scr);
+    lv_obj_set_style_bg_color(scr, lv_color_hex(0x0E1014U), 0);
+    lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
+    lv_obj_set_style_pad_all(scr, 0, 0);
+
+    /* Outer studio frame + gold corner ticks */
+    k10d_boot_splash_box(scr, 16, 16, 608, 448, 0x161920U, 0x3A3F4BU, 10, 2);
+    k10d_boot_splash_box(scr, 16, 16, 28, 3, 0xF5A623U, 0xF5A623U, 0, 0);
+    k10d_boot_splash_box(scr, 16, 16, 3, 28, 0xF5A623U, 0xF5A623U, 0, 0);
+    k10d_boot_splash_box(scr, 596, 16, 28, 3, 0xF5A623U, 0xF5A623U, 0, 0);
+    k10d_boot_splash_box(scr, 621, 16, 3, 28, 0xF5A623U, 0xF5A623U, 0, 0);
+    k10d_boot_splash_box(scr, 16, 461, 28, 3, 0xF5A623U, 0xF5A623U, 0, 0);
+    k10d_boot_splash_box(scr, 16, 436, 3, 28, 0xF5A623U, 0xF5A623U, 0, 0);
+    k10d_boot_splash_box(scr, 596, 461, 28, 3, 0xF5A623U, 0xF5A623U, 0, 0);
+    k10d_boot_splash_box(scr, 621, 436, 3, 28, 0xF5A623U, 0xF5A623U, 0, 0);
+
+    /* Pentax K10D Pentaprism + K-mount emblem */
+    k10d_boot_splash_box(scr, 276, 56, 88, 22, 0x262B36U, 0xF5A623U, 4, 2);
+    k10d_boot_splash_box(scr, 242, 74, 156, 88, 0x1E222AU, 0xF5A623U, 10, 2);
+    k10d_boot_splash_box(scr, 254, 84, 20, 8, 0x3D5A80U, 0x3D5A80U, 2, 0);
+    k10d_boot_splash_box(scr, 366, 84, 18, 10, 0x2ECC71U, 0x2ECC71U, 2, 1);
+    k10d_boot_splash_box(scr, 286, 84, 68, 68, 0x0E1014U, 0xF5C249U, 34, 3);
+    k10d_boot_splash_box(scr, 298, 96, 44, 44, 0x161920U, 0x4FC3F7U, 22, 2);
+    k10d_boot_splash_box(scr, 310, 108, 20, 20, 0x0E1014U, 0x2ECC71U, 10, 2);
+    k10d_boot_splash_box(scr, 316, 114, 8, 8, 0xF5C249U, 0xF5C249U, 4, 0);
+
+    /* Large bold 2.5-inch LCD branding */
+    lv_obj_t *t1 = lv_label_create(scr);
+    lv_label_set_text(t1, "P E N T H 4 X");
+    lv_obj_set_style_text_color(t1, lv_color_hex(0xFFFFFFU), 0);
+    lv_obj_set_style_text_font(t1, &lv_font_montserrat_36, 0);
+    lv_obj_align(t1, LV_ALIGN_TOP_MID, 0, 182);
+
+    lv_obj_t *t2 = lv_label_create(scr);
+    lv_label_set_text(t2, "FREE YOUR PERSPECTIVES");
+    lv_obj_set_style_text_color(t2, lv_color_hex(0xF5C249U), 0);
+    lv_obj_set_style_text_font(t2, &lv_font_montserrat_20, 0);
+    lv_obj_align(t2, LV_ALIGN_TOP_MID, 0, 232);
+
+    k10d_boot_splash_box(scr, 140, 268, 360, 2, 0xF5A623U, 0xF5A623U, 0, 0);
+
+    lv_obj_t *t3 = lv_label_create(scr);
+    lv_label_set_text(t3, "PENTAX K10D  |  PRIME / FR60  |  LVGL 9 + Lua 5.4");
+    lv_obj_set_style_text_color(t3, lv_color_hex(0xAEB7C4U), 0);
+    lv_obj_set_style_text_font(t3, &lv_font_montserrat_16, 0);
+    lv_obj_align(t3, LV_ALIGN_TOP_MID, 0, 286);
+
+    g_boot_splash_lbl = lv_label_create(scr);
+    lv_label_set_text(g_boot_splash_lbl, stage_txt ? stage_txt : "Starting...");
+    lv_obj_set_style_text_color(g_boot_splash_lbl, lv_color_hex(0xE8ECF2U), 0);
+    lv_obj_set_style_text_font(g_boot_splash_lbl, &lv_font_montserrat_18, 0);
+    lv_obj_set_pos(g_boot_splash_lbl, 64, 344);
+
+    g_boot_splash_bar = lv_bar_create(scr);
+    lv_obj_set_pos(g_boot_splash_bar, 64, 378);
+    lv_obj_set_size(g_boot_splash_bar, 512, 16);
+    lv_bar_set_range(g_boot_splash_bar, 0, 100);
+    lv_bar_set_value(g_boot_splash_bar, pct, LV_ANIM_OFF);
+    lv_obj_set_style_bg_color(g_boot_splash_bar, lv_color_hex(0x2A2D34U), LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(g_boot_splash_bar, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_radius(g_boot_splash_bar, 4, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(g_boot_splash_bar, lv_color_hex(0xF5A623U), LV_PART_INDICATOR);
+    lv_obj_set_style_bg_opa(g_boot_splash_bar, LV_OPA_COVER, LV_PART_INDICATOR);
+    lv_obj_set_style_radius(g_boot_splash_bar, 4, LV_PART_INDICATOR);
+
+    lv_obj_t *t4 = lv_label_create(scr);
+    lv_label_set_text(t4, "Hold GREEN at boot for Safe Mode");
+    lv_obj_set_style_text_color(t4, lv_color_hex(0x7C8594U), 0);
+    lv_obj_set_style_text_font(t4, &lv_font_montserrat_16, 0);
+    lv_obj_align(t4, LV_ALIGN_TOP_MID, 0, 418);
+
+    k10d_lvgl_mark_full_redraw();
+    lv_tick_inc(33);
+    lv_timer_handler();
+}
+
+static void k10d_boot_splash_update(const char *stage_txt, int32_t pct) {
+    if (g_boot_splash_lbl && stage_txt) {
+        lv_label_set_text(g_boot_splash_lbl, stage_txt);
+    }
+    if (g_boot_splash_bar) {
+        lv_bar_set_value(g_boot_splash_bar, pct, LV_ANIM_OFF);
+    }
+    lv_tick_inc(33);
+    lv_timer_handler();
+}
+
 static void k10d_lua_ui_task_entry(uint32_t exinf) {
     (void)exinf;
 
     g_ui_boot_stage = K10D_UI_STAGE_DISPLAY_INIT;
     k10d_lvgl_display_init();
+    /* Render instant C-level LVGL splash BEFORE RTC sync, 57 MiB PRIME alloc,
+     * Companion handshake, SD mount, and Lua compile so the user sees immediate
+     * boot feedback the moment the 2.5-inch LCD backlight turns on. */
+    k10d_boot_splash_show("Starting Hardware & RTC...", 20);
     g_ui_boot_stage = K10D_UI_STAGE_RTC_SYNC;
     k10d_rtc_boot_sync();
     g_ui_boot_stage = K10D_UI_STAGE_PRIME_BUFS;
     (void)k10d_prime_ensure_buffers();
+    k10d_boot_splash_update("Initializing Lua VM & Companion...", 45);
 
     g_ui_boot_stage = K10D_UI_STAGE_LUA_INIT;
     lua_State *L = lua_newstate(k10d_lua_alloc, NULL);
@@ -4592,6 +4704,11 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
         (void)k10d_shooting_enter(200U, 13U);
         (void)k10d_shooting_arm_ccd(1);
     }
+    k10d_boot_splash_update(g_safe_mode ? "Safe Mode: Loading ROM UI..." : "Loading UI & Film Profiles...", 75);
+
+    /* Lua will own the active screen (and call ui.clear() -> lv_obj_clean) from here. */
+    g_boot_splash_lbl = NULL;
+    g_boot_splash_bar = NULL;
 
     /* Try SD:/LUA/MENU.LUA or SD:/MENU.LUA override (with automatic lua_pcall fallback to built-in UI) */
     g_ui_boot_stage = K10D_UI_STAGE_SD_OVERRIDE;

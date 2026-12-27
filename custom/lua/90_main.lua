@@ -1115,22 +1115,24 @@ function ui_goto(scr, t, r)
   return screen
 end
 
--- Boot immediately through real SD/profile/LUT init into Status screen!
--- In physical Safe Mode (GREEN held at boot), skip all SD config & splash reads.
+-- Instant C-level LVGL splash is already on screen before Lua even compiled.
+-- Only redraw splash in Lua if the user placed a custom C:\SPLASH.BMP on SD;
+-- otherwise load SD profiles cleanly and transition directly into Info / Setup!
 if not (cam.input_health and cam.input_health().safe_mode) then
-  if cam.load_bmp_layer_a('C:\\SPLASH.BMP') then splash_has_bmp = true end
-  splash_step = 1; draw_splash()
+  if cam.load_bmp_layer_a('C:\\SPLASH.BMP') then
+    splash_has_bmp = true
+    splash_step = 2; draw_splash()
+  end
   load_m42_state()
   load_af_adj()
   load_memory_cfg()
   load_keymap_cfg()
-  splash_step = 2; draw_splash()
   load_lab_lut()
   load_recipe_state()
-  splash_step = 3; draw_splash()
   load_shot_log()
-else
-  splash_step = 3; draw_splash()
+  if splash_has_bmp then
+    splash_step = 4; draw_splash()
+  end
 end
 local rt_boot = cam.rtc_table()
 if rt_boot and rt_boot.rtc_cleared then
