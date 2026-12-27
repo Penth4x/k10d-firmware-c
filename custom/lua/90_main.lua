@@ -123,12 +123,14 @@ local function run_custom_action(act)
   elseif act == 'raw_dev' then
     if screen == 'photo' then
       local cur = shot_lines[shot_sel]
-      if not (cur and (cur.kind == 'dng' or cur.kind == 'pef')) then
-        photo_dev_msg = 'RAW Develop is only available for .DNG / .PEF files'
+      local ok_src = cur and ((cur.kind == 'dng' or cur.kind == 'pef') or (cam.raw_ring_has and cam.raw_ring_has(cur.path)))
+      if not ok_src then
+        photo_dev_msg = 'Mini Darktable needs a .DNG/.PEF or warm RAM-buffered shot'
         on_draw(); return true
       end
+      rdev.open(cur); screen = 'raw_dev'; on_draw(); return true
     end
-    load_shot_log(); rdev.row = 1; rdev.desq_i = lab.desq_i or 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return true
+    load_shot_log(); rdev.open(); screen = 'raw_dev'; on_draw(); return true
   elseif act == 'play_filter' then
     load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return true
   elseif act == 'compare_2up' then
@@ -241,8 +243,9 @@ function on_input(ev)
     if ev.ok then
       if pz.pal_sel == 1 then
         local cur = shot_lines[shot_sel]
-        if not (cur and (cur.kind == 'dng' or cur.kind == 'pef')) then return end
-        rdev.row = 1; rdev.desq_i = lab.desq_i or 1; rdev.msg = ''; screen = 'raw_dev'
+        local ok_src = cur and ((cur.kind == 'dng' or cur.kind == 'pef') or (cam.raw_ring_has and cam.raw_ring_has(cur.path)))
+        if not ok_src then return end
+        rdev.open(cur); screen = 'raw_dev'
       elseif pz.pal_sel == 2 then
         pfilt.msg = ''; screen = 'play_filter'
       elseif pz.pal_sel == 3 then
@@ -359,9 +362,11 @@ function on_input(ev)
     -- Authentic Pentax K10D Playback controls at 1x + unused-in-playback shortcuts (RAW/AE-L/PRV):
     if ev.menu then tab_idx = 2; row_idx = 1; screen = 'menu'; on_draw(); return end
     if ev.info then photo_view_mode = (photo_view_mode % 4) + 1; on_draw(); return end
+    if ev.green then pz.toggle_peak(); on_draw(); return end
     if ev.fn   then
       local cur = shot_lines[shot_sel]
-      pz.pal_sel = (cur and (cur.kind == 'dng' or cur.kind == 'pef')) and 1 or 2
+      local can_dev = cur and ((cur.kind == 'dng' or cur.kind == 'pef') or (cam.raw_ring_has and cam.raw_ring_has(cur.path)))
+      pz.pal_sel = can_dev and 1 or 2
       screen = 'play_palette'; on_draw(); return
     end
     if ev.raw  then run_custom_action(keymap_action('play_raw')); return end
@@ -805,17 +810,35 @@ function on_input(ev)
     return
   end
   if screen == 'raw_dev' then
-    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
-    if ev.down then rdev.row = (rdev.row % 6) + 1; on_draw(); return end
-    if ev.up   then rdev.row = ((rdev.row - 2) % 6) + 1; on_draw(); return end
+    if ev.menu then apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
+    if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
+    if ev.green then rdev.auto(); on_draw(); return end
+    if ev.down then rdev.row = (rdev.row % 13) + 1; on_draw(); return end
+    if ev.up   then rdev.row = ((rdev.row - 2) % 13) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      local dirty_prev = true
       if rdev.row == 1 then rdev.rec_i = ((rdev.rec_i - 1 + d) % #recipes) + 1
-      elseif rdev.row == 2 then rdev.wb_i = ((rdev.wb_i - 1 + d) % #fn_items.left.vals) + 1
-      elseif rdev.row == 3 then rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1
-      elseif rdev.row == 4 then rdev.q_i  = ((rdev.q_i  - 1 + d) % 3) + 1
-      elseif rdev.row == 5 then rdev.desq_i = ((rdev.desq_i - 1 + d) % #lab_desq) + 1 end
-      rdev.msg = ''; on_draw(); return
+      elseif rdev.row == 2 then rdev.ev = math.max(-30, math.min(30, rdev.ev + d * 3))
+      elseif rdev.row == 3 then rdev.wb_i = ((rdev.wb_i - 1 + d) % #fn_items.left.vals) + 1
+      elseif rdev.row == 4 then rdev.contrast = math.max(-10, math.min(15, rdev.contrast + d))
+      elseif rdev.row == 5 then rdev.shadows = math.max(-15, math.min(15, rdev.shadows + d))
+      elseif rdev.row == 6 then rdev.highlights = math.max(-15, math.min(15, rdev.highlights + d))
+      elseif rdev.row == 7 then rdev.black_pt = math.max(-10, math.min(10, rdev.black_pt + d))
+      elseif rdev.row == 8 then rdev.vibrance = math.max(-10, math.min(15, rdev.vibrance + d))
+      elseif rdev.row == 9 then rdev.clarity = math.max(-5, math.min(10, rdev.clarity + d))
+      elseif rdev.row == 10 then rdev.split_i = ((rdev.split_i - 1 + d) % #rdev.split_presets) + 1
+      elseif rdev.row == 11 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1; dirty_prev = false
+      elseif rdev.row == 12 then
+        if ev.front_dial and ev.front_dial ~= 0 then rdev.q_i = ((rdev.q_i - 1 + d) % 3) + 1
+        else rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1 end
+        dirty_prev = false
+      else
+        dirty_prev = false
+      end
+      rdev.msg = ''
+      if dirty_prev then rdev.preview() end
+      on_draw(); return
     end
     if ev.ok then run_raw_develop(); on_draw(); return end
     return
@@ -1070,7 +1093,7 @@ function on_input(ev)
     elseif act == 'play_filter' then
       load_shot_log(); pfilt.msg = ''; screen = 'play_filter'; on_draw(); return
     elseif act == 'raw_dev' then
-      load_shot_log(); rdev.row = 1; rdev.desq_i = lab.desq_i or 1; rdev.msg = ''; screen = 'raw_dev'; on_draw(); return
+      load_shot_log(); rdev.open(); screen = 'raw_dev'; on_draw(); return
     elseif act == 'datetime' then
       local rt = cam.rtc_table()
       dt_edit.year   = (rt.year and rt.year >= 2006) and rt.year or 2026

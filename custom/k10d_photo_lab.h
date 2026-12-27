@@ -1,0 +1,99 @@
+/*
+ * Pentax K10D Mobile Photo Lab & Mini Darktable Engine (Slice #21)
+ *
+ * Pure-integer, zero-float FR60-native C core driving real Milbeaut M-4 PRIME hardware:
+ *   1. 256 MiB SDRAM Warm-RAW Ring Buffer (up to 6 full 10.2 MP 12-bit RAWs kept warm
+ *      in Pool 0 SDRAM even in JPEG-only mode -> instant re-editing & re-development!)
+ *   2. 12-bit Bayer RAW Scene Analyzer (sparse 96x64 histogram -> p01/p50/p99 + Grey-World AWB
+ *      + automatic exposure/black/white-point Filmic parameters)
+ *   3. Scene-Referred Darktable Filmic RGB + Color Balance RGB Hardware Loader:
+ *      - 4096-entry 12-bit->8-bit Filmic tone curve (0x4010C000 / D000-F000 R/G/B split-tone)
+ *      - 4096-entry Highlight Neutralization LUT (0x4010B000)
+ *      - Skin-Protected 12-Sector MCAS Vibrance (0x40100560..0x401006DF)
+ *      - 5x5 Clarity Edge Enhancement (0x40100800..0x4010080E) + YNR (0x40100700)
+ *      - Optional 0x400A0000 8x8 DCT micro-contrast / Pushed-HP5 Garrote NR pass
+ *   4. Interactive ~150 ms 640x480 RAW-to-Layer-A WYSIWYG Live Preview (uses the exact
+ *      same 4096-entry Filmic LUTs + live 3x3 CCM + MCAS Vibrance as 10.2 MP B2Y!)
+ *   5. Mode 0 0x400A0000 8x8 2D-DCT Focus Peaking Overlay & Sharpness Score (0..100)
+ */
+#ifndef K10D_PHOTO_LAB_H
+#define K10D_PHOTO_LAB_H
+
+#include <stdint.h>
+
+#define K10D_RAW_RING_MAX  6
+
+typedef struct {
+    uint32_t raw_va;        /* 15,492,096 B 12-bit BE packed RGGB RAW in SDRAM */
+    uint32_t seq_id;        /* Monotonic capture counter */
+    uint32_t exp_num;
+    uint32_t exp_den;
+    uint16_t iso;
+    uint16_t fnum_x10;
+    uint16_t focal_mm;
+    uint16_t p01;           /* 12-bit 1st-percentile black floor (0..4095) */
+    uint16_t p50;           /* 12-bit median luminance (0..4095) */
+    uint16_t p99;           /* 12-bit 99th-percentile highlight ceiling (0..4095) */
+    uint16_t awb_r;         /* Measured Q8 Red WB gain (0x0100 = 1.0) */
+    uint16_t awb_b;         /* Measured Q8 Blue WB gain (0x0100 = 1.0) */
+    uint8_t  valid;
+    uint8_t  pad0;
+    char     path[64];      /* Associated DCIM path (e.g. C:\DCIM\100PENTX\IMGP0004.JPG) */
+    char     name[24];      /* Basename (e.g. IMGP0004.JPG) */
+} k10d_raw_ring_slot_t;
+
+typedef struct {
+    uint16_t p01;
+    uint16_t p50;
+    uint16_t p99;
+    uint16_t awb_r;
+    uint16_t awb_b;
+    int8_t   auto_ev_tenths; /* Recommended exposure shift (-20..+20, tenths of EV) */
+    int8_t   auto_black;     /* Recommended black point (-10..+10) */
+    int8_t   auto_contrast;  /* Recommended Filmic contrast (-10..+15) */
+    int8_t   auto_shadows;   /* Recommended shadow lift (-15..+15) */
+    int8_t   auto_highlights;/* Recommended highlight roll-off (-15..+15) */
+    int8_t   auto_vibrance;  /* Recommended skin-protected vibrance (-10..+15) */
+} k10d_raw_scene_stats_t;
+
+typedef struct {
+    int8_t  exp_ev_tenths;   /* -30..+30 (-3.0..+3.0 EV) */
+    int8_t  contrast;        /* -10..+15 (Filmic S-curve slope; default +5) */
+    int8_t  shadows;         /* -15..+15 (shadow lift/crush; default +3) */
+    int8_t  highlights;      /* -15..+15 (highlight recovery/roll-off; default +4) */
+    int8_t  black_pt;        /* -10..+10 (black toe anchor; default 0) */
+    int8_t  vibrance;        /* -10..+15 (12-sector MCAS skin-protected boost; default +5) */
+    int8_t  clarity;         /* -5..+10  (5x5 EE clarity & YNR; default +2) */
+    int8_t  split_sh;        /* -10..+10 (shadow cool<->warm tint; default 0) */
+    int8_t  split_hi;        /* -10..+10 (highlight cool<->warm tint; default 0) */
+    uint8_t dct_mode;        /* 0=Off, 1=Crisp Micro+, 2=Fine NR, 3=Pushed HP5 NR */
+    uint8_t wb_mode;         /* 0=Auto(RAW), 1=Daylight..6=Flash */
+    int8_t  wb_ba;           /* -7..+7 Blue-Amber fine tune */
+    int8_t  wb_gm;           /* -7..+7 Green-Magenta fine tune */
+} k10d_lab_dev_t;
+
+/* ---- Warm-RAW 256 MiB SDRAM Ring Buffer ---- */
+int  k10d_raw_ring_push(const char *path, uint16_t iso, uint32_t exp_num,
+                        uint32_t exp_den, uint16_t fnum_x10, uint16_t focal_mm);
+int  k10d_raw_ring_find_by_path(const char *path);
+int  k10d_raw_ring_load_to_cap(int slot);
+int  k10d_raw_ring_count(void);
+int  k10d_raw_ring_capacity(void);
+const k10d_raw_ring_slot_t *k10d_raw_ring_get(int slot);
+
+/* ---- 12-bit RAW Scene Analyzer & Filmic/MCAS Hardware Loader ---- */
+int  k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out);
+void k10d_lab_default_dev(k10d_lab_dev_t *out);
+void k10d_lab_dev_from_scene(const k10d_raw_scene_stats_t *sc, k10d_lab_dev_t *out);
+void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats_t *sc);
+int  k10d_lab_run_dct_post(uint8_t dct_mode);
+
+/* ---- Interactive 640x480 RAW -> Layer A Live Preview (WYSIWYG Mini Darktable) ---- */
+int  k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
+                                     const k10d_raw_scene_stats_t *sc,
+                                     uint8_t hist16_out[16]);
+
+/* ---- Mode 0 0x400A0000 8x8 2D-DCT Focus Peaking & Sharpness Metering ---- */
+int  k10d_lab_dct_focus_peak(int threshold, int *score_out, int *blocks_out, int *hw_dct_out);
+
+#endif /* K10D_PHOTO_LAB_H */

@@ -128,6 +128,7 @@ local function open_shot_photo(idx)
       photo_hist = h
       photo_rgb = cam.layer_a_rgb_stats()
       photo_dev_msg = ''
+      pz.peak_info = nil
       pz.zi = 1; pz.px = 0; pz.py = 0
       screen = 'photo'
       return true
@@ -152,16 +153,39 @@ local function open_shot_photo(idx)
       photo_hist = h
       photo_rgb = cam.layer_a_rgb_stats()
     else
-      cam.layer_a_clear()
-      photo_has_img = false
+      -- On-demand 640x480 Filmic preview for fast-burst RAWs saved without an embedded JPEG!
+      local prev_ok, prev_h = false, nil
+      if cam.lab_preview_raw then
+        local loaded = (cam.raw_ring_has and cam.raw_ring_has(entry.path) and cam.raw_ring_load(entry.path))
+          or cam.prime_load_raw(entry.path)
+        if loaded then
+          local sc = cam.lab_analyze_raw and cam.lab_analyze_raw() or nil
+          prev_ok, prev_h = cam.lab_preview_raw({
+            ev = sc and sc.auto_ev or 0, black_pt = sc and sc.auto_black or 0,
+            contrast = sc and sc.auto_contrast or 5, shadows = sc and sc.auto_shadows or 3,
+            highlights = sc and sc.auto_highlights or 4, vibrance = sc and sc.auto_vibrance or 6,
+          })
+        end
+      end
       photo_exif = ex or cam.raw_exif(entry.path)
       local sum = format_exif_summary(photo_exif, photo_bytes)
-      photo_info = string.upper(entry.kind) .. ' 12-bit RAW  |  ' .. sum
-      photo_hist = nil
-      photo_rgb = nil
-      photo_view_mode = 3 -- Fallback to EXIF sheet only when RAW lacks embedded preview
+      if prev_ok then
+        if (not photo_has_img) and photo_view_mode == 3 then photo_view_mode = 1 end
+        photo_has_img = true
+        photo_info = string.upper(entry.kind) .. ' [On-Demand] | ' .. sum
+        photo_hist = prev_h
+        photo_rgb = cam.layer_a_rgb_stats()
+      else
+        cam.layer_a_clear()
+        photo_has_img = false
+        photo_info = string.upper(entry.kind) .. ' 12-bit RAW  |  ' .. sum
+        photo_hist = nil
+        photo_rgb = nil
+        photo_view_mode = 3 -- Fallback to EXIF sheet only if RAW unreadable
+      end
     end
     photo_dev_msg = ''
+    pz.peak_info = nil
     pz.zi = 1; pz.px = 0; pz.py = 0
     screen = 'photo'
     return true
@@ -181,6 +205,7 @@ local function open_shot_photo(idx)
       photo_hist = h
       photo_rgb = cam.layer_a_rgb_stats()
       photo_dev_msg = ''
+      pz.peak_info = nil
       pz.zi = 1; pz.px = 0; pz.py = 0
       screen = 'photo'
       return true
@@ -220,18 +245,21 @@ local function draw_photo_view()
   end
   local short_name = string.match(photo_path, '([^\\]+)$') or photo_path
   local lock_tag = photo_protected and ' [LOCK]' or ''
+  local has_ram_raw = (photo_kind == 'jpg' and cam.raw_ring_has and cam.raw_ring_has(photo_path)) and true or false
+  local ram_tag = has_ram_raw and ' [RAM RAW]' or ''
   -- Frosted top HUD strip
-  ui.box(0, 0, 640, 44, T.frost, (z > 1) and T.setup or T.play, 0, 1)
+  ui.box(0, 0, 640, 44, T.frost, (z > 1) and T.setup or (pz.peak_info and T.warn or T.play), 0, 1)
   local mode_titles = {
     (photo_kind == 'jpg') and 'PLAYBACK' or ((photo_kind == 'dng' or photo_kind == 'pef') and ('RAW ' .. string.upper(photo_kind)) or 'PLAYBACK [BMP]'),
     'RGB HISTOGRAM',
     (photo_kind == 'dng' or photo_kind == 'pef') and ('RAW ' .. string.upper(photo_kind) .. ' INFO') or 'PHOTO INFO',
   }
   local hdr_title = (z > 1) and string.format('ZOOM %dx  (PAN %s,%s)', z, fmt_signed(pz.px), fmt_signed(pz.py))
+    or (pz.peak_info and string.format('PEAK %d/100 (%d%s)', pz.peak_info.score or 0, pz.peak_info.blocks or 0, pz.peak_info.hw_dct and ' HW' or ''))
     or ((pz.ir_ttl and pz.ir_ttl > 0) and 'INSTANT REVIEW' or (mode_titles[photo_view_mode] or 'PLAYBACK'))
-  ui.label(hdr_title, 14, 12, (z > 1 or (pz.ir_ttl and pz.ir_ttl > 0)) and T.value or T.ok, 16)
-  ui.label(string.format('%d/%d  %s (%s)%s', shot_sel, #shot_lines, short_name, fmt_bytes(photo_bytes), lock_tag),
-    284, 12, photo_protected and T.warn or T.value, 16)
+  ui.label(hdr_title, 14, 12, (z > 1 or pz.peak_info or (pz.ir_ttl and pz.ir_ttl > 0)) and T.value or T.ok, 16)
+  ui.label(string.format('%d/%d %s%s%s', shot_sel, #shot_lines, short_name, ram_tag, lock_tag),
+    264, 12, (has_ram_raw and T.info) or (photo_protected and T.warn) or T.value, 16)
 
   if z > 1 then
     -- Authentic Pentax K10D zoom crop navigation minimap (bottom-right)
@@ -315,22 +343,36 @@ local function draw_photo_view()
   end
   local pft
   if pz.ir_ttl and pz.ir_ttl > 0 then
-    pft = 'Half-Shutter: Shoot | Dial: Zoom | INFO: View | DEL: Delete'
+    pft = 'Half-S:Shoot | Dial:Zoom | G:Peak | Fn:Lab | DEL:Del'
   else
-    local is_raw = (photo_kind == 'dng' or photo_kind == 'pef')
+    local is_raw = (photo_kind == 'dng' or photo_kind == 'pef') or has_ram_raw
     local pr_act = keymap_action('play_raw')
     local pr = keymap_short('play_raw')
     if pr_act == 'raw_dev' and not is_raw then pr = nil end
-    local pa = keymap_short('play_ael')
-    local pp = keymap_short('play_prv')
-    pft = 'INFO:View | Fn:Pal'
+    pft = 'INFO:View | Fn:Lab | G:' .. (pz.peak_info and 'PeakOff' or 'Peak')
       .. (pr and (' | RAW:' .. pr) or '')
-      .. (pa and (' | AEL:' .. pa) or '')
-      .. (pp and (' | PRV:' .. pp) or '')
       .. ' | DEL:Del'
   end
   ui.label(pft, 14, 456, T.muted, 14)
   ui.render()
+end
+
+function pz.toggle_peak()
+  if not photo_has_img then return end
+  if pz.peak_info then
+    pz.peak_info = nil
+    cam.layer_a_zoom(1, 0, 0)
+    photo_dev_msg = ''
+  else
+    if cam.dct_focus_peak then
+      local ok, info = cam.dct_focus_peak(22)
+      if ok and info then
+        pz.peak_info = info
+        photo_dev_msg = string.format('DCT Focus Peak: %d/100 (%d sharp blocks, %s)',
+          info.score or 0, info.blocks or 0, info.hw_dct and '0x400A HW' or 'SW')
+      end
+    end
+  end
 end
 
 -- ---- Authentic Pentax K10D Playback Mode Palette (Fn button during Playback: 3x2 = 6 Tools) ----
@@ -338,16 +380,18 @@ local function draw_play_palette()
   chrome.begin()
   local entry = shot_lines[shot_sel]
   local nm = entry and entry.name or '(no photo)'
-  local is_raw = entry and (entry.kind == 'dng' or entry.kind == 'pef')
+  local is_raw_file = entry and (entry.kind == 'dng' or entry.kind == 'pef')
+  local has_ram = (entry and cam.raw_ring_has and cam.raw_ring_has(entry.path)) and true or false
+  local can_dev = is_raw_file or has_ram
   chrome.header('PLAYBACK MODE PALETTE', nm, T.play, T.value)
   chrome.body(T.play)
   local cards = {
-    { title = 'RAW Develop',     sub = is_raw and '.DNG/.PEF -> JPEG' or 'RAW files only', accent = is_raw and T.pro or T.border, disabled = not is_raw },
+    { title = 'Mini Darktable',  sub = has_ram and 'Warm RAM RAW' or (is_raw_file and '.DNG/.PEF -> JPEG' or 'RAW / RAM shots'), accent = can_dev and T.pro or T.border, disabled = not can_dev },
     { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm',     accent = T.play },
     { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
       sub = (entry and entry.protected) and 'Allow deleting' or 'Prevent deleting', accent = T.warn },
-    { title = 'Slideshow',       sub = 'Auto-advance Playback',  accent = T.info },
-    { title = 'Compare 2-Up',    sub = 'Side-by-Side Compare',   accent = T.custom },
+    { title = 'Slideshow',       sub = 'Auto Slideshow',         accent = T.info },
+    { title = 'Compare 2-Up',    sub = '2-Up Compare',           accent = T.custom },
     { title = '4-Up Gallery',    sub = '2x2 Photo Grid',         accent = T.setup },
   }
   for i, c in ipairs(cards) do
@@ -361,7 +405,7 @@ local function draw_play_palette()
     ui.box(x + 12, y + 14, 5, 34, c.accent, c.accent, 2, 0)
     ui.label(c.title, x + 26, y + 20, dis and T.muted or (sel and T.white or T.text), 16)
     ui.label(c.sub, x + 12, y + 68, dis and T.muted or (sel and T.sel_fg or T.muted), 14)
-    if sel then ui.label(dis and 'Select a RAW file' or 'OK: Open', x + 12, y + 106, dis and T.muted or T.value, 14) end
+    if sel then ui.label(dis and 'Select a RAW file' or 'OK: Open', x + 12, y + 106, dis and T.muted or T.sel_fg, 14) end
   end
   chrome.footer('4-Way: Select  |  OK: Run  |  Fn / MENU: Back to Photo  |  PLAY: Exit')
   ui.render()
@@ -717,24 +761,136 @@ local function draw_play_filter()
   ui.render()
 end
 
--- ---- Authentic Pentax K10D In-Camera RAW -> JPEG Hardware Development (Lua-Orchestrated!) ----
--- Loads a 12-bit .DNG/.PEF off SD -> PRIME B2Y (custom WB + Film Recipe) -> HW JPEG -> DCIM!
-local rdev = { row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1, msg = '' }
+-- ---- On-Camera MINI DARKTABLE (Slice #21): RAW (.DNG/.PEF) OR Warm-RAM Buffered JPEG! ----
+-- Live 640x480 WYSIWYG Filmic RGB + Color Balance RGB + MCAS preview over Layer A,
+-- plus full 10.2 MP Milbeaut M-4 B2Y hardware JPEG export ready for USB OTG to phone!
+local rdev = {
+  row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1,
+  ev = 0, contrast = 5, shadows = 3, highlights = 4, black_pt = 0,
+  vibrance = 5, clarity = 2, split_i = 1, dct_i = 1,
+  preview_only = false, raw_loaded = false, src_is_ram = false,
+  src_name = '', src_path = '', src_meta = nil, scene = nil, hist = nil, msg = '',
+  split_presets = {
+    { name = 'Neutral',     sh =  0, hi =  0 },
+    { name = 'Teal / Gold', sh = -6, hi =  6 },
+    { name = 'Warm Film',   sh =  4, hi =  5 },
+    { name = 'Cool Cinema', sh = -5, hi = -2 },
+    { name = 'Sepia Glow',  sh =  6, hi =  7 },
+  },
+  dct_names = { 'Off', 'Crisp Micro+', 'Fine NR', 'Pushed HP5 NR' },
+}
 
 local function find_active_raw_entry()
   local e = shot_lines[shot_sel]
-  if e and (e.kind == 'dng' or e.kind == 'pef') then return e end
+  if e and ((e.kind == 'dng' or e.kind == 'pef') or (cam.raw_ring_has and cam.raw_ring_has(e.path))) then
+    return e
+  end
   for _, x in ipairs(shot_lines) do
-    if x.kind == 'dng' or x.kind == 'pef' then return x end
+    if x.kind == 'dng' or x.kind == 'pef' or (cam.raw_ring_has and cam.raw_ring_has(x.path)) then
+      return x
+    end
   end
   return nil
 end
 
-local function run_raw_develop()
-  local entry = find_active_raw_entry()
-  if not entry then
-    rdev.msg = 'No .DNG or .PEF RAW file found on SD card!'
+function rdev.opts()
+  local sp = rdev.split_presets[rdev.split_i] or rdev.split_presets[1]
+  return {
+    ev         = rdev.ev,
+    contrast   = rdev.contrast,
+    shadows    = rdev.shadows,
+    highlights = rdev.highlights,
+    black_pt   = rdev.black_pt,
+    vibrance   = rdev.vibrance,
+    clarity    = rdev.clarity,
+    split_sh   = sp.sh,
+    split_hi   = sp.hi,
+    dct_mode   = rdev.dct_i - 1,
+    wb         = rdev.wb_i - 1,
+    ba         = wb_fine.ba,
+    gm         = wb_fine.gm,
+  }
+end
+
+function rdev.preview()
+  if not rdev.raw_loaded then return end
+  local rr = recipes[rdev.rec_i] or recipes[1]
+  cam.prime_set_ccm(1, rr.ccm)
+  cam.prime_set_chroma(true, rr.chr)
+  if cam.lab_preview_raw then
+    local ok, h = cam.lab_preview_raw(rdev.opts())
+    if ok then rdev.hist = h end
+  end
+end
+
+function rdev.auto()
+  if not rdev.raw_loaded or not cam.lab_analyze_raw then return end
+  local sc = cam.lab_analyze_raw()
+  if sc then
+    rdev.scene      = sc
+    rdev.ev         = sc.auto_ev or 0
+    rdev.black_pt   = sc.auto_black or 0
+    rdev.contrast   = sc.auto_contrast or 5
+    rdev.shadows    = sc.auto_shadows or 3
+    rdev.highlights = sc.auto_highlights or 4
+    rdev.vibrance   = sc.auto_vibrance or 6
+    rdev.clarity    = 2
+    rdev.split_i    = 1
+    rdev.msg = string.format('Auto Filmic: EV %+.1f, Con %+d, Sh %+d, Hi %+d, Vib %+d',
+      rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance)
+    rdev.preview()
+  end
+end
+
+function rdev.open(entry)
+  local e = entry or find_active_raw_entry()
+  rdev.row = 1
+  rdev.desq_i = lab.desq_i or 1
+  rdev.rec_i = recipe_idx or 1
+  rdev.preview_only = false
+  rdev.raw_loaded = false
+  rdev.src_is_ram = false
+  rdev.msg = ''
+  if not e then
+    rdev.src_name = '(no RAW)'
+    rdev.src_path = ''
+    rdev.msg = 'No RAW file or warm RAM shot available!'
     return false
+  end
+  rdev.src_name = e.name
+  rdev.src_path = e.path
+  if cam.raw_ring_has and cam.raw_ring_has(e.path) then
+    local ok, sl = cam.raw_ring_load(e.path)
+    if ok then
+      rdev.raw_loaded = true
+      rdev.src_is_ram = true
+      rdev.src_meta = sl
+    end
+  end
+  if not rdev.raw_loaded and (e.kind == 'dng' or e.kind == 'pef') then
+    cam.sd_led(true)
+    local ok, _, err = cam.prime_load_raw(e.path)
+    cam.sd_led(false)
+    if ok then
+      rdev.raw_loaded = true
+      rdev.src_meta = cam.raw_exif(e.path) or {}
+    else
+      rdev.msg = 'RAW load ERR: ' .. tostring(err)
+      return false
+    end
+  end
+  if rdev.raw_loaded then
+    rdev.auto()
+    rdev.msg = rdev.src_is_ram
+      and ('Loaded warm 12-bit RAW from SDRAM! Adjust sliders live.')
+      or  ('Loaded 12-bit RAW from SD! Adjust sliders live.')
+  end
+  return rdev.raw_loaded
+end
+
+local function run_raw_develop()
+  if not rdev.raw_loaded then
+    if not rdev.open() then return false end
   end
   local sz_tbl = { {3872, 2592, '10M'}, {3008, 2000, '6M'}, {1824, 1216, '2M'} }
   local res = sz_tbl[rdev.sz_i] or sz_tbl[1]
@@ -742,15 +898,19 @@ local function run_raw_develop()
   local out_w = res[1]
   local out_h = m42_cfg.desq_h(res[2], desq_idx)
   local rr  = recipes[rdev.rec_i] or recipes[1]
-  local ex  = cam.raw_exif(entry.path) or {}
+  local ex  = rdev.src_meta or {}
 
   cam.sd_led(true)
-  local ok, _, err = cam.prime_load_raw(entry.path)
-  if not ok then cam.sd_led(false); rdev.msg = 'RAW load ERR: ' .. tostring(err); return false end
   cam.prime_set_ccm(1, rr.ccm)
   cam.prime_set_chroma(true, rr.chr)
-  ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm })
+  if cam.lab_apply_dev then
+    cam.lab_apply_dev(rdev.opts(), rdev.scene)
+  end
+  local ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm })
   if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'B2Y ERR: ' .. tostring(err); return false end
+  if rdev.dct_i > 1 and cam.lab_run_dct then
+    cam.lab_run_dct(rdev.dct_i - 1)
+  end
   if desq_idx > 0 then
     ok, _, err = cam.prime_desqueeze(desq_idx)
     if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'Desq ERR: ' .. tostring(err); return false end
@@ -763,9 +923,9 @@ local function run_raw_develop()
   ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
     w = out_w, h = out_h,
     iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
-    fnum_x10 = (ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28,
-    focal_mm = (ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 58,
-    desc = string.sub('RAW Dev: ' .. rr.name .. dq_tag .. ' (' .. entry.name .. ')', 1, 63),
+    fnum_x10 = ex.fnum_x10 or ((ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10) // ex.fnum_den) or 28),
+    focal_mm = ex.focal_mm or ((ex.focal_num and ex.focal_den and ex.focal_den > 0) and (ex.focal_num // ex.focal_den) or 58),
+    desc = string.sub(string.format('Darktable %s EV%+.1f%s (%s)', rr.name, rdev.ev / 10.0, dq_tag, rdev.src_name), 1, 63),
   })
   apply_recipe_hw()
   cam.sd_led(false)
@@ -773,45 +933,99 @@ local function run_raw_develop()
   cam.prime_decode_last_layer_a()
   load_shot_log()
   local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
-  rdev.msg = string.format('Developed %s (%dx%d, %s) [%s]', nm, out_w, out_h, fmt_bytes(jsz), rr.name)
+  rdev.msg = string.format('Saved %s (%dx%d, %s) [%s]', nm, out_w, out_h, fmt_bytes(jsz), rr.name)
   return true
 end
 
 local function draw_raw_dev()
-  chrome.begin()
-  local entry = find_active_raw_entry()
-  local src_lbl = entry and entry.name or '(no RAW)'
-  chrome.header('IN-CAMERA RAW DEVELOP', src_lbl, T.pro, T.value)
-  chrome.body(T.pro)
+  local src_tag = rdev.src_is_ram and ('[RAM] ' .. rdev.src_name) or rdev.src_name
+  if rdev.preview_only and rdev.raw_loaded then
+    -- Clean fullscreen live Layer A preview with compact HUD + histogram
+    ui.clear()
+    ui.set_bg(T.key_trans)
+    ui.box(0, 0, 640, 42, T.frost, T.pro, 0, 1)
+    ui.label('MINI DARKTABLE PREVIEW', 14, 11, T.pro, 16)
+    ui.label(src_tag, 330, 11, T.value, 16)
+    if rdev.hist then
+      ui.box(464, 354, 164, 60, T.frost, T.pro, 0, 1)
+      ui.label('LIVE HIST', 470, 358, T.value, 14)
+      for i = 1, 16 do
+        local h = rdev.hist[i] or 0
+        if h > 0 then ui.box(470 + (i - 1) * 9, 410 - h, 7, h, T.text, T.text, 0, 0) end
+      end
+    end
+    ui.box(0, 426, 640, 54, T.frost, T.border, 0, 1)
+    ui.label(string.format('EV %+.1f | Con %+d | Sh %+d | Hi %+d | Vib %+d | %s',
+      rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance,
+      (recipes[rdev.rec_i] or recipes[1]).name), 14, 434, T.white, 14)
+    ui.label('INFO: Sliders | G: Auto Filmic | OK: Export 10MP | MENU: Exit', 14, 456, T.muted, 14)
+    ui.render()
+    return
+  end
+
+  -- Split Live Preview + Compact Translucent Mini Darktable Control Deck!
+  ui.clear()
+  ui.set_bg(rdev.raw_loaded and T.key_trans or T.bg)
+  ui.box(0, 0, 640, 44, T.frost, T.pro, 0, 1)
+  ui.label('MINI DARKTABLE', 14, 12, T.white, 18)
+  ui.label(src_tag, 240, 13, rdev.src_is_ram and T.info or T.value, 16)
+
+  -- Compact live histogram badge (top-right over live Layer A preview)
+  if rdev.hist then
+    ui.box(468, 52, 162, 58, T.frost, T.border_hi, 4, 1)
+    for i = 1, 16 do
+      local h = rdev.hist[i] or 0
+      if h > 0 then
+        local bc = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
+        ui.box(474 + (i - 1) * 9, 105 - h, 7, h, bc, bc, 0, 0)
+      end
+    end
+  end
+
   local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
   local sz_names = {
     string.format('10M (3872x%d)', m42_cfg.desq_h(2592, desq_idx)),
     string.format('6M (3008x%d)',  m42_cfg.desq_h(2000, desq_idx)),
     string.format('2M (1824x%d)',  m42_cfg.desq_h(1216, desq_idx)),
   }
-  local q_names  = { '*** Best', '** Better', '* Good' }
+  local q_names = { '*** Best', '** Better', '* Good' }
+  local sp = rdev.split_presets[rdev.split_i] or rdev.split_presets[1]
   local rows = {
     { lbl = 'Film Recipe',     val = (recipes[rdev.rec_i] or recipes[1]).name },
+    { lbl = 'Exposure EV',     val = string.format('%+.1f EV', rdev.ev / 10.0) },
     { lbl = 'White Balance',   val = fn_items.left.vals[rdev.wb_i] or 'AWB' },
-    { lbl = 'Output Size',     val = sz_names[rdev.sz_i] or sz_names[1] },
-    { lbl = 'JPEG Quality',    val = q_names[rdev.q_i] or q_names[1] },
-    { lbl = 'Anamorphic',      val = lab_desq[rdev.desq_i] or '1.00x' },
-    { lbl = 'Develop & Save',  val = 'Develop to JPEG ->' },
+    { lbl = 'Filmic Contrast', val = string.format('%+d', rdev.contrast) },
+    { lbl = 'Shadows',         val = string.format('%+d', rdev.shadows) },
+    { lbl = 'Highlights',      val = string.format('%+d', rdev.highlights) },
+    { lbl = 'Black Point',     val = string.format('%+d', rdev.black_pt) },
+    { lbl = 'Vibrance (MCAS)', val = string.format('%+d', rdev.vibrance) },
+    { lbl = 'Clarity (5x5 EE)',val = string.format('%+d', rdev.clarity) },
+    { lbl = 'Split Tone',      val = sp.name },
+    { lbl = '0x400A DCT',      val = rdev.dct_names[rdev.dct_i] or 'Off' },
+    { lbl = 'Export Size',     val = (sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***') },
+    { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
   }
-  for i, r in ipairs(rows) do
-    local y = 76 + (i - 1) * 46
-    local sel = (i == rdev.row)
-    ui.box(24, y, 592, 40, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(r.lbl, 38, y + 10, sel and T.sel_fg or T.text, 16)
-    local vtxt = (sel and i < 6) and ('< ' .. r.val .. ' >') or r.val
-    ui.label(vtxt, 268, y + 10, sel and T.white or (i == 6 and T.info or T.value), 16)
+  local total = #rows
+  local vis = 5
+  local top = math.max(1, math.min(total - vis + 1, rdev.row - 2))
+
+  -- Frosted lower control deck (leaves upper half open to watch live photo changes!)
+  ui.box(10, 194, 620, 232, T.frost, T.pro, 6, 2)
+  for slot = 0, vis - 1 do
+    local idx = top + slot
+    local r = rows[idx]
+    local y = 202 + slot * 36
+    local sel = (idx == rdev.row)
+    ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
+    ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
+    local vtxt = (sel and idx < total) and ('< ' .. r.val .. ' >') or r.val
+    ui.label(vtxt, 300, y + 7, sel and T.white or (idx == total and T.ok or T.value), 16)
   end
-  ui.box(24, 358, 592, 52, T.card, (rdev.msg ~= '') and T.ok or T.border_hi, 6, 1)
   if rdev.msg ~= '' then
-    ui.label(string.sub(rdev.msg, 1, 70), 38, 376, T.ok, 14)
+    ui.label(string.sub(rdev.msg, 1, 68), 22, 392, T.ok, 16)
   else
-    ui.label('Develops 12-bit RAW with recipe, WB & desqueeze -> saves JPEG', 38, 376, T.info, 14)
+    ui.label('Live 640x480 preview above | OK: Save 10MP JPEG for OTG', 22, 392, T.info, 16)
   end
-  chrome.footer('U/D: Setting  |  L/R/Dial: Adjust  |  OK: Develop RAW  |  MENU: ' .. tr('back'))
+  chrome.footer('U/D:Row | L/R:Adjust | INFO:Full | G:Auto | OK:Export | MENU:Back')
   ui.render()
 end

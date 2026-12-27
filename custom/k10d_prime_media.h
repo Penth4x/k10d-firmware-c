@@ -118,8 +118,11 @@ int  k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
 /* Allocate/verify Pool 1 SDRAM scratch arena (~52.5 MB via OG mempool_get_block(..., 0)). */
 int      k10d_prime_ensure_buffers(void);
 uint8_t *k10d_prime_get_play_buf(uint32_t *max_len_out);
+const uint8_t *k10d_prime_get_play_orig_buf(void);
 uint8_t *k10d_prime_get_hdr_scratch(void);
 int      k10d_prime_format_cap_diag(char *buf, size_t cap);
 uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out);
+void     k10d_prime_ensure_b2y_hw_inited(void);
+void     k10d_prime_set_awb_gains(uint16_t r_gain, uint16_t b_gain);
 
 #endif /* K10D_PRIME_MEDIA_H */

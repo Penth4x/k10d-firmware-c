@@ -176,7 +176,15 @@ def main():
         lua_parts.append(lp.read_text())
         if not lua_parts[-1].endswith("\n"):
             lua_parts.append("\n")
-    lua_blob = "".join(lua_parts).encode("utf-8") + b"\x00"
+    lua_src_txt = "".join(lua_parts)
+    import shutil as _shutil
+    if _shutil.which("luac5.4"):
+        chk = OUT / "builtin_lua_check.lua"
+        chk.write_text(lua_src_txt)
+        res = subprocess.run(["luac5.4", "-p", str(chk)], capture_output=True, text=True)
+        if res.returncode != 0:
+            raise SystemExit(f"LUA 5.4 COMPILE GATE FAILED:\n{res.stderr.strip()}")
+    lua_blob = lua_src_txt.encode("utf-8") + b"\x00"
     inc_lines = [
         f"/* Auto-generated from {len(lua_srcs)} files in custom/lua/*.lua ({len(lua_blob) - 1} B). Do not edit directly. */",
         "static const char K10D_STOCK_MENUS_LUA[] = {",
@@ -197,6 +205,7 @@ def main():
         REPO / "custom/k10d_libc_shim.c",
         REPO / "custom/k10d_lvgl_display.c",
         REPO / "custom/k10d_prime_media.c",
+        REPO / "custom/k10d_photo_lab.c",
         REPO / "custom/k10d_usb.c",
         REPO / "custom/k10d_shooting.c",
         REPO / "custom/k10d_milbeaut_probes.c",
@@ -204,7 +213,7 @@ def main():
     ]:
         obj = OUT / "custom" / src.with_suffix(".o").name
         custom_objs.append(obj)
-        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c") else CUSTOM_CFLAGS
+        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c", "k10d_photo_lab.c") else CUSTOM_CFLAGS
         jobs.append(([CC] + flags + ["-c", "-o", str(obj), str(src)], obj, src))
 
     setjmp_s = REPO / "custom/fr30_setjmp.S"

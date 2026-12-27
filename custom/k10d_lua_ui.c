@@ -22,6 +22,7 @@
 #include "lualib.h"
 #include "lvgl.h"
 #include "k10d_prime_media.h"
+#include "k10d_photo_lab.h"
 #include "k10d_usb.h"
 #include "k10d_rtos_bridge.h"
 #include "k10d_shooting.h"
@@ -1663,6 +1664,178 @@ static int l_cam_prime_decode_last_layer_a(lua_State *L) {
     int ok = k10d_prime_decode_jpeg_to_layer_a(jpg, jpg_len, &ex, hist16);
     lua_pushboolean(L, ok ? 1 : 0);
     return 1;
+}
+
+/* ---- Slice #21: Mobile Photo Lab (Warm-RAW Ring + Auto-Filmic/MCAS + Mini Darktable + DCT Peaking) ---- */
+static void lab_parse_dev_opts(lua_State *L, int idx, k10d_lab_dev_t *d) {
+    k10d_lab_default_dev(d);
+    if (!lua_istable(L, idx)) return;
+    lua_getfield(L, idx, "ev");         if (lua_isinteger(L, -1)) d->exp_ev_tenths = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "contrast");   if (lua_isinteger(L, -1)) d->contrast      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "shadows");    if (lua_isinteger(L, -1)) d->shadows       = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "highlights"); if (lua_isinteger(L, -1)) d->highlights    = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "black_pt");   if (lua_isinteger(L, -1)) d->black_pt      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "vibrance");   if (lua_isinteger(L, -1)) d->vibrance      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "clarity");    if (lua_isinteger(L, -1)) d->clarity       = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "split_sh");   if (lua_isinteger(L, -1)) d->split_sh      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "split_hi");   if (lua_isinteger(L, -1)) d->split_hi      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "dct_mode");   if (lua_isinteger(L, -1)) d->dct_mode      = (uint8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "wb");         if (lua_isinteger(L, -1)) d->wb_mode       = (uint8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "ba");         if (lua_isinteger(L, -1)) d->wb_ba         = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "gm");         if (lua_isinteger(L, -1)) d->wb_gm         = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+}
+
+static void push_ring_slot_table(lua_State *L, int slot_idx, const k10d_raw_ring_slot_t *sl) {
+    lua_newtable(L);
+    lua_pushinteger(L, slot_idx + 1); lua_setfield(L, -2, "slot");
+    lua_pushstring(L, sl->path);      lua_setfield(L, -2, "path");
+    lua_pushstring(L, sl->name);      lua_setfield(L, -2, "name");
+    lua_pushinteger(L, sl->seq_id);   lua_setfield(L, -2, "seq");
+    lua_pushinteger(L, sl->iso);      lua_setfield(L, -2, "iso");
+    lua_pushinteger(L, sl->exp_num);  lua_setfield(L, -2, "exp_num");
+    lua_pushinteger(L, sl->exp_den);  lua_setfield(L, -2, "exp_den");
+    lua_pushinteger(L, sl->fnum_x10); lua_setfield(L, -2, "fnum_x10");
+    lua_pushinteger(L, sl->focal_mm); lua_setfield(L, -2, "focal_mm");
+    lua_pushinteger(L, sl->p01);      lua_setfield(L, -2, "p01");
+    lua_pushinteger(L, sl->p50);      lua_setfield(L, -2, "p50");
+    lua_pushinteger(L, sl->p99);      lua_setfield(L, -2, "p99");
+    lua_pushinteger(L, sl->awb_r);    lua_setfield(L, -2, "awb_r");
+    lua_pushinteger(L, sl->awb_b);    lua_setfield(L, -2, "awb_b");
+}
+
+static int l_cam_raw_ring_push(lua_State *L) {
+    const char *path = luaL_optstring(L, 1, "");
+    uint16_t iso = 200U, fnum_x10 = 28U, focal_mm = 50U;
+    uint32_t exp_num = 1U, exp_den = 125U;
+    if (lua_istable(L, 2)) {
+        lua_getfield(L, 2, "iso");      if (lua_isinteger(L, -1)) iso      = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "exp_num");  if (lua_isinteger(L, -1)) exp_num  = (uint32_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "exp_den");  if (lua_isinteger(L, -1)) exp_den  = (uint32_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "fnum_x10"); if (lua_isinteger(L, -1)) fnum_x10 = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "focal_mm"); if (lua_isinteger(L, -1)) focal_mm = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    }
+    int slot = k10d_raw_ring_push(path, iso, exp_num, exp_den, fnum_x10, focal_mm);
+    if (slot < 0) { lua_pushboolean(L, 0); return 1; }
+    lua_pushinteger(L, slot + 1);
+    return 1;
+}
+
+static int l_cam_raw_ring_has(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    int slot = k10d_raw_ring_find_by_path(path);
+    if (slot < 0) { lua_pushboolean(L, 0); return 1; }
+    const k10d_raw_ring_slot_t *sl = k10d_raw_ring_get(slot);
+    if (!sl) { lua_pushboolean(L, 0); return 1; }
+    lua_pushinteger(L, slot + 1);
+    push_ring_slot_table(L, slot, sl);
+    return 2;
+}
+
+static int l_cam_raw_ring_load(lua_State *L) {
+    int slot = -1;
+    if (lua_isinteger(L, 1)) {
+        slot = (int)lua_tointeger(L, 1) - 1;
+    } else if (lua_isstring(L, 1)) {
+        slot = k10d_raw_ring_find_by_path(lua_tostring(L, 1));
+    }
+    if (slot < 0 || !k10d_raw_ring_load_to_cap(slot)) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    const k10d_raw_ring_slot_t *sl = k10d_raw_ring_get(slot);
+    lua_pushboolean(L, 1);
+    if (sl) push_ring_slot_table(L, slot, sl); else lua_pushnil(L);
+    return 2;
+}
+
+static int l_cam_raw_ring_info(lua_State *L) {
+    lua_newtable(L);
+    lua_pushinteger(L, k10d_raw_ring_count());    lua_setfield(L, -2, "count");
+    lua_pushinteger(L, k10d_raw_ring_capacity()); lua_setfield(L, -2, "capacity");
+    lua_newtable(L);
+    int k = 1;
+    for (int i = 0; i < K10D_RAW_RING_MAX; i++) {
+        const k10d_raw_ring_slot_t *sl = k10d_raw_ring_get(i);
+        if (sl) {
+            push_ring_slot_table(L, i, sl);
+            lua_rawseti(L, -2, k++);
+        }
+    }
+    lua_setfield(L, -2, "slots");
+    return 1;
+}
+
+static int l_cam_lab_analyze_raw(lua_State *L) {
+    k10d_raw_scene_stats_t sc;
+    if (!k10d_lab_analyze_raw(&sc)) { lua_pushnil(L); return 1; }
+    lua_newtable(L);
+    lua_pushinteger(L, sc.p01);             lua_setfield(L, -2, "p01");
+    lua_pushinteger(L, sc.p50);             lua_setfield(L, -2, "p50");
+    lua_pushinteger(L, sc.p99);             lua_setfield(L, -2, "p99");
+    lua_pushinteger(L, sc.awb_r);           lua_setfield(L, -2, "awb_r");
+    lua_pushinteger(L, sc.awb_b);           lua_setfield(L, -2, "awb_b");
+    lua_pushinteger(L, sc.auto_ev_tenths);  lua_setfield(L, -2, "auto_ev");
+    lua_pushinteger(L, sc.auto_black);      lua_setfield(L, -2, "auto_black");
+    lua_pushinteger(L, sc.auto_contrast);   lua_setfield(L, -2, "auto_contrast");
+    lua_pushinteger(L, sc.auto_shadows);    lua_setfield(L, -2, "auto_shadows");
+    lua_pushinteger(L, sc.auto_highlights); lua_setfield(L, -2, "auto_highlights");
+    lua_pushinteger(L, sc.auto_vibrance);   lua_setfield(L, -2, "auto_vibrance");
+    return 1;
+}
+
+static int l_cam_lab_apply_dev(lua_State *L) {
+    k10d_lab_dev_t d;
+    lab_parse_dev_opts(L, 1, &d);
+    k10d_raw_scene_stats_t sc;
+    int have_sc = 0;
+    if (lua_istable(L, 2)) {
+        memset(&sc, 0, sizeof(sc));
+        lua_getfield(L, 2, "p01");   if (lua_isinteger(L, -1)) sc.p01   = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "p50");   if (lua_isinteger(L, -1)) sc.p50   = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "p99");   if (lua_isinteger(L, -1)) sc.p99   = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "awb_r"); if (lua_isinteger(L, -1)) sc.awb_r = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        lua_getfield(L, 2, "awb_b"); if (lua_isinteger(L, -1)) sc.awb_b = (uint16_t)lua_tointeger(L, -1); lua_pop(L, 1);
+        have_sc = 1;
+    }
+    k10d_lab_apply_dev_hw(&d, have_sc ? &sc : NULL);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_lab_preview_raw(lua_State *L) {
+    k10d_lab_dev_t d;
+    lab_parse_dev_opts(L, 1, &d);
+    uint8_t hist16[16];
+    memset(hist16, 0, sizeof(hist16));
+    int ok = k10d_lab_preview_raw_to_layer_a(&d, NULL, hist16);
+    if (!ok) { lua_pushboolean(L, 0); return 1; }
+    lua_pushboolean(L, 1);
+    lua_newtable(L);
+    for (int i = 0; i < 16; i++) {
+        lua_pushinteger(L, hist16[i]);
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 2;
+}
+
+static int l_cam_lab_run_dct(lua_State *L) {
+    uint8_t mode = (uint8_t)luaL_optinteger(L, 1, 0);
+    int ok = k10d_lab_run_dct_post(mode);
+    lua_pushboolean(L, ok ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_dct_focus_peak(lua_State *L) {
+    int thr = (int)luaL_optinteger(L, 1, 24);
+    int score = 0, blocks = 0, hw_dct = 0;
+    int ok = k10d_lab_dct_focus_peak(thr, &score, &blocks, &hw_dct);
+    if (!ok) { lua_pushboolean(L, 0); return 1; }
+    lua_pushboolean(L, 1);
+    lua_newtable(L);
+    lua_pushinteger(L, score);       lua_setfield(L, -2, "score");
+    lua_pushinteger(L, blocks);      lua_setfield(L, -2, "blocks");
+    lua_pushboolean(L, hw_dct != 0); lua_setfield(L, -2, "hw_dct");
+    return 2;
 }
 
 /* Real Milbeaut M-4 Hardware Capture:
@@ -4322,6 +4495,15 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_write_dcim_raw",  l_cam_prime_write_dcim_raw},
     {"prime_load_raw",        l_cam_prime_load_raw},
     {"prime_decode_last_layer_a", l_cam_prime_decode_last_layer_a},
+    {"raw_ring_push",     l_cam_raw_ring_push},
+    {"raw_ring_has",      l_cam_raw_ring_has},
+    {"raw_ring_load",     l_cam_raw_ring_load},
+    {"raw_ring_info",     l_cam_raw_ring_info},
+    {"lab_analyze_raw",   l_cam_lab_analyze_raw},
+    {"lab_apply_dev",     l_cam_lab_apply_dev},
+    {"lab_preview_raw",   l_cam_lab_preview_raw},
+    {"lab_run_dct",       l_cam_lab_run_dct},
+    {"dct_focus_peak",    l_cam_dct_focus_peak},
     {"raw_exif",          l_cam_raw_exif},
     {"display_info",      l_cam_display_info},
     {"set_lcd_brightness",l_cam_set_lcd_brightness},

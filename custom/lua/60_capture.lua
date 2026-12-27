@@ -90,37 +90,65 @@ function capture_single_frame(cap_ev)
     return false, nil, 0, 0, 0, err, fmt_idx, nil
   end
 
-  -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe
-  -- Run for JPEG, RAW+JPEG, AND RAW-only so every .DNG/.PEF embeds a real hardware JPEG preview!
-  ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
-  if not ok then
-    cam.sd_led(false)
-    return false, nil, 0, out_w, out_h, err, fmt_idx, nil
-  end
+  -- Fast RAW-only burst path (Andrew directive): when shooting RAW-only with Instant Review OFF,
+  -- skip ALL processing (no B2Y, no embedded preview JPEG encode) and slam the 12-bit RAW straight
+  -- to SD card ASAP! Playback generates our fast ~150 ms 640x480 Filmic preview strictly on demand.
+  local ir_idx = get_item_idx(tabs[2].items[7]) -- 1=1s, 2=3s, 3=5s, 4=Off
+  local raw_fast_slam = (fmt_idx == 1 and ir_idx == 4)
+  local raw_len = 0
+  local enc_w = (fmt_idx == 1) and prev_w or out_w
+  local enc_h = (fmt_idx == 1) and prev_h or out_h
 
-  -- Stage 2b: In-place vertical anamorphic desqueeze when an adapter/squeeze is active
-  if desq_idx > 0 then
-    ok, _, err = cam.prime_desqueeze(desq_idx)
+  if not raw_fast_slam then
+    -- Stage 1b (Slice #21 Great-by-Default JPEG Engine): analyze 12-bit RAW scene histogram
+    -- (black/midtone/highlight + Grey-World AWB) and load Darktable-style Filmic RGB tone LUTs
+    -- (0x4010C000/B000) + skin-protected 12-sector MCAS vibrance (0x40100560) + 5x5 Clarity EE!
+    if cam.lab_analyze_raw and cam.lab_apply_dev then
+      local sc = cam.lab_analyze_raw()
+      if sc then
+        cam.lab_apply_dev({
+          ev         = sc.auto_ev or 0,
+          black_pt   = sc.auto_black or 0,
+          contrast   = sc.auto_contrast or 5,
+          shadows    = sc.auto_shadows or 3,
+          highlights = sc.auto_highlights or 4,
+          vibrance   = sc.auto_vibrance or 6,
+          clarity    = 2,
+          wb         = wb_idx,
+          ba         = wb_fine.ba,
+          gm         = wb_fine.gm,
+        }, sc)
+      end
+    end
+
+    -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe + Filmic LUTs
+    ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
+    if not ok then
+      cam.sd_led(false)
+      return false, nil, 0, out_w, out_h, err, fmt_idx, nil
+    end
+
+    -- Stage 2b: In-place vertical anamorphic desqueeze when an adapter/squeeze is active
+    if desq_idx > 0 then
+      ok, _, err = cam.prime_desqueeze(desq_idx)
+      if not ok then
+        cam.sd_led(false)
+        return false, nil, 0, out_w, out_h, err, fmt_idx, nil
+      end
+    end
+
+    -- Stage 3: Hardware JPEG Encode (selected size for JPEG/RAW+JPEG; crisp preview for RAW+Review)
+    local enc_q = (fmt_idx == 1) and 1 or q_idx
+    ok, raw_len, err = cam.prime_jpeg_encode({ w = enc_w, h = enc_h, quality = enc_q })
     if not ok then
       cam.sd_led(false)
       return false, nil, 0, out_w, out_h, err, fmt_idx, nil
     end
   end
 
-  -- Stage 3: Hardware JPEG Encode (selected size for JPEG/RAW+JPEG; crisp preview for RAW-only)
-  local enc_w = (fmt_idx == 1) and prev_w or out_w
-  local enc_h = (fmt_idx == 1) and prev_h or out_h
-  local enc_q = (fmt_idx == 1) and 1 or q_idx
-  local raw_len
-  ok, raw_len, err = cam.prime_jpeg_encode({ w = enc_w, h = enc_h, quality = enc_q })
-  if not ok then
-    cam.sd_led(false)
-    return false, nil, 0, out_w, out_h, err, fmt_idx, nil
-  end
-
   local raw_path, raw_sz, frame_num = nil, 0, nil
   if fmt_idx == 1 or fmt_idx == 2 then
-    meta.preview_raw_len = raw_len
+    meta.preview_raw_len = raw_fast_slam and 0 or raw_len
     meta.preview_w = enc_w
     meta.preview_h = enc_h
     local rok, rp, rsz, fnum, rerr = cam.prime_write_dcim_raw(meta)
@@ -161,6 +189,11 @@ function capture_single_frame(cap_ev)
   cam.append_sd_file('C:\\SHOTLOG.TXT', rec)
   local out_sz = (fmt_idx == 1) and raw_sz or jpg_sz
   local out_p  = (fmt_idx == 1) and raw_path or jpg_path
+  -- Keep the full 12-bit RAW warm in the 256 MiB SDRAM Ring Buffer (even in JPEG-only mode!)
+  -- so Mini Darktable can immediately re-edit / re-develop the last 6 shots straight from RAM.
+  if cam.raw_ring_push and out_p then
+    cam.raw_ring_push(out_p, meta)
+  end
   last_captured_path = out_p
   load_shot_log() -- refresh gallery count + SD free space on Status screen
   return true, out_p, out_sz, out_w, out_h, nil, fmt_idx, raw_path

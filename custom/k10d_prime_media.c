@@ -68,6 +68,11 @@ uint8_t *k10d_prime_get_play_buf(uint32_t *max_len_out) {
     return (uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_PLAY_JPG);
 }
 
+const uint8_t *k10d_prime_get_play_orig_buf(void) {
+    if (!k10d_prime_ensure_buffers()) return NULL;
+    return (const uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_PLAY_ORIG);
+}
+
 uint8_t *k10d_prime_get_hdr_scratch(void) {
     if (!k10d_prime_ensure_buffers()) return NULL;
     return (uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_PLAY_JPG + K10D_PLAY_MAX_BYTES);
@@ -1078,6 +1083,13 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
 
 static uint16_t g_b2y_active_h; /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 2592U */
 static uint8_t  g_b2y_hw_inited;
+static uint16_t g_awb_r_override;
+static uint16_t g_awb_b_override;
+
+void k10d_prime_set_awb_gains(uint16_t r_gain, uint16_t b_gain) {
+    g_awb_r_override = r_gain;
+    g_awb_b_override = b_gain;
+}
 
 /* Populate stock-verified B2Y baseline registers & SRAM LUTs once on real silicon so
  * 0x40100000 never reads cold-boot zeroes (live CCM 0x40100402..412 is preserved). */
@@ -1179,6 +1191,10 @@ static void prime_b2y_init_hw_once(void) {
     }
 }
 
+void k10d_prime_ensure_b2y_hw_inited(void) {
+    prime_b2y_init_hw_once();
+}
+
 /* ---- Stage 2: B2Y Bayer -> Planar YCbCr 4:2:2 Develop (0x40100000 / 0x40128000) ---- */
 int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                          uint16_t *w_out, uint16_t *h_out, const char **err_out) {
@@ -1201,8 +1217,10 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
         { 0x01a4U, 0x0120U }, /* 7: Manual K */
     };
     uint8_t wbi = (wb_mode < 8U) ? wb_mode : 0U;
-    int32_t wb_r = (int32_t)wb_table[wbi][0] + (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4;
-    int32_t wb_b = (int32_t)wb_table[wbi][1] - (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4;
+    int32_t base_r = (wbi == 0U && g_awb_r_override >= 0x80U) ? (int32_t)g_awb_r_override : (int32_t)wb_table[wbi][0];
+    int32_t base_b = (wbi == 0U && g_awb_b_override >= 0x80U) ? (int32_t)g_awb_b_override : (int32_t)wb_table[wbi][1];
+    int32_t wb_r = base_r + (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4;
+    int32_t wb_b = base_b - (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4;
     int32_t wb_g = 0x0100 + (int32_t)wb_gm * 4;
     if (wb_r < 0x80) wb_r = 0x80; else if (wb_r > 0x380) wb_r = 0x380;
     if (wb_b < 0x80) wb_b = 0x80; else if (wb_b > 0x380) wb_b = 0x380;
@@ -1212,6 +1230,9 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr16(0x40100142U, (uint16_t)wb_b);
     mmio_wr16(0x40100144U, (uint16_t)wb_g);
     mmio_wr16(0x40100146U, (uint16_t)wb_g);
+    /* Always ensure B2Y 3x3 CCM enable bit 8 (0x0100) is active before firing B2Y
+     * (stock prime_set_ccm helper writes 0x0001 which clears bit 8 on real silicon!). */
+    mmio_wr16(0x40100400U, 0x0100U);
 
     const uint16_t b2y_w = 3872U;
     const uint16_t b2y_h = 2592U;
