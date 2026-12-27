@@ -42,6 +42,7 @@ function on_draw()
   elseif screen == 'format_sd' then draw_format_sd()
   elseif screen == 'reset_cfg' then draw_reset_cfg()
   elseif screen == 'dust_removal' then draw_dust_removal()
+  elseif screen == 'boot_unlock' then dt_edit.boot_draw()
   elseif screen == 'about' then draw_about()
   else draw_menu() end
 end
@@ -721,6 +722,32 @@ function on_input(ev)
     end
     return
   end
+  if screen == 'boot_unlock' then
+    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    local bst = cam.boot_status and cam.boot_status() or { state = 'unknown' }
+    if (ev.left or ev.right) and (bst.can_unlock or bst.can_relock) then
+      dt_edit.boot.confirm = not dt_edit.boot.confirm; on_draw(); return
+    end
+    if ev.ok then
+      if not dt_edit.boot.confirm then screen = 'menu'; on_draw(); return end
+      local bstat = chrome.battery_status(true)
+      if not bstat.ok_write then
+        dt_edit.boot.msg = 'Refused: battery too low (need AC or >=Half)!'
+        dt_edit.boot.confirm = false; on_draw(); return
+      end
+      local ok, msg
+      if bst.can_unlock then
+        ok, msg = cam.boot_unlock()
+      elseif bst.can_relock then
+        ok, msg = cam.boot_relock()
+      else
+        ok, msg = false, 'Refused: unrecognized 0x100F0000 boot block'
+      end
+      dt_edit.boot.msg = msg or (ok and 'Done!' or 'Failed!')
+      dt_edit.boot.confirm = false; on_draw(); return
+    end
+    return
+  end
   if screen == 'about' then
     if dt_edit.artist.open then
       local ed = dt_edit.artist
@@ -1334,6 +1361,8 @@ function on_input(ev)
       reset_confirm = false; reset_msg = ''; screen = 'reset_cfg'; on_draw(); return
     elseif act == 'dust_removal' then
       dust_confirm = false; dust_msg = ''; screen = 'dust_removal'; on_draw(); return
+    elseif act == 'boot_unlock' then
+      dt_edit.boot.confirm = false; dt_edit.boot.msg = ''; screen = 'boot_unlock'; on_draw(); return
     elseif act == 'save_nv' then
       local bs = chrome.battery_status(true)
       if not bs.ok_write then

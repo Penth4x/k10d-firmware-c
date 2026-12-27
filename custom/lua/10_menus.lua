@@ -68,6 +68,7 @@ local tabs = {
       { name = 'Switch Test',         action = 'switch_test',  vals = {'Live Keys ->'}, idx = 1 },
       { name = 'Memory Stats',        action = 'mem_stats',    vals = {'RAM / Pools ->'}, idx = 1 },
       { name = 'Firmware & About',    action = 'about',        vals = {'System Info ->'}, idx = 1 },
+      { name = 'Bootloader Unlock',   action = 'boot_unlock',  vals = {'Rev 10 Rescue ->'}, idx = 1 },
     }
   },
   {
@@ -529,6 +530,29 @@ local function draw_dust_removal()
     'Vibrate the image sensor to shake off loose dust?',
     'Hold the camera steady while dust removal runs.',
     det, dust_confirm, 'Start', T.setup, dust_msg)
+end
+
+-- ---- Slice #46: Live Single-Sector Bootloader Unlock / Re-Lock (0x100F0000 Rev 10 Rescue) ----
+dt_edit.boot = { confirm = false, msg = '' }
+function dt_edit.boot_draw()
+  local bs = cam.boot_status and cam.boot_status() or { state = 'unknown', sha_short = '?', wordsum = 0 }
+  local det = string.format('0x100F0000 SHA: %s  |  Sum: 0x%08X', bs.sha_short or '?', bs.wordsum or 0)
+  if bs.state == 'stock' then
+    chrome.confirm_dialog('BOOTLOADER UNLOCK', 'LOCKED 1.31',
+      'Install Rev 10 Hardened Rescue Bootloader into 0x100F0000?',
+      'Backs up C:\\BOOTBLK.BIN, then live-flashes 1 sector (~0.4s, no reboot).',
+      det, dt_edit.boot.confirm, 'Unlock', T.warn, dt_edit.boot.msg)
+  elseif bs.state == 'rev10' then
+    chrome.confirm_dialog('BOOTLOADER UNLOCKED', 'REV 10 ACTIVE',
+      'Rev 10 Rescue Bootloader is ACTIVE! Re-lock back to Stock 1.31?',
+      'Optional: restores exact factory 1.31 boot block (0 other sectors touched).',
+      det, dt_edit.boot.confirm, 'Re-Lock', T.ok, dt_edit.boot.msg)
+  else
+    chrome.confirm_dialog('BOOTLOADER STATUS', 'CUSTOM / UNKNOWN',
+      'Unrecognized 0x100F0000 boot block detected -- modification refused.',
+      'PentH4X only patches verified Stock 1.31 <-> Rev 10 boot blocks.',
+      det, false, 'Locked', T.danger, dt_edit.boot.msg)
+  end
 end
 
 -- ---- Firmware & System About + Slice #38 In-Camera EXIF Artist Editor ----

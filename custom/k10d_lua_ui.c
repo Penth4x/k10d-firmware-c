@@ -28,6 +28,7 @@
 #include "k10d_rtos_bridge.h"
 #include "k10d_shooting.h"
 #include "k10d_milbeaut_probes.h"
+#include "k10d_boot_unlock.h"
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
@@ -4296,6 +4297,85 @@ static int l_cam_probe_400a(lua_State *L) {
     return 2;
 }
 
+static int l_cam_boot_status(lua_State *L) {
+    k10d_boot_status_t st;
+    k10d_boot_get_status(&st);
+    lua_newtable(L);
+    lua_pushstring(L, st.state ? st.state : "unknown"); lua_setfield(L, -2, "state");
+    lua_pushstring(L, st.sha256);                       lua_setfield(L, -2, "sha256");
+    lua_pushlstring(L, st.sha256, 16);                  lua_setfield(L, -2, "sha_short");
+    lua_pushinteger(L, (lua_Integer)st.wordsum);        lua_setfield(L, -2, "wordsum");
+    lua_pushboolean(L, st.can_unlock);                  lua_setfield(L, -2, "can_unlock");
+    lua_pushboolean(L, st.can_relock);                  lua_setfield(L, -2, "can_relock");
+    return 1;
+}
+
+static int l_cam_boot_flash_common(lua_State *L, int target_rev10) {
+    if (k10d_usb_get_mode() == K10D_USB_MODE_MSC) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "Refused: USB OTG (MSC) active -- return to camera first");
+        return 2;
+    }
+    if (!k10d_nor_op_try_lock()) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "NOR flash busy -- try again");
+        return 2;
+    }
+    /* Mandatory CRC32-verified SD backup of factory 0x100F0000 -> C:\BOOTBLK.BIN before unlocking! */
+    if (target_rev10) {
+        void *sd_fs = get_sdfs();
+        if (!sd_fs) {
+            k10d_nor_op_unlock();
+            lua_pushboolean(L, 0);
+            lua_pushstring(L, "SDFS unavailable for C:\\BOOTBLK.BIN backup");
+            return 2;
+        }
+        ensure_sd_mounted(sd_fs);
+        if (!sdfs_locked_is_mounted(sd_fs, "C")) {
+            k10d_nor_op_unlock();
+            lua_pushboolean(L, 0);
+            lua_pushstring(L, "Insert writable SD card for C:\\BOOTBLK.BIN backup first");
+            return 2;
+        }
+        if (sd_is_write_protected(sd_fs)) {
+            k10d_nor_op_unlock();
+            lua_pushboolean(L, 0);
+            lua_pushstring(L, "SD card write-protected (cannot save C:\\BOOTBLK.BIN)");
+            return 2;
+        }
+        uint8_t *bounce = (uint8_t *)malloc(4096U);
+        if (!bounce) {
+            k10d_nor_op_unlock();
+            lua_pushboolean(L, 0);
+            lua_pushstring(L, "Out of memory for backup buffer");
+            return 2;
+        }
+        set_sd_activity_led(1);
+        uint32_t c_boot = 0U;
+        int bak_ok = k10d_backup_nor_region(sd_fs, "C:\\BOOTBLK.BIN", 0x100f0000U, 0x10000U, bounce, &c_boot);
+        set_sd_activity_led(0);
+        free(bounce);
+        if (!bak_ok) {
+            k10d_nor_op_unlock();
+            lua_pushboolean(L, 0);
+            lua_pushstring(L, "Failed to verify C:\\BOOTBLK.BIN backup on SD");
+            return 2;
+        }
+    }
+    set_sd_activity_led(1);
+    char msg[96];
+    msg[0] = '\0';
+    int ok = k10d_boot_flash_sector(target_rev10, msg, sizeof(msg));
+    set_sd_activity_led(0);
+    k10d_nor_op_unlock();
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushstring(L, msg);
+    return 2;
+}
+
+static int l_cam_boot_unlock(lua_State *L) { return l_cam_boot_flash_common(L, 1); }
+static int l_cam_boot_relock(lua_State *L) { return l_cam_boot_flash_common(L, 0); }
+
 static int l_cam_probe_rescon(lua_State *L) {
     char buf[512];
     int ok = k10d_probe_rescon(buf, sizeof(buf));
@@ -5058,6 +5138,9 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"probe_400a",        l_cam_probe_400a},
     {"probe_rescon",      l_cam_probe_rescon},
     {"probe_b2y",         l_cam_probe_b2y},
+    {"boot_status",       l_cam_boot_status},
+    {"boot_unlock",       l_cam_boot_unlock},
+    {"boot_relock",       l_cam_boot_relock},
     {"usb_mode",          l_cam_usb_mode},
     {"usb_stats",         l_cam_usb_stats},
     {"usb_cdc_write",     l_cam_usb_cdc_write},
