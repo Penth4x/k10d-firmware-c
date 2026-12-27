@@ -38,6 +38,11 @@ extern int      k10d_ui_is_running(void);
 extern const char *k10d_ui_stage_name(void);
 extern void     k10d_sdfs_unmount_from_ui(void);
 extern size_t   k10d_format_lockfree_diag(char *buf, size_t cap);
+extern int      k10d_sdfs_put_begin(const char *path, uint32_t *out_handle);
+extern int      k10d_sdfs_put_write(uint32_t handle, const void *buf, uint32_t len);
+extern void     k10d_sdfs_put_end(uint32_t handle);
+
+static uint8_t  g_cdc_put_chunk[16384]; /* SDRAM .bss: 16 KB streaming !put chunk buffer */
 
 /* K10D cleaned hardware services */
 extern uint32_t service_registry_get_instance(void);
@@ -211,11 +216,14 @@ static struct {
     char     cdc_tx_buf[2048];
     uint16_t cdc_tx_len;
     uint8_t  cdc_put_active;
+    uint8_t  cdc_put_open;
+    uint8_t  cdc_put_err;
     char     cdc_put_path[64];
     uint32_t cdc_put_total;
     uint32_t cdc_put_got;
     uint32_t cdc_put_last_ms;
-    uint8_t *cdc_put_buf;
+    uint32_t cdc_put_handle;
+    uint32_t cdc_put_buf_pos;
     uint8_t  cdc_fb_active;
     uint32_t cdc_fb_off;
     uint32_t cdc_fb_total;
@@ -1081,16 +1089,18 @@ void k10d_usb_cdc_write(const char *data, size_t len)
 
 static void cdc_put_abort(void)
 {
-    if (g_u.cdc_put_buf) {
-        free(g_u.cdc_put_buf);
-        g_u.cdc_put_buf = NULL;
+    if (g_u.cdc_put_open) {
+        k10d_sdfs_put_end(g_u.cdc_put_handle);
+        g_u.cdc_put_open = 0u;
     }
-    g_u.cdc_put_active = 0;
-    g_u.cdc_put_total = 0;
-    g_u.cdc_put_got = 0;
-    g_u.cdc_fb_active = 0;
-    g_u.cdc_fb_total = 0;
-    g_u.cdc_fb_got = 0;
+    g_u.cdc_put_active = 0u;
+    g_u.cdc_put_err = 0u;
+    g_u.cdc_put_total = 0u;
+    g_u.cdc_put_got = 0u;
+    g_u.cdc_put_buf_pos = 0u;
+    g_u.cdc_fb_active = 0u;
+    g_u.cdc_fb_total = 0u;
+    g_u.cdc_fb_got = 0u;
 }
 
 static void cdc_cmd_ls(lua_State *L, const char *dir)
@@ -1597,25 +1607,27 @@ static void cdc_exec_line(lua_State *L, const char *line)
         unsigned long nbytes = 0;
         while (*sp >= '0' && *sp <= '9') {
             nbytes = nbytes * 10ul + (unsigned long)(*sp - '0');
-            if (nbytes > 65536ul) break;
+            if (nbytes > 33554432ul) break;
             sp++;
         }
-        if (nbytes == 0ul || nbytes > 65536ul) {
-            k10d_usb_cdc_write("ERR: size must be 1..65536\r\n", 28u);
+        if (nbytes == 0ul || nbytes > 33554432ul) {
+            k10d_usb_cdc_write("ERR: size must be 1..33554432\r\n", 31u);
             cdc_flush_tx();
             return;
         }
         cdc_put_abort();
-        g_u.cdc_put_buf = (uint8_t *)malloc((size_t)nbytes);
-        if (!g_u.cdc_put_buf) {
-            k10d_usb_cdc_write("ERR: out of memory\r\n", 20u);
+        memcpy(g_u.cdc_put_path, p, plen);
+        g_u.cdc_put_path[plen] = '\0';
+        if (!k10d_sdfs_put_begin(g_u.cdc_put_path, &g_u.cdc_put_handle)) {
+            k10d_usb_cdc_write("ERR: cannot open for write\r\n", 28u);
             cdc_flush_tx();
             return;
         }
-        memcpy(g_u.cdc_put_path, p, plen);
-        g_u.cdc_put_path[plen] = '\0';
+        g_u.cdc_put_open = 1u;
+        g_u.cdc_put_err = 0u;
         g_u.cdc_put_total = (uint32_t)nbytes;
-        g_u.cdc_put_got = 0;
+        g_u.cdc_put_got = 0u;
+        g_u.cdc_put_buf_pos = 0u;
         g_u.cdc_put_last_ms = k10d_uptime_ms_low();
         g_u.cdc_put_active = 1u;
         char rdy[64];
@@ -1773,28 +1785,45 @@ static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
         }
         if (g_u.cdc_put_active) {
             uint32_t rem = g_u.cdc_put_total - g_u.cdc_put_got;
-            uint32_t take = (len - i) < rem ? (len - i) : rem;
-            memcpy(g_u.cdc_put_buf + g_u.cdc_put_got, pkt + i, take);
+            uint32_t avail = len - i;
+            uint32_t take = avail < rem ? avail : rem;
+            uint32_t space = (uint32_t)sizeof(g_cdc_put_chunk) - g_u.cdc_put_buf_pos;
+            if (take > space) take = space;
+            memcpy(g_cdc_put_chunk + g_u.cdc_put_buf_pos, pkt + i, take);
+            g_u.cdc_put_buf_pos += take;
             g_u.cdc_put_got += take;
             g_u.cdc_put_last_ms = k10d_uptime_ms_low();
             i += take;
+            if (g_u.cdc_put_buf_pos >= (uint32_t)sizeof(g_cdc_put_chunk) ||
+                g_u.cdc_put_got >= g_u.cdc_put_total) {
+                if (!g_u.cdc_put_err && g_u.cdc_put_buf_pos > 0u) {
+                    if (!k10d_sdfs_put_write(g_u.cdc_put_handle, g_cdc_put_chunk, g_u.cdc_put_buf_pos)) {
+                        g_u.cdc_put_err = 1u;
+                    }
+                }
+                g_u.cdc_put_buf_pos = 0u;
+            }
             if (g_u.cdc_put_got >= g_u.cdc_put_total) {
-                uint8_t *pbuf = g_u.cdc_put_buf;
                 uint32_t ptot = g_u.cdc_put_total;
+                uint8_t perr = g_u.cdc_put_err;
                 char ppath[64];
                 memcpy(ppath, g_u.cdc_put_path, sizeof(ppath));
-                /* Transfer ownership of pbuf out of g_u before dispatch */
-                g_u.cdc_put_buf = NULL;
+                if (g_u.cdc_put_open) {
+                    k10d_sdfs_put_end(g_u.cdc_put_handle);
+                    g_u.cdc_put_open = 0u;
+                }
                 g_u.cdc_put_active = 0u;
+                g_u.cdc_put_err = 0u;
                 g_u.cdc_put_total = 0u;
                 g_u.cdc_put_got = 0u;
-                if (g_usb_tid > 0) {
-                    usb_dispatch_ui_rpc(USB_RPC_KIND_PUT, NULL, ppath, pbuf, ptot);
-                } else {
-                    cdc_finish_put_on_ui(L, ppath, pbuf, ptot);
-                    if (pbuf) free(pbuf);
-                    cdc_flush_tx();
-                }
+                g_u.cdc_put_buf_pos = 0u;
+                char okm[128];
+                int n = (!perr)
+                    ? snprintf(okm, sizeof(okm), "OK: wrote %u B -> %s\r\n",
+                               (unsigned)ptot, ppath)
+                    : snprintf(okm, sizeof(okm), "ERR: write failed -> %s\r\n", ppath);
+                if (n > 0) k10d_usb_cdc_write(okm, (size_t)n);
+                cdc_flush_tx();
             }
             continue;
         }

@@ -57,15 +57,8 @@ def make_srgb_4096(contrast=0.18, black_floor=16, shoulder=1.0):
     return bytes(out)
 
 def make_hn_4096():
-    """4096B 0x4010B000 Highlight Neutralization LUT (protects clouds/speculars)."""
-    out = bytearray(4096)
-    for i in range(4096):
-        if i <= 3200:
-            out[i] = 128
-        else:
-            t = (i - 3200) / 895.0
-            out[i] = max(44, int(round(128 - 84 * t)))
-    return bytes(out)
+    """4096B 0x4010B000 Linear RGB Gain LUT (Slice #55 silicon-verified: 0x80 = 1.0x unity)."""
+    return bytes([128] * 4096)
 
 def build_k10f_v3(name, m1_q8, m2_q8, lut_r, lut_g, lut_b, ops,
                   mcas_q10=None, wb_r=0x01b8, wb_b=0x018c, exp_q8=256,

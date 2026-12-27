@@ -512,14 +512,10 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
                 mmio_wr8(0x4010f000U + i, (uint8_t)b8);
             }
 
-            /* 0x4010B000 Highlight-Neutralization LUT: full chroma (0x80) up to 3072,
-             * gentle roll-off to 0x24 at 4095 so bright clouds/skin roll cleanly to white! */
-            uint8_t hn = 0x80U;
-            if (i > 3072U) {
-                uint32_t t = i - 3072U; /* 0..1023 */
-                hn = (uint8_t)(0x80U - ((t * 92U) >> 10));
-            }
-            mmio_wr8(0x4010b000U + i, hn);
+            /* Slice #55 real-silicon verified: 0x4010B000 is a scalar luma-indexed linear RGB
+             * gain multiplier (RGB * B000[Y_lin] / 128) right before 0x4010C000 gamma!
+             * Keep 0x80 (1.0x unity) here so highlights never crush by -1.8 EV. */
+            mmio_wr8(0x4010b000U + i, 0x80U);
         }
     }
     g_lab_luts_valid = 1U;
@@ -544,20 +540,25 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
     mmio_wr16(0x40100c00U, 0x0800U);
     mmio_wr16(0x40100800U, 0x0000U);
 
-    /* Skin-Protected 12-Sector MCAS (0x40100560..0x401006DF):
-     * Sectors 1, 2 (red-orange / skin tones) get 45% vibrance weight;
-     * Sky/foliage/cyan/blue sectors get 100% vibrance weight! */
+    /* Slice #55 real-silicon verified 12-Sector MCAS (0x40100560..0x401006DF):
+     * Silicon auto-normalizes each row diagonal to (1024 - off1 - off2), so saturation/vibrance
+     * MUST write signed off-diagonals (& 0x3ffc) alongside matching diagonals (row sum = 1024)!
+     * Sectors 1, 2 (red-orange / skin tones) get 45% vibrance weight; sky/foliage get 100%. */
     int32_t vib = clamp_i32(d.vibrance, -10, 15);
     static const uint8_t k_sector_wt[12] = {
         80, 45, 45, 75, 100, 100, 100, 100, 100, 95, 85, 75
     };
     for (uint32_t s = 0U; s < 12U; s++) {
         uint32_t base = 0x40100560U + s * 0x20U;
-        int32_t gain = 1024 + (vib * (int32_t)k_sector_wt[s] * 38) / 100;
-        gain = clamp_i32(gain, 400, 1800);
-        mmio_wr16(base + 0x00U, (uint16_t)gain);
-        mmio_wr16(base + 0x08U, (uint16_t)gain);
-        mmio_wr16(base + 0x10U, (uint16_t)gain);
+        /* Positive vib -> negative off-diagonal (-off) & diagonal (1024 + 2*off), step 4 (& 0x3ffc) */
+        int32_t off = -((vib * (int32_t)k_sector_wt[s] * 14) / 100);
+        off = clamp_i32(off, -280, 200) & ~3;
+        int32_t diag = (1024 - 2 * off) & ~3;
+        uint16_t d_reg = (uint16_t)((uint16_t)diag & 0x3ffcU);
+        uint16_t o_reg = (uint16_t)((uint16_t)off & 0x3ffcU);
+        mmio_wr16(base + 0x00U, d_reg); mmio_wr16(base + 0x02U, o_reg); mmio_wr16(base + 0x04U, o_reg);
+        mmio_wr16(base + 0x06U, o_reg); mmio_wr16(base + 0x08U, d_reg); mmio_wr16(base + 0x0aU, o_reg);
+        mmio_wr16(base + 0x0cU, o_reg); mmio_wr16(base + 0x0eU, o_reg); mmio_wr16(base + 0x10U, d_reg);
     }
 
     /* Clarity -> B2Y 5x5 Edge Enhancement (0x4010080E: 5-bit hi + 5-bit lo per Stock 0x1f1f mask) + YNR */
@@ -1243,9 +1244,9 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
             uint16_t raw_c = mmio_rd16(0x40100402U + (uint32_t)i * 2U) & 0x0fffU;
             m[i] = (raw_c & 0x0800U) ? (int32_t)(raw_c | 0xfffff000U) : (int32_t)raw_c;
         }
-        /* Cold-boot safety: if MMIO CCM is still uninitialized (0), use Stock K10D ROM CCM */
+        /* Cold-boot safety: if MMIO CCM is still uninitialized (0), use Stock K10D Natural sat-0 CCM (0x105FB546) */
         if (m[0] == 0 && m[4] == 0 && m[8] == 0) {
-            static const int32_t k_def_ccm[9] = { 321, -51, -14, 4, 307, -55, 23, -9, 242 };
+            static const int32_t k_def_ccm[9] = { 393, -121, -16, -28, 354, -70, -3, -65, 324 };
             for (int i = 0; i < 9; i++) m[i] = k_def_ccm[i];
         }
     }

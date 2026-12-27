@@ -1490,13 +1490,14 @@ static void prime_b2y_init_hw_once(void) {
     for (uint32_t a = 0x40100d02U; a <= 0x40100d20U; a += 2U) mmio_wr16(a, 0x0000U);
 
     /* Enable B2Y 3x3 CCM (0x40100400 bit 8 = 0x0100, verified from stock FRN_CAP_LOG)
-     * and seed Stock K10D ROM 0x105fb402 CCM if no Film Recipe CCM has been loaded yet. */
+     * and seed true Stock K10D Natural sat-0 CCM (ROM 0x105FB546: 393,-121,-16 / -28,354,-70 / -3,-65,324)
+     * if no Film Recipe CCM has been loaded yet. (Old 0x105FB402 was Stock sat -3 minimum saturation!) */
     mmio_wr16(0x40100400U, 0x0100U);
     if (mmio_rd16(0x40100402U) == 0U && mmio_rd16(0x4010040aU) == 0U) {
         static const uint16_t k_stock_ccm[9] = {
-            0x0141U, 0x0fcdU, 0x0ff2U,
-            0x0004U, 0x0133U, 0x0fc9U,
-            0x0017U, 0x0ff7U, 0x00f2U
+            0x0189U, 0x0f87U, 0x0ff0U,
+            0x0fe4U, 0x0162U, 0x0fbaU,
+            0x0ffdU, 0x0fbfU, 0x0144U
         };
         for (uint32_t i = 0U; i < 9U; i++) {
             mmio_wr16(0x40100402U + i * 2U, k_stock_ccm[i]);
@@ -1542,20 +1543,13 @@ static void prime_b2y_init_hw_once(void) {
     for (uint32_t i = 0U; i < 256U; i++) {
         mmio_wr8(0x40106000U + i, (uint8_t)i);
     }
+    /* Seed 0x4010B000 = 0x80 (1.0x unity linear gain) and 0x4010C000 directly from Stock 1.31 ROM
+     * Natural-0 4096-byte tone/gamma curve (0x1061205A: pivots 512->118, +0.35 EV brighter midtones
+     * & Pentax filmic highlight rolloff vs flat sRGB!). */
+    const volatile uint8_t *stock_nat0_gamma = (const volatile uint8_t *)(uintptr_t)0x1061205aU;
     for (uint32_t i = 0U; i < 4096U; i++) {
         mmio_wr8(0x4010b000U + i, 0x80U);
-        /* Fast integer sqrt-based gamma (~x^0.4545) mapping 0..4095 -> 0..255 */
-        uint32_t x = i << 4; /* 0..65520 */
-        uint32_t r = 0U, bit = 1U << 14;
-        while (bit > x) bit >>= 2;
-        uint32_t n = x;
-        while (bit != 0U) {
-            if (n >= r + bit) { n -= r + bit; r = (r >> 1) + bit; }
-            else { r >>= 1; }
-            bit >>= 2;
-        }
-        if (r > 255U) r = 255U;
-        mmio_wr8(0x4010c000U + i, (uint8_t)r);
+        mmio_wr8(0x4010c000U + i, stock_nat0_gamma[i]);
     }
 }
 

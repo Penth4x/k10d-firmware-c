@@ -147,7 +147,10 @@ class PosixSerialTransport:
             _, w, _ = select.select([], [self.fd], [], self.timeout)
             if not w:
                 raise TimeoutError("Serial write timeout")
-            sent += os.write(self.fd, view[sent:])
+            try:
+                sent += os.write(self.fd, view[sent:])
+            except BlockingIOError:
+                continue
 
     def read_chunk(self) -> bytes:
         r, _, _ = select.select([self.fd], [], [], self.timeout)
@@ -324,15 +327,26 @@ def cmd_pull_all(tr, local_dir: str, ext_filter: str = "all", sd_dir: str = r"C:
 
 
 def cmd_upload(tr, local_path: str, sd_path: str, reload_ui: bool):
-    with open(local_path, "rb") as f:
-        data = f.read()
-    resp = cmd_single(tr, f"!put {sd_path} {len(data)}")
+    t0 = time.monotonic()
+    nbytes = os.path.getsize(local_path)
+    resp = cmd_single(tr, f"!put {sd_path} {nbytes}")
     if not resp.startswith("READY "):
         print(resp, file=sys.stderr)
         return 1
-    tr.write(data)
+    sent = 0
+    with open(local_path, "rb") as f:
+        while sent < nbytes:
+            chunk = f.read(32768)
+            if not chunk:
+                break
+            tr.write(chunk)
+            sent += len(chunk)
     done = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
-    print(done)
+    dt = max(1e-3, time.monotonic() - t0)
+    if nbytes >= 65536 and done.startswith("OK:"):
+        print(f"{done} ({nbytes / (1024.0 * dt):.1f} KB/s)")
+    else:
+        print(done)
     if not done.startswith("OK:"):
         return 1
     if reload_ui:

@@ -638,6 +638,48 @@ int k10d_sdfs_stream_to_cdc(const char *path) {
     return 1;
 }
 
+/* Slice #55: Unlimited streaming SD file upload directly from USB CDC-ACM !put
+ * (zero heap allocation, streams 16 KB chunks straight into SDFS using USB 2.0 NAK
+ * flow control; handles 16+ MB DNGs and 8.65 MB FWDC162B.BIN over /dev/ttyACM0!). */
+int k10d_sdfs_put_begin(const char *path, uint32_t *out_handle) {
+    if (!path || !path[0] || !out_handle) return 0;
+    *out_handle = 0U;
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return 0;
+    ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) return 0;
+    char pdir[64];
+    size_t plen = strlen(path);
+    if (plen >= sizeof(pdir)) return 0;
+    memcpy(pdir, path, plen + 1U);
+    for (size_t i = 3U; i < plen; i++) {
+        if (pdir[i] == '\\' || pdir[i] == '/') {
+            char sv = pdir[i];
+            pdir[i] = '\0';
+            sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)pdir);
+            pdir[i] = sv;
+        }
+    }
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) return 0;
+    set_sd_activity_led(1);
+    *out_handle = handle;
+    return 1;
+}
+
+int k10d_sdfs_put_write(uint32_t handle, const void *buf, uint32_t len) {
+    if (!buf || len == 0U) return 1;
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return 0;
+    return sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)buf, len) != 0 ? 1 : 0;
+}
+
+void k10d_sdfs_put_end(uint32_t handle) {
+    void *sd_fs = get_sdfs();
+    if (sd_fs) k10d_sdfs_close(sd_fs, handle);
+    set_sd_activity_led(0);
+}
+
 static char *read_sd_text_file(const char *path, size_t *out_len) {
     if (out_len) *out_len = 0;
     void *sd_fs = get_sdfs();
@@ -4627,6 +4669,7 @@ static int k10d_mmio_prime_write_allowed(uint32_t addr, uint32_t width) {
     return
         (addr >= 0x40030000U && end <= 0x40031000U) ||
         (addr >= 0x40040000U && end <= 0x40040400U) ||
+        (addr >= 0x40060000U && end <= 0x40060500U) ||
         (addr >= 0x40080000U && end <= 0x40080100U) ||
         (addr >= 0x40090000U && end <= 0x40090100U) ||
         (addr >= 0x400A0000U && end <= 0x400A0400U) ||
