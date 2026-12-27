@@ -429,7 +429,7 @@ local function draw_play_palette()
   chrome.header('PLAYBACK MODE PALETTE', nm, T.play, T.value)
   chrome.body(T.play)
   local cards = {
-    { title = 'Mini Darktable',  sub = has_ram and 'Warm RAM RAW' or (is_raw_file and '.DNG/.PEF -> JPEG' or 'RAW / RAM shots'), accent = can_dev and T.pro or T.border, disabled = not can_dev },
+    { title = 'Mini Darktable',  sub = has_ram and 'RAM RAW / Save .DNG' or (is_raw_file and '.DNG/.PEF -> JPEG' or 'RAW / RAM shots'), accent = can_dev and T.pro or T.border, disabled = not can_dev },
     { title = 'Digital Filter',  sub = 'B&W / Sepia / Warm',     accent = T.play },
     { title = (entry and entry.protected) and 'Unlock Photo' or 'Protect Photo',
       sub = (entry and entry.protected) and 'Allow deleting' or 'Prevent deleting', accent = T.warn },
@@ -1067,6 +1067,36 @@ function rdev.save_k10()
   return true
 end
 
+function rdev.save_ram_dng()
+  if not rdev.src_is_ram or not rdev.raw_loaded then
+    rdev.msg = 'Already on SD card (only needed for Warm RAM shots)'
+    return false
+  end
+  local ex = rdev.src_meta or {}
+  local fnum = tonumber(string.match(rdev.src_name or '', '(%d+)'))
+  cam.sd_led(true)
+  local ok, rp, rsz, _, err = cam.prime_write_dcim_raw({
+    ext = 'DNG',
+    frame_num = fnum,
+    preview_raw_len = 0,
+    iso = ex.iso or 200,
+    exp_num = ex.exp_num or 1,
+    exp_den = ex.exp_den or 250,
+    fnum_x10 = ex.fnum_x10 or 28,
+    focal_mm = ex.focal_mm or 58,
+    desc = string.sub('Retroactive RAM RAW (' .. tostring(rdev.src_name) .. ')', 1, 63),
+  })
+  cam.sd_led(false)
+  if not ok then
+    rdev.msg = 'Archive .DNG ERR: ' .. tostring(err)
+    return false
+  end
+  load_shot_log()
+  local nm = string.match(tostring(rp), '([^\\]+)$') or tostring(rp)
+  rdev.msg = string.format('Archived 12-bit RAW: %s (%s)!', nm, fmt_bytes(rsz or 0))
+  return true
+end
+
 -- ---- Slice #24: One-Click Batch RAW-to-JPEG Develop Queue ----
 rdev.batch = { row = 1, rec_i = 1, sz_i = 1, q_i = 1, running = false, done = 0, total = 0, cur = '', msg = '' }
 
@@ -1268,6 +1298,9 @@ local function draw_raw_dev()
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
     { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
   }
+  if rdev.src_is_ram then
+    rows[#rows + 1] = { lbl = 'Archive RAM RAW', val = 'Save 12-bit .DNG ->' }
+  end
   local total = #rows
   local vis = 5
   local top = math.max(1, math.min(total - vis + 1, rdev.row - 2))
@@ -1279,7 +1312,7 @@ local function draw_raw_dev()
     local r = rows[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
-    local is_act = (idx >= total - 1)
+    local is_act = (idx >= 16)
     ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
     ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
     local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val

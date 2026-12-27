@@ -790,6 +790,20 @@ static int l_cam_write_sd_file(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
+    /* Auto-create parent directory (e.g. C:\RECIPES or C:\PENTH4X) so USB !put & Lua writes never fail on missing folders */
+    char pdir[64];
+    size_t plen = strlen(path);
+    if (plen < sizeof(pdir)) {
+        memcpy(pdir, path, plen + 1U);
+        for (size_t i = 3U; i < plen; i++) {
+            if (pdir[i] == '\\' || pdir[i] == '/') {
+                char sv = pdir[i];
+                pdir[i] = '\0';
+                sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)pdir);
+                pdir[i] = sv;
+            }
+        }
+    }
     uint32_t handle = 0;
     /* mode 0 -> O_CREAT | O_RDWR (sdfs_driver_map_open_mode) */
     if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) {
@@ -1546,6 +1560,7 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
     ensure_sd_mounted(sd_fs);
 
     int is_dng = 1;
+    int req_frame_num = 0;
     uint32_t prev_len = 0U;
     uint16_t prev_w = 1824U, prev_h = 1216U;
     if (lua_istable(L, 1)) {
@@ -1553,6 +1568,12 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
         if (lua_isstring(L, -1)) {
             const char *ext = lua_tostring(L, -1);
             if (ext && (ext[0] == 'P' || ext[0] == 'p')) is_dng = 0;
+        }
+        lua_pop(L, 1);
+        lua_getfield(L, 1, "frame_num");
+        if (lua_isinteger(L, -1)) {
+            lua_Integer fn = lua_tointeger(L, -1);
+            if (fn >= 1 && fn <= 9999) req_frame_num = (int)fn;
         }
         lua_pop(L, 1);
         lua_getfield(L, 1, "preview_raw_len");
@@ -1603,6 +1624,7 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
     uint32_t prev_padded = (prev_len > 0U) ? ((prev_len + 511U) & ~511U) : 0U;
 
     int frame_num = ensure_dcim_dirs_and_next_num(sd_fs);
+    if (req_frame_num > 0) frame_num = req_frame_num;
     char path[48];
     snprintf(path, sizeof(path), "C:\\DCIM\\100PENTX\\IMGP%04d.%s",
              frame_num, is_dng ? "DNG" : "PEF");
