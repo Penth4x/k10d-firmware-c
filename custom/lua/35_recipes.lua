@@ -125,15 +125,15 @@ local function load_recipe_state()
   apply_recipe_hw()
 end
 
-function recipes.save_state()
+function recipes.save_state(skip_hw)
   local r = recipes[recipe_idx] or recipes[1]
-  apply_recipe_hw()
+  if not skip_hw then apply_recipe_hw() end
   local asp = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
   local bwf = (tabs[1].items[16] and tabs[1].items[16].idx) or 1
   local nri = (tabs[1].items[17] and tabs[1].items[17].idx) or 1
   local isoi = fn_items.right.idx or 1
   local extra = r.k10_path and (' path=' .. r.k10_path) or ''
-  cam.write_sd_file('C:\\RECIPE.TXT', r.name .. ' [' .. r.tag .. '] desq=' .. r.desq .. ' aspect=' .. tostring(asp) .. ' bw=' .. tostring(bwf) .. ' nr=' .. tostring(nri) .. ' iso_i=' .. tostring(isoi) .. extra .. '\n')
+  cam.write_sd_file('C:\\RECIPE.TXT', r.name .. ' [' .. r.tag .. '] aspect=' .. tostring(asp) .. ' bw=' .. tostring(bwf) .. ' nr=' .. tostring(nri) .. ' iso_i=' .. tostring(isoi) .. extra .. '\n')
 end
 
 function on_aspect_changed()
@@ -185,7 +185,7 @@ local function draw_lut_menu()
     end
     ui.set_text(lut_ui.con_lbl, 'Mode:  ' .. (cur.k10_path and 'K10F v3 Binary' or ('Con ' .. cur.con .. ' Sat ' .. cur.sat)))
     ui.set_text(lut_ui.sat_lbl, cur.k10_path and 'Engine: B2Y+MCAS+Ops' or ('Saturation:  ' .. cur.sat))
-    ui.set_text(lut_ui.desq_lbl, 'De-Squeeze:  ' .. cur.desq)
+    ui.set_text(lut_ui.desq_lbl, 'Scope: Color / Tone Only')
     ui.set_text(lut_ui.desc_lbl, string.sub(cur.desc or '', 1, 25))
     ui.set_text(lut_ui.desc2_lbl, string.sub(cur.desc2 or '', 1, 25))
     ui.set_text(lut_ui.hint_lbl, hint_txt)
@@ -222,7 +222,7 @@ local function draw_lut_menu()
   end
   lut_ui.con_lbl = ui.label('Mode:  ' .. (cur.k10_path and 'K10F v3 Binary' or ('Con ' .. cur.con .. ' Sat ' .. cur.sat)), 380, 212, T.text, 16)
   lut_ui.sat_lbl = ui.label(cur.k10_path and 'Engine: B2Y+MCAS+Ops' or ('Saturation:  ' .. cur.sat), 380, 240, T.text, 16)
-  lut_ui.desq_lbl = ui.label('De-Squeeze:  ' .. cur.desq, 380, 268, T.value, 16)
+  lut_ui.desq_lbl = ui.label('Scope: Color / Tone Only', 380, 268, T.muted, 14)
   lut_ui.desc_lbl = ui.label(string.sub(cur.desc or '', 1, 25), 380, 304, T.info, 14)
   lut_ui.desc2_lbl = ui.label(string.sub(cur.desc2 or '', 1, 25), 380, 326, T.info, 14)
   lut_ui.hint_lbl = ui.label(hint_txt, 380, 382, hint_col, 14)

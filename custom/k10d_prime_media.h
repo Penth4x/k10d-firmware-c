@@ -132,6 +132,7 @@ void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y);
 int k10d_prime_blit_cap_ycbcr_to_layer_a(void);
 uint32_t k10d_prime_get_arena_base(void);
 uint32_t k10d_prime_get_arena_size(void);
+uint16_t *k10d_prime_get_thumb_rgb_buf(void);
 
 /* Clear Layer A to dark matte and hardware-decode a JPEG into a (dx,dy,dw,dh) thumbnail on Layer A. */
 void k10d_layer_a_clear_dark(void);

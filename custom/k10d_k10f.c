@@ -364,6 +364,36 @@ static void fx_apply_vignette(uint8_t *py_base, uint32_t w, uint32_t h, uint16_t
     }
 }
 
+static void fx_apply_vignette_quad(uint8_t *py_base, uint32_t w, uint32_t h, uint16_t amt) {
+    if (amt == 0U) return;
+    int32_t a = clamp_i((int32_t)amt, 0, 220);
+    uint32_t cw = w >> 1, ch = h >> 1;
+    int32_t cx = (int32_t)(cw >> 1), cy = (int32_t)(ch >> 1);
+    uint32_t r2_max = (uint32_t)(((cx >> 1) * (cx >> 1)) + ((cy >> 1) * (cy >> 1)));
+    if (r2_max == 0U) r2_max = 1U;
+    uint32_t inv_r2 = (1U << 24) / r2_max;
+    for (uint32_t hy = 0U; hy < ch; hy++) {
+        if ((hy & 63U) == 63U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        int32_t dy = ((int32_t)hy - cy) >> 1;
+        uint32_t dy2 = (uint32_t)(dy * dy);
+        uint8_t *py0 = py_base + (hy << 1) * w;
+        uint8_t *py1 = py0 + w;
+        for (uint32_t hx = 0U; hx < cw; hx++) {
+            int32_t dx = ((int32_t)hx - cx) >> 1;
+            uint32_t rn2 = (((uint32_t)(dx * dx) + dy2) * inv_r2) >> 16;
+            if (rn2 > 256U) rn2 = 256U;
+            uint32_t fall = (rn2 * rn2) >> 8;
+            int32_t gain = 256 - (int32_t)((fall * (uint32_t)a) >> 8);
+            if (gain < 32) gain = 32;
+            uint32_t x2 = hx << 1;
+            py0[x2]      = (uint8_t)(((int32_t)py0[x2]      * gain + 128) >> 8);
+            py0[x2 + 1U] = (uint8_t)(((int32_t)py0[x2 + 1U] * gain + 128) >> 8);
+            py1[x2]      = (uint8_t)(((int32_t)py1[x2]      * gain + 128) >> 8);
+            py1[x2 + 1U] = (uint8_t)(((int32_t)py1[x2 + 1U] * gain + 128) >> 8);
+        }
+    }
+}
+
 static void fx_apply_quartz_date(uint8_t *py_base, uint8_t *pcb_base, uint8_t *pcr_base,
                                  uint32_t w, uint32_t h, int is_420, uint32_t ymd) {
     if (ymd == 0U || w < 160U || h < 80U) return;
@@ -499,23 +529,44 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
                 if (w10 & 0x200) w10 -= 0x400;
                 mat[k] = w10;
             }
-            for (uint32_t y = 0U; y < h; y++) {
-                if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                uint8_t *py  = py_base + y * w;
-                uint32_t cy  = is_420 ? (y >> 1) : y;
-                uint8_t *pcb = pcb_base + cy * cw;
-                uint8_t *pcr = pcr_base + cy * cw;
-                int wr_c = (!is_420) || ((y & 1U) == 0U);
-                for (uint32_t cx = 0U; cx < cw; cx++) {
-                    int32_t y0 = py[cx * 2U];
-                    int32_t y1 = py[cx * 2U + 1U];
-                    int32_t cb = pcb[cx];
-                    int32_t cr = pcr[cx];
-                    int32_t my0 = clamp_i((mat[0] * y0 + mat[1] * cb + mat[2] * cr + mat[3] * 255 + 128) >> 8, 0, 255);
-                    int32_t my1 = clamp_i((mat[0] * y1 + mat[1] * cb + mat[2] * cr + mat[3] * 255 + 128) >> 8, 0, 255);
-                    py[cx * 2U]      = rlut[my0];
-                    py[cx * 2U + 1U] = rlut[my1];
-                    if (wr_c) {
+            if (is_420) {
+                /* 4x faster native 320x240 TFT preview (1 matrix+LUT eval per 2x2 quad!) */
+                for (uint32_t hy = 0U; hy < ch; hy++) {
+                    if ((hy & 63U) == 63U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+                    uint8_t *py0 = py_base + (hy << 1) * w;
+                    uint8_t *py1 = py0 + w;
+                    uint8_t *pcb = pcb_base + hy * cw;
+                    uint8_t *pcr = pcr_base + hy * cw;
+                    for (uint32_t cx = 0U; cx < cw; cx++) {
+                        uint32_t x2 = cx << 1;
+                        int32_t y0 = py0[x2];
+                        int32_t cb = pcb[cx];
+                        int32_t cr = pcr[cx];
+                        int32_t my  = clamp_i((mat[0] * y0 + mat[1] * cb + mat[2] * cr + mat[3] * 255 + 128) >> 8, 0, 255);
+                        int32_t mcb = clamp_i((mat[4] * y0 + mat[5] * cb + mat[6] * cr + mat[7] * 255 + 128) >> 8, 0, 255);
+                        int32_t mcr = clamp_i((mat[8] * y0 + mat[9] * cb + mat[10] * cr + mat[11] * 255 + 128) >> 8, 0, 255);
+                        uint8_t oy = rlut[my];
+                        py0[x2] = oy; py0[x2 + 1U] = oy;
+                        py1[x2] = oy; py1[x2 + 1U] = oy;
+                        pcb[cx] = rlut[256U + mcb];
+                        pcr[cx] = rlut[512U + mcr];
+                    }
+                }
+            } else {
+                for (uint32_t y = 0U; y < h; y++) {
+                    if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+                    uint8_t *py  = py_base + y * w;
+                    uint8_t *pcb = pcb_base + y * cw;
+                    uint8_t *pcr = pcr_base + y * cw;
+                    for (uint32_t cx = 0U; cx < cw; cx++) {
+                        int32_t y0 = py[cx * 2U];
+                        int32_t y1 = py[cx * 2U + 1U];
+                        int32_t cb = pcb[cx];
+                        int32_t cr = pcr[cx];
+                        int32_t my0 = clamp_i((mat[0] * y0 + mat[1] * cb + mat[2] * cr + mat[3] * 255 + 128) >> 8, 0, 255);
+                        int32_t my1 = clamp_i((mat[0] * y1 + mat[1] * cb + mat[2] * cr + mat[3] * 255 + 128) >> 8, 0, 255);
+                        py[cx * 2U]      = rlut[my0];
+                        py[cx * 2U + 1U] = rlut[my1];
                         int32_t ym  = (y0 + y1) >> 1;
                         int32_t mcb = clamp_i((mat[4] * ym + mat[5] * cb + mat[6] * cr + mat[7] * 255 + 128) >> 8, 0, 255);
                         int32_t mcr = clamp_i((mat[8] * ym + mat[9] * cb + mat[10] * cr + mat[11] * 255 + 128) >> 8, 0, 255);
@@ -527,7 +578,8 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
         } else if (op == K10F_OP_GRAIN && p0 > 0U) {
             fx_apply_grain(py_base, w, h, p0, p2);
         } else if (op == K10F_OP_VIGNETTE && p0 > 0U) {
-            fx_apply_vignette(py_base, w, h, p0);
+            if (is_420) fx_apply_vignette_quad(py_base, w, h, p0);
+            else        fx_apply_vignette(py_base, w, h, p0);
         } else if (op == K10F_OP_MONO_LOCK) {
             memset(pcb_base, 128, (size_t)cw * ch);
             memset(pcr_base, 128, (size_t)cw * ch);
@@ -542,7 +594,7 @@ int k10d_k10f_apply_fx_layer_a(uint16_t grain_amt, uint16_t vig_amt, uint32_t da
     uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
     if (!py) return 0;
     if (grain_amt > 0U) fx_apply_grain(py, 640U, 480U, grain_amt, 7U);
-    if (vig_amt > 0U)   fx_apply_vignette(py, 640U, 480U, vig_amt);
+    if (vig_amt > 0U)   fx_apply_vignette_quad(py, 640U, 480U, vig_amt);
     if (date_ymd > 0U)  fx_apply_quartz_date(py, py + K10D_FB_CB_OFF, py + K10D_FB_CR_OFF, 640U, 480U, 1, date_ymd);
     k10d_layer_a_snapshot_orig();
     return 1;

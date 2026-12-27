@@ -3280,6 +3280,7 @@ static int l_cam_poll_input(lua_State *L) {
     if (lever_chg)     { lua_pushboolean(L, 1); lua_setfield(L, -2, "lever"); }
     if (fdial != 0)    { lua_pushinteger(L, fdial); lua_setfield(L, -2, "front_dial"); }
     if (rdial != 0)    { lua_pushinteger(L, rdial); lua_setfield(L, -2, "rear_dial"); }
+    if ((pkt.data[2] & 0x80U) == 0U) { lua_pushboolean(L, 1); lua_setfield(L, -2, "xvav_held"); }
     return 1;
 }
 

@@ -417,13 +417,18 @@ void k10d_lab_dev_from_scene(const k10d_raw_scene_stats_t *sc, k10d_lab_dev_t *o
     out->vibrance      = sc->auto_vibrance;
 }
 
-/* Build 4096-entry Filmic RGB LUTs + 0x4010B000 Highlight Desat + 12-Sector MCAS + 5x5 EE */
-void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats_t *sc) {
+/* Build 4096-entry Filmic RGB LUTs (+ optional hardware MMIO programming when write_hw_mmio != 0).
+ * Live Film Lab preview slider drags pass write_hw_mmio=0 to skip 8,228+ slow APB MMIO writes! */
+static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
+                                    const k10d_raw_scene_stats_t *sc,
+                                    int write_hw_mmio) {
     k10d_lab_dev_t d;
     if (dev) d = *dev; else k10d_lab_default_dev(&d);
 
-    /* Ensure baseline B2Y init has already run so it won't clobber our LUTs later! */
-    k10d_prime_ensure_b2y_hw_inited();
+    if (write_hw_mmio) {
+        /* Ensure baseline B2Y init has already run so it won't clobber our LUTs later! */
+        k10d_prime_ensure_b2y_hw_inited();
+    }
 
     int32_t ev_i = clamp_i32(d.exp_ev_tenths, -30, 30) + 30;
     uint32_t exp_q8 = k_exp_q8[ev_i];
@@ -445,7 +450,7 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
     int use_indep = (sp_sh != 0 || sp_hi != 0);
 
     /* Program AWB override if measured scene stats are available */
-    if (sc && sc->awb_r >= 0x0080U && sc->awb_b >= 0x0080U) {
+    if (write_hw_mmio && sc && sc->awb_r >= 0x0080U && sc->awb_b >= 0x0080U) {
         k10d_prime_set_awb_gains(sc->awb_r, sc->awb_b);
     }
 
@@ -496,24 +501,28 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
         g_lab_lut_g[i] = (uint8_t)g8;
         g_lab_lut_b[i] = (uint8_t)b8;
 
-        /* Write real B2Y hardware SRAM LUTs */
-        mmio_wr8(0x4010c000U + i, (uint8_t)y8);
-        if (use_indep) {
-            mmio_wr8(0x4010d000U + i, (uint8_t)r8);
-            mmio_wr8(0x4010e000U + i, (uint8_t)g8);
-            mmio_wr8(0x4010f000U + i, (uint8_t)b8);
-        }
+        if (write_hw_mmio) {
+            /* Write real B2Y hardware SRAM LUTs */
+            mmio_wr8(0x4010c000U + i, (uint8_t)y8);
+            if (use_indep) {
+                mmio_wr8(0x4010d000U + i, (uint8_t)r8);
+                mmio_wr8(0x4010e000U + i, (uint8_t)g8);
+                mmio_wr8(0x4010f000U + i, (uint8_t)b8);
+            }
 
-        /* 0x4010B000 Highlight-Neutralization LUT: full chroma (0x80) up to 3072,
-         * gentle roll-off to 0x24 at 4095 so bright clouds/skin roll cleanly to white! */
-        uint8_t hn = 0x80U;
-        if (i > 3072U) {
-            uint32_t t = i - 3072U; /* 0..1023 */
-            hn = (uint8_t)(0x80U - ((t * 92U) >> 10));
+            /* 0x4010B000 Highlight-Neutralization LUT: full chroma (0x80) up to 3072,
+             * gentle roll-off to 0x24 at 4095 so bright clouds/skin roll cleanly to white! */
+            uint8_t hn = 0x80U;
+            if (i > 3072U) {
+                uint32_t t = i - 3072U; /* 0..1023 */
+                hn = (uint8_t)(0x80U - ((t * 92U) >> 10));
+            }
+            mmio_wr8(0x4010b000U + i, hn);
         }
-        mmio_wr8(0x4010b000U + i, hn);
     }
     g_lab_luts_valid = 1U;
+
+    if (!write_hw_mmio) return;
 
     /* GMACTL 0x40100A00: Stock prime_b2y_lut_set_reg_0a00 uses bit15 (0x8000=en) and
      * bit11 (0x0800=shared C000, 0=indep D/E/F000); bit10 is unused on silicon. */
@@ -573,6 +582,10 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
             mmio_wr16(0x40100402U + (row * 3U + 2U) * 2U, (uint16_t)((uint16_t)w[2] & 0x0fffU));
         }
     }
+}
+
+void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats_t *sc) {
+    lab_build_luts_internal(dev, sc, 1);
 }
 
 /* ============================================================================
@@ -1118,8 +1131,65 @@ int k10d_lab_run_nr_layer_a(uint8_t dct_mode, uint16_t iso) {
 }
 
 /* ============================================================================
- * 4. Fast Interactive 640x480 RAW -> Layer A Live Preview (WYSIWYG Mini Darktable)
+ * 4. Fast Interactive 320x240 Cached-Thumb -> Layer A Live Preview (Film Lab)
+ *    Slice #52: Decodes the 12-bit packed Bayer RAW ONCE per photo into a
+ *    contiguous 460 KB 320x240 linear RGB16 cache in SDRAM, then every live
+ *    slider drag streams sequentially from cache with ZERO Bayer unpacking
+ *    and ZERO APB MMIO churn!
  * ============================================================================ */
+static uint32_t g_thumb_sig_lo;
+static uint32_t g_thumb_sig_hi;
+static uint8_t  g_thumb_valid;
+
+static const uint16_t *lab_ensure_thumb_rgb_cache(const uint8_t *raw) {
+    uint16_t *buf = k10d_prime_get_thumb_rgb_buf();
+    if (!buf || !raw) return NULL;
+
+    /* Fast 64-point x 16-byte dual FNV-1a fingerprint across the 15.5 MB RAW (<0.1 ms) */
+    uint32_t h0 = 0x811c9dc5U;
+    uint32_t h1 = 0x9e3779b9U;
+    uint32_t step = K10D_RAW_FRAME_BYTES / 64U;
+    for (uint32_t k = 0U; k < 64U; k++) {
+        const uint8_t *p = raw + k * step;
+        for (uint32_t b = 0U; b < 16U; b++) {
+            uint32_t v = p[b];
+            h0 = (h0 ^ v) * 0x01000193U;
+            h1 = (h1 ^ (v + k)) * 0x85ebca6bU;
+        }
+    }
+    if (g_thumb_valid && g_thumb_sig_lo == h0 && g_thumb_sig_hi == h1) {
+        return buf;
+    }
+
+    uint16_t sx_tbl[320];
+    for (int x = 0; x < 320; x++) {
+        sx_tbl[x] = (uint16_t)((32U + ((uint32_t)x * 1936U) / 320U * 2U) & ~1U);
+    }
+
+    uint16_t *out = buf;
+    for (int hy = 0; hy < 240; hy++) {
+        if ((hy & 63) == 63 && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t sy = (16U + ((uint32_t)hy * 1296U) / 240U * 2U) & ~1U;
+        const uint8_t *row0 = raw + sy * K10D_RAW_STRIDE;
+        const uint8_t *row1 = row0 + K10D_RAW_STRIDE;
+        for (int hx = 0; hx < 320; hx++) {
+            uint16_t r0 = 0U, g0 = 0U, g1 = 0U, b0 = 0U;
+            read_bayer12_pair(row0, sx_tbl[hx], &r0, &g0);
+            read_bayer12_pair(row1, sx_tbl[hx], &g1, &b0);
+            out[0] = r0;
+            out[1] = (uint16_t)((g0 + g1) >> 1);
+            out[2] = b0;
+            out += 3;
+        }
+    }
+    g_thumb_sig_lo = h0;
+    g_thumb_sig_hi = h1;
+    g_thumb_valid  = 1U;
+    return buf;
+}
+
 int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
                                     const k10d_raw_scene_stats_t *sc,
                                     uint8_t hist16_out[16]) {
@@ -1131,8 +1201,8 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
     if (dev) d = *dev; else k10d_lab_default_dev(&d);
     const k10d_raw_scene_stats_t *use_sc = sc ? sc : (g_last_scene_valid ? &g_last_scene : NULL);
 
-    /* Rebuild exact 4096-entry Filmic LUTs and program hardware registers */
-    k10d_lab_apply_dev_hw(&d, use_sc);
+    /* Rebuild 4096-entry Filmic LUTs in RAM only (skip 8,228 slow APB MMIO writes during slider drags!) */
+    lab_build_luts_internal(&d, use_sc, 0);
 
     /* Compute exact WB gains matching k10d_prime_stage_b2y() */
     static const uint16_t wb_table[8][2] = {
@@ -1146,11 +1216,28 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
     int32_t wb_b = clamp_i32(base_b - (int32_t)d.wb_ba * 6 - (int32_t)d.wb_gm * 4, 0x80, 0x380);
     int32_t wb_g = clamp_i32(0x0100 + (int32_t)d.wb_gm * 4, 0x80, 0x200);
 
-    /* Read live 3x3 Film Recipe CCM (12-bit signed Q8 at 0x40100402..412) */
+    /* 3x3 Film Recipe CCM (apply optical B&W filter directly in preview without clobbering HW CCM) */
     int32_t m[9];
-    for (int i = 0; i < 9; i++) {
-        uint16_t raw_c = mmio_rd16(0x40100402U + (uint32_t)i * 2U) & 0x0fffU;
-        m[i] = (raw_c & 0x0800U) ? (int32_t)(raw_c | 0xfffff000U) : (int32_t)raw_c;
+    if (d.bw_filter >= 1U && d.bw_filter <= 5U) {
+        static const int16_t k_bw_wt[6][3] = {
+            {   0,   0,   0 },
+            { 123, 113,  20 },
+            { 166,  77,  13 },
+            { 200,  51,   5 },
+            {  46, 174,  36 },
+            {  20,  92, 144 },
+        };
+        const int16_t *w = k_bw_wt[d.bw_filter];
+        for (int row = 0; row < 3; row++) {
+            m[row * 3 + 0] = w[0];
+            m[row * 3 + 1] = w[1];
+            m[row * 3 + 2] = w[2];
+        }
+    } else {
+        for (int i = 0; i < 9; i++) {
+            uint16_t raw_c = mmio_rd16(0x40100402U + (uint32_t)i * 2U) & 0x0fffU;
+            m[i] = (raw_c & 0x0800U) ? (int32_t)(raw_c | 0xfffff000U) : (int32_t)raw_c;
+        }
     }
 
     /* Vibrance chroma multiplier in Q8 (256 = 1.0x) matching MCAS boost */
@@ -1160,34 +1247,24 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
     uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
     uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
 
-    /* Fast 320x240 Bayer-quad -> 2x2 Layer A 640x480 YCbCr420 preview:
-     * Matches the physical 2.5-inch K10D TFT dot resolution (230k dots = 320x240 RGB)
-     * with 4x fewer Bayer unpacks + 3x3 CCM multiplies -> ~35 ms live slider updates on FR60! */
-    uint16_t sx_tbl[320];
-    for (int x = 0; x < 320; x++) {
-        sx_tbl[x] = (uint16_t)((32U + ((uint32_t)x * 1936U) / 320U * 2U) & ~1U);
-    }
+    const uint16_t *thumb = lab_ensure_thumb_rgb_cache(raw);
+    if (!thumb) return 0;
 
     for (int hy = 0; hy < 240; hy++) {
         if ((hy & 63) == 63 && k10d_rtos_dispatch_legal()) {
             check_kernel_call_success_10459fea(1U);
         }
-        uint32_t sy = (16U + ((uint32_t)hy * 1296U) / 240U * 2U) & ~1U;
-        const uint8_t *row0 = raw + sy * K10D_RAW_STRIDE;
-        const uint8_t *row1 = row0 + K10D_RAW_STRIDE;
+        const uint16_t *src = thumb + (size_t)hy * 320U * 3U;
         uint8_t *dy0 = dst_y + (size_t)(hy * 2) * 640U;
         uint8_t *dy1 = dy0 + 640U;
         uint8_t *dcb = dst_cb + (size_t)hy * 320U;
         uint8_t *dcr = dst_cr + (size_t)hy * 320U;
 
         for (int hx = 0; hx < 320; hx++) {
-            uint16_t r0 = 0U, g0 = 0U, g1 = 0U, b0 = 0U;
-            read_bayer12_pair(row0, sx_tbl[hx], &r0, &g0);
-            read_bayer12_pair(row1, sx_tbl[hx], &g1, &b0);
-
-            int32_t rr = ((int32_t)r0 * wb_r) >> 8;
-            int32_t gg = ((((int32_t)g0 + (int32_t)g1) >> 1) * wb_g) >> 8;
-            int32_t bb = ((int32_t)b0 * wb_b) >> 8;
+            int32_t rr = ((int32_t)src[0] * wb_r) >> 8;
+            int32_t gg = ((int32_t)src[1] * wb_g) >> 8;
+            int32_t bb = ((int32_t)src[2] * wb_b) >> 8;
+            src += 3;
 
             /* 3x3 Film Recipe CCM (Q8) */
             int32_t cr = clamp_i32((m[0] * rr + m[1] * gg + m[2] * bb) >> 8, 0, 4095);
@@ -1273,35 +1350,33 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
     int32_t wb_b = clamp_i32(base_b - (int32_t)d.wb_ba * 6 - (int32_t)d.wb_gm * 4, 0x80, 0x380);
     int32_t wb_g = clamp_i32(0x0100 + (int32_t)d.wb_gm * 4, 0x80, 0x200);
 
+    /* Pre-combine WB * exposure into single Q8 per-channel gain */
+    int32_t gr_q8 = (wb_r * (int32_t)exp_q8) >> 8;
+    int32_t gg_q8 = (wb_g * (int32_t)exp_q8) >> 8;
+    int32_t gb_q8 = (wb_b * (int32_t)exp_q8) >> 8;
+
     uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
     uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
     uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
 
-    uint16_t sx_tbl[320];
-    for (int x = 0; x < 320; x++) {
-        sx_tbl[x] = (uint16_t)((32U + ((uint32_t)x * 1936U) / 320U * 2U) & ~1U);
-    }
+    const uint16_t *thumb = lab_ensure_thumb_rgb_cache(raw);
+    if (!thumb) return 0;
 
     for (int hy = 0; hy < 240; hy++) {
         if ((hy & 63) == 63 && k10d_rtos_dispatch_legal()) {
             check_kernel_call_success_10459fea(1U);
         }
-        uint32_t sy = (16U + ((uint32_t)hy * 1296U) / 240U * 2U) & ~1U;
-        const uint8_t *row0 = raw + sy * K10D_RAW_STRIDE;
-        const uint8_t *row1 = row0 + K10D_RAW_STRIDE;
+        const uint16_t *src = thumb + (size_t)hy * 320U * 3U;
         uint8_t *dy0 = dst_y + (size_t)(hy * 2) * 640U;
         uint8_t *dy1 = dy0 + 640U;
         uint8_t *dcb = dst_cb + (size_t)hy * 320U;
         uint8_t *dcr = dst_cr + (size_t)hy * 320U;
 
         for (int hx = 0; hx < 320; hx++) {
-            uint16_t r0 = 0U, g0 = 0U, g1 = 0U, b0 = 0U;
-            read_bayer12_pair(row0, sx_tbl[hx], &r0, &g0);
-            read_bayer12_pair(row1, sx_tbl[hx], &g1, &b0);
-
-            int32_t rr = ((((int32_t)r0 * wb_r) >> 8) * (int32_t)exp_q8) >> 8;
-            int32_t gg = ((((((int32_t)g0 + (int32_t)g1) >> 1) * wb_g) >> 8) * (int32_t)exp_q8) >> 8;
-            int32_t bb = ((((int32_t)b0 * wb_b) >> 8) * (int32_t)exp_q8) >> 8;
+            int32_t rr = ((int32_t)src[0] * gr_q8) >> 8;
+            int32_t gg = ((int32_t)src[1] * gg_q8) >> 8;
+            int32_t bb = ((int32_t)src[2] * gb_q8) >> 8;
+            src += 3;
 
             int32_t cr = clamp_i32((m[0] * rr + m[1] * gg + m[2] * bb) >> 8, 0, 4095);
             int32_t cg = clamp_i32((m[3] * rr + m[4] * gg + m[5] * bb) >> 8, 0, 4095);

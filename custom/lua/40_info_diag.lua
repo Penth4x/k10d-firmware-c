@@ -83,6 +83,28 @@ local function draw_info()
   local us = cam.usb_stats()
   local usb_tag = (us.mode == 'off') and 'OFF' or ((us.mode == 'msc') and (us.configured and 'OTG OK' or 'OTG MSC') or (string.upper(us.mode) .. (us.configured and ' OK' or '')))
   local usb_col = (us.mode == 'msc') and T.warn or (us.configured and T.ok or T.muted)
+  local ff = tabs[1].items[1].vals[get_item_idx(tabs[1].items[1])]
+  local px = string.match(tabs[1].items[3].vals[get_item_idx(tabs[1].items[3])], '^(%S+)') or '10M'
+  local ff_short = (ff == 'RAW+JPEG') and 'RAW+J' or ff
+  local asp_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
+  local asp_short = ({ '', '4:3', '4:5', '1:1', '16:9', '65:24' })[asp_i] or ''
+  local desq_on = ((lab.desq_i or 1) > 1)
+  local frame_short = (asp_i > 1 and asp_short ~= '') and asp_short or (desq_on and (lab_desq[lab.desq_i] or '') or '')
+  local fmt_val = string.sub((frame_short ~= '') and (ff_short .. ' ' .. frame_short) or (ff_short .. ' ' .. px), 1, 11)
+  local fmt_col = (frame_short ~= '') and T.value or T.text
+  local cur_rec = recipes[recipe_idx] or recipes[1]
+  local bw_i = (tabs[1].items[16] and tabs[1].items[16].idx) or 1
+  local bw_short = ({ '', '+Y8', '+O21', '+R25', '+G11', '+B47' })[bw_i] or ''
+  local rec_val
+  if bw_i > 1 and bw_short ~= '' then
+    rec_val = string.sub(cur_rec.tag, 1, 6) .. ' ' .. bw_short
+  elseif cur_rec.k10_path then
+    local stem = string.match(cur_rec.k10_path, '([^\\]+)%.%w+$') or cur_rec.name
+    rec_val = string.upper(string.sub(stem, 1, 10))
+  else
+    rec_val = (#cur_rec.name <= 10) and cur_rec.name or cur_rec.tag
+  end
+  rec_val = string.sub(rec_val, 1, 11)
   if built_screen == 'info' and info_ui then
     if info_ui.mf ~= af_locked then
       ui.set_box(info_ui.exp_box, T.surface, af_locked and T.ok or T.border_hi, 2)
@@ -96,7 +118,13 @@ local function draw_info()
     if info_ui.ev ~= ev_txt then ui.set_text(info_ui.ev_lbl, ev_txt); info_ui.ev = ev_txt end
     if info_ui.bar_v ~= bar_v then ui.set_bar(info_ui.ev_bar, bar_v); info_ui.bar_v = bar_v end
     if info_ui.mf_txt ~= mf_txt then ui.set_text(info_ui.mf_lbl, mf_txt); info_ui.mf_txt = mf_txt end
+    if info_ui.fmt ~= fmt_val or info_ui.fmt_col ~= fmt_col then
+      ui.set_text(info_ui.fmt_lbl, fmt_val)
+      ui.set_color(info_ui.fmt_lbl, fmt_col)
+      info_ui.fmt = fmt_val; info_ui.fmt_col = fmt_col
+    end
     if info_ui.drv ~= drv_txt then ui.set_text(info_ui.drv_lbl, string.sub(drv_txt, 1, 11)); info_ui.drv = drv_txt end
+    if info_ui.rec ~= rec_val then ui.set_text(info_ui.rec_lbl, rec_val); info_ui.rec = rec_val end
     if info_ui.usb ~= usb_tag then
       ui.set_text(info_ui.usb_lbl, usb_tag)
       ui.set_color(info_ui.usb_lbl, usb_col)
@@ -152,37 +180,17 @@ local function draw_info()
   local mf_l  = ui.label(mf_txt, 430, 167, af_locked and T.ok or T.info, 20)
 
   -- Big 3x2 Pentax Quick-Status Grid (6 wide 198x72 tiles, 18px label + 24px value!)
-  local ff = tabs[1].items[1].vals[get_item_idx(tabs[1].items[1])]
-  local px = string.match(tabs[1].items[3].vals[get_item_idx(tabs[1].items[3])], '^(%S+)') or '10M'
   local fl_txt = fn_items.down.vals[fl_i] or 'Off'
   local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
-  local ff_short = (ff == 'RAW+JPEG') and 'RAW+J' or ff
-  local asp_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
-  local asp_short = ({ '', '4:3', '4:5', '1:1', '16:9', '65:24' })[asp_i] or ''
-  local fmt_val = (asp_i > 1 and asp_short ~= '') and (ff_short .. ' ' .. asp_short) or (ff_short .. ' ' .. px)
-  local cur_rec = recipes[recipe_idx] or recipes[1]
-  local bw_i = (tabs[1].items[16] and tabs[1].items[16].idx) or 1
-  local bw_short = ({ '', '+Y8', '+O21', '+R25', '+G11', '+B47' })[bw_i] or ''
-  local rec_val
-  if (lab.desq_i or 1) > 1 then
-    rec_val = cur_rec.tag .. ' ' .. lab_desq[lab.desq_i]
-  elseif bw_i > 1 and bw_short ~= '' then
-    rec_val = string.sub(cur_rec.tag, 1, 6) .. ' ' .. bw_short
-  elseif cur_rec.k10_path then
-    local stem = string.match(cur_rec.k10_path, '([^\\]+)%.%w+$') or cur_rec.name
-    rec_val = string.upper(string.sub(stem, 1, 10))
-  else
-    rec_val = (#cur_rec.name <= 10) and cur_rec.name or cur_rec.tag
-  end
   local tiles = {
-    { lbl = 'FORMAT', val = fmt_val,               col = (asp_i > 1) and T.value or T.text },
+    { lbl = 'FORMAT', val = fmt_val,               col = fmt_col, is_fmt = true },
     { lbl = 'DRIVE',  val = drv_txt,               col = T.value, is_drv = true },
     { lbl = 'FLASH',  val = fl_txt,                col = T.text },
     { lbl = 'SR',     val = (sr_on and 'ON ' or 'OFF ') .. lens.fl, col = sr_on and T.ok or T.muted },
-    { lbl = 'RECIPE', val = rec_val,               col = T.pro },
+    { lbl = 'RECIPE', val = rec_val,               col = T.pro, is_rec = true },
     { lbl = 'USB',    val = usb_tag,               col = usb_col, is_usb = true },
   }
-  local drv_l, usb_l = nil, nil
+  local fmt_l, drv_l, rec_l, usb_l = nil, nil, nil, nil
   for idx, tl in ipairs(tiles) do
     local col_i = (idx - 1) % 3
     local row_i = (idx - 1) // 3
@@ -194,7 +202,9 @@ local function draw_info()
     local vsz = (#vstr > 9) and 20 or 24
     local vy = (vsz == 24) and (ty + 36) or (ty + 38)
     local vl = ui.label(vstr, tx + 12, vy, tl.col, vsz)
+    if tl.is_fmt then fmt_l = vl end
     if tl.is_drv then drv_l = vl end
+    if tl.is_rec then rec_l = vl end
     if tl.is_usb then usb_l = vl end
   end
 
@@ -203,15 +213,15 @@ local function draw_info()
   local shot_l = ui.label(shot_txt, 24, 392, shot_col, 20)
 
   local se = keymap_short('shoot_erase')
-  local ft = 'L/R:Film | U/D:Crop | OK:Log | Fn | PLAY' .. (se and (' | DEL:' .. se) or '')
+  local ft = 'L/R:Film | U/D:Crop/Anam | OK:Log | Fn | PLAY' .. (se and (' | DEL:' .. se) or '')
   chrome.footer(ft)
 
   info_ui = {
     exp_box = exp_bx, mf_box = mf_bx, shot_box = shot_bx,
     tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
-    ev_bar = ev_b, mf_lbl = mf_l, drv_lbl = drv_l, usb_lbl = usb_l, shot_lbl = shot_l,
+    ev_bar = ev_b, mf_lbl = mf_l, fmt_lbl = fmt_l, drv_lbl = drv_l, rec_lbl = rec_l, usb_lbl = usb_l, shot_lbl = shot_l,
     mf = af_locked, tv = tv_txt, f = f_txt, iso = iso_txt, ev = ev_txt,
-    bar_v = bar_v, mf_txt = mf_txt, drv = drv_txt, usb = usb_tag, shot = shot_txt,
+    bar_v = bar_v, mf_txt = mf_txt, fmt = fmt_val, fmt_col = fmt_col, drv = drv_txt, rec = rec_val, usb = usb_tag, shot = shot_txt,
   }
   built_screen = 'info'
   ui.render()

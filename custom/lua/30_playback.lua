@@ -1165,7 +1165,7 @@ function rdev.open(entry)
   rdev.grain_i = 1
   rdev.vig_i = 1
   rdev.date_on = false
-  rdev.aspect_i = 1
+  rdev.aspect_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
   rdev.bw_i = 1
   rdev.preview_only = false
   rdev.split_cmp = false
@@ -1617,7 +1617,9 @@ end
 
 local function draw_raw_dev()
   local ap_cur = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
-  local ap_tag = ((rdev.aspect_i or 1) > 1) and (' [' .. ap_cur.name .. ']') or ''
+  local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
+  local ap_tag = ((rdev.aspect_i or 1) > 1) and (' [' .. ap_cur.name .. ']')
+    or ((desq_idx > 0) and (' [' .. (lab_desq[rdev.desq_i] or '') .. ']') or '')
   local src_tag = (rdev.src_is_ram and ('[RAM] ' .. rdev.src_name) or rdev.src_name) .. ap_tag
   if rdev.preview_only and rdev.raw_loaded then
     -- Clean fullscreen live Layer A preview with compact HUD + histogram
@@ -1667,7 +1669,6 @@ local function draw_raw_dev()
     end
   end
 
-  local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
   local sz_names = {
     string.format('10M (3872x%d)', m42_cfg.desq_h(2592, desq_idx)),
     string.format('6M (3008x%d)',  m42_cfg.desq_h(2000, desq_idx)),
@@ -1690,7 +1691,6 @@ local function draw_raw_dev()
     { lbl = 'Radial Vignette', val = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[1] },
     { lbl = '90s Quartz Date', val = rdev.date_on and "ON ('YY MM DD)" or 'Off' },
     { lbl = 'Proto #2 NR',     val = rdev.dct_names[rdev.dct_i] or 'Off' },
-    { lbl = 'Aspect Crop',     val = (rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]).name },
     { lbl = 'Export Size',     val = ((rdev.aspect_i or 1) > 1) and string.format('%dx%d %s', (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).w, (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).h, q_names[rdev.q_i] or '***') or ((sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***')) },
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
     { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
@@ -1710,7 +1710,7 @@ local function draw_raw_dev()
     local r = rows[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
-    local is_act = (idx == 17 or idx == 18 or idx == 20)
+    local is_act = (idx == 16 or idx == 17 or idx == 19)
     ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
     ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
     local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val

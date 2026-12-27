@@ -570,15 +570,14 @@ function on_input(ev)
   end
   if screen == 'lab' then
     if ev.menu or ev.info then screen = 'lut'; apply_recipe_hw(); on_draw(); return end
-    if ev.down then lab_row = (lab_row % 5) + 1; on_draw(); return end
-    if ev.up   then lab_row = ((lab_row - 2) % 5) + 1; on_draw(); return end
+    if ev.down then lab_row = (lab_row % 4) + 1; on_draw(); return end
+    if ev.up   then lab_row = ((lab_row - 2) % 4) + 1; on_draw(); return end
     if ev.right or ev.left or (ev.front_dial and ev.front_dial ~= 0) then
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
       if lab_row == 1 then lab.r = math.max(-4, math.min(4, lab.r + d))
       elseif lab_row == 2 then lab.g = math.max(-4, math.min(4, lab.g + d))
       elseif lab_row == 3 then lab.b = math.max(-4, math.min(4, lab.b + d))
-      elseif lab_row == 4 then lab.warm = math.max(-4, math.min(4, lab.warm + d))
-      elseif lab_row == 5 then lab.desq_i = ((lab.desq_i - 1 + d) % #lab_desq) + 1; m42_cfg.sync_from_desq() end
+      elseif lab_row == 4 then lab.warm = math.max(-4, math.min(4, lab.warm + d)) end
       apply_lab_hw(); on_draw(); return
     end
     if ev.ok then save_lab_lut(); on_draw(); return end
@@ -990,7 +989,7 @@ function on_input(ev)
     if ev.raw  then rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
     if ev.fn   then rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
     if ev.green then rdev.auto(); on_draw(); return end
-    local max_r = rdev.src_is_ram and 20 or 19
+    local max_r = rdev.src_is_ram and 19 or 18
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
@@ -1010,12 +1009,11 @@ function on_input(ev)
       elseif rdev.row == 12 then rdev.vig_i = ((rdev.vig_i - 1 + d) % #rdev.vig_presets) + 1
       elseif rdev.row == 13 then rdev.date_on = not rdev.date_on
       elseif rdev.row == 14 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1
-      elseif rdev.row == 15 then rdev.aspect_i = ((rdev.aspect_i - 1 + d) % #rdev.aspect_presets) + 1
-      elseif rdev.row == 16 then
+      elseif rdev.row == 15 then
         if ev.front_dial and ev.front_dial ~= 0 then rdev.q_i = ((rdev.q_i - 1 + d) % 3) + 1
         else rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1 end
         dirty_prev = false
-      elseif rdev.row == 19 then
+      elseif rdev.row == 18 then
         rdev.bw_i = ((rdev.bw_i - 1 + d) % #rdev.bw_presets) + 1
       else
         dirty_prev = false
@@ -1025,8 +1023,8 @@ function on_input(ev)
       on_draw(); return
     end
     if ev.ok then
-      if rdev.row == 18 then rdev.save_k10()
-      elseif rdev.row == 20 and rdev.src_is_ram then rdev.save_ram_dng()
+      if rdev.row == 17 then rdev.save_k10()
+      elseif rdev.row == 19 and rdev.src_is_ram then rdev.save_ram_dng()
       else run_raw_develop() end
       on_draw(); return
     end
@@ -1080,6 +1078,7 @@ function on_input(ev)
         local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
         m42_cfg.adapter_i = ((m42_cfg.adapter_i - 1 + d) % #m42_cfg.adapters) + 1
         lab.desq_i = m42_cfg.adapter().desq_i
+        if lab.desq_i > 1 and tabs[1].items[15] then tabs[1].items[15].idx = 1 end
         on_draw(); return
       end
       if ev.green then
@@ -1102,7 +1101,7 @@ function on_input(ev)
         on_draw(); return
       end
     end
-    if ev.ok then save_m42_state(); screen = 'info'; on_draw(); return end
+    if ev.ok then save_m42_state(); recipes.save_state(); screen = 'info'; on_draw(); return end
     return
   end
   if screen == 'sd' then
@@ -1225,18 +1224,32 @@ function on_input(ev)
       local rr = recipes[recipe_idx] or recipes[1]
       last_shot_msg = string.format('Film Stock (%d/%d): %s', recipe_idx, #recipes, rr.name)
       last_shot_ttl = 30
-      built_screen = nil
       on_draw(); return
     end
     if (ev.up or ev.down) and tabs[1].items[15] then
-      -- Zero-Menu-Dive Field Aspect Ratio Quick-Cycle directly from Shooting Status HUD!
+      -- Unified Home-Screen Framing Quick-Cycle (Crop & Anamorphic De-Squeeze, decoupled from Recipes!):
+      -- 1..6 = 3:2 Full, 4:3, 4:5, 1:1, 16:9, 65:24 XPan; 7..10 = 1.33x, 1.50x, 1.80x, 2.00x Anamorphic
       local d = ev.up and -1 or 1
-      step_item(tabs[1].items[15], d)
-      local ai = tabs[1].items[15].idx or 1
-      local ap = (rdev and rdev.aspect_presets and rdev.aspect_presets[ai]) or { name = '3:2 Full', w = 3872, h = 2592 }
-      last_shot_msg = string.format('Aspect Ratio: %s (%dx%d)', ap.name, ap.w, ap.h)
+      local cur_ai = tabs[1].items[15].idx or 1
+      local cur_di = lab.desq_i or 1
+      local cur_m = (cur_di > 1) and (5 + cur_di) or cur_ai
+      local nxt_m = ((cur_m - 1 + d) % 10) + 1
+      if nxt_m <= 6 then
+        tabs[1].items[15].idx = nxt_m
+        lab.desq_i = 1
+        m42_cfg.sync_from_desq()
+        local ap = (rdev and rdev.aspect_presets and rdev.aspect_presets[nxt_m]) or { name = '3:2 Full', w = 3872, h = 2592 }
+        last_shot_msg = string.format('Framing: %s (%dx%d)', ap.name, ap.w, ap.h)
+      else
+        tabs[1].items[15].idx = 1
+        lab.desq_i = nxt_m - 5
+        m42_cfg.sync_from_desq()
+        local dh = m42_cfg.desq_h(2592, lab.desq_i - 1)
+        last_shot_msg = string.format('Anamorphic: %s (3872x%d)', lab_desq[lab.desq_i] or '2.00x', dh)
+      end
+      if tabs[1].items[15].idx ~= cur_ai then recipes.save_state(true) end
+      if lab.desq_i ~= cur_di then save_m42_state(true) end
       last_shot_ttl = 30
-      built_screen = nil
       on_draw(); return
     end
     if ev.ok then
@@ -1244,8 +1257,12 @@ function on_input(ev)
     end
     if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
     if ev.front_dial and ev.front_dial ~= 0 then
-      local l = m42_lenses[m42_idx]
       local d = (ev.front_dial < 0) and -1 or 1
+      if ev.xvav_held then
+        -- Physical +/- EV Compensation button held: Front E-Dial adjusts EV compensation (never F-stop!)
+        ev_steps = math.max(-6, math.min(6, ev_steps + d)); on_draw(); return
+      end
+      local l = m42_lenses[m42_idx]
       l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d)); on_draw(); return
     end
     if ev.rear_dial and ev.rear_dial ~= 0 then
@@ -1392,6 +1409,19 @@ function ui_goto(scr, t, r)
   ui.clear()
   on_draw()
   return screen
+end
+
+function ui_hud_state()
+  local l = m42_lenses[m42_idx] or m42_lenses[1]
+  return {
+    screen = screen,
+    msg = last_shot_msg or '',
+    aspect = (tabs[1] and tabs[1].items[15] and tabs[1].items[15].idx) or 1,
+    desq = lab.desq_i or 1,
+    recipe = recipe_idx or 1,
+    fstop = l and l.stops[l.stop_i] or '',
+    ev_steps = ev_steps or 0,
+  }
 end
 
 -- Instant C-level LVGL splash is already on screen before Lua even compiled.

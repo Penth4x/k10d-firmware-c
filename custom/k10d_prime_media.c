@@ -42,7 +42,8 @@ extern uint32_t k10d_lvgl_get_layer_a_fb(void);
 #define K10D_PRIME_OFF_PLAY_JPG  0x3400000U
 #define K10D_PRIME_OFF_PLAY_ORIG 0x3c00000U
 #define K10D_PRIME_OFF_DEINT_SCR 0x3c80000U /* 256 KB scratch for 0x400d002c stats/defect */
-#define K10D_PRIME_ARENA_BYTES   0x3cc0000U /* 60.75 MB */
+#define K10D_PRIME_OFF_THUMB_RGB 0x3cc0000U /* 512 KB Film Lab 320x240x3 u16 linear RGB cache */
+#define K10D_PRIME_ARENA_BYTES   0x3d40000U /* 61.25 MB */
 
 #define K10D_JPG_MAX_BYTES   (8U * 1024U * 1024U)
 #define K10D_PLAY_MAX_BYTES  (8U * 1024U * 1024U - 65536U)
@@ -59,6 +60,11 @@ uint32_t k10d_prime_get_arena_base(void) {
 
 uint32_t k10d_prime_get_arena_size(void) {
     return K10D_PRIME_ARENA_BYTES;
+}
+
+uint16_t *k10d_prime_get_thumb_rgb_buf(void) {
+    if (!k10d_prime_ensure_buffers()) return NULL;
+    return (uint16_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_THUMB_RGB);
 }
 
 int k10d_prime_ensure_buffers(void) {

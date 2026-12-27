@@ -1000,20 +1000,22 @@ local function load_m42_state()
   end
 end
 
-local function save_m42_state()
+local function save_m42_state(skip_companion)
   local l = m42_lenses[m42_idx]
   local a = m42_cfg.adapter()
   lab.desq_i = a.desq_i
   local b = m42_cfg.ev_bias(l)
-  -- Sync K10D Shake Reduction focal length (sid 0x60) to closest stock table entry
-  local fl_n = tonumber(string.match(l.fl or '50mm', '(%d+)')) or 50
-  local best_i, best_d = 12, 9999
-  for i, mm in ipairs(m42_cfg.sr_fl) do
-    local d = math.abs(mm - fl_n)
-    if d < best_d then best_d = d; best_i = i end
+  if not skip_companion then
+    -- Sync K10D Shake Reduction focal length (sid 0x60) to closest stock table entry
+    local fl_n = tonumber(string.match(l.fl or '50mm', '(%d+)')) or 50
+    local best_i, best_d = 12, 9999
+    for i, mm in ipairs(m42_cfg.sr_fl) do
+      local d = math.abs(mm - fl_n)
+      if d < best_d then best_d = d; best_i = i end
+    end
+    cam.setting_set(0x60, best_i - 1)
+    cam.sync_companion()
   end
-  cam.setting_set(0x60, best_i - 1)
-  cam.sync_companion()
   cam.write_sd_file('C:\\M42.TXT', string.format('lens=%d stop=%d adapter=%d desq=%s bias=%s name=%s F=%s\n',
     m42_idx, l.stop_i, m42_cfg.adapter_i, lab_desq[lab.desq_i] or '1.00x', m42_cfg.fmt_ev(b), l.name, l.stops[l.stop_i]))
   if m42_cfg.dirty then m42_cfg.save_catalog() end
