@@ -108,3 +108,32 @@ The main CPU does not start an exposure on S2 by itself. The control CPU drives 
 - **Resolution converter.** Channels whose address register is 0 must be skipped.
   Otherwise the review op writes to SDRAM `0x80000000` and wipes the IRQ handler table
   at `0x8001de28`.
+
+---
+
+## Silicon Addendum (Dec 2026)
+
+Items verified on physical Pentax K10D hardware and in `companion/src/`:
+
+1. **Companion `cmd 0x01` shutter-release inhibit (`0x3C393` bit 4) [static + silicon]:**
+   `cmd 0x01` payload bytes unpack into Companion SRAM `0x3C390..0x3C394`
+   (`companion/src/cpucom/cpucom_rx_subcmds.c`). Bit 4 of `0x3C393` (`0x10`, `cmd 0x01` field 14)
+   inhibits mechanical mirror/shutter release in `P`/`Tv`/`Av`/`M`/`Sv`/`TAv`/`X` modes
+   (`shutter_mirror_ops_1.c`, `ae_metering_ops_7.c`, `settings_ops_3.c`), while half-press AF
+   (`af_safox`) still runs and `GREEN`/Auto bypasses it. Sending `field 14 = 0`
+   (`01 05 02 00 00 00 00`) keeps Top LCD + viewfinder live (`ae_metering_ops_8.c`) and allows
+   mechanical shutter release across all modes.
+2. **Task 7 CCD readout on real silicon [silicon]:** Entering shooting mode via `cmd 0x01` +
+   `cmd 0x03` drives Top LCD, optical viewfinder, SAFOX VIII half-press AF, and stock Task 7
+   10 MP Sony ICX493AQA CCD readout (`buf=0x8B564000`, `aborts=0`).
+3. **RESCON0/1 (`0x40020000` / `0x400F0000`) hardware start AND-gate [silicon + static]:**
+   Real silicon requires BOTH `+0x1000` bit 14 (`0x4000`) AND `+0x0000` bit 3 (`0x0008`,
+   `prime_isp_sub28b4_set_ctrl_bit3`), non-zero Q8.8 V/H step (`+0x000a/+0x000c`, `0x0100` = 1.0×),
+   H-phase `+0x0004 = 0`, and per-channel LUT enable bits in `+0x0016` (`0x4567` for all 4 ch).
+4. **`0x400A0000` 8×8 2D-DCT engine [silicon]:** Operational on physical K10D silicon in both
+   Mode 1 (`0x400A0020 = 0x8000`: DCT → `lut_a` weight + `lut_c` additive AC bias → IDCT) and
+   Mode 0 (`0x400A0020 = 0x0800`: raw forward 8×8 2D DCT-II written to SDRAM as BE 16-bit
+   halfwords with 12-bit signed two's-complement in `[11:0]`).
+5. **PRIME JPEG encode (`0x40030000`) [static + silicon]:** Stock ENCODE (`field_0x3c == 0` in
+   `settings_entry_mgr_264.c`) sets DRI `0x40030005/06 = 0`, `0x40030402 = 0x8000`, and ignores
+   `0x40030ff6` bit 14 (`0x4000`, which is enabled only for DECODE/ANALYZE in `sensor_sync_ctx.c`).

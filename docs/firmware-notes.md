@@ -11,8 +11,8 @@ Conventions:
 - Function names in backticks are the current names in this tree (grep the `@k10d … @ 0x…`
   headers). Many are model-proposed and do not describe the function; the address is the anchor.
 - **Static** = read from the decompile / listing. **Emulator** = observed with stock 1.31 in
-  `qemu-system-frn -M k10d`. **Inference** = indirect evidence only. Nothing here was tested on
-  a camera.
+  `qemu-system-frn -M k10d`. **Silicon** = measured on physical Pentax K10D hardware (Dec 2026).
+  **Inference** = indirect evidence only.
 - No firmware bytes or table values are reproduced; `scripts/dump_image_tables.py` extracts the
   image tables from your own `FWDC162B.BIN`.
 
@@ -35,10 +35,15 @@ file `0x11FE4` to RAM `0x800042EC` (`.data`) and zeroes `.bss` from `0x80014B18`
 for `0x800042EC–0x80014B1B`: **file = (RAM − 0x80000000) + 0xDCF8.** Useful for resolving
 pointer arrays the C reads from SDRAM.
 
-**Clocks / RAM (static + inference).** The memory controller init @`0x100F031C` (base
-`0x40070000`) writes an address mask of `0x07FFFFFF`, which suggests 128 MB at
-`0x80000000–0x87FFFFFF`. Boot-block reload timers (`0x100F0A1E`, `0x100F1C5E`, `0x100F1CB0`) fit
-a ≈66 MHz peripheral clock if their units are 1 ms / 50 µs (the ratios also fit 132 MHz).
+**Clocks / RAM (silicon + static).** Physical SDRAM is the **full 256 MiB** at
+`0x80000000–0x8FFFFFFF` (**silicon-verified**: memory controller init @`0x100F031C` base
+`0x40070000` writes `0x40070014 = 0x07FFFFFF`, which is a **16-bit halfword count** —
+`0x08000000 × 2 B = 256 MiB`; live hardware `!peek` across `0x80080000`, `0x84080000`,
+`0x88080000`, `0x8C080000` returned 4 distinct non-aliasing banks, and OSD Layer A
+`0x8FA7AC00` / Layer B `0x8FB10C00` at 250.5–251.1 MiB are physically backed). Boot-block
+reload timers (`0x100F0A1E`, `0x100F1C5E`, `0x100F1CB0`) fit a ≈66 MHz peripheral clock if
+their units are 1 ms / 50 µs (the ratios also fit 132 MHz); `TMCSR` bit 0 (`TRG`) is a
+write-only one-shot trigger (not a level run bit).
 
 ---
 
@@ -301,3 +306,79 @@ Module map: `0xC0080–0xCA7xx` AE / exposure and main→CPU post-handlers; **AF
   `0x62` / `0x63` EEPROM read / write (`0xD6800` / `0xD685A`), `0x64` reload EEPROM → RAM, `0x65`
   word `0x3FA` = 0, `0x66` reset AE adjust, `0x67` / `0x68` lens-side read / write. On the main
   side, these are sent by the debug-menu EEPROM page and by EEPROM_STORE / EEPROM_LOAD.
+
+---
+
+## Hardware & Protocol Findings Verified on Physical K10D Silicon (Dec 2026)
+
+### 1. OSD Display Controller (`0x40040300–0x400403FE`) [silicon + static]
+- Layer A (`0x8FA7AC00`) is a 640×480 YCbCr 4:2:0 opaque background; Layer B (`0x8FB10C00`) is
+  a 640×480 YCbCr 4:2:0 overlay paired with a 4-bit packed alpha plane (`0x8FB81400`).
+- **Layer B 4-bit alpha nibble encoding:**
+  - **Bit 0 (`alpha & 1`) = hardware ~1 Hz OSD blink attribute** (period controlled by
+    `0x4004033A = 0x20`, 32 fields).
+  - **Bits `[3:1]` = 3-bit opacity level** (`0x0` transparent, `0x2..0xE` steady opacity).
+  - Verified both on physical silicon (odd nibbles `0xB`/`0xF` blink at ~1 Hz while even
+    nibbles `0xA`/`0xE` are rock-solid) and in stock `osd_blitter.c` (`param_13 == 0` emits only
+    even nibbles `0xE/0xC/0x6/0x0`; `param_13 != 0` sets bit 0 to `0xF/0xD/0x7`).
+
+### 2. Fujitsu `F_USB20HDC` USB 2.0 HS Device Controller (`0x68000000`) [silicon + static]
+- MMIO registers require **32-bit bus accesses** on physical silicon.
+- **EP0 IN completion:** After staging a packet into the EP0 IN FIFO, `0x68000040` bit 3
+  (`IN_GO`) must be polled until clear, and `0x68000044` bit 16 (`TX_DONE`) must be W0C-cleared
+  (matching stock `usb_ep0_send_reply`). Bulk OUT endpoints likewise require W0C-clearing
+  `EPn_STAT` bit 16 before releasing OUT (`bit 3`).
+
+### 3. Milbeaut M-4 `0x400A0000` Dormant 8×8 2D-DCT Engine (IRQ vec 37) [silicon]
+- Although unused by stock K10D 1.31 shooting paths (which still ship ROM tables at
+  `0x105D57E0`), the **`0x400A0000` 8×8 2D-DCT engine is fully operational on K10D silicon**
+  (verified with a 4096-byte hardware dump across 5 passes):
+  - **`0x400A0020 = 0x8000` (Mode 1 — full 8×8 DCT → frequency filter → 8×8 IDCT):**
+    Per-coefficient linear scaling `lut_a[u,v] / 256` (`0x400A0100–0x400A017E`, 64 × 10-bit),
+    17-entry table `lut_b[0..16]` (`0x400A0180–0x400A01A0`), and per-coefficient **additive AC
+    bias** `lut_c[u,v]` (`0x400A0200–0x400A027E`, 64 × 10-bit — stock ROM writes `2`/`1` as
+    IDCT rounding bias, **not** a coring threshold; writing `32` boosts AC coefficients by `+32`).
+  - **`0x400A0020 = 0x0800` (Mode 0 — hardware RAW forward 8×8 2D-DCT):**
+    Writes raw 8×8 2D DCT-II (`DCT2(px − 128)`) directly to SDRAM as big-endian 16-bit halfwords
+    carrying **12-bit signed two's-complement** in bits `[11:0]` (bits `[15:12] = 0`, row-major
+    `(v, u)`, 16 B/row = 128 B/block; `dst_stride` at `0x400A0012` must be `2 * W` bytes for
+    multi-block rows).
+
+### 4. Milbeaut M-4 `RESCON0` (`0x40020000`) & `RESCON1` (`0x400F0000`) [silicon + static]
+- Hardware start is a strict **AND-gate**: requires BOTH `+0x1000` bit 14 (`0x4000`, DMA arm) AND
+  `+0x0000` bit 3 (`0x0008`, `prime_isp_sub28b4_set_ctrl_bit3` — bit 15 `0x8000` does NOT start
+  the engine on silicon).
+- Also requires non-zero Q8.8 V/H step at `+0x000a/+0x000c` (`0x0100` = 1.0×), H-phase
+  `+0x0004 = 0`, and per-channel LUT enable bits in `+0x0016` (`ch0=0x4000`, `ch1=0x0400`,
+  `ch2=0x0040`, `ch3=0x0004`; stock `0x4567` enables all 4 channels).
+
+### 5. Milbeaut M-4 PRIME B2Y (`0x40100000`) & JPEG (`0x40030000`) [silicon + static]
+- Live silicon B2Y defaults observed after boot: `CTL=0080/0310`, `WB=01A4,0120,0100,0100`,
+  `YNR700=7000`, `EDG800=8003,0580,0330,0110`, `COR900=001C,0014`, `GMA_A00=8800,0FFF,0FFF,0FFF`,
+  `B02=004D,0096,001D` (exact BT.601 luma coefficients).
+- PRIME JPEG encode (`0x40030000`): stock ENCODE (`field_0x3c == 0` in
+  `settings_entry_mgr_264.c`) sets DRI `0x40030005/06 = 0`, enables `0x40030402 = 0x8000`, and
+  does not treat `0x40030ff6` bit 14 (`0x4000`, enabled only for DECODE/ANALYZE in
+  `sensor_sync_ctx.c`) as an encode error.
+
+### 6. Companion MCU (`0xC0000` FR80) `cmd 0x01` Shutter-Release Gate [static + silicon]
+- `cmd 0x01` (5 payload bytes) unpacks into Companion SRAM `0x3C390..0x3C394`
+  (`companion/src/cpucom/cpucom_rx_subcmds.c`); `cmd 0x03` unpacks remaining shots/buffer slots
+  into `0x3C398..0x3C399` and `0x3C39B`.
+- **`0x3C393` bit 4 (`0x10`, `cmd 0x01` field 14)** is Companion's **"rear LCD overlay active →
+  inhibit mechanical shutter release"** gate:
+  - `af_safox` ignores it (so half-press AF still runs).
+  - `shutter_mirror_ops_1.c`, `ae_metering_ops_7.c`, and `settings_ops_3.c` all require
+    `(0x3C393 & 0x10) == 0` before releasing the mirror/shutter in `P`/`Tv`/`Av`/`M`/`Sv`/`TAv`/`X`
+    modes (only `GREEN`/Auto bypasses it).
+  - Clearing `field 14 = 0` (`cmd 0x01`: `01 05 02 00 00 00 00`) keeps Top LCD + optical
+    viewfinder live (`ae_metering_ops_8.c`) while allowing mechanical shutter release in all modes.
+
+### 7. Factory 1.00.00.15 (`KB421DSP.BIN`) Source-Tree & Debug Strings [static]
+- A physical donor dump of factory-only firmware 1.00.00.15 preserves debug strings stripped in
+  1.31:
+  - Full PictBridge module source tree (6 `.cpp` paths + 18 assertions):
+    `D:\DevelopmentWork\KB421\KB421\KB421DSP\Service\ExternalCommunicationService\DpsService\`
+    (`DpsAbortJob`, `DpsCapability`, `DpsDeviceStatus`, `DpsJobStatus`, `DpsResult`,
+    `DpsXmlString`).
+  - CPUCOM command trace format: `"F bCmd DtoC:%02xh-"`.
