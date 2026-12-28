@@ -47,28 +47,35 @@ function on_draw()
 end
 
 local idle_ticks = 0
+local lcd_dimmed = false
+local LCD_DIM_TICKS = 125      -- ~15s idle -> dim rear TFT backlight (even while USB tethered!)
+local LCD_USB_OFF_TICKS = 500  -- ~60s idle on USB -> turn rear TFT backlight off while keeping USB alive
 local AUTO_OFF_TICKS = { 500, 1500, 2500, 5000, 15000, 0 } -- 1m, 3m, 5m, 10m, 30m, Off (@ ~120ms/tick)
 
 function on_tick()
-  -- True Auto Power Off honoring Set-up -> Auto Power Off (sid 0x9d); never sleep during USB session or slideshow
+  -- Slice #70: Auto-dim rear LCD after ~15s & turn backlight off after ~60s even when USB tethered
+  -- (saves ~2W battery during tethered bench work; Stage-2 power_off stays blocked while USB configured!)
   local aoi = (cam.setting_get(0x9d) or 1) + 1
   local lim = AUTO_OFF_TICKS[aoi] or 1500
-  if lim > 0 and screen ~= 'slideshow' and screen ~= 'splash' then
-    local us = cam.usb_stats()
-    if us and us.configured then
-      idle_ticks = 0
-    else
-      idle_ticks = idle_ticks + 1
-      if cam.lcd_is_on() and idle_ticks >= lim then
-        cam.set_lcd_power(false)
-        return
-      elseif (not cam.lcd_is_on()) and idle_ticks >= (lim + 150) then
-        -- Stage 2: ~18s after rear LCD auto-off, save settings and sleep Main CPU + Companion MCU cleanly!
-        local bs = chrome.battery_status(false)
-        if bs and bs.ok_write then cam.settings_save() end
-        cam.power_off(true)
-        return
-      end
+  local us = cam.usb_stats()
+  local on_usb = (us and us.configured) and true or false
+  if screen ~= 'slideshow' and screen ~= 'splash' then
+    idle_ticks = idle_ticks + 1
+    if cam.lcd_is_on() and (not lcd_dimmed) and idle_ticks >= LCD_DIM_TICKS then
+      if cam.set_lcd_brightness then cam.set_lcd_brightness(0) end
+      lcd_dimmed = true
+    end
+    local off_lim = on_usb and LCD_USB_OFF_TICKS or lim
+    if off_lim > 0 and cam.lcd_is_on() and idle_ticks >= off_lim then
+      cam.set_lcd_power(false)
+      lcd_dimmed = false
+      return
+    elseif (not on_usb) and lim > 0 and (not cam.lcd_is_on()) and idle_ticks >= (lim + 150) then
+      -- Stage 2 (battery only): ~18s after rear LCD auto-off, save settings and sleep cleanly!
+      local bs = chrome.battery_status(false)
+      if bs and bs.ok_write then cam.settings_save() end
+      cam.power_off(true)
+      return
     end
   else
     idle_ticks = 0
@@ -221,12 +228,17 @@ function on_input(ev)
     screen = 'info'; built_screen = nil; on_draw()
     return
   end
-  -- Wake rear LCD & backlight cleanly on any input, consuming the wake event safely
+  -- Wake rear LCD & restore brightness cleanly on any input
   if not cam.lcd_is_on() then
     cam.set_lcd_power(true)
+    if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
+    lcd_dimmed = false
     built_screen = nil
     on_draw()
     return
+  elseif lcd_dimmed then
+    if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
+    lcd_dimmed = false
   end
   if screen == 'splash' then
     screen = ev.menu and 'menu' or 'info'
