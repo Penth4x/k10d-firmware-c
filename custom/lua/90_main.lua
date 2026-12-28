@@ -203,6 +203,8 @@ function on_input(ev)
   end
   if ev.shutter_full then
     pz.ir_ttl = 0
+    if rdev then rdev.prev_dirty = 0 end
+    if screen ~= 'preview' then screen = 'info' end
     trigger_shutter_capture()
     if screen == 'preview' and cam.prime_blit_cap_layer_a then
       if cam.prime_blit_cap_layer_a() then prev_is_real = true end
@@ -350,6 +352,14 @@ function on_input(ev)
       pz.ss_tick = 0; slideshow_load_current(); on_draw(); return
     end
     return
+  end
+
+  -- Authentic Pentax K10D Shutter-Priority exit from Playback (any half-press immediately returns to Shooting Info!)
+  if ev.shutter_half and (screen == 'photo' or screen == 'thumb_grid' or screen == 'play_palette'
+      or screen == 'compare_2up' or screen == 'slideshow' or screen == 'shots'
+      or screen == 'dcim_dirs' or screen == 'play_filter') then
+    pz.ir_ttl = 0; pz.zi = 1; pz.px = 0; pz.py = 0
+    screen = 'info'; built_screen = nil; on_draw(); return
   end
 
   -- ---- Playback Photo View (Authentic K10D Rear E-Dial Zoom Hierarchy: 20x <-> 1x <-> Gallery <-> Folders) ----

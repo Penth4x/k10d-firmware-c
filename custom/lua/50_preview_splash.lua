@@ -40,10 +40,12 @@ local function capture_digital_preview(try_wait_ccd)
         if cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm }) then
           if cam.prime_blit_cap_layer_a() then
             prev_is_real = true
+            if cam.arm_ccd then cam.arm_ccd(true) end
             return true, true
           end
         end
       end
+      if cam.arm_ccd then cam.arm_ccd(true) end
     end
   end
   if cam.prime_blit_cap_layer_a and cam.prime_blit_cap_layer_a() then

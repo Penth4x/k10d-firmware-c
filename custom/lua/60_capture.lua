@@ -80,13 +80,17 @@ function capture_single_frame(cap_ev)
   local rec_nm   = recipes[recipe_idx].name
   local bw_f     = math.max(0, math.min(5, ((tabs[1].items[16] and tabs[1].items[16].idx) or 1) - 1))
   local bw_tag   = ({ '', ' BW:Y8', ' BW:O21', ' BW:R25', ' BW:G11', ' BW:B47' })[bw_f + 1] or ''
-  -- Slice #45: Proto #2 High-ISO NR mode (1=Auto ISO>=1600, 2=Off, 3=4-Pass Fast, 4=16-Pass Col-4)
+  -- Slice #45 / #60: Proto #2 High-ISO NR mode (1=Auto ISO>=1600, 2=Off, 3=4-Pass Fast, 4=16-Pass Col-4)
+  -- Slice #60 fix: NEVER run High-ISO NR in RAW-only mode (fmt_idx == 1) -- raw 12-bit DNG/PEF data is
+  -- untouched by NR, so skipping NR avoids wasting time on a throwaway embedded preview JPEG!
   local nr_i     = (tabs[1].items[17] and tabs[1].items[17].idx) or 1
   local nr_mode  = 0
-  if nr_i == 1 then
-    nr_mode = (iso_val >= 3200) and 3 or ((iso_val >= 1600) and 2 or 0)
-  elseif nr_i == 3 then nr_mode = 2
-  elseif nr_i == 4 then nr_mode = 3 end
+  if fmt_idx ~= 1 then
+    if nr_i == 1 then
+      nr_mode = (iso_val >= 3200) and 3 or ((iso_val >= 1600) and 2 or 0)
+    elseif nr_i == 3 then nr_mode = 2
+    elseif nr_i == 4 then nr_mode = 3 end
+  end
   local nr_tag   = (nr_mode == 3) and ' NR:16P' or ((nr_mode == 2) and ' NR:4P' or '')
   local raw_ext  = (raw_idx == 0) and 'PEF' or 'DNG'
   local adpt     = m42_cfg.adapter()

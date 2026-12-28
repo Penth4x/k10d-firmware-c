@@ -5914,6 +5914,9 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
                     const char *err = lua_tostring(L, -1);
                     snprintf(g_sd_override_status, sizeof(g_sd_override_status), "INPUT ERR: %.40s", err ? err : "lua");
                     lua_pop(L, 1);
+                    /* Slice #60 failsafe: never leave SD LED locked solid ON or Task 7 CCD disarmed on Lua error/timeout */
+                    set_sd_activity_led(0);
+                    k10d_shooting_arm_ccd(1);
                     runtime_err_streak++;
                     if (loaded_sd && (runtime_err_streak >= 3U || g_wd_timeouts != wd_before)) {
                         loaded_sd = 0;
