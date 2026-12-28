@@ -108,6 +108,56 @@ static void sha_to_hex(const uint8_t sha[32], char hex[65]) {
     hex[64] = '\0';
 }
 
+/* Check whether data64k is ANY genuine Pentax K10D factory boot block (1.00..1.31):
+ * zero-malloc streaming SHA-256 after adding the single uniform halfword SDRAM shift
+ * across the exact 72 factory relocation offsets. Returns 1 iff normalized SHA-256 == Stock 1.31. */
+static int k10d_boot_is_factory_stock(const uint8_t *data, uint16_t *shift_out) {
+    if (shift_out) *shift_out = 0U;
+    uint32_t o0 = k_boot_reloc_offs[0];
+    uint16_t w0 = (uint16_t)(((uint16_t)data[o0] << 8) | data[o0 + 1U]);
+    uint16_t shift = (uint16_t)(K10D_BOOT_RELOC_REF_W0 - w0);
+    /* Allow uniform BSS base shift within +-8 KB of Stock 1.31 */
+    if (shift > 0x2000U && shift < 0xe000U) return 0;
+
+    uint32_t st[8] = {
+        0x6a09e667U, 0xbb67ae85U, 0x3c6ef372U, 0xa54ff53aU,
+        0x510e527fU, 0x9b05688cU, 0x1f83d9abU, 0x5be0cd19U
+    };
+    uint32_t ri = 0U;
+    for (uint32_t off = 0U; off < K10D_BOOT_SECTOR_BYTES; off += 64U) {
+        if (shift != 0U && ri < K10D_BOOT_RELOC_COUNT && k_boot_reloc_offs[ri] < off + 64U) {
+            uint8_t blk[64];
+            memcpy(blk, data + off, 64U);
+            while (ri < K10D_BOOT_RELOC_COUNT && k_boot_reloc_offs[ri] < off + 64U) {
+                uint32_t rel = (uint32_t)k_boot_reloc_offs[ri] - off;
+                uint16_t w = (uint16_t)(((uint16_t)blk[rel] << 8) | blk[rel + 1U]);
+                w = (uint16_t)(w + shift);
+                blk[rel]      = (uint8_t)(w >> 8);
+                blk[rel + 1U] = (uint8_t)(w & 0xffU);
+                ri++;
+            }
+            sha256_block(st, blk);
+        } else {
+            sha256_block(st, data + off);
+        }
+    }
+    uint8_t pad[64];
+    memset(pad, 0, sizeof(pad));
+    pad[0] = 0x80U;
+    pad[61] = 0x08U;
+    sha256_block(st, pad);
+    uint8_t norm_sha[32];
+    for (int i = 0; i < 8; i++) {
+        norm_sha[i * 4 + 0] = (uint8_t)(st[i] >> 24);
+        norm_sha[i * 4 + 1] = (uint8_t)(st[i] >> 16);
+        norm_sha[i * 4 + 2] = (uint8_t)(st[i] >> 8);
+        norm_sha[i * 4 + 3] = (uint8_t)(st[i]);
+    }
+    if (memcmp(norm_sha, k_boot_stock_sha256, 32U) != 0) return 0;
+    if (shift_out) *shift_out = shift;
+    return 1;
+}
+
 static uint8_t g_boot_flash_dirty; /* .bss: 1 while 0x100F0000 failed post-flash verify */
 
 void k10d_boot_get_status(k10d_boot_status_t *out) {
@@ -122,7 +172,7 @@ void k10d_boot_get_status(k10d_boot_status_t *out) {
     if (memcmp(sha, k_boot_rev10_sha256, 32U) == 0) {
         out->state = "rev10";
         out->can_relock = 1;
-    } else if (memcmp(sha, k_boot_stock_sha256, 32U) == 0) {
+    } else if (memcmp(sha, k_boot_stock_sha256, 32U) == 0 || k10d_boot_is_factory_stock(bb, NULL)) {
         out->state = "stock";
         out->can_unlock = 1;
     } else {
@@ -192,7 +242,12 @@ int k10d_boot_flash_from_base(const uint8_t *base64k, int target_rev10, char *er
         if (err_out) snprintf(err_out, err_cap, target_rev10 ? "Already unlocked (Rev 10 active)" : "Already locked (Stock 1.31)");
         return 1;
     }
-    if (memcmp(src_sha, expect_src, 32U) != 0) {
+    uint16_t reloc_shift = 0U;
+    int src_ok = (memcmp(src_sha, expect_src, 32U) == 0);
+    if (!src_ok && target_rev10) {
+        src_ok = k10d_boot_is_factory_stock(src, &reloc_shift);
+    }
+    if (!src_ok) {
         if (err_out) snprintf(err_out, err_cap, "Refused: unrecognized 0x100F0000 boot block");
         return 0;
     }
@@ -203,6 +258,17 @@ int k10d_boot_flash_from_base(const uint8_t *base64k, int target_rev10, char *er
         return 0;
     }
     memcpy(buf, src, K10D_BOOT_SECTOR_BYTES);
+
+    /* Normalize earlier Pentax factory boot blocks (1.00/1.10/1.20/1.30) to Stock 1.31 before delta */
+    if (reloc_shift != 0U) {
+        for (uint32_t i = 0U; i < K10D_BOOT_RELOC_COUNT; i++) {
+            uint32_t off = k_boot_reloc_offs[i];
+            uint16_t w = (uint16_t)(((uint16_t)buf[off] << 8) | buf[off + 1U]);
+            w = (uint16_t)(w + reloc_shift);
+            buf[off]      = (uint8_t)(w >> 8);
+            buf[off + 1U] = (uint8_t)(w & 0xffU);
+        }
+    }
 
     /* Apply compact 6-run verified Stock 1.31 <-> Rev 10 delta in SDRAM */
     for (uint32_t i = 0U; i < K10D_BOOT_DELTA_RUNS; i++) {
@@ -253,9 +319,10 @@ int k10d_boot_restore_buf(const uint8_t *buf64k, size_t len, int allow_any, char
     uint8_t sha[32];
     sha256_64k(buf64k, sha);
     uint32_t ws = wordsum_64k(buf64k);
-    int is_stock = (memcmp(sha, k_boot_stock_sha256, 32U) == 0);
-    int is_rev10 = (memcmp(sha, k_boot_rev10_sha256, 32U) == 0);
-    if (!is_stock && !is_rev10) {
+    int is_stock131 = (memcmp(sha, k_boot_stock_sha256, 32U) == 0);
+    int is_factory  = is_stock131 || k10d_boot_is_factory_stock(buf64k, NULL);
+    int is_rev10    = (memcmp(sha, k_boot_rev10_sha256, 32U) == 0);
+    if (!is_factory && !is_rev10) {
         if (!allow_any) {
             if (err_out) snprintf(err_out, err_cap, "Refused: image SHA-256 is neither Stock 1.31 nor Rev 10 (pass force=true to override)");
             return 0;
@@ -271,7 +338,7 @@ int k10d_boot_restore_buf(const uint8_t *buf64k, size_t len, int allow_any, char
             if (err_out) snprintf(err_out, err_cap, "Refused: blank all-0x00 or all-0xFF image");
             return 0;
         }
-    } else if (ws != K10D_BOOT_SECTOR_WORD_SUM) {
+    } else if ((is_stock131 || is_rev10) && ws != K10D_BOOT_SECTOR_WORD_SUM) {
         if (err_out) snprintf(err_out, err_cap, "Refused: boot block wordsum mismatch");
         return 0;
     }
@@ -282,9 +349,11 @@ int k10d_boot_restore_buf(const uint8_t *buf64k, size_t len, int allow_any, char
     if (err_out) {
         snprintf(err_out, err_cap, is_rev10
                  ? "RESTORED Rev 10 Rescue bootloader (SHA-256 verified!)"
-                 : (is_stock
+                 : (is_stock131
                     ? "RESTORED Stock 1.31 bootloader (SHA-256 verified!)"
-                    : "RESTORED custom 64 KB boot block (SHA-256 verified!)"));
+                    : (is_factory
+                       ? "RESTORED original factory K10D bootloader (SHA-256 verified!)"
+                       : "RESTORED custom 64 KB boot block (SHA-256 verified!)")));
     }
     return 1;
 }

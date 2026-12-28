@@ -5084,7 +5084,16 @@ static int l_cam_boot_flash_common(lua_State *L, int target_rev10) {
         }
         set_sd_activity_led(1);
         uint32_t c_boot = 0U;
-        int bak_ok = k10d_backup_nor_region(sd_fs, "C:\\BOOTBLK.BIN", 0x100f0000U, 0x10000U, bounce, &c_boot);
+        char bhex[9];
+        char body_bak[44];
+        k10d_body_id_hex(bhex);
+        char d1[16] = "C:\\PENTH4X";
+        char d2[24] = "C:\\PENTH4X\\BOOT";
+        sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d1);
+        sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d2);
+        snprintf(body_bak, sizeof(body_bak), "C:\\PENTH4X\\BOOT\\%s.BIN", bhex);
+        int bak_ok = k10d_backup_nor_region(sd_fs, "C:\\BOOTBLK.BIN", 0x100f0000U, 0x10000U, bounce, &c_boot) &&
+                     k10d_backup_nor_region(sd_fs, body_bak, 0x100f0000U, 0x10000U, bounce, &c_boot);
         set_sd_activity_led(0);
         free(bounce);
         if (!bak_ok) {
