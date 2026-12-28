@@ -8,7 +8,9 @@
 #include "k10d_k10f.h"
 #include "k10d_prime_media.h"
 #include "k10d_rtos_bridge.h"
+#include "k10d_shooting.h"
 #include <stddef.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -996,7 +998,413 @@ static int32_t  g_pending_ped_y12;     /* .bss: pending Neutral-Pedestal 12-bit 
 static int32_t  g_last_bot_ob_sig;     /* .bss: last measured botOB read-noise sigma (ADU) */
 static uint8_t  g_gat_fwd_lut[4096];   /* .bss: 4 KB Generalized Anscombe forward LUT (SDRAM) */
 static uint16_t g_gat_inv_lut[256];    /* .bss: 512 B Generalized Anscombe inverse LUT (SDRAM) */
-static int16_t  g_ob_row[4][1936];     /* .bss: 15.5 KB precomputed per-col botOB ramp (0 inner divides!) */
+static int16_t  g_ob_row[4][1936];     /* .bss: 15.5 KB precomputed per-col botOB / 2D cal row */
+
+/* Slice #65: Per-Body Hardware Fingerprint + Active Per-Body Dark Calibration (.bss SDRAM) */
+static uint64_t            g_body_id_u64;
+static uint8_t             g_body_id_ready;
+static k10d_dark_cal_hdr_t g_dark_cal_hdr;
+static uint32_t            g_dark_cal_hot[K10D_DARK_CAL_MAX_HOT];
+static uint8_t             g_dark_cal_valid;
+
+uint64_t k10d_body_id_u64(void) {
+    if (!g_body_id_ready) {
+        /* FNV-1a 64-bit over ALL THREE immutable per-unit factory NOR calibration blocks:
+         *   0x10006000..0x10007FFF ( 8 KB cal0 factory adjustment block)
+         *   0x100E0000..0x100EFFFF (64 KB cal1 factory per-unit calibration block)
+         *   0x107E0000..0x107EFFFF (64 KB cal2 factory sensor/AF/bad-pixel calibration block) */
+        uint64_t h = 0xcbf29ce484222325ULL;
+        const volatile uint8_t *p1 = (const volatile uint8_t *)(uintptr_t)0x10006000U;
+        for (uint32_t i = 0U; i < 0x2000U; i++) {
+            h ^= (uint64_t)p1[i];
+            h *= 0x00000100000001b3ULL;
+        }
+        const volatile uint8_t *p2 = (const volatile uint8_t *)(uintptr_t)0x100E0000U;
+        for (uint32_t i = 0U; i < 0x10000U; i++) {
+            h ^= (uint64_t)p2[i];
+            h *= 0x00000100000001b3ULL;
+        }
+        const volatile uint8_t *p3 = (const volatile uint8_t *)(uintptr_t)0x107E0000U;
+        for (uint32_t i = 0U; i < 0x10000U; i++) {
+            h ^= (uint64_t)p3[i];
+            h *= 0x00000100000001b3ULL;
+        }
+        if (h == 0ULL) h = 1ULL;
+        g_body_id_u64 = h;
+        g_body_id_ready = 1U;
+    }
+    return g_body_id_u64;
+}
+
+void k10d_body_id_hex(char out[9]) {
+    if (!out) return;
+    uint64_t h = k10d_body_id_u64();
+    uint32_t id32 = (uint32_t)(h ^ (h >> 32));
+    if (id32 == 0U) id32 = 1U;
+    snprintf(out, 9U, "%08X", (unsigned)id32);
+}
+
+void k10d_lab_dark_cal_get_path(char out[40]) {
+    if (!out) return;
+    char hex[9];
+    k10d_body_id_hex(hex);
+    snprintf(out, 40U, "C:\\PENTH4X\\CAL\\%s.BIN", hex);
+}
+
+static uint32_t kdc_crc32_update(uint32_t crc, const uint8_t *buf, size_t len) {
+    for (size_t i = 0U; i < len; i++) {
+        crc ^= (uint32_t)buf[i];
+        for (int b = 0; b < 8; b++) {
+            crc = (crc & 1U) ? ((crc >> 1) ^ 0xedb88320U) : (crc >> 1);
+        }
+    }
+    return crc;
+}
+
+static uint32_t kdc_compute_crc(const k10d_dark_cal_hdr_t *hdr, const uint32_t *hot_px) {
+    k10d_dark_cal_hdr_t tmp = *hdr;
+    tmp.crc32 = 0U;
+    uint32_t crc = 0xffffffffU;
+    crc = kdc_crc32_update(crc, (const uint8_t *)&tmp, sizeof(tmp));
+    if (tmp.n_hot > 0U && hot_px) {
+        crc = kdc_crc32_update(crc, (const uint8_t *)hot_px, (size_t)tmp.n_hot * sizeof(uint32_t));
+    }
+    return crc ^ 0xffffffffU;
+}
+
+int k10d_lab_dark_cal_set_blob(const uint8_t *blob, size_t len, const char **err_out) {
+    if (err_out) *err_out = NULL;
+    if (!blob || len < sizeof(k10d_dark_cal_hdr_t)) {
+        if (err_out) *err_out = "Calibration file too small";
+        return 0;
+    }
+    k10d_dark_cal_hdr_t hdr;
+    memcpy(&hdr, blob, sizeof(hdr));
+    if (hdr.magic != K10D_DARK_CAL_MAGIC || hdr.version != 1U) {
+        if (err_out) *err_out = "Bad calibration magic/version";
+        return 0;
+    }
+    if (hdr.n_hot > K10D_DARK_CAL_MAX_HOT || hdr.cal_iso < 100U || hdr.cal_iso > 25600U) {
+        if (err_out) *err_out = "Invalid calibration header fields";
+        return 0;
+    }
+    size_t expect_len = sizeof(hdr) + (size_t)hdr.n_hot * sizeof(uint32_t);
+    if (len != expect_len) {
+        if (err_out) *err_out = "Calibration file length mismatch";
+        return 0;
+    }
+    if (hdr.body_id != k10d_body_id_u64()) {
+        if (err_out) *err_out = "Body ID mismatch (SD from another K10D)";
+        return 0;
+    }
+    const uint32_t *hot_src = (hdr.n_hot > 0U)
+        ? (const uint32_t *)(const void *)(blob + sizeof(hdr)) : NULL;
+    uint32_t crc = kdc_compute_crc(&hdr, hot_src);
+    if (crc != hdr.crc32) {
+        if (err_out) *err_out = "Calibration CRC32 mismatch";
+        return 0;
+    }
+    g_dark_cal_hdr = hdr;
+    if (hdr.n_hot > 0U) {
+        memcpy(g_dark_cal_hot, hot_src, (size_t)hdr.n_hot * sizeof(uint32_t));
+    }
+    g_dark_cal_valid = 1U;
+    return 1;
+}
+
+int k10d_lab_dark_cal_export_blob(uint8_t *out, size_t cap, size_t *out_len) {
+    if (out_len) *out_len = 0U;
+    if (!g_dark_cal_valid || !out) return 0;
+    size_t need = sizeof(g_dark_cal_hdr) + (size_t)g_dark_cal_hdr.n_hot * sizeof(uint32_t);
+    if (cap < need) return 0;
+    memcpy(out, &g_dark_cal_hdr, sizeof(g_dark_cal_hdr));
+    if (g_dark_cal_hdr.n_hot > 0U) {
+        memcpy(out + sizeof(g_dark_cal_hdr), g_dark_cal_hot,
+               (size_t)g_dark_cal_hdr.n_hot * sizeof(uint32_t));
+    }
+    if (out_len) *out_len = need;
+    return 1;
+}
+
+void k10d_lab_dark_cal_get_info(k10d_dark_cal_info_t *out) {
+    if (!out) return;
+    memset(out, 0, sizeof(*out));
+    k10d_body_id_hex(out->body_hex);
+    k10d_lab_dark_cal_get_path(out->path);
+    if (!g_dark_cal_valid) return;
+    out->valid      = 1U;
+    out->cal_iso    = g_dark_cal_hdr.cal_iso;
+    out->cal_temp_c = g_dark_cal_hdr.cal_temp_c;
+    out->exp_ms     = g_dark_cal_hdr.exp_ms;
+    out->n_frames   = g_dark_cal_hdr.n_frames;
+    out->n_hot      = g_dark_cal_hdr.n_hot;
+    int32_t mx = 0;
+    for (int k = 0; k < 4; k++) {
+        for (int zy = 0; zy < 6; zy++) {
+            for (int zx = 0; zx < 8; zx++) {
+                int32_t v = (int32_t)g_dark_cal_hdr.skew_q4[k][zy][zx];
+                if (v < 0) v = -v;
+                if (v > mx) mx = v;
+            }
+        }
+    }
+    out->max_skew_x10 = (mx * 10 + 8) >> 4;
+}
+
+/* Fill g_ob_row[0..3][0..1935] with exact bilinear 8x6x4 2D calibrated offset for Bayer pair-row sy,
+ * scaled by iso_scale_q8, anchored to live per-shot botOB DC mean, folded with add_off[k]! */
+static void kdc_fill_2d_row(uint32_t sy, int32_t iso_scale_q8,
+                            const int32_t bot_anchor[4], const int32_t bot_skew_q4[4],
+                            const int32_t add_off[4]) {
+    /* 6 vertical zone centers in sy (0..1295): 108, 324, 540, 756, 972, 1188 (span = 216) */
+    int zy0, zy1;
+    int32_t wy_q8;
+    if (sy <= 108U) {
+        zy0 = 0; zy1 = 0; wy_q8 = 0;
+    } else if (sy >= 1188U) {
+        zy0 = 5; zy1 = 5; wy_q8 = 0;
+    } else {
+        uint32_t rel = sy - 108U;
+        zy0 = (int)(rel / 216U);
+        if (zy0 > 4) zy0 = 4;
+        zy1 = zy0 + 1;
+        wy_q8 = (int32_t)(((rel - (uint32_t)zy0 * 216U) << 8) / 216U);
+    }
+    /* 8 horizontal zone centers in sx (0..1935): 121 + zx * 242 (span = 242) */
+    for (int k = 0; k < 4; k++) {
+        int32_t knot[8];
+        for (int zx = 0; zx < 8; zx++) {
+            int32_t s0 = (int32_t)g_dark_cal_hdr.skew_q4[k][zy0][zx];
+            int32_t s1 = (int32_t)g_dark_cal_hdr.skew_q4[k][zy1][zx];
+            int32_t sq4 = s0 + (((s1 - s0) * wy_q8 + 128) >> 8);
+            int32_t delta_adu = ((sq4 - bot_skew_q4[k]) * iso_scale_q8 + 2048) >> 12;
+            knot[zx] = add_off[k] - (bot_anchor[k] + delta_adu);
+        }
+        int16_t *dst = g_ob_row[k];
+        for (uint32_t sx = 0U; sx <= 121U; sx++) dst[sx] = (int16_t)knot[0];
+        for (int zx = 0; zx < 7; zx++) {
+            uint32_t x0 = 121U + (uint32_t)zx * 242U;
+            int32_t v0 = knot[zx] << 16;
+            int32_t step = ((knot[zx + 1] - knot[zx]) << 16) / 242;
+            int32_t acc = v0 + 32768;
+            for (uint32_t i = 0U; i < 242U; i++, acc += step) {
+                dst[x0 + i] = (int16_t)(acc >> 16);
+            }
+        }
+        for (uint32_t sx = 1815U; sx < 1936U; sx++) dst[sx] = (int16_t)knot[7];
+    }
+}
+
+static inline uint16_t kdc_read_bayer12_px(const uint8_t *raw, uint32_t x, uint32_t y) {
+    const uint8_t *q = raw + (size_t)y * K10D_RAW_STRIDE + ((x >> 1) * 3U);
+    if ((x & 1U) == 0U) return (uint16_t)(((uint16_t)q[0] << 4) | ((uint16_t)q[1] >> 4));
+    return (uint16_t)((((uint16_t)q[1] & 0x0fU) << 8) | (uint16_t)q[2]);
+}
+
+static inline void kdc_write_bayer12_px(uint8_t *raw, uint32_t x, uint32_t y, uint16_t v) {
+    uint8_t *q = raw + (size_t)y * K10D_RAW_STRIDE + ((x >> 1) * 3U);
+    if ((x & 1U) == 0U) {
+        q[0] = (uint8_t)(v >> 4);
+        q[1] = (uint8_t)(((v & 0x0fU) << 4) | (q[1] & 0x0fU));
+    } else {
+        q[1] = (uint8_t)((q[1] & 0xf0U) | ((v >> 8) & 0x0fU));
+        q[2] = (uint8_t)(v & 0xffU);
+    }
+}
+
+static inline uint32_t kdc_med4(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+    uint32_t mn = a, mx = a;
+    if (b < mn) mn = b; else if (b > mx) mx = b;
+    if (c < mn) mn = c; else if (c > mx) mx = c;
+    if (d < mn) mn = d; else if (d > mx) mx = d;
+    return (a + b + c + d - mn - mx + 1U) >> 1;
+}
+
+static void kdc_heal_hot_pixels_raw12(uint8_t *stage_raw) {
+    if (!g_dark_cal_valid || g_dark_cal_hdr.n_hot == 0U) return;
+    for (uint32_t i = 0U; i < g_dark_cal_hdr.n_hot; i++) {
+        uint32_t y = g_dark_cal_hot[i] >> 16;
+        uint32_t x = g_dark_cal_hot[i] & 0xffffU;
+        if (x < 18U || x >= 3886U || y < 18U || y >= 2606U) continue;
+        uint32_t a = kdc_read_bayer12_px(stage_raw, x - 2U, y);
+        uint32_t b = kdc_read_bayer12_px(stage_raw, x + 2U, y);
+        uint32_t c = kdc_read_bayer12_px(stage_raw, x, y - 2U);
+        uint32_t d = kdc_read_bayer12_px(stage_raw, x, y + 2U);
+        kdc_write_bayer12_px(stage_raw, x, y, (uint16_t)kdc_med4(a, b, c, d));
+    }
+}
+
+static void kdc_heal_hot_pixels_planes8(uint8_t *planes[4], uint32_t sub_w, uint32_t sub_h) {
+    if (!g_dark_cal_valid || g_dark_cal_hdr.n_hot == 0U) return;
+    for (uint32_t i = 0U; i < g_dark_cal_hdr.n_hot; i++) {
+        uint32_t y = g_dark_cal_hot[i] >> 16;
+        uint32_t x = g_dark_cal_hot[i] & 0xffffU;
+        if (x < 18U || x >= 3886U || y < 18U || y >= 2606U) continue;
+        uint32_t k  = ((y & 1U) << 1) | (x & 1U);
+        uint32_t sx = (x - 16U) >> 1;
+        uint32_t sy = (y - 16U) >> 1;
+        if (sx < 1U || sx + 1U >= sub_w || sy < 1U || sy + 1U >= sub_h) continue;
+        uint8_t *p = planes[k];
+        size_t idx = (size_t)sy * sub_w + sx;
+        uint32_t m = kdc_med4(p[idx - 1U], p[idx + 1U], p[idx - sub_w], p[idx + sub_w]);
+        p[idx] = (uint8_t)m;
+    }
+}
+
+int k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t exp_ms,
+                                  int16_t temp_c, const char **err_out) {
+    if (err_out) *err_out = NULL;
+    if (iso < 400U) iso = 6400U;
+    if (iso > 12800U) iso = 12800U;
+    if (n_frames < 1U) n_frames = 4U;
+    if (n_frames > 8U) n_frames = 8U;
+    if (exp_ms < 10U) exp_ms = 50U;
+    if (exp_ms > 500U) exp_ms = 500U;
+
+    uint32_t scr_len = 0U;
+    uint8_t *hit_cnt = k10d_prime_get_ycbcr_scratch_buf(&scr_len);
+    if (!hit_cnt || scr_len < (K10D_RAW_W * K10D_RAW_H)) {
+        if (err_out) *err_out = "Scratch RAM unavailable";
+        return 0;
+    }
+
+    k10d_ui_op_begin("cal_dark", 60000U);
+    memset(hit_cnt, 0, (size_t)K10D_RAW_W * K10D_RAW_H);
+
+    int64_t  z_sum[4][6][8];
+    uint32_t z_cnt[4][6][8];
+    memset(z_sum, 0, sizeof(z_sum));
+    memset(z_cnt, 0, sizeof(z_cnt));
+
+    uint8_t captured = 0U;
+    for (uint8_t f = 0U; f < n_frames; f++) {
+        if (k10d_ui_abort_requested()) {
+            k10d_ui_op_end();
+            if (err_out) *err_out = "Aborted";
+            return 0;
+        }
+        if (!k10d_shooting_capture_dark((uint32_t)iso, (uint32_t)exp_ms)) {
+            k10d_ui_op_end();
+            if (err_out) *err_out = "Silent dark capture failed";
+            return 0;
+        }
+        uint32_t raw_addr = 0U;
+        uint16_t rw = 0U, rh = 0U;
+        const char *derr = NULL;
+        if (!k10d_prime_stage_deint(&raw_addr, &rw, &rh, &derr)) {
+            k10d_ui_op_end();
+            if (err_out) *err_out = derr ? derr : "Dark deinterlace failed";
+            return 0;
+        }
+        uint32_t raw_len = 0U;
+        const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
+        if (!raw || raw_len < K10D_RAW_FRAME_BYTES) {
+            k10d_ui_op_end();
+            if (err_out) *err_out = "RAW buffer unavailable";
+            return 0;
+        }
+        k10d_bot_ob_t ob;
+        (void)k10d_lab_measure_bot_ob(&ob);
+        int32_t ob_avg[4], hot_thr[4];
+        int32_t sig_margin = (ob.sig_adu * 7 > 300) ? (ob.sig_adu * 7) : 300;
+        for (int k = 0; k < 4; k++) {
+            ob_avg[k]  = (ob.ob_l[k] + ob.ob_m[k] + ob.ob_r[k] + 1) / 3;
+            hot_thr[k] = ob_avg[k] + sig_margin;
+        }
+
+        /* Full 10.2 MP hot-pixel hit scan + 8x6x4 2D zone accumulation */
+        for (uint32_t sy = 0U; sy < 1296U; sy++) {
+            if ((sy & 63U) == 0U) {
+                if (k10d_ui_abort_requested()) {
+                    k10d_ui_op_end();
+                    if (err_out) *err_out = "Aborted";
+                    return 0;
+                }
+                if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            }
+            uint32_t y = 16U + (sy << 1);
+            uint32_t zy = sy / 216U;
+            if (zy > 5U) zy = 5U;
+            const uint8_t *sp0 = raw + (size_t)y * K10D_RAW_STRIDE + 24U;
+            const uint8_t *sp1 = sp0 + K10D_RAW_STRIDE;
+            uint8_t *hc0 = hit_cnt + (size_t)y * K10D_RAW_W + 16U;
+            uint8_t *hc1 = hc0 + K10D_RAW_W;
+            int do_zone_y = ((sy & 3U) == 0U);
+            int32_t ht0 = hot_thr[0], ht1 = hot_thr[1], ht2 = hot_thr[2], ht3 = hot_thr[3];
+            int32_t rc0 = ob_avg[0] + 384, rc1 = ob_avg[1] + 384;
+            int32_t rc2 = ob_avg[2] + 384, rc3 = ob_avg[3] + 384;
+            for (uint32_t sx = 0U; sx < 1936U; sx++, sp0 += 3, sp1 += 3) {
+                int32_t v0 = (int32_t)(((uint32_t)sp0[0] << 4) | ((uint32_t)sp0[1] >> 4));
+                int32_t v1 = (int32_t)((((uint32_t)sp0[1] & 0x0fU) << 8) | (uint32_t)sp0[2]);
+                int32_t v2 = (int32_t)(((uint32_t)sp1[0] << 4) | ((uint32_t)sp1[1] >> 4));
+                int32_t v3 = (int32_t)((((uint32_t)sp1[1] & 0x0fU) << 8) | (uint32_t)sp1[2]);
+                uint32_t dx = sx << 1;
+                if (v0 > ht0 && hc0[dx]      < 255U) hc0[dx]++;
+                if (v1 > ht1 && hc0[dx + 1U] < 255U) hc0[dx + 1U]++;
+                if (v2 > ht2 && hc1[dx]      < 255U) hc1[dx]++;
+                if (v3 > ht3 && hc1[dx + 1U] < 255U) hc1[dx + 1U]++;
+                if (do_zone_y && (sx & 3U) == 0U) {
+                    uint32_t zx = sx / 242U;
+                    if (zx > 7U) zx = 7U;
+                    if (v0 <= rc0) { z_sum[0][zy][zx] += v0; z_cnt[0][zy][zx]++; }
+                    if (v1 <= rc1) { z_sum[1][zy][zx] += v1; z_cnt[1][zy][zx]++; }
+                    if (v2 <= rc2) { z_sum[2][zy][zx] += v2; z_cnt[2][zy][zx]++; }
+                    if (v3 <= rc3) { z_sum[3][zy][zx] += v3; z_cnt[3][zy][zx]++; }
+                }
+            }
+        }
+        captured++;
+    }
+
+    k10d_dark_cal_hdr_t hdr;
+    memset(&hdr, 0, sizeof(hdr));
+    hdr.magic      = K10D_DARK_CAL_MAGIC;
+    hdr.version    = 1U;
+    hdr.cal_iso    = iso;
+    hdr.body_id    = k10d_body_id_u64();
+    hdr.cal_temp_c = temp_c;
+    hdr.exp_ms     = exp_ms;
+    hdr.n_frames   = captured;
+
+    /* Compute zero-mean Q4 8x6x4 2D skew map per Bayer phase */
+    for (int k = 0; k < 4; k++) {
+        int32_t zq4[6][8];
+        int64_t gsum = 0;
+        for (int zy = 0; zy < 6; zy++) {
+            for (int zx = 0; zx < 8; zx++) {
+                uint32_t c = z_cnt[k][zy][zx];
+                int32_t v = c ? (int32_t)((z_sum[k][zy][zx] * 16LL + (int64_t)(c >> 1)) / (int64_t)c) : 0;
+                zq4[zy][zx] = v;
+                gsum += v;
+            }
+        }
+        int32_t gmean = (int32_t)((gsum + 24LL) / 48LL);
+        for (int zy = 0; zy < 6; zy++) {
+            for (int zx = 0; zx < 8; zx++) {
+                hdr.skew_q4[k][zy][zx] = (int16_t)clamp_i32(zq4[zy][zx] - gmean, -4096, 4095);
+            }
+        }
+    }
+
+    /* Extract persistent hot pixels: hit_cnt >= ceil(0.75 * captured) */
+    uint8_t min_hits = (captured <= 1U) ? 1U : (uint8_t)((captured * 3U + 3U) / 4U);
+    uint16_t n_hot = 0U;
+    for (uint32_t y = 18U; y < 2606U && n_hot < K10D_DARK_CAL_MAX_HOT; y++) {
+        const uint8_t *hc = hit_cnt + (size_t)y * K10D_RAW_W;
+        for (uint32_t x = 18U; x < 3886U; x++) {
+            if (hc[x] >= min_hits) {
+                g_dark_cal_hot[n_hot++] = (y << 16) | x;
+                if (n_hot >= K10D_DARK_CAL_MAX_HOT) break;
+            }
+        }
+    }
+    hdr.n_hot = n_hot;
+    hdr.crc32 = kdc_compute_crc(&hdr, g_dark_cal_hot);
+    g_dark_cal_hdr = hdr;
+    g_dark_cal_valid = 1U;
+    k10d_ui_op_end();
+    return 1;
+}
 
 uint32_t k10d_lab_get_hw_miss_count(void) {
     return g_lab_hw_miss_count;
@@ -1435,15 +1843,38 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
     memcpy(stage_raw + (size_t)2608U * K10D_RAW_STRIDE,
            raw       + (size_t)2608U * K10D_RAW_STRIDE, (size_t)16U * K10D_RAW_STRIDE);
 
-    /* Precompute 1936-col horizontal botOB ramp ONCE (<0.3 ms -> ZERO divisions in 10 MP loop!) */
+    /* Slice #65: Use per-body calibrated 8x6x4 2D color-skew surface + persistent hot-pixel map
+     * whenever C:\PENTH4X\CAL\<8HEX>.BIN matches this exact body's 64-bit NOR fingerprint;
+     * gracefully falls back to live 3-zone botOB 1D ramp when uncalibrated or swapped SD card. */
+    int use_2d_cal = (g_dark_cal_valid &&
+                      g_dark_cal_hdr.body_id == k10d_body_id_u64() &&
+                      g_dark_cal_hdr.cal_iso >= 100U);
+    int32_t eff_iso_cal = iso ? (int32_t)iso
+                              : (g_k10d_ext_iso_target ? (int32_t)g_k10d_ext_iso_target
+                                                       : (int32_t)g_dark_cal_hdr.cal_iso);
+    int32_t iso_scale_q8 = use_2d_cal
+        ? clamp_i32((eff_iso_cal << 8) / (int32_t)g_dark_cal_hdr.cal_iso, 32, 1024) : 256;
+    int32_t bot_anchor[4], bot_skew_q4[4];
     for (int k = 0; k < 4; k++) {
-        for (uint32_t sx = 0U; sx < 1936U; sx++) {
-            g_ob_row[k][sx] = (int16_t)bot_ob_ramp(&ob, k, 16U + (sx << 1));
+        bot_anchor[k] = (ob.ob_l[k] + ob.ob_m[k] + ob.ob_r[k] + 1) / 3;
+        int32_t bsum = 0;
+        if (use_2d_cal) {
+            for (int zx = 0; zx < 8; zx++) bsum += (int32_t)g_dark_cal_hdr.skew_q4[k][5][zx];
+        }
+        bot_skew_q4[k] = (bsum + 4) >> 3;
+    }
+
+    /* Precompute 1936-col horizontal botOB ramp ONCE (<0.3 ms -> ZERO divisions in 10 MP loop!) */
+    if (!use_2d_cal) {
+        for (int k = 0; k < 4; k++) {
+            for (uint32_t sx = 0U; sx < 1936U; sx++) {
+                g_ob_row[k][sx] = (int16_t)bot_ob_ramp(&ob, k, 16U + (sx << 1));
+            }
         }
     }
 
     if (!use_raw_gat) {
-        /* ---- Gear 1: Fast Pure-HW Neutral Pedestal + botOB Ramp Subtraction (~85 ms) ---- */
+        /* ---- Gear 1: Fast Pure-HW Neutral Pedestal + 2D Cal / botOB Ramp Subtraction (~85 ms) ---- */
         int32_t max_wb = (wb_r > wb_b) ? wb_r : wb_b;
         if (max_wb < 256) max_wb = 256;
         int32_t ped_wb = clamp_i32((ob.sig_adu * 7 * max_wb) >> 9, 140, 720);
@@ -1454,16 +1885,22 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         ped_ch[3] = (ped_wb << 8) / wb_b;
 
         /* Pre-fold per-channel Neutral Pedestal directly into g_ob_row (net_off = ped_ch - ob_ramp) */
-        for (int k = 0; k < 4; k++) {
-            for (uint32_t sx = 0U; sx < 1936U; sx++) {
-                g_ob_row[k][sx] = (int16_t)(ped_ch[k] - (int32_t)g_ob_row[k][sx]);
+        if (!use_2d_cal) {
+            for (int k = 0; k < 4; k++) {
+                for (uint32_t sx = 0U; sx < 1936U; sx++) {
+                    g_ob_row[k][sx] = (int16_t)(ped_ch[k] - (int32_t)g_ob_row[k][sx]);
+                }
             }
         }
 
         for (uint32_t y = 16U; y < 2608U; y += 2U) {
-            if (((y - 16U) & 15U) == 0U) {
+            uint32_t sy = (y - 16U) >> 1;
+            if ((sy & 7U) == 0U) {
                 if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
-                if (((y - 16U) & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+                if ((sy & 31U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            }
+            if (use_2d_cal && (sy & 3U) == 0U) {
+                kdc_fill_2d_row(sy, iso_scale_q8, bot_anchor, bot_skew_q4, ped_ch);
             }
             const uint8_t *sr0 = raw + (size_t)y * K10D_RAW_STRIDE;
             const uint8_t *sr1 = sr0 + K10D_RAW_STRIDE;
@@ -1494,6 +1931,9 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
                 dp1[1] = (uint8_t)(((rc & 0x0f) << 4) | (rd >> 8));
                 dp1[2] = (uint8_t)(rd & 0xff);
             }
+        }
+        if (use_2d_cal) {
+            kdc_heal_hot_pixels_raw12(stage_raw);
         }
         g_pending_ped_y12 = ped_wb;
         if (out_raw_va)  *out_raw_va  = (uint32_t)(uintptr_t)stage_raw;
@@ -1537,10 +1977,13 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         g_gat_inv_lut[v] = (uint16_t)clamp_i32(lin, 0, 4095);
     }
 
-    /* 1) Unpack 12-bit RAW - precomputed botOB ramp -> 4 Anscombe 8-bit Bayer sub-planes (0 divides!) */
-    for (int k = 0; k < 4; k++) {
-        for (uint32_t sx = 0U; sx < 1936U; sx++) {
-            g_ob_row[k][sx] = (int16_t)(gat_off - (int32_t)g_ob_row[k][sx]);
+    /* 1) Unpack 12-bit RAW - 2D cal / botOB ramp -> 4 Anscombe 8-bit Bayer sub-planes (0 divides!) */
+    int32_t gat_off_ch[4] = { gat_off, gat_off, gat_off, gat_off };
+    if (!use_2d_cal) {
+        for (int k = 0; k < 4; k++) {
+            for (uint32_t sx = 0U; sx < 1936U; sx++) {
+                g_ob_row[k][sx] = (int16_t)(gat_off - (int32_t)g_ob_row[k][sx]);
+            }
         }
     }
     const int16_t *go0 = g_ob_row[0], *go1 = g_ob_row[1], *go2 = g_ob_row[2], *go3 = g_ob_row[3];
@@ -1548,6 +1991,9 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         if ((sy & 15U) == 0U) {
             if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
             if ((sy & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        }
+        if (use_2d_cal && (sy & 3U) == 0U) {
+            kdc_fill_2d_row(sy, iso_scale_q8, bot_anchor, bot_skew_q4, gat_off_ch);
         }
         uint32_t y = 16U + (sy << 1);
         const uint8_t *sr0 = raw + (size_t)y * K10D_RAW_STRIDE;
@@ -1574,6 +2020,12 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
             p2[sx] = g_gat_fwd_lut[rc];
             p3[sx] = g_gat_fwd_lut[rd];
         }
+    }
+
+    /* Slice #65: Heal persistent hot pixels directly in Anscombe sub-planes BEFORE 0x400A Mode 4
+     * so 4095-ADU spikes never ring across 8x8 DCT blocks! */
+    if (use_2d_cal) {
+        kdc_heal_hot_pixels_planes8(planes, sub_w, sub_h);
     }
 
     /* 2) Fire 100% Hardware 0x400A Mode 4 (single-pass anisotropic V-stripe + chroma-channel crush)

@@ -610,12 +610,18 @@ static void usb_send_string_desc(uint8_t idx, uint16_t wlen)
         buf[0] = 4; buf[1] = 0x03; buf[2] = 0x09; buf[3] = 0x04;
         len = 4;
     } else {
+        char ser_buf[20];
         const char *s = "PENTAX";
         if (idx == 1u) s = "PENTAX / PentH4X";
         else if (idx == 2u) s = (g_u.mode == K10D_USB_MODE_MSC)
                                 ? "K10D PentH4X MSC"
                                 : "K10D PentH4X CDC";
-        else if (idx == 3u) s = "K10D-0001";
+        else if (idx == 3u) {
+            char bhex[9];
+            k10d_body_id_hex(bhex);
+            snprintf(ser_buf, sizeof(ser_buf), "K10D-%s", bhex);
+            s = ser_buf;
+        }
         uint32_t slen = (uint32_t)strlen(s);
         if (slen > 30u) slen = 30u;
         len = 2u + slen * 2u;
@@ -1594,9 +1600,12 @@ static void cdc_exec_line(lua_State *L, const char *line)
         return;
     }
     if (strcmp(line, "!info") == 0) {
-        char buf[224];
+        char buf[240];
+        char bhex[9];
+        k10d_body_id_hex(bhex);
         int n = snprintf(buf, sizeof(buf),
-                         "PENTAX K10D PentH4X | USB=CDC-ACM | SD=%u sectors (%u MB) | rx=%u tx=%u cmds=%u | usb_tid=%d ui_tid=%d ui_stage=%s\r\n",
+                         "PENTAX K10D PentH4X | body=%s | USB=CDC-ACM | SD=%u sectors (%u MB) | rx=%u tx=%u cmds=%u | usb_tid=%d ui_tid=%d ui_stage=%s\r\n",
+                         bhex,
                          (unsigned)usb_sd_sector_count(),
                          (unsigned)(usb_sd_sector_count() / 2048u),
                          (unsigned)g_u.rx_pkts, (unsigned)g_u.tx_pkts, (unsigned)g_u.cdc_cmds,

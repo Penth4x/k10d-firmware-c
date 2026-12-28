@@ -19,6 +19,7 @@
 #ifndef K10D_PHOTO_LAB_H
 #define K10D_PHOTO_LAB_H
 
+#include <stddef.h>
 #include <stdint.h>
 
 #define K10D_RAW_RING_MAX  6
@@ -144,5 +145,44 @@ int      k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
 void     k10d_lab_set_pending_pedestal(int32_t ped_y12);
 void     k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y);
 uint32_t k10d_lab_get_hw_miss_count(void);
+
+/* Slice #65: Per-Body Hardware Fingerprint (Factory NOR 0x10006000 + 0x100E0000 + 0x107E0000)
+ * + Per-Body 2D Color-Skew & Persistent Hot-Pixel Calibration (C:\PENTH4X\CAL\<8HEX>.BIN) */
+#define K10D_DARK_CAL_MAGIC   0x3143444BU /* "KDC1" */
+#define K10D_DARK_CAL_MAX_HOT 2048U
+
+typedef struct {
+    uint32_t magic;            /* K10D_DARK_CAL_MAGIC */
+    uint16_t version;          /* 1 */
+    uint16_t cal_iso;          /* e.g. 6400 */
+    uint64_t body_id;          /* full 64-bit factory NOR fingerprint */
+    int16_t  cal_temp_c;       /* body temp C at calibration time */
+    uint16_t exp_ms;           /* integration ms (e.g. 50) */
+    uint16_t n_frames;         /* stacked silent dark count */
+    uint16_t n_hot;            /* persistent hot pixel count (0..2048) */
+    int16_t  skew_q4[4][6][8]; /* 384 B: Q4 zero-mean 2D (y=0..5, x=0..7) skew for R,G0,G1,B */
+    uint32_t crc32;            /* CRC32 over header (crc32=0) + hot_px[0..n_hot-1] */
+} k10d_dark_cal_hdr_t;
+
+typedef struct {
+    uint8_t  valid;
+    char     body_hex[9];
+    char     path[40];
+    uint16_t cal_iso;
+    int16_t  cal_temp_c;
+    uint16_t exp_ms;
+    uint16_t n_frames;
+    uint16_t n_hot;
+    int32_t  max_skew_x10;     /* max abs 2D skew in 0.1 ADU units at cal_iso */
+} k10d_dark_cal_info_t;
+
+uint64_t k10d_body_id_u64(void);
+void     k10d_body_id_hex(char out[9]);
+void     k10d_lab_dark_cal_get_path(char out[40]);
+int      k10d_lab_dark_cal_set_blob(const uint8_t *blob, size_t len, const char **err_out);
+int      k10d_lab_dark_cal_export_blob(uint8_t *out, size_t cap, size_t *out_len);
+void     k10d_lab_dark_cal_get_info(k10d_dark_cal_info_t *out);
+int      k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t exp_ms,
+                                       int16_t temp_c, const char **err_out);
 
 #endif /* K10D_PHOTO_LAB_H */

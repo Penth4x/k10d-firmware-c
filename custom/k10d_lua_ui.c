@@ -4828,6 +4828,120 @@ static int l_cam_dark_stats(lua_State *L) {
     return 1;
 }
 
+static int l_cam_body_id(lua_State *L) {
+    char hex[9];
+    k10d_body_id_hex(hex);
+    lua_pushstring(L, hex);
+    return 1;
+}
+
+static void push_dark_cal_info(lua_State *L) {
+    k10d_dark_cal_info_t ci;
+    k10d_lab_dark_cal_get_info(&ci);
+    lua_newtable(L);
+    lua_pushboolean(L, ci.valid != 0U);      lua_setfield(L, -2, "valid");
+    lua_pushstring(L, ci.body_hex);          lua_setfield(L, -2, "body_id");
+    lua_pushstring(L, ci.path);              lua_setfield(L, -2, "path");
+    lua_pushinteger(L, ci.cal_iso);          lua_setfield(L, -2, "cal_iso");
+    lua_pushinteger(L, ci.cal_temp_c);       lua_setfield(L, -2, "cal_temp_c");
+    lua_pushinteger(L, ci.exp_ms);           lua_setfield(L, -2, "exp_ms");
+    lua_pushinteger(L, ci.n_frames);         lua_setfield(L, -2, "n_frames");
+    lua_pushinteger(L, ci.n_hot);            lua_setfield(L, -2, "n_hot");
+    lua_pushinteger(L, ci.max_skew_x10);     lua_setfield(L, -2, "max_skew_x10");
+}
+
+static int l_cam_dark_cal_info(lua_State *L) {
+    push_dark_cal_info(L);
+    return 1;
+}
+
+static int l_cam_dark_cal_load(lua_State *L) {
+    char path[40];
+    k10d_lab_dark_cal_get_path(path);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SDFS unavailable"); return 2; }
+    ensure_sd_mounted(sd_fs);
+    if (!sdfs_locked_is_mounted(sd_fs, "C")) { lua_pushboolean(L, 0); lua_pushstring(L, "No SD card"); return 2; }
+    k10d_sd_info_t info;
+    memset(&info, 0, sizeof(info));
+    sd_file_info_new(&info);
+    int st = sdfs_locked_stat(sd_fs, path, &info);
+    uint32_t fsz = info.file_size;
+    sd_file_info_delete(&info, 2U);
+    if (st == 0 || fsz < sizeof(k10d_dark_cal_hdr_t) || fsz > 16384U) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "No calibration file for this body"); return 2;
+    }
+    uint32_t fh = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 1, &fh) == 0U) {
+        lua_pushboolean(L, 0); lua_pushstring(L, "Open failed"); return 2;
+    }
+    uint8_t *buf = (uint8_t *)malloc(fsz);
+    if (!buf) { k10d_sdfs_close(sd_fs, fh); lua_pushboolean(L, 0); lua_pushstring(L, "OOM"); return 2; }
+    int rok = k10d_sdfs_read(sd_fs, fh, buf, fsz);
+    k10d_sdfs_close(sd_fs, fh);
+    if (!rok) { free(buf); lua_pushboolean(L, 0); lua_pushstring(L, "Read failed"); return 2; }
+    const char *err = NULL;
+    int ok = k10d_lab_dark_cal_set_blob(buf, (size_t)fsz, &err);
+    free(buf);
+    lua_pushboolean(L, ok);
+    if (ok) { push_dark_cal_info(L); return 2; }
+    lua_pushstring(L, err ? err : "Invalid calibration");
+    return 2;
+}
+
+static int l_cam_calibrate_dark(lua_State *L) {
+    uint16_t iso     = (uint16_t)luaL_optinteger(L, 1, 6400);
+    uint8_t  frames  = (uint8_t)luaL_optinteger(L, 2, 4);
+    uint16_t exp_ms  = (uint16_t)luaL_optinteger(L, 3, 50);
+    int16_t temp_c = 0;
+    void *ch = get_status_channel();
+    if (ch) {
+        struct { uint32_t vt; uint8_t d[4]; } tp;
+        memset(&tp, 0, sizeof(tp));
+        cpucom_temp_pkt_new(&tp);
+        cpucom_status_get_pkt_s(ch, &tp);
+        temp_c = (int16_t)(int8_t)tp.d[0];
+    }
+    const char *err = NULL;
+    if (!k10d_lab_calibrate_dark_stack(iso, frames, exp_ms, temp_c, &err)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, err ? err : "Calibration failed");
+        return 2;
+    }
+    /* Save C:\PENTH4X\CAL\<8HEX>.BIN to SD if mounted & writable */
+    size_t blob_cap = sizeof(k10d_dark_cal_hdr_t) + K10D_DARK_CAL_MAX_HOT * sizeof(uint32_t);
+    uint8_t *blob = (uint8_t *)malloc(blob_cap);
+    size_t blob_len = 0U;
+    int saved = 0;
+    if (blob && k10d_lab_dark_cal_export_blob(blob, blob_cap, &blob_len)) {
+        void *sd_fs = get_sdfs();
+        if (sd_fs) {
+            ensure_sd_mounted(sd_fs);
+            if (sdfs_locked_is_mounted(sd_fs, "C") && !sd_is_write_protected(sd_fs)) {
+                char path[40];
+                k10d_lab_dark_cal_get_path(path);
+                char d1[16] = "C:\\PENTH4X";
+                char d2[24] = "C:\\PENTH4X\\CAL";
+                sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d1);
+                sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d2);
+                (void)sdfs_locked_remove(sd_fs, path);
+                uint32_t fh = 0U;
+                if (k10d_sdfs_open(sd_fs, path, 0, &fh) != 0U) {
+                    set_sd_activity_led(1);
+                    saved = (sdfs_locked_write(sd_fs, fh, (uint32_t)(uintptr_t)blob, (uint32_t)blob_len) != 0U);
+                    k10d_sdfs_close(sd_fs, fh);
+                    set_sd_activity_led(0);
+                }
+            }
+        }
+    }
+    if (blob) free(blob);
+    lua_pushboolean(L, 1);
+    push_dark_cal_info(L);
+    lua_pushboolean(L, saved);
+    return 3;
+}
+
 static int l_cam_shooting_status(lua_State *L) {
     k10d_shooting_status_t st;
     k10d_shooting_get_status(&st);
@@ -6063,6 +6177,10 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"wait_ccd",          l_cam_wait_ccd},
     {"capture_dark",      l_cam_capture_dark},
     {"dark_stats",        l_cam_dark_stats},
+    {"body_id",           l_cam_body_id},
+    {"dark_cal_info",     l_cam_dark_cal_info},
+    {"dark_cal_load",     l_cam_dark_cal_load},
+    {"calibrate_dark",    l_cam_calibrate_dark},
     {"shooting_status",   l_cam_shooting_status},
     {"shooting_set_field14", l_cam_shooting_set_field14},
     {"cap_diag",          l_cam_cap_diag},

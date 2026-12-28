@@ -1481,6 +1481,7 @@ if not (cam.input_health and cam.input_health().safe_mode) then
   load_keymap_cfg()
   load_lab_lut()
   load_recipe_state()
+  if cam.dark_cal_load then cam.dark_cal_load() end
   load_shot_log()
   if splash_has_bmp then
     splash_step = 4; draw_splash()
