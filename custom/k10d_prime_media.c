@@ -764,7 +764,7 @@ static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
     uint32_t o_desc   = exif_add_ascii(&w, desc, &c_desc);
     uint32_t o_make   = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
     uint32_t o_model  = exif_add_ascii(&w, "PENTAX K10D", &c_model);
-    uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.31 Lua/LVGL", &c_sw);
+    uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.90 Lua/LVGL", &c_sw);
     uint32_t o_dt     = exif_add_ascii(&w, dt, &c_dt);
     uint32_t o_artist = has_artist ? exif_add_ascii(&w, s_exif_artist, &c_artist) : 0U;
     uint32_t o_lens   = has_lens   ? exif_add_ascii(&w, p->lens_model, &c_lens) : 0U;
@@ -2705,7 +2705,7 @@ uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
     uint32_t o_desc   = exif_add_ascii_max(&w, desc, 48U, &c_desc);
     uint32_t o_make   = exif_add_ascii(&w, "PENTAX Corporation", &c_make);
     uint32_t o_model  = exif_add_ascii(&w, "PENTAX K10D", &c_model);
-    uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.31", &c_sw);
+    uint32_t o_sw     = exif_add_ascii(&w, "K10D PentH4X 1.90", &c_sw);
     uint32_t o_dt     = exif_add_ascii_max(&w, dt, 20U, &c_dt);
     uint32_t o_artist = has_artist ? exif_add_ascii_max(&w, s_exif_artist, 39U, &c_artist) : 0U;
     uint32_t o_lens   = has_lens   ? exif_add_ascii_max(&w, p->lens_model, 48U, &c_lens) : 0U;

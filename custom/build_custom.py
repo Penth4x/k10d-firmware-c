@@ -15,6 +15,7 @@ import concurrent.futures
 import os
 import pathlib
 import re
+import struct
 import subprocess
 import sys
 import time
@@ -557,6 +558,23 @@ def main():
     subprocess.check_call([
         "python3", "scripts/gnu_inplace_pack.py", str(ip_elf), STOCK_BIN, str(inplace_lk), str(out_bin)
     ], cwd=str(REPO), env=env)
+
+    # Stamp PentH4X ROM header as Version 1.90 (0x015A 0000 at 0x1C..0x1F + ASCII "Version 1.90")
+    # so PentH4X is clearly distinct from official Pentax 1.00..1.31 (reserving 2.00 for completely
+    # Pentax-blob-free source-compiled firmware) AND flashes in one step over both Stock 1.31 and
+    # community binary-patched 1.35 bodies (0x0123/0x0135 <= 0x015A in fwupdater_check_version).
+    img = bytearray(out_bin.read_bytes())
+    assert img[0x55:0x67] == b"Version 1.31      ", f"Unexpected header version string: {img[0x55:0x67]!r}"
+    img[0x1C:0x20] = struct.pack(">I", 0x015A0000)
+    img[0x55:0x67] = b"Version 1.90      "
+    img[0xFC:0x100] = b"\x00\x00\x00\x00"
+    ws = sum(struct.unpack(">%dI" % (0x800000 // 4), img[:0x800000])) & 0xFFFFFFFF
+    comp = (-ws) & 0xFFFFFFFF
+    img[0xFC:0x100] = struct.pack(">I", comp)
+    assert (sum(struct.unpack(">%dI" % (0x800000 // 4), img[:0x800000])) & 0xFFFFFFFF) == 0
+    out_bin.write_bytes(img)
+    print(f"PentH4X ROM version header stamped: Ver. 1.90 (0x015A0000 @ 0x1C, 0xFC=0x{comp:08X}, wordsum32=0x00000000)")
+
     subprocess.check_call([
         "python3", "scripts/elf_to_etr_map.py", str(ip_elf), str(OUT / "k10d_custom_lvgl_lua.map")
     ], cwd=str(REPO))
