@@ -81,6 +81,7 @@ uint8_t *k10d_prime_get_ycbcr_scratch_buf(uint32_t *bytes_out) {
         if (bytes_out) *bytes_out = 0U;
         return NULL;
     }
+    g_cap_ycbcr_valid = 0U; /* Gear 2 4-plane Bayer scratch reuses CAP_Y/CB/CR */
     if (bytes_out) *bytes_out = (20U * 1024U * 1024U);
     return (uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_Y);
 }

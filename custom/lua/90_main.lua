@@ -1022,8 +1022,8 @@ function on_input(ev)
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
     if ev.prv  then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = not rdev.loupe; rdev.preview(); on_draw(); return end
     if ev.raw  then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
-    if ev.green then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 4; rdev.auto(); on_draw(); return end
-    if ev.ael   then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 4; rdev.reset(); on_draw(); return end
+    if ev.green then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 10; rdev.auto(); on_draw(); return end
+    if ev.ael   then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 10; rdev.reset(); on_draw(); return end
     local max_r = rdev.src_is_ram and 20 or 19
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
@@ -1061,7 +1061,7 @@ function on_input(ev)
         rdev.gen = (rdev.gen or 0) + 1
         rdev.full_ready_gen = 0
         rdev.prev_dirty = 1
-        rdev.full_dirty = 4
+        rdev.full_dirty = 10
       end
       on_draw(); return
     end

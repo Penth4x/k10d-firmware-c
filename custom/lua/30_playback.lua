@@ -914,7 +914,7 @@ local function draw_play_filter()
     ui.label(string.sub(pfilt.msg, 1, 70), 38, 378, T.ok, 14)
   else
     local f = pfilt.list[pfilt.idx] or pfilt.list[1]
-    ui.label(f.name .. ': ' .. f.desc .. '  |  OK: Save Copy', 38, 378, T.info, 14)
+    ui.label(f.name .. ': ' .. f.desc .. ' | OK: Save', 38, 378, T.info, 14)
   end
   chrome.footer('U/D: Filter  |  OK: Apply & Save Copy  |  MENU: ' .. tr('back'))
   ui.render()
@@ -1022,7 +1022,10 @@ function rdev.preview()
   end
   if (rdev.dct_i or 1) > 1 and cam.lab_run_nr_layer_a then
     local ex = rdev.src_meta or {}
+    if cam.ui_preempt_mode then cam.ui_preempt_mode(true) end
     cam.lab_run_nr_layer_a(rdev.dct_i - 1, ex.iso or 1600)
+    local preempted = cam.ui_preempt_mode and cam.ui_preempt_mode(false)
+    if preempted then return end
   end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
@@ -1113,8 +1116,10 @@ function rdev.settle_full()
   if not rdev.raw_loaded or rdev.loupe then return false end
   local my_gen = rdev.gen or 1
   if rdev.full_ready_gen == my_gen then return true end
+  if cam.ui_preempt_mode then cam.ui_preempt_mode(true) end
   local ok, ow, oh = rdev.develop_to_cap_buffers()
-  if not ok or (rdev.gen or 1) ~= my_gen then return false end
+  local preempted = cam.ui_preempt_mode and cam.ui_preempt_mode(false)
+  if preempted or not ok or (rdev.gen or 1) ~= my_gen then return false end
   if cam.prime_blit_cap_layer_a and cam.prime_blit_cap_layer_a() then
     if rdev.split_cmp and cam.lab_split_before then cam.lab_split_before(320) end
     if (rdev.aspect_i or 1) > 1 and cam.lab_aspect_mask then cam.lab_aspect_mask(rdev.aspect_i - 1) end
@@ -1142,7 +1147,7 @@ function rdev.reset()
   rdev.dct_i      = 1
   rdev.bw_i       = 1
   rdev.gen        = (rdev.gen or 0) + 1
-  rdev.full_dirty = 4
+  rdev.full_dirty = 10
   rdev.msg = 'Reset to Stock Natural As-Shot (0/0/0)'
   rdev.preview()
 end
@@ -1161,7 +1166,7 @@ function rdev.auto()
     rdev.clarity    = 0
     rdev.split_i    = 1
     rdev.gen        = (rdev.gen or 0) + 1
-    rdev.full_dirty = 4
+    rdev.full_dirty = 10
     rdev.msg = string.format('Auto Filmic: EV %+.1f, Con %+d, Sh %+d, Hi %+d, Vib %+d',
       rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance)
     rdev.preview()
@@ -1176,6 +1181,7 @@ function rdev.open(entry)
   rdev.grain_i = 1
   rdev.vig_i = 1
   rdev.date_on = false
+  rdev.dct_i = 1
   rdev.aspect_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
   rdev.bw_i = 1
   rdev.preview_only = false
@@ -1183,7 +1189,7 @@ function rdev.open(entry)
   rdev.loupe = false
   rdev.gen = (rdev.gen or 0) + 1
   rdev.full_ready_gen = 0
-  rdev.full_dirty = 4
+  rdev.full_dirty = 10
   rdev.raw_loaded = false
   rdev.src_is_ram = false
   rdev.msg = ''
@@ -1329,10 +1335,6 @@ function rdev.save_k10()
   local wb_r = (rdev.scene and rdev.scene.awb_r) or 0x01b8
   local wb_b = (rdev.scene and rdev.scene.awb_b) or 0x018c
   local force_mono = (rr.tag == 'B&W') or (bw.ccm ~= nil)
-  if (rdev.dct_i or 1) > 1 and cam.lab_run_nr_layer_a then
-    local ex = rdev.src_meta or {}
-    cam.lab_run_nr_layer_a(rdev.dct_i - 1, ex.iso or 1600)
-  end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
   local ok, nb = cam.k10f_save(path, disp_name, wb_r, wb_b, use_k10, force_mono, g_amt, v_amt, rdev.date_on)

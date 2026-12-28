@@ -379,6 +379,41 @@ static volatile uint32_t g_ui_abort_req;
 static volatile uint32_t g_ui_abort_count;
 static volatile uint32_t g_ui_wd_auto_aborts;
 static volatile uint32_t g_ui_op_depth;
+static volatile uint8_t  g_ui_preempt_on_input;
+static volatile uint8_t  g_ui_preempted;
+static uint32_t          g_ui_preempt_last_ms;
+
+static void *get_status_channel(void);
+
+/* Non-destructive live Companion Packet 'A' peek: returns 1 immediately when any
+ * physical button is newly pressed, power switch goes OFF, or Front/Rear E-Dial moves,
+ * WITHOUT mutating g_prev_btn so l_cam_poll_input() delivers the exact event cleanly. */
+static int k10d_input_pending_nonblock(void) {
+    if (!g_btn_inited) return 0;
+    void *st = get_status_channel();
+    if (!st) return 0;
+    k10d_btn_pkt_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    cpucom_button_status_new(&pkt);
+    cpucom_status_get_pkt_a(st, &pkt);
+    uint8_t any_nz = 0U;
+    for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
+    if (any_nz == 0U) return 0;
+
+    uint8_t p0 = (uint8_t)((g_prev_btn[0] & (uint8_t)~pkt.data[0]) & 0x03U);
+    uint8_t p2 = (uint8_t)((g_prev_btn[2] & (uint8_t)~pkt.data[2]) & 0x37U);
+    uint8_t p3 = (uint8_t)((g_prev_btn[3] & (uint8_t)~pkt.data[3]) & 0x9fU);
+    uint8_t p5 = (uint8_t)((g_prev_btn[5] & (uint8_t)~pkt.data[5]) & 0x4dU);
+    if (((p3 & 0x0cU) == 0x0cU) || ((p3 & 0x03U) == 0x03U)) return 0;
+    if (p0 || p2 || p3 || p5) return 1;
+    if ((g_prev_btn[0] & 0x04U) == 0U && (pkt.data[0] & 0x04U) != 0U) return 1;
+
+    int32_t cf = (int32_t)(int8_t)pkt.data[7];
+    int32_t cr = (int32_t)(int8_t)pkt.data[8];
+    if (cf != 0 && cf != (int32_t)(int8_t)g_prev_btn[7] && cf >= -16 && cf <= 16) return 1;
+    if (cr != 0 && cr != (int32_t)(int8_t)g_prev_btn[8] && cr >= -16 && cr <= 16) return 1;
+    return 0;
+}
 
 void k10d_ui_heartbeat(void) {
     g_ui_heartbeat_ms = k10d_uptime_ms_low();
@@ -414,7 +449,18 @@ void k10d_ui_op_end(void) {
 }
 
 int k10d_ui_abort_requested(void) {
-    if (g_ui_abort_req) return 1;
+    if (g_ui_preempted || g_ui_abort_req) return 1;
+    if (g_ui_preempt_on_input) {
+        uint32_t now = k10d_uptime_ms_low();
+        if (g_ui_preempt_last_ms == 0U || (uint32_t)(now - g_ui_preempt_last_ms) >= 4U) {
+            g_ui_preempt_last_ms = now;
+            if (k10d_input_pending_nonblock()) {
+                g_ui_preempted = 1U;
+                g_ui_abort_req = 1U;
+                return 1;
+            }
+        }
+    }
     if (g_ui_op_start_ms != 0U && g_ui_op_deadline_ms != 0U) {
         uint32_t elapsed = (uint32_t)(k10d_uptime_ms_low() - g_ui_op_start_ms);
         if (elapsed > g_ui_op_deadline_ms) {
@@ -2263,6 +2309,24 @@ static int l_cam_prime_has_cap_ycbcr(lua_State *L) {
 
 static int l_cam_ui_aborted(lua_State *L) {
     lua_pushboolean(L, k10d_ui_abort_requested() ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_ui_preempt_mode(lua_State *L) {
+    int on = lua_toboolean(L, 1);
+    int was = (g_ui_preempted != 0U);
+    if (on) {
+        g_ui_preempted = 0U;
+        g_ui_preempt_last_ms = 0U;
+        g_ui_preempt_on_input = 1U;
+    } else {
+        g_ui_preempt_on_input = 0U;
+        if (g_ui_preempted) {
+            g_ui_preempted = 0U;
+            g_ui_abort_req = 0U;
+        }
+    }
+    lua_pushboolean(L, was ? 1 : 0);
     return 1;
 }
 
@@ -5813,6 +5877,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_blit_cap_layer_a",    l_cam_prime_blit_cap_layer_a},
     {"prime_has_cap_ycbcr",       l_cam_prime_has_cap_ycbcr},
     {"ui_aborted",                l_cam_ui_aborted},
+    {"ui_preempt_mode",           l_cam_ui_preempt_mode},
     {"raw_ring_push",     l_cam_raw_ring_push},
     {"raw_ring_has",      l_cam_raw_ring_has},
     {"raw_ring_load",     l_cam_raw_ring_load},

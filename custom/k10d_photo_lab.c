@@ -1018,7 +1018,10 @@ static void proto2_chroma_nr(const uint8_t *py, uint8_t *pc, uint32_t w, uint32_
         /* Single-pass combined H+V edge-guided [1,2,1] + [1,2,1] (pure adds & shifts!) */
         memcpy(prev_row, pc, cw);
         for (uint32_t cy = 1U; cy + 1U < ch; cy++) {
-            if ((cy & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            if ((cy & 15U) == 15U) {
+                if (k10d_ui_abort_requested()) { free(prev_row); return; }
+                if ((cy & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            }
             const uint8_t *yr = py + (size_t)(is_420 ? (cy << 1) : cy) * w;
             uint8_t *cr = pc + (size_t)cy * cw;
             const uint8_t *nr = pc + (size_t)(cy + 1U) * cw;
@@ -1056,7 +1059,10 @@ static void proto2_finesharp_y(uint8_t *py, uint32_t w, uint32_t h, int32_t stre
     if (!prev_row) return;
     memcpy(prev_row, py, w);
     for (uint32_t y = 1U; y + 1U < h; y++) {
-        if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        if ((y & 15U) == 15U) {
+            if (k10d_ui_abort_requested()) { free(prev_row); return; }
+            if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        }
         uint8_t *cur = py + (size_t)y * w;
         const uint8_t *nxt = cur + w;
         uint8_t left = cur[0];
@@ -1190,9 +1196,9 @@ static int proto2_hw_400a_vdeband_4x(uint8_t *plane, uint8_t *scratch, uint32_t 
 
     /* 1) Fast 2-tap 4x downsample (half the SDRAM reads, ideal for vertical-band detection!) */
     for (uint32_t sy = 0U; sy < sh; sy++) {
-        if ((sy & 127U) == 127U) {
+        if ((sy & 15U) == 15U) {
             if (k10d_ui_abort_requested()) return 0;
-            if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            if ((sy & 63U) == 63U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         }
         const uint8_t *r0 = plane + (size_t)(sy << 2) * w;
         const uint8_t *r2 = r0 + (size_t)w * 2U;
@@ -1215,9 +1221,9 @@ static int proto2_hw_400a_vdeband_4x(uint8_t *plane, uint8_t *scratch, uint32_t 
     }
     uint32_t dct_stride = sw * 2U;
     for (uint32_t by = 0U; by < sh; by += 8U) {
-        if ((by & 127U) == 0U) {
+        if ((by & 31U) == 0U) {
             if (k10d_ui_abort_requested()) return 0;
-            if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            if ((by & 127U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         }
         uint8_t *row0 = dct16 + (size_t)by * dct_stride;
         for (uint32_t bx = 0U; bx < sw; bx += 8U) {
@@ -1250,9 +1256,9 @@ static int proto2_hw_400a_vdeband_4x(uint8_t *plane, uint8_t *scratch, uint32_t 
     uint32_t lim_sy = h >> 2;
     if (lim_sy > sh) lim_sy = sh;
     for (uint32_t sy = 0U; sy < lim_sy; sy++) {
-        if ((sy & 31U) == 31U) {
+        if ((sy & 15U) == 15U) {
             if (k10d_ui_abort_requested()) return 0;
-            if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            if ((sy & 31U) == 31U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         }
         const uint8_t *o_row = orig4  + (size_t)sy * sw;
         const uint8_t *c_row = clean4 + (size_t)sy * sw;
@@ -1455,9 +1461,9 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         }
 
         for (uint32_t y = 16U; y < 2608U; y += 2U) {
-            if (((y - 16U) & 63U) == 0U) {
+            if (((y - 16U) & 15U) == 0U) {
                 if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
-                if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+                if (((y - 16U) & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
             }
             const uint8_t *sr0 = raw + (size_t)y * K10D_RAW_STRIDE;
             const uint8_t *sr1 = sr0 + K10D_RAW_STRIDE;
@@ -1539,9 +1545,9 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
     }
     const int16_t *go0 = g_ob_row[0], *go1 = g_ob_row[1], *go2 = g_ob_row[2], *go3 = g_ob_row[3];
     for (uint32_t sy = 0U; sy < sub_h; sy++) {
-        if ((sy & 63U) == 0U) {
+        if ((sy & 15U) == 0U) {
             if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
-            if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            if ((sy & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         }
         uint32_t y = 16U + (sy << 1);
         const uint8_t *sr0 = raw + (size_t)y * K10D_RAW_STRIDE;
@@ -1598,9 +1604,9 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
 
     /* 3) Inverse-Anscombe back into non-destructive 12-bit packed BE RAW at stage_raw (direct pointer stepping!) */
     for (uint32_t sy = 0U; sy < sub_h; sy++) {
-        if ((sy & 63U) == 0U) {
+        if ((sy & 15U) == 0U) {
             if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
-            if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+            if ((sy & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         }
         uint32_t y = 16U + (sy << 1);
         const uint8_t *sr0 = raw + (size_t)y * K10D_RAW_STRIDE;
