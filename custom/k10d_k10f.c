@@ -201,6 +201,13 @@ int k10d_k10f_copy_luts(uint8_t r_out[4096], uint8_t g_out[4096], uint8_t b_out[
     return 1;
 }
 
+int k10d_k10f_copy_b000(uint8_t b000_out[4096]) {
+    if (!g_k10f_info.loaded || !g_k10f_buf || !b000_out) return 0;
+    const uint8_t *b2y = g_k10f_buf + g_k10f_info.b2y_off;
+    memcpy(b000_out, b2y + 252U, 4096U);
+    return 1;
+}
+
 int k10d_k10f_get_matrices(int32_t m1_out[9], int32_t m2_out[9]) {
     if (!g_k10f_info.loaded || !g_k10f_buf) return 0;
     const uint8_t *b2y = g_k10f_buf + g_k10f_info.b2y_off;
@@ -320,30 +327,43 @@ int k10d_k10f_apply_b2y(void) {
 int k10d_k10f_apply_b2y_tone(int8_t ev_tenths, int8_t black_pt, int8_t highlights,
                              int8_t shadows, int8_t contrast, int8_t split_sh, int8_t split_hi) {
     if (!k10d_k10f_apply_b2y_ex(ev_tenths)) return 0;
-    if (black_pt == 0 && highlights == 0 && shadows == 0 &&
-        contrast == 0 && split_sh == 0 && split_hi == 0) {
+    int has_tone = (black_pt != 0 || shadows != 0 || contrast != 0 || split_sh != 0 || split_hi != 0);
+    if (!has_tone && highlights == 0) {
         return 1;
     }
     uint8_t *buf = (uint8_t *)malloc(12288U);
     if (!buf) return 1;
-    uint8_t *lr = buf, *lg = buf + 4096U, *lb = buf + 8192U;
-    for (uint32_t i = 0U; i < 4096U; i++) {
-        uint8_t v = *(const volatile uint8_t *)(uintptr_t)(0x4010c000U + i);
-        lr[i] = v; lg[i] = v; lb[i] = v;
+    /* Slice #59: Compose chromaticity-preserving Highlights multiplicatively onto 0x4010B000 */
+    if (highlights != 0) {
+        k10d_lab_build_b000_lut(buf, highlights, ev_tenths);
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            uint32_t cur = *(const volatile uint8_t *)(uintptr_t)(0x4010b000U + i);
+            uint32_t v = (cur * (uint32_t)buf[i] + 64U) >> 7;
+            if (v < 1U) v = 1U;
+            if (v > 255U) v = 255U;
+            mmio_wr8(0x4010b000U + i, (uint8_t)v);
+        }
     }
-    k10d_lab_dev_t d;
-    k10d_lab_default_dev(&d);
-    d.black_pt = black_pt; d.highlights = highlights;
-    d.shadows = shadows;   d.contrast = contrast;
-    d.split_sh = split_sh; d.split_hi = split_hi;
-    k10d_lab_apply_tone_to_luts(lr, lg, lb, &d);
-    int use_indep = (split_sh != 0 || split_hi != 0);
-    for (uint32_t i = 0U; i < 4096U; i++) {
-        mmio_wr8(0x4010c000U + i, lg[i]);
-        if (use_indep) {
-            mmio_wr8(0x4010d000U + i, lr[i]);
-            mmio_wr8(0x4010e000U + i, lg[i]);
-            mmio_wr8(0x4010f000U + i, lb[i]);
+    if (has_tone) {
+        uint8_t *lr = buf, *lg = buf + 4096U, *lb = buf + 8192U;
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            uint8_t v = *(const volatile uint8_t *)(uintptr_t)(0x4010c000U + i);
+            lr[i] = v; lg[i] = v; lb[i] = v;
+        }
+        k10d_lab_dev_t d;
+        k10d_lab_default_dev(&d);
+        d.black_pt = black_pt; d.highlights = 0;
+        d.shadows = shadows;   d.contrast = contrast;
+        d.split_sh = split_sh; d.split_hi = split_hi;
+        k10d_lab_apply_tone_to_luts(lr, lg, lb, &d);
+        int use_indep = (split_sh != 0 || split_hi != 0);
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            mmio_wr8(0x4010c000U + i, lg[i]);
+            if (use_indep) {
+                mmio_wr8(0x4010d000U + i, lr[i]);
+                mmio_wr8(0x4010e000U + i, lg[i]);
+                mmio_wr8(0x4010f000U + i, lb[i]);
+            }
         }
     }
     free(buf);

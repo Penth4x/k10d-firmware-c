@@ -60,8 +60,9 @@ void k10d_k10f_clear(void);
 int  k10d_k10f_is_loaded(void);
 const k10d_k10f_info_t *k10d_k10f_get_info(void);
 
-/* Copy loaded K10F v3 4096-entry R/G/B tone curves and 3x3 CCM/M2 matrices (cached SDRAM, 0 MMIO writes!) */
+/* Copy loaded K10F v3 4096-entry R/G/B tone curves, 0x4010B000 HN LUT, and 3x3 CCM/M2 matrices (0 MMIO writes!) */
 int  k10d_k10f_copy_luts(uint8_t r_out[4096], uint8_t g_out[4096], uint8_t b_out[4096]);
+int  k10d_k10f_copy_b000(uint8_t b000_out[4096]);
 int  k10d_k10f_get_matrices(int32_t m1_out[9], int32_t m2_out[9]);
 
 /* Load K10F v3 20.7 KB B2Y register blob + optional user EV / Film Lab tone sliders into Milbeaut M-4 MMIO */

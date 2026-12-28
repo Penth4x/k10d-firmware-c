@@ -38,11 +38,12 @@ static uint32_t g_ring_seq_ctr;
 static uint8_t  g_ring_alloc_capped;
 static uint8_t  g_ring_alloc_count;
 
-/* Exact cached 4096-entry Filmic RGB LUTs (12 KB in SDRAM .bss) shared between
- * 10.2 MP hardware B2Y (0x4010C000 / D000-F000) and fast 640x480 live preview. */
+/* Exact cached 4096-entry Filmic RGB LUTs & 0x4010B000 scalar highlight LUT (16 KB in SDRAM .bss,
+ * 0 NOR .data) shared between 10.2 MP hardware B2Y and fast 320x240 live preview. */
 static uint8_t  g_lab_lut_r[4096];
 static uint8_t  g_lab_lut_g[4096];
 static uint8_t  g_lab_lut_b[4096];
+static uint8_t  g_lab_b000[4096];
 static uint8_t  g_lab_luts_valid;
 
 /* Last analyzed scene stats + DNG AsShotNeutral WB cached in .bss */
@@ -436,6 +437,56 @@ void k10d_lab_dev_from_scene(const k10d_raw_scene_stats_t *sc, k10d_lab_dev_t *o
     out->vibrance      = sc->auto_vibrance;
 }
 
+/* Slice #59: Real Milbeaut M-4 0x4010B000 Chromaticity-Preserving Filmic Highlight LUT.
+ * Hardware applies RGB = clamp(RGB * B000[Y_lin] / 128, 0, 4095) BEFORE 0x4010C000 gamma,
+ * scaling all 3 channels by a single scalar so R:G:B hue ratios stay intact (zero orange->yellow
+ * highlight twist!). Strictly 0x80 (128 = 1.0x unity) when highlights == 0. */
+void k10d_lab_build_b000_lut(uint8_t b000[4096], int8_t highlights, int8_t ev_tenths) {
+    if (!b000) return;
+    int32_t hi_p = clamp_i32(highlights, -15, 15);
+    if (hi_p == 0) {
+        memset(b000, 0x80, 4096U);
+        return;
+    }
+    int32_t ev_i = clamp_i32(ev_tenths, -30, 30) + 30;
+    uint32_t exp_q8 = k_exp_q8[ev_i];
+    if (hi_p > 0) {
+        /* C1-smooth high-knee filmic highlight shoulder above y_eff > 1536 (upper ~1.4 stops only!):
+         * shadows & midtones stay 100% untouched (zero HDR flatness/gray clouds), quadratic onset
+         * eliminates elbow artifacts, and floor=58 (-1.14 EV max) keeps sunlit sparkle luminous! */
+        uint32_t k_scale = (uint32_t)clamp_i32(22000 / hi_p, 1200, 22000);
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            uint32_t y_eff = (i * exp_q8) >> 8;
+            if (y_eff <= 1536U) {
+                b000[i] = 128U;
+            } else {
+                uint32_t d = y_eff - 1536U;
+                uint32_t d_eff = (d * d) / (d + 1024U);
+                uint32_t denom = k_scale + d_eff;
+                uint32_t g = (128U * k_scale + (denom >> 1)) / denom;
+                if (g < 58U) g = 58U;
+                if (g > 128U) g = 128U;
+                b000[i] = (uint8_t)g;
+            }
+        }
+    } else {
+        /* Ratio-preserving scalar highlight lift above y_eff > 1536 */
+        uint32_t boost = (uint32_t)(-hi_p);
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            uint32_t y_eff = (i * exp_q8) >> 8;
+            if (y_eff <= 1536U) {
+                b000[i] = 128U;
+            } else {
+                uint32_t d = y_eff - 1536U;
+                uint32_t d_eff = (d * d) / (d + 1024U);
+                uint32_t g = 128U + (boost * d_eff) / 360U;
+                if (g > 255U) g = 255U;
+                b000[i] = (uint8_t)g;
+            }
+        }
+    }
+}
+
 /* Build 4096-entry Filmic RGB LUTs (+ optional hardware MMIO programming when write_hw_mmio != 0).
  * Live Film Lab preview slider drags pass write_hw_mmio=0 to skip 8,228+ slow APB MMIO writes! */
 static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
@@ -455,11 +506,8 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
     /* User black point anchor ONLY (0 = zero shadow crush, matching Stock K10D Natural-0!) */
     int32_t blk = clamp_i32((int32_t)d.black_pt * 10, -160, 320);
 
-    /* Highlight recovery/boost: 0 = pure Stock Natural-0 (no forced shoulder distortion!) */
-    int32_t hi_p = clamp_i32(d.highlights, -15, 15);
-    uint32_t shoulder_k = (hi_p > 0) ? (uint32_t)clamp_i32(24000 / hi_p, 2400, 24000) : 0U;
-    uint32_t norm_num   = 4095U + shoulder_k;
-    uint32_t hi_boost_q8 = (hi_p < 0) ? (uint32_t)(256 + (-hi_p) * 10) : 256U;
+    /* Slice #59: Build real 0x4010B000 chromaticity-preserving scalar highlight LUT (0x80 unity when 0) */
+    k10d_lab_build_b000_lut(g_lab_b000, d.highlights, d.exp_ev_tenths);
 
     int32_t con_p = clamp_i32(d.contrast, -10, 15);
     int32_t sh_p  = clamp_i32(d.shadows, -15, 15);
@@ -476,24 +524,13 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
     }
 
     for (uint32_t i = 0U; i < 4096U; i++) {
-        /* 1. Linear black shift + exposure EV gain */
+        /* 1. Linear black shift + exposure EV gain (Highlights now handled ratio-preservingly in 0x4010B000!) */
         int32_t lin = (int32_t)i - blk;
         if (lin < 0) lin = 0;
-        uint32_t scaled = ((uint32_t)lin * exp_q8) >> 8;
-        if (scaled > 16384U) scaled = 16384U;
-
-        /* 2. Optional highlight shoulder compression/lift (exact identity when hi_p == 0) */
-        uint32_t rolled;
-        if (hi_p > 0) {
-            rolled = (scaled * norm_num) / (scaled + shoulder_k);
-        } else if (hi_p < 0) {
-            rolled = (scaled * hi_boost_q8) >> 8;
-        } else {
-            rolled = scaled;
-        }
+        uint32_t rolled = ((uint32_t)lin * exp_q8) >> 8;
         if (rolled > 4095U) rolled = 4095U;
 
-        /* 3. Exact Stock K10D Natural-0 OETF from NOR ROM 0x1061205A (0..4095 -> 0..4080) */
+        /* 2. Exact Stock K10D Natural-0 OETF from NOR ROM 0x1061205A (0..4095 -> 0..4080) */
         int32_t y12 = (int32_t)stock_nat0_gamma[rolled] << 4;
 
         /* 4. Smooth shadow lift/crush (peaks in lower-midtones, zero at 0 and 4095) */
@@ -537,10 +574,9 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
                 mmio_wr8(0x4010f000U + i, (uint8_t)b8);
             }
 
-            /* Slice #55 real-silicon verified: 0x4010B000 is a scalar luma-indexed linear RGB
-             * gain multiplier (RGB * B000[Y_lin] / 128) right before 0x4010C000 gamma!
-             * Keep 0x80 (1.0x unity) here so highlights never crush by -1.8 EV. */
-            mmio_wr8(0x4010b000U + i, 0x80U);
+            /* Slice #59: Write real 0x4010B000 scalar luma-indexed filmic highlight gain LUT
+             * (RGB * B000[Y_lin] / 128 before 0x4010C000 gamma; exact 0x80 unity when Highlights == 0). */
+            mmio_wr8(0x4010b000U + i, g_lab_b000[i]);
         }
     }
     g_lab_luts_valid = 1U;
@@ -627,15 +663,12 @@ static uint8_t g_tone_lut_tmp[4096];
 void k10d_lab_apply_tone_to_luts(uint8_t lr[4096], uint8_t lg[4096], uint8_t lb[4096],
                                  const k10d_lab_dev_t *dev) {
     if (!dev || !lr || !lg || !lb) return;
-    if (dev->black_pt == 0 && dev->highlights == 0 && dev->shadows == 0 &&
+    /* Note: Highlights is applied chromaticity-preservingly via 0x4010B000 (Slice #59). */
+    if (dev->black_pt == 0 && dev->shadows == 0 &&
         dev->contrast == 0 && dev->split_sh == 0 && dev->split_hi == 0) {
         return;
     }
-    int32_t blk  = clamp_i32((int32_t)dev->black_pt * 10, -160, 320);
-    int32_t hi_p = clamp_i32(dev->highlights, -15, 15);
-    uint32_t shoulder_k  = (hi_p > 0) ? (uint32_t)clamp_i32(24000 / hi_p, 2400, 24000) : 0U;
-    uint32_t norm_num    = 4095U + shoulder_k;
-    uint32_t hi_boost_q8 = (hi_p < 0) ? (uint32_t)(256 + (-hi_p) * 10) : 256U;
+    int32_t blk   = clamp_i32((int32_t)dev->black_pt * 10, -160, 320);
     int32_t sh_p  = clamp_i32(dev->shadows, -15, 15);
     int32_t con_p = clamp_i32(dev->contrast, -10, 15);
     int32_t sp_sh = clamp_i32(dev->split_sh, -10, 10);
@@ -677,12 +710,8 @@ void k10d_lab_apply_tone_to_luts(uint8_t lr[4096], uint8_t lg[4096], uint8_t lb[
         for (uint32_t i = 0U; i < 4096U; i++) {
             int32_t lin = (int32_t)i - blk;
             if (lin < 0) lin = 0;
-            uint32_t rolled;
-            if (hi_p > 0)      rolled = ((uint32_t)lin * norm_num) / ((uint32_t)lin + shoulder_k);
-            else if (hi_p < 0) rolled = ((uint32_t)lin * hi_boost_q8) >> 8;
-            else               rolled = (uint32_t)lin;
-            if (rolled > 4095U) rolled = 4095U;
-            dst[i] = omap[g_tone_lut_tmp[rolled]];
+            if (lin > 4095) lin = 4095;
+            dst[i] = omap[g_tone_lut_tmp[lin]];
         }
     }
 }
@@ -1466,6 +1495,15 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
             int32_t cg = clamp_i32((m[3] * rr + m[4] * gg + m[5] * bb) >> 8, 0, 4095);
             int32_t cb = clamp_i32((m[6] * rr + m[7] * gg + m[8] * bb) >> 8, 0, 4095);
 
+            /* Slice #59: Exact bit-for-bit 0x4010B000 scalar filmic highlight stage before gamma */
+            if (d.highlights != 0) {
+                int32_t y_lin = clamp_i32((77 * cr + 150 * cg + 29 * cb) >> 8, 0, 4095);
+                int32_t gb0 = (int32_t)g_lab_b000[y_lin];
+                cr = clamp_i32((cr * gb0) >> 7, 0, 4095);
+                cg = clamp_i32((cg * gb0) >> 7, 0, 4095);
+                cb = clamp_i32((cb * gb0) >> 7, 0, 4095);
+            }
+
             /* Exact 4096-entry Filmic RGB LUTs (100% parity with B2Y hardware!) */
             int32_t R = (int32_t)g_lab_lut_r[cr];
             int32_t G = (int32_t)g_lab_lut_g[cg];
@@ -1547,10 +1585,25 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
     int32_t wb_b = clamp_i32(base_b - (int32_t)d.wb_ba * 6 - (int32_t)d.wb_gm * 4, 0x80, 0x380);
     int32_t wb_g = clamp_i32(0x0100 + (int32_t)d.wb_gm * 4, 0x80, 0x200);
 
-    /* Pre-combine WB * exposure into single Q8 per-channel gain */
-    int32_t gr_q8 = (wb_r * (int32_t)exp_q8) >> 8;
-    int32_t gg_q8 = (wb_g * (int32_t)exp_q8) >> 8;
-    int32_t gb_q8 = (wb_b * (int32_t)exp_q8) >> 8;
+    /* Slice #59: Load recipe 0x4010B000 & compose chromaticity-preserving Highlights scalar LUT */
+    int use_b000 = 0;
+    if (k10d_k10f_copy_b000(g_lab_b000)) {
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            if (g_lab_b000[i] != 0x80U) { use_b000 = 1; break; }
+        }
+    } else {
+        memset(g_lab_b000, 0x80, 4096U);
+    }
+    if (d.highlights != 0) {
+        k10d_lab_build_b000_lut(g_tone_lut_tmp, d.highlights, d.exp_ev_tenths);
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            uint32_t v = ((uint32_t)g_lab_b000[i] * (uint32_t)g_tone_lut_tmp[i] + 64U) >> 7;
+            if (v < 1U) v = 1U;
+            if (v > 255U) v = 255U;
+            g_lab_b000[i] = (uint8_t)v;
+        }
+        use_b000 = 1;
+    }
 
     uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
     uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
@@ -1570,14 +1623,28 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
         uint8_t *dcr = dst_cr + (size_t)hy * 320U;
 
         for (int hx = 0; hx < 320; hx++) {
-            int32_t rr = ((int32_t)src[0] * gr_q8) >> 8;
-            int32_t gg = ((int32_t)src[1] * gg_q8) >> 8;
-            int32_t bb = ((int32_t)src[2] * gb_q8) >> 8;
+            /* Match real B2Y hardware order: WB -> 3x3 CCM -> 0x4010B000 -> exp_q8 -> 0x4010C000 */
+            int32_t rr = ((int32_t)src[0] * wb_r) >> 8;
+            int32_t gg = ((int32_t)src[1] * wb_g) >> 8;
+            int32_t bb = ((int32_t)src[2] * wb_b) >> 8;
             src += 3;
 
             int32_t cr = clamp_i32((m[0] * rr + m[1] * gg + m[2] * bb) >> 8, 0, 4095);
             int32_t cg = clamp_i32((m[3] * rr + m[4] * gg + m[5] * bb) >> 8, 0, 4095);
             int32_t cb = clamp_i32((m[6] * rr + m[7] * gg + m[8] * bb) >> 8, 0, 4095);
+
+            if (use_b000) {
+                int32_t y_lin = clamp_i32((77 * cr + 150 * cg + 29 * cb) >> 8, 0, 4095);
+                int32_t gb0 = (int32_t)g_lab_b000[y_lin];
+                cr = clamp_i32((cr * gb0) >> 7, 0, 4095);
+                cg = clamp_i32((cg * gb0) >> 7, 0, 4095);
+                cb = clamp_i32((cb * gb0) >> 7, 0, 4095);
+            }
+            if (exp_q8 != 256U) {
+                cr = clamp_i32((cr * (int32_t)exp_q8) >> 8, 0, 4095);
+                cg = clamp_i32((cg * (int32_t)exp_q8) >> 8, 0, 4095);
+                cb = clamp_i32((cb * (int32_t)exp_q8) >> 8, 0, 4095);
+            }
 
             int32_t R = (int32_t)g_lab_lut_r[cr];
             int32_t G = (int32_t)g_lab_lut_g[cg];
