@@ -87,4 +87,7 @@ uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,
                                 int inherit_loaded_ops, int force_mono,
                                 uint16_t extra_grain, uint16_t extra_vig, int extra_date);
 
+/* Slice #62: Diagnostic counter for Dual-RESCON hardware misses (0 silent SW fallbacks!) */
+uint32_t k10d_k10f_get_hw_miss_count(void);
+
 #endif /* K10D_K10F_H */

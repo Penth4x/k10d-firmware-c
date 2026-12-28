@@ -186,8 +186,16 @@ function capture_single_frame(cap_ev)
       end
     end
 
+    -- Stage 1b (Slice #62): Non-destructive Dual-Gear High-ISO Raw Pre-Stage (botOB + Neutral-Pedestal or 4-plane HW-0x400A GAT)
+    local b2y_raw_va = nil
+    if nr_mode >= 2 and cam.lab_prepare_high_iso then
+      local is_bw = (act_rec and act_rec.tag == 'B&W') or (bw_f > 0)
+      local hok, rva = cam.lab_prepare_high_iso(nr_mode, iso_val, wb_idx, wb_fine.ba, wb_fine.gm, is_bw)
+      if hok and rva and rva ~= 0 then b2y_raw_va = rva end
+    end
+
     -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe + Filmic LUTs
-    ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm })
+    ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm, raw_va = b2y_raw_va })
     if not ok then
       return cap_abort(err, nil, out_w, out_h, nil)
     end

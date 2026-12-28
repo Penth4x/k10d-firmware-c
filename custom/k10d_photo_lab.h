@@ -127,4 +127,22 @@ int  k10d_lab_aspect_mask_layer_a(uint8_t aspect_idx);
  * desq_idx: 0=1.00x, 1=1.33x (360px), 2=1.50x (320px), 3=1.80x (264px), 4=2.00x (240px) */
 int  k10d_lab_desqueeze_layer_a(uint8_t desq_idx);
 
+/* Slice #62: Real-Silicon High-ISO Dual-Gear Pipeline & 100% Hardware Film Lab Preview */
+typedef struct {
+    int32_t ob_l[4];   /* Left-zone  botOB(2616..2623) median/mean for R, G0, G1, B */
+    int32_t ob_m[4];   /* Mid-zone   botOB(2616..2623) median/mean for R, G0, G1, B */
+    int32_t ob_r[4];   /* Right-zone botOB(2616..2623) median/mean for R, G0, G1, B */
+    int32_t sig_adu;   /* Measured live read-noise sigma in 12-bit ADU */
+    uint8_t valid;
+} k10d_bot_ob_t;
+
+int      k10d_lab_measure_bot_ob(k10d_bot_ob_t *out);
+int      k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
+                                       uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                       uint8_t is_bw,
+                                       uint32_t *out_raw_va, int32_t *out_ped_y12);
+void     k10d_lab_set_pending_pedestal(int32_t ped_y12);
+void     k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y);
+uint32_t k10d_lab_get_hw_miss_count(void);
+
 #endif /* K10D_PHOTO_LAB_H */

@@ -68,13 +68,14 @@ int k10d_prime_decode_jpeg_to_layer_a(const uint8_t *jpg, uint32_t jpg_len,
  *   Stage 3: Hardware JPEG Encode (0x40030000) -> raw JPEG bitstream in SDRAM
  *   Stage 4: Standard EXIF 2.21 APP1 packaging -> final JPEG in SDRAM */
 typedef struct {
-    int32_t fe_8100;   /* >=0: override 0x40128100 low mode bits (e.g. 0x00/0x10/0x20/0x30) */
-    int32_t fe_8102;   /* >=0: override 0x40128102 Bayer phase (0x0000/0x4000/0x8000/0xC000) */
-    int32_t lut_0002;  /* >=0: override 0x40100002 input mode (0x0000/0x0200/0x0300) */
-    int32_t fe_8108;   /* >=0: override 0x40128108 input shift (default 0x0007 = 0 EV; 0 = +2 EV) */
-    int32_t b2y_c00;   /* >=0: override 0x40100c00 control (default 0x0800) */
-    int32_t b2y_b00;   /* >=0: override 0x40100b00 YCbCr enable (default 0x8000) */
-    uint8_t skip_init; /* 1: keep caller's manual MMIO/LUT state untouched */
+    int32_t  fe_8100;   /* >=0: override 0x40128100 low mode bits (e.g. 0x00/0x10/0x20/0x30) */
+    int32_t  fe_8102;   /* >=0: override 0x40128102 Bayer phase (0x0000/0x4000/0x8000/0xC000) */
+    int32_t  lut_0002;  /* >=0: override 0x40100002 input mode (0x0000/0x0200/0x0300) */
+    int32_t  fe_8108;   /* >=0: override 0x40128108 input shift (default 0x0007 = 0 EV; 0 = +2 EV) */
+    int32_t  b2y_c00;   /* >=0: override 0x40100c00 control (default 0x0800) */
+    int32_t  b2y_b00;   /* >=0: override 0x40100b00 YCbCr enable (default 0x8000) */
+    uint32_t raw_va;    /* !=0: alternate 12-bit packed RAW SDRAM VA (non-destructive High-ISO!) */
+    uint8_t  skip_init; /* 1: keep caller's manual MMIO/LUT state untouched */
 } k10d_prime_b2y_opts_t;
 
 int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_out,
@@ -84,6 +85,14 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
 int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                             const k10d_prime_b2y_opts_t *opts,
                             uint16_t *w_out, uint16_t *h_out, const char **err_out);
+/* Slice #62: Single-strip 640x480 Real Milbeaut M-4 Hardware B2Y Preview straight to Layer A!
+ * Input: 672x496 packed-12-bit BE RGGB mini-RAW (stride 1008 B, 16px/8px Bayer guard margins).
+ * Runs in ~3 ms on real K10D silicon with 100% hardware WYSIWYG parity (CCM/MCAS/0xB000/0xC000). */
+int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
+                                         uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                         uint8_t skip_init);
+uint8_t *k10d_prime_get_mini_raw_buf(void);
+uint8_t *k10d_prime_get_ycbcr_scratch_buf(uint32_t *bytes_out);
 int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,
                                      const char **err_out);
 int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality_idx,

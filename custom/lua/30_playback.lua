@@ -1127,6 +1127,9 @@ end
 
 function rdev.preview()
   if not rdev.raw_loaded then return end
+  if cam.lab_set_preview_loupe then
+    cam.lab_set_preview_loupe(rdev.loupe == true, 0, 0)
+  end
   local rr = recipes[rdev.rec_i] or recipes[1]
   if rr.k10_path and recipes.ensure_k10(rr.k10_path) and cam.k10f_preview_raw then
     local ok, h = cam.k10f_preview_raw(rdev.opts(), recipes.rtc_ymd())
@@ -1151,14 +1154,99 @@ function rdev.preview()
   if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_layer_a then
     cam.k10f_apply_fx_layer_a(g_amt, v_amt, d_ymd)
   end
-  if rdev.split_cmp and cam.lab_split_before then
+  if rdev.split_cmp and not rdev.loupe and cam.lab_split_before then
     cam.lab_split_before(320)
   end
-  if (rdev.aspect_i or 1) > 1 and cam.lab_aspect_mask then
-    cam.lab_aspect_mask(rdev.aspect_i - 1)
-  elseif (rdev.desq_i or 1) > 1 and cam.lab_desqueeze_layer_a then
-    cam.lab_desqueeze_layer_a(rdev.desq_i - 1)
+  if not rdev.loupe then
+    if (rdev.aspect_i or 1) > 1 and cam.lab_aspect_mask then
+      cam.lab_aspect_mask(rdev.aspect_i - 1)
+    elseif (rdev.desq_i or 1) > 1 and cam.lab_desqueeze_layer_a then
+      cam.lab_desqueeze_layer_a(rdev.desq_i - 1)
+    end
   end
+end
+
+-- Slice #62: Offscreen full-res 10.2 MP HW develop on quiescence -> atomic swap onto Layer A
+-- + caches K10D_CAP_Y/CB/CR tagged with rdev.full_ready_gen so Save/Export is INSTANT (~40 ms)!
+function rdev.develop_to_cap_buffers()
+  if not rdev.raw_loaded then return false, 0, 0, 'No RAW' end
+  local sz_tbl = { {3872, 2592, '10M'}, {3008, 2000, '6M'}, {1824, 1216, '2M'} }
+  local res = sz_tbl[rdev.sz_i] or sz_tbl[1]
+  local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
+  local out_w = res[1]
+  local out_h = m42_cfg.desq_h(res[2], desq_idx)
+  local rr  = recipes[rdev.rec_i] or recipes[1]
+  local ex  = rdev.src_meta or {}
+  local bw  = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
+  local is_bw = (rr.tag == 'B&W') or (bw.ccm ~= nil)
+  local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
+
+  if use_k10 then
+    cam.k10f_apply_b2y(rdev.opts())
+    if (rdev.wb_i or 1) == 1 and rdev.scene and (rdev.scene.awb_r or 0) >= 0x80 and (rdev.scene.awb_b or 0) >= 0x80 and cam.prime_set_awb then
+      cam.prime_set_awb(rdev.scene.awb_r, rdev.scene.awb_b)
+    end
+    if bw.ccm then cam.prime_set_ccm(1, bw.ccm) end
+  else
+    if cam.k10f_clear then cam.k10f_clear() end
+    cam.prime_set_ccm(1, bw.ccm or rr.ccm)
+    if cam.lab_apply_dev then cam.lab_apply_dev(rdev.opts(), rdev.scene) end
+  end
+
+  -- Non-destructive Dual-Gear High-ISO Raw Pre-Stage (botOB + Neutral-Pedestal or 4-plane HW-0x400A GAT)
+  local b2y_raw_va = nil
+  local nr_mode = (rdev.dct_i or 1) - 1
+  if nr_mode >= 2 and cam.lab_prepare_high_iso then
+    local hok, rva = cam.lab_prepare_high_iso(nr_mode, ex.iso or 1600, rdev.wb_i - 1, wb_fine.ba, wb_fine.gm, is_bw)
+    if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
+    if hok and rva and rva ~= 0 then b2y_raw_va = rva end
+  end
+
+  local ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm, raw_va = b2y_raw_va })
+  if not ok then return false, 0, 0, 'B2Y ERR: ' .. tostring(err) end
+  if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
+
+  local ap = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
+  if (rdev.aspect_i or 1) > 1 and cam.prime_crop then
+    local cok, cw, ch, cerr = cam.prime_crop(ap.w, ap.h)
+    if not cok then return false, 0, 0, 'Crop ERR: ' .. tostring(cerr) end
+    out_w, out_h = cw, ch
+  end
+  if use_k10 and cam.k10f_run_post then
+    cam.k10f_run_post(recipes.rtc_ymd())
+    if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
+  end
+  if nr_mode > 0 and cam.lab_run_dct then
+    cam.lab_run_dct(nr_mode, ex.iso or 1600)
+    if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
+  end
+  local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
+  local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
+  local d_ymd = rdev.date_on and recipes.rtc_ymd() or 0
+  if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_capture then
+    cam.k10f_apply_fx_capture(g_amt, v_amt, d_ymd)
+  end
+  if desq_idx > 0 and (rdev.aspect_i or 1) == 1 then
+    ok, _, err = cam.prime_desqueeze(desq_idx)
+    if not ok then return false, 0, 0, 'Desq ERR: ' .. tostring(err) end
+  end
+  return true, out_w, out_h, nil
+end
+
+function rdev.settle_full()
+  if not rdev.raw_loaded or rdev.loupe then return false end
+  local my_gen = rdev.gen or 1
+  if rdev.full_ready_gen == my_gen then return true end
+  local ok, ow, oh = rdev.develop_to_cap_buffers()
+  if not ok or (rdev.gen or 1) ~= my_gen then return false end
+  if cam.prime_blit_cap_layer_a and cam.prime_blit_cap_layer_a() then
+    if rdev.split_cmp and cam.lab_split_before then cam.lab_split_before(320) end
+    if (rdev.aspect_i or 1) > 1 and cam.lab_aspect_mask then cam.lab_aspect_mask(rdev.aspect_i - 1) end
+  end
+  rdev.full_ready_gen = my_gen
+  rdev.full_out_w = ow
+  rdev.full_out_h = oh
+  return true
 end
 
 function rdev.reset()
@@ -1177,6 +1265,8 @@ function rdev.reset()
   rdev.date_on    = false
   rdev.dct_i      = 1
   rdev.bw_i       = 1
+  rdev.gen        = (rdev.gen or 0) + 1
+  rdev.full_dirty = 4
   rdev.msg = 'Reset to Stock Natural As-Shot (0/0/0)'
   rdev.preview()
 end
@@ -1194,6 +1284,8 @@ function rdev.auto()
     rdev.vibrance   = sc.auto_vibrance or 2
     rdev.clarity    = 0
     rdev.split_i    = 1
+    rdev.gen        = (rdev.gen or 0) + 1
+    rdev.full_dirty = 4
     rdev.msg = string.format('Auto Filmic: EV %+.1f, Con %+d, Sh %+d, Hi %+d, Vib %+d',
       rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance)
     rdev.preview()
@@ -1212,6 +1304,10 @@ function rdev.open(entry)
   rdev.bw_i = 1
   rdev.preview_only = false
   rdev.split_cmp = false
+  rdev.loupe = false
+  rdev.gen = (rdev.gen or 0) + 1
+  rdev.full_ready_gen = 0
+  rdev.full_dirty = 4
   rdev.raw_loaded = false
   rdev.src_is_ram = false
   rdev.msg = ''
@@ -1283,47 +1379,22 @@ local function run_raw_develop()
   ui.render()
 
   cam.sd_led(true)
-  local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
   local bw = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
-  if use_k10 then
-    cam.k10f_apply_b2y(rdev.opts())
-    if (rdev.wb_i or 1) == 1 and rdev.scene and (rdev.scene.awb_r or 0) >= 0x80 and (rdev.scene.awb_b or 0) >= 0x80 and cam.prime_set_awb then
-      cam.prime_set_awb(rdev.scene.awb_r, rdev.scene.awb_b)
-    end
-    if bw.ccm then
-      cam.prime_set_ccm(1, bw.ccm)
-    end
+  local ok, err
+  local cached_hit = (rdev.full_ready_gen ~= nil and rdev.full_ready_gen == (rdev.gen or 0)
+                      and cam.prime_has_cap_ycbcr and cam.prime_has_cap_ycbcr()
+                      and rdev.full_out_w == out_w and rdev.full_out_h == out_h)
+  if cached_hit then
+    -- Slice #62: Background quiescent full-res HW develop already completed -> INSTANT JPEG export!
+    ok = true
   else
-    if cam.k10f_clear then cam.k10f_clear() end
-    cam.prime_set_ccm(1, bw.ccm or rr.ccm)
-    if cam.lab_apply_dev then
-      cam.lab_apply_dev(rdev.opts(), rdev.scene)
-    end
-  end
-  local ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm })
-  if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'B2Y ERR: ' .. tostring(err); return false end
-  local ap = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
-  if (rdev.aspect_i or 1) > 1 and cam.prime_crop then
-    local cok, cw, ch, cerr = cam.prime_crop(ap.w, ap.h)
-    if not cok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'Crop ERR: ' .. tostring(cerr); return false end
-    out_w, out_h = cw, ch
-  end
-  if use_k10 and cam.k10f_run_post then
-    cam.k10f_run_post(recipes.rtc_ymd())
-  end
-  if rdev.dct_i > 1 and cam.lab_run_dct then
-    local ex_nr = rdev.src_meta or {}
-    cam.lab_run_dct(rdev.dct_i - 1, ex_nr.iso or 1600)
-  end
-  local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
-  local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
-  local d_ymd = rdev.date_on and recipes.rtc_ymd() or 0
-  if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_capture then
-    cam.k10f_apply_fx_capture(g_amt, v_amt, d_ymd)
-  end
-  if desq_idx > 0 and (rdev.aspect_i or 1) == 1 then
-    ok, _, err = cam.prime_desqueeze(desq_idx)
-    if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'Desq ERR: ' .. tostring(err); return false end
+    local dw, dh
+    ok, dw, dh, err = rdev.develop_to_cap_buffers()
+    if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = tostring(err); return false end
+    out_w, out_h = dw, dh
+    rdev.full_ready_gen = rdev.gen or 0
+    rdev.full_out_w = out_w
+    rdev.full_out_h = out_h
   end
   local raw_len
   ok, raw_len, err = cam.prime_jpeg_encode({ w = out_w, h = out_h, quality = rdev.q_i - 1 })
@@ -1717,7 +1788,8 @@ local function draw_raw_dev()
   ui.clear()
   ui.set_bg(rdev.raw_loaded and T.key_trans or T.bg)
   ui.box(0, 0, 640, 44, T.frost, T.pro, 0, 1)
-  ui.label('FILM LAB', 14, 12, T.white, 18)
+  local fl_hdr = rdev.loupe and 'FILM LAB [1:1]' or ((rdev.full_ready_gen and rdev.full_ready_gen == (rdev.gen or 0)) and 'FILM LAB [HD]' or 'FILM LAB')
+  ui.label(fl_hdr, 14, 12, rdev.loupe and T.pro or T.white, 18)
   ui.label(src_tag, 240, 13, rdev.src_is_ram and T.info or T.value, 16)
 
   -- Compact live histogram badge (top-right over live Layer A preview)

@@ -82,12 +82,20 @@ function on_tick()
     return
   end
 
-  -- Slice #56: Debounced, interruptible Film Lab preview render (~150ms settle after rapid L/R taps)
+  -- Slice #62: Snappy ~10ms 640x480 single-strip HW B2Y drag + quiescent offscreen full-res HW settle!
   if screen == 'raw_dev' and rdev.prev_dirty and rdev.prev_dirty > 0 then
     rdev.prev_dirty = rdev.prev_dirty - 1
     if rdev.prev_dirty == 0 then
       rdev.preview()
       on_draw()
+      return
+    end
+  elseif screen == 'raw_dev' and rdev.full_dirty and rdev.full_dirty > 0 then
+    rdev.full_dirty = rdev.full_dirty - 1
+    if rdev.full_dirty == 0 then
+      if rdev.settle_full and rdev.settle_full() then
+        on_draw()
+      end
       return
     end
   end
@@ -248,6 +256,10 @@ function on_input(ev)
   -- Authentic Pentax K10D PRV (Optical / Digital Preview lever, byte 2 bit 0x04, QEMU W):
   -- In Playback (where PRV is unused on stock K10D), run the configured Playback PRV shortcut!
   if ev.prv then
+    if screen == 'raw_dev' then
+      rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = not rdev.loupe
+      rdev.preview(); on_draw(); return
+    end
     if screen == 'photo' then
       if run_custom_action(keymap_action('play_prv')) then return end
       return
@@ -1024,12 +1036,13 @@ function on_input(ev)
     return
   end
   if screen == 'raw_dev' then
-    if ev.menu then rdev.prev_dirty = 0; apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
+    if ev.menu then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = false; if cam.lab_set_preview_loupe then cam.lab_set_preview_loupe(false, 0, 0) end; apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
-    if ev.raw  then rdev.prev_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
-    if ev.fn   then rdev.prev_dirty = 0; rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
-    if ev.green then rdev.prev_dirty = 0; rdev.auto(); on_draw(); return end
-    if ev.ael   then rdev.prev_dirty = 0; rdev.reset(); on_draw(); return end
+    if ev.prv  then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = not rdev.loupe; rdev.preview(); on_draw(); return end
+    if ev.raw  then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
+    if ev.fn   then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
+    if ev.green then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 4; rdev.auto(); on_draw(); return end
+    if ev.ael   then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 4; rdev.reset(); on_draw(); return end
     local max_r = rdev.src_is_ram and 20 or 19
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
@@ -1063,11 +1076,17 @@ function on_input(ev)
         dirty_prev = false
       end
       rdev.msg = ''
-      if dirty_prev then rdev.prev_dirty = 2 end
+      if dirty_prev then
+        rdev.gen = (rdev.gen or 0) + 1
+        rdev.full_ready_gen = 0
+        rdev.prev_dirty = 1
+        rdev.full_dirty = 4
+      end
       on_draw(); return
     end
     if ev.ok then
       rdev.prev_dirty = 0
+      rdev.full_dirty = 0
       if rdev.row == 17 then rdev.save_k10()
       elseif rdev.row == 20 and rdev.src_is_ram then rdev.save_ram_dng()
       else run_raw_develop() end

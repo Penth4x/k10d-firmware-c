@@ -1692,6 +1692,7 @@ static int l_cam_prime_b2y(lua_State *L) {
     opts.fe_8108   = -1;
     opts.b2y_c00   = -1;
     opts.b2y_b00   = -1;
+    opts.raw_va    = 0U;
     opts.skip_init = 0U;
     int has_opts = 0;
     if (lua_istable(L, 1)) {
@@ -1704,6 +1705,7 @@ static int l_cam_prime_b2y(lua_State *L) {
         lua_getfield(L, 1, "fe_8108");   if (lua_isinteger(L, -1)) { opts.fe_8108   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
         lua_getfield(L, 1, "b2y_c00");   if (lua_isinteger(L, -1)) { opts.b2y_c00   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
         lua_getfield(L, 1, "b2y_b00");   if (lua_isinteger(L, -1)) { opts.b2y_b00   = (int32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
+        lua_getfield(L, 1, "raw_va");    if (lua_isinteger(L, -1)) { opts.raw_va    = (uint32_t)lua_tointeger(L, -1); has_opts = 1; } lua_pop(L, 1);
         lua_getfield(L, 1, "skip_init"); if (lua_toboolean(L, -1)) { opts.skip_init = 1U;                            has_opts = 1; } lua_pop(L, 1);
     }
     uint16_t w = 0, h = 0;
@@ -2194,6 +2196,65 @@ static int l_cam_lab_run_nr_layer_a(lua_State *L) {
     uint16_t iso = (uint16_t)luaL_optinteger(L, 2, 1600);
     int ok = k10d_lab_run_nr_layer_a(mode, iso);
     lua_pushboolean(L, ok ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_lab_measure_bot_ob(lua_State *L) {
+    k10d_bot_ob_t ob;
+    if (!k10d_lab_measure_bot_ob(&ob) || !ob.valid) {
+        lua_pushnil(L);
+        return 1;
+    }
+    lua_newtable(L);
+    lua_pushinteger(L, ob.sig_adu); lua_setfield(L, -2, "sig_adu");
+    lua_pushinteger(L, ob.ob_l[0]); lua_setfield(L, -2, "r_l");
+    lua_pushinteger(L, ob.ob_m[0]); lua_setfield(L, -2, "r_m");
+    lua_pushinteger(L, ob.ob_r[0]); lua_setfield(L, -2, "r_r");
+    lua_pushinteger(L, ob.ob_m[1]); lua_setfield(L, -2, "g0_m");
+    lua_pushinteger(L, ob.ob_m[2]); lua_setfield(L, -2, "g1_m");
+    lua_pushinteger(L, ob.ob_l[3]); lua_setfield(L, -2, "b_l");
+    lua_pushinteger(L, ob.ob_m[3]); lua_setfield(L, -2, "b_m");
+    lua_pushinteger(L, ob.ob_r[3]); lua_setfield(L, -2, "b_r");
+    return 1;
+}
+
+static int l_cam_lab_prepare_high_iso(lua_State *L) {
+    uint8_t  mode    = (uint8_t)luaL_optinteger(L, 1, 0);
+    uint16_t iso     = (uint16_t)luaL_optinteger(L, 2, 1600);
+    uint8_t  wb_mode = (uint8_t)luaL_optinteger(L, 3, 0);
+    int8_t   wb_ba   = (int8_t)luaL_optinteger(L, 4, 0);
+    int8_t   wb_gm   = (int8_t)luaL_optinteger(L, 5, 0);
+    uint8_t  is_bw   = lua_toboolean(L, 6) ? 1U : 0U;
+    uint32_t raw_va  = 0U;
+    int32_t  ped_y12 = 0;
+    int ok = k10d_lab_prepare_high_iso_raw(mode, iso, wb_mode, wb_ba, wb_gm, is_bw, &raw_va, &ped_y12);
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushinteger(L, (lua_Integer)raw_va);
+    lua_pushinteger(L, (lua_Integer)ped_y12);
+    return 3;
+}
+
+static int l_cam_lab_set_preview_loupe(lua_State *L) {
+    int en = lua_toboolean(L, 1) ? 1 : 0;
+    int px = (int)luaL_optinteger(L, 2, 0);
+    int py = (int)luaL_optinteger(L, 3, 0);
+    k10d_lab_set_preview_loupe(en, px, py);
+    return 0;
+}
+
+static int l_cam_lab_hw_miss_count(lua_State *L) {
+    lua_pushinteger(L, (lua_Integer)k10d_lab_get_hw_miss_count());
+    lua_pushinteger(L, (lua_Integer)k10d_k10f_get_hw_miss_count());
+    return 2;
+}
+
+static int l_cam_prime_has_cap_ycbcr(lua_State *L) {
+    lua_pushboolean(L, k10d_prime_has_cap_ycbcr() ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_ui_aborted(lua_State *L) {
+    lua_pushboolean(L, k10d_ui_abort_requested() ? 1 : 0);
     return 1;
 }
 
@@ -5424,6 +5485,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_load_raw",        l_cam_prime_load_raw},
     {"prime_decode_last_layer_a", l_cam_prime_decode_last_layer_a},
     {"prime_blit_cap_layer_a",    l_cam_prime_blit_cap_layer_a},
+    {"prime_has_cap_ycbcr",       l_cam_prime_has_cap_ycbcr},
+    {"ui_aborted",                l_cam_ui_aborted},
     {"raw_ring_push",     l_cam_raw_ring_push},
     {"raw_ring_has",      l_cam_raw_ring_has},
     {"raw_ring_load",     l_cam_raw_ring_load},
@@ -5433,6 +5496,10 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_preview_raw",   l_cam_lab_preview_raw},
     {"lab_run_dct",       l_cam_lab_run_dct},
     {"lab_run_nr_layer_a",l_cam_lab_run_nr_layer_a},
+    {"lab_measure_bot_ob",l_cam_lab_measure_bot_ob},
+    {"lab_prepare_high_iso", l_cam_lab_prepare_high_iso},
+    {"lab_set_preview_loupe", l_cam_lab_set_preview_loupe},
+    {"lab_hw_miss_count", l_cam_lab_hw_miss_count},
     {"ext_iso",           l_cam_ext_iso},
     {"dct_focus_peak",    l_cam_dct_focus_peak},
     {"k10f_load",         l_cam_k10f_load},
