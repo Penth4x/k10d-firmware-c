@@ -1603,6 +1603,32 @@ static void prime_b2y_init_hw_once(void) {
     }
 }
 
+void k10d_prime_get_wb_gains(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                             int32_t *out_r, int32_t *out_g, int32_t *out_b) {
+    static const uint16_t wb_table[8][2] = {
+        { 0x01b8U, 0x018cU }, /* 0: AWB (ICX493AQA Daylight baseline) */
+        { 0x01b8U, 0x018cU }, /* 1: Daylight */
+        { 0x01e0U, 0x0160U }, /* 2: Shade */
+        { 0x01ccU, 0x0174U }, /* 3: Cloudy */
+        { 0x0138U, 0x0210U }, /* 4: Tungsten */
+        { 0x0190U, 0x01b8U }, /* 5: Fluorescent */
+        { 0x01c4U, 0x0180U }, /* 6: Flash */
+        { 0x01b8U, 0x018cU }, /* 7: Manual K */
+    };
+    uint8_t wbi = (wb_mode < 8U) ? wb_mode : 0U;
+    int32_t base_r = (wbi == 0U && g_awb_r_override >= 0x80U) ? (int32_t)g_awb_r_override : (int32_t)wb_table[wbi][0];
+    int32_t base_b = (wbi == 0U && g_awb_b_override >= 0x80U) ? (int32_t)g_awb_b_override : (int32_t)wb_table[wbi][1];
+    int32_t wb_r = base_r + (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4;
+    int32_t wb_b = base_b - (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4;
+    int32_t wb_g = 0x0100 + (int32_t)wb_gm * 4;
+    if (wb_r < 0x80) wb_r = 0x80; else if (wb_r > 0x380) wb_r = 0x380;
+    if (wb_b < 0x80) wb_b = 0x80; else if (wb_b > 0x380) wb_b = 0x380;
+    if (wb_g < 0x80) wb_g = 0x80; else if (wb_g > 0x200) wb_g = 0x200;
+    if (out_r) *out_r = wb_r;
+    if (out_g) *out_g = wb_g;
+    if (out_b) *out_b = wb_b;
+}
+
 void k10d_prime_ensure_b2y_hw_inited(void) {
     prime_b2y_init_hw_once();
 }

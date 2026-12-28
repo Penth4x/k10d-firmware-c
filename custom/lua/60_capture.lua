@@ -202,15 +202,16 @@ function capture_single_frame(cap_ev)
       end
     end
 
-    -- Stage 1b (Slice #67): Fast HW NR (mode 2) uses 0 ms B2Y HW OB (0x40100100..106);
+    -- Stage 1b (Slice #68): Fast HW NR (mode 2) uses 0 ms HW Neutral Pedestal (0x40100100..106 + 0x4010C000);
     -- Pre-Demosaic Raw NR + KDC2 (mode 3) is strictly OPT-IN!
     local b2y_raw_va = nil
     if nr_mode == 3 and cam.lab_prepare_high_iso then
+      if cam.lab_apply_hw_ob then cam.lab_apply_hw_ob(false) end
       local is_bw = (act_rec and act_rec.tag == 'B&W') or (bw_f > 0)
       local hok, rva = cam.lab_prepare_high_iso(nr_mode, iso_val, wb_idx, wb_fine.ba, wb_fine.gm, is_bw)
       if hok and rva and rva ~= 0 then b2y_raw_va = rva end
     elseif cam.lab_apply_hw_ob then
-      cam.lab_apply_hw_ob(nr_mode == 2 and iso_val >= 1600)
+      cam.lab_apply_hw_ob(nr_mode == 2 and iso_val >= 1600, wb_idx, wb_fine.ba, wb_fine.gm)
     end
 
     -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe + Filmic LUTs

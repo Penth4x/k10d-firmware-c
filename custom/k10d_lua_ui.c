@@ -4854,8 +4854,20 @@ static void push_dark_cal_info(lua_State *L) {
 }
 
 static int l_cam_lab_apply_hw_ob(lua_State *L) {
-    int en = lua_toboolean(L, 1);
-    lua_pushboolean(L, k10d_lab_apply_hw_ob_b2y(en) != 0);
+    int en        = lua_toboolean(L, 1);
+    uint8_t wb    = (uint8_t)luaL_optinteger(L, 2, 0);
+    int8_t  ba    = (int8_t)luaL_optinteger(L, 3, 0);
+    int8_t  gm    = (int8_t)luaL_optinteger(L, 4, 0);
+    int32_t ped   = (int32_t)luaL_optinteger(L, 5, -1);
+    int32_t tau   = (int32_t)luaL_optinteger(L, 6, -1);
+    lua_pushboolean(L, k10d_lab_apply_hw_ob_b2y(en, wb, ba, gm, ped, tau) != 0);
+    return 1;
+}
+
+static int l_cam_lab_run_ys_garrote(lua_State *L) {
+    uint16_t iso  = (uint16_t)luaL_optinteger(L, 1, 1600);
+    uint32_t step = (uint32_t)luaL_optinteger(L, 2, 4);
+    lua_pushboolean(L, k10d_lab_run_ys_garrote_full(iso, step) != 0);
     return 1;
 }
 
@@ -6118,6 +6130,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_run_nr_layer_a",l_cam_lab_run_nr_layer_a},
     {"lab_measure_bot_ob",l_cam_lab_measure_bot_ob},
     {"lab_apply_hw_ob",   l_cam_lab_apply_hw_ob},
+    {"lab_run_ys_garrote",l_cam_lab_run_ys_garrote},
     {"lab_prepare_high_iso", l_cam_lab_prepare_high_iso},
     {"lab_set_preview_loupe", l_cam_lab_set_preview_loupe},
     {"lab_hw_miss_count", l_cam_lab_hw_miss_count},

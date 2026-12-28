@@ -164,6 +164,8 @@ int      k10d_prime_format_cap_diag(char *buf, size_t cap);
 uint8_t *k10d_prime_get_raw_buf_mut(uint32_t *len_out);
 void     k10d_prime_ensure_b2y_hw_inited(void);
 void     k10d_prime_set_awb_gains(uint16_t r_gain, uint16_t b_gain);
+void     k10d_prime_get_wb_gains(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                 int32_t *out_r, int32_t *out_g, int32_t *out_b);
 int      k10d_prime_get_ycbcr_planes(uint8_t **y_out, uint8_t **cb_out, uint8_t **cr_out,
                                      uint16_t *w_out, uint16_t *h_out);
 int      k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
