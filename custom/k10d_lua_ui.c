@@ -4842,7 +4842,7 @@ static void push_dark_cal_info(lua_State *L) {
     lua_pushboolean(L, ci.valid != 0U);      lua_setfield(L, -2, "valid");
     lua_pushinteger(L, ci.version);          lua_setfield(L, -2, "version");
     lua_pushinteger(L, ci.iso_mask & 0x0fU); lua_setfield(L, -2, "iso_mask");
-    lua_pushboolean(L, (ci.iso_mask & K10D_DARK_CAL_FLAG_OB_ANCHOR) != 0U); lua_setfield(L, -2, "ob_anchored");
+    lua_pushboolean(L, ci.valid != 0U);      lua_setfield(L, -2, "ob_anchored");
     lua_pushstring(L, ci.body_hex);          lua_setfield(L, -2, "body_id");
     lua_pushstring(L, ci.path);              lua_setfield(L, -2, "path");
     lua_pushinteger(L, ci.cal_iso);          lua_setfield(L, -2, "cal_iso");
@@ -4877,7 +4877,7 @@ static int l_cam_dark_cal_load(lua_State *L) {
     int st = sdfs_locked_stat(sd_fs, path, &info);
     uint32_t fsz = info.file_size;
     sd_file_info_delete(&info, 2U);
-    if (st == 0 || fsz < sizeof(k10d_dark_cal_hdr_t) || fsz > 32768U) {
+    if (st == 0 || fsz < sizeof(k10d_dark_cal_v2_hdr_t) || fsz > 32768U) {
         lua_pushboolean(L, 0); lua_pushstring(L, "No calibration file for this body"); return 2;
     }
     uint32_t fh = 0U;

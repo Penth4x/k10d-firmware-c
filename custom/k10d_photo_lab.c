@@ -994,7 +994,6 @@ static int proto2_dct_plane_hw_garrote(uint8_t *plane, uint32_t w, uint32_t h,
 /* Slice #62: Removed legacy proto2_dct_y_plane() silent CPU fallback --
  * 0x400A0000 hardware DCT is verified on both real K10D silicon & Ferro strict QEMU! */
 static uint32_t g_lab_hw_miss_count;   /* .bss: visible HW miss counter (0 silent SW fallbacks) */
-static int32_t  g_pending_ped_y12;     /* .bss: pending Neutral-Pedestal 12-bit offset for Gear 1 */
 static int32_t  g_last_bot_ob_sig;     /* .bss: last measured botOB read-noise sigma (ADU) */
 static uint8_t  g_gat_fwd_lut[4096];   /* .bss: 4 KB Generalized Anscombe forward LUT (SDRAM) */
 static uint16_t g_gat_inv_lut[256];    /* .bss: 512 B Generalized Anscombe inverse LUT (SDRAM) */
@@ -1064,17 +1063,6 @@ static uint32_t kdc_crc32_update(uint32_t crc, const uint8_t *buf, size_t len) {
     return crc;
 }
 
-static uint32_t kdc_compute_crc_v1(const k10d_dark_cal_hdr_t *hdr, const uint32_t *hot_px) {
-    k10d_dark_cal_hdr_t tmp = *hdr;
-    tmp.crc32 = 0U;
-    uint32_t crc = 0xffffffffU;
-    crc = kdc_crc32_update(crc, (const uint8_t *)&tmp, sizeof(tmp));
-    if (tmp.n_hot > 0U && hot_px) {
-        crc = kdc_crc32_update(crc, (const uint8_t *)hot_px, (size_t)tmp.n_hot * sizeof(uint32_t));
-    }
-    return crc ^ 0xffffffffU;
-}
-
 static uint32_t kdc_compute_crc_v2(const k10d_dark_cal_v2_hdr_t *hdr, const uint32_t *hot_px) {
     /* Zero-stack streaming CRC32: hash bytes before crc32, 4 zero bytes, any tail padding, then hot_px */
     const uint8_t *raw = (const uint8_t *)hdr;
@@ -1101,123 +1089,66 @@ static int kdc_iso_to_stop_idx(uint16_t iso) {
 
 int k10d_lab_dark_cal_set_blob(const uint8_t *blob, size_t len, const char **err_out) {
     if (err_out) *err_out = NULL;
-    if (!blob || len < sizeof(k10d_dark_cal_hdr_t)) {
+    if (!blob || len < sizeof(k10d_dark_cal_v2_hdr_t)) {
         if (err_out) *err_out = "Calibration file too small";
         return 0;
     }
     uint32_t magic = 0U;
     memcpy(&magic, blob, sizeof(magic));
-
-    if (magic == K10D_DARK_CAL_MAGIC_V2) {
-        if (len < sizeof(k10d_dark_cal_v2_hdr_t)) {
-            if (err_out) *err_out = "KDC2 file too small";
-            return 0;
-        }
-        k10d_dark_cal_v2_hdr_t *hdr = (k10d_dark_cal_v2_hdr_t *)malloc(sizeof(*hdr));
-        if (!hdr) {
-            if (err_out) *err_out = "OOM for KDC2 load";
-            return 0;
-        }
-        memcpy(hdr, blob, sizeof(*hdr));
-        if (hdr->version != 2U || (hdr->iso_mask & 0x0fU) == 0U || hdr->n_hot > K10D_DARK_CAL_MAX_HOT) {
-            free(hdr);
-            if (err_out) *err_out = "Invalid KDC2 header fields";
-            return 0;
-        }
-        size_t expect_len = sizeof(*hdr) + (size_t)hdr->n_hot * sizeof(uint32_t);
-        if (len != expect_len) {
-            free(hdr);
-            if (err_out) *err_out = "Calibration file length mismatch";
-            return 0;
-        }
-        if (hdr->body_id != k10d_body_id_u64()) {
-            free(hdr);
-            if (err_out) *err_out = "Body ID mismatch (SD from another K10D)";
-            return 0;
-        }
-        const uint32_t *hot_src = (hdr->n_hot > 0U)
-            ? (const uint32_t *)(const void *)(blob + sizeof(*hdr)) : NULL;
-        if (kdc_compute_crc_v2(hdr, hot_src) != hdr->crc32) {
-            free(hdr);
-            if (err_out) *err_out = "Calibration CRC32 mismatch";
-            return 0;
-        }
-        g_dark_cal_v2 = *hdr;
-        if (hdr->n_hot > 0U) {
-            memcpy(g_dark_cal_hot, hot_src, (size_t)hdr->n_hot * sizeof(uint32_t));
-        }
+    if (magic != K10D_DARK_CAL_MAGIC_V2) {
+        if (err_out) *err_out = "Bad calibration magic/version";
+        return 0;
+    }
+    k10d_dark_cal_v2_hdr_t *hdr = (k10d_dark_cal_v2_hdr_t *)malloc(sizeof(*hdr));
+    if (!hdr) {
+        if (err_out) *err_out = "OOM for KDC2 load";
+        return 0;
+    }
+    memcpy(hdr, blob, sizeof(*hdr));
+    if (hdr->version != 2U || (hdr->iso_mask & 0x0fU) == 0U || hdr->n_hot > K10D_DARK_CAL_MAX_HOT) {
         free(hdr);
-        g_dark_cal_valid = 1U;
-        return 1;
+        if (err_out) *err_out = "Invalid KDC2 header fields";
+        return 0;
     }
-
-    if (magic == K10D_DARK_CAL_MAGIC) {
-        /* Backward-compatible loader for Slice #65 KDC1 (8x6x4 single-ISO) -> upsample into KDC2 slot */
-        k10d_dark_cal_hdr_t hdr;
-        memcpy(&hdr, blob, sizeof(hdr));
-        if (hdr.version != 1U || hdr.n_hot > 2048U || hdr.cal_iso < 100U || hdr.cal_iso > 25600U) {
-            if (err_out) *err_out = "Invalid KDC1 header fields";
-            return 0;
-        }
-        size_t expect_len = sizeof(hdr) + (size_t)hdr.n_hot * sizeof(uint32_t);
-        if (len != expect_len) {
-            if (err_out) *err_out = "Calibration file length mismatch";
-            return 0;
-        }
-        if (hdr.body_id != k10d_body_id_u64()) {
-            if (err_out) *err_out = "Body ID mismatch (SD from another K10D)";
-            return 0;
-        }
-        const uint32_t *hot_src = (hdr.n_hot > 0U)
-            ? (const uint32_t *)(const void *)(blob + sizeof(hdr)) : NULL;
-        if (kdc_compute_crc_v1(&hdr, hot_src) != hdr.crc32) {
-            if (err_out) *err_out = "Calibration CRC32 mismatch";
-            return 0;
-        }
-        int sidx = kdc_iso_to_stop_idx(hdr.cal_iso);
-        memset(&g_dark_cal_v2, 0, sizeof(g_dark_cal_v2));
-        g_dark_cal_v2.magic      = K10D_DARK_CAL_MAGIC_V2;
-        g_dark_cal_v2.version    = 1U; /* tag origin as v1 */
-        g_dark_cal_v2.iso_mask   = (uint16_t)(1U << sidx);
-        g_dark_cal_v2.body_id    = hdr.body_id;
-        g_dark_cal_v2.cal_temp_c = hdr.cal_temp_c;
-        g_dark_cal_v2.exp_ms     = hdr.exp_ms;
-        g_dark_cal_v2.n_frames   = hdr.n_frames;
-        g_dark_cal_v2.n_hot      = hdr.n_hot;
-        int32_t sc_q8 = ((int32_t)k_kdc2_isos[sidx] << 8) / (int32_t)hdr.cal_iso;
-        for (int k = 0; k < 4; k++) {
-            for (int zy = 0; zy < 12; zy++) {
-                int y0 = zy >> 1;
-                for (int zx = 0; zx < 16; zx++) {
-                    int x0 = zx >> 1;
-                    int32_t v = ((int32_t)hdr.skew_q4[k][y0][x0] * sc_q8 + 128) >> 8;
-                    g_dark_cal_v2.skew_q4[sidx][k][zy][zx] = (int16_t)clamp_i32(v, -4096, 4095);
-                }
-            }
-        }
-        if (hdr.n_hot > 0U) {
-            memcpy(g_dark_cal_hot, hot_src, (size_t)hdr.n_hot * sizeof(uint32_t));
-        }
-        g_dark_cal_valid = 1U;
-        return 1;
+    size_t expect_len = sizeof(*hdr) + (size_t)hdr->n_hot * sizeof(uint32_t);
+    if (len != expect_len) {
+        free(hdr);
+        if (err_out) *err_out = "Calibration file length mismatch";
+        return 0;
     }
-
-    if (err_out) *err_out = "Bad calibration magic/version";
-    return 0;
+    if (hdr->body_id != k10d_body_id_u64()) {
+        free(hdr);
+        if (err_out) *err_out = "Body ID mismatch (SD from another K10D)";
+        return 0;
+    }
+    const uint32_t *hot_src = (hdr->n_hot > 0U)
+        ? (const uint32_t *)(const void *)(blob + sizeof(*hdr)) : NULL;
+    if (kdc_compute_crc_v2(hdr, hot_src) != hdr->crc32) {
+        free(hdr);
+        if (err_out) *err_out = "Calibration CRC32 mismatch";
+        return 0;
+    }
+    g_dark_cal_v2 = *hdr;
+    if (hdr->n_hot > 0U) {
+        memcpy(g_dark_cal_hot, hot_src, (size_t)hdr->n_hot * sizeof(uint32_t));
+    }
+    free(hdr);
+    g_dark_cal_valid = 1U;
+    return 1;
 }
 
 int k10d_lab_dark_cal_export_blob(uint8_t *out, size_t cap, size_t *out_len) {
     if (out_len) *out_len = 0U;
     if (!g_dark_cal_valid || !out) return 0;
-    k10d_dark_cal_v2_hdr_t hdr = g_dark_cal_v2;
-    hdr.magic   = K10D_DARK_CAL_MAGIC_V2;
-    hdr.version = 2U;
-    hdr.crc32   = kdc_compute_crc_v2(&hdr, g_dark_cal_hot);
-    size_t need = sizeof(hdr) + (size_t)hdr.n_hot * sizeof(uint32_t);
+    size_t need = sizeof(g_dark_cal_v2) + (size_t)g_dark_cal_v2.n_hot * sizeof(uint32_t);
     if (cap < need) return 0;
-    memcpy(out, &hdr, sizeof(hdr));
-    if (hdr.n_hot > 0U) {
-        memcpy(out + sizeof(hdr), g_dark_cal_hot, (size_t)hdr.n_hot * sizeof(uint32_t));
+    /* Zero-stack export directly into caller's heap buffer */
+    g_dark_cal_v2.magic   = K10D_DARK_CAL_MAGIC_V2;
+    g_dark_cal_v2.version = 2U;
+    g_dark_cal_v2.crc32   = kdc_compute_crc_v2(&g_dark_cal_v2, g_dark_cal_hot);
+    memcpy(out, &g_dark_cal_v2, sizeof(g_dark_cal_v2));
+    if (g_dark_cal_v2.n_hot > 0U) {
+        memcpy(out + sizeof(g_dark_cal_v2), g_dark_cal_hot, (size_t)g_dark_cal_v2.n_hot * sizeof(uint32_t));
     }
     if (out_len) *out_len = need;
     return 1;
@@ -1254,9 +1185,8 @@ void k10d_lab_dark_cal_get_info(k10d_dark_cal_info_t *out) {
     out->max_skew_x10 = (mx * 10 + 8) >> 4;
 }
 
-/* Build active 16x12x4 Q4 skew table for exact eff_iso via exact stop lookup, piecewise-linear
- * interpolation between calibrated stops, or linear extrapolation from nearest calibrated stop. */
-static void kdc_prepare_active_iso_table(int32_t eff_iso, int32_t bot_skew_q4[4], int32_t *rb_scale_q8_out) {
+/* Build active 16x12x4 Q4 skew table (directly relative to ob_avg) for exact eff_iso. */
+static void kdc_prepare_active_iso_table(int32_t eff_iso, int32_t *rb_scale_q8_out) {
     uint16_t mask = g_dark_cal_v2.iso_mask;
     int s_lo = -1, s_hi = -1;
     for (int s = 0; s < (int)K10D_DARK_CAL_STOPS; s++) {
@@ -1292,26 +1222,14 @@ static void kdc_prepare_active_iso_table(int32_t eff_iso, int32_t bot_skew_q4[4]
             }
         }
     }
-    if ((mask & K10D_DARK_CAL_FLAG_OB_ANCHOR) != 0U) {
-        /* Slice #67: KDC2 skew_q4 is directly relative to ob_avg -> zero zy=11 vertical-ramp DC step! */
-        for (int k = 0; k < 4; k++) bot_skew_q4[k] = 0;
-    } else {
-        for (int k = 0; k < 4; k++) {
-            int32_t bsum = 0;
-            for (int zx = 0; zx < 16; zx++) bsum += (int32_t)g_active_skew_q4[k][11][zx];
-            bot_skew_q4[k] = (bsum + 8) >> 4;
-        }
-    }
     if (rb_scale_q8_out) {
         *rb_scale_q8_out = clamp_i32((eff_iso << 8) / 12800, 16, 512);
     }
 }
 
 /* Fill g_ob_row[0..3][0..1935] with exact bilinear 16x12x4 2D calibrated offset + linear edge
- * extrapolation for Bayer pair-row sy, DC-anchored to live botOB mean & folded with add_off[k]. */
-static void kdc_fill_2d_row(uint32_t sy, const int32_t bot_anchor[4],
-                            const int32_t bot_skew_q4[4], const int32_t add_off[4]) {
-    /* 12 vertical zone centers in sy (0..1295): 54 + zy * 108 (span = 108) with linear edge extrap */
+ * extrapolation for Bayer pair-row sy, directly anchored to live botOB mean & folded with add_off[k]. */
+static void kdc_fill_2d_row(uint32_t sy, const int32_t bot_anchor[4], const int32_t add_off[4]) {
     int zy0, zy1;
     int32_t wy_q8;
     if (sy < 54U) {
@@ -1327,24 +1245,21 @@ static void kdc_fill_2d_row(uint32_t sy, const int32_t bot_anchor[4],
         zy1 = zy0 + 1;
         wy_q8 = (int32_t)(((rel - (uint32_t)zy0 * 108U) << 8) / 108U);
     }
-    /* 16 horizontal zone centers in sx (0..1935): 60 + zx * 121 (span = 121) with linear edge extrap */
     for (int k = 0; k < 4; k++) {
         int32_t knot[16];
         for (int zx = 0; zx < 16; zx++) {
             int32_t s0 = (int32_t)g_active_skew_q4[k][zy0][zx];
             int32_t s1 = (int32_t)g_active_skew_q4[k][zy1][zx];
             int32_t sq4 = s0 + (((s1 - s0) * wy_q8 + 128) >> 8);
-            int32_t delta_adu = (sq4 - bot_skew_q4[k] + 8) >> 4;
+            int32_t delta_adu = (sq4 + 8) >> 4;
             knot[zx] = add_off[k] - (bot_anchor[k] + delta_adu);
         }
         int16_t *dst = g_ob_row[k];
-        /* Left edge linear extrapolation (sx = 0..59) */
         int32_t step_l = ((knot[1] - knot[0]) << 16) / 121;
         int32_t acc_l = (knot[0] << 16) - step_l * 60 + 32768;
         for (uint32_t sx = 0U; sx < 60U; sx++, acc_l += step_l) {
             dst[sx] = (int16_t)(acc_l >> 16);
         }
-        /* Interior 15 spans (sx = 60..1874) */
         for (int zx = 0; zx < 15; zx++) {
             uint32_t x0 = 60U + (uint32_t)zx * 121U;
             int32_t step = ((knot[zx + 1] - knot[zx]) << 16) / 121;
@@ -1353,29 +1268,11 @@ static void kdc_fill_2d_row(uint32_t sy, const int32_t bot_anchor[4],
                 dst[x0 + i] = (int16_t)(acc >> 16);
             }
         }
-        /* Right edge linear extrapolation (sx = 1875..1935) */
         int32_t step_r = ((knot[15] - knot[14]) << 16) / 121;
         int32_t acc_r = (knot[15] << 16) + 32768;
         for (uint32_t sx = 1875U; sx < 1936U; sx++, acc_r += step_r) {
             dst[sx] = (int16_t)(acc_r >> 16);
         }
-    }
-}
-
-static inline uint16_t kdc_read_bayer12_px(const uint8_t *raw, uint32_t x, uint32_t y) {
-    const uint8_t *q = raw + (size_t)y * K10D_RAW_STRIDE + ((x >> 1) * 3U);
-    if ((x & 1U) == 0U) return (uint16_t)(((uint16_t)q[0] << 4) | ((uint16_t)q[1] >> 4));
-    return (uint16_t)((((uint16_t)q[1] & 0x0fU) << 8) | (uint16_t)q[2]);
-}
-
-static inline void kdc_write_bayer12_px(uint8_t *raw, uint32_t x, uint32_t y, uint16_t v) {
-    uint8_t *q = raw + (size_t)y * K10D_RAW_STRIDE + ((x >> 1) * 3U);
-    if ((x & 1U) == 0U) {
-        q[0] = (uint8_t)(v >> 4);
-        q[1] = (uint8_t)(((v & 0x0fU) << 4) | (q[1] & 0x0fU));
-    } else {
-        q[1] = (uint8_t)((q[1] & 0xf0U) | ((v >> 8) & 0x0fU));
-        q[2] = (uint8_t)(v & 0xffU);
     }
 }
 
@@ -1385,20 +1282,6 @@ static inline uint32_t kdc_med4(uint32_t a, uint32_t b, uint32_t c, uint32_t d) 
     if (c < mn) mn = c; else if (c > mx) mx = c;
     if (d < mn) mn = d; else if (d > mx) mx = d;
     return (a + b + c + d - mn - mx + 1U) >> 1;
-}
-
-static void kdc_heal_hot_pixels_raw12(uint8_t *stage_raw) {
-    if (!g_dark_cal_valid || g_dark_cal_v2.n_hot == 0U) return;
-    for (uint32_t i = 0U; i < g_dark_cal_v2.n_hot; i++) {
-        uint32_t y = g_dark_cal_hot[i] >> 16;
-        uint32_t x = g_dark_cal_hot[i] & 0xffffU;
-        if (x < 18U || x >= 3886U || y < 18U || y >= 2606U) continue;
-        uint32_t a = kdc_read_bayer12_px(stage_raw, x - 2U, y);
-        uint32_t b = kdc_read_bayer12_px(stage_raw, x + 2U, y);
-        uint32_t c = kdc_read_bayer12_px(stage_raw, x, y - 2U);
-        uint32_t d = kdc_read_bayer12_px(stage_raw, x, y + 2U);
-        kdc_write_bayer12_px(stage_raw, x, y, (uint16_t)kdc_med4(a, b, c, d));
-    }
 }
 
 static void kdc_heal_hot_pixels_planes8(uint8_t *planes[4], uint32_t sub_w, uint32_t sub_h) {
@@ -1633,8 +1516,8 @@ int k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t exp_m
             }
         }
 
-        /* Compute direct ob_avg-anchored Q4 16x12x4 2D skew map for this ISO stop (zero zy=11 DC bias!) */
-        hdr->iso_mask |= (uint16_t)(K10D_DARK_CAL_FLAG_OB_ANCHOR | (1U << s));
+        /* Compute direct ob_avg-anchored Q4 16x12x4 2D skew map for this ISO stop */
+        hdr->iso_mask |= (uint16_t)(1U << s);
         for (int k = 0; k < 4; k++) {
             for (int zy = 0; zy < 12; zy++) {
                 for (int zx = 0; zx < 16; zx++) {
@@ -1726,10 +1609,6 @@ int k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t exp_m
 
 uint32_t k10d_lab_get_hw_miss_count(void) {
     return g_lab_hw_miss_count;
-}
-
-void k10d_lab_set_pending_pedestal(int32_t ped_y12) {
-    g_pending_ped_y12 = (ped_y12 > 0) ? ped_y12 : 0;
 }
 
 /* Fast shift-only K200D-style edge-guided separable L4 Chroma NR on Cb/Cr (ZERO multiplies, ZERO divisions!) */
@@ -1902,121 +1781,6 @@ static int proto2_dct_plane_hw_mode4_fast(uint8_t *plane, uint32_t w, uint32_t h
     return proto2_dct_plane_hw_mode4_buf(plane, stage, w, h, shift_v4);
 }
 
-/* Slice #62: 4x Coarse-Scale Hardware 0x400A Mode 0/1 Symmetric Garrote Vertical Debander!
- * Uses 1 SINGLE Hardware Mode 0 (FDCT) + 1 SINGLE Mode 1 (IDCT) kick over the entire 4x plane
- * (960x648 or 480x320 -> ~4 ms total!) touching ONLY v=0, u=1..7 vertical-stripe coefficients! */
-static int proto2_hw_400a_vdeband_4x(uint8_t *plane, uint8_t *scratch, uint32_t scratch_max,
-                                     uint32_t w, uint32_t h, int32_t tau_wide) {
-    if (!plane || !scratch || w < 128U || h < 64U || tau_wide < 4) return 0;
-    uint32_t sw = (w >> 2) & ~15U;
-    uint32_t sh = (h >> 2) & ~7U;
-    if (sw < 32U || sh < 16U) return 0;
-    size_t sm_sz  = (size_t)sw * (size_t)sh;
-    size_t sm_pad = (sm_sz + 255U) & ~255U;
-    size_t dct_sz = sm_sz * 2U;
-    if (scratch_max < sm_pad * 2U + dct_sz + 512U) return 0;
-
-    uint8_t *orig4  = scratch;
-    uint8_t *clean4 = scratch + sm_pad;
-    uint8_t *dct16  = clean4  + sm_pad;
-
-    /* 1) Fast 2-tap 4x downsample (half the SDRAM reads, ideal for vertical-band detection!) */
-    for (uint32_t sy = 0U; sy < sh; sy++) {
-        if ((sy & 15U) == 15U) {
-            if (k10d_ui_abort_requested()) return 0;
-            if ((sy & 63U) == 63U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-        }
-        const uint8_t *r0 = plane + (size_t)(sy << 2) * w;
-        const uint8_t *r2 = r0 + (size_t)w * 2U;
-        uint8_t *dst = orig4 + (size_t)sy * sw;
-        for (uint32_t sx = 0U; sx < sw; sx++) {
-            uint32_t x = sx << 2;
-            dst[sx] = (uint8_t)(((uint32_t)r0[x] + (uint32_t)r2[x] + 1U) >> 1);
-        }
-    }
-
-    uint16_t glut[512];
-    proto2_build_garrote_lut(glut, tau_wide);
-    int32_t tau2 = tau_wide * tau_wide;
-
-    /* 2) Single-kick Hardware 0x400A Mode 0 (FDCT) -> Garrote ONLY on v=0, u=1..7 -> Mode 1 (IDCT)! */
-    if (!proto2_try_hw_400a_strip(0x0800U, orig4, dct16,
-                                  (uint16_t)sw, (uint16_t)(sw * 2U), (uint16_t)sw, (uint16_t)sh)) {
-        g_lab_hw_miss_count++;
-        return 0;
-    }
-    uint32_t dct_stride = sw * 2U;
-    for (uint32_t by = 0U; by < sh; by += 8U) {
-        if ((by & 31U) == 0U) {
-            if (k10d_ui_abort_requested()) return 0;
-            if ((by & 127U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-        }
-        uint8_t *row0 = dct16 + (size_t)by * dct_stride;
-        for (uint32_t bx = 0U; bx < sw; bx += 8U) {
-            uint8_t *p = row0 + bx * 2U;
-            for (uint32_t u = 1U; u < 8U; u++) {
-                uint32_t o = u * 2U;
-                uint16_t raw12 = (uint16_t)(((uint16_t)p[o] << 8) | p[o + 1U]) & 0x0fffU;
-                int32_t c = (raw12 & 0x0800U) ? (int32_t)(raw12 | 0xfffff000U) : (int32_t)raw12;
-                int32_t av = (c < 0) ? -c : c;
-                int32_t nc;
-                if (av <= tau_wide) nc = 0;
-                else if (av < 512)  nc = (c > 0) ? (int32_t)glut[av] : -(int32_t)glut[av];
-                else {
-                    int32_t dd = tau2 / av;
-                    nc = (c > 0) ? (av - dd) : -(av - dd);
-                }
-                uint16_t enc = (uint16_t)nc & 0x0fffU;
-                p[o]      = (uint8_t)(enc >> 8);
-                p[o + 1U] = (uint8_t)(enc & 0xffU);
-            }
-        }
-    }
-    if (!proto2_try_hw_400a_strip(0x0400U, dct16, clean4,
-                                  (uint16_t)(sw * 2U), (uint16_t)sw, (uint16_t)sw, (uint16_t)sh)) {
-        g_lab_hw_miss_count++;
-        return 0;
-    }
-
-    /* 3) Add smooth 4x vertical-band delta (clean4 - orig4) back onto 4 rows at once (skips d==0 once per 4x4!) */
-    uint32_t lim_sy = h >> 2;
-    if (lim_sy > sh) lim_sy = sh;
-    for (uint32_t sy = 0U; sy < lim_sy; sy++) {
-        if ((sy & 15U) == 15U) {
-            if (k10d_ui_abort_requested()) return 0;
-            if ((sy & 31U) == 31U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-        }
-        const uint8_t *o_row = orig4  + (size_t)sy * sw;
-        const uint8_t *c_row = clean4 + (size_t)sy * sw;
-        uint8_t *d0 = plane + (size_t)(sy << 2) * w;
-        uint8_t *d1 = d0 + w;
-        uint8_t *d2 = d1 + w;
-        uint8_t *d3 = d2 + w;
-        for (uint32_t sx = 0U; sx < sw; sx++) {
-            int32_t d = (int32_t)c_row[sx] - (int32_t)o_row[sx];
-            if (d == 0) continue;
-            /* Bound delta to subtle deband range [-10..+10] & blend smoothly to neighbor -> zero 4px/32px steps! */
-            if (d > 10) d = 10; else if (d < -10) d = -10;
-            int32_t dn = (sx + 1U < sw) ? ((int32_t)c_row[sx + 1U] - (int32_t)o_row[sx + 1U]) : d;
-            if (dn > 10) dn = 10; else if (dn < -10) dn = -10;
-            int32_t d_a = d;
-            int32_t d_b = (3 * d + dn + 2) >> 2;
-            int32_t d_c = (d + dn + 1) >> 1;
-            int32_t d_d = (d + 3 * dn + 2) >> 2;
-            uint32_t x = sx << 2;
-            uint8_t *rows[4] = { d0 + x, d1 + x, d2 + x, d3 + x };
-            for (int r = 0; r < 4; r++) {
-                uint8_t *p = rows[r];
-                int32_t v0 = (int32_t)p[0] + d_a; p[0] = (uint8_t)((uint32_t)v0 <= 255U ? v0 : (v0 < 0 ? 0 : 255));
-                int32_t v1 = (int32_t)p[1] + d_b; p[1] = (uint8_t)((uint32_t)v1 <= 255U ? v1 : (v1 < 0 ? 0 : 255));
-                int32_t v2 = (int32_t)p[2] + d_c; p[2] = (uint8_t)((uint32_t)v2 <= 255U ? v2 : (v2 < 0 ? 0 : 255));
-                int32_t v3 = (int32_t)p[3] + d_d; p[3] = (uint8_t)((uint32_t)v3 <= 255U ? v3 : (v3 < 0 ? 0 : 255));
-            }
-        }
-    }
-    return 1;
-}
-
 /* Slice #62: Live Sealed Bottom Optical-Black Calibration (rows 2616..2623, cols 16..3887).
  * Measures exact per-Bayer-phase (R, G0, G1, B) 3-zone horizontal amp-glow ramp + read-noise sigma
  * directly from every single real-silicon shot in <2 ms (zero static dark frame needed!). */
@@ -2115,8 +1879,6 @@ static inline int32_t bot_ob_ramp(const k10d_bot_ob_t *ob, int phase, uint32_t c
  *       Unpacks signed (raw - botOB) into 4x 1936x1296 8-bit Anscombe Bayer sub-planes (R/G0/G1/B)
  *       in idle CAP_Y/CB/CR (20 MB), fires 100% Hardware 0x400A Mode 4 + 4x Mode 0/1 V-Deband
  *       on all 4 sub-planes BEFORE 3.4x tungsten blue WB amplification -> ZERO purple shadow veil! */
-static uint8_t g_last_prep_was_raw_gat = 0U;
-
 /* Slice #67: 0 ms Hardware Milbeaut M-4 B2Y OB subtraction via Bank 0 (0x40100100=R, 102=B, 104=Gr, 106=Gb).
  * Verified live on physical K10D silicon: 11-bit signed two's complement (-ob) & 0x7ff subtracts live botOB
  * inside the 161 ms hardware B2Y DMA with ZERO CPU RAW touch! */
@@ -2147,73 +1909,49 @@ int k10d_lab_apply_hw_ob_b2y(int enable) {
     return 1;
 }
 
+/* Opt-in Pre-Demosaic Raw NR + KDC2 (mode >= 3 only):
+ * 32-bit word-packed 12-bit RAW unpack -> KDC2 16x12x4 + HF row-bias + 4096 warm/hot heal ->
+ * 4-plane Hardware 0x400A Mode 4 Raw-Domain GAT -> 32-bit word-packed repack. */
 int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
                                   uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                   uint8_t is_bw,
                                   uint32_t *out_raw_va, int32_t *out_ped_y12) {
+    (void)wb_mode; (void)wb_ba; (void)wb_gm; (void)is_bw;
     if (out_raw_va)  *out_raw_va  = 0U;
     if (out_ped_y12) *out_ped_y12 = 0;
-    g_pending_ped_y12 = 0;
-    g_last_prep_was_raw_gat = 0U;
-    if (mode < 2U) return 0;
+    if (mode < 3U) return 0;
 
     uint32_t raw_len = 0U;
     const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
     if (!raw || raw_len < K10D_RAW_FRAME_BYTES) return 0;
 
     k10d_bot_ob_t ob;
-    if (!k10d_lab_measure_bot_ob(&ob) || !ob.valid) return 0;
-    /* Clean synthetic or base-ISO shots (sig < 10 ADU) need no 10 MP raw pre-pass! */
-    if (ob.sig_adu < 10) return 0;
+    if (!k10d_lab_measure_bot_ob(&ob) || !ob.valid || ob.sig_adu < 10) return 0;
 
     uint32_t stage_max = 0U;
     uint8_t *stage_raw = k10d_prime_get_usb_stage_buf(&stage_max);
-    if (!stage_raw || stage_max < K10D_RAW_FRAME_BYTES) return 0;
+    uint32_t scr20_len = 0U;
+    uint8_t *scr20 = k10d_prime_get_ycbcr_scratch_buf(&scr20_len);
+    if (!stage_raw || stage_max < K10D_RAW_FRAME_BYTES || !scr20 || scr20_len < 16U * 1024U * 1024U) return 0;
 
     k10d_ui_op_begin("hi_iso_raw", 60000U);
 
-    /* Exact active WB gains matching k10d_prime_stage_b2y_ex() */
-    static const uint16_t wb_table[8][2] = {
-        { 0x01b8U, 0x018cU }, { 0x01b8U, 0x018cU }, { 0x01e0U, 0x0160U }, { 0x01ccU, 0x0174U },
-        { 0x0138U, 0x0210U }, { 0x0190U, 0x01b8U }, { 0x01c4U, 0x0180U }, { 0x01b8U, 0x018cU }
-    };
-    const k10d_raw_scene_stats_t *sc = g_last_scene_valid ? &g_last_scene : NULL;
-    uint8_t wbi = (wb_mode < 8U) ? wb_mode : 0U;
-    int32_t base_r = (wbi == 0U && sc && sc->awb_r >= 0x80U) ? (int32_t)sc->awb_r : (int32_t)wb_table[wbi][0];
-    int32_t base_b = (wbi == 0U && sc && sc->awb_b >= 0x80U) ? (int32_t)sc->awb_b : (int32_t)wb_table[wbi][1];
-    int32_t wb_r = clamp_i32(base_r + (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4, 0x80, 0x380);
-    int32_t wb_b = clamp_i32(base_b - (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4, 0x80, 0x380);
-
-    /* Slice #67: Pre-Demosaic Raw NR is strictly OPT-IN (mode >= 3U only, never forced by ISO!) */
-    int use_raw_gat = (!is_bw && mode >= 3U);
-    uint32_t scr20_len = 0U;
-    uint8_t *scr20 = use_raw_gat ? k10d_prime_get_ycbcr_scratch_buf(&scr20_len) : NULL;
-    if (use_raw_gat && (!scr20 || scr20_len < 16U * 1024U * 1024U)) use_raw_gat = 0;
-
-    /* Copy top/bottom guard borders cleanly */
     memcpy(stage_raw, raw, (size_t)16U * K10D_RAW_STRIDE);
     memcpy(stage_raw + (size_t)2608U * K10D_RAW_STRIDE,
            raw       + (size_t)2608U * K10D_RAW_STRIDE, (size_t)16U * K10D_RAW_STRIDE);
 
-    /* Slice #66 (KDC2): Use per-body multi-ISO 16x12x4 2D color-skew surface + HF static horizontal
-     * row bias + up to 4096 brightest warm/hot pixels whenever C:\PENTH4X\CAL\<8HEX>.BIN matches
-     * this exact body's 64-bit NOR fingerprint; falls back to live 3-zone botOB 1D ramp otherwise. */
     int use_2d_cal = (g_dark_cal_valid &&
                       g_dark_cal_v2.body_id == k10d_body_id_u64() &&
                       (g_dark_cal_v2.iso_mask & 0x0fU) != 0U);
     int32_t eff_iso_cal = iso ? (int32_t)iso
                               : (g_k10d_ext_iso_target ? (int32_t)g_k10d_ext_iso_target : 6400);
-    int32_t bot_anchor[4], bot_skew_q4[4], rb_scale_q8 = 0;
+    int32_t bot_anchor[4], rb_scale_q8 = 0;
     for (int k = 0; k < 4; k++) {
         bot_anchor[k] = (ob.ob_l[k] + ob.ob_m[k] + ob.ob_r[k] + 1) / 3;
-        bot_skew_q4[k] = 0;
     }
     if (use_2d_cal) {
-        kdc_prepare_active_iso_table(eff_iso_cal, bot_skew_q4, &rb_scale_q8);
-    }
-
-    /* Precompute 1936-col horizontal botOB ramp ONCE (<0.3 ms -> ZERO divisions in 10 MP loop!) */
-    if (!use_2d_cal) {
+        kdc_prepare_active_iso_table(eff_iso_cal, &rb_scale_q8);
+    } else {
         for (int k = 0; k < 4; k++) {
             for (uint32_t sx = 0U; sx < 1936U; sx++) {
                 g_ob_row[k][sx] = (int16_t)bot_ob_ramp(&ob, k, 16U + (sx << 1));
@@ -2221,86 +1959,6 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         }
     }
 
-    if (!use_raw_gat) {
-        /* ---- Gear 1: Fast Pure-HW Neutral Pedestal + 2D Cal / botOB Ramp Subtraction ---- */
-        int32_t max_wb = (wb_r > wb_b) ? wb_r : wb_b;
-        if (max_wb < 256) max_wb = 256;
-        int32_t ped_wb = clamp_i32((ob.sig_adu * 7 * max_wb) >> 9, 140, 720);
-        int32_t ped_ch[4];
-        ped_ch[0] = (ped_wb << 8) / wb_r;
-        ped_ch[1] = ped_wb;
-        ped_ch[2] = ped_wb;
-        ped_ch[3] = (ped_wb << 8) / wb_b;
-
-        /* Pre-fold per-channel Neutral Pedestal directly into g_ob_row (net_off = ped_ch - ob_ramp) */
-        if (!use_2d_cal) {
-            for (int k = 0; k < 4; k++) {
-                for (uint32_t sx = 0U; sx < 1936U; sx++) {
-                    g_ob_row[k][sx] = (int16_t)(ped_ch[k] - (int32_t)g_ob_row[k][sx]);
-                }
-            }
-        }
-
-        for (uint32_t y = 16U; y < 2608U; y += 2U) {
-            uint32_t sy = (y - 16U) >> 1;
-            if ((sy & 15U) == 0U) {
-                if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
-                if ((sy & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                if (use_2d_cal) {
-                    kdc_fill_2d_row(sy, bot_anchor, bot_skew_q4, ped_ch);
-                }
-            }
-            int32_t rbk0 = use_2d_cal ? -(((int32_t)g_dark_cal_v2.row_bias_q2[0][sy] * rb_scale_q8 + 512) >> 10) : 0;
-            int32_t rbk1 = use_2d_cal ? -(((int32_t)g_dark_cal_v2.row_bias_q2[1][sy] * rb_scale_q8 + 512) >> 10) : 0;
-            int32_t rbk2 = use_2d_cal ? -(((int32_t)g_dark_cal_v2.row_bias_q2[2][sy] * rb_scale_q8 + 512) >> 10) : 0;
-            int32_t rbk3 = use_2d_cal ? -(((int32_t)g_dark_cal_v2.row_bias_q2[3][sy] * rb_scale_q8 + 512) >> 10) : 0;
-            const uint8_t *sr0 = raw + (size_t)y * K10D_RAW_STRIDE;
-            const uint8_t *sr1 = sr0 + K10D_RAW_STRIDE;
-            uint8_t *dr0 = stage_raw + (size_t)y * K10D_RAW_STRIDE;
-            uint8_t *dr1 = dr0 + K10D_RAW_STRIDE;
-            memcpy(dr0, sr0, 24U); memcpy(dr1, sr1, 24U);
-            memcpy(dr0 + 5832U, sr0 + 5832U, 72U); memcpy(dr1 + 5832U, sr1 + 5832U, 72U);
-            const uint8_t *sp0 = sr0 + 24U;
-            const uint8_t *sp1 = sr1 + 24U;
-            uint8_t *dp0 = dr0 + 24U;
-            uint8_t *dp1 = dr1 + 24U;
-            const int16_t *o0 = g_ob_row[0], *o1 = g_ob_row[1], *o2 = g_ob_row[2], *o3 = g_ob_row[3];
-            for (uint32_t sx = 0U; sx < 1936U; sx++, sp0 += 3, sp1 += 3, dp0 += 3, dp1 += 3) {
-                uint32_t p00 = sp0[0], p01 = sp0[1], p02 = sp0[2];
-                uint32_t p10 = sp1[0], p11 = sp1[1], p12 = sp1[2];
-                int32_t ra = (int32_t)((p00 << 4) | (p01 >> 4)) + (int32_t)o0[sx] + rbk0;
-                int32_t rb = (int32_t)(((p01 & 0x0fU) << 8) | p02) + (int32_t)o1[sx] + rbk1;
-                int32_t rc = (int32_t)((p10 << 4) | (p11 >> 4)) + (int32_t)o2[sx] + rbk2;
-                int32_t rd = (int32_t)(((p11 & 0x0fU) << 8) | p12) + (int32_t)o3[sx] + rbk3;
-                if ((uint32_t)ra > 4095U) ra = (ra < 0) ? 0 : 4095;
-                if ((uint32_t)rb > 4095U) rb = (rb < 0) ? 0 : 4095;
-                if ((uint32_t)rc > 4095U) rc = (rc < 0) ? 0 : 4095;
-                if ((uint32_t)rd > 4095U) rd = (rd < 0) ? 0 : 4095;
-                dp0[0] = (uint8_t)(ra >> 4);
-                dp0[1] = (uint8_t)(((ra & 0x0f) << 4) | (rb >> 8));
-                dp0[2] = (uint8_t)(rb & 0xff);
-                dp1[0] = (uint8_t)(rc >> 4);
-                dp1[1] = (uint8_t)(((rc & 0x0f) << 4) | (rd >> 8));
-                dp1[2] = (uint8_t)(rd & 0xff);
-            }
-        }
-        if (use_2d_cal) {
-            kdc_heal_hot_pixels_raw12(stage_raw);
-        }
-        g_pending_ped_y12 = ped_wb;
-        if (out_raw_va)  *out_raw_va  = (uint32_t)(uintptr_t)stage_raw;
-        if (out_ped_y12) *out_ped_y12 = ped_wb;
-        k10d_ui_op_end();
-        return 1;
-    }
-
-    /* ---- Gear 2: Hardware-0x400A 4-Plane Raw-Domain Generalized Anscombe Transform! ----
-     * Memory map inside 20 MB idle CAP_Y/CB/CR scratch (zero heap malloc, 256B aligned):
-     *   +0x000000 (2.5 MB): R  sub-plane (1936x1296 u8)
-     *   +0x280000 (2.5 MB): G0 sub-plane (1936x1296 u8)
-     *   +0x500000 (2.5 MB): G1 sub-plane (1936x1296 u8)
-     *   +0x780000 (2.5 MB): B  sub-plane (1936x1296 u8)
-     *   +0xA00000 (5.0 MB): 0x400A ping-pong + 4x V-Deband scratch */
     const uint32_t sub_w = 1936U;
     const uint32_t sub_h = 1296U;
     uint8_t *planes[4] = {
@@ -2346,7 +2004,7 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
             if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
             if ((sy & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
             if (use_2d_cal) {
-                kdc_fill_2d_row(sy, bot_anchor, bot_skew_q4, gat_off_ch);
+                kdc_fill_2d_row(sy, bot_anchor, gat_off_ch);
             }
         }
         int32_t rbk0 = use_2d_cal ? -(((int32_t)g_dark_cal_v2.row_bias_q2[0][sy] * rb_scale_q8 + 512) >> 10) : 0;
@@ -2477,7 +2135,6 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         }
     }
 
-    g_last_prep_was_raw_gat = 1U;
     if (out_raw_va)  *out_raw_va  = (uint32_t)(uintptr_t)stage_raw;
     if (out_ped_y12) *out_ped_y12 = 0;
     k10d_ui_op_end();
@@ -2516,42 +2173,13 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
     if (dct_mode == 1U) {
         if (!is_fullres) proto2_finesharp_y(py, w, h, 6);
     } else if (is_fullres) {
-        /* Slice #62: 100% Hardware 0x400A Mode 4 (anisotropic V-stripe + film-grain) +
-         * 4x Coarse-Scale Hardware 0x400A Mode 0/1 Symmetric Garrote Vertical Debander +
-         * 0x400A Chroma Crush + Neutral-Pedestal Black-Point Restore (0 silent SW fallbacks!). */
+        /* Slice #67: 100% Pure-Hardware 0x400A Mode 4 Y + Cb/Cr (~180 ms total, zero CPU loops!) */
         int hw_ok = proto2_dct_plane_hw_mode4_fast(py, w, h, 1);
         if (hw_ok) {
-            /* Slice #67: Skip 6.7s CPU vdeband_4x when Pre-Demosaic Raw NR already ran 4-plane 0x400A
-             * anisotropic V-stripe crush OR on Fast HW NR (mode 2 with no CPU pedestal)! */
-            if (!g_last_prep_was_raw_gat && g_pending_ped_y12 > 0) {
-                uint32_t stg_max = 0U;
-                uint8_t *stg = k10d_prime_get_usb_stage_buf(&stg_max);
-                k10d_bot_ob_t ob_chk;
-                int32_t sig_chk = (k10d_lab_measure_bot_ob(&ob_chk) && ob_chk.valid) ? ob_chk.sig_adu : g_last_bot_ob_sig;
-                int32_t tau_wide = (eff_iso >= 12800U) ? 18 : ((eff_iso >= 6400U) ? 14 : 10);
-                if (stg && eff_iso >= 1600U && sig_chk >= 12) {
-                    (void)proto2_hw_400a_vdeband_4x(py, stg, stg_max, w, h, tau_wide);
-                }
-            }
             proto2_program_400a_chroma_bank();
             (void)proto2_dct_plane_hw_mode4_fast(pcb, w >> 1, h, 0);
             (void)proto2_dct_plane_hw_mode4_fast(pcr, w >> 1, h, 0);
             proto2_program_400a_hw_banks(dct_mode, tau_y);
-        }
-        g_last_prep_was_raw_gat = 0U;
-        /* Subtract Gear 1 Neutral Pedestal AFTER hardware YNR + 0x400A (restores ink-black floor!) */
-        if (g_pending_ped_y12 > 0) {
-            uint32_t pi = (uint32_t)clamp_i32(g_pending_ped_y12, 0, 4095);
-            uint8_t ped8 = mmio_rd8(0x4010c000U + pi);
-            if (ped8 > 2U && ped8 < 180U) {
-                uint8_t lut[256];
-                uint32_t denom = 255U - (uint32_t)ped8;
-                for (uint32_t i = 0U; i < 256U; i++) {
-                    lut[i] = (i <= ped8) ? 0U : (uint8_t)(((i - ped8) * 255U + (denom >> 1)) / denom);
-                }
-                proto2_apply_lut_u8(py, w, h, lut);
-            }
-            g_pending_ped_y12 = 0;
         }
     } else {
         int32_t tau_c = proto2_chroma_tau_for_iso(eff_iso);
