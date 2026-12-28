@@ -5,25 +5,38 @@ local mode_names = {
   [5] = 'TAv',   [6] = 'M', [7] = 'B',  [8] = 'X',  [9] = 'USER',
 }
 
--- Pure-integer Pentax APEX TvD -> standard camera shutter speed string (zero float math!)
-local APEX_TV_LUT = {
-  [0] = '1"', [1] = '1/2', [2] = '1/4', [3] = '1/8', [4] = '1/15',
-  [5] = '1/30', [6] = '1/60', [7] = '1/125', [8] = '1/250',
-  [9] = '1/500', [10] = '1/1000', [11] = '1/2000', [12] = '1/4000',
-}
-
-local function format_apex_tv(tvd)
-  if not tvd or tvd < 0x10 or tvd > 0x88 then return nil end
-  if tvd >= 0x20 then
-    local st = (tvd - 0x20 + 4) // 8
-    return APEX_TV_LUT[st] or '1/4000'
+-- Exact Stock 1.31 ROM-table shutter & aperture formatters (zero float math!)
+function m42_cfg.format_tv_pair(num, den, mode_str)
+  if mode_str == 'B' then return 'BULB' end
+  if not num or not den or num == 0 or den == 0 then return nil end
+  if den == 1 then
+    return tostring(num) .. '"'
+  elseif num == 1 then
+    return '1/' .. tostring(den)
+  elseif den == 10 then
+    return string.format('%d.%d"', num // 10, num % 10)
   else
-    local neg = (0x20 - tvd + 4) // 8
-    local sec = 1 << math.min(5, neg)
-    return tostring(sec) .. '"'
+    return string.format('%d/%d', num, den)
   end
 end
-m42_cfg.format_apex_tv = format_apex_tv
+
+function m42_cfg.format_fnum(fnum_x10)
+  if not fnum_x10 or fnum_x10 <= 0 then return nil end
+  if fnum_x10 >= 100 and (fnum_x10 % 10) == 0 then
+    return tostring(fnum_x10 // 10)
+  end
+  return string.format('%d.%d', fnum_x10 // 10, fnum_x10 % 10)
+end
+
+-- Legacy fallback for scripts calling format_apex_tv directly
+function m42_cfg.format_apex_tv(tvd)
+  if not tvd or tvd < 0x1b or tvd > 0xa4 then return nil end
+  local ae = cam.ae_info and cam.ae_info() or nil
+  if ae and (ae.eff_tvd == tvd or ae.tvd == tvd) and (ae.tv_num or 0) > 0 and (ae.tv_den or 0) > 0 then
+    return m42_cfg.format_tv_pair(ae.tv_num, ae.tv_den)
+  end
+  return nil
+end
 
 local ae_locked = false
 
@@ -36,30 +49,59 @@ local function draw_info()
   local blvl, bnoload, bload, bkind = cam.battery()
   local bs = chrome.eval_battery(blvl, bnoload, bkind)
   local lens = m42_lenses[m42_idx]
-  local mode_str = mode_names[tel.mode_code or 4] or 'Av'
+  local mode_str = (tel.mode_name and tel.mode_name ~= '?') and tel.mode_name or (mode_names[tel.mode_code or 4] or 'Av')
+  local is_smart = (ae.smart_lens == true) or (hs.smart_lens == true) or ((hs.lens_id or 0) ~= 0)
+  local cur_lid = hs.lens_id or ae.lens_id or 0
+  if is_smart then
+    if cur_lid ~= (m42_cfg._smart_lid or 0) then
+      m42_cfg._smart_lid = cur_lid
+      m42_cfg._smart_fnum = 0
+    end
+    if (ae.fnum_x10 or 0) > 0 then
+      m42_cfg._smart_fnum = ae.fnum_x10
+    end
+  else
+    m42_cfg._smart_lid = 0
+    m42_cfg._smart_fnum = 0
+  end
+  local smart_fl_mm = (ae.lens_focal_mm and ae.lens_focal_mm > 0) and ae.lens_focal_mm or ((hs.lens_focal_mm and hs.lens_focal_mm > 0) and hs.lens_focal_mm or 0)
   local iso_i = get_item_idx(fn_items.right)
   local iso_step = (iso_i == 1) and 2 or (iso_i - 2)
   local wb_i  = get_item_idx(fn_items.left)
   local drv_i = get_item_idx(fn_items.up)
   local fl_i  = get_item_idx(fn_items.down)
-  local f_str = lens.stops[lens.stop_i]
-  local bias_ev = m42_cfg.ev_bias(lens)
-  local eff_ev = math.max(-9, math.min(9, ev_steps + bias_ev))
-  local live_tv = format_apex_tv(ae.tvd)
-  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
-  if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
-  local tv_txt = live_tv or tv_table[tv_i]
-  local f_txt = 'F' .. f_str
-  local iso_raw = (iso_i == 1) and 'AUTO' or (fn_items.right.vals[iso_i] or '200')
-  local iso_txt = string.gsub(iso_raw, '^ISO%s+', '')
+  local live_tv = m42_cfg.format_tv_pair(ae.tv_num, ae.tv_den, mode_str)
+  local tv_txt, f_txt, ev_txt, bar_v
   local wb_tag = fn_items.left.vals[wb_i] or 'AWB'
   if wb_fine.ba ~= 0 or wb_fine.gm ~= 0 then
     wb_tag = wb_tag .. ' ' .. fmt_signed(wb_fine.ba) .. '/' .. fmt_signed(wb_fine.gm)
   end
-  local bias_tag = (bias_ev ~= 0) and (' L' .. m42_cfg.fmt_ev(bias_ev)) or ''
-  local ev_txt = string.sub('EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. bias_tag .. (ae_locked and ' AE-L' or '') .. '  WB: ' .. wb_tag, 1, 30)
-  local bar_v = 50 + eff_ev * 8
-  if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end
+  if is_smart then
+    local smart_f = m42_cfg.format_fnum((ae.fnum_x10 or 0) > 0 and ae.fnum_x10 or m42_cfg._smart_fnum)
+    f_txt = smart_f and ('F' .. smart_f) or 'F--'
+    tv_txt = live_tv or '--'
+    local ev_x10 = ((ae.eff_xvd or 0) > 0) and (ae.ev_x10 or 0) or 0
+    local ev_sgn = (ev_x10 > 0) and '+' or ((ev_x10 < 0) and '-' or '')
+    local ev_abs = math.abs(ev_x10)
+    local ev_s = string.format('%s%d.%d', ev_sgn, ev_abs // 10, ev_abs % 10)
+    ev_txt = string.sub('EV ' .. ev_s .. (ae_locked and ' AE-L' or '') .. '  WB: ' .. wb_tag, 1, 30)
+    bar_v = 50 + (ev_x10 * 5) // 2
+    if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end
+  else
+    local f_str = lens.stops[lens.stop_i]
+    local bias_ev = m42_cfg.ev_bias(lens)
+    local eff_ev = math.max(-9, math.min(9, ev_steps + bias_ev))
+    local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
+    if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
+    tv_txt = live_tv or tv_table[tv_i]
+    f_txt = 'F' .. f_str
+    local bias_tag = (bias_ev ~= 0) and (' L' .. m42_cfg.fmt_ev(bias_ev)) or ''
+    ev_txt = string.sub('EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. bias_tag .. (ae_locked and ' AE-L' or '') .. '  WB: ' .. wb_tag, 1, 30)
+    bar_v = 50 + eff_ev * 8
+    if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end
+  end
+  local iso_raw = (iso_i == 1) and 'AUTO' or (fn_items.right.vals[iso_i] or '200')
+  local iso_txt = string.gsub(iso_raw, '^ISO%s+', '')
   local af_locked = mf_locked or ((af.af_mask0 or 0) ~= 0)
   local mf_txt = af_locked and 'AF LOCK [OK]' or ('AF: ' .. (tel.af_point or 'Center'))
   local drv_txt = fn_items.up.vals[drv_i] or 'Single'
@@ -68,7 +110,16 @@ local function draw_info()
   local sdi = cam.sd_info()
   local adpt = m42_cfg.adapter()
   local adpt_s = (adpt.short ~= '') and ('+' .. adpt.short) or ''
-  local lens_short = (((hs.lens_id or 0) == 0) and (string.match(lens.name, '^([^%s]+%s+[^%s]+)') or lens.fl) or string.format('K#%02X', hs.lens_id or 0)) .. adpt_s
+  local lens_short
+  if is_smart then
+    lens_short = (smart_fl_mm > 0 and string.format('KAF %dmm', smart_fl_mm) or string.format('K#%02X', cur_lid)) .. adpt_s
+  else
+    lens_short = (string.match(lens.name, '^([^%s]+%s+[^%s]+)') or lens.fl) .. adpt_s
+  end
+  local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
+  local sr_fl_txt = is_smart and (smart_fl_mm > 0 and (tostring(smart_fl_mm) .. 'mm') or string.format('K#%02X', cur_lid)) or lens.fl
+  local sr_val = string.sub((sr_on and 'ON ' or 'OFF ') .. sr_fl_txt, 1, 11)
+  local sr_col = sr_on and T.ok or T.muted
   local sd_brief = is_msc and 'USB OTG' or ((sdi.total_kb > 0) and (fmt_kb(sdi.free_kb) .. (sdi.write_protected and ' LOCK' or '')) or 'No SD')
   local shot_noun = (#shot_lines == 1) and ' shot' or ' shots'
   local ri = cam.raw_ring_info and cam.raw_ring_info() or nil
@@ -106,6 +157,10 @@ local function draw_info()
   end
   rec_val = string.sub(rec_val, 1, 11)
   if built_screen == 'info' and info_ui then
+    if info_ui.mode ~= mode_str then
+      ui.set_text(info_ui.mode_lbl, mode_str)
+      info_ui.mode = mode_str
+    end
     if info_ui.mf ~= af_locked then
       ui.set_box(info_ui.exp_box, T.surface, af_locked and T.ok or T.border_hi, 2)
       ui.set_box(info_ui.mf_box, af_locked and 0x103018 or T.card, af_locked and T.ok or T.border, af_locked and 2 or 1)
@@ -124,6 +179,11 @@ local function draw_info()
       info_ui.fmt = fmt_val; info_ui.fmt_col = fmt_col
     end
     if info_ui.drv ~= drv_txt then ui.set_text(info_ui.drv_lbl, string.sub(drv_txt, 1, 11)); info_ui.drv = drv_txt end
+    if info_ui.sr ~= sr_val or info_ui.sr_col ~= sr_col then
+      ui.set_text(info_ui.sr_lbl, sr_val)
+      ui.set_color(info_ui.sr_lbl, sr_col)
+      info_ui.sr = sr_val; info_ui.sr_col = sr_col
+    end
     if info_ui.rec ~= rec_val then ui.set_text(info_ui.rec_lbl, rec_val); info_ui.rec = rec_val end
     if info_ui.usb ~= usb_tag then
       ui.set_text(info_ui.usb_lbl, usb_tag)
@@ -156,7 +216,7 @@ local function draw_info()
   local mfsz = (#mode_str >= 4) and 24 or 28
   local mx = 142 + math.max(8, (108 - #mode_str * ((mfsz == 28) and 18 or 14)) // 2)
   local my = (mfsz == 28) and 21 or 23
-  ui.label(mode_str, mx, my, T.sel_fg, mfsz)
+  local mode_l = ui.label(mode_str, mx, my, T.sel_fg, mfsz)
   -- Remaining shots + bold graphical battery + FW
   ui.label(string.format('[%03d]', est_rem), 268, 23, T.info, 24)
   chrome.battery_widget(386, 24, blvl, bkind)
@@ -181,16 +241,15 @@ local function draw_info()
 
   -- Big 3x2 Pentax Quick-Status Grid (6 wide 198x72 tiles, 18px label + 24px value!)
   local fl_txt = fn_items.down.vals[fl_i] or 'Off'
-  local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
   local tiles = {
     { lbl = 'FORMAT', val = fmt_val,               col = fmt_col, is_fmt = true },
     { lbl = 'DRIVE',  val = drv_txt,               col = T.value, is_drv = true },
     { lbl = 'FLASH',  val = fl_txt,                col = T.text },
-    { lbl = 'SR',     val = (sr_on and 'ON ' or 'OFF ') .. lens.fl, col = sr_on and T.ok or T.muted },
-    { lbl = 'RECIPE', val = rec_val,               col = T.pro, is_rec = true },
+    { lbl = 'SR',     val = sr_val,                col = sr_col,  is_sr = true },
+    { lbl = 'RECIPE', val = rec_val,               col = T.pro,   is_rec = true },
     { lbl = 'USB',    val = usb_tag,               col = usb_col, is_usb = true },
   }
-  local fmt_l, drv_l, rec_l, usb_l = nil, nil, nil, nil
+  local fmt_l, drv_l, sr_l, rec_l, usb_l = nil, nil, nil, nil, nil
   for idx, tl in ipairs(tiles) do
     local col_i = (idx - 1) % 3
     local row_i = (idx - 1) // 3
@@ -204,6 +263,7 @@ local function draw_info()
     local vl = ui.label(vstr, tx + 12, vy, tl.col, vsz)
     if tl.is_fmt then fmt_l = vl end
     if tl.is_drv then drv_l = vl end
+    if tl.is_sr  then sr_l  = vl end
     if tl.is_rec then rec_l = vl end
     if tl.is_usb then usb_l = vl end
   end
@@ -218,10 +278,10 @@ local function draw_info()
 
   info_ui = {
     exp_box = exp_bx, mf_box = mf_bx, shot_box = shot_bx,
-    tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
-    ev_bar = ev_b, mf_lbl = mf_l, fmt_lbl = fmt_l, drv_lbl = drv_l, rec_lbl = rec_l, usb_lbl = usb_l, shot_lbl = shot_l,
-    mf = af_locked, tv = tv_txt, f = f_txt, iso = iso_txt, ev = ev_txt,
-    bar_v = bar_v, mf_txt = mf_txt, fmt = fmt_val, fmt_col = fmt_col, drv = drv_txt, rec = rec_val, usb = usb_tag, shot = shot_txt,
+    mode_lbl = mode_l, tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
+    ev_bar = ev_b, mf_lbl = mf_l, fmt_lbl = fmt_l, drv_lbl = drv_l, sr_lbl = sr_l, rec_lbl = rec_l, usb_lbl = usb_l, shot_lbl = shot_l,
+    mode = mode_str, mf = af_locked, tv = tv_txt, f = f_txt, iso = iso_txt, ev = ev_txt,
+    bar_v = bar_v, mf_txt = mf_txt, fmt = fmt_val, fmt_col = fmt_col, drv = drv_txt, sr = sr_val, sr_col = sr_col, rec = rec_val, usb = usb_tag, shot = shot_txt,
   }
   built_screen = 'info'
   ui.render()

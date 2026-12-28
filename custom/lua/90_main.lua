@@ -108,6 +108,21 @@ function on_tick()
       if screen == 'info' or screen == 'preview' then on_draw() end
     end
   end
+  -- Live Companion telemetry poll on Home ('info') screen: updates real smart-lens aperture,
+  -- shutter speed, EV comp, focal length, mode dial & AF lock immediately as Companion packets arrive!
+  if screen == 'info' then
+    local tel = cam.telemetry and cam.telemetry() or {}
+    local ae  = cam.ae_info and cam.ae_info() or {}
+    local af  = cam.af_info and cam.af_info() or {}
+    local sig = string.format('%s|%d|%d|%d|%d|%d|%d|%d',
+      tostring(tel.mode_name or tel.mode_code or ''),
+      ae.eff_tvd or 0, ae.eff_avd or 0, ae.fnum_x10 or 0,
+      ae.eff_xvd or 0, ae.lens_id or 0, ae.lens_focal_mm or 0, af.af_mask0 or 0)
+    if sig ~= (m42_cfg._info_sig or '') then
+      m42_cfg._info_sig = sig
+      draw_info()
+    end
+  end
   -- Instant Review auto-return timer (Playback menu setting 0x70: Off / 1s / 3s / 5s)
   if screen == 'photo' and pz.ir_ttl and pz.ir_ttl > 0 then
     pz.ir_ttl = pz.ir_ttl - 1
@@ -1320,18 +1335,29 @@ function on_input(ev)
       pz.roll.open('info'); screen = 'roll_log'; on_draw(); return
     end
     if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
-    if ev.front_dial and ev.front_dial ~= 0 then
-      local d = (ev.front_dial < 0) and -1 or 1
-      if ev.xvav_held then
-        -- Physical +/- EV Compensation button held: Front E-Dial adjusts EV compensation (never F-stop!)
+    if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local hs_now = cam.hw_sensors and cam.hw_sensors() or nil
+      local is_smart = hs_now and (hs_now.smart_lens == true or ((hs_now.lens_id or 0) ~= 0))
+      if is_smart then
+        -- Smart electronic K-mount lens attached: Companion MCU owns both Front & Rear E-Dials
+        -- natively (shutter speed / smart-lens aperture / EV comp per Mode Dial & Custom E-Dial).
+        -- Never mutate virtual M42 aperture or fake ev_steps; just refresh live Companion HUD!
+        m42_cfg._info_sig = ''
+        on_draw(); return
+      end
+      if ev.front_dial and ev.front_dial ~= 0 then
+        local d = (ev.front_dial < 0) and -1 or 1
+        if ev.xvav_held then
+          -- Physical +/- EV Compensation button held: Front E-Dial adjusts EV compensation (never F-stop!)
+          ev_steps = math.max(-6, math.min(6, ev_steps + d)); on_draw(); return
+        end
+        local l = m42_lenses[m42_idx]
+        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d)); on_draw(); return
+      end
+      if ev.rear_dial and ev.rear_dial ~= 0 then
+        local d = (ev.rear_dial < 0) and -1 or 1
         ev_steps = math.max(-6, math.min(6, ev_steps + d)); on_draw(); return
       end
-      local l = m42_lenses[m42_idx]
-      l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d)); on_draw(); return
-    end
-    if ev.rear_dial and ev.rear_dial ~= 0 then
-      local d = (ev.rear_dial < 0) and -1 or 1
-      ev_steps = math.max(-6, math.min(6, ev_steps + d)); on_draw(); return
     end
     if ev.lever then on_draw(); return end
     return
@@ -1478,13 +1504,26 @@ end
 
 function ui_hud_state()
   local l = m42_lenses[m42_idx] or m42_lenses[1]
+  local ae = cam.ae_info and cam.ae_info() or {}
+  local tel = cam.telemetry and cam.telemetry() or {}
+  local is_smart = (ae.smart_lens == true) or ((ae.lens_id or 0) ~= 0)
+  local fstop_str = l and l.stops[l.stop_i] or ''
+  if is_smart then
+    local sf = m42_cfg.format_fnum and m42_cfg.format_fnum(ae.fnum_x10) or nil
+    fstop_str = sf or '--'
+  end
   return {
     screen = screen,
     msg = last_shot_msg or '',
     aspect = (tabs[1] and tabs[1].items[15] and tabs[1].items[15].idx) or 1,
     desq = lab.desq_i or 1,
     recipe = recipe_idx or 1,
-    fstop = l and l.stops[l.stop_i] or '',
+    smart_lens = is_smart,
+    fnum_x10 = ae.fnum_x10 or 0,
+    fstop = fstop_str,
+    m42_fstop = l and l.stops[l.stop_i] or '',
+    focal_mm = is_smart and (ae.lens_focal_mm or 0) or (tonumber(string.match((l and l.fl) or '58mm', '(%d+)')) or 58),
+    mode_name = tel.mode_name or '?',
     ev_steps = ev_steps or 0,
   }
 end

@@ -63,8 +63,11 @@ extern void     playback_disp_state_ctrl_set_observer(void *self, uint32_t obser
 extern uint32_t playback_disp_state_ctrl_set_run_request(void *self, uint8_t run);
 extern uint32_t ev_map_keycode_to_index(uint32_t unused_first_arg, uint32_t raw_keycode);
 extern void    *cpucom_ae_info_new(void *self);
+extern void    *cpucom_body_status_new(void *self);
+extern void     cpucom_status_get_pkt_b(void *status_ch, void *dst_pkt);
 extern void     cpucom_status_get_pkt_c(void *status_ch, void *dst_pkt);
 extern uint8_t  cpucom_ae_get_svd(void *self);
+extern int      cpucom_body_status_get_field(void *self, int field_idx);
 
 /* 16 MiB raw 2-field CCD buffer (Field 0 @ +0..+0x753c00, Field 1 @ +0x753c00..+0xea7800) */
 #define K10D_CCD_RAW_BYTES   (16U * 1024U * 1024U)
@@ -302,13 +305,21 @@ void k10d_shooting_compute_afe_gain(uint32_t iso_val, uint8_t live_svd,
 
 static uint8_t read_live_companion_svd(void) {
     uint32_t ch_mgr = cpucom_channel_mgr_get_instance();
-    void *st = ch_mgr ? *(void **)(uintptr_t)(ch_mgr + 0x08U) : NULL;
+    void *st = ch_mgr ? *(void **)(uintptr_t)(ch_mgr + 0x1cU) : NULL;
     if (!st) return 0U;
     uint8_t ae[40];
     memset(ae, 0, sizeof(ae));
     cpucom_ae_info_new(ae);
     cpucom_status_get_pkt_c(st, ae);
-    return cpucom_ae_get_svd(ae);
+    uint8_t svd = cpucom_ae_get_svd(ae);
+    if (svd == 0U) {
+        uint8_t body[32];
+        memset(body, 0, sizeof(body));
+        cpucom_body_status_new(body);
+        cpucom_status_get_pkt_b(st, body);
+        svd = (uint8_t)(cpucom_body_status_get_field(body, 0x30) & 0xff);
+    }
+    return svd;
 }
 
 /* ---- Stage 3B: Stock Task 7 (CaptureSequenceCtrl) Event Observer ---- */

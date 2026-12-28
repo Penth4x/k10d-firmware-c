@@ -79,13 +79,21 @@ extern void          cpucom_status_get_pkt_y(void *status_ch, void *dst_pkt);
 extern void         *cpucom_button_status_new(void *self);
 extern void         *cpucom_body_status_new(void *self);
 extern uint8_t       cpucom_body_status_get_mode(void *self);
+extern int           cpucom_body_status_get_field(void *self, int field_idx);
 extern void         *cpucom_sr_status_new(void *self);
 extern void         *cpucom_ae_info_new(void *self);
+extern int           cpucom_ae_info_get_field(void *self, int field_idx);
 extern uint8_t       cpucom_ae_get_tvd(void *self);
 extern uint8_t       cpucom_ae_get_avd(void *self);
 extern uint8_t       cpucom_ae_get_svd(void *self);
 extern uint8_t       cpucom_ae_get_xvd(void *self);
 extern uint8_t       cpucom_ae_get_aeb_xvd(void *self);
+extern uint32_t      dispatch_rtos_call_with_conditional_args(uint32_t ctx, uint32_t avd, uint32_t ev_step,
+                                                              int ae_f10, uint8_t ae_f12, uint8_t ln_f29,
+                                                              uint8_t ln_f1, uint16_t ln_f8, uint8_t ae_f13);
+extern int           compute_exposure_value_from_table(uint32_t ctx, int ln_f14, uint32_t ln_f36,
+                                                       int ln_f1, short ln_f8);
+extern int           lookup_two_byte_table_entry_1045a89c(uint32_t ctx, uint32_t ev_step, int xvd);
 extern void         *cpucom_af_info_new(void *self);
 extern int           cpucom_af_info_get_field(void *self, int field_idx);
 extern void         *cpucom_af_pint_pkt_new(void *self);
@@ -4729,6 +4737,7 @@ static int l_cam_telemetry(lua_State *L) {
     cpucom_sr_status_new(&sr);
     cpucom_status_get_pkt_y(st, &sr);
 
+    int mode_val = cpucom_button_status_get_field(&btn, 25);
     int mode_code = (btn.data[4] >> 1) & 0x0f;
     int meter_raw = btn.data[4] & 0x60;
     const char *meter_str = (meter_raw == 0x20) ? "Spot" :
@@ -4737,11 +4746,15 @@ static int l_cam_telemetry(lua_State *L) {
     const char *af_str = (af_raw == 0x60) ? "Center" :
                          (af_raw == 0x20) ? "Select" : "Auto (11-pt)";
     int sr_switch = ((btn.data[5] & 0x04) == 0) ? 1 : 0;
+    int ev_step = cpucom_body_status_get_field(&body, 3) & 1;
 
     lua_pushinteger(L, mode_code);                          lua_setfield(L, -2, "mode_code");
+    lua_pushinteger(L, mode_val);                           lua_setfield(L, -2, "mode");
+    lua_pushstring(L, k10d_mode_dial_name(mode_val));       lua_setfield(L, -2, "mode_name");
     lua_pushstring(L, meter_str);                           lua_setfield(L, -2, "metering");
     lua_pushstring(L, af_str);                              lua_setfield(L, -2, "af_point");
     lua_pushboolean(L, sr_switch);                          lua_setfield(L, -2, "sr_switch");
+    lua_pushinteger(L, ev_step);                            lua_setfield(L, -2, "ev_step");
     lua_pushinteger(L, (int)cpucom_body_status_get_mode(&body)); lua_setfield(L, -2, "body_mode");
     lua_pushinteger(L, (int)sr.data[0]);                    lua_setfield(L, -2, "sr_status");
     return 1;
@@ -4755,11 +4768,121 @@ static int l_cam_ae_info(lua_State *L) {
     memset(&ae, 0, sizeof(ae));
     cpucom_ae_info_new(&ae);
     cpucom_status_get_pkt_c(st, &ae);
-    lua_pushinteger(L, (int)cpucom_ae_get_tvd(&ae));     lua_setfield(L, -2, "tvd");
-    lua_pushinteger(L, (int)cpucom_ae_get_avd(&ae));     lua_setfield(L, -2, "avd");
-    lua_pushinteger(L, (int)cpucom_ae_get_svd(&ae));     lua_setfield(L, -2, "svd");
-    lua_pushinteger(L, (int)cpucom_ae_get_xvd(&ae));     lua_setfield(L, -2, "xvd");
-    lua_pushinteger(L, (int)cpucom_ae_get_aeb_xvd(&ae)); lua_setfield(L, -2, "aeb_xvd");
+
+    k10d_body_pkt_t body;
+    memset(&body, 0, sizeof(body));
+    cpucom_body_status_new(&body);
+    cpucom_status_get_pkt_b(st, &body);
+
+    k10d_btn_pkt_t btn;
+    memset(&btn, 0, sizeof(btn));
+    cpucom_button_status_new(&btn);
+    cpucom_status_get_pkt_a(st, &btn);
+
+    struct { uint32_t vt; uint8_t d[72]; } ln;
+    memset(&ln, 0, sizeof(ln));
+    cpucom_lens_info_new(&ln);
+    cpucom_status_get_pkt_fh(st, &ln);
+
+    uint8_t ae_tvd   = cpucom_ae_get_tvd(&ae);
+    uint8_t ae_avd   = cpucom_ae_get_avd(&ae);
+    uint8_t ae_svd   = cpucom_ae_get_svd(&ae);
+    uint8_t ae_xvd   = cpucom_ae_get_xvd(&ae);
+    uint8_t aeb_xvd  = cpucom_ae_get_aeb_xvd(&ae);
+
+    /* Companion PKT_B bytes 18..21 (fields 0x2e..0x31) hold persistent dial-selected
+     * TvD/AvD/SvD/XvD even when metering is asleep (PKT_C == 0). */
+    uint8_t body_tvd = (uint8_t)(cpucom_body_status_get_field(&body, 0x2e) & 0xff);
+    uint8_t body_avd = (uint8_t)(cpucom_body_status_get_field(&body, 0x2f) & 0xff);
+    uint8_t body_svd = (uint8_t)(cpucom_body_status_get_field(&body, 0x30) & 0xff);
+    uint8_t body_xvd = (uint8_t)(cpucom_body_status_get_field(&body, 0x31) & 0xff);
+    uint32_t ev_step = (uint32_t)(cpucom_body_status_get_field(&body, 3) & 1);
+    int mode_val     = cpucom_button_status_get_field(&btn, 25);
+
+    int ln_f1  = cpucom_lens_info_get_field(&ln, 1);
+    int ln_f8  = cpucom_lens_info_get_field(&ln, 8);
+    int ln_f14 = cpucom_lens_info_get_field(&ln, 0x14);
+    int ln_f29 = cpucom_lens_info_get_field(&ln, 0x29);
+    int ln_f36 = cpucom_lens_info_get_field(&ln, 0x36);
+    int smart_lens = (ln_f1 >= 3) ? 1 : 0;
+
+    /* In user-aperture modes (M/Av/TAv/B/X), PKT_B body_avd (0x3c480) updates immediately on
+     * dial turns even when the meter is asleep; in auto-aperture modes (P/Tv/Sv/Green),
+     * PKT_C ae_avd (0x3c565) holds the live metered aperture. */
+    int user_av_mode = (mode_val == 0x1e || mode_val == 0x06 || mode_val == 0x16 ||
+                        mode_val == 0x1c || mode_val == 0x18);
+    uint8_t eff_avd = 0U;
+    if (user_av_mode && body_avd >= 0x43U && body_avd <= 0xaeU) {
+        eff_avd = body_avd;
+    } else if (ae_avd >= 0x43U && ae_avd <= 0xaeU) {
+        eff_avd = ae_avd;
+    } else if (body_avd >= 0x43U && body_avd <= 0xaeU) {
+        eff_avd = body_avd;
+    }
+
+    int user_tv_mode = (mode_val == 0x1e || mode_val == 0x0e || mode_val == 0x16);
+    uint8_t eff_tvd = 0U;
+    if (user_tv_mode && body_tvd >= 0x1bU && body_tvd <= 0xa4U) {
+        eff_tvd = body_tvd;
+    } else if (ae_tvd >= 0x1bU && ae_tvd <= 0xa4U) {
+        eff_tvd = ae_tvd;
+    } else if (body_tvd >= 0x1bU && body_tvd <= 0xa4U) {
+        eff_tvd = body_tvd;
+    }
+
+    uint8_t eff_xvd = (body_xvd > 0U && body_xvd <= 0x80U) ? body_xvd :
+                      ((ae_xvd > 0U && ae_xvd <= 0x80U) ? ae_xvd : 0U);
+
+    uint32_t fnum_x10 = 0U;
+    if (smart_lens && eff_avd >= 0x43U && eff_avd <= 0xaeU) {
+        int ae_f10 = cpucom_ae_info_get_field(&ae, 0x10);
+        uint8_t ae_f12 = (uint8_t)(cpucom_ae_info_get_field(&ae, 0x12) & 0xff);
+        uint8_t ae_f13 = (uint8_t)(cpucom_ae_info_get_field(&ae, 0x13) & 0xff);
+        fnum_x10 = dispatch_rtos_call_with_conditional_args(
+            0U, (uint32_t)eff_avd, ev_step, ae_f10, ae_f12,
+            (uint8_t)(ln_f29 & 0xff), (uint8_t)(ln_f1 & 0xff), (uint16_t)ln_f8, ae_f13);
+    }
+
+    uint16_t tv_num = 0U, tv_den = 0U;
+    if (eff_tvd >= 0x1bU && eff_tvd <= 0xa4U) {
+        uint32_t tbl_off = ((uint32_t)(eff_tvd - 0x1bU) * 4U) + (ev_step * 0x228U);
+        tv_num = *(const uint16_t *)(uintptr_t)(0x105a39ecU + tbl_off);
+        tv_den = *(const uint16_t *)(uintptr_t)(0x105a39eeU + tbl_off);
+    }
+
+    int ev_x10 = 0;
+    if (eff_xvd > 0U && eff_xvd <= 0x80U) {
+        ev_x10 = lookup_two_byte_table_entry_1045a89c(0U, ev_step, (int)eff_xvd);
+    }
+
+    int focal_mm = 0;
+    if (smart_lens && ln_f14 >= 0x40) {
+        int fl_x100 = compute_exposure_value_from_table(
+            0U, ln_f14 & 0xff, (uint32_t)(ln_f36 & 0xff), ln_f1 & 0xff, (short)ln_f8);
+        if (fl_x100 > 0) focal_mm = (fl_x100 + 50) / 100;
+    }
+
+    lua_pushinteger(L, (int)ae_tvd);      lua_setfield(L, -2, "tvd");
+    lua_pushinteger(L, (int)ae_avd);      lua_setfield(L, -2, "avd");
+    lua_pushinteger(L, (int)ae_svd);      lua_setfield(L, -2, "svd");
+    lua_pushinteger(L, (int)ae_xvd);      lua_setfield(L, -2, "xvd");
+    lua_pushinteger(L, (int)aeb_xvd);     lua_setfield(L, -2, "aeb_xvd");
+    lua_pushinteger(L, (int)body_tvd);    lua_setfield(L, -2, "body_tvd");
+    lua_pushinteger(L, (int)body_avd);    lua_setfield(L, -2, "body_avd");
+    lua_pushinteger(L, (int)body_svd);    lua_setfield(L, -2, "body_svd");
+    lua_pushinteger(L, (int)body_xvd);    lua_setfield(L, -2, "body_xvd");
+    lua_pushinteger(L, (int)eff_tvd);     lua_setfield(L, -2, "eff_tvd");
+    lua_pushinteger(L, (int)eff_avd);     lua_setfield(L, -2, "eff_avd");
+    lua_pushinteger(L, (int)eff_xvd);     lua_setfield(L, -2, "eff_xvd");
+    lua_pushinteger(L, (int)fnum_x10);    lua_setfield(L, -2, "fnum_x10");
+    lua_pushinteger(L, (int)tv_num);      lua_setfield(L, -2, "tv_num");
+    lua_pushinteger(L, (int)tv_den);      lua_setfield(L, -2, "tv_den");
+    lua_pushinteger(L, ev_x10);           lua_setfield(L, -2, "ev_x10");
+    lua_pushboolean(L, smart_lens);       lua_setfield(L, -2, "smart_lens");
+    lua_pushinteger(L, focal_mm);         lua_setfield(L, -2, "lens_focal_mm");
+    lua_pushinteger(L, ln_f1);            lua_setfield(L, -2, "lens_mount_type");
+    lua_pushinteger(L, (int)ln.d[0]);     lua_setfield(L, -2, "lens_id");
+    lua_pushinteger(L, (int)ev_step);     lua_setfield(L, -2, "ev_step");
     return 1;
 }
 
@@ -5209,6 +5332,20 @@ static int l_cam_hw_sensors(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)rc_val); lua_setfield(L, -2, "shutter_cnt");
     lua_pushinteger(L, (lua_Integer)rc_val); lua_setfield(L, -2, "shutter_count");
     lua_pushinteger(L, (int)ln.d[0]); lua_setfield(L, -2, "lens_id");
+    int ln_f1  = cpucom_lens_info_get_field(&ln, 1);
+    int ln_f8  = cpucom_lens_info_get_field(&ln, 8);
+    int ln_f14 = cpucom_lens_info_get_field(&ln, 0x14);
+    int ln_f36 = cpucom_lens_info_get_field(&ln, 0x36);
+    int smart_lens = (ln_f1 >= 3) ? 1 : 0;
+    int focal_mm = 0;
+    if (smart_lens && ln_f14 >= 0x40) {
+        int fl_x100 = compute_exposure_value_from_table(
+            0U, ln_f14 & 0xff, (uint32_t)(ln_f36 & 0xff), ln_f1 & 0xff, (short)ln_f8);
+        if (fl_x100 > 0) focal_mm = (fl_x100 + 50) / 100;
+    }
+    lua_pushboolean(L, smart_lens); lua_setfield(L, -2, "smart_lens");
+    lua_pushinteger(L, ln_f1);      lua_setfield(L, -2, "lens_mount_type");
+    lua_pushinteger(L, focal_mm);   lua_setfield(L, -2, "lens_focal_mm");
     return 1;
 }
 

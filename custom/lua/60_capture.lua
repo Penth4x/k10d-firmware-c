@@ -44,24 +44,40 @@ function capture_single_frame(cap_ev)
 
   shot_count = shot_count + 1
   local lens = m42_lenses[m42_idx]
-  local f_str = lens.stops[lens.stop_i]
-  local f_num_x10 = math.floor((tonumber(f_str) or 2.8) * 10 + 0.5)
-  local focal_mm = tonumber(string.match(lens.fl or '58mm', '(%d+)')) or 58
+  local ae_live = cam.ae_info and cam.ae_info() or nil
+  local is_smart = ae_live and (ae_live.smart_lens == true or ((ae_live.lens_id or 0) ~= 0))
+  local f_str, f_num_x10, focal_mm, lens_fl_lbl, lens_base_name
+  if is_smart then
+    f_num_x10 = (ae_live.fnum_x10 and ae_live.fnum_x10 > 0) and ae_live.fnum_x10 or 0
+    f_str = (m42_cfg.format_fnum and m42_cfg.format_fnum(f_num_x10)) or '--'
+    focal_mm = (ae_live.lens_focal_mm and ae_live.lens_focal_mm > 0) and ae_live.lens_focal_mm or 0
+    lens_fl_lbl = (focal_mm > 0) and (tostring(focal_mm) .. 'mm') or string.format('K#%02X', ae_live.lens_id or 0)
+    lens_base_name = (focal_mm > 0) and string.format('Pentax K-Mount %dmm', focal_mm) or string.format('Pentax K-Mount #%02X', ae_live.lens_id or 0)
+  else
+    f_str = lens.stops[lens.stop_i]
+    f_num_x10 = math.floor((tonumber(f_str) or 2.8) * 10 + 0.5)
+    focal_mm = tonumber(string.match(lens.fl or '58mm', '(%d+)')) or 58
+    lens_fl_lbl = lens.fl or '58mm'
+    lens_base_name = lens.name
+  end
   local iso_i = get_item_idx(fn_items.right)
   local iso_auto = (iso_i == 1)
   local ar = auto_iso.ranges[auto_iso.idx] or auto_iso.ranges[2]
   local iso_val = iso_auto and math.max(ar.lo, math.min(ar.hi, 200)) or (tonumber(string.match(fn_items.right.vals[iso_i] or 'ISO 200', '(%d+)')) or 200)
   local iso_step = iso_auto and 2 or (iso_i - 2)
-  local bias_ev = m42_cfg.ev_bias(lens)
+  local bias_ev = is_smart and 0 or m42_cfg.ev_bias(lens)
   local eff_ev = math.max(-9, math.min(9, (cap_ev or 0) + bias_ev))
-  local ae_live = cam.ae_info and cam.ae_info() or nil
-  local live_tv = (ae_live and m42_cfg and m42_cfg.format_apex_tv) and m42_cfg.format_apex_tv(ae_live.tvd) or nil
-  local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
-  if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
-  local tv_str = live_tv or tv_table[tv_i]
-  local exp_num, exp_den = 1, tonumber(string.match(tv_str, '1/(%d+)')) or 250
-  local whole_sec = tonumber(string.match(tv_str, '^(%d+)"$'))
-  if whole_sec and whole_sec > 0 then exp_num, exp_den = whole_sec, 1 end
+  local exp_num, exp_den = 1, 250
+  if ae_live and (ae_live.tv_num or 0) > 0 and (ae_live.tv_den or 0) > 0 then
+    exp_num, exp_den = ae_live.tv_num, ae_live.tv_den
+  else
+    local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
+    if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
+    local tv_str = tv_table[tv_i]
+    exp_num, exp_den = 1, tonumber(string.match(tv_str, '1/(%d+)')) or 250
+    local whole_sec = tonumber(string.match(tv_str, '^(%d+)"$'))
+    if whole_sec and whole_sec > 0 then exp_num, exp_den = whole_sec, 1 end
+  end
 
   local raw_idx  = cam.setting_get(0x5b) or 1 -- 0=PEF, 1=DNG
   local sz_idx   = cam.setting_get(0x52) or 0
@@ -95,9 +111,9 @@ function capture_single_frame(cap_ev)
   local raw_ext  = (raw_idx == 0) and 'PEF' or 'DNG'
   local adpt     = m42_cfg.adapter()
   local adpt_tag = use_asp and (' [' .. asp_p.name .. ']') or ((desq_idx > 0) and (' + ' .. ((adpt.short ~= '') and adpt.short or (lab_desq[lab.desq_i] or '2.00x'))) or '')
-  local desc     = string.sub(string.format('%s%s%s | %s F%s%s', rec_nm, bw_tag, nr_tag, lens.fl or '58mm', f_str, adpt_tag), 1, 63)
+  local desc     = string.sub(string.format('%s%s%s | %s F%s%s', rec_nm, bw_tag, nr_tag, lens_fl_lbl, f_str, adpt_tag), 1, 63)
 
-  local lens_tag = string.sub(lens.name .. ((desq_idx > 0 and adpt.short ~= '') and (' + ' .. adpt.short) or ''), 1, 43)
+  local lens_tag = string.sub(lens_base_name .. ((desq_idx > 0 and adpt.short ~= '') and (' + ' .. adpt.short) or ''), 1, 43)
   local meta = {
     w = out_w, h = out_h, iso = iso_val, exp_num = exp_num, exp_den = exp_den,
     fnum_x10 = f_num_x10, focal_mm = focal_mm, desc = desc, ext = raw_ext,
