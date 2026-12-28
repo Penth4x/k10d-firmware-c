@@ -4877,7 +4877,33 @@ static int l_cam_boot_status(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)st.wordsum);        lua_setfield(L, -2, "wordsum");
     lua_pushboolean(L, st.can_unlock);                  lua_setfield(L, -2, "can_unlock");
     lua_pushboolean(L, st.can_relock);                  lua_setfield(L, -2, "can_relock");
+    lua_pushboolean(L, st.flash_dirty);                 lua_setfield(L, -2, "flash_dirty");
     return 1;
+}
+
+static uint8_t *k10d_read_sd_64k_file(const char *path) {
+    void *sd_fs = get_sdfs();
+    if (!sd_fs || !path) return NULL;
+    ensure_sd_mounted(sd_fs);
+    if (!sdfs_locked_is_mounted(sd_fs, "C")) return NULL;
+    k10d_sd_info_t info;
+    memset(&info, 0, sizeof(info));
+    sd_file_info_new(&info);
+    int st = sdfs_locked_stat(sd_fs, path, &info);
+    uint32_t fsz = info.file_size;
+    sd_file_info_delete(&info, 2U);
+    if (st == 0 || fsz != 0x10000U) return NULL;
+    uint32_t fh = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 1, &fh) == 0U) return NULL;
+    uint8_t *buf = (uint8_t *)malloc(0x10000U);
+    if (!buf) { k10d_sdfs_close(sd_fs, fh); return NULL; }
+    int ok = 1;
+    for (uint32_t off = 0U; off < 0x10000U; off += 4096U) {
+        if (k10d_sdfs_read(sd_fs, fh, buf + off, 4096U) == 0) { ok = 0; break; }
+    }
+    k10d_sdfs_close(sd_fs, fh);
+    if (!ok) { free(buf); return NULL; }
+    return buf;
 }
 
 static int l_cam_boot_flash_common(lua_State *L, int target_rev10) {
@@ -4891,8 +4917,12 @@ static int l_cam_boot_flash_common(lua_State *L, int target_rev10) {
         lua_pushstring(L, "NOR flash busy -- try again");
         return 2;
     }
-    /* Mandatory CRC32-verified SD backup of factory 0x100F0000 -> C:\BOOTBLK.BIN before unlocking! */
-    if (target_rev10) {
+    k10d_boot_status_t live_st;
+    k10d_boot_get_status(&live_st);
+
+    /* Mandatory CRC32-verified SD backup of factory 0x100F0000 -> C:\BOOTBLK.BIN before unlocking!
+     * NEVER overwrite an existing C:\BOOTBLK.BIN with an unrecognized/corrupted live boot block! */
+    if (target_rev10 && live_st.can_unlock) {
         void *sd_fs = get_sdfs();
         if (!sd_fs) {
             k10d_nor_op_unlock();
@@ -4933,9 +4963,15 @@ static int l_cam_boot_flash_common(lua_State *L, int target_rev10) {
         }
     }
     set_sd_activity_led(1);
-    char msg[96];
+    char msg[112];
     msg[0] = '\0';
-    int ok = k10d_boot_flash_sector(target_rev10, msg, sizeof(msg));
+    uint8_t *fallback_base = NULL;
+    if (strcmp(live_st.state, "unknown") == 0) {
+        /* Live 0x100F0000 is unrecognized/corrupted: recover from intact C:\BOOTBLK.BIN on SD! */
+        fallback_base = k10d_read_sd_64k_file("C:\\BOOTBLK.BIN");
+    }
+    int ok = k10d_boot_flash_from_base(fallback_base, target_rev10, msg, sizeof(msg));
+    if (fallback_base) free(fallback_base);
     set_sd_activity_led(0);
     k10d_nor_op_unlock();
     lua_pushboolean(L, ok ? 1 : 0);
@@ -4945,6 +4981,49 @@ static int l_cam_boot_flash_common(lua_State *L, int target_rev10) {
 
 static int l_cam_boot_unlock(lua_State *L) { return l_cam_boot_flash_common(L, 1); }
 static int l_cam_boot_relock(lua_State *L) { return l_cam_boot_flash_common(L, 0); }
+
+/* Live USB-serial emergency recovery: flash a verified 64 KB boot block directly into 0x100F0000
+ * from an SD path (default "C:\BOOTBLK.BIN") or a raw 65536-byte Lua string, regardless of
+ * whether live 0x100F0000 is erased or half-written. */
+static int l_cam_boot_restore_sd(lua_State *L) {
+    size_t arg_len = 0;
+    const char *arg = luaL_optlstring(L, 1, "C:\\BOOTBLK.BIN", &arg_len);
+    int force_any = lua_toboolean(L, 2);
+    if (k10d_usb_get_mode() == K10D_USB_MODE_MSC) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "Refused: USB OTG (MSC) active -- return to camera first");
+        return 2;
+    }
+    if (!k10d_nor_op_try_lock()) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "NOR flash busy -- try again");
+        return 2;
+    }
+    uint8_t *sd_buf = NULL;
+    const uint8_t *img = NULL;
+    if (arg_len == 0x10000U) {
+        img = (const uint8_t *)arg;
+    } else {
+        sd_buf = k10d_read_sd_64k_file(arg);
+        if (!sd_buf) {
+            k10d_nor_op_unlock();
+            lua_pushboolean(L, 0);
+            lua_pushstring(L, "Failed to read exact 65536-byte boot block from SD");
+            return 2;
+        }
+        img = sd_buf;
+    }
+    set_sd_activity_led(1);
+    char msg[112];
+    msg[0] = '\0';
+    int ok = k10d_boot_restore_buf(img, 0x10000U, force_any, msg, sizeof(msg));
+    set_sd_activity_led(0);
+    if (sd_buf) free(sd_buf);
+    k10d_nor_op_unlock();
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushstring(L, msg);
+    return 2;
+}
 
 static int l_cam_probe_rescon(lua_State *L) {
     char buf[512];
@@ -5976,6 +6055,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"boot_status",       l_cam_boot_status},
     {"boot_unlock",       l_cam_boot_unlock},
     {"boot_relock",       l_cam_boot_relock},
+    {"boot_restore_sd",   l_cam_boot_restore_sd},
     {"usb_mode",          l_cam_usb_mode},
     {"usb_stats",         l_cam_usb_stats},
     {"usb_cdc_write",     l_cam_usb_cdc_write},

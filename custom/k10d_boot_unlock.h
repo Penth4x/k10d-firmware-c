@@ -21,9 +21,12 @@ typedef struct {
     uint32_t    wordsum;    /* 32-bit BE wordsum of live 64 KB boot block */
     int         can_unlock; /* 1 iff live boot block == exact Stock 1.31 */
     int         can_relock; /* 1 iff live boot block == exact Rev 10 */
+    int         flash_dirty;/* 1 iff a live boot-block flash failed and NOR needs USB restore */
 } k10d_boot_status_t;
 
 void k10d_boot_get_status(k10d_boot_status_t *out);
 int  k10d_boot_flash_sector(int target_rev10, char *err_out, size_t err_cap);
+int  k10d_boot_flash_from_base(const uint8_t *base64k, int target_rev10, char *err_out, size_t err_cap);
+int  k10d_boot_restore_buf(const uint8_t *buf64k, size_t len, int allow_any, char *err_out, size_t err_cap);
 
 #endif /* K10D_BOOT_UNLOCK_H */

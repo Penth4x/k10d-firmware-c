@@ -198,6 +198,16 @@ end
 function on_input(ev)
   idle_ticks = 0
   if ev.power_off then
+    local bst = cam.boot_status and cam.boot_status() or nil
+    if bst and bst.flash_dirty then
+      -- SAFETY INTERLOCK: Live boot-block flash failed and 0x100F0000 is not verified!
+      -- Refuse power-off so USB CDC-ACM stays alive for cam.boot_restore_sd('C:\\BOOTBLK.BIN')!
+      last_shot_msg = 'POWER OFF BLOCKED! 0x100F0000 UNVERIFIED - Restore over USB!'
+      last_shot_ttl = 250
+      dt_edit.boot.msg = 'DANGER: Boot block unverified! Keep power ON & run cam.boot_restore_sd()!'
+      screen = 'boot_unlock'; built_screen = nil; on_draw()
+      return
+    end
     local bs = chrome.battery_status(false)
     if bs.ok_write then
       local ok = cam.settings_save()
@@ -786,7 +796,7 @@ function on_input(ev)
   if screen == 'boot_unlock' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     local bst = cam.boot_status and cam.boot_status() or { state = 'unknown' }
-    if (ev.left or ev.right) and (bst.can_unlock or bst.can_relock) then
+    if (ev.left or ev.right) and (bst.can_unlock or bst.can_relock or bst.flash_dirty) then
       dt_edit.boot.confirm = not dt_edit.boot.confirm; on_draw(); return
     end
     if ev.ok then
@@ -797,7 +807,9 @@ function on_input(ev)
         dt_edit.boot.confirm = false; on_draw(); return
       end
       local ok, msg
-      if bst.can_unlock then
+      if bst.flash_dirty then
+        ok, msg = cam.boot_restore_sd('C:\\BOOTBLK.BIN')
+      elseif bst.can_unlock then
         ok, msg = cam.boot_unlock()
       elseif bst.can_relock then
         ok, msg = cam.boot_relock()

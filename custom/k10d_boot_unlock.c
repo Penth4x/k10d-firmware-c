@@ -108,6 +108,8 @@ static void sha_to_hex(const uint8_t sha[32], char hex[65]) {
     hex[64] = '\0';
 }
 
+static uint8_t g_boot_flash_dirty; /* .bss: 1 while 0x100F0000 failed post-flash verify */
+
 void k10d_boot_get_status(k10d_boot_status_t *out) {
     if (!out) return;
     memset(out, 0, sizeof(*out));
@@ -116,6 +118,7 @@ void k10d_boot_get_status(k10d_boot_status_t *out) {
     sha256_64k(bb, sha);
     sha_to_hex(sha, out->sha256);
     out->wordsum = wordsum_64k(bb);
+    out->flash_dirty = (g_boot_flash_dirty != 0U) ? 1 : 0;
     if (memcmp(sha, k_boot_rev10_sha256, 32U) == 0) {
         out->state = "rev10";
         out->can_relock = 1;
@@ -127,19 +130,69 @@ void k10d_boot_get_status(k10d_boot_status_t *out) {
     }
 }
 
-int k10d_boot_flash_sector(int target_rev10, char *err_out, size_t err_cap) {
+static int k10d_boot_program_verified_64k(const uint8_t *buf, const uint8_t expect_sha[32],
+                                          char *err_out, size_t err_cap) {
     const uint8_t *bb = (const uint8_t *)(uintptr_t)K10D_BOOT_SECTOR_ADDR;
-    uint8_t live_sha[32];
+
+    /* Ensure silicon-proven stock SRAM flasher at 0x800004xx is pristine before locking CPU */
+    rtos_copy_564_bytes_to_sram();
+    g_boot_flash_dirty = 1U;
+
+    int legal = k10d_rtos_dispatch_legal();
+    if (legal) __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu: mask all IRQs */
+
+    ramflash_80000610(); /* CS0 flash-write unlock + cache off */
+    int flashed_ok = 0;
+    for (int attempt = 0; attempt < 3; attempt++) {
+        uint32_t rc_e = ramflash_8000046e(K10D_BOOT_SECTOR_ADDR);
+        if (rc_e == 0U) {
+            uint32_t rc_p = ramflash_8000048e(K10D_BOOT_SECTOR_ADDR, (uint32_t)(uintptr_t)buf, K10D_BOOT_SECTOR_HW);
+            ramflash_800004da(); /* Force NOR back to Read-Array mode (0xF0) */
+            if (rc_p == 0U && memcmp(bb, buf, K10D_BOOT_SECTOR_BYTES) == 0) {
+                flashed_ok = 1;
+                break;
+            }
+        } else {
+            ramflash_800004da();
+        }
+    }
+    ramflash_80000646(); /* CS0 flash-write re-lock + cache on */
+
+    if (legal) __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu: restore IRQs */
+
+    if (!flashed_ok) {
+        if (err_out) snprintf(err_out, err_cap, "NOR erase/program/verify failed! DO NOT POWER OFF - restore via USB");
+        return 0;
+    }
+
+    /* Final cryptographic post-verification directly from live NOR 0x100F0000 */
+    uint8_t post_sha[32];
+    sha256_64k(bb, post_sha);
+    if (memcmp(post_sha, expect_sha, 32U) != 0) {
+        if (err_out) snprintf(err_out, err_cap, "Post-flash SHA-256 mismatch! DO NOT POWER OFF - restore via USB");
+        return 0;
+    }
+
+    g_boot_flash_dirty = 0U;
+    return 1;
+}
+
+int k10d_boot_flash_from_base(const uint8_t *base64k, int target_rev10, char *err_out, size_t err_cap) {
+    const uint8_t *bb = (const uint8_t *)(uintptr_t)K10D_BOOT_SECTOR_ADDR;
+    const uint8_t *src = base64k ? base64k : bb;
+    uint8_t live_sha[32], src_sha[32];
     sha256_64k(bb, live_sha);
+    sha256_64k(src, src_sha);
 
     const uint8_t *expect_src = target_rev10 ? k_boot_stock_sha256 : k_boot_rev10_sha256;
     const uint8_t *expect_dst = target_rev10 ? k_boot_rev10_sha256 : k_boot_stock_sha256;
 
     if (memcmp(live_sha, expect_dst, 32U) == 0) {
+        g_boot_flash_dirty = 0U;
         if (err_out) snprintf(err_out, err_cap, target_rev10 ? "Already unlocked (Rev 10 active)" : "Already locked (Stock 1.31)");
         return 1;
     }
-    if (memcmp(live_sha, expect_src, 32U) != 0) {
+    if (memcmp(src_sha, expect_src, 32U) != 0) {
         if (err_out) snprintf(err_out, err_cap, "Refused: unrecognized 0x100F0000 boot block");
         return 0;
     }
@@ -149,7 +202,7 @@ int k10d_boot_flash_sector(int target_rev10, char *err_out, size_t err_cap) {
         if (err_out) snprintf(err_out, err_cap, "Out of SDRAM for 64 KB staging buffer");
         return 0;
     }
-    memcpy(buf, bb, K10D_BOOT_SECTOR_BYTES);
+    memcpy(buf, src, K10D_BOOT_SECTOR_BYTES);
 
     /* Apply compact 6-run verified Stock 1.31 <-> Rev 10 delta in SDRAM */
     for (uint32_t i = 0U; i < K10D_BOOT_DELTA_RUNS; i++) {
@@ -176,49 +229,62 @@ int k10d_boot_flash_sector(int target_rev10, char *err_out, size_t err_cap) {
         return 0;
     }
 
-    /* Ensure silicon-proven stock SRAM flasher at 0x800004xx is pristine before locking CPU */
-    rtos_copy_564_bytes_to_sram();
-
-    int legal = k10d_rtos_dispatch_legal();
-    if (legal) __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu: mask all IRQs */
-
-    ramflash_80000610(); /* CS0 flash-write unlock + cache off */
-    int flashed_ok = 0;
-    for (int attempt = 0; attempt < 3; attempt++) {
-        uint32_t rc_e = ramflash_8000046e(K10D_BOOT_SECTOR_ADDR);
-        if (rc_e == 0U) {
-            uint32_t rc_p = ramflash_8000048e(K10D_BOOT_SECTOR_ADDR, (uint32_t)(uintptr_t)buf, K10D_BOOT_SECTOR_HW);
-            ramflash_800004da(); /* Force NOR back to Read-Array mode (0xF0) */
-            if (rc_p == 0U && memcmp(bb, buf, K10D_BOOT_SECTOR_BYTES) == 0) {
-                flashed_ok = 1;
-                break;
-            }
-        } else {
-            ramflash_800004da();
-        }
-    }
-    ramflash_80000646(); /* CS0 flash-write re-lock + cache on */
-
-    if (legal) __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu: restore IRQs */
+    int ok = k10d_boot_program_verified_64k(buf, expect_dst, err_out, err_cap);
     free(buf);
-
-    if (!flashed_ok) {
-        if (err_out) snprintf(err_out, err_cap, "NOR erase/program/verify failed after 3 tries");
-        return 0;
-    }
-
-    /* Final cryptographic post-verification directly from live NOR 0x100F0000 */
-    uint8_t post_sha[32];
-    sha256_64k(bb, post_sha);
-    if (memcmp(post_sha, expect_dst, 32U) != 0) {
-        if (err_out) snprintf(err_out, err_cap, "Post-flash SHA-256 verification mismatch");
-        return 0;
-    }
+    if (!ok) return 0;
 
     if (err_out) {
         snprintf(err_out, err_cap, target_rev10
                  ? "UNLOCKED! Rev 10 Rescue active (no reboot needed)"
                  : "RE-LOCKED! Stock 1.31 bootloader restored");
+    }
+    return 1;
+}
+
+int k10d_boot_flash_sector(int target_rev10, char *err_out, size_t err_cap) {
+    return k10d_boot_flash_from_base(NULL, target_rev10, err_out, err_cap);
+}
+
+int k10d_boot_restore_buf(const uint8_t *buf64k, size_t len, int allow_any, char *err_out, size_t err_cap) {
+    if (!buf64k || len != K10D_BOOT_SECTOR_BYTES) {
+        if (err_out) snprintf(err_out, err_cap, "Refused: boot block image must be exactly 65536 bytes");
+        return 0;
+    }
+    uint8_t sha[32];
+    sha256_64k(buf64k, sha);
+    uint32_t ws = wordsum_64k(buf64k);
+    int is_stock = (memcmp(sha, k_boot_stock_sha256, 32U) == 0);
+    int is_rev10 = (memcmp(sha, k_boot_rev10_sha256, 32U) == 0);
+    if (!is_stock && !is_rev10) {
+        if (!allow_any) {
+            if (err_out) snprintf(err_out, err_cap, "Refused: image SHA-256 is neither Stock 1.31 nor Rev 10 (pass force=true to override)");
+            return 0;
+        }
+        /* Even in force mode, refuse all-0xFF / all-0x00 garbage images */
+        int any_non_ff = 0, any_non_00 = 0;
+        for (uint32_t i = 0U; i < K10D_BOOT_SECTOR_BYTES; i++) {
+            if (buf64k[i] != 0xffU) any_non_ff = 1;
+            if (buf64k[i] != 0x00U) any_non_00 = 1;
+            if (any_non_ff && any_non_00) break;
+        }
+        if (!any_non_ff || !any_non_00) {
+            if (err_out) snprintf(err_out, err_cap, "Refused: blank all-0x00 or all-0xFF image");
+            return 0;
+        }
+    } else if (ws != K10D_BOOT_SECTOR_WORD_SUM) {
+        if (err_out) snprintf(err_out, err_cap, "Refused: boot block wordsum mismatch");
+        return 0;
+    }
+
+    int ok = k10d_boot_program_verified_64k(buf64k, sha, err_out, err_cap);
+    if (!ok) return 0;
+
+    if (err_out) {
+        snprintf(err_out, err_cap, is_rev10
+                 ? "RESTORED Rev 10 Rescue bootloader (SHA-256 verified!)"
+                 : (is_stock
+                    ? "RESTORED Stock 1.31 bootloader (SHA-256 verified!)"
+                    : "RESTORED custom 64 KB boot block (SHA-256 verified!)"));
     }
     return 1;
 }
