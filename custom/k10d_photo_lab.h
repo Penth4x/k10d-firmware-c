@@ -146,13 +146,15 @@ void     k10d_lab_set_pending_pedestal(int32_t ped_y12);
 void     k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y);
 uint32_t k10d_lab_get_hw_miss_count(void);
 
-/* Slice #65: Per-Body Hardware Fingerprint (Factory NOR 0x10006000 + 0x100E0000 + 0x107E0000)
- * + Per-Body 2D Color-Skew & Persistent Hot-Pixel Calibration (C:\PENTH4X\CAL\<8HEX>.BIN) */
-#define K10D_DARK_CAL_MAGIC   0x3143444BU /* "KDC1" */
-#define K10D_DARK_CAL_MAX_HOT 2048U
+/* Slice #65/#66: Per-Body Hardware Fingerprint (Factory NOR 0x10006000 + 0x100E0000 + 0x107E0000)
+ * + Per-Body Multi-ISO 16x12x4 Color-Skew, Static Row-Bias & Warm/Hot-Pixel Calibration (KDC2) */
+#define K10D_DARK_CAL_MAGIC    0x3143444BU /* "KDC1" (legacy v1 8x6x4 single-ISO) */
+#define K10D_DARK_CAL_MAGIC_V2 0x3243444BU /* "KDC2" (v2 16x12x4 multi-ISO + row-bias + 4096 hot) */
+#define K10D_DARK_CAL_MAX_HOT  4096U
+#define K10D_DARK_CAL_STOPS    4U          /* ISO 1600, 3200, 6400, 12800 */
 
 typedef struct {
-    uint32_t magic;            /* K10D_DARK_CAL_MAGIC */
+    uint32_t magic;            /* K10D_DARK_CAL_MAGIC ("KDC1") */
     uint16_t version;          /* 1 */
     uint16_t cal_iso;          /* e.g. 6400 */
     uint64_t body_id;          /* full 64-bit factory NOR fingerprint */
@@ -165,10 +167,26 @@ typedef struct {
 } k10d_dark_cal_hdr_t;
 
 typedef struct {
+    uint32_t magic;                      /* K10D_DARK_CAL_MAGIC_V2 ("KDC2") */
+    uint16_t version;                    /* 2 */
+    uint16_t iso_mask;                   /* bit0=1600, bit1=3200, bit2=6400, bit3=12800 */
+    uint64_t body_id;                    /* full 64-bit factory NOR fingerprint */
+    int16_t  cal_temp_c;                 /* body temp C at calibration time */
+    uint16_t exp_ms;                     /* integration ms (e.g. 50) */
+    uint16_t n_frames;                   /* frames per stop (or total frames) */
+    uint16_t n_hot;                      /* persistent warm+hot pixel count (0..4096) */
+    int16_t  skew_q4[4][4][12][16];      /* 6144 B: 4 ISO stops x 4 Bayer x 12y x 16x Q4 zero-mean */
+    int8_t   row_bias_q2[4][1296];       /* 5184 B: HF static horizontal row bias at ISO 12800 (Q2) */
+    uint32_t crc32;                      /* CRC32 over header (crc32=0) + hot_px[0..n_hot-1] */
+} k10d_dark_cal_v2_hdr_t;
+
+typedef struct {
     uint8_t  valid;
+    uint8_t  version;          /* 1=KDC1, 2=KDC2 */
+    uint16_t iso_mask;         /* KDC2 bitmask of calibrated ISO stops */
     char     body_hex[9];
     char     path[40];
-    uint16_t cal_iso;
+    uint16_t cal_iso;          /* highest calibrated ISO (e.g. 12800) */
     int16_t  cal_temp_c;
     uint16_t exp_ms;
     uint16_t n_frames;

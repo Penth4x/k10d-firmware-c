@@ -4840,6 +4840,8 @@ static void push_dark_cal_info(lua_State *L) {
     k10d_lab_dark_cal_get_info(&ci);
     lua_newtable(L);
     lua_pushboolean(L, ci.valid != 0U);      lua_setfield(L, -2, "valid");
+    lua_pushinteger(L, ci.version);          lua_setfield(L, -2, "version");
+    lua_pushinteger(L, ci.iso_mask);         lua_setfield(L, -2, "iso_mask");
     lua_pushstring(L, ci.body_hex);          lua_setfield(L, -2, "body_id");
     lua_pushstring(L, ci.path);              lua_setfield(L, -2, "path");
     lua_pushinteger(L, ci.cal_iso);          lua_setfield(L, -2, "cal_iso");
@@ -4868,7 +4870,7 @@ static int l_cam_dark_cal_load(lua_State *L) {
     int st = sdfs_locked_stat(sd_fs, path, &info);
     uint32_t fsz = info.file_size;
     sd_file_info_delete(&info, 2U);
-    if (st == 0 || fsz < sizeof(k10d_dark_cal_hdr_t) || fsz > 16384U) {
+    if (st == 0 || fsz < sizeof(k10d_dark_cal_hdr_t) || fsz > 32768U) {
         lua_pushboolean(L, 0); lua_pushstring(L, "No calibration file for this body"); return 2;
     }
     uint32_t fh = 0U;
@@ -4890,7 +4892,7 @@ static int l_cam_dark_cal_load(lua_State *L) {
 }
 
 static int l_cam_calibrate_dark(lua_State *L) {
-    uint16_t iso     = (uint16_t)luaL_optinteger(L, 1, 6400);
+    uint16_t iso     = (uint16_t)luaL_optinteger(L, 1, 0); /* 0 = full 4-ISO KDC2 sweep (1600/3200/6400/12800) */
     uint8_t  frames  = (uint8_t)luaL_optinteger(L, 2, 4);
     uint16_t exp_ms  = (uint16_t)luaL_optinteger(L, 3, 50);
     int16_t temp_c = 0;
@@ -4909,7 +4911,7 @@ static int l_cam_calibrate_dark(lua_State *L) {
         return 2;
     }
     /* Save C:\PENTH4X\CAL\<8HEX>.BIN to SD if mounted & writable */
-    size_t blob_cap = sizeof(k10d_dark_cal_hdr_t) + K10D_DARK_CAL_MAX_HOT * sizeof(uint32_t);
+    size_t blob_cap = sizeof(k10d_dark_cal_v2_hdr_t) + K10D_DARK_CAL_MAX_HOT * sizeof(uint32_t);
     uint8_t *blob = (uint8_t *)malloc(blob_cap);
     size_t blob_len = 0U;
     int saved = 0;
