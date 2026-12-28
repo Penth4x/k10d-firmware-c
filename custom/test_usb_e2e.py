@@ -214,7 +214,12 @@ def main():
         # Slice #9 decoupling proof: !help, !info, and lock-free !diag are served directly by the
         # dedicated USB REALOS task (prio 19) even BEFORE the GUI task finishes booting!
         host.bulk_out(b"!help\n")
-        help_resp = host.bulk_in_pkt().decode("utf-8", errors="replace").strip()
+        pkt = host.bulk_in_pkt()
+        help_buf = bytearray(pkt)
+        while len(pkt) == 512:
+            pkt = host.bulk_in_pkt()
+            help_buf.extend(pkt)
+        help_resp = help_buf.decode("utf-8", errors="replace").strip()
         print(f"  CDC> !help  =>  {help_resp.splitlines()[0]}")
         assert "K10D PentH4X USB CDC-ACM Commands" in help_resp
 

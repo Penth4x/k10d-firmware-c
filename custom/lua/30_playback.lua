@@ -946,7 +946,7 @@ local rdev = {
     { name = '16:9 Cinema',  w = 3872, h = 2176 },
     { name = '65:24 XPan',   w = 3872, h = 1424 },
   },
-  dct_names = { 'Off', 'Crisp Micro+', 'Fast HW NR', 'Raw NR + KDC2' },
+  dct_names = { 'Off', 'Crisp Micro+', 'Fast NR', 'Astro (2D Cal)' },
   bw_presets = {
     { name = 'Off (Recipe Native)', tag = nil,   ccm = nil },
     { name = 'Yellow #8 (Natural)', tag = 'Y8',  ccm = { 123,113,20, 123,113,20, 123,113,20 } },

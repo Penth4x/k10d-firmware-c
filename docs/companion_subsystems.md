@@ -102,7 +102,7 @@ Every companion cleanup commit landing on `master` MUST obey these rules and pas
 6. **Build & runtime gate bar:**
    - `python3 scripts/check_companion_gate.py --base-repo <base> --head-repo <head> --jobs 6` -> **ALL 6 HARD CHECKS PASS** (`0` unexpected changed VAs, `code+rodata <= 243,900 B`, `ram_flasher <= 1,798 B` in stock `0x0F8274` slot, 13 dispatch tables / 794 slots + 256 vectors invariant).
    - `python3 scripts/check_clang_tidy_gate.py` (or targeted clang-tidy on touched files) -> `0` violations.
-   - Live QEMU verification on re-baselined `/home/memorai/qemu-frn` (`gate/wave2`) before Ferro GO (for flasher/boot/CPUCOM slices: `test_stock_usb_oracle.py` + `reflash_ladder.py` with recompiled companion).
+   - Live QEMU verification on re-baselined `/home/memorai/qemu-frn` (`frn-publish`) before Ferro GO (for flasher/boot/CPUCOM slices: `test_stock_usb_oracle.py` + `reflash_ladder.py` with recompiled companion).
 7. **Always pass `--jobs 6`** to `scripts/inplace_companion_gnu.py` (never use its default `64` on this host).
 
 ---
