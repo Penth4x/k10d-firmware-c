@@ -1292,10 +1292,15 @@ static void kdc_prepare_active_iso_table(int32_t eff_iso, int32_t bot_skew_q4[4]
             }
         }
     }
-    for (int k = 0; k < 4; k++) {
-        int32_t bsum = 0;
-        for (int zx = 0; zx < 16; zx++) bsum += (int32_t)g_active_skew_q4[k][11][zx];
-        bot_skew_q4[k] = (bsum + 8) >> 4;
+    if ((mask & K10D_DARK_CAL_FLAG_OB_ANCHOR) != 0U) {
+        /* Slice #67: KDC2 skew_q4 is directly relative to ob_avg -> zero zy=11 vertical-ramp DC step! */
+        for (int k = 0; k < 4; k++) bot_skew_q4[k] = 0;
+    } else {
+        for (int k = 0; k < 4; k++) {
+            int32_t bsum = 0;
+            for (int zx = 0; zx < 16; zx++) bsum += (int32_t)g_active_skew_q4[k][11][zx];
+            bot_skew_q4[k] = (bsum + 8) >> 4;
+        }
     }
     if (rb_scale_q8_out) {
         *rb_scale_q8_out = clamp_i32((eff_iso << 8) / 12800, 16, 512);
@@ -1599,10 +1604,10 @@ int k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t exp_m
                             if (do_zone_y) {
                                 uint32_t zx = sx / 121U;
                                 if (zx > 15U) zx = 15U;
-                                if (v0 <= rc0) { z_sum[0][zy][zx] += v0; z_cnt[0][zy][zx]++; }
-                                if (v1 <= rc1) { z_sum[1][zy][zx] += v1; z_cnt[1][zy][zx]++; }
-                                if (v2 <= rc2) { z_sum[2][zy][zx] += v2; z_cnt[2][zy][zx]++; }
-                                if (v3 <= rc3) { z_sum[3][zy][zx] += v3; z_cnt[3][zy][zx]++; }
+                                if (v0 <= rc0) { z_sum[0][zy][zx] += (v0 - oa0); z_cnt[0][zy][zx]++; }
+                                if (v1 <= rc1) { z_sum[1][zy][zx] += (v1 - oa1); z_cnt[1][zy][zx]++; }
+                                if (v2 <= rc2) { z_sum[2][zy][zx] += (v2 - oa2); z_cnt[2][zy][zx]++; }
+                                if (v3 <= rc3) { z_sum[3][zy][zx] += (v3 - oa3); z_cnt[3][zy][zx]++; }
                             }
                         }
                     }
@@ -1619,32 +1624,23 @@ int k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t exp_m
                         int32_t v3 = (int32_t)((((uint32_t)sp1[1] & 0x0fU) << 8) | (uint32_t)sp1[2]);
                         uint32_t zx = sx / 121U;
                         if (zx > 15U) zx = 15U;
-                        if (v0 <= rc0) { z_sum[0][zy][zx] += v0; z_cnt[0][zy][zx]++; }
-                        if (v1 <= rc1) { z_sum[1][zy][zx] += v1; z_cnt[1][zy][zx]++; }
-                        if (v2 <= rc2) { z_sum[2][zy][zx] += v2; z_cnt[2][zy][zx]++; }
-                        if (v3 <= rc3) { z_sum[3][zy][zx] += v3; z_cnt[3][zy][zx]++; }
+                        if (v0 <= rc0) { z_sum[0][zy][zx] += (v0 - oa0); z_cnt[0][zy][zx]++; }
+                        if (v1 <= rc1) { z_sum[1][zy][zx] += (v1 - oa1); z_cnt[1][zy][zx]++; }
+                        if (v2 <= rc2) { z_sum[2][zy][zx] += (v2 - oa2); z_cnt[2][zy][zx]++; }
+                        if (v3 <= rc3) { z_sum[3][zy][zx] += (v3 - oa3); z_cnt[3][zy][zx]++; }
                     }
                 }
             }
         }
 
-        /* Compute zero-mean Q4 16x12x4 2D skew map for this ISO stop */
-        hdr->iso_mask |= (uint16_t)(1U << s);
+        /* Compute direct ob_avg-anchored Q4 16x12x4 2D skew map for this ISO stop (zero zy=11 DC bias!) */
+        hdr->iso_mask |= (uint16_t)(K10D_DARK_CAL_FLAG_OB_ANCHOR | (1U << s));
         for (int k = 0; k < 4; k++) {
-            int32_t zq4[12][16];
-            int64_t gsum = 0;
             for (int zy = 0; zy < 12; zy++) {
                 for (int zx = 0; zx < 16; zx++) {
                     uint32_t c = z_cnt[k][zy][zx];
-                    int32_t v = c ? (int32_t)(((int64_t)z_sum[k][zy][zx] * 16LL + (int64_t)(c >> 1)) / (int64_t)c) : 0;
-                    zq4[zy][zx] = v;
-                    gsum += v;
-                }
-            }
-            int32_t gmean = (int32_t)((gsum + 96LL) / 192LL);
-            for (int zy = 0; zy < 12; zy++) {
-                for (int zx = 0; zx < 16; zx++) {
-                    hdr->skew_q4[s][k][zy][zx] = (int16_t)clamp_i32(zq4[zy][zx] - gmean, -4096, 4095);
+                    int32_t v = c ? (int32_t)(((int64_t)z_sum[k][zy][zx] * 16LL) / (int64_t)c) : 0;
+                    hdr->skew_q4[s][k][zy][zx] = (int16_t)clamp_i32(v, -4096, 4095);
                 }
             }
         }
@@ -2119,6 +2115,38 @@ static inline int32_t bot_ob_ramp(const k10d_bot_ob_t *ob, int phase, uint32_t c
  *       Unpacks signed (raw - botOB) into 4x 1936x1296 8-bit Anscombe Bayer sub-planes (R/G0/G1/B)
  *       in idle CAP_Y/CB/CR (20 MB), fires 100% Hardware 0x400A Mode 4 + 4x Mode 0/1 V-Deband
  *       on all 4 sub-planes BEFORE 3.4x tungsten blue WB amplification -> ZERO purple shadow veil! */
+static uint8_t g_last_prep_was_raw_gat = 0U;
+
+/* Slice #67: 0 ms Hardware Milbeaut M-4 B2Y OB subtraction via Bank 0 (0x40100100=R, 102=B, 104=Gr, 106=Gb).
+ * Verified live on physical K10D silicon: 11-bit signed two's complement (-ob) & 0x7ff subtracts live botOB
+ * inside the 161 ms hardware B2Y DMA with ZERO CPU RAW touch! */
+int k10d_lab_apply_hw_ob_b2y(int enable) {
+    if (!enable) {
+        mmio_wr16(0x40100100U, 0U);
+        mmio_wr16(0x40100102U, 0U);
+        mmio_wr16(0x40100104U, 0U);
+        mmio_wr16(0x40100106U, 0U);
+        return 1;
+    }
+    k10d_bot_ob_t ob;
+    if (!k10d_lab_measure_bot_ob(&ob) || !ob.valid) {
+        mmio_wr16(0x40100100U, 0U);
+        mmio_wr16(0x40100102U, 0U);
+        mmio_wr16(0x40100104U, 0U);
+        mmio_wr16(0x40100106U, 0U);
+        return 0;
+    }
+    int32_t ob_r  = clamp_i32((ob.ob_l[0] + ob.ob_m[0] + ob.ob_r[0] + 1) / 3, 0, 512);
+    int32_t ob_g0 = clamp_i32((ob.ob_l[1] + ob.ob_m[1] + ob.ob_r[1] + 1) / 3, 0, 512);
+    int32_t ob_g1 = clamp_i32((ob.ob_l[2] + ob.ob_m[2] + ob.ob_r[2] + 1) / 3, 0, 512);
+    int32_t ob_b  = clamp_i32((ob.ob_l[3] + ob.ob_m[3] + ob.ob_r[3] + 1) / 3, 0, 512);
+    mmio_wr16(0x40100100U, (uint16_t)((-ob_r)  & 0x7ff));
+    mmio_wr16(0x40100102U, (uint16_t)((-ob_b)  & 0x7ff));
+    mmio_wr16(0x40100104U, (uint16_t)((-ob_g0) & 0x7ff));
+    mmio_wr16(0x40100106U, (uint16_t)((-ob_g1) & 0x7ff));
+    return 1;
+}
+
 int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
                                   uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                   uint8_t is_bw,
@@ -2126,6 +2154,7 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
     if (out_raw_va)  *out_raw_va  = 0U;
     if (out_ped_y12) *out_ped_y12 = 0;
     g_pending_ped_y12 = 0;
+    g_last_prep_was_raw_gat = 0U;
     if (mode < 2U) return 0;
 
     uint32_t raw_len = 0U;
@@ -2155,7 +2184,8 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
     int32_t wb_r = clamp_i32(base_r + (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4, 0x80, 0x380);
     int32_t wb_b = clamp_i32(base_b - (int32_t)wb_ba * 6 - (int32_t)wb_gm * 4, 0x80, 0x380);
 
-    int use_raw_gat = (!is_bw && (mode >= 3U || iso >= 3200U));
+    /* Slice #67: Pre-Demosaic Raw NR is strictly OPT-IN (mode >= 3U only, never forced by ISO!) */
+    int use_raw_gat = (!is_bw && mode >= 3U);
     uint32_t scr20_len = 0U;
     uint8_t *scr20 = use_raw_gat ? k10d_prime_get_ycbcr_scratch_buf(&scr20_len) : NULL;
     if (use_raw_gat && (!scr20 || scr20_len < 16U * 1024U * 1024U)) use_raw_gat = 0;
@@ -2299,7 +2329,8 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         g_gat_inv_lut[v] = (uint16_t)clamp_i32(lin, 0, 4095);
     }
 
-    /* 1) Unpack 12-bit RAW - KDC2 2D cal & HF row bias -> 4 Anscombe 8-bit Bayer sub-planes (2x unrolled!) */
+    /* 1) Unpack 12-bit RAW - KDC2 2D cal & HF row bias -> 4 Anscombe 8-bit sub-planes (32-bit word-packed!)
+     *    3x uint32_t BE loads = 12 bytes = 8 pixels (4 Bayer pairs) per iteration -> 1x uint32_t store per plane! */
     int32_t gat_off_ch[4] = { gat_off, gat_off, gat_off, gat_off };
     if (!use_2d_cal) {
         for (int k = 0; k < 4; k++) {
@@ -2309,6 +2340,7 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         }
     }
     const int16_t *go0 = g_ob_row[0], *go1 = g_ob_row[1], *go2 = g_ob_row[2], *go3 = g_ob_row[3];
+    const uint8_t *fwd = g_gat_fwd_lut;
     for (uint32_t sy = 0U; sy < sub_h; sy++) {
         if ((sy & 15U) == 0U) {
             if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
@@ -2322,36 +2354,52 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         int32_t rbk2 = use_2d_cal ? -(((int32_t)g_dark_cal_v2.row_bias_q2[2][sy] * rb_scale_q8 + 512) >> 10) : 0;
         int32_t rbk3 = use_2d_cal ? -(((int32_t)g_dark_cal_v2.row_bias_q2[3][sy] * rb_scale_q8 + 512) >> 10) : 0;
         uint32_t y = 16U + (sy << 1);
-        const uint8_t *sp0 = raw + (size_t)y * K10D_RAW_STRIDE + 24U;
-        const uint8_t *sp1 = sp0 + K10D_RAW_STRIDE;
-        uint16_t *p0w = (uint16_t *)(void *)(planes[0] + (size_t)sy * sub_w);
-        uint16_t *p1w = (uint16_t *)(void *)(planes[1] + (size_t)sy * sub_w);
-        uint16_t *p2w = (uint16_t *)(void *)(planes[2] + (size_t)sy * sub_w);
-        uint16_t *p3w = (uint16_t *)(void *)(planes[3] + (size_t)sy * sub_w);
-        for (uint32_t sx = 0U; sx < sub_w; sx += 2U, sp0 += 6, sp1 += 6, p0w++, p1w++, p2w++, p3w++) {
-            uint32_t a0 = sp0[0], a1 = sp0[1], a2 = sp0[2], a3 = sp0[3], a4 = sp0[4], a5 = sp0[5];
-            uint32_t b0 = sp1[0], b1 = sp1[1], b2 = sp1[2], b3 = sp1[3], b4 = sp1[4], b5 = sp1[5];
-            int32_t r0 = (int32_t)((a0 << 4) | (a1 >> 4)) + (int32_t)go0[sx] + rbk0;
-            int32_t g0 = (int32_t)(((a1 & 0x0fU) << 8) | a2) + (int32_t)go1[sx] + rbk1;
-            int32_t r1 = (int32_t)((a3 << 4) | (a4 >> 4)) + (int32_t)go0[sx + 1U] + rbk0;
-            int32_t g1 = (int32_t)(((a4 & 0x0fU) << 8) | a5) + (int32_t)go1[sx + 1U] + rbk1;
-            int32_t h0 = (int32_t)((b0 << 4) | (b1 >> 4)) + (int32_t)go2[sx] + rbk2;
-            int32_t u0 = (int32_t)(((b1 & 0x0fU) << 8) | b2) + (int32_t)go3[sx] + rbk3;
-            int32_t h1 = (int32_t)((b3 << 4) | (b4 >> 4)) + (int32_t)go2[sx + 1U] + rbk2;
-            int32_t u1 = (int32_t)(((b4 & 0x0fU) << 8) | b5) + (int32_t)go3[sx + 1U] + rbk3;
+        const uint32_t *sw0 = (const uint32_t *)(const void *)(raw + (size_t)y * K10D_RAW_STRIDE + 24U);
+        const uint32_t *sw1 = (const uint32_t *)(const void *)(raw + (size_t)(y + 1U) * K10D_RAW_STRIDE + 24U);
+        uint32_t *p0d = (uint32_t *)(void *)(planes[0] + (size_t)sy * sub_w);
+        uint32_t *p1d = (uint32_t *)(void *)(planes[1] + (size_t)sy * sub_w);
+        uint32_t *p2d = (uint32_t *)(void *)(planes[2] + (size_t)sy * sub_w);
+        uint32_t *p3d = (uint32_t *)(void *)(planes[3] + (size_t)sy * sub_w);
+        for (uint32_t sx = 0U; sx < sub_w; sx += 4U, sw0 += 3, sw1 += 3, p0d++, p1d++, p2d++, p3d++) {
+            uint32_t w0 = sw0[0], w1 = sw0[1], w2 = sw0[2];
+            int32_t r0 = (int32_t)(w0 >> 20) + (int32_t)go0[sx] + rbk0;
+            int32_t g0 = (int32_t)((w0 >> 8) & 0xfffU) + (int32_t)go1[sx] + rbk1;
+            int32_t r1 = (int32_t)(((w0 & 0xffU) << 4) | (w1 >> 28)) + (int32_t)go0[sx + 1U] + rbk0;
+            int32_t g1 = (int32_t)((w1 >> 16) & 0xfffU) + (int32_t)go1[sx + 1U] + rbk1;
+            int32_t r2 = (int32_t)((w1 >> 4) & 0xfffU) + (int32_t)go0[sx + 2U] + rbk0;
+            int32_t g2 = (int32_t)(((w1 & 0x0fU) << 8) | (w2 >> 24)) + (int32_t)go1[sx + 2U] + rbk1;
+            int32_t r3 = (int32_t)((w2 >> 12) & 0xfffU) + (int32_t)go0[sx + 3U] + rbk0;
+            int32_t g3 = (int32_t)(w2 & 0xfffU) + (int32_t)go1[sx + 3U] + rbk1;
             if ((uint32_t)r0 > 4095U) r0 = (r0 < 0) ? 0 : 4095;
             if ((uint32_t)g0 > 4095U) g0 = (g0 < 0) ? 0 : 4095;
             if ((uint32_t)r1 > 4095U) r1 = (r1 < 0) ? 0 : 4095;
             if ((uint32_t)g1 > 4095U) g1 = (g1 < 0) ? 0 : 4095;
+            if ((uint32_t)r2 > 4095U) r2 = (r2 < 0) ? 0 : 4095;
+            if ((uint32_t)g2 > 4095U) g2 = (g2 < 0) ? 0 : 4095;
+            if ((uint32_t)r3 > 4095U) r3 = (r3 < 0) ? 0 : 4095;
+            if ((uint32_t)g3 > 4095U) g3 = (g3 < 0) ? 0 : 4095;
+            *p0d = ((uint32_t)fwd[r0] << 24) | ((uint32_t)fwd[r1] << 16) | ((uint32_t)fwd[r2] << 8) | (uint32_t)fwd[r3];
+            *p1d = ((uint32_t)fwd[g0] << 24) | ((uint32_t)fwd[g1] << 16) | ((uint32_t)fwd[g2] << 8) | (uint32_t)fwd[g3];
+
+            uint32_t v0 = sw1[0], v1 = sw1[1], v2 = sw1[2];
+            int32_t h0 = (int32_t)(v0 >> 20) + (int32_t)go2[sx] + rbk2;
+            int32_t u0 = (int32_t)((v0 >> 8) & 0xfffU) + (int32_t)go3[sx] + rbk3;
+            int32_t h1 = (int32_t)(((v0 & 0xffU) << 4) | (v1 >> 28)) + (int32_t)go2[sx + 1U] + rbk2;
+            int32_t u1 = (int32_t)((v1 >> 16) & 0xfffU) + (int32_t)go3[sx + 1U] + rbk3;
+            int32_t h2 = (int32_t)((v1 >> 4) & 0xfffU) + (int32_t)go2[sx + 2U] + rbk2;
+            int32_t u2 = (int32_t)(((v1 & 0x0fU) << 8) | (v2 >> 24)) + (int32_t)go3[sx + 2U] + rbk3;
+            int32_t h3 = (int32_t)((v2 >> 12) & 0xfffU) + (int32_t)go2[sx + 3U] + rbk2;
+            int32_t u3 = (int32_t)(v2 & 0xfffU) + (int32_t)go3[sx + 3U] + rbk3;
             if ((uint32_t)h0 > 4095U) h0 = (h0 < 0) ? 0 : 4095;
             if ((uint32_t)u0 > 4095U) u0 = (u0 < 0) ? 0 : 4095;
             if ((uint32_t)h1 > 4095U) h1 = (h1 < 0) ? 0 : 4095;
             if ((uint32_t)u1 > 4095U) u1 = (u1 < 0) ? 0 : 4095;
-            /* Big-endian FR30: high byte = sx, low byte = sx+1 */
-            *p0w = (uint16_t)(((uint16_t)g_gat_fwd_lut[r0] << 8) | (uint16_t)g_gat_fwd_lut[r1]);
-            *p1w = (uint16_t)(((uint16_t)g_gat_fwd_lut[g0] << 8) | (uint16_t)g_gat_fwd_lut[g1]);
-            *p2w = (uint16_t)(((uint16_t)g_gat_fwd_lut[h0] << 8) | (uint16_t)g_gat_fwd_lut[h1]);
-            *p3w = (uint16_t)(((uint16_t)g_gat_fwd_lut[u0] << 8) | (uint16_t)g_gat_fwd_lut[u1]);
+            if ((uint32_t)h2 > 4095U) h2 = (h2 < 0) ? 0 : 4095;
+            if ((uint32_t)u2 > 4095U) u2 = (u2 < 0) ? 0 : 4095;
+            if ((uint32_t)h3 > 4095U) h3 = (h3 < 0) ? 0 : 4095;
+            if ((uint32_t)u3 > 4095U) u3 = (u3 < 0) ? 0 : 4095;
+            *p2d = ((uint32_t)fwd[h0] << 24) | ((uint32_t)fwd[h1] << 16) | ((uint32_t)fwd[h2] << 8) | (uint32_t)fwd[h3];
+            *p3d = ((uint32_t)fwd[u0] << 24) | ((uint32_t)fwd[u1] << 16) | ((uint32_t)fwd[u2] << 8) | (uint32_t)fwd[u3];
         }
     }
 
@@ -2387,7 +2435,9 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         }
     }
 
-    /* 3) Inverse-Anscombe back into non-destructive 12-bit packed BE RAW at stage_raw (2x unrolled!) */
+    /* 3) Inverse-Anscombe back into non-destructive 12-bit packed BE RAW at stage_raw (32-bit word-packed!)
+     *    1x uint32_t load per plane (4 pixels) -> 3x uint32_t BE stores (12 bytes = 8 pixels) per row! */
+    const uint16_t *inv = g_gat_inv_lut;
     for (uint32_t sy = 0U; sy < sub_h; sy++) {
         if ((sy & 15U) == 0U) {
             if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return 0; }
@@ -2400,25 +2450,34 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         uint8_t *dr1 = dr0 + K10D_RAW_STRIDE;
         memcpy(dr0, sr0, 24U); memcpy(dr1, sr1, 24U);
         memcpy(dr0 + 5832U, sr0 + 5832U, 72U); memcpy(dr1 + 5832U, sr1 + 5832U, 72U);
-        const uint16_t *p0w = (const uint16_t *)(const void *)(planes[0] + (size_t)sy * sub_w);
-        const uint16_t *p1w = (const uint16_t *)(const void *)(planes[1] + (size_t)sy * sub_w);
-        const uint16_t *p2w = (const uint16_t *)(const void *)(planes[2] + (size_t)sy * sub_w);
-        const uint16_t *p3w = (const uint16_t *)(const void *)(planes[3] + (size_t)sy * sub_w);
-        uint8_t *dp0 = dr0 + 24U;
-        uint8_t *dp1 = dr1 + 24U;
-        for (uint32_t sx = 0U; sx < sub_w; sx += 2U, dp0 += 6, dp1 += 6, p0w++, p1w++, p2w++, p3w++) {
-            uint32_t w0 = *p0w, w1 = *p1w, w2 = *p2w, w3 = *p3w;
-            uint16_t a0 = g_gat_inv_lut[w0 >> 8],   b0 = g_gat_inv_lut[w1 >> 8];
-            uint16_t a1 = g_gat_inv_lut[w0 & 0xffU], b1 = g_gat_inv_lut[w1 & 0xffU];
-            uint16_t c0 = g_gat_inv_lut[w2 >> 8],   d0 = g_gat_inv_lut[w3 >> 8];
-            uint16_t c1 = g_gat_inv_lut[w2 & 0xffU], d1 = g_gat_inv_lut[w3 & 0xffU];
-            dp0[0] = (uint8_t)(a0 >> 4); dp0[1] = (uint8_t)(((a0 & 0x0fU) << 4) | (b0 >> 8)); dp0[2] = (uint8_t)(b0 & 0xffU);
-            dp0[3] = (uint8_t)(a1 >> 4); dp0[4] = (uint8_t)(((a1 & 0x0fU) << 4) | (b1 >> 8)); dp0[5] = (uint8_t)(b1 & 0xffU);
-            dp1[0] = (uint8_t)(c0 >> 4); dp1[1] = (uint8_t)(((c0 & 0x0fU) << 4) | (d0 >> 8)); dp1[2] = (uint8_t)(d0 & 0xffU);
-            dp1[3] = (uint8_t)(c1 >> 4); dp1[4] = (uint8_t)(((c1 & 0x0fU) << 4) | (d1 >> 8)); dp1[5] = (uint8_t)(d1 & 0xffU);
+        const uint32_t *p0d = (const uint32_t *)(const void *)(planes[0] + (size_t)sy * sub_w);
+        const uint32_t *p1d = (const uint32_t *)(const void *)(planes[1] + (size_t)sy * sub_w);
+        const uint32_t *p2d = (const uint32_t *)(const void *)(planes[2] + (size_t)sy * sub_w);
+        const uint32_t *p3d = (const uint32_t *)(const void *)(planes[3] + (size_t)sy * sub_w);
+        uint32_t *dw0 = (uint32_t *)(void *)(dr0 + 24U);
+        uint32_t *dw1 = (uint32_t *)(void *)(dr1 + 24U);
+        for (uint32_t sx = 0U; sx < sub_w; sx += 4U, dw0 += 3, dw1 += 3, p0d++, p1d++, p2d++, p3d++) {
+            uint32_t q0 = *p0d, q1 = *p1d;
+            uint32_t a0 = inv[q0 >> 24],          b0 = inv[q1 >> 24];
+            uint32_t a1 = inv[(q0 >> 16) & 0xffU], b1 = inv[(q1 >> 16) & 0xffU];
+            uint32_t a2 = inv[(q0 >> 8) & 0xffU],  b2 = inv[(q1 >> 8) & 0xffU];
+            uint32_t a3 = inv[q0 & 0xffU],         b3 = inv[q1 & 0xffU];
+            dw0[0] = (a0 << 20) | (b0 << 8) | (a1 >> 4);
+            dw0[1] = ((a1 & 0x0fU) << 28) | (b1 << 16) | (a2 << 4) | (b2 >> 8);
+            dw0[2] = ((b2 & 0xffU) << 24) | (a3 << 12) | b3;
+
+            uint32_t q2 = *p2d, q3 = *p3d;
+            uint32_t c0 = inv[q2 >> 24],          d0 = inv[q3 >> 24];
+            uint32_t c1 = inv[(q2 >> 16) & 0xffU], d1 = inv[(q3 >> 16) & 0xffU];
+            uint32_t c2 = inv[(q2 >> 8) & 0xffU],  d2 = inv[(q3 >> 8) & 0xffU];
+            uint32_t c3 = inv[q2 & 0xffU],         d3 = inv[q3 & 0xffU];
+            dw1[0] = (c0 << 20) | (d0 << 8) | (c1 >> 4);
+            dw1[1] = ((c1 & 0x0fU) << 28) | (d1 << 16) | (c2 << 4) | (d2 >> 8);
+            dw1[2] = ((d2 & 0xffU) << 24) | (c3 << 12) | d3;
         }
     }
 
+    g_last_prep_was_raw_gat = 1U;
     if (out_raw_va)  *out_raw_va  = (uint32_t)(uintptr_t)stage_raw;
     if (out_ped_y12) *out_ped_y12 = 0;
     k10d_ui_op_end();
@@ -2462,19 +2521,24 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
          * 0x400A Chroma Crush + Neutral-Pedestal Black-Point Restore (0 silent SW fallbacks!). */
         int hw_ok = proto2_dct_plane_hw_mode4_fast(py, w, h, 1);
         if (hw_ok) {
-            uint32_t stg_max = 0U;
-            uint8_t *stg = k10d_prime_get_usb_stage_buf(&stg_max);
-            k10d_bot_ob_t ob_chk;
-            int32_t sig_chk = (k10d_lab_measure_bot_ob(&ob_chk) && ob_chk.valid) ? ob_chk.sig_adu : g_last_bot_ob_sig;
-            int32_t tau_wide = (eff_iso >= 12800U) ? 18 : ((eff_iso >= 6400U) ? 14 : 10);
-            if (stg && eff_iso >= 1600U && sig_chk >= 12) {
-                (void)proto2_hw_400a_vdeband_4x(py, stg, stg_max, w, h, tau_wide);
+            /* Slice #67: Skip 6.7s CPU vdeband_4x when Pre-Demosaic Raw NR already ran 4-plane 0x400A
+             * anisotropic V-stripe crush OR on Fast HW NR (mode 2 with no CPU pedestal)! */
+            if (!g_last_prep_was_raw_gat && g_pending_ped_y12 > 0) {
+                uint32_t stg_max = 0U;
+                uint8_t *stg = k10d_prime_get_usb_stage_buf(&stg_max);
+                k10d_bot_ob_t ob_chk;
+                int32_t sig_chk = (k10d_lab_measure_bot_ob(&ob_chk) && ob_chk.valid) ? ob_chk.sig_adu : g_last_bot_ob_sig;
+                int32_t tau_wide = (eff_iso >= 12800U) ? 18 : ((eff_iso >= 6400U) ? 14 : 10);
+                if (stg && eff_iso >= 1600U && sig_chk >= 12) {
+                    (void)proto2_hw_400a_vdeband_4x(py, stg, stg_max, w, h, tau_wide);
+                }
             }
             proto2_program_400a_chroma_bank();
             (void)proto2_dct_plane_hw_mode4_fast(pcb, w >> 1, h, 0);
             (void)proto2_dct_plane_hw_mode4_fast(pcr, w >> 1, h, 0);
             proto2_program_400a_hw_banks(dct_mode, tau_y);
         }
+        g_last_prep_was_raw_gat = 0U;
         /* Subtract Gear 1 Neutral Pedestal AFTER hardware YNR + 0x400A (restores ink-black floor!) */
         if (g_pending_ped_y12 > 0) {
             uint32_t pi = (uint32_t)clamp_i32(g_pending_ped_y12, 0, 4095);

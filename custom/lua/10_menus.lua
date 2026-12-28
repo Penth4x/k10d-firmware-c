@@ -24,7 +24,7 @@ local tabs = {
       { name = 'Digital Preview',     action = 'preview', vals = {'Open ->'}, idx = 1 },
       { name = 'Aspect Ratio',        aspect = true, vals = {'3:2 Full', '4:3 Medium', '4:5 Portrait', '1:1 Square', '16:9 Cinema', '65:24 XPan'}, idx = 1 },
       { name = 'B&W Lens Filter',     bw_shoot = true, vals = {'Off', 'Yellow #8', 'Orange #21', 'Red #25', 'Green #11', 'Blue #47'}, idx = 1 },
-      { name = 'High-ISO NR',         nr_cfg = true, vals = {'Auto (ISO>=1600)', 'Off', '4-Pass Fast', '16-Pass Col-4'}, idx = 1 },
+      { name = 'High-ISO NR',         nr_cfg = true, vals = {'Auto (Fast HW)', 'Off', 'Fast HW NR', 'Raw NR (Opt-In)'}, idx = 1 },
       { name = 'Anamorphic De-Squeeze', desq_shoot = true, vals = {'1.00x (Off)', '1.33x', '1.50x', '1.80x', '2.00x Scope'}, idx = 1 },
     }
   },

@@ -1649,6 +1649,14 @@ int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
         /* Always ensure B2Y 3x3 CCM enable bit 8 (0x0100) is active before firing B2Y
          * (stock prime_set_ccm helper writes 0x0001 which clears bit 8 on real silicon!). */
         mmio_wr16(0x40100400U, 0x0100U);
+        /* Slice #67: When Pre-Demosaic Raw NR supplies pre-calibrated raw_va, clear HW B2Y OB Bank 0
+         * so black level is never double-subtracted! */
+        if (opts && opts->raw_va != 0U) {
+            mmio_wr16(0x40100100U, 0U);
+            mmio_wr16(0x40100102U, 0U);
+            mmio_wr16(0x40100104U, 0U);
+            mmio_wr16(0x40100106U, 0U);
+        }
     }
 
     const uint16_t b2y_w = 3872U;

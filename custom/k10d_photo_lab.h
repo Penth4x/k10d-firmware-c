@@ -138,6 +138,7 @@ typedef struct {
 } k10d_bot_ob_t;
 
 int      k10d_lab_measure_bot_ob(k10d_bot_ob_t *out);
+int      k10d_lab_apply_hw_ob_b2y(int enable);
 int      k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
                                        uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                        uint8_t is_bw,
@@ -150,8 +151,9 @@ uint32_t k10d_lab_get_hw_miss_count(void);
  * + Per-Body Multi-ISO 16x12x4 Color-Skew, Static Row-Bias & Warm/Hot-Pixel Calibration (KDC2) */
 #define K10D_DARK_CAL_MAGIC    0x3143444BU /* "KDC1" (legacy v1 8x6x4 single-ISO) */
 #define K10D_DARK_CAL_MAGIC_V2 0x3243444BU /* "KDC2" (v2 16x12x4 multi-ISO + row-bias + 4096 hot) */
-#define K10D_DARK_CAL_MAX_HOT  4096U
-#define K10D_DARK_CAL_STOPS    4U          /* ISO 1600, 3200, 6400, 12800 */
+#define K10D_DARK_CAL_MAX_HOT         4096U
+#define K10D_DARK_CAL_STOPS           4U      /* ISO 1600, 3200, 6400, 12800 */
+#define K10D_DARK_CAL_FLAG_OB_ANCHOR  0x8000U /* iso_mask bit15: skew_q4 directly relative to ob_avg */
 
 typedef struct {
     uint32_t magic;            /* K10D_DARK_CAL_MAGIC ("KDC1") */

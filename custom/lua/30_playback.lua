@@ -946,7 +946,7 @@ local rdev = {
     { name = '16:9 Cinema',  w = 3872, h = 2176 },
     { name = '65:24 XPan',   w = 3872, h = 1424 },
   },
-  dct_names = { 'Off', 'Crisp Micro+', '4-Pass Fast NR', '16-Pass Col-4 NR' },
+  dct_names = { 'Off', 'Crisp Micro+', 'Fast HW NR', 'Raw NR + KDC2' },
   bw_presets = {
     { name = 'Off (Recipe Native)', tag = nil,   ccm = nil },
     { name = 'Yellow #8 (Natural)', tag = 'Y8',  ccm = { 123,113,20, 123,113,20, 123,113,20 } },
@@ -1072,13 +1072,16 @@ function rdev.develop_to_cap_buffers()
     if cam.lab_apply_dev then cam.lab_apply_dev(rdev.opts(), rdev.scene) end
   end
 
-  -- Non-destructive Dual-Gear High-ISO Raw Pre-Stage (botOB + Neutral-Pedestal or 4-plane HW-0x400A GAT)
+  -- Slice #67: Fast HW NR (mode 2) uses 0 ms Milbeaut B2Y HW OB (0x40100100..106) + HW 0x400A (~0.5s total!);
+  -- Pre-Demosaic Raw NR + KDC2 (mode 3) is strictly OPT-IN!
   local b2y_raw_va = nil
   local nr_mode = (rdev.dct_i or 1) - 1
-  if nr_mode >= 2 and cam.lab_prepare_high_iso then
+  if nr_mode == 3 and cam.lab_prepare_high_iso then
     local hok, rva = cam.lab_prepare_high_iso(nr_mode, ex.iso or 1600, rdev.wb_i - 1, wb_fine.ba, wb_fine.gm, is_bw)
     if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
     if hok and rva and rva ~= 0 then b2y_raw_va = rva end
+  elseif cam.lab_apply_hw_ob then
+    cam.lab_apply_hw_ob(nr_mode == 2 and (ex.iso or 0) >= 1600)
   end
 
   local ok, _, _, err = cam.prime_b2y({ wb = rdev.wb_i - 1, ba = wb_fine.ba, gm = wb_fine.gm, raw_va = b2y_raw_va })

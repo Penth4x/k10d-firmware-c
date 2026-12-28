@@ -4841,7 +4841,8 @@ static void push_dark_cal_info(lua_State *L) {
     lua_newtable(L);
     lua_pushboolean(L, ci.valid != 0U);      lua_setfield(L, -2, "valid");
     lua_pushinteger(L, ci.version);          lua_setfield(L, -2, "version");
-    lua_pushinteger(L, ci.iso_mask);         lua_setfield(L, -2, "iso_mask");
+    lua_pushinteger(L, ci.iso_mask & 0x0fU); lua_setfield(L, -2, "iso_mask");
+    lua_pushboolean(L, (ci.iso_mask & K10D_DARK_CAL_FLAG_OB_ANCHOR) != 0U); lua_setfield(L, -2, "ob_anchored");
     lua_pushstring(L, ci.body_hex);          lua_setfield(L, -2, "body_id");
     lua_pushstring(L, ci.path);              lua_setfield(L, -2, "path");
     lua_pushinteger(L, ci.cal_iso);          lua_setfield(L, -2, "cal_iso");
@@ -4850,6 +4851,12 @@ static void push_dark_cal_info(lua_State *L) {
     lua_pushinteger(L, ci.n_frames);         lua_setfield(L, -2, "n_frames");
     lua_pushinteger(L, ci.n_hot);            lua_setfield(L, -2, "n_hot");
     lua_pushinteger(L, ci.max_skew_x10);     lua_setfield(L, -2, "max_skew_x10");
+}
+
+static int l_cam_lab_apply_hw_ob(lua_State *L) {
+    int en = lua_toboolean(L, 1);
+    lua_pushboolean(L, k10d_lab_apply_hw_ob_b2y(en) != 0);
+    return 1;
 }
 
 static int l_cam_dark_cal_info(lua_State *L) {
@@ -6110,6 +6117,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_run_dct",       l_cam_lab_run_dct},
     {"lab_run_nr_layer_a",l_cam_lab_run_nr_layer_a},
     {"lab_measure_bot_ob",l_cam_lab_measure_bot_ob},
+    {"lab_apply_hw_ob",   l_cam_lab_apply_hw_ob},
     {"lab_prepare_high_iso", l_cam_lab_prepare_high_iso},
     {"lab_set_preview_loupe", l_cam_lab_set_preview_loupe},
     {"lab_hw_miss_count", l_cam_lab_hw_miss_count},

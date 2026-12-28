@@ -103,7 +103,7 @@ function capture_single_frame(cap_ev)
   local nr_mode  = 0
   if fmt_idx ~= 1 then
     if nr_i == 1 then
-      nr_mode = (iso_val >= 3200) and 3 or ((iso_val >= 1600) and 2 or 0)
+      nr_mode = (iso_val >= 1600) and 2 or 0  -- Slice #67: Auto uses 0.5s Fast HW NR; Raw NR is strictly opt-in!
     elseif nr_i == 3 then nr_mode = 2
     elseif nr_i == 4 then nr_mode = 3 end
   end
@@ -202,12 +202,15 @@ function capture_single_frame(cap_ev)
       end
     end
 
-    -- Stage 1b (Slice #62): Non-destructive Dual-Gear High-ISO Raw Pre-Stage (botOB + Neutral-Pedestal or 4-plane HW-0x400A GAT)
+    -- Stage 1b (Slice #67): Fast HW NR (mode 2) uses 0 ms B2Y HW OB (0x40100100..106);
+    -- Pre-Demosaic Raw NR + KDC2 (mode 3) is strictly OPT-IN!
     local b2y_raw_va = nil
-    if nr_mode >= 2 and cam.lab_prepare_high_iso then
+    if nr_mode == 3 and cam.lab_prepare_high_iso then
       local is_bw = (act_rec and act_rec.tag == 'B&W') or (bw_f > 0)
       local hok, rva = cam.lab_prepare_high_iso(nr_mode, iso_val, wb_idx, wb_fine.ba, wb_fine.gm, is_bw)
       if hok and rva and rva ~= 0 then b2y_raw_va = rva end
+    elseif cam.lab_apply_hw_ob then
+      cam.lab_apply_hw_ob(nr_mode == 2 and iso_val >= 1600)
     end
 
     -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe + Filmic LUTs
