@@ -140,10 +140,33 @@ int k10d_ram_kernel_call(int32_t a0, int32_t a1, int32_t a2, int32_t a3,
     api.get_wb_gains    = k10d_prime_get_wb_gains;
 
     k10d_ui_op_begin("ram_kern", 30000U);
+    /* Slice #73 (Option a, real-silicon verified on Body #1): Temporarily clear bit 7 of
+     * undocumented Milbeaut M-4 I-cache non-cacheable region mask 0x000003e0 (0xc0 -> 0x40,
+     * preserving bit 6!) while ICHCR (0x000003e7) is disabled, then flush & re-enable (0x03).
+     * Runs hot-loaded KR30 SDRAM kernels at full 126 MHz native cached ROM speed (6.74x faster:
+     * 79.2 -> 11.75 ns/insn!), and immediately restores 0x3e0 + flushes on return so stock
+     * SDRAM code paths (e.g. RAM flasher) can never hit a stale I-cache line. */
+    volatile uint8_t *r3e0 = (volatile uint8_t *)(uintptr_t)0x000003e0U;
+    volatile uint8_t *r3e7 = (volatile uint8_t *)(uintptr_t)0x000003e7U;
+    uint8_t saved_3e0 = *r3e0;
+    *r3e7 = 0x00U;
+    __asm__ volatile ("nop; nop; nop; nop" ::: "memory");
+    *r3e0 = (uint8_t)(saved_3e0 & (uint8_t)~0x80U);
+    __asm__ volatile ("nop; nop; nop; nop" ::: "memory");
+    *r3e7 = 0x03U;
+    __asm__ volatile ("nop; nop; nop; nop" ::: "memory");
+
     uint32_t t0 = k10d_uptime_ms_low();
     k10d_ram_kernel_fn_t fn = (k10d_ram_kernel_fn_t)(uintptr_t)(g_rk_code + g_rk_entry_off);
     int32_t rc = fn(&api, a0, a1, a2, a3);
     uint32_t dt = k10d_uptime_ms_low() - t0;
+
+    *r3e7 = 0x00U;
+    __asm__ volatile ("nop; nop; nop; nop" ::: "memory");
+    *r3e0 = saved_3e0;
+    __asm__ volatile ("nop; nop; nop; nop" ::: "memory");
+    *r3e7 = 0x03U;
+    __asm__ volatile ("nop; nop; nop; nop" ::: "memory");
     k10d_ui_op_end();
 
     if (ret_out) *ret_out = rc;

@@ -346,7 +346,7 @@ int k10d_core_bench_run(const char *filter, const char *sd_path, uint32_t scale_
         g_bench_sdram_data[i] = 0x55667788U + i;
     }
 
-    char hdr[160];
+    char hdr[256];
     snprintf(hdr, sizeof(hdr),
              "# K10D_CORE_BENCH a1=0x%08x s16=0x%08x s32=0x%08x s64=0x%08x sram=0x%08x sdram=0x%08x div=%u\r\n"
              "name,iterations,insns_per_iter,ms_kernel,ms_control\r\n",

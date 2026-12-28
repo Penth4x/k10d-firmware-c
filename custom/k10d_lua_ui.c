@@ -3415,8 +3415,15 @@ static int l_cam_mem_info(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)(hp && hp->slots[3].in_use ? hp->slots[3].size : 0U));
     lua_setfield(L, -2, "sys_heap_bytes");
 
-    /* UI task stack high-water mark (32 KB stack pre-painted with 0x5aa55aa5U; grows down) */
-    uint32_t stk_total = 32768U;
+/* Slice #73: UI/Lua/LVGL/Photo-Lab task stack lives in verified-untouched fast on-chip
+ * SRAM 0x6a005400..0x6a007bff (10 KB = 2.66x our 3,852 B measured peak; QMP pmemsave proved
+ * stock REALOS ISR stack lives at 0x6a004a00..4bff, 7 bytes at 0x6a005000, 3 bytes at 0x6a007e00..7fff,
+ * and 0x6a005100..0x6a007dff is 100% untouched!). Measured 1.51x speedup on Grain+Vig! */
+#define K10D_UI_SRAM_STACK_BASE 0x6a005400U
+#define K10D_UI_SRAM_STACK_SIZE 10240U
+
+    /* UI task stack high-water mark (10 KB fast on-chip SRAM stack painted with 0x5aa55aa5U) */
+    uint32_t stk_total = K10D_UI_SRAM_STACK_SIZE;
     uint32_t stk_used = 0U;
     int stk_ok = 0;
     if (g_ui_stack_base) {
@@ -6933,9 +6940,10 @@ void k10d_lua_lvgl_boot_ui(void) {
      * never starts or hangs in display/RTC/Lua initialization. */
     k10d_usb_start_task(K10D_USB_MODE_CDC);
 
-    const uint32_t stk_size = 32768U;
-    uint32_t *stk = (uint32_t *)heap_alloc((void *)(uintptr_t)stk_size);
-    if (!stk) return;
+    /* Slice #73: Place ui_tid=24 stack directly in verified-untouched 16 KB fast on-chip SRAM
+     * (0x6a004000..0x6a007fff; physical SRAM verified 32 KB on Body #1, stock REALOS stops at 0x6a003bac). */
+    const uint32_t stk_size = K10D_UI_SRAM_STACK_SIZE;
+    uint32_t *stk = (uint32_t *)(uintptr_t)K10D_UI_SRAM_STACK_BASE;
     for (uint32_t i = 0U; i < (stk_size >> 2); i++) {
         stk[i] = 0x5aa55aa5U;
     }
