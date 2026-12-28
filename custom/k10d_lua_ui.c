@@ -4865,9 +4865,10 @@ static int l_cam_lab_apply_hw_ob(lua_State *L) {
 }
 
 static int l_cam_lab_run_ys_garrote(lua_State *L) {
-    uint16_t iso  = (uint16_t)luaL_optinteger(L, 1, 1600);
-    uint32_t step = (uint32_t)luaL_optinteger(L, 2, 4);
-    lua_pushboolean(L, k10d_lab_run_ys_garrote_full(iso, step) != 0);
+    uint16_t iso    = (uint16_t)luaL_optinteger(L, 1, 1600);
+    uint32_t shifts = (uint32_t)luaL_optinteger(L, 2, 2);
+    int32_t  tau_ov = (int32_t)luaL_optinteger(L, 3, -1);
+    lua_pushboolean(L, k10d_lab_run_ys_garrote_full(iso, shifts, tau_ov) != 0);
     return 1;
 }
 

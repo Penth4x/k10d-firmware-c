@@ -140,7 +140,7 @@ typedef struct {
 int      k10d_lab_measure_bot_ob(k10d_bot_ob_t *out);
 int      k10d_lab_apply_hw_ob_b2y(int enable, uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                   int32_t ped_override, int32_t tau_override);
-int      k10d_lab_run_ys_garrote_full(uint16_t iso, uint32_t step);
+int      k10d_lab_run_ys_garrote_full(uint16_t iso, uint32_t shifts, int32_t tau_override);
 int      k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
                                        uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                        uint8_t is_bw,
