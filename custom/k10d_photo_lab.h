@@ -191,4 +191,15 @@ void     k10d_lab_dark_cal_get_info(k10d_dark_cal_info_t *out);
 int      k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t exp_ms,
                                        int16_t temp_c, const char **err_out);
 
+/* Slice #71: Shared HW DMA & fast-copy primitives exposed to hotfixable SDRAM C kernels */
+void k10d_lab_fast_memcpy_u32(void *dst, const void *src, size_t n);
+int  k10d_lab_hw_400a_strip(uint16_t mode, const void *src_aligned, void *dst_aligned,
+                            uint16_t src_stride, uint16_t dst_stride,
+                            uint16_t width_px, uint16_t height_px);
+int  k10d_lab_rc_resize_dual(uint32_t in0, uint32_t out0, uint32_t in1, uint32_t out1,
+                             uint16_t in_w, uint16_t in_h, uint16_t in_stride,
+                             uint16_t out_w, uint16_t out_h, uint16_t out_stride);
+int  k10d_lab_rc_shift_x_1to1(uint32_t in_va, uint32_t out_va, uint16_t stride,
+                              uint16_t out_w, uint16_t out_h, uint16_t x_start_q8);
+
 #endif /* K10D_PHOTO_LAB_H */

@@ -29,6 +29,7 @@
 #include "k10d_shooting.h"
 #include "k10d_milbeaut_probes.h"
 #include "k10d_boot_unlock.h"
+#include "k10d_ram_kernel.h"
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
@@ -4877,6 +4878,111 @@ static int l_cam_dark_cal_info(lua_State *L) {
     return 1;
 }
 
+static int rk_hex_nibble(char c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return 10 + (c - 'a');
+    if (c >= 'A' && c <= 'F') return 10 + (c - 'A');
+    return -1;
+}
+
+static int l_cam_ram_kernel_load(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "SDFS unavailable"); return 4; }
+    ensure_sd_mounted(sd_fs);
+    if (!sdfs_locked_is_mounted(sd_fs, "C")) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "No SD card"); return 4; }
+    k10d_sd_info_t info;
+    memset(&info, 0, sizeof(info));
+    sd_file_info_new(&info);
+    int st = sdfs_locked_stat(sd_fs, path, &info);
+    uint32_t fsz = info.file_size;
+    sd_file_info_delete(&info, 2U);
+    if (st == 0 || fsz < 2U || fsz > K10D_RAM_KERNEL_MAX_BYTES) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, (lua_Integer)fsz);
+        lua_pushstring(L, "Kernel file missing or size out of 2..65536 range");
+        return 4;
+    }
+    uint32_t fh = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 1, &fh) == 0U) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Open failed"); return 4;
+    }
+    uint8_t *buf = (uint8_t *)malloc(fsz);
+    if (!buf) { k10d_sdfs_close(sd_fs, fh); lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "OOM"); return 4; }
+    int rok = k10d_sdfs_read(sd_fs, fh, buf, fsz);
+    k10d_sdfs_close(sd_fs, fh);
+    if (!rok) { free(buf); lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Read failed"); return 4; }
+    const char *err = NULL;
+    int ok = k10d_ram_kernel_load_buf(buf, fsz, &err);
+    free(buf);
+    lua_pushboolean(L, ok);
+    lua_pushinteger(L, (lua_Integer)k10d_ram_kernel_addr());
+    lua_pushinteger(L, (lua_Integer)k10d_ram_kernel_size());
+    if (err) lua_pushstring(L, err); else lua_pushnil(L);
+    return 4;
+}
+
+static int l_cam_ram_kernel_load_hex(lua_State *L) {
+    size_t slen = 0;
+    const char *s = luaL_checklstring(L, 1, &slen);
+    uint8_t *buf = (uint8_t *)malloc((slen / 2U) + 4U);
+    if (!buf) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "OOM"); return 4; }
+    uint32_t n = 0U;
+    int hi = -1;
+    for (size_t i = 0; i < slen; i++) {
+        int v = rk_hex_nibble(s[i]);
+        if (v < 0) continue;
+        if (hi < 0) {
+            hi = v;
+        } else {
+            if (n < K10D_RAM_KERNEL_MAX_BYTES) buf[n++] = (uint8_t)((hi << 4) | v);
+            hi = -1;
+        }
+    }
+    const char *err = NULL;
+    int ok = k10d_ram_kernel_load_buf(buf, n, &err);
+    free(buf);
+    lua_pushboolean(L, ok);
+    lua_pushinteger(L, (lua_Integer)k10d_ram_kernel_addr());
+    lua_pushinteger(L, (lua_Integer)k10d_ram_kernel_size());
+    if (err) lua_pushstring(L, err); else lua_pushnil(L);
+    return 4;
+}
+
+static int l_cam_ram_kernel_call(lua_State *L) {
+    int32_t a0 = (int32_t)luaL_optinteger(L, 1, 0);
+    int32_t a1 = (int32_t)luaL_optinteger(L, 2, 0);
+    int32_t a2 = (int32_t)luaL_optinteger(L, 3, 0);
+    int32_t a3 = (int32_t)luaL_optinteger(L, 4, 0);
+    int32_t ret = 0;
+    uint32_t ms = 0U;
+    const char *err = NULL;
+    int ok = k10d_ram_kernel_call(a0, a1, a2, a3, &ret, &ms, &err);
+    lua_pushboolean(L, ok);
+    lua_pushinteger(L, (lua_Integer)ret);
+    lua_pushinteger(L, (lua_Integer)ms);
+    if (err) lua_pushstring(L, err); else lua_pushnil(L);
+    return 4;
+}
+
+static int l_cam_ram_kernel_regs(lua_State *L) {
+    const int32_t *regs = k10d_ram_kernel_regs();
+    lua_newtable(L);
+    for (uint32_t i = 0U; i < K10D_RAM_KERNEL_OUT_REGS; i++) {
+        lua_pushinteger(L, (lua_Integer)regs[i]);
+        lua_rawseti(L, -2, (lua_Integer)(i + 1U));
+    }
+    return 1;
+}
+
+static int l_cam_ram_kernel_info(lua_State *L) {
+    lua_newtable(L);
+    lua_pushboolean(L, k10d_ram_kernel_is_loaded()); lua_setfield(L, -2, "loaded");
+    lua_pushinteger(L, (lua_Integer)k10d_ram_kernel_addr()); lua_setfield(L, -2, "addr");
+    lua_pushinteger(L, (lua_Integer)k10d_ram_kernel_size()); lua_setfield(L, -2, "size");
+    lua_pushinteger(L, (lua_Integer)K10D_RAM_KERNEL_API_VER); lua_setfield(L, -2, "api_ver");
+    return 1;
+}
+
 static int l_cam_dark_cal_load(lua_State *L) {
     char path[40];
     k10d_lab_dark_cal_get_path(path);
@@ -6225,6 +6331,11 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"boot_unlock",       l_cam_boot_unlock},
     {"boot_relock",       l_cam_boot_relock},
     {"boot_restore_sd",   l_cam_boot_restore_sd},
+    {"ram_kernel_load",   l_cam_ram_kernel_load},
+    {"ram_kernel_load_hex", l_cam_ram_kernel_load_hex},
+    {"ram_kernel_call",   l_cam_ram_kernel_call},
+    {"ram_kernel_regs",   l_cam_ram_kernel_regs},
+    {"ram_kernel_info",   l_cam_ram_kernel_info},
     {"usb_mode",          l_cam_usb_mode},
     {"usb_stats",         l_cam_usb_stats},
     {"usb_cdc_write",     l_cam_usb_cdc_write},
