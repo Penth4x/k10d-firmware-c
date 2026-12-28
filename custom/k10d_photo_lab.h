@@ -191,6 +191,9 @@ void     k10d_lab_dark_cal_get_info(k10d_dark_cal_info_t *out);
 int      k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t exp_ms,
                                        int16_t temp_c, const char **err_out);
 
+/* Slice #72: Restore non-destructively healed hot pixels back to 12-bit RAW after B2Y finishes */
+void k10d_lab_hot_pixel_restore_raw12(void);
+
 /* Slice #71: Shared HW DMA & fast-copy primitives exposed to hotfixable SDRAM C kernels */
 void k10d_lab_fast_memcpy_u32(void *dst, const void *src, size_t n);
 int  k10d_lab_hw_400a_strip(uint16_t mode, const void *src_aligned, void *dst_aligned,

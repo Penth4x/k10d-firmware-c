@@ -28,6 +28,7 @@
 extern void    *get_system_heap(void);
 extern uint32_t mempool_get_block(void *heap, void *size, int pool_idx);
 extern uint32_t k10d_lvgl_get_layer_a_fb(void);
+extern void     k10d_lab_hot_pixel_restore_raw12(void);
 
 #define K10D_FB_CB_OFF       0x4b000U
 #define K10D_FB_CR_OFF       0x5dc00U
@@ -1757,6 +1758,8 @@ int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr16(0x40128100U, fe_mode);
     mmio_wr16(0x40100000U, 0x0000U);
     mmio_wr8(K10D_ICR_B2Y, sv_b2y);
+    /* Slice #72: Always restore non-destructively healed hot pixels back to 12-bit RAW immediately after B2Y! */
+    k10d_lab_hot_pixel_restore_raw12();
     if (!ok) {
         if (err_out) *err_out = "PRIME B2Y develop timeout";
         return 0;
