@@ -477,16 +477,34 @@ void k10d_ui_request_abort(void) {
     g_ui_abort_count++;
 }
 
-/* Called every 5 ms from higher-priority USB_TID=23 (prio 19 > UI prio 20):
- * detects any C op exceeding its deadline even if UI_TID=24 is spinning without yielding! */
+/* Called every 5 ms from higher-priority USB_TID=23 (prio 19 > UI prio 21):
+ * (1) Detects any C op exceeding its deadline even if UI_TID=24 is spinning without yielding.
+ * (2) Self-heals REALOS ready-bitmap (0x6A003750) if UI_TID=24 is linked in ready_list[prio]
+ *     with TTS_RDY while its bitmap bit was dropped. */
 void k10d_ui_supervisor_tick(void) {
     if (g_ui_boot_stage != K10D_UI_STAGE_RUNNING) return;
+    uint32_t now = k10d_uptime_ms_low();
     if (g_ui_op_start_ms != 0U && g_ui_op_deadline_ms != 0U && !g_ui_abort_req) {
-        uint32_t now = k10d_uptime_ms_low();
         uint32_t elapsed = (uint32_t)(now - g_ui_op_start_ms);
         if (elapsed > g_ui_op_deadline_ms) {
             g_ui_abort_req = 1U;
             g_ui_wd_auto_aborts++;
+        }
+    }
+    if (g_ui_op_depth == 0U && g_ui_heartbeat_ms != 0U &&
+        (uint32_t)(now - g_ui_heartbeat_ms) >= 500U &&
+        g_lua_owner_tid > 0 && g_lua_owner_tid < 64) {
+        uint32_t tcb_addr = 0x6a001be8U + (uint32_t)g_lua_owner_tid * 0x44U;
+        uint16_t prio = *(const volatile uint16_t *)(uintptr_t)(tcb_addr + 0x18U);
+        if (prio >= 1U && prio <= 32U) {
+            __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
+            uint32_t ht = *(const volatile uint32_t *)(uintptr_t)(0x6a0036d0U + (uint32_t)(prio - 1U) * 4U);
+            uint32_t bit = 0x80000000U >> (prio - 1U);
+            volatile uint32_t *bm = (volatile uint32_t *)0x6a003750U;
+            if (ht != 0xffffffffU && ((*bm & bit) == 0U)) {
+                *bm |= bit;
+            }
+            __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
         }
     }
 }
@@ -6647,7 +6665,7 @@ void k10d_lua_lvgl_boot_ui(void) {
     tcb.attr      = 0U;
     tcb.exinf     = 0U;
     tcb.task_fn   = (uint32_t)(uintptr_t)k10d_lua_ui_task_entry;
-    tcb.prio_hi16 = 20U << 16; /* Slice #53: UI prio 20 (right below USB=19, above low-prio stock tasks!) */
+    tcb.prio_hi16 = 21U << 16; /* Slice #64d: exclusive prio 21 (zero collision with stock prio 20 tasks tid=2/3!) */
     tcb.stksz     = stk_size;
     tcb.stk       = (uint32_t)(uintptr_t)stk;
 

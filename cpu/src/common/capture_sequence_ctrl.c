@@ -733,8 +733,18 @@ void capture_seq_ctrl_exec_two_phase(CaptureSequenceCtrl *param_1)
   update_camera_state_flags(pvVar6,0,uVar2 & 0xfffd);
   iVar7 = *(int *)(param_1->base.service_b8 + 4);
   (((vtbl_entry*)(iVar7))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[5].adj,0);
+#ifdef K10D_CUSTOM_LVGL_LUA
+  /* Cold silent closed-shutter dark capture (Task 7 flag 0x80) needs the exact same
+   * CCD Front-End + NuCORE AFE initialization that normal capture runs before readout. */
+  capture_seq_ctrl_send_capture_params(param_1);
+  capture_seq_ctrl_invoke_vmethod_batch(param_1);
+  query_four_virtual_properties(param_1);
+#endif
   capture_seq_ctrl_build_status_pkt(param_1,0);
   build_capture_status_packet_10420374(param_1,0,param_1->base.seq_ctx);
+#ifdef K10D_CUSTOM_LVGL_LUA
+  capture_seq_ctrl_classify_quality(param_1,param_1->base.seq_ctx);
+#endif
   iVar7 = *(int *)(param_1->base.service_b8 + 4);
   iVar7 = (((vtbl_entry*)(iVar7))[38].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[38].adj);
   if (iVar7 == 0) {

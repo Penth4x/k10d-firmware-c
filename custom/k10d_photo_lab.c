@@ -1734,27 +1734,21 @@ int k10d_lab_run_nr_layer_a(uint8_t dct_mode, uint16_t iso) {
     uint8_t *pcr = py + K10D_FB_CR_OFF;
     uint16_t eff_iso = iso ? iso : 1600U;
     int32_t tau_y = proto2_tau_for_iso(eff_iso);
-    int32_t tau_c = proto2_chroma_tau_for_iso(eff_iso);
-    int tier = proto2_anscombe_tier(eff_iso);
     proto2_program_400a_hw_banks(dct_mode, tau_y);
-    if (dct_mode == 1U) {
-        proto2_finesharp_y(py, 640U, 480U, 6);
-    } else {
-        /* Slice #62: Hardware-only 0x400A Mode 0/1 Garrote on 640x480 Layer A (0 silent SW fallback!) */
-        proto2_apply_lut_u8(py, 640U, 480U, k_anscombe_fwd[tier]);
-        int hw_ok = proto2_dct_plane_hw_garrote(py, 640U, 480U, 4U, tau_y, 1);
-        proto2_apply_lut_u8(py, 640U, 480U, k_anscombe_inv[tier]);
-        if (hw_ok) {
-            (void)proto2_dct_plane_hw_garrote(pcb, 320U, 240U, 4U, tau_c, 0);
-            (void)proto2_dct_plane_hw_garrote(pcr, 320U, 240U, 4U, tau_c, 0);
-            proto2_chroma_nr(py, pcb, 640U, 480U, 1, 1);
-            proto2_chroma_nr(py, pcr, 640U, 480U, 1, 1);
-            proto2_finesharp_y(py, 640U, 480U, 3);
-        } else {
-            g_lab_hw_miss_count++;
-        }
+    /* Slice #64d: Pure-Hardware 0x400A Mode 4 (~3 ms on real silicon vs ~400 ms 4-pass CPU Garrote
+     * + CPU chroma loops), matching the full-res Mode 4 pipeline with 0 silent SW fallback! */
+    int hw_ok = proto2_dct_plane_hw_mode4_fast(py, 640U, 480U, (dct_mode >= 2U) ? 1 : 0);
+    if (hw_ok && dct_mode >= 2U && !k10d_ui_abort_requested()) {
+        proto2_program_400a_chroma_bank();
+        (void)proto2_dct_plane_hw_mode4_fast(pcb, 320U, 240U, 0);
+        (void)proto2_dct_plane_hw_mode4_fast(pcr, 320U, 240U, 0);
+        proto2_program_400a_hw_banks(dct_mode, tau_y);
+    } else if (!hw_ok && !k10d_ui_abort_requested()) {
+        g_lab_hw_miss_count++;
     }
-    k10d_layer_a_snapshot_orig();
+    if (!k10d_ui_abort_requested()) {
+        k10d_layer_a_snapshot_orig();
+    }
     k10d_ui_op_end();
     return 1;
 }
