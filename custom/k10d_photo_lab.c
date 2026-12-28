@@ -1750,19 +1750,38 @@ static int proto2_dct_plane_hw_mode4_buf(uint8_t *plane, uint8_t *stage, uint32_
                                  (uint16_t)w, (uint16_t)w, (uint16_t)w, (uint16_t)sh);
     }
 
-    if (shift_v4 && h >= 16U) {
+    if (shift_v4 && h >= 16U && w >= 32U) {
+        /* Slice #69b: True DIAGONAL (+4, +4) second pass breaks BOTH horizontal AND vertical
+         * 8x8 / 16x8 DCT block seams (eliminating the X=1.33x / Cb X16=3.13x rectangular grid!). */
         memcpy(plane, stage, (size_t)4U * w);
+        uint32_t w2 = (w - 8U) & ~15U;
         uint32_t h2 = (h - 8U) & ~7U;
         for (uint32_t y0 = 0U; y0 < h2; y0 += strip_h) {
             if (k10d_ui_abort_requested()) return 0;
             if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
             uint32_t sh = (y0 + strip_h <= h2) ? strip_h : ((h2 - y0) & ~7U);
             if (sh < 8U) break;
+            /* 1) Copy shifted (+4, +4) strip out of stage into 16B-aligned plane rows */
+            for (uint32_t r = 0U; r < sh; r++) {
+                uint32_t yy = y0 + 4U + r;
+                memcpy(plane + (size_t)yy * w, stage + (size_t)yy * w + 4U, w2);
+            }
+            /* 2) Run 100% HW 0x400A Mode 4 on the (+4, +4) shifted grid back into stage */
             size_t off = (size_t)(y0 + 4U) * w;
             proto2_try_hw_400a_strip(0x0100U,
-                                     stage + off,
                                      plane + off,
-                                     (uint16_t)w, (uint16_t)w, (uint16_t)w, (uint16_t)sh);
+                                     stage + off,
+                                     (uint16_t)w, (uint16_t)w, (uint16_t)w2, (uint16_t)sh);
+            /* 3) Write shifted result back to +4 offset in plane + clamp 4-px borders */
+            for (uint32_t r = 0U; r < sh; r++) {
+                uint32_t yy = y0 + 4U + r;
+                uint8_t *dst_r = plane + (size_t)yy * w;
+                const uint8_t *src_r = stage + (size_t)yy * w;
+                memcpy(dst_r + 4U, src_r, w2);
+                uint8_t lv = dst_r[4U], rv = dst_r[3U + w2];
+                dst_r[0] = lv; dst_r[1] = lv; dst_r[2] = lv; dst_r[3] = lv;
+                for (uint32_t x = 4U + w2; x < w; x++) dst_r[x] = rv;
+            }
         }
         uint32_t tail_y = 4U + h2;
         if (tail_y < h) {
@@ -2149,7 +2168,7 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         } else {
             proto2_program_400a_hw_banks(3U, 0);
         }
-        if (!proto2_dct_plane_hw_mode4_buf(planes[k], hw_scr, sub_w, sub_h, 0)) {
+        if (!proto2_dct_plane_hw_mode4_buf(planes[k], hw_scr, sub_w, sub_h, 1)) {
             k10d_ui_op_end();
             return 0;
         }
@@ -2217,6 +2236,64 @@ static void proto2_program_400a_chroma_bank(void) {
     }
 }
 
+static void proto2_chroma_noise_knockdown(const uint8_t *py, uint8_t *pcb, uint8_t *pcr,
+                                          uint32_t w, uint32_t h, int32_t knock_q8) {
+    /* Slice #69b (Andrew's Chroma-Difference Noise-Signature Knock-Down):
+     * Saves pre-Mode-4 Cb/Cr into upper usb_stage_buf, runs diagonal (+4,+4) HW Mode 4 on Cb/Cr,
+     * then uses e_c = |Cb_orig - Cb_s| + |Cr_orig - Cr_s| to knock down ONLY noisy shadow color cast
+     * toward neutral 128 (0% luma blur, preserves real smooth colors like teal lamp base!). */
+    uint32_t cw = w >> 1;
+    size_t csz = (size_t)cw * (size_t)h;
+    uint32_t stage_max = 0U;
+    uint8_t *stage = k10d_prime_get_usb_stage_buf(&stage_max);
+    size_t c_al = (csz + 255U) & ~(size_t)255U;
+    if (!stage || stage_max < 3U * c_al + 512U) {
+        (void)proto2_dct_plane_hw_mode4_fast(pcb, cw, h, 1);
+        (void)proto2_dct_plane_hw_mode4_fast(pcr, cw, h, 1);
+        return;
+    }
+    uint8_t *m4_scr  = stage;
+    uint8_t *cb_orig = stage + c_al;
+    uint8_t *cr_orig = stage + 2U * c_al;
+    memcpy(cb_orig, pcb, csz);
+    memcpy(cr_orig, pcr, csz);
+
+    (void)proto2_dct_plane_hw_mode4_buf(pcb, m4_scr, cw, h, 1);
+    (void)proto2_dct_plane_hw_mode4_buf(pcr, m4_scr, cw, h, 1);
+
+    if (knock_q8 <= 0 || k10d_ui_abort_requested()) return;
+    uint8_t w_dark[256], w_ec[256];
+    for (uint32_t i = 0U; i < 256U; i++) {
+        w_dark[i] = (i >= 95U) ? 0U : ((i <= 30U) ? 255U : (uint8_t)(((95U - i) * 255U) / 65U));
+        w_ec[i]   = (i <= 4U)  ? 0U : ((i >= 18U) ? 255U : (uint8_t)(((i - 4U) * 255U) / 14U));
+    }
+    for (uint32_t y = 0U; y < h; y++) {
+        if ((y & 255U) == 255U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        const uint8_t *yr  = py + (size_t)y * w;
+        const uint8_t *cbo = cb_orig + (size_t)y * cw;
+        const uint8_t *cro = cr_orig + (size_t)y * cw;
+        uint8_t *cbs = pcb + (size_t)y * cw;
+        uint8_t *crs = pcr + (size_t)y * cw;
+        for (uint32_t x = 0U; x < cw; x++) {
+            uint32_t ym = ((uint32_t)yr[x << 1] + (uint32_t)yr[(x << 1) + 1U]) >> 1;
+            uint32_t wd = w_dark[ym];
+            if (wd == 0U) continue;
+            int32_t dcb = (int32_t)cbo[x] - (int32_t)cbs[x];
+            int32_t dcr = (int32_t)cro[x] - (int32_t)crs[x];
+            if (dcb < 0) dcb = -dcb;
+            if (dcr < 0) dcr = -dcr;
+            uint32_t ec = (uint32_t)(dcb + dcr);
+            if (ec > 255U) ec = 255U;
+            uint32_t we = w_ec[ec];
+            if (we == 0U) continue;
+            uint32_t att = (((wd * we) >> 8) * (uint32_t)knock_q8) >> 8; /* 0..knock_q8 */
+            uint32_t keep = 256U - att;
+            cbs[x] = (uint8_t)(128 + ((((int32_t)cbs[x] - 128) * (int32_t)keep) >> 8));
+            crs[x] = (uint8_t)(128 + ((((int32_t)crs[x] - 128) * (int32_t)keep) >> 8));
+        }
+    }
+}
+
 int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
     if (dct_mode == 0U || dct_mode > 3U) return 1;
     uint8_t *py = NULL, *pcb = NULL, *pcr = NULL;
@@ -2240,12 +2317,11 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
              * Yu & Sapiro Garrote on Y + 2-pass shifted HW Mode 4 on Cb/Cr right on top of Raw NR + KDC2! */
             (void)k10d_lab_run_ys_garrote_full(eff_iso, 2U, (tau_y * 3) >> 2);
         } else {
-            /* Default Fast HW (mode 2): 100% Pure-Hardware 0x400A Mode 4 Y + 2-pass shifted Cb/Cr (~1.8 s!) */
+            /* Default Fast HW (mode 2): Diagonal (+4,+4) HW Mode 4 Y + Diagonal Cb/Cr + Shadow Chroma Knock-Down! */
             int hw_ok = proto2_dct_plane_hw_mode4_fast(py, w, h, 1);
             if (hw_ok) {
                 proto2_program_400a_chroma_bank();
-                (void)proto2_dct_plane_hw_mode4_fast(pcb, w >> 1, h, 1);
-                (void)proto2_dct_plane_hw_mode4_fast(pcr, w >> 1, h, 1);
+                proto2_chroma_noise_knockdown(py, pcb, pcr, w, h, (eff_iso >= 3200U) ? 192 : 96);
                 proto2_program_400a_hw_banks(dct_mode, tau_y);
             }
         }
@@ -2463,24 +2539,14 @@ int k10d_lab_run_ys_garrote_full(uint16_t iso, uint32_t shifts, int32_t tau_over
     /* 3) Inverse Anscombe VST on Y */
     proto2_apply_lut_u8(py, w, h, k_anscombe_inv[tier]);
 
-    /* 3b) Edge + Luminance Guided Mask Blend (0 divisions, 2x 256B LUTs):
-     * Uses noise-free Y_ys (py) gradient + luminance to apply smooth Y&S in flat shadows while
-     * keeping 99.8% of crisp original Y (out1) sharpness on real edges & midtones! */
+    /* 3b) Slice #69b True Outlier-Only Luma Mask (0% midtone/highlight blur above Y=75!):
+     * Leaves 99.8% of midtones/highlights & non-outlier texture untouched; clamps ONLY shadow noise spikes! */
     if (hw_ok && use_mask && h >= 3U && w >= 3U && !k10d_ui_abort_requested()) {
-        uint8_t w_luma[256], w_edge[256];
+        uint8_t w_sh[256], w_edge[256], w_out[256];
         for (uint32_t i = 0U; i < 256U; i++) {
-            /* w_luma: 255 for y<=35, smoothstep down to 76 (0.30) for y>=120 */
-            if (i <= 35U) {
-                w_luma[i] = 255U;
-            } else if (i >= 120U) {
-                w_luma[i] = 76U;
-            } else {
-                uint32_t t = ((i - 35U) * 256U) / 85U; /* 0..256 */
-                uint32_t ss = (t * t * (768U - 2U * t)) >> 16; /* smoothstep 0..256 */
-                w_luma[i] = (uint8_t)(255U - ((179U * ss) >> 8));
-            }
-            /* w_edge: 255 / (1 + (g/6)^2) -> 255*36 / (36 + g*g) */
-            w_edge[i] = (uint8_t)((255U * 36U) / (36U + i * i));
+            w_sh[i]   = (i >= 75U) ? 0U : ((i <= 30U) ? 255U : (uint8_t)(((75U - i) * 255U) / 45U));
+            w_edge[i] = (uint8_t)((255U * 16U) / (16U + i * i)); /* 1 / (1 + (g/4)^2) */
+            w_out[i]  = (i <= 9U) ? 0U : ((i >= 23U) ? 255U : (uint8_t)(((i - 9U) * 255U) / 14U));
         }
         for (uint32_t y = 1U; y + 1U < h; y++) {
             if ((y & 255U) == 255U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
@@ -2489,15 +2555,21 @@ int k10d_lab_run_ys_garrote_full(uint16_t iso, uint32_t shifts, int32_t tau_over
             const uint8_t *yn = py + (size_t)(y + 1U) * w;
             uint8_t *orig_r   = out1 + (size_t)y * w;
             for (uint32_t x = 1U; x + 1U < w; x++) {
+                int32_t ys_v = (int32_t)yr[x];
+                uint32_t ws = w_sh[ys_v];
+                if (ws == 0U) continue; /* 100% untouched midtones & highlights! */
+                int32_t or_v = (int32_t)orig_r[x];
+                int32_t dy = or_v - ys_v;
+                if (dy < 0) dy = -dy;
+                uint32_t wo = w_out[dy];
+                if (wo == 0U) continue; /* normal shadow texture untouched! */
                 int32_t gx = (int32_t)yr[x + 1U] - (int32_t)yr[x - 1U];
                 int32_t gy = (int32_t)yn[x]      - (int32_t)yp[x];
                 if (gx < 0) gx = -gx;
                 if (gy < 0) gy = -gy;
                 uint32_t g = (uint32_t)(gx + gy) >> 1;
                 if (g > 255U) g = 255U;
-                int32_t ys_v = (int32_t)yr[x];
-                int32_t or_v = (int32_t)orig_r[x];
-                uint32_t m = ((uint32_t)w_luma[ys_v] * (uint32_t)w_edge[g]) >> 8;
+                uint32_t m = (((ws * wo) >> 8) * (uint32_t)w_edge[g]) >> 8;
                 int32_t blended = or_v + (((int32_t)m * (ys_v - or_v) + 128) >> 8);
                 orig_r[x] = (uint8_t)clamp_i32(blended, 0, 255);
             }
@@ -2505,11 +2577,10 @@ int k10d_lab_run_ys_garrote_full(uint16_t iso, uint32_t shifts, int32_t tau_over
         memcpy(py, out1, plane_sz);
     }
 
-    /* 4) 100% Hardware 2-pass shifted 0x400A Mode 4 chroma-confetti crush on Cb & Cr (~0.6 s!) */
+    /* 4) Diagonal (+4,+4) 0x400A Mode 4 Cb/Cr + Shadow Chroma-Outlier Knock-Down (~0.7 s!) */
     if (hw_ok && !k10d_ui_abort_requested()) {
         proto2_program_400a_chroma_bank();
-        (void)proto2_dct_plane_hw_mode4_fast(pcb, w >> 1, h, 1);
-        (void)proto2_dct_plane_hw_mode4_fast(pcr, w >> 1, h, 1);
+        proto2_chroma_noise_knockdown(py, pcb, pcr, w, h, (eff_iso >= 3200U) ? 192 : 96);
         proto2_program_400a_hw_banks(2U, tau_y);
     } else if (!hw_ok && !k10d_ui_abort_requested()) {
         g_lab_hw_miss_count++;
