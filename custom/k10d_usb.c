@@ -290,6 +290,7 @@ static struct {
     volatile uint32_t state;
     uint32_t          kind;
     uint8_t           abandoned;
+    uint32_t          post_ms;
     char              line[512];
     char              put_path[64];
     uint8_t          *put_buf;
@@ -1394,32 +1395,55 @@ static void cdc_exec_lua_line_on_ui(lua_State *L, const char *line)
 static void usb_reap_abandoned_rpc(void)
 {
     uint8_t *old_put = NULL;
+    int send_done = 0;
+    uint32_t rlen = 0u;
+    uint32_t rkind = 0u;
     __trap_call_kernel_service_at_0x1000d3ce();
-    if (g_rpc.state == USB_RPC_DONE && g_rpc.abandoned) {
+    if (g_rpc.state == USB_RPC_DONE) {
         old_put = g_rpc.put_buf;
         g_rpc.put_buf = NULL;
         g_rpc.put_total = 0u;
-        g_rpc.abandoned = 0u;
-        g_rpc.reply_len = 0u;
-        g_rpc.state = USB_RPC_IDLE;
+        if (!g_rpc.abandoned && g_rpc.kind != USB_RPC_KIND_SD_UNMOUNT) {
+            send_done = 1;
+            rlen = g_rpc.reply_len;
+            rkind = g_rpc.kind;
+        } else {
+            g_rpc.abandoned = 0u;
+            g_rpc.reply_len = 0u;
+            g_rpc.state = USB_RPC_IDLE;
+        }
     }
     __trap_call_kernel_service_at_0x1000d3e8();
+    if (send_done) {
+        (void)rkind;
+        if (rlen > 0u) {
+            k10d_usb_cdc_write(g_rpc.reply, rlen);
+        }
+        __trap_call_kernel_service_at_0x1000d3ce();
+        g_rpc.reply_len = 0u;
+        g_rpc.abandoned = 0u;
+        g_rpc.state = USB_RPC_IDLE;
+        __trap_call_kernel_service_at_0x1000d3e8();
+        cdc_flush_tx();
+    }
     if (old_put) free(old_put);
 }
 
-/* Post a synchronous request to the UI task mailbox with a bounded 8s timeout.
- * If the UI task is hung, panicking, or still busy, returns an explicit error
- * without hanging the USB task (!info, !diag, !mode msc stay 100% live). */
+/* Slice #61: Post a non-blocking async request to the UI task mailbox for Lua lines so
+ * USB_TID=23 NEVER blocks while UI_TID=24 executes a long op (wait_ccd, capture, Film Lab)!
+ * Lock-free supervisor commands (!uipc, !abort, !info, !diag, !peek, !mode msc) stay 0ms-live
+ * and k10d_ui_supervisor_tick() runs every 5ms continuously! */
 static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
                                 const char *put_path, uint8_t *put_buf, uint32_t put_total)
 {
     usb_reap_abandoned_rpc();
+    k10d_ui_supervisor_tick();
 
     if (!k10d_ui_is_running()) {
         if (put_buf) free(put_buf);
         char msg[144];
         int n = snprintf(msg, sizeof(msg),
-                         "ERR: UI not ready (stage=%s) -- !info, !diag, !mode msc work\r\n",
+                         "ERR: UI not ready (stage=%s) -- !uipc, !abort, !info, !diag, !mode msc work\r\n",
                          k10d_ui_stage_name());
         if (n > 0) k10d_usb_cdc_write(msg, (size_t)n);
         cdc_flush_tx();
@@ -1430,9 +1454,9 @@ static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
     if (g_rpc.state != USB_RPC_IDLE) {
         __trap_call_kernel_service_at_0x1000d3e8();
         if (put_buf) free(put_buf);
-        char msg[128];
+        char msg[144];
         int n = snprintf(msg, sizeof(msg),
-                         "ERR: UI task busy (stage=%s) -- !info, !diag, !mode msc work\r\n",
+                         "ERR: UI task busy (stage=%s) -- !uipc, !abort, !info, !diag, !mode msc work\r\n",
                          k10d_ui_stage_name());
         if (n > 0) k10d_usb_cdc_write(msg, (size_t)n);
         cdc_flush_tx();
@@ -1440,6 +1464,7 @@ static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
     }
     g_rpc.kind = (uint32_t)kind;
     g_rpc.abandoned = 0u;
+    g_rpc.post_ms = k10d_uptime_ms_low();
     g_rpc.reply_len = 0u;
     g_rpc.reply[0] = '\0';
     if (kind == USB_RPC_KIND_LINE) {
@@ -1460,8 +1485,15 @@ static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
     g_rpc.state = USB_RPC_PENDING;
     __trap_call_kernel_service_at_0x1000d3e8();
 
-    for (uint32_t ms = 0u; ms < 8000u; ms += 5u) {
+    /* For Lua lines, return IMMEDIATELY so USB_TID=23 stays 100% responsive for !uipc/!abort/!diag!
+     * usb_reap_abandoned_rpc() flushes g_rpc.reply on the next 5ms poll as soon as UI finishes! */
+    if (kind == USB_RPC_KIND_LINE) {
+        return;
+    }
+
+    for (uint32_t ms = 0u; ms < 2000u; ms += 5u) {
         if (g_rpc.state == USB_RPC_DONE) break;
+        k10d_ui_supervisor_tick();
         if (k10d_rtos_dispatch_legal()) {
             check_kernel_call_success_10459fea(5u);
         }
@@ -1478,13 +1510,11 @@ static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
         g_rpc.put_buf = NULL;
         g_rpc.put_total = 0u;
     } else if (g_rpc.state == USB_RPC_PENDING) {
-        /* UI task never picked up the request (e.g. wedged in display init or panicked) */
         free_put = g_rpc.put_buf;
         g_rpc.put_buf = NULL;
         g_rpc.put_total = 0u;
         g_rpc.state = USB_RPC_IDLE;
     } else {
-        /* UI task is mid-execution; leave state=BUSY so UI finishes cleanly without UAF */
         g_rpc.abandoned = 1u;
     }
     __trap_call_kernel_service_at_0x1000d3e8();
@@ -1506,7 +1536,7 @@ static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
         if (kind != USB_RPC_KIND_SD_UNMOUNT) {
             char msg[144];
             int n = snprintf(msg, sizeof(msg),
-                             "ERR: UI task unresponsive (stage=%s) -- !info, !diag, !mode msc work\r\n",
+                             "ERR: UI task unresponsive (stage=%s) -- !uipc, !abort, !info, !diag work\r\n",
                              k10d_ui_stage_name());
             if (n > 0) k10d_usb_cdc_write(msg, (size_t)n);
             cdc_flush_tx();
@@ -1551,6 +1581,7 @@ static void cdc_exec_line(lua_State *L, const char *line)
         static const char k_help[] =
             "K10D PentH4X USB CDC-ACM Commands:\r\n"
             "  !info | !diag | !tcb  Device/HW/RTOS telemetry (lock-free)\r\n"
+            "  !uipc | !abort        Live UI Task PC/TCB & anti-wedge abort (lock-free)\r\n"
             "  !mem  | !mode <cdc|msc> Heap or switch USB class live\r\n"
             "  !ls [dir] | !cat <p>  List or read SD files\r\n"
             "  !put <path> <bytes>   Upload raw bytes to SD\r\n"
@@ -1588,6 +1619,23 @@ static void cdc_exec_line(lua_State *L, const char *line)
                          (unsigned)g_rpc.state, (unsigned)g_rpc.kind, (unsigned)g_rpc.abandoned,
                          (unsigned)k10d_uptime_ms_low());
         if (n > 0) k10d_usb_cdc_write(buf, (size_t)n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!uipc") == 0) {
+        char buf[288];
+        size_t n = k10d_ui_format_uipc(buf, sizeof(buf));
+        if (n > 0u) k10d_usb_cdc_write(buf, n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strcmp(line, "!abort") == 0) {
+        k10d_ui_request_abort();
+        { void *led = usb_get_sd_led(); if (led) sd_activity_led_driver_off(led); }
+        char buf[288];
+        size_t n = k10d_ui_format_uipc(buf, sizeof(buf));
+        k10d_usb_cdc_write("OK: abort signaled -> ", 22u);
+        if (n > 0u) k10d_usb_cdc_write(buf, n);
         cdc_flush_tx();
         return;
     }
@@ -1750,8 +1798,9 @@ static void cdc_exec_line(lua_State *L, const char *line)
         uint32_t end = addr + cnt * 4u;
         int ok_sdram = (addr >= 0x80000000u && end <= 0x90000000u && end > addr);
         int ok_rom   = (addr >= 0x10000000u && end <= 0x10800000u && end > addr);
-        if (digits == 0 || (addr & 3u) != 0u || (!ok_sdram && !ok_rom)) {
-            k10d_usb_cdc_write("ERR: !peek <aligned SDRAM/ROM hex> [1..16]\r\n", 44u);
+        int ok_sram  = (addr >= 0x6a000000u && end <= 0x6a008000u && end > addr);
+        if (digits == 0 || (addr & 3u) != 0u || (!ok_sdram && !ok_rom && !ok_sram)) {
+            k10d_usb_cdc_write("ERR: !peek <aligned SDRAM/ROM/SRAM hex> [1..16]\r\n", 49u);
             cdc_flush_tx();
             return;
         }
@@ -2107,6 +2156,7 @@ void k10d_usb_poll(void *lua_state)
     }
 
     usb_reap_abandoned_rpc();
+    k10d_ui_supervisor_tick();
 
     if (g_u.mode == K10D_USB_MODE_OFF) return;
 

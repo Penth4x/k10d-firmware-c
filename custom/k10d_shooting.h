@@ -15,6 +15,9 @@ typedef struct {
     uint32_t ccd_ev_hist[8];
     uint32_t ccd_ev_count;
     uint32_t ccd_buf_addr;
+    uint32_t last_afe_gain;
+    uint32_t last_dig_gain;
+    uint16_t last_iso_req;
     uint16_t rem_shots;
     uint8_t  buf_slots;
     uint8_t  mode_code;
@@ -36,6 +39,10 @@ int      k10d_shooting_arm_ccd(int enable);
 int      k10d_shooting_wait_ccd(uint32_t prev_seq, uint32_t timeout_ms);
 uint32_t k10d_shooting_get_ccd_seq(void);
 uint32_t k10d_shooting_get_ccd_buf(void);
+void     k10d_shooting_set_iso_req(uint32_t iso_val);
+uint32_t k10d_shooting_get_iso_req(void);
+void     k10d_shooting_compute_afe_gain(uint32_t iso_val, uint8_t live_svd,
+                                        uint32_t *afe_gain_out, uint32_t *dig_gain_out);
 void     k10d_shooting_get_status(k10d_shooting_status_t *out);
 
 #endif /* K10D_SHOOTING_H */

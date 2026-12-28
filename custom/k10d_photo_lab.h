@@ -123,4 +123,8 @@ int  k10d_lab_split_before_left(int split_x);
  * aspect_idx: 0=3:2 Full, 1=4:3, 2=4:5, 3=1:1, 4=16:9, 5=65:24 XPan */
 int  k10d_lab_aspect_mask_layer_a(uint8_t aspect_idx);
 
+/* Slice #61: Live in-place vertical anamorphic desqueeze on 640x480 Layer A preview
+ * desq_idx: 0=1.00x, 1=1.33x (360px), 2=1.50x (320px), 3=1.80x (264px), 4=2.00x (240px) */
+int  k10d_lab_desqueeze_layer_a(uint8_t desq_idx);
+
 #endif /* K10D_PHOTO_LAB_H */

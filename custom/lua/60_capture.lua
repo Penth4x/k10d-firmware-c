@@ -113,11 +113,16 @@ function capture_single_frame(cap_ev)
   cam.sd_led(true)
   -- Stage 0 (Real Silicon / Companion): wait up to 2.5s for Stock Task 7 Sony ICX493AQA
   -- 2-field CCD readout triggered by Companion INT0 (vec 30) on physical shutter release.
+  -- Slice #61 stale-frame guard: once a physical camera has produced real CCD frames (last_ccd_seq > 0),
+  -- NEVER silently fall through and re-save the previous frame if wait_ccd times out!
   if cam.ccd_seq and cam.wait_ccd then
     local cur_seq = cam.ccd_seq() or 0
     if cur_seq == last_ccd_seq then
       local got, new_seq = cam.wait_ccd(last_ccd_seq, 2500)
       if got then cur_seq = new_seq or cur_seq end
+    end
+    if last_ccd_seq > 0 and cur_seq == last_ccd_seq then
+      return cap_abort('No fresh CCD frame (re-press shutter)', nil, 0, 0, nil)
     end
     last_ccd_seq = cur_seq
   end

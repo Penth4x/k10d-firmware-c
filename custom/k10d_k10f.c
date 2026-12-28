@@ -601,6 +601,7 @@ static int k10f_rc_wait(uint32_t rc) {
             ok = 1;
             break;
         }
+        if (k10d_ui_abort_requested()) break;
         if ((p & 4095U) == 0U && k10d_rtos_dispatch_legal()) {
             check_kernel_call_success_10459fea(1U);
         }
@@ -753,6 +754,11 @@ static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_
     mmio_wr8(K10F_ICR_RC1, 0x1fU);
 
     for (uint32_t y0 = 0U; y0 < ph; y0 += H_STRIP) {
+        if (k10d_ui_abort_requested()) {
+            mmio_wr8(K10F_ICR_RC0, sv0);
+            mmio_wr8(K10F_ICR_RC1, sv1);
+            return;
+        }
         if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         uint32_t rh = (y0 + H_STRIP <= ph) ? H_STRIP : (ph - y0);
         uint32_t npix = pw * rh;

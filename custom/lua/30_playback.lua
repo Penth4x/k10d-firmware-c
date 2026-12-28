@@ -164,6 +164,18 @@ local function open_shot_photo(idx)
             ev = 0, black_pt = 0, contrast = 0, shadows = 0,
             highlights = 0, vibrance = 0, clarity = 0,
           })
+          if prev_ok and cam.lab_desqueeze_layer_a then
+            local pex = ex or cam.raw_exif(entry.path)
+            local dq = math.max(0, math.min(4, (lab and lab.desq_i or 1) - 1))
+            if dq == 0 and pex then
+              local tag = tostring(pex.description or '') .. ' ' .. tostring(pex.lens or '')
+              if string.find(tag, '2.00x', 1, true) or string.find(tag, '2x', 1, true) then dq = 4
+              elseif string.find(tag, '1.80x', 1, true) then dq = 3
+              elseif string.find(tag, '1.50x', 1, true) then dq = 2
+              elseif string.find(tag, '1.33x', 1, true) then dq = 1 end
+            end
+            if dq > 0 then cam.lab_desqueeze_layer_a(dq) end
+          end
         end
       end
       photo_exif = ex or cam.raw_exif(entry.path)
@@ -1144,6 +1156,8 @@ function rdev.preview()
   end
   if (rdev.aspect_i or 1) > 1 and cam.lab_aspect_mask then
     cam.lab_aspect_mask(rdev.aspect_i - 1)
+  elseif (rdev.desq_i or 1) > 1 and cam.lab_desqueeze_layer_a then
+    cam.lab_desqueeze_layer_a(rdev.desq_i - 1)
   end
 end
 
@@ -1744,6 +1758,7 @@ local function draw_raw_dev()
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
     { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
     { lbl = 'B&W Lens Filter', val = (rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]).name },
+    { lbl = 'Anamorphic Desq', val = (desq_idx == 0) and '1.00x (Off)' or (lab_desq[rdev.desq_i] or '2.00x') },
   }
   if rdev.src_is_ram then
     rows[#rows + 1] = { lbl = 'Archive RAM RAW', val = 'Save 12-bit .DNG ->' }
@@ -1759,7 +1774,7 @@ local function draw_raw_dev()
     local r = rows[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
-    local is_act = (idx == 16 or idx == 17 or idx == 19)
+    local is_act = (idx == 16 or idx == 17 or idx == 20)
     ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
     ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
     local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val

@@ -61,6 +61,10 @@ extern void     cpucom_cmd03_param_set_bits_6_7(void *self, uint8_t val);
 /* Stock Task 7 (CaptureSequenceCtrl / PlaybackDispStateCtrl) APIs */
 extern void     playback_disp_state_ctrl_set_observer(void *self, uint32_t observer);
 extern uint32_t playback_disp_state_ctrl_set_run_request(void *self, uint8_t run);
+extern uint32_t ev_map_keycode_to_index(uint32_t unused_first_arg, uint32_t raw_keycode);
+extern void    *cpucom_ae_info_new(void *self);
+extern void     cpucom_status_get_pkt_c(void *status_ch, void *dst_pkt);
+extern uint8_t  cpucom_ae_get_svd(void *self);
 
 /* 16 MiB raw 2-field CCD buffer (Field 0 @ +0..+0x753c00, Field 1 @ +0x753c00..+0xea7800) */
 #define K10D_CCD_RAW_BYTES   (16U * 1024U * 1024U)
@@ -74,6 +78,7 @@ static uint8_t                g_cap_seq_ctx[512];/* Capture sequence descriptor 
 static uint8_t                g_cap_telem[128];  /* Zeroed debug ring struct at seq_ctx + 0xf4 */
 static volatile uint8_t       g_ccd_init_seen;
 static volatile uint8_t       g_ccd_allow_cap;
+static volatile uint32_t      g_ccd_iso_req; /* 0=AUTO (use live Companion SvD), or 50..12800 */
 
 /* ---- Minimal no-op reply listener for cpucom_fwinfo_channel_send ---- */
 static uint32_t noop_reply_fn(void *self, uint32_t a1, uint32_t a2) {
@@ -251,10 +256,74 @@ int k10d_shooting_set_field14(int enable) {
     return 1;
 }
 
+void k10d_shooting_set_iso_req(uint32_t iso_val) {
+    g_ccd_iso_req = iso_val;
+    g_shoot.last_iso_req = (uint16_t)((iso_val > 65535U) ? 65535U : iso_val);
+}
+
+uint32_t k10d_shooting_get_iso_req(void) {
+    return g_ccd_iso_req;
+}
+
+/* Slice #61: Exact stock compute_exposure_apex_values() NuCORE 22-bit AFE PGA gain mapping!
+ * Uses Stock 1.31 ROM table 0x105d5698 (SvD 0x18..0x50 -> 0x1000..0x80000) plus 0x100000 for ISO 12800
+ * (still under NuCORE analog PGA ceiling 0x1bc000 = +46.8 dB!). */
+void k10d_shooting_compute_afe_gain(uint32_t iso_val, uint8_t live_svd,
+                                    uint32_t *afe_gain_out, uint32_t *dig_gain_out) {
+    uint32_t target_gain = 0x00004000U; /* nominal ISO 200 fallback */
+    if (iso_val == 0U) {
+        if (live_svd >= 0x18U && live_svd <= 0x50U) {
+            target_gain = *(const uint32_t *)(uintptr_t)(0x105d5698U + (uint32_t)live_svd * 4U);
+        }
+    } else if (iso_val == 50U) {
+        target_gain = 0x00001000U;
+    } else if (iso_val >= 12800U) {
+        target_gain = 0x00100000U;
+    } else {
+        uint32_t svd = ev_map_keycode_to_index(0U, iso_val);
+        if (svd >= 0x18U && svd <= 0x50U) {
+            target_gain = *(const uint32_t *)(uintptr_t)(0x105d5698U + svd * 4U);
+        } else {
+            target_gain = (iso_val * 0x2000U) / 100U;
+        }
+    }
+    uint32_t afe_gain = target_gain;
+    uint32_t dig_gain = 0x00002000U; /* 1.0x unity CCD front-end digital gain */
+    if (afe_gain < 0x00002000U) {
+        dig_gain = (afe_gain >= 0x00000400U) ? afe_gain : 0x00001000U;
+        afe_gain = 0x00002000U; /* 0 dB analog base for ISO 50 */
+    } else if (afe_gain > 0x001bc000U) {
+        dig_gain = (uint32_t)(((uint64_t)afe_gain << 13) / 0x001bc000U);
+        afe_gain = 0x001bc000U;
+    }
+    if (afe_gain_out) *afe_gain_out = afe_gain;
+    if (dig_gain_out) *dig_gain_out = dig_gain;
+}
+
+static uint8_t read_live_companion_svd(void) {
+    uint32_t ch_mgr = cpucom_channel_mgr_get_instance();
+    void *st = ch_mgr ? *(void **)(uintptr_t)(ch_mgr + 0x08U) : NULL;
+    if (!st) return 0U;
+    uint8_t ae[40];
+    memset(ae, 0, sizeof(ae));
+    cpucom_ae_info_new(ae);
+    cpucom_status_get_pkt_c(st, ae);
+    return cpucom_ae_get_svd(ae);
+}
+
 /* ---- Stage 3B: Stock Task 7 (CaptureSequenceCtrl) Event Observer ---- */
 static uint32_t ccd_prepare_seq_ctx(void) {
     memset(g_cap_seq_ctx, 0, sizeof(g_cap_seq_ctx));
     memset(g_cap_telem, 0, sizeof(g_cap_telem));
+
+    uint32_t req_iso = g_ccd_iso_req;
+    uint8_t live_svd = (req_iso == 0U) ? read_live_companion_svd() : 0U;
+    uint32_t afe_gain = 0x00004000U;
+    uint32_t dig_gain = 0x00002000U;
+    k10d_shooting_compute_afe_gain(req_iso, live_svd, &afe_gain, &dig_gain);
+    g_shoot.last_afe_gain = afe_gain;
+    g_shoot.last_dig_gain = dig_gain;
+    g_shoot.last_iso_req  = (uint16_t)((req_iso > 65535U) ? 65535U : req_iso);
 
     /* Stock CaptureSequenceCtrl seq_ctx layout (verified from capture_sequence_ctrl.c,
      * capture_seq_ops.c, and live stock 1.31 FRN_CAP_LOG capture trace):
@@ -263,9 +332,8 @@ static uint32_t ccd_prepare_seq_ctx(void) {
      *   +0x08: CCD DMA ch0..3 ring/guard base 0 (0x4000c268..c568; MUST be g_ccd_buf_raw, NOT 0!)
      *   +0x0c: CCD DMA ch0..3 ring/guard base 1 (0x4000c26c..c56c; MUST be g_ccd_buf_raw, NOT 0!)
      *   +0x10: u16 exposure/OB threshold (0x0055 = standard single-frame readout)
-     *   +0x18..+0x24: 4 AFE/exposure gain words (0x4000 -> tier 0 nominal +6dB ISO 200 gain)
-     *   +0x28..+0x34: 4 CCD front-end digital gain words (0x2000 >> 5 = 0x0100 = 1.0x unity gain
-     *                 written to 0x400040d4..da & 0x400080d4..da; 0 multiplies all pixels by 0!)
+     *   +0x18..+0x24: 4 NuCORE 22-bit AFE PGA gain words (0x2000=ISO100 .. 0x100000=ISO12800)
+     *   +0x28..+0x34: 4 CCD front-end digital gain words (0x2000 >> 5 = 0x0100 = 1.0x unity gain)
      *   +0x38..+0x3e: 4 u16 OB pedestal offsets (0)
      *   +0x4c..+0x58: 4 OB clamp offsets (0)
      *   +0x5d: cancel flag = 0
@@ -278,14 +346,14 @@ static uint32_t ccd_prepare_seq_ctx(void) {
     w[0x08U >> 2] = g_ccd_buf_raw;
     w[0x0cU >> 2] = g_ccd_buf_raw;
     *(uint16_t *)(void *)(g_cap_seq_ctx + 0x10U) = 0x0055U;
-    w[0x18U >> 2] = 0x00004000U;
-    w[0x1cU >> 2] = 0x00004000U;
-    w[0x20U >> 2] = 0x00004000U;
-    w[0x24U >> 2] = 0x00004000U;
-    w[0x28U >> 2] = 0x00002000U;
-    w[0x2cU >> 2] = 0x00002000U;
-    w[0x30U >> 2] = 0x00002000U;
-    w[0x34U >> 2] = 0x00002000U;
+    w[0x18U >> 2] = afe_gain;
+    w[0x1cU >> 2] = afe_gain;
+    w[0x20U >> 2] = afe_gain;
+    w[0x24U >> 2] = afe_gain;
+    w[0x28U >> 2] = dig_gain;
+    w[0x2cU >> 2] = dig_gain;
+    w[0x30U >> 2] = dig_gain;
+    w[0x34U >> 2] = dig_gain;
     w[0xf4U >> 2] = (uint32_t)(uintptr_t)g_cap_telem;
     return (uint32_t)(uintptr_t)g_cap_seq_ctx;
 }
@@ -388,10 +456,19 @@ int k10d_shooting_wait_ccd(uint32_t prev_seq, uint32_t timeout_ms) {
     if (!g_shoot.ccd_inited || !k10d_rtos_dispatch_legal()) return 0;
     uint32_t ticks = (timeout_ms + 4U) / 5U;
     if (ticks == 0U) ticks = 1U;
+    k10d_ui_op_begin("wait_ccd", timeout_ms + 1500U);
     for (uint32_t i = 0U; i < ticks; i++) {
-        if (g_shoot.ccd_frame_seq != prev_seq) return 1;
+        if (g_shoot.ccd_frame_seq != prev_seq) {
+            k10d_ui_op_end();
+            return 1;
+        }
+        if (k10d_ui_abort_requested()) {
+            k10d_ui_op_end();
+            return 0;
+        }
         check_kernel_call_success_10459fea(5U);
     }
+    k10d_ui_op_end();
     return (g_shoot.ccd_frame_seq != prev_seq) ? 1 : 0;
 }
 

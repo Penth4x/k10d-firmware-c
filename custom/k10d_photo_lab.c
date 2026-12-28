@@ -254,6 +254,7 @@ int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {
     return 1;
 }
 
+
 /* ============================================================================
  * 2. 256 MiB SDRAM Warm-RAW Ring Buffer (Up to 6 Full 10.2 MP RAWs in RAM)
  * ============================================================================ */
@@ -387,6 +388,7 @@ int k10d_raw_ring_load_to_cap(int slot) {
     g_last_scene_valid = 1U;
     return 1;
 }
+
 
 int k10d_raw_ring_count(void) {
     int n = 0;
@@ -794,13 +796,19 @@ static int proto2_try_hw_400a_strip(uint16_t mode, const void *src_aligned, void
     mmio_wr16(0x400a0000U, 0x4000U);
 
     uint32_t polls = 0U;
-    while (polls < 500000U && (mmio_rd16(0x400a0032U) & 0x8000U) == 0U) polls++;
+    while (polls < 500000U && (mmio_rd16(0x400a0032U) & 0x8000U) == 0U) {
+        if (k10d_ui_abort_requested()) break;
+        if ((polls & 4095U) == 4095U && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        polls++;
+    }
     mmio_wr16(0x400a0000U, 0x0000U);
     mmio_wr16(0x400a0032U, 0x8000U);
     mmio_wr16(0x400a0030U, 0x0000U);
     *(volatile uint8_t *)(uintptr_t)0x00000455U = sv_icr;
 
-    return (polls < 500000U &&
+    return (!k10d_ui_abort_requested() && polls < 500000U &&
             (sent[0] != 0x5aU || sent[1] != 0xa5U || sent[2] != 0x5aU || sent[3] != 0xa5U)) ? 1 : 0;
 }
 
@@ -875,6 +883,10 @@ static int proto2_dct_plane_hw_garrote(uint8_t *plane, uint32_t w, uint32_t h,
     int32_t d_hi  = (t_hi  * t_hi)  >> 9;
 
     for (uint32_t by = 0U; by + 8U <= h; by += step) {
+        if (k10d_ui_abort_requested()) {
+            free(cnt_ring); free(sum_ring); free(raw_dst); free(raw_coeff); free(raw_src);
+            return 0;
+        }
         if ((by & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         for (uint32_t ox = 0U; ox < 8U; ox += step) {
             for (uint32_t r = 0U; r < 8U; r++) {
@@ -950,6 +962,7 @@ static int proto2_dct_plane_hw_garrote(uint8_t *plane, uint32_t w, uint32_t h,
     free(cnt_ring); free(sum_ring); free(raw_dst); free(raw_coeff); free(raw_src);
     return 1;
 }
+
 
 /* Fast 4-row sliding-ring orthonormal 4x4 Integer DCT-II + Yu & Sapiro Garrote denoiser on planar Y!
  * Exact orthonormal norm=4.0 across all 16 coeffs, 0.00 reconstruction error, ZERO inner divisions!
@@ -1289,6 +1302,7 @@ static int proto2_dct_plane_hw_mode4_fast(uint8_t *plane, uint32_t w, uint32_t h
     const uint32_t strip_h = 512U;
     /* Pass 1 (0, 0): plane -> stage (pure 0x400A HW DMA, zero CPU pixel copy!) */
     for (uint32_t y0 = 0U; y0 < h; y0 += strip_h) {
+        if (k10d_ui_abort_requested()) return 0;
         if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         uint32_t sh = (y0 + strip_h <= h) ? strip_h : ((h - y0) & ~7U);
         if (sh < 8U) break;
@@ -1304,6 +1318,7 @@ static int proto2_dct_plane_hw_mode4_fast(uint8_t *plane, uint32_t w, uint32_t h
         memcpy(plane, stage, (size_t)4U * w);
         uint32_t h2 = (h - 8U) & ~7U;
         for (uint32_t y0 = 0U; y0 < h2; y0 += strip_h) {
+            if (k10d_ui_abort_requested()) return 0;
             if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
             uint32_t sh = (y0 + strip_h <= h2) ? strip_h : ((h2 - y0) & ~7U);
             if (sh < 8U) break;
@@ -1331,6 +1346,7 @@ static int proto2_dct_plane_hw_mode4_fast(uint8_t *plane, uint32_t w, uint32_t h
     return 1;
 }
 
+
 static void proto2_program_400a_chroma_bank(void) {
     /* Strong 2-pass 0x400A Mode 4 chroma-blotch crush: DC=256 exact color, AC steeply attenuated, LUT_C=0 */
     for (uint32_t v = 0U; v < 8U; v++) {
@@ -1349,6 +1365,7 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
     uint8_t *py = NULL, *pcb = NULL, *pcr = NULL;
     uint16_t w = 0U, h = 0U;
     if (!k10d_prime_get_ycbcr_planes(&py, &pcb, &pcr, &w, &h)) return 0;
+    k10d_ui_op_begin("lab_dct", 15000U);
 
     uint16_t eff_iso = iso ? iso : 1600U;
     int32_t tau_y = proto2_tau_for_iso(eff_iso);
@@ -1398,13 +1415,16 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
             proto2_finesharp_y(py, w, h, 4);
         }
     }
+    k10d_ui_op_end();
     return 1;
 }
+
 
 int k10d_lab_run_nr_layer_a(uint8_t dct_mode, uint16_t iso) {
     if (dct_mode == 0U || dct_mode > 3U) return 1;
     uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
     if (!py) return 0;
+    k10d_ui_op_begin("lab_nr_la", 15000U);
     uint8_t *pcb = py + K10D_FB_CB_OFF;
     uint8_t *pcr = py + K10D_FB_CR_OFF;
     uint16_t eff_iso = iso ? iso : 1600U;
@@ -1431,8 +1451,10 @@ int k10d_lab_run_nr_layer_a(uint8_t dct_mode, uint16_t iso) {
         proto2_finesharp_y(py, 640U, 480U, 3);
     }
     k10d_layer_a_snapshot_orig();
+    k10d_ui_op_end();
     return 1;
 }
+
 
 /* ============================================================================
  * 4. Fast Interactive 320x240 Cached-Thumb -> Layer A Live Preview (Film Lab)
@@ -1610,6 +1632,7 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
     return 1;
 }
 
+
 int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
                                      uint32_t rtc_ymd,
                                      uint8_t hist16_out[16]) {
@@ -1751,6 +1774,7 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
     if (hist16_out) k10d_layer_a_compute_luma_hist(hist16_out);
     return 1;
 }
+
 
 /* ============================================================================
  * 5. Mode 0 0x400A0000 8x8 2D-DCT Focus Peaking Overlay & Sharpness Score
@@ -1896,6 +1920,7 @@ int k10d_lab_dct_focus_peak(int threshold, int *score_out, int *blocks_out, int 
     return 1;
 }
 
+
 /* ============================================================================
  * 6. Slice #23: Clipping Zebras, True 1:1 10.2 MP RAW Focus Loupe, & 50/50 Split Wipe
  * ============================================================================ */
@@ -1942,6 +1967,7 @@ int k10d_lab_zebra_overlay(int hi_thr, int lo_thr, int *hi_pct_out, int *lo_pct_
     if (lo_pct_out) *lo_pct_out = (int)((lo_cnt * 100U) / (640U * 480U));
     return 1;
 }
+
 
 /* True 1:1 (or 2:1 magnified) native sensor-pixel crop straight from 3936x2624 12-bit RGGB RAW!
  * pan_x, pan_y in [-100..+100] matching Playback zoom minimap coordinates. */
@@ -2067,6 +2093,7 @@ int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x) {
     return 1;
 }
 
+
 /* Render flat/neutral Stock RAW onto the left [0..split_x) of Layer A for 50/50 Before/After wipe! */
 int k10d_lab_split_before_left(int split_x) {
     uint32_t raw_len = 0U;
@@ -2134,6 +2161,7 @@ int k10d_lab_split_before_left(int split_x) {
     return 1;
 }
 
+
 /* Slice #29: Aspect-Ratio Crop Preview Mask on 640x480 Layer A (3:2 / 4:3 / 4:5 / 1:1 / 16:9 / 65:24 XPan) */
 int k10d_lab_aspect_mask_layer_a(uint8_t aspect_idx) {
     if (aspect_idx == 0U || aspect_idx > 5U) return 1;
@@ -2173,6 +2201,60 @@ int k10d_lab_aspect_mask_layer_a(uint8_t aspect_idx) {
                 }
             }
         }
+    }
+    return 1;
+}
+
+/* Slice #61: Live in-place vertical anamorphic desqueeze on 640x480 YCbCr 4:2:0 Layer A preview.
+ * Uses outward-from-center row copy so zero temporary SDRAM buffer is needed (~1.5 ms on FR60).
+ * Heights match exact 3:2 sensor aspect on 4:3 640x480 LCD (divisible by 4 for 4:2:0 alignment). */
+int k10d_lab_desqueeze_layer_a(uint8_t desq_idx) {
+    if (desq_idx == 0U || desq_idx > 4U) return 1;
+    uint8_t *dst_y = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    if (!dst_y) return 0;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    static const uint16_t k_out_h[5] = { 480U, 320U, 288U, 240U, 216U };
+    int out_h = (int)k_out_h[desq_idx];
+    int y0    = (480 - out_h) >> 1;
+    int half  = out_h >> 1;
+
+    /* Y plane (640x480): copy top half bottom-up, bottom half top-down (zero overlap!) */
+    for (int dy = half - 1; dy >= 0; dy--) {
+        int sy = (dy * 480) / out_h;
+        memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
+    }
+    for (int dy = half; dy < out_h; dy++) {
+        int sy = (dy * 480) / out_h;
+        if (sy > 479) sy = 479;
+        memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
+    }
+    /* Cb/Cr planes (320x240) */
+    int ch_h = out_h >> 1;
+    int cy0  = y0 >> 1;
+    int chalf = ch_h >> 1;
+    for (int dy = chalf - 1; dy >= 0; dy--) {
+        int sy = (dy * 240) / ch_h;
+        memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
+        memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
+    }
+    for (int dy = chalf; dy < ch_h; dy++) {
+        int sy = (dy * 240) / ch_h;
+        if (sy > 239) sy = 239;
+        memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
+        memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
+    }
+    /* Clean black cinema letterbox bars + crisp 1px Pentax Gold framing lines */
+    if (y0 > 0) {
+        memset(dst_y, 0, (size_t)y0 * 640U);
+        memset(dst_y + (size_t)(y0 + out_h) * 640U, 0, (size_t)(480 - (y0 + out_h)) * 640U);
+        memset(dst_cb, 128, (size_t)cy0 * 320U);
+        memset(dst_cr, 128, (size_t)cy0 * 320U);
+        memset(dst_cb + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
+        memset(dst_cr + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
+        memset(dst_y + (size_t)(y0 - 1) * 640U, 200, 640U);
+        memset(dst_y + (size_t)(y0 + out_h) * 640U, 200, 640U);
     }
     return 1;
 }

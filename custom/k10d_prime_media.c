@@ -802,7 +802,8 @@ static int wait_u16_mask(uint32_t addr, uint16_t mask, uint32_t timeout_ms) {
         if ((v & mask) != 0U && v != 0xffffU) return 1;
     }
     for (uint32_t elapsed = 0; elapsed < timeout_ms; elapsed += 2U) {
-        check_kernel_call_success_10459fea(2U);
+        if (k10d_ui_abort_requested()) return 0;
+        if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(2U);
         uint16_t v = mmio_rd16(addr);
         if ((v & mask) != 0U && v != 0xffffU) return 1;
     }
@@ -815,7 +816,8 @@ static uint8_t wait_u8_mask_val(uint32_t addr, uint8_t mask, uint32_t timeout_ms
         if ((v & mask) != 0U && v != 0xffU) return v;
     }
     for (uint32_t elapsed = 0; elapsed < timeout_ms; elapsed += 2U) {
-        check_kernel_call_success_10459fea(2U);
+        if (k10d_ui_abort_requested()) return 0U;
+        if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(2U);
         uint8_t v = mmio_rd8(addr);
         if ((v & mask) != 0U && v != 0xffU) return v;
     }

@@ -362,6 +362,115 @@ typedef enum {
 } k10d_ui_stage_t;
 
 static volatile uint32_t g_ui_boot_stage = K10D_UI_STAGE_NOT_STARTED;
+/* Slice #61 C-level anti-wedge supervisor telemetry (all .bss, zero NOR .data!) */
+static volatile uint32_t g_ui_heartbeat_ms;
+static volatile uint32_t g_ui_op_start_ms;
+static volatile uint32_t g_ui_op_deadline_ms;
+static const char *volatile g_ui_op_name;
+static volatile uint32_t g_ui_abort_req;
+static volatile uint32_t g_ui_abort_count;
+static volatile uint32_t g_ui_wd_auto_aborts;
+static volatile uint32_t g_ui_op_depth;
+
+void k10d_ui_heartbeat(void) {
+    g_ui_heartbeat_ms = k10d_uptime_ms_low();
+    if (g_ui_op_depth == 0U) {
+        g_ui_op_name = NULL;
+        g_ui_op_start_ms = 0U;
+        g_ui_op_deadline_ms = 0U;
+        g_ui_abort_req = 0U;
+    }
+}
+
+void k10d_ui_op_begin(const char *op_name, uint32_t deadline_ms) {
+    if (g_ui_op_depth == 0U) {
+        g_ui_abort_req = 0U;
+        g_ui_op_start_ms = k10d_uptime_ms_low();
+        g_ui_op_deadline_ms = (deadline_ms > 0U) ? deadline_ms : 15000U;
+    } else if (deadline_ms > g_ui_op_deadline_ms) {
+        g_ui_op_deadline_ms = deadline_ms;
+    }
+    g_ui_op_name = op_name;
+    g_ui_op_depth++;
+}
+
+void k10d_ui_op_end(void) {
+    if (g_ui_op_depth > 0U) g_ui_op_depth--;
+    if (g_ui_op_depth == 0U) {
+        g_ui_op_name = NULL;
+        g_ui_op_start_ms = 0U;
+        g_ui_op_deadline_ms = 0U;
+        g_ui_abort_req = 0U;
+        g_ui_heartbeat_ms = k10d_uptime_ms_low();
+    }
+}
+
+int k10d_ui_abort_requested(void) {
+    if (g_ui_abort_req) return 1;
+    if (g_ui_op_start_ms != 0U && g_ui_op_deadline_ms != 0U) {
+        uint32_t elapsed = (uint32_t)(k10d_uptime_ms_low() - g_ui_op_start_ms);
+        if (elapsed > g_ui_op_deadline_ms) {
+            g_ui_abort_req = 1U;
+            g_ui_wd_auto_aborts++;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+void k10d_ui_request_abort(void) {
+    g_ui_abort_req = 1U;
+    g_ui_abort_count++;
+}
+
+/* Called every 5 ms from higher-priority USB_TID=23 (prio 19 > UI prio 20):
+ * detects any C op exceeding its deadline even if UI_TID=24 is spinning without yielding! */
+void k10d_ui_supervisor_tick(void) {
+    if (g_ui_boot_stage != K10D_UI_STAGE_RUNNING) return;
+    if (g_ui_op_start_ms != 0U && g_ui_op_deadline_ms != 0U && !g_ui_abort_req) {
+        uint32_t now = k10d_uptime_ms_low();
+        uint32_t elapsed = (uint32_t)(now - g_ui_op_start_ms);
+        if (elapsed > g_ui_op_deadline_ms) {
+            g_ui_abort_req = 1U;
+            g_ui_wd_auto_aborts++;
+        }
+    }
+}
+
+const char *k10d_ui_stage_name(void);
+
+size_t k10d_ui_format_uipc(char *buf, size_t cap) {
+    if (!buf || cap == 0U) return 0U;
+    int tid = (int)g_lua_owner_tid;
+    uint32_t now = k10d_uptime_ms_low();
+    uint32_t hb_age = g_ui_heartbeat_ms ? (uint32_t)(now - g_ui_heartbeat_ms) : 0U;
+    uint32_t op_el  = g_ui_op_start_ms  ? (uint32_t)(now - g_ui_op_start_ms)  : 0U;
+    const char *op  = g_ui_op_name ? g_ui_op_name : "idle";
+    uint32_t tcb_addr = 0U, tcb_st = 0U, usp = 0U, ctx_ptr = 0U, pc = 0U, ps = 0U, rp = 0U;
+    if (tid > 0 && tid < 64) {
+        tcb_addr = 0x6a001be8U + (uint32_t)tid * 0x44U;
+        tcb_st   = *(const volatile uint16_t *)(uintptr_t)(tcb_addr + 0x00U);
+        usp      = *(const volatile uint32_t *)(uintptr_t)(tcb_addr + 0x24U);
+        ctx_ptr  = *(const volatile uint32_t *)(uintptr_t)(0x6a0018c0U + (uint32_t)tid * 4U);
+        int ctx_ok = ((ctx_ptr >= 0x80000000U && ctx_ptr <= 0x8fffffe0U) ||
+                      (ctx_ptr >= 0x6a000000U && ctx_ptr <= 0x6a007fe0U)) && ((ctx_ptr & 3U) == 0U);
+        if (ctx_ok) {
+            /* REALOS task context frame pushed on task stack (verified from 0x1000d444 / 0x1000d5cc):
+             * ctx[0]=saved PC (or r4), ctx[1]=PS, ctx[2]=RP; scan up to 24 words for ROM PC/RP if needed. */
+            pc = *(const volatile uint32_t *)(uintptr_t)(ctx_ptr + 0x00U);
+            ps = *(const volatile uint32_t *)(uintptr_t)(ctx_ptr + 0x04U);
+            rp = *(const volatile uint32_t *)(uintptr_t)(ctx_ptr + 0x08U);
+        }
+    }
+    int n = snprintf(buf, cap,
+        "UIPC: tid=%d stage=%s op=%s op_ms=%u/%u hb_age=%u abort=%u(req=%u,wd=%u) "
+        "tcb=%08X st=%04X usp=%08X ctx=%08X pc=%08X ps=%08X rp=%08X\r\n",
+        tid, k10d_ui_stage_name(), op, (unsigned)op_el, (unsigned)g_ui_op_deadline_ms,
+        (unsigned)hb_age, (unsigned)g_ui_abort_req, (unsigned)g_ui_abort_count,
+        (unsigned)g_ui_wd_auto_aborts, (unsigned)tcb_addr, (unsigned)tcb_st,
+        (unsigned)usp, (unsigned)ctx_ptr, (unsigned)pc, (unsigned)ps, (unsigned)rp);
+    return (n > 0) ? (size_t)n : 0U;
+}
 
 int k10d_ui_get_tid(void) {
     return (int)g_lua_owner_tid;
@@ -2314,6 +2423,12 @@ static int l_cam_lab_aspect_mask(lua_State *L) {
     return 1;
 }
 
+static int l_cam_lab_desqueeze_layer_a(lua_State *L) {
+    uint8_t idx = (uint8_t)luaL_optinteger(L, 1, 0);
+    lua_pushboolean(L, k10d_lab_desqueeze_layer_a(idx) ? 1 : 0);
+    return 1;
+}
+
 static int l_cam_prime_crop(lua_State *L) {
     uint16_t cw = (uint16_t)luaL_checkinteger(L, 1);
     uint16_t ch = (uint16_t)luaL_checkinteger(L, 2);
@@ -2795,7 +2910,7 @@ static int l_cam_list_dir(lua_State *L) {
             lua_pushboolean(L, (ctx.info.attr & 0x10U) != 0U);
             lua_setfield(L, -2, "is_dir");
             lua_rawseti(L, -2, idx++);
-        } while (idx <= 32 && seen < 2048U && sdfs_locked_find_next(sd_fs, &ctx) != 0U);
+        } while (idx <= 256 && seen < 2048U && sdfs_locked_find_next(sd_fs, &ctx) != 0U);
         if (seen >= 2048U) g_sd_dir_truncs++;
         sdfs_locked_find_close(sd_fs, &ctx);
     }
@@ -2930,14 +3045,22 @@ static int l_cam_set_iso(lua_State *L) {
     uint32_t auto_min = (uint32_t)luaL_optinteger(L, 2, 0);
     uint32_t auto_max = (uint32_t)luaL_optinteger(L, 3, 0);
     g_k10d_ext_iso_target = (iso_val == 50U || iso_val >= 3200U) ? iso_val : 0U;
-    uint32_t send_iso = (iso_val > 6400U) ? 6400U : iso_val;
+    /* Slice #61: Wire requested ISO straight into Task 7 NuCORE 22-bit AFE PGA gain (k10d_shooting.c)!
+     * Also clamp Companion MCU CPUCOM 0x1F 0x02 payload to [100..1600] (when manual) so unmodified
+     * M16C Companion never rejects >1600/50 and falls back to ISO 100 metering! */
+    k10d_shooting_set_iso_req(iso_val);
+    uint32_t send_iso = iso_val;
+    if (send_iso > 1600U) send_iso = 1600U;
+    else if (send_iso == 50U) send_iso = 100U;
+    uint32_t send_max = (auto_max > 1600U) ? 1600U : auto_max;
+    uint32_t send_min = (auto_min == 50U) ? 100U : auto_min;
     uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
     void *ctrl = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
     int rc = 0;
     if (ctrl && k10d_rtos_dispatch_legal()) {
         rc = cpucom_cam_ctrl_disp1f_02_payload(ctrl, send_iso, 0);
-        if (auto_min >= 50U && auto_max >= auto_min && auto_max <= 6400U) {
-            (void)cpucom_cam_ctrl_disp1f_10_11(ctrl, (uint16_t)auto_min, (uint16_t)auto_max, 0);
+        if (send_min >= 100U && send_max >= send_min && send_max <= 1600U) {
+            (void)cpucom_cam_ctrl_disp1f_10_11(ctrl, (uint16_t)send_min, (uint16_t)send_max, 0);
         }
     }
     lua_pushboolean(L, rc != 0);
@@ -3953,13 +4076,17 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
     int usb_stk_ok = 0;
     uint32_t usb_stk_used = k10d_usb_get_stack_used(&usb_stk_ok);
 
+    uint32_t now_ms = k10d_uptime_ms_low();
+    uint32_t hb_age = g_ui_heartbeat_ms ? (uint32_t)(now_ms - g_ui_heartbeat_ms) : 0U;
     diag_appendf(buf, &pos, cap,
         "=== PENTAX K10D PentH4X LOCK-FREE DIAG ===\n"
-        "TASKS: USB_TID=%d USB_STACK=%u/16384 OK=%d | UI_TID=%d STAGE=%s UI_STACK=%u/32768 OK=%d\n"
+        "TASKS: USB_TID=%d USB_STACK=%u/16384 OK=%d | UI_TID=%d STAGE=%s UI_STACK=%u/32768 OK=%d | OP=%s HB_AGE=%ums ABORTS=%u AUTO_WD=%u\n"
         "UPTIME_MS=%u SAFE_MODE=%u WD_TIMEOUTS=%u LUA_ERR=%u CTX_VIOL=%u STUB_HITS=%u CALLERS=",
         k10d_usb_get_tid(), (unsigned)usb_stk_used, usb_stk_ok,
         (int)g_lua_owner_tid, k10d_ui_stage_name(), (unsigned)ui_stk_used, ui_stk_ok,
-        (unsigned)k10d_uptime_ms_low(), (unsigned)g_safe_mode, (unsigned)g_wd_timeouts,
+        g_ui_op_name ? g_ui_op_name : "idle", (unsigned)hb_age,
+        (unsigned)g_ui_abort_count, (unsigned)g_ui_wd_auto_aborts,
+        (unsigned)now_ms, (unsigned)g_safe_mode, (unsigned)g_wd_timeouts,
         (unsigned)g_lua_err_recoveries, (unsigned)g_ctx_violations, (unsigned)stub_hits);
     uint32_t n_rec = (stub_hits < 8U) ? stub_hits : 8U;
     for (uint32_t i = 0U; i < n_rec; i++) {
@@ -4389,6 +4516,9 @@ static int l_cam_shooting_status(lua_State *L) {
     lua_pushinteger(L, st.ccd_ev_count);    lua_setfield(L, -2, "ccd_ev_count");
     lua_pushstring(L, hist);                lua_setfield(L, -2, "ccd_ev_hist");
     lua_pushinteger(L, st.ccd_buf_addr);    lua_setfield(L, -2, "ccd_buf");
+    lua_pushinteger(L, st.last_afe_gain);   lua_setfield(L, -2, "afe_gain");
+    lua_pushinteger(L, st.last_dig_gain);   lua_setfield(L, -2, "dig_gain");
+    lua_pushinteger(L, st.last_iso_req);    lua_setfield(L, -2, "iso_req");
     lua_pushinteger(L, st.rem_shots);       lua_setfield(L, -2, "rem_shots");
     lua_pushinteger(L, st.mode_code);       lua_setfield(L, -2, "mode_code");
     return 1;
@@ -5319,6 +5449,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_raw_loupe",     l_cam_lab_raw_loupe},
     {"lab_split_before",  l_cam_lab_split_before},
     {"lab_aspect_mask",   l_cam_lab_aspect_mask},
+    {"lab_desqueeze_layer_a", l_cam_lab_desqueeze_layer_a},
     {"prime_crop",        l_cam_prime_crop},
     {"contact_sheet_init",l_cam_contact_sheet_init},
     {"contact_sheet_tile",l_cam_contact_sheet_tile},
@@ -5832,6 +5963,7 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     uint32_t runtime_err_streak = 0;
     for (;;) {
         check_kernel_call_success_10459fea(5);
+        k10d_ui_heartbeat();
         k10d_usb_service_ui_rpc(L);
         /* Poll SD card-detect every ~100 ms so quick card eject/hot-swap cleanly unmounts stale FAT cache,
          * and give slow real-silicon SD cards up to ~5 s after boot to mount for one-shot BOOT.LUA. */
@@ -5910,11 +6042,19 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
             l_cam_poll_input(L);
             if (lua_istable(L, -1)) {
                 uint32_t wd_before = g_wd_timeouts;
-                if (k10d_lua_pcall_guarded(L, 1, 0, 150000) != LUA_OK) {
-                    const char *err = lua_tostring(L, -1);
-                    snprintf(g_sd_override_status, sizeof(g_sd_override_status), "INPUT ERR: %.40s", err ? err : "lua");
-                    lua_pop(L, 1);
-                    /* Slice #60 failsafe: never leave SD LED locked solid ON or Task 7 CCD disarmed on Lua error/timeout */
+                k10d_ui_op_begin("on_input", 20000U);
+                int call_rc = k10d_lua_pcall_guarded(L, 1, 0, 150000);
+                int was_aborted = k10d_ui_abort_requested();
+                k10d_ui_op_end();
+                if (call_rc != LUA_OK || was_aborted) {
+                    if (call_rc != LUA_OK) {
+                        const char *err = lua_tostring(L, -1);
+                        snprintf(g_sd_override_status, sizeof(g_sd_override_status), "INPUT ERR: %.40s", err ? err : "lua");
+                        lua_pop(L, 1);
+                    } else {
+                        snprintf(g_sd_override_status, sizeof(g_sd_override_status), "INPUT ABORTED (anti-wedge)");
+                    }
+                    /* Slice #60/#61 failsafe: never leave SD LED locked solid ON or Task 7 CCD disarmed on error/abort */
                     set_sd_activity_led(0);
                     k10d_shooting_arm_ccd(1);
                     runtime_err_streak++;

@@ -1030,7 +1030,7 @@ function on_input(ev)
     if ev.fn   then rdev.prev_dirty = 0; rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
     if ev.green then rdev.prev_dirty = 0; rdev.auto(); on_draw(); return end
     if ev.ael   then rdev.prev_dirty = 0; rdev.reset(); on_draw(); return end
-    local max_r = rdev.src_is_ram and 19 or 18
+    local max_r = rdev.src_is_ram and 20 or 19
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
@@ -1056,6 +1056,9 @@ function on_input(ev)
         dirty_prev = false
       elseif rdev.row == 18 then
         rdev.bw_i = ((rdev.bw_i - 1 + d) % #rdev.bw_presets) + 1
+      elseif rdev.row == 19 then
+        rdev.desq_i = (((rdev.desq_i or 1) - 1 + d) % #lab_desq) + 1
+        if rdev.desq_i > 1 then rdev.aspect_i = 1 end
       else
         dirty_prev = false
       end
@@ -1066,7 +1069,7 @@ function on_input(ev)
     if ev.ok then
       rdev.prev_dirty = 0
       if rdev.row == 17 then rdev.save_k10()
-      elseif rdev.row == 19 and rdev.src_is_ram then rdev.save_ram_dng()
+      elseif rdev.row == 20 and rdev.src_is_ram then rdev.save_ram_dng()
       else run_raw_develop() end
       on_draw(); return
     end

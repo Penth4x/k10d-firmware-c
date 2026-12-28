@@ -25,6 +25,7 @@ local tabs = {
       { name = 'Aspect Ratio',        aspect = true, vals = {'3:2 Full', '4:3 Medium', '4:5 Portrait', '1:1 Square', '16:9 Cinema', '65:24 XPan'}, idx = 1 },
       { name = 'B&W Lens Filter',     bw_shoot = true, vals = {'Off', 'Yellow #8', 'Orange #21', 'Red #25', 'Green #11', 'Blue #47'}, idx = 1 },
       { name = 'High-ISO NR',         nr_cfg = true, vals = {'Auto (ISO>=1600)', 'Off', '4-Pass Fast', '16-Pass Col-4'}, idx = 1 },
+      { name = 'Anamorphic De-Squeeze', desq_shoot = true, vals = {'1.00x (Off)', '1.33x', '1.50x', '1.80x', '2.00x Scope'}, idx = 1 },
     }
   },
   {
@@ -307,6 +308,9 @@ local function get_item_idx(it)
   if it.iso_ext then
     return it.idx
   end
+  if it.desq_shoot then
+    return (lab and lab.desq_i) or it.idx or 1
+  end
   if it.sid then
     local raw = cam.setting_get(it.sid)
     if raw then
@@ -333,7 +337,19 @@ local function step_item(it, delta)
     if on_aspect_changed then on_aspect_changed() end
     return
   end
+  if it.desq_shoot then
+    if lab then lab.desq_i = nxt end
+    if m42_cfg and m42_cfg.sync_from_desq then m42_cfg.sync_from_desq() end
+    if nxt > 1 and tabs[1] and tabs[1].items[15] then tabs[1].items[15].idx = 1 end
+    if save_m42_state then save_m42_state(true) end
+    if on_aspect_changed then on_aspect_changed() end
+    return
+  end
   if it.aspect or it.bw_shoot or it.nr_cfg then
+    if it.aspect and nxt > 1 and lab then
+      lab.desq_i = 1
+      if m42_cfg and m42_cfg.sync_from_desq then m42_cfg.sync_from_desq() end
+    end
     if on_aspect_changed then on_aspect_changed() end
     return
   end
