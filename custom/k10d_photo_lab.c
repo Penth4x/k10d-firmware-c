@@ -619,6 +619,74 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
     lab_build_luts_internal(dev, sc, 1);
 }
 
+/* Slice #58: Compose Film Lab tone sliders (Black Point, Highlights, Shadows, Contrast, Split Tone)
+ * directly onto any 4096-entry RGB LUT set (used by .K10 preview & 10.2 MP B2Y export!).
+ * Strictly 0-LSB no-op when all tone sliders == 0. */
+static uint8_t g_tone_lut_tmp[4096];
+
+void k10d_lab_apply_tone_to_luts(uint8_t lr[4096], uint8_t lg[4096], uint8_t lb[4096],
+                                 const k10d_lab_dev_t *dev) {
+    if (!dev || !lr || !lg || !lb) return;
+    if (dev->black_pt == 0 && dev->highlights == 0 && dev->shadows == 0 &&
+        dev->contrast == 0 && dev->split_sh == 0 && dev->split_hi == 0) {
+        return;
+    }
+    int32_t blk  = clamp_i32((int32_t)dev->black_pt * 10, -160, 320);
+    int32_t hi_p = clamp_i32(dev->highlights, -15, 15);
+    uint32_t shoulder_k  = (hi_p > 0) ? (uint32_t)clamp_i32(24000 / hi_p, 2400, 24000) : 0U;
+    uint32_t norm_num    = 4095U + shoulder_k;
+    uint32_t hi_boost_q8 = (hi_p < 0) ? (uint32_t)(256 + (-hi_p) * 10) : 256U;
+    int32_t sh_p  = clamp_i32(dev->shadows, -15, 15);
+    int32_t con_p = clamp_i32(dev->contrast, -10, 15);
+    int32_t sp_sh = clamp_i32(dev->split_sh, -10, 10);
+    int32_t sp_hi = clamp_i32(dev->split_hi, -10, 10);
+
+    uint8_t out_r[256], out_g[256], out_b[256];
+    for (int32_t v = 0; v < 256; v++) {
+        int32_t y12 = v << 4;
+        if (sh_p != 0) {
+            int32_t inv = 4095 - y12;
+            int32_t w_sh = (int32_t)((((uint32_t)y12 * (uint32_t)inv) >> 12) * (uint32_t)inv >> 12);
+            y12 = clamp_i32(y12 + ((sh_p * w_sh * 3) >> 4), 0, 4095);
+        }
+        if (con_p != 0) {
+            int32_t env = (int32_t)(((uint32_t)y12 * (uint32_t)(4095 - y12)) >> 12);
+            int32_t s_delta = (env * (y12 - 2048)) >> 11;
+            y12 = clamp_i32(y12 + (con_p * s_delta) / 10, 0, 4095);
+        }
+        int32_t y8 = (sh_p == 0 && con_p == 0) ? v : clamp_i32((y12 + 8) >> 4, 0, 255);
+        int32_t r8 = y8, g8 = y8, b8 = y8;
+        if (sp_sh != 0 || sp_hi != 0) {
+            int32_t w_lo = ((255 - y8) * (255 - y8) * y8) >> 16;
+            int32_t w_hi = (y8 * y8 * (255 - y8)) >> 16;
+            int32_t shift = (sp_sh * w_lo + sp_hi * w_hi) >> 3;
+            r8 = clamp_i32(y8 + shift, 0, 255);
+            b8 = clamp_i32(y8 - shift, 0, 255);
+        }
+        out_r[v] = (uint8_t)r8;
+        out_g[v] = (uint8_t)g8;
+        out_b[v] = (uint8_t)b8;
+    }
+
+    uint8_t *ch_luts[3] = { lr, lg, lb };
+    const uint8_t *ch_out[3] = { out_r, out_g, out_b };
+    for (int ch = 0; ch < 3; ch++) {
+        memcpy(g_tone_lut_tmp, ch_luts[ch], 4096U);
+        uint8_t *dst = ch_luts[ch];
+        const uint8_t *omap = ch_out[ch];
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            int32_t lin = (int32_t)i - blk;
+            if (lin < 0) lin = 0;
+            uint32_t rolled;
+            if (hi_p > 0)      rolled = ((uint32_t)lin * norm_num) / ((uint32_t)lin + shoulder_k);
+            else if (hi_p < 0) rolled = ((uint32_t)lin * hi_boost_q8) >> 8;
+            else               rolled = (uint32_t)lin;
+            if (rolled > 4095U) rolled = 4095U;
+            dst[i] = omap[g_tone_lut_tmp[rolled]];
+        }
+    }
+}
+
 /* ============================================================================
  * 3b. Record-Holder Proto #2 High-ISO Noise Reduction Pipeline (Slice #45):
  *     - Real K10D Silicon Path: Hardware 0x400A0000 Mode 3 (0x8000) Cycle-Spun 8x8 DCT
@@ -633,22 +701,49 @@ void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats
  *     - Zero-division K200D-style Edge-Guided L4 Chroma NR on Cb & Cr (zero color bleed!)
  *     - Subtle 3x3 FineSharp micro-contrast (restores crisp edges without waxiness)
  * ============================================================================ */
+#include "k10d_anscombe_luts.inc"
+
+/* Exact 8x8 DCT-II Yu & Sapiro Garrote thresholds (0x400A Mode 0 12-bit signed coeff units, 8x norm).
+ * Calibrated for Anscombe-stabilized Y (with Andrew's radial film-grain mask) and flat Cb/Cr chroma crush. */
 static int32_t proto2_tau_for_iso(uint16_t iso) {
-    /* Scaled to exact 4x4 orthonormal DCT units (1 pixel step = 4 units); matches Yu & Sapiro 3*sigma */
-    if (iso >= 12800U) return 180;
-    if (iso >= 6400U)  return 136;
-    if (iso >= 3200U)  return 100;
+    if (iso >= 12800U) return 200;
+    if (iso >= 6400U)  return 152;
+    if (iso >= 3200U)  return 108;
     if (iso >= 1600U)  return 72;
-    if (iso >= 800U)   return 52;
+    if (iso >= 800U)   return 48;
     return 36;
 }
 
-/* Silicon-verified 0x400A0000 Mode 3 (0x8000) hardware DCT -> LUT(A/B/C) -> IDCT strip accelerator!
- * Returns 1 ONLY if real Milbeaut silicon fired IRQ status bit 15 AND overwrote dst sentinel bytes.
- * CRITICAL (verified live on K10D silicon): MUST mask FR30 ICR 0x00000455 (vec 37) before starting
- * 0x400A, otherwise Stock REALOS's DCT ISR intercepts the IRQ and clears 0x400a0032 bit 15! */
-static int proto2_try_hw_400a_mode3_strip(const uint8_t *src_aligned, uint8_t *dst_aligned,
-                                          uint16_t stride, uint16_t width_px, uint16_t height_px) {
+static int32_t proto2_chroma_tau_for_iso(uint16_t iso) {
+    if (iso >= 12800U) return 275;
+    if (iso >= 6400U)  return 220;
+    if (iso >= 3200U)  return 165;
+    if (iso >= 1600U)  return 120;
+    if (iso >= 800U)   return 88;
+    return 64;
+}
+
+static int proto2_anscombe_tier(uint16_t iso) {
+    if (iso >= 12800U) return 3;
+    if (iso >= 6400U)  return 2;
+    if (iso >= 3200U)  return 1;
+    return 0;
+}
+
+static void proto2_apply_lut_u8(uint8_t *plane, uint32_t w, uint32_t h, const uint8_t lut[256]) {
+    if (!plane || !lut) return;
+    for (uint32_t y = 0U; y < h; y++) {
+        if ((y & 255U) == 255U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        uint8_t *row = plane + (size_t)y * w;
+        for (uint32_t x = 0U; x < w; x++) row[x] = lut[row[x]];
+    }
+}
+
+/* Silicon-verified 0x400A0000 generic strip runner (Mode 0 = 0x0800 FDCT, Mode 1 = 0x0400 IDCT).
+ * Masks FR30 ICR 0x00000455 (vec 37) so Stock REALOS's DCT ISR never steals IRQ status bit 15. */
+static int proto2_try_hw_400a_strip(uint16_t mode, const void *src_aligned, void *dst_aligned,
+                                    uint16_t src_stride, uint16_t dst_stride,
+                                    uint16_t width_px, uint16_t height_px) {
     if (!src_aligned || !dst_aligned || width_px < 16U || height_px < 8U) return 0;
     volatile uint8_t *sent = (volatile uint8_t *)dst_aligned;
     sent[0] = 0x5aU; sent[1] = 0xa5U; sent[2] = 0x5aU; sent[3] = 0xa5U;
@@ -659,13 +754,13 @@ static int proto2_try_hw_400a_mode3_strip(const uint8_t *src_aligned, uint8_t *d
     mmio_wr16(0x400a0000U, 0x0000U);
     mmio_wr16(0x400a0030U, 0x0000U);
     mmio_wr16(0x400a0032U, 0x8000U);
-    mmio_wr16(0x400a0002U, stride & 0x1ff0U);
+    mmio_wr16(0x400a0002U, src_stride & 0x1ff0U);
     mmio_wr16(0x400a0004U, width_px & 0x1ff8U);
     mmio_wr16(0x400a0006U, height_px & 0x0ff8U);
     mmio_wr32(0x400a0008U, (uint32_t)(uintptr_t)src_aligned & 0x3ffffff0U);
-    mmio_wr16(0x400a0012U, stride & 0x1ff0U);
+    mmio_wr16(0x400a0012U, dst_stride & 0x1ff0U);
     mmio_wr32(0x400a0018U, (uint32_t)(uintptr_t)dst_aligned & 0x3ffffff0U);
-    mmio_wr16(0x400a0020U, 0x8000U); /* Mode 3 (Bank 0): Full HW DCT -> Filter(A/B/C) -> IDCT */
+    mmio_wr16(0x400a0020U, mode);
     mmio_wr16(0x400a0030U, 0x8000U);
     mmio_wr16(0x400a0000U, 0x4000U);
 
@@ -680,53 +775,110 @@ static int proto2_try_hw_400a_mode3_strip(const uint8_t *src_aligned, uint8_t *d
             (sent[0] != 0x5aU || sent[1] != 0xa5U || sent[2] != 0x5aU || sent[3] != 0xa5U)) ? 1 : 0;
 }
 
-/* Hardware-accelerated Cycle-Spun 0x400A Mode 3 on Real K10D Silicon (~75ms 4-pass, ~290ms 16-pass!).
- * Returns 1 if real silicon completed all passes, 0 if 0x400A is inactive (QEMU -> use fast CPU engine). */
-static int proto2_dct_y_plane_hw(uint8_t *py, uint32_t w, uint32_t h, uint32_t step) {
-    if (!py || w < 32U || h < 32U || (w & 15U) != 0U) return 0;
-    uint32_t strip_w = w & ~15U;
-    uint32_t buf_sz = strip_w * 16U + 32U;
-    uint8_t *raw_src = (uint8_t *)malloc(buf_sz);
-    uint8_t *raw_dst = (uint8_t *)malloc(buf_sz);
-    if (!raw_src || !raw_dst) {
-        if (raw_src) free(raw_src);
+static void proto2_build_garrote_lut(uint16_t lut[512], int32_t tau) {
+    if (tau < 1) tau = 1;
+    int32_t tau2 = tau * tau;
+    for (int32_t av = 0; av < 512; av++) {
+        lut[av] = (av <= tau) ? 0U : (uint16_t)(av - (tau2 / av));
+    }
+}
+
+/* Slice #58 True Real-Silicon Cycle-Spun 0x400A Mode 0 (HW 8x8 FDCT) -> FR60 Yu & Sapiro Garrote
+ * -> 0x400A Mode 1 (HW 8x8 IDCT)! Avoids Mode 3's asymmetric signed LUT_C completely and implements
+ * exact nonlinear Garrote shrinkage with Andrew's radial film-grain mask (use_radial=1 for Y, 0 for Cb/Cr).
+ * Returns 1 if 0x400A silicon/emulator completed all shifts, 0 if 0x400A is inactive. */
+static int proto2_dct_plane_hw_garrote(uint8_t *plane, uint32_t w, uint32_t h,
+                                       uint32_t step, int32_t tau_base, int use_radial) {
+    if (!plane || w < 32U || h < 32U || (w & 15U) != 0U) return 0;
+    uint32_t eff_w = (w - 8U) & ~15U;
+    if (eff_w < 16U) return 0;
+
+    uint32_t pix_sz   = eff_w * 8U + 32U;
+    uint32_t coeff_sz = eff_w * 16U + 32U;
+    uint8_t *raw_src   = (uint8_t *)malloc(pix_sz);
+    uint8_t *raw_coeff = (uint8_t *)malloc(coeff_sz);
+    uint8_t *raw_dst   = (uint8_t *)malloc(pix_sz);
+    if (!raw_src || !raw_coeff || !raw_dst) {
         if (raw_dst) free(raw_dst);
+        if (raw_coeff) free(raw_coeff);
+        if (raw_src) free(raw_src);
         return 0;
     }
-    uint8_t *s_al = (uint8_t *)(((uintptr_t)raw_src + 15U) & ~(uintptr_t)15U);
-    uint8_t *d_al = (uint8_t *)(((uintptr_t)raw_dst + 15U) & ~(uintptr_t)15U);
+    uint8_t  *s_al = (uint8_t *)(((uintptr_t)raw_src   + 15U) & ~(uintptr_t)15U);
+    uint16_t *c_al = (uint16_t *)(((uintptr_t)raw_coeff + 15U) & ~(uintptr_t)15U);
+    uint8_t  *d_al = (uint8_t *)(((uintptr_t)raw_dst   + 15U) & ~(uintptr_t)15U);
 
-    /* Probe strip 0 first so QEMU immediately exits in <0.1 ms with zero wasted memory work! */
-    memcpy(s_al, py, (size_t)strip_w * 16U);
-    if (!proto2_try_hw_400a_mode3_strip(s_al, d_al, (uint16_t)strip_w, (uint16_t)strip_w, 16U)) {
-        free(raw_dst);
-        free(raw_src);
+    /* Probe Mode 0 (FDCT) + Mode 1 (IDCT) on strip 0 so non-0x400A stubs exit in <0.1 ms */
+    for (uint32_t r = 0U; r < 8U; r++) memcpy(s_al + (size_t)r * eff_w, plane + (size_t)r * w, eff_w);
+    if (!proto2_try_hw_400a_strip(0x0800U, s_al, c_al, (uint16_t)eff_w, (uint16_t)(eff_w * 2U), (uint16_t)eff_w, 8U) ||
+        !proto2_try_hw_400a_strip(0x0400U, c_al, d_al, (uint16_t)(eff_w * 2U), (uint16_t)eff_w, (uint16_t)eff_w, 8U)) {
+        free(raw_dst); free(raw_coeff); free(raw_src);
         return 0;
     }
 
-    /* Real Milbeaut 0x400A silicon is live! Run full cycle-spun shifts via 8-row sliding ring! */
     size_t ring_elems = (size_t)8U * (size_t)w;
     uint16_t *sum_ring = (uint16_t *)malloc(ring_elems * sizeof(uint16_t));
     uint8_t  *cnt_ring = (uint8_t *)malloc(ring_elems);
     if (!sum_ring || !cnt_ring) {
-        if (sum_ring) free(sum_ring);
         if (cnt_ring) free(cnt_ring);
-        free(raw_dst);
-        free(raw_src);
+        if (sum_ring) free(sum_ring);
+        free(raw_dst); free(raw_coeff); free(raw_src);
         return 0;
     }
     memset(sum_ring, 0, ring_elems * sizeof(uint16_t));
     memset(cnt_ring, 0, ring_elems);
 
-    uint32_t eff_w = (w - 8U) & ~15U;
+    /* Precompute 3 zero-division 512-entry Garrote LUTs:
+     *   g_lo:  u+v <= 3 (1.00x tau -> crushes digital low-frequency blotches)
+     *   g_mid: 4 <= u+v <= 6 (0.50x tau -> preserves organic film-like monochrome grain & edges)
+     *   g_hi:  u+v >= 7 (0.85x tau -> removes diagonal Bayer Nyquist checkerboard) */
+    uint16_t g_lo[512], g_mid[512], g_hi[512];
+    int32_t t_lo  = tau_base;
+    int32_t t_mid = use_radial ? ((tau_base + 1) >> 1) : tau_base;
+    int32_t t_hi  = use_radial ? ((tau_base * 218) >> 8) : tau_base;
+    proto2_build_garrote_lut(g_lo, t_lo);
+    if (use_radial) {
+        proto2_build_garrote_lut(g_mid, t_mid);
+        proto2_build_garrote_lut(g_hi,  t_hi);
+    }
+    int32_t d_lo  = (t_lo  * t_lo)  >> 9;
+    int32_t d_mid = (t_mid * t_mid) >> 9;
+    int32_t d_hi  = (t_hi  * t_hi)  >> 9;
+
     for (uint32_t by = 0U; by + 8U <= h; by += step) {
         if ((by & 63U) == 0U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
         for (uint32_t ox = 0U; ox < 8U; ox += step) {
-            /* Copy 8-row shifted strip starting at x=ox into 16-byte-aligned s_al */
             for (uint32_t r = 0U; r < 8U; r++) {
-                memcpy(s_al + (size_t)r * eff_w, py + (size_t)(by + r) * w + ox, eff_w);
+                memcpy(s_al + (size_t)r * eff_w, plane + (size_t)(by + r) * w + ox, eff_w);
             }
-            proto2_try_hw_400a_mode3_strip(s_al, d_al, (uint16_t)eff_w, (uint16_t)eff_w, 8U);
+            /* 1) Hardware 0x400A Mode 0: 8x8 Forward 2D-DCT */
+            proto2_try_hw_400a_strip(0x0800U, s_al, c_al, (uint16_t)eff_w, (uint16_t)(eff_w * 2U), (uint16_t)eff_w, 8U);
+
+            /* 2) Exact Yu & Sapiro Garrote shrinkage on 12-bit signed AC coeffs (0 divisions!) */
+            for (uint32_t v = 0U; v < 8U; v++) {
+                uint16_t *crow = c_al + (size_t)v * eff_w;
+                for (uint32_t x = 0U; x < eff_w; x++) {
+                    uint32_t u = x & 7U;
+                    if (u == 0U && v == 0U) continue; /* preserve DC exactly */
+                    uint16_t cw = crow[x] & 0x0fffU;
+                    if (cw == 0U) continue;
+                    int32_t s = (cw & 0x0800U) ? (int32_t)(cw | 0xfffff000U) : (int32_t)cw;
+                    int32_t av = (s < 0) ? -s : s;
+                    uint32_t uv = u + v;
+                    const uint16_t *glut;
+                    int32_t d_big;
+                    if (!use_radial || uv <= 3U) { glut = g_lo;  d_big = d_lo;  }
+                    else if (uv <= 6U)           { glut = g_mid; d_big = d_mid; }
+                    else                         { glut = g_hi;  d_big = d_hi;  }
+                    int32_t out_a = (av < 512) ? (int32_t)glut[av] : (av - d_big);
+                    int32_t out_s = (s < 0) ? -out_a : out_a;
+                    crow[x] = (uint16_t)((uint32_t)out_s & 0x0fffU);
+                }
+            }
+
+            /* 3) Hardware 0x400A Mode 1: 8x8 Inverse 2D-DCT */
+            proto2_try_hw_400a_strip(0x0400U, c_al, d_al, (uint16_t)(eff_w * 2U), (uint16_t)eff_w, (uint16_t)eff_w, 8U);
+
             for (uint32_t r = 0U; r < 8U; r++) {
                 uint32_t rslot = (by + r) & 7U;
                 const uint8_t *dr = d_al + (size_t)r * eff_w;
@@ -743,7 +895,7 @@ static int proto2_dct_y_plane_hw(uint8_t *py, uint32_t w, uint32_t h, uint32_t s
             uint32_t rslot = ry & 7U;
             uint16_t *sr = sum_ring + (size_t)rslot * w;
             uint8_t  *cr = cnt_ring + (size_t)rslot * w;
-            uint8_t  *dst = py + (size_t)ry * w;
+            uint8_t  *dst = plane + (size_t)ry * w;
             for (uint32_t x = 0U; x < w; x++) {
                 uint8_t n = cr[x];
                 if (n == 16U)     dst[x] = (uint8_t)((sr[x] + 8U) >> 4);
@@ -757,7 +909,7 @@ static int proto2_dct_y_plane_hw(uint8_t *py, uint32_t w, uint32_t h, uint32_t s
         uint32_t rslot = ry & 7U;
         uint16_t *sr = sum_ring + (size_t)rslot * w;
         uint8_t  *cr = cnt_ring + (size_t)rslot * w;
-        uint8_t  *dst = py + (size_t)ry * w;
+        uint8_t  *dst = plane + (size_t)ry * w;
         for (uint32_t x = 0U; x < w; x++) {
             uint8_t n = cr[x];
             if (n > 0U) {
@@ -766,7 +918,7 @@ static int proto2_dct_y_plane_hw(uint8_t *py, uint32_t w, uint32_t h, uint32_t s
             }
         }
     }
-    free(cnt_ring); free(sum_ring); free(raw_dst); free(raw_src);
+    free(cnt_ring); free(sum_ring); free(raw_dst); free(raw_coeff); free(raw_src);
     return 1;
 }
 
@@ -1011,6 +1163,10 @@ static void proto2_finesharp_y(uint8_t *py, uint32_t w, uint32_t h, int32_t stre
 }
 
 static void proto2_program_400a_hw_banks(uint8_t dct_mode, int32_t tau) {
+    /* Slice #58 real-silicon fix: LUT_C (0x400a0200) MUST be 0 (positive LUT_C adds +C to positive
+     * DCT coeffs on M-4 silicon!). Keep clean radial Wiener weights in LUT_A (0x400a0100) and
+     * unity 256 in LUT_B (0x400a0180). True Yu & Sapiro Garrote runs via Mode 0/1 below. */
+    (void)tau;
     for (uint32_t v = 0U; v < 8U; v++) {
         for (uint32_t u = 0U; u < 8U; u++) {
             uint32_t idx = v * 8U + u;
@@ -1022,16 +1178,15 @@ static void proto2_program_400a_hw_banks(uint8_t dct_mode, int32_t tau) {
                 w = (r2 <= 8U) ? 288U : ((r2 <= 25U) ? 272U : 240U);
             } else if (dct_mode == 2U) {
                 w = (r2 <= 6U) ? 240U : ((r2 <= 20U) ? 192U : 128U);
-            } else { /* Mode 3: Proto #2 Col-4 Yu & Sapiro Garrote weights */
+            } else {
                 w = (r2 <= 4U) ? 236U : ((r2 <= 18U) ? 176U : 96U);
             }
             mmio_wr16(0x400a0100U + idx * 2U, w & 0x3ffU);
-            mmio_wr16(0x400a0200U + idx * 2U, (uint16_t)((idx == 0U) ? 0U : (clamp_i32(tau >> 2, 0, 255))));
+            mmio_wr16(0x400a0200U + idx * 2U, 0U);
         }
     }
     for (uint32_t i = 0U; i < 17U; i++) {
-        uint16_t b = (dct_mode >= 2U && i < 3U) ? (uint16_t)(i * 64U) : 256U;
-        mmio_wr16(0x400a0180U + i * 2U, b & 0x3ffU);
+        mmio_wr16(0x400a0180U + i * 2U, 256U);
     }
 }
 
@@ -1091,40 +1246,40 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
     uint16_t w = 0U, h = 0U;
     if (!k10d_prime_get_ycbcr_planes(&py, &pcb, &pcr, &w, &h)) return 0;
 
-    int32_t tau = proto2_tau_for_iso(iso ? iso : 1600U);
-    proto2_program_400a_hw_banks(dct_mode, tau);
-    /* Also scale live Milbeaut B2Y YNR hardware register (0x40100700) for real silicon! */
-    uint16_t ynr_reg = (iso >= 6400U) ? 0x7060U : ((iso >= 3200U) ? 0x7040U : ((iso >= 1600U) ? 0x7024U : 0x7000U));
+    uint16_t eff_iso = iso ? iso : 1600U;
+    int32_t tau_y = proto2_tau_for_iso(eff_iso);
+    int32_t tau_c = proto2_chroma_tau_for_iso(eff_iso);
+    int tier = proto2_anscombe_tier(eff_iso);
+    proto2_program_400a_hw_banks(dct_mode, tau_y);
+    /* Keep B2Y YNR hardware register scaled cleanly for real silicon */
+    uint16_t ynr_reg = (eff_iso >= 6400U) ? 0x7060U : ((eff_iso >= 3200U) ? 0x7040U : ((eff_iso >= 1600U) ? 0x7024U : 0x7000U));
     mmio_wr16(0x40100700U, ynr_reg);
 
     int is_fullres = ((uint32_t)w * (uint32_t)h > 2500000U);
     if (dct_mode == 1U) {
         if (!is_fullres) proto2_finesharp_y(py, w, h, 6);
-    } else if (dct_mode == 2U) {
-        /* Proto #2 Fast: Real 0x400A Mode 3 HW 4-pass on silicon (~75ms) -> fast CPU fallback */
-        if (proto2_dct_y_plane_hw(py, w, h, 4U)) {
-            proto2_chroma_nr(py, pcb, w, h, 0, 1);
-            proto2_chroma_nr(py, pcr, w, h, 0, 1);
-        } else if (is_fullres) {
-            proto2_fast_yuv_nr_fullres(py, pcb, pcr, w, h, clamp_i32(tau >> 2, 12, 36));
-        } else {
-            proto2_dct_y_plane(py, w, h, 2U, tau, 0);
-            proto2_chroma_nr(py, pcb, w, h, 0, 1);
-            proto2_chroma_nr(py, pcr, w, h, 0, 1);
-            proto2_finesharp_y(py, w, h, 4);
-        }
     } else {
-        /* Proto #2 Col-4 Best: Real 0x400A Mode 3 HW 16-pass on silicon (~290ms) -> fast CPU fallback */
-        if (proto2_dct_y_plane_hw(py, w, h, 2U)) {
-            proto2_chroma_nr(py, pcb, w, h, 0, 1);
-            proto2_chroma_nr(py, pcr, w, h, 0, 1);
+        uint32_t step = (dct_mode == 2U) ? 4U : 2U;
+        /* 1) Generalized Anscombe VST on Y before 0x400A Mode 0/1 Radial Yu & Sapiro Garrote */
+        proto2_apply_lut_u8(py, w, h, k_anscombe_fwd[tier]);
+        int hw_ok = proto2_dct_plane_hw_garrote(py, w, h, step, tau_y, 1);
+        proto2_apply_lut_u8(py, w, h, k_anscombe_inv[tier]);
+        if (hw_ok) {
+            /* 2) 4-pass 0x400A Mode 0/1 Chroma DCT Garrote + Edge-Guided L4 Chroma NR (zero blotches!) */
+            (void)proto2_dct_plane_hw_garrote(pcb, w >> 1, h, 4U, tau_c, 0);
+            (void)proto2_dct_plane_hw_garrote(pcr, w >> 1, h, 4U, tau_c, 0);
+            proto2_chroma_nr(py, pcb, w, h, 0, (dct_mode == 3U) ? 2 : 1);
+            proto2_chroma_nr(py, pcr, w, h, 0, (dct_mode == 3U) ? 2 : 1);
+            proto2_finesharp_y(py, w, h, 3);
         } else if (is_fullres) {
-            proto2_fast_yuv_nr_fullres(py, pcb, pcr, w, h, clamp_i32(tau >> 2, 16, 48));
+            proto2_fast_yuv_nr_fullres(py, pcb, pcr, w, h, clamp_i32(tau_y >> 2, 12, 48));
         } else {
-            proto2_dct_y_plane(py, w, h, 2U, tau, 0);
-            proto2_dct_y_plane(py, w, h, 4U, (tau * 3) >> 2, 1);
-            proto2_chroma_nr(py, pcb, w, h, 0, 2);
-            proto2_chroma_nr(py, pcr, w, h, 0, 2);
+            proto2_apply_lut_u8(py, w, h, k_anscombe_fwd[tier]);
+            proto2_dct_y_plane(py, w, h, 2U, tau_y >> 1, 0);
+            if (dct_mode == 3U) proto2_dct_y_plane(py, w, h, 4U, (tau_y * 3) >> 3, 1);
+            proto2_apply_lut_u8(py, w, h, k_anscombe_inv[tier]);
+            proto2_chroma_nr(py, pcb, w, h, 0, (dct_mode == 3U) ? 2 : 1);
+            proto2_chroma_nr(py, pcr, w, h, 0, (dct_mode == 3U) ? 2 : 1);
             proto2_finesharp_y(py, w, h, 4);
         }
     }
@@ -1137,25 +1292,29 @@ int k10d_lab_run_nr_layer_a(uint8_t dct_mode, uint16_t iso) {
     if (!py) return 0;
     uint8_t *pcb = py + K10D_FB_CB_OFF;
     uint8_t *pcr = py + K10D_FB_CR_OFF;
-    int32_t tau = proto2_tau_for_iso(iso ? iso : 1600U);
-    proto2_program_400a_hw_banks(dct_mode, tau);
+    uint16_t eff_iso = iso ? iso : 1600U;
+    int32_t tau_y = proto2_tau_for_iso(eff_iso);
+    int32_t tau_c = proto2_chroma_tau_for_iso(eff_iso);
+    int tier = proto2_anscombe_tier(eff_iso);
+    proto2_program_400a_hw_banks(dct_mode, tau_y);
     if (dct_mode == 1U) {
         proto2_finesharp_y(py, 640U, 480U, 6);
-    } else if (dct_mode == 2U) {
-        if (!proto2_dct_y_plane_hw(py, 640U, 480U, 4U)) {
-            proto2_dct_y_plane(py, 640U, 480U, 2U, tau, 0);
-        }
-        proto2_chroma_nr(py, pcb, 640U, 480U, 1, 1);
-        proto2_chroma_nr(py, pcr, 640U, 480U, 1, 1);
-        proto2_finesharp_y(py, 640U, 480U, 4);
     } else {
-        if (!proto2_dct_y_plane_hw(py, 640U, 480U, 2U)) {
-            proto2_dct_y_plane(py, 640U, 480U, 2U, tau, 0);
-            proto2_dct_y_plane(py, 640U, 480U, 4U, (tau * 3) >> 2, 1);
+        uint32_t step = (dct_mode == 2U) ? 4U : 2U;
+        proto2_apply_lut_u8(py, 640U, 480U, k_anscombe_fwd[tier]);
+        int hw_ok = proto2_dct_plane_hw_garrote(py, 640U, 480U, step, tau_y, 1);
+        if (!hw_ok) {
+            proto2_dct_y_plane(py, 640U, 480U, 2U, tau_y >> 1, 0);
+            if (dct_mode == 3U) proto2_dct_y_plane(py, 640U, 480U, 4U, (tau_y * 3) >> 3, 1);
         }
-        proto2_chroma_nr(py, pcb, 640U, 480U, 1, 2);
-        proto2_chroma_nr(py, pcr, 640U, 480U, 1, 2);
-        proto2_finesharp_y(py, 640U, 480U, 4);
+        proto2_apply_lut_u8(py, 640U, 480U, k_anscombe_inv[tier]);
+        if (hw_ok) {
+            (void)proto2_dct_plane_hw_garrote(pcb, 320U, 240U, 4U, tau_c, 0);
+            (void)proto2_dct_plane_hw_garrote(pcr, 320U, 240U, 4U, tau_c, 0);
+        }
+        proto2_chroma_nr(py, pcb, 640U, 480U, 1, (dct_mode == 3U) ? 2 : 1);
+        proto2_chroma_nr(py, pcr, 640U, 480U, 1, (dct_mode == 3U) ? 2 : 1);
+        proto2_finesharp_y(py, 640U, 480U, 3);
     }
     k10d_layer_a_snapshot_orig();
     return 1;
@@ -1344,6 +1503,8 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
     int32_t m[9], m2[9];
     if (!k10d_k10f_copy_luts(g_lab_lut_r, g_lab_lut_g, g_lab_lut_b)) return 0;
     if (!k10d_k10f_get_matrices(m, m2)) return 0;
+    /* Slice #58: Compose Film Lab tone sliders (Black Pt/Hi/Sh/Con/Split) onto .K10 LUTs (0-LSB no-op when 0) */
+    k10d_lab_apply_tone_to_luts(g_lab_lut_r, g_lab_lut_g, g_lab_lut_b, &d);
     if (d.bw_filter >= 1U && d.bw_filter <= 5U) {
         static const int16_t k_bw_wt[6][3] = {
             {   0,   0,   0 },

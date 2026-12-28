@@ -2175,6 +2175,14 @@ static int l_cam_k10f_info(lua_State *L) {
 }
 
 static int l_cam_k10f_apply_b2y(lua_State *L) {
+    if (lua_istable(L, 1)) {
+        k10d_lab_dev_t d;
+        lab_parse_dev_opts(L, 1, &d);
+        lua_pushboolean(L, k10d_k10f_apply_b2y_tone(
+            d.exp_ev_tenths, d.black_pt, d.highlights,
+            d.shadows, d.contrast, d.split_sh, d.split_hi) ? 1 : 0);
+        return 1;
+    }
     int ev_tenths = (int)luaL_optinteger(L, 1, 0);
     if (ev_tenths < -30) ev_tenths = -30; else if (ev_tenths > 30) ev_tenths = 30;
     lua_pushboolean(L, k10d_k10f_apply_b2y_ex((int8_t)ev_tenths) ? 1 : 0);

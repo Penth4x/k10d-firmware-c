@@ -1147,6 +1147,26 @@ function rdev.preview()
   end
 end
 
+function rdev.reset()
+  if not rdev.raw_loaded then return end
+  rdev.wb_i       = 1
+  rdev.ev         = 0
+  rdev.black_pt   = 0
+  rdev.contrast   = 0
+  rdev.shadows    = 0
+  rdev.highlights = 0
+  rdev.vibrance   = 0
+  rdev.clarity    = 0
+  rdev.split_i    = 1
+  rdev.grain_i    = 1
+  rdev.vig_i      = 1
+  rdev.date_on    = false
+  rdev.dct_i      = 1
+  rdev.bw_i       = 1
+  rdev.msg = 'Reset to Stock Natural As-Shot (0/0/0)'
+  rdev.preview()
+end
+
 function rdev.auto()
   if not rdev.raw_loaded or not cam.lab_analyze_raw then return end
   local sc = cam.lab_analyze_raw()
@@ -1252,7 +1272,7 @@ local function run_raw_develop()
   local use_k10 = (rr.k10_path ~= nil) and recipes.ensure_k10(rr.k10_path)
   local bw = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
   if use_k10 then
-    cam.k10f_apply_b2y(rdev.ev or 0)
+    cam.k10f_apply_b2y(rdev.opts())
     if (rdev.wb_i or 1) == 1 and rdev.scene and (rdev.scene.awb_r or 0) >= 0x80 and (rdev.scene.awb_b or 0) >= 0x80 and cam.prime_set_awb then
       cam.prime_set_awb(rdev.scene.awb_r, rdev.scene.awb_b)
     end
@@ -1750,7 +1770,7 @@ local function draw_raw_dev()
   else
     ui.label('Live 640x480 preview above | OK: Save 10MP JPEG for OTG', 22, 392, T.info, 16)
   end
-  chrome.footer('U/D:Row | L/R:Adj | INFO:Full | RAW:Split | Fn:Proof | OK:Exp')
+  chrome.footer('U/D:Row | L/R:Adj | G:Auto | AE-L:Reset | RAW:Split | OK:Exp')
   ui.render()
 end
 

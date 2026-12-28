@@ -90,6 +90,8 @@ int  k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out);
 void k10d_lab_default_dev(k10d_lab_dev_t *out);
 void k10d_lab_dev_from_scene(const k10d_raw_scene_stats_t *sc, k10d_lab_dev_t *out);
 void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats_t *sc);
+void k10d_lab_apply_tone_to_luts(uint8_t lr[4096], uint8_t lg[4096], uint8_t lb[4096],
+                                 const k10d_lab_dev_t *dev);
 int  k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso);
 int  k10d_lab_run_nr_layer_a(uint8_t dct_mode, uint16_t iso);
 

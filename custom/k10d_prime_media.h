@@ -148,6 +148,7 @@ int  k10d_layer_a_thumb_commit(int dx, int dy, int dw, int dh);
 /* Allocate/verify Pool 1 SDRAM scratch arena (~52.5 MB via OG mempool_get_block(..., 0)). */
 int      k10d_prime_ensure_buffers(void);
 uint8_t *k10d_prime_get_play_buf(uint32_t *max_len_out);
+uint8_t *k10d_prime_get_usb_stage_buf(uint32_t *max_len_out);
 const uint8_t *k10d_prime_get_play_orig_buf(void);
 uint8_t *k10d_prime_get_hdr_scratch(void);
 int      k10d_prime_format_cap_diag(char *buf, size_t cap);

@@ -5,6 +5,7 @@
  * Pure 32-bit integer arithmetic (zero float, zero 64-bit div) for crisp FR60 speed.
  */
 #include "k10d_k10f.h"
+#include "k10d_photo_lab.h"
 #include "k10d_prime_media.h"
 #include "k10d_rtos_bridge.h"
 #include <stddef.h>
@@ -314,6 +315,39 @@ int k10d_k10f_apply_b2y_ex(int8_t ev_tenths) {
 
 int k10d_k10f_apply_b2y(void) {
     return k10d_k10f_apply_b2y_ex(0);
+}
+
+int k10d_k10f_apply_b2y_tone(int8_t ev_tenths, int8_t black_pt, int8_t highlights,
+                             int8_t shadows, int8_t contrast, int8_t split_sh, int8_t split_hi) {
+    if (!k10d_k10f_apply_b2y_ex(ev_tenths)) return 0;
+    if (black_pt == 0 && highlights == 0 && shadows == 0 &&
+        contrast == 0 && split_sh == 0 && split_hi == 0) {
+        return 1;
+    }
+    uint8_t *buf = (uint8_t *)malloc(12288U);
+    if (!buf) return 1;
+    uint8_t *lr = buf, *lg = buf + 4096U, *lb = buf + 8192U;
+    for (uint32_t i = 0U; i < 4096U; i++) {
+        uint8_t v = *(const volatile uint8_t *)(uintptr_t)(0x4010c000U + i);
+        lr[i] = v; lg[i] = v; lb[i] = v;
+    }
+    k10d_lab_dev_t d;
+    k10d_lab_default_dev(&d);
+    d.black_pt = black_pt; d.highlights = highlights;
+    d.shadows = shadows;   d.contrast = contrast;
+    d.split_sh = split_sh; d.split_hi = split_hi;
+    k10d_lab_apply_tone_to_luts(lr, lg, lb, &d);
+    int use_indep = (split_sh != 0 || split_hi != 0);
+    for (uint32_t i = 0U; i < 4096U; i++) {
+        mmio_wr8(0x4010c000U + i, lg[i]);
+        if (use_indep) {
+            mmio_wr8(0x4010d000U + i, lr[i]);
+            mmio_wr8(0x4010e000U + i, lg[i]);
+            mmio_wr8(0x4010f000U + i, lb[i]);
+        }
+    }
+    free(buf);
+    return 1;
 }
 
 /* ---- Exact 17x17x17 Integer Tetrahedral 3D LUT Evaluator (Bit-Exact with Film Lab WASM!) ---- */

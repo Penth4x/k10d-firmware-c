@@ -86,6 +86,17 @@ uint8_t *k10d_prime_get_play_buf(uint32_t *max_len_out) {
     return (uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_PLAY_JPG);
 }
 
+/* Slice #58: 24 MB contiguous SDRAM staging buffer (JPG_RAW + JPG_FINAL + PLAY_JPG = 0x2400000..0x3c00000)
+ * disjoint from CAP_RAW, CAP_Y/CB/CR, PLAY_ORIG, and THUMB_RGB for full-speed RAM-staged USB !put! */
+uint8_t *k10d_prime_get_usb_stage_buf(uint32_t *max_len_out) {
+    if (!k10d_prime_ensure_buffers()) {
+        if (max_len_out) *max_len_out = 0U;
+        return NULL;
+    }
+    if (max_len_out) *max_len_out = (24U * 1024U * 1024U);
+    return (uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_JPG_RAW);
+}
+
 const uint8_t *k10d_prime_get_play_orig_buf(void) {
     if (!k10d_prime_ensure_buffers()) return NULL;
     return (const uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_PLAY_ORIG);

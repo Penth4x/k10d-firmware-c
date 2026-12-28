@@ -26,6 +26,9 @@
 #include "lauxlib.h"
 #include "k10d_usb.h"
 #include "k10d_rtos_bridge.h"
+#include "k10d_prime_media.h"
+#include "k10d_photo_lab.h"
+#include "k10d_k10f.h"
 
 extern int      k10d_lua_pcall_guarded(lua_State *L, int nargs, int nresults, int instr_budget);
 
@@ -224,6 +227,8 @@ static struct {
     uint32_t cdc_put_last_ms;
     uint32_t cdc_put_handle;
     uint32_t cdc_put_buf_pos;
+    uint8_t *cdc_put_stage;   /* Slice #58: 24 MB Pool 1 SDRAM staging buffer (NULL = direct 16 KB stream) */
+    uint8_t  cdc_put_target;  /* 0=SD file, 1=ram:raw, 2=ram:k10 */
     uint8_t  cdc_fb_active;
     uint32_t cdc_fb_off;
     uint32_t cdc_fb_total;
@@ -1098,6 +1103,8 @@ static void cdc_put_abort(void)
     g_u.cdc_put_total = 0u;
     g_u.cdc_put_got = 0u;
     g_u.cdc_put_buf_pos = 0u;
+    g_u.cdc_put_stage = NULL;
+    g_u.cdc_put_target = 0u;
     g_u.cdc_fb_active = 0u;
     g_u.cdc_fb_total = 0u;
     g_u.cdc_fb_got = 0u;
@@ -1618,12 +1625,43 @@ static void cdc_exec_line(lua_State *L, const char *line)
         cdc_put_abort();
         memcpy(g_u.cdc_put_path, p, plen);
         g_u.cdc_put_path[plen] = '\0';
-        if (!k10d_sdfs_put_begin(g_u.cdc_put_path, &g_u.cdc_put_handle)) {
-            k10d_usb_cdc_write("ERR: cannot open for write\r\n", 28u);
-            cdc_flush_tx();
-            return;
+
+        uint8_t target = 0u;
+        if (strcmp(g_u.cdc_put_path, "ram:raw") == 0 || strcmp(g_u.cdc_put_path, "RAM:RAW") == 0) {
+            target = 1u;
+        } else if (strcmp(g_u.cdc_put_path, "ram:k10") == 0 || strcmp(g_u.cdc_put_path, "RAM:K10") == 0) {
+            target = 2u;
         }
-        g_u.cdc_put_open = 1u;
+
+        uint32_t stage_cap = 0u;
+        uint8_t *stage = k10d_prime_get_usb_stage_buf(&stage_cap);
+        if (target == 1u) {
+            if (!stage || nbytes < 15492096ul || nbytes > (unsigned long)stage_cap) {
+                k10d_usb_cdc_write("ERR: ram:raw requires 15492096..25165824 B\r\n", 44u);
+                cdc_flush_tx();
+                return;
+            }
+            g_u.cdc_put_stage = stage;
+        } else if (target == 2u) {
+            if (!stage || nbytes < 64ul || nbytes > 65536ul) {
+                k10d_usb_cdc_write("ERR: ram:k10 requires 64..65536 B\r\n", 35u);
+                cdc_flush_tx();
+                return;
+            }
+            g_u.cdc_put_stage = stage;
+        } else if (stage && nbytes <= (unsigned long)stage_cap) {
+            /* Slice #58: Stage up to 24 MB in SDRAM at full USB 2.0 Bulk speed, then flush to SD in 256 KB bursts! */
+            g_u.cdc_put_stage = stage;
+        } else {
+            if (!k10d_sdfs_put_begin(g_u.cdc_put_path, &g_u.cdc_put_handle)) {
+                k10d_usb_cdc_write("ERR: cannot open for write\r\n", 28u);
+                cdc_flush_tx();
+                return;
+            }
+            g_u.cdc_put_open = 1u;
+            g_u.cdc_put_stage = NULL;
+        }
+        g_u.cdc_put_target = target;
         g_u.cdc_put_err = 0u;
         g_u.cdc_put_total = (uint32_t)nbytes;
         g_u.cdc_put_got = 0u;
@@ -1787,41 +1825,108 @@ static void cdc_handle_bulk_out(lua_State *L, const uint8_t *pkt, uint32_t len)
             uint32_t rem = g_u.cdc_put_total - g_u.cdc_put_got;
             uint32_t avail = len - i;
             uint32_t take = avail < rem ? avail : rem;
-            uint32_t space = (uint32_t)sizeof(g_cdc_put_chunk) - g_u.cdc_put_buf_pos;
-            if (take > space) take = space;
-            memcpy(g_cdc_put_chunk + g_u.cdc_put_buf_pos, pkt + i, take);
-            g_u.cdc_put_buf_pos += take;
-            g_u.cdc_put_got += take;
-            g_u.cdc_put_last_ms = k10d_uptime_ms_low();
-            i += take;
-            if (g_u.cdc_put_buf_pos >= (uint32_t)sizeof(g_cdc_put_chunk) ||
-                g_u.cdc_put_got >= g_u.cdc_put_total) {
-                if (!g_u.cdc_put_err && g_u.cdc_put_buf_pos > 0u) {
-                    if (!k10d_sdfs_put_write(g_u.cdc_put_handle, g_cdc_put_chunk, g_u.cdc_put_buf_pos)) {
-                        g_u.cdc_put_err = 1u;
+            if (g_u.cdc_put_stage != NULL) {
+                /* Zero-SD-stall SDRAM staging: pure memcpy at full USB 2.0 Bulk speed! */
+                memcpy(g_u.cdc_put_stage + g_u.cdc_put_got, pkt + i, take);
+                g_u.cdc_put_got += take;
+                g_u.cdc_put_last_ms = k10d_uptime_ms_low();
+                i += take;
+            } else {
+                uint32_t space = (uint32_t)sizeof(g_cdc_put_chunk) - g_u.cdc_put_buf_pos;
+                if (take > space) take = space;
+                memcpy(g_cdc_put_chunk + g_u.cdc_put_buf_pos, pkt + i, take);
+                g_u.cdc_put_buf_pos += take;
+                g_u.cdc_put_got += take;
+                g_u.cdc_put_last_ms = k10d_uptime_ms_low();
+                i += take;
+                if (g_u.cdc_put_buf_pos >= (uint32_t)sizeof(g_cdc_put_chunk) ||
+                    g_u.cdc_put_got >= g_u.cdc_put_total) {
+                    if (!g_u.cdc_put_err && g_u.cdc_put_buf_pos > 0u) {
+                        if (!k10d_sdfs_put_write(g_u.cdc_put_handle, g_cdc_put_chunk, g_u.cdc_put_buf_pos)) {
+                            g_u.cdc_put_err = 1u;
+                        }
                     }
+                    g_u.cdc_put_buf_pos = 0u;
                 }
-                g_u.cdc_put_buf_pos = 0u;
             }
             if (g_u.cdc_put_got >= g_u.cdc_put_total) {
                 uint32_t ptot = g_u.cdc_put_total;
-                uint8_t perr = g_u.cdc_put_err;
+                uint8_t  perr = g_u.cdc_put_err;
+                uint8_t  ptgt = g_u.cdc_put_target;
+                uint8_t *pstage = g_u.cdc_put_stage;
                 char ppath[64];
                 memcpy(ppath, g_u.cdc_put_path, sizeof(ppath));
-                if (g_u.cdc_put_open) {
-                    k10d_sdfs_put_end(g_u.cdc_put_handle);
-                    g_u.cdc_put_open = 0u;
-                }
                 g_u.cdc_put_active = 0u;
                 g_u.cdc_put_err = 0u;
                 g_u.cdc_put_total = 0u;
                 g_u.cdc_put_got = 0u;
                 g_u.cdc_put_buf_pos = 0u;
+                g_u.cdc_put_stage = NULL;
+                g_u.cdc_put_target = 0u;
+
                 char okm[128];
-                int n = (!perr)
-                    ? snprintf(okm, sizeof(okm), "OK: wrote %u B -> %s\r\n",
-                               (unsigned)ptot, ppath)
-                    : snprintf(okm, sizeof(okm), "ERR: write failed -> %s\r\n", ppath);
+                int n = 0;
+                if (pstage != NULL && ptgt == 1u) {
+                    /* Direct ram:raw target (zero SD write! Supports both raw 12-bit Bayer & DNG/PEF) */
+                    uint32_t raw_len = 0u;
+                    uint8_t *raw_dst = k10d_prime_get_raw_buf_mut(&raw_len);
+                    uint32_t strip_off = 0u, strip_len = 0u;
+                    uint16_t wbr = 0u, wbb = 0u;
+                    if (ptot >= 16u &&
+                        ((pstage[0] == 'M' && pstage[1] == 'M' && pstage[2] == 0u && pstage[3] == 0x2au) ||
+                         (pstage[0] == 'I' && pstage[1] == 'I' && pstage[2] == 0x2au && pstage[3] == 0u))) {
+                        uint32_t hlen = (ptot < 131072u) ? ptot : 131072u;
+                        (void)k10d_tiff_find_raw_strip(pstage, hlen, &strip_off, &strip_len);
+                        k10d_exif_info_t ex;
+                        k10d_tiff_parse_exif(pstage, (ptot < 4096u) ? ptot : 4096u, &ex);
+                        wbr = ex.as_shot_wb_r;
+                        wbb = ex.as_shot_wb_b;
+                    }
+                    if (raw_dst && raw_len >= 15492096u && strip_off + 15492096u <= ptot) {
+                        memcpy(raw_dst, pstage + strip_off, 15492096u);
+                        k10d_lab_set_as_shot_wb(wbr, wbb);
+                        n = snprintf(okm, sizeof(okm), "OK: loaded %u B -> ram:raw (off=%u wb=%u/%u)\r\n",
+                                     (unsigned)ptot, (unsigned)strip_off, (unsigned)wbr, (unsigned)wbb);
+                    } else {
+                        n = snprintf(okm, sizeof(okm), "ERR: ram:raw invalid size/strip\r\n");
+                    }
+                } else if (pstage != NULL && ptgt == 2u) {
+                    /* Direct ram:k10 target (zero SD write! Loads K10F v3 straight into RAM) */
+                    if (k10d_k10f_load_buf(pstage, ptot, "RAM.K10")) {
+                        n = snprintf(okm, sizeof(okm), "OK: loaded %u B -> ram:k10\r\n", (unsigned)ptot);
+                    } else {
+                        n = snprintf(okm, sizeof(okm), "ERR: malformed K10F v3 -> ram:k10\r\n");
+                    }
+                } else if (pstage != NULL) {
+                    /* Flush SDRAM-staged file to SD in large 256 KB contiguous bursts! */
+                    uint32_t fh = 0u;
+                    if (!k10d_sdfs_put_begin(ppath, &fh)) {
+                        perr = 1u;
+                    } else {
+                        uint32_t off = 0u;
+                        while (off < ptot) {
+                            uint32_t ch = ptot - off;
+                            if (ch > 262144u) ch = 262144u;
+                            if (!k10d_sdfs_put_write(fh, pstage + off, ch)) {
+                                perr = 1u;
+                                break;
+                            }
+                            off += ch;
+                        }
+                        k10d_sdfs_put_end(fh);
+                    }
+                    n = (!perr)
+                        ? snprintf(okm, sizeof(okm), "OK: wrote %u B -> %s\r\n", (unsigned)ptot, ppath)
+                        : snprintf(okm, sizeof(okm), "ERR: write failed -> %s\r\n", ppath);
+                } else {
+                    if (g_u.cdc_put_open) {
+                        k10d_sdfs_put_end(g_u.cdc_put_handle);
+                        g_u.cdc_put_open = 0u;
+                    }
+                    n = (!perr)
+                        ? snprintf(okm, sizeof(okm), "OK: wrote %u B -> %s\r\n", (unsigned)ptot, ppath)
+                        : snprintf(okm, sizeof(okm), "ERR: write failed -> %s\r\n", ppath);
+                }
                 if (n > 0) k10d_usb_cdc_write(okm, (size_t)n);
                 cdc_flush_tx();
             }

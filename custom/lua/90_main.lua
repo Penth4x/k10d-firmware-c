@@ -1019,6 +1019,7 @@ function on_input(ev)
     if ev.raw  then rdev.prev_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
     if ev.fn   then rdev.prev_dirty = 0; rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
     if ev.green then rdev.prev_dirty = 0; rdev.auto(); on_draw(); return end
+    if ev.ael   then rdev.prev_dirty = 0; rdev.reset(); on_draw(); return end
     local max_r = rdev.src_is_ram and 19 or 18
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end

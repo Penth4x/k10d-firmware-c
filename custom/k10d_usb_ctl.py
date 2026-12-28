@@ -336,7 +336,7 @@ def cmd_upload(tr, local_path: str, sd_path: str, reload_ui: bool):
     sent = 0
     with open(local_path, "rb") as f:
         while sent < nbytes:
-            chunk = f.read(32768)
+            chunk = f.read(65536)
             if not chunk:
                 break
             tr.write(chunk)
@@ -435,9 +435,9 @@ def main():
     sp_pa.add_argument("local_dir")
     sp_pa.add_argument("--ext", choices=["all", "jpg", "dng", "pef", "raw"], default="all")
     sp_pa.add_argument("--dir", default=r"C:\DCIM\100PENTX", dest="sd_dir")
-    sp_up = sub.add_parser("upload")
+    sp_up = sub.add_parser("upload", help="Upload file to SD (C:\\...) or zero-SD SDRAM target (ram:raw, ram:k10)")
     sp_up.add_argument("local_file")
-    sp_up.add_argument("sd_path")
+    sp_up.add_argument("sd_path", help="SD path (e.g. C:\\FWDC162B.BIN) or ram:raw / ram:k10")
     sp_up.add_argument("--reload", action="store_true")
     sp_sr = sub.add_parser("sync-recipes")
     sp_sr.add_argument("local_dir")
