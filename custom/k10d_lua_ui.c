@@ -30,6 +30,7 @@
 #include "k10d_milbeaut_probes.h"
 #include "k10d_boot_unlock.h"
 #include "k10d_ram_kernel.h"
+#include "k10d_core_bench.h"
 
 /* K10D cleaned hardware / RTOS / SDFS / CPUCOM / Settings APIs */
 extern void          k10d_libc_shim_init(void);
@@ -6167,6 +6168,27 @@ static int l_cam_usb_cdc_write(lua_State *L) {
     return 0;
 }
 
+#ifdef K10D_CORE_BENCH
+static int l_cam_core_bench_run(lua_State *L) {
+    const char *filter = luaL_optstring(L, 1, "all");
+    const char *sd_path = luaL_optstring(L, 2, "C:\\BENCH.CSV");
+    uint32_t scale_div = (uint32_t)luaL_optinteger(L, 3, 1);
+    int rows = k10d_core_bench_run(filter, sd_path, scale_div);
+    uint32_t csv_len = 0U;
+    (void)k10d_core_bench_get_csv(&csv_len);
+    lua_pushinteger(L, rows);
+    lua_pushinteger(L, (lua_Integer)csv_len);
+    return 2;
+}
+
+static int l_cam_core_bench_csv(lua_State *L) {
+    uint32_t len = 0U;
+    const char *csv = k10d_core_bench_get_csv(&len);
+    lua_pushlstring(L, csv ? csv : "", len);
+    return 1;
+}
+#endif
+
 static const luaL_Reg k10d_cam_lib[] = {
     {"model",             l_cam_model},
     {"fw_version",        l_cam_fw_version},
@@ -6336,6 +6358,10 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"ram_kernel_call",   l_cam_ram_kernel_call},
     {"ram_kernel_regs",   l_cam_ram_kernel_regs},
     {"ram_kernel_info",   l_cam_ram_kernel_info},
+#ifdef K10D_CORE_BENCH
+    {"core_bench_run",    l_cam_core_bench_run},
+    {"core_bench_csv",    l_cam_core_bench_csv},
+#endif
     {"usb_mode",          l_cam_usb_mode},
     {"usb_stats",         l_cam_usb_stats},
     {"usb_cdc_write",     l_cam_usb_cdc_write},

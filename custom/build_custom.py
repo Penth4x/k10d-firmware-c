@@ -53,13 +53,14 @@ CORE_CFLAGS = [
     "-I", "gnu-compat/include", "-I", "cpu/include",
 ]
 
+CORE_BENCH = (os.environ.get("K10D_CORE_BENCH", "0") == "1")
 CUSTOM_CFLAGS = [
     "-ffunction-sections", "-fdata-sections", "-Os", "-Wa,-mrelax",
     "-std=gnu99", "-ffreestanding", "-funsigned-char", "-fleading-underscore",
     "-fno-strict-aliasing", "-Wno-attributes",
     "-DLV_CONF_INCLUDE_SIMPLE",
     "-I", "custom/include", "-I", "custom", "-I", "custom-out", "-I", "third_party/lvgl", "-I", "third_party/lua",
-]
+] + (["-DK10D_CORE_BENCH=1"] if CORE_BENCH else [])
 FAST_DISPLAY_CFLAGS = [f if f != "-Os" else "-O2" for f in CUSTOM_CFLAGS]
 
 
@@ -236,7 +237,15 @@ def main():
         if ui_o.exists():
             ui_o.unlink()
 
-    for src in [
+    bench_flag_file = OUT / "core_bench.flag"
+    want_flag = "1" if CORE_BENCH else "0"
+    if not bench_flag_file.exists() or bench_flag_file.read_text().strip() != want_flag:
+        bench_flag_file.write_text(want_flag + "\n")
+        ui_o = OUT / "custom/k10d_lua_ui.o"
+        if ui_o.exists():
+            ui_o.unlink()
+
+    custom_srcs = [
         REPO / "custom/k10d_libc_shim.c",
         REPO / "custom/k10d_lvgl_display.c",
         REPO / "custom/k10d_prime_media.c",
@@ -248,16 +257,25 @@ def main():
         REPO / "custom/k10d_boot_unlock.c",
         REPO / "custom/k10d_ram_kernel.c",
         REPO / "custom/k10d_lua_ui.c",
-    ]:
+    ]
+    if CORE_BENCH:
+        custom_srcs.append(REPO / "custom/k10d_core_bench.c")
+    for src in custom_srcs:
         obj = OUT / "custom" / src.with_suffix(".o").name
         custom_objs.append(obj)
-        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c", "k10d_photo_lab.c", "k10d_k10f.c") else CUSTOM_CFLAGS
+        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c", "k10d_photo_lab.c", "k10d_k10f.c", "k10d_core_bench.c") else CUSTOM_CFLAGS
         jobs.append(([CC] + flags + ["-c", "-o", str(obj), str(src)], obj, src))
 
     setjmp_s = REPO / "custom/fr30_setjmp.S"
     setjmp_o = OUT / "custom/fr30_setjmp.o"
     custom_objs.append(setjmp_o)
     jobs.append(([CC] + CUSTOM_CFLAGS + ["-c", "-o", str(setjmp_o), str(setjmp_s)], setjmp_o, setjmp_s))
+    if CORE_BENCH:
+        bench_s = REPO / "custom/k10d_core_bench.S"
+        bench_o = OUT / "custom/k10d_core_bench_asm.o"
+        custom_objs.append(bench_o)
+        jobs.append(([CC] + CUSTOM_CFLAGS + ["-c", "-o", str(bench_o), str(bench_s)], bench_o, bench_s))
+        print("K10D_CORE_BENCH=1 ENABLED: including cached-ROM core benchmark suite (Sections A-G)")
 
     print(f"Compiling {len(jobs)} objects (-j 6)...")
     fails = []
