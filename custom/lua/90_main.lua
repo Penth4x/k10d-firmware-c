@@ -22,7 +22,6 @@ function on_draw()
   elseif screen == 'slideshow' then draw_slideshow()
   elseif screen == 'raw_dev' then draw_raw_dev()
   elseif screen == 'batch_dev' then rdev.batch.draw()
-  elseif screen == 'roll_log' then pz.roll.draw()
   elseif screen == 'sd' then draw_sd_browser()
   elseif screen == 'm42' then draw_m42_menu()
   elseif screen == 'lut' then draw_lut_menu()
@@ -257,7 +256,7 @@ function on_input(ev)
     if screen == 'photo' or screen == 'thumb_grid' or screen == 'shots'
         or screen == 'dcim_dirs' or screen == 'play_palette'
         or screen == 'compare_2up' or screen == 'slideshow'
-        or screen == 'delete_photo' or screen == 'play_filter' or screen == 'raw_dev' or screen == 'batch_dev' or screen == 'roll_log' then
+        or screen == 'delete_photo' or screen == 'play_filter' or screen == 'raw_dev' or screen == 'batch_dev' then
       pz.zi = 1; pz.px = 0; pz.py = 0
       pz.dir_path = nil; pz.dir_name = 'ALL'
       screen = 'info'
@@ -303,7 +302,6 @@ function on_input(ev)
   -- ---- Playback Mode Palette (Fn during Playback: 3x2 = 6 Tools) ----
   if screen == 'play_palette' then
     if ev.menu or ev.fn then screen = 'photo'; on_draw(); return end
-    if ev.info then pz.make_contact_sheet(); screen = 'photo'; on_draw(); return end
     if ev.raw then rdev.batch.open(); screen = 'batch_dev'; on_draw(); return end
     if ev.green and cam.usb_mode then
       local cur_m = cam.usb_mode()
@@ -349,8 +347,6 @@ function on_input(ev)
     if ev.menu then tab_idx = 2; row_idx = 1; pz.cmp_msg = ''; screen = 'menu'; on_draw(); return end
     if ev.info then pz.cmp_msg = ''; screen = 'info'; on_draw(); return end
     if ev.up or ev.down then pz.cmp_side = (pz.cmp_side == 1) and 2 or 1; pz.cmp_msg = ''; on_draw(); return end
-    if ev.raw then pz.cmp_style = (pz.cmp_style == 2) and 1 or 2; pz.cmp_msg = ''; on_draw(); return end
-    if ev.green then pz.export_diptych(); on_draw(); return end
     if ev.ok then
       local tmp = pz.cmp_a; pz.cmp_a = pz.cmp_b; pz.cmp_b = tmp
       pz.cmp_key = ''; pz.cmp_msg = ''; on_draw(); return
@@ -543,13 +539,6 @@ function on_input(ev)
         photo_dev_msg = 'USB OTG closed - SD card returned to camera'
         on_draw(); return
       end
-      if #shot_lines > 0 then
-        local page = ((shot_sel - 1) // 4) + 1
-        local first_i = (page - 1) * 4 + 1
-        pz.make_contact_sheet(first_i)
-        pz.thumb_page = -1
-        on_draw(); return
-      end
     end
     if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
     if ev.right and shot_sel < #shot_lines then shot_sel = shot_sel + 1; photo_dev_msg = ''; on_draw(); return end
@@ -604,7 +593,7 @@ function on_input(ev)
     if ev.green then recipes.del_confirm_idx = nil; local n = recipes.scan_k10(); recipes.status_msg = string.format('Scanned %d .K10 files', n); built_screen = nil; apply_recipe_hw(); on_draw(); return end
     if ev.erase then
       local cur = recipes[recipe_idx]
-      if cur and cur.k10_path then
+      if cur and cur.k10_path and not cur.is_rom then
         if recipes.del_confirm_idx == recipe_idx then
           local sdi = cam.sd_info()
           if sdi and sdi.write_protected then
@@ -1006,29 +995,7 @@ function on_input(ev)
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down or (ev.rear_dial and ev.rear_dial > 0) then pfilt.idx = (pfilt.idx % #pfilt.list) + 1; pfilt.msg = ''; on_draw(); return end
     if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then pfilt.idx = ((pfilt.idx - 2) % #pfilt.list) + 1; pfilt.msg = ''; on_draw(); return end
-    if (ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0)) and pfilt.list[pfilt.idx] and pfilt.list[pfilt.idx].gallery then
-      pfilt.gallery_style = (pfilt.gallery_style == 2) and 1 or 2; pfilt.msg = ''; on_draw(); return
-    end
     if ev.ok then apply_play_filter(); on_draw(); return end
-    return
-  end
-  if screen == 'roll_log' then
-    local rl = pz.roll
-    if ev.menu or ev.info then screen = rl.ret_scr or 'info'; built_screen = nil; on_draw(); return end
-    if #rl.entries == 0 then
-      if ev.ok then screen = rl.ret_scr or 'info'; built_screen = nil; on_draw() end
-      return
-    end
-    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then rl.sel = (rl.sel % #rl.entries) + 1; on_draw(); return end
-    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then rl.sel = ((rl.sel - 2) % #rl.entries) + 1; on_draw(); return end
-    if ev.ok then
-      local cur = rl.entries[rl.sel]
-      if cur and cur.path then
-        load_shot_log()
-        if open_shot_by_path(cur.path) then on_draw(); return end
-      end
-      screen = rl.ret_scr or 'info'; built_screen = nil; on_draw(); return
-    end
     return
   end
   if screen == 'batch_dev' then
@@ -1055,7 +1022,6 @@ function on_input(ev)
     if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
     if ev.prv  then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = not rdev.loupe; rdev.preview(); on_draw(); return end
     if ev.raw  then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
-    if ev.fn   then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.make_proof_sheet((rdev.bw_i or 1) > 1); on_draw(); return end
     if ev.green then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 4; rdev.auto(); on_draw(); return end
     if ev.ael   then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 4; rdev.reset(); on_draw(); return end
     local max_r = rdev.src_is_ram and 20 or 19
@@ -1112,35 +1078,6 @@ function on_input(ev)
 
   -- ---- M42 Lenses, SD Browser & Diagnostics (opened via Main Menu) ----
   if screen == 'm42' then
-    if ev.raw then
-      m42_cfg.dof_mode = not m42_cfg.dof_mode
-      built_screen = nil; on_draw(); return
-    end
-    if m42_cfg.dof_mode then
-      if ev.menu or ev.info then m42_cfg.dof_mode = false; m42_cfg.nd_mode = false; built_screen = nil; on_draw(); return end
-      if ev.green then m42_cfg.nd_mode = not m42_cfg.nd_mode; built_screen = nil; on_draw(); return end
-      if m42_cfg.nd_mode then
-        if ev.down then m42_cfg.nd_tv_i = (m42_cfg.nd_tv_i % #m42_cfg.nd_tvs) + 1; on_draw(); return end
-        if ev.up   then m42_cfg.nd_tv_i = ((m42_cfg.nd_tv_i - 2) % #m42_cfg.nd_tvs) + 1; on_draw(); return end
-        if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
-          local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
-          m42_cfg.nd_stop_i = ((m42_cfg.nd_stop_i - 1 + d) % #m42_cfg.nd_stops) + 1
-          on_draw(); return
-        end
-        if ev.ok then m42_cfg.dof_mode = false; m42_cfg.nd_mode = false; screen = 'info'; on_draw(); return end
-        return
-      end
-      if ev.down then m42_idx = (m42_idx % #m42_lenses) + 1; m42_cfg.row = m42_idx; on_draw(); return end
-      if ev.up   then m42_idx = ((m42_idx - 2) % #m42_lenses) + 1; m42_cfg.row = m42_idx; on_draw(); return end
-      if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
-        local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
-        local l = m42_lenses[m42_idx]
-        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d))
-        on_draw(); return
-      end
-      if ev.ok then save_m42_state(); m42_cfg.dof_mode = false; screen = 'info'; on_draw(); return end
-      return
-    end
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down then
       m42_cfg.row = (m42_cfg.row >= #m42_lenses) and 0 or (m42_cfg.row + 1)
@@ -1332,7 +1269,7 @@ function on_input(ev)
       on_draw(); return
     end
     if ev.ok then
-      pz.roll.open('info'); screen = 'roll_log'; on_draw(); return
+      screen = 'lut'; built_screen = nil; on_draw(); return
     end
     if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
@@ -1413,16 +1350,6 @@ function on_input(ev)
       load_shot_log(); screen = 'shots'; on_draw(); return
     elseif act == 'thumb_grid' then
       load_shot_log(); screen = 'thumb_grid'; on_draw(); return
-    elseif act == 'contact_sheet' then
-      pz.make_contact_sheet(); screen = 'photo'; on_draw(); return
-    elseif act == 'proof_sheet' then
-      local bw_pack = ((items[row_idx].idx or 1) == 2)
-      rdev.raw_loaded = false
-      local ok, jpath = rdev.make_proof_sheet(bw_pack)
-      if ok and jpath then open_shot_by_path(jpath) end
-      screen = 'photo'; on_draw(); return
-    elseif act == 'roll_log' then
-      pz.roll.open('menu'); screen = 'roll_log'; on_draw(); return
     elseif act == 'compare_2up' then
       load_shot_log(); pz.cmp_a = 1; pz.cmp_b = math.min(2, math.max(1, #shot_lines))
       pz.cmp_side = 1; pz.cmp_key = ''; screen = 'compare_2up'; on_draw(); return

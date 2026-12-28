@@ -468,70 +468,6 @@ local function draw_play_palette()
   ui.render()
 end
 
--- ---- Slice #30: In-Camera 2x2 Analog Film Contact Sheet Generator (1920x1440 JPEG) ----
-function pz.make_contact_sheet(start_idx)
-  if not cam.contact_sheet_init or not cam.contact_sheet_tile then return false end
-  load_shot_log()
-  local total = #shot_lines
-  if total == 0 then
-    photo_dev_msg = 'No photos on SD card for contact sheet'
-    return false
-  end
-  cam.sd_led(true)
-  local ok_init, cw, ch = cam.contact_sheet_init()
-  if not ok_init then cam.sd_led(false); photo_dev_msg = 'Contact sheet alloc failed'; return false end
-  local start_i = math.max(1, math.min(total, start_idx or shot_sel or 1))
-  local n_tiles = math.min(4, total)
-  for slot = 0, n_tiles - 1 do
-    local idx = ((start_i - 1 + slot) % total) + 1
-    local e = shot_lines[idx]
-    local loaded = false
-    if e.kind == 'jpg' then
-      loaded = cam.load_jpeg_layer_a(e.path) and true or false
-    elseif e.kind == 'dng' or e.kind == 'pef' then
-      local rok = false
-      if cam.raw_ring_has and cam.raw_ring_has(e.path) then
-        rok = cam.raw_ring_load(e.path) and true or false
-      end
-      if not rok then rok = cam.prime_load_raw(e.path) and true or false end
-      if rok and cam.lab_analyze_raw and cam.lab_preview_raw then
-        local sc = cam.lab_analyze_raw() or {}
-        loaded = cam.lab_preview_raw({
-          ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
-          contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
-          highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
-          clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
-        }) and true or false
-      end
-    end
-    if not loaded then cam.layer_a_clear() end
-    local cap = string.format('%dA  %s', slot + 1, string.sub(e.name or '', 1, 16))
-    cam.contact_sheet_tile(slot, cap)
-  end
-  if cam.contact_sheet_commit then cam.contact_sheet_commit() end
-  local ok, raw_len, err = cam.prime_jpeg_encode({ w = cw, h = ch, quality = 0 })
-  if not ok then
-    cam.sd_led(false)
-    photo_dev_msg = 'Contact JPEG ERR: ' .. tostring(err)
-    return false
-  end
-  local jpath, jsz
-  ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
-    w = cw, h = ch, iso = 200, exp_num = 1, exp_den = 125, fnum_x10 = 28, focal_mm = 50,
-    desc = string.format('PentH4X 2x2 Contact Sheet (%d frames)', n_tiles),
-  })
-  cam.sd_led(false)
-  if not ok then
-    photo_dev_msg = 'Contact Save ERR: ' .. tostring(err)
-    return false
-  end
-  load_shot_log()
-  open_shot_by_path(jpath)
-  local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
-  photo_dev_msg = string.format('Saved 2x2 Contact Sheet: %s (%s)!', nm, fmt_bytes(jsz or 0))
-  return true
-end
-
 -- ---- Side-by-Side 2-Up Hardware-Decoded Photo Comparison (Layer A Dual Thumbnails!) ----
 function pz.draw_thumb_any(e, x, y, w, h)
   if not e then return false end
@@ -554,62 +490,6 @@ function pz.draw_thumb_any(e, x, y, w, h)
       cam.layer_a_thumb_commit(0, 0, 0, 0) -- restore saved Layer A on fail
     end
   end
-  return false
-end
-
-function pz.export_diptych()
-  if #shot_lines == 0 or not cam.diptych_init then return false end
-  local ea = shot_lines[pz.cmp_a] or shot_lines[1]
-  local eb = shot_lines[pz.cmp_b] or shot_lines[1]
-  local style = (pz.cmp_style == 2) and 1 or 0
-  cam.sd_led(true)
-  local ok_i, dw, dh = cam.diptych_init(style)
-  if not ok_i then cam.sd_led(false); pz.cmp_msg = 'Diptych alloc ERR'; return false end
-  local pair = { ea, eb }
-  for si, e in ipairs(pair) do
-    local loaded = false
-    if e.kind == 'jpg' or e.kind == 'dng' or e.kind == 'pef' then
-      loaded = cam.load_jpeg_layer_a(e.path) and true or false
-      if not loaded and (e.kind == 'dng' or e.kind == 'pef') and cam.prime_load_raw and cam.lab_analyze_raw and cam.lab_preview_raw then
-        local rok = (cam.raw_ring_has and cam.raw_ring_has(e.path) and cam.raw_ring_load(e.path)) or cam.prime_load_raw(e.path)
-        if rok then
-          local sc = cam.lab_analyze_raw() or {}
-          loaded = cam.lab_preview_raw({
-            ev = sc.auto_ev or 0, black_pt = sc.auto_black or 0,
-            contrast = sc.auto_contrast or 5, shadows = sc.auto_shadows or 3,
-            highlights = sc.auto_highlights or 4, vibrance = sc.auto_vibrance or 6,
-            clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
-          }) and true or false
-        end
-      end
-    elseif e.kind == 'bmp' then
-      loaded = cam.load_bmp_layer_a(e.path) and true or false
-    end
-    if not loaded or not cam.diptych_slot(si - 1, style) then
-      cam.sd_led(false); pz.cmp_key = ''; pz.cmp_msg = 'Diptych decode ERR: ' .. tostring(e.name); return false
-    end
-  end
-  local artist = (cam.artist and cam.artist()) or ''
-  local title = (artist ~= '') and ('PENTAX K10D  -  ' .. string.upper(string.sub(artist, 1, 24))) or 'PENTAX K10D  -  DIPTYCH'
-  local dt_s = string.sub(cam.rtc_now(), 1, 10)
-  local meta_s = string.format('%s  +  %s   %s', string.upper(string.sub(ea.name, 1, 14)), string.upper(string.sub(eb.name, 1, 14)), dt_s)
-  cam.diptych_finish(title, meta_s, style)
-  local eok, rlen, eerr = cam.prime_jpeg_encode({ w = dw, h = dh, quality = 0 })
-  if not eok then cam.sd_led(false); pz.cmp_key = ''; pz.cmp_msg = 'Diptych JPEG ERR: ' .. tostring(eerr); return false end
-  local slbl = (style == 1) and 'Obsidian' or 'White'
-  local wok, jpath, jsz, werr = cam.prime_write_dcim_jpeg(rlen, {
-    w = dw, h = dh, iso = 200, exp_num = 1, exp_den = 125, fnum_x10 = 28, focal_mm = 50,
-    desc = string.sub('Diptych ' .. slbl .. ' (' .. ea.name .. '+' .. eb.name .. ')', 1, 63),
-  })
-  cam.sd_led(false)
-  pz.cmp_key = '' -- refresh 2-up thumbnails
-  if wok then
-    load_shot_log()
-    local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
-    pz.cmp_msg = string.format('Saved %s Diptych: %s (%s)!', slbl, nm, fmt_bytes(jsz or 0))
-    return true
-  end
-  pz.cmp_msg = 'Diptych save ERR: ' .. tostring(werr)
   return false
 end
 
@@ -638,8 +518,7 @@ local function draw_compare_2up()
 
   ui.clear()
   ui.set_bg(T.bg)
-  local slbl = (pz.cmp_style == 2) and 'Obsidian' or 'White'
-  chrome.header('COMPARE & DIPTYCH', string.format('A:#%d B:#%d [%s]', pz.cmp_a, pz.cmp_b, slbl), T.custom, T.value)
+  chrome.header('COMPARE 2-UP', string.format('A:#%d  B:#%d', pz.cmp_a, pz.cmp_b), T.custom, T.value)
   chrome.body(T.custom)
   local panes = {
     { tag = 'A', idx = pz.cmp_a, e = ea, x = 20,  active = (pz.cmp_side == 1), has_img = pz.cmp_ok_a },
@@ -669,7 +548,7 @@ local function draw_compare_2up()
   if pz.cmp_msg and pz.cmp_msg ~= '' then
     chrome.footer(string.sub(pz.cmp_msg, 1, 66))
   else
-    chrome.footer('U/D:Side | L/R:Pick | OK:Swap | RAW:Matte | G:Save Diptych')
+    chrome.footer('U/D: Select Side  |  L/R: Pick Frame  |  OK: Swap  |  MENU: Back')
   end
   ui.render()
 end
@@ -925,7 +804,6 @@ local pfilt = {
     { name = 'Cool Cyanotype',     tag = 'CYAN',  desc = 'Deep blueprint cobalt/cyan tonal shift',    ccm = {0x0c8,0x008,0x010, 0x000,0x104,0x014, 0x000,0x018,0x128} },
     { name = 'High-Contrast Vivid',tag = 'VIVID', desc = 'Punchy slide-film saturation boost',        ccm = {0x128,0x000,0x000, 0x000,0x11c,0x000, 0x000,0x000,0x124} },
     { name = 'Soft Pastel',        tag = 'SOFT',  desc = 'Gentle low-contrast muted film palette',    ccm = {0x0dc,0x016,0x00e, 0x014,0x0dc,0x010, 0x012,0x014,0x0da} },
-    { name = 'Gallery Matte + EXIF',tag = 'FRAME',gallery = true, desc = 'Museum White / Obsidian border + EXIF', ccm = {0x100,0,0, 0,0x100,0, 0,0,0x100} },
   }
 }
 
@@ -1025,22 +903,20 @@ local function draw_play_filter()
   chrome.header('PLAYBACK DIGITAL FILTER', src_lbl, T.play, T.value)
   chrome.body(T.play)
   for i, f in ipairs(pfilt.list) do
-    local y = 74 + (i - 1) * 39
+    local y = 74 + (i - 1) * 44
     local sel = (i == pfilt.idx)
-    local dtxt = f.gallery and ((pfilt.gallery_style == 2) and '< Obsidian Dark + Gold EXIF >' or '< Museum White + EXIF print >') or f.desc
-    ui.box(24, y, 592, 34, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(f.name, 38, y + 7, sel and T.sel_fg or T.text, 16)
-    ui.label(dtxt, 268, y + 8, sel and T.white or T.muted, 14)
+    ui.box(24, y, 592, 38, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(f.name, 38, y + 9, sel and T.sel_fg or T.text, 16)
+    ui.label(f.desc, 268, y + 10, sel and T.white or T.muted, 14)
   end
   ui.box(24, 360, 592, 52, T.card, (pfilt.msg ~= '') and T.ok or T.border_hi, 6, 1)
   if pfilt.msg ~= '' then
     ui.label(string.sub(pfilt.msg, 1, 70), 38, 378, T.ok, 14)
   else
-    local f = pfilt.list[pfilt.idx]
-    local hint = f.gallery and 'L/R: White/Obsidian Matte  |  Auto-crops XPan/1:1  |  OK: Print' or (f.name .. ': ' .. f.desc .. '  |  OK: Save Copy')
-    ui.label(hint, 38, 378, T.info, 14)
+    local f = pfilt.list[pfilt.idx] or pfilt.list[1]
+    ui.label(f.name .. ': ' .. f.desc .. '  |  OK: Save Copy', 38, 378, T.info, 14)
   end
-  chrome.footer('U/D: Filter  |  L/R: Matte Style  |  OK: Apply & Save  |  MENU: ' .. tr('back'))
+  chrome.footer('U/D: Filter  |  OK: Apply & Save Copy  |  MENU: ' .. tr('back'))
   ui.render()
 end
 
@@ -1482,98 +1358,6 @@ function rdev.save_k10()
   return true
 end
 
--- ---- Slice #41: 1-Click 4-Look Darkroom Film Proof Sheet (1920x1440 2x2 Test Strip) ----
-function rdev.make_proof_sheet(bw_pack)
-  if not cam.contact_sheet_init or not cam.contact_sheet_tile then
-    rdev.msg = 'Proof sheet unavailable'
-    return false
-  end
-  if not rdev.raw_loaded then
-    load_shot_log()
-    if not rdev.open() then return false end
-  end
-  cam.sd_led(true)
-  local ok_i, cw, ch = cam.contact_sheet_init()
-  if not ok_i then cam.sd_led(false); rdev.msg = 'Proof alloc ERR'; return false end
-
-  local base_opts = rdev.opts()
-  local ymd = recipes.rtc_ymd()
-  local function find_k10(fname_u)
-    for i = 1, #recipes do
-      local kp = recipes[i] and recipes[i].k10_path
-      if kp and string.find(string.upper(kp), fname_u, 1, true) then return kp end
-    end
-    return nil
-  end
-
-  local tiles
-  if bw_pack then
-    tiles = {
-      { cap = '1A  YELLOW 8',  bw = 1 },
-      { cap = '2A  ORANGE 21', bw = 2 },
-      { cap = '3A  RED 25',    bw = 3 },
-      { cap = '4A  GREEN 11',  bw = 4 },
-    }
-  else
-    tiles = {
-      { cap = '1A  AUTO FILMIC', bw = 0, rec = 1 },
-      { cap = '2A  VELVIA 50',   bw = 0, k10 = find_k10('VELVIA50.K10'), rec = 2 },
-      { cap = '3A  PORTRA 400',  bw = 0, k10 = find_k10('PORTRA40.K10'), rec = 3 },
-      { cap = '4A  RED 25 BW',   bw = 3, rec = 1 },
-    }
-  end
-
-  local orig_ev = base_opts.ev or 0
-  for slot = 0, 3 do
-    local t = tiles[slot + 1]
-    base_opts.bw_filter = t.bw or 0
-    -- Protect specular highlight texture on high-gain B&W channel-mixer tiles (-0.6 EV)
-    base_opts.ev = (t.bw and t.bw > 0) and math.max(-30, orig_ev - 6) or orig_ev
-    if t.k10 and recipes.ensure_k10(t.k10) and cam.k10f_preview_raw then
-      cam.k10f_preview_raw(base_opts, ymd)
-    else
-      if cam.k10f_clear then cam.k10f_clear() end
-      recipes.loaded_k10_path = nil
-      local rr = recipes[t.rec or 1] or recipes[1]
-      local bwp = rdev.bw_presets[(t.bw or 0) + 1]
-      cam.prime_set_ccm(1, (bwp and bwp.ccm) or rr.ccm)
-      cam.prime_set_chroma(true, (bwp and bwp.ccm) and { 0, 0, 0, 0 } or rr.chr)
-      if cam.lab_preview_raw then cam.lab_preview_raw(base_opts) end
-    end
-    cam.contact_sheet_tile(slot, t.cap)
-  end
-
-  if cam.contact_sheet_commit then cam.contact_sheet_commit() end
-  local eok, rlen, eerr = cam.prime_jpeg_encode({ w = cw, h = ch, quality = 0 })
-  if not eok then
-    cam.sd_led(false)
-    rdev.preview()
-    rdev.msg = 'Proof JPEG ERR: ' .. tostring(eerr)
-    return false
-  end
-  local ex = rdev.src_meta or {}
-  local pack_lbl = bw_pack and 'BW 4-Filter' or 'Color+BW'
-  local wok, jpath, jsz, werr = cam.prime_write_dcim_jpeg(rlen, {
-    w = cw, h = ch,
-    iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
-    fnum_x10 = ex.fnum_x10 or ((ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10 + (ex.fnum_den // 2)) // ex.fnum_den) or 28),
-    focal_mm = ex.focal_mm or ((ex.focal_num and ex.focal_den and ex.focal_den > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 58),
-    lens = ex.lens_model,
-    desc = string.sub(string.format('Film Proof %s (%s)', pack_lbl, rdev.src_name or 'RAW'), 1, 63),
-  })
-  cam.sd_led(false)
-  rdev.preview()
-  if not wok then
-    rdev.msg = 'Proof Save ERR: ' .. tostring(werr)
-    return false
-  end
-  load_shot_log()
-  local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
-  rdev.msg = string.format('Saved %s Proof: %s (%s)!', pack_lbl, nm, fmt_bytes(jsz or 0))
-  photo_dev_msg = rdev.msg
-  return true, jpath
-end
-
 function rdev.save_ram_dng()
   if not rdev.src_is_ram or not rdev.raw_loaded then
     rdev.msg = 'Already on SD card (only needed for Warm RAM shots)'
@@ -1858,68 +1642,5 @@ local function draw_raw_dev()
     ui.label('Live 640x480 preview above | OK: Save 10MP JPEG for OTG', 22, 392, T.info, 16)
   end
   chrome.footer('U/D:Row | L/R:Adj | G:Auto | AE-L:Reset | RAW:Split | OK:Exp')
-  ui.render()
-end
-
--- ---- Slice #32: In-Camera Analog Film Roll Journal Viewer (C:\SHOTLOG.TXT) ----
-pz.roll = { entries = {}, sel = 1, ret_scr = 'info' }
-
-function pz.roll.open(ret_scr)
-  pz.roll.ret_scr = ret_scr or 'info'
-  pz.roll.entries = {}
-  pz.roll.sel = 1
-  local raw = cam.read_sd_file('C:\\SHOTLOG.TXT')
-  if raw and raw ~= '' then
-    local tmp = {}
-    for ln in string.gmatch(raw, '[^\r\n]+') do
-      if ln ~= '' then tmp[#tmp + 1] = ln end
-    end
-    for i = #tmp, 1, -1 do
-      local ln = tmp[i]
-      local p1, p2, p3, p4 = string.match(ln, '^([^|]+)|([^|]+)|([^|]+)|(.+)$')
-      local fpath = string.match(ln, '(C:\\[^%s%(]+)')
-      pz.roll.entries[#pz.roll.entries + 1] = {
-        head = p1 and string.gsub(p1, '%s+$', '') or string.sub(ln, 1, 28),
-        lens = p2 and string.gsub(p2, '^%s+', '') or '',
-        film = p3 and string.gsub(string.gsub(p3, '^%s+', ''), '%s+$', '') or '',
-        file = p4 and string.gsub(p4, '^%s+', '') or '',
-        path = fpath,
-      }
-      if #pz.roll.entries >= 64 then break end
-    end
-  end
-end
-
-function pz.roll.draw()
-  local rl = pz.roll
-  local n = #rl.entries
-  if rl.sel < 1 then rl.sel = 1 elseif n > 0 and rl.sel > n then rl.sel = n end
-  chrome.begin()
-  chrome.header('FILM ROLL JOURNAL', string.format('%d logged', n), T.play, T.value)
-  chrome.body(T.play)
-  if n == 0 then
-    ui.label('No exposures recorded in C:\\SHOTLOG.TXT yet.', 34, 128, T.value, 18)
-    ui.label('Every shutter release logs lens, aperture, shutter, ISO, film stock & crop.', 34, 166, T.muted, 14)
-    chrome.footer('MENU / OK: Back to Shooting HUD')
-    ui.render()
-    return
-  end
-  local vis = 5
-  local top = math.max(1, math.min(math.max(1, n - vis + 1), rl.sel - 2))
-  for slot = 0, vis - 1 do
-    local idx = top + slot
-    local e = rl.entries[idx]
-    if not e then break end
-    local y = 80 + slot * 64
-    local sel = (idx == rl.sel)
-    ui.box(20, y, 600, 58, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
-    local fnm = e.path and (string.match(e.path, '([^\\]+)$') or e.file) or e.file
-    local ltxt = string.gsub(e.lens, ' %d+mm f/[%d%.]+', '')
-    ui.label(string.sub(e.head, 1, 26), 34, y + 7, sel and T.white or T.value, 16)
-    ui.label(string.sub(e.film, 1, 20), 336, y + 7, sel and T.sel_fg or T.pro, 16)
-    ui.label(string.sub(ltxt, 1, 46), 34, y + 32, sel and T.white or T.text, 14)
-    ui.label(string.sub(fnm, 1, 18), 476, y + 32, sel and T.sel_fg or T.info, 14)
-  end
-  chrome.footer('U/D:Scroll | OK:Open Photo in Playback | MENU:Back')
   ui.render()
 end

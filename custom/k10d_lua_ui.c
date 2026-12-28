@@ -2295,6 +2295,19 @@ static void push_k10f_info_table(lua_State *L, const k10d_k10f_info_t *ki) {
 
 static int l_cam_k10f_load(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strncmp(path, "ROM:", 4) == 0) {
+        int idx = 0;
+        const char *q = path + 4;
+        if (*q < '0' || *q > '9') idx = -1;
+        while (*q >= '0' && *q <= '9') { idx = idx * 10 + (*q - '0'); q++; }
+        if (!k10d_k10f_load_rom_preset(idx)) {
+            lua_pushboolean(L, 0); lua_pushstring(L, "Invalid ROM stock"); return 2;
+        }
+        const k10d_k10f_info_t *ki = k10d_k10f_get_info();
+        lua_pushboolean(L, 1);
+        if (ki) push_k10f_info_table(L, ki); else lua_pushnil(L);
+        return 2;
+    }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SD unavailable"); return 2; }
     ensure_sd_mounted(sd_fs);
@@ -2337,6 +2350,26 @@ static int l_cam_k10f_load(lua_State *L) {
     lua_pushboolean(L, 1);
     if (ki) push_k10f_info_table(L, ki); else lua_pushnil(L);
     return 2;
+}
+
+static int l_cam_k10f_rom_list(lua_State *L) {
+    int n = k10d_k10f_rom_count();
+    lua_createtable(L, n, 0);
+    for (int i = 0; i < n; i++) {
+        const char *nm = NULL, *tg = NULL;
+        uint8_t cat = 0U, is_bw = 0U;
+        uint32_t col = 0xA855F7U;
+        if (!k10d_k10f_rom_meta(i, &nm, &tg, &cat, &is_bw, &col)) continue;
+        lua_createtable(L, 0, 6);
+        lua_pushinteger(L, i);          lua_setfield(L, -2, "idx");
+        lua_pushstring(L, nm ? nm : ""); lua_setfield(L, -2, "name");
+        lua_pushstring(L, tg ? tg : "ROM"); lua_setfield(L, -2, "tag");
+        lua_pushinteger(L, (int)cat);   lua_setfield(L, -2, "cat");
+        lua_pushboolean(L, is_bw != 0U); lua_setfield(L, -2, "is_bw");
+        lua_pushinteger(L, (lua_Integer)col); lua_setfield(L, -2, "c1");
+        lua_rawseti(L, -2, i + 1);
+    }
+    return 1;
 }
 
 static int l_cam_k10f_clear(lua_State *L) {
@@ -4558,6 +4591,161 @@ static int l_cam_wait_ccd(lua_State *L) {
     return 2;
 }
 
+/* Slice #64: Silent closed-shutter dark-frame capture (Task 7 flag 0x80 -> 0xd0000a).
+ * Zero Companion traffic, zero mirror flip, zero mechanical shutter actuation!
+ * Immediately deinterlaces the 2-field CCD readout into the 3936x2624 12-bit linear RAW buffer. */
+static int l_cam_capture_dark(lua_State *L) {
+    uint32_t iso_val = (uint32_t)luaL_optinteger(L, 1, 1600);
+    uint32_t exp_ms  = (uint32_t)luaL_optinteger(L, 2, 30);
+    int ok = k10d_shooting_capture_dark(iso_val, exp_ms);
+    const char *err = ok ? NULL : "Dark readout failed or aborted";
+    if (ok) {
+        uint32_t raw_addr = 0U;
+        uint16_t rw = 0U, rh = 0U;
+        if (!k10d_prime_stage_deint(&raw_addr, &rw, &rh, &err)) {
+            ok = 0;
+        }
+    }
+    k10d_shooting_status_t st;
+    k10d_shooting_get_status(&st);
+    int temp_c = 0;
+    void *ch = get_status_channel();
+    if (ch) {
+        struct { uint32_t vt; uint8_t d[4]; } tp;
+        memset(&tp, 0, sizeof(tp));
+        cpucom_temp_pkt_new(&tp);
+        cpucom_status_get_pkt_s(ch, &tp);
+        temp_c = (int)(int8_t)tp.d[0];
+    }
+    lua_pushboolean(L, ok);
+    lua_pushinteger(L, (lua_Integer)st.dark_frame_seq);
+    lua_pushinteger(L, (lua_Integer)st.last_afe_gain);
+    lua_pushinteger(L, (lua_Integer)st.last_dig_gain);
+    lua_pushinteger(L, temp_c);
+    if (err) lua_pushstring(L, err); else lua_pushnil(L);
+    return 6;
+}
+
+/* Slice #64: Fast integer 3x3 spatial dark-frame color-skew, OB, read-noise & hot-pixel analyzer
+ * directly on the deinterlaced 3936x2624 12-bit packed linear Bayer buffer (~15 ms on FR60). */
+static int l_cam_dark_stats(lua_State *L) {
+    uint32_t raw_len = 0U;
+    const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
+    if (!raw || raw_len < 3936U * 2624U * 3U / 2U) {
+        lua_pushnil(L);
+        return 1;
+    }
+    /* 3x3 zones (zy=0..2, zx=0..2) x 4 Bayer phases (0=R,1=G0,2=G1,3=B) */
+    uint32_t z_sum[9][4];
+    uint32_t z_cnt[9][4];
+    uint32_t ob_sum[4] = {0, 0, 0, 0};
+    uint32_t ob_cnt[4] = {0, 0, 0, 0};
+    memset(z_sum, 0, sizeof(z_sum));
+    memset(z_cnt, 0, sizeof(z_cnt));
+
+    /* Stride-8 Bayer-pair sampling across active area (x=16..3872, y=16..2608) */
+    const uint32_t stride = 5904U; /* 3936 * 3 / 2 */
+    uint64_t tot_sum = 0ULL, tot_sq = 0ULL;
+    uint32_t tot_n = 0U;
+    for (uint32_t y = 16U; y < 2608U; y += 8U) {
+        uint32_t zy = (y < 880U) ? 0U : ((y < 1744U) ? 1U : 2U);
+        const uint8_t *r0 = raw + y * stride;
+        const uint8_t *r1 = raw + (y + 1U) * stride;
+        for (uint32_t x = 16U; x < 3872U; x += 8U) {
+            uint32_t zx = (x < 1300U) ? 0U : ((x < 2584U) ? 1U : 2U);
+            uint32_t zi = zy * 3U + zx;
+            uint32_t bo = (x >> 1) * 3U;
+            uint32_t p_r  = ((uint32_t)r0[bo] << 4) | (r0[bo + 1U] >> 4);
+            uint32_t p_g0 = (((uint32_t)r0[bo + 1U] & 0x0fU) << 8) | r0[bo + 2U];
+            uint32_t p_g1 = ((uint32_t)r1[bo] << 4) | (r1[bo + 1U] >> 4);
+            uint32_t p_b  = (((uint32_t)r1[bo + 1U] & 0x0fU) << 8) | r1[bo + 2U];
+            z_sum[zi][0] += p_r;  z_cnt[zi][0]++;
+            z_sum[zi][1] += p_g0; z_cnt[zi][1]++;
+            z_sum[zi][2] += p_g1; z_cnt[zi][2]++;
+            z_sum[zi][3] += p_b;  z_cnt[zi][3]++;
+            tot_sum += p_r + p_g0 + p_g1 + p_b;
+            tot_sq  += (uint64_t)p_r * p_r + (uint64_t)p_g0 * p_g0 +
+                       (uint64_t)p_g1 * p_g1 + (uint64_t)p_b * p_b;
+            tot_n += 4U;
+        }
+    }
+    /* Bottom optical-black rows 2616..2623 (cols 16..3872, stride 4) */
+    for (uint32_t y = 2616U; y < 2624U; y += 2U) {
+        const uint8_t *r0 = raw + y * stride;
+        const uint8_t *r1 = raw + (y + 1U) * stride;
+        for (uint32_t x = 16U; x < 3872U; x += 4U) {
+            uint32_t bo = (x >> 1) * 3U;
+            ob_sum[0] += ((uint32_t)r0[bo] << 4) | (r0[bo + 1U] >> 4);
+            ob_sum[1] += (((uint32_t)r0[bo + 1U] & 0x0fU) << 8) | r0[bo + 2U];
+            ob_sum[2] += ((uint32_t)r1[bo] << 4) | (r1[bo + 1U] >> 4);
+            ob_sum[3] += (((uint32_t)r1[bo + 1U] & 0x0fU) << 8) | r1[bo + 2U];
+            ob_cnt[0]++; ob_cnt[1]++; ob_cnt[2]++; ob_cnt[3]++;
+        }
+    }
+
+    uint32_t mean_x10 = tot_n ? (uint32_t)((tot_sum * 10ULL) / tot_n) : 0U;
+    uint32_t mean_adu = tot_n ? (uint32_t)(tot_sum / tot_n) : 0U;
+    uint64_t var_num  = (tot_n && (tot_sq / tot_n) > (uint64_t)mean_adu * mean_adu)
+                        ? ((tot_sq / tot_n) - (uint64_t)mean_adu * mean_adu) : 0ULL;
+    /* Integer sqrt(var * 100) -> sigma_x10 */
+    uint32_t v100 = (var_num > 40000000ULL) ? 40000000U : (uint32_t)(var_num * 100ULL);
+    uint32_t sig_x10 = 0U, bit = 1U << 24;
+    while (bit > v100) bit >>= 2;
+    while (bit != 0U) {
+        if (v100 >= sig_x10 + bit) { v100 -= sig_x10 + bit; sig_x10 = (sig_x10 >> 1) + bit; }
+        else { sig_x10 >>= 1; }
+        bit >>= 2;
+    }
+    /* Count sampled hot pixels (> mean + max(120, 6*sigma)) */
+    uint32_t hot_th = mean_adu + ((sig_x10 * 6U / 10U > 120U) ? (sig_x10 * 6U / 10U) : 120U);
+    uint32_t hot_cnt = 0U;
+    for (uint32_t y = 16U; y < 2608U; y += 8U) {
+        const uint8_t *r0 = raw + y * stride;
+        for (uint32_t x = 16U; x < 3872U; x += 8U) {
+            uint32_t bo = (x >> 1) * 3U;
+            uint32_t p0 = ((uint32_t)r0[bo] << 4) | (r0[bo + 1U] >> 4);
+            uint32_t p1 = (((uint32_t)r0[bo + 1U] & 0x0fU) << 8) | r0[bo + 2U];
+            if (p0 > hot_th) hot_cnt++;
+            if (p1 > hot_th) hot_cnt++;
+        }
+    }
+
+    int temp_c = 0;
+    void *ch = get_status_channel();
+    if (ch) {
+        struct { uint32_t vt; uint8_t d[4]; } tp;
+        memset(&tp, 0, sizeof(tp));
+        cpucom_temp_pkt_new(&tp);
+        cpucom_status_get_pkt_s(ch, &tp);
+        temp_c = (int)(int8_t)tp.d[0];
+    }
+
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)mean_x10); lua_setfield(L, -2, "mean_x10");
+    lua_pushinteger(L, (lua_Integer)sig_x10);  lua_setfield(L, -2, "sigma_x10");
+    lua_pushinteger(L, (lua_Integer)hot_cnt);  lua_setfield(L, -2, "hot_sampled");
+    lua_pushinteger(L, temp_c);                lua_setfield(L, -2, "temp_c");
+    lua_createtable(L, 4, 0);
+    for (int c = 0; c < 4; c++) {
+        uint32_t v = ob_cnt[c] ? (ob_sum[c] * 10U / ob_cnt[c]) : 0U;
+        lua_pushinteger(L, (lua_Integer)v);
+        lua_rawseti(L, -2, c + 1);
+    }
+    lua_setfield(L, -2, "bot_ob_x10");
+    lua_createtable(L, 9, 0);
+    for (int zi = 0; zi < 9; zi++) {
+        lua_createtable(L, 4, 0);
+        for (int c = 0; c < 4; c++) {
+            uint32_t v = z_cnt[zi][c] ? (z_sum[zi][c] * 10U / z_cnt[zi][c]) : 0U;
+            lua_pushinteger(L, (lua_Integer)v);
+            lua_rawseti(L, -2, c + 1);
+        }
+        lua_rawseti(L, -2, zi + 1);
+    }
+    lua_setfield(L, -2, "zones_x10");
+    return 1;
+}
+
 static int l_cam_shooting_status(lua_State *L) {
     k10d_shooting_status_t st;
     k10d_shooting_get_status(&st);
@@ -4579,6 +4767,7 @@ static int l_cam_shooting_status(lua_State *L) {
     lua_pushboolean(L, st.ccd_armed);       lua_setfield(L, -2, "ccd_armed");
     lua_pushboolean(L, st.ccd_busy);        lua_setfield(L, -2, "ccd_busy");
     lua_pushinteger(L, st.ccd_frame_seq);   lua_setfield(L, -2, "ccd_seq");
+    lua_pushinteger(L, st.dark_frame_seq);  lua_setfield(L, -2, "dark_seq");
     lua_pushinteger(L, st.ccd_aborts);      lua_setfield(L, -2, "ccd_aborts");
     lua_pushinteger(L, st.ccd_suspends);    lua_setfield(L, -2, "ccd_suspends");
     lua_pushinteger(L, st.ccd_last_ev);     lua_setfield(L, -2, "ccd_last_ev");
@@ -5640,6 +5829,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"ext_iso",           l_cam_ext_iso},
     {"dct_focus_peak",    l_cam_dct_focus_peak},
     {"k10f_load",         l_cam_k10f_load},
+    {"k10f_rom_list",     l_cam_k10f_rom_list},
     {"k10f_clear",        l_cam_k10f_clear},
     {"k10f_info",         l_cam_k10f_info},
     {"k10f_apply_b2y",    l_cam_k10f_apply_b2y},
@@ -5709,6 +5899,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"arm_ccd",           l_cam_arm_ccd},
     {"ccd_seq",           l_cam_ccd_seq},
     {"wait_ccd",          l_cam_wait_ccd},
+    {"capture_dark",      l_cam_capture_dark},
+    {"dark_stats",        l_cam_dark_stats},
     {"shooting_status",   l_cam_shooting_status},
     {"shooting_set_field14", l_cam_shooting_set_field14},
     {"cap_diag",          l_cam_cap_diag},

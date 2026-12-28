@@ -149,6 +149,13 @@ local function draw_info()
   local rec_val
   if bw_i > 1 and bw_short ~= '' then
     rec_val = string.sub(cur_rec.tag, 1, 6) .. ' ' .. bw_short
+  elseif cur_rec.is_rom then
+    local short_nm = string.gsub(cur_rec.name, '^Kodak%s+', '')
+    short_nm = string.gsub(short_nm, '^Fuji%s+', '')
+    short_nm = string.gsub(short_nm, '^Ilford%s+', '')
+    short_nm = string.gsub(short_nm, '^Agfa%s+', '')
+    short_nm = string.gsub(short_nm, '^AGFA%s+', '')
+    rec_val = string.sub(short_nm, 1, 11)
   elseif cur_rec.k10_path then
     local stem = string.match(cur_rec.k10_path, '([^\\]+)%.%w+$') or cur_rec.name
     rec_val = string.upper(string.sub(stem, 1, 10))
@@ -273,7 +280,7 @@ local function draw_info()
   local shot_l = ui.label(shot_txt, 24, 392, shot_col, 20)
 
   local se = keymap_short('shoot_erase')
-  local ft = 'L/R:Film | U/D:Crop/Anam | OK:Log | Fn | PLAY' .. (se and (' | DEL:' .. se) or '')
+  local ft = 'L/R:Film | U/D:Crop/Anam | OK:Stocks | Fn | PLAY' .. (se and (' | DEL:' .. se) or '')
   chrome.footer(ft)
 
   info_ui = {

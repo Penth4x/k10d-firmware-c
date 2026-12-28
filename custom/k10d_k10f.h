@@ -90,4 +90,10 @@ uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,
 /* Slice #62: Diagnostic counter for Dual-RESCON hardware misses (0 silent SW fallbacks!) */
 uint32_t k10d_k10f_get_hw_miss_count(void);
 
+/* Slice #64: All 51 t3mujinpack film stocks baked into NOR ROM (.rodata, 0 .data, 0 RAM) */
+int  k10d_k10f_rom_count(void);
+int  k10d_k10f_rom_meta(int idx, const char **name_out, const char **tag_out,
+                        uint8_t *cat_out, uint8_t *is_bw_out, uint32_t *color_out);
+int  k10d_k10f_load_rom_preset(int idx);
+
 #endif /* K10D_K10F_H */

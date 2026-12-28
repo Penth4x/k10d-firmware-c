@@ -61,6 +61,8 @@ extern void     cpucom_cmd03_param_set_bits_6_7(void *self, uint8_t val);
 /* Stock Task 7 (CaptureSequenceCtrl / PlaybackDispStateCtrl) APIs */
 extern void     playback_disp_state_ctrl_set_observer(void *self, uint32_t observer);
 extern uint32_t playback_disp_state_ctrl_set_run_request(void *self, uint8_t run);
+extern void     playback_disp_state_ctrl_signal_reset(void *self);
+extern int      playback_disp_state_ctrl_wait_sync(void *self);
 extern uint32_t ev_map_keycode_to_index(uint32_t unused_first_arg, uint32_t raw_keycode);
 extern void    *cpucom_ae_info_new(void *self);
 extern void    *cpucom_body_status_new(void *self);
@@ -82,6 +84,11 @@ static uint8_t                g_cap_telem[128];  /* Zeroed debug ring struct at 
 static volatile uint8_t       g_ccd_init_seen;
 static volatile uint8_t       g_ccd_allow_cap;
 static volatile uint32_t      g_ccd_iso_req; /* 0=AUTO (use live Companion SvD), or 50..12800 */
+static volatile uint8_t       g_dark_pending;
+static volatile uint8_t       g_dark_readout_seen;
+static volatile uint8_t       g_dark_done;
+static volatile uint32_t      g_dark_iso_req;
+static volatile uint32_t      g_dark_exp_ticks;
 
 /* ---- Minimal no-op reply listener for cpucom_fwinfo_channel_send ---- */
 static uint32_t noop_reply_fn(void *self, uint32_t a1, uint32_t a2) {
@@ -323,11 +330,10 @@ static uint8_t read_live_companion_svd(void) {
 }
 
 /* ---- Stage 3B: Stock Task 7 (CaptureSequenceCtrl) Event Observer ---- */
-static uint32_t ccd_prepare_seq_ctx(void) {
+static uint32_t ccd_prepare_seq_ctx_ex(uint32_t req_iso, uint32_t dark_exp_ticks) {
     memset(g_cap_seq_ctx, 0, sizeof(g_cap_seq_ctx));
     memset(g_cap_telem, 0, sizeof(g_cap_telem));
 
-    uint32_t req_iso = g_ccd_iso_req;
     uint8_t live_svd = (req_iso == 0U) ? read_live_companion_svd() : 0U;
     uint32_t afe_gain = 0x00004000U;
     uint32_t dig_gain = 0x00002000U;
@@ -346,6 +352,7 @@ static uint32_t ccd_prepare_seq_ctx(void) {
      *   +0x18..+0x24: 4 NuCORE 22-bit AFE PGA gain words (0x2000=ISO100 .. 0x100000=ISO12800)
      *   +0x28..+0x34: 4 CCD front-end digital gain words (0x2000 >> 5 = 0x0100 = 1.0x unity gain)
      *   +0x38..+0x3e: 4 u16 OB pedestal offsets (0)
+     *   +0x48: u32 dark-frame electronic integration duration (ms = (val * 8) / 10) for 0xd0000a
      *   +0x4c..+0x58: 4 OB clamp offsets (0)
      *   +0x5d: cancel flag = 0
      *   +0x5e: multi/dark flag = 0 (standard single-frame readout)
@@ -365,8 +372,13 @@ static uint32_t ccd_prepare_seq_ctx(void) {
     w[0x2cU >> 2] = dig_gain;
     w[0x30U >> 2] = dig_gain;
     w[0x34U >> 2] = dig_gain;
+    w[0x48U >> 2] = dark_exp_ticks;
     w[0xf4U >> 2] = (uint32_t)(uintptr_t)g_cap_telem;
     return (uint32_t)(uintptr_t)g_cap_seq_ctx;
+}
+
+static uint32_t ccd_prepare_seq_ctx(void) {
+    return ccd_prepare_seq_ctx_ex(g_ccd_iso_req, 0U);
 }
 
 static uint32_t ccd_observer_on_event(void *self, uint32_t event_id, uint32_t arg) {
@@ -378,6 +390,11 @@ static uint32_t ccd_observer_on_event(void *self, uint32_t event_id, uint32_t ar
     switch (event_id) {
     case 0xd00001U: /* Startup complete / post-capture idle */
         g_ccd_init_seen = 1U;
+        if (g_dark_pending && g_dark_readout_seen) {
+            g_shoot.dark_frame_seq++;
+            g_dark_pending = 0U;
+            g_dark_done = 1U;
+        }
         g_shoot.ccd_busy = 0U;
         return 0U;
     case 0xd0000eU: /* Armed (INT0 vec30 + SPI ready) */
@@ -397,6 +414,21 @@ static uint32_t ccd_observer_on_event(void *self, uint32_t event_id, uint32_t ar
     case 0xd00002U: /* Request capture seq_ctx descriptor with CCD SDRAM destination */
         if (g_ccd_buf_raw == 0U) return 0U;
         return ccd_prepare_seq_ctx();
+    case 0xd0000aU: /* Slice #64: Silent closed-shutter dark-frame seq_ctx (Task 7 flag 0x80!) */
+        if (g_ccd_buf_raw == 0U) return 0U;
+        g_shoot.ccd_busy = 1U;
+        return ccd_prepare_seq_ctx_ex(g_dark_iso_req, g_dark_exp_ticks);
+    case 0xd00008U: /* Silent dark-frame readout phase started (Field 0/1 DMA arming) */
+        g_dark_readout_seen = 1U;
+        return 0U;
+    case 0xd00009U: /* Dark-frame 4-channel CCD DMA complete (field_0xa0 == 1) */
+        if (g_dark_pending) {
+            g_shoot.dark_frame_seq++;
+            g_dark_pending = 0U;
+            g_dark_done = 1U;
+        }
+        g_shoot.ccd_busy = 0U;
+        return 0U;
     case 0xd00005U: /* ALL 4 CCD DMA ch0..3 (Field 0 a6=1 + Field 1 a7=1) COMPLETE in SDRAM! */
         g_shoot.ccd_frame_seq++;
         g_shoot.ccd_busy = 0U;
@@ -481,6 +513,57 @@ int k10d_shooting_wait_ccd(uint32_t prev_seq, uint32_t timeout_ms) {
     }
     k10d_ui_op_end();
     return (g_shoot.ccd_frame_seq != prev_seq) ? 1 : 0;
+}
+
+/* Slice #64: Silent closed-shutter dark-frame capture via Stock Task 7 flag 0x80
+ * (playback_disp_state_ctrl_signal_reset -> capture_seq_ctrl_exec_two_phase -> 0xd0000a).
+ * Zero Companion MCU traffic, zero mirror flap, zero mechanical shutter clicks! */
+int k10d_shooting_capture_dark(uint32_t iso_val, uint32_t exp_ms) {
+    if (!g_shoot.ccd_inited || g_ccd_buf_raw == 0U || !k10d_rtos_dispatch_legal()) return 0;
+    void *cap_ctrl = get_capture_seq_ctrl();
+    if (!cap_ctrl) return 0;
+
+    if (exp_ms > 30000U) exp_ms = 30000U;
+    uint32_t ticks = (exp_ms * 10U + 4U) / 8U;
+    if (ticks < 4U) ticks = 4U;
+
+    uint32_t prev_seq = g_shoot.dark_frame_seq;
+    g_dark_iso_req      = iso_val;
+    g_dark_exp_ticks    = ticks;
+    g_dark_readout_seen = 0U;
+    g_dark_done         = 0U;
+    g_dark_pending      = 1U;
+
+    uint32_t timeout_ms = exp_ms + 3500U;
+    k10d_ui_op_begin("dark_cap", timeout_ms + 1500U);
+
+    /* Trigger Stock Task 7 main_flag bit 0x80 (vslot[19] closed-shutter dark capture) */
+    playback_disp_state_ctrl_signal_reset(cap_ctrl);
+
+    uint32_t polls = (timeout_ms + 4U) / 5U;
+    for (uint32_t i = 0U; i < polls; i++) {
+        if (g_dark_done || g_shoot.dark_frame_seq != prev_seq) break;
+        if (k10d_ui_abort_requested()) break;
+        check_kernel_call_success_10459fea(5U);
+    }
+
+    int ok = (g_dark_done || g_shoot.dark_frame_seq != prev_seq) ? 1 : 0;
+    if (ok) {
+        /* Drain any in-flight Field-1 DMA cleanly before deinterlace reads g_ccd_buf_raw */
+        (void)playback_disp_state_ctrl_wait_sync(cap_ctrl);
+    }
+    g_dark_pending = 0U;
+    k10d_ui_op_end();
+
+    /* Re-arm Task 7 for normal shutter shooting (vslot[19] clears main_flag bit 0x10!) */
+    if (g_ccd_allow_cap) {
+        (void)playback_disp_state_ctrl_set_run_request(cap_ctrl, 1U);
+    }
+    return ok;
+}
+
+uint32_t k10d_shooting_get_dark_seq(void) {
+    return g_shoot.dark_frame_seq;
 }
 
 uint32_t k10d_shooting_get_ccd_seq(void) {

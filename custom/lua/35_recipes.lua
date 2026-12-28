@@ -1,3 +1,19 @@
+-- Slice #64: Populate all 51 t3mujinpack Dual-RESCON Width-16 KAN film stocks directly from NOR ROM!
+if cam.k10f_rom_list then
+  local rom_list = cam.k10f_rom_list()
+  local neutral = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100}
+  local cat_desc = { [0] = 'Color Slide (8P KAN)', [1] = 'Color Negative (8P KAN)', [2] = 'B&W Monochrome (ROM LUT)' }
+  for _, s in ipairs(rom_list) do
+    recipes[#recipes + 1] = {
+      name = s.name, tag = s.tag, k10_path = 'ROM:' .. tostring(s.idx), is_rom = true,
+      con = 'ROM', sat = s.is_bw and 'B&W' or 'KAN', desq = '1.00x',
+      c1 = s.c1 or 0xA855F7, c2 = 0x38BDF8, c3 = 0xF59E0B,
+      desc = cat_desc[s.cat or 1] or 'ROM Film Stock',
+      desc2 = s.is_bw and 'Milbeaut B2Y Mono LUT' or 'Dual-RESCON Width-16 KAN',
+      ccm = neutral, chr = neutral,
+    }
+  end
+end
 recipes.base_count = #recipes
 recipes.loaded_k10_path = nil
 recipes.del_confirm_idx = nil
@@ -150,11 +166,11 @@ local function draw_lut_menu()
   local n_tot = #recipes
   local vis = 7
   local top = math.max(1, math.min(math.max(1, n_tot - vis + 1), recipe_idx - 3))
-  local hdr_r = string.format('%d/%d  %s', recipe_idx, n_tot, cur.k10_path and 'SD .K10' or 'BUILTIN')
+  local hdr_r = string.format('%d/%d  %s', recipe_idx, n_tot, cur.is_rom and 'ROM KAN' or (cur.k10_path and 'SD .K10' or 'BUILTIN'))
 
-  local hint_txt = 'Drop *.K10 in C:\\RECIPES\\'
+  local hint_txt = cur.is_rom and 'Built-in t3mujinpack ROM' or 'Drop *.K10 in C:\\RECIPES\\'
   local hint_col = T.ok
-  if recipes.del_confirm_idx == recipe_idx and cur.k10_path then
+  if recipes.del_confirm_idx == recipe_idx and cur.k10_path and not cur.is_rom then
     hint_txt = 'DEL again: Erase .K10!'
     hint_col = T.warn
   elseif recipes.status_msg and recipes.status_msg ~= '' then
@@ -183,8 +199,8 @@ local function draw_lut_menu()
       local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])
       ui.set_box(lut_ui.out_sw[pi], out_c, 0xFFFFFF, 1)
     end
-    ui.set_text(lut_ui.con_lbl, 'Mode:  ' .. (cur.k10_path and 'K10F v3 Binary' or ('Con ' .. cur.con .. ' Sat ' .. cur.sat)))
-    ui.set_text(lut_ui.sat_lbl, cur.k10_path and 'Engine: B2Y+MCAS+Ops' or ('Saturation:  ' .. cur.sat))
+    ui.set_text(lut_ui.con_lbl, 'Mode:  ' .. (cur.is_rom and 'ROM K10F v3' or (cur.k10_path and 'SD K10F v3' or ('Con ' .. cur.con .. ' Sat ' .. cur.sat))))
+    ui.set_text(lut_ui.sat_lbl, cur.is_rom and 'Engine: HW B2Y+KAN' or (cur.k10_path and 'Engine: B2Y+MCAS+Ops' or ('Saturation:  ' .. cur.sat)))
     ui.set_text(lut_ui.desq_lbl, 'Scope: Color / Tone Only')
     ui.set_text(lut_ui.desc_lbl, string.sub(cur.desc or '', 1, 25))
     ui.set_text(lut_ui.desc2_lbl, string.sub(cur.desc2 or '', 1, 25))
@@ -220,8 +236,8 @@ local function draw_lut_menu()
     ui.box(px, 138, 34, 26, src_c, T.border_hi, 3, 1)
     lut_ui.out_sw[pi] = ui.box(px, 168, 34, 30, out_c, T.white, 3, 1)
   end
-  lut_ui.con_lbl = ui.label('Mode:  ' .. (cur.k10_path and 'K10F v3 Binary' or ('Con ' .. cur.con .. ' Sat ' .. cur.sat)), 380, 212, T.text, 16)
-  lut_ui.sat_lbl = ui.label(cur.k10_path and 'Engine: B2Y+MCAS+Ops' or ('Saturation:  ' .. cur.sat), 380, 240, T.text, 16)
+  lut_ui.con_lbl = ui.label('Mode:  ' .. (cur.is_rom and 'ROM K10F v3' or (cur.k10_path and 'SD K10F v3' or ('Con ' .. cur.con .. ' Sat ' .. cur.sat))), 380, 212, T.text, 16)
+  lut_ui.sat_lbl = ui.label(cur.is_rom and 'Engine: HW B2Y+KAN' or (cur.k10_path and 'Engine: B2Y+MCAS+Ops' or ('Saturation:  ' .. cur.sat)), 380, 240, T.text, 16)
   lut_ui.desq_lbl = ui.label('Scope: Color / Tone Only', 380, 268, T.muted, 14)
   lut_ui.desc_lbl = ui.label(string.sub(cur.desc or '', 1, 25), 380, 304, T.info, 14)
   lut_ui.desc2_lbl = ui.label(string.sub(cur.desc2 or '', 1, 25), 380, 326, T.info, 14)

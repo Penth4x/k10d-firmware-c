@@ -9,6 +9,7 @@ typedef struct {
     uint8_t  ccd_armed;
     uint8_t  ccd_busy;
     uint32_t ccd_frame_seq;
+    uint32_t dark_frame_seq;
     uint32_t ccd_aborts;
     uint32_t ccd_suspends;
     uint32_t ccd_last_ev;
@@ -37,7 +38,9 @@ int  k10d_shooting_set_field14(int enable);
 int      k10d_shooting_ccd_init(void);
 int      k10d_shooting_arm_ccd(int enable);
 int      k10d_shooting_wait_ccd(uint32_t prev_seq, uint32_t timeout_ms);
+int      k10d_shooting_capture_dark(uint32_t iso_val, uint32_t exp_ms);
 uint32_t k10d_shooting_get_ccd_seq(void);
+uint32_t k10d_shooting_get_dark_seq(void);
 uint32_t k10d_shooting_get_ccd_buf(void);
 void     k10d_shooting_set_iso_req(uint32_t iso_val);
 uint32_t k10d_shooting_get_iso_req(void);

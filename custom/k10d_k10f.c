@@ -1220,3 +1220,214 @@ uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,
 
     return total_len;
 }
+
+/* ---- Slice #64: All 51 t3mujinpack Film Stocks Baked into NOR ROM (.rodata) ---- */
+#include "k10d_rom_t3mujinpack.inc"
+
+int k10d_k10f_rom_count(void) {
+    return K10F_ROM_STOCK_COUNT;
+}
+
+int k10d_k10f_rom_meta(int idx, const char **name_out, const char **tag_out,
+                       uint8_t *cat_out, uint8_t *is_bw_out, uint32_t *color_out) {
+    if (idx < 0 || idx >= K10F_ROM_STOCK_COUNT) return 0;
+    const k10f_rom_stock_t *st = &k_rom_stocks[idx];
+    if (name_out)  *name_out  = st->name;
+    if (tag_out)   *tag_out   = st->tag;
+    if (cat_out)   *cat_out   = st->cat_id;
+    if (is_bw_out) *is_bw_out = st->is_bw;
+    if (color_out) *color_out = st->accent_rgb;
+    return 1;
+}
+
+static void expand33_to_256(const uint8_t *l33, uint8_t *out256) {
+    for (uint32_t i = 0U; i < 256U; i++) {
+        uint32_t num = i * 32U;
+        uint32_t idx = num / 255U;
+        if (idx >= 32U) {
+            out256[i] = l33[32];
+        } else {
+            uint32_t rem = num - idx * 255U;
+            uint32_t v0  = l33[idx];
+            uint32_t v1  = l33[idx + 1U];
+            uint32_t val = (v0 * (255U - rem) + v1 * rem + 127U) / 255U;
+            out256[i] = (uint8_t)((val > 255U) ? 255U : val);
+        }
+    }
+}
+
+static void fill_bridge_444(uint8_t *blk, int to_rgb) {
+    static const int16_t k_yc2rgb[16] = {
+        256, 0, 359, -180,  256, -88, -183, 136,  256, 454, 0, -228,  0, 0, 0, 256
+    };
+    static const int16_t k_rgb2yc[16] = {
+        77, 150, 29, 0,  -43, -85, 128, 129,  128, -107, -21, 129,  0, 0, 0, 256
+    };
+    for (uint32_t c = 0U; c < 3U; c++) {
+        for (uint32_t i = 0U; i < 256U; i++) blk[c * 256U + i] = (uint8_t)i;
+    }
+    memset(blk + 768U, 255, 256U);
+    const int16_t *m = to_rgb ? k_yc2rgb : k_rgb2yc;
+    for (uint32_t k = 0U; k < 16U; k++) {
+        wr_be16(blk + 1024U + k * 2U, (uint16_t)m[k]);
+    }
+}
+
+int k10d_k10f_load_rom_preset(int idx) {
+    if (idx < 0 || idx >= K10F_ROM_STOCK_COUNT) return 0;
+    const k10f_rom_stock_t *st = &k_rom_stocks[idx];
+
+    static const int16_t k_cam2srgb[9] = { 351, -80, -16, -37, 337, -45, 6, -123, 373 };
+    static const int16_t k_bt601[9]    = { 77, 150, 29, -43, -85, 128, 128, -107, -21 };
+    static const int16_t k_mono_m2[9]  = { 77, 150, 29, 0, 0, 0, 0, 0, 0 };
+
+    /* Compute exact K10F v3 binary size:
+     *   B&W:   64 hdr + 20732 B2Y + 2*16 ops (EE + MONO_LOCK) = 20,828 B
+     *   Color: 64 hdr + 20732 B2Y + 6*16 ops (EE + UP444 + YC2RGB + BOOST_8P + RGB2YC + DN422)
+     *          + 1056 + 8*1056 + 1056 payloads = 31,452 B */
+    uint16_t op_count = st->is_bw ? 2U : 6U;
+    uint32_t b2y_off  = 64U;
+    uint32_t ops_off  = b2y_off + K10F_B2Y_BLOCK;
+    uint32_t pay_off  = ops_off + (uint32_t)op_count * 16U;
+    uint32_t pay_len  = st->is_bw ? 0U : (1056U + (uint32_t)K10F_ROM_KAN_PASSES * 1056U + 1056U);
+    uint32_t total_len = pay_off + pay_len;
+
+    if (!g_k10f_buf || g_k10f_cap < total_len) {
+        uint32_t want = (total_len + 4095U) & ~4095U;
+        if (want < 40960U) want = 40960U;
+        if (want > K10F_MAX_BYTES) want = K10F_MAX_BYTES;
+        uint8_t *nb = (uint8_t *)realloc(g_k10f_buf, want);
+        if (!nb) return 0;
+        g_k10f_buf = nb;
+        g_k10f_cap = want;
+    }
+
+    uint8_t *out = g_k10f_buf;
+    memset(out, 0, 64U);
+    out[0] = 'K'; out[1] = '1'; out[2] = '0'; out[3] = 'F';
+    uint16_t hdr_flags = (uint16_t)(K10F_HDR_GMACTL_SHARED | K10F_HDR_HN_B000);
+    wr_be16(out + 4U,  3U);
+    wr_be16(out + 6U,  hdr_flags);
+    wr_be16(out + 8U,  0x01b8U);
+    wr_be16(out + 10U, 0x018cU);
+    wr_be16(out + 12U, 256U);
+    wr_be16(out + 14U, 0U);
+    wr_be16(out + 16U, op_count);
+    wr_be16(out + 18U, 0U);
+    wr_be32(out + 20U, b2y_off);
+    wr_be32(out + 24U, ops_off);
+    wr_be32(out + 28U, pay_off);
+    {
+        size_t i = 0U;
+        while (i < 31U && st->name[i] != '\0') { out[32U + i] = (uint8_t)st->name[i]; i++; }
+        out[32U + i] = '\0';
+    }
+
+    uint8_t *p = out + b2y_off;
+    const int16_t *m1 = st->is_bw ? k_rom_bw_blobs[st->blob_idx].m1_q8 : k_cam2srgb;
+    const int16_t *m2 = st->is_bw ? k_mono_m2 : k_bt601;
+    for (uint32_t i = 0U; i < 9U; i++) { wr_be16(p, (uint16_t)((int)m1[i] & 0x0fff)); p += 2U; }
+    for (uint32_t i = 0U; i < 9U; i++) { wr_be16(p, (uint16_t)((int)m2[i] & 0x01ff)); p += 2U; }
+    /* 12-sector identity MCAS (216 B) */
+    for (uint32_t s = 0U; s < 12U; s++) {
+        for (uint32_t k = 0U; k < 9U; k++) {
+            uint16_t v = (k == 0U || k == 4U || k == 8U) ? 0x0400U : 0U;
+            wr_be16(p, v);
+            p += 2U;
+        }
+    }
+    /* 4096 B 0xB000 HN-LUT (0x80 = 1.0x unity) */
+    memset(p, 0x80, 4096U);
+    p += 4096U;
+
+    /* 4096 B 0xC000 shared tone curve + 3x4096 B R/G/B curves */
+    if (st->is_bw) {
+        const uint8_t *l129 = k_rom_bw_blobs[st->blob_idx].luts_129;
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            uint32_t q8  = k_rom_inv_g22_q8[i];
+            uint32_t i0  = q8 >> 8;
+            uint32_t f   = q8 & 0xffU;
+            uint32_t val;
+            if (i0 >= 128U) {
+                val = l129[128];
+            } else {
+                val = ((uint32_t)l129[i0] * (256U - f) + (uint32_t)l129[i0 + 1U] * f + 128U) >> 8;
+            }
+            p[i] = (uint8_t)((val > 255U) ? 255U : val);
+        }
+    } else {
+        memcpy(p, st->vivid ? k_rom_srgb_vivid : k_rom_srgb_clean, 4096U);
+    }
+    memcpy(p + 4096U,  p, 4096U);
+    memcpy(p + 8192U,  p, 4096U);
+    memcpy(p + 12288U, p, 4096U);
+
+    uint8_t *oe = out + ops_off;
+    memset(oe, 0, (size_t)op_count * 16U);
+    /* Op 0: EE sharpening */
+    oe[0] = K10F_OP_EE;
+    wr_be16(oe + 2U, (uint16_t)(((uint16_t)st->ee_lvl << 8) | st->ee_lvl));
+    oe += 16U;
+
+    if (st->is_bw) {
+        /* Op 1: MONO_LOCK */
+        oe[0] = K10F_OP_MONO_LOCK;
+    } else {
+        uint32_t cur_pay = pay_off;
+        /* Op 1: UP444 */
+        oe[0] = K10F_OP_RESCON_UP444; oe += 16U;
+        /* Op 2: 444_MAT yc2rgb */
+        oe[0] = K10F_OP_RESCON_444_MAT;
+        wr_be32(oe + 8U, cur_pay); wr_be32(oe + 12U, 1056U);
+        fill_bridge_444(out + cur_pay, 1);
+        cur_pay += 1056U; oe += 16U;
+        /* Op 3: RESCON_BOOST (8-pass Dual-RESCON Width-16 KAN!) */
+        uint32_t kan_bytes = (uint32_t)K10F_ROM_KAN_PASSES * 1056U;
+        oe[0] = K10F_OP_RESCON_BOOST;
+        wr_be32(oe + 8U, cur_pay); wr_be32(oe + 12U, kan_bytes);
+        const k10f_rom_kan_t *kb = &k_rom_kan_blobs[st->blob_idx];
+        for (uint32_t ps = 0U; ps < K10F_ROM_KAN_PASSES; ps++) {
+            uint8_t *blk = out + cur_pay + ps * 1056U;
+            for (uint32_t c = 0U; c < 4U; c++) {
+                expand33_to_256(kb->luts_33 + (ps * 4U + c) * 33U, blk + c * 256U);
+            }
+            const int16_t *ms = kb->mats_q8 + ps * 16U;
+            for (uint32_t k = 0U; k < 16U; k++) {
+                wr_be16(blk + 1024U + k * 2U, (uint16_t)ms[k]);
+            }
+        }
+        cur_pay += kan_bytes; oe += 16U;
+        /* Op 4: 444_MAT rgb2yc */
+        oe[0] = K10F_OP_RESCON_444_MAT;
+        wr_be32(oe + 8U, cur_pay); wr_be32(oe + 12U, 1056U);
+        fill_bridge_444(out + cur_pay, 0);
+        cur_pay += 1056U; oe += 16U;
+        /* Op 5: DN422 */
+        oe[0] = K10F_OP_RESCON_DN422;
+    }
+
+    memset(&g_k10f_info, 0, sizeof(g_k10f_info));
+    g_k10f_info.loaded      = 1U;
+    g_k10f_info.op_count    = (uint8_t)op_count;
+    g_k10f_info.hdr_flags   = hdr_flags;
+    g_k10f_info.wb_r        = 0x01b8U;
+    g_k10f_info.wb_b        = 0x018cU;
+    g_k10f_info.exposure_q8 = 256U;
+    g_k10f_info.file_len    = total_len;
+    g_k10f_info.b2y_off     = b2y_off;
+    g_k10f_info.ops_off     = ops_off;
+    {
+        size_t i = 0U;
+        while (i < sizeof(g_k10f_info.name) - 1U && st->name[i] != '\0') {
+            g_k10f_info.name[i] = st->name[i]; i++;
+        }
+        g_k10f_info.name[i] = '\0';
+        const char *sum = st->is_bw ? "B2Y+Mono(ROM)" : "B2Y+KAN8P(ROM)";
+        i = 0U;
+        while (i < sizeof(g_k10f_info.summary) - 1U && sum[i] != '\0') {
+            g_k10f_info.summary[i] = sum[i]; i++;
+        }
+        g_k10f_info.summary[i] = '\0';
+    }
+    return 1;
+}

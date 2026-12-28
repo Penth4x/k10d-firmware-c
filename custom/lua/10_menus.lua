@@ -43,9 +43,6 @@ local tabs = {
       { name = 'Auto Image Rotation', sid = 0xc9, vals = {'Off', 'On'}, idx = 2, offset = 0 },
       { name = 'Slideshow Interval',  sid = 0x7f, vals = {'3 sec', '5 sec', '10 sec', '30 sec'}, idx = 1, offset = 0 },
       { name = 'Quick Zoom',          sid = 0x7e, vals = {'Off', '4x', '8x', '12x', '20x'}, idx = 2, offset = 0 },
-      { name = '2x2 Contact Sheet',   action = 'contact_sheet', vals = {'Build 2x2 JPG ->'}, idx = 1 },
-      { name = 'Film Roll Journal',   action = 'roll_log',      vals = {'SHOTLOG.TXT ->'}, idx = 1 },
-      { name = '4-Look Film Proof',   action = 'proof_sheet',   vals = {'Color+BW Proof ->', 'BW 4-Filter ->'}, idx = 1 },
     }
   },
   {
@@ -686,7 +683,7 @@ function dt_edit.artist_draw()
   ui.box(24, 270, 592, 118, T.card, T.border_hi, 6, 1)
   ui.label('GALLERY PRINT & EXIF PREVIEW:', 38, 284, T.info, 14)
   local pv = ui.label(prev_title, 38, 314, T.value, 18)
-  ui.label('Embedded in all JPEGs, DNG/PEF RAWs, Gallery Prints & Diptychs.', 38, 352, T.muted, 14)
+  ui.label('Embedded in all JPEGs and DNG/PEF RAW EXIF metadata.', 38, 352, T.muted, 14)
 
   chrome.footer('U/D:Char | L/R:Move/Add | DEL:Bksp | G:Clear | OK:Save | MENU:Cancel')
   ed.ui = { n = #ed.chars, cur = ed.cur, cur_lbl = cur_tile_lbl, prev_w = pw, cur_w = cw, next_w = nw, preview = pv }
@@ -847,27 +844,6 @@ local m42_cfg = {
   desq_num = { [0]=1, [1]=4, [2]=3, [3]=9, [4]=2 },
   desq_den = { [0]=1, [1]=3, [2]=2, [3]=5, [4]=1 },
   sr_fl = {8,10,12,15,18,20,24,28,35,40,45,50,55,58,65,75,85,100,120,135,150,200,250,300,400,500,600,800},
-  nd_mode = false,
-  nd_tv_i = 5,
-  nd_stop_i = 6,
-  nd_tvs = {
-    { lbl = '1/2000s', sec = 1/2000 }, { lbl = '1/1000s', sec = 1/1000 },
-    { lbl = '1/500s',  sec = 1/500  }, { lbl = '1/250s',  sec = 1/250  },
-    { lbl = '1/125s',  sec = 1/125  }, { lbl = '1/60s',   sec = 1/60   },
-    { lbl = '1/30s',   sec = 1/30   }, { lbl = '1/15s',   sec = 1/15   },
-    { lbl = '1/8s',    sec = 1/8    }, { lbl = '1/4s',    sec = 1/4    },
-    { lbl = '1/2s',    sec = 0.5    }, { lbl = '1.0s',    sec = 1.0    },
-    { lbl = '2.0s',    sec = 2.0    }, { lbl = '4.0s',    sec = 4.0    },
-  },
-  nd_stops = {
-    { lbl = 'ND2 (1 stop)',    short = 'ND2  (1st)',  st = 1  },
-    { lbl = 'ND4 (2 stops)',   short = 'ND4  (2st)',  st = 2  },
-    { lbl = 'ND8 (3 stops)',   short = 'ND8  (3st)',  st = 3  },
-    { lbl = 'ND16 (4 stops)',  short = 'ND16 (4st)',  st = 4  },
-    { lbl = 'ND64 (6 stops)',  short = 'ND64 (6st)',  st = 6  },
-    { lbl = 'ND1000 (10 st)',  short = 'ND1000 (10)', st = 10 },
-    { lbl = 'ND32000 (15 st)', short = 'ND32K (15)',  st = 15 },
-  },
 }
 
 function m42_cfg.fmt_ev(t)
@@ -1067,118 +1043,7 @@ function m42_cfg.fmt_dist(m)
   return string.format('%d.%02d m', cm // 100, cm % 100)
 end
 
-function m42_cfg.draw_dof_card()
-  local l = m42_lenses[m42_idx] or m42_lenses[1]
-  local fl = tonumber(string.match(l.fl or '58mm', '(%d+)')) or 58
-  local fnum = tonumber(l.stops[l.stop_i] or '2.8') or 2.8
-  local eq_fl = math.floor(fl * 1.53 + 0.5)
-  -- Authentic Pentax K10D APS-C (23.5x15.7mm) Circle of Confusion = 0.019 mm
-  local H_mm = (fl * fl) / (fnum * 0.019) + fl
-  local H_m  = H_mm / 1000.0
-  local zone_near = H_m * 0.5
-
-  chrome.begin()
-  chrome.header('HYPERFOCAL & DOF CARD', string.format('%dmm (%dmm eq)  F%s', fl, eq_fl, l.stops[l.stop_i]), T.pro, T.value)
-  chrome.body(T.pro)
-
-  -- Top lens + hyperfocal zone-focus banner
-  ui.box(24, 76, 592, 66, T.card, T.sel_bd, 6, 2)
-  ui.label(string.sub(l.name, 1, 32) .. '  @  < F' .. l.stops[l.stop_i] .. ' >', 38, 84, T.white, 18)
-  ui.label('Hyperfocal H: ' .. m42_cfg.fmt_dist(H_m) .. '   |   Zone Focus: ' .. m42_cfg.fmt_dist(zone_near) .. ' -> INF   (CoC 0.019mm)', 38, 114, T.ok, 14)
-
-  -- Table header
-  ui.box(24, 152, 592, 28, T.surface, T.border_hi, 4, 1)
-  ui.label('SUBJECT', 42, 159, T.muted, 14)
-  ui.label('NEAR SHARP', 180, 159, T.muted, 14)
-  ui.label('FAR SHARP', 336, 159, T.muted, 14)
-  ui.label('TOTAL DOF', 488, 159, T.muted, 14)
-
-  local dists = { 1.0, 1.5, 2.0, 3.0, 5.0, 10.0 }
-  for i, s_m in ipairs(dists) do
-    local y = 186 + (i - 1) * 37
-    local s_mm = s_m * 1000.0
-    local dn_m = (H_mm * s_mm) / (H_mm + (s_mm - fl)) / 1000.0
-    local is_inf = (s_mm >= H_mm)
-    local df_m = is_inf and -1 or ((H_mm * s_mm) / (H_mm - (s_mm - fl)) / 1000.0)
-    local dof_s = is_inf and 'INFINITE' or m42_cfg.fmt_dist(df_m - dn_m)
-    ui.box(24, y, 592, 32, (i % 2 == 0) and T.card or T.card_alt, is_inf and T.ok or T.border, 4, 1)
-    ui.label(m42_cfg.fmt_dist(s_m), 42, y + 7, T.value, 16)
-    ui.label(m42_cfg.fmt_dist(dn_m), 180, y + 7, T.text, 16)
-    ui.label(is_inf and 'INF' or m42_cfg.fmt_dist(df_m), 336, y + 7, is_inf and T.ok or T.text, 16)
-    ui.label(dof_s, 488, y + 7, is_inf and T.ok or T.info, 14)
-  end
-
-  chrome.footer('U/D: Lens | L/R: F-Stop | GREEN: ND Calc | RAW: Back')
-  built_screen = nil
-  ui.render()
-end
-
-function m42_cfg.fmt_time(sec)
-  if sec < 0.45 then
-    local den = math.max(2, math.floor(1.0 / sec + 0.5))
-    return string.format('1/%ds', den)
-  elseif sec < 60.0 then
-    local t10 = math.floor(sec * 10 + 0.5)
-    return string.format('%d.%ds', t10 // 10, t10 % 10)
-  elseif sec < 3600.0 then
-    local ts = math.floor(sec + 0.5)
-    return string.format('%dm %02ds', ts // 60, ts % 60)
-  else
-    local tm = math.floor(sec / 60 + 0.5)
-    return string.format('%dh %02dm', tm // 60, tm % 60)
-  end
-end
-
-function m42_cfg.draw_nd_card()
-  local tv = m42_cfg.nd_tvs[m42_cfg.nd_tv_i] or m42_cfg.nd_tvs[5]
-  local nd = m42_cfg.nd_stops[m42_cfg.nd_stop_i] or m42_cfg.nd_stops[6]
-  local mult = 1 << nd.st
-  local out_sec = tv.sec * mult
-  local bulb_tag = (out_sec > 30.0) and '  [USE BULB]' or '  [IN-CAMERA Tv]'
-  local iso_tbl = { 100, 125, 160, 200, 250, 320, 400, 500, 640, 800, 1000, 1250, 1600 }
-  local iso_i = (cam.setting_get and cam.setting_get(0x55) or 3) + 1
-  local iso_v = iso_tbl[iso_i] or 200
-
-  chrome.begin()
-  chrome.header('ND FILTER & EXPOSURE', nd.short, T.pro, T.value)
-  chrome.body(T.pro)
-
-  -- Hero calculation box
-  ui.box(24, 76, 592, 74, T.card, T.sel_bd, 6, 2)
-  ui.label('Base Tv: < ' .. tv.lbl .. ' >   +   < ' .. nd.lbl .. ' >  (' .. tostring(mult) .. 'x)', 38, 84, T.white, 16)
-  ui.label('EXPOSURE:  ' .. m42_cfg.fmt_time(out_sec) .. bulb_tag, 38, 114, (out_sec > 30.0) and T.value or T.ok, 20)
-
-  -- Quick 5-filter comparison table for current Base Tv
-  local quick = { 3, 4, 5, 6, 7 } -- ND8, ND16, ND64, ND1000, ND32000
-  for i, qi in ipairs(quick) do
-    local f = m42_cfg.nd_stops[qi]
-    local m2 = 1 << f.st
-    local es = tv.sec * m2
-    local y = 160 + (i - 1) * 33
-    local sel = (qi == m42_cfg.nd_stop_i)
-    ui.box(24, y, 592, 29, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
-    ui.label(f.lbl, 40, y + 6, sel and T.sel_fg or T.text, 14)
-    ui.label(string.format('%dx', m2), 255, y + 6, sel and T.white or T.muted, 14)
-    ui.label(m42_cfg.fmt_time(es), 360, y + 6, sel and T.white or T.value, 16)
-    ui.label((es > 30.0) and 'Bulb Mode' or 'Auto / M', 492, y + 6, sel and T.sel_fg or ((es > 30.0) and T.warn or T.ok), 14)
-  end
-
-  -- Sunny-16 Field Reference Card (live camera ISO!)
-  ui.box(24, 332, 592, 78, T.surface, T.border_hi, 6, 1)
-  ui.label(string.format('SUNNY-16 DAYLIGHT RULE  (Live ISO %d  ->  Base 1/%ds):', iso_v, iso_v), 38, 342, T.value, 14)
-  ui.label('F16 Bright Sun   |   F11 Light Cloud   |   F8 Overcast', 38, 366, T.text, 14)
-  ui.label('F5.6 Open Shade  |   F4 Heavy Cloud    |   F2.8 Sunset / Dusk', 38, 386, T.info, 14)
-
-  chrome.footer('U/D: Base Tv | L/R: ND Filter | GREEN: DoF Card | RAW: Exit')
-  built_screen = nil
-  ui.render()
-end
-
 local function draw_m42_menu()
-  if m42_cfg.dof_mode then
-    if m42_cfg.nd_mode then m42_cfg.draw_nd_card() else m42_cfg.draw_dof_card() end
-    return
-  end
   local total = #m42_lenses
   local ps = m42_cfg.page_size
   local total_pages = math.max(1, (total + ps - 1) // ps)
@@ -1275,7 +1140,7 @@ local function draw_m42_menu()
   ui.box(24, 372, rw_w, 38, T.card, T.border_hi, 5, 1)
   local slbl = ui.label(sum, 38, 383, T.info, 14)
 
-  chrome.footer('U/D:Row | L/R:F-Stop | RAW:DoF Card | Rear:EV | OK:Save')
+  chrome.footer('U/D:Row | L/R:F-Stop | Rear:EV Bias | OK:Save')
   m42_cfg.ui = {
     page = page, total = total, src = m42_cfg.src,
     adpt_box = abox, adpt_nlbl = anlbl, adpt_vlbl = avlbl, adpt_sel = adpt_sel, adpt_txt = atxt, adpt_col = acol,
