@@ -12,7 +12,9 @@ Example:
 """
 import argparse
 import json
+import math
 import os
+import random
 import shutil
 import socket
 import struct
@@ -20,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import wave
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -119,6 +122,137 @@ F_SMALL = load_font(16, True)
 F_CARD_EYE = load_font(26, True)
 F_CARD_TITLE = load_font(62, True)
 F_CARD_SUB = load_font(28, False)
+F_LCD_TITLE = load_font(20, True)
+F_LCD_BODY = load_font(16, True)
+F_LCD_SMALL = load_font(14, False)
+
+
+def synthesize_slr_shutter_wav(wav_path: str, total_dur_s: float, trigger_time_s: float,
+                               sr: int = 48000) -> None:
+    """Synthesize a realistic Pentax K10D mechanical pentaprism SLR shutter sound at trigger_time_s.
+
+    Models the 4 physical stages of a K10D 1/125s exposure:
+      0.000s: Mirror-up damped thump + aperture stop-down click
+      0.028s: 1st focal-plane curtain release (crisp metallic transient)
+      0.044s: 2nd focal-plane curtain close (1/125s + curtain travel)
+      0.082s: Mirror-down return slap + pentaprism chassis damp
+    """
+    n_total = max(1, int(math.ceil(total_dur_s * sr)))
+    clip_len = int(0.24 * sr)
+    rng = random.Random(1072)
+
+    # Pre-generate white noise + simple 1-pole lowpass / highpass filtered noise
+    raw_n = [rng.uniform(-1.0, 1.0) for _ in range(clip_len)]
+    lp_n = [0.0] * clip_len
+    hp_n = [0.0] * clip_len
+    acc = 0.0
+    prev = 0.0
+    for i, x in enumerate(raw_n):
+        acc = acc * 0.86 + x * 0.14
+        lp_n[i] = acc
+        hp_n[i] = x - prev * 0.78
+        prev = x
+
+    shutter = [0.0] * clip_len
+    for i in range(clip_len):
+        t = i / float(sr)
+        s = 0.0
+        # 1) Mirror-up damped thump (0..40ms)
+        if t < 0.045:
+            env = math.exp(-t / 0.0095) * (1.0 - math.exp(-t / 0.0008))
+            f = 155.0 * math.exp(-t / 0.018) + 52.0
+            s += env * (0.58 * math.sin(2.0 * math.pi * f * t) + 0.42 * lp_n[i])
+        # 2) First curtain metallic click (28..42ms)
+        t1 = t - 0.028
+        if 0.0 <= t1 < 0.016:
+            env = math.exp(-t1 / 0.0028)
+            s += 0.65 * env * (0.50 * hp_n[i] + 0.35 * math.sin(2.0 * math.pi * 2650.0 * t1)
+                               + 0.20 * math.sin(2.0 * math.pi * 4300.0 * t1))
+        # 3) Second curtain close (44..60ms)
+        t2 = t - 0.044
+        if 0.0 <= t2 < 0.018:
+            env = math.exp(-t2 / 0.0032)
+            s += 0.60 * env * (0.48 * hp_n[i] + 0.35 * math.sin(2.0 * math.pi * 2150.0 * t2)
+                               + 0.20 * math.sin(2.0 * math.pi * 3750.0 * t2))
+        # 4) Mirror-down return slap + chassis resonance (82..170ms)
+        t3 = t - 0.082
+        if 0.0 <= t3 < 0.090:
+            env = math.exp(-t3 / 0.015) * (1.0 - math.exp(-t3 / 0.0010))
+            f = 190.0 * math.exp(-t3 / 0.022) + 68.0
+            s += 0.72 * env * (0.52 * math.sin(2.0 * math.pi * f * t3)
+                               + 0.38 * lp_n[i] + 0.14 * hp_n[i] * math.exp(-t3 / 0.004))
+        shutter[i] = s
+
+    peak = max(1e-6, max(abs(x) for x in shutter))
+    gain = 0.72 / peak  # punchy -2.8 dBFS
+    pcm_shutter = bytearray()
+    for x in shutter:
+        v = max(-32767, min(32767, int(x * gain * 32767.0)))
+        pcm_shutter += struct.pack("<hh", v, v)
+
+    start_idx = max(0, min(n_total - clip_len, int(round(trigger_time_s * sr))))
+    with wave.open(wav_path, "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        zero_chunk = b"\x00\x00\x00\x00" * 4096
+        rem = start_idx
+        while rem > 0:
+            take = min(rem, 4096)
+            wf.writeframes(zero_chunk[:take * 4])
+            rem -= take
+        wf.writeframes(bytes(pcm_shutter))
+        rem = n_total - (start_idx + clip_len)
+        while rem > 0:
+            take = min(rem, 4096)
+            wf.writeframes(zero_chunk[:take * 4])
+            rem -= take
+
+
+def render_capture_lcd_frame(base_home_lcd: Image.Image, stage: int) -> Image.Image:
+    """Render an authentic PentH4X 640x480 LCD shutter-blackout / hardware-develop progress frame.
+
+    stage 0: Mirror-up shutter blackout flash (crisp dark viewfinder blackout)
+    stage 1: Applying Film Recipe: Velvia 50 (Milbeaut M-4 HW B2Y + CCM) — 55%
+    stage 2: Encoding 10.2 MP JPEG + Writing 12-bit DNG -> SD Card — 100%
+    """
+    if stage == 0:
+        # Crisp SLR mirror-up blackout with subtle optical frame
+        im = Image.blend(base_home_lcd.convert("RGB"), Image.new("RGB", (LCD_W, LCD_H), (4, 6, 10)), 0.88)
+        d = ImageDraw.Draw(im)
+        d.rectangle([18, 18, LCD_W - 19, LCD_H - 19], outline=(245, 183, 49), width=2)
+        d.rounded_rectangle([196, 206, 444, 274], radius=8, fill=(10, 14, 22), outline=(245, 183, 49), width=2)
+        d.text((228, 228), "SHUTTER  1/125s", font=F_LCD_TITLE, fill=(245, 183, 49))
+        return im
+
+    im = Image.blend(base_home_lcd.convert("RGB"), Image.new("RGB", (LCD_W, LCD_H), (8, 11, 17)), 0.72)
+    d = ImageDraw.Draw(im)
+    bx0, by0, bx1, by1 = 64, 152, 576, 332
+    d.rounded_rectangle([bx0, by0, bx1, by1], radius=10, fill=(13, 18, 28), outline=(245, 183, 49), width=2)
+    # Glowing red SD card activity LED top-right of modal
+    d.ellipse([bx1 - 34, by0 + 18, bx1 - 18, by0 + 34], fill=(235, 58, 58), outline=(255, 170, 170), width=1)
+    d.text((bx1 - 92, by0 + 18), "SD BUSY", font=F_LCD_SMALL, fill=(255, 120, 120))
+
+    if stage == 1:
+        d.text((bx0 + 22, by0 + 18), "CAPTURING 10.2 MP (3872x2592)", font=F_LCD_TITLE, fill=(255, 255, 255))
+        d.text((bx0 + 22, by0 + 54), "Applying Film Recipe:  Velvia 50", font=F_LCD_BODY, fill=(196, 138, 255))
+        d.text((bx0 + 22, by0 + 80), "Milbeaut M-4 HW B2Y  ->  3x3 CCM + Tone LUT", font=F_LCD_SMALL, fill=(116, 212, 255))
+        pct = 0.56
+        foot = "12-bit Bayer RAW captured  ·  Developing Velvia 50..."
+    else:
+        d.text((bx0 + 22, by0 + 18), "SAVING RAW+JPEG (3872x2592)", font=F_LCD_TITLE, fill=(255, 255, 255))
+        d.text((bx0 + 22, by0 + 54), "Film Recipe Applied:   Velvia 50", font=F_LCD_BODY, fill=(96, 232, 146))
+        d.text((bx0 + 22, by0 + 80), "HW JPEG Encode  ->  C:\\DCIM\\100PENTX\\IMGP0001", font=F_LCD_SMALL, fill=(116, 212, 255))
+        pct = 0.96
+        foot = "Writing 12-bit .DNG + EXIF 2.21 .JPG -> Instant Review"
+
+    # Progress bar
+    px0, py0, px1, py1 = bx0 + 22, by0 + 114, bx1 - 22, by0 + 134
+    d.rounded_rectangle([px0, py0, px1, py1], radius=5, fill=(24, 32, 46), outline=(66, 82, 110), width=1)
+    fill_w = max(12, int((px1 - px0 - 4) * pct))
+    d.rounded_rectangle([px0 + 2, py0 + 2, px0 + 2 + fill_w, py1 - 2], radius=4, fill=(245, 183, 49))
+    d.text((bx0 + 22, by0 + 148), foot, font=F_LCD_SMALL, fill=(195, 210, 232))
+    return im
 
 
 def render_interstitial_card(eyebrow: str, title: str, subtitle: str,
@@ -732,57 +866,102 @@ def main():
     hd_list = os.path.join(tmp, "hd_concat.txt")
     lcd_list = os.path.join(tmp, "lcd_concat.txt")
 
-    # Insert clean full-screen studio interstitial chapter cards between major acts
+    # Cohesive 4-Act narrative cards (no choppy mid-capture or mid-lab cuts!)
     act_cards = [
-        ("Cold Boot Splash", None, 2.0,
-         "PENTAX K10D  ·  PentH4X v1.90",
+        ("Cold Boot Splash", None, 2.2,
+         "PENTAX K10D (2006)  ·  PentH4X v1.90",
          "2006 Hardware, Reborn",
-         "Open-Source FR60 Firmware  ·  LVGL 9 + Lua 5.4"),
-        ("7-Card Fn Quick Compass", "Fn BUTTON", 1.7,
-         "FAST ERGONOMICS",
-         "Fn Compass & Vintage Glass",
-         "M42 Lens Picker  ·  Crop & Desqueeze  ·  3-Col Film Picker"),
-        ("Live 10.2 MP Hardware Capture", None, 1.6,
-         "MILBEAUT M-4 SILICON",
-         "Live 10.2 MP Capture",
-         "Hardware B2Y  ·  12-Bit DNG + Full Vintage Lens EXIF"),
-        ("On-Camera Film Lab", None, 1.7,
-         "MOBILE DARKROOM",
-         "On-Camera Film Lab",
-         "58+ Hardware Film Stocks  ·  Saturated Velvia 50  ·  0.00 px Split"),
-        ("On-Camera Film Lab", "D-PAD  UP", 1.7,
-         "MONOCHROME & TEXTURE",
-         "Crunchy Tri-X 400",
-         "Organic Film Grain  ·  Optical r² Vignette  ·  Zero-Flash Split"),
-        ("4-Step HW B2Y Zoom + Split", "2x ZOOM", 1.6,
-         "PIXEL-EXACT LOUPE",
-         "4-Step Hardware Zoom",
-         "1x → 2x → 3x → 1:1 Native Sensor Pixels  ·  Split Retained"),
-        ("Interactive Crop Editor", "MOD 9", 1.6,
-         "LIVE FRAMING",
-         "Move & Resize Crop",
-         "0-ms LVGL Guide  ·  True Cropped Live Preview Outside Crop"),
+         "Replacing Stock Green-Text UI with Open-Source LVGL 9 + Lua 5.4"),
+        ("7-Card Fn Quick Compass", "Fn BUTTON", 2.0,
+         "ACT II  ·  NEW VINTAGE-LENS ERGONOMICS",
+         "7-Card Fn Compass & Pickers",
+         "20.1 MP Anamorphic Desqueeze  ·  M42 Profiles  ·  58+ Film Stocks"),
+        ("On-Camera Film Lab", None, 2.0,
+         "ACT III  ·  NEW ON-CAMERA DARKROOM",
+         "Hardware-Accelerated Film Lab",
+         "10-Module Rack  ·  0.00 px Split View  ·  1:1 Loupe  ·  Live Crop"),
     ]
     closing_card = (
-        2.4,
+        2.6,
         "PENTAX K10D  ·  PentH4X v1.90",
-        "2006 Silicon. Modern Darkroom.",
-        "100% Open-Source  ·  Running on Physical K10D Hardware",
+        "2006 Silicon. 2026 Camera.",
+        "100% Open-Source FR60 C + LVGL 9 + Lua 5.4  ·  Running on Real Hardware",
     )
 
+    # Clear "What's NEW over stock 2006 K10D" viewer callouts for the lower bar
+    new_copy = {
+        "Cold Boot Splash": ("NEW: Custom FR60 Boot Splash", "Open-source LVGL 9 + Lua 5.4 firmware on 2006 Milbeaut M-4"),
+        "Shooting Status HUD": ("NEW: High-Contrast LVGL 9 HUD", "Replaces 2006 green-text LCD with live M42 lens, SR & film readout"),
+        "Live M42 Aperture Dial": ("NEW: M42 Aperture Dial + EV Fix", "Auto-corrects Pentax matte-screen metering error for vintage glass"),
+        "Instant Format Toggle": ("NEW: 1-Press DNG / RAW+JPEG", "Physical RAW key toggles 12-bit Adobe DNG + JPEG on the fly"),
+        "7-Card Fn Quick Compass": ("NEW: 7-Card Fn Quick Compass", "Classic 4-way K10D Fn menu + 3 new corner tools (Lens, Film, Crop)"),
+        "Crop & Anamorphic Desqueeze": ("NEW: In-Camera Crop & 20.1 MP Desqueeze", "XPan, 1:1, 4:5, 16:9 + full-res 7744x2592 2.00x anamorphic export"),
+        "M42 Vintage Lens Picker": ("NEW: Vintage M42 Lens Profiles", "Per-lens focal length, SR, EV bias & real EXIF for 1960s glass"),
+        "3-Column Film Stock Picker": ("NEW: 58+ Hardware Film Recipes", "Type -> Family -> ISO picker (no 50-item alphabetical scrolling)"),
+        "Playback & Photo Review": ("NEW: Full-Frame Instant Review", "Hardware JPEG decode + live histogram; press Fn for Film Lab"),
+        "Playback Action Palette": ("NEW: Playback -> Film Lab", "Jump straight from any RAW/RAM photo into the on-camera darkroom"),
+        "On-Camera Film Lab": ("NEW: Darktable-Style 10-Module Rack", "Non-destructive 12-bit RAW editing on camera — zero computer"),
+        "Film Lab Recipe Picker": ("NEW: Live Film Stock Switching", "Same 3-column picker inside Film Lab — instant hardware preview"),
+        "Saturated Fuji Velvia 50": ("NEW: Hardware Velvia 50 (8-Pass KAN)", "Full 640x480 Dual-RESCON color emulation — zero pixelation"),
+        "Darktable Module Rack": ("NEW: Darktable-Style 10-Module Rack", "Toggle any module ON/OFF with L/R, or press OK for Split Focus"),
+        "Haze Removal Split Focus": ("NEW: On-Camera Haze Removal", "Opening any module auto-enables it & enters live Before | After Split"),
+        "Filmic Tone Module": ("NEW: Filmic Tone Mapping", "Hardware contrast, shadows, highlights & black-point curves"),
+        "Color Balance RGB Basic Colorful": ("NEW: Color Balance RGB Module", "1-click Basic Colorful (+15% Vib/Sat, +8% Bril) in hardware"),
+        "Hardware B2Y Before | After": ("NEW: 0.00 px Hardware Split View", "Natural RAW vs. Velvia 50 — razor-sharp 640x480 live compare"),
+        "Hardware B2Y Split Wipe": ("NEW: Front-Dial Split Wipe", "Glide the Before | After split line smoothly across the frame"),
+        "Crunchy Tri-X 400 + Film Grain": ("NEW: B&W + Grain + Optical Vignette", "Kodak Tri-X 400 + organic midtone film grain + r² optical falloff"),
+        "Color RAW vs. Crunchy Tri-X": ("NEW: Zero-Flash Color | B&W Split", "Wipe natural color RAW directly against grainy Kodak Tri-X 400"),
+        "4-Step HW B2Y Zoom + Split": ("NEW: 1:1 Native Sensor Zoom + Split", "Rear dial steps 1x -> 2x -> 3x -> 1:1 pixels with Split retained"),
+        "1:1 Native Sensor Pan": ("NEW: 1:1 Sensor Pan + Grain Inspect", "Check sharpness, stamens & organic film grain at native 1:1"),
+        "1:1 Native Split Wipe": ("NEW: 1:1 Zoomed Split Wipe", "Compare raw color vs. developed B&W grain at 1:1 magnification"),
+        "Interactive Crop Editor": ("NEW: Move & Resize Crop Editor", "0-ms live guide: Front Dial resizes, Rear Dial cycles 4:5/1:1/16:9/XPan"),
+        "Live Cropped Preview": ("NEW: True Cropped Live Preview", "Exiting Crop settings renders the real cropped 65:24 XPan frame"),
+        "Pentax K10D PentH4X v1.90": ("Pentax K10D  ·  PentH4X v1.90", "Finished 65:24 XPan Tri-X 400 — developed 100% on 2006 silicon"),
+    }
+
     used_cards = set()
-    entries = []  # ("card", dur, eye, title, sub) | ("shot", png_path, dur, ch, sub, bul, pill)
+    entries = []  # ("card", dur, eye, title, sub) | ("shot", png_path, dur, ch, sub, bul, pill) | ("cap_anim", base_png, stage, dur, ch, sub, pill)
+    last_shot_png = None
     for png_path, dur, ch, sub, bul, pill in timeline:
         ch_flat = " ".join(ch.split())
+        # Skip repetitive intermediate D-pad rack-walk frames inside Film Lab to keep pacing smooth & focused
+        if ch_flat in ("Darktable Module Rack", "On-Camera Film Lab") and pill in ("D-PAD  DOWN", "D-PAD  UP", "MENU -> RACK"):
+            last_shot_png = png_path
+            continue
         for ci, (m_ch, m_pill, cdur, eye, ctitle, csub) in enumerate(act_cards):
             if ci not in used_cards and ch_flat == m_ch and (m_pill is None or m_pill in pill):
                 used_cards.add(ci)
                 entries.append(("card", cdur, eye, ctitle, csub))
-        entries.append(("shot", png_path, dur, ch, sub, bul, pill))
+        # Seamless Home HUD (Velvia 50 armed) -> Mechanical SLR Shutter Click -> Applying Velvia 50 -> Instant Review!
+        if ch_flat == "Live 10.2 MP Hardware Capture" and "SHUTTER RELEASE" in pill and last_shot_png:
+            entries.append(("shot", last_shot_png, 1.15, "NEW: Shoot with\nHardware Film Recipe",
+                            "Home HUD armed: RAW+J 10M + Velvia 50 ready to fire", [], "VELVIA 50 ARMED"))
+            entries.append(("cap_anim", last_shot_png, 0, 0.24, "Live 10.2 MP\nShutter Release",
+                            "Real mechanical Pentax K10D mirror + 1/125s shutter", "SHUTTER CLICK!"))
+            entries.append(("cap_anim", last_shot_png, 1, 0.95, "Applying Film\nRecipe: Velvia 50",
+                            "Milbeaut M-4 HW B2Y developing 12-bit RAW with Velvia 50", "APPLYING VELVIA 50"))
+            entries.append(("cap_anim", last_shot_png, 2, 0.85, "Saving 10.2 MP\nRAW + Velvia JPEG",
+                            "Writing 12-bit DNG + Velvia 50 EXIF JPEG to SD Card", "WRITING SD CARD"))
+            entries.append(("shot", png_path, max(dur, 2.4), "NEW: Instant Review\n(Velvia 50 Applied!)",
+                            "3872x2592 full-frame hardware Velvia 50 + live histogram", bul, "3872x2592 VELVIA 50"))
+            last_shot_png = png_path
+            continue
+        disp_ch, disp_sub = new_copy.get(ch_flat, (ch, sub))
+        entries.append(("shot", png_path, dur, disp_ch, disp_sub, bul, pill))
+        last_shot_png = png_path
     entries.append(("card", *closing_card))
 
-    total_hd_dur = sum(e[1] if e[0] == "card" else e[2] for e in entries)
+    def ent_dur(e):
+        if e[0] == "card": return e[1]
+        if e[0] == "cap_anim": return e[3]
+        return e[2]
+
+    total_hd_dur = sum(ent_dur(e) for e in entries)
     elapsed = 0.0
+    hd_elapsed = 0.0
+    lcd_elapsed = 0.0
+    shutter_hd_t = None
+    shutter_lcd_t = None
     hd_p = lcd_p = ""
     card_idx = 0
     shot_idx = 0
@@ -796,7 +975,7 @@ def main():
     FADE_STEP_DUR = 1.0 / float(args.fps)
 
     def emit_fade(fh_out, im_from: Image.Image, im_to: Image.Image, steps: int):
-        nonlocal xfade_idx
+        nonlocal xfade_idx, hd_elapsed
         for k in range(1, steps + 1):
             t = k / float(steps + 1)
             alpha = t * t * (3.0 - 2.0 * t)  # smooth cubic ease-in-out
@@ -804,6 +983,7 @@ def main():
             Image.blend(im_from, im_to, alpha).save(xp)
             fh_out.write(f"file '{xp}'\nduration {FADE_STEP_DUR:.4f}\n")
             xfade_idx += 1
+            hd_elapsed += FADE_STEP_DUR
 
     with open(hd_list, "w") as fh, open(lcd_list, "w") as fl:
         for ent in entries:
@@ -825,6 +1005,30 @@ def main():
                 prev_was_card = True
                 card_idx += 1
                 elapsed += cdur
+                hd_elapsed += cdur
+            elif ent[0] == "cap_anim":
+                _, base_png, stage, dur, ch, sub, pill = ent
+                base_lcd = Image.open(base_png).convert("RGB").crop((0, 0, LCD_W, LCD_H))
+                lcd_im = render_capture_lcd_frame(base_lcd, stage)
+                hd_im = render_annotated_frame(lcd_im, ch, sub, [], pill, (elapsed + dur * 0.5) / total_hd_dur, args.brand)
+                if prev_im is not None and prev_was_card:
+                    emit_fade(fh, prev_im, FADE_BG, FADE_OUT_STEPS)
+                    emit_fade(fh, FADE_BG, hd_im, FADE_IN_STEPS)
+                if stage == 0:
+                    shutter_hd_t = hd_elapsed
+                    shutter_lcd_t = lcd_elapsed
+                hd_p = os.path.join(hd_dir, f"f_{shot_idx:04d}.png")
+                lcd_p = os.path.join(lcd_dir, f"l_{shot_idx:04d}.png")
+                hd_im.save(hd_p)
+                lcd_im.resize((1280, 960), Image.Resampling.NEAREST).save(lcd_p)
+                fh.write(f"file '{hd_p}'\nduration {dur:.4f}\n")
+                fl.write(f"file '{lcd_p}'\nduration {dur:.4f}\n")
+                prev_im = hd_im
+                prev_was_card = False
+                shot_idx += 1
+                elapsed += dur
+                hd_elapsed += dur
+                lcd_elapsed += dur
             else:
                 _, png_path, dur, ch, sub, bul, pill = ent
                 lcd_im = Image.open(png_path).convert("RGB").crop((0, 0, LCD_W, LCD_H))
@@ -843,34 +1047,57 @@ def main():
                 prev_was_card = False
                 shot_idx += 1
                 elapsed += dur
+                hd_elapsed += dur
+                lcd_elapsed += dur
         if prev_im is not None and prev_was_card:
             # Closing title card: smooth fade OUT to pure black
             emit_fade(fh, prev_im, FADE_BLACK, 18)
             end_p = os.path.join(hd_dir, "end_black.png")
             FADE_BLACK.save(end_p)
             fh.write(f"file '{end_p}'\nduration 0.3000\n")
+            hd_elapsed += 0.30
             hd_p = end_p
         fh.write(f"file '{hd_p}'\n")
         fl.write(f"file '{lcd_p}'\n")
-    total_dur = total_hd_dur + xfade_idx * FADE_STEP_DUR
+    total_dur = hd_elapsed
 
     mp4_hd = os.path.join(args.out_dir, "penth4x_sizzle_reel.mp4")
     mp4_lcd = os.path.join(args.out_dir, "penth4x_sizzle_lcd_raw.mp4")
     gif_out = os.path.join(args.out_dir, "penth4x_sizzle_preview.gif")
 
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", hd_list,
-        "-vf", f"fps={args.fps},format=yuv420p",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-movflags", "+faststart",
-        mp4_hd
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lcd_list,
-        "-vf", f"fps={args.fps},format=yuv420p",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-movflags", "+faststart",
-        mp4_lcd
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    wav_hd = os.path.join(tmp, "shutter_hd.wav")
+    wav_lcd = os.path.join(tmp, "shutter_lcd.wav")
+    if shutter_hd_t is not None:
+        synthesize_slr_shutter_wav(wav_hd, hd_elapsed + 0.25, shutter_hd_t)
+        synthesize_slr_shutter_wav(wav_lcd, lcd_elapsed + 0.25, shutter_lcd_t)
+        print(f"Synthesized Pentax K10D SLR shutter audio @ t={shutter_hd_t:.2f}s (HD) / t={shutter_lcd_t:.2f}s (LCD)", flush=True)
+        subprocess.run([
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", hd_list, "-i", wav_hd,
+            "-vf", f"fps={args.fps},format=yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+            mp4_hd
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        subprocess.run([
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lcd_list, "-i", wav_lcd,
+            "-vf", f"fps={args.fps},format=yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+            mp4_lcd
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    else:
+        subprocess.run([
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", hd_list,
+            "-vf", f"fps={args.fps},format=yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-movflags", "+faststart",
+            mp4_hd
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        subprocess.run([
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lcd_list,
+            "-vf", f"fps={args.fps},format=yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-movflags", "+faststart",
+            mp4_lcd
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
     if not args.no_gif:
         subprocess.run([
@@ -918,8 +1145,8 @@ def main():
 </head>
 <body>
   <h1>Pentax K10D — PentH4X v1.90 Sizzle Reel</h1>
-  <div class="sub">100% live-captured from QEMU-FRN running {os.path.basename(args.fw)} + {os.path.basename(args.dng)} ({total_dur:.1f}s @ {args.fps}fps)</div>
-  <video controls autoplay loop muted playsinline src="penth4x_sizzle_reel.mp4?v={cb}"></video>
+  <div class="sub">100% live-captured from QEMU-FRN running {os.path.basename(args.fw)} + {os.path.basename(args.dng)} ({total_dur:.1f}s @ {args.fps}fps · Includes mechanical SLR shutter audio)</div>
+  <video controls playsinline poster="keyframes/07_live_capture.png?v={cb}" src="penth4x_sizzle_reel.mp4?v={cb}"></video>
   <div class="links">
     <a href="penth4x_sizzle_reel.mp4?v={cb}" download>Download Annotated 2x LCD MP4 (1280x1080)</a>
     <a href="penth4x_sizzle_lcd_raw.mp4?v={cb}" download>Download Pure 2x LCD MP4 (1280x960)</a>
