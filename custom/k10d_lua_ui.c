@@ -1592,8 +1592,8 @@ static int ensure_dcim_dirs_and_next_num(void *sd_fs) {
                 nm[13] = '\0';
                 int n = parse_imgp_num(nm);
                 if (n > max_n) max_n = n;
-            } while (seen < 2048U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
-            if (seen >= 2048U) g_sd_dir_truncs++;
+            } while (seen < 8192U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+            if (seen >= 8192U) g_sd_dir_truncs++;
             sdfs_locked_find_close(sd_fs, &ctx);
         }
     }
@@ -2930,7 +2930,9 @@ static int l_cam_jpeg_exif(lua_State *L) {
     return 1;
 }
 
-/* Scan C:\DCIM\100PENTX\*.JPG, C:\*.JPG, and legacy C:\*.BMP on the SD card. */
+/* Scan C:\DCIM\100PENTX\*.JPG, C:\*.JPG, and legacy C:\*.BMP on the SD card.
+ * Slice #77d: Raised cap 64 -> 2048 so cards with >64 shots never hide new captures! */
+#define K10D_DCIM_MAX_FILES 2048
 static int scan_dcim_dir_into_lua(lua_State *L, void *sd_fs, const char *dir, const char *pfx,
                                   int is_root, int idx) {
     static const struct { const char *pat; const char *kind; } dcim_pats[3] = {
@@ -2940,7 +2942,7 @@ static int scan_dcim_dir_into_lua(lua_State *L, void *sd_fs, const char *dir, co
         { "*.JPG", "jpg" }, { "*.BMP", "bmp" }
     };
     int npats = is_root ? 2 : 3;
-    for (int p = 0; p < npats && idx <= 64; p++) {
+    for (int p = 0; p < npats && idx <= K10D_DCIM_MAX_FILES; p++) {
         char dir_b[48], pat_b[12];
         snprintf(dir_b, sizeof(dir_b), "%s", dir);
         snprintf(pat_b, sizeof(pat_b), "%s", is_root ? root_pats[p].pat : dcim_pats[p].pat);
@@ -2968,8 +2970,8 @@ static int scan_dcim_dir_into_lua(lua_State *L, void *sd_fs, const char *dir, co
                 lua_pushstring(L, kind);                             lua_setfield(L, -2, "kind");
                 lua_pushboolean(L, (ctx.info.attr & 0x01U) != 0U);   lua_setfield(L, -2, "protected");
                 lua_rawseti(L, -2, idx++);
-            } while (idx <= 64 && seen < 2048U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
-            if (seen >= 2048U) g_sd_dir_truncs++;
+            } while (idx <= K10D_DCIM_MAX_FILES && seen < 8192U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+            if (seen >= 8192U) g_sd_dir_truncs++;
             sdfs_locked_find_close(sd_fs, &ctx);
         }
     }
@@ -2999,8 +3001,8 @@ static int count_media_in_dir(void *sd_fs, const char *dir, int is_root) {
                 nm[13] = '\0';
                 if (nm[0] == '\0' || nm[0] == '.' || strcmp(nm, "SPLASH.BMP") == 0) continue;
                 cnt++;
-            } while (seen < 2048U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
-            if (seen >= 2048U) g_sd_dir_truncs++;
+            } while (seen < 8192U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+            if (seen >= 8192U) g_sd_dir_truncs++;
             sdfs_locked_find_close(sd_fs, &ctx);
         }
     }
@@ -3101,7 +3103,7 @@ static int l_cam_list_dcim(lua_State *L) {
             snprintf(dir_b, sizeof(dir_b), "C:\\DCIM\\%s", nm);
             snprintf(pfx_b, sizeof(pfx_b), "C:\\DCIM\\%s\\", nm);
             idx = scan_dcim_dir_into_lua(L, sd_fs, dir_b, pfx_b, 0, idx);
-        } while (idx <= 64 && seen < 512U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+        } while (idx <= K10D_DCIM_MAX_FILES && seen < 512U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
         if (seen >= 512U) g_sd_dir_truncs++;
         sdfs_locked_find_close(sd_fs, &ctx);
     }
@@ -3150,8 +3152,8 @@ static int l_cam_list_dir(lua_State *L) {
             lua_pushboolean(L, (ctx.info.attr & 0x10U) != 0U);
             lua_setfield(L, -2, "is_dir");
             lua_rawseti(L, -2, idx++);
-        } while (idx <= 256 && seen < 2048U && sdfs_locked_find_next(sd_fs, &ctx) != 0U);
-        if (seen >= 2048U) g_sd_dir_truncs++;
+        } while (idx <= 2048 && seen < 8192U && sdfs_locked_find_next(sd_fs, &ctx) != 0U);
+        if (seen >= 8192U) g_sd_dir_truncs++;
         sdfs_locked_find_close(sd_fs, &ctx);
     }
     sd_file_info_delete(&ctx.info, 2U);
