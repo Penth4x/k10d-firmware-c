@@ -1,4 +1,9 @@
-# K10D firmware, in C
+# K10D firmware, in C (`custom/lvgl-lua-poc` — PentH4X Frontend)
+
+> **Branch note:** This branch builds the **PentH4X custom DSLR frontend** (LVGL 9.2 + PUC Lua 5.4 +
+> on-camera Film Lab + hardware capture/ISP pipeline) on top of the GNU `k10d-firmware-c` base.
+> See [PentH4X custom frontend](#penth4x-custom-frontend-customlvgl-lua-poc) below to build, emulate,
+> and flash it.
 
 A C reconstruction of the Pentax K10D DSLR firmware (`FWDC162B`, v1.31), recovered by
 decompiling the camera's flash image with Ghidra (Fujitsu FR / FR60Lite, big-endian) and
@@ -139,6 +144,105 @@ Boot it:
 
 ---
 
+## PentH4X custom frontend (`custom/lvgl-lua-poc`)
+
+This branch strips the legacy 2006 C++ GUI (`002..096`, `149`, `198`, `199`), PictBridge/DPS XML
+(`245..250`, `287`), factory calibration jigs, and USB PTP pipe (~3,803 files) while keeping the
+reconstructed REALOS kernel, camera HAL, SD/FAT filesystem, companion CPUCOM link, and Milbeaut M-4
+ISP drivers — freeing ~4.6 MB of NOR flash for a modern **LVGL 9.2.2 + PUC Lua 5.4.7** camera OS.
+
+### What it adds over stock
+
+- **Dual-layer 2.5" DSLR UI (LVGL 9 + Lua 5.4):** high-contrast shooting HUD, 7-card Fn Compass
+  (`U+L` M42 Lens Picker, `U+R` Film Stock Picker, `D+L` Crop & Anamorphic Desqueeze), live
+  histogram, playback review, and interactive move/resize crop overlay.
+- **3-column Film Picker & 55 film stocks:** 51 calibrated MIT `t3mujinpack` film stocks compiled
+  into pure `.rodata` (`custom/k10d_rom_t3mujinpack.inc`, 8-pass Dual-RESCON KAN + B&W filters)
+  plus `.K10` (K10F v3 bytecode) custom recipes loaded from `C:\RECIPES\`.
+- **Darktable-style on-camera Film Lab:** 10-module rack (`Film Recipe`, `Exposure & WB`,
+  `Haze Removal`, `Sharpen & NR`, `Filmic Tone`, `Color Balance RGB` with Vibrance/Saturation/Brilliance
+  & 1-click Basic Colorful, `Split Tone & B&W`, `Grain/Vig/Date`, `Crop & Desqueeze`, `Develop & Save`)
+  with non-destructive ON/OFF module bypass, live zero-flash `BEFORE | AFTER` Split View
+  (Front Dial glides wipe, Rear Dial zooms `1x -> 2x -> 3x -> 1:1`), and hardware `0x400A` 8x8 DCT
+  Proto #2 high-ISO noise reduction.
+- **15.5 MB mastering `q~98` 4:2:2 HW JPEG & 16 MB playback:** unlocks the full Milbeaut M-4
+  `0x40030000` bitstream ceiling via zero-copy 16-byte DMA-aligned in-place EXIF 2.3 APP1 prepending.
+- **Full-resolution horizontal anamorphic desqueeze (up to `7744x2592` / `20.1 MP`):** preserves
+  100% of the 2592 px vertical sensor height using 2-half `C¹` Catmull-Rom luma + linear chroma
+  upscaling (2-pixel center guard), hardware Milbeaut M-4 `DRI` (`0x40030005..06`) encoding per half,
+  324-row MCU interleaving streamed to SD, and an embedded `640 px` EXIF IFD1 preview for instant
+  64 KB fast-path on-camera playback.
+- **M42 manual lens database & optical matte-screen compensation:** per-lens focal length, max
+  aperture, EXIF 2.3 `LensModel` / `LensSpecification` / `MaxApertureValue`, and calibrated EV
+  compensation for fast manual glass on the K10D focusing screen.
+- **USB 2.0 CDC-ACM REPL & Mass Storage:** dedicated REALOS USB task exposing a live Lua 5.4
+  console, lock-free `!info` / `!diag` telemetry, SD file upload/download, and dynamic switch to
+  USB Mass Storage (`!mode msc`) via `custom/k10d_usb_ctl.py`.
+
+### Build the frontend image
+
+Uses the same `FR30_TOOLCHAIN` and `STOCK_BIN` as the stock GNU build above, plus Python 3 and a
+host C compiler (used automatically to build `custom-out/luac_fr30`, a tiny 32-bit big-endian Lua
+5.4 bytecode cross-compiler from `third_party/lua/` + `custom/luac_fr30.c`):
+
+```sh
+export FR30_TOOLCHAIN=$HOME/fr30-toolchain
+export STOCK_BIN=/path/to/FWDC162B.BIN
+python3 custom/build_custom.py
+# -> custom-out/k10d_custom_lvgl_lua.BIN   8,650,752 B flashable FWDC162B.BIN image (Ver. 1.90)
+#    custom-out/k10d_custom_lvgl_lua.map   symbol map
+#    custom-out/firmware_custom.elf        linked ELF
+```
+
+`custom/build_custom.py` compiles the kept core C modules, `custom/*.c`, `third_party/lua/*.c`
+(PUC Lua 5.4.7), and `third_party/lvgl/src/**/*.c` (LVGL 9.2.2), precompiles `custom/lua/*.lua`
+into stripped 32-bit BE bytecode, links with `--gc-sections --relax`, and enforces safety gates
+before emitting the image:
+
+- `0` writable `.data` sections in NOR ROM (`0x10xxxxxx`)
+- Custom `.bss` strictly outside all 7 REALOS pools (`0x80080000..`)
+- Stock boot block (`0x100F0000..0x100FFFFF`) and companion MCU image (`0x800000..0x83FFFF`)
+  preserved byte-for-byte; 32-bit big-endian ROM wordsum stamped to `0x00000000`.
+
+Boot and interact with the frontend in `qemu-system-frn`:
+
+```sh
+FRN_USB_SOCK=/tmp/k10d_usb.sock FRN_SD=/path/to/sd.img FRN_COMPANION=1 FRN_CAP_MODEL=1 \
+  ./qemu-frn/build/qemu-system-frn -M k10d -bios custom-out/k10d_custom_lvgl_lua.BIN
+
+# In another terminal (live Lua REPL, file transfer, diagnostics):
+python3 custom/k10d_usb_ctl.py --sock /tmp/k10d_usb.sock info
+python3 custom/k10d_usb_ctl.py --sock /tmp/k10d_usb.sock repl
+```
+
+### Load and flash on a physical K10D
+
+1. **Prerequisite — unlocked / hardened rescue boot block:** Stock v1.31 refuses unsigned/modified
+   updates until the K10D updater mode-1 / rescue boot block is installed. Always keep a verified
+   recovery SD card before flashing custom firmware.
+2. **Stage `FWDC162B.BIN` on a FAT16/FAT32 SD/SDHC card:**
+   - Either copy `custom-out/k10d_custom_lvgl_lua.BIN` to the card root as `FWDC162B.BIN` (and
+     optionally `.K10` film recipes into `RECIPES/`), **or** if already running PentH4X, push and
+     verify directly over USB CDC-ACM:
+     ```sh
+     python3 custom/k10d_usb_ctl.py --port /dev/ttyACM0 upload custom-out/k10d_custom_lvgl_lua.BIN 'C:\FWDC162B.BIN'
+     python3 custom/k10d_usb_ctl.py --port /dev/ttyACM0 pull 'C:\FWDC162B.BIN' /tmp/verify.BIN
+     sha256sum custom-out/k10d_custom_lvgl_lua.BIN /tmp/verify.BIN   # must match bit-for-bit
+     ```
+3. **Flash via `MENU + Power`:** With a charged battery, hold **`MENU`** while turning power
+   **ON** → `PROGRAM UPDATE` → **`UP`** (`YES`) → **`OK`** → wait for `COMPLETE` (~15 s) → power
+   **OFF** and remove `FWDC162B.BIN` (or plain power ON, which ignores `FWDC162B.BIN`).
+
+### Third-party components
+
+| path | upstream | license |
+|------|----------|---------|
+| `third_party/lua/` | PUC Lua 5.4.7 (`Lua.org, PUC-Rio`) | MIT (see notice in `third_party/lua/lua.h`) |
+| `third_party/lvgl/` | LVGL 9.2.2 (`lvgl/lvgl`) | MIT |
+| `custom/k10d_rom_t3mujinpack.inc` | Calibrated film tables derived from `t3mujinpack` | MIT |
+
+---
+
 ## Diff against the original (`codiff`)
 
 `scripts/codiff.sh` is the core verification loop. It **co-runs** the original (the oracle) and
@@ -207,6 +311,8 @@ edit cpu/src/<module>/<fn>.c
 | `scripts/dump_image_tables.py` | extract the capture tone curves / colour matrices from your `FWDC162B.BIN` |
 | `docs/firmware-notes.md` | analysis notes: updater + boot block, MODSET / debug menu, switch record, release handshake, image pipeline, `0xC0000` AF assist |
 | `companion/` | companion-CPU firmware source (build WIP) |
+| `custom/` | PentH4X frontend C runtime (LVGL/Lua bridge, HW capture/JPEG/DRI desqueeze, Film Lab ISP, USB CDC/MSC), `custom/lua/*.lua`, `build_custom.py`, and `k10d_usb_ctl.py` |
+| `third_party/` | vendored PUC Lua 5.4.7 (`lua/`) and LVGL 9.2.2 (`lvgl/`) |
 
 ## Firmware is not included
 
@@ -215,7 +321,8 @@ Derived analysis only; the original firmware binary is not distributed here. You
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Vendored components under `third_party/` (PUC Lua 5.4.7, LVGL 9.2.2)
+and calibrated `t3mujinpack` film tables retain their own respective licenses.
 
 ## Companion repos
 
