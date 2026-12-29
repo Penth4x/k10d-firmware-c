@@ -2880,7 +2880,8 @@ static int16_t  g_preview_loupe_px;
 static int16_t  g_preview_loupe_py;
 
 void k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y) {
-    g_preview_loupe_en = enable ? 1U : 0U;
+    /* Multi-step hardware B2Y zoom: 0=1x full, 1=2x, 2=3x, 3=6x (1:1 native pixels) */
+    g_preview_loupe_en = (uint8_t)clamp_i32(enable, 0, 3);
     g_preview_loupe_px = (int16_t)clamp_i32(pan_x, -100, 100);
     g_preview_loupe_py = (int16_t)clamp_i32(pan_y, -100, 100);
 }
@@ -2900,15 +2901,15 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
             h1 = (h1 ^ (v + k)) * 0x85ebca6bU;
         }
     }
-    uint8_t lflag = loupe ? 1U : 0U;
+    uint8_t lflag = (uint8_t)clamp_i32(loupe, 0, 3);
     int16_t px = (int16_t)clamp_i32(pan_x, -100, 100);
     int16_t py = (int16_t)clamp_i32(pan_y, -100, 100);
     if (g_thumb_valid && g_thumb_sig_lo == h0 && g_thumb_sig_hi == h1 &&
-        g_thumb_is_loupe == lflag && (!lflag || (g_thumb_pan_x == px && g_thumb_pan_y == py))) {
+        g_thumb_is_loupe == lflag && (lflag == 0U || (g_thumb_pan_x == px && g_thumb_pan_y == py))) {
         return dst;
     }
 
-    if (lflag) {
+    if (lflag >= 3U) {
         /* Exact 1:1 native sensor crop (672x496 packed-12-bit BE, even RGGB phase, <1.5 ms memcpy!) */
         uint32_t max_x0 = 3872U - 640U;
         uint32_t max_y0 = 2592U - 480U;
@@ -2923,13 +2924,21 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
                    MINI_RAW_STRIDE);
         }
     } else {
-        /* 1-time 6x Bayer-quad decimation preserving exact RGGB phase into 672x496 packed-12-bit BE!
-         * Inner active 640x480 sits at x=[16..655], y=[8..487] with 16px H / 8px V clamped guard borders. */
+        /* Bayer-quad decimation preserving exact RGGB phase into 672x496 packed-12-bit BE:
+         *   lflag=0 (1x): full 3872x2592
+         *   lflag=1 (2x): 1936x1296 window panned by (px, py)
+         *   lflag=2 (3x): 1280x960  window panned by (px, py) */
+        uint32_t win_w = (lflag == 1U) ? 1936U : ((lflag == 2U) ? 1280U : 3872U);
+        uint32_t win_h = (lflag == 1U) ? 1296U : ((lflag == 2U) ?  960U : 2592U);
+        uint32_t base_x = (lflag == 0U) ? 16U : ((16U + (uint32_t)((px + 100) * (int32_t)(3872U - win_w)) / 200U) & ~1U);
+        uint32_t base_y = (lflag == 0U) ? 16U : ((16U + (uint32_t)((py + 100) * (int32_t)(2592U - win_h)) / 200U) & ~1U);
+        uint32_t span_qx = win_w >> 1;
+        uint32_t span_qy = win_h >> 1;
         uint16_t sx_q[336];
         for (uint32_t qx = 0U; qx < 336U; qx++) {
             int32_t ax = (int32_t)qx - 8;
             if (ax < 0) ax = 0; else if (ax >= 320) ax = 319;
-            sx_q[qx] = (uint16_t)((16U + ((uint32_t)ax * 1936U) / 320U * 2U) & ~1U);
+            sx_q[qx] = (uint16_t)((base_x + ((uint32_t)ax * span_qx) / 320U * 2U) & ~1U);
         }
         for (uint32_t qy = 0U; qy < 248U; qy++) {
             if ((qy & 63U) == 63U && k10d_rtos_dispatch_legal()) {
@@ -2937,7 +2946,7 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
             }
             int32_t ay = (int32_t)qy - 4;
             if (ay < 0) ay = 0; else if (ay >= 240) ay = 239;
-            uint32_t sy = (16U + ((uint32_t)ay * 1296U) / 240U * 2U) & ~1U;
+            uint32_t sy = (base_y + ((uint32_t)ay * span_qy) / 240U * 2U) & ~1U;
             const uint8_t *sr0 = raw + (size_t)sy * K10D_RAW_STRIDE;
             const uint8_t *sr1 = sr0 + K10D_RAW_STRIDE;
             uint8_t *dr0 = dst + (size_t)(qy * 2U) * MINI_RAW_STRIDE;

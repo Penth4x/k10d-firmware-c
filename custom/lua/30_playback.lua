@@ -927,6 +927,8 @@ local rdev = {
   row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1,
   ev = 0, contrast = 0, shadows = 0, highlights = 0, black_pt = 0,
   vibrance = 0, clarity = 0, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1, bw_i = 1,
+  crop_scale = 100, crop_cx = 0, crop_cy = 0, crop_edit = false,
+  zoom = 0, pan_x = 0, pan_y = 0,
   preview_only = false, raw_loaded = false, src_is_ram = false,
   src_name = '', src_path = '', src_meta = nil, scene = nil, hist = nil, msg = '',
   split_presets = {
@@ -1001,10 +1003,39 @@ function rdev.opts()
   }
 end
 
+function rdev.crop_rect()
+  local ap = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
+  local sc = math.max(30, math.min(100, rdev.crop_scale or 100))
+  local cw = ((ap.w * sc) // 100) & ~15
+  local ch = ((ap.h * sc) // 100) & ~15
+  if cw < 640 then cw = 640 end
+  if ch < 240 then ch = 240 end
+  if cw > 3872 then cw = 3872 end
+  if ch > 2592 then ch = 2592 end
+  local max_x = 3872 - cw
+  local max_y = 2592 - ch
+  local cx = math.max(-100, math.min(100, rdev.crop_cx or 0))
+  local cy = math.max(-100, math.min(100, rdev.crop_cy or 0))
+  local x0 = (((cx + 100) * max_x) // 200) & ~1
+  local y0 = ((cy + 100) * max_y) // 200
+  local sx = (x0 * 640) // 3872
+  local sy = (y0 * 480) // 2592
+  local sw = math.max(32, (cw * 640) // 3872)
+  local sh = math.max(24, (ch * 480) // 2592)
+  if sx + sw > 640 then sw = 640 - sx end
+  if sy + sh > 480 then sh = 480 - sy end
+  return x0, y0, cw, ch, sx, sy, sw, sh
+end
+
+function rdev.has_crop()
+  return ((rdev.aspect_i or 1) > 1) or ((rdev.crop_scale or 100) < 100)
+end
+
 function rdev.preview()
   if not rdev.raw_loaded then return end
+  local z = rdev.zoom or (rdev.loupe and 3 or 0)
   if cam.lab_set_preview_loupe then
-    cam.lab_set_preview_loupe(rdev.loupe == true, 0, 0)
+    cam.lab_set_preview_loupe(z, rdev.pan_x or 0, rdev.pan_y or 0)
   end
   local rr = recipes[rdev.rec_i] or recipes[1]
   if rr.k10_path and recipes.ensure_k10(rr.k10_path) and cam.k10f_preview_raw then
@@ -1033,13 +1064,11 @@ function rdev.preview()
   if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_layer_a then
     cam.k10f_apply_fx_layer_a(g_amt, v_amt, d_ymd)
   end
-  if rdev.split_cmp and not rdev.loupe and cam.lab_split_before then
+  if rdev.split_cmp and z == 0 and cam.lab_split_before then
     cam.lab_split_before(320)
   end
-  if not rdev.loupe then
-    if (rdev.aspect_i or 1) > 1 and cam.lab_aspect_mask then
-      cam.lab_aspect_mask(rdev.aspect_i - 1)
-    elseif (rdev.desq_i or 1) > 1 and cam.lab_desqueeze_layer_a then
+  if z == 0 then
+    if (not rdev.has_crop()) and (rdev.desq_i or 1) > 1 and cam.lab_desqueeze_layer_a then
       cam.lab_desqueeze_layer_a(rdev.desq_i - 1)
     end
   end
@@ -1089,9 +1118,9 @@ function rdev.develop_to_cap_buffers()
   if not ok then return false, 0, 0, 'B2Y ERR: ' .. tostring(err) end
   if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
 
-  local ap = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
-  if (rdev.aspect_i or 1) > 1 and cam.prime_crop then
-    local cok, cw, ch, cerr = cam.prime_crop(ap.w, ap.h)
+  if rdev.has_crop() and cam.prime_crop then
+    local cx0, cy0, ccw, cch = rdev.crop_rect()
+    local cok, cw, ch, cerr = cam.prime_crop(ccw, cch, cx0, cy0)
     if not cok then return false, 0, 0, 'Crop ERR: ' .. tostring(cerr) end
     out_w, out_h = cw, ch
   end
@@ -1109,7 +1138,7 @@ function rdev.develop_to_cap_buffers()
   if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_capture then
     cam.k10f_apply_fx_capture(g_amt, v_amt, d_ymd)
   end
-  if desq_idx > 0 and (rdev.aspect_i or 1) == 1 then
+  if desq_idx > 0 and (not rdev.has_crop()) then
     ok, _, err = cam.prime_desqueeze(desq_idx)
     if not ok then return false, 0, 0, 'Desq ERR: ' .. tostring(err) end
   end
@@ -1150,9 +1179,19 @@ function rdev.reset()
   rdev.date_on    = false
   rdev.dct_i      = 1
   rdev.bw_i       = 1
+  rdev.aspect_i   = 1
+  rdev.desq_i     = 1
+  rdev.crop_scale = 100
+  rdev.crop_cx    = 0
+  rdev.crop_cy    = 0
+  rdev.crop_edit  = false
+  rdev.zoom       = 0
+  rdev.loupe      = false
+  rdev.pan_x      = 0
+  rdev.pan_y      = 0
   rdev.gen        = (rdev.gen or 0) + 1
-  rdev.full_dirty = 10
-  rdev.msg = 'Reset to Stock Natural As-Shot (0/0/0)'
+  rdev.full_dirty = 0
+  rdev.msg = 'Reset to Stock Natural 3:2 Full (0/0/0)'
   rdev.preview()
 end
 
@@ -1170,7 +1209,7 @@ function rdev.auto()
     rdev.clarity    = 0
     rdev.split_i    = 1
     rdev.gen        = (rdev.gen or 0) + 1
-    rdev.full_dirty = 10
+    rdev.full_dirty = 0
     rdev.msg = string.format('Auto Filmic: EV %+.1f, Con %+d, Sh %+d, Hi %+d, Vib %+d',
       rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance)
     rdev.preview()
@@ -1180,20 +1219,27 @@ end
 function rdev.open(entry)
   local e = entry or find_active_raw_entry()
   rdev.row = 1
-  rdev.desq_i = lab.desq_i or 1
+  rdev.desq_i = 1
   rdev.rec_i = recipe_idx or 1
   rdev.grain_i = 1
   rdev.vig_i = 1
   rdev.date_on = false
   rdev.dct_i = 1
-  rdev.aspect_i = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
+  rdev.aspect_i = 1
+  rdev.crop_scale = 100
+  rdev.crop_cx = 0
+  rdev.crop_cy = 0
+  rdev.crop_edit = false
+  rdev.zoom = 0
+  rdev.pan_x = 0
+  rdev.pan_y = 0
   rdev.bw_i = 1
   rdev.preview_only = false
   rdev.split_cmp = false
   rdev.loupe = false
   rdev.gen = (rdev.gen or 0) + 1
   rdev.full_ready_gen = 0
-  rdev.full_dirty = 10
+  rdev.full_dirty = 0
   rdev.raw_loaded = false
   rdev.src_is_ram = false
   rdev.msg = ''
@@ -1539,25 +1585,66 @@ function rdev.batch.run()
   return ok_cnt > 0
 end
 
+local function draw_crop_overlay(sx, sy, sw, sh, show_thirds)
+  -- 4 frosted edge masks around the crop frame (0-ms LVGL overlay, never re-runs B2Y!)
+  if sy > 0 then ui.box(0, 0, 640, sy, T.frost, T.frost, 0, 0) end
+  if sy + sh < 480 then ui.box(0, sy + sh, 640, 480 - (sy + sh), T.frost, T.frost, 0, 0) end
+  if sx > 0 then ui.box(0, sy, sx, sh, T.frost, T.frost, 0, 0) end
+  if sx + sw < 640 then ui.box(sx + sw, sy, 640 - (sx + sw), sh, T.frost, T.frost, 0, 0) end
+  -- Bright gold crop frame border (hollow: transparent bg with 2px border)
+  ui.box(sx, sy, sw, sh, T.key_trans, T.value, 0, 2)
+  if show_thirds and sw >= 60 and sh >= 45 then
+    local x1, x2 = sx + (sw // 3), sx + ((sw * 2) // 3)
+    local y1, y2 = sy + (sh // 3), sy + ((sh * 2) // 3)
+    ui.box(x1, sy + 2, 1, sh - 4, T.border_hi, T.border_hi, 0, 0)
+    ui.box(x2, sy + 2, 1, sh - 4, T.border_hi, T.border_hi, 0, 0)
+    ui.box(sx + 2, y1, sw - 4, 1, T.border_hi, T.border_hi, 0, 0)
+    ui.box(sx + 2, y2, sw - 4, 1, T.border_hi, T.border_hi, 0, 0)
+  end
+end
+
 local function draw_raw_dev()
   local ap_cur = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
   local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
-  local ap_tag = ((rdev.aspect_i or 1) > 1) and (' [' .. ap_cur.name .. ']')
+  local z = rdev.zoom or 0
+  local z_tags = { '', ' [2x]', ' [3x]', ' [1:1]' }
+  local cx0, cy0, ccw, cch, sx, sy, sw, sh = rdev.crop_rect()
+  local ap_tag = rdev.has_crop() and string.format(' [%s %d%%]', ap_cur.name, rdev.crop_scale or 100)
     or ((desq_idx > 0) and (' [' .. (lab_desq[rdev.desq_i] or '') .. ']') or '')
   local src_tag = (rdev.src_is_ram and ('[RAM] ' .. rdev.src_name) or rdev.src_name) .. ap_tag
-  if rdev.preview_only and rdev.raw_loaded then
-    -- Clean fullscreen live Layer A preview with compact HUD + histogram
+
+  if rdev.crop_edit and rdev.raw_loaded then
     ui.clear()
     ui.set_bg(T.key_trans)
+    draw_crop_overlay(sx, sy, sw, sh, true)
+    ui.box(0, 0, 640, 40, T.frost, T.value, 0, 1)
+    local chdr = rdev.has_crop()
+      and string.format('CROP FRAME: %s (%d%%)  %dx%d  @ %d,%d',
+            ap_cur.name, rdev.crop_scale or 100, ccw, cch, cx0, cy0)
+      or  'CROP: 3:2 Full (100%) - Turn Front:Shrink | Rear:Aspect'
+    ui.label(chdr, 14, 11, T.value, 16)
+    ui.box(0, 442, 640, 38, T.frost, T.border, 0, 1)
+    ui.label('D-Pad:Move | Front:Resize | Rear:Aspect | G:Reset | OK:Done', 14, 452, T.white, 14)
+    ui.render()
+    return
+  end
+
+  local hide_deck = (rdev.preview_only or z > 0) and rdev.raw_loaded
+  if hide_deck and not rdev.force_deck then
+    -- Clean fullscreen live Layer A preview / Rear-Dial Zoom view
+    ui.clear()
+    ui.set_bg(T.key_trans)
+    if z == 0 and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
     ui.box(0, 0, 640, 42, T.frost, T.pro, 0, 1)
-    if rdev.split_cmp then
+    if rdev.split_cmp and z == 0 then
       ui.label('BEFORE: RAW', 14, 11, T.info, 16)
       ui.label('AFTER: ' .. string.sub((recipes[rdev.rec_i] or recipes[1]).name, 1, 20), 336, 11, T.value, 16)
     else
-      ui.label('FILM LAB PREVIEW', 14, 11, T.pro, 16)
-      ui.label(src_tag, 330, 11, T.value, 16)
+      ui.label('FILM LAB' .. (z_tags[z + 1] or ''), 14, 11, z > 0 and T.value or T.pro, 16)
+      local rlbl = (z > 0) and string.format('Pan %+d,%+d | %s', rdev.pan_x or 0, rdev.pan_y or 0, rdev.src_name) or src_tag
+      ui.label(rlbl, 220, 11, T.value, 16)
     end
-    if rdev.hist then
+    if rdev.hist and z == 0 then
       ui.box(464, 354, 164, 60, T.frost, T.pro, 0, 1)
       ui.label('LIVE HIST', 470, 358, T.value, 14)
       for i = 1, 16 do
@@ -1569,7 +1656,10 @@ local function draw_raw_dev()
     ui.label(string.format('EV %+.1f | Con %+d | Sh %+d | Hi %+d | Vib %+d | %s',
       rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance,
       (recipes[rdev.rec_i] or recipes[1]).name), 14, 434, T.white, 14)
-    ui.label('INFO:Sliders | RAW:Split | G:Auto | OK:Export | MENU:Exit', 14, 456, T.muted, 14)
+    local ftr = (z > 0)
+      and 'Rear:Zoom | D-Pad:Pan | Front:Adj Slider | INFO:Sliders | G:Center'
+      or  'Rear:Zoom | INFO:Sliders | RAW:Split | G:Auto | OK:Export | MENU:Exit'
+    ui.label(ftr, 14, 456, T.muted, 14)
     ui.render()
     return
   end
@@ -1577,10 +1667,11 @@ local function draw_raw_dev()
   -- Split Live Preview + Compact Translucent Film Lab Control Deck!
   ui.clear()
   ui.set_bg(rdev.raw_loaded and T.key_trans or T.bg)
+  if z == 0 and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
   ui.box(0, 0, 640, 44, T.frost, T.pro, 0, 1)
-  local fl_hdr = rdev.loupe and 'FILM LAB [1:1]' or ((rdev.full_ready_gen and rdev.full_ready_gen == (rdev.gen or 0)) and 'FILM LAB [HD]' or 'FILM LAB')
-  ui.label(fl_hdr, 14, 12, rdev.loupe and T.pro or T.white, 18)
-  ui.label(src_tag, 240, 13, rdev.src_is_ram and T.info or T.value, 16)
+  local fl_hdr = 'FILM LAB' .. (z_tags[z + 1] or '')
+  ui.label(fl_hdr, 14, 12, z > 0 and T.value or T.white, 18)
+  ui.label(src_tag, 220, 13, rdev.src_is_ram and T.info or T.value, 16)
 
   -- Compact live histogram badge (top-right over live Layer A preview)
   if rdev.hist then
@@ -1601,6 +1692,9 @@ local function draw_raw_dev()
   }
   local q_names = { '*** Best', '** Better', '* Good' }
   local sp = rdev.split_presets[rdev.split_i] or rdev.split_presets[1]
+  local crop_lbl = rdev.has_crop()
+    and string.format('%s %d%% [OK:Move/Size]', ap_cur.name, rdev.crop_scale or 100)
+    or  '3:2 Full [OK:Move/Size]'
   local rows = {
     { lbl = 'Film Recipe',     val = (recipes[rdev.rec_i] or recipes[1]).name },
     { lbl = 'Exposure EV',     val = string.format('%+.1f EV', rdev.ev / 10.0) },
@@ -1616,7 +1710,8 @@ local function draw_raw_dev()
     { lbl = 'Radial Vignette', val = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[1] },
     { lbl = '90s Quartz Date', val = rdev.date_on and "ON ('YY MM DD)" or 'Off' },
     { lbl = 'Proto #2 NR',     val = rdev.dct_names[rdev.dct_i] or 'Off' },
-    { lbl = 'Export Size',     val = ((rdev.aspect_i or 1) > 1) and string.format('%dx%d %s', (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).w, (rdev.aspect_presets[rdev.aspect_i] or rdev.aspect_presets[1]).h, q_names[rdev.q_i] or '***') or ((sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***')) },
+    { lbl = 'Crop & Aspect',   val = crop_lbl },
+    { lbl = 'Export Size',     val = rdev.has_crop() and string.format('%dx%d %s', ccw, cch, q_names[rdev.q_i] or '***') or ((sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***')) },
     { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
     { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
     { lbl = 'B&W Lens Filter', val = (rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]).name },
@@ -1636,17 +1731,17 @@ local function draw_raw_dev()
     local r = rows[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
-    local is_act = (idx == 16 or idx == 17 or idx == 20)
+    local is_act = (idx == 17 or idx == 18 or idx == 21)
     ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
     ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
     local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val
-    ui.label(vtxt, 300, y + 7, sel and T.white or (is_act and T.ok or T.value), 16)
+    ui.label(vtxt, 285, y + 7, sel and T.white or (is_act and T.ok or T.value), 16)
   end
   if rdev.msg ~= '' then
     ui.label(string.sub(rdev.msg, 1, 68), 22, 392, T.ok, 16)
   else
-    ui.label('Live 640x480 preview above | OK: Save 10MP JPEG for OTG', 22, 392, T.info, 16)
+    ui.label('Rear Dial:Zoom | Front/LR:Adj | OK on Crop:Move/Resize', 22, 392, T.info, 16)
   end
-  chrome.footer('U/D:Row | L/R:Adj | G:Auto | AE-L:Reset | RAW:Split | OK:Exp')
+  chrome.footer('U/D:Row | L/R,Front:Adj | Rear:Zoom | AE-L:Reset | OK:Save')
   ui.render()
 end

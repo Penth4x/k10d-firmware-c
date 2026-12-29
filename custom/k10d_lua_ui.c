@@ -2351,10 +2351,10 @@ static int l_cam_lab_prepare_high_iso(lua_State *L) {
 }
 
 static int l_cam_lab_set_preview_loupe(lua_State *L) {
-    int en = lua_toboolean(L, 1) ? 1 : 0;
+    int z = lua_isinteger(L, 1) ? (int)lua_tointeger(L, 1) : (lua_toboolean(L, 1) ? 3 : 0);
     int px = (int)luaL_optinteger(L, 2, 0);
     int py = (int)luaL_optinteger(L, 3, 0);
-    k10d_lab_set_preview_loupe(en, px, py);
+    k10d_lab_set_preview_loupe(z, px, py);
     return 0;
 }
 
@@ -2660,9 +2660,11 @@ static int l_cam_lab_desqueeze_layer_a(lua_State *L) {
 static int l_cam_prime_crop(lua_State *L) {
     uint16_t cw = (uint16_t)luaL_checkinteger(L, 1);
     uint16_t ch = (uint16_t)luaL_checkinteger(L, 2);
+    int32_t x0 = (int32_t)luaL_optinteger(L, 3, -1);
+    int32_t y0 = (int32_t)luaL_optinteger(L, 4, -1);
     uint16_t ow = 0U, oh = 0U;
     const char *err = NULL;
-    int ok = k10d_prime_stage_crop(cw, ch, &ow, &oh, &err);
+    int ok = k10d_prime_stage_crop_ex(cw, ch, x0, y0, &ow, &oh, &err);
     lua_pushboolean(L, ok ? 1 : 0);
     lua_pushinteger(L, ow);
     lua_pushinteger(L, oh);

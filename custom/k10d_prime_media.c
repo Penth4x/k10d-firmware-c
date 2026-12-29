@@ -1929,8 +1929,9 @@ int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
 
 /* Slice #29: In-place centered aspect-ratio crop of planar 4:2:2 YCbCr capture buffers
  * (zero extra RAM! Forward memmove is strictly safe since dst_off <= src_off for all rows). */
-int k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
-                          uint16_t *w_out, uint16_t *h_out, const char **err_out) {
+int k10d_prime_stage_crop_ex(uint16_t crop_w, uint16_t crop_h,
+                             int32_t x_off, int32_t y_off,
+                             uint16_t *w_out, uint16_t *h_out, const char **err_out) {
     if (!k10d_prime_ensure_buffers()) {
         if (err_out) *err_out = "Pool 1 media buffer alloc failed";
         return 0;
@@ -1948,8 +1949,13 @@ int k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
         if (h_out) *h_out = cur_h;
         return 1;
     }
-    uint32_t x0  = ((uint32_t)(cur_w - cw) >> 1) & ~1U; /* even for 4:2:2 chroma alignment */
-    uint32_t y0  = ((uint32_t)(cur_h - ch) >> 1);
+    uint32_t max_x0 = (uint32_t)(cur_w - cw);
+    uint32_t max_y0 = (uint32_t)(cur_h - ch);
+    uint32_t x0 = (x_off < 0) ? (max_x0 >> 1) : (uint32_t)x_off;
+    uint32_t y0 = (y_off < 0) ? (max_y0 >> 1) : (uint32_t)y_off;
+    if (x0 > max_x0) x0 = max_x0;
+    if (y0 > max_y0) y0 = max_y0;
+    x0 &= ~1U; /* even for 4:2:2 chroma alignment */
     uint32_t cx0 = x0 >> 1;
     uint32_t scw = cur_w >> 1;
     uint32_t dcw = cw >> 1;
@@ -1966,6 +1972,11 @@ int k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
     if (w_out) *w_out = cw;
     if (h_out) *h_out = ch;
     return 1;
+}
+
+int k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
+                          uint16_t *w_out, uint16_t *h_out, const char **err_out) {
+    return k10d_prime_stage_crop_ex(crop_w, crop_h, -1, -1, w_out, h_out, err_out);
 }
 
 /* ---- Slice #30/#33: Shared 3x5 Bitmap Typography & 1920x1440 Print Compositors ---- */

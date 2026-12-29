@@ -88,20 +88,13 @@ function on_tick()
     return
   end
 
-  -- Slice #62: Snappy ~10ms 640x480 single-strip HW B2Y drag + quiescent offscreen full-res HW settle!
+  -- Slice #77: Snappy ~10ms 640x480 single-strip HW B2Y drag (no heavy background 10.2MP
+  -- settle_full stalling menu navigation; full 10.2MP runs only on explicit OK: Develop & Save!).
   if screen == 'raw_dev' and rdev.prev_dirty and rdev.prev_dirty > 0 then
     rdev.prev_dirty = rdev.prev_dirty - 1
     if rdev.prev_dirty == 0 then
       rdev.preview()
       on_draw()
-      return
-    end
-  elseif screen == 'raw_dev' and rdev.full_dirty and rdev.full_dirty > 0 then
-    rdev.full_dirty = rdev.full_dirty - 1
-    if rdev.full_dirty == 0 then
-      if rdev.settle_full and rdev.settle_full() then
-        on_draw()
-      end
       return
     end
   end
@@ -322,7 +315,10 @@ function on_input(ev)
   -- In Playback (where PRV is unused on stock K10D), run the configured Playback PRV shortcut!
   if ev.prv then
     if screen == 'raw_dev' then
-      rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = not rdev.loupe
+      rdev.prev_dirty = 0; rdev.full_dirty = 0
+      rdev.zoom = ((rdev.zoom or 0) > 0) and 0 or 3
+      rdev.loupe = (rdev.zoom > 0)
+      if rdev.zoom == 0 then rdev.pan_x = 0; rdev.pan_y = 0; rdev.force_deck = false end
       rdev.preview(); on_draw(); return
     end
     if screen == 'photo' then
@@ -1071,17 +1067,109 @@ function on_input(ev)
     return
   end
   if screen == 'raw_dev' then
-    if ev.menu then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = false; if cam.lab_set_preview_loupe then cam.lab_set_preview_loupe(false, 0, 0) end; apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return end
-    if ev.info then rdev.preview_only = not rdev.preview_only; on_draw(); return end
-    if ev.prv  then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = not rdev.loupe; rdev.preview(); on_draw(); return end
-    if ev.raw  then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
-    if ev.green then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 10; rdev.auto(); on_draw(); return end
-    if ev.ael   then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.full_dirty = 10; rdev.reset(); on_draw(); return end
-    local max_r = rdev.src_is_ram and 20 or 19
+    -- Interactive Move / Resize Crop Frame sub-mode (0-ms pure LVGL overlay, zero B2Y lag!)
+    if rdev.crop_edit then
+      if ev.ok or ev.menu then
+        rdev.crop_edit = false
+        rdev.gen = (rdev.gen or 0) + 1
+        rdev.full_ready_gen = 0
+        rdev.msg = rdev.has_crop() and 'Crop frame set (OK on Save to export)' or 'Full 3:2 frame'
+        on_draw(); return
+      end
+      if ev.green then
+        rdev.aspect_i = 1; rdev.crop_scale = 100; rdev.crop_cx = 0; rdev.crop_cy = 0
+        rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0
+        on_draw(); return
+      end
+      if ev.left  then rdev.crop_cx = math.max(-100, (rdev.crop_cx or 0) - 10); rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; on_draw(); return end
+      if ev.right then rdev.crop_cx = math.min( 100, (rdev.crop_cx or 0) + 10); rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; on_draw(); return end
+      if ev.up    then rdev.crop_cy = math.max(-100, (rdev.crop_cy or 0) - 10); rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; on_draw(); return end
+      if ev.down  then rdev.crop_cy = math.min( 100, (rdev.crop_cy or 0) + 10); rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; on_draw(); return end
+      if ev.front_dial and ev.front_dial ~= 0 then
+        local d = (ev.front_dial < 0) and -5 or 5
+        local was_desq = (rdev.desq_i or 1) > 1
+        rdev.crop_scale = math.max(30, math.min(100, (rdev.crop_scale or 100) + d))
+        if rdev.crop_scale < 100 then rdev.desq_i = 1 end
+        rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0
+        if was_desq and rdev.desq_i == 1 then rdev.preview() end
+        on_draw(); return
+      end
+      if ev.rear_dial and ev.rear_dial ~= 0 then
+        local d = (ev.rear_dial < 0) and -1 or 1
+        local was_desq = (rdev.desq_i or 1) > 1
+        rdev.aspect_i = ((rdev.aspect_i - 1 + d) % #rdev.aspect_presets) + 1
+        if rdev.aspect_i > 1 then rdev.desq_i = 1 end
+        rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0
+        if was_desq and rdev.desq_i == 1 then rdev.preview() end
+        on_draw(); return
+      end
+      return
+    end
+
+    -- Rear E-Dial = Multi-step HW Zoom (1x -> 2x -> 3x -> 1:1 native pixels)!
+    if ev.rear_dial and ev.rear_dial ~= 0 then
+      local d = (ev.rear_dial < 0) and -1 or 1
+      local nz = math.max(0, math.min(3, (rdev.zoom or 0) + d))
+      if nz ~= (rdev.zoom or 0) then
+        rdev.zoom = nz
+        rdev.loupe = (nz > 0)
+        if nz == 0 then rdev.pan_x = 0; rdev.pan_y = 0; rdev.force_deck = false end
+        rdev.prev_dirty = 0; rdev.full_dirty = 0
+        rdev.preview()
+        on_draw()
+      end
+      return
+    end
+
+    if ev.menu then
+      if (rdev.zoom or 0) > 0 then
+        rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0; rdev.force_deck = false
+        rdev.preview(); on_draw(); return
+      end
+      rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = false; rdev.zoom = 0
+      if cam.lab_set_preview_loupe then cam.lab_set_preview_loupe(0, 0, 0) end
+      apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return
+    end
+    if ev.info then
+      if (rdev.zoom or 0) > 0 then rdev.force_deck = not rdev.force_deck
+      else rdev.preview_only = not rdev.preview_only end
+      on_draw(); return
+    end
+    if ev.prv then
+      rdev.prev_dirty = 0; rdev.full_dirty = 0
+      rdev.zoom = ((rdev.zoom or 0) > 0) and 0 or 3
+      rdev.loupe = (rdev.zoom > 0)
+      if rdev.zoom == 0 then rdev.pan_x = 0; rdev.pan_y = 0; rdev.force_deck = false end
+      rdev.preview(); on_draw(); return
+    end
+    if ev.raw then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
+    if ev.green then
+      if (rdev.zoom or 0) > 0 and not rdev.force_deck then
+        rdev.pan_x = 0; rdev.pan_y = 0; rdev.preview(); on_draw(); return
+      end
+      rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.auto(); on_draw(); return
+    end
+    if ev.ael then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.reset(); on_draw(); return end
+
+    -- While zoomed in (deck hidden), D-Pad smoothly pans the live HW B2Y zoom window; OK resets to 1x!
+    if (rdev.zoom or 0) > 0 and not rdev.force_deck then
+      if ev.ok then
+        rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0
+        rdev.preview(); on_draw(); return
+      end
+      local moved = false
+      if ev.left  then rdev.pan_x = math.max(-100, (rdev.pan_x or 0) - 20); moved = true end
+      if ev.right then rdev.pan_x = math.min( 100, (rdev.pan_x or 0) + 20); moved = true end
+      if ev.up    then rdev.pan_y = math.max(-100, (rdev.pan_y or 0) - 20); moved = true end
+      if ev.down  then rdev.pan_y = math.min( 100, (rdev.pan_y or 0) + 20); moved = true end
+      if moved then rdev.preview(); on_draw(); return end
+    end
+
+    local max_r = rdev.src_is_ram and 21 or 20
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
-    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
-      local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
       local dirty_prev = true
       if rdev.row == 1 then rdev.rec_i = ((rdev.rec_i - 1 + d) % #recipes) + 1
       elseif rdev.row == 2 then rdev.ev = math.max(-30, math.min(30, rdev.ev + d * 3))
@@ -1098,14 +1186,21 @@ function on_input(ev)
       elseif rdev.row == 13 then rdev.date_on = not rdev.date_on
       elseif rdev.row == 14 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1
       elseif rdev.row == 15 then
+        local was_desq = (rdev.desq_i or 1) > 1
+        rdev.aspect_i = ((rdev.aspect_i - 1 + d) % #rdev.aspect_presets) + 1
+        if rdev.aspect_i > 1 then rdev.desq_i = 1 end
+        rdev.gen = (rdev.gen or 0) + 1
+        rdev.full_ready_gen = 0
+        dirty_prev = was_desq -- 0-ms LVGL crop frame overlay normally; refresh only if clearing desqueeze!
+      elseif rdev.row == 16 then
         if ev.front_dial and ev.front_dial ~= 0 then rdev.q_i = ((rdev.q_i - 1 + d) % 3) + 1
         else rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1 end
         dirty_prev = false
-      elseif rdev.row == 18 then
-        rdev.bw_i = ((rdev.bw_i - 1 + d) % #rdev.bw_presets) + 1
       elseif rdev.row == 19 then
+        rdev.bw_i = ((rdev.bw_i - 1 + d) % #rdev.bw_presets) + 1
+      elseif rdev.row == 20 then
         rdev.desq_i = (((rdev.desq_i or 1) - 1 + d) % #lab_desq) + 1
-        if rdev.desq_i > 1 then rdev.aspect_i = 1 end
+        if rdev.desq_i > 1 then rdev.aspect_i = 1; rdev.crop_scale = 100 end
       else
         dirty_prev = false
       end
@@ -1114,15 +1209,18 @@ function on_input(ev)
         rdev.gen = (rdev.gen or 0) + 1
         rdev.full_ready_gen = 0
         rdev.prev_dirty = 1
-        rdev.full_dirty = 10
       end
       on_draw(); return
     end
     if ev.ok then
       rdev.prev_dirty = 0
       rdev.full_dirty = 0
-      if rdev.row == 17 then rdev.save_k10()
-      elseif rdev.row == 20 and rdev.src_is_ram then rdev.save_ram_dng()
+      if rdev.row == 15 then
+        rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0
+        rdev.crop_edit = true
+        rdev.preview()
+      elseif rdev.row == 18 then rdev.save_k10()
+      elseif rdev.row == 21 and rdev.src_is_ram then rdev.save_ram_dng()
       else run_raw_develop() end
       on_draw(); return
     end
