@@ -401,26 +401,17 @@ def main():
 
             for ev_lua, pill, d in [
                 ("on_input({up=true})",    "UP  Drive Mode",   0.26),
-                ("on_input({left=true})",  "U+L  M42 Lens",    0.45),
-                ("on_input({right=true})", "UP  Drive Mode",   0.22),
                 ("on_input({right=true})", "U+R  Film Stocks", 0.45),
                 ("on_input({down=true})",  "RIGHT  ISO Speed", 0.22),
                 ("on_input({down=true})",  "DOWN  Flash Mode", 0.22),
-                ("on_input({left=true})",  "D+L  Crop / Desq", 0.50),
+                ("on_input({left=true})",  "D+L  Crop / Desq", 0.55),
             ]:
                 run_lua(ev_lua, wait_s=0.05)
                 shot(d, "7-Card Fn\nQuick Compass", "Chords or 2-Step D-Pad", [], pill, wait_s=0.02)
 
-            # --- SCENE 4: M42 Lens Picker (Fn -> U+L, smooth 1-by-1 browse!) ---
-            run_lua("on_input({up=true, left=true})", wait_s=0.08)
-            shot(0.75, "M42 Vintage\nLens Picker", "Fn -> U+L Instant Access", [], "Fn + U+L  (Lens)", wait_s=0.02)
-            step_many("on_input({down=true})", 3, 0.26, "M42 Vintage\nLens Picker", "Browse Vintage Glass", "D-PAD  DOWN", hold_last=0.45)
-            step_many("on_input({up=true})", 3, 0.18, "M42 Vintage\nLens Picker", "Browse Vintage Glass", "D-PAD  UP", hold_last=0.30)
-            run_lua("on_input({menu=true})", wait_s=0.06)  # back to Fn
-
-            # --- SCENE 5: Crop & Anamorphic Desqueeze Picker (1 row at a time!) ---
-            run_lua("on_input({down=true, left=true})", wait_s=0.08)
-            shot(0.70, "Crop & Anamorphic\nDesqueeze", "Fn -> D+L Framing Picker", [], "Fn + D+L  (Crop)", wait_s=0.02)
+            # --- SCENE 4: Crop & Anamorphic Desqueeze Picker (OK directly from highlighted D+L card!) ---
+            run_lua("on_input({ok=true})", wait_s=0.08)
+            shot(0.80, "Crop & Anamorphic\nDesqueeze", "Fn -> D+L Framing Picker", [], "OK -> Crop / Desq", wait_s=0.02)
             for ev_lua, pill, d in [
                 ("on_input({down=true})",  "4:3 Classic",       0.22),
                 ("on_input({down=true})",  "4:5 Portrait",      0.22),
@@ -432,6 +423,15 @@ def main():
             ]:
                 run_lua(ev_lua, wait_s=0.05)
                 shot(d, "Crop & Anamorphic\nDesqueeze", "Zero-Scroll 1-Screen Picker", [], pill, wait_s=0.02)
+            run_lua("on_input({menu=true})", wait_s=0.06)  # back to Fn
+
+            # --- SCENE 5: M42 Lens Picker (highlight U+L card first, then open!) ---
+            run_lua("on_input({up=true})", wait_s=0.06)
+            shot(0.28, "7-Card Fn\nQuick Compass", "Navigate to U+L Lens Card", [], "UP -> Left/Lens", wait_s=0.02)
+            run_lua("on_input({up=true, left=true})", wait_s=0.08)
+            shot(0.85, "M42 Vintage\nLens Picker", "Fn -> U+L Instant Access", [], "Fn + U+L  (Lens)", wait_s=0.02)
+            step_many("on_input({down=true})", 3, 0.26, "M42 Vintage\nLens Picker", "Browse Vintage Glass", "D-PAD  DOWN", hold_last=0.45)
+            step_many("on_input({up=true})", 3, 0.18, "M42 Vintage\nLens Picker", "Browse Vintage Glass", "D-PAD  UP", hold_last=0.30)
             run_lua("on_input({menu=true})", wait_s=0.06)  # back to Fn
 
             # --- SCENE 6: 3-Column Hierarchical Film Stock Picker (every single step visible!) ---
@@ -461,9 +461,9 @@ def main():
                 run_lua(ev_lua, wait_s=0.05)
                 shot(dur, "3-Column Film\nStock Picker", "Type -> Family -> Stock/ISO", [], pill, wait_s=0.02)
 
-            # --- SCENE 7: Live Hardware Shutter Capture & Instant Review ---
+            # --- SCENE 7: Live Hardware Shutter Capture & Instant Review (full 10M 3872x2592!) ---
             print(f"Firing live 10.2 MP shutter capture ({os.path.basename(args.dng)})...", flush=True)
-            run_lua("cam.setting_set(0x52, 2)")
+            run_lua("cam.setting_set(0x52, 0)")
             t_cap = time.monotonic()
             cap_out = run_lua("on_input({shutter_full=true}); print('CAP_DONE', ui_screen_state())", wait_s=0.35)
             print(f"Capture done in {time.monotonic() - t_cap:.1f}s -> {cap_out}", flush=True)

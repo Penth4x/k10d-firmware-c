@@ -1211,10 +1211,12 @@ static void k10f_rc_run_split_444(uint16_t pw, uint16_t rh,
 static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_t *pcr_base,
                                      uint32_t w, uint32_t h, int is_420, uint32_t i_start, uint32_t i_end,
                                      uint32_t scr_base) {
+    /* Slice #81: Run Layer A 4:2:0 previews at FULL 640x480 luma on Dual-RESCON (zero 320x240 2x2 pixelation!).
+     * 23 planes x 307,200 B = 6.74 MB < 16 MB scratch -> single full-frame hardware strip (~10 ms)! */
     const uint32_t cw = w >> 1;
-    const uint32_t pw = is_420 ? cw : w;
-    const uint32_t ph = is_420 ? (h >> 1) : h;
-    /* Slice #76: 160-row strips (17 strips vs 21, 14.25 MB < 16 MB JPG_RAW+JPG_FINAL scratch) */
+    const uint32_t pw = w;
+    const uint32_t ph = h;
+    /* Slice #76: 160-row strips for 10MP (17 strips, 14.25 MB < 16 MB scratch); full frame for 640x480 */
     const uint32_t H_STRIP = is_420 ? ph : 160U;
     const uint32_t pstr = (pw * H_STRIP + 255U) & ~255U; /* <= 619,520 B -> 23 planes = 14.25 MB < 16 MB */
     uint32_t bufA[4], bufB[4], bufC[4], bufD[4], bufE[4], accV[3];
@@ -1253,29 +1255,20 @@ static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_
         uint32_t rh = (y0 + H_STRIP <= ph) ? H_STRIP : (ph - y0);
         uint32_t npix = pw * rh;
         uint32_t py_strip_va = (uint32_t)(uintptr_t)(py_base + y0 * w);
-        int zcopy_in = (!is_420 && ((py_strip_va & 15U) == 0U));
+        int zcopy_in = ((py_strip_va & 15U) == 0U);
+        uint32_t c_y0 = is_420 ? (y0 >> 1) : y0;
+        uint32_t c_rh = is_420 ? (rh >> 1) : rh;
 
         /* 1. Pack 4:4:4 into curA[0..3]:
-         *   - Full-res 4:2:2 (!is_420): ZERO-COPY Y directly from py_base + Pure-Hardware Dual-RESCON 2x H Cb/Cr! */
+         *   - ZERO-COPY full-res Y directly from py_base + Pure-Hardware Dual-RESCON Cb/Cr upsample
+         *     (2x H for 4:2:2 capture; 2x H + 2x V for 640x480 Layer A 4:2:0 preview)! */
         uint8_t *a0 = (uint8_t *)(uintptr_t)bufA[0];
-        uint8_t *a1 = (uint8_t *)(uintptr_t)bufA[1];
-        uint8_t *a2 = (uint8_t *)(uintptr_t)bufA[2];
-        if (is_420) {
-            for (uint32_t r = 0U; r < rh; r++) {
-                const uint8_t *sy = py_base + ((y0 + r) << 1) * w;
-                uint8_t *dy = a0 + r * pw;
-                for (uint32_t cx = 0U; cx < pw; cx++) dy[cx] = sy[cx << 1];
-            }
-            k10d_lab_fast_memcpy_u32(a1, pcb_base + y0 * cw, npix);
-            k10d_lab_fast_memcpy_u32(a2, pcr_base + y0 * cw, npix);
-        } else {
-            if (!zcopy_in) k10d_lab_fast_memcpy_u32(a0, py_base + y0 * w, npix);
-            if (!k10d_lab_rc_resize_dual((uint32_t)(uintptr_t)(pcb_base + y0 * cw), bufA[1],
-                                         (uint32_t)(uintptr_t)(pcr_base + y0 * cw), bufA[2],
-                                         (uint16_t)cw, (uint16_t)rh, (uint16_t)cw,
-                                         (uint16_t)w,  (uint16_t)rh, (uint16_t)w)) {
-                g_rescon_hw_miss_count++;
-            }
+        if (!zcopy_in) k10d_lab_fast_memcpy_u32(a0, py_base + y0 * w, npix);
+        if (!k10d_lab_rc_resize_dual((uint32_t)(uintptr_t)(pcb_base + c_y0 * cw), bufA[1],
+                                     (uint32_t)(uintptr_t)(pcr_base + c_y0 * cw), bufA[2],
+                                     (uint16_t)cw, (uint16_t)c_rh, (uint16_t)cw,
+                                     (uint16_t)w,  (uint16_t)rh,   (uint16_t)w)) {
+            g_rescon_hw_miss_count++;
         }
 
         /* 2. Run ordered 4:4:4 ops 100% on real hardware RESCON0 + RESCON1 DMA (ZERO CPU pixel loops!) */
@@ -1372,34 +1365,16 @@ static void exec_rescon_444_block_hw(uint8_t *py_base, uint8_t *pcb_base, uint8_
             }
         }
 
-        /* 3. Unpack back to py_base, pcb_base, pcr_base (zero-copy Y + Dual-RESCON 2x H downscale Cb/Cr!) */
+        /* 3. Unpack back to py_base, pcb_base, pcr_base (zero-copy full-res Y + Dual-RESCON downscale Cb/Cr!) */
         const uint8_t *o0 = (const uint8_t *)(uintptr_t)curA[0];
-        const uint8_t *o1 = (const uint8_t *)(uintptr_t)curA[1];
-        const uint8_t *o2 = (const uint8_t *)(uintptr_t)curA[2];
-        if (is_420) {
-            for (uint32_t r = 0U; r < rh; r++) {
-                const uint8_t *sy = o0 + r * pw;
-                uint8_t *py0 = py_base + ((y0 + r) << 1) * w;
-                uint8_t *py1 = py0 + w;
-                for (uint32_t cx = 0U; cx < pw; cx++) {
-                    uint8_t yu = sy[cx];
-                    uint32_t x2 = cx << 1;
-                    py0[x2] = yu; py0[x2 + 1U] = yu;
-                    py1[x2] = yu; py1[x2 + 1U] = yu;
-                }
-            }
-            k10d_lab_fast_memcpy_u32(pcb_base + y0 * cw, o1, npix);
-            k10d_lab_fast_memcpy_u32(pcr_base + y0 * cw, o2, npix);
-        } else {
-            if (curA[0] != py_strip_va) {
-                k10d_lab_fast_memcpy_u32(py_base + y0 * w, o0, npix);
-            }
-            if (!k10d_lab_rc_resize_dual(curA[1], (uint32_t)(uintptr_t)(pcb_base + y0 * cw),
-                                         curA[2], (uint32_t)(uintptr_t)(pcr_base + y0 * cw),
-                                         (uint16_t)w,  (uint16_t)rh, (uint16_t)w,
-                                         (uint16_t)cw, (uint16_t)rh, (uint16_t)cw)) {
-                g_rescon_hw_miss_count++;
-            }
+        if (curA[0] != py_strip_va) {
+            k10d_lab_fast_memcpy_u32(py_base + y0 * w, o0, npix);
+        }
+        if (!k10d_lab_rc_resize_dual(curA[1], (uint32_t)(uintptr_t)(pcb_base + c_y0 * cw),
+                                     curA[2], (uint32_t)(uintptr_t)(pcr_base + c_y0 * cw),
+                                     (uint16_t)w,  (uint16_t)rh,   (uint16_t)w,
+                                     (uint16_t)cw, (uint16_t)c_rh, (uint16_t)cw)) {
+            g_rescon_hw_miss_count++;
         }
     }
 

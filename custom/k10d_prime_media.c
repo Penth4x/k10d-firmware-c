@@ -30,6 +30,9 @@ extern uint32_t mempool_get_block(void *heap, void *size, int pool_idx);
 extern uint32_t k10d_lvgl_get_layer_a_fb(void);
 extern uint32_t k10d_lvgl_get_layer_a_draw_fb(void);
 extern void     k10d_lab_hot_pixel_restore_raw12(void);
+extern int      k10d_lab_rc_resize_dual(uint32_t in0, uint32_t out0, uint32_t in1, uint32_t out1,
+                                        uint16_t in_w, uint16_t in_h, uint16_t in_stride,
+                                        uint16_t out_w, uint16_t out_h, uint16_t out_stride);
 
 #define K10D_FB_CB_OFF       0x4b000U
 #define K10D_FB_CR_OFF       0x5dc00U
@@ -2800,8 +2803,43 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
     }
     const uint16_t b2y_w = (g_b2y_active_w >= 640U && g_b2y_active_w <= 3872U) ? g_b2y_active_w : 3872U;
     const uint16_t b2y_h = (g_b2y_active_h >= 240U && g_b2y_active_h <= 2592U) ? g_b2y_active_h : 2592U;
-    uint16_t ew = (out_w >= 640U && out_w <= b2y_w) ? out_w : b2y_w;
-    uint16_t eh = (out_h >= 240U && out_h <= b2y_h) ? out_h : b2y_h;
+    uint16_t ew = (out_w >= 640U && out_w <= b2y_w) ? (uint16_t)(out_w & ~15U) : b2y_w;
+    uint16_t eh = (out_h >= 240U && out_h <= b2y_h) ? (uint16_t)(out_h & ~7U)  : b2y_h;
+
+    /* Slice #81: Real Milbeaut M-4 JPEG encoder is 1:1 (no built-in scaler), so passing
+     * ew < b2y_w (e.g. 6M 3008x2000 or 2M 1824x1216) previously cropped the top-left corner!
+     * Downscale the full frame cleanly via Hardware Dual-RESCON into idle JPG_FINAL scratch
+     * (+0x2C00000..0x3C00000 = 16 MB; 3008x2000 4:2:2 = 11.47 MB) without touching CAP_Y/CB/CR! */
+    if ((ew < b2y_w || eh < b2y_h) && (b2y_w & 15U) == 0U && (b2y_h & 1U) == 0U && (eh & 1U) == 0U) {
+        uint32_t y_sz = ((uint32_t)ew * (uint32_t)eh + 255U) & ~255U;
+        uint32_t c_sz = ((uint32_t)(ew >> 1) * (uint32_t)eh + 255U) & ~255U;
+        if (y_sz + 2U * c_sz <= (15U * 1024U * 1024U)) {
+            uint32_t sy_va  = g_prime_arena_base + K10D_PRIME_OFF_JPG_FINAL;
+            uint32_t scb_va = sy_va  + y_sz;
+            uint32_t scr_va = scb_va + c_sz;
+            uint16_t sh0 = (uint16_t)(b2y_h >> 1), dh0 = (uint16_t)(eh >> 1);
+            uint32_t soff = (uint32_t)b2y_w * (uint32_t)sh0;
+            uint32_t doff = (uint32_t)ew    * (uint32_t)dh0;
+            int r_ok = k10d_lab_rc_resize_dual(K10D_CAP_Y_BUF, sy_va,
+                                               K10D_CAP_Y_BUF + soff, sy_va + doff,
+                                               b2y_w, sh0, b2y_w,
+                                               ew,    dh0, ew);
+            if (r_ok) {
+                r_ok = k10d_lab_rc_resize_dual(K10D_CAP_CB_BUF, scb_va,
+                                               K10D_CAP_CR_BUF, scr_va,
+                                               (uint16_t)(b2y_w >> 1), b2y_h, (uint16_t)(b2y_w >> 1),
+                                               (uint16_t)(ew >> 1),    eh,    (uint16_t)(ew >> 1));
+            }
+            if (r_ok) {
+                /* Cap raw output at 7.9 MB (< 0x2C00000 - 0x2401000) so bitstream never hits scratch */
+                return prime_hw_jpeg_encode_planes(sy_va, scb_va, scr_va,
+                                                   ew, (uint16_t)(ew >> 1), ew, eh, 0,
+                                                   K10D_CAP_JPG_RAW, (7U * 1024U * 1024U + 900U * 1024U),
+                                                   quality_idx, 0U, 1, NULL, raw_len_out, err_out);
+            }
+        }
+    }
+
     return prime_hw_jpeg_encode_planes(K10D_CAP_Y_BUF, K10D_CAP_CB_BUF, K10D_CAP_CR_BUF,
                                        b2y_w, (uint16_t)(b2y_w >> 1), ew, eh, 0,
                                        K10D_CAP_JPG_RAW, K10D_JPG_MAX_BYTES,

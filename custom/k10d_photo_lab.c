@@ -2976,20 +2976,36 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
                    MINI_RAW_STRIDE);
         }
     } else {
-        /* Bayer-quad decimation preserving exact RGGB phase into 672x496 packed-12-bit BE */
+        /* Slice #81: Anti-aliased 4-tap (2x2 cell) same-phase Bayer-quad box filter into 672x496 packed-12-bit BE!
+         * Eliminates 1-in-6 point-sampling staircasing & color moire AND aligns left margin to x_start=8 px (4 quads)
+         * matching real Milbeaut M-4 Body #1 silicon so zero left-edge smear appears. */
+        static uint16_t s_mini_sx0[336];
+        static uint16_t s_mini_sx1[336];
         uint32_t win_w = (lflag == 1U) ? 1936U : ((lflag == 2U) ? 1280U : ((lflag >= 3U) ? 640U : roi_w));
         uint32_t win_h = (lflag == 1U) ? 1296U : ((lflag == 2U) ?  960U : ((lflag >= 3U) ? 480U : roi_h));
         if (win_w > roi_w) win_w = roi_w;
         if (win_h > roi_h) win_h = roi_h;
         uint32_t base_x = (lflag == 0U) ? roi_x : ((roi_x + (uint32_t)((px + 100) * (int32_t)(roi_w - win_w)) / 200U) & ~1U);
         uint32_t base_y = (lflag == 0U) ? roi_y : ((roi_y + (uint32_t)((py + 100) * (int32_t)(roi_h - win_h)) / 200U) & ~1U);
+        uint32_t max_x  = (roi_x + roi_w - 2U) & ~1U;
+        uint32_t max_y  = (roi_y + roi_h - 2U) & ~1U;
         uint32_t span_qx = win_w >> 1;
         uint32_t span_qy = win_h >> 1;
-        uint16_t sx_q[336];
+        int do_aa = (span_qx >= 400U && span_qy >= 300U);
+        uint32_t dx_p = ((span_qx / 320U) >> 1) * 2U;
+        uint32_t dy_p = ((span_qy / 240U) >> 1) * 2U;
+        if (dx_p < 2U) dx_p = 2U;
+        if (dy_p < 2U) dy_p = 2U;
+
         for (uint32_t qx = 0U; qx < 336U; qx++) {
-            int32_t ax = (int32_t)qx - 8;
+            int32_t ax = (int32_t)qx - 4; /* x_start=8 px = 4 Bayer quads on Milbeaut M-4 silicon */
             if (ax < 0) ax = 0; else if (ax >= 320) ax = 319;
-            sx_q[qx] = (uint16_t)((base_x + ((uint32_t)ax * span_qx) / 320U * 2U) & ~1U);
+            uint32_t sx0 = (base_x + ((uint32_t)ax * span_qx) / 320U * 2U) & ~1U;
+            if (sx0 > max_x) sx0 = max_x;
+            uint32_t sx1 = sx0 + dx_p;
+            if (sx1 > max_x) sx1 = max_x;
+            s_mini_sx0[qx] = (uint16_t)((sx0 >> 1) * 3U);
+            s_mini_sx1[qx] = (uint16_t)((sx1 >> 1) * 3U);
         }
         for (uint32_t qy = 0U; qy < 248U; qy++) {
             if ((qy & 63U) == 63U && k10d_rtos_dispatch_legal()) {
@@ -2997,20 +3013,62 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
             }
             int32_t ay = (int32_t)qy - 4;
             if (ay < 0) ay = 0; else if (ay >= 240) ay = 239;
-            uint32_t sy = (base_y + ((uint32_t)ay * span_qy) / 240U * 2U) & ~1U;
-            const uint8_t *sr0 = raw + (size_t)sy * K10D_RAW_STRIDE;
-            const uint8_t *sr1 = sr0 + K10D_RAW_STRIDE;
+            uint32_t sy0 = (base_y + ((uint32_t)ay * span_qy) / 240U * 2U) & ~1U;
+            if (sy0 > max_y) sy0 = max_y;
+            const uint8_t *sr0a = raw + (size_t)sy0 * K10D_RAW_STRIDE;
+            const uint8_t *sr1a = sr0a + K10D_RAW_STRIDE;
             uint8_t *dr0 = dst + (size_t)(qy * 2U) * MINI_RAW_STRIDE;
             uint8_t *dr1 = dr0 + MINI_RAW_STRIDE;
-            for (uint32_t qx = 0U; qx < 336U; qx++) {
-                uint32_t src_off = ((uint32_t)sx_q[qx] >> 1) * 3U;
-                uint32_t dst_off = qx * 3U;
-                dr0[dst_off]     = sr0[src_off];
-                dr0[dst_off + 1] = sr0[src_off + 1];
-                dr0[dst_off + 2] = sr0[src_off + 2];
-                dr1[dst_off]     = sr1[src_off];
-                dr1[dst_off + 1] = sr1[src_off + 1];
-                dr1[dst_off + 2] = sr1[src_off + 2];
+
+            if (do_aa) {
+                uint32_t sy1 = sy0 + dy_p;
+                if (sy1 > max_y) sy1 = max_y;
+                const uint8_t *sr0b = raw + (size_t)sy1 * K10D_RAW_STRIDE;
+                const uint8_t *sr1b = sr0b + K10D_RAW_STRIDE;
+                for (uint32_t qx = 0U; qx < 336U; qx++) {
+                    uint32_t o0 = s_mini_sx0[qx];
+                    uint32_t o1 = s_mini_sx1[qx];
+                    uint32_t dst_off = qx * 3U;
+                    /* Row 0 (R, Gr) 4-tap same-phase average */
+                    uint32_t p00 = ((uint32_t)sr0a[o0] << 4) | (sr0a[o0 + 1U] >> 4);
+                    uint32_t p01 = ((uint32_t)(sr0a[o0 + 1U] & 0x0fU) << 8) | sr0a[o0 + 2U];
+                    uint32_t p10 = ((uint32_t)sr0a[o1] << 4) | (sr0a[o1 + 1U] >> 4);
+                    uint32_t p11 = ((uint32_t)(sr0a[o1 + 1U] & 0x0fU) << 8) | sr0a[o1 + 2U];
+                    uint32_t p20 = ((uint32_t)sr0b[o0] << 4) | (sr0b[o0 + 1U] >> 4);
+                    uint32_t p21 = ((uint32_t)(sr0b[o0 + 1U] & 0x0fU) << 8) | sr0b[o0 + 2U];
+                    uint32_t p30 = ((uint32_t)sr0b[o1] << 4) | (sr0b[o1 + 1U] >> 4);
+                    uint32_t p31 = ((uint32_t)(sr0b[o1 + 1U] & 0x0fU) << 8) | sr0b[o1 + 2U];
+                    uint32_t a0 = (p00 + p10 + p20 + p30 + 2U) >> 2;
+                    uint32_t a1 = (p01 + p11 + p21 + p31 + 2U) >> 2;
+                    dr0[dst_off]      = (uint8_t)(a0 >> 4);
+                    dr0[dst_off + 1U] = (uint8_t)(((a0 & 0x0fU) << 4) | (a1 >> 8));
+                    dr0[dst_off + 2U] = (uint8_t)(a1 & 0xffU);
+                    /* Row 1 (Gb, B) 4-tap same-phase average */
+                    p00 = ((uint32_t)sr1a[o0] << 4) | (sr1a[o0 + 1U] >> 4);
+                    p01 = ((uint32_t)(sr1a[o0 + 1U] & 0x0fU) << 8) | sr1a[o0 + 2U];
+                    p10 = ((uint32_t)sr1a[o1] << 4) | (sr1a[o1 + 1U] >> 4);
+                    p11 = ((uint32_t)(sr1a[o1 + 1U] & 0x0fU) << 8) | sr1a[o1 + 2U];
+                    p20 = ((uint32_t)sr1b[o0] << 4) | (sr1b[o0 + 1U] >> 4);
+                    p21 = ((uint32_t)(sr1b[o0 + 1U] & 0x0fU) << 8) | sr1b[o0 + 2U];
+                    p30 = ((uint32_t)sr1b[o1] << 4) | (sr1b[o1 + 1U] >> 4);
+                    p31 = ((uint32_t)(sr1b[o1 + 1U] & 0x0fU) << 8) | sr1b[o1 + 2U];
+                    a0 = (p00 + p10 + p20 + p30 + 2U) >> 2;
+                    a1 = (p01 + p11 + p21 + p31 + 2U) >> 2;
+                    dr1[dst_off]      = (uint8_t)(a0 >> 4);
+                    dr1[dst_off + 1U] = (uint8_t)(((a0 & 0x0fU) << 4) | (a1 >> 8));
+                    dr1[dst_off + 2U] = (uint8_t)(a1 & 0xffU);
+                }
+            } else {
+                for (uint32_t qx = 0U; qx < 336U; qx++) {
+                    uint32_t src_off = s_mini_sx0[qx];
+                    uint32_t dst_off = qx * 3U;
+                    dr0[dst_off]     = sr0a[src_off];
+                    dr0[dst_off + 1] = sr0a[src_off + 1];
+                    dr0[dst_off + 2] = sr0a[src_off + 2];
+                    dr1[dst_off]     = sr1a[src_off];
+                    dr1[dst_off + 1] = sr1a[src_off + 1];
+                    dr1[dst_off + 2] = sr1a[src_off + 2];
+                }
             }
         }
     }
