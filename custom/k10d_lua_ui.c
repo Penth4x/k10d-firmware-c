@@ -807,7 +807,12 @@ int k10d_sdfs_stream_to_cdc(const char *path) {
     if (n > 0) k10d_usb_cdc_write(hdr, (size_t)n);
     set_sd_activity_led(1);
     uint32_t rem = fsz;
+    int aborted = 0;
     while (rem > 0U) {
+        if (k10d_usb_cdc_tx_aborted()) {
+            aborted = 1;
+            break;
+        }
         uint32_t ch = (rem > sizeof(g_cdc_pull_chunk)) ? (uint32_t)sizeof(g_cdc_pull_chunk) : rem;
         if (k10d_sdfs_read(sd_fs, handle, g_cdc_pull_chunk, ch) == 0) {
             memset(g_cdc_pull_chunk, 0, ch);
@@ -817,6 +822,9 @@ int k10d_sdfs_stream_to_cdc(const char *path) {
     }
     k10d_sdfs_close(sd_fs, handle);
     set_sd_activity_led(0);
+    if (aborted || k10d_usb_cdc_tx_aborted()) {
+        return 0;
+    }
     k10d_usb_cdc_write("\r\nEND\r\n", 7u);
     return 1;
 }

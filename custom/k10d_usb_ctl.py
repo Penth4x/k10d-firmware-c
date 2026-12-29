@@ -94,6 +94,9 @@ class QemuUsbCdcTransport:
         self._ctrl_out(0x21, 0x20, 0, 0, struct.pack("<IBBB", 115200, 0, 0, 8))
         self._ctrl_out(0x21, 0x22, 0x0003, 0)
 
+    def drain(self):
+        self._buf.clear()
+
     def write(self, data: bytes):
         for off in range(0, len(data), 512):
             self._send_msg(MSG_BULK_OUT, 2, data[off:off + 512])
@@ -140,6 +143,22 @@ class PosixSerialTransport:
     def close(self):
         os.close(self.fd)
 
+    def drain(self):
+        self._buf.clear()
+        try:
+            termios.tcflush(self.fd, termios.TCIFLUSH)
+        except Exception:
+            pass
+        while True:
+            r, _, _ = select.select([self.fd], [], [], 0.0)
+            if not r:
+                break
+            try:
+                if not os.read(self.fd, 4096):
+                    break
+            except BlockingIOError:
+                break
+
     def write(self, data: bytes):
         view = memoryview(data)
         sent = 0
@@ -178,11 +197,13 @@ class PosixSerialTransport:
 
 
 def cmd_single(tr, line: str) -> str:
+    tr.drain()
     tr.write((line + "\n").encode("utf-8"))
     return tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
 
 
 def cmd_diag(tr) -> int:
+    tr.drain()
     tr.write(b"!diag\n")
     while True:
         ln = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
@@ -192,6 +213,7 @@ def cmd_diag(tr) -> int:
 
 
 def cmd_ls(tr, directory: str):
+    tr.drain()
     tr.write(f"!ls {directory}\n".encode("utf-8"))
     hdr = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
     print(hdr)
@@ -206,6 +228,7 @@ def cmd_ls(tr, directory: str):
 
 
 def cmd_cat(tr, path: str):
+    tr.drain()
     tr.write(f"!cat {path}\n".encode("utf-8"))
     hdr = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")
     if not hdr.startswith("OK "):
@@ -230,6 +253,7 @@ def cmd_cat(tr, path: str):
 
 
 def cmd_pull(tr, sd_path: str, local_path: str):
+    tr.drain()
     t0 = time.monotonic()
     tr.write(f"!pull {sd_path}\n".encode("utf-8"))
     hdr = tr.read_line().decode("utf-8", "replace").rstrip("\r\n")

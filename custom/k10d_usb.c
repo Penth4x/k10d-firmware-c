@@ -210,6 +210,7 @@ static struct {
     uint8_t  ep0_expect_out;
     uint8_t  ep0_out_req;
     uint8_t  ep1_tx_pending;
+    uint8_t  cdc_tx_aborted;
     uint8_t  cdc_line_coding[7];
     uint16_t cdc_ctrl_line_state;
 
@@ -342,23 +343,27 @@ static void usb_fifo_read(uint32_t fifo_off, uint8_t *dst, uint32_t len)
     }
 }
 
-static int usb_wait_tx_done(uint32_t stat_off, uint32_t done_irq_mask)
+static int usb_wait_tx_done(uint32_t stat_off, uint32_t done_irq_mask, uint32_t max_ms)
 {
     /* Exact stock Fujitsu F_USB20HDC TX-complete wait (usb_rx_ep_on_irq @ 0x104ac522):
      * wait for PIO_IRQ bit 16 (0x00010000) == 1 (never poll IN_GO bit 3/2 == 0, which
-     * caused 100ms timeout -> EP0 STALL -32 on real K10D silicon!). */
+     * caused 100ms timeout -> EP0 STALL -32 on real K10D silicon!).
+     * Abort immediately if a USB Bus Reset (INTS bit 28) arrives mid-wait. */
     for (uint32_t i = 0; i < 2048u; i++) {
         if ((USB_REG32(stat_off) & done_irq_mask) != 0u) return 1;
+        if ((USB_REG32(USB_INTS) & 0x10000000u) != 0u) return 0;
     }
     if (!k10d_rtos_dispatch_legal()) {
         for (uint32_t i = 0; i < 40000u; i++) {
             if ((USB_REG32(stat_off) & done_irq_mask) != 0u) return 1;
+            if ((USB_REG32(USB_INTS) & 0x10000000u) != 0u) return 0;
         }
         return 0;
     }
-    for (uint32_t ms = 0; ms < 100u; ms++) {
+    for (uint32_t ms = 0; ms < max_ms; ms++) {
         check_kernel_call_success_10459fea(1u);
         if ((USB_REG32(stat_off) & done_irq_mask) != 0u) return 1;
+        if ((USB_REG32(USB_INTS) & 0x10000000u) != 0u) return 0;
     }
     return 0;
 }
@@ -383,7 +388,7 @@ static void usb_ep0_send(const uint8_t *data, uint32_t len, uint16_t wLength)
         uint32_t chunk = len - off;
         if (chunk > 64u) chunk = 64u;
         if (off > 0u) {
-            if (!usb_wait_tx_done(USB_EP0_STAT, 0x00010000u)) {
+            if (!usb_wait_tx_done(USB_EP0_STAT, 0x00010000u, 100u)) {
                 return; /* host aborted or reset; never emit bogus STALL */
             }
         }
@@ -395,7 +400,7 @@ static void usb_ep0_send(const uint8_t *data, uint32_t len, uint16_t wLength)
     }
     /* USB 2.0 section 8.5.3.2: terminate with ZLP when exact multiple of EP0 MPS (64B) < wLength */
     if (len < wLength && (len & 63u) == 0u) {
-        if (usb_wait_tx_done(USB_EP0_STAT, 0x00010000u)) {
+        if (usb_wait_tx_done(USB_EP0_STAT, 0x00010000u, 100u)) {
             USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK & ~0x00010000u;
             USB_REG32(USB_EP0_STAT) = USB_EP0_STAT_SETMASK | USB_EP0_STAT_IN_GO;
             g_u.tx_pkts++;
@@ -403,27 +408,29 @@ static void usb_ep0_send(const uint8_t *data, uint32_t len, uint16_t wLength)
     }
 }
 
-static void usb_ep1_send(const uint8_t *data, uint32_t len)
+static int usb_ep1_send(const uint8_t *data, uint32_t len)
 {
     uint32_t mps = g_u.bulk_mps ? g_u.bulk_mps : 512u;
     uint32_t off = 0;
     if (len == 0u) {
-        if (g_u.ep1_tx_pending && !usb_wait_tx_done(USB_EP1_STAT, 0x00010000u)) {
-            g_u.ep1_tx_pending = 0u;
-            return;
+        if (g_u.ep1_tx_pending && !usb_wait_tx_done(USB_EP1_STAT, 0x00010000u, 250u)) {
+            /* Keep ep1_tx_pending=1 so we NEVER overwrite the armed FIFO or desync
+             * EP1 DATA0/DATA1 toggle with the host xHCI controller; abort the stream instead. */
+            g_u.cdc_tx_aborted = 1u;
+            return 0;
         }
         USB_REG32(USB_EP1_STAT) = USB_EP1_STAT_SETMASK & ~0x00010000u;
         USB_REG32(USB_EP1_STAT) = USB_EP1_STAT_SETMASK | USB_EP1_STAT_IN_GO;
         g_u.ep1_tx_pending = 1u;
         g_u.tx_pkts++;
-        return;
+        return 1;
     }
     while (off < len) {
         uint32_t chunk = len - off;
         if (chunk > mps) chunk = mps;
-        if (g_u.ep1_tx_pending && !usb_wait_tx_done(USB_EP1_STAT, 0x00010000u)) {
-            g_u.ep1_tx_pending = 0u;
-            return;
+        if (g_u.ep1_tx_pending && !usb_wait_tx_done(USB_EP1_STAT, 0x00010000u, 250u)) {
+            g_u.cdc_tx_aborted = 1u;
+            return 0;
         }
         USB_REG32(USB_EP1_STAT) = USB_EP1_STAT_SETMASK & ~0x00010000u;
         usb_fifo_write(USB_EP1_IN_FIFO, data + off, chunk);
@@ -432,6 +439,7 @@ static void usb_ep1_send(const uint8_t *data, uint32_t len)
         g_u.tx_pkts++;
         off += chunk;
     }
+    return 1;
 }
 
 static void usb_reset_endpoints(int reset_ep0_out)
@@ -457,6 +465,7 @@ static void usb_reset_endpoints(int reset_ep0_out)
     USB_REG32(USB_EP3_CTRL) = USB_EP3_CTRL_RSTVAL;
     USB_REG32(USB_EP3_STAT) = 0u;
     g_u.ep1_tx_pending = 0u;
+    g_u.cdc_tx_aborted = 0u;
 }
 
 static void usb_apply_epbuf(uint8_t speed)
@@ -708,6 +717,10 @@ static void usb_handle_setup(const uint8_t s[8])
                     USB_REG32(ctrl_off) = rstval | USB_EPX_CTRL_RST;
                     USB_REG32(ctrl_off) = rstval;
                     USB_REG32(ctrl_off + 4u) = 0u;
+                    if (ctrl_off == USB_EP1_CTRL) {
+                        g_u.ep1_tx_pending = 0u;
+                        g_u.cdc_tx_aborted = 0u;
+                    }
                 } else if (kind == 0) {
                     USB_REG32(USB_EP0_CTRL) = USB_EP0_CTRL_RSTVAL;
                 } else {
@@ -769,6 +782,8 @@ static void usb_handle_setup(const uint8_t s[8])
         }
         case 0x09u: /* SET_CONFIGURATION */
             g_u.configured = (uint8_t)(wValue & 0xFFu);
+            g_u.ep1_tx_pending = 0u;
+            g_u.cdc_tx_aborted = 0u;
             g_u.msc_stage = MSC_STAGE_CBW;
             usb_ep0_send(NULL, 0u, 0u);
             return;
@@ -799,7 +814,12 @@ static void usb_handle_setup(const uint8_t s[8])
                 return;
             }
             if (bRequest == 0x22u || bRequest == 0x23u) { /* SET_CONTROL_LINE_STATE / SEND_BREAK */
-                if (bRequest == 0x22u) g_u.cdc_ctrl_line_state = wValue;
+                if (bRequest == 0x22u) {
+                    g_u.cdc_ctrl_line_state = wValue;
+                    if ((wValue & 0x0001u) != 0u) {
+                        g_u.cdc_tx_aborted = 0u;
+                    }
+                }
                 usb_ep0_send(NULL, 0u, 0u);
                 return;
             }
@@ -1010,7 +1030,9 @@ static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
                 msc_send_csw(tag, (blocks - b) * 512u, 1u);
                 return;
             }
-            usb_ep1_send(g_u.msc_sector_buf, 512u);
+            if (!usb_ep1_send(g_u.msc_sector_buf, 512u)) {
+                return;
+            }
             if ((b & 15u) == 15u) check_kernel_call_success_10459fea(1u);
         }
         msc_send_csw(tag, 0u, 0u);
@@ -1054,17 +1076,26 @@ static void msc_handle_bulk_out(const uint8_t *pkt, uint32_t len)
 
 static void cdc_flush_tx(void)
 {
+    if (g_u.cdc_tx_aborted) {
+        g_u.cdc_tx_len = 0;
+        return;
+    }
     if (g_u.cdc_tx_len > 0u) {
         uint32_t n = g_u.cdc_tx_len;
         uint32_t mps = g_u.bulk_mps ? g_u.bulk_mps : 512u;
-        usb_ep1_send((const uint8_t *)g_u.cdc_tx_buf, n);
+        int ok = usb_ep1_send((const uint8_t *)g_u.cdc_tx_buf, n);
         /* USB 2.0 Bulk IN short-packet termination: if exact multiple of MPS (64B FS or 512B HS),
          * emit a trailing ZLP so Linux cdc_acm / macOS / Windows delivers the message immediately. */
-        if ((n % mps) == 0u) {
-            usb_ep1_send(NULL, 0u);
+        if (ok && (n % mps) == 0u) {
+            (void)usb_ep1_send(NULL, 0u);
         }
         g_u.cdc_tx_len = 0;
     }
+}
+
+int k10d_usb_cdc_tx_aborted(void)
+{
+    return (g_u.cdc_tx_aborted != 0u) ? 1 : 0;
 }
 
 void k10d_usb_cdc_write(const char *data, size_t len)
@@ -1085,10 +1116,12 @@ void k10d_usb_cdc_write(const char *data, size_t len)
         }
         return;
     }
+    if (g_u.cdc_tx_aborted) return;
     while (len > 0u) {
         size_t space = sizeof(g_u.cdc_tx_buf) - 1u - g_u.cdc_tx_len;
         if (space == 0u) {
             cdc_flush_tx();
+            if (g_u.cdc_tx_aborted) return;
             space = sizeof(g_u.cdc_tx_buf) - 1u;
         }
         size_t take = len < space ? len : space;
@@ -1577,6 +1610,7 @@ void k10d_usb_service_ui_rpc(void *lua_state)
 static void cdc_exec_line(lua_State *L, const char *line)
 {
     g_u.cdc_cmds++;
+    g_u.cdc_tx_aborted = 0u;
     while (*line == ' ' || *line == '\t') line++;
     if (*line == '\0') {
         k10d_usb_cdc_write("lua> ", 5u);
@@ -2203,6 +2237,7 @@ void k10d_usb_poll(void *lua_state)
             g_u.dev_addr = 0;
             g_u.ep0_expect_out = 0;
             g_u.ep1_tx_pending = 0;
+            g_u.cdc_tx_aborted = 0;
             g_u.msc_stage = MSC_STAGE_CBW;
             did_work = 1;
         }

@@ -20,6 +20,7 @@ k10d_usb_mode_t k10d_usb_get_mode(void);
 int             k10d_usb_is_configured(void);
 void            k10d_usb_poll(void *lua_state);
 void            k10d_usb_cdc_write(const char *data, size_t len);
+int             k10d_usb_cdc_tx_aborted(void);
 void            k10d_usb_get_stats(uint32_t *rx_pkts, uint32_t *tx_pkts,
                                    uint32_t *msc_reads, uint32_t *msc_writes,
                                    uint32_t *cdc_cmds);
