@@ -173,6 +173,20 @@ int      k10d_prime_stage_crop(uint16_t crop_w, uint16_t crop_h,
 int      k10d_prime_contact_sheet_init(uint16_t *w_out, uint16_t *h_out);
 int      k10d_prime_contact_sheet_tile(uint8_t slot, const char *caption);
 int      k10d_prime_contact_sheet_commit(void);
+
+/* Slice #73b: Real-silicon Milbeaut M-4 SDRAM DMA coherency barrier (Body #1 PPWB2.BIN).
+ * The FR60 SDRAM bridge has a non-snooped 32B posted write buffer and 32B read line buffer.
+ * With ui_tid=24's stack in fast on-chip SRAM (0x6a005400), SDRAM sentinel/input writes are
+ * no longer accidentally evicted by SDRAM stack spills before DMA kicks, nor is DMA output
+ * snooped by the 32B read line buffer. Writing our dedicated 64B-aligned .bss SDRAM fence
+ * evicts any dirty 32B posted write line to SDRAM; reading it back drains the fence and
+ * evicts any DMA output line from the 32B read line buffer. Call before & after every DMA! */
+extern volatile uint32_t g_k10d_sdram_dma_fence[16];
+static inline void k10d_sdram_dma_barrier(void) {
+    g_k10d_sdram_dma_fence[0] = 0U;
+    (void)g_k10d_sdram_dma_fence[0];
+    (void)g_k10d_sdram_dma_fence[8];
+}
 int      k10d_prime_gallery_frame(const char *title, const char *meta, int style,
                                   uint16_t *w_out, uint16_t *h_out);
 int      k10d_prime_diptych_init(int style, uint16_t *w_out, uint16_t *h_out);

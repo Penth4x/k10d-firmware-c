@@ -821,6 +821,7 @@ int k10d_lab_hw_400a_strip(uint16_t mode, const void *src_aligned, void *dst_ali
     mmio_wr16(0x400a0012U, dst_stride & 0x1ff0U);
     mmio_wr32(0x400a0018U, (uint32_t)(uintptr_t)dst_aligned & 0x3ffffff0U);
     mmio_wr16(0x400a0020U, mode);
+    k10d_sdram_dma_barrier();
     mmio_wr16(0x400a0030U, 0x8000U);
     mmio_wr16(0x400a0000U, 0x4000U);
 
@@ -836,6 +837,7 @@ int k10d_lab_hw_400a_strip(uint16_t mode, const void *src_aligned, void *dst_ali
     mmio_wr16(0x400a0032U, 0x8000U);
     mmio_wr16(0x400a0030U, 0x0000U);
     *(volatile uint8_t *)(uintptr_t)0x00000455U = sv_icr;
+    k10d_sdram_dma_barrier();
 
     return (!k10d_ui_abort_requested() && polls < 500000U &&
             (sent[0] != 0x5aU || sent[1] != 0xa5U || sent[2] != 0x5aU || sent[3] != 0xa5U)) ? 1 : 0;
@@ -1886,6 +1888,7 @@ static void proto2_rc_program_resize_ex(uint32_t rc, uint32_t in_va, uint32_t ou
 }
 
 static void proto2_rc_start_unit(uint32_t rc) {
+    k10d_sdram_dma_barrier();
     mmio_wr16(rc + 0x1ffeU, 0x8000U);
     mmio_wr16(rc + 0x000eU, 0x0008U);
     mmio_wr16(rc + 0x1ffcU, 0x8000U);
@@ -1912,6 +1915,7 @@ static int proto2_rc_wait_unit(uint32_t rc) {
     mmio_wr16(rc + 0x0000U, mmio_rd16(rc + 0x0000U) & 0x00e7U);
     mmio_wr16(rc + 0x1ffeU, 0x8000U);
     mmio_wr16(rc + 0x000eU, 0x0008U);
+    k10d_sdram_dma_barrier();
     return ok;
 }
 

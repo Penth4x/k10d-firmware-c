@@ -4259,7 +4259,7 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
     int ui_stk_ok = (g_ui_stack_base && *g_ui_stack_base == 0x5aa55aa5U) ? 1 : 0;
     uint32_t ui_stk_used = 0U;
     if (g_ui_stack_base) {
-        const uint32_t words = 32768U >> 2;
+        const uint32_t words = K10D_UI_SRAM_STACK_SIZE >> 2;
         uint32_t first_used = words;
         for (uint32_t i = 0U; i < words; i++) {
             if (g_ui_stack_base[i] != 0x5aa55aa5U) { first_used = i; break; }
@@ -4273,10 +4273,10 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
     uint32_t hb_age = g_ui_heartbeat_ms ? (uint32_t)(now_ms - g_ui_heartbeat_ms) : 0U;
     diag_appendf(buf, &pos, cap,
         "=== PENTAX K10D PentH4X LOCK-FREE DIAG ===\n"
-        "TASKS: USB_TID=%d USB_STACK=%u/16384 OK=%d | UI_TID=%d STAGE=%s UI_STACK=%u/32768 OK=%d | OP=%s HB_AGE=%ums ABORTS=%u AUTO_WD=%u\n"
+        "TASKS: USB_TID=%d USB_STACK=%u/16384 OK=%d | UI_TID=%d STAGE=%s UI_STACK=%u/%u OK=%d | OP=%s HB_AGE=%ums ABORTS=%u AUTO_WD=%u\n"
         "UPTIME_MS=%u SAFE_MODE=%u WD_TIMEOUTS=%u LUA_ERR=%u CTX_VIOL=%u STUB_HITS=%u CALLERS=",
         k10d_usb_get_tid(), (unsigned)usb_stk_used, usb_stk_ok,
-        (int)g_lua_owner_tid, k10d_ui_stage_name(), (unsigned)ui_stk_used, ui_stk_ok,
+        (int)g_lua_owner_tid, k10d_ui_stage_name(), (unsigned)ui_stk_used, (unsigned)K10D_UI_SRAM_STACK_SIZE, ui_stk_ok,
         g_ui_op_name ? g_ui_op_name : "idle", (unsigned)hb_age,
         (unsigned)g_ui_abort_count, (unsigned)g_ui_wd_auto_aborts,
         (unsigned)now_ms, (unsigned)g_safe_mode, (unsigned)g_wd_timeouts,
@@ -5768,6 +5768,7 @@ static int l_cam_arena_poke(lua_State *L) {
         return 2;
     }
     memcpy((void *)(uintptr_t)(base + (uint32_t)off), data, len);
+    k10d_sdram_dma_barrier();
     lua_pushboolean(L, 1);
     return 1;
 }
@@ -6940,8 +6941,9 @@ void k10d_lua_lvgl_boot_ui(void) {
      * never starts or hangs in display/RTC/Lua initialization. */
     k10d_usb_start_task(K10D_USB_MODE_CDC);
 
-    /* Slice #73: Place ui_tid=24 stack directly in verified-untouched 16 KB fast on-chip SRAM
-     * (0x6a004000..0x6a007fff; physical SRAM verified 32 KB on Body #1, stock REALOS stops at 0x6a003bac). */
+    /* Slice #73: Place ui_tid=24 stack directly in verified-untouched 10 KB fast on-chip SRAM
+     * (0x6a005400..0x6a007bff; live Body #1 verified stock REALOS stops at 0x6a00500f and
+     * 0x6a005010..0x6a007fff is untouched power-on SRAM noise). */
     const uint32_t stk_size = K10D_UI_SRAM_STACK_SIZE;
     uint32_t *stk = (uint32_t *)(uintptr_t)K10D_UI_SRAM_STACK_BASE;
     for (uint32_t i = 0U; i < (stk_size >> 2); i++) {

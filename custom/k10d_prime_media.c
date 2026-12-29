@@ -50,6 +50,7 @@ extern void     k10d_lab_hot_pixel_restore_raw12(void);
 #define K10D_PLAY_MAX_BYTES  (8U * 1024U * 1024U - 65536U)
 
 static uint32_t g_prime_arena_base = 0U;
+volatile uint32_t g_k10d_sdram_dma_fence[16] __attribute__((aligned(64))); /* .bss in SDRAM */
 static uint16_t g_b2y_active_w;    /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 3872U */
 static uint16_t g_b2y_active_h;    /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 2592U */
 static uint8_t  g_cap_ycbcr_valid; /* 1 while K10D_CAP_Y/CB/CR holds valid planar 4:2:2 */
@@ -983,12 +984,14 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr8(0x40030000U, (uint8_t)(0x88U | sub));
     mmio_wr8(0x40030012U, 0x02U);
     mmio_wr8(0x4003000eU, 0xe0U);
+    k10d_sdram_dma_barrier();
     mmio_wr16(0x40030f00U, (mmio_rd16(0x40030f00U) & 0x03fdU) | 0x4000U);
     mmio_wr16(0x40030f20U, (mmio_rd16(0x40030f20U) & 0x000fU) | 0x4000U);
     mmio_wr8(0x40030001U, 0x01U);
 
     /* Wait for completion (0x4003000f bits 0x40/0x80 OR 0x40030402 bit 7 0x0080) or HW error */
     uint8_t st = wait_u8_mask_val(0x4003000fU, (uint8_t)(0x40U | 0x80U | 0x20U | 0x04U), 1500U);
+    k10d_sdram_dma_barrier();
     uint16_t st402 = mmio_rd16(0x40030402U);
     int ok = (((st & (0x40U | 0x80U)) != 0U) || ((st402 & 0x0080U) != 0U)) &&
              ((st & (0x20U | 0x04U)) == 0U);
@@ -1748,11 +1751,13 @@ int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
     mmio_wr16(0x40100b00U, b2y_b00);
     mmio_wr16(0x40100e00U, 0x8122U);
     mmio_wr16(0x40100d00U, 0x0011U);
+    k10d_sdram_dma_barrier();
     mmio_wr16(0x40128200U, 0x4000U);
     mmio_wr16(0x40100000U, 0x0040U);
     mmio_wr16(0x40128100U, (uint16_t)(0x4000U | fe_mode));
 
     int ok = wait_u16_mask(0x40128004U, 0x0100U, 2000U);
+    k10d_sdram_dma_barrier();
     mmio_wr16(0x40128004U, 0x0300U);
     mmio_wr16(0x40128200U, 0x0000U);
     mmio_wr16(0x40128100U, fe_mode);
@@ -1847,11 +1852,13 @@ int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
     mmio_wr16(0x40100b00U, 0x8000U);
     mmio_wr16(0x40100e00U, 0x8122U);
     mmio_wr16(0x40100d00U, 0x0011U);
+    k10d_sdram_dma_barrier();
     mmio_wr16(0x40128200U, 0x4000U);
     mmio_wr16(0x40100000U, 0x0040U);
     mmio_wr16(0x40128100U, 0x4020U);
 
     int ok = wait_u16_mask(0x40128004U, 0x0100U, 500U);
+    k10d_sdram_dma_barrier();
     mmio_wr16(0x40128004U, 0x0300U);
     mmio_wr16(0x40128200U, 0x0000U);
     mmio_wr16(0x40128100U, 0x0020U);
@@ -2587,11 +2594,13 @@ int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality
         mmio_wr8(0x40030008U, (uint8_t)(eh & 0xffU));
         mmio_wr8(0x40030009U, (uint8_t)(ew >> 8));
         mmio_wr8(0x4003000aU, (uint8_t)(ew & 0xffU));
+        k10d_sdram_dma_barrier();
         mmio_wr16(0x40030f00U, 0x4000U);    /* Enable JPEG DMA (encode 4:2:2) */
         mmio_wr16(0x40030f20U, 0x4000U);
         mmio_wr8(0x40030001U, 0x01U);
 
         jpg_ok = wait_u16_mask(0x40030402U, 0x0080U, 1000U);
+        k10d_sdram_dma_barrier();
         st402 = mmio_rd16(0x40030402U);
         ff6   = mmio_rd16(0x40030ff6U);
         raw_sz = ((uint32_t)mmio_rd8(0x4003000bU) << 16) |
@@ -2913,11 +2922,13 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
     mmio_wr8(0x40030008U, (uint8_t)(480U & 0xffU));
     mmio_wr8(0x40030009U, (uint8_t)(640U >> 8));
     mmio_wr8(0x4003000aU, (uint8_t)(640U & 0xffU));
+    k10d_sdram_dma_barrier();
     mmio_wr16(0x40030f00U, 0x4100U);    /* Enable JPEG DMA (encode 4:2:0) */
     mmio_wr16(0x40030f20U, 0x4000U);
     mmio_wr8(0x40030001U, 0x01U);
 
     int ok = wait_u16_mask(0x40030402U, 0x0080U, 600U);
+    k10d_sdram_dma_barrier();
     /* CRITICAL (verified live on K10D silicon): prime_jpeg_teardown() soft-resets the JPEG
      * core and zeroes 0x4003000b..0d! Must read raw_sz BEFORE teardown! */
     uint32_t raw_sz = ((uint32_t)mmio_rd8(0x4003000bU) << 16) |

@@ -678,6 +678,7 @@ static void k10f_rc_load_block(uint32_t rc, const uint8_t *blk, uint32_t blen) {
 }
 
 static void k10f_rc_start(uint32_t rc) {
+    k10d_sdram_dma_barrier();
     mmio_wr16(rc + 0x1ffeU, 0x8000U);
     mmio_wr16(rc + 0x000eU, 0x0008U);
     mmio_wr16(rc + 0x1ffcU, 0x8000U);
@@ -704,6 +705,7 @@ static int k10f_rc_wait(uint32_t rc) {
     mmio_wr16(rc + 0x0000U, mmio_rd16(rc + 0x0000U) & 0x00e7U);
     mmio_wr16(rc + 0x1ffeU, 0x8000U);
     mmio_wr16(rc + 0x000eU, 0x0008U);
+    k10d_sdram_dma_barrier();
     return ok;
 }
 
