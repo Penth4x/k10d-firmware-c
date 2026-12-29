@@ -190,8 +190,11 @@ static const uint8_t k_qtable_chroma[64] = {
 };
 
 static void load_jpeg_quant_tables(uint8_t quality_idx) {
-    /* Scale factor: 0=*** (q~90 -> 20%), 1=** (q~80 -> 40%), 2=* (q~68 -> 75%) */
-    uint32_t scale = (quality_idx == 0U) ? 20U : (quality_idx == 1U) ? 40U : 75U;
+    /* Slice #77h (2026 studio-grade 4:2:2 JPEGs for modern high-DPI displays):
+     *   0 = *** Best   (q~97 ->  6% Annex K: DC/low=1, high=6..7, chroma=1..6)
+     *   1 = **  Better (q~93 -> 14% Annex K: auto-fallback if ultra-noisy shot nears 8 MB)
+     *   2 = *   Good   (q~85 -> 30% Annex K) */
+    uint32_t scale = (quality_idx == 0U) ? 6U : (quality_idx == 1U) ? 14U : 30U;
     for (uint32_t i = 0; i < 64U; i++) {
         uint32_t ql = ((uint32_t)k_qtable_luma[i] * scale + 50U) / 100U;
         uint32_t qc = ((uint32_t)k_qtable_chroma[i] * scale + 50U) / 100U;
