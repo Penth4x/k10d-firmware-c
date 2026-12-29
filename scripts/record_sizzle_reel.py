@@ -116,6 +116,50 @@ F_TITLE = load_font(36, True)
 F_SUB = load_font(22, False)
 F_KEY = load_font(24, True)
 F_SMALL = load_font(16, True)
+F_CARD_EYE = load_font(26, True)
+F_CARD_TITLE = load_font(62, True)
+F_CARD_SUB = load_font(28, False)
+
+
+def render_interstitial_card(eyebrow: str, title: str, subtitle: str,
+                             progress: float, size=(1280, 1080)) -> Image.Image:
+    """Render a clean, high-contrast full-screen studio chapter card with viewfinder accents."""
+    w, h = size
+    canvas = Image.new("RGB", (w, h), (10, 13, 19))
+    d = ImageDraw.Draw(canvas)
+
+    # Subtle dark vignette frame + gold optical viewfinder corner brackets
+    m, blen = 72, 46
+    col_b = (245, 183, 49)
+    # Top-left
+    d.rectangle([m, m, m + blen, m + 4], fill=col_b)
+    d.rectangle([m, m, m + 4, m + blen], fill=col_b)
+    # Top-right
+    d.rectangle([w - m - blen, m, w - m, m + 4], fill=col_b)
+    d.rectangle([w - m - 4, m, w - m, m + blen], fill=col_b)
+    # Bottom-left
+    d.rectangle([m, h - m - 4, m + blen, h - m], fill=col_b)
+    d.rectangle([m, h - m - blen, m + 4, h - m], fill=col_b)
+    # Bottom-right
+    d.rectangle([w - m - blen, h - m - 4, w - m, h - m], fill=col_b)
+    d.rectangle([w - m - 4, h - m - blen, w - m, h - m], fill=col_b)
+
+    def draw_centered(text, y, font, fill):
+        bb = d.textbbox((0, 0), text, font=font)
+        tw = bb[2] - bb[0]
+        d.text(((w - tw) // 2, y), text, font=font, fill=fill)
+
+    cy = h // 2
+    draw_centered(eyebrow, cy - 110, F_CARD_EYE, (245, 183, 49))
+    d.rectangle([w // 2 - 90, cy - 64, w // 2 + 90, cy - 60], fill=(70, 84, 112))
+    draw_centered(title, cy - 38, F_CARD_TITLE, (255, 255, 255))
+    draw_centered(subtitle, cy + 56, F_CARD_SUB, (130, 212, 255))
+
+    # Full-width 6px progress bar along bottom edge
+    d.rectangle([0, h - 6, w - 1, h - 1], fill=(28, 34, 48))
+    prog_w = max(8, int(w * max(0.0, min(1.0, progress))))
+    d.rectangle([0, h - 6, prog_w, h - 1], fill=(245, 183, 49))
+    return canvas
 
 
 def render_annotated_frame(lcd_img: Image.Image, chapter: str, subtitle: str,
@@ -711,21 +755,88 @@ def main():
 
     hd_list = os.path.join(tmp, "hd_concat.txt")
     lcd_list = os.path.join(tmp, "lcd_concat.txt")
+
+    # Insert clean full-screen studio interstitial chapter cards between major acts
+    act_cards = [
+        ("Cold Boot Splash", None, 2.0,
+         "PENTAX K10D  ·  PentH4X v1.90",
+         "2006 Hardware, Reborn",
+         "Open-Source FR60 Firmware  ·  LVGL 9 + Lua 5.4"),
+        ("7-Card Fn Quick Compass", "Fn BUTTON", 1.7,
+         "FAST ERGONOMICS",
+         "Fn Compass & Vintage Glass",
+         "M42 Lens Picker  ·  Crop & Desqueeze  ·  3-Col Film Picker"),
+        ("Live 10.2 MP Hardware Capture", None, 1.6,
+         "MILBEAUT M-4 SILICON",
+         "Live 10.2 MP Capture",
+         "Hardware B2Y  ·  12-Bit DNG + Full Vintage Lens EXIF"),
+        ("On-Camera Film Lab", None, 1.7,
+         "MOBILE DARKROOM",
+         "On-Camera Film Lab",
+         "58+ Hardware Film Stocks  ·  Saturated Velvia 50  ·  0.00 px Split"),
+        ("Film Lab Recipe Picker", "OK -> Tri-X 400", 1.7,
+         "MONOCHROME & TEXTURE",
+         "Crunchy Tri-X 400",
+         "Organic Film Grain  ·  Optical r² Vignette  ·  Zero-Flash Split"),
+        ("4-Step HW B2Y Zoom + Split", "2x ZOOM", 1.6,
+         "PIXEL-EXACT LOUPE",
+         "4-Step Hardware Zoom",
+         "1x → 2x → 3x → 1:1 Native Sensor Pixels  ·  Split Retained"),
+        ("Interactive Crop Editor", "ROW 15", 1.6,
+         "LIVE FRAMING",
+         "Move & Resize Crop",
+         "0-ms LVGL Overlay  ·  3:2, 4:5, 1:1, 16:9 & 65:24 XPan"),
+    ]
+    closing_card = (
+        2.4,
+        "PENTAX K10D  ·  PentH4X v1.90",
+        "2006 Silicon. Modern Darkroom.",
+        "100% Open-Source  ·  Running on Physical K10D Hardware",
+    )
+
+    used_cards = set()
+    entries = []  # ("card", dur, eye, title, sub) | ("shot", png_path, dur, ch, sub, bul, pill)
+    for png_path, dur, ch, sub, bul, pill in timeline:
+        ch_flat = " ".join(ch.split())
+        for ci, (m_ch, m_pill, cdur, eye, ctitle, csub) in enumerate(act_cards):
+            if ci not in used_cards and ch_flat == m_ch and (m_pill is None or m_pill in pill):
+                used_cards.add(ci)
+                entries.append(("card", cdur, eye, ctitle, csub))
+        entries.append(("shot", png_path, dur, ch, sub, bul, pill))
+    entries.append(("card", *closing_card))
+
+    total_hd_dur = sum(e[1] if e[0] == "card" else e[2] for e in entries)
     elapsed = 0.0
     hd_p = lcd_p = ""
+    card_idx = 0
+    shot_idx = 0
     with open(hd_list, "w") as fh, open(lcd_list, "w") as fl:
-        for i, (png_path, dur, ch, sub, bul, pill) in enumerate(timeline):
-            lcd_im = Image.open(png_path).convert("RGB").crop((0, 0, LCD_W, LCD_H))
-            hd_im = render_annotated_frame(lcd_im, ch, sub, bul, pill, (elapsed + dur * 0.5) / total_dur, args.brand)
-            hd_p = os.path.join(hd_dir, f"f_{i:04d}.png")
-            lcd_p = os.path.join(lcd_dir, f"l_{i:04d}.png")
-            hd_im.save(hd_p)
-            lcd_im.resize((1280, 960), Image.Resampling.NEAREST).save(lcd_p)
-            fh.write(f"file '{hd_p}'\nduration {dur:.4f}\n")
-            fl.write(f"file '{lcd_p}'\nduration {dur:.4f}\n")
-            elapsed += dur
+        for ent in entries:
+            if ent[0] == "card":
+                _, cdur, eye, ctitle, csub = ent
+                prog = (elapsed + cdur * 0.5) / total_hd_dur
+                hd_im = render_interstitial_card(eye, ctitle, csub, prog, (1280, 1080))
+                hd_p = os.path.join(hd_dir, f"c_{card_idx:04d}.png")
+                hd_im.save(hd_p)
+                fh.write(f"file '{hd_p}'\nduration {cdur:.4f}\n")
+                # Also include clean 1280x960 title cards in the pure LCD version for pacing? Keep lcd_raw pure LCD!
+                card_idx += 1
+                elapsed += cdur
+            else:
+                _, png_path, dur, ch, sub, bul, pill = ent
+                lcd_im = Image.open(png_path).convert("RGB").crop((0, 0, LCD_W, LCD_H))
+                hd_im = render_annotated_frame(lcd_im, ch, sub, bul, pill, (elapsed + dur * 0.5) / total_hd_dur, args.brand)
+                hd_p = os.path.join(hd_dir, f"f_{shot_idx:04d}.png")
+                lcd_p = os.path.join(lcd_dir, f"l_{shot_idx:04d}.png")
+                hd_im.save(hd_p)
+                lcd_im.resize((1280, 960), Image.Resampling.NEAREST).save(lcd_p)
+                fh.write(f"file '{hd_p}'\nduration {dur:.4f}\n")
+                fl.write(f"file '{lcd_p}'\nduration {dur:.4f}\n")
+                shot_idx += 1
+                elapsed += dur
         fh.write(f"file '{hd_p}'\n")
         fl.write(f"file '{lcd_p}'\n")
+    total_dur = total_hd_dur
 
     mp4_hd = os.path.join(args.out_dir, "penth4x_sizzle_reel.mp4")
     mp4_lcd = os.path.join(args.out_dir, "penth4x_sizzle_lcd_raw.mp4")
