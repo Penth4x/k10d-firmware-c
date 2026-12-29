@@ -1854,7 +1854,10 @@ static int l_cam_prime_b2y(lua_State *L) {
     }
     uint16_t w = 0, h = 0;
     const char *err = NULL;
-    if (!k10d_prime_stage_b2y_ex(wb, ba, gm, has_opts ? &opts : NULL, &w, &h, &err)) {
+    k10d_ui_op_begin("prime_b2y", 60000U);
+    int b2y_ok = k10d_prime_stage_b2y_ex(wb, ba, gm, has_opts ? &opts : NULL, &w, &h, &err);
+    k10d_ui_op_end();
+    if (!b2y_ok) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0);
         lua_pushstring(L, err ? err : "b2y failed");
         return 4;
@@ -1892,7 +1895,10 @@ static int l_cam_prime_jpeg_encode(lua_State *L) {
     }
     uint32_t raw_len = 0;
     const char *err = NULL;
-    if (!k10d_prime_stage_jpeg_encode(w, h, q, &raw_len, &err)) {
+    k10d_ui_op_begin("jpeg_enc", 60000U);
+    int jenc_ok = k10d_prime_stage_jpeg_encode(w, h, q, &raw_len, &err);
+    k10d_ui_op_end();
+    if (!jenc_ok) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0);
         lua_pushstring(L, err ? err : "jpeg encode failed");
         return 3;
@@ -1939,7 +1945,10 @@ static int l_cam_prime_write_dcim_jpeg(lua_State *L) {
     } else {
         ensure_dcim_dirs_and_next_path(sd_fs, path, sizeof(path));
     }
-    if (!write_buf_to_sdfs(sd_fs, path, jpg_buf, jpg_len)) {
+    k10d_ui_op_begin("sd_jpg", 60000U);
+    int w_ok = write_buf_to_sdfs(sd_fs, path, jpg_buf, jpg_len);
+    k10d_ui_op_end();
+    if (!w_ok) {
         lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
         lua_pushstring(L, "SD write failed");
         return 4;
@@ -2013,10 +2022,12 @@ static int l_cam_prime_write_dcim_desqueeze_jpeg(lua_State *L) {
     uint16_t ow = 0U, oh = 0U;
     uint32_t total = 0U;
     const char *err = NULL;
+    k10d_ui_op_begin("desq_jpg", 90000U);
     int ok = k10d_prime_desqueeze_encode_and_stream(desq_idx, quality, &cp,
                                                     desq_sd_stream_write, &sctx,
                                                     &ow, &oh, &total, &err);
     k10d_sdfs_close(sd_fs, handle);
+    k10d_ui_op_end();
     if (!ok) {
         char pbuf[64];
         snprintf(pbuf, sizeof(pbuf), "%s", path);
@@ -2640,7 +2651,10 @@ static int l_cam_k10f_apply_b2y(lua_State *L) {
 
 static int l_cam_k10f_run_post(lua_State *L) {
     uint32_t ymd = (uint32_t)luaL_optinteger(L, 1, 0);
-    lua_pushboolean(L, k10d_k10f_run_post_ops(ymd) ? 1 : 0);
+    k10d_ui_op_begin("k10f_post", 60000U);
+    int ok = k10d_k10f_run_post_ops(ymd);
+    k10d_ui_op_end();
+    lua_pushboolean(L, ok ? 1 : 0);
     return 1;
 }
 
@@ -2679,7 +2693,10 @@ static int l_cam_k10f_apply_fx_capture(lua_State *L) {
     uint16_t grain = (uint16_t)luaL_optinteger(L, 1, 0);
     uint16_t vig   = (uint16_t)luaL_optinteger(L, 2, 0);
     uint32_t ymd   = (uint32_t)luaL_optinteger(L, 3, 0);
-    lua_pushboolean(L, k10d_k10f_apply_fx_capture(grain, vig, ymd) ? 1 : 0);
+    k10d_ui_op_begin("fx_cap", 60000U);
+    int ok = k10d_k10f_apply_fx_capture(grain, vig, ymd);
+    k10d_ui_op_end();
+    lua_pushboolean(L, ok ? 1 : 0);
     return 1;
 }
 
@@ -2693,7 +2710,10 @@ static int l_cam_k10f_apply_dehaze_layer_a(lua_State *L) {
 static int l_cam_k10f_apply_dehaze_capture(lua_State *L) {
     uint16_t str  = (uint16_t)luaL_optinteger(L, 1, 0);
     uint16_t dist = (uint16_t)luaL_optinteger(L, 2, 60);
-    lua_pushboolean(L, k10d_k10f_apply_dehaze_capture(str, dist) ? 1 : 0);
+    k10d_ui_op_begin("dehaze", 60000U);
+    int ok = k10d_k10f_apply_dehaze_capture(str, dist);
+    k10d_ui_op_end();
+    lua_pushboolean(L, ok ? 1 : 0);
     return 1;
 }
 
@@ -2994,7 +3014,10 @@ static int l_cam_save_layer_a_jpeg(lua_State *L) {
 
     char path[48];
     ensure_dcim_dirs_and_next_path(sd_fs, path, sizeof(path));
-    if (!write_buf_to_sdfs(sd_fs, path, jpg_buf, jpg_len)) {
+    k10d_ui_op_begin("sd_jpg", 60000U);
+    int w_ok = write_buf_to_sdfs(sd_fs, path, jpg_buf, jpg_len);
+    k10d_ui_op_end();
+    if (!w_ok) {
         lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
         lua_pushstring(L, "SD write failed");
         return 4;

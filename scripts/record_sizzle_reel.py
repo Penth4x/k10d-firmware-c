@@ -219,7 +219,8 @@ def main():
     ap.add_argument("--brand", default="PENTAX K10D  PentH4X", help="Header brand string")
     ap.add_argument("--cache-dir", default="", help="Optional directory to persist raw snaps + storyboard.json for instant re-encode")
     ap.add_argument("--reencode", default="", help="Skip QEMU and re-encode directly from a saved --cache-dir")
-    ap.add_argument("--hold-scale", type=float, default=1.25, help="Scale factor for non-wipe shot holds (default: 1.25)")
+    ap.add_argument("--pace-scale", type=float, default=1.35, help="Scale factor for input/menu/hold pacing (default: 1.35 = ~35%% slower)")
+    ap.add_argument("--hold-scale", type=float, default=1.15, help="Extra hang-time scale for hero holds >= 0.65s (default: 1.15)")
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -325,7 +326,7 @@ def main():
                     last_b = b
             print(f"Captured {len(uniq_boot)} unique cold-boot splash frames", flush=True)
             for bi, bp in enumerate(uniq_boot[:8]):
-                dur = 0.95 if bi == len(uniq_boot[:8]) - 1 else 0.14
+                dur = 1.45 if bi == len(uniq_boot[:8]) - 1 else 0.16
                 timeline.append((
                     bp, dur,
                     "Cold Boot\nSplash",
@@ -375,7 +376,7 @@ def main():
                     shot(d, chapter, subtitle, [], key_pill, wait_s=0.02)
 
             # --- SCENE 2: Main Shooting HUD + Live M42 Aperture & Matte-Screen EV Comp ---
-            shot(1.1, "Shooting\nStatus HUD", "High-Contrast 2.5\" TFT UI", [], "HOME SCREEN")
+            shot(1.5, "Shooting\nStatus HUD", "High-Contrast 2.5\" TFT UI", [], "HOME SCREEN")
 
             for ev_code, label, d in [
                 ("on_input({rear_dial=1})",  "REAR DIAL  F2.0", 0.35),
@@ -396,7 +397,7 @@ def main():
 
             # --- SCENE 3: 7-Card Fn Quick Menu Compass (1 card at a time!) ---
             run_lua("on_input({fn=true})", wait_s=0.08)
-            shot(0.85, "7-Card Fn\nQuick Compass", "Classic K10D + 3 Corner Tools", [], "Fn BUTTON", wait_s=0.02)
+            shot(1.25, "7-Card Fn\nQuick Compass", "Classic K10D + 3 Corner Tools", [], "Fn BUTTON", wait_s=0.02)
 
             for ev_lua, pill, d in [
                 ("on_input({up=true})",    "UP  Drive Mode",   0.26),
@@ -426,8 +427,8 @@ def main():
                 ("on_input({down=true})",  "1:1 Square",        0.48),
                 ("on_input({down=true})",  "16:9 Cinema",       0.24),
                 ("on_input({down=true})",  "65:24 XPan",        0.52),
-                ("on_input({right=true})", "2.00x Anamorphic",  0.65),
-                ("on_input({green=true})", "GREEN -> 3:2 Full", 0.45),
+                ("on_input({right=true})", "2.00x Anamorphic",  1.05),
+                ("on_input({green=true})", "GREEN -> 3:2 Full", 0.55),
             ]:
                 run_lua(ev_lua, wait_s=0.05)
                 shot(d, "Crop & Anamorphic\nDesqueeze", "Zero-Scroll 1-Screen Picker", [], pill, wait_s=0.02)
@@ -443,9 +444,9 @@ def main():
                 ("on_input({right=true})",      "STOCK: Portra 160",   0.22),
                 ("on_input({down=true})",       "STOCK: Portra 160NC", 0.20),
                 ("on_input({down=true})",       "STOCK: Portra 160VC", 0.20),
-                ("on_input({down=true})",       "STOCK: Portra 400",   0.55),
-                ("on_input({front_dial=1})",    "FRONT DIAL -> Slide", 0.40),
-                ("on_input({down=true})",       "STOCK: Velvia 50",    0.55),
+                ("on_input({down=true})",       "STOCK: Portra 400",   0.90),
+                ("on_input({front_dial=1})",    "FRONT DIAL -> Slide", 0.48),
+                ("on_input({down=true})",       "STOCK: Velvia 50",    0.90),
                 ("on_input({front_dial=1})",    "FRONT DIAL -> B&W",   0.30),
                 ("on_input({front_dial=1})",    "FRONT DIAL -> Core",  0.30),
                 ("on_input({right=true})",      "Core: Built-In",      0.20),
@@ -466,7 +467,7 @@ def main():
             t_cap = time.monotonic()
             cap_out = run_lua("on_input({shutter_full=true}); print('CAP_DONE', ui_screen_state())", wait_s=0.35)
             print(f"Capture done in {time.monotonic() - t_cap:.1f}s -> {cap_out}", flush=True)
-            shot(1.6, "Live 10.2 MP\nHardware Capture", f"Real Silicon RAW ({os.path.basename(args.dng)})", [], "SHUTTER RELEASE")
+            shot(2.0, "Live 10.2 MP\nHardware Capture", f"Real Silicon RAW ({os.path.basename(args.dng)})", [], "SHUTTER RELEASE")
 
             # --- SCENE 8: Instant Review / Playback -> Enter Film Lab ---
             st_cap = run_lua("print(ui_screen_state())")
@@ -480,44 +481,54 @@ def main():
             lab_st = run_lua("on_input({ok=true}); print('LAB_ENTER', ui_screen_state())", wait_s=0.35)
             print("Film Lab enter:", lab_st, flush=True)
             assert "raw_dev" in lab_st, f"Expected raw_dev, got: {lab_st}"
-            shot(1.0, "On-Camera\nFilm Lab", "Hardware-Accelerated Darktable", [], "FILM LAB (RAW)")
+            shot(1.4, "On-Camera\nFilm Lab", "Hardware-Accelerated Darktable", [], "FILM LAB (RAW)")
 
-            # --- SCENE 9: Film Lab Row 1 -> 3-Col Picker -> Saturated Fuji Velvia 50 (1 step at a time!) ---
+            # --- SCENE 9: Darktable 10-Module Rack -> Fuji Velvia 50 + Haze + Filmic + Color Balance RGB ---
             pk_st = run_lua("on_input({ok=true}); print('PK1', ui_screen_state())", wait_s=0.08)
             assert "lut" in pk_st, f"Expected lut from Row 1 OK, got: {pk_st}"
-            shot(0.60, "Film Lab\nRecipe Picker", "Same 3-Col Picker In-Lab", [], "ROW 1 OK -> Picker", wait_s=0.02)
+            shot(0.65, "Film Lab\nRecipe Picker", "Same 3-Col Picker In-Lab", [], "MOD 1 OK -> Picker", wait_s=0.02)
 
             for ev_lua, pill, d in [
-                ("on_input({front_dial=-1})", "FRONT DIAL -> B&W",    0.25),
-                ("on_input({front_dial=-1})", "FRONT DIAL -> Slide",  0.30),
-                ("on_input({right=true})",    "FAMILY: Fuji Velvia",  0.28),
-                ("on_input({right=true})",    "STOCK: Velvia 100",    0.24),
-                ("on_input({down=true})",     "OK -> Fuji Velvia 50", 0.55),
+                ("on_input({front_dial=-1})", "FRONT DIAL -> B&W",    0.26),
+                ("on_input({front_dial=-1})", "FRONT DIAL -> Slide",  0.32),
+                ("on_input({right=true})",    "FAMILY: Fuji Velvia",  0.30),
+                ("on_input({right=true})",    "STOCK: Velvia 100",    0.26),
+                ("on_input({down=true})",     "OK -> Fuji Velvia 50", 0.58),
             ]:
                 run_lua(ev_lua, wait_s=0.05)
                 shot(d, "Film Lab\nRecipe Picker", "Slide -> Velvia -> 50", [], pill, wait_s=0.02)
             v_st = run_lua("on_input({ok=true}); print('VELVIA', ui_screen_state())", wait_s=0.25)
             print("Velvia state:", v_st, flush=True)
             assert "raw_dev" in v_st and "Fuji Velvia 50" in v_st, f"Expected Fuji Velvia 50, got: {v_st}"
-            shot(0.65, "Saturated\nFuji Velvia 50", "Fuji Velvia 50 ROM KAN", [], "VELVIA 50 APPLIED", wait_s=0.02)
+            shot(0.70, "Saturated\nFuji Velvia 50", "10-Module Rack + Velvia 50 KAN", [], "VELVIA 50 APPLIED", wait_s=0.02)
 
-            # Walk cleanly Row 1 -> Row 4 (Contrast) 1 row at a time, then dial Contrast +2 -> +4!
-            step_many("on_input({down=true})", 3, 0.16, "Saturated\nFuji Velvia 50", "Row 4: Filmic Contrast", "D-PAD  DOWN", hold_last=0.24)
-            run_lua("on_input({right=true}); on_input({right=true}); on_tick(); on_tick()", wait_s=0.14)
-            shot(0.32, "Saturated\nFuji Velvia 50", "Filmic Contrast +2", [], "CONTRAST  +2", wait_s=0.02)
-            run_lua("on_input({right=true}); on_input({right=true}); on_tick(); on_tick()", wait_s=0.14)
-            shot(0.45, "Saturated\nFuji Velvia 50", "Filmic Contrast +4", [], "CONTRAST  +4", wait_s=0.02)
-            # Walk cleanly Row 4 -> Row 8 (Vibrance CBRGB) 1 row at a time, then dial Vibrance +3 -> +6!
-            step_many("on_input({down=true})", 4, 0.15, "Saturated\nFuji Velvia 50", "Row 8: Vibrance (CBRGB)", "D-PAD  DOWN", hold_last=0.24)
-            run_lua("on_input({right=true}); on_input({right=true}); on_input({right=true}); on_tick(); on_tick()", wait_s=0.14)
-            shot(0.35, "Saturated\nFuji Velvia 50", "Vibrance +3", [], "VIBRANCE  +3", wait_s=0.02)
-            run_lua("on_input({right=true}); on_input({right=true}); on_input({right=true}); on_tick(); on_tick()", wait_s=0.14)
-            shot(1.15, "Saturated\nFuji Velvia 50", "Vivid Slide + Tone Sliders", [], "VELVIA 50 + VIB +6", wait_s=0.02)
+            # Walk Rack Row 1 -> Row 3 (Haze Removal), open focused Split View module card!
+            step_many("on_input({down=true})", 2, 0.22, "Darktable\nModule Rack", "Mod 3: Haze Removal", "D-PAD  DOWN", hold_last=0.35)
+            run_lua("on_input({ok=true}); on_tick(); on_tick()", wait_s=0.20)
+            shot(1.20, "Haze Removal\nSplit Focus", "OK Auto-Enables + Opens Split View", [], "OK -> HAZE SPLIT", wait_s=0.02)
+            run_lua("on_input({menu=true})", wait_s=0.10)  # Back to Module Rack (Mod 3)
+            shot(0.35, "Darktable\nModule Rack", "Haze Removal Active", [], "MENU -> RACK", wait_s=0.02)
+
+            # Walk Rack Mod 3 -> Mod 5 (Filmic Tone), open card -> Contrast +4 -> close!
+            step_many("on_input({down=true})", 2, 0.22, "Darktable\nModule Rack", "Mod 5: Filmic Tone", "D-PAD  DOWN", hold_last=0.35)
+            run_lua("on_input({ok=true}); on_tick(); on_tick()", wait_s=0.18)
+            shot(0.55, "Filmic Tone\nModule", "Focused Split View Controls", [], "OK -> FILMIC TONE", wait_s=0.02)
+            run_lua("on_input({right=true}); on_input({right=true}); on_tick(); on_tick()", wait_s=0.16)
+            shot(0.45, "Filmic Tone\nModule", "Filmic Contrast +4", [], "CONTRAST  +4", wait_s=0.02)
+            run_lua("on_input({menu=true})", wait_s=0.10)
+
+            # Walk Rack Mod 5 -> Mod 6 (Color Balance RGB), open card -> Basic Colorful (+15/+15/+8)!
+            run_lua("on_input({down=true})", wait_s=0.06)
+            shot(0.35, "Darktable\nModule Rack", "Mod 6: Color Balance RGB", [], "D-PAD  DOWN", wait_s=0.02)
+            run_lua("on_input({ok=true}); on_tick(); on_tick()", wait_s=0.20)
+            shot(1.35, "Color Balance RGB\nBasic Colorful", "Auto +15% Vib/Sat, +8% Bril", [], "OK -> COLOR BALANCE", wait_s=0.02)
+            run_lua("on_input({menu=true})", wait_s=0.10)
+            shot(1.20, "Saturated\nFuji Velvia 50", "Velvia 50 + Haze + Filmic + CBRGB", [], "MODULES ACTIVE", wait_s=0.02)
 
             # --- SCENE 10: Pixel-Perfect Split View + Smooth Front-Dial Wipe on Saturated Velvia 50! ---
-            run_lua("on_input({info=true})", wait_s=0.06)
+            run_lua("on_input({info=true})", wait_s=0.08)
             run_lua("on_input({raw=true})", wait_s=0.22)
-            shot(0.95, "Hardware B2Y\nBefore | After", "Natural RAW vs. Velvia 50", [], "RAW -> SPLIT VIEW", wait_s=0.02)
+            shot(1.45, "Hardware B2Y\nBefore | After", "Natural RAW vs. Velvia 50", [], "RAW -> SPLIT VIEW", wait_s=0.02)
 
             for _ in range(6):
                 run_lua("on_input({front_dial=-1})", wait_s=0.03)
@@ -528,68 +539,72 @@ def main():
             for _ in range(6):
                 run_lua("on_input({front_dial=-1})", wait_s=0.03)
                 shot(0.08, "Hardware B2Y\nSplit Wipe", "Center Split Line", [], "FRONT DIAL  <<<", wait_s=0.02)
+            shot(1.10, "Hardware B2Y\nBefore | After", "Natural RAW vs. Velvia 50", [], "0.00 px SPLIT", wait_s=0.02)
 
-            # --- SCENE 10b: Crunchy B&W (Kodak Tri-X 400 + Grain + Optical r^2 Vignette, 1 step at a time!) ---
-            run_lua("on_input({info=true})", wait_s=0.06)
-            run_lua("on_input({ael=true})", wait_s=0.22)  # Reset sliders cleanly (keeps Velvia 50 in Slide(2); row stays 8)
-            step_many("on_input({up=true})", 7, 0.11, "On-Camera\nFilm Lab", "Return to Row 1: Film Recipe", "D-PAD  UP", hold_last=0.22)
-            run_lua("on_input({ok=true})", wait_s=0.08)  # Row 1 OK -> 3-Col Picker (starts in Slide(2))
+            # --- SCENE 10b: Crunchy B&W (Kodak Tri-X 400 + Grain + Optical r^2 Vignette via Module Rack!) ---
+            run_lua("on_input({info=true})", wait_s=0.08)
+            run_lua("on_input({ael=true})", wait_s=0.22)  # Reset modules cleanly (rack stays at Mod 6)
+            step_many("on_input({up=true})", 5, 0.16, "On-Camera\nFilm Lab", "Return to Mod 1: Film Recipe", "D-PAD  UP", hold_last=0.30)
+            run_lua("on_input({ok=true})", wait_s=0.08)  # Mod 1 OK -> 3-Col Picker
             for ev_lua, pill, d in [
-                ("on_input({front_dial=1})", "FRONT DIAL -> B&W", 0.28),
-                ("on_input({right=true})",   "FAMILY: Kodak B&W", 0.28),
-                ("on_input({right=true})",   "STOCK: Double-X",   0.22),
-                ("on_input({down=true})",    "OK -> Tri-X 400",   0.55),
+                ("on_input({front_dial=1})", "FRONT DIAL -> B&W", 0.30),
+                ("on_input({right=true})",   "FAMILY: Kodak B&W", 0.30),
+                ("on_input({right=true})",   "STOCK: Double-X",   0.26),
+                ("on_input({down=true})",    "OK -> Tri-X 400",   0.58),
             ]:
                 run_lua(ev_lua, wait_s=0.05)
                 shot(d, "Film Lab\nRecipe Picker", "B&W -> Kodak -> Tri-X 400", [], pill, wait_s=0.02)
             bw_st = run_lua("on_input({ok=true}); print('TRIX', ui_screen_state())", wait_s=0.25)
             print("Tri-X state:", bw_st, flush=True)
             assert "raw_dev" in bw_st and "Tri-X 400" in bw_st, f"Expected Tri-X 400, got: {bw_st}"
-            shot(0.60, "Crunchy Tri-X 400\n+ Film Grain", "Kodak Tri-X 400 Applied (Zero-Flash Split!)", [], "TRI-X 400", wait_s=0.02)
+            shot(0.65, "Crunchy Tri-X 400\n+ Film Grain", "Kodak Tri-X 400 (Zero-Flash Split!)", [], "TRI-X 400", wait_s=0.02)
 
-            # Walk cleanly Row 1 -> 4 (Contrast +8) -> 5 (Shadows -5) -> 7 (Black Pt +4) -> 11 (Grain Heavy) -> 12 (Vignette Med)!
-            step_many("on_input({down=true})", 3, 0.14, "Crunchy Tri-X 400\n+ Film Grain", "Row 4: Filmic Contrast", "D-PAD  DOWN", hold_last=0.20)
-            run_lua("for i=1,4 do on_input({right=true}) end; on_tick(); on_tick()", wait_s=0.14)
-            shot(0.30, "Crunchy Tri-X 400\n+ Film Grain", "Filmic Contrast +4", [], "CONTRAST  +4", wait_s=0.02)
-            run_lua("for i=1,4 do on_input({right=true}) end; on_tick(); on_tick()", wait_s=0.14)
-            shot(0.38, "Crunchy Tri-X 400\n+ Film Grain", "Filmic Contrast +8", [], "CONTRAST  +8", wait_s=0.02)
-            run_lua("on_input({down=true})", wait_s=0.05)
-            shot(0.18, "Crunchy Tri-X 400\n+ Film Grain", "Row 5: Shadows", [], "D-PAD  DOWN", wait_s=0.02)
-            run_lua("for i=1,5 do on_input({left=true}) end; on_tick(); on_tick()", wait_s=0.14)
-            shot(0.38, "Crunchy Tri-X 400\n+ Film Grain", "Deep Shadows -5", [], "SHADOWS  -5", wait_s=0.02)
-            step_many("on_input({down=true})", 2, 0.14, "Crunchy Tri-X 400\n+ Film Grain", "Row 7: Black Point", "D-PAD  DOWN", hold_last=0.20)
-            run_lua("for i=1,4 do on_input({right=true}) end; on_tick(); on_tick()", wait_s=0.14)
-            shot(0.38, "Crunchy Tri-X 400\n+ Film Grain", "Punchy Black Point +4", [], "BLACK PT  +4", wait_s=0.02)
-            step_many("on_input({down=true})", 4, 0.13, "Crunchy Tri-X 400\n+ Film Grain", "Row 11: Film Grain", "D-PAD  DOWN", hold_last=0.22)
-            for pill in ("GRAIN: Fine", "GRAIN: Medium", "GRAIN: Heavy"):
-                run_lua("on_input({right=true}); on_tick(); on_tick()", wait_s=0.14)
-                shot(0.36, "Crunchy Tri-X 400\n+ Film Grain", "Organic Midtone Film Grain", [], pill, wait_s=0.02)
-            run_lua("on_input({down=true})", wait_s=0.05)
-            shot(0.20, "Crunchy Tri-X 400\n+ Film Grain", "Row 12: Optical r² Vignette", [], "D-PAD  DOWN", wait_s=0.02)
-            run_lua("on_input({right=true}); on_tick(); on_tick()", wait_s=0.14)
-            shot(0.35, "Crunchy Tri-X 400\n+ Film Grain", "Optical r² Vignette: Subtle", [], "VIGNETTE: Subtle", wait_s=0.02)
-            run_lua("on_input({right=true}); on_tick(); on_tick()", wait_s=0.14)
-            shot(1.15, "Crunchy Tri-X 400\n+ Film Grain", "High-Contrast B&W + Grain + r² Vignette", [], "TRI-X + GRAIN", wait_s=0.02)
+            # Walk Mod 1 -> Mod 5 (Filmic Tone): open card, Contrast +8, Shadows -5, Black Pt +4!
+            step_many("on_input({down=true})", 4, 0.18, "Crunchy Tri-X 400\n+ Film Grain", "Mod 5: Filmic Tone", "D-PAD  DOWN", hold_last=0.30)
+            run_lua("on_input({ok=true}); on_tick(); on_tick()", wait_s=0.18)
+            shot(0.45, "Crunchy Tri-X 400\n+ Film Grain", "Filmic Tone Split Card", [], "OK -> FILMIC", wait_s=0.02)
+            run_lua("for i=1,6 do on_input({right=true}) end; on_tick(); on_tick()", wait_s=0.16)
+            shot(0.42, "Crunchy Tri-X 400\n+ Film Grain", "Filmic Contrast +8", [], "CONTRAST  +8", wait_s=0.02)
+            run_lua("on_input({down=true})", wait_s=0.06)
+            run_lua("for i=1,5 do on_input({left=true}) end; on_tick(); on_tick()", wait_s=0.16)
+            shot(0.42, "Crunchy Tri-X 400\n+ Film Grain", "Deep Shadows -5", [], "SHADOWS  -5", wait_s=0.02)
+            run_lua("on_input({down=true}); on_input({down=true})", wait_s=0.06)
+            run_lua("for i=1,4 do on_input({right=true}) end; on_tick(); on_tick()", wait_s=0.16)
+            shot(0.45, "Crunchy Tri-X 400\n+ Film Grain", "Punchy Black Point +4", [], "BLACK PT  +4", wait_s=0.02)
+            run_lua("on_input({menu=true})", wait_s=0.10)  # Back to Rack (Mod 5)
+
+            # Walk Mod 5 -> Mod 8 (Grain, Vig & Date): open card -> Grain Heavy + Optical r^2 Vignette Medium!
+            step_many("on_input({down=true})", 3, 0.18, "Crunchy Tri-X 400\n+ Film Grain", "Mod 8: Grain, Vig & Date", "D-PAD  DOWN", hold_last=0.30)
+            run_lua("on_input({ok=true}); on_tick(); on_tick()", wait_s=0.20)
+            shot(0.50, "Crunchy Tri-X 400\n+ Film Grain", "Grain: Fine + Vig: Subtle", [], "OK -> GRAIN & VIG", wait_s=0.02)
+            for pill in ("GRAIN: Medium", "GRAIN: Heavy"):
+                run_lua("on_input({right=true}); on_tick(); on_tick()", wait_s=0.16)
+                shot(0.42, "Crunchy Tri-X 400\n+ Film Grain", "Organic Midtone Film Grain", [], pill, wait_s=0.02)
+            run_lua("on_input({down=true})", wait_s=0.06)
+            run_lua("on_input({right=true}); on_tick(); on_tick()", wait_s=0.16)
+            shot(1.30, "Crunchy Tri-X 400\n+ Film Grain", "High-Contrast B&W + Grain + r² Vignette", [], "VIGNETTE: Medium", wait_s=0.02)
+            run_lua("on_input({menu=true})", wait_s=0.10)  # Back to Rack (Mod 8)
 
             # Hide deck to admire full Split View: Color RAW vs. Crunchy Grainy Tri-X 400!
             run_lua("on_input({info=true})", wait_s=0.10)
-            shot(0.95, "Color RAW vs.\nCrunchy Tri-X", "Zero-Flash Split Compare", [], "COLOR | CRUNCHY B&W", wait_s=0.02)
+            shot(1.45, "Color RAW vs.\nCrunchy Tri-X", "Zero-Flash Split Compare", [], "COLOR | CRUNCHY B&W", wait_s=0.02)
             for _ in range(5):
                 run_lua("on_input({front_dial=1})", wait_s=0.03)
                 shot(0.08, "Color RAW vs.\nCrunchy Tri-X", "Front-Dial Split Wipe", [], "FRONT DIAL  >>>", wait_s=0.02)
             for _ in range(5):
                 run_lua("on_input({front_dial=-1})", wait_s=0.03)
                 shot(0.08, "Color RAW vs.\nCrunchy Tri-X", "Front-Dial Split Wipe", [], "FRONT DIAL  <<<", wait_s=0.02)
+            shot(1.05, "Color RAW vs.\nCrunchy Tri-X", "Zero-Flash Split Compare", [], "TRI-X + GRAIN", wait_s=0.02)
 
             # --- SCENE 11: 4-Step Rear-Dial HW Zoom (1x -> 2x -> 3x -> 1:1) WITH Split Retained! ---
-            for z_lbl in ("REAR DIAL  2x ZOOM", "REAR DIAL  3x ZOOM", "REAR DIAL  1:1 PIXELS"):
+            for z_lbl, zd in [("REAR DIAL  2x ZOOM", 0.95), ("REAR DIAL  3x ZOOM", 0.95), ("REAR DIAL  1:1 PIXELS", 1.35)]:
                 run_lua("on_input({rear_dial=1})", wait_s=0.22)
-                shot(0.85, "4-Step HW B2Y\nZoom + Split", "Inspect Grain & Stamens 1:1", [], z_lbl, wait_s=0.02)
+                shot(zd, "4-Step HW B2Y\nZoom + Split", "Inspect Grain & Stamens 1:1", [], z_lbl, wait_s=0.02)
 
             run_lua("on_input({right=true})", wait_s=0.16)
-            shot(0.32, "1:1 Native\nSensor Pan", "Crisp Grain & Petal Detail", [], "D-PAD  RIGHT", wait_s=0.02)
+            shot(0.40, "1:1 Native\nSensor Pan", "Crisp Grain & Petal Detail", [], "D-PAD  RIGHT", wait_s=0.02)
             run_lua("on_input({down=true})", wait_s=0.16)
-            shot(0.65, "1:1 Native\nSensor Pan", "Crisp Grain & Petal Detail", [], "D-PAD PAN (1:1)", wait_s=0.02)
+            shot(1.05, "1:1 Native\nSensor Pan", "Crisp Grain & Petal Detail", [], "D-PAD PAN (1:1)", wait_s=0.02)
             for _ in range(4):
                 run_lua("on_input({front_dial=-1})", wait_s=0.03)
                 shot(0.10, "1:1 Native\nSplit Wipe", "Zoomed Before | After", [], "FRONT DIAL (1:1)", wait_s=0.02)
@@ -598,9 +613,14 @@ def main():
             run_lua("on_input({raw=true})", wait_s=0.15)
             run_lua("on_input({info=true})", wait_s=0.10)
 
-            # --- SCENE 12: Interactive Move / Resize Crop Frame Editor (1 step at a time!) ---
-            step_many("on_input({down=true})", 3, 0.16, "Interactive\nCrop Editor", "Row 15: Crop & Aspect", "ROW 15  OK -> CROP", hold_last=0.45)
-            run_lua("on_input({ok=true})", wait_s=0.10)
+            # --- SCENE 12: Mod 9 Crop & Desqueeze -> Move/Resize Frame -> Live Cropped Preview! ---
+            run_lua("on_input({down=true})", wait_s=0.06)  # Mod 8 -> Mod 9 (Crop & Desqueeze)
+            shot(0.45, "Interactive\nCrop Editor", "Mod 9: Crop & Desqueeze", [], "MOD 9  OK -> CROP", wait_s=0.02)
+            run_lua("on_input({ok=true})", wait_s=0.10)  # Open Crop & Desqueeze card (sub_row=2: desq)
+            shot(0.40, "Interactive\nCrop Editor", "Crop & Desqueeze Card", [], "DESQUEEZE / CROP", wait_s=0.02)
+            run_lua("on_input({down=true})", wait_s=0.06)  # sub_row=3: Crop & Aspect
+            shot(0.35, "Interactive\nCrop Editor", "Row 3: Crop & Aspect", [], "OK -> MOVE/RESIZE", wait_s=0.02)
+            run_lua("on_input({ok=true})", wait_s=0.10)  # Enter Crop Frame Editor!
             shot(0.55, "Interactive\nCrop Editor", "Move & Resize Crop Frame", [], "CROP FRAME EDITOR", wait_s=0.02)
 
             for ev_lua, pill, dur in [
@@ -612,7 +632,7 @@ def main():
                 ("on_input({front_dial=-1})", "FRONT: Resize 70%", 0.35),
                 ("on_input({rear_dial=1})",   "REAR: 4:3 Classic", 0.22),
                 ("on_input({rear_dial=1})",   "REAR: 4:5 Portrait", 0.22),
-                ("on_input({rear_dial=1})",   "REAR: 1:1 Square",  0.26),
+                ("on_input({rear_dial=1})",   "REAR: 1:1 Square",  0.30),
                 ("on_input({rear_dial=1})",   "REAR: 16:9 Cinema", 0.45),
                 ("on_input({right=true})",    "D-PAD: Move Right", 0.18),
                 ("on_input({right=true})",    "D-PAD: Move Right", 0.22),
@@ -621,14 +641,16 @@ def main():
                 ("on_input({left=true})",     "D-PAD: Move Left",  0.18),
                 ("on_input({down=true})",     "D-PAD: Frame Subject", 0.38),
                 ("on_input({rear_dial=1})",   "REAR: 65:24 XPan",  0.65),
-                ("on_input({ok=true})",       "OK -> Commit Crop", 0.75),
+                ("on_input({ok=true})",       "OK -> Commit Crop", 0.65),
             ]:
                 run_lua(ev_lua, wait_s=0.04)
                 shot(dur, "Interactive\nCrop Editor", "0-ms Live Framing Guide", [], pill, wait_s=0.02)
 
-            # Clean fullscreen finale showing finished photo + crop frame!
+            # Exit Crop card -> Showcase Slice #80 Live Cropped Preview (no crop box!) + Clean Fullscreen Finale!
+            run_lua("on_input({menu=true})", wait_s=0.22)
+            shot(1.45, "Live Cropped\nPreview", "Off Crop Settings -> True Cropped Frame!", [], "MENU -> CROPPED VIEW", wait_s=0.02)
             run_lua("on_input({info=true})", wait_s=0.12)
-            shot(1.8, "Pentax K10D\nPentH4X v1.90", "2006 Hardware, Reborn",
+            shot(2.2, "Pentax K10D\nPentH4X v1.90", "2006 Hardware, Reborn",
                  ["100% Open-Source FR60 C\n+ LVGL 9 + Lua 5.4",
                   "58+ HW Film Stocks,\nSplit View & Crop Lab",
                   "Running on real silicon!"],
@@ -655,9 +677,15 @@ def main():
             json.dump(meta, jf, indent=2)
         print(f"Saved storyboard cache to {args.cache_dir}", flush=True)
 
+    if args.pace_scale != 1.0:
+        # Scale all interactive input/menu/hold steps (keep <= 0.10s split-wipe glides silky)
+        timeline = [
+            (sp, dur * args.pace_scale if dur > 0.10 else dur, ch, sub, bul, pill)
+            for sp, dur, ch, sub, bul, pill in timeline
+        ]
     if args.hold_scale != 1.0:
         timeline = [
-            (sp, dur * args.hold_scale if dur >= 0.45 else dur, ch, sub, bul, pill)
+            (sp, dur * args.hold_scale if dur >= 0.65 else dur, ch, sub, bul, pill)
             for sp, dur, ch, sub, bul, pill in timeline
         ]
 
@@ -730,10 +758,10 @@ def main():
          "PIXEL-EXACT LOUPE",
          "4-Step Hardware Zoom",
          "1x → 2x → 3x → 1:1 Native Sensor Pixels  ·  Split Retained"),
-        ("Interactive Crop Editor", "ROW 15", 1.6,
+        ("Interactive Crop Editor", "MOD 9", 1.6,
          "LIVE FRAMING",
          "Move & Resize Crop",
-         "0-ms LVGL Overlay  ·  3:2, 4:5, 1:1, 16:9 & 65:24 XPan"),
+         "0-ms LVGL Guide  ·  True Cropped Live Preview Outside Crop"),
     ]
     closing_card = (
         2.4,
@@ -761,21 +789,35 @@ def main():
     xfade_idx = 0
     prev_im = None
     prev_was_card = False
-    XFADE_STEPS = 7
-    XFADE_STEP_DUR = 0.0333
+    FADE_BG = Image.new("RGB", (1280, 1080), (10, 13, 19))
+    FADE_BLACK = Image.new("RGB", (1280, 1080), (0, 0, 0))
+    FADE_OUT_STEPS = 11
+    FADE_IN_STEPS = 13
+    FADE_STEP_DUR = 1.0 / float(args.fps)
+
+    def emit_fade(fh_out, im_from: Image.Image, im_to: Image.Image, steps: int):
+        nonlocal xfade_idx
+        for k in range(1, steps + 1):
+            t = k / float(steps + 1)
+            alpha = t * t * (3.0 - 2.0 * t)  # smooth cubic ease-in-out
+            xp = os.path.join(hd_dir, f"x_{xfade_idx:04d}.png")
+            Image.blend(im_from, im_to, alpha).save(xp)
+            fh_out.write(f"file '{xp}'\nduration {FADE_STEP_DUR:.4f}\n")
+            xfade_idx += 1
+
     with open(hd_list, "w") as fh, open(lcd_list, "w") as fl:
         for ent in entries:
             if ent[0] == "card":
                 _, cdur, eye, ctitle, csub = ent
                 prog = (elapsed + cdur * 0.5) / total_hd_dur
                 hd_im = render_interstitial_card(eye, ctitle, csub, prog, (1280, 1080))
-                if prev_im is not None:
-                    for k in range(1, XFADE_STEPS + 1):
-                        alpha = k / (XFADE_STEPS + 1)
-                        xp = os.path.join(hd_dir, f"x_{xfade_idx:04d}.png")
-                        Image.blend(prev_im, hd_im, alpha).save(xp)
-                        fh.write(f"file '{xp}'\nduration {XFADE_STEP_DUR:.4f}\n")
-                        xfade_idx += 1
+                if prev_im is None:
+                    # Opening title card: smooth fade IN from pure black
+                    emit_fade(fh, FADE_BLACK, hd_im, 15)
+                else:
+                    # Dip smoothly out from previous shot to dark studio slate, then fade card IN
+                    emit_fade(fh, prev_im, FADE_BG, FADE_OUT_STEPS)
+                    emit_fade(fh, FADE_BG, hd_im, FADE_IN_STEPS)
                 hd_p = os.path.join(hd_dir, f"c_{card_idx:04d}.png")
                 hd_im.save(hd_p)
                 fh.write(f"file '{hd_p}'\nduration {cdur:.4f}\n")
@@ -788,12 +830,9 @@ def main():
                 lcd_im = Image.open(png_path).convert("RGB").crop((0, 0, LCD_W, LCD_H))
                 hd_im = render_annotated_frame(lcd_im, ch, sub, bul, pill, (elapsed + dur * 0.5) / total_hd_dur, args.brand)
                 if prev_im is not None and prev_was_card:
-                    for k in range(1, XFADE_STEPS + 1):
-                        alpha = k / (XFADE_STEPS + 1)
-                        xp = os.path.join(hd_dir, f"x_{xfade_idx:04d}.png")
-                        Image.blend(prev_im, hd_im, alpha).save(xp)
-                        fh.write(f"file '{xp}'\nduration {XFADE_STEP_DUR:.4f}\n")
-                        xfade_idx += 1
+                    # Fade interstitial card smoothly OUT to dark studio slate, then fade live scene IN
+                    emit_fade(fh, prev_im, FADE_BG, FADE_OUT_STEPS)
+                    emit_fade(fh, FADE_BG, hd_im, FADE_IN_STEPS)
                 hd_p = os.path.join(hd_dir, f"f_{shot_idx:04d}.png")
                 lcd_p = os.path.join(lcd_dir, f"l_{shot_idx:04d}.png")
                 hd_im.save(hd_p)
@@ -804,9 +843,16 @@ def main():
                 prev_was_card = False
                 shot_idx += 1
                 elapsed += dur
+        if prev_im is not None and prev_was_card:
+            # Closing title card: smooth fade OUT to pure black
+            emit_fade(fh, prev_im, FADE_BLACK, 18)
+            end_p = os.path.join(hd_dir, "end_black.png")
+            FADE_BLACK.save(end_p)
+            fh.write(f"file '{end_p}'\nduration 0.3000\n")
+            hd_p = end_p
         fh.write(f"file '{hd_p}'\n")
         fl.write(f"file '{lcd_p}'\n")
-    total_dur = total_hd_dur + xfade_idx * XFADE_STEP_DUR
+    total_dur = total_hd_dur + xfade_idx * FADE_STEP_DUR
 
     mp4_hd = os.path.join(args.out_dir, "penth4x_sizzle_reel.mp4")
     mp4_lcd = os.path.join(args.out_dir, "penth4x_sizzle_lcd_raw.mp4")

@@ -1166,12 +1166,14 @@ function rdev.develop_to_cap_buffers()
   local dh_amt = (rdev.dehaze_presets[rdev.dehaze_i or 1] or rdev.dehaze_presets[1])[2]
   if dh_amt > 0 and cam.k10f_apply_dehaze_capture then
     cam.k10f_apply_dehaze_capture(dh_amt, 60)
+    if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
   end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
   local d_ymd = rdev.date_on and recipes.rtc_ymd() or 0
   if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_capture then
     cam.k10f_apply_fx_capture(g_amt, v_amt, d_ymd)
+    if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
   end
   if desq_idx > 0 and (not rdev.has_crop()) and (rdev.sz_i ~= 1 or not cam.prime_write_dcim_desqueeze_jpeg) then
     ok, _, err = cam.prime_desqueeze(desq_idx)
@@ -1505,7 +1507,9 @@ function rdev.close_mod()
   local target_split = (rdev.split_was == true)
   rdev.mod_open = nil
   rdev.sub_row = 1
-  rdev.msg = ''
+  if not (rdev.msg and (string.find(rdev.msg, 'Saved ', 1, true) or string.find(rdev.msg, 'FAILED', 1, true) or string.find(rdev.msg, 'ERR', 1, true))) then
+    rdev.msg = ''
+  end
   if was_mod == 'geom' and rdev.has_crop() and rdev.raw_loaded then
     rdev.split_cmp = target_split
     rdev.prev_dirty = 0; rdev.full_dirty = 0
@@ -1656,7 +1660,7 @@ local function run_raw_develop()
   else
     local dw, dh
     ok, dw, dh, err = rdev.develop_to_cap_buffers()
-    if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = tostring(err); return false end
+    if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'FAILED: ' .. tostring(err); return false end
     out_w, out_h = dw, dh
     rdev.full_ready_gen = rdev.gen or 0
     rdev.full_out_w = out_w
@@ -1680,12 +1684,12 @@ local function run_raw_develop()
   else
     local raw_len
     ok, raw_len, err = cam.prime_jpeg_encode({ w = out_w, h = out_h, quality = rdev.q_i - 1 })
-    if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'JPEG ERR: ' .. tostring(err); return false end
+    if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'FAILED JPEG: ' .. tostring(err); return false end
     ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, meta_tbl)
   end
   apply_recipe_hw()
   cam.sd_led(false)
-  if not ok then rdev.msg = 'Save ERR: ' .. tostring(err); return false end
+  if not ok then rdev.msg = 'FAILED Save: ' .. tostring(err); return false end
   cam.prime_decode_last_layer_a()
   rdev.last_saved_path = jpath
   if pz.dir_path and not string.find(string.upper(pz.dir_path), '100PENTX', 1, true) then
