@@ -39,6 +39,8 @@
 #define K10F_OP_RESCON_444_MAT 13U
 #define K10F_OP_RESCON_DN422   14U
 #define K10F_OP_RESCON_BOOST   15U
+#define K10F_OP_DEHAZE         16U
+#define K10F_OP_DESQUEEZE      17U
 
 typedef struct {
     uint8_t  loaded;
@@ -68,6 +70,8 @@ int  k10d_k10f_get_matrices(int32_t m1_out[9], int32_t m2_out[9]);
 /* Load K10F v3 20.7 KB B2Y register blob + optional user EV / Film Lab tone sliders into Milbeaut M-4 MMIO */
 int  k10d_k10f_apply_b2y(void);
 int  k10d_k10f_apply_b2y_ex(int8_t ev_tenths);
+#include "k10d_photo_lab.h"
+int  k10d_k10f_apply_b2y_dev(const k10d_lab_dev_t *dev);
 int  k10d_k10f_apply_b2y_tone(int8_t ev_tenths, int8_t black_pt, int8_t highlights,
                               int8_t shadows, int8_t contrast, int8_t split_sh, int8_t split_hi);
 
@@ -80,6 +84,8 @@ int  k10d_k10f_apply_post_layer_a(uint32_t rtc_ymd);
 /* Apply standalone Silver-Halide Grain, Radial Vignette, and/or 90s Quartz Date on Layer A or 10.2 MP capture */
 int  k10d_k10f_apply_fx_layer_a(uint16_t grain_amt, uint16_t vig_amt, uint32_t date_ymd);
 int  k10d_k10f_apply_fx_capture(uint16_t grain_amt, uint16_t vig_amt, uint32_t date_ymd);
+int  k10d_k10f_apply_dehaze_layer_a(uint16_t strength, uint16_t distance);
+int  k10d_k10f_apply_dehaze_capture(uint16_t strength, uint16_t distance);
 
 /* Serialize live Milbeaut M-4 B2Y MMIO registers (+ optional inherited & explicit FX ops) into K10F v3 binary */
 uint32_t k10d_k10f_serialize_hw(uint8_t *out, uint32_t cap, const char *name,

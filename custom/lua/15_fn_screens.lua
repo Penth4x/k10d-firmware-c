@@ -84,7 +84,7 @@ local function draw_fn()
     return
   end
   chrome.begin()
-  chrome.header(cam.model() .. '  ' .. tr('fn'), 'U+L:Lens  U+R:Film  D+L:Crop', T.setup, T.value)
+  chrome.header(cam.model() .. '  ' .. tr('fn'), 'OK: Open', T.setup, T.value)
   chrome.body(T.setup)
   fn_cards_ui = {}
   for _, b in ipairs(layout) do

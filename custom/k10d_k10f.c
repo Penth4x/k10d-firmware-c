@@ -325,50 +325,74 @@ int k10d_k10f_apply_b2y(void) {
     return k10d_k10f_apply_b2y_ex(0);
 }
 
+int k10d_k10f_apply_b2y_dev(const k10d_lab_dev_t *dev) {
+    if (!dev) return k10d_k10f_apply_b2y();
+    if (!k10d_k10f_apply_b2y_ex(dev->exp_ev_tenths)) return 0;
+    int has_tone = (dev->black_pt != 0 || dev->shadows != 0 || dev->contrast != 0 ||
+                    dev->brilliance != 0 || dev->split_sh != 0 || dev->split_hi != 0);
+    if (has_tone || dev->highlights != 0) {
+        uint8_t *buf = (uint8_t *)malloc(12288U);
+        if (buf) {
+            if (dev->highlights != 0) {
+                k10d_lab_build_b000_lut(buf, dev->highlights, dev->exp_ev_tenths);
+                for (uint32_t i = 0U; i < 4096U; i++) {
+                    uint32_t cur = *(const volatile uint8_t *)(uintptr_t)(0x4010b000U + i);
+                    uint32_t v = (cur * (uint32_t)buf[i] + 64U) >> 7;
+                    if (v < 1U) v = 1U;
+                    if (v > 255U) v = 255U;
+                    mmio_wr8(0x4010b000U + i, (uint8_t)v);
+                }
+            }
+            if (has_tone) {
+                uint8_t *lr = buf, *lg = buf + 4096U, *lb = buf + 8192U;
+                for (uint32_t i = 0U; i < 4096U; i++) {
+                    uint8_t v = *(const volatile uint8_t *)(uintptr_t)(0x4010c000U + i);
+                    lr[i] = v; lg[i] = v; lb[i] = v;
+                }
+                k10d_lab_dev_t td = *dev;
+                td.highlights = 0;
+                k10d_lab_apply_tone_to_luts(lr, lg, lb, &td);
+                int use_indep = (dev->split_sh != 0 || dev->split_hi != 0);
+                for (uint32_t i = 0U; i < 4096U; i++) {
+                    mmio_wr8(0x4010c000U + i, lg[i]);
+                    if (use_indep) {
+                        mmio_wr8(0x4010d000U + i, lr[i]);
+                        mmio_wr8(0x4010e000U + i, lg[i]);
+                        mmio_wr8(0x4010f000U + i, lb[i]);
+                    }
+                }
+            }
+            free(buf);
+        }
+    }
+    /* Apply user Vibrance/Saturation MCAS overlay on top of .K10 if non-zero */
+    if (dev->vibrance != 0 || dev->saturation != 0) {
+        int32_t vib = clamp_i(dev->vibrance, -10, 25);
+        int32_t sat = clamp_i(dev->saturation, -20, 25);
+        static const uint8_t k_swt[12] = { 80, 45, 45, 75, 100, 100, 100, 100, 100, 95, 85, 75 };
+        for (uint32_t s = 0U; s < 12U; s++) {
+            uint32_t base = 0x40100560U + s * 0x20U;
+            int32_t off = clamp_i(-(((vib * (int32_t)k_swt[s] * 14) / 100) + ((sat * 34) / 10)), -320, 220) & ~3;
+            int32_t diag = (1024 - 2 * off) & ~3;
+            uint16_t d_reg = (uint16_t)((uint16_t)diag & 0x3ffcU);
+            uint16_t o_reg = (uint16_t)((uint16_t)off & 0x3ffcU);
+            mmio_wr16(base + 0x00U, d_reg); mmio_wr16(base + 0x02U, o_reg); mmio_wr16(base + 0x04U, o_reg);
+            mmio_wr16(base + 0x06U, o_reg); mmio_wr16(base + 0x08U, d_reg); mmio_wr16(base + 0x0aU, o_reg);
+            mmio_wr16(base + 0x0cU, o_reg); mmio_wr16(base + 0x0eU, o_reg); mmio_wr16(base + 0x10U, d_reg);
+        }
+    }
+    return 1;
+}
+
 int k10d_k10f_apply_b2y_tone(int8_t ev_tenths, int8_t black_pt, int8_t highlights,
                              int8_t shadows, int8_t contrast, int8_t split_sh, int8_t split_hi) {
-    if (!k10d_k10f_apply_b2y_ex(ev_tenths)) return 0;
-    int has_tone = (black_pt != 0 || shadows != 0 || contrast != 0 || split_sh != 0 || split_hi != 0);
-    if (!has_tone && highlights == 0) {
-        return 1;
-    }
-    uint8_t *buf = (uint8_t *)malloc(12288U);
-    if (!buf) return 1;
-    /* Slice #59: Compose chromaticity-preserving Highlights multiplicatively onto 0x4010B000 */
-    if (highlights != 0) {
-        k10d_lab_build_b000_lut(buf, highlights, ev_tenths);
-        for (uint32_t i = 0U; i < 4096U; i++) {
-            uint32_t cur = *(const volatile uint8_t *)(uintptr_t)(0x4010b000U + i);
-            uint32_t v = (cur * (uint32_t)buf[i] + 64U) >> 7;
-            if (v < 1U) v = 1U;
-            if (v > 255U) v = 255U;
-            mmio_wr8(0x4010b000U + i, (uint8_t)v);
-        }
-    }
-    if (has_tone) {
-        uint8_t *lr = buf, *lg = buf + 4096U, *lb = buf + 8192U;
-        for (uint32_t i = 0U; i < 4096U; i++) {
-            uint8_t v = *(const volatile uint8_t *)(uintptr_t)(0x4010c000U + i);
-            lr[i] = v; lg[i] = v; lb[i] = v;
-        }
-        k10d_lab_dev_t d;
-        k10d_lab_default_dev(&d);
-        d.black_pt = black_pt; d.highlights = 0;
-        d.shadows = shadows;   d.contrast = contrast;
-        d.split_sh = split_sh; d.split_hi = split_hi;
-        k10d_lab_apply_tone_to_luts(lr, lg, lb, &d);
-        int use_indep = (split_sh != 0 || split_hi != 0);
-        for (uint32_t i = 0U; i < 4096U; i++) {
-            mmio_wr8(0x4010c000U + i, lg[i]);
-            if (use_indep) {
-                mmio_wr8(0x4010d000U + i, lr[i]);
-                mmio_wr8(0x4010e000U + i, lg[i]);
-                mmio_wr8(0x4010f000U + i, lb[i]);
-            }
-        }
-    }
-    free(buf);
-    return 1;
+    k10d_lab_dev_t d;
+    k10d_lab_default_dev(&d);
+    d.exp_ev_tenths = ev_tenths;
+    d.black_pt = black_pt; d.highlights = highlights;
+    d.shadows = shadows;   d.contrast = contrast;
+    d.split_sh = split_sh; d.split_hi = split_hi;
+    return k10d_k10f_apply_b2y_dev(&d);
 }
 
 /* ---- Exact 17x17x17 Integer Tetrahedral 3D LUT Evaluator (Bit-Exact with Film Lab WASM!) ---- */
@@ -541,7 +565,8 @@ static void fx_apply_grain_vig_u32(uint8_t *py_base, uint32_t w, uint32_t h,
     uint16_t vig_gain[257];
     if (va > 0) {
         for (uint32_t r = 0U; r <= 256U; r++) {
-            uint32_t fall = (r * r) >> 8;
+            /* Slice #77g: Smooth optical 75% r^2 + 25% r^4 falloff (clearly visible vs old r^4!) */
+            uint32_t fall = (r * 3U + ((r * r) >> 8)) >> 2;
             int32_t g = 256 - (int32_t)((fall * (uint32_t)va) >> 8);
             if (g < 32) g = 32;
             vig_gain[r] = (uint16_t)g;
@@ -697,7 +722,8 @@ static void fx_apply_vignette_quad(uint8_t *py_base, uint32_t w, uint32_t h, uin
             int32_t dx = ((int32_t)hx - cx) >> 1;
             uint32_t rn2 = (((uint32_t)(dx * dx) + dy2) * inv_r2) >> 16;
             if (rn2 > 256U) rn2 = 256U;
-            uint32_t fall = (rn2 * rn2) >> 8;
+            /* Slice #77g: Smooth optical 75% r^2 + 25% r^4 falloff (clearly visible vs old r^4!) */
+            uint32_t fall = (rn2 * 3U + ((rn2 * rn2) >> 8)) >> 2;
             int32_t gain = 256 - (int32_t)((fall * (uint32_t)a) >> 8);
             if (gain < 32) gain = 32;
             uint32_t x2 = hx << 1;
@@ -705,6 +731,122 @@ static void fx_apply_vignette_quad(uint8_t *py_base, uint32_t w, uint32_t h, uin
             py0[x2 + 1U] = (uint8_t)(((int32_t)py0[x2 + 1U] * gain + 128) >> 8);
             py1[x2]      = (uint8_t)(((int32_t)py1[x2]      * gain + 128) >> 8);
             py1[x2 + 1U] = (uint8_t)(((int32_t)py1[x2 + 1U] * gain + 128) >> 8);
+        }
+    }
+}
+
+/* ---- Slice #77g: Darktable-Style Haze Removal (Dark Channel Prior, Halo-Free Bilinear) ---- */
+static uint16_t g_dehaze_grid[32 * 24];
+static uint16_t g_dehaze_tmp[32 * 24];
+
+static void fx_apply_dehaze(uint8_t *py_base, uint8_t *pcb_base, uint8_t *pcr_base,
+                            uint32_t w, uint32_t h, int is_420,
+                            uint16_t strength, uint16_t distance) {
+    if (!py_base || !pcb_base || !pcr_base || strength == 0U || w < 32U || h < 24U) return;
+    int32_t str  = clamp_i((int32_t)strength, 0, 100);
+    int32_t dist = clamp_i((int32_t)(distance ? distance : 60U), 10, 100);
+    uint32_t cw = w >> 1;
+    const uint32_t gw = 32U, gh = 24U;
+
+    int32_t max_dark = 0, air_y = 235;
+    for (uint32_t gy = 0U; gy < gh; gy++) {
+        uint32_t y0 = (gy * h) / gh, y1 = ((gy + 1U) * h) / gh;
+        uint32_t ystep = (y1 - y0 > 8U) ? ((y1 - y0) >> 2) : 2U;
+        if (ystep < 2U) ystep = 2U;
+        for (uint32_t gx = 0U; gx < gw; gx++) {
+            uint32_t x0 = (gx * w) / gw, x1 = ((gx + 1U) * w) / gw;
+            uint32_t xstep = (x1 - x0 > 8U) ? ((x1 - x0) >> 2) : 2U;
+            if (xstep < 2U) xstep = 2U;
+            int32_t dmin = 255, ysum = 0, cnt = 0;
+            for (uint32_t y = y0; y < y1; y += ystep) {
+                const uint8_t *py  = py_base  + (size_t)y * w;
+                uint32_t cy = is_420 ? (y >> 1) : y;
+                const uint8_t *pcb = pcb_base + (size_t)cy * cw;
+                const uint8_t *pcr = pcr_base + (size_t)cy * cw;
+                for (uint32_t x = x0; x < x1; x += xstep) {
+                    int32_t Y = py[x];
+                    int32_t cb = (int32_t)pcb[x >> 1] - 128;
+                    int32_t cr = (int32_t)pcr[x >> 1] - 128;
+                    int32_t R = clamp_i(Y + ((359 * cr + 128) >> 8), 0, 255);
+                    int32_t G = clamp_i(Y - ((88 * cb + 183 * cr + 128) >> 8), 0, 255);
+                    int32_t B = clamp_i(Y + ((454 * cb + 128) >> 8), 0, 255);
+                    int32_t mn = R < G ? (R < B ? R : B) : (G < B ? G : B);
+                    if (mn < dmin) dmin = mn;
+                    ysum += Y; cnt++;
+                }
+            }
+            g_dehaze_grid[gy * gw + gx] = (uint16_t)dmin;
+            if (dmin > max_dark && cnt > 0) { max_dark = dmin; air_y = ysum / cnt; }
+        }
+    }
+    if (air_y < 185) air_y = 185;
+    if (air_y > 252) air_y = 252;
+
+    for (int pass = 0; pass < 2; pass++) {
+        for (uint32_t gy = 0U; gy < gh; gy++) {
+            for (uint32_t gx = 0U; gx < gw; gx++) {
+                uint32_t sum = 0U, n = 0U;
+                for (int dy = -1; dy <= 1; dy++) {
+                    int yy = (int)gy + dy;
+                    if (yy < 0 || yy >= (int)gh) continue;
+                    for (int dx = -1; dx <= 1; dx++) {
+                        int xx = (int)gx + dx;
+                        if (xx < 0 || xx >= (int)gw) continue;
+                        sum += g_dehaze_grid[(uint32_t)yy * gw + (uint32_t)xx];
+                        n++;
+                    }
+                }
+                g_dehaze_tmp[gy * gw + gx] = (uint16_t)((sum + (n >> 1)) / n);
+            }
+        }
+        memcpy(g_dehaze_grid, g_dehaze_tmp, sizeof(g_dehaze_grid));
+    }
+
+    int32_t omega_q8 = (str * 230) / 100;
+    int32_t t_min_q8 = 256 - (dist * 184) / 100;
+    if (t_min_q8 < 72) t_min_q8 = 72;
+    for (uint32_t i = 0U; i < gw * gh; i++) {
+        int32_t d_norm = ((int32_t)g_dehaze_grid[i] * 256) / air_y;
+        if (d_norm > 256) d_norm = 256;
+        int32_t t = 256 - ((omega_q8 * d_norm) >> 8);
+        if (t < t_min_q8) t = t_min_q8;
+        /* Precompute reciprocal inv_t_q8 = (256 * 256) / t so per-pixel loop has ZERO divides! */
+        g_dehaze_grid[i] = (uint16_t)(65536 / t);
+    }
+
+    uint32_t gx_step2 = ((gw - 1U) * 131072U) / (w - 1U); /* Q16 step for x += 2 -> zero divides in inner loop! */
+    uint32_t gx_max_f = (gw - 1U) * 256U;
+    for (uint32_t y = 0U; y < h; y++) {
+        if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        uint32_t gy_f = (y * (gh - 1U) * 256U) / (h - 1U);
+        uint32_t gy0 = gy_f >> 8, gy1 = (gy0 + 1U < gh) ? gy0 + 1U : gy0;
+        uint32_t fy = gy_f & 255U;
+        uint8_t *py = py_base + (size_t)y * w;
+        int do_c = (!is_420 || ((y & 1U) == 0U));
+        uint32_t cy = is_420 ? (y >> 1) : y;
+        uint8_t *pcb = pcb_base + (size_t)cy * cw;
+        uint8_t *pcr = pcr_base + (size_t)cy * cw;
+        uint32_t gx_acc = 0U;
+        for (uint32_t x = 0U; x < w; x += 2U) {
+            uint32_t gx_f = gx_acc >> 8;
+            if (gx_f > gx_max_f) gx_f = gx_max_f;
+            gx_acc += gx_step2;
+            uint32_t gx0 = gx_f >> 8, gx1 = (gx0 + 1U < gw) ? gx0 + 1U : gx0;
+            uint32_t fx = gx_f & 255U;
+            int32_t i00 = (int32_t)g_dehaze_grid[gy0 * gw + gx0], i10 = (int32_t)g_dehaze_grid[gy0 * gw + gx1];
+            int32_t i01 = (int32_t)g_dehaze_grid[gy1 * gw + gx0], i11 = (int32_t)g_dehaze_grid[gy1 * gw + gx1];
+            int32_t r0 = i00 + (((i10 - i00) * (int32_t)fx) >> 8);
+            int32_t r1 = i01 + (((i11 - i01) * (int32_t)fx) >> 8);
+            int32_t inv_q8 = r0 + (((r1 - r0) * (int32_t)fy) >> 8);
+
+            py[x]      = (uint8_t)clamp_i(air_y + (((int32_t)py[x]      - air_y) * inv_q8 >> 8), 0, 255);
+            py[x + 1U] = (uint8_t)clamp_i(air_y + (((int32_t)py[x + 1U] - air_y) * inv_q8 >> 8), 0, 255);
+            if (do_c) {
+                int32_t inv_c = (256 + inv_q8) >> 1;
+                uint32_t cx = x >> 1;
+                pcb[cx] = (uint8_t)clamp_i(128 + ((((int32_t)pcb[cx] - 128) * inv_c) >> 8), 0, 255);
+                pcr[cx] = (uint8_t)clamp_i(128 + ((((int32_t)pcr[cx] - 128) * inv_c) >> 8), 0, 255);
+            }
         }
     }
 }
@@ -1214,6 +1356,7 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
         const uint8_t *e = g_k10f_buf + g_k10f_info.ops_off + i * 16U;
         uint8_t  op   = e[0];
         uint16_t p0   = rd_be16(e + 2U);
+        uint16_t p1   = rd_be16(e + 4U);
         uint16_t p2   = rd_be16(e + 6U);
         uint32_t poff = rd_be32(e + 8U);
         uint32_t plen = rd_be32(e + 12U);
@@ -1340,8 +1483,30 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
         } else if (op == K10F_OP_QUARTZ_DATE) {
             uint32_t ymd = rtc_ymd ? rtc_ymd : (poff ? poff : 261227U);
             fx_apply_quartz_date(py_base, pcb_base, pcr_base, w, h, is_420, ymd);
+        } else if (op == K10F_OP_DEHAZE && p0 > 0U) {
+            fx_apply_dehaze(py_base, pcb_base, pcr_base, w, h, is_420, p0, p1 ? p1 : 60U);
+        } else if (op == K10F_OP_DESQUEEZE && p0 >= 1U && p0 <= 4U) {
+            if (is_420) k10d_lab_desqueeze_layer_a((uint8_t)p0);
         }
     }
+}
+
+int k10d_k10f_apply_dehaze_layer_a(uint16_t strength, uint16_t distance) {
+    if (strength == 0U) return 1;
+    uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
+    if (!py) return 0;
+    fx_apply_dehaze(py, py + K10D_FB_CB_OFF, py + K10D_FB_CR_OFF, 640U, 480U, 1, strength, distance);
+    k10d_layer_a_snapshot_orig();
+    return 1;
+}
+
+int k10d_k10f_apply_dehaze_capture(uint16_t strength, uint16_t distance) {
+    if (strength == 0U) return 1;
+    uint8_t *py = NULL, *pcb = NULL, *pcr = NULL;
+    uint16_t w = 0U, h = 0U;
+    if (!k10d_prime_get_ycbcr_planes(&py, &pcb, &pcr, &w, &h)) return 0;
+    fx_apply_dehaze(py, pcb, pcr, w, h, 0, strength, distance);
+    return 1;
 }
 
 int k10d_k10f_apply_fx_layer_a(uint16_t grain_amt, uint16_t vig_amt, uint32_t date_ymd) {

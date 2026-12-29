@@ -2153,6 +2153,8 @@ static void lab_parse_dev_opts(lua_State *L, int idx, k10d_lab_dev_t *d) {
     lua_getfield(L, idx, "highlights"); if (lua_isinteger(L, -1)) d->highlights    = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
     lua_getfield(L, idx, "black_pt");   if (lua_isinteger(L, -1)) d->black_pt      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
     lua_getfield(L, idx, "vibrance");   if (lua_isinteger(L, -1)) d->vibrance      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "saturation"); if (lua_isinteger(L, -1)) d->saturation    = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
+    lua_getfield(L, idx, "brilliance"); if (lua_isinteger(L, -1)) d->brilliance    = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
     lua_getfield(L, idx, "clarity");    if (lua_isinteger(L, -1)) d->clarity       = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
     lua_getfield(L, idx, "split_sh");   if (lua_isinteger(L, -1)) d->split_sh      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
     lua_getfield(L, idx, "split_hi");   if (lua_isinteger(L, -1)) d->split_hi      = (int8_t)lua_tointeger(L, -1); lua_pop(L, 1);
@@ -2512,9 +2514,7 @@ static int l_cam_k10f_apply_b2y(lua_State *L) {
     if (lua_istable(L, 1)) {
         k10d_lab_dev_t d;
         lab_parse_dev_opts(L, 1, &d);
-        lua_pushboolean(L, k10d_k10f_apply_b2y_tone(
-            d.exp_ev_tenths, d.black_pt, d.highlights,
-            d.shadows, d.contrast, d.split_sh, d.split_hi) ? 1 : 0);
+        lua_pushboolean(L, k10d_k10f_apply_b2y_dev(&d) ? 1 : 0);
         return 1;
     }
     int ev_tenths = (int)luaL_optinteger(L, 1, 0);
@@ -2565,6 +2565,20 @@ static int l_cam_k10f_apply_fx_capture(lua_State *L) {
     uint16_t vig   = (uint16_t)luaL_optinteger(L, 2, 0);
     uint32_t ymd   = (uint32_t)luaL_optinteger(L, 3, 0);
     lua_pushboolean(L, k10d_k10f_apply_fx_capture(grain, vig, ymd) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_k10f_apply_dehaze_layer_a(lua_State *L) {
+    uint16_t str  = (uint16_t)luaL_optinteger(L, 1, 0);
+    uint16_t dist = (uint16_t)luaL_optinteger(L, 2, 60);
+    lua_pushboolean(L, k10d_k10f_apply_dehaze_layer_a(str, dist) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_k10f_apply_dehaze_capture(lua_State *L) {
+    uint16_t str  = (uint16_t)luaL_optinteger(L, 1, 0);
+    uint16_t dist = (uint16_t)luaL_optinteger(L, 2, 60);
+    lua_pushboolean(L, k10d_k10f_apply_dehaze_capture(str, dist) ? 1 : 0);
     return 1;
 }
 
@@ -6363,6 +6377,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"k10f_preview_layer_a", l_cam_k10f_preview_layer_a},
     {"k10f_apply_fx_layer_a", l_cam_k10f_apply_fx_layer_a},
     {"k10f_apply_fx_capture", l_cam_k10f_apply_fx_capture},
+    {"k10f_apply_dehaze_layer_a", l_cam_k10f_apply_dehaze_layer_a},
+    {"k10f_apply_dehaze_capture", l_cam_k10f_apply_dehaze_capture},
     {"k10f_save",         l_cam_k10f_save},
     {"lab_zebra_overlay", l_cam_lab_zebra_overlay},
     {"lab_raw_loupe",     l_cam_lab_raw_loupe},

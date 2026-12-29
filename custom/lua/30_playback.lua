@@ -926,7 +926,7 @@ end
 local rdev = {
   row = 1, rec_i = 1, wb_i = 1, sz_i = 1, q_i = 1, desq_i = 1,
   ev = 0, contrast = 0, shadows = 0, highlights = 0, black_pt = 0,
-  vibrance = 0, clarity = 0, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1, bw_i = 1,
+  vibrance = 0, saturation = 0, brilliance = 0, dehaze_i = 1, clarity = 0, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1, bw_i = 1,
   crop_scale = 100, crop_cx = 0, crop_cy = 0, crop_edit = false,
   zoom = 0, pan_x = 0, pan_y = 0, split_x = 320,
   preview_only = false, raw_loaded = false, src_is_ram = false,
@@ -939,7 +939,8 @@ local rdev = {
     { name = 'Sepia Glow',  sh =  6, hi =  7 },
   },
   grain_presets  = { { 'Off', 0 }, { 'Fine', 14 }, { 'Medium', 28 }, { 'Heavy', 46 } },
-  vig_presets    = { { 'Off', 0 }, { 'Subtle', 48 }, { 'Medium', 88 }, { 'Strong', 136 } },
+  vig_presets    = { { 'Off', 0 }, { 'Subtle', 72 }, { 'Medium', 128 }, { 'Strong', 184 } },
+  dehaze_presets = { { 'Off', 0 }, { 'Light 20%', 20 }, { 'Med 35%', 35 }, { 'Strong 55%', 55 }, { 'Heavy 75%', 75 } },
   aspect_presets = {
     { name = '3:2 Full',     w = 3872, h = 2592 },
     { name = '4:3 Medium',   w = 3456, h = 2592 },
@@ -992,6 +993,8 @@ function rdev.opts()
     highlights = rdev.highlights,
     black_pt   = rdev.black_pt,
     vibrance   = rdev.vibrance,
+    saturation = rdev.saturation or 0,
+    brilliance = rdev.brilliance or 0,
     clarity    = rdev.clarity,
     split_sh   = sp.sh,
     split_hi   = sp.hi,
@@ -1061,6 +1064,10 @@ function rdev.preview()
       if offscreen and cam.lab_preview_end_offscreen then cam.lab_preview_end_offscreen(false) end
       return
     end
+  end
+  local dh_amt = (rdev.dehaze_presets[rdev.dehaze_i or 1] or rdev.dehaze_presets[1])[2]
+  if dh_amt > 0 and cam.k10f_apply_dehaze_layer_a then
+    cam.k10f_apply_dehaze_layer_a(dh_amt, 60)
   end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
@@ -1140,6 +1147,10 @@ function rdev.develop_to_cap_buffers()
     cam.lab_run_dct(nr_mode, ex.iso or 1600)
     if cam.ui_aborted and cam.ui_aborted() then return false, 0, 0, 'Aborted' end
   end
+  local dh_amt = (rdev.dehaze_presets[rdev.dehaze_i or 1] or rdev.dehaze_presets[1])[2]
+  if dh_amt > 0 and cam.k10f_apply_dehaze_capture then
+    cam.k10f_apply_dehaze_capture(dh_amt, 60)
+  end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
   local d_ymd = rdev.date_on and recipes.rtc_ymd() or 0
@@ -1180,6 +1191,9 @@ function rdev.reset()
   rdev.shadows    = 0
   rdev.highlights = 0
   rdev.vibrance   = 0
+  rdev.saturation = 0
+  rdev.brilliance = 0
+  rdev.dehaze_i   = 1
   rdev.clarity    = 0
   rdev.split_i    = 1
   rdev.grain_i    = 1
@@ -1232,6 +1246,9 @@ function rdev.open(entry)
   rdev.rec_i = recipe_idx or 1
   rdev.grain_i = 1
   rdev.vig_i = 1
+  rdev.dehaze_i = 1
+  rdev.saturation = 0
+  rdev.brilliance = 0
   rdev.date_on = false
   rdev.dct_i = 1
   rdev.aspect_i = 1
@@ -1720,8 +1737,8 @@ local function draw_raw_dev()
     { lbl = 'Shadows',         val = string.format('%+d', rdev.shadows) },
     { lbl = 'Highlights',      val = string.format('%+d', rdev.highlights) },
     { lbl = 'Black Point',     val = string.format('%+d', rdev.black_pt) },
-    { lbl = 'Vibrance (MCAS)', val = string.format('%+d', rdev.vibrance) },
-    { lbl = 'Clarity (5x5 EE)',val = string.format('%+d', rdev.clarity) },
+    { lbl = 'Vibrance (CBRGB)',val = string.format('%+d%s [OK:+15/8]', rdev.vibrance, ((rdev.saturation or 0) ~= 0) and string.format(' S%+d', rdev.saturation) or '') },
+    { lbl = 'Sharpen (5x5 EE)',val = string.format('%+d', rdev.clarity) },
     { lbl = 'Split Tone',      val = sp.name },
     { lbl = 'Film Grain',      val = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[1] },
     { lbl = 'Radial Vignette', val = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[1] },
@@ -1733,6 +1750,8 @@ local function draw_raw_dev()
     { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
     { lbl = 'B&W Lens Filter', val = (rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]).name },
     { lbl = 'Anamorphic Desq', val = (desq_idx == 0) and '1.00x (Off)' or (lab_desq[rdev.desq_i] or '2.00x') },
+    { lbl = 'Brilliance CBRGB',val = string.format('%+d%% [OK:+15/8]', rdev.brilliance or 0) },
+    { lbl = 'Haze Removal',    val = (rdev.dehaze_presets[rdev.dehaze_i or 1] or rdev.dehaze_presets[1])[1] },
   }
   if rdev.src_is_ram then
     rows[#rows + 1] = { lbl = 'Archive RAM RAW', val = 'Save 12-bit .DNG ->' }
@@ -1748,7 +1767,7 @@ local function draw_raw_dev()
     local r = rows[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
-    local is_act = (idx == 17 or idx == 18 or idx == 21)
+    local is_act = (idx == 17 or idx == 18 or idx == 23)
     ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
     ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
     local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val

@@ -1359,7 +1359,7 @@ function on_input(ev)
       if moved then rdev.preview(); on_draw(); return end
     end
 
-    local max_r = rdev.src_is_ram and 21 or 20
+    local max_r = rdev.src_is_ram and 23 or 22
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
@@ -1372,7 +1372,7 @@ function on_input(ev)
       elseif rdev.row == 5 then rdev.shadows = math.max(-15, math.min(15, rdev.shadows + d))
       elseif rdev.row == 6 then rdev.highlights = math.max(-15, math.min(15, rdev.highlights + d))
       elseif rdev.row == 7 then rdev.black_pt = math.max(-10, math.min(10, rdev.black_pt + d))
-      elseif rdev.row == 8 then rdev.vibrance = math.max(-10, math.min(15, rdev.vibrance + d))
+      elseif rdev.row == 8 then rdev.vibrance = math.max(-10, math.min(25, rdev.vibrance + d))
       elseif rdev.row == 9 then rdev.clarity = math.max(-5, math.min(10, rdev.clarity + d))
       elseif rdev.row == 10 then rdev.split_i = ((rdev.split_i - 1 + d) % #rdev.split_presets) + 1
       elseif rdev.row == 11 then rdev.grain_i = ((rdev.grain_i - 1 + d) % #rdev.grain_presets) + 1
@@ -1395,6 +1395,10 @@ function on_input(ev)
       elseif rdev.row == 20 then
         rdev.desq_i = (((rdev.desq_i or 1) - 1 + d) % #lab_desq) + 1
         if rdev.desq_i > 1 then rdev.aspect_i = 1; rdev.crop_scale = 100 end
+      elseif rdev.row == 21 then
+        rdev.brilliance = math.max(-20, math.min(20, (rdev.brilliance or 0) + d * 2))
+      elseif rdev.row == 22 then
+        rdev.dehaze_i = (((rdev.dehaze_i or 1) - 1 + d) % #rdev.dehaze_presets) + 1
       else
         dirty_prev = false
       end
@@ -1411,12 +1415,23 @@ function on_input(ev)
       rdev.full_dirty = 0
       if rdev.row == 1 then
         recipes.open_picker('raw_dev', rdev.rec_i)
+      elseif rdev.row == 8 or rdev.row == 21 then
+        -- 1-click Darktable Basic Colorful (+15% Vibrance/Sat, +8% Brilliance) toggle!
+        if (rdev.vibrance or 0) == 4 and (rdev.saturation or 0) == 15 and (rdev.brilliance or 0) == 8 then
+          rdev.vibrance = 0; rdev.saturation = 0; rdev.brilliance = 0
+          rdev.msg = 'Color Balance RGB: Reset (0/0/0)'
+        else
+          rdev.vibrance = 4; rdev.saturation = 15; rdev.brilliance = 8
+          rdev.msg = 'Color Balance RGB: Basic Colorful (+15% Vib/Sat, +8% Bril)'
+        end
+        rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0
+        rdev.preview()
       elseif rdev.row == 15 then
         rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0
         rdev.crop_edit = true
         rdev.preview()
       elseif rdev.row == 18 then rdev.save_k10()
-      elseif rdev.row == 21 and rdev.src_is_ram then rdev.save_ram_dng()
+      elseif rdev.row == 23 and rdev.src_is_ram then rdev.save_ram_dng()
       else run_raw_develop() end
       on_draw(); return
     end

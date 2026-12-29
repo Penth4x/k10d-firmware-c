@@ -63,8 +63,10 @@ typedef struct {
     int8_t  shadows;         /* -15..+15 (shadow lift/crush; default +3) */
     int8_t  highlights;      /* -15..+15 (highlight recovery/roll-off; default +4) */
     int8_t  black_pt;        /* -10..+10 (black toe anchor; default 0) */
-    int8_t  vibrance;        /* -10..+15 (12-sector MCAS skin-protected boost; default +5) */
-    int8_t  clarity;         /* -5..+10  (5x5 EE clarity & YNR; default +2) */
+    int8_t  vibrance;        /* -10..+25 (12-sector MCAS skin-protected boost; default 0) */
+    int8_t  saturation;      /* -20..+25 (12-sector MCAS uniform perceptual saturation; default 0) */
+    int8_t  brilliance;      /* -20..+20 (Darktable Color Balance RGB mid/hi brilliance; default 0) */
+    int8_t  clarity;         /* -5..+10  (5x5 EE clarity & YNR; default 0) */
     int8_t  split_sh;        /* -10..+10 (shadow cool<->warm tint; default 0) */
     int8_t  split_hi;        /* -10..+10 (highlight cool<->warm tint; default 0) */
     uint8_t dct_mode;        /* 0=Off, 1=Crisp Micro+, 2=Proto #2 4-Pass Fast, 3=Proto #2 16-Pass Col-4 */

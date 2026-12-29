@@ -540,11 +540,12 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
     /* Slice #59: Build real 0x4010B000 chromaticity-preserving scalar highlight LUT (0x80 unity when 0) */
     k10d_lab_build_b000_lut(g_lab_b000, d.highlights, d.exp_ev_tenths);
 
-    int32_t con_p = clamp_i32(d.contrast, -10, 15);
-    int32_t sh_p  = clamp_i32(d.shadows, -15, 15);
-    int32_t sp_sh = clamp_i32(d.split_sh, -10, 10);
-    int32_t sp_hi = clamp_i32(d.split_hi, -10, 10);
-    int use_indep = (sp_sh != 0 || sp_hi != 0);
+    int32_t con_p  = clamp_i32(d.contrast, -10, 15);
+    int32_t sh_p   = clamp_i32(d.shadows, -15, 15);
+    int32_t bril_p = clamp_i32(d.brilliance, -20, 20);
+    int32_t sp_sh  = clamp_i32(d.split_sh, -10, 10);
+    int32_t sp_hi  = clamp_i32(d.split_hi, -10, 10);
+    int use_indep  = (sp_sh != 0 || sp_hi != 0);
 
     /* Stock 1.31 ROM Natural-0 4096-byte tone/gamma LUT (0x1061205A) as true neutral baseline */
     const volatile uint8_t *stock_nat0_gamma = (const volatile uint8_t *)(uintptr_t)0x1061205aU;
@@ -579,8 +580,16 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
             y12 = clamp_i32(y12 + (con_p * s_delta) / 10, 0, 4095);
         }
 
-        int32_t y8 = (sh_p == 0 && con_p == 0) ? (int32_t)stock_nat0_gamma[rolled]
-                                               : clamp_i32((y12 + 8) >> 4, 0, 255);
+        /* 5b. Darktable Color Balance RGB Global Brilliance (smooth mid/upper-mid lift, 0 at 0 and 4095) */
+        if (bril_p != 0) {
+            int32_t env = (int32_t)(((uint32_t)y12 * (uint32_t)(4095 - y12)) >> 12);
+            int32_t wt  = 1280 - ((y12 * 360) >> 12); /* 1.25 - 0.35*u in Q10 */
+            int32_t db  = (int32_t)((((int32_t)bril_p * env) / 100) * wt) >> 11;
+            y12 = clamp_i32(y12 + db, 0, 4095);
+        }
+
+        int32_t y8 = (sh_p == 0 && con_p == 0 && bril_p == 0) ? (int32_t)stock_nat0_gamma[rolled]
+                                                              : clamp_i32((y12 + 8) >> 4, 0, 255);
         int32_t r8 = y8, g8 = y8, b8 = y8;
 
         if (use_indep) {
@@ -634,19 +643,19 @@ static void lab_build_luts_internal(const k10d_lab_dev_t *dev,
     mmio_wr16(0x40100c00U, 0x0800U);
     mmio_wr16(0x40100800U, 0x0000U);
 
-    /* Slice #55 real-silicon verified 12-Sector MCAS (0x40100560..0x401006DF):
-     * Silicon auto-normalizes each row diagonal to (1024 - off1 - off2), so saturation/vibrance
+    /* Slice #55/#77g real-silicon verified 12-Sector MCAS (0x40100560..0x401006DF):
+     * Silicon auto-normalizes each row diagonal to (1024 - off1 - off2), so vibrance + saturation
      * MUST write signed off-diagonals (& 0x3ffc) alongside matching diagonals (row sum = 1024)!
-     * Sectors 1, 2 (red-orange / skin tones) get 45% vibrance weight; sky/foliage get 100%. */
-    int32_t vib = clamp_i32(d.vibrance, -10, 15);
+     * Sectors 1, 2 (red-orange / skin tones) get 45% vibrance weight; saturation applies uniformly. */
+    int32_t vib = clamp_i32(d.vibrance, -10, 25);
+    int32_t sat = clamp_i32(d.saturation, -20, 25);
     static const uint8_t k_sector_wt[12] = {
         80, 45, 45, 75, 100, 100, 100, 100, 100, 95, 85, 75
     };
     for (uint32_t s = 0U; s < 12U; s++) {
         uint32_t base = 0x40100560U + s * 0x20U;
-        /* Positive vib -> negative off-diagonal (-off) & diagonal (1024 + 2*off), step 4 (& 0x3ffc) */
-        int32_t off = -((vib * (int32_t)k_sector_wt[s] * 14) / 100);
-        off = clamp_i32(off, -280, 200) & ~3;
+        int32_t off = -(((vib * (int32_t)k_sector_wt[s] * 14) / 100) + ((sat * 34) / 10));
+        off = clamp_i32(off, -320, 220) & ~3;
         int32_t diag = (1024 - 2 * off) & ~3;
         uint16_t d_reg = (uint16_t)((uint16_t)diag & 0x3ffcU);
         uint16_t o_reg = (uint16_t)((uint16_t)off & 0x3ffcU);
@@ -697,15 +706,16 @@ void k10d_lab_apply_tone_to_luts(uint8_t lr[4096], uint8_t lg[4096], uint8_t lb[
                                  const k10d_lab_dev_t *dev) {
     if (!dev || !lr || !lg || !lb) return;
     /* Note: Highlights is applied chromaticity-preservingly via 0x4010B000 (Slice #59). */
-    if (dev->black_pt == 0 && dev->shadows == 0 &&
+    if (dev->black_pt == 0 && dev->shadows == 0 && dev->brilliance == 0 &&
         dev->contrast == 0 && dev->split_sh == 0 && dev->split_hi == 0) {
         return;
     }
-    int32_t blk   = clamp_i32((int32_t)dev->black_pt * 10, -160, 320);
-    int32_t sh_p  = clamp_i32(dev->shadows, -15, 15);
-    int32_t con_p = clamp_i32(dev->contrast, -10, 15);
-    int32_t sp_sh = clamp_i32(dev->split_sh, -10, 10);
-    int32_t sp_hi = clamp_i32(dev->split_hi, -10, 10);
+    int32_t blk    = clamp_i32((int32_t)dev->black_pt * 10, -160, 320);
+    int32_t sh_p   = clamp_i32(dev->shadows, -15, 15);
+    int32_t con_p  = clamp_i32(dev->contrast, -10, 15);
+    int32_t bril_p = clamp_i32(dev->brilliance, -20, 20);
+    int32_t sp_sh  = clamp_i32(dev->split_sh, -10, 10);
+    int32_t sp_hi  = clamp_i32(dev->split_hi, -10, 10);
 
     uint8_t out_r[256], out_g[256], out_b[256];
     for (int32_t v = 0; v < 256; v++) {
@@ -720,7 +730,13 @@ void k10d_lab_apply_tone_to_luts(uint8_t lr[4096], uint8_t lg[4096], uint8_t lb[
             int32_t s_delta = (env * (y12 - 2048)) >> 11;
             y12 = clamp_i32(y12 + (con_p * s_delta) / 10, 0, 4095);
         }
-        int32_t y8 = (sh_p == 0 && con_p == 0) ? v : clamp_i32((y12 + 8) >> 4, 0, 255);
+        if (bril_p != 0) {
+            int32_t env = (int32_t)(((uint32_t)y12 * (uint32_t)(4095 - y12)) >> 12);
+            int32_t wt  = 1280 - ((y12 * 360) >> 12);
+            int32_t db  = (int32_t)((((int32_t)bril_p * env) / 100) * wt) >> 11;
+            y12 = clamp_i32(y12 + db, 0, 4095);
+        }
+        int32_t y8 = (sh_p == 0 && con_p == 0 && bril_p == 0) ? v : clamp_i32((y12 + 8) >> 4, 0, 255);
         int32_t r8 = y8, g8 = y8, b8 = y8;
         if (sp_sh != 0 || sp_hi != 0) {
             int32_t w_lo = ((255 - y8) * (255 - y8) * y8) >> 16;
@@ -3027,8 +3043,7 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
     if (!mini) return 0;
 
     /* Load REAL K10F v3 B2Y register blob + Film Lab sliders straight into Milbeaut M-4 MMIO */
-    if (!k10d_k10f_apply_b2y_tone(d.exp_ev_tenths, d.black_pt, d.highlights,
-                                  d.shadows, d.contrast, d.split_sh, d.split_hi)) {
+    if (!k10d_k10f_apply_b2y_dev(&d)) {
         return 0;
     }
     if (d.wb_mode == 0U && use_sc && use_sc->awb_r >= 0x80U && use_sc->awb_b >= 0x80U) {
