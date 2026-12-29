@@ -105,7 +105,7 @@ local function draw_info()
   end
   local iso_raw = (iso_i == 1) and 'AUTO' or (fn_items.right.vals[iso_i] or '200')
   local iso_txt = string.gsub(iso_raw, '^ISO%s+', '')
-  local af_locked = ((af.af_mask0 or 0) ~= 0)
+  local af_locked = is_smart and ((af.af_mask0 or 0) ~= 0)
   local mf_txt = af_locked and 'AF LOCK [OK]' or (is_smart and ('AF: ' .. (tel.af_point or 'Center')) or 'MF (M42)')
   local drv_txt = fn_items.up.vals[drv_i] or 'Single'
 

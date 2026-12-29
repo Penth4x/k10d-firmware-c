@@ -1766,12 +1766,19 @@ static void proto2_finesharp_y(uint8_t *py, uint32_t w, uint32_t h, int32_t stre
     free(prev_row);
 }
 
-/* Fast 4x-unrolled 32-bit SDRAM memcpy (avoids stock byte-by-byte _memcpy_bytes on uncached FR60 SDRAM!) */
+/* Fast 8x-unrolled 32-byte-line SDRAM memcpy (matches Milbeaut M-4 32B read+write line buffers!) */
 void k10d_lab_fast_memcpy_u32(void *dst, const void *src, size_t n) {
-    if ((((uintptr_t)dst | (uintptr_t)src) & 3U) == 0U && n >= 16U) {
+    if ((((uintptr_t)dst | (uintptr_t)src) & 3U) == 0U && n >= 32U) {
         uint32_t *d = (uint32_t *)dst;
         const uint32_t *s = (const uint32_t *)src;
         size_t nw = n >> 2;
+        while (nw >= 8U) {
+            uint32_t v0 = s[0], v1 = s[1], v2 = s[2], v3 = s[3];
+            uint32_t v4 = s[4], v5 = s[5], v6 = s[6], v7 = s[7];
+            d[0] = v0; d[1] = v1; d[2] = v2; d[3] = v3;
+            d[4] = v4; d[5] = v5; d[6] = v6; d[7] = v7;
+            d += 8; s += 8; nw -= 8U;
+        }
         while (nw >= 4U) {
             uint32_t v0 = s[0], v1 = s[1], v2 = s[2], v3 = s[3];
             d[0] = v0; d[1] = v1; d[2] = v2; d[3] = v3;

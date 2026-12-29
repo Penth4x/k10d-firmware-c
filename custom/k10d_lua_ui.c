@@ -876,7 +876,7 @@ static char *read_sd_text_file(const char *path, size_t *out_len) {
     uint32_t fsz = info.file_size;
     sd_file_info_delete(&info, 2U);
 
-    if (st == 0 || fsz == 0 || fsz > 65536U) return NULL;
+    if (st == 0 || fsz == 0 || fsz > 524288U) return NULL;
 
     uint32_t handle = 0;
     if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) return NULL;
@@ -3654,15 +3654,14 @@ static int l_cam_poll_input(lua_State *L) {
         g_lever_cooldown = 10U;
     }
     /* Packet 'A' bytes 7/8 carry signed per-event dial deltas (returning to 0 after each tick).
-     * Verified on physical K10D Body #2 + Companion ae_metering_ops_8.c:621/755 (Av default
-     * 0x3c3c0==0 + +/-EV button):
-     *   - pkt.data[7] (0x3c070 / 0x3c498, UDC0 0xB3) = physical REAR e-dial (under thumb)
-     *   - pkt.data[8] (0x3c071 / 0x3c499, UDC1 0xB2) = physical FRONT e-dial (under index finger)
+     * Verified live on physical K10D Body #2 (DA465C14) + synchronized with qemu-frn (5ec44d4a7a):
+     *   - pkt.data[7] (0x3c070 / 0x3c498, UDC0 0xB3) = physical FRONT e-dial (under index finger, native Tv)
+     *   - pkt.data[8] (0x3c071 / 0x3c499, UDC1 0xB2) = physical REAR e-dial (under thumb, native Av; CW = +)
      * Companion cpucom_subcmd_misc.c:651-652 already normalizes their opposing encoder signs. */
-    int32_t cur_r = (int32_t)(int8_t)pkt.data[7];
-    int32_t cur_f = (int32_t)(int8_t)pkt.data[8];
-    int32_t rdial = (cur_r != 0 && cur_r != (int32_t)(int8_t)g_prev_btn[7]) ? cur_r : 0;
-    int32_t fdial = (cur_f != 0 && cur_f != (int32_t)(int8_t)g_prev_btn[8]) ? cur_f : 0;
+    int32_t cur_f = (int32_t)(int8_t)pkt.data[7];
+    int32_t cur_r = (int32_t)(int8_t)pkt.data[8];
+    int32_t fdial = (cur_f != 0 && cur_f != (int32_t)(int8_t)g_prev_btn[7]) ? cur_f : 0;
+    int32_t rdial = (cur_r != 0 && cur_r != (int32_t)(int8_t)g_prev_btn[8]) ? cur_r : 0;
     if (fdial > 16 || fdial < -16) { g_input_glitches++; fdial = 0; }
     else if (fdial > 4) fdial = 4; else if (fdial < -4) fdial = -4;
     if (rdial > 16 || rdial < -16) { g_input_glitches++; rdial = 0; }

@@ -1346,17 +1346,18 @@ function on_input(ev)
         m42_cfg.sync_companion_ev(true)
         on_draw(); return
       end
-      if ev.front_dial and ev.front_dial ~= 0 then
-        -- Physical Front E-Dial (under index finger, unused by Companion for dumb M42 lenses):
-        -- adjusts M42 F-stop ONLY (and pushes automatic matte-screen offset to Companion).
-        local d = (ev.front_dial < 0) and -1 or 1
+      if ev.rear_dial and ev.rear_dial ~= 0 then
+        -- Physical Rear E-Dial (under thumb, K10D native aperture dial in M/Av):
+        -- adjusts M42 F-stop ONLY (CW = stop down toward f/16, CCW = open up toward f/1.4)
+        -- and pushes automatic Natural-Bright-Matte II offset to Companion.
+        local d = (ev.rear_dial < 0) and -1 or 1
         local l = m42_lenses[m42_idx]
         l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d))
         m42_cfg.sync_companion_ev(true)
         on_draw(); return
       end
-      if ev.rear_dial and ev.rear_dial ~= 0 then
-        -- Physical Rear E-Dial (under thumb): owned natively by Companion MCU (Tv in M/Tv/TAv,
+      if ev.front_dial and ev.front_dial ~= 0 then
+        -- Physical Front E-Dial (under index finger): owned natively by Companion MCU (Tv in M/Tv/TAv,
         -- program shift in P, etc.). Never mutate ev_steps or F-stop here; just refresh live HUD!
         m42_cfg._info_sig = ''
         on_draw(); return

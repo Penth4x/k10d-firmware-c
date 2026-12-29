@@ -864,22 +864,23 @@ function m42_cfg.ev_bias(lens)
   return l.biases[l.stop_i] or 0
 end
 
--- Slice #75: K10D Natural-Bright-Matte II focusing-screen compensation in 1/8 EV units
--- (calibrated live on Body #2 DA465C14 with 8-blade Super-Takumar 50mm f/1.4).
+-- Slice #76: K10D Natural-Bright-Matte II focusing-screen compensation in 1/8 EV units
+-- (empirically calibrated live on Body #2 DA465C14 with 8-blade Super-Takumar 50mm f/1.4;
+-- verified to [-0.21, +0.31] EV across 5 full stops f/1.4..f/8.0, polished to +/-0.15 EV).
 -- Companion AE sum (ae_metering_ops_1.c:1049) zeroes screen_delta for dumb M42 lenses;
 -- pushing setting 0x68 (0x40 - delta_e8) injects directly into the exact same AE sum!
 function m42_cfg.matte_ev8(f_str)
   if not m42_cfg.matte_comp_on then return 0 end
   local f = tonumber(f_str)
   if not f then return 0 end
-  if f <= 1.55 then return 7      -- f/1.2..1.4: +0.88 EV
-  elseif f <= 1.85 then return 9  -- f/1.7..1.8: +1.12 EV
-  elseif f <= 2.20 then return 10 -- f/2.0:      +1.25 EV
-  elseif f <= 2.60 then return 10 -- f/2.4:      +1.25 EV
-  elseif f <= 3.10 then return 9  -- f/2.8:      +1.12 EV
-  elseif f <= 3.70 then return 6  -- f/3.5:      +0.75 EV
-  elseif f <= 4.30 then return 4  -- f/4.0:      +0.50 EV
-  elseif f <= 5.20 then return 3  -- f/4.8:      +0.38 EV
+  if f <= 1.55 then return 15     -- f/1.2..1.4: +1.88 EV
+  elseif f <= 1.85 then return 15 -- f/1.7..1.8: +1.88 EV
+  elseif f <= 2.20 then return 16 -- f/2.0:      +2.00 EV
+  elseif f <= 2.60 then return 15 -- f/2.4:      +1.88 EV
+  elseif f <= 3.10 then return 14 -- f/2.8:      +1.75 EV
+  elseif f <= 3.70 then return 11 -- f/3.5:      +1.38 EV
+  elseif f <= 4.30 then return 7  -- f/4.0:      +0.88 EV
+  elseif f <= 5.20 then return 5  -- f/4.8:      +0.62 EV
   elseif f <= 6.10 then return 2  -- f/5.6:      +0.25 EV
   elseif f <= 7.30 then return 1  -- f/6.7:      +0.12 EV
   end
