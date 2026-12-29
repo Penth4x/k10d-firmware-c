@@ -1064,13 +1064,11 @@ function rdev.preview()
   if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_layer_a then
     cam.k10f_apply_fx_layer_a(g_amt, v_amt, d_ymd)
   end
+  local desq_idx = (z == 0 and not rdev.has_crop() and (rdev.desq_i or 1) > 1) and ((rdev.desq_i or 1) - 1) or 0
   if rdev.split_cmp and cam.lab_split_before then
-    cam.lab_split_before(rdev.split_x or 320)
-  end
-  if z == 0 then
-    if (not rdev.has_crop()) and (rdev.desq_i or 1) > 1 and cam.lab_desqueeze_layer_a then
-      cam.lab_desqueeze_layer_a(rdev.desq_i - 1)
-    end
+    cam.lab_split_before(rdev.split_x or 320, desq_idx, false)
+  elseif desq_idx > 0 and cam.lab_desqueeze_layer_a then
+    cam.lab_desqueeze_layer_a(desq_idx)
   end
 end
 

@@ -92,6 +92,10 @@ int k10d_prime_stage_b2y_ex(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
 /* Slice #62: Single-strip 640x480 Real Milbeaut M-4 Hardware B2Y Preview straight to Layer A!
  * Input: 672x496 packed-12-bit BE RGGB mini-RAW (stride 1008 B, 16px/8px Bayer guard margins).
  * Runs in ~3 ms on real K10D silicon with 100% hardware WYSIWYG parity (CCM/MCAS/0xB000/0xC000). */
+int k10d_prime_stage_b2y_mini_to_fb(const uint8_t *mini_raw_672x496,
+                                    uint32_t dst_ycbcr420_va,
+                                    uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                    uint8_t skip_init);
 int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
                                          uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                          uint8_t skip_init);

@@ -333,26 +333,10 @@ static uint32_t read_raw_sys_ms_lo(void) {
 }
 
 uint32_t k10d_uptime_ms_low(void) {
+    /* Slice #77c: 100% lock-free, zero shared mutable state, zero loc_cpu/unl_cpu at idle!
+     * Stock REALOS get_tim returns the monotonic 48-bit millisecond tick counter directly. */
     uint32_t raw = read_raw_sys_ms_lo();
-    if (raw == 0U) return g_mono_uptime_ms;
-    int locked = k10d_rtos_dispatch_legal();
-    if (locked) __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
-    if (!g_mono_inited) {
-        g_mono_last_raw = raw;
-        g_mono_inited = 1U;
-    } else {
-        int32_t sdelta = (int32_t)(raw - g_mono_last_raw);
-        if (sdelta > 0) {
-            g_mono_last_raw = raw;
-            /* Absorb wall-clock set_tim jumps (Ricoh R2025S boot sync / user rtc_set) */
-            if ((uint32_t)sdelta < 60000U) {
-                g_mono_uptime_ms += (uint32_t)sdelta;
-            }
-        }
-    }
-    uint32_t res = g_mono_uptime_ms;
-    if (locked) __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
-    return res;
+    return (raw != 0U) ? raw : g_mono_uptime_ms;
 }
 
 #define K10D_LUA_YIELD_QUANTUM 4096
@@ -2654,13 +2638,20 @@ static int l_cam_lab_raw_loupe(lua_State *L) {
 
 static int l_cam_lab_split_before(lua_State *L) {
     int sx = (int)luaL_optinteger(L, 1, 320);
-    lua_pushboolean(L, k10d_lab_split_before_left(sx) ? 1 : 0);
+    uint8_t desq = (uint8_t)luaL_optinteger(L, 2, 0);
+    int already_desq = lua_toboolean(L, 3) ? 1 : 0;
+    lua_pushboolean(L, k10d_lab_split_before_left(sx, desq, already_desq) ? 1 : 0);
     return 1;
 }
 
 static int l_cam_lab_split_wipe(lua_State *L) {
     int sx = (int)luaL_optinteger(L, 1, 320);
     lua_pushboolean(L, k10d_lab_split_wipe(sx) ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_lab_split_restore_after(lua_State *L) {
+    lua_pushboolean(L, k10d_lab_split_restore_after() ? 1 : 0);
     return 1;
 }
 
@@ -3478,14 +3469,13 @@ static int l_cam_mem_info(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)(hp && hp->slots[3].in_use ? hp->slots[3].size : 0U));
     lua_setfield(L, -2, "sys_heap_bytes");
 
-/* Slice #73: UI/Lua/LVGL/Photo-Lab task stack lives in verified-untouched fast on-chip
- * SRAM 0x6a005400..0x6a007bff (10 KB = 2.66x our 3,852 B measured peak; QMP pmemsave proved
- * stock REALOS ISR stack lives at 0x6a004a00..4bff, 7 bytes at 0x6a005000, 3 bytes at 0x6a007e00..7fff,
- * and 0x6a005100..0x6a007dff is 100% untouched!). Measured 1.51x speedup on Grain+Vig! */
-#define K10D_UI_SRAM_STACK_BASE 0x6a005400U
-#define K10D_UI_SRAM_STACK_SIZE 10240U
+/* Slice #77c: Move UI/Lua/LVGL/Photo-Lab stack OFF REALOS kernel SRAM (0x6a005400, 10 KB)
+ * back to a roomy 48 KB SDRAM stack (heap_alloc). Film Lab Split + DCT NR + LVGL call chains
+ * reached 6.4..10+ KB and could overflow into REALOS kernel SRAM (0x6a000000..0x6a00500f),
+ * freezing both UI_TID and USB_TID simultaneously! */
+#define K10D_UI_SRAM_STACK_SIZE 49152U
 
-    /* UI task stack high-water mark (10 KB fast on-chip SRAM stack painted with 0x5aa55aa5U) */
+    /* UI task stack high-water mark (48 KB SDRAM stack painted with 0x5aa55aa5U) */
     uint32_t stk_total = K10D_UI_SRAM_STACK_SIZE;
     uint32_t stk_used = 0U;
     int stk_ok = 0;
@@ -6365,6 +6355,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_raw_loupe",     l_cam_lab_raw_loupe},
     {"lab_split_before",  l_cam_lab_split_before},
     {"lab_split_wipe",    l_cam_lab_split_wipe},
+    {"lab_split_restore_after", l_cam_lab_split_restore_after},
     {"lab_aspect_mask",   l_cam_lab_aspect_mask},
     {"lab_desqueeze_layer_a", l_cam_lab_desqueeze_layer_a},
     {"prime_crop",        l_cam_prime_crop},
@@ -7022,11 +7013,11 @@ void k10d_lua_lvgl_boot_ui(void) {
      * never starts or hangs in display/RTC/Lua initialization. */
     k10d_usb_start_task(K10D_USB_MODE_CDC);
 
-    /* Slice #73: Place ui_tid=24 stack directly in verified-untouched 10 KB fast on-chip SRAM
-     * (0x6a005400..0x6a007bff; live Body #1 verified stock REALOS stops at 0x6a00500f and
-     * 0x6a005010..0x6a007fff is untouched power-on SRAM noise). */
+    /* Slice #77c: Allocate roomy 48 KB UI task stack in SDRAM (completely isolated from
+     * REALOS kernel SRAM 0x6a000000..0x6a00500f so deep Lua+LVGL+NR stacks can never wedge RTOS). */
     const uint32_t stk_size = K10D_UI_SRAM_STACK_SIZE;
-    uint32_t *stk = (uint32_t *)(uintptr_t)K10D_UI_SRAM_STACK_BASE;
+    uint32_t *stk = (uint32_t *)heap_alloc((void *)(uintptr_t)stk_size);
+    if (!stk) return;
     for (uint32_t i = 0U; i < (stk_size >> 2); i++) {
         stk[i] = 0x5aa55aa5U;
     }

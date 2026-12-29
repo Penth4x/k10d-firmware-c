@@ -1829,11 +1829,12 @@ int k10d_prime_stage_b2y(uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
  *   - Y  (640x480 = 307,200 B) lands ZERO-COPY directly in Layer A Y (0x8FA7AC00)!
  *   - Cb/Cr (320x480 4:2:2) land in idle staging (JPG_RAW) and fold 2:1 vertically -> Layer A 4:2:0 (<0.5ms)!
  * Identical 4:2:2 register contract on BOTH physical K10D silicon AND Ferro strict qemu-frn! */
-int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
-                                         uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
-                                         uint8_t skip_init) {
+int k10d_prime_stage_b2y_mini_to_fb(const uint8_t *mini_raw_672x496,
+                                    uint32_t dst_ycbcr420_va,
+                                    uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                    uint8_t skip_init) {
     if (!mini_raw_672x496 || !k10d_prime_ensure_buffers()) return 0;
-    uint32_t layer_a_va = K10D_LAYER_A_BASE;
+    uint32_t layer_a_va = dst_ycbcr420_va ? dst_ycbcr420_va : K10D_LAYER_A_BASE;
     if (layer_a_va < 0x80100000U) return 0;
 
     if (!skip_init) {
@@ -1925,6 +1926,13 @@ int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
         }
     }
     return 1;
+}
+
+int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
+                                         uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                         uint8_t skip_init) {
+    return k10d_prime_stage_b2y_mini_to_fb(mini_raw_672x496, K10D_LAYER_A_BASE,
+                                           wb_mode, wb_ba, wb_gm, skip_init);
 }
 
 /* Slice #29: In-place centered aspect-ratio crop of planar 4:2:2 YCbCr capture buffers

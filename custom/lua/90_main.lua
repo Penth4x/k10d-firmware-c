@@ -1156,10 +1156,26 @@ function on_input(ev)
       rdev.preview(); on_draw(); return
     end
     if ev.raw then
+      local was_dirty = (rdev.prev_dirty or 0) > 0
       rdev.prev_dirty = 0; rdev.full_dirty = 0
       rdev.split_cmp = not rdev.split_cmp
-      if rdev.split_cmp and not rdev.split_x then rdev.split_x = 320 end
-      rdev.preview(); on_draw(); return
+      local z = rdev.zoom or 0
+      local desq_idx = (z == 0 and not rdev.has_crop() and (rdev.desq_i or 1) > 1) and ((rdev.desq_i or 1) - 1) or 0
+      if was_dirty then
+        if rdev.split_cmp and not rdev.split_x then rdev.split_x = 320 end
+        rdev.preview()
+      elseif rdev.split_cmp then
+        if not rdev.split_x then rdev.split_x = 320 end
+        -- Layer A already holds the finished (and already-desqueezed!) After frame:
+        -- composite off-screen Before directly with ZERO unsqueeze/resqueeze flash!
+        if cam.lab_split_before then cam.lab_split_before(rdev.split_x, desq_idx, true)
+        else rdev.preview() end
+      else
+        if not (cam.lab_split_restore_after and cam.lab_split_restore_after()) then
+          rdev.preview()
+        end
+      end
+      on_draw(); return
     end
     if ev.green then
       if (rdev.zoom or 0) > 0 and not rdev.force_deck then

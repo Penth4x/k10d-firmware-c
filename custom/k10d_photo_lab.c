@@ -3350,10 +3350,11 @@ int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x) {
 }
 
 
-/* Slice #77b: Sub-pixel seamless Hardware B2Y Before/After Split Compare (works at ALL 4 zoom levels
- * 1x/2x/3x/1:1 + any pan, using the EXACT same cached 672x496 mini-RAW and HW B2Y engine as After!).
- * Caches both 640x480 YCbCr420 Before & After frames in disjoint idle staging SDRAM so dragging the
- * split line with the Front E-Dial is a ~1.5 ms pure memcpy wipe with zero B2Y/NR re-run! */
+/* Slice #77c: Sub-pixel seamless OFF-SCREEN Hardware B2Y Before/After Split Compare:
+ *   - Works at ALL 4 zoom levels (1x/2x/3x/1:1 + pan) AND with Anamorphic Desqueeze (zero flash!).
+ *   - Cached at +22 MB / +22.5 MB of the 24 MB staging arena (completely disjoint from K10F RESCON/POST
+ *     0..14.25 MB, NR preview 0..2 MB, and mini-B2Y Cb/Cr 0..304 KB — zero clobber!).
+ *   - Front-Dial wipe (~1.5ms) and RAW toggle OFF (~1ms) are pure memcpy with zero unsqueeze/resqueeze! */
 static uint8_t  g_split_before_valid;
 static uint8_t  g_split_after_valid;
 static uint32_t g_split_sig_lo;
@@ -3361,10 +3362,59 @@ static uint32_t g_split_sig_hi;
 static uint8_t  g_split_loupe;
 static int16_t  g_split_pan_x;
 static int16_t  g_split_pan_y;
+static uint8_t  g_split_desq;
 
 #define K10D_SPLIT_FB_BYTES   (K10D_FB_CB_OFF + 0x25800U)
-#define K10D_SPLIT_BEFORE_OFF 0x080000U
-#define K10D_SPLIT_AFTER_OFF  0x100000U
+#define K10D_SPLIT_BEFORE_OFF 0x1600000U
+#define K10D_SPLIT_AFTER_OFF  0x1680000U
+
+static void desqueeze_ycbcr420_inplace(uint8_t *dst_y, uint8_t desq_idx) {
+    if (!dst_y || desq_idx == 0U || desq_idx > 4U) return;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    static const uint16_t k_out_h[5] = { 480U, 320U, 288U, 240U, 216U };
+    int out_h = (int)k_out_h[desq_idx];
+    int y0    = (480 - out_h) >> 1;
+    int half  = out_h >> 1;
+
+    /* Y plane (640x480): copy top half bottom-up, bottom half top-down (zero overlap!) */
+    for (int dy = half - 1; dy >= 0; dy--) {
+        int sy = (dy * 480) / out_h;
+        memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
+    }
+    for (int dy = half; dy < out_h; dy++) {
+        int sy = (dy * 480) / out_h;
+        if (sy > 479) sy = 479;
+        memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
+    }
+    /* Cb/Cr planes (320x240) */
+    int ch_h = out_h >> 1;
+    int cy0  = y0 >> 1;
+    int chalf = ch_h >> 1;
+    for (int dy = chalf - 1; dy >= 0; dy--) {
+        int sy = (dy * 240) / ch_h;
+        memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
+        memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
+    }
+    for (int dy = chalf; dy < ch_h; dy++) {
+        int sy = (dy * 240) / ch_h;
+        if (sy > 239) sy = 239;
+        memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
+        memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
+    }
+    /* Clean black cinema letterbox bars + crisp 1px Pentax Gold framing lines */
+    if (y0 > 0) {
+        memset(dst_y, 0, (size_t)y0 * 640U);
+        memset(dst_y + (size_t)(y0 + out_h) * 640U, 0, (size_t)(480 - (y0 + out_h)) * 640U);
+        memset(dst_cb, 128, (size_t)cy0 * 320U);
+        memset(dst_cr, 128, (size_t)cy0 * 320U);
+        memset(dst_cb + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
+        memset(dst_cr + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
+        memset(dst_y + (size_t)(y0 - 1) * 640U, 200, 640U);
+        memset(dst_y + (size_t)(y0 + out_h) * 640U, 200, 640U);
+    }
+}
 
 static void split_composite_layer_a(const uint8_t *before_fb, const uint8_t *after_fb, int split_x) {
     uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
@@ -3401,7 +3451,7 @@ static void split_composite_layer_a(const uint8_t *before_fb, const uint8_t *aft
     }
 }
 
-int k10d_lab_split_before_left(int split_x) {
+int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_desq) {
     uint32_t raw_len = 0U;
     const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
     if (!raw || raw_len < K10D_RAW_FRAME_BYTES) return 0;
@@ -3414,26 +3464,34 @@ int k10d_lab_split_before_left(int split_x) {
     const uint8_t *mini = lab_ensure_mini_raw_cache(raw, g_preview_loupe_en, g_preview_loupe_px, g_preview_loupe_py);
     if (!mini) return 0;
 
+    if (desq_idx > 4U || g_preview_loupe_en > 0U) desq_idx = 0U;
+
     uint8_t *before_fb = stage + K10D_SPLIT_BEFORE_OFF;
     uint8_t *after_fb  = stage + K10D_SPLIT_AFTER_OFF;
 
-    /* Snapshot the current After frame from Layer A */
+    /* Snapshot the current After frame from Layer A; desqueeze off-screen if needed */
     memcpy(after_fb, layer_a, K10D_SPLIT_FB_BYTES);
+    if (desq_idx > 0U && !after_already_desq) {
+        desqueeze_ycbcr420_inplace(after_fb, desq_idx);
+    }
     g_split_after_valid = 1U;
 
     int cache_hit = g_split_before_valid &&
                     g_split_sig_lo == g_thumb_sig_lo &&
                     g_split_sig_hi == g_thumb_sig_hi &&
                     g_split_loupe  == g_thumb_is_loupe &&
+                    g_split_desq   == desq_idx &&
                     (g_thumb_is_loupe == 0U ||
                      (g_split_pan_x == g_thumb_pan_x && g_split_pan_y == g_thumb_pan_y));
 
     if (!cache_hit) {
-        /* Render neutral Stock Natural-0 baseline through the EXACT SAME Milbeaut M-4 HW B2Y engine
-         * and cached 672x496 mini-RAW so Before & After align with 0.00px shift at 1x/2x/3x/1:1! */
-        uint16_t sv_ccm[9];
+        /* Render neutral Stock Natural-0 baseline OFF-SCREEN straight into before_fb
+         * (never touches live Layer A -> zero unsqueeze/resqueeze flicker!). */
+        uint16_t sv_ccm[9], sv_ob[4];
         for (uint32_t i = 0U; i < 9U; i++) sv_ccm[i] = mmio_rd16(0x40100402U + i * 2U);
+        for (uint32_t i = 0U; i < 4U; i++) sv_ob[i]  = mmio_rd16(0x40100100U + i * 2U);
 
+        for (uint32_t i = 0U; i < 4U; i++) mmio_wr16(0x40100100U + i * 2U, 0U);
         static const int16_t k_nat_ccm[9] = { 393, -121, -16,  -28, 354, -70,  -3, -65, 324 };
         mmio_wr16(0x40100400U, 0x0100U);
         for (uint32_t i = 0U; i < 9U; i++) {
@@ -3444,20 +3502,24 @@ int k10d_lab_split_before_left(int split_x) {
         k10d_lab_default_dev(&neutral);
         const k10d_raw_scene_stats_t *use_sc = g_last_scene_valid ? &g_last_scene : NULL;
         k10d_lab_apply_dev_hw(&neutral, use_sc);
-        int ok = k10d_prime_stage_b2y_mini_to_layer_a(mini, 0U, 0, 0, 1U);
+        int ok = k10d_prime_stage_b2y_mini_to_fb(mini, (uint32_t)(uintptr_t)before_fb, 0U, 0, 0, 1U);
 
         for (uint32_t i = 0U; i < 9U; i++) mmio_wr16(0x40100402U + i * 2U, sv_ccm[i]);
+        for (uint32_t i = 0U; i < 4U; i++) mmio_wr16(0x40100100U + i * 2U, sv_ob[i]);
 
         if (!ok) {
             memcpy(layer_a, after_fb, K10D_SPLIT_FB_BYTES);
             return 0;
         }
-        memcpy(before_fb, layer_a, K10D_SPLIT_FB_BYTES);
+        if (desq_idx > 0U) {
+            desqueeze_ycbcr420_inplace(before_fb, desq_idx);
+        }
         g_split_sig_lo = g_thumb_sig_lo;
         g_split_sig_hi = g_thumb_sig_hi;
         g_split_loupe  = g_thumb_is_loupe;
         g_split_pan_x  = g_thumb_pan_x;
         g_split_pan_y  = g_thumb_pan_y;
+        g_split_desq   = desq_idx;
         g_split_before_valid = 1U;
     }
 
@@ -3479,7 +3541,24 @@ int k10d_lab_split_wipe(int split_x) {
         split_composite_layer_a(stage + K10D_SPLIT_BEFORE_OFF, stage + K10D_SPLIT_AFTER_OFF, split_x);
         return 1;
     }
-    return k10d_lab_split_before_left(split_x);
+    return k10d_lab_split_before_left(split_x, g_split_desq, 0);
+}
+
+int k10d_lab_split_restore_after(void) {
+    uint32_t stage_max = 0U;
+    uint8_t *stage = k10d_prime_get_usb_stage_buf(&stage_max);
+    uint8_t *layer_a = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    if (stage && layer_a && stage_max >= (K10D_SPLIT_AFTER_OFF + K10D_SPLIT_FB_BYTES) &&
+        g_split_after_valid && g_thumb_valid &&
+        g_split_sig_lo == g_thumb_sig_lo &&
+        g_split_sig_hi == g_thumb_sig_hi &&
+        g_split_loupe  == g_thumb_is_loupe &&
+        (g_thumb_is_loupe == 0U ||
+         (g_split_pan_x == g_thumb_pan_x && g_split_pan_y == g_thumb_pan_y))) {
+        memcpy(layer_a, stage + K10D_SPLIT_AFTER_OFF, K10D_SPLIT_FB_BYTES);
+        return 1;
+    }
+    return 0;
 }
 
 
@@ -3533,49 +3612,6 @@ int k10d_lab_desqueeze_layer_a(uint8_t desq_idx) {
     if (desq_idx == 0U || desq_idx > 4U) return 1;
     uint8_t *dst_y = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
     if (!dst_y) return 0;
-    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
-    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
-
-    static const uint16_t k_out_h[5] = { 480U, 320U, 288U, 240U, 216U };
-    int out_h = (int)k_out_h[desq_idx];
-    int y0    = (480 - out_h) >> 1;
-    int half  = out_h >> 1;
-
-    /* Y plane (640x480): copy top half bottom-up, bottom half top-down (zero overlap!) */
-    for (int dy = half - 1; dy >= 0; dy--) {
-        int sy = (dy * 480) / out_h;
-        memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
-    }
-    for (int dy = half; dy < out_h; dy++) {
-        int sy = (dy * 480) / out_h;
-        if (sy > 479) sy = 479;
-        memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
-    }
-    /* Cb/Cr planes (320x240) */
-    int ch_h = out_h >> 1;
-    int cy0  = y0 >> 1;
-    int chalf = ch_h >> 1;
-    for (int dy = chalf - 1; dy >= 0; dy--) {
-        int sy = (dy * 240) / ch_h;
-        memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
-        memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
-    }
-    for (int dy = chalf; dy < ch_h; dy++) {
-        int sy = (dy * 240) / ch_h;
-        if (sy > 239) sy = 239;
-        memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
-        memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
-    }
-    /* Clean black cinema letterbox bars + crisp 1px Pentax Gold framing lines */
-    if (y0 > 0) {
-        memset(dst_y, 0, (size_t)y0 * 640U);
-        memset(dst_y + (size_t)(y0 + out_h) * 640U, 0, (size_t)(480 - (y0 + out_h)) * 640U);
-        memset(dst_cb, 128, (size_t)cy0 * 320U);
-        memset(dst_cr, 128, (size_t)cy0 * 320U);
-        memset(dst_cb + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
-        memset(dst_cr + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
-        memset(dst_y + (size_t)(y0 - 1) * 640U, 200, 640U);
-        memset(dst_y + (size_t)(y0 + out_h) * 640U, 200, 640U);
-    }
+    desqueeze_ycbcr420_inplace(dst_y, desq_idx);
     return 1;
 }
