@@ -491,8 +491,45 @@ int k10d_shooting_arm_ccd(int enable) {
     void *cap_ctrl = get_capture_seq_ctrl();
     if (!cap_ctrl) return 0;
     g_ccd_allow_cap = enable ? 1U : 0U;
-    (void)playback_disp_state_ctrl_set_run_request(cap_ctrl, enable ? 1U : 0U);
+    if (!enable) {
+        (void)playback_disp_state_ctrl_set_run_request(cap_ctrl, 0U);
+        return 1;
+    }
+    /* Slice #75: Verify Main-CPU BUSY pin (GPIO 0x50000106 bit 7 -> Companion P5.2) actually
+     * drops to 0 (READY). Stock playback_disp_state_ctrl.c:321 clears main_flag 0x10 on exit
+     * from vslot[18], which can wipe an early arm_ccd(1) and leave 0x50000106=0x84 (shutter
+     * hard-locked out in Companion power_asic_ops_5.c:127 & motor_eeprom_misc.c:96). */
+    volatile uint8_t *gpio106 = (volatile uint8_t *)(uintptr_t)0x50000106U;
+    for (int attempt = 0; attempt < 5; attempt++) {
+        (void)playback_disp_state_ctrl_set_run_request(cap_ctrl, 1U);
+        for (int w = 0; w < 4; w++) {
+            if ((*gpio106 & 0x80U) == 0U) {
+                g_shoot.ccd_armed = 1U;
+                return 1;
+            }
+            check_kernel_call_success_10459fea(5U);
+        }
+    }
+    /* Fallback toggle 0 -> 1 if Task 7 stayed stuck with bit 7 high */
+    (void)playback_disp_state_ctrl_set_run_request(cap_ctrl, 0U);
+    check_kernel_call_success_10459fea(10U);
+    (void)playback_disp_state_ctrl_set_run_request(cap_ctrl, 1U);
+    for (int w = 0; w < 6; w++) {
+        if ((*gpio106 & 0x80U) == 0U) {
+            g_shoot.ccd_armed = 1U;
+            return 1;
+        }
+        check_kernel_call_success_10459fea(5U);
+    }
     return 1;
+}
+
+void k10d_shooting_ensure_armed(void) {
+    if (!g_shoot.ccd_inited || !g_ccd_allow_cap || g_shoot.ccd_busy || g_dark_pending) return;
+    if (!k10d_rtos_dispatch_legal()) return;
+    if ((*(volatile uint8_t *)(uintptr_t)0x50000106U & 0x80U) != 0U) {
+        (void)k10d_shooting_arm_ccd(1);
+    }
 }
 
 int k10d_shooting_wait_ccd(uint32_t prev_seq, uint32_t timeout_ms) {

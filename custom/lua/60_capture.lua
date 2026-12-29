@@ -134,13 +134,18 @@ function capture_single_frame(cap_ev)
   if cam.ccd_seq and cam.wait_ccd then
     local cur_seq = cam.ccd_seq() or 0
     if cur_seq == last_ccd_seq then
-      local got, new_seq = cam.wait_ccd(last_ccd_seq, 2500)
+      local got, new_seq = cam.wait_ccd(last_ccd_seq, 3500)
       if got then cur_seq = new_seq or cur_seq end
     end
     if last_ccd_seq > 0 and cur_seq == last_ccd_seq then
       return cap_abort('No fresh CCD frame (re-press shutter)', nil, 0, 0, nil)
     end
     last_ccd_seq = cur_seq
+    -- Slice #75: Refresh live Companion Tv AFTER the shutter/CCD frame lands so EXIF matches this frame!
+    local ae_post = cam.ae_info and cam.ae_info() or nil
+    if ae_post and (ae_post.tv_num or 0) > 0 and (ae_post.tv_den or 0) > 0 then
+      meta.exp_num, meta.exp_den = ae_post.tv_num, ae_post.tv_den
+    end
   end
 
   -- Stage 1: CCD Deinterlace -> 3936x2624 12-bit packed RGGB RAW in SDRAM
@@ -148,6 +153,10 @@ function capture_single_frame(cap_ev)
   if not ok then
     return cap_abort(err, nil, 0, 0, nil)
   end
+  -- Slice #75: Re-arm Task 7 CCD + drop Companion P5.2 BUSY (0x50000106 b7 -> 0) IMMEDIATELY
+  -- once prime_deint() has copied the 2-field CCD buffer out, instead of holding shutter locked
+  -- for 4-12 seconds during Velvia develop + SD write!
+  if cam.arm_ccd then cam.arm_ccd(true) end
 
   -- Fast RAW-only burst path (Andrew directive): when shooting RAW-only with Instant Review OFF,
   -- skip ALL processing (no B2Y, no embedded preview JPEG encode) and slam the 12-bit RAW straight

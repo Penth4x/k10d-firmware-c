@@ -90,20 +90,22 @@ local function draw_info()
   else
     local f_str = lens.stops[lens.stop_i]
     local bias_ev = m42_cfg.ev_bias(lens)
-    local eff_ev = math.max(-9, math.min(9, ev_steps + bias_ev))
+    local matte_e8 = m42_cfg.matte_ev8 and m42_cfg.matte_ev8(f_str) or 0
+    local eff_ev = math.max(-9, math.min(9, ev_steps + bias_ev + math.floor(matte_e8 * 3 / 8 + 0.5)))
     local tv_i = 2 + lens.stop_i + (iso_step - 2) + (eff_ev // 3)
     if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
     tv_txt = live_tv or tv_table[tv_i]
     f_txt = 'F' .. f_str
-    local bias_tag = (bias_ev ~= 0) and (' L' .. m42_cfg.fmt_ev(bias_ev)) or ''
+    local comp_e8 = math.floor(bias_ev * 8 / 3 + 0.5) + matte_e8
+    local bias_tag = (comp_e8 ~= 0) and string.format(' M%+.1f', comp_e8 / 8.0) or ''
     ev_txt = string.sub('EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. bias_tag .. (ae_locked and ' AE-L' or '') .. '  WB: ' .. wb_tag, 1, 30)
     bar_v = 50 + eff_ev * 8
     if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end
   end
   local iso_raw = (iso_i == 1) and 'AUTO' or (fn_items.right.vals[iso_i] or '200')
   local iso_txt = string.gsub(iso_raw, '^ISO%s+', '')
-  local af_locked = mf_locked or ((af.af_mask0 or 0) ~= 0)
-  local mf_txt = af_locked and 'AF LOCK [OK]' or ('AF: ' .. (tel.af_point or 'Center'))
+  local af_locked = ((af.af_mask0 or 0) ~= 0)
+  local mf_txt = af_locked and 'AF LOCK [OK]' or (is_smart and ('AF: ' .. (tel.af_point or 'Center')) or 'MF (M42)')
   local drv_txt = fn_items.up.vals[drv_i] or 'Single'
 
   local is_msc = (cam.usb_mode and cam.usb_mode() == 'msc') and true or false

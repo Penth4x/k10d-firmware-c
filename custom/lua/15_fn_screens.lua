@@ -5,7 +5,7 @@
 --   UP = Drive Mode, LEFT = White Balance, RIGHT = ISO Speed, DOWN = Flash Mode
 local fn_items = {
   up    = { title = 'Drive Mode',    sub = 'drive_pick', sid = 0x00, vals = {'Single', 'Continuous', 'Self-Timer 12s', 'Self-Timer 2s', 'Remote', 'AEB 3-Shot', 'Interval 3x'}, idx = 1, offset = 0 },
-  left  = { title = 'White Balance', sub = 'wb_tune',    sid = 0x68, vals = {'AWB', 'Daylight', 'Shade', 'Cloudy', 'Tungsten', 'Fluorescent', 'Flash', 'Manual K'}, idx = 1, offset = 0 },
+  left  = { title = 'White Balance', sub = 'wb_tune',    sid = nil,  vals = {'AWB', 'Daylight', 'Shade', 'Cloudy', 'Tungsten', 'Fluorescent', 'Flash', 'Manual K'}, idx = 1, offset = 0 },
   down  = { title = 'Flash Mode',    sub = 'flash_pick', sid = 0x10, vals = {'Auto', 'Flash On', 'Slow Sync', 'Wireless', 'Off'}, idx = 5, offset = 0 },
   right = { title = 'ISO Speed',     sub = 'iso_pick',   sid = 0x0f, iso_ext = true, vals = {'AUTO', 'ISO 50', 'ISO 100', 'ISO 200', 'ISO 400', 'ISO 800', 'ISO 1600', 'ISO 3200', 'ISO 6400', 'ISO 12800'}, idx = 1, offset = 0 },
 }

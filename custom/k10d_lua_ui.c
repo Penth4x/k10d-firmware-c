@@ -5098,6 +5098,8 @@ static int l_cam_shooting_status(lua_State *L) {
     lua_pushboolean(L, st.ccd_inited);      lua_setfield(L, -2, "ccd_inited");
     lua_pushboolean(L, st.ccd_armed);       lua_setfield(L, -2, "ccd_armed");
     lua_pushboolean(L, st.ccd_busy);        lua_setfield(L, -2, "ccd_busy");
+    lua_pushboolean(L, ((*(volatile uint8_t *)(uintptr_t)0x50000106U) & 0x80U) != 0U);
+    lua_setfield(L, -2, "busy_pin");
     lua_pushinteger(L, st.ccd_frame_seq);   lua_setfield(L, -2, "ccd_seq");
     lua_pushinteger(L, st.dark_frame_seq);  lua_setfield(L, -2, "dark_seq");
     lua_pushinteger(L, st.ccd_aborts);      lua_setfield(L, -2, "ccd_aborts");
@@ -6842,6 +6844,9 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
         ui_tick_div++;
         if (ui_tick_div >= 24U) {
             ui_tick_div = 0;
+            /* Slice #75: Idle hardware watchdog — never let Companion P5.2 BUSY (0x50000106 b7)
+             * stay stuck high and lock out the physical mechanical shutter! */
+            k10d_shooting_ensure_armed();
             lua_getglobal(L, "on_tick");
             if (lua_isfunction(L, -1)) {
                 uint32_t wd_before = g_wd_timeouts;

@@ -106,6 +106,32 @@ function on_tick()
     end
   end
 
+  -- Slice #75: Hardware-driven capture catch-up! If the mechanical shutter fired and Task 7
+  -- completed a fresh CCD frame while Lua was drawing/sleeping (or ev.shutter_full was tapped
+  -- faster than the poll loop), capture it immediately so ZERO shots are dropped or go 1 frame out of phase!
+  if cam.ccd_seq and screen ~= 'splash' and screen ~= 'setup_wiz' then
+    local hw_seq = cam.ccd_seq() or 0
+    if hw_seq > last_ccd_seq then
+      pz.ir_ttl = 0
+      if rdev then rdev.prev_dirty = 0 end
+      if screen ~= 'preview' then screen = 'info' end
+      trigger_shutter_capture()
+      if screen == 'preview' and cam.prime_blit_cap_layer_a then
+        if cam.prime_blit_cap_layer_a() then prev_is_real = true end
+      end
+      local ir_idx = get_item_idx(tabs[2].items[7])
+      local ir_ticks = ({ 8, 25, 42, 0 })[ir_idx] or 0
+      if screen ~= 'preview' and ir_ticks > 0 and #shot_lines > 0
+         and not string.match(last_shot_msg or '', 'error')
+         and open_shot_by_path(last_captured_path) then
+        pz.ir_ttl = ir_ticks
+      elseif screen ~= 'preview' then
+        screen = 'info'
+      end
+      on_draw()
+      return
+    end
+  end
   -- Auto-clear transient capture toast banner after ~3 seconds
   if last_shot_ttl > 0 then
     last_shot_ttl = last_shot_ttl - 1
@@ -229,13 +255,16 @@ function on_input(ev)
     return
   end
   -- Wake rear LCD & restore brightness cleanly on any input
+  -- Slice #75: NEVER swallow ev.shutter_full when waking a slept rear LCD!
   if not cam.lcd_is_on() then
     cam.set_lcd_power(true)
     if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
     lcd_dimmed = false
     built_screen = nil
-    on_draw()
-    return
+    if not ev.shutter_full then
+      on_draw()
+      return
+    end
   elseif lcd_dimmed then
     if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
     lcd_dimmed = false
@@ -602,9 +631,9 @@ function on_input(ev)
       local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       ev_steps = math.max(-6, math.min(6, ev_steps + d)); on_draw(); return
     end
-    if ev.green then ev_steps = 0; ae_locked = false; on_draw(); return end
+    if ev.green then ev_steps = 0; ae_locked = false; m42_cfg.sync_companion_ev(); on_draw(); return end
     if ev.ael   then ae_locked = not ae_locked; on_draw(); return end
-    if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
+    if ev.shutter_half then on_draw(); return end
     return
   end
 
@@ -1129,19 +1158,22 @@ function on_input(ev)
       if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
         local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
         l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d))
+        m42_cfg.sync_companion_ev()
         on_draw(); return
       end
       if ev.rear_dial and ev.rear_dial ~= 0 then
         local d = (ev.rear_dial < 0) and -1 or 1
         m42_cfg.set_ev_bias(l, d)
+        m42_cfg.sync_companion_ev()
         on_draw(); return
       end
       if ev.green then
         m42_cfg.set_ev_bias(l, 0)
+        m42_cfg.sync_companion_ev()
         on_draw(); return
       end
     end
-    if ev.ok then save_m42_state(); recipes.save_state(); screen = 'info'; on_draw(); return end
+    if ev.ok then save_m42_state(); recipes.save_state(); m42_cfg.sync_companion_ev(true); screen = 'info'; on_draw(); return end
     return
   end
   if screen == 'sd' then
@@ -1295,7 +1327,7 @@ function on_input(ev)
     if ev.ok then
       screen = 'lut'; built_screen = nil; on_draw(); return
     end
-    if ev.shutter_half then prev_zoom2x = not prev_zoom2x; mf_locked = prev_zoom2x; on_draw(); return end
+    if ev.shutter_half then on_draw(); return end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local hs_now = cam.hw_sensors and cam.hw_sensors() or nil
       local is_smart = hs_now and (hs_now.smart_lens == true or ((hs_now.lens_id or 0) ~= 0))
@@ -1310,14 +1342,14 @@ function on_input(ev)
         local d = (ev.front_dial < 0) and -1 or 1
         if ev.xvav_held then
           -- Physical +/- EV Compensation button held: Front E-Dial adjusts EV compensation (never F-stop!)
-          ev_steps = math.max(-6, math.min(6, ev_steps + d)); on_draw(); return
+          ev_steps = math.max(-6, math.min(6, ev_steps + d)); m42_cfg.sync_companion_ev(); on_draw(); return
         end
         local l = m42_lenses[m42_idx]
-        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d)); on_draw(); return
+        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d)); m42_cfg.sync_companion_ev(); on_draw(); return
       end
       if ev.rear_dial and ev.rear_dial ~= 0 then
         local d = (ev.rear_dial < 0) and -1 or 1
-        ev_steps = math.max(-6, math.min(6, ev_steps + d)); on_draw(); return
+        ev_steps = math.max(-6, math.min(6, ev_steps + d)); m42_cfg.sync_companion_ev(); on_draw(); return
       end
     end
     if ev.lever then on_draw(); return end
@@ -1495,6 +1527,7 @@ if not (cam.input_health and cam.input_health().safe_mode) then
   load_recipe_state()
   if cam.dark_cal_load then cam.dark_cal_load() end
   load_shot_log()
+  m42_cfg.sync_companion_ev(true)
   if splash_has_bmp then
     splash_step = 4; draw_splash()
   end

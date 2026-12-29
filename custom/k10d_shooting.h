@@ -37,6 +37,7 @@ int  k10d_shooting_set_field14(int enable);
  * stock TG/AFE + 19-tick reload-timer CH2 + 4-channel PRIME CCD DMA readout into SDRAM. */
 int      k10d_shooting_ccd_init(void);
 int      k10d_shooting_arm_ccd(int enable);
+void     k10d_shooting_ensure_armed(void);
 int      k10d_shooting_wait_ccd(uint32_t prev_seq, uint32_t timeout_ms);
 int      k10d_shooting_capture_dark(uint32_t iso_val, uint32_t exp_ms);
 uint32_t k10d_shooting_get_ccd_seq(void);

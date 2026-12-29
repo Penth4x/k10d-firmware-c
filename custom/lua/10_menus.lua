@@ -811,6 +811,7 @@ end
 
 -- ---- M42 Manual Lens Profiles, SD Catalog (C:\LENSES.TXT), Fast-Glass EV Bias & Anamorphic Adapters ----
 local m42_lenses = {
+  { name = 'Super-Takumar 50mm f/1.4',  fl = '50mm', stops = {'1.4','2.0','2.8','4.0','5.6','8.0','11','16'}, biases = {0,0,0,0,0,0,0,0}, min_i = 1, stop_i = 1 },
   { name = 'Helios 44-2 58mm f/2.0',    fl = '58mm', stops = {'2.0','2.8','4.0','5.6','8.0','11','16'},       biases = {0,0,0,0,0,0,0},   min_i = 1, stop_i = 2 },
   { name = 'Yashica ML 50mm f/1.4',     fl = '50mm', stops = {'1.4','2.0','2.8','4.0','5.6','8.0','11','16'}, biases = {0,0,0,0,0,0,0,0}, min_i = 1, stop_i = 1 },
   { name = 'Super-Takumar 55mm f/1.8',  fl = '55mm', stops = {'1.8','2.8','4.0','5.6','8.0','11','16'},       biases = {0,0,0,0,0,0,0},   min_i = 1, stop_i = 2 },
@@ -836,6 +837,8 @@ local m42_cfg = {
   row = 1, -- 0 = Anamorphic Adapter, 1..#m42_lenses = Taking Lens
   src = 'BUILT-IN',
   dirty = false,
+  matte_comp_on = true,
+  _last_xvd = nil,
   page_size = 5,
   ev3_lut = {
     [-9]='-3.0',[-8]='-2.7',[-7]='-2.3',[-6]='-2.0',[-5]='-1.7',[-4]='-1.3',[-3]='-1.0',[-2]='-0.7',[-1]='-0.3',
@@ -859,6 +862,44 @@ function m42_cfg.ev_bias(lens)
   local l = lens or m42_lenses[m42_idx]
   if not l or not l.biases then return 0 end
   return l.biases[l.stop_i] or 0
+end
+
+-- Slice #75: K10D Natural-Bright-Matte II focusing-screen compensation in 1/8 EV units
+-- (calibrated live on Body #2 DA465C14 with 8-blade Super-Takumar 50mm f/1.4).
+-- Companion AE sum (ae_metering_ops_1.c:1049) zeroes screen_delta for dumb M42 lenses;
+-- pushing setting 0x68 (0x40 - delta_e8) injects directly into the exact same AE sum!
+function m42_cfg.matte_ev8(f_str)
+  if not m42_cfg.matte_comp_on then return 0 end
+  local f = tonumber(f_str)
+  if not f then return 0 end
+  if f <= 1.55 then return 7      -- f/1.2..1.4: +0.88 EV
+  elseif f <= 1.85 then return 9  -- f/1.7..1.8: +1.12 EV
+  elseif f <= 2.25 then return 10 -- f/2.0:      +1.25 EV
+  elseif f <= 3.10 then return 9  -- f/2.4..2.8: +1.12 EV
+  elseif f <= 3.70 then return 6  -- f/3.5:      +0.75 EV
+  elseif f <= 4.50 then return 4  -- f/4.0:      +0.50 EV
+  elseif f <= 6.30 then return 2  -- f/5.6:      +0.25 EV
+  end
+  return 0                        -- f/8.0+:      0.00 EV
+end
+
+function m42_cfg.sync_companion_ev(force)
+  if not (cam.setting_set and cam.sync_companion) then return end
+  local ae = cam.ae_info and cam.ae_info() or nil
+  if ae and (ae.smart_lens == true or ((ae.lens_id or 0) ~= 0)) then
+    m42_cfg._last_xvd = nil
+    return
+  end
+  local l = m42_lenses[m42_idx]
+  local f_str = l and l.stops and l.stops[l.stop_i] or '8.0'
+  local user_e8 = math.floor(((ev_steps or 0) + m42_cfg.ev_bias(l)) * 8 / 3 + 0.5)
+  local total_e8 = user_e8 + m42_cfg.matte_ev8(f_str)
+  local xvd = math.max(0x28, math.min(0x58, 0x40 - total_e8))
+  if force or xvd ~= m42_cfg._last_xvd then
+    m42_cfg._last_xvd = xvd
+    cam.setting_set(0x68, xvd)
+    cam.sync_companion()
+  end
 end
 
 function m42_cfg.set_ev_bias(lens, delta)
