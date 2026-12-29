@@ -24,6 +24,8 @@ typedef struct {
     uint32_t fnum_den;
     uint32_t focal_num;
     uint32_t focal_den;
+    uint32_t thumb_off;    /* File offset of embedded EXIF IFD1 JPEG thumbnail (0 = absent) */
+    uint32_t thumb_len;    /* Byte length of embedded EXIF IFD1 JPEG thumbnail */
     char     make[32];
     char     model[32];
     char     software[40];
@@ -103,6 +105,16 @@ uint8_t *k10d_prime_get_mini_raw_buf(void);
 uint8_t *k10d_prime_get_ycbcr_scratch_buf(uint32_t *bytes_out);
 int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,
                                      const char **err_out);
+typedef int (*k10d_stream_write_fn)(const uint8_t *buf, uint32_t len, void *ctx);
+/* Slice #78: Full-resolution horizontal anamorphic desqueeze (5152/5824/6976/7744 x 2592, up to 20.1 MP!)
+ * via 2-half Catmull-Rom horizontal upscale + Milbeaut M-4 HW JPEG DRI restart-marker row interleaving
+ * + embedded 640px EXIF IFD1 preview JPEG for instant on-camera playback!
+ * Streams stitched JPEG directly via write_cb in 64 KB 16B-aligned chunks (zero extra Pool 1 RAM!). */
+int k10d_prime_desqueeze_encode_and_stream(uint8_t desq_idx, uint8_t quality_idx,
+                                           const k10d_capture_params_t *p,
+                                           k10d_stream_write_fn write_cb, void *ctx,
+                                           uint16_t *out_w_out, uint16_t *out_h_out,
+                                           uint32_t *total_bytes_out, const char **err_out);
 int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality_idx,
                                  uint32_t *raw_len_out, const char **err_out);
 int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t *p,

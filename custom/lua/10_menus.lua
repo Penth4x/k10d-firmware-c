@@ -921,6 +921,11 @@ function m42_cfg.set_ev_bias(lens, delta)
   end
 end
 
+function m42_cfg.desq_w(desq_idx)
+  local di = math.max(0, math.min(4, desq_idx or 0))
+  return ({ [0]=3872, [1]=5152, [2]=5824, [3]=6976, [4]=7744 })[di] or 3872
+end
+
 function m42_cfg.desq_h(base_h, desq_idx)
   local di = math.max(0, math.min(4, desq_idx or 0))
   if di == 0 then return base_h end

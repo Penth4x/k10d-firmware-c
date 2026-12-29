@@ -1470,8 +1470,39 @@ static int read_image_jpeg_from_sdfs(void *sd_fs, const char *path,
         return 1;
     }
 
-    /* Normal standalone JPEG */
-    if (fsz > max_len || hdr[0] != 0xffU || hdr[1] != 0xd8U) {
+    /* Normal standalone JPEG — fast-path for >4096px full-res anamorphic JPEGs (e.g. 7744x2592)
+     * that embed a 640px EXIF IFD1 preview inside the first 64 KB APP1 segment! */
+    if (hdr[0] != 0xffU || hdr[1] != 0xd8U) {
+        k10d_sdfs_close(sd_fs, handle);
+        return 0;
+    }
+    if (hdr_n >= 16U && hdr[2] == 0xffU && hdr[3] == 0xe1U) {
+        uint32_t app1_end = 4U + (((uint32_t)hdr[4] << 8) | (uint32_t)hdr[5]);
+        if (app1_end > 4096U && app1_end + 1024U <= 65536U && fsz > hdr_n) {
+            uint32_t want = (fsz < 65536U) ? fsz : 65536U;
+            uint32_t got = hdr_n;
+            while (got < want) {
+                uint32_t ch = want - got;
+                if (ch > 16384U) ch = 16384U;
+                if (k10d_sdfs_read(sd_fs, handle, hdr + got, ch) == 0) break;
+                got += ch;
+            }
+            hdr_n = got;
+            k10d_exif_info_t jex;
+            k10d_exif_parse(hdr, hdr_n, &jex);
+            if ((jex.width > 4096U || fsz > max_len) &&
+                jex.thumb_off > 0U && jex.thumb_len > 64U &&
+                jex.thumb_off + jex.thumb_len <= hdr_n && jex.thumb_len <= max_len) {
+                memcpy(dst, hdr + jex.thumb_off, jex.thumb_len);
+                k10d_sdfs_close(sd_fs, handle);
+                if (raw_ex_out) *raw_ex_out = jex;
+                if (is_raw_out) *is_raw_out = 1; /* keep full 7744x2592 EXIF in playback HUD! */
+                if (jpg_len_out) *jpg_len_out = jex.thumb_len;
+                return 1;
+            }
+        }
+    }
+    if (fsz > max_len) {
         k10d_sdfs_close(sd_fs, handle);
         return 0;
     }
@@ -1918,6 +1949,90 @@ static int l_cam_prime_write_dcim_jpeg(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)jpg_len);
     lua_pushnil(L);
     return 4;
+}
+
+typedef struct {
+    void    *sd_fs;
+    uint32_t handle;
+} desq_sd_ctx_t;
+
+static int desq_sd_stream_write(const uint8_t *buf, uint32_t len, void *vctx) {
+    desq_sd_ctx_t *c = (desq_sd_ctx_t *)vctx;
+    uint32_t off = 0U;
+    while (off < len) {
+        uint32_t ch = len - off;
+        if (ch > 32768U) ch = 32768U;
+        if (sdfs_locked_write(c->sd_fs, c->handle, (uint32_t)(uintptr_t)(buf + off), ch) == 0U) return 0;
+        off += ch;
+        check_kernel_call_success_10459fea(1U);
+    }
+    return 1;
+}
+
+/* Slice #78: Full-resolution horizontal anamorphic desqueeze (5152/5824/6976/7744 x 2592)
+ * via 2-half Catmull-Rom + Milbeaut M-4 HW JPEG DRI row interleaving -> SD card!
+ * Args: (desq_idx [1..4], quality [0..2], meta_table).
+ * Returns: (ok, path, total_bytes, out_w, out_h, err). */
+static int l_cam_prime_write_dcim_desqueeze_jpeg(lua_State *L) {
+    uint8_t desq_idx = (uint8_t)luaL_checkinteger(L, 1);
+    uint8_t quality  = (uint8_t)luaL_optinteger(L, 2, 0);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs || sd_is_write_protected(sd_fs)) {
+        lua_pushboolean(L, 0); lua_pushnil(L); lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0); lua_pushinteger(L, 0);
+        lua_pushstring(L, sd_fs ? "SD write-protected" : "SD unavailable");
+        return 6;
+    }
+    ensure_sd_mounted(sd_fs);
+    k10d_capture_params_t cp;
+    char dt_buf[24], desc_buf[64], lens_buf[44];
+    fill_capture_params_from_lua(L, 3, &cp, dt_buf, desc_buf, lens_buf);
+    int frame_num = 0;
+    if (lua_istable(L, 3)) {
+        lua_getfield(L, 3, "frame_num");
+        if (lua_isinteger(L, -1)) frame_num = (int)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+    }
+    char path[48];
+    if (frame_num >= 1 && frame_num <= 9999) {
+        char d1[16] = "C:\\DCIM";
+        char d2[24] = "C:\\DCIM\\100PENTX";
+        sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d1);
+        sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)d2);
+        snprintf(path, sizeof(path), "C:\\DCIM\\100PENTX\\IMGP%04d.JPG", frame_num);
+    } else {
+        ensure_dcim_dirs_and_next_path(sd_fs, path, sizeof(path));
+    }
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) {
+        lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "SD open failed");
+        return 6;
+    }
+    desq_sd_ctx_t sctx = { sd_fs, handle };
+    uint16_t ow = 0U, oh = 0U;
+    uint32_t total = 0U;
+    const char *err = NULL;
+    int ok = k10d_prime_desqueeze_encode_and_stream(desq_idx, quality, &cp,
+                                                    desq_sd_stream_write, &sctx,
+                                                    &ow, &oh, &total, &err);
+    k10d_sdfs_close(sd_fs, handle);
+    if (!ok) {
+        char pbuf[64];
+        snprintf(pbuf, sizeof(pbuf), "%s", path);
+        sdfs_locked_remove(sd_fs, pbuf);
+        lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
+        lua_pushinteger(L, 0); lua_pushinteger(L, 0);
+        lua_pushstring(L, err ? err : "Desqueeze encode failed");
+        return 6;
+    }
+    lua_pushboolean(L, 1);
+    lua_pushstring(L, path);
+    lua_pushinteger(L, (lua_Integer)total);
+    lua_pushinteger(L, (lua_Integer)ow);
+    lua_pushinteger(L, (lua_Integer)oh);
+    lua_pushnil(L);
+    return 6;
 }
 
 /* Write the 3936x2624 12-bit packed RGGB Bayer RAW buffer (Pool 1 arena) captured by
@@ -6343,6 +6458,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"prime_desqueeze",   l_cam_prime_desqueeze},
     {"prime_jpeg_encode", l_cam_prime_jpeg_encode},
     {"prime_write_dcim_jpeg", l_cam_prime_write_dcim_jpeg},
+    {"prime_write_dcim_desqueeze_jpeg", l_cam_prime_write_dcim_desqueeze_jpeg},
     {"prime_write_dcim_raw",  l_cam_prime_write_dcim_raw},
     {"prime_load_raw",        l_cam_prime_load_raw},
     {"prime_decode_last_layer_a", l_cam_prime_decode_last_layer_a},

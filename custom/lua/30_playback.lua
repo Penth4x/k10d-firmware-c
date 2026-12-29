@@ -1157,7 +1157,7 @@ function rdev.develop_to_cap_buffers()
   if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_capture then
     cam.k10f_apply_fx_capture(g_amt, v_amt, d_ymd)
   end
-  if desq_idx > 0 and (not rdev.has_crop()) then
+  if desq_idx > 0 and (not rdev.has_crop()) and (rdev.sz_i ~= 1 or not cam.prime_write_dcim_desqueeze_jpeg) then
     ok, _, err = cam.prime_desqueeze(desq_idx)
     if not ok then return false, 0, 0, 'Desq ERR: ' .. tostring(err) end
   end
@@ -1355,20 +1355,27 @@ local function run_raw_develop()
     rdev.full_out_w = out_w
     rdev.full_out_h = out_h
   end
-  local raw_len
-  ok, raw_len, err = cam.prime_jpeg_encode({ w = out_w, h = out_h, quality = rdev.q_i - 1 })
-  if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'JPEG ERR: ' .. tostring(err); return false end
   local dq_tag = ((desq_idx > 0) and (' ' .. (lab_desq[rdev.desq_i] or '')) or '')
     .. (bw.tag and (' BW:' .. bw.tag) or '')
-  local jpath, jsz
-  ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, {
+  local meta_tbl = {
     w = out_w, h = out_h,
     iso = ex.iso or 200, exp_num = ex.exp_num or 1, exp_den = ex.exp_den or 250,
     fnum_x10 = ex.fnum_x10 or ((ex.fnum_num and ex.fnum_den and ex.fnum_den > 0) and ((ex.fnum_num * 10 + (ex.fnum_den // 2)) // ex.fnum_den) or 28),
     focal_mm = ex.focal_mm or ((ex.focal_num and ex.focal_den and ex.focal_den > 0) and ((ex.focal_num + (ex.focal_den // 2)) // ex.focal_den) or 58),
     lens = ex.lens_model,
     desc = string.sub(string.format('Film Lab %s EV%+.1f%s (%s)', rr.name, rdev.ev / 10.0, dq_tag, rdev.src_name), 1, 63),
-  })
+  }
+  local jpath, jsz
+  if desq_idx > 0 and (not rdev.has_crop()) and rdev.sz_i == 1 and cam.prime_write_dcim_desqueeze_jpeg then
+    -- Slice #78: Full-resolution 2-half HW DRI desqueeze (5152/5824/6976/7744 x 2592, up to 20.1 MP!)
+    ok, jpath, jsz, out_w, out_h, err = cam.prime_write_dcim_desqueeze_jpeg(desq_idx, rdev.q_i - 1, meta_tbl)
+    rdev.full_ready_gen = 0
+  else
+    local raw_len
+    ok, raw_len, err = cam.prime_jpeg_encode({ w = out_w, h = out_h, quality = rdev.q_i - 1 })
+    if not ok then apply_recipe_hw(); cam.sd_led(false); rdev.msg = 'JPEG ERR: ' .. tostring(err); return false end
+    ok, jpath, jsz, err = cam.prime_write_dcim_jpeg(raw_len, meta_tbl)
+  end
   apply_recipe_hw()
   cam.sd_led(false)
   if not ok then rdev.msg = 'Save ERR: ' .. tostring(err); return false end
@@ -1720,7 +1727,7 @@ local function draw_raw_dev()
   end
 
   local sz_names = {
-    string.format('10M (3872x%d)', m42_cfg.desq_h(2592, desq_idx)),
+    (desq_idx > 0) and string.format('FULL (%dx2592)', m42_cfg.desq_w(desq_idx)) or '10M (3872x2592)',
     string.format('6M (3008x%d)',  m42_cfg.desq_h(2000, desq_idx)),
     string.format('2M (1824x%d)',  m42_cfg.desq_h(1216, desq_idx)),
   }

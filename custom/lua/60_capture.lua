@@ -260,19 +260,29 @@ function capture_single_frame(cap_ev)
       cam.lab_run_dct(nr_mode, iso_val)
     end
 
-    -- Stage 2b: In-place vertical anamorphic desqueeze when an adapter/squeeze is active
-    if desq_idx > 0 and not use_asp then
-      ok, _, err = cam.prime_desqueeze(desq_idx)
+    -- Stage 2b & 3: When full-res 10M anamorphic desqueeze is active, preserve full 3872x2592
+    -- for 2-half HW DRI horizontal desqueeze (5152..7744 x 2592); only encode a compact preview if RAW+J needs one!
+    local full_desq = (desq_idx > 0 and not use_asp and (fmt_idx == 0 or fmt_idx == 2)
+                       and res.w == 3872 and cam.prime_write_dcim_desqueeze_jpeg ~= nil)
+    if full_desq then
+      if fmt_idx == 2 then
+        -- Real Milbeaut M-4 JPEG encode is 1:1 (no scaler): encode full 3872x2592 at q=2 for DNG preview
+        ok, raw_len, err = cam.prime_jpeg_encode({ w = 3872, h = 2592, quality = 2 })
+        if not ok then return cap_abort(err, nil, out_w, out_h, nil) end
+        enc_w, enc_h = 3872, 2592
+      end
+    else
+      if desq_idx > 0 and not use_asp then
+        ok, _, err = cam.prime_desqueeze(desq_idx)
+        if not ok then
+          return cap_abort(err, nil, out_w, out_h, nil)
+        end
+      end
+      local enc_q = (fmt_idx == 1) and 1 or q_idx
+      ok, raw_len, err = cam.prime_jpeg_encode({ w = enc_w, h = enc_h, quality = enc_q })
       if not ok then
         return cap_abort(err, nil, out_w, out_h, nil)
       end
-    end
-
-    -- Stage 3: Hardware JPEG Encode (selected size for JPEG/RAW+JPEG; crisp preview for RAW+Review)
-    local enc_q = (fmt_idx == 1) and 1 or q_idx
-    ok, raw_len, err = cam.prime_jpeg_encode({ w = enc_w, h = enc_h, quality = enc_q })
-    if not ok then
-      return cap_abort(err, nil, out_w, out_h, nil)
     end
   end
 
@@ -296,7 +306,11 @@ function capture_single_frame(cap_ev)
   if fmt_idx == 0 or fmt_idx == 2 then
     -- Stage 4: EXIF 2.21 APP1 packaging + DCF write (paired frame_num in RAW+JPEG mode!)
     meta.frame_num = frame_num
-    ok, jpg_path, jpg_sz, err = cam.prime_write_dcim_jpeg(raw_len, meta)
+    if desq_idx > 0 and not use_asp and res.w == 3872 and cam.prime_write_dcim_desqueeze_jpeg then
+      ok, jpg_path, jpg_sz, out_w, out_h, err = cam.prime_write_dcim_desqueeze_jpeg(desq_idx, q_idx, meta)
+    else
+      ok, jpg_path, jpg_sz, err = cam.prime_write_dcim_jpeg(raw_len, meta)
+    end
     if not ok then
       return cap_abort(err, jpg_path, out_w, out_h, raw_path)
     end

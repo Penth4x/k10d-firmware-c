@@ -116,10 +116,10 @@ function fn_items.draw_crop_pick()
     { lbl = '1:1 Square',   dim = '2592x2592', w = 88,  h = 88, desq = false },
     { lbl = '16:9 Cinema',  dim = '3872x2176', w = 132, h = 74, desq = false },
     { lbl = '65:24 XPan',   dim = '3872x1428', w = 132, h = 49, desq = false },
-    { lbl = '1.33x Anam',   dim = '3872x1944', w = 132, h = 66, desq = true  },
-    { lbl = '1.50x Anam',   dim = '3872x1728', w = 132, h = 59, desq = true  },
-    { lbl = '1.80x Anam',   dim = '3872x1440', w = 132, h = 49, desq = true  },
-    { lbl = '2.00x Cinema', dim = '3872x1296', w = 132, h = 44, desq = true  },
+    { lbl = '1.33x Anam',   dim = '5152x2592', w = 132, h = 66, desq = true  },
+    { lbl = '1.50x Anam',   dim = '5824x2592', w = 132, h = 59, desq = true  },
+    { lbl = '1.80x Anam',   dim = '6976x2592', w = 132, h = 49, desq = true  },
+    { lbl = '2.00x Cinema', dim = '7744x2592', w = 132, h = 44, desq = true  },
   }
   local cm = modes[cur] or modes[1]
   chrome.begin()
