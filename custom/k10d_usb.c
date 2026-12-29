@@ -1434,6 +1434,7 @@ static void cdc_exec_lua_line_on_ui(lua_State *L, const char *line)
 
 static void usb_reap_abandoned_rpc(void)
 {
+    if (g_rpc.state != USB_RPC_DONE) return;
     uint8_t *old_put = NULL;
     int send_done = 0;
     uint32_t rlen = 0u;
@@ -1586,6 +1587,7 @@ static void usb_dispatch_ui_rpc(usb_rpc_kind_t kind, const char *line,
 
 void k10d_usb_service_ui_rpc(void *lua_state)
 {
+    if (g_rpc.state != USB_RPC_PENDING) return;
     __trap_call_kernel_service_at_0x1000d3ce();
     if (g_rpc.state != USB_RPC_PENDING) {
         __trap_call_kernel_service_at_0x1000d3e8();

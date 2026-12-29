@@ -117,8 +117,9 @@ int  k10d_lab_zebra_overlay(int hi_thr, int lo_thr, int *hi_pct_out, int *lo_pct
 /* Razor-sharp 1:1 native sensor-pixel crop (640x480 or 320x240->2x) straight from 12-bit Bayer RAW */
 int  k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x);
 
-/* Render neutral Stock RAW on the left [0..split_x) of Layer A for 50/50 Before/After Darktable compare */
+/* Render neutral Stock RAW on the left [0..split_x) of Layer A for seamless HW Before/After compare */
 int  k10d_lab_split_before_left(int split_x);
+int  k10d_lab_split_wipe(int split_x);
 
 /* Slice #29: Dimmed letterbox/pillarbox preview mask + gold crop border on Layer A
  * aspect_idx: 0=3:2 Full, 1=4:3, 2=4:5, 3=1:1, 4=16:9, 5=65:24 XPan */

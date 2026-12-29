@@ -335,18 +335,24 @@ static uint32_t read_raw_sys_ms_lo(void) {
 uint32_t k10d_uptime_ms_low(void) {
     uint32_t raw = read_raw_sys_ms_lo();
     if (raw == 0U) return g_mono_uptime_ms;
+    int locked = k10d_rtos_dispatch_legal();
+    if (locked) __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
     if (!g_mono_inited) {
         g_mono_last_raw = raw;
         g_mono_inited = 1U;
-        return g_mono_uptime_ms;
+    } else {
+        int32_t sdelta = (int32_t)(raw - g_mono_last_raw);
+        if (sdelta > 0) {
+            g_mono_last_raw = raw;
+            /* Absorb wall-clock set_tim jumps (Ricoh R2025S boot sync / user rtc_set) */
+            if ((uint32_t)sdelta < 60000U) {
+                g_mono_uptime_ms += (uint32_t)sdelta;
+            }
+        }
     }
-    uint32_t delta = (uint32_t)(raw - g_mono_last_raw);
-    g_mono_last_raw = raw;
-    /* Absorb wall-clock set_tim jumps (Ricoh R2025S boot sync / user rtc_set) */
-    if (delta < 60000U) {
-        g_mono_uptime_ms += delta;
-    }
-    return g_mono_uptime_ms;
+    uint32_t res = g_mono_uptime_ms;
+    if (locked) __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
+    return res;
 }
 
 #define K10D_LUA_YIELD_QUANTUM 4096
@@ -380,6 +386,8 @@ static const char *volatile g_ui_op_name;
 static volatile uint32_t g_ui_abort_req;
 static volatile uint32_t g_ui_abort_count;
 static volatile uint32_t g_ui_wd_auto_aborts;
+static volatile uint32_t g_ui_bm_heals;
+static volatile uint32_t g_usb_bm_heals;
 static volatile uint32_t g_ui_op_depth;
 static volatile uint8_t  g_ui_preempt_on_input;
 static volatile uint8_t  g_ui_preempted;
@@ -418,6 +426,10 @@ static int k10d_input_pending_nonblock(void) {
 }
 
 void k10d_ui_heartbeat(void) {
+    /* Read peer heartbeat BEFORE sampling now so higher-priority USB_TID preemption
+     * can NEVER make (now - uhb) wrap negative to 0xFFFFFFFB >= 500U! */
+    int utid = k10d_usb_get_tid();
+    uint32_t uhb = k10d_usb_get_heartbeat_ms();
     uint32_t now = k10d_uptime_ms_low();
     g_ui_heartbeat_ms = now;
     if (g_ui_op_depth == 0U) {
@@ -429,9 +441,7 @@ void k10d_ui_heartbeat(void) {
     /* Symmetric REALOS ready-bitmap self-healer for USB_TID=23 (catches post-flash
      * prio-19 ready-bitmap desync observed in Body #2 DIAG.TXT where USB_TID sat
      * queued with EP2_STAT OUT_RDY pending while UI_TID ran normally). */
-    int utid = k10d_usb_get_tid();
-    uint32_t uhb = k10d_usb_get_heartbeat_ms();
-    if (utid > 0 && utid < 64 && uhb != 0U && (uint32_t)(now - uhb) >= 500U) {
+    if (utid > 0 && utid < 64 && uhb != 0U && (int32_t)(now - uhb) >= 500) {
         uint32_t tcb_addr = 0x6a001be8U + (uint32_t)utid * 0x44U;
         uint16_t prio = *(const volatile uint16_t *)(uintptr_t)(tcb_addr + 0x18U);
         if (prio >= 1U && prio <= 32U) {
@@ -441,6 +451,7 @@ void k10d_ui_heartbeat(void) {
             volatile uint32_t *bm = (volatile uint32_t *)0x6a003750U;
             if (ht != 0xffffffffU && ((*bm & bit) == 0U)) {
                 *bm |= bit;
+                g_usb_bm_heals++;
             }
             __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
         }
@@ -505,16 +516,17 @@ void k10d_ui_request_abort(void) {
  *     with TTS_RDY while its bitmap bit was dropped. */
 void k10d_ui_supervisor_tick(void) {
     if (g_ui_boot_stage != K10D_UI_STAGE_RUNNING) return;
+    uint32_t uihb = g_ui_heartbeat_ms;
     uint32_t now = k10d_uptime_ms_low();
     if (g_ui_op_start_ms != 0U && g_ui_op_deadline_ms != 0U && !g_ui_abort_req) {
-        uint32_t elapsed = (uint32_t)(now - g_ui_op_start_ms);
-        if (elapsed > g_ui_op_deadline_ms) {
+        int32_t elapsed = (int32_t)(now - g_ui_op_start_ms);
+        if (elapsed > (int32_t)g_ui_op_deadline_ms) {
             g_ui_abort_req = 1U;
             g_ui_wd_auto_aborts++;
         }
     }
-    if (g_ui_op_depth == 0U && g_ui_heartbeat_ms != 0U &&
-        (uint32_t)(now - g_ui_heartbeat_ms) >= 500U &&
+    if (g_ui_op_depth == 0U && uihb != 0U &&
+        (int32_t)(now - uihb) >= 500 &&
         g_lua_owner_tid > 0 && g_lua_owner_tid < 64) {
         uint32_t tcb_addr = 0x6a001be8U + (uint32_t)g_lua_owner_tid * 0x44U;
         uint16_t prio = *(const volatile uint16_t *)(uintptr_t)(tcb_addr + 0x18U);
@@ -525,6 +537,7 @@ void k10d_ui_supervisor_tick(void) {
             volatile uint32_t *bm = (volatile uint32_t *)0x6a003750U;
             if (ht != 0xffffffffU && ((*bm & bit) == 0U)) {
                 *bm |= bit;
+                g_ui_bm_heals++;
             }
             __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
         }
@@ -2645,6 +2658,12 @@ static int l_cam_lab_split_before(lua_State *L) {
     return 1;
 }
 
+static int l_cam_lab_split_wipe(lua_State *L) {
+    int sx = (int)luaL_optinteger(L, 1, 320);
+    lua_pushboolean(L, k10d_lab_split_wipe(sx) ? 1 : 0);
+    return 1;
+}
+
 static int l_cam_lab_aspect_mask(lua_State *L) {
     uint8_t idx = (uint8_t)luaL_optinteger(L, 1, 0);
     lua_pushboolean(L, k10d_lab_aspect_mask_layer_a(idx) ? 1 : 0);
@@ -4319,12 +4338,13 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
     uint32_t hb_age = g_ui_heartbeat_ms ? (uint32_t)(now_ms - g_ui_heartbeat_ms) : 0U;
     diag_appendf(buf, &pos, cap,
         "=== PENTAX K10D PentH4X LOCK-FREE DIAG ===\n"
-        "TASKS: USB_TID=%d USB_STACK=%u/16384 OK=%d | UI_TID=%d STAGE=%s UI_STACK=%u/%u OK=%d | OP=%s HB_AGE=%ums ABORTS=%u AUTO_WD=%u\n"
+        "TASKS: USB_TID=%d USB_STACK=%u/16384 OK=%d | UI_TID=%d STAGE=%s UI_STACK=%u/%u OK=%d | OP=%s HB_AGE=%ums ABORTS=%u AUTO_WD=%u HEALS=ui:%u,usb:%u\n"
         "UPTIME_MS=%u SAFE_MODE=%u WD_TIMEOUTS=%u LUA_ERR=%u CTX_VIOL=%u STUB_HITS=%u CALLERS=",
         k10d_usb_get_tid(), (unsigned)usb_stk_used, usb_stk_ok,
         (int)g_lua_owner_tid, k10d_ui_stage_name(), (unsigned)ui_stk_used, (unsigned)K10D_UI_SRAM_STACK_SIZE, ui_stk_ok,
         g_ui_op_name ? g_ui_op_name : "idle", (unsigned)hb_age,
         (unsigned)g_ui_abort_count, (unsigned)g_ui_wd_auto_aborts,
+        (unsigned)g_ui_bm_heals, (unsigned)g_usb_bm_heals,
         (unsigned)now_ms, (unsigned)g_safe_mode, (unsigned)g_wd_timeouts,
         (unsigned)g_lua_err_recoveries, (unsigned)g_ctx_violations, (unsigned)stub_hits);
     uint32_t n_rec = (stub_hits < 8U) ? stub_hits : 8U;
@@ -4342,12 +4362,12 @@ size_t k10d_format_lockfree_diag(char *buf, size_t cap) {
 
     uint8_t gpio107 = *(const volatile uint8_t *)(uintptr_t)0x50000107U;
     diag_appendf(buf, &pos, cap,
-        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X GPIO107=0x%02X(TV=%d)\n",
+        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X GPIO107=0x%02X(TV=%d,USB=%d)\n",
         (unsigned)k10d_read_gpio_word8(0x50000100U),
         (unsigned)k10d_read_gpio_word8(0x50000104U),
         (unsigned)k10d_read_gpio_word8(0x50000108U),
         (unsigned)k10d_read_gpio_word8(0x5000010CU),
-        (unsigned)gpio107, ((gpio107 & 0x20U) == 0U) ? 1 : 0);
+        (unsigned)gpio107, ((gpio107 & 0x20U) == 0U) ? 1 : 0, ((gpio107 & 0x80U) == 0U) ? 1 : 0);
 
     uint32_t urx = 0U, utx = 0U, umr = 0U, umw = 0U, ucd = 0U;
     k10d_usb_get_stats(&urx, &utx, &umr, &umw, &ucd);
@@ -4554,12 +4574,12 @@ static int l_cam_dump_diag(lua_State *L) {
     /* Main-CPU GPIO (0x50000100..0x5000010F — strictly 8-bit ldub reads per stock!) */
     uint8_t gpio107 = *(const volatile uint8_t *)(uintptr_t)0x50000107U;
     diag_appendf(buf, &pos, cap,
-        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X GPIO107=0x%02X(TV=%d)\n",
+        "GPIO: 100=%08X 104=%08X 108=%08X 10C=%08X GPIO107=0x%02X(TV=%d,USB=%d)\n",
         (unsigned)k10d_read_gpio_word8(0x50000100U),
         (unsigned)k10d_read_gpio_word8(0x50000104U),
         (unsigned)k10d_read_gpio_word8(0x50000108U),
         (unsigned)k10d_read_gpio_word8(0x5000010CU),
-        (unsigned)gpio107, ((gpio107 & 0x20U) == 0U) ? 1 : 0);
+        (unsigned)gpio107, ((gpio107 & 0x20U) == 0U) ? 1 : 0, ((gpio107 & 0x80U) == 0U) ? 1 : 0);
 
     /* Fujitsu F_USB20HDC (0x68000000) — control/status/EPBUF only, NO FIFO or +0xF0 reads! */
     uint32_t urx = 0U, utx = 0U, umr = 0U, umw = 0U, ucd = 0U;
@@ -5930,6 +5950,13 @@ static int l_cam_power_off(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
+    /* Never allow software Auto-Power-Off while USB VBUS is physically connected (GPIO107 bit 7 == 0):
+     * a USB Bus Reset clearing g_u.configured would otherwise trap UI_TID in the power-off loop! */
+    if (force_sleep && (pkt.data[0] & 0x04U) == 0U &&
+        ((*(const volatile uint8_t *)(uintptr_t)0x50000107U) & 0x80U) == 0U) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
 
     g_ui_boot_stage = K10D_UI_STAGE_POWER_OFF;
     /* Wave 4 W4-6: Unmount SDFS cleanly before cutting power so FAT cache is flushed. */
@@ -6191,6 +6218,8 @@ static int l_cam_usb_stats(lua_State *L) {
     lua_setfield(L, -2, "mode");
     lua_pushboolean(L, k10d_usb_is_configured());
     lua_setfield(L, -2, "configured");
+    lua_pushboolean(L, ((*(const volatile uint8_t *)(uintptr_t)0x50000107U) & 0x80U) == 0U);
+    lua_setfield(L, -2, "vbus");
     lua_pushinteger(L, (lua_Integer)rx);   lua_setfield(L, -2, "rx");
     lua_pushinteger(L, (lua_Integer)tx);   lua_setfield(L, -2, "tx");
     lua_pushinteger(L, (lua_Integer)rd);   lua_setfield(L, -2, "msc_reads");
@@ -6335,6 +6364,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_zebra_overlay", l_cam_lab_zebra_overlay},
     {"lab_raw_loupe",     l_cam_lab_raw_loupe},
     {"lab_split_before",  l_cam_lab_split_before},
+    {"lab_split_wipe",    l_cam_lab_split_wipe},
     {"lab_aspect_mask",   l_cam_lab_aspect_mask},
     {"lab_desqueeze_layer_a", l_cam_lab_desqueeze_layer_a},
     {"prime_crop",        l_cam_prime_crop},

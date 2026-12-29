@@ -928,7 +928,7 @@ local rdev = {
   ev = 0, contrast = 0, shadows = 0, highlights = 0, black_pt = 0,
   vibrance = 0, clarity = 0, split_i = 1, grain_i = 1, vig_i = 1, date_on = false, dct_i = 1, aspect_i = 1, bw_i = 1,
   crop_scale = 100, crop_cx = 0, crop_cy = 0, crop_edit = false,
-  zoom = 0, pan_x = 0, pan_y = 0,
+  zoom = 0, pan_x = 0, pan_y = 0, split_x = 320,
   preview_only = false, raw_loaded = false, src_is_ram = false,
   src_name = '', src_path = '', src_meta = nil, scene = nil, hist = nil, msg = '',
   split_presets = {
@@ -1064,8 +1064,8 @@ function rdev.preview()
   if (g_amt > 0 or v_amt > 0 or d_ymd > 0) and cam.k10f_apply_fx_layer_a then
     cam.k10f_apply_fx_layer_a(g_amt, v_amt, d_ymd)
   end
-  if rdev.split_cmp and z == 0 and cam.lab_split_before then
-    cam.lab_split_before(320)
+  if rdev.split_cmp and cam.lab_split_before then
+    cam.lab_split_before(rdev.split_x or 320)
   end
   if z == 0 then
     if (not rdev.has_crop()) and (rdev.desq_i or 1) > 1 and cam.lab_desqueeze_layer_a then
@@ -1189,6 +1189,7 @@ function rdev.reset()
   rdev.loupe      = false
   rdev.pan_x      = 0
   rdev.pan_y      = 0
+  rdev.split_x    = 320
   rdev.gen        = (rdev.gen or 0) + 1
   rdev.full_dirty = 0
   rdev.msg = 'Reset to Stock Natural 3:2 Full (0/0/0)'
@@ -1236,6 +1237,7 @@ function rdev.open(entry)
   rdev.bw_i = 1
   rdev.preview_only = false
   rdev.split_cmp = false
+  rdev.split_x = 320
   rdev.loupe = false
   rdev.gen = (rdev.gen or 0) + 1
   rdev.full_ready_gen = 0
@@ -1636,8 +1638,8 @@ local function draw_raw_dev()
     ui.set_bg(T.key_trans)
     if z == 0 and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
     ui.box(0, 0, 640, 42, T.frost, T.pro, 0, 1)
-    if rdev.split_cmp and z == 0 then
-      ui.label('BEFORE: RAW', 14, 11, T.info, 16)
+    if rdev.split_cmp then
+      ui.label('BEFORE: RAW' .. (z_tags[z + 1] or ''), 14, 11, T.info, 16)
       ui.label('AFTER: ' .. string.sub((recipes[rdev.rec_i] or recipes[1]).name, 1, 20), 336, 11, T.value, 16)
     else
       ui.label('FILM LAB' .. (z_tags[z + 1] or ''), 14, 11, z > 0 and T.value or T.pro, 16)
@@ -1656,9 +1658,16 @@ local function draw_raw_dev()
     ui.label(string.format('EV %+.1f | Con %+d | Sh %+d | Hi %+d | Vib %+d | %s',
       rdev.ev / 10.0, rdev.contrast, rdev.shadows, rdev.highlights, rdev.vibrance,
       (recipes[rdev.rec_i] or recipes[1]).name), 14, 434, T.white, 14)
-    local ftr = (z > 0)
-      and 'Rear:Zoom | D-Pad:Pan | Front:Adj Slider | INFO:Sliders | G:Center'
-      or  'Rear:Zoom | INFO:Sliders | RAW:Split | G:Auto | OK:Export | MENU:Exit'
+    local ftr
+    if rdev.split_cmp then
+      ftr = (z > 0)
+        and 'Front:Move Split | Rear:Zoom | D-Pad:Pan | INFO:Sliders | RAW:Exit Split'
+        or  'Front:Move Split | Rear:Zoom | INFO:Sliders | RAW:Exit Split | OK:Export'
+    else
+      ftr = (z > 0)
+        and 'Rear:Zoom | D-Pad:Pan | Front:Adj Slider | INFO:Sliders | G:Center'
+        or  'Rear:Zoom | INFO:Sliders | RAW:Split | G:Auto | OK:Export | MENU:Exit'
+    end
     ui.label(ftr, 14, 456, T.muted, 14)
     ui.render()
     return
@@ -1669,8 +1678,8 @@ local function draw_raw_dev()
   ui.set_bg(rdev.raw_loaded and T.key_trans or T.bg)
   if z == 0 and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
   ui.box(0, 0, 640, 44, T.frost, T.pro, 0, 1)
-  local fl_hdr = 'FILM LAB' .. (z_tags[z + 1] or '')
-  ui.label(fl_hdr, 14, 12, z > 0 and T.value or T.white, 18)
+  local fl_hdr = (rdev.split_cmp and 'BEFORE | AFTER' or 'FILM LAB') .. (z_tags[z + 1] or '')
+  ui.label(fl_hdr, 14, 12, (z > 0 or rdev.split_cmp) and T.value or T.white, 18)
   ui.label(src_tag, 220, 13, rdev.src_is_ram and T.info or T.value, 16)
 
   -- Compact live histogram badge (top-right over live Layer A preview)
@@ -1742,6 +1751,8 @@ local function draw_raw_dev()
   else
     ui.label('Rear Dial:Zoom | Front/LR:Adj | OK on Crop:Move/Resize', 22, 392, T.info, 16)
   end
-  chrome.footer('U/D:Row | L/R,Front:Adj | Rear:Zoom | AE-L:Reset | OK:Save')
+  chrome.footer(rdev.split_cmp
+    and 'U/D:Row | L/R:Adj | Front:Split | Rear:Zoom | RAW:Exit Split'
+    or  'U/D:Row | L/R,Front:Adj | Rear:Zoom | AE-L:Reset | OK:Save')
   ui.render()
 end

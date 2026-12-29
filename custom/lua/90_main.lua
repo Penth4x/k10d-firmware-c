@@ -58,7 +58,7 @@ function on_tick()
   local aoi = (cam.setting_get(0x9d) or 1) + 1
   local lim = AUTO_OFF_TICKS[aoi] or 1500
   local us = cam.usb_stats()
-  local on_usb = (us and us.configured) and true or false
+  local on_usb = (us and (us.configured or us.vbus)) and true or false
   if screen ~= 'slideshow' and screen ~= 'splash' then
     idle_ticks = idle_ticks + 1
     if cam.lcd_is_on() and (not lcd_dimmed) and idle_ticks >= LCD_DIM_TICKS then
@@ -1106,6 +1106,19 @@ function on_input(ev)
       return
     end
 
+    -- In Before/After Split View, Front E-Dial smoothly glides the split wipe left/right (~1.5ms)!
+    if rdev.split_cmp and ev.front_dial and ev.front_dial ~= 0 then
+      local step = (ev.front_dial < 0) and -32 or 32
+      local nx = math.max(32, math.min(608, (rdev.split_x or 320) + step))
+      if nx ~= (rdev.split_x or 320) then
+        rdev.split_x = nx
+        if cam.lab_split_wipe then cam.lab_split_wipe(nx)
+        elseif cam.lab_split_before then cam.lab_split_before(nx) end
+        on_draw()
+      end
+      return
+    end
+
     -- Rear E-Dial = Multi-step HW Zoom (1x -> 2x -> 3x -> 1:1 native pixels)!
     if ev.rear_dial and ev.rear_dial ~= 0 then
       local d = (ev.rear_dial < 0) and -1 or 1
@@ -1142,7 +1155,12 @@ function on_input(ev)
       if rdev.zoom == 0 then rdev.pan_x = 0; rdev.pan_y = 0; rdev.force_deck = false end
       rdev.preview(); on_draw(); return
     end
-    if ev.raw then rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.split_cmp = not rdev.split_cmp; rdev.preview(); on_draw(); return end
+    if ev.raw then
+      rdev.prev_dirty = 0; rdev.full_dirty = 0
+      rdev.split_cmp = not rdev.split_cmp
+      if rdev.split_cmp and not rdev.split_x then rdev.split_x = 320 end
+      rdev.preview(); on_draw(); return
+    end
     if ev.green then
       if (rdev.zoom or 0) > 0 and not rdev.force_deck then
         rdev.pan_x = 0; rdev.pan_y = 0; rdev.preview(); on_draw(); return
