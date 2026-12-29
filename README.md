@@ -21,19 +21,62 @@ emulator keep every change honest.
 
 The repo is self-contained *source*, but building a runnable image needs three external pieces:
 
-1. **SOFTUNE FR toolchain** — Fujitsu's FR starter pack, from
-   [Penth4x/fujitsu-dev](https://github.com/Penth4x/fujitsu-dev) (`FRSTAPACK*.exe`). Install it under
-   `wine`; the result is a directory containing `BIN/fcc911s.exe`, `FASM911S.EXE`, `FLNK911S.EXE`,
-   `F2MS.EXE`. The scripts run these under `wine` for you. Point `SOFTUNE` at it.
+1. **The `fr30-elf` GNU toolchain** — GCC from [Penth4x/gcc](https://github.com/Penth4x/gcc) branch
+   `fr60` and binutils from [Penth4x/binutils-gdb](https://github.com/Penth4x/binutils-gdb) branch
+   `fr60-relax` (upstream plus FR30 fixes in both; stock upstream will not build a working image).
+   Build it as below.
 2. **The original firmware** `FWDC162B.BIN` (v1.31). The build harvests every **non-code** byte
-   (rodata / data / jump tables) from it and overlays only the recompiled **code**; the original
-   binary is *not* distributed in this repo. Point `FW131` at your own copy.
+   (rodata / data / jump tables) and the boot block from it and puts back only the recompiled
+   **code**; the original binary is *not* distributed in this repo. Point `STOCK_BIN` / `FW131` at
+   your own copy.
 3. **`qemu-system-frn`** — the QEMU FRN machine target, to boot and diff, from
    [Penth4x/qemu](https://github.com/Penth4x/qemu) branch `frn-publish`. Build it as below.
-4. *(optional, for the GNU build)* **`fr30-elf` GCC + binutils** — GCC from
-   [Penth4x/gcc](https://github.com/Penth4x/gcc) branch `fr60` (upstream plus fixes to the
-   FR30 backend), binutils
-   from upstream. See [GNU build](#gnu-build-optional).
+
+Fujitsu's Softune compiler (`fcc911s`, run under `wine`) was used early on and is **no longer a
+supported way to build**; `cpu/build.sh`, `BUILD.md` and `cpu/out/` belong to that retired build.
+
+---
+
+## Build the toolchain
+
+The toolchain is built from two Penth4x forks, both upstream plus FR30 work:
+
+| repo / branch | changes from upstream |
+|---|---|
+| [Penth4x/binutils-gdb](https://github.com/Penth4x/binutils-gdb) `fr60-relax` | linker relaxation (`ldi:32`/`ldi:20` + `call @rN` → `call label`, enabled with `-mrelax` / `--relax`); gas PC-relative fix for forced relocations (a `call`/`bra` to a global symbol in the same section landed short of its target) |
+| [Penth4x/gcc](https://github.com/Penth4x/gcc) `fr60` | FR30 backend fixes (`*addsi_for_reload` constraints; without them GCC miscompiles code this firmware needs — `toolchain/gcc-repros/` holds the reproducers) and FR60 tuning (multiply/shift costs, `mulh`/`muluh` for 16-bit multiplies, ...) |
+
+Build binutils first and install both into one prefix; GCC's configure finds the assembler and
+linker there. GCC needs the GMP, MPFR and MPC development libraries: install them from your
+distribution (`libgmp-dev libmpfr-dev libmpc-dev`, or `gmp-devel mpfr-devel libmpc-devel`), or run
+`./contrib/download_prerequisites` in the GCC source tree to build them in-tree.
+
+```sh
+PREFIX=$HOME/fr30-toolchain
+
+# binutils (Penth4x fork)
+git clone -b fr60-relax https://github.com/Penth4x/binutils-gdb.git binutils-src
+mkdir binutils-build && cd binutils-build
+../binutils-src/configure --target=fr30-elf --prefix=$PREFIX \
+    --disable-gdb --disable-sim --disable-gprof --disable-gprofng --disable-nls --disable-werror
+make -j$(nproc) && make install && cd ..
+
+# gcc (Penth4x fork), C only, no target libc
+export PATH=$PREFIX/bin:$PATH
+git clone -b fr60 https://github.com/Penth4x/gcc.git gcc-src
+mkdir gcc-build && cd gcc-build
+../gcc-src/configure --target=fr30-elf --prefix=$PREFIX --enable-languages=c \
+    --disable-multilib --disable-nls --disable-libssp --disable-libquadmath --disable-libgomp \
+    --disable-libstdc++ --without-headers
+make -j$(nproc) all-gcc && make install-gcc && cd ..     # no libgcc: Makefile.gnu links gnu-compat/libgcc_shim.c
+
+$PREFIX/bin/fr30-elf-gcc --version    # GCC 17 (experimental)
+$PREFIX/bin/fr30-elf-as --version     # GNU assembler 2.47.50
+```
+
+Both repos follow upstream development snapshots, so a clean clone needs no other patches. To
+update later: `git pull` in each source tree, then re-run `make && make install` in its build
+directory (binutils first).
 
 ---
 
@@ -66,57 +109,32 @@ most importantly `FRN_FT=<fifo-or-file>`, which emits a function-trace stream.
 ## Build the firmware
 
 ```sh
-SOFTUNE=/path/to/softune FW131=/path/to/FWDC162B.BIN bash cpu/build.sh
-# -> cpu/out/firmware.abs           (linked image)
-#    cpu/out/candidate_FWDC162B.BIN (flashable image: recompiled code overlaid on the original)
+export FR30_TOOLCHAIN=$HOME/fr30-toolchain        # the prefix from "Build the toolchain"
+export STOCK_BIN=/path/to/FWDC162B.BIN
+make -f Makefile.gnu -j$(nproc) inplace
+# -> gnu-out/candidate_inplace.BIN   flashable image
+#    gnu-out/candidate_inplace.map   function map for codiff
+#    gnu-out/inplace.elf, ip.map     the linked image
 ```
 
-- Each `cpu/src/**/*.c` is compiled independently (`-O1`, the flag that best reproduces the
-  original codegen) and assembled to `cpu/out/obj/`. The compile is **incremental** — only files
-  newer than their `.obj` recompile, so an edit-rebuild cycle touches just the changed functions.
+- `Makefile.gnu` compiles every `cpu/src/**/*.c` with `fr30-elf-gcc` (C89, `-std=gnu89`, `-Os`:
+  the code has to fit the original's 2 MiB code budget), converts `cpu/gen/*.asm` from FASM to GNU as
+  syntax (`scripts/fasm2gas.py`), and links with `fr30-elf-ld --relax`. Builds are incremental, with
+  header dependencies tracked.
+- `inplace` puts every function back at its own address in the original flash layout, keeps the
+  original boot block, and checks that the cross-module ABI sits at the original addresses
+  (`scripts/check_abi_pins.py`) and that the flasher code is safe (`scripts/check_flasher_stores.py`)
+  before packing the image. If any object failed to compile, no image is produced.
 - `cpu/gen/{crt0,vtables,syms,syscall_traps}.asm` are committed symbolic non-code artifacts:
   the reset/boot stub, the C++ vtables, the data-symbol address map, and the REALOS syscall
   trampolines. No build database is required.
-- Heavy parallel `wine` is flaky under load (a compile exits 0 but drops its `.obj`); `build.sh`
-  retries missing objects at low parallelism and **aborts before linking** if the object set is
-  incomplete, rather than emitting a confusing flood of unresolved-symbol errors.
+- `make -f Makefile.gnu all` builds only the relocated link (`gnu-out/firmware_gnu.elf`);
+  `make -f Makefile.gnu check-self-add` fails if the old FR30 backend miscompile pattern appears.
 
----
-
-## GNU build (optional)
-
-The same sources also build with GCC, without Softune: `Makefile.gnu` compiles every C file with
-`fr30-elf-gcc` (C89, `-std=gnu89`), converts `cpu/gen/*.asm` from FASM to GNU as syntax
-(`scripts/fasm2gas.py`), links with `fr30-elf-ld` and `k10d-gnu.lk`, and overlays the result onto the
-original like the fcc build.
-
-The toolchain: GCC from [Penth4x/gcc](https://github.com/Penth4x/gcc) branch `fr60`, which carries fixes to the
-upstream FR30 backend (`*addsi_for_reload` constraints; without them GCC miscompiles code this
-firmware needs — `toolchain/gcc-repros/` holds the reproducers), and upstream binutils.
+Boot it:
 
 ```sh
-# binutils (upstream)
-git clone https://sourceware.org/git/binutils-gdb.git binutils-src
-mkdir binutils-build && cd binutils-build
-../binutils-src/configure --target=fr30-elf --prefix=$HOME/fr30-toolchain --disable-nls --disable-werror
-make -j$(nproc) && make install && cd ..
-
-# gcc (Penth4x fork)
-git clone -b fr60 https://github.com/Penth4x/gcc.git gcc-src
-mkdir gcc-build && cd gcc-build
-../gcc-src/configure --target=fr30-elf --prefix=$HOME/fr30-toolchain --enable-languages=c \
-    --disable-multilib --disable-nls --disable-libssp --disable-libquadmath --disable-libgomp \
-    --disable-libstdc++ --without-headers
-make -j$(nproc) all-gcc && make install-gcc && cd ..
-```
-
-Then, from this repo:
-
-```sh
-export FR30_TOOLCHAIN=$HOME/fr30-toolchain        # default: /home/memorai/fr30-toolchain
-make -f Makefile.gnu -j8 all                      # -> gnu-out/firmware_gnu.elf
-make -f Makefile.gnu check-self-add               # fails if the FR30 backend bug pattern is present
-FW131=/path/to/FWDC162B.BIN bash scripts/gnu_pipeline.sh   # build -> overlay -> trace in qemu-frn
+./qemu-frn/build/qemu-system-frn -machine k10d -bios gnu-out/candidate_inplace.BIN -display none -serial stdio
 ```
 
 ---
@@ -154,7 +172,8 @@ Options:
   class, after control-flow).
 - `RE=/path/to/k10d-re` — location of the sibling analysis checkout that supplies the symbol
   oracle (`fnseq.py` + the Ghidra symbol DB) used only to *name* the functions in the hunks; the
-  diff itself is derived from this repo's candidate and `cpu/out/firmware.map`.
+  diff itself is derived from this repo's candidate and its map (`gnu-out/candidate_inplace.{BIN,map}`;
+  override with `CAND=` / `MAP=`).
 
 For a quick, oracle-free check, `scripts/boot_diff.sh` reports the first *executed-PC* divergence
 instead (no symbol DB needed).
@@ -163,7 +182,7 @@ instead (no symbol DB needed).
 
 ```
 edit cpu/src/<module>/<fn>.c
-  → bash cpu/build.sh                 # recompiles only what changed, relinks, overlays
+  → make -f Makefile.gnu inplace     # recompiles only what changed, relinks, packs
   → bash scripts/codiff.sh           # first divergence hunk
   → fix the function the hunk names
   → repeat until codiff is clean
@@ -179,7 +198,7 @@ edit cpu/src/<module>/<fn>.c
 | `cpu/src/<module>/*.c` | main-CPU functions, one per file, grouped by recovered module |
 | `cpu/include/` | shared headers (`structs.h`, `funcs.h`, `globals.h`, `frv_intrinsics.h`, C89 shims) |
 | `cpu/gen/*.asm` | committed symbolic non-code (crt0, vtables, data symbols, syscall trampolines) |
-| `cpu/build.sh` | compile → assemble → link → overlay into a candidate image |
+| `Makefile.gnu`, `k10d-gnu.lk` | GNU build: compile → assemble → link → pack the candidate image |
 | `scripts/codiff.sh` | function-entry behavioural diff vs the original |
 | `scripts/boot_diff.sh` | quick executed-PC diff (no symbol DB) |
 | `scripts/gen_syscall_traps.py` + `*.tsv` | regenerate the REALOS `int #0x40` trampolines + call-site rewrites |
@@ -194,12 +213,17 @@ edit cpu/src/<module>/<fn>.c
 Derived analysis only; the original firmware binary is not distributed here. You supply your own
 `FWDC162B.BIN`.
 
+## License
+
+MIT — see [LICENSE](LICENSE).
+
 ## Companion repos
 
 | repo | what |
 |------|------|
 | [Penth4x/qemu](https://github.com/Penth4x/qemu) (branch `frn-publish`) | QEMU with the `frn` CPU and the `k10d` machine — boots and traces the firmware |
-| [Penth4x/gcc](https://github.com/Penth4x/gcc) (branch `fr60`) | GCC with FR30 backend fixes, for the GNU build |
-| [Penth4x/fujitsu-dev](https://github.com/Penth4x/fujitsu-dev) | Fujitsu Softune installers (the FR starter pack provides `fcc911s` / `fasm911s` / `flnk911s` / `f2ms`) |
+| [Penth4x/gcc](https://github.com/Penth4x/gcc) (branch `fr60`) | GCC with FR30 backend fixes and FR60 tuning, for the GNU build |
+| [Penth4x/binutils-gdb](https://github.com/Penth4x/binutils-gdb) (branch `fr60-relax`) | binutils with FR30 linker relaxation and an assembler fix, for the GNU build |
+| [Penth4x/fujitsu-dev](https://github.com/Penth4x/fujitsu-dev) | Fujitsu Softune installers (historical; Softune is no longer used to build) |
 | [Penth4x/k10d-ghidra](https://github.com/Penth4x/k10d-ghidra) | the Ghidra project this C was decompiled from |
 | [Penth4x/ghidra_fujitsu_fr](https://github.com/Penth4x/ghidra_fujitsu_fr) | Ghidra processor module for the Fujitsu FR |

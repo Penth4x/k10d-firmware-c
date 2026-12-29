@@ -1,7 +1,7 @@
 #!/bin/bash
 # boot_diff.sh — boot the recompiled candidate vs the original 1.31 firmware in qemu-frn and
 # report the first behaviour divergence (PC stream). The iterate loop:
-#   edit cpu/src/<unit>/<fn>.c  ->  bash cpu/build.sh  ->  bash scripts/boot_diff.sh  ->  commit
+#   edit cpu/src/<unit>/<fn>.c  ->  make -f Makefile.gnu inplace  ->  bash scripts/boot_diff.sh  ->  commit
 #   QEMU=/path/to/qemu-system-frn  FW131=/path/to/FWDC162B.BIN  bash scripts/boot_diff.sh
 #
 # NEVER dump the uncapped full FRN_FT trace to disk: at full speed each side writes ~10 GB+ to
@@ -13,9 +13,9 @@
 set -u
 HERE="$(cd "$(dirname "$0")"/.. && pwd)"
 : "${QEMU:?set QEMU to qemu-system-frn}"; : "${FW131:?set FW131 to original FWDC162B.BIN}"
-CAND="$HERE/cpu/out/candidate_FWDC162B.BIN"; WALL=${WALL:-150}; MAXPC=${MAXPC:-40000000}
+CAND="${CAND:-$HERE/gnu-out/candidate_inplace.BIN}"; WALL=${WALL:-150}; MAXPC=${MAXPC:-40000000}
 FUNCS=${FUNCS:-0}   # FUNCS=1: diff the function-entry stream (F=lines) instead of every PC
-[ -s "$CAND" ] || { echo "no candidate — run cpu/build.sh first"; exit 1; }
+[ -s "$CAND" ] || { echo "no candidate — run make -f Makefile.gnu inplace first"; exit 1; }
 # Reduced PC lists go on real disk (not tmpfs) so they never pressure the shared /tmp.
 OUTD="$HERE/cpu/out/bootdiff"; mkdir -p "$OUTD"; rm -f "$OUTD"/s.pc "$OUTD"/c.pc
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT

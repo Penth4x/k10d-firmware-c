@@ -18,12 +18,12 @@ HERE="$(cd "$(dirname "$0")"/.. && pwd)"
 RE=${RE:-/home/memorai/k10d-re}; H="$RE/harness2"
 QEMU=${QEMU:-/home/memorai/qemu-frn/build/qemu-system-frn}
 : "${FW131:?set FW131 to the original FWDC162B.BIN}"
-CAND="${CAND:-$HERE/cpu/out/candidate_FWDC162B.BIN}"
-MAP="${MAP:-$HERE/cpu/out/firmware.map}"
+CAND="${CAND:-$HERE/gnu-out/candidate_inplace.BIN}"
+MAP="${MAP:-$HERE/gnu-out/candidate_inplace.map}"
 DB="$H/catalog.sqlite"
 WALL=${WALL:-150}
-[ -s "$CAND" ] || { echo "no candidate — run cpu/build.sh first"; exit 1; }
-[ -s "$MAP" ]  || { echo "no firmware.map — build did not link"; exit 1; }
+[ -s "$CAND" ] || { echo "no candidate — run make -f Makefile.gnu inplace first"; exit 1; }
+[ -s "$MAP" ]  || { echo "no candidate map — build did not link"; exit 1; }
 REGS=${REGS:-0}; FR_ENV=""; STREAM_ARG=""; EXT="fnseq"
 [ "$REGS" = 1 ] && { FR_ENV="FRN_FT_FULLREGS=1"; STREAM_ARG="regs"; EXT="rseq"; }
 T=$(mktemp -d)

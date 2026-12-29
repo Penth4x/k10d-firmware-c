@@ -1,3 +1,5 @@
+> **Retired:** this describes the old Softune (`fcc911s` under `wine`) build, which is no longer supported. See [README.md](README.md) for the GNU build.
+
 # K10D recompiled-from-C firmware — build & iterate
 
 This repo is the **self-contained source** of the K10D firmware, recompiled entirely from C.
