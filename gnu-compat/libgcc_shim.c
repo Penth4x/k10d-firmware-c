@@ -53,7 +53,8 @@ static unsigned int fr60_udivrem(unsigned int a, unsigned int b,
         "mov mdl, %0\n\t"
         "mov mdh, %1"
         : "=r"(q), "=r"(r)
-        : "r"(a), "r"(b));
+        : "r"(a), "r"(b)
+        : "cc");
     if (rem) *rem = r;
     return q;
 }
