@@ -39,16 +39,21 @@ extern void     k10d_lab_hot_pixel_restore_raw12(void);
 #define K10D_PRIME_OFF_Y         0x1000000U
 #define K10D_PRIME_OFF_CB        0x1a00000U
 #define K10D_PRIME_OFF_CR        0x1f00000U
-#define K10D_PRIME_OFF_JPG_RAW   0x2400000U
+/* Slice #77h+: 24 MB shared JPEG/Playback region (0x2400000..0x3C00000):
+ *   - Capture encode writes raw JPEG at +0x2401000 (4 KB EXIF prepend headroom -> 15.5 MB max!)
+ *   - EXIF APP1 is prepended in-place right before raw_jpg+2 (zero 15 MB copy!)
+ *   - Playback loads up to 15.94 MB JPEGs at +0x2C00000..0x3BF0000 (+ 64 KB hdr scratch)
+ *   - Contact-sheet / thumb-save scratch uses +0x2C00000 (1920x1440 encode < 2 MB -> zero overlap!) */
+#define K10D_PRIME_OFF_JPG_RAW   0x2401000U
 #define K10D_PRIME_OFF_JPG_FINAL 0x2c00000U
-#define K10D_PRIME_OFF_PLAY_JPG  0x3400000U
+#define K10D_PRIME_OFF_PLAY_JPG  0x2c00000U
 #define K10D_PRIME_OFF_PLAY_ORIG 0x3c00000U
 #define K10D_PRIME_OFF_DEINT_SCR 0x3c80000U /* 256 KB scratch for 0x400d002c stats/defect */
 #define K10D_PRIME_OFF_THUMB_RGB 0x3cc0000U /* 512 KB Film Lab 320x240x3 u16 linear RGB cache */
 #define K10D_PRIME_ARENA_BYTES   0x3d40000U /* 61.25 MB */
 
-#define K10D_JPG_MAX_BYTES   (8U * 1024U * 1024U)
-#define K10D_PLAY_MAX_BYTES  (8U * 1024U * 1024U - 65536U)
+#define K10D_JPG_MAX_BYTES   (15U * 1024U * 1024U + 512U * 1024U) /* 15.5 MB (< 16 MB HW 0x40030f24 cap) */
+#define K10D_PLAY_MAX_BYTES  (16U * 1024U * 1024U - 65536U)       /* 15.94 MB playback decode cap */
 
 static uint32_t g_prime_arena_base = 0U;
 volatile uint32_t g_k10d_sdram_dma_fence[16] __attribute__((aligned(64))); /* .bss in SDRAM */
@@ -190,11 +195,11 @@ static const uint8_t k_qtable_chroma[64] = {
 };
 
 static void load_jpeg_quant_tables(uint8_t quality_idx) {
-    /* Slice #77h (2026 studio-grade 4:2:2 JPEGs for modern high-DPI displays):
-     *   0 = *** Best   (q~97 ->  6% Annex K: DC/low=1, high=6..7, chroma=1..6)
-     *   1 = **  Better (q~93 -> 14% Annex K: auto-fallback if ultra-noisy shot nears 8 MB)
-     *   2 = *   Good   (q~85 -> 30% Annex K) */
-    uint32_t scale = (quality_idx == 0U) ? 6U : (quality_idx == 1U) ? 14U : 30U;
+    /* Slice #77h+ (16 MB HW ceiling + mastering-grade 4:2:2 JPEGs for modern high-DPI displays):
+     *   0 = *** Best   (q~98 ->  4% Annex K: DC/low=1, mid=1..2, high=4..5, chroma=1..4)
+     *   1 = **  Better (q~95 -> 10% Annex K: auto-fallback if extreme noise ever nears 15.5 MB)
+     *   2 = *   Good   (q~89 -> 22% Annex K) */
+    uint32_t scale = (quality_idx == 0U) ? 4U : (quality_idx == 1U) ? 10U : 22U;
     for (uint32_t i = 0; i < 64U; i++) {
         uint32_t ql = ((uint32_t)k_qtable_luma[i] * scale + 50U) / 100U;
         uint32_t qc = ((uint32_t)k_qtable_chroma[i] * scale + 50U) / 100U;
@@ -753,10 +758,12 @@ static uint32_t exif_apex_x100_from_fnum_x10(uint16_t fx) {
     return 297U;
 }
 
-/* Package raw hardware JPEG (starting with FF D8) with a standard EXIF 2.3 APP1 header. */
-static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
-                                       const k10d_capture_params_t *p,
-                                       uint8_t *dst_buf) {
+/* Package raw hardware JPEG (starting with FF D8) with a standard EXIF 2.3 APP1 header.
+ * When dst_buf == NULL, prepends SOI+APP1 in-place right ahead of raw_jpg+2 (requires >=1024 B
+ * headroom before raw_jpg, provided by K10D_PRIME_OFF_JPG_RAW=0x2401000) for zero-copy 15.5 MB JPEGs! */
+static uint32_t package_jpeg_with_exif_ex(uint8_t *raw_jpg, uint32_t raw_len,
+                                          const k10d_capture_params_t *p,
+                                          uint8_t *dst_buf, const uint8_t **out_start) {
     if (raw_len < 4U || raw_jpg[0] != 0xffU || raw_jpg[1] != 0xd8U) return 0;
 
     uint8_t app1[1024];
@@ -847,14 +854,30 @@ static uint32_t package_jpeg_with_exif(const uint8_t *raw_jpg, uint32_t raw_len,
     }
     wr_be32(e, 0U);
 
+    /* Pad APP1 TIFF payload (zeros already memset) so app1_total = 10 + w.data_pos is
+     * strictly 16-byte aligned -> in-place start = raw_jpg - app1_total is 16B DMA-aligned! */
+    while (((10U + w.data_pos) & 15U) != 0U && w.data_pos < w.data_cap) {
+        w.data_pos++;
+    }
     uint32_t app1_len = 2U + 6U + w.data_pos; /* length field includes its own 2 bytes */
     wr_be16(app1 + 2U, (uint16_t)app1_len);
     uint32_t app1_total = 2U + app1_len;
+    if (app1_total > 1024U) return 0U;
+
+    if (dst_buf == NULL) {
+        /* Zero-copy in-place prepend using the 4 KB headroom before K10D_CAP_JPG_RAW! */
+        uint8_t *start = raw_jpg - app1_total;
+        start[0] = 0xffU; start[1] = 0xd8U;
+        memcpy(start + 2U, app1, app1_total);
+        if (out_start) *out_start = start;
+        return raw_len + app1_total;
+    }
 
     /* Copy SOI (FF D8) + APP1 + rest of hardware JPEG bitstream */
     dst_buf[0] = 0xffU; dst_buf[1] = 0xd8U;
     memcpy(dst_buf + 2U, app1, app1_total);
     memcpy(dst_buf + 2U + app1_total, raw_jpg + 2U, raw_len - 2U);
+    if (out_start) *out_start = dst_buf;
     return raw_len + app1_total;
 }
 
@@ -956,7 +979,7 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
 
     uint8_t *sdram_jpg = (uint8_t *)(uintptr_t)K10D_PLAY_JPG_BUF;
     if (jpg != sdram_jpg) {
-        memcpy(sdram_jpg, jpg, jpg_len);
+        memmove(sdram_jpg, jpg, jpg_len);
     }
 
     k10d_exif_info_t info;
@@ -1396,12 +1419,13 @@ int k10d_layer_a_thumb_commit(int dx, int dy, int dw, int dh) {
     return 1;
 }
 
-static uint32_t g_last_final_jpg_len = 0U;
+static const uint8_t *g_last_final_jpg_ptr;
+static uint32_t       g_last_final_jpg_len;
 
 const uint8_t *k10d_prime_get_last_final_jpeg(uint32_t *len_out) {
     if (len_out) *len_out = g_last_final_jpg_len;
-    return (g_last_final_jpg_len > 0U && g_prime_arena_base != 0U)
-        ? (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL : NULL;
+    return (g_last_final_jpg_len > 0U && g_last_final_jpg_ptr != NULL && g_prime_arena_base != 0U)
+        ? g_last_final_jpg_ptr : NULL;
 }
 
 /* ---- Stage 1: CCD 2-Field Deinterlace (0x400D0000) -> 3936x2624 12-bit packed RAW ---- */
@@ -2726,15 +2750,16 @@ int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t 
         if (err_out) *err_out = "Pool 1 media buffer alloc failed";
         return 0;
     }
-    uint32_t final_sz = package_jpeg_with_exif((const uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW,
-                                               raw_len, p,
-                                               (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL);
-    if (final_sz == 0U) {
+    const uint8_t *start = NULL;
+    uint32_t final_sz = package_jpeg_with_exif_ex((uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW,
+                                                  raw_len, p, NULL, &start);
+    if (final_sz == 0U || !start) {
         if (err_out) *err_out = "EXIF JPEG packaging failed";
         return 0;
     }
+    g_last_final_jpg_ptr = start;
     g_last_final_jpg_len = final_sz;
-    if (out_buf) *out_buf = (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    if (out_buf) *out_buf = start;
     if (out_len) *out_len = final_sz;
     return 1;
 }
@@ -3041,14 +3066,14 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
     k10d_capture_params_t def;
     memset(&def, 0, sizeof(def));
     const k10d_capture_params_t *pp = p ? p : &def;
-    uint32_t final_sz = package_jpeg_with_exif((const uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW,
-                                               raw_sz, pp,
-                                               (uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL);
-    if (final_sz == 0U) {
+    const uint8_t *start = NULL;
+    uint32_t final_sz = package_jpeg_with_exif_ex((uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW,
+                                                  raw_sz, pp, NULL, &start);
+    if (final_sz == 0U || !start) {
         if (err_out) *err_out = "EXIF packaging failed";
         return 0;
     }
-    *out_buf = (const uint8_t *)(uintptr_t)K10D_CAP_JPG_FINAL;
+    *out_buf = start;
     *out_len = final_sz;
     return 1;
 }
