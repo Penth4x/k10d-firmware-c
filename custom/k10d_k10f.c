@@ -13,6 +13,7 @@
 #include <string.h>
 
 extern uint32_t k10d_lvgl_get_layer_a_fb(void);
+extern uint32_t k10d_lvgl_get_layer_a_draw_fb(void);
 extern uint32_t k10d_prime_get_arena_base(void);
 
 #define K10D_FB_CB_OFF   0x4b000U
@@ -1344,7 +1345,7 @@ static void exec_post_ops_on_planes(uint8_t *py_base, uint8_t *pcb_base, uint8_t
 }
 
 int k10d_k10f_apply_fx_layer_a(uint16_t grain_amt, uint16_t vig_amt, uint32_t date_ymd) {
-    uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
     if (!py) return 0;
     if (grain_amt > 0U) fx_apply_grain(py, 640U, 480U, grain_amt, 7U);
     if (vig_amt > 0U)   fx_apply_vignette_quad(py, 640U, 480U, vig_amt);
@@ -1375,7 +1376,7 @@ int k10d_k10f_run_post_ops(uint32_t rtc_ymd) {
 
 int k10d_k10f_apply_post_layer_a(uint32_t rtc_ymd) {
     if (!g_k10f_info.loaded || !g_k10f_buf) return 0;
-    uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
     if (!py) return 0;
     exec_post_ops_on_planes(py, py + K10D_FB_CB_OFF, py + K10D_FB_CR_OFF, 640U, 480U, 1, rtc_ymd);
     k10d_layer_a_snapshot_orig();

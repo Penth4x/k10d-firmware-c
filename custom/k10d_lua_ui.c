@@ -2636,6 +2636,17 @@ static int l_cam_lab_raw_loupe(lua_State *L) {
     return 1;
 }
 
+static int l_cam_lab_preview_begin_offscreen(lua_State *L) {
+    lua_pushboolean(L, k10d_lab_preview_begin_offscreen() ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_lab_preview_end_offscreen(lua_State *L) {
+    int commit = lua_isnone(L, 1) ? 1 : (lua_toboolean(L, 1) ? 1 : 0);
+    lua_pushboolean(L, k10d_lab_preview_end_offscreen(commit) ? 1 : 0);
+    return 1;
+}
+
 static int l_cam_lab_split_before(lua_State *L) {
     int sx = (int)luaL_optinteger(L, 1, 320);
     uint8_t desq = (uint8_t)luaL_optinteger(L, 2, 0);
@@ -6355,6 +6366,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"k10f_save",         l_cam_k10f_save},
     {"lab_zebra_overlay", l_cam_lab_zebra_overlay},
     {"lab_raw_loupe",     l_cam_lab_raw_loupe},
+    {"lab_preview_begin_offscreen", l_cam_lab_preview_begin_offscreen},
+    {"lab_preview_end_offscreen",   l_cam_lab_preview_end_offscreen},
     {"lab_split_before",  l_cam_lab_split_before},
     {"lab_split_wipe",    l_cam_lab_split_wipe},
     {"lab_split_restore_after", l_cam_lab_split_restore_after},

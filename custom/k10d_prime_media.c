@@ -28,6 +28,7 @@
 extern void    *get_system_heap(void);
 extern uint32_t mempool_get_block(void *heap, void *size, int pool_idx);
 extern uint32_t k10d_lvgl_get_layer_a_fb(void);
+extern uint32_t k10d_lvgl_get_layer_a_draw_fb(void);
 extern void     k10d_lab_hot_pixel_restore_raw12(void);
 
 #define K10D_FB_CB_OFF       0x4b000U
@@ -279,7 +280,7 @@ static uint8_t g_layer_a_has_orig = 0U;
 void k10d_layer_a_snapshot_orig(void) {
     if (!k10d_prime_ensure_buffers()) return;
     memcpy((void *)(uintptr_t)K10D_PLAY_ORIG_BUF,
-           (const void *)(uintptr_t)K10D_LAYER_A_BASE,
+           (const void *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb(),
            K10D_LAYER_A_BYTES);
     g_layer_a_has_orig = 1U;
 }
@@ -349,7 +350,7 @@ void k10d_layer_a_apply_zoom(int zoom, int pan_x, int pan_y) {
 
 /* Compute 16-bin luma histogram directly from Layer A (0x8FA7AC00) */
 void k10d_layer_a_compute_luma_hist(uint8_t hist16[16]) {
-    const uint8_t *ya = (const uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    const uint8_t *ya = (const uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
     uint32_t bins[16];
     memset(bins, 0, sizeof(bins));
     /* Sample every 2nd row x every 2nd pixel (320x240 = 76800 samples, super fast) */
@@ -1931,7 +1932,7 @@ int k10d_prime_stage_b2y_mini_to_fb(const uint8_t *mini_raw_672x496,
 int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
                                          uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                          uint8_t skip_init) {
-    return k10d_prime_stage_b2y_mini_to_fb(mini_raw_672x496, K10D_LAYER_A_BASE,
+    return k10d_prime_stage_b2y_mini_to_fb(mini_raw_672x496, k10d_lvgl_get_layer_a_draw_fb(),
                                            wb_mode, wb_ba, wb_gm, skip_init);
 }
 

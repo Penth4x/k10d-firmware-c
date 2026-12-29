@@ -127,8 +127,18 @@ uint32_t k10d_lvgl_get_front_fb(void) {
     return g_double_buffered ? g_fb_addrs[g_back_idx ^ 1U] : g_fb_addrs[0];
 }
 
+static uint32_t g_layer_a_draw_override;
+
 uint32_t k10d_lvgl_get_layer_a_fb(void) {
     return g_layer_a_base ? g_layer_a_base : K10D_LAYER_A_FALLBACK;
+}
+
+uint32_t k10d_lvgl_get_layer_a_draw_fb(void) {
+    return g_layer_a_draw_override ? g_layer_a_draw_override : k10d_lvgl_get_layer_a_fb();
+}
+
+void k10d_lvgl_set_layer_a_draw_override(uint32_t fb_va) {
+    g_layer_a_draw_override = fb_va;
 }
 
 int k10d_lvgl_display_is_on(void) {

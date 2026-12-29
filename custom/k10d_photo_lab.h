@@ -118,6 +118,8 @@ int  k10d_lab_zebra_overlay(int hi_thr, int lo_thr, int *hi_pct_out, int *lo_pct
 int  k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x);
 
 /* Render neutral Stock RAW on the left [0..split_x) of Layer A for seamless HW Before/After compare */
+int  k10d_lab_preview_begin_offscreen(void);
+int  k10d_lab_preview_end_offscreen(int commit_to_layer_a);
 int  k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_desq);
 int  k10d_lab_split_wipe(int split_x);
 int  k10d_lab_split_restore_after(void);

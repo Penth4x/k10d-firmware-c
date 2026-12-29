@@ -17,6 +17,8 @@
 extern void    *get_system_heap(void);
 extern uint32_t mempool_get_block(void *heap, void *size, int pool_idx);
 extern uint32_t k10d_lvgl_get_layer_a_fb(void);
+extern uint32_t k10d_lvgl_get_layer_a_draw_fb(void);
+extern void     k10d_lvgl_set_layer_a_draw_override(uint32_t fb_va);
 
 #define K10D_RAW_W           3936U
 #define K10D_RAW_H           2624U
@@ -2831,7 +2833,7 @@ int k10d_lab_run_ys_garrote_full(uint16_t iso, uint32_t shifts, int32_t tau_over
 
 int k10d_lab_run_nr_layer_a(uint8_t dct_mode, uint16_t iso) {
     if (dct_mode == 0U || dct_mode > 3U) return 1;
-    uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    uint8_t *py = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
     if (!py) return 0;
     k10d_ui_op_begin("lab_nr_la", 15000U);
     uint8_t *pcb = py + K10D_FB_CB_OFF;
@@ -3451,7 +3453,31 @@ static void split_composite_layer_a(const uint8_t *before_fb, const uint8_t *aft
     }
 }
 
+int k10d_lab_preview_begin_offscreen(void) {
+    uint32_t stage_max = 0U;
+    uint8_t *stage = k10d_prime_get_usb_stage_buf(&stage_max);
+    if (!stage || stage_max < (K10D_SPLIT_AFTER_OFF + K10D_SPLIT_FB_BYTES)) {
+        k10d_lvgl_set_layer_a_draw_override(0U);
+        return 0;
+    }
+    k10d_lvgl_set_layer_a_draw_override((uint32_t)(uintptr_t)(stage + K10D_SPLIT_AFTER_OFF));
+    return 1;
+}
+
+int k10d_lab_preview_end_offscreen(int commit_to_layer_a) {
+    uint32_t draw_fb = k10d_lvgl_get_layer_a_draw_fb();
+    uint32_t live_fb = k10d_lvgl_get_layer_a_fb();
+    k10d_lvgl_set_layer_a_draw_override(0U);
+    if (commit_to_layer_a && draw_fb && live_fb && draw_fb != live_fb) {
+        memcpy((void *)(uintptr_t)live_fb, (const void *)(uintptr_t)draw_fb, K10D_SPLIT_FB_BYTES);
+    }
+    return 1;
+}
+
 int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_desq) {
+    uint8_t *draw_fb = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
+    k10d_lvgl_set_layer_a_draw_override(0U);
+
     uint32_t raw_len = 0U;
     const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
     if (!raw || raw_len < K10D_RAW_FRAME_BYTES) return 0;
@@ -3469,8 +3495,10 @@ int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_
     uint8_t *before_fb = stage + K10D_SPLIT_BEFORE_OFF;
     uint8_t *after_fb  = stage + K10D_SPLIT_AFTER_OFF;
 
-    /* Snapshot the current After frame from Layer A; desqueeze off-screen if needed */
-    memcpy(after_fb, layer_a, K10D_SPLIT_FB_BYTES);
+    /* Snapshot the current After frame unless off-screen preview already rendered directly into after_fb */
+    if (draw_fb != after_fb) {
+        memcpy(after_fb, draw_fb ? draw_fb : layer_a, K10D_SPLIT_FB_BYTES);
+    }
     if (desq_idx > 0U && !after_already_desq) {
         desqueeze_ycbcr420_inplace(after_fb, desq_idx);
     }
@@ -3610,7 +3638,7 @@ int k10d_lab_aspect_mask_layer_a(uint8_t aspect_idx) {
  * Heights match exact 3:2 sensor aspect on 4:3 640x480 LCD (divisible by 4 for 4:2:0 alignment). */
 int k10d_lab_desqueeze_layer_a(uint8_t desq_idx) {
     if (desq_idx == 0U || desq_idx > 4U) return 1;
-    uint8_t *dst_y = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_fb();
+    uint8_t *dst_y = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
     if (!dst_y) return 0;
     desqueeze_ycbcr420_inplace(dst_y, desq_idx);
     return 1;

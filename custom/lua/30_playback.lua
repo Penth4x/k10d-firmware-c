@@ -1037,6 +1037,7 @@ function rdev.preview()
   if cam.lab_set_preview_loupe then
     cam.lab_set_preview_loupe(z, rdev.pan_x or 0, rdev.pan_y or 0)
   end
+  local offscreen = cam.lab_preview_begin_offscreen and cam.lab_preview_begin_offscreen() or false
   local rr = recipes[rdev.rec_i] or recipes[1]
   if rr.k10_path and recipes.ensure_k10(rr.k10_path) and cam.k10f_preview_raw then
     local ok, h = cam.k10f_preview_raw(rdev.opts(), recipes.rtc_ymd())
@@ -1056,7 +1057,10 @@ function rdev.preview()
     if cam.ui_preempt_mode then cam.ui_preempt_mode(true) end
     cam.lab_run_nr_layer_a(rdev.dct_i - 1, ex.iso or 1600)
     local preempted = cam.ui_preempt_mode and cam.ui_preempt_mode(false)
-    if preempted then return end
+    if preempted then
+      if offscreen and cam.lab_preview_end_offscreen then cam.lab_preview_end_offscreen(false) end
+      return
+    end
   end
   local g_amt = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[2]
   local v_amt = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[2]
@@ -1067,8 +1071,14 @@ function rdev.preview()
   local desq_idx = (z == 0 and not rdev.has_crop() and (rdev.desq_i or 1) > 1) and ((rdev.desq_i or 1) - 1) or 0
   if rdev.split_cmp and cam.lab_split_before then
     cam.lab_split_before(rdev.split_x or 320, desq_idx, false)
-  elseif desq_idx > 0 and cam.lab_desqueeze_layer_a then
-    cam.lab_desqueeze_layer_a(desq_idx)
+    if offscreen and cam.lab_preview_end_offscreen then cam.lab_preview_end_offscreen(false) end
+  else
+    if desq_idx > 0 and cam.lab_desqueeze_layer_a then
+      cam.lab_desqueeze_layer_a(desq_idx)
+    end
+    if offscreen and cam.lab_preview_end_offscreen then
+      cam.lab_preview_end_offscreen(true)
+    end
   end
 end
 
