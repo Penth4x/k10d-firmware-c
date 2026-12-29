@@ -160,89 +160,219 @@ function rescan_recipes()
   return recipes.scan_k10()
 end
 
-local function draw_lut_menu()
-  local cc = {{0xc2,0x96,0x82},{0x62,0x7a,0x9d},{0x57,0x6c,0x43},{0xaf,0x36,0x3c},{0xe7,0xc7,0x1f},{0x38,0x3d,0x96}}
-  local cur = recipes[recipe_idx] or recipes[1]
-  local n_tot = #recipes
-  local vis = 7
-  local top = math.max(1, math.min(math.max(1, n_tot - vis + 1), recipe_idx - 3))
-  local hdr_r = string.format('%d/%d  %s', recipe_idx, n_tot, cur.is_rom and 'ROM KAN' or (cur.k10_path and 'SD .K10' or 'BUILTIN'))
+-- ---- Slice #77f: 3-Column Hierarchical Film Stock Picker (Type -> Family -> Stock/ISO) ----
+-- Zero hardware/SD lag while browsing! Max 5 types -> max 5 families -> max 8 stocks per family.
+recipes.picker = { col = 1, type_i = 1, fam_i = 1, stk_i = 1, ret_scr = 'info', for_rdev = false, tree = nil }
 
-  local hint_txt = cur.is_rom and 'Built-in t3mujinpack ROM' or 'Drop *.K10 in C:\\RECIPES\\'
-  local hint_col = T.ok
-  if recipes.del_confirm_idx == recipe_idx and cur.k10_path and not cur.is_rom then
-    hint_txt = 'DEL again: Erase .K10!'
-    hint_col = T.warn
-  elseif recipes.status_msg and recipes.status_msg ~= '' then
-    hint_txt = string.sub(recipes.status_msg, 1, 26)
-    hint_col = T.info
+function recipes._classify(r)
+  local nm = tostring(r.name or '')
+  if r.k10_path and not r.is_rom then
+    return 'sd', 'Custom .K10', nm
+  elseif not r.is_rom then
+    return 'core', 'Quick Picks', nm
+  elseif r.tag == 'SLIDE' then
+    if string.find(nm, 'Velvia', 1, true) then
+      return 'slide', 'Velvia', string.gsub(nm, '^Fuji%s+Velvia%s*', '')
+    elseif string.find(nm, 'Provia', 1, true) then
+      return 'slide', 'Provia', string.gsub(nm, '^Fuji%s+Provia%s*', '')
+    elseif string.find(nm, 'Kodachrome', 1, true) then
+      return 'slide', 'Kodachrome', string.gsub(nm, '^Kodak%s+Kodachrome%s*', '')
+    elseif string.find(nm, 'Ektachrome', 1, true) or string.find(nm, 'Elite', 1, true) then
+      local v = string.gsub(nm, '^Kodak%s+Ektachrome%s*', '')
+      v = string.gsub(v, '^Kodak%s+', '')
+      return 'slide', 'Ektachrome', v
+    else
+      return 'slide', 'Fuji Slide', string.gsub(nm, '^Fuji%s+', '')
+    end
+  elseif r.tag == 'C-NEG' then
+    if string.find(nm, 'Portra', 1, true) then
+      return 'cneg', 'Portra', string.gsub(nm, '^Kodak%s+Portra%s*', '')
+    elseif string.find(nm, 'Superia', 1, true) then
+      return 'cneg', 'Superia', string.gsub(nm, '^Fuji%s+Superia%s*', '')
+    elseif string.find(nm, 'Fuji Pro', 1, true) then
+      return 'cneg', 'Fuji Pro', string.gsub(nm, '^Fuji%s+Pro%s*', '')
+    elseif string.find(nm, 'Agfa', 1, true) then
+      return 'cneg', 'Agfa Vista', string.gsub(nm, '^Agfa%s+Vista%s*', '')
+    else
+      return 'cneg', 'Kodak Color', string.gsub(nm, '^Kodak%s+', '')
+    end
+  else -- B&W
+    if string.find(nm, 'Delta', 1, true) then
+      return 'bw', 'Ilford Delta', string.gsub(nm, '^Ilford%s+Delta%s*', '')
+    elseif string.find(nm, 'Ilford', 1, true) then
+      return 'bw', 'Ilford', string.gsub(nm, '^Ilford%s+', '')
+    elseif string.find(nm, 'Kodak', 1, true) then
+      return 'bw', 'Kodak B&W', string.gsub(nm, '^Kodak%s+', '')
+    elseif string.find(nm, 'Neopan', 1, true) then
+      return 'bw', 'Fuji Neopan', string.gsub(nm, '^Fuji%s+Neopan%s*', '')
+    else
+      return 'bw', 'Agfa APX', string.gsub(nm, '^AGFA%s+APX%s*', '')
+    end
   end
+end
 
-  if built_screen == 'lut' and lut_ui and lut_ui.n_tot == n_tot then
-    ui.set_text(lut_ui.hdr_r, hdr_r)
-    for slot = 1, vis do
-      local i = top + slot - 1
-      local r = recipes[i]
-      local rw = lut_ui.rows[slot]
-      if r and rw then
-        local sel = (i == recipe_idx)
-        ui.set_box(rw.box, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, sel and 2 or 1)
-        ui.set_text(rw.nlbl, string.sub(r.name, 1, 20))
-        ui.set_color(rw.nlbl, sel and T.sel_fg or T.text)
-        ui.set_text(rw.tlbl, r.tag)
-        ui.set_color(rw.tlbl, sel and T.white or (r.k10_path and T.pro or T.info))
+function recipes.build_tree()
+  local types = {
+    { key = 'cneg',  lbl = 'Color Neg', col = 0xE89B74, fams = {}, fam_order = { 'Portra', 'Superia', 'Fuji Pro', 'Kodak Color', 'Agfa Vista' } },
+    { key = 'slide', lbl = 'Slide',     col = 0xD92B6B, fams = {}, fam_order = { 'Velvia', 'Provia', 'Ektachrome', 'Kodachrome', 'Fuji Slide' } },
+    { key = 'bw',    lbl = 'B&W',       col = 0xD8DCE4, fams = {}, fam_order = { 'Kodak B&W', 'Ilford', 'Ilford Delta', 'Fuji Neopan', 'Agfa APX' } },
+    { key = 'core',  lbl = 'Core',      col = T.value,  fams = {}, fam_order = { 'Quick Picks' } },
+    { key = 'sd',    lbl = 'SD .K10',   col = T.pro,    fams = {}, fam_order = { 'Custom .K10' } },
+  }
+  local by_key = {}
+  for _, t in ipairs(types) do
+    by_key[t.key] = t
+    for _, fn in ipairs(t.fam_order) do
+      t.fams[#t.fams + 1] = { lbl = fn, items = {} }
+    end
+  end
+  for idx, r in ipairs(recipes) do
+    local tk, fk, slbl = recipes._classify(r)
+    local t = by_key[tk] or by_key.core
+    local fam = nil
+    for _, f in ipairs(t.fams) do
+      if f.lbl == fk then fam = f; break end
+    end
+    if not fam then
+      fam = { lbl = fk, items = {} }
+      t.fams[#t.fams + 1] = fam
+    end
+    fam.items[#fam.items + 1] = { idx = idx, lbl = (slbl ~= '' and slbl or r.name), r = r }
+  end
+  -- Drop empty families (except keep 1 placeholder for empty SD .K10)
+  for _, t in ipairs(types) do
+    local non_empty = {}
+    for _, f in ipairs(t.fams) do
+      if #f.items > 0 then non_empty[#non_empty + 1] = f end
+    end
+    if #non_empty == 0 then
+      non_empty[1] = { lbl = 'Empty', items = {} }
+    end
+    t.fams = non_empty
+    t.count = 0
+    for _, f in ipairs(t.fams) do t.count = t.count + #f.items end
+  end
+  recipes.picker.tree = types
+  return types
+end
+
+function recipes.picker_cur()
+  local pk = recipes.picker
+  local tree = pk.tree or recipes.build_tree()
+  pk.type_i = math.max(1, math.min(#tree, pk.type_i or 1))
+  local t = tree[pk.type_i]
+  pk.fam_i = math.max(1, math.min(#t.fams, pk.fam_i or 1))
+  local f = t.fams[pk.fam_i]
+  pk.stk_i = (#f.items > 0) and math.max(1, math.min(#f.items, pk.stk_i or 1)) or 1
+  local it = f.items[pk.stk_i]
+  return tree, t, f, it
+end
+
+function recipes.open_picker(ret_scr, start_idx)
+  local pk = recipes.picker
+  pk.ret_scr = ret_scr or 'info'
+  pk.for_rdev = (ret_scr == 'raw_dev')
+  recipes.del_confirm_idx = nil
+  recipes.status_msg = nil
+  local tree = recipes.build_tree()
+  local target = start_idx or recipe_idx or 1
+  pk.col = 1
+  pk.type_i, pk.fam_i, pk.stk_i = 1, 1, 1
+  for ti, t in ipairs(tree) do
+    for fi, f in ipairs(t.fams) do
+      for si, it in ipairs(f.items) do
+        if it.idx == target then
+          pk.type_i, pk.fam_i, pk.stk_i = ti, fi, si
+          break
+        end
       end
     end
-    ui.set_box(lut_ui.card, T.surface, cur.c1, 2)
-    ui.set_text(lut_ui.name_lbl, string.sub(cur.name, 1, 20))
-    for pi, p in ipairs(cc) do
-      local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])
-      ui.set_box(lut_ui.out_sw[pi], out_c, 0xFFFFFF, 1)
-    end
-    ui.set_text(lut_ui.con_lbl, 'Mode:  ' .. (cur.is_rom and 'ROM K10F v3' or (cur.k10_path and 'SD K10F v3' or ('Con ' .. cur.con .. ' Sat ' .. cur.sat))))
-    ui.set_text(lut_ui.sat_lbl, cur.is_rom and 'Engine: HW B2Y+KAN' or (cur.k10_path and 'Engine: B2Y+MCAS+Ops' or ('Saturation:  ' .. cur.sat)))
-    ui.set_text(lut_ui.desq_lbl, 'Scope: Color / Tone Only')
-    ui.set_text(lut_ui.desc_lbl, string.sub(cur.desc or '', 1, 25))
-    ui.set_text(lut_ui.desc2_lbl, string.sub(cur.desc2 or '', 1, 25))
-    ui.set_text(lut_ui.hint_lbl, hint_txt)
-    ui.set_color(lut_ui.hint_lbl, hint_col)
-    ui.render()
-    return
   end
+  built_screen = nil
+  screen = 'lut'
+end
+
+local function draw_lut_menu()
+  local pk = recipes.picker
+  local tree, t, f, it = recipes.picker_cur()
+  local cur = it and it.r or recipes[recipe_idx] or recipes[1]
+  local crumb = t.lbl .. ((#t.fams > 1) and (' > ' .. f.lbl) or '') .. (it and (' > ' .. it.lbl) or '')
+
   chrome.begin()
-  chrome.header('FILM RECIPES & .K10 LUTS', '', T.pro, T.value)
-  ui.box(12, 68, 342, 356, T.surface, T.border, 6, 2)
-  lut_ui = { rows = {}, out_sw = {}, n_tot = n_tot }
-  lut_ui.hdr_r = ui.label(hdr_r, 466, 22, T.value, 16)
-  for slot = 1, vis do
-    local i = top + slot - 1
-    local r = recipes[i]
-    if r then
-      local y = 78 + (slot - 1) * 48
-      local sel = (i == recipe_idx)
-      local bx = ui.box(24, y, 318, 42, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-      local nl = ui.label(string.sub(r.name, 1, 20), 36, y + 11, sel and T.sel_fg or T.text, 16)
-      local tl = ui.label(r.tag, 282, y + 12, sel and T.white or (r.k10_path and T.pro or T.info), 14)
-      lut_ui.rows[slot] = { box = bx, nlbl = nl, tlbl = tl }
+  chrome.header(pk.for_rdev and 'DEVELOP: FILM STOCK' or 'FILM STOCK PICKER', string.sub(crumb, 1, 28), T.pro, t.col or T.value)
+
+  -- 3 Miller Columns: [1. TYPE] (x=12, w=150) | [2. FAMILY] (x=170, w=186) | [3. STOCK/ISO] (x=364, w=264)
+  local cols = {
+    { x = 12,  w = 150, hdr = '1. TYPE',   active = (pk.col == 1) },
+    { x = 170, w = 186, hdr = '2. FAMILY', active = (pk.col == 2) },
+    { x = 364, w = 264, hdr = '3. STOCK',  active = (pk.col == 3) },
+  }
+  for ci, c in ipairs(cols) do
+    ui.box(c.x, 66, c.w, 316, T.surface, c.active and T.sel_bd or T.border, 6, c.active and 2 or 1)
+    ui.box(c.x + 2, 68, c.w - 4, 28, c.active and T.sel_bg or T.card, c.active and T.sel_bg or T.border, 4, 0)
+    ui.label(c.hdr, c.x + 10, 74, c.active and T.sel_fg or T.muted, 14)
+  end
+
+  -- Column 1: Types (5 rows)
+  for i, tp in ipairs(tree) do
+    local y = 102 + (i - 1) * 44
+    local sel = (i == pk.type_i)
+    local act = sel and (pk.col == 1)
+    ui.box(18, y, 138, 38, act and T.sel_bg or (sel and T.card_alt or T.card), act and T.sel_bd or (sel and tp.col or T.border), 5, act and 2 or 1)
+    ui.box(22, y + 7, 5, 24, tp.col, tp.col, 2, 0)
+    ui.label(tp.lbl, 32, y + 10, act and T.sel_fg or (sel and T.white or T.text), 16)
+    ui.label(tostring(tp.count), 130, y + 11, act and T.sel_fg or T.muted, 14)
+  end
+
+  -- Column 2: Families (<= 5 rows)
+  for i, fm in ipairs(t.fams) do
+    local y = 102 + (i - 1) * 44
+    local sel = (i == pk.fam_i)
+    local act = sel and (pk.col == 2)
+    ui.box(176, y, 174, 38, act and T.sel_bg or (sel and T.card_alt or T.card), act and T.sel_bd or (sel and t.col or T.border), 5, act and 2 or 1)
+    ui.label(string.sub(fm.lbl, 1, 13), 184, y + 10, act and T.sel_fg or (sel and T.white or T.text), 16)
+    ui.label(tostring(#fm.items), 324, y + 11, act and T.sel_fg or T.muted, 14)
+  end
+
+  -- Column 3: Stocks / ISO Variants (up to 8 visible at once -> ZERO scrolling for all built-in/ROM families!)
+  local n_stk = #f.items
+  if n_stk == 0 then
+    ui.label('No .K10 files', 382, 130, T.muted, 16)
+    ui.label('Put *.K10 in', 382, 160, T.muted, 14)
+    ui.label('C:\\RECIPES\\', 382, 182, T.info, 14)
+    ui.label('GREEN: Rescan', 382, 214, T.ok, 14)
+  else
+    local vis = 8
+    local top = math.max(1, math.min(math.max(1, n_stk - vis + 1), pk.stk_i - 3))
+    for slot = 1, math.min(vis, n_stk) do
+      local i = top + slot - 1
+      local ent = f.items[i]
+      if ent then
+        local y = 100 + (slot - 1) * 34
+        local sel = (i == pk.stk_i)
+        local act = sel and (pk.col == 3)
+        ui.box(370, y, 252, 30, act and T.sel_bg or (sel and T.card_alt or ((slot % 2 == 0) and T.card or T.surface)), act and T.sel_bd or (sel and t.col or T.border), 4, act and 2 or 1)
+        ui.box(374, y + 5, 5, 20, ent.r.c1 or t.col, ent.r.c1 or t.col, 2, 0)
+        ui.label(string.sub(ent.lbl, 1, 21), 385, y + 6, act and T.sel_fg or (sel and T.white or T.text), 16)
+      end
     end
   end
-  lut_ui.card = ui.box(364, 68, 264, 356, T.surface, cur.c1, 6, 2)
-  lut_ui.name_lbl = ui.label(string.sub(cur.name, 1, 20), 380, 84, T.white, 20)
-  ui.label('Live Color Swatch Preview', 380, 114, T.muted, 14)
-  for pi, p in ipairs(cc) do
-    local px = 380 + (pi - 1) * 38
-    local src_c = (p[1] << 16) | (p[2] << 8) | p[3]
-    local out_c = cam.prime_eval_ccm(p[1], p[2], p[3])
-    ui.box(px, 138, 34, 26, src_c, T.border_hi, 3, 1)
-    lut_ui.out_sw[pi] = ui.box(px, 168, 34, 30, out_c, T.white, 3, 1)
+
+  -- Compact selected stock info bar (y=388..432)
+  local info_txt = string.sub(cur.name .. '  |  ' .. (cur.desc or '') .. '  (' .. (cur.desc2 or '') .. ')', 1, 66)
+  local info_col = T.info
+  if it and recipes.del_confirm_idx == it.idx and cur.k10_path and not cur.is_rom then
+    info_txt = 'Press ERASE again to delete ' .. cur.name .. '!'
+    info_col = T.warn
+  elseif recipes.status_msg and recipes.status_msg ~= '' then
+    info_txt = string.sub(recipes.status_msg, 1, 66)
+    info_col = T.ok
   end
-  lut_ui.con_lbl = ui.label('Mode:  ' .. (cur.is_rom and 'ROM K10F v3' or (cur.k10_path and 'SD K10F v3' or ('Con ' .. cur.con .. ' Sat ' .. cur.sat))), 380, 212, T.text, 16)
-  lut_ui.sat_lbl = ui.label(cur.is_rom and 'Engine: HW B2Y+KAN' or (cur.k10_path and 'Engine: B2Y+MCAS+Ops' or ('Saturation:  ' .. cur.sat)), 380, 240, T.text, 16)
-  lut_ui.desq_lbl = ui.label('Scope: Color / Tone Only', 380, 268, T.muted, 14)
-  lut_ui.desc_lbl = ui.label(string.sub(cur.desc or '', 1, 25), 380, 304, T.info, 14)
-  lut_ui.desc2_lbl = ui.label(string.sub(cur.desc2 or '', 1, 25), 380, 326, T.info, 14)
-  lut_ui.hint_lbl = ui.label(hint_txt, 380, 382, hint_col, 14)
-  chrome.footer('U/D | R:Lab | G:Scan | DEL:Erase .K10 | OK:Save')
+  ui.box(12, 388, 616, 42, T.surface, cur.c1 or T.border, 6, 1)
+  ui.label(info_txt, 22, 400, info_col, 16)
+
+  local ok_hint = (pk.col < 3 and (#t.fams > 1 or pk.col == 1)) and 'OK:Next' or 'OK:Apply'
+  chrome.footer('U/D,Rear:Pick | L/R:Col | Front:Type | ' .. ok_hint .. ' | RAW:Lab | MENU:Back')
   built_screen = 'lut'
   ui.render()
 end

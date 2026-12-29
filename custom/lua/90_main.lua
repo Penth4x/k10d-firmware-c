@@ -1,5 +1,59 @@
 -- Pentax K10D Unified Screen Router & Input Controller (30 Screens)
 
+-- Wire live Lens & Film readout callbacks for the 6-card Fn Compass (15_fn_screens.lua)
+fn_items.ext.lens_label = function()
+  local hs = cam.hw_sensors and cam.hw_sensors() or nil
+  local is_smart = hs and (hs.smart_lens == true or ((hs.lens_id or 0) ~= 0))
+  if is_smart then
+    local fl = hs.lens_focal_mm or 0
+    return (fl > 0) and string.format('KAF %dmm', fl) or string.format('K#%02X', hs.lens_id or 0)
+  end
+  local l = m42_lenses[m42_idx] or m42_lenses[1]
+  return string.match(l.name, '^([^%s]+%s+[^%s]+)') or l.name
+end
+fn_items.ext.film_label = function()
+  local r = recipes[recipe_idx] or recipes[1]
+  local nm = string.gsub(r.name, '^Kodak%s+', '')
+  nm = string.gsub(nm, '^Fuji%s+', '')
+  nm = string.gsub(nm, '^Ilford%s+', '')
+  nm = string.gsub(nm, '^Agfa%s+', '')
+  nm = string.gsub(nm, '^AGFA%s+', '')
+  return nm
+end
+fn_items.ext.crop_get = function()
+  local ai = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
+  local di = lab.desq_i or 1
+  return (di > 1) and (5 + di) or ai
+end
+fn_items.ext.crop_set = function(m, save_now)
+  m = math.max(1, math.min(10, m or 1))
+  local cur_ai = (tabs[1].items[15] and tabs[1].items[15].idx) or 1
+  local cur_di = lab.desq_i or 1
+  if m <= 6 then
+    if tabs[1].items[15] then tabs[1].items[15].idx = m end
+    lab.desq_i = 1
+    m42_cfg.sync_from_desq()
+  else
+    if tabs[1].items[15] then tabs[1].items[15].idx = 1 end
+    lab.desq_i = m - 5
+    m42_cfg.sync_from_desq()
+  end
+  if save_now then
+    if ((tabs[1].items[15] and tabs[1].items[15].idx) or 1) ~= cur_ai then recipes.save_state(true) end
+    if (lab.desq_i or 1) ~= cur_di then save_m42_state(true) end
+  end
+end
+fn_items.ext.crop_label = function()
+  local m = fn_items.ext.crop_get()
+  local names = { '3:2 Full', '4:3', '4:5', '1:1', '16:9', '65:24 XPan', '1.33x Anam', '1.50x Anam', '1.80x Anam', '2.00x Anam' }
+  return names[m] or '3:2 Full'
+end
+function ui_screen_state()
+  return screen, (recipes[recipe_idx] and recipes[recipe_idx].name or ''),
+         (rdev and recipes[rdev.rec_i] and recipes[rdev.rec_i].name or ''),
+         fn_items.ext.crop_label()
+end
+
 function on_draw()
   if screen == 'splash' then draw_splash()
   elseif screen == 'info' then draw_info()
@@ -8,6 +62,7 @@ function on_draw()
   elseif screen == 'drive_pick' then draw_drive_pick()
   elseif screen == 'iso_pick' then draw_iso_pick()
   elseif screen == 'flash_pick' then draw_flash_pick()
+  elseif screen == 'crop_pick' then fn_items.draw_crop_pick()
   elseif screen == 'af_points' then draw_af_points()
   elseif screen == 'image_tone' then draw_image_tone()
   elseif screen == 'aeb_cfg' then draw_aeb_cfg()
@@ -215,7 +270,11 @@ local function run_custom_action(act)
     sr_fl.msg = ''; screen = 'sr_focal'; on_draw(); return true
   elseif act == 'sd' then
     scan_sd_scripts(); sd_msg = ''; screen = 'sd'; on_draw(); return true
-  elseif act == 'lut' or act == 'm42' or act == 'diag' then
+  elseif act == 'lut' then
+    recipes.open_picker(screen, recipe_idx); on_draw(); return true
+  elseif act == 'm42' then
+    m42_cfg.row = m42_idx; m42_cfg.ret_scr = screen; screen = 'm42'; built_screen = nil; on_draw(); return true
+  elseif act == 'diag' then
     screen = act; on_draw(); return true
   end
   return false
@@ -633,15 +692,29 @@ function on_input(ev)
     return
   end
 
-  -- ---- Film Recipes & Custom CCM Lab ----
+  -- ---- 3-Column Hierarchical Film Stock Picker (Type -> Family -> Stock/ISO) ----
   if screen == 'lut' then
-    if ev.menu or ev.info then recipes.del_confirm_idx = nil; recipes.status_msg = nil; screen = 'info'; on_draw(); return end
-    if ev.right then recipes.del_confirm_idx = nil; recipes.status_msg = nil; lab_msg = ''; apply_lab_hw(); screen = 'lab'; on_draw(); return end
-    if ev.green then recipes.del_confirm_idx = nil; local n = recipes.scan_k10(); recipes.status_msg = string.format('Scanned %d .K10 files', n); built_screen = nil; apply_recipe_hw(); on_draw(); return end
+    local pk = recipes.picker
+    local tree, t, f, it = recipes.picker_cur()
+    if ev.menu or ev.info then
+      recipes.del_confirm_idx = nil; recipes.status_msg = nil
+      screen = pk.ret_scr or 'info'; built_screen = nil; on_draw(); return
+    end
+    if ev.raw then
+      recipes.del_confirm_idx = nil; recipes.status_msg = nil
+      lab_msg = ''; apply_lab_hw(); screen = 'lab'; on_draw(); return
+    end
+    if ev.green then
+      recipes.del_confirm_idx = nil
+      local n = recipes.scan_k10()
+      recipes.build_tree()
+      recipes.status_msg = string.format('Scanned %d .K10 files', n)
+      on_draw(); return
+    end
     if ev.erase then
-      local cur = recipes[recipe_idx]
+      local cur = it and it.r or nil
       if cur and cur.k10_path and not cur.is_rom then
-        if recipes.del_confirm_idx == recipe_idx then
+        if recipes.del_confirm_idx == it.idx then
           local sdi = cam.sd_info()
           if sdi and sdi.write_protected then
             recipes.status_msg = 'SD card write-protected!'
@@ -649,25 +722,89 @@ function on_input(ev)
             local fn = string.match(cur.k10_path, '([^\\]+)$') or cur.name
             recipes.status_msg = 'Deleted ' .. fn
             recipes.scan_k10()
-            built_screen = nil
-            apply_recipe_hw()
+            recipes.build_tree()
           else
             recipes.status_msg = 'Delete failed!'
           end
           recipes.del_confirm_idx = nil
         else
-          recipes.del_confirm_idx = recipe_idx
+          recipes.del_confirm_idx = it.idx
           recipes.status_msg = nil
         end
       else
         recipes.del_confirm_idx = nil
-        recipes.status_msg = 'Built-in cannot be erased'
+        recipes.status_msg = 'Built-in/ROM cannot be erased'
       end
       on_draw(); return
     end
-    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then recipes.del_confirm_idx = nil; recipes.status_msg = nil; recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
-    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then recipes.del_confirm_idx = nil; recipes.status_msg = nil; recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
-    if ev.ok then recipes.del_confirm_idx = nil; recipes.status_msg = nil; recipes.save_state(); screen = 'info'; on_draw(); return end
+    -- Front E-Dial jumps directly between Film Types (Color Neg / Slide / B&W / Core / SD) from ANY column!
+    if ev.front_dial and ev.front_dial ~= 0 then
+      local d = (ev.front_dial < 0) and -1 or 1
+      pk.type_i = ((pk.type_i - 1 + d) % #tree) + 1
+      pk.fam_i = 1; pk.stk_i = 1
+      recipes.del_confirm_idx = nil; recipes.status_msg = nil
+      on_draw(); return
+    end
+    if ev.right then
+      recipes.del_confirm_idx = nil; recipes.status_msg = nil
+      if pk.col == 1 then
+        pk.col = (#t.fams > 1) and 2 or 3
+      elseif pk.col == 2 then
+        pk.col = 3
+      end
+      on_draw(); return
+    end
+    if ev.left then
+      recipes.del_confirm_idx = nil; recipes.status_msg = nil
+      if pk.col == 3 then
+        pk.col = (#t.fams > 1) and 2 or 1
+      elseif pk.col == 2 then
+        pk.col = 1
+      end
+      on_draw(); return
+    end
+    if ev.down or ev.up or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.up or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      recipes.del_confirm_idx = nil; recipes.status_msg = nil
+      if pk.col == 1 then
+        pk.type_i = ((pk.type_i - 1 + d) % #tree) + 1
+        pk.fam_i = 1; pk.stk_i = 1
+      elseif pk.col == 2 then
+        pk.fam_i = ((pk.fam_i - 1 + d) % #t.fams) + 1
+        pk.stk_i = 1
+      elseif #f.items > 0 then
+        pk.stk_i = ((pk.stk_i - 1 + d) % #f.items) + 1
+      end
+      on_draw(); return
+    end
+    if ev.ok then
+      recipes.del_confirm_idx = nil; recipes.status_msg = nil
+      if pk.col == 1 then
+        pk.col = (#t.fams > 1) and 2 or 3
+        on_draw(); return
+      elseif pk.col == 2 then
+        pk.col = 3
+        on_draw(); return
+      elseif it then
+        if pk.for_rdev then
+          rdev.rec_i = it.idx
+          rdev.gen = (rdev.gen or 0) + 1
+          rdev.full_ready_gen = 0
+          rdev.prev_dirty = 0
+          rdev.msg = 'Film: ' .. it.r.name
+          screen = 'raw_dev'; built_screen = nil
+          rdev.preview()
+          on_draw(); return
+        else
+          recipe_idx = it.idx
+          recipes.save_state()
+          last_shot_msg = 'Film: ' .. it.r.name
+          last_shot_ttl = 30
+          screen = 'info'; built_screen = nil
+          on_draw(); return
+        end
+      end
+    end
     return
   end
   if screen == 'lab' then
@@ -720,6 +857,29 @@ function on_input(ev)
     if ev.up   then step_item(fn_items.down, -1); on_draw(); return end
     if ev.right then flash_ev = math.min(2, flash_ev + 1); on_draw(); return end
     if ev.left  then flash_ev = math.max(-4, flash_ev - 1); on_draw(); return end
+    return
+  end
+  if screen == 'crop_pick' then
+    if ev.menu or ev.info then screen = 'fn'; built_screen = nil; on_draw(); return end
+    local cur = fn_items.ext.crop_get()
+    if ev.green then
+      fn_items.ext.crop_set(1, false); on_draw(); return
+    end
+    if ev.left or ev.right then
+      local nxt = (cur <= 6) and math.min(10, 6 + math.min(4, cur)) or math.min(6, cur - 6)
+      fn_items.ext.crop_set(nxt, false); on_draw(); return
+    end
+    if ev.down or ev.up or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = (ev.up or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      local nxt = ((cur - 1 + d) % 10) + 1
+      fn_items.ext.crop_set(nxt, false); on_draw(); return
+    end
+    if ev.ok then
+      recipes.save_state(true); save_m42_state(true)
+      last_shot_msg = 'Framing: ' .. fn_items.ext.crop_label()
+      last_shot_ttl = 30
+      screen = 'info'; built_screen = nil; on_draw(); return
+    end
     return
   end
 
@@ -1242,14 +1402,16 @@ function on_input(ev)
       if dirty_prev then
         rdev.gen = (rdev.gen or 0) + 1
         rdev.full_ready_gen = 0
-        rdev.prev_dirty = 1
+        rdev.prev_dirty = (rdev.row == 1) and 3 or 1
       end
       on_draw(); return
     end
     if ev.ok then
       rdev.prev_dirty = 0
       rdev.full_dirty = 0
-      if rdev.row == 15 then
+      if rdev.row == 1 then
+        recipes.open_picker('raw_dev', rdev.rec_i)
+      elseif rdev.row == 15 then
         rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0
         rdev.crop_edit = true
         rdev.preview()
@@ -1261,9 +1423,9 @@ function on_input(ev)
     return
   end
 
-  -- ---- M42 Lenses, SD Browser & Diagnostics (opened via Main Menu) ----
+  -- ---- M42 Lenses, SD Browser & Diagnostics (opened via Main Menu or Fn U+L) ----
   if screen == 'm42' then
-    if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
+    if ev.menu or ev.info then screen = m42_cfg.ret_scr or 'menu'; m42_cfg.ret_scr = nil; built_screen = nil; on_draw(); return end
     if ev.down then
       m42_cfg.row = (m42_cfg.row >= #m42_lenses) and 0 or (m42_cfg.row + 1)
       if m42_cfg.row >= 1 then m42_idx = m42_cfg.row end
@@ -1385,7 +1547,14 @@ function on_input(ev)
 
   -- ---- Authentic Pentax K10D Mode Switches (Fn / MENU / INFO) ----
   if ev.fn then
-    screen = (screen == 'fn') and 'info' or 'fn'; on_draw(); return
+    if screen == 'fn' then
+      screen = 'info'
+    else
+      fn_sel = 'right'
+      built_screen = nil
+      screen = 'fn'
+    end
+    on_draw(); return
   end
   if ev.menu then
     screen = (screen == 'menu') and 'info' or 'menu'; on_draw(); return
@@ -1421,44 +1590,8 @@ function on_input(ev)
       -- ERASE is unused in Shooting mode -> run user-configurable shortcut (default: Film Recipes!)
       run_custom_action(keymap_action('shoot_erase')); return
     end
-    if ev.left or ev.right then
-      -- Zero-Menu-Dive Film Stock Quick-Cycle directly from Shooting Status HUD!
-      local d = ev.left and -1 or 1
-      recipe_idx = ((recipe_idx - 1 + d) % #recipes) + 1
-      recipes.save_state()
-      local rr = recipes[recipe_idx] or recipes[1]
-      last_shot_msg = string.format('Film Stock (%d/%d): %s', recipe_idx, #recipes, rr.name)
-      last_shot_ttl = 30
-      on_draw(); return
-    end
-    if (ev.up or ev.down) and tabs[1].items[15] then
-      -- Unified Home-Screen Framing Quick-Cycle (Crop & Anamorphic De-Squeeze, decoupled from Recipes!):
-      -- 1..6 = 3:2 Full, 4:3, 4:5, 1:1, 16:9, 65:24 XPan; 7..10 = 1.33x, 1.50x, 1.80x, 2.00x Anamorphic
-      local d = ev.up and -1 or 1
-      local cur_ai = tabs[1].items[15].idx or 1
-      local cur_di = lab.desq_i or 1
-      local cur_m = (cur_di > 1) and (5 + cur_di) or cur_ai
-      local nxt_m = ((cur_m - 1 + d) % 10) + 1
-      if nxt_m <= 6 then
-        tabs[1].items[15].idx = nxt_m
-        lab.desq_i = 1
-        m42_cfg.sync_from_desq()
-        local ap = (rdev and rdev.aspect_presets and rdev.aspect_presets[nxt_m]) or { name = '3:2 Full', w = 3872, h = 2592 }
-        last_shot_msg = string.format('Framing: %s (%dx%d)', ap.name, ap.w, ap.h)
-      else
-        tabs[1].items[15].idx = 1
-        lab.desq_i = nxt_m - 5
-        m42_cfg.sync_from_desq()
-        local dh = m42_cfg.desq_h(2592, lab.desq_i - 1)
-        last_shot_msg = string.format('Anamorphic: %s (3872x%d)', lab_desq[lab.desq_i] or '2.00x', dh)
-      end
-      if tabs[1].items[15].idx ~= cur_ai then recipes.save_state(true) end
-      if lab.desq_i ~= cur_di then save_m42_state(true) end
-      last_shot_ttl = 30
-      on_draw(); return
-    end
     if ev.ok then
-      screen = 'lut'; built_screen = nil; on_draw(); return
+      recipes.open_picker('info', recipe_idx); on_draw(); return
     end
     if ev.shutter_half then on_draw(); return end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
@@ -1499,18 +1632,78 @@ function on_input(ev)
     return
   end
 
-  -- ---- Fn Quick Menu Controls ----
+  -- ---- Fn Quick Menu Controls (4-Way Compass + U+L Lens, U+R Film, D+L Crop/Desq) ----
   if screen == 'fn' then
-    if ev.up    then fn_sel = 'up';    on_draw(); return end
-    if ev.down  then fn_sel = 'down';  on_draw(); return end
-    if ev.left  then fn_sel = 'left';  on_draw(); return end
-    if ev.right then fn_sel = 'right'; on_draw(); return end
+    -- Direct diagonal chords: U+L -> Lens Picker, U+R -> 3-Col Film Picker, D+L -> Crop/Desqueeze!
+    if ev.up and ev.left then
+      fn_sel = 'ul'; m42_cfg.row = m42_idx; m42_cfg.ret_scr = 'fn'
+      screen = 'm42'; built_screen = nil; on_draw(); return
+    end
+    if ev.up and ev.right then
+      fn_sel = 'ur'; recipes.open_picker('fn', recipe_idx); on_draw(); return
+    end
+    if ev.down and ev.left then
+      fn_sel = 'dl'; screen = 'crop_pick'; built_screen = nil; on_draw(); return
+    end
+    -- 2-step D-pad chain also works effortlessly (UP->L=Lens, UP->R=Film, DOWN->L=Crop/Desq):
+    if ev.up then
+      if fn_sel == 'up' then screen = 'drive_pick'; built_screen = nil
+      elseif fn_sel == 'dl' then fn_sel = 'left'
+      else fn_sel = 'up' end
+      on_draw(); return
+    end
+    if ev.down then
+      if fn_sel == 'ul' then fn_sel = 'left'
+      elseif fn_sel == 'ur' then fn_sel = 'right'
+      elseif fn_sel == 'down' then screen = 'flash_pick'; built_screen = nil
+      else fn_sel = 'down' end
+      on_draw(); return
+    end
+    if ev.left then
+      if fn_sel == 'up' then fn_sel = 'ul'
+      elseif fn_sel == 'ur' then fn_sel = 'up'
+      elseif fn_sel == 'ul' then
+        m42_cfg.row = m42_idx; m42_cfg.ret_scr = 'fn'; screen = 'm42'; built_screen = nil
+      elseif fn_sel == 'down' then fn_sel = 'dl'
+      elseif fn_sel == 'dl' then
+        screen = 'crop_pick'; built_screen = nil
+      else fn_sel = 'left' end
+      on_draw(); return
+    end
+    if ev.right then
+      if fn_sel == 'up' then fn_sel = 'ur'
+      elseif fn_sel == 'ul' then fn_sel = 'up'
+      elseif fn_sel == 'ur' then
+        recipes.open_picker('fn', recipe_idx)
+      elseif fn_sel == 'dl' then fn_sel = 'down'
+      else fn_sel = 'right' end
+      on_draw(); return
+    end
     if ev.ok then
+      if fn_sel == 'ul' then
+        m42_cfg.row = m42_idx; m42_cfg.ret_scr = 'fn'; screen = 'm42'; built_screen = nil; on_draw(); return
+      elseif fn_sel == 'ur' then
+        recipes.open_picker('fn', recipe_idx); on_draw(); return
+      elseif fn_sel == 'dl' then
+        screen = 'crop_pick'; built_screen = nil; on_draw(); return
+      end
       local sub = fn_items[fn_sel].sub
       if sub then screen = sub; on_draw(); return end
     end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      if fn_sel == 'ul' then
+        m42_idx = ((m42_idx - 1 + d) % #m42_lenses) + 1
+        m42_cfg.row = m42_idx
+        m42_cfg.sync_companion_ev(true)
+        on_draw(); return
+      elseif fn_sel == 'ur' then
+        recipes.open_picker('fn', recipe_idx); on_draw(); return
+      elseif fn_sel == 'dl' then
+        local nxt = ((fn_items.ext.crop_get() - 1 + d) % 10) + 1
+        fn_items.ext.crop_set(nxt, true)
+        on_draw(); return
+      end
       step_item(fn_items[fn_sel], d)
       if fn_sel == 'right' then apply_iso_to_hw() end
       cam.sync_companion(); on_draw()
@@ -1567,8 +1760,8 @@ function on_input(ev)
       if act == 'preview' then capture_digital_preview(false) end
       if act == 'mem_stats' then mem_gc_msg = '' end
       if act == 'diag' then hw_tools.backup_msg = '' end
-      if act == 'm42' then m42_cfg.row = m42_idx end
-      if act == 'lut' then recipes.scan_k10(); built_screen = nil end
+      if act == 'm42' then m42_cfg.row = m42_idx; m42_cfg.ret_scr = 'menu' end
+      if act == 'lut' then recipes.scan_k10(); recipes.open_picker('menu', recipe_idx); on_draw(); return end
       screen = act; on_draw(); return
     elseif act == 'sd' then
       scan_sd_scripts(); sd_msg = ''; screen = 'sd'; on_draw(); return

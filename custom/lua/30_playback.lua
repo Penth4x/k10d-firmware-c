@@ -1713,7 +1713,7 @@ local function draw_raw_dev()
     and string.format('%s %d%% [OK:Move/Size]', ap_cur.name, rdev.crop_scale or 100)
     or  '3:2 Full [OK:Move/Size]'
   local rows = {
-    { lbl = 'Film Recipe',     val = (recipes[rdev.rec_i] or recipes[1]).name },
+    { lbl = 'Film Recipe',     val = string.sub((recipes[rdev.rec_i] or recipes[1]).name, 1, 18) .. ' [OK:Pick]' },
     { lbl = 'Exposure EV',     val = string.format('%+.1f EV', rdev.ev / 10.0) },
     { lbl = 'White Balance',   val = fn_items.left.vals[rdev.wb_i] or 'AWB' },
     { lbl = 'Filmic Contrast', val = string.format('%+d', rdev.contrast) },

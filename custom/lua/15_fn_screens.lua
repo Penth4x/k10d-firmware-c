@@ -1,13 +1,18 @@
 -- Pentax K10D Authentic Fn Quick Menu & Dedicated 4-Way Sub-Screens
 -- (White Balance + 2D G-M/B-A Fine-Tune Grid, Drive Mode, ISO Speed, Flash Mode)
 
--- Authentic Pentax K10D 4-Way Fn Compass:
---   UP = Drive Mode, LEFT = White Balance, RIGHT = ISO Speed, DOWN = Flash Mode
+-- Authentic Pentax K10D 4-Way Fn Compass + Top Corner Shortcuts:
+--   U+L = M42 Lens Picker, UP = Drive Mode, U+R = Film Stocks
+--   LEFT = White Balance, RIGHT = ISO Speed, DOWN = Flash Mode
 local fn_items = {
   up    = { title = 'Drive Mode',    sub = 'drive_pick', sid = 0x00, vals = {'Single', 'Continuous', 'Self-Timer 12s', 'Self-Timer 2s', 'Remote', 'AEB 3-Shot', 'Interval 3x'}, idx = 1, offset = 0 },
   left  = { title = 'White Balance', sub = 'wb_tune',    sid = nil,  vals = {'AWB', 'Daylight', 'Shade', 'Cloudy', 'Tungsten', 'Fluorescent', 'Flash', 'Manual K'}, idx = 1, offset = 0 },
   down  = { title = 'Flash Mode',    sub = 'flash_pick', sid = 0x10, vals = {'Auto', 'Flash On', 'Slow Sync', 'Wireless', 'Off'}, idx = 5, offset = 0 },
   right = { title = 'ISO Speed',     sub = 'iso_pick',   sid = 0x0f, iso_ext = true, vals = {'AUTO', 'ISO 50', 'ISO 100', 'ISO 200', 'ISO 400', 'ISO 800', 'ISO 1600', 'ISO 3200', 'ISO 6400', 'ISO 12800'}, idx = 1, offset = 0 },
+  ul    = { title = 'Lens Picker',   sub = 'm42' },
+  ur    = { title = 'Film Stocks',   sub = 'lut' },
+  dl    = { title = 'Crop / Desq',   sub = 'crop_pick' },
+  ext   = {},
 }
 local fn_sel = 'right'
 local auto_iso = {
@@ -21,6 +26,13 @@ local auto_iso = {
   idx = 2, -- Pentax K10D default Auto ISO range: 100-800
 }
 local function fn_item_display(key)
+  if key == 'ul' then
+    return (fn_items.ext.lens_label and fn_items.ext.lens_label()) or 'M42 Lens'
+  elseif key == 'ur' then
+    return (fn_items.ext.film_label and fn_items.ext.film_label()) or 'Natural'
+  elseif key == 'dl' then
+    return (fn_items.ext.crop_label and fn_items.ext.crop_label()) or '3:2 Full'
+  end
   local it = fn_items[key]
   local idx = get_item_idx(it)
   local v = it.vals[idx] or it.vals[1]
@@ -40,24 +52,26 @@ local wb_fine = { ba = 0, gm = 0 } -- Blue(-7)..Amber(+7), Magenta(-7)..Green(+7
 local wb_kelvin = { 'Auto', '5200K', '7500K', '6000K', '3200K', '4000K', '5500K', '5600K' }
 local flash_ev = 0 -- -2.0 .. +1.0 in 0.5 EV steps
 
--- ---- Authentic 4-Way Fn Compass (Big 2.5" TFT Cards) ----
+-- ---- Authentic 4-Way Fn Compass + U+L Lens / U+R Film / D+L Crop-Desq Corners ----
 local function draw_fn()
   local layout = {
-    { key = 'up',    x = 152, y = 78,  w = 336, h = 104, tag = 'UP' },
-    { key = 'left',  x = 22,  y = 194, w = 292, h = 104, tag = 'LEFT' },
-    { key = 'right', x = 326, y = 194, w = 292, h = 104, tag = 'RIGHT' },
-    { key = 'down',  x = 152, y = 310, w = 336, h = 104, tag = 'DOWN' },
+    { key = 'ul',    x = 12,  y = 74,  w = 198, h = 104, tag = 'U+L', short = true, col = T.info,  lbl = 'Lens' },
+    { key = 'up',    x = 221, y = 74,  w = 198, h = 104, tag = 'UP',  short = true,                lbl = 'Drive' },
+    { key = 'ur',    x = 430, y = 74,  w = 198, h = 104, tag = 'U+R', short = true, col = T.pro,   lbl = 'Film' },
+    { key = 'left',  x = 12,  y = 190, w = 302, h = 104, tag = 'LEFT' },
+    { key = 'right', x = 326, y = 190, w = 302, h = 104, tag = 'RIGHT' },
+    { key = 'dl',    x = 12,  y = 306, w = 198, h = 104, tag = 'D+L', short = true, col = T.value, lbl = 'Crop/Desq' },
+    { key = 'down',  x = 221, y = 306, w = 198, h = 104, tag = 'DOWN', short = true,               lbl = 'Flash' },
   }
-  if built_screen == 'fn' then
+  if built_screen == 'fn' and fn_cards_ui and fn_cards_ui.dl then
     for _, b in ipairs(layout) do
-      local it = fn_items[b.key]
       local uiw = fn_cards_ui[b.key]
       local sel = (fn_sel == b.key)
       local v = fn_item_display(b.key)
-      local vtxt = sel and ('< ' .. v .. ' >') or v
+      local vtxt = b.short and string.sub(v, 1, 13) or (sel and ('< ' .. v .. ' >') or v)
       if uiw.sel ~= sel then
-        ui.set_box(uiw.box, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, sel and 3 or 1)
-        ui.set_color(uiw.tlbl, sel and T.sel_fg or T.muted)
+        ui.set_box(uiw.box, sel and T.sel_bg or T.card, sel and T.sel_bd or (b.col or T.border_hi), sel and 3 or 1)
+        ui.set_color(uiw.tlbl, sel and T.sel_fg or (b.col or T.muted))
         ui.set_color(uiw.vlbl, sel and T.sel_fg or T.value)
         uiw.sel = sel
       end
@@ -70,23 +84,79 @@ local function draw_fn()
     return
   end
   chrome.begin()
-  chrome.header(cam.model() .. '  ' .. tr('fn'), 'OK: Detail', T.setup, T.value)
+  chrome.header(cam.model() .. '  ' .. tr('fn'), 'U+L:Lens  U+R:Film  D+L:Crop', T.setup, T.value)
   chrome.body(T.setup)
   fn_cards_ui = {}
   for _, b in ipairs(layout) do
     local it = fn_items[b.key]
     local sel = (fn_sel == b.key)
-    local bx = ui.box(b.x, b.y, b.w, b.h, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
-    local tl = ui.label('[' .. b.tag .. ']  ' .. it.title, b.x + 16, b.y + 12, sel and T.sel_fg or T.muted, 18)
+    local bx = ui.box(b.x, b.y, b.w, b.h, sel and T.sel_bg or T.card, sel and T.sel_bd or (b.col or T.border_hi), 8, sel and 3 or 1)
+    local tsz = b.short and 16 or 18
+    local ttxt = '[' .. b.tag .. '] ' .. (b.lbl or it.title)
+    local tl = ui.label(ttxt, b.x + 12, b.y + 12, sel and T.sel_fg or (b.col or T.muted), tsz)
     local v = fn_item_display(b.key)
-    local vtxt = sel and ('< ' .. v .. ' >') or v
-    local vsz = (#vtxt > 12) and 24 or 28
-    local vy = (vsz == 28) and (b.y + 48) or (b.y + 52)
-    local vl = ui.label(vtxt, b.x + 16, vy, sel and T.sel_fg or T.value, vsz)
+    local vtxt = b.short and string.sub(v, 1, 13) or (sel and ('< ' .. v .. ' >') or v)
+    local vsz = b.short and ((#vtxt > 10) and 18 or 20) or ((#vtxt > 12) and 24 or 28)
+    local vy = (vsz >= 28) and (b.y + 48) or (b.y + 52)
+    local vl = ui.label(vtxt, b.x + 12, vy, sel and T.sel_fg or T.value, vsz)
     fn_cards_ui[b.key] = { box = bx, tlbl = tl, vlbl = vl, sel = sel, vtxt = vtxt }
   end
-  chrome.footer('4-Way:Pick | Dial:Step | OK:Detail | MENU:Back')
+  chrome.footer('4-Way | U+L:Lens | U+R:Film | D+L:Crop | Dial:Step | OK:Open')
   built_screen = 'fn'
+  ui.render()
+end
+
+-- ---- Dedicated 1-Screen Crop & Anamorphic Desqueeze Picker (Fn -> D+L) ----
+function fn_items.draw_crop_pick()
+  local cur = (fn_items.ext.crop_get and fn_items.ext.crop_get()) or 1
+  local modes = {
+    { lbl = '3:2 Full',     dim = '3872x2592', w = 132, h = 88, desq = false },
+    { lbl = '4:3 Classic',  dim = '3456x2592', w = 117, h = 88, desq = false },
+    { lbl = '4:5 Portrait', dim = '2072x2592', w = 70,  h = 88, desq = false },
+    { lbl = '1:1 Square',   dim = '2592x2592', w = 88,  h = 88, desq = false },
+    { lbl = '16:9 Cinema',  dim = '3872x2176', w = 132, h = 74, desq = false },
+    { lbl = '65:24 XPan',   dim = '3872x1428', w = 132, h = 49, desq = false },
+    { lbl = '1.33x Anam',   dim = '3872x1944', w = 132, h = 66, desq = true  },
+    { lbl = '1.50x Anam',   dim = '3872x1728', w = 132, h = 59, desq = true  },
+    { lbl = '1.80x Anam',   dim = '3872x1440', w = 132, h = 49, desq = true  },
+    { lbl = '2.00x Cinema', dim = '3872x1296', w = 132, h = 44, desq = true  },
+  }
+  local cm = modes[cur] or modes[1]
+  chrome.begin()
+  chrome.header('CROP & ANAMORPHIC DESQUEEZE', cm.lbl, T.setup, T.value)
+  chrome.body(T.setup)
+
+  -- Left column: 6 Aspect Crops (indices 1..6)
+  ui.label('ASPECT CROP (3:2 SENSOR)', 24, 72, T.muted, 14)
+  for i = 1, 6 do
+    local m = modes[i]
+    local y = 94 + (i - 1) * 52
+    local sel = (i == cur)
+    ui.box(20, y, 294, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
+    ui.label(m.lbl, 32, y + 12, sel and T.sel_fg or T.text, 16)
+    ui.label(m.dim, 206, y + 13, sel and T.white or T.muted, 14)
+  end
+
+  -- Right column: 4 Anamorphic Desqueeze modes (indices 7..10) + Frame Preview Box
+  ui.label('ANAMORPHIC DESQUEEZE', 330, 72, T.pro, 14)
+  for i = 7, 10 do
+    local m = modes[i]
+    local y = 94 + (i - 7) * 52
+    local sel = (i == cur)
+    ui.box(326, y, 294, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
+    ui.label(m.lbl, 338, y + 12, sel and T.sel_fg or T.text, 16)
+    ui.label(m.dim, 512, y + 13, sel and T.white or T.muted, 14)
+  end
+
+  -- Visual frame ratio preview card (bottom-right)
+  ui.box(326, 306, 294, 102, T.surface, T.border_hi, 6, 1)
+  local fx = 326 + (294 - cm.w) // 2
+  local fy = 306 + (102 - cm.h) // 2
+  ui.box(fx, fy, cm.w, cm.h, T.card_alt, cm.desq and T.pro or T.value, 3, 2)
+  ui.label(cm.desq and 'DESQ' or 'CROP', fx + 8, fy + 6, cm.desq and T.pro or T.value, 14)
+
+  chrome.footer('U/D,Dial:Pick | L/R:Crop<->Desq | GREEN:3:2 | OK:Apply | MENU:Back')
+  built_screen = 'crop_pick'
   ui.render()
 end
 
