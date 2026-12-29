@@ -892,11 +892,12 @@ def main():
     cs_path = os.path.join(args.out_dir, "penth4x_sizzle_contact_sheet.png")
     cs.save(cs_path)
 
+    cb = int(time.time())
     kf_html = "\n".join(
-        f'    <figure><img src="keyframes/{fn}" alt="{t}"><figcaption>{t}</figcaption></figure>'
+        f'    <figure><img src="keyframes/{fn}?v={cb}" alt="{t}"><figcaption>{t}</figcaption></figure>'
         for fn, t in all_kfs
     )
-    gif_link = '<a href="penth4x_sizzle_preview.gif" download>Download Animated GIF</a>' if not args.no_gif else ''
+    gif_link = f'<a href="penth4x_sizzle_preview.gif?v={cb}" download>Download Animated GIF</a>' if not args.no_gif else ''
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -918,10 +919,10 @@ def main():
 <body>
   <h1>Pentax K10D — PentH4X v1.90 Sizzle Reel</h1>
   <div class="sub">100% live-captured from QEMU-FRN running {os.path.basename(args.fw)} + {os.path.basename(args.dng)} ({total_dur:.1f}s @ {args.fps}fps)</div>
-  <video controls autoplay loop muted playsinline src="penth4x_sizzle_reel.mp4"></video>
+  <video controls autoplay loop muted playsinline src="penth4x_sizzle_reel.mp4?v={cb}"></video>
   <div class="links">
-    <a href="penth4x_sizzle_reel.mp4" download>Download Annotated 2x LCD MP4 (1280x1080)</a>
-    <a href="penth4x_sizzle_lcd_raw.mp4" download>Download Pure 2x LCD MP4 (1280x960)</a>
+    <a href="penth4x_sizzle_reel.mp4?v={cb}" download>Download Annotated 2x LCD MP4 (1280x1080)</a>
+    <a href="penth4x_sizzle_lcd_raw.mp4?v={cb}" download>Download Pure 2x LCD MP4 (1280x960)</a>
     {gif_link}
   </div>
   <h2>Keyframes ({len(all_kfs)})</h2>
