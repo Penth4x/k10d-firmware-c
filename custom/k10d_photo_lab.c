@@ -3072,6 +3072,7 @@ static int try_hw_dct_mode0_strip(uint32_t src_y_va, uint32_t dst_coeff_va,
     mmio_wr32(0x400a0018U, dst_coeff_va & 0x3ffffff0U);
     mmio_wr16(0x400a0020U, 0x0800U); /* Mode 0: Forward 8x8 DCT-II */
     mmio_wr16(0x400a0030U, 0x8000U);
+    k10d_sdram_dma_barrier();
     mmio_wr16(0x400a0000U, 0x4000U);
 
     uint32_t polls = 0U;
@@ -3080,6 +3081,7 @@ static int try_hw_dct_mode0_strip(uint32_t src_y_va, uint32_t dst_coeff_va,
     mmio_wr16(0x400a0032U, 0x8000U);
     mmio_wr16(0x400a0030U, 0x0000U);
     *(volatile uint8_t *)(uintptr_t)0x00000455U = sv_icr;
+    k10d_sdram_dma_barrier();
 
     /* Confirm silicon actually wrote DCT coefficients (sentinel overwritten) */
     return (polls < 32768U && (sentinel[0] != 0x5a5aU || sentinel[1] != 0x5a5aU)) ? 1 : 0;

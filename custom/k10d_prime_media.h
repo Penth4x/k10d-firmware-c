@@ -183,9 +183,11 @@ int      k10d_prime_contact_sheet_commit(void);
  * evicts any DMA output line from the 32B read line buffer. Call before & after every DMA! */
 extern volatile uint32_t g_k10d_sdram_dma_fence[16];
 static inline void k10d_sdram_dma_barrier(void) {
+    __asm__ volatile ("" ::: "memory");
     g_k10d_sdram_dma_fence[0] = 0U;
     (void)g_k10d_sdram_dma_fence[0];
     (void)g_k10d_sdram_dma_fence[8];
+    __asm__ volatile ("" ::: "memory");
 }
 int      k10d_prime_gallery_frame(const char *title, const char *meta, int style,
                                   uint16_t *w_out, uint16_t *h_out);

@@ -8,6 +8,7 @@
  * saves & masks FR30 ICRs during polling, restores all engines to idle before returning.
  */
 #include "k10d_milbeaut_probes.h"
+#include "k10d_prime_media.h"
 #include "k10d_rtos_bridge.h"
 #include <stdint.h>
 #include <stdio.h>
@@ -101,6 +102,7 @@ static int dct_run_pass(uint32_t src_va, uint16_t src_stride, uint32_t dst_va, u
     rb_out[3] = rd16(0x400a0202U + bank_off);
 
     wr16(0x400a0030U, 0x8000U);
+    k10d_sdram_dma_barrier();
     wr16(0x400a0000U, 0x4000U);
 
     uint32_t polls = 0U;
@@ -119,6 +121,7 @@ static int dct_run_pass(uint32_t src_va, uint16_t src_stride, uint32_t dst_va, u
     wr16(0x400a0000U, 0x0000U);
     wr16(0x400a0032U, 0x8000U);
     wr16(0x400a0030U, 0x0000U);
+    k10d_sdram_dma_barrier();
 
     *polls_out = polls;
     *st_out    = st;

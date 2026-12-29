@@ -90,6 +90,7 @@ int k10d_ram_kernel_load_buf(const uint8_t *buf, uint32_t len, const char **err_
     g_rk_len = code_len;
     g_rk_entry_off = entry_off;
     memset(g_rk_regs, 0, sizeof(g_rk_regs));
+    k10d_sdram_dma_barrier();
     k10d_ram_kernel_flush_icache();
     return 1;
 }
