@@ -114,10 +114,22 @@ function capture_single_frame(cap_ev)
   local desc     = string.sub(string.format('%s%s%s | %s F%s%s', rec_nm, bw_tag, nr_tag, lens_fl_lbl, f_str, adpt_tag), 1, 63)
 
   local lens_tag = string.sub(lens_base_name .. ((desq_idx > 0 and adpt.short ~= '') and (' + ' .. adpt.short) or ''), 1, 43)
+  local max_ap_x10 = 0
+  local fl_min_mm, fl_max_mm = focal_mm, focal_mm
+  if not is_smart and lens then
+    local wide_s = lens.stops and lens.stops[lens.min_i or 1]
+    max_ap_x10 = math.floor((tonumber(wide_s) or 0) * 10 + 0.5)
+    local z_lo, z_hi = string.match(lens.name or '', '(%d+)%-(%d+)mm')
+    if z_lo and z_hi then
+      fl_min_mm, fl_max_mm = tonumber(z_lo) or focal_mm, tonumber(z_hi) or focal_mm
+    end
+  end
   local meta = {
     w = out_w, h = out_h, iso = iso_val, exp_num = exp_num, exp_den = exp_den,
-    fnum_x10 = f_num_x10, focal_mm = focal_mm, desc = desc, ext = raw_ext,
-    desq_idx = desq_idx, lens = lens_tag,
+    fnum_x10 = f_num_x10, focal_mm = focal_mm,
+    focal_min_mm = fl_min_mm, focal_max_mm = fl_max_mm,
+    max_ap_x10 = max_ap_x10, ev_steps = cap_ev or 0,
+    desc = desc, ext = raw_ext, desq_idx = desq_idx, lens = lens_tag,
   }
 
   local function cap_abort(err_msg, p, w, h, rp)

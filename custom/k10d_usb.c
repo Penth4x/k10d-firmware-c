@@ -269,6 +269,7 @@ static struct {
 #define K10D_USB_STACK_BYTES 16384u
 
 static volatile int      g_usb_tid = 0;
+static volatile uint32_t g_usb_heartbeat_ms = 0u;
 static uint32_t         *g_usb_stack_base = NULL;
 static k10d_usb_mode_t   g_usb_initial_mode; /* .bss in SDRAM (set in k10d_usb_start_task before task start) */
 static volatile uint8_t  g_usb_ext_mode_req = 0u; /* 0=none, 1=OFF, 2=CDC, 3=MSC */
@@ -2098,6 +2099,11 @@ int k10d_usb_get_tid(void)
     return (int)g_usb_tid;
 }
 
+uint32_t k10d_usb_get_heartbeat_ms(void)
+{
+    return g_usb_heartbeat_ms;
+}
+
 uint32_t k10d_usb_get_stack_used(int *watermark_ok)
 {
     if (watermark_ok) {
@@ -2191,6 +2197,7 @@ void k10d_usb_get_stats(uint32_t *rx_pkts, uint32_t *tx_pkts,
  * Do NOT call from a USB ISR or from the UI task; usb_wait_in_ready still guards dly_tsk defensively. */
 void k10d_usb_poll(void *lua_state)
 {
+    g_usb_heartbeat_ms = k10d_uptime_ms_low();
     /* Apply any cross-task mode-switch request first (even while currently OFF!) */
     uint8_t ext_req = g_usb_ext_mode_req;
     if (ext_req != 0u) {

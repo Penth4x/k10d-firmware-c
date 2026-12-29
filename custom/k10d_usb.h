@@ -12,6 +12,7 @@ typedef enum {
 
 void            k10d_usb_start_task(k10d_usb_mode_t initial_mode);
 int             k10d_usb_get_tid(void);
+uint32_t        k10d_usb_get_heartbeat_ms(void);
 uint32_t        k10d_usb_get_stack_used(int *watermark_ok);
 void            k10d_usb_service_ui_rpc(void *lua_state);
 void            k10d_usb_init(k10d_usb_mode_t initial_mode);

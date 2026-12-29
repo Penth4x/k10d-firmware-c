@@ -46,6 +46,10 @@ typedef struct {
     uint32_t fnum_num;
     uint32_t fnum_den;
     uint32_t focal_mm;
+    uint16_t focal_min_mm;    /* EXIF 2.3 0xA432 LensSpecification min focal length (0 -> focal_mm) */
+    uint16_t focal_max_mm;    /* EXIF 2.3 0xA432 LensSpecification max focal length (0 -> focal_mm) */
+    uint16_t max_ap_x10;      /* Wide-open max aperture x10 (e.g. 15 = f/1.5) for 0x9205 & 0xA432 */
+    int16_t  ev_bias_thirds;  /* User EV comp in 1/3-EV steps for 0x9204 ExposureBiasValue */
     const char *datetime;     /* "YYYY:MM:DD HH:MM:SS" */
     const char *description;  /* Film recipe + lens metadata */
     const char *lens_model;   /* EXIF 2.3 0xA434 LensModel (e.g. "Helios 44-2 58mm f/2.0") */
@@ -109,7 +113,7 @@ const uint8_t *k10d_prime_get_last_final_jpeg(uint32_t *len_out);
 uint32_t k10d_prime_build_raw_header(const k10d_capture_params_t *p, int is_dng,
                                      uint32_t preview_jpg_len,
                                      uint16_t preview_w, uint16_t preview_h,
-                                     uint8_t hdr_buf[1024], uint32_t *raw_bytes_out);
+                                     uint8_t hdr_buf[1536], uint32_t *raw_bytes_out);
 const uint8_t *k10d_prime_get_raw_buf(uint32_t *len_out);
 const uint8_t *k10d_prime_get_raw_jpg_buf(void);
 void k10d_tiff_parse_exif(const uint8_t *tiff, uint32_t len, k10d_exif_info_t *out);

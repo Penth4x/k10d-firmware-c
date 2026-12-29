@@ -418,12 +418,32 @@ static int k10d_input_pending_nonblock(void) {
 }
 
 void k10d_ui_heartbeat(void) {
-    g_ui_heartbeat_ms = k10d_uptime_ms_low();
+    uint32_t now = k10d_uptime_ms_low();
+    g_ui_heartbeat_ms = now;
     if (g_ui_op_depth == 0U) {
         g_ui_op_name = NULL;
         g_ui_op_start_ms = 0U;
         g_ui_op_deadline_ms = 0U;
         g_ui_abort_req = 0U;
+    }
+    /* Symmetric REALOS ready-bitmap self-healer for USB_TID=23 (catches post-flash
+     * prio-19 ready-bitmap desync observed in Body #2 DIAG.TXT where USB_TID sat
+     * queued with EP2_STAT OUT_RDY pending while UI_TID ran normally). */
+    int utid = k10d_usb_get_tid();
+    uint32_t uhb = k10d_usb_get_heartbeat_ms();
+    if (utid > 0 && utid < 64 && uhb != 0U && (uint32_t)(now - uhb) >= 500U) {
+        uint32_t tcb_addr = 0x6a001be8U + (uint32_t)utid * 0x44U;
+        uint16_t prio = *(const volatile uint16_t *)(uintptr_t)(tcb_addr + 0x18U);
+        if (prio >= 1U && prio <= 32U) {
+            __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
+            uint32_t ht = *(const volatile uint32_t *)(uintptr_t)(0x6a0036d0U + (uint32_t)(prio - 1U) * 4U);
+            uint32_t bit = 0x80000000U >> (prio - 1U);
+            volatile uint32_t *bm = (volatile uint32_t *)0x6a003750U;
+            if (ht != 0xffffffffU && ((*bm & bit) == 0U)) {
+                *bm |= bit;
+            }
+            __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
+        }
     }
 }
 
@@ -1725,6 +1745,18 @@ static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
         lua_getfield(L, arg_idx, "focal_mm");
         if (lua_isinteger(L, -1)) cp->focal_mm = (uint32_t)lua_tointeger(L, -1);
         lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "focal_min_mm");
+        if (lua_isinteger(L, -1)) cp->focal_min_mm = (uint16_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "focal_max_mm");
+        if (lua_isinteger(L, -1)) cp->focal_max_mm = (uint16_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "max_ap_x10");
+        if (lua_isinteger(L, -1)) cp->max_ap_x10 = (uint16_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
+        lua_getfield(L, arg_idx, "ev_steps");
+        if (lua_isinteger(L, -1)) cp->ev_bias_thirds = (int16_t)lua_tointeger(L, -1);
+        lua_pop(L, 1);
         lua_getfield(L, arg_idx, "desc");
         if (lua_isstring(L, -1)) snprintf(desc_buf, 64, "%s", lua_tostring(L, -1));
         lua_pop(L, 1);
@@ -1959,9 +1991,9 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
     char dt_buf[24], desc_buf[64], lens_buf[44];
     fill_capture_params_from_lua(L, 1, &cp, dt_buf, desc_buf, lens_buf);
 
-    uint8_t hdr[1024];
+    static uint8_t s_raw_hdr_buf[1536];
     uint32_t raw_bytes = 0;
-    uint32_t hdr_len = k10d_prime_build_raw_header(&cp, is_dng, prev_len, prev_w, prev_h, hdr, &raw_bytes);
+    uint32_t hdr_len = k10d_prime_build_raw_header(&cp, is_dng, prev_len, prev_w, prev_h, s_raw_hdr_buf, &raw_bytes);
     uint32_t buf_len = 0;
     const uint8_t *raw_buf = k10d_prime_get_raw_buf(&buf_len);
     const uint8_t *prev_buf = (prev_len > 0U) ? k10d_prime_get_raw_jpg_buf() : NULL;
@@ -1973,7 +2005,7 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
     snprintf(path, sizeof(path), "C:\\DCIM\\100PENTX\\IMGP%04d.%s",
              frame_num, is_dng ? "DNG" : "PEF");
 
-    if (!write_raw_with_preview_to_sdfs(sd_fs, path, hdr, hdr_len, prev_buf, prev_len, raw_buf, raw_bytes)) {
+    if (!write_raw_with_preview_to_sdfs(sd_fs, path, s_raw_hdr_buf, hdr_len, prev_buf, prev_len, raw_buf, raw_bytes)) {
         lua_pushboolean(L, 0); lua_pushstring(L, path); lua_pushinteger(L, 0);
         lua_pushinteger(L, frame_num);
         lua_pushstring(L, "SD write failed (RAW needs 15.5 MB)");
