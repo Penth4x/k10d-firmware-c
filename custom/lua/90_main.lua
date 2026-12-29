@@ -1299,6 +1299,9 @@ function on_input(ev)
         rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0; rdev.force_deck = false
         rdev.preview(); on_draw(); return
       end
+      if rdev.mod_open then
+        rdev.close_mod(); on_draw(); return
+      end
       rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = false; rdev.zoom = 0
       if cam.lab_set_preview_loupe then cam.lab_set_preview_loupe(0, 0, 0) end
       apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return
@@ -1343,7 +1346,17 @@ function on_input(ev)
       end
       rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.auto(); on_draw(); return
     end
-    if ev.ael then rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.reset(); on_draw(); return end
+    if ev.ael then
+      rdev.prev_dirty = 0; rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0
+      if rdev.mod_open and rdev.mod_open ~= 'export' then
+        rdev.mod_reset(rdev.mod_open)
+        rdev.msg = 'Module reset'
+        rdev.preview()
+      else
+        rdev.reset()
+      end
+      on_draw(); return
+    end
 
     -- While zoomed in (deck hidden), D-Pad smoothly pans the live HW B2Y zoom window; OK resets to 1x!
     if (rdev.zoom or 0) > 0 and not rdev.force_deck then
@@ -1359,80 +1372,106 @@ function on_input(ev)
       if moved then rdev.preview(); on_draw(); return end
     end
 
-    local max_r = rdev.src_is_ram and 23 or 22
+    -- Slice #79: Inside an open Darktable-style Module (Focused Split-View Settings)
+    if rdev.mod_open then
+      local mid = rdev.mod_open
+      local srows = rdev.mod_rows(mid)
+      local max_s = #srows
+      if (rdev.sub_row or 1) > max_s then rdev.sub_row = max_s end
+      if ev.down then rdev.sub_row = (rdev.sub_row % max_s) + 1; on_draw(); return end
+      if ev.up   then rdev.sub_row = ((rdev.sub_row - 2) % max_s) + 1; on_draw(); return end
+      local sr = srows[rdev.sub_row]
+      if sr and (ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0)) then
+        local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
+        local k = sr.key
+        local dirty_prev = true
+        if k == 'pwr' then rdev.mod_toggle(mid)
+        elseif k == 'ev' then rdev.ev = math.max(-30, math.min(30, (rdev.ev or 0) + d * 3))
+        elseif k == 'wb' then rdev.wb_i = (((rdev.wb_i or 1) - 1 + d) % #fn_items.left.vals) + 1
+        elseif k == 'dehaze' then rdev.dehaze_i = (((rdev.dehaze_i or 1) - 1 + d) % #rdev.dehaze_presets) + 1
+        elseif k == 'clarity' then rdev.clarity = math.max(-5, math.min(10, (rdev.clarity or 0) + d))
+        elseif k == 'dct' then rdev.dct_i = (((rdev.dct_i or 1) - 1 + d) % #rdev.dct_names) + 1
+        elseif k == 'contrast' then rdev.contrast = math.max(-10, math.min(15, (rdev.contrast or 0) + d))
+        elseif k == 'shadows' then rdev.shadows = math.max(-15, math.min(15, (rdev.shadows or 0) + d))
+        elseif k == 'highlights' then rdev.highlights = math.max(-15, math.min(15, (rdev.highlights or 0) + d))
+        elseif k == 'black_pt' then rdev.black_pt = math.max(-10, math.min(10, (rdev.black_pt or 0) + d))
+        elseif k == 'vibrance' then rdev.vibrance = math.max(-10, math.min(25, (rdev.vibrance or 0) + d))
+        elseif k == 'saturation' then rdev.saturation = math.max(-30, math.min(40, (rdev.saturation or 0) + d * 5))
+        elseif k == 'brilliance' then rdev.brilliance = math.max(-20, math.min(20, (rdev.brilliance or 0) + d * 2))
+        elseif k == 'split' then rdev.split_i = (((rdev.split_i or 1) - 1 + d) % #rdev.split_presets) + 1
+        elseif k == 'bw' then rdev.bw_i = (((rdev.bw_i or 1) - 1 + d) % #rdev.bw_presets) + 1
+        elseif k == 'grain' then rdev.grain_i = (((rdev.grain_i or 1) - 1 + d) % #rdev.grain_presets) + 1
+        elseif k == 'vig' then rdev.vig_i = (((rdev.vig_i or 1) - 1 + d) % #rdev.vig_presets) + 1
+        elseif k == 'date' then rdev.date_on = not rdev.date_on
+        elseif k == 'desq' then
+          rdev.desq_i = (((rdev.desq_i or 1) - 1 + d) % #lab_desq) + 1
+          if rdev.desq_i > 1 then rdev.aspect_i = 1; rdev.crop_scale = 100 end
+        elseif k == 'crop' then
+          local was_desq = (rdev.desq_i or 1) > 1
+          rdev.aspect_i = (((rdev.aspect_i or 1) - 1 + d) % #rdev.aspect_presets) + 1
+          if rdev.aspect_i > 1 then rdev.desq_i = 1 end
+          rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0
+          dirty_prev = was_desq
+        elseif k == 'size' then rdev.sz_i = (((rdev.sz_i or 1) - 1 + d) % 3) + 1; dirty_prev = false
+        elseif k == 'qual' then rdev.q_i  = (((rdev.q_i  or 1) - 1 + d) % 3) + 1; dirty_prev = false
+        else dirty_prev = false end
+        rdev.msg = ''
+        if dirty_prev then
+          rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.prev_dirty = 1
+        end
+        on_draw(); return
+      end
+      if ev.ok and sr then
+        rdev.prev_dirty = 0; rdev.full_dirty = 0
+        local k = sr.key
+        if k == 'pwr' then
+          rdev.mod_toggle(mid); rdev.preview()
+        elseif k == 'colorful' then
+          if (rdev.vibrance or 0) == 4 and (rdev.saturation or 0) == 15 and (rdev.brilliance or 0) == 8 then
+            rdev.vibrance = 0; rdev.saturation = 0; rdev.brilliance = 0
+            rdev.msg = 'Basic Colorful: Reset (0/0/0)'
+          else
+            rdev.vibrance = 4; rdev.saturation = 15; rdev.brilliance = 8
+            rdev.msg = 'Basic Colorful: +15% Vib/Sat, +8% Bril'
+          end
+          rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.preview()
+        elseif k == 'crop' then
+          rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0
+          rdev.crop_edit = true; rdev.preview()
+        elseif k == 'develop' then run_raw_develop()
+        elseif k == 'savek10' then rdev.save_k10()
+        elseif k == 'saveraw' and rdev.src_is_ram then rdev.save_ram_dng()
+        else
+          -- OK on any regular slider inside a module closes back to Module Rack!
+          rdev.close_mod()
+        end
+        on_draw(); return
+      end
+      return
+    end
+
+    -- Top-level 10-Module Rack (L/R toggles module ON/OFF; OK opens focused Split View!)
+    local max_r = #rdev.mod_list
     if ev.down then rdev.row = (rdev.row % max_r) + 1; on_draw(); return end
     if ev.up   then rdev.row = ((rdev.row - 2) % max_r) + 1; on_draw(); return end
+    local cur_m = rdev.mod_list[rdev.row] or rdev.mod_list[1]
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
-      local dirty_prev = true
-      if rdev.row == 1 then rdev.rec_i = ((rdev.rec_i - 1 + d) % #recipes) + 1
-      elseif rdev.row == 2 then rdev.ev = math.max(-30, math.min(30, rdev.ev + d * 3))
-      elseif rdev.row == 3 then rdev.wb_i = ((rdev.wb_i - 1 + d) % #fn_items.left.vals) + 1
-      elseif rdev.row == 4 then rdev.contrast = math.max(-10, math.min(15, rdev.contrast + d))
-      elseif rdev.row == 5 then rdev.shadows = math.max(-15, math.min(15, rdev.shadows + d))
-      elseif rdev.row == 6 then rdev.highlights = math.max(-15, math.min(15, rdev.highlights + d))
-      elseif rdev.row == 7 then rdev.black_pt = math.max(-10, math.min(10, rdev.black_pt + d))
-      elseif rdev.row == 8 then rdev.vibrance = math.max(-10, math.min(25, rdev.vibrance + d))
-      elseif rdev.row == 9 then rdev.clarity = math.max(-5, math.min(10, rdev.clarity + d))
-      elseif rdev.row == 10 then rdev.split_i = ((rdev.split_i - 1 + d) % #rdev.split_presets) + 1
-      elseif rdev.row == 11 then rdev.grain_i = ((rdev.grain_i - 1 + d) % #rdev.grain_presets) + 1
-      elseif rdev.row == 12 then rdev.vig_i = ((rdev.vig_i - 1 + d) % #rdev.vig_presets) + 1
-      elseif rdev.row == 13 then rdev.date_on = not rdev.date_on
-      elseif rdev.row == 14 then rdev.dct_i = ((rdev.dct_i - 1 + d) % #rdev.dct_names) + 1
-      elseif rdev.row == 15 then
-        local was_desq = (rdev.desq_i or 1) > 1
-        rdev.aspect_i = ((rdev.aspect_i - 1 + d) % #rdev.aspect_presets) + 1
-        if rdev.aspect_i > 1 then rdev.desq_i = 1 end
-        rdev.gen = (rdev.gen or 0) + 1
-        rdev.full_ready_gen = 0
-        dirty_prev = was_desq -- 0-ms LVGL crop frame overlay normally; refresh only if clearing desqueeze!
-      elseif rdev.row == 16 then
-        if ev.front_dial and ev.front_dial ~= 0 then rdev.q_i = ((rdev.q_i - 1 + d) % 3) + 1
-        else rdev.sz_i = ((rdev.sz_i - 1 + d) % 3) + 1 end
-        dirty_prev = false
-      elseif rdev.row == 19 then
-        rdev.bw_i = ((rdev.bw_i - 1 + d) % #rdev.bw_presets) + 1
-      elseif rdev.row == 20 then
-        rdev.desq_i = (((rdev.desq_i or 1) - 1 + d) % #lab_desq) + 1
-        if rdev.desq_i > 1 then rdev.aspect_i = 1; rdev.crop_scale = 100 end
-      elseif rdev.row == 21 then
-        rdev.brilliance = math.max(-20, math.min(20, (rdev.brilliance or 0) + d * 2))
-      elseif rdev.row == 22 then
-        rdev.dehaze_i = (((rdev.dehaze_i or 1) - 1 + d) % #rdev.dehaze_presets) + 1
+      if cur_m.id == 'export' then
+        rdev.sz_i = (((rdev.sz_i or 1) - 1 + d) % 3) + 1
+      elseif cur_m.id == 'film' then
+        rdev.rec_i = (((rdev.rec_i or 1) - 1 + d) % #recipes) + 1
+        rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0; rdev.prev_dirty = 3
       else
-        dirty_prev = false
+        rdev.mod_toggle(cur_m.id)
+        rdev.prev_dirty = 1
       end
       rdev.msg = ''
-      if dirty_prev then
-        rdev.gen = (rdev.gen or 0) + 1
-        rdev.full_ready_gen = 0
-        rdev.prev_dirty = (rdev.row == 1) and 3 or 1
-      end
       on_draw(); return
     end
     if ev.ok then
-      rdev.prev_dirty = 0
-      rdev.full_dirty = 0
-      if rdev.row == 1 then
-        recipes.open_picker('raw_dev', rdev.rec_i)
-      elseif rdev.row == 8 or rdev.row == 21 then
-        -- 1-click Darktable Basic Colorful (+15% Vibrance/Sat, +8% Brilliance) toggle!
-        if (rdev.vibrance or 0) == 4 and (rdev.saturation or 0) == 15 and (rdev.brilliance or 0) == 8 then
-          rdev.vibrance = 0; rdev.saturation = 0; rdev.brilliance = 0
-          rdev.msg = 'Color Balance RGB: Reset (0/0/0)'
-        else
-          rdev.vibrance = 4; rdev.saturation = 15; rdev.brilliance = 8
-          rdev.msg = 'Color Balance RGB: Basic Colorful (+15% Vib/Sat, +8% Bril)'
-        end
-        rdev.gen = (rdev.gen or 0) + 1; rdev.full_ready_gen = 0
-        rdev.preview()
-      elseif rdev.row == 15 then
-        rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0
-        rdev.crop_edit = true
-        rdev.preview()
-      elseif rdev.row == 18 then rdev.save_k10()
-      elseif rdev.row == 23 and rdev.src_is_ram then rdev.save_ram_dng()
-      else run_raw_develop() end
+      rdev.prev_dirty = 0; rdev.full_dirty = 0
+      rdev.open_mod(cur_m.id)
       on_draw(); return
     end
     return

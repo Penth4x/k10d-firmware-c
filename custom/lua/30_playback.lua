@@ -1212,10 +1212,287 @@ function rdev.reset()
   rdev.pan_x      = 0
   rdev.pan_y      = 0
   rdev.split_x    = 320
+  rdev.mod_saved  = {}
   rdev.gen        = (rdev.gen or 0) + 1
   rdev.full_dirty = 0
-  rdev.msg = 'Reset to Stock Natural 3:2 Full (0/0/0)'
+  rdev.msg = 'Reset all modules to Stock Natural (0/0/0)'
   rdev.preview()
+end
+
+-- Slice #79: Darktable-style On-Camera Film Lab Module Rack (single source of truth for UI + Input)
+rdev.mod_list = {
+  { id = 'film',   lbl = 'Film Recipe' },
+  { id = 'exp',    lbl = 'Exposure & WB' },
+  { id = 'haze',   lbl = 'Haze Removal' },
+  { id = 'sharp',  lbl = 'Sharpen & NR' },
+  { id = 'filmic', lbl = 'Filmic Tone' },
+  { id = 'cbrgb',  lbl = 'Color Balance RGB' },
+  { id = 'tone',   lbl = 'Split Tone & B&W' },
+  { id = 'fx',     lbl = 'Grain, Vig & Date' },
+  { id = 'geom',   lbl = 'Crop & Desqueeze' },
+  { id = 'export', lbl = 'Develop & Save' },
+}
+
+function rdev.mod_active(id)
+  if id == 'film'   then return (rdev.rec_i or 1) > 1 end
+  if id == 'exp'    then return (rdev.ev or 0) ~= 0 or (rdev.wb_i or 1) ~= 1 end
+  if id == 'haze'   then return (rdev.dehaze_i or 1) > 1 end
+  if id == 'sharp'  then return (rdev.clarity or 0) ~= 0 or (rdev.dct_i or 1) > 1 end
+  if id == 'filmic' then return (rdev.contrast or 0) ~= 0 or (rdev.shadows or 0) ~= 0 or (rdev.highlights or 0) ~= 0 or (rdev.black_pt or 0) ~= 0 end
+  if id == 'cbrgb'  then return (rdev.vibrance or 0) ~= 0 or (rdev.saturation or 0) ~= 0 or (rdev.brilliance or 0) ~= 0 end
+  if id == 'tone'   then return (rdev.split_i or 1) > 1 or (rdev.bw_i or 1) > 1 end
+  if id == 'fx'     then return (rdev.grain_i or 1) > 1 or (rdev.vig_i or 1) > 1 or (rdev.date_on == true) end
+  if id == 'geom'   then return (rdev.desq_i or 1) > 1 or rdev.has_crop() end
+  return false
+end
+
+function rdev.mod_toggle(id)
+  rdev.mod_saved = rdev.mod_saved or {}
+  local on = rdev.mod_active(id)
+  if id == 'film' then
+    if on then rdev.mod_saved.film = rdev.rec_i; rdev.rec_i = 1
+    else rdev.rec_i = (rdev.mod_saved.film and rdev.mod_saved.film > 1) and rdev.mod_saved.film or ((#recipes > 1) and 2 or 1) end
+  elseif id == 'exp' then
+    if on then rdev.mod_saved.exp = { rdev.ev, rdev.wb_i }; rdev.ev = 0; rdev.wb_i = 1
+    elseif rdev.mod_saved.exp then rdev.ev, rdev.wb_i = rdev.mod_saved.exp[1], rdev.mod_saved.exp[2]
+    else rdev.ev = 3 end
+  elseif id == 'haze' then
+    if on then rdev.mod_saved.haze = rdev.dehaze_i; rdev.dehaze_i = 1
+    else rdev.dehaze_i = (rdev.mod_saved.haze and rdev.mod_saved.haze > 1) and rdev.mod_saved.haze or 3 end
+  elseif id == 'sharp' then
+    if on then rdev.mod_saved.sharp = { rdev.clarity, rdev.dct_i }; rdev.clarity = 0; rdev.dct_i = 1
+    elseif rdev.mod_saved.sharp then rdev.clarity, rdev.dct_i = rdev.mod_saved.sharp[1], rdev.mod_saved.sharp[2]
+    else rdev.clarity = 3 end
+  elseif id == 'filmic' then
+    if on then
+      rdev.mod_saved.filmic = { rdev.contrast, rdev.shadows, rdev.highlights, rdev.black_pt }
+      rdev.contrast = 0; rdev.shadows = 0; rdev.highlights = 0; rdev.black_pt = 0
+    elseif rdev.mod_saved.filmic then
+      local s = rdev.mod_saved.filmic
+      rdev.contrast, rdev.shadows, rdev.highlights, rdev.black_pt = s[1], s[2], s[3], s[4]
+    else rdev.contrast = 2 end
+  elseif id == 'cbrgb' then
+    if on then
+      rdev.mod_saved.cbrgb = { rdev.vibrance, rdev.saturation, rdev.brilliance }
+      rdev.vibrance = 0; rdev.saturation = 0; rdev.brilliance = 0
+    elseif rdev.mod_saved.cbrgb then
+      local s = rdev.mod_saved.cbrgb
+      rdev.vibrance, rdev.saturation, rdev.brilliance = s[1], s[2], s[3]
+    else
+      rdev.vibrance = 4; rdev.saturation = 15; rdev.brilliance = 8
+    end
+  elseif id == 'tone' then
+    if on then rdev.mod_saved.tone = { rdev.split_i, rdev.bw_i }; rdev.split_i = 1; rdev.bw_i = 1
+    elseif rdev.mod_saved.tone then rdev.split_i, rdev.bw_i = rdev.mod_saved.tone[1], rdev.mod_saved.tone[2]
+    else rdev.split_i = 2 end
+  elseif id == 'fx' then
+    if on then rdev.mod_saved.fx = { rdev.grain_i, rdev.vig_i, rdev.date_on }; rdev.grain_i = 1; rdev.vig_i = 1; rdev.date_on = false
+    elseif rdev.mod_saved.fx then local s = rdev.mod_saved.fx; rdev.grain_i, rdev.vig_i, rdev.date_on = s[1], s[2], s[3]
+    else rdev.vig_i = 3 end
+  elseif id == 'geom' then
+    if on then
+      rdev.mod_saved.geom = { rdev.desq_i, rdev.aspect_i, rdev.crop_scale, rdev.crop_cx, rdev.crop_cy }
+      rdev.desq_i = 1; rdev.aspect_i = 1; rdev.crop_scale = 100; rdev.crop_cx = 0; rdev.crop_cy = 0
+    elseif rdev.mod_saved.geom then
+      local s = rdev.mod_saved.geom
+      rdev.desq_i, rdev.aspect_i, rdev.crop_scale, rdev.crop_cx, rdev.crop_cy = s[1], s[2], s[3], s[4], s[5]
+    else rdev.desq_i = 5 end
+  end
+  rdev.gen = (rdev.gen or 0) + 1
+  rdev.full_ready_gen = 0
+end
+
+function rdev.mod_reset(id)
+  if rdev.mod_saved then rdev.mod_saved[id] = nil end
+  if id == 'film'   then rdev.rec_i = 1
+  elseif id == 'exp'    then rdev.ev = 0; rdev.wb_i = 1
+  elseif id == 'haze'   then rdev.dehaze_i = 1
+  elseif id == 'sharp'  then rdev.clarity = 0; rdev.dct_i = 1
+  elseif id == 'filmic' then rdev.contrast = 0; rdev.shadows = 0; rdev.highlights = 0; rdev.black_pt = 0
+  elseif id == 'cbrgb'  then rdev.vibrance = 0; rdev.saturation = 0; rdev.brilliance = 0
+  elseif id == 'tone'   then rdev.split_i = 1; rdev.bw_i = 1
+  elseif id == 'fx'     then rdev.grain_i = 1; rdev.vig_i = 1; rdev.date_on = false
+  elseif id == 'geom'   then rdev.desq_i = 1; rdev.aspect_i = 1; rdev.crop_scale = 100; rdev.crop_cx = 0; rdev.crop_cy = 0
+  end
+  rdev.gen = (rdev.gen or 0) + 1
+  rdev.full_ready_gen = 0
+end
+
+function rdev.mod_summary(id)
+  local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
+  if id == 'film' then
+    return string.sub((recipes[rdev.rec_i] or recipes[1]).name, 1, 18) .. ' [OK:Pick]'
+  elseif id == 'exp' then
+    return string.format('%+.1f EV | %s', (rdev.ev or 0) / 10.0, fn_items.left.vals[rdev.wb_i or 1] or 'AWB')
+  elseif id == 'haze' then
+    return (rdev.dehaze_presets[rdev.dehaze_i or 1] or rdev.dehaze_presets[1])[1]
+  elseif id == 'sharp' then
+    if not rdev.mod_active('sharp') then return 'Off' end
+    return string.format('EE %+d | NR:%s', rdev.clarity or 0, rdev.dct_names[rdev.dct_i or 1] or 'Off')
+  elseif id == 'filmic' then
+    if not rdev.mod_active('filmic') then return 'Neutral (0/0/0)' end
+    return string.format('C%+d Sh%+d Hi%+d B%+d', rdev.contrast or 0, rdev.shadows or 0, rdev.highlights or 0, rdev.black_pt or 0)
+  elseif id == 'cbrgb' then
+    if not rdev.mod_active('cbrgb') then return 'Off [OK:+15/+8]' end
+    return string.format('V%+d S%+d%% B%+d%%', rdev.vibrance or 0, rdev.saturation or 0, rdev.brilliance or 0)
+  elseif id == 'tone' then
+    if not rdev.mod_active('tone') then return 'Off' end
+    local sp = rdev.split_presets[rdev.split_i or 1] or rdev.split_presets[1]
+    local bw = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
+    return string.format('%s | %s', sp.name, bw.tag or 'Color')
+  elseif id == 'fx' then
+    if not rdev.mod_active('fx') then return 'Off' end
+    local g = (rdev.grain_presets[rdev.grain_i or 1] or rdev.grain_presets[1])[1]
+    local v = (rdev.vig_presets[rdev.vig_i or 1] or rdev.vig_presets[1])[1]
+    return string.format('G:%s V:%s%s', g, v, rdev.date_on and ' Date' or '')
+  elseif id == 'geom' then
+    if desq_idx > 0 then return string.format('%s (%dx2592)', lab_desq[rdev.desq_i] or '', m42_cfg.desq_w(desq_idx)) end
+    if rdev.has_crop() then
+      local ap = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
+      return string.format('%s %d%%', ap.name, rdev.crop_scale or 100)
+    end
+    return '3:2 Full (3872x2592)'
+  elseif id == 'export' then
+    local q_names = { '***', '**', '*' }
+    if rdev.has_crop() then
+      local _, _, ccw, cch = rdev.crop_rect()
+      return string.format('%dx%d %s [OK]', ccw, cch, q_names[rdev.q_i or 1] or '***')
+    end
+    local sz_t = { (desq_idx > 0) and string.format('FULL %dx2592', m42_cfg.desq_w(desq_idx)) or '10M', '6M', '2M' }
+    return string.format('%s %s [OK:Export]', sz_t[rdev.sz_i or 1] or '10M', q_names[rdev.q_i or 1] or '***')
+  end
+  return ''
+end
+
+function rdev.mod_rows(id)
+  local on = rdev.mod_active(id)
+  local pwr = { key = 'pwr', lbl = 'Module Power', val = on and 'ON  [L/R:Bypass]' or 'OFF [L/R:Enable]' }
+  if id == 'exp' then
+    return {
+      pwr,
+      { key = 'ev', lbl = 'Exposure EV',   val = string.format('%+.1f EV', (rdev.ev or 0) / 10.0) },
+      { key = 'wb', lbl = 'White Balance', val = fn_items.left.vals[rdev.wb_i or 1] or 'AWB' },
+    }
+  elseif id == 'haze' then
+    return {
+      pwr,
+      { key = 'dehaze', lbl = 'Dehaze Strength', val = (rdev.dehaze_presets[rdev.dehaze_i or 1] or rdev.dehaze_presets[1])[1] },
+    }
+  elseif id == 'sharp' then
+    return {
+      pwr,
+      { key = 'clarity', lbl = 'Sharpen (5x5 EE)', val = string.format('%+d', rdev.clarity or 0) },
+      { key = 'dct',     lbl = 'Proto #2 NR',      val = rdev.dct_names[rdev.dct_i or 1] or 'Off' },
+    }
+  elseif id == 'filmic' then
+    return {
+      pwr,
+      { key = 'contrast',   lbl = 'Filmic Contrast', val = string.format('%+d', rdev.contrast or 0) },
+      { key = 'shadows',    lbl = 'Shadows',         val = string.format('%+d', rdev.shadows or 0) },
+      { key = 'highlights', lbl = 'Highlights',      val = string.format('%+d', rdev.highlights or 0) },
+      { key = 'black_pt',   lbl = 'Black Point',     val = string.format('%+d', rdev.black_pt or 0) },
+    }
+  elseif id == 'cbrgb' then
+    return {
+      pwr,
+      { key = 'colorful',   lbl = 'Basic Colorful',  val = 'OK: Toggle +15% / +8%', is_act = true },
+      { key = 'vibrance',   lbl = 'Vibrance (MCAS)', val = string.format('%+d', rdev.vibrance or 0) },
+      { key = 'saturation', lbl = 'Saturation',      val = string.format('%+d%%', rdev.saturation or 0) },
+      { key = 'brilliance', lbl = 'Brilliance (LUT)',val = string.format('%+d%%', rdev.brilliance or 0) },
+    }
+  elseif id == 'tone' then
+    local sp = rdev.split_presets[rdev.split_i or 1] or rdev.split_presets[1]
+    local bw = rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]
+    return {
+      pwr,
+      { key = 'split', lbl = 'Split Tone',      val = sp.name },
+      { key = 'bw',    lbl = 'B&W Lens Filter', val = bw.name },
+    }
+  elseif id == 'fx' then
+    return {
+      pwr,
+      { key = 'grain', lbl = 'Film Grain',      val = (rdev.grain_presets[rdev.grain_i or 1] or rdev.grain_presets[1])[1] },
+      { key = 'vig',   lbl = 'Radial Vignette', val = (rdev.vig_presets[rdev.vig_i or 1] or rdev.vig_presets[1])[1] },
+      { key = 'date',  lbl = '90s Quartz Date', val = rdev.date_on and "ON ('YY MM DD)" or 'Off' },
+    }
+  elseif id == 'geom' then
+    local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
+    local ap_cur = rdev.aspect_presets[rdev.aspect_i or 1] or rdev.aspect_presets[1]
+    local crop_lbl = rdev.has_crop()
+      and string.format('%s %d%% [OK:Move/Size]', ap_cur.name, rdev.crop_scale or 100)
+      or  '3:2 Full [OK:Move/Size]'
+    return {
+      pwr,
+      { key = 'desq', lbl = 'Anamorphic Desq', val = (desq_idx == 0) and '1.00x (Off)' or string.format('%s (%dx2592)', lab_desq[rdev.desq_i] or '', m42_cfg.desq_w(desq_idx)) },
+      { key = 'crop', lbl = 'Crop & Aspect',   val = crop_lbl },
+    }
+  elseif id == 'export' then
+    local desq_idx = math.max(0, math.min(4, (rdev.desq_i or 1) - 1))
+    local _, _, ccw, cch = rdev.crop_rect()
+    local sz_names = {
+      (desq_idx > 0) and string.format('FULL (%dx2592)', m42_cfg.desq_w(desq_idx)) or '10M (3872x2592)',
+      string.format('6M (3008x%d)',  m42_cfg.desq_h(2000, desq_idx)),
+      string.format('2M (1824x%d)',  m42_cfg.desq_h(1216, desq_idx)),
+    }
+    local q_names = { '*** Best (q98)', '** Better (q95)', '* Good (q89)' }
+    local out = {
+      { key = 'size',    lbl = 'Export Size',      val = rdev.has_crop() and string.format('%dx%d (Cropped)', ccw, cch) or (sz_names[rdev.sz_i or 1] or sz_names[1]) },
+      { key = 'qual',    lbl = 'JPEG Quality',     val = q_names[rdev.q_i or 1] or q_names[1] },
+      { key = 'develop', lbl = 'Develop & Save',   val = 'OK: Export Full-Res JPEG ->', is_act = true },
+      { key = 'savek10', lbl = 'Save .K10 Recipe', val = 'OK: Save to C:\\RECIPES\\ ->', is_act = true },
+    }
+    if rdev.src_is_ram then
+      out[#out + 1] = { key = 'saveraw', lbl = 'Archive RAM RAW', val = 'OK: Save 12-bit .DNG ->', is_act = true }
+    end
+    return out
+  end
+  return {}
+end
+
+function rdev.open_mod(id)
+  if id == 'film' then
+    recipes.open_picker('raw_dev', rdev.rec_i)
+    return
+  end
+  rdev.mod_open = id
+  rdev.sub_row = (id == 'export') and 3 or 2
+  rdev.msg = ''
+  if id == 'export' or id == 'geom' then
+    rdev.split_was = rdev.split_cmp
+    return
+  end
+  -- Darktable-style module focus: auto-enable with smart default (except Exposure) & open Split View!
+  local changed = false
+  if id ~= 'exp' and not rdev.mod_active(id) then
+    rdev.mod_toggle(id)
+    changed = true
+  end
+  rdev.split_was = rdev.split_cmp
+  if not rdev.split_cmp then
+    rdev.split_cmp = true
+    rdev.split_x = rdev.split_x or 320
+    changed = true
+  end
+  if changed and rdev.raw_loaded then
+    rdev.prev_dirty = 0; rdev.full_dirty = 0
+    rdev.preview()
+  end
+end
+
+function rdev.close_mod()
+  local was_split = rdev.split_cmp
+  local target_split = (rdev.split_was == true)
+  rdev.mod_open = nil
+  rdev.sub_row = 1
+  rdev.msg = ''
+  if was_split ~= target_split and rdev.raw_loaded then
+    rdev.split_cmp = target_split
+    if not target_split and cam.lab_split_restore_after and cam.lab_split_restore_after() then
+      -- Instant zero-recompute restore of After frame!
+    else
+      rdev.preview()
+    end
+  end
 end
 
 function rdev.auto()
@@ -1242,6 +1519,10 @@ end
 function rdev.open(entry)
   local e = entry or find_active_raw_entry()
   rdev.row = 1
+  rdev.mod_open = nil
+  rdev.sub_row = 1
+  rdev.mod_saved = {}
+  rdev.split_was = false
   rdev.desq_i = 1
   rdev.rec_i = recipe_idx or 1
   rdev.grain_i = 1
@@ -1726,67 +2007,77 @@ local function draw_raw_dev()
     end
   end
 
-  local sz_names = {
-    (desq_idx > 0) and string.format('FULL (%dx2592)', m42_cfg.desq_w(desq_idx)) or '10M (3872x2592)',
-    string.format('6M (3008x%d)',  m42_cfg.desq_h(2000, desq_idx)),
-    string.format('2M (1824x%d)',  m42_cfg.desq_h(1216, desq_idx)),
-  }
-  local q_names = { '*** Best', '** Better', '* Good' }
-  local sp = rdev.split_presets[rdev.split_i] or rdev.split_presets[1]
-  local crop_lbl = rdev.has_crop()
-    and string.format('%s %d%% [OK:Move/Size]', ap_cur.name, rdev.crop_scale or 100)
-    or  '3:2 Full [OK:Move/Size]'
-  local rows = {
-    { lbl = 'Film Recipe',     val = string.sub((recipes[rdev.rec_i] or recipes[1]).name, 1, 18) .. ' [OK:Pick]' },
-    { lbl = 'Exposure EV',     val = string.format('%+.1f EV', rdev.ev / 10.0) },
-    { lbl = 'White Balance',   val = fn_items.left.vals[rdev.wb_i] or 'AWB' },
-    { lbl = 'Filmic Contrast', val = string.format('%+d', rdev.contrast) },
-    { lbl = 'Shadows',         val = string.format('%+d', rdev.shadows) },
-    { lbl = 'Highlights',      val = string.format('%+d', rdev.highlights) },
-    { lbl = 'Black Point',     val = string.format('%+d', rdev.black_pt) },
-    { lbl = 'Vibrance (CBRGB)',val = string.format('%+d%s [OK:+15/8]', rdev.vibrance, ((rdev.saturation or 0) ~= 0) and string.format(' S%+d', rdev.saturation) or '') },
-    { lbl = 'Sharpen (5x5 EE)',val = string.format('%+d', rdev.clarity) },
-    { lbl = 'Split Tone',      val = sp.name },
-    { lbl = 'Film Grain',      val = (rdev.grain_presets[rdev.grain_i] or rdev.grain_presets[1])[1] },
-    { lbl = 'Radial Vignette', val = (rdev.vig_presets[rdev.vig_i] or rdev.vig_presets[1])[1] },
-    { lbl = '90s Quartz Date', val = rdev.date_on and "ON ('YY MM DD)" or 'Off' },
-    { lbl = 'Proto #2 NR',     val = rdev.dct_names[rdev.dct_i] or 'Off' },
-    { lbl = 'Crop & Aspect',   val = crop_lbl },
-    { lbl = 'Export Size',     val = rdev.has_crop() and string.format('%dx%d %s', ccw, cch, q_names[rdev.q_i] or '***') or ((sz_names[rdev.sz_i] or sz_names[1]) .. ' ' .. (q_names[rdev.q_i] or '***')) },
-    { lbl = 'Develop & Save',  val = 'Export Full-Res JPEG ->' },
-    { lbl = 'Save .K10 Recipe',val = 'Save to C:\\RECIPES\\ ->' },
-    { lbl = 'B&W Lens Filter', val = (rdev.bw_presets[rdev.bw_i or 1] or rdev.bw_presets[1]).name },
-    { lbl = 'Anamorphic Desq', val = (desq_idx == 0) and '1.00x (Off)' or (lab_desq[rdev.desq_i] or '2.00x') },
-    { lbl = 'Brilliance CBRGB',val = string.format('%+d%% [OK:+15/8]', rdev.brilliance or 0) },
-    { lbl = 'Haze Removal',    val = (rdev.dehaze_presets[rdev.dehaze_i or 1] or rdev.dehaze_presets[1])[1] },
-  }
-  if rdev.src_is_ram then
-    rows[#rows + 1] = { lbl = 'Archive RAM RAW', val = 'Save 12-bit .DNG ->' }
+  -- Slice #79: Darktable-style Module Rack OR Focused Split-View Module Settings!
+  if rdev.mod_open then
+    local mid = rdev.mod_open
+    local mname = mid
+    for _, m in ipairs(rdev.mod_list) do if m.id == mid then mname = m.lbl; break end end
+    local srows = rdev.mod_rows(mid)
+    local total = #srows
+    if (rdev.sub_row or 1) > total then rdev.sub_row = total end
+    if (rdev.sub_row or 1) < 1 then rdev.sub_row = 1 end
+    local mon = (mid == 'export') or rdev.mod_active(mid)
+    local vis = math.min(5, total)
+    local top = math.max(1, math.min(total - vis + 1, rdev.sub_row - 2))
+    local deck_h = 56 + vis * 34
+    local deck_y = 426 - deck_h
+    ui.box(10, deck_y, 620, deck_h, T.frost, mon and T.value or T.pro, 6, 2)
+    -- Module header strip
+    local dot = (mid == 'export') and '>>>' or (mon and '[ON]' or '[OFF]')
+    ui.label(dot .. ' ' .. string.upper(mname), 22, deck_y + 7, mon and T.value or T.muted, 16)
+    ui.label(rdev.split_cmp and 'SPLIT: Front Dial' or 'RAW: Split View', 430, deck_y + 7, rdev.split_cmp and T.ok or T.info, 14)
+    for slot = 0, vis - 1 do
+      local idx = top + slot
+      local r = srows[idx]
+      local y = deck_y + 30 + slot * 34
+      local sel = (idx == rdev.sub_row)
+      ui.box(18, y, 604, 30, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
+      ui.label(r.lbl, 28, y + 6, sel and T.sel_fg or T.text, 16)
+      local vtxt = (sel and not r.is_act) and ('< ' .. r.val .. ' >') or r.val
+      ui.label(vtxt, 275, y + 6, sel and T.white or (r.is_act and T.ok or T.value), 16)
+    end
+    if rdev.msg ~= '' then
+      ui.label(string.sub(rdev.msg, 1, 68), 22, deck_y + deck_h - 22, T.ok, 14)
+    else
+      ui.label('L/R:Adjust | Front:Split Line | Rear:Zoom | AE-L:Reset Mod | MENU:Back', 22, deck_y + deck_h - 22, T.info, 14)
+    end
+    chrome.footer('U/D:Param | L/R:Adj | Front:Split | Rear:Zoom | MENU:Modules')
+    ui.render()
+    return
   end
-  local total = #rows
+
+  local total = #rdev.mod_list
+  if (rdev.row or 1) > total then rdev.row = total end
   local vis = 5
   local top = math.max(1, math.min(total - vis + 1, rdev.row - 2))
 
-  -- Frosted lower control deck (leaves upper half open to watch live photo changes!)
+  -- Frosted lower Module Rack (leaves upper half open to watch live photo changes!)
   ui.box(10, 194, 620, 232, T.frost, T.pro, 6, 2)
   for slot = 0, vis - 1 do
     local idx = top + slot
-    local r = rows[idx]
+    local m = rdev.mod_list[idx]
     local y = 202 + slot * 36
     local sel = (idx == rdev.row)
-    local is_act = (idx == 17 or idx == 18 or idx == 23)
-    ui.box(18, y, 594, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
-    ui.label(string.format('%2d. %s', idx, r.lbl), 28, y + 7, sel and T.sel_fg or T.text, 16)
-    local vtxt = (sel and not is_act) and ('< ' .. r.val .. ' >') or r.val
-    ui.label(vtxt, 285, y + 7, sel and T.white or (is_act and T.ok or T.value), 16)
+    local is_exp = (m.id == 'export')
+    local active = rdev.mod_active(m.id)
+    ui.box(18, y, 604, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
+    -- Module power indicator badge
+    if is_exp then
+      ui.label('>>>', 24, y + 7, T.ok, 16)
+    else
+      ui.box(26, y + 10, 12, 12, active and T.value or T.bg, active and T.white or T.border_hi, 6, 1)
+    end
+    ui.label(m.lbl, 46, y + 7, sel and T.sel_fg or (active and T.white or T.text), 16)
+    local summ = rdev.mod_summary(m.id)
+    ui.label(summ, 275, y + 7, sel and T.white or (is_exp and T.ok or (active and T.value or T.muted)), 16)
   end
   if rdev.msg ~= '' then
     ui.label(string.sub(rdev.msg, 1, 68), 22, 392, T.ok, 16)
   else
-    ui.label('Rear Dial:Zoom | Front/LR:Adj | OK on Crop:Move/Resize', 22, 392, T.info, 16)
+    ui.label('OK:Open Module (Split) | L/R:Toggle ON/OFF | Rear:Zoom | G:Auto', 22, 392, T.info, 16)
   end
   chrome.footer(rdev.split_cmp
-    and 'U/D:Row | L/R:Adj | Front:Split | Rear:Zoom | RAW:Exit Split'
-    or  'U/D:Row | L/R,Front:Adj | Rear:Zoom | AE-L:Reset | OK:Save')
+    and 'U/D:Module | OK:Open | L/R:Toggle | Front:Split | MENU:Exit'
+    or  'U/D:Module | OK:Open+Split | L/R:Enable/Disable | AE-L:Reset All')
   ui.render()
 end
