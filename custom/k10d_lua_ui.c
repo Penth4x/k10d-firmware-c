@@ -1663,7 +1663,9 @@ static void fill_capture_params_from_lua(lua_State *L, int arg_idx,
     void *store = get_settings_store();
     uint32_t sz_idx = store ? setting_get(store, 0x52) : 0U;
     uint32_t q_idx  = store ? setting_get(store, 0x53) : 0U;
-    uint32_t wb_idx = store ? setting_get(store, 0x68) : 0U;
+    /* Note: setting 0x68 is Companion EV Compensation (XvD), NOT White Balance;
+     * Lua passes explicit wb_mode in cp when non-auto WB is selected. */
+    uint32_t wb_idx = 0U;
     static const uint16_t res_w[3] = { 3872U, 3008U, 1824U };
     static const uint16_t res_h[3] = { 2592U, 2000U, 1216U };
     if (sz_idx > 2U) sz_idx = 0U;
@@ -3651,13 +3653,16 @@ static int l_cam_poll_input(lua_State *L) {
         lever_chg = lever_raw;
         g_lever_cooldown = 10U;
     }
-    /* Packet 'A' bytes 7/8 carry signed per-event dial deltas (returning to 0 after each tick):
-     * compute in int32_t to avoid int8 -(-128) UB, reject >16 spike glitches, clamp to [-4, +4]. */
-    int32_t cur_f = (int32_t)(int8_t)pkt.data[7];
-    int32_t cur_r = (int32_t)(int8_t)pkt.data[8];
-    int32_t fdial = (cur_f != 0 && cur_f != (int32_t)(int8_t)g_prev_btn[7]) ? cur_f : 0;
-    /* Companion CPU reports CW rear-dial detents (']') as negative byte 8; negate so +1 = CW (Zoom In / +EV) */
-    int32_t rdial = (cur_r != 0 && cur_r != (int32_t)(int8_t)g_prev_btn[8]) ? (-cur_r) : 0;
+    /* Packet 'A' bytes 7/8 carry signed per-event dial deltas (returning to 0 after each tick).
+     * Verified on physical K10D Body #2 + Companion ae_metering_ops_8.c:621/755 (Av default
+     * 0x3c3c0==0 + +/-EV button):
+     *   - pkt.data[7] (0x3c070 / 0x3c498, UDC0 0xB3) = physical REAR e-dial (under thumb)
+     *   - pkt.data[8] (0x3c071 / 0x3c499, UDC1 0xB2) = physical FRONT e-dial (under index finger)
+     * Companion cpucom_subcmd_misc.c:651-652 already normalizes their opposing encoder signs. */
+    int32_t cur_r = (int32_t)(int8_t)pkt.data[7];
+    int32_t cur_f = (int32_t)(int8_t)pkt.data[8];
+    int32_t rdial = (cur_r != 0 && cur_r != (int32_t)(int8_t)g_prev_btn[7]) ? cur_r : 0;
+    int32_t fdial = (cur_f != 0 && cur_f != (int32_t)(int8_t)g_prev_btn[8]) ? cur_f : 0;
     if (fdial > 16 || fdial < -16) { g_input_glitches++; fdial = 0; }
     else if (fdial > 4) fdial = 4; else if (fdial < -4) fdial = -4;
     if (rdial > 16 || rdial < -16) { g_input_glitches++; rdial = 0; }

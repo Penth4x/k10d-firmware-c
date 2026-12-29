@@ -1282,6 +1282,7 @@ function on_input(ev)
     end
     if ev.green then
       ev_steps = 0; ae_locked = false
+      m42_cfg.sync_companion_ev(true)
       on_draw(); return
     end
     if ev.erase then
@@ -1338,18 +1339,27 @@ function on_input(ev)
         m42_cfg._info_sig = ''
         on_draw(); return
       end
+      if ev.xvav_held then
+        -- Physical +/- EV Compensation button held: either E-Dial adjusts user EV comp ONLY (never F-stop!)
+        local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+        ev_steps = math.max(-6, math.min(6, ev_steps + d))
+        m42_cfg.sync_companion_ev(true)
+        on_draw(); return
+      end
       if ev.front_dial and ev.front_dial ~= 0 then
+        -- Physical Front E-Dial (under index finger, unused by Companion for dumb M42 lenses):
+        -- adjusts M42 F-stop ONLY (and pushes automatic matte-screen offset to Companion).
         local d = (ev.front_dial < 0) and -1 or 1
-        if ev.xvav_held then
-          -- Physical +/- EV Compensation button held: Front E-Dial adjusts EV compensation (never F-stop!)
-          ev_steps = math.max(-6, math.min(6, ev_steps + d)); m42_cfg.sync_companion_ev(); on_draw(); return
-        end
         local l = m42_lenses[m42_idx]
-        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d)); m42_cfg.sync_companion_ev(); on_draw(); return
+        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d))
+        m42_cfg.sync_companion_ev(true)
+        on_draw(); return
       end
       if ev.rear_dial and ev.rear_dial ~= 0 then
-        local d = (ev.rear_dial < 0) and -1 or 1
-        ev_steps = math.max(-6, math.min(6, ev_steps + d)); m42_cfg.sync_companion_ev(); on_draw(); return
+        -- Physical Rear E-Dial (under thumb): owned natively by Companion MCU (Tv in M/Tv/TAv,
+        -- program shift in P, etc.). Never mutate ev_steps or F-stop here; just refresh live HUD!
+        m42_cfg._info_sig = ''
+        on_draw(); return
       end
     end
     if ev.lever then on_draw(); return end

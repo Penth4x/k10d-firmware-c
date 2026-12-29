@@ -811,12 +811,12 @@ end
 
 -- ---- M42 Manual Lens Profiles, SD Catalog (C:\LENSES.TXT), Fast-Glass EV Bias & Anamorphic Adapters ----
 local m42_lenses = {
-  { name = 'Super-Takumar 50mm f/1.4',  fl = '50mm', stops = {'1.4','2.0','2.8','4.0','5.6','8.0','11','16'}, biases = {0,0,0,0,0,0,0,0}, min_i = 1, stop_i = 1 },
-  { name = 'Helios 44-2 58mm f/2.0',    fl = '58mm', stops = {'2.0','2.8','4.0','5.6','8.0','11','16'},       biases = {0,0,0,0,0,0,0},   min_i = 1, stop_i = 2 },
-  { name = 'Yashica ML 50mm f/1.4',     fl = '50mm', stops = {'1.4','2.0','2.8','4.0','5.6','8.0','11','16'}, biases = {0,0,0,0,0,0,0,0}, min_i = 1, stop_i = 1 },
-  { name = 'Super-Takumar 55mm f/1.8',  fl = '55mm', stops = {'1.8','2.8','4.0','5.6','8.0','11','16'},       biases = {0,0,0,0,0,0,0},   min_i = 1, stop_i = 2 },
-  { name = 'SMC Takumar 35mm f/2.0',    fl = '35mm', stops = {'2.0','2.8','4.0','5.6','8.0','11','16'},       biases = {0,0,0,0,0,0,0},   min_i = 1, stop_i = 2 },
-  { name = 'Jupiter-9 85mm f/2.0',      fl = '85mm', stops = {'2.0','2.8','4.0','5.6','8.0','11','16'},       biases = {0,0,0,0,0,0,0},   min_i = 1, stop_i = 2 },
+  { name = 'Super-Takumar 50mm f/1.4',  fl = '50mm', stops = {'1.4','2.0','2.4','2.8','3.5','4.0','4.8','5.6','6.7','8.0','9.5','11','16'}, biases = {0,0,0,0,0,0,0,0,0,0,0,0,0}, min_i = 1, stop_i = 1 },
+  { name = 'Helios 44-2 58mm f/2.0',    fl = '58mm', stops = {'2.0','2.8','4.0','5.6','8.0','11','16'},                                     biases = {0,0,0,0,0,0,0},             min_i = 1, stop_i = 2 },
+  { name = 'Yashica ML 50mm f/1.4',     fl = '50mm', stops = {'1.4','2.0','2.8','4.0','5.6','8.0','11','16'},                               biases = {0,0,0,0,0,0,0,0},           min_i = 1, stop_i = 1 },
+  { name = 'Super-Takumar 55mm f/1.8',  fl = '55mm', stops = {'1.8','2.0','2.4','2.8','3.5','4.0','4.8','5.6','6.7','8.0','9.5','11','16'}, biases = {0,0,0,0,0,0,0,0,0,0,0,0,0}, min_i = 1, stop_i = 2 },
+  { name = 'SMC Takumar 35mm f/2.0',    fl = '35mm', stops = {'2.0','2.4','2.8','3.5','4.0','4.8','5.6','6.7','8.0','9.5','11','16'},       biases = {0,0,0,0,0,0,0,0,0,0,0,0},   min_i = 1, stop_i = 2 },
+  { name = 'Jupiter-9 85mm f/2.0',      fl = '85mm', stops = {'2.0','2.8','4.0','5.6','8.0','11','16'},                                     biases = {0,0,0,0,0,0,0},             min_i = 1, stop_i = 2 },
 }
 local m42_idx = 1
 local ev_steps = 0
@@ -874,11 +874,14 @@ function m42_cfg.matte_ev8(f_str)
   if not f then return 0 end
   if f <= 1.55 then return 7      -- f/1.2..1.4: +0.88 EV
   elseif f <= 1.85 then return 9  -- f/1.7..1.8: +1.12 EV
-  elseif f <= 2.25 then return 10 -- f/2.0:      +1.25 EV
-  elseif f <= 3.10 then return 9  -- f/2.4..2.8: +1.12 EV
+  elseif f <= 2.20 then return 10 -- f/2.0:      +1.25 EV
+  elseif f <= 2.60 then return 10 -- f/2.4:      +1.25 EV
+  elseif f <= 3.10 then return 9  -- f/2.8:      +1.12 EV
   elseif f <= 3.70 then return 6  -- f/3.5:      +0.75 EV
-  elseif f <= 4.50 then return 4  -- f/4.0:      +0.50 EV
-  elseif f <= 6.30 then return 2  -- f/5.6:      +0.25 EV
+  elseif f <= 4.30 then return 4  -- f/4.0:      +0.50 EV
+  elseif f <= 5.20 then return 3  -- f/4.8:      +0.38 EV
+  elseif f <= 6.10 then return 2  -- f/5.6:      +0.25 EV
+  elseif f <= 7.30 then return 1  -- f/6.7:      +0.12 EV
   end
   return 0                        -- f/8.0+:      0.00 EV
 end

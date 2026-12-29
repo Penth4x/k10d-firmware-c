@@ -99,7 +99,8 @@ local function draw_info()
     local comp_e8 = math.floor(bias_ev * 8 / 3 + 0.5) + matte_e8
     local bias_tag = (comp_e8 ~= 0) and string.format(' M%+.1f', comp_e8 / 8.0) or ''
     ev_txt = string.sub('EV ' .. (ev_labels[ev_steps + 7] or '0.0') .. bias_tag .. (ae_locked and ' AE-L' or '') .. '  WB: ' .. wb_tag, 1, 30)
-    bar_v = 50 + eff_ev * 8
+    -- Keep EV bar reflecting ONLY user EV comp (ev_steps), not automatic matte-screen offset
+    bar_v = 50 + ev_steps * 8
     if bar_v < 0 then bar_v = 0 elseif bar_v > 100 then bar_v = 100 end
   end
   local iso_raw = (iso_i == 1) and 'AUTO' or (fn_items.right.vals[iso_i] or '200')
