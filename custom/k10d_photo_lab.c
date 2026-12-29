@@ -2896,12 +2896,38 @@ static int16_t  g_thumb_pan_y;
 static uint8_t  g_preview_loupe_en;
 static int16_t  g_preview_loupe_px;
 static int16_t  g_preview_loupe_py;
+static uint16_t g_preview_crop_x;
+static uint16_t g_preview_crop_y;
+static uint16_t g_preview_crop_w;
+static uint16_t g_preview_crop_h;
+static uint16_t g_thumb_crop_x;
+static uint16_t g_thumb_crop_y;
+static uint16_t g_thumb_crop_w;
+static uint16_t g_thumb_crop_h;
 
 void k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y) {
     /* Multi-step hardware B2Y zoom: 0=1x full, 1=2x, 2=3x, 3=6x (1:1 native pixels) */
     g_preview_loupe_en = (uint8_t)clamp_i32(enable, 0, 3);
     g_preview_loupe_px = (int16_t)clamp_i32(pan_x, -100, 100);
     g_preview_loupe_py = (int16_t)clamp_i32(pan_y, -100, 100);
+}
+
+void k10d_lab_set_preview_crop(uint16_t x0, uint16_t y0, uint16_t cw, uint16_t ch) {
+    if (cw < 640U || ch < 240U || (cw >= 3872U && ch >= 2592U)) {
+        g_preview_crop_x = 0U;
+        g_preview_crop_y = 0U;
+        g_preview_crop_w = 0U;
+        g_preview_crop_h = 0U;
+        return;
+    }
+    if (cw > 3872U) cw = 3872U;
+    if (ch > 2592U) ch = 2592U;
+    if ((uint32_t)x0 + cw > 3872U) x0 = (uint16_t)(3872U - cw);
+    if ((uint32_t)y0 + ch > 2592U) y0 = (uint16_t)(2592U - ch);
+    g_preview_crop_x = (uint16_t)(x0 & ~1U);
+    g_preview_crop_y = (uint16_t)(y0 & ~1U);
+    g_preview_crop_w = (uint16_t)(cw & ~1U);
+    g_preview_crop_h = (uint16_t)(ch & ~1U);
 }
 
 static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, int pan_x, int pan_y) {
@@ -2923,16 +2949,24 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
     int16_t px = (int16_t)clamp_i32(pan_x, -100, 100);
     int16_t py = (int16_t)clamp_i32(pan_y, -100, 100);
     if (g_thumb_valid && g_thumb_sig_lo == h0 && g_thumb_sig_hi == h1 &&
-        g_thumb_is_loupe == lflag && (lflag == 0U || (g_thumb_pan_x == px && g_thumb_pan_y == py))) {
+        g_thumb_is_loupe == lflag &&
+        g_thumb_crop_x == g_preview_crop_x && g_thumb_crop_y == g_preview_crop_y &&
+        g_thumb_crop_w == g_preview_crop_w && g_thumb_crop_h == g_preview_crop_h &&
+        (lflag == 0U || (g_thumb_pan_x == px && g_thumb_pan_y == py))) {
         return dst;
     }
 
-    if (lflag >= 3U) {
+    uint32_t roi_x = (g_preview_crop_w > 0U) ? (16U + (uint32_t)g_preview_crop_x) : 16U;
+    uint32_t roi_y = (g_preview_crop_w > 0U) ? (16U + (uint32_t)g_preview_crop_y) : 16U;
+    uint32_t roi_w = (g_preview_crop_w > 0U) ? (uint32_t)g_preview_crop_w : 3872U;
+    uint32_t roi_h = (g_preview_crop_w > 0U) ? (uint32_t)g_preview_crop_h : 2592U;
+
+    if (lflag >= 3U && roi_w >= 640U && roi_h >= 480U) {
         /* Exact 1:1 native sensor crop (672x496 packed-12-bit BE, even RGGB phase, <1.5 ms memcpy!) */
-        uint32_t max_x0 = 3872U - 640U;
-        uint32_t max_y0 = 2592U - 480U;
-        uint32_t x0 = (16U + (uint32_t)((px + 100) * (int32_t)max_x0) / 200U) & ~1U;
-        uint32_t y0 = (8U  + (uint32_t)((py + 100) * (int32_t)max_y0) / 200U) & ~1U;
+        uint32_t max_x0 = roi_w - 640U;
+        uint32_t max_y0 = roi_h - 480U;
+        uint32_t x0 = (roi_x + (uint32_t)((px + 100) * (int32_t)max_x0) / 200U) & ~1U;
+        uint32_t y0 = (roi_y - 8U + (uint32_t)((py + 100) * (int32_t)max_y0) / 200U) & ~1U;
         if (x0 + MINI_RAW_W > 3936U) x0 = (3936U - MINI_RAW_W) & ~1U;
         if (y0 + MINI_RAW_H > 2624U) y0 = (2624U - MINI_RAW_H) & ~1U;
         uint32_t x_byte = (x0 >> 1) * 3U;
@@ -2942,14 +2976,13 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
                    MINI_RAW_STRIDE);
         }
     } else {
-        /* Bayer-quad decimation preserving exact RGGB phase into 672x496 packed-12-bit BE:
-         *   lflag=0 (1x): full 3872x2592
-         *   lflag=1 (2x): 1936x1296 window panned by (px, py)
-         *   lflag=2 (3x): 1280x960  window panned by (px, py) */
-        uint32_t win_w = (lflag == 1U) ? 1936U : ((lflag == 2U) ? 1280U : 3872U);
-        uint32_t win_h = (lflag == 1U) ? 1296U : ((lflag == 2U) ?  960U : 2592U);
-        uint32_t base_x = (lflag == 0U) ? 16U : ((16U + (uint32_t)((px + 100) * (int32_t)(3872U - win_w)) / 200U) & ~1U);
-        uint32_t base_y = (lflag == 0U) ? 16U : ((16U + (uint32_t)((py + 100) * (int32_t)(2592U - win_h)) / 200U) & ~1U);
+        /* Bayer-quad decimation preserving exact RGGB phase into 672x496 packed-12-bit BE */
+        uint32_t win_w = (lflag == 1U) ? 1936U : ((lflag == 2U) ? 1280U : ((lflag >= 3U) ? 640U : roi_w));
+        uint32_t win_h = (lflag == 1U) ? 1296U : ((lflag == 2U) ?  960U : ((lflag >= 3U) ? 480U : roi_h));
+        if (win_w > roi_w) win_w = roi_w;
+        if (win_h > roi_h) win_h = roi_h;
+        uint32_t base_x = (lflag == 0U) ? roi_x : ((roi_x + (uint32_t)((px + 100) * (int32_t)(roi_w - win_w)) / 200U) & ~1U);
+        uint32_t base_y = (lflag == 0U) ? roi_y : ((roi_y + (uint32_t)((py + 100) * (int32_t)(roi_h - win_h)) / 200U) & ~1U);
         uint32_t span_qx = win_w >> 1;
         uint32_t span_qy = win_h >> 1;
         uint16_t sx_q[336];
@@ -2986,6 +3019,10 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
     g_thumb_is_loupe = lflag;
     g_thumb_pan_x    = px;
     g_thumb_pan_y    = py;
+    g_thumb_crop_x   = g_preview_crop_x;
+    g_thumb_crop_y   = g_preview_crop_y;
+    g_thumb_crop_w   = g_preview_crop_w;
+    g_thumb_crop_h   = g_preview_crop_h;
     g_thumb_valid    = 1U;
     return dst;
 }
@@ -3380,10 +3417,113 @@ static uint8_t  g_split_loupe;
 static int16_t  g_split_pan_x;
 static int16_t  g_split_pan_y;
 static uint8_t  g_split_desq;
+static uint16_t g_split_crop_x;
+static uint16_t g_split_crop_y;
+static uint16_t g_split_crop_w;
+static uint16_t g_split_crop_h;
 
 #define K10D_SPLIT_FB_BYTES   (K10D_FB_CB_OFF + 0x25800U)
 #define K10D_SPLIT_BEFORE_OFF 0x1600000U
 #define K10D_SPLIT_AFTER_OFF  0x1680000U
+
+static uint16_t s_crop_mx[640];
+static uint16_t s_crop_mcx[320];
+
+/* Slice #80: In-place aspect-preserving letterbox/pillarbox on 640x480 YCbCr 4:2:0 Layer A.
+ * Uses outward-from-center row/col copies so zero scratch buffer is needed (~1 ms on FR60). */
+static void fit_crop_ycbcr420_inplace(uint8_t *dst_y, uint16_t cw, uint16_t ch) {
+    if (!dst_y || cw < 640U || ch < 240U) return;
+    uint32_t fit_w, fit_h;
+    if ((uint32_t)cw * 480U >= (uint32_t)ch * 640U) {
+        fit_w = 640U;
+        fit_h = (((uint32_t)ch * 640U) / (uint32_t)cw) & ~3U;
+    } else {
+        fit_h = 480U;
+        fit_w = (((uint32_t)cw * 480U) / (uint32_t)ch) & ~3U;
+    }
+    if (fit_w < 64U) fit_w = 64U;
+    if (fit_w > 640U) fit_w = 640U;
+    if (fit_h < 48U) fit_h = 48U;
+    if (fit_h > 480U) fit_h = 480U;
+    if (fit_w == 640U && fit_h == 480U) return;
+
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    if (fit_h < 480U) {
+        int out_h = (int)fit_h;
+        int y0    = ((480 - out_h) >> 1) & ~1;
+        int half  = out_h >> 1;
+        for (int dy = half - 1; dy >= 0; dy--) {
+            int sy = (dy * 480) / out_h;
+            memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
+        }
+        for (int dy = half; dy < out_h; dy++) {
+            int sy = (dy * 480) / out_h;
+            if (sy > 479) sy = 479;
+            memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
+        }
+        int ch_h = out_h >> 1, cy0 = y0 >> 1, chalf = ch_h >> 1;
+        for (int dy = chalf - 1; dy >= 0; dy--) {
+            int sy = (dy * 240) / ch_h;
+            memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
+            memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
+        }
+        for (int dy = chalf; dy < ch_h; dy++) {
+            int sy = (dy * 240) / ch_h;
+            if (sy > 239) sy = 239;
+            memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
+            memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
+        }
+        if (y0 > 0) {
+            memset(dst_y, 0, (size_t)y0 * 640U);
+            memset(dst_y + (size_t)(y0 + out_h) * 640U, 0, (size_t)(480 - (y0 + out_h)) * 640U);
+            memset(dst_cb, 128, (size_t)cy0 * 320U);
+            memset(dst_cr, 128, (size_t)cy0 * 320U);
+            memset(dst_cb + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
+            memset(dst_cr + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
+        }
+    } else if (fit_w < 640U) {
+        int out_w = (int)fit_w;
+        int x0    = ((640 - out_w) >> 1) & ~1;
+        int x1    = x0 + out_w;
+        int half  = out_w >> 1;
+        for (int dx = 0; dx < out_w; dx++) {
+            int sx = (dx * 640) / out_w;
+            if (sx > 639) sx = 639;
+            s_crop_mx[dx] = (uint16_t)sx;
+        }
+        for (int y = 0; y < 480; y++) {
+            uint8_t *row = dst_y + (size_t)y * 640U;
+            for (int dx = half - 1; dx >= 0; dx--) row[x0 + dx] = row[s_crop_mx[dx]];
+            for (int dx = half; dx < out_w; dx++)  row[x0 + dx] = row[s_crop_mx[dx]];
+            if (x0 > 0) memset(row, 0, (size_t)x0);
+            if (x1 < 640) memset(row + x1, 0, (size_t)(640 - x1));
+        }
+        int cw2 = out_w >> 1, cx0 = x0 >> 1, cx1 = cx0 + cw2, chalf = cw2 >> 1;
+        for (int dx = 0; dx < cw2; dx++) {
+            int sx = (dx * 320) / cw2;
+            if (sx > 319) sx = 319;
+            s_crop_mcx[dx] = (uint16_t)sx;
+        }
+        for (int y = 0; y < 240; y++) {
+            uint8_t *rcb = dst_cb + (size_t)y * 320U;
+            uint8_t *rcr = dst_cr + (size_t)y * 320U;
+            for (int dx = chalf - 1; dx >= 0; dx--) { rcb[cx0 + dx] = rcb[s_crop_mcx[dx]]; rcr[cx0 + dx] = rcr[s_crop_mcx[dx]]; }
+            for (int dx = chalf; dx < cw2; dx++)    { rcb[cx0 + dx] = rcb[s_crop_mcx[dx]]; rcr[cx0 + dx] = rcr[s_crop_mcx[dx]]; }
+            if (cx0 > 0)   { memset(rcb, 128, (size_t)cx0); memset(rcr, 128, (size_t)cx0); }
+            if (cx1 < 320) { memset(rcb + cx1, 128, (size_t)(320 - cx1)); memset(rcr + cx1, 128, (size_t)(320 - cx1)); }
+        }
+    }
+}
+
+int k10d_lab_fit_crop_layer_a(void) {
+    if (g_preview_crop_w == 0U || g_preview_loupe_en > 0U) return 1;
+    uint8_t *dst_y = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
+    if (!dst_y) return 0;
+    fit_crop_ycbcr420_inplace(dst_y, g_preview_crop_w, g_preview_crop_h);
+    return 1;
+}
 
 static void desqueeze_ycbcr420_inplace(uint8_t *dst_y, uint8_t desq_idx) {
     if (!dst_y || desq_idx == 0U || desq_idx > 4U) return;
@@ -3516,6 +3656,8 @@ int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_
     }
     if (desq_idx > 0U && !after_already_desq) {
         desqueeze_ycbcr420_inplace(after_fb, desq_idx);
+    } else if (g_preview_crop_w > 0U && g_preview_loupe_en == 0U && !after_already_desq) {
+        fit_crop_ycbcr420_inplace(after_fb, g_preview_crop_w, g_preview_crop_h);
     }
     g_split_after_valid = 1U;
 
@@ -3524,6 +3666,10 @@ int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_
                     g_split_sig_hi == g_thumb_sig_hi &&
                     g_split_loupe  == g_thumb_is_loupe &&
                     g_split_desq   == desq_idx &&
+                    g_split_crop_x == g_thumb_crop_x &&
+                    g_split_crop_y == g_thumb_crop_y &&
+                    g_split_crop_w == g_thumb_crop_w &&
+                    g_split_crop_h == g_thumb_crop_h &&
                     (g_thumb_is_loupe == 0U ||
                      (g_split_pan_x == g_thumb_pan_x && g_split_pan_y == g_thumb_pan_y));
 
@@ -3556,6 +3702,8 @@ int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_
         }
         if (desq_idx > 0U) {
             desqueeze_ycbcr420_inplace(before_fb, desq_idx);
+        } else if (g_preview_crop_w > 0U && g_preview_loupe_en == 0U) {
+            fit_crop_ycbcr420_inplace(before_fb, g_preview_crop_w, g_preview_crop_h);
         }
         g_split_sig_lo = g_thumb_sig_lo;
         g_split_sig_hi = g_thumb_sig_hi;
@@ -3563,6 +3711,10 @@ int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_
         g_split_pan_x  = g_thumb_pan_x;
         g_split_pan_y  = g_thumb_pan_y;
         g_split_desq   = desq_idx;
+        g_split_crop_x = g_thumb_crop_x;
+        g_split_crop_y = g_thumb_crop_y;
+        g_split_crop_w = g_thumb_crop_w;
+        g_split_crop_h = g_thumb_crop_h;
         g_split_before_valid = 1U;
     }
 
@@ -3579,6 +3731,10 @@ int k10d_lab_split_wipe(int split_x) {
         g_split_sig_lo == g_thumb_sig_lo &&
         g_split_sig_hi == g_thumb_sig_hi &&
         g_split_loupe  == g_thumb_is_loupe &&
+        g_split_crop_x == g_thumb_crop_x &&
+        g_split_crop_y == g_thumb_crop_y &&
+        g_split_crop_w == g_thumb_crop_w &&
+        g_split_crop_h == g_thumb_crop_h &&
         (g_thumb_is_loupe == 0U ||
          (g_split_pan_x == g_thumb_pan_x && g_split_pan_y == g_thumb_pan_y))) {
         split_composite_layer_a(stage + K10D_SPLIT_BEFORE_OFF, stage + K10D_SPLIT_AFTER_OFF, split_x);
@@ -3596,6 +3752,10 @@ int k10d_lab_split_restore_after(void) {
         g_split_sig_lo == g_thumb_sig_lo &&
         g_split_sig_hi == g_thumb_sig_hi &&
         g_split_loupe  == g_thumb_is_loupe &&
+        g_split_crop_x == g_thumb_crop_x &&
+        g_split_crop_y == g_thumb_crop_y &&
+        g_split_crop_w == g_thumb_crop_w &&
+        g_split_crop_h == g_thumb_crop_h &&
         (g_thumb_is_loupe == 0U ||
          (g_split_pan_x == g_thumb_pan_x && g_split_pan_y == g_thumb_pan_y))) {
         memcpy(layer_a, stage + K10D_SPLIT_AFTER_OFF, K10D_SPLIT_FB_BYTES);

@@ -134,6 +134,11 @@ int  k10d_lab_aspect_mask_layer_a(uint8_t aspect_idx);
  * desq_idx: 0=1.00x, 1=1.33x (360px), 2=1.50x (320px), 3=1.80x (264px), 4=2.00x (240px) */
 int  k10d_lab_desqueeze_layer_a(uint8_t desq_idx);
 
+/* Slice #80: Cropped live preview (samples exact sensor ROI + letterboxes/pillarboxes Layer A
+ * to true aspect ratio when outside Crop settings; pass cw=0 to restore full 3:2 frame) */
+void k10d_lab_set_preview_crop(uint16_t x0, uint16_t y0, uint16_t cw, uint16_t ch);
+int  k10d_lab_fit_crop_layer_a(void);
+
 /* Slice #62: Real-Silicon High-ISO Dual-Gear Pipeline & 100% Hardware Film Lab Preview */
 typedef struct {
     int32_t ob_l[4];   /* Left-zone  botOB(2616..2623) median/mean for R, G0, G1, B */

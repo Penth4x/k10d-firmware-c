@@ -2807,6 +2807,20 @@ static int l_cam_lab_desqueeze_layer_a(lua_State *L) {
     return 1;
 }
 
+static int l_cam_lab_set_preview_crop(lua_State *L) {
+    uint16_t x0 = (uint16_t)luaL_optinteger(L, 1, 0);
+    uint16_t y0 = (uint16_t)luaL_optinteger(L, 2, 0);
+    uint16_t cw = (uint16_t)luaL_optinteger(L, 3, 0);
+    uint16_t ch = (uint16_t)luaL_optinteger(L, 4, 0);
+    k10d_lab_set_preview_crop(x0, y0, cw, ch);
+    return 0;
+}
+
+static int l_cam_lab_fit_crop_layer_a(lua_State *L) {
+    lua_pushboolean(L, k10d_lab_fit_crop_layer_a() ? 1 : 0);
+    return 1;
+}
+
 static int l_cam_prime_crop(lua_State *L) {
     uint16_t cw = (uint16_t)luaL_checkinteger(L, 1);
     uint16_t ch = (uint16_t)luaL_checkinteger(L, 2);
@@ -6505,6 +6519,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_split_restore_after", l_cam_lab_split_restore_after},
     {"lab_aspect_mask",   l_cam_lab_aspect_mask},
     {"lab_desqueeze_layer_a", l_cam_lab_desqueeze_layer_a},
+    {"lab_set_preview_crop",  l_cam_lab_set_preview_crop},
+    {"lab_fit_crop_layer_a",  l_cam_lab_fit_crop_layer_a},
     {"prime_crop",        l_cam_prime_crop},
     {"contact_sheet_init",l_cam_contact_sheet_init},
     {"contact_sheet_tile",l_cam_contact_sheet_tile},

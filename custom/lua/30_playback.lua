@@ -93,7 +93,7 @@ local function load_shot_log()
     end
   end
   if #shot_lines > 1 then
-    table.sort(shot_lines, function(a, b) return a.name < b.name end)
+    table.sort(shot_lines, function(a, b) return string.upper(a.name) < string.upper(b.name) end)
   end
   if #shot_lines > shot_count then shot_count = #shot_lines end
   if #shot_lines == 0 then shot_sel = 1
@@ -232,8 +232,9 @@ end
 
 local function open_shot_by_path(pth)
   if pth and pth ~= '' then
+    local pu = string.upper(tostring(pth))
     for i, e in ipairs(shot_lines) do
-      if e.path == pth then return open_shot_photo(i) end
+      if string.upper(tostring(e.path)) == pu then return open_shot_photo(i) end
     end
   end
   if #shot_lines > 0 then return open_shot_photo(#shot_lines) end
@@ -1034,11 +1035,24 @@ function rdev.has_crop()
   return ((rdev.aspect_i or 1) > 1) or ((rdev.crop_scale or 100) < 100)
 end
 
+function rdev.in_crop_ui()
+  return (rdev.crop_edit == true) or (rdev.mod_open == 'geom')
+end
+
 function rdev.preview()
   if not rdev.raw_loaded then return end
   local z = rdev.zoom or (rdev.loupe and 3 or 0)
   if cam.lab_set_preview_loupe then
     cam.lab_set_preview_loupe(z, rdev.pan_x or 0, rdev.pan_y or 0)
+  end
+  local apply_crop = rdev.has_crop() and not rdev.in_crop_ui()
+  if cam.lab_set_preview_crop then
+    if apply_crop then
+      local cx0, cy0, ccw, cch = rdev.crop_rect()
+      cam.lab_set_preview_crop(cx0, cy0, ccw, cch)
+    else
+      cam.lab_set_preview_crop(0, 0, 0, 0)
+    end
   end
   local offscreen = cam.lab_preview_begin_offscreen and cam.lab_preview_begin_offscreen() or false
   local rr = recipes[rdev.rec_i] or recipes[1]
@@ -1082,6 +1096,8 @@ function rdev.preview()
   else
     if desq_idx > 0 and cam.lab_desqueeze_layer_a then
       cam.lab_desqueeze_layer_a(desq_idx)
+    elseif apply_crop and z == 0 and cam.lab_fit_crop_layer_a then
+      cam.lab_fit_crop_layer_a()
     end
     if offscreen and cam.lab_preview_end_offscreen then
       cam.lab_preview_end_offscreen(true)
@@ -1459,6 +1475,10 @@ function rdev.open_mod(id)
   rdev.msg = ''
   if id == 'export' or id == 'geom' then
     rdev.split_was = rdev.split_cmp
+    if id == 'geom' and rdev.has_crop() and rdev.raw_loaded then
+      rdev.prev_dirty = 0; rdev.full_dirty = 0
+      rdev.preview()
+    end
     return
   end
   -- Darktable-style module focus: auto-enable with smart default (except Exposure) & open Split View!
@@ -1480,12 +1500,17 @@ function rdev.open_mod(id)
 end
 
 function rdev.close_mod()
+  local was_mod = rdev.mod_open
   local was_split = rdev.split_cmp
   local target_split = (rdev.split_was == true)
   rdev.mod_open = nil
   rdev.sub_row = 1
   rdev.msg = ''
-  if was_split ~= target_split and rdev.raw_loaded then
+  if was_mod == 'geom' and rdev.has_crop() and rdev.raw_loaded then
+    rdev.split_cmp = target_split
+    rdev.prev_dirty = 0; rdev.full_dirty = 0
+    rdev.preview()
+  elseif was_split ~= target_split and rdev.raw_loaded then
     rdev.split_cmp = target_split
     if not target_split and cam.lab_split_restore_after and cam.lab_split_restore_after() then
       -- Instant zero-recompute restore of After frame!
@@ -1550,6 +1575,7 @@ function rdev.open(entry)
   rdev.full_dirty = 0
   rdev.raw_loaded = false
   rdev.src_is_ram = false
+  rdev.last_saved_path = nil
   rdev.msg = ''
   if not e then
     rdev.src_name = '(no RAW)'
@@ -1661,9 +1687,23 @@ local function run_raw_develop()
   cam.sd_led(false)
   if not ok then rdev.msg = 'Save ERR: ' .. tostring(err); return false end
   cam.prime_decode_last_layer_a()
+  rdev.last_saved_path = jpath
+  if pz.dir_path and not string.find(string.upper(pz.dir_path), '100PENTX', 1, true) then
+    pz.dir_path = nil
+    pz.dir_name = nil
+  end
   load_shot_log()
+  if jpath and jpath ~= '' then
+    local jp_up = string.upper(tostring(jpath))
+    for i, e in ipairs(shot_lines) do
+      if string.upper(tostring(e.path)) == jp_up then
+        shot_sel = i
+        break
+      end
+    end
+  end
   local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
-  rdev.msg = string.format('Saved %s (%dx%d, %s) [%s]', nm, out_w, out_h, fmt_bytes(jsz), rr.name)
+  rdev.msg = string.format('Saved %s (%dx%d, %s) | MENU:View', nm, out_w, out_h, fmt_bytes(jsz))
   return true
 end
 
@@ -1949,7 +1989,7 @@ local function draw_raw_dev()
     -- Clean fullscreen live Layer A preview / Rear-Dial Zoom view
     ui.clear()
     ui.set_bg(T.key_trans)
-    if z == 0 and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
+    if z == 0 and rdev.in_crop_ui() and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
     ui.box(0, 0, 640, 42, T.frost, T.pro, 0, 1)
     if rdev.split_cmp then
       ui.label('BEFORE: RAW' .. (z_tags[z + 1] or ''), 14, 11, T.info, 16)
@@ -1989,7 +2029,7 @@ local function draw_raw_dev()
   -- Split Live Preview + Compact Translucent Film Lab Control Deck!
   ui.clear()
   ui.set_bg(rdev.raw_loaded and T.key_trans or T.bg)
-  if z == 0 and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
+  if z == 0 and rdev.in_crop_ui() and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
   ui.box(0, 0, 640, 44, T.frost, T.pro, 0, 1)
   local fl_hdr = (rdev.split_cmp and 'BEFORE | AFTER' or 'FILM LAB') .. (z_tags[z + 1] or '')
   ui.label(fl_hdr, 14, 12, (z > 0 or rdev.split_cmp) and T.value or T.white, 18)

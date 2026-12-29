@@ -1304,7 +1304,14 @@ function on_input(ev)
       end
       rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = false; rdev.zoom = 0
       if cam.lab_set_preview_loupe then cam.lab_set_preview_loupe(0, 0, 0) end
-      apply_recipe_hw(); screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'; on_draw(); return
+      if cam.lab_set_preview_crop then cam.lab_set_preview_crop(0, 0, 0, 0) end
+      apply_recipe_hw()
+      if rdev.last_saved_path and open_shot_by_path(rdev.last_saved_path) then
+        rdev.last_saved_path = nil
+      else
+        screen = (#shot_lines > 0 and photo_has_img) and 'photo' or 'menu'
+      end
+      on_draw(); return
     end
     if ev.info then
       if (rdev.zoom or 0) > 0 then rdev.force_deck = not rdev.force_deck
@@ -1438,6 +1445,8 @@ function on_input(ev)
         elseif k == 'crop' then
           rdev.zoom = 0; rdev.loupe = false; rdev.pan_x = 0; rdev.pan_y = 0
           rdev.crop_edit = true; rdev.preview()
+        elseif k == 'size' or k == 'qual' then
+          rdev.sub_row = 3 -- Jump straight to Develop & Save row
         elseif k == 'develop' then run_raw_develop()
         elseif k == 'savek10' then rdev.save_k10()
         elseif k == 'saveraw' and rdev.src_is_ram then rdev.save_ram_dng()
