@@ -2230,7 +2230,7 @@ int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
                                            wb_mode, wb_ba, wb_gm, skip_init);
 }
 
-/* Direct Hardware B2Y Downscaler (0x40100D00..0D20) + Direct 4:2:0 Output (0x40128202=2, 0x40100E00=0x8101)
+/* Direct Hardware B2Y Downscaler (0x40100D00..0D20) + Direct 4:2:0 Output (0x40128202=0, 0x40100E00=0x8101)
  * directly from the full 3936x2624 12-bit RAW buffer into 640x480 Layer A YCbCr 4:2:0!
  * Zero CPU mini-RAW loop and zero CPU 4:2:2->4:2:0 chroma fold! */
 int k10d_prime_stage_b2y_downscaled_to_planes(const uint8_t *raw_3936x2624,
@@ -2285,7 +2285,7 @@ int k10d_prime_stage_b2y_downscaled_to_planes(const uint8_t *raw_3936x2624,
     mmio_wr16(0x40100000U, 0x0000U);
     mmio_wr16(0x40128002U, 0x0300U);
     mmio_wr16(0x40128004U, 0x0300U);
-    mmio_wr16(0x40128202U, 0x0002U); /* Direct hardware 4:2:0 output! */
+    mmio_wr16(0x40128202U, 0x0000U); /* Direct hardware 4:2:0 output (0=4:2:0, 1=4:2:2, 2=4:4:4 per stock!) */
     mmio_wr16(0x4012810cU, (uint16_t)(((in_strips & 7U) << 12) | ((last_blk & 0x3fU) << 6)));
     mmio_wr16(0x4012810eU, 0x0010U);
     mmio_wr16(0x40128110U, (uint16_t)(0x0010U + in_h));
@@ -2305,15 +2305,19 @@ int k10d_prime_stage_b2y_downscaled_to_planes(const uint8_t *raw_3936x2624,
     mmio_wr16(0x40100b00U, 0x8000U);
     mmio_wr16(0x40100e00U, 0x8101U); /* Hardware 4:2:0 vertical+horizontal chroma subsampling */
 
-    /* Program 0x40100D00..0D20 Hardware Downscaler (equal-weight anti-aliasing box FIR taps in Q9) */
+    /* Program 0x40100D00..0D20 Hardware Rational Downscaler (live Body #2 silicon verified!):
+     * 0x40100D00: bit15=enable, bits[6:4]=vdiv-1 (period N_v=1..8), bits[2:0]=hdiv-1 (N_h=1..8).
+     * 0x40100D02..0D10 (V) and 0x40100D12..0D20 (H) are M-of-N emit tables (NOT box FIR taps!):
+     * each non-zero slot emits 1 output sample per N input samples. Exact stock 0x8001331c table
+     * [0x0000, 0x0080, 0, 0, 0, 0, 0, 0] emits 1 of every N samples with unity 0x80 gain. */
+    for (uint32_t t = 0U; t < 8U; t++) {
+        mmio_wr16(0x40100d02U + t * 2U, 0x0000U);
+        mmio_wr16(0x40100d12U + t * 2U, 0x0000U);
+    }
     if (hdiv > 1U || vdiv > 1U) {
-        uint16_t vtap = (uint16_t)((512U / (uint32_t)vdiv) & 0x01feU);
-        uint16_t htap = (uint16_t)((512U / (uint32_t)hdiv) & 0x01feU);
         mmio_wr16(0x40100d00U, (uint16_t)(0x8000U | (((uint16_t)(vdiv - 1U) & 7U) << 4) | ((uint16_t)(hdiv - 1U) & 7U)));
-        for (uint32_t t = 0U; t < 8U; t++) {
-            mmio_wr16(0x40100d02U + t * 2U, (t < (uint32_t)vdiv) ? vtap : 0x0000U);
-            mmio_wr16(0x40100d12U + t * 2U, (t < (uint32_t)hdiv) ? htap : 0x0000U);
-        }
+        mmio_wr16(0x40100d04U, 0x0080U);
+        mmio_wr16(0x40100d14U, 0x0080U);
     } else {
         mmio_wr16(0x40100d00U, 0x0011U);
     }
@@ -2331,6 +2335,8 @@ int k10d_prime_stage_b2y_downscaled_to_planes(const uint8_t *raw_3936x2624,
     mmio_wr16(0x40100000U, 0x0000U);
     /* Reset downscaler & 4:2:2 defaults so subsequent full-res B2Y passes are unaffected */
     mmio_wr16(0x40100d00U, 0x0011U);
+    mmio_wr16(0x40100d04U, 0x0000U);
+    mmio_wr16(0x40100d14U, 0x0000U);
     mmio_wr16(0x40128202U, 0x0001U);
     mmio_wr16(0x40100e00U, 0x8122U);
     mmio_wr8(K10D_ICR_B2Y, sv_b2y);

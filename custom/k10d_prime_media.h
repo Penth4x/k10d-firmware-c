@@ -172,7 +172,7 @@ int  k10d_prime_imgp_c_run(uint8_t mode, uint8_t phase_d8,
                            const uint16_t da[4], const uint16_t e2[4],
                            uint16_t clip_max, uint16_t *count_out);
 
-/* Hardware B2Y downscaled preview (0x40100D00..0D20 + direct 4:2:0 0x40128202=2 / 0x40100E00=0x8101)
+/* Hardware B2Y downscaled preview (0x40100D00..0D20 + direct 4:2:0 0x40128202=0 / 0x40100E00=0x8101)
  * directly from full 3936x2624 12-bit packed RAW into planar YCbCr 4:2:0 (zero CPU loop!). */
 int  k10d_prime_stage_b2y_downscaled_to_planes(const uint8_t *raw_3936x2624,
                                                uint32_t roi_x, uint32_t roi_y,
