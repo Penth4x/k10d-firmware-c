@@ -256,7 +256,7 @@ def render_kan_how_card(progress: float, size=(1280, 1080)) -> Image.Image:
         ("PASS 1: ROTATE", "4x4 Matrix", "Mixes R-G & R+G", (76, 228, 138)),
         ("PASS 1: BEND", "4x 1D LUTs", "Curves each axis", (245, 183, 49)),
         ("PASS 2: SUM", "4x4 Matrix", "Combines curves", (192, 132, 252)),
-        ("PASS 2: OUT", "4x 1D LUTs", "Final 3D color!", (248, 113, 113)),
+        ("PASS 2: OUT", "4x 1D LUTs", "Final 3D color", (248, 113, 113)),
     ]
     bw, bh, gap = 194, 146, 36
     total_w = len(boxes) * bw + (len(boxes) - 1) * gap
@@ -291,7 +291,7 @@ def render_kan_how_card(progress: float, size=(1280, 1080)) -> Image.Image:
 
     # Bottom 1-line punchline
     d.rounded_rectangle([68, 896, 1212, 974], radius=12, fill=(20, 28, 42), outline=(76, 228, 138), width=2)
-    foot = "Trained once offline per film stock — runs in-camera as pure 2006 hardware DMA (0% CPU!)"
+    foot = "Trained once offline per film stock — runs on the camera's dual resizers as hardware DMA."
     bb_f = d.textbbox((0, 0), foot, font=F_DIAG_H2)
     d.text(((size[0] - (bb_f[2] - bb_f[0])) // 2, 922), foot, font=F_DIAG_H2, fill=(76, 228, 138))
     return canvas
@@ -352,7 +352,7 @@ def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Im
     cols = [
         ("1D LUT ONLY", "Flat sky — can't warp 3D", (242, 86, 86),
          (627, 158, 1046, 576), (0, 0, 968, 648)),
-        ("HARDWARE KAN", "Deep Fortia sky on 1D HW!", (245, 183, 49),
+        ("HARDWARE KAN", "Fortia sky on 1D LUT hardware", (245, 183, 49),
          (1151, 158, 1569, 576), (968, 0, 1936, 648)),
         ("TRUE 3D LUT", "Reference 3D film look", (76, 228, 138),
          (1674, 158, 2092, 576), (1936, 0, 2904, 648)),
@@ -374,7 +374,7 @@ def render_kan_extreme_card(progress: float, size=(1280, 1080)) -> Image.Image:
     cols = [
         ("1D LUT ONLY", "Tints whole frame — can't split", (242, 86, 86),
          (0, 0, 480, 480), (0, 0, 968, 648)),
-        ("HARDWARE KAN", "Folds green to infrared red!", (245, 183, 49),
+        ("HARDWARE KAN", "Maps foliage to infrared red", (245, 183, 49),
          (480, 0, 960, 480), (968, 0, 1936, 648)),
         ("TRUE 3D LUT", "Reference 3D film look", (76, 228, 138),
          (960, 0, 1440, 480), (1936, 0, 2904, 648)),
@@ -425,6 +425,16 @@ def render_astro_cal_card(progress: float, size=(1280, 1080)) -> Image.Image:
 def render_astro_kdc2_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Astrophoto Mode: 16x12 2D Amp-Glow Calibration + Pre-Demosaic Raw NR on unseen Body #2 ISO 12,800 dark."""
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_astro_kdc2_proof.png", progress, size)
+
+
+def render_lua_hotpatch_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Live Lua 5.4 UI & Hot-Patching proof (3 real QEMU-FRN captures on one boot)."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_lua_hotpatch_demo.png", progress, size)
+
+
+def render_roadmap_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """PentH4X Roadmap: Stock v1.31 -> v1.90 Alpha -> v1.95 Beta (Pentax-free + AF) -> v2.0 Release."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_roadmap.png", progress, size)
 
 
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
@@ -482,7 +492,7 @@ def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
             d.text((x0 + 22, by0 + 136 + li * 40), ln, font=F_DIAG_BODY, fill=(214, 228, 246))
 
     d.rounded_rectangle([76, 852, 1204, 948], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
-    foot = "100% Open-Source Custom Firmware — Running Today on Real Pentax K10D Hardware!"
+    foot = "PentH4X v1.90 Alpha — running today on real Pentax K10D hardware."
     bb = d.textbbox((0, 0), foot, font=F_DIAG_H2)
     d.text(((size[0] - (bb[2] - bb[0])) // 2, 886), foot, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
@@ -1274,7 +1284,7 @@ def main():
             shot(1.45, "Live Cropped\nPreview", "Off Crop Settings -> True Cropped Frame!", [], "MENU -> CROPPED VIEW", wait_s=0.02)
             run_lua("on_input({info=true})", wait_s=0.12)
             shot(2.2, "Pentax K10D\nPentH4X v1.90", "2006 Hardware, Reborn",
-                 ["100% Open-Source FR60 C\n+ LVGL 9 + Lua 5.4",
+                 ["Custom FR60 C + LVGL 9\n+ Lua 5.4 UI",
                   "58+ HW Film Stocks,\nSplit View & Crop Lab",
                   "Running on real silicon!"],
                  "PENTAX K10D PentH4X")
@@ -1359,9 +1369,9 @@ def main():
     # Cohesive 4-Act narrative + rich visual comparison cards (generous hold times so viewers can absorb everything!)
     act_cards = [
         ("Cold Boot Splash", None, 4.8,
-         "PENTAX K10D (2006)  ·  PentH4X v1.90",
-         "2006 Hardware, Reborn",
-         "Modern Open-Source Firmware for a 2006 Pentax K10D"),
+         "PENTAX K10D (2006)  ·  PentH4X v1.90 Alpha",
+         "Modern Firmware for a 2006 K10D",
+         "Custom Lua 5.4 + LVGL 9 UI Driving Milbeaut M-4 Hardware"),
         ("7-Card Fn Quick Compass", "Fn BUTTON", 4.8,
          "ACT II  ·  VINTAGE GLASS, ISO & FILM",
          "7-Card Fn Compass & Pickers",
@@ -1375,22 +1385,18 @@ def main():
          "Interactive Crop & XPan Framing",
          "Resize, Move & Cycle Ratios Live  ·  True Cropped Preview on Exit"),
     ]
-    # Rich custom visual comparison cards inserted at key story beats:
-    #   ("m42_card",  right before Rear-Dial F1.4..F4.0 HUD demo — Stock vs PentH4X exposure curve)
-    #   ("kan_card",  right before 3-Column Film Stock Picker — 1D LUT vs Hardware KAN vs True 3D LUT)
-    #   ("hw_card",   right before Closing Card — 5-tile What Your K10D Can Do Now)
     closing_card = (
         5.5,
-        "PENTAX K10D  ·  PentH4X v1.90",
+        "PENTAX K10D  ·  PentH4X v1.90 Alpha",
         "2006 Silicon. 2026 Camera.",
-        "100% Open-Source Custom Firmware  ·  Running Today on Real K10D Hardware",
+        "Running Today on Real K10D Hardware  ·  Clean-Room Beta & AF Next",
     )
 
     # Clear "What's NEW over stock 2006 K10D" viewer callouts for the lower bar
     new_copy = {
-        "Cold Boot Splash": ("NEW: Custom Open-Source Firmware", "Modern darkroom UI running natively on 2006 Pentax K10D silicon"),
+        "Cold Boot Splash": ("NEW: PentH4X Custom Firmware", "Modern Lua + LVGL darkroom UI running natively on 2006 K10D silicon"),
         "Shooting Status HUD": ("NEW: Modern High-Contrast HUD", "Replaces 2006 green-text LCD with live M42 lens, SR & film readout"),
-        "Live M42 Aperture Dial": ("NEW: M42 Aperture Dial + EV Fix", "Auto-corrects Pentax matte-screen metering (watch M1.8 -> M0.0!)"),
+        "Live M42 Aperture Dial": ("NEW: M42 Aperture Dial + EV Fix", "Auto-corrects Pentax matte-screen metering (M1.8 -> M0.0)"),
         "Instant Format Toggle": ("NEW: 1-Press DNG / RAW+JPEG", "Physical RAW key toggles 12-bit Adobe DNG + JPEG on the fly"),
         "7-Card Fn Quick Compass": ("NEW: 7-Card Fn Quick Compass", "Classic 4-way K10D Fn menu + 3 new corner tools (Lens, Film, Crop)"),
         "Crop & Anamorphic Desqueeze": ("NEW: In-Camera Crop & 20.1 MP Desqueeze", "XPan, 1:1, 4:5, 16:9 + full-res 20.1 MP 2.00x anamorphic export"),
@@ -1457,12 +1463,12 @@ def main():
             entries.append(("shot", last_shot_png, 1.15, "NEW: Shoot with\nHardware Film Recipe",
                             "Home HUD armed: RAW+J 10M + Velvia 50 ready to fire", [], "VELVIA 50 ARMED"))
             entries.append(("cap_anim", last_shot_png, 0, 0.24, "Live 10.2 MP\nShutter Release",
-                            "Real mechanical Pentax K10D mirror + 1/125s shutter", "SHUTTER CLICK!"))
+                            "Real mechanical Pentax K10D mirror + 1/125s shutter", "SHUTTER 1/125s"))
             entries.append(("cap_anim", last_shot_png, 1, 0.95, "Applying Film\nRecipe: Velvia 50",
                             "In-camera hardware developing 12-bit RAW with Velvia 50", "APPLYING VELVIA 50"))
             entries.append(("cap_anim", last_shot_png, 2, 0.85, "Saving 10.2 MP\nRAW + Velvia JPEG",
                             "Writing 12-bit DNG + Velvia 50 EXIF JPEG to SD Card", "WRITING SD CARD"))
-            entries.append(("shot", png_path, max(dur, 3.5), "NEW: Instant Review\n(Velvia 50 Applied!)",
+            entries.append(("shot", png_path, max(dur, 3.5), "NEW: Instant Review\n(Velvia 50 Applied)",
                             "3872x2592 full-frame hardware Velvia 50 + live histogram", bul, "3872x2592 VELVIA 50"))
             entries.append(("tech", "jpeg_q98", 10.5))
             last_shot_png = png_path
@@ -1509,8 +1515,26 @@ def main():
                 entries.append(("tech", "iso12800", 10.5))
                 entries.append(("tech", "astro_cal", 11.0))
                 entries.append(("tech", "astro_kdc2", 11.0))
-    # Grand 5-Tile Capabilities wrap-up card right before Closing Card!
+    # Live Lua 5.4 Hot-Patching overview + real full-screen QEMU-FRN Home Screen theme-switch demo!
+    entries.append(("tech", "lua_hotpatch", 10.5))
+    hp_base = "/home/memorai/k10d-writeup/sizzle"
+    hp_seq = [
+        ("hotpatch_01_default.png", 2.0, "Live Lua Hot-Patch Demo",
+         "Default PentH4X Home Screen (running live in QEMU-FRN)", "DEFAULT HUD"),
+        ("hotpatch_02_astro_red.png", 3.0, "Hot-Patch: C:\\ASTRO.LUA",
+         "cam.run_sd_script('C:\\ASTRO.LUA') — red night-vision layout", "C:\\ASTRO.LUA"),
+        ("hotpatch_03_street_daylight.png", 3.0, "Hot-Patch: C:\\STREET.LUA",
+         "cam.run_sd_script('C:\\STREET.LUA') — high-contrast daylight layout", "C:\\STREET.LUA"),
+        ("hotpatch_04_restored.png", 1.8, "Instant Restore (No Reflash)",
+         "ui.clear(); on_tick() — back to the default PentH4X Home Screen", "DEFAULT RESTORED"),
+    ]
+    for fn, hdur, hch, hsub, hpill in hp_seq:
+        hp = os.path.join(hp_base, fn)
+        if os.path.exists(hp):
+            entries.append(("shot", hp, hdur, hch, hsub, [], hpill))
+    # Capabilities wrap-up + Roadmap + Closing Card
     entries.append(("tech", "hw", 10.5))
+    entries.append(("tech", "roadmap", 11.0))
     entries.append(("card", *closing_card))
 
     def ent_dur(e):
@@ -1586,6 +1610,10 @@ def main():
                     hd_im = render_astro_cal_card(prog, (1280, 1080))
                 elif kind == "astro_kdc2":
                     hd_im = render_astro_kdc2_card(prog, (1280, 1080))
+                elif kind == "lua_hotpatch":
+                    hd_im = render_lua_hotpatch_card(prog, (1280, 1080))
+                elif kind == "roadmap":
+                    hd_im = render_roadmap_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "jpeg_q98":
