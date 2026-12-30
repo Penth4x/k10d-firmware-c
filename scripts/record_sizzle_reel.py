@@ -160,6 +160,18 @@ def _draw_card_chrome(canvas: Image.Image, eyebrow: str, title: str, progress: f
     return d
 
 
+def _render_prebuilt_slide(img_path: str, progress: float, size=(1280, 1080)) -> Image.Image:
+    """Load an exact QA-verified 1280x1080 slide card and paint the live timeline progress bar."""
+    canvas = Image.open(img_path).convert("RGB")
+    if canvas.size != size:
+        canvas = canvas.resize(size, Image.Resampling.LANCZOS)
+    w, h = canvas.size
+    d = ImageDraw.Draw(canvas)
+    d.rectangle([0, h - 6, w - 1, h - 1], fill=(28, 34, 48))
+    d.rectangle([0, h - 6, max(8, int(w * max(0.0, min(1.0, progress)))), h - 1], fill=(245, 183, 49))
+    return canvas
+
+
 def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Billboard-clean visual: Spot-On Exposure on Fast Vintage M42 Glass."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -376,186 +388,33 @@ def render_kan_extreme_card(progress: float, size=(1280, 1080)) -> Image.Image:
 
 
 def render_dct_how_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Plain-English visual explainer: What 8x8 DCT denoising is + why Pentax left it off (blocky 1-pass) & 16x shifting rescues it."""
-    canvas = Image.new("RGB", size, (10, 13, 19))
-    d = _draw_card_chrome(canvas, "DORMANT 2006 HARDWARE · LEFT OFF BY PENTAX, RESCUED BY 16x SHIFTING",
-                          "What Is Hardware 8x8 DCT Denoising?", progress)
+    """Plain-English Fast Hardware Denoising explainer (replaces old 16x Astro DCT slide)."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_fast_dct_explainer.png", progress, size)
 
-    # Top half: Clean 5-box plain-English pipeline
-    d.rounded_rectangle([68, 206, 1212, 434], radius=14, fill=(16, 22, 34), outline=(72, 92, 128), width=2)
-    top_lbl = "Like JPEG Compression in Reverse: Split Each 8x8 Tile into Real Shapes vs Random Noise:"
-    bb_t = d.textbbox((0, 0), top_lbl, font=F_DIAG_H2)
-    d.text(((size[0] - (bb_t[2] - bb_t[0])) // 2, 220), top_lbl, font=F_DIAG_H2, fill=(215, 228, 248))
 
-    boxes = [
-        ("NOISY TILE", "8x8 Pixels", "Edge + ISO grain", (96, 165, 250)),
-        ("8x8 DCT", "Split Freqs", "Shapes vs speckles", (245, 183, 49)),
-        ("THRESHOLD", "Drop Noise", "Keep strong edges", (248, 113, 113)),
-        ("SHIFT 16x", "Overlap Grid", "Erase tile seams", (192, 132, 252)),
-        ("CLEAN PHOTO", "Avg 16 Passes", "Sharp, 0% CPU!", (76, 228, 138)),
-    ]
-    bw, bh, gap = 194, 146, 36
-    total_w = len(boxes) * bw + (len(boxes) - 1) * gap
-    bx0 = (size[0] - total_w) // 2
-    by0 = 264
-    for i, (tag, main_t, sub_t, col) in enumerate(boxes):
-        x0 = bx0 + i * (bw + gap)
-        x1 = x0 + bw
-        d.rounded_rectangle([x0, by0, x1, by0 + bh], radius=12, fill=(22, 30, 46), outline=col, width=3)
-        d.rounded_rectangle([x0 + 10, by0 + 10, x1 - 10, by0 + 38], radius=6, fill=col)
-        bb1 = d.textbbox((0, 0), tag, font=F_SMALL)
-        d.text((x0 + (bw - (bb1[2] - bb1[0])) // 2, by0 + 15), tag, font=F_SMALL, fill=(10, 14, 22))
-        bb2 = d.textbbox((0, 0), main_t, font=F_DIAG_H2)
-        d.text((x0 + (bw - (bb2[2] - bb2[0])) // 2, by0 + 56), main_t, font=F_DIAG_H2, fill=(246, 250, 255))
-        bb3 = d.textbbox((0, 0), sub_t, font=F_DIAG_SMALL)
-        d.text((x0 + (bw - (bb3[2] - bb3[0])) // 2, by0 + 98), sub_t, font=F_DIAG_SMALL, fill=(176, 194, 220))
-        if i + 1 < len(boxes):
-            ay = by0 + bh // 2
-            ax0 = x1 + 4
-            ax1 = x1 + gap - 6
-            d.line([(ax0, ay), (ax1 - 6, ay)], fill=(245, 183, 49), width=4)
-            d.polygon([(ax1, ay), (ax1 - 10, ay - 7), (ax1 - 10, ay + 7)], fill=(245, 183, 49))
+def render_pedestal_chart_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """4-panel dark-theme chart explaining why shadows go purple & the 0 ms Hardware Neutral Pedestal."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_pedestal_chart.png", progress, size)
 
-    # Bottom half: 4-panel dark-theme DCT step-by-step trace
-    d.rounded_rectangle([68, 456, 1212, 874], radius=14, fill=(16, 22, 34), outline=(192, 132, 252), width=3)
-    p_path = "/home/memorai/k10d-writeup/images/fig06_dct_plain_english.png"
-    if os.path.exists(p_path):
-        pim = Image.open(p_path).convert("RGB")
-        pw, ph = 1120, 386
-        canvas.paste(pim.resize((pw, ph), Image.Resampling.LANCZOS), ((size[0] - pw) // 2, 472))
 
-    # Bottom punchline: Fair to Pentax — 1-pass looked blocky, 16x shifting rescues it!
-    d.rounded_rectangle([68, 896, 1212, 974], radius=12, fill=(20, 28, 42), outline=(76, 228, 138), width=2)
-    foot = "Pentax left this 2006 DCT engine off because 1-pass looked blocky — 16x shifting rescues it!"
-    bb_f = d.textbbox((0, 0), foot, font=F_DIAG_H2)
-    d.text(((size[0] - (bb_f[2] - bb_f[0])) // 2, 922), foot, font=F_DIAG_H2, fill=(76, 228, 138))
-    return canvas
+def render_pedestal_3col_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """3-column live Body #1 ISO 12,800 progression: Stock Zero-Clip -> +0ms HW Pedestal -> +Fast HW (<1.5s)."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_pedestal_3col.png", progress, size)
 
 
 def render_iso12800_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Giant 2-panel show-don't-tell proof: Real K10D ISO 12,800 (3 stops past stock max)."""
-    canvas = Image.new("RGB", size, (10, 13, 19))
-    d = _draw_card_chrome(canvas, "UNLOCKED ISO 50 - 12,800  ·  REAL K10D CAPTURES",
-                          "ISO 12,800 on a 2006 CCD — 3 Stops Past Stock Max", progress)
-
-    f4_p = "/home/memorai/k10d-writeup/images/fig04_why_shadows_go_purple.jpg"
-    f5_p = "/home/memorai/k10d-writeup/images/fig05_vertical_deband_proof.jpg"
-    im4 = Image.open(f4_p).convert("RGB") if os.path.exists(f4_p) else None
-    im5 = Image.open(f5_p).convert("RGB") if os.path.exists(f5_p) else None
-
-    panels = [
-        ("NAIVE ISO 12,800 PUSH", "Purple shadow fog + vertical banding", (242, 86, 86),
-         (im4, (626, 482, 1222, 878)), (im5, (844, 535, 1244, 685)),
-         "1:1 Shadows — Heavy Banding + Purple Cast"),
-        ("PENTH4X ISO 12,800 + HW DCT", "Neutral blacks + clean debanded shadows", (76, 228, 138),
-         (im5, (426, 442, 824, 792)), (im5, (1264, 535, 1648, 685)),
-         "1:1 Shadows — 2-Scale HW Deband + DCT NR"),
-    ]
-
-    pw, gap = 548, 32
-    sx = (size[0] - (2 * pw + gap)) // 2
-    cy0, cy1 = 208, 868
-    img_w, main_h, zoom_h = 516, 360, 152
-
-    for idx, (hdr, sub, col, main_src, zoom_src, zlbl) in enumerate(panels):
-        x0 = sx + idx * (pw + gap)
-        x1 = x0 + pw
-        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=3)
-
-        bb_h = d.textbbox((0, 0), hdr, font=F_TITLE)
-        d.text((x0 + (pw - (bb_h[2] - bb_h[0])) // 2, cy0 + 14), hdr, font=F_TITLE, fill=col)
-
-        ix0 = x0 + (pw - img_w) // 2
-        my0 = cy0 + 62
-        if main_src[0] is not None:
-            m_im = main_src[0].crop(main_src[1]).resize((img_w, main_h), Image.Resampling.LANCZOS)
-            canvas.paste(m_im, (ix0, my0))
-            d.rectangle([ix0 - 1, my0 - 1, ix0 + img_w, my0 + main_h], outline=col, width=2)
-
-        zy0 = my0 + main_h + 34
-        bb_z = d.textbbox((0, 0), zlbl, font=F_DIAG_SMALL)
-        d.text((x0 + (pw - (bb_z[2] - bb_z[0])) // 2, zy0 - 24), zlbl, font=F_DIAG_SMALL, fill=(192, 208, 232))
-        if zoom_src[0] is not None:
-            z_im = zoom_src[0].crop(zoom_src[1]).resize((img_w, zoom_h), Image.Resampling.LANCZOS)
-            canvas.paste(z_im, (ix0, zy0))
-            d.rectangle([ix0 - 1, zy0 - 1, ix0 + img_w, zy0 + zoom_h], outline=(76, 92, 122), width=1)
-
-        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_H2)
-        d.text((x0 + (pw - (bb_s[2] - bb_s[0])) // 2, cy1 - 38), sub, font=F_DIAG_H2, fill=(238, 244, 255))
-
-    d.rounded_rectangle([76, 894, 1204, 976], radius=12, fill=(20, 28, 42), outline=(196, 138, 255), width=2)
-    txt = "Real Pentax K10D ISO 12,800 captures — clean shadows 3 stops past stock ISO 1600"
-    bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 920), txt, font=F_DIAG_H2, fill=(214, 174, 255))
-    return canvas
+    """Giant live Body #1 ISO 12,800 split + 1:1 native pixel woodwork/blinds match: Stock vs Fast HW (<1.5s)."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_iso12800_split.png", progress, size)
 
 
 def render_dct_nr_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """4-column 7x zoom proof: Original ISO 1600 -> K10D Stock JPG -> Pentax 1-Pass DCT -> 16x Shifted HW DCT."""
-    canvas = Image.new("RGB", size, (10, 13, 19))
-    d = _draw_card_chrome(canvas, "REAL K10D ISO 1600  ·  7x PIXEL ZOOM COMPARISON",
-                          "Stock vs Pentax 1-Pass DCT vs 16x Shifted HW DCT", progress)
+    """Giant 0-px aligned ISO 1600 split + 5x fender/shadow matches: K10D Stock JPG vs PentH4X Fast HW (<1.5s)."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_iso1600_stock_vs_fast_hw.png", progress, size)
 
-    f6_p = "/home/memorai/k10d-writeup/images/fig06_primer_dct_shifts.png"
-    f8_p = "/home/memorai/k10d-writeup/images/fig08_primer_iso1600_zooms.png"
-    im6 = Image.open(f6_p).convert("RGB") if os.path.exists(f6_p) else None
-    im8 = Image.open(f8_p).convert("RGB") if os.path.exists(f8_p) else None
 
-    # 4 crisp aligned columns: Source Context/Raw | K10D Stock JPG | Pentax 1-Pass DCT | PentH4X 16x Shifted
-    cols = [
-        ("ORIGINAL (RAW)", "ISO 1600 source", (96, 165, 250),
-         (im8, (42, 255, 399, 568), Image.Resampling.LANCZOS),
-         (im8, (462, 1093, 745, 1375), Image.Resampling.NEAREST),
-         "Source Photo (Yellow = 7x)", "Raw Shadow (+2 EV, No NR)"),
-        ("K10D STOCK JPG", "Grain + color noise", (148, 163, 184),
-         (im8, (776, 277, 1058, 560), Image.Resampling.NEAREST),
-         (im8, (776, 1093, 1058, 1375), Image.Resampling.NEAREST),
-         "Stock JPG Fender (7x)", "Stock JPG Shadow (+2 EV)"),
-        ("PENTAX 1-PASS", "Blocky 8x8 seams!", (242, 86, 86),
-         (im6, (604, 703, 1040, 1138), Image.Resampling.NEAREST),
-         (im8, (1401, 1093, 1685, 1375), Image.Resampling.NEAREST),
-         "Dormant 1-Pass DCT (7x)", "Pentax ROM DCT Shadow"),
-        ("16x SHIFTED", "Clean, sharp, 0 seams", (76, 228, 138),
-         (im8, (2340, 277, 2625, 560), Image.Resampling.NEAREST),
-         (im8, (2340, 1093, 2625, 1375), Image.Resampling.NEAREST),
-         "PentH4X 16x Shifted (7x)", "16x Shifted Shadow (+2 EV)"),
-    ]
-
-    cw, gap = 276, 20
-    sx = (size[0] - (4 * cw + 3 * gap)) // 2
-    cy0, cy1 = 208, 868
-    img_w, img_h = 248, 248
-
-    for idx, (hdr, sub, col, top_src, bot_src, top_lbl, bot_lbl) in enumerate(cols):
-        x0 = sx + idx * (cw + gap)
-        x1 = x0 + cw
-        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=4 if idx == 3 else 2)
-
-        bb_h = d.textbbox((0, 0), hdr, font=F_DIAG_H2)
-        d.text((x0 + (cw - (bb_h[2] - bb_h[0])) // 2, cy0 + 16), hdr, font=F_DIAG_H2, fill=col)
-
-        ix0 = x0 + (cw - img_w) // 2
-        ty0 = cy0 + 76
-        by0 = ty0 + img_h + 36
-
-        for (src_im, box, resamp), py0, lbl in ((top_src, ty0, top_lbl), (bot_src, by0, bot_lbl)):
-            bb_l = d.textbbox((0, 0), lbl, font=F_DIAG_SMALL)
-            d.text((x0 + (cw - (bb_l[2] - bb_l[0])) // 2, py0 - 22), lbl, font=F_DIAG_SMALL, fill=(192, 208, 232))
-            if src_im is not None:
-                crop_im = src_im.crop(box).resize((img_w, img_h), resamp)
-                canvas.paste(crop_im, (ix0, py0))
-                d.rectangle([ix0 - 1, py0 - 1, ix0 + img_w, py0 + img_h],
-                            outline=col if idx == 3 or (idx == 0 and py0 == ty0) else (76, 92, 122),
-                            width=2 if idx == 3 else 1)
-
-        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_BODY)
-        d.text((x0 + (cw - (bb_s[2] - bb_s[0])) // 2, cy1 - 36), sub, font=F_DIAG_BODY, fill=(238, 244, 255))
-
-    d.rounded_rectangle([76, 894, 1204, 976], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
-    txt = "Everyday ISO: fast <1.5s HW keeps grain & kills chroma noise · Astro / deep-shadow: 16x shifted DCT"
-    bb = d.textbbox((0, 0), txt, font=F_DIAG_BODY)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 922), txt, font=F_DIAG_BODY, fill=(245, 183, 49))
-    return canvas
+def render_jpeg_q98_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Unlocked Mastering-Grade Hardware JPEG (q~98, 4:2:2, up to 15.5 MB) vs Stock q~90 with 28x error maps."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_jpeg_q98.png", progress, size)
 
 
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
@@ -570,8 +429,8 @@ def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
             "on 2006 1D-LUT hardware",
         ]),
         ("ISO 50 - 12,800", "+3 Stops Unlocked", (196, 138, 255), [
-            "ISO 50 pull & 3200-12800",
-            "with hardware DCT NR",
+            "0 ms HW Neutral Pedestal +",
+            "<1.5s shifted DCT & chroma NR",
         ]),
         ("VINTAGE GLASS", "Spot-On M42", (108, 208, 255), [
             "Accurate fast-glass metering,",
@@ -595,9 +454,9 @@ def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
             "7744x2592 widescreen JPEGs (1.33x - 2.00x)",
             "via seamless hardware JPEG row stitching",
         ]),
-        ("ON-CAMERA DARKROOM", "Hardware Film Lab", (255, 138, 118), [
-            "Haze Removal · Filmic Tone · Color Balance RGB",
-            "Film Grain · 1:1 Split Loupe · Live Crop",
+        ("ON-CAMERA DARKROOM", "Film Lab + q~98 JPEG", (255, 138, 118), [
+            "Haze · Filmic · Color Balance · Grain · 1:1 Split",
+            "Mastering q~98 4:2:2 JPEGs (up to 15.5 MB)",
         ]),
     ]
     bw, bh, bgap = 548, 244, 28
@@ -1451,12 +1310,13 @@ def main():
         if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
             used_tech.add("m42_card")
             entries.append(("tech", "m42", 10.5))
-        # Insert 3-card High-ISO / Hardware DCT sequence before Extended ISO 50-12,800 Picker:
-        # (1) How 8x8 DCT works -> (2) Pentax's blocky 1-pass vs 16x shifted -> (3) ISO 12,800 real proof!
+        # Insert 5-card High-ISO / Fast HW DCT / Neutral Pedestal sequence before Extended ISO 50-12,800 Picker:
         if ch_flat == "Unlocked Extended ISO 50 - 12,800" and "dct_card" not in used_tech:
             used_tech.add("dct_card")
-            entries.append(("tech", "dct_how", 10.5))
+            entries.append(("tech", "dct_how", 11.0))
             entries.append(("tech", "dct", 10.5))
+            entries.append(("tech", "pedestal_chart", 11.5))
+            entries.append(("tech", "pedestal", 10.5))
             entries.append(("tech", "iso12800", 10.5))
         # Insert 3-card KAN sequence before Film Picker: (1) How It Works, (2) Realistic Fortia Sky, (3) Extreme Aerochrome!
         if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
@@ -1480,6 +1340,7 @@ def main():
                             "Writing 12-bit DNG + Velvia 50 EXIF JPEG to SD Card", "WRITING SD CARD"))
             entries.append(("shot", png_path, max(dur, 3.5), "NEW: Instant Review\n(Velvia 50 Applied!)",
                             "3872x2592 full-frame hardware Velvia 50 + live histogram", bul, "3872x2592 VELVIA 50"))
+            entries.append(("tech", "jpeg_q98", 10.5))
             last_shot_png = png_path
             continue
         comparison_min_dur = {
@@ -1579,10 +1440,16 @@ def main():
                     hd_im = render_m42_metering_card(prog, (1280, 1080))
                 elif kind == "dct_how":
                     hd_im = render_dct_how_card(prog, (1280, 1080))
+                elif kind == "pedestal_chart":
+                    hd_im = render_pedestal_chart_card(prog, (1280, 1080))
+                elif kind == "pedestal":
+                    hd_im = render_pedestal_3col_card(prog, (1280, 1080))
                 elif kind == "iso12800":
                     hd_im = render_iso12800_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
+                elif kind == "jpeg_q98":
+                    hd_im = render_jpeg_q98_card(prog, (1280, 1080))
                 elif kind == "kan_how":
                     hd_im = render_kan_how_card(prog, (1280, 1080))
                 elif kind == "kan":
