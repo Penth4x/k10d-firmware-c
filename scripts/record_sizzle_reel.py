@@ -302,7 +302,7 @@ def render_kan_extreme_card(progress: float, size=(1280, 1080)) -> Image.Image:
     photo_path = "/home/memorai/k10d-writeup/images/fig12_aerochrome_daylily_triptych.png"
     photo_trip = Image.open(photo_path).convert("RGB") if os.path.exists(photo_path) else None
     cols = [
-        ("1D LUT ONLY", "Stuck green — can't fold 3D", (242, 86, 86),
+        ("1D LUT ONLY", "Tints whole frame — can't split", (242, 86, 86),
          (0, 0, 480, 480), (0, 0, 968, 648)),
         ("HARDWARE KAN", "Folds green to infrared red!", (245, 183, 49),
          (480, 0, 960, 480), (968, 0, 1936, 648)),
