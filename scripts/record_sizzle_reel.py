@@ -161,18 +161,18 @@ def _draw_card_chrome(canvas: Image.Image, eyebrow: str, title: str, progress: f
 
 
 def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """User-focused visual: Shoot Fast Vintage Glass With Spot-On Metering & Real EXIF."""
+    """Billboard-clean visual: Spot-On Exposure on Fast Vintage M42 Glass."""
     canvas = Image.new("RGB", size, (10, 13, 19))
     d = _draw_card_chrome(canvas, "FAST VINTAGE GLASS  ·  ACCURATE METERING",
                           "Spot-On Exposure on Manual M42 Lenses", progress)
 
-    # Left panel: Real camera exposure test plot
-    px0, py0, px1, py1 = 76, 224, 686, 864
+    # Left hero panel: Big, instantly readable Stock vs PentH4X exposure curve
+    px0, py0, px1, py1 = 76, 224, 796, 864
     d.rounded_rectangle([px0, py0, px1, py1], radius=14, fill=(16, 22, 33), outline=(54, 72, 102), width=2)
-    d.text((px0 + 26, py0 + 20), "Real Exposure Test (f/1.4 to f/8.0)", font=F_DIAG_H2, fill=(255, 255, 255))
-    d.text((px0 + 26, py0 + 52), "Super-Takumar 50/1.4 · Flektogon 35/2.4 · Helios-40 85/1.5", font=F_DIAG_SMALL, fill=(130, 212, 255))
+    d.text((px0 + 28, py0 + 22), "Real Camera Test  (f/1.4 to f/8.0)", font=F_DIAG_H2, fill=(255, 255, 255))
+    d.text((px0 + 28, py0 + 56), "Takumar 50/1.4  ·  Flektogon 35/2.4  ·  Helios-40 85/1.5", font=F_DIAG_SMALL, fill=(130, 212, 255))
 
-    gx0, gy0, gx1, gy1 = px0 + 78, py0 + 114, px1 - 32, py1 - 118
+    gx0, gy0, gx1, gy1 = px0 + 86, py0 + 118, px1 - 38, py1 - 110
     def ev_to_y(ev):
         return int(gy0 + ((0.5 - ev) / 2.2) * (gy1 - gy0))
 
@@ -180,7 +180,7 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
         yy = ev_to_y(ev)
         col = (95, 118, 150) if ev == 0.0 else (34, 44, 62)
         d.line([(gx0, yy), (gx1, yy)], fill=col, width=2 if ev == 0.0 else 1)
-        d.text((gx0 - 66, yy - 10), f"{ev:+.1f}EV", font=F_DIAG_SMALL,
+        d.text((gx0 - 72, yy - 10), f"{ev:+.1f}EV", font=F_DIAG_SMALL,
                fill=(220, 232, 248) if ev == 0.0 else (120, 140, 170))
 
     stops = ["f/1.4", "f/2.0", "f/2.8", "f/4.0", "f/5.6", "f/8.0"]
@@ -189,204 +189,172 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
     xs = [int(gx0 + i * (gx1 - gx0) / (len(stops) - 1)) for i in range(len(stops))]
     for x, lbl in zip(xs, stops):
         d.line([(x, gy0), (x, gy1)], fill=(26, 34, 50), width=1)
-        d.text((x - 18, gy1 + 12), lbl, font=F_DIAG_SMALL, fill=(180, 198, 224))
+        d.text((x - 18, gy1 + 14), lbl, font=F_DIAG_BODY, fill=(195, 212, 236))
 
     pts_stock = [(x, ev_to_y(v)) for x, v in zip(xs, stock_ev)]
     pts_fixed = [(x, ev_to_y(v)) for x, v in zip(xs, fixed_ev)]
-    d.line(pts_stock, fill=(242, 86, 86), width=5)
-    d.line(pts_fixed, fill=(76, 228, 138), width=5)
+    d.line(pts_stock, fill=(242, 86, 86), width=6)
+    d.line(pts_fixed, fill=(76, 228, 138), width=6)
     for x, y in pts_stock:
-        d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(242, 86, 86), outline=(255, 220, 220), width=2)
+        d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(242, 86, 86), outline=(255, 220, 220), width=2)
     for x, y in pts_fixed:
-        d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(76, 228, 138), outline=(225, 255, 236), width=2)
+        d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(76, 228, 138), outline=(225, 255, 236), width=2)
 
-    ly = py1 - 64
-    d.rectangle([px0 + 28, ly + 4, px0 + 54, ly + 12], fill=(242, 86, 86))
-    d.text((px0 + 64, ly - 2), "Stock K10D: up to 1.4 stops too dark wide open", font=F_DIAG_MONO, fill=(255, 142, 142))
-    d.rectangle([px0 + 28, ly + 32, px0 + 54, ly + 40], fill=(76, 228, 138))
-    d.text((px0 + 64, ly + 26), "PentH4X: accurate exposure at every f-stop!", font=F_DIAG_MONO, fill=(120, 244, 168))
+    # Direct on-chart callout badges (readable in 1 second!)
+    d.text((xs[0] + 16, ev_to_y(+0.34)), "PentH4X: Spot-On (0.0 EV)", font=F_DIAG_H2, fill=(96, 240, 152))
+    d.text((xs[1] + 24, ev_to_y(-1.38)), "Stock K10D: -1.4 EV Too Dark", font=F_DIAG_H2, fill=(255, 118, 118))
 
-    # Right panel: Pure user-facing capabilities
-    rx0, rx1 = 716, 1204
-    cards = [
-        ("1. WHY FAST GLASS UNDEREXPOSED", (242, 86, 86), [
-            "Bright manual lenses (f/1.4 - f/2.8) fool the",
-            "K10D's focusing screen meter when the camera",
-            "doesn't know your aperture, leaving wide-open",
-            "shots over a full stop too dark.",
-        ]),
-        ("2. DIAL APERTURE, NAIL EXPOSURE", (245, 183, 49), [
-            "Turn the Rear E-Dial to match your lens ring",
-            "(F1.4 .. F22). PentH4X automatically corrects",
-            "metering in real time as you stop down —",
-            "no guesswork or manual EV chimp needed!",
-        ]),
-        ("3. REAL EXIF & SHAKE REDUCTION", (108, 208, 255), [
-            "Saves your actual 1960s lens name, focal",
-            "length & f-stop into every DNG and JPEG.",
-            "Tunes in-body Shake Reduction automatically",
-            "for each lens in your vintage kit.",
-        ]),
+    # Right panel: 3 ultra-clean billboard pills (big headline + 1 short line each)
+    rx0, rx1 = 824, 1204
+    pills = [
+        ("AUTO METERING", (76, 228, 138), "Fixes -1.4 EV Error", "Accurate wide-open shots"),
+        ("REAR E-DIAL", (245, 183, 49), "Dial F1.4 - F22", "Live metering every click"),
+        ("EXIF + SHAKE RED.", (108, 208, 255), "Real Lens Data", "Auto SR + DNG/JPEG EXIF"),
     ]
     cy = 224
-    for hdr, col, lines in cards:
+    for tag, col, big, sub in pills:
         d.rounded_rectangle([rx0, cy, rx1, cy + 196], radius=14, fill=(16, 22, 33), outline=col, width=2)
-        d.text((rx0 + 22, cy + 18), hdr, font=F_DIAG_H2, fill=col)
-        for li, ln in enumerate(lines):
-            d.text((rx0 + 22, cy + 58 + li * 30), ln, font=F_DIAG_BODY, fill=(224, 234, 248))
+        d.rounded_rectangle([rx0 + 22, cy + 22, rx0 + 242, cy + 54], radius=6, fill=col)
+        d.text((rx0 + 32, cy + 26), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
+        d.text((rx0 + 22, cy + 78), big, font=F_TITLE, fill=(255, 255, 255))
+        d.text((rx0 + 22, cy + 134), sub, font=F_DIAG_BODY, fill=(196, 212, 236))
         cy += 222
 
-    d.rounded_rectangle([76, 892, 1204, 982], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
-    foot = "Watch M1.8 -> M0.0 on the HUD: automatic fast-glass metering tracking every click!"
+    d.rounded_rectangle([76, 892, 1204, 978], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
+    foot = "Next: Watch M1.8 -> M0.0 track live on the HUD"
     bb = d.textbbox((0, 0), foot, font=F_DIAG_H2)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 922), foot, font=F_DIAG_H2, fill=(245, 183, 49))
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 920), foot, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
 
 
 def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Clean human-readable diagram: How KANs turn 2006 1D LUT hardware into 58+ 3D film looks."""
+    """Billboard-clean diagram: 3D Film LUTs via KANs on 2006 1D-LUT Hardware."""
     canvas = Image.new("RGB", size, (10, 13, 19))
     d = _draw_card_chrome(canvas, "HARDWARE ACCELERATED FILM SIMULATION",
                           "3D Film LUTs via KANs on 2006 1D-LUT Hardware", progress)
 
     d.rounded_rectangle([76, 212, 1204, 304], radius=12, fill=(22, 26, 40), outline=(146, 104, 240), width=2)
-    d.text((104, 228), "THE CHALLENGE:", font=F_DIAG_MONO, fill=(245, 183, 49))
-    d.text((296, 228), "A 2006 DSLR has NO 3D LUT hardware — only fast 1D curves + a 4x4 color matrix.", font=F_DIAG_MONO, fill=(255, 255, 255))
-    d.text((104, 262), "THE KAN TRICK:", font=F_DIAG_MONO, fill=(96, 232, 146))
-    d.text((296, 262), "We compile 3D film LUTs into Kolmogorov-Arnold Networks that run on those 1D LUTs!", font=F_DIAG_MONO, fill=(140, 236, 255))
+    d.text((108, 226), "LIMIT:", font=F_DIAG_H2, fill=(245, 183, 49))
+    d.text((228, 228), "No 3D LUT hardware in 2006 — only 1D LUTs + a 4x4 matrix.", font=F_DIAG_BODY, fill=(255, 255, 255))
+    d.text((108, 262), "TRICK:", font=F_DIAG_H2, fill=(96, 232, 146))
+    d.text((228, 264), "Compile 3D film LUTs into KANs that run on those 1D LUTs!", font=F_DIAG_BODY, fill=(140, 236, 255))
 
     boxes = [
-        ("STEP 1", "12-Bit RAW + Tone", (108, 208, 255), [
-            "Hardware Bayer",
-            "demosaic + Filmic",
-            "highlight rolloff",
-            "& color vibrance",
+        ("STEP 1", "12-Bit RAW", (108, 208, 255), [
+            "HW Demosaic",
+            "+ Filmic Tone",
         ]),
-        ("STEP 2", "1D-LUT KAN Layer", (245, 183, 49), [
-            "Maps 3D color math",
-            "onto the chip's",
-            "built-in 1D LUTs",
-            "+ 4x4 color matrix",
+        ("STEP 2", "1D-LUT KAN", (245, 183, 49), [
+            "3D Color Math",
+            "on 1D LUTs",
         ]),
-        ("STEP 3", "Parallel Hardware", (196, 138, 255), [
-            "Chains 8 passes",
-            "across both image",
-            "engines at once —",
-            "zero CPU loops!",
+        ("STEP 3", "Dual Engine", (196, 138, 255), [
+            "8 HW Passes",
+            "Zero CPU Loop",
         ]),
-        ("RESULT", "58+ Film Looks", (76, 228, 138), [
-            "Velvia, Portra,",
-            "Ektar, Tri-X & more",
-            "Live 640x480 split",
-            "& full 10MP JPEG!",
+        ("RESULT", "58+ Looks", (76, 228, 138), [
+            "Velvia · Portra",
+            "Tri-X · Live!",
         ]),
     ]
-    bw, bh, gap = 252, 276, 40
+    bw, bh, gap = 252, 250, 40
     sx = (size[0] - (4 * bw + 3 * gap)) // 2
-    by0 = 344
+    by0 = 354
     for idx, (tag, title, col, lines) in enumerate(boxes):
         x0 = sx + idx * (bw + gap)
         x1 = x0 + bw
         d.rounded_rectangle([x0, by0, x1, by0 + bh], radius=14, fill=(16, 22, 34), outline=col, width=3)
-        d.rounded_rectangle([x0 + 14, by0 + 14, x0 + 112, by0 + 42], radius=6, fill=col)
-        d.text((x0 + 24, by0 + 18), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
-        d.text((x0 + 16, by0 + 56), title, font=F_DIAG_H2, fill=(255, 255, 255))
-        d.line([(x0 + 16, by0 + 92), (x1 - 16, by0 + 92)], fill=(48, 62, 88), width=1)
+        d.rounded_rectangle([x0 + 18, by0 + 18, x0 + 120, by0 + 48], radius=6, fill=col)
+        d.text((x0 + 28, by0 + 22), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
+        d.text((x0 + 18, by0 + 68), title, font=F_TITLE, fill=(255, 255, 255))
+        d.line([(x0 + 18, by0 + 116), (x1 - 18, by0 + 116)], fill=(48, 62, 88), width=1)
         for li, ln in enumerate(lines):
-            d.text((x0 + 16, by0 + 108 + li * 36), ln, font=F_DIAG_BODY, fill=(216, 228, 246))
+            d.text((x0 + 18, by0 + 136 + li * 42), ln, font=F_DIAG_H2, fill=(216, 228, 246))
         if idx < 3:
             ax0, ax1, ay = x1 + 6, x1 + gap - 6, by0 + bh // 2
             d.line([(ax0, ay), (ax1 - 8, ay)], fill=(245, 183, 49), width=4)
             d.polygon([(ax1, ay), (ax1 - 12, ay - 9), (ax1 - 12, ay + 9)], fill=(245, 183, 49))
 
     metrics = [
-        ("58+ FILM STOCKS", "Built Right In-Camera", "Color Neg · Slide · B&W + custom SD looks", (76, 228, 138)),
-        ("REAL-TIME SPLIT", "Instant Before | After", "Full 640x480 preview — zero pixelation", (245, 183, 49)),
-        ("HARDWARE FAST", "Zero CPU Bottleneck", "Uses 2006 imaging silicon for 2026 color", (108, 208, 255)),
+        ("58+ STOCKS", "Built In-Camera", "Color · Slide · B&W + SD", (76, 228, 138)),
+        ("LIVE SPLIT", "Full 640x480", "Instant Before | After", (245, 183, 49)),
+        ("ALL HARDWARE", "Zero CPU Drag", "2006 silicon, 2026 color", (108, 208, 255)),
     ]
     mw, mgap = 356, 28
     mx = (size[0] - (3 * mw + 2 * mgap)) // 2
-    my0 = 668
+    my0 = 656
     for idx, (big, sub, foot, col) in enumerate(metrics):
         x0 = mx + idx * (mw + mgap)
         d.rounded_rectangle([x0, my0, x0 + mw, my0 + 168], radius=14, fill=(16, 22, 34), outline=col, width=2)
-        d.text((x0 + 20, my0 + 20), big, font=F_TITLE, fill=col)
-        d.text((x0 + 20, my0 + 72), sub, font=F_DIAG_H2, fill=(255, 255, 255))
-        d.text((x0 + 20, my0 + 112), foot, font=F_DIAG_SMALL, fill=(176, 194, 220))
+        d.text((x0 + 22, my0 + 20), big, font=F_TITLE, fill=col)
+        d.text((x0 + 22, my0 + 74), sub, font=F_DIAG_H2, fill=(255, 255, 255))
+        d.text((x0 + 22, my0 + 116), foot, font=F_DIAG_BODY, fill=(182, 200, 226))
 
-    d.rounded_rectangle([76, 876, 1204, 968], radius=12, fill=(20, 28, 42), outline=(108, 208, 255), width=2)
-    txt = "Shoot straight out of camera in Velvia, Portra, or Tri-X — or re-develop any RAW later!"
+    d.rounded_rectangle([76, 872, 1204, 962], radius=12, fill=(20, 28, 42), outline=(108, 208, 255), width=2)
+    txt = "Shoot straight out of camera — or re-develop any RAW later!"
     bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 908), txt, font=F_DIAG_H2, fill=(140, 226, 255))
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 902), txt, font=F_DIAG_H2, fill=(140, 226, 255))
     return canvas
 
 
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """User-focused 5-tile reveal: What Your 2006 K10D Can Do Now (powered by hardware acceleration)."""
+    """Billboard-clean 5-tile reveal: What Your Pentax K10D Can Do Now."""
     canvas = Image.new("RGB", size, (10, 13, 19))
     d = _draw_card_chrome(canvas, "2006 CAMERA  ·  2026 CAPABILITIES",
                           "What Your Pentax K10D Can Do Now", progress)
 
     top_tiles = [
-        ("HARDWARE KANs", "58+ 3D Film Simulations", (245, 183, 49), [
-            "Shoot & develop Velvia,",
-            "Portra, Ektar & Tri-X",
-            "using KANs on the chip's",
-            "built-in 1D LUT hardware.",
+        ("HARDWARE KANs", "58+ Film Looks", (245, 183, 49), [
+            "3D Velvia, Portra & Tri-X",
+            "on 2006 1D-LUT hardware",
         ]),
-        ("ISO 50 - 12,800", "3 Stops Past Stock Max", (196, 138, 255), [
-            "Unlocked ISO 50 pull &",
-            "ISO 3200 / 6400 / 12800",
-            "with hardware DCT NR that",
-            "kills purple shadow noise.",
+        ("ISO 50 - 12,800", "+3 Stops Unlocked", (196, 138, 255), [
+            "ISO 50 pull & 3200-12800",
+            "with hardware DCT NR",
         ]),
-        ("VINTAGE GLASS", "Accurate M42 Metering", (108, 208, 255), [
-            "Dial manual apertures on",
-            "the rear wheel for spot-on",
-            "wide-open metering, Shake",
-            "Reduction & real EXIF.",
+        ("VINTAGE GLASS", "Spot-On M42", (108, 208, 255), [
+            "Accurate fast-glass metering,",
+            "auto Shake Reduction & EXIF",
         ]),
     ]
-    tw, th, tgap = 356, 300, 28
+    tw, th, tgap = 356, 272, 28
     tx = (size[0] - (3 * tw + 2 * tgap)) // 2
-    ty0 = 224
+    ty0 = 236
     for idx, (tag, title, col, lines) in enumerate(top_tiles):
         x0 = tx + idx * (tw + tgap)
         d.rounded_rectangle([x0, ty0, x0 + tw, ty0 + th], radius=14, fill=(16, 22, 34), outline=col, width=2)
-        d.rounded_rectangle([x0 + 18, ty0 + 18, x0 + 228, ty0 + 48], radius=6, fill=col)
-        d.text((x0 + 28, ty0 + 22), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
-        d.text((x0 + 18, ty0 + 66), title, font=F_DIAG_H2, fill=(255, 255, 255))
+        d.rounded_rectangle([x0 + 20, ty0 + 20, x0 + 236, ty0 + 52], radius=6, fill=col)
+        d.text((x0 + 30, ty0 + 24), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
+        d.text((x0 + 20, ty0 + 78), title, font=F_TITLE, fill=(255, 255, 255))
         for li, ln in enumerate(lines):
-            d.text((x0 + 18, ty0 + 114 + li * 38), ln, font=F_DIAG_BODY, fill=(214, 228, 246))
+            d.text((x0 + 20, ty0 + 144 + li * 42), ln, font=F_DIAG_BODY, fill=(214, 228, 246))
 
     bot_tiles = [
-        ("20.1 MP ANAMORPHIC", "Full-Res In-Camera Desqueeze (7744x2592)", (76, 228, 138), [
-            "Mount 1.33x to 2.00x anamorphic adapters and export",
-            "seamless, full-resolution widescreen JPEGs straight",
-            "to your SD card using hardware JPEG row stitching.",
+        ("20.1 MP ANAMORPHIC", "Full-Res Desqueeze", (76, 228, 138), [
+            "7744x2592 widescreen JPEGs (1.33x - 2.00x)",
+            "via seamless hardware JPEG row stitching",
         ]),
-        ("ON-CAMERA DARKROOM", "Darktable-Style Hardware Film Lab", (255, 138, 118), [
-            "Edit 12-bit RAWs right on the camera: Haze Removal,",
-            "hardware Filmic Tone, Color Balance RGB, Film Grain,",
-            "Vignette, 1:1 Split Compare & Live Cropped Preview.",
+        ("ON-CAMERA DARKROOM", "Hardware Film Lab", (255, 138, 118), [
+            "Haze Removal · Filmic Tone · Color Balance RGB",
+            "Film Grain · 1:1 Split Loupe · Live Crop",
         ]),
     ]
-    bw, bh, bgap = 548, 260, 28
+    bw, bh, bgap = 548, 244, 28
     bx = (size[0] - (2 * bw + bgap)) // 2
-    by0 = 560
+    by0 = 548
     for idx, (tag, title, col, lines) in enumerate(bot_tiles):
         x0 = bx + idx * (bw + bgap)
         d.rounded_rectangle([x0, by0, x0 + bw, by0 + bh], radius=14, fill=(16, 22, 34), outline=col, width=2)
-        d.rounded_rectangle([x0 + 20, by0 + 18, x0 + 258, by0 + 48], radius=6, fill=col)
-        d.text((x0 + 30, by0 + 22), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
-        d.text((x0 + 20, by0 + 66), title, font=F_DIAG_H2, fill=(255, 255, 255))
+        d.rounded_rectangle([x0 + 22, by0 + 20, x0 + 266, by0 + 52], radius=6, fill=col)
+        d.text((x0 + 32, by0 + 24), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
+        d.text((x0 + 22, by0 + 74), title, font=F_TITLE, fill=(255, 255, 255))
         for li, ln in enumerate(lines):
-            d.text((x0 + 20, by0 + 114 + li * 38), ln, font=F_DIAG_BODY, fill=(214, 228, 246))
+            d.text((x0 + 22, by0 + 136 + li * 40), ln, font=F_DIAG_BODY, fill=(214, 228, 246))
 
-    d.rounded_rectangle([76, 864, 1204, 962], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
+    d.rounded_rectangle([76, 852, 1204, 948], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
     foot = "100% Open-Source Custom Firmware — Running Today on Real Pentax K10D Hardware!"
     bb = d.textbbox((0, 0), foot, font=F_DIAG_H2)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 898), foot, font=F_DIAG_H2, fill=(245, 183, 49))
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 886), foot, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
 
 
