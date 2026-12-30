@@ -122,9 +122,280 @@ F_SMALL = load_font(16, True)
 F_CARD_EYE = load_font(26, True)
 F_CARD_TITLE = load_font(62, True)
 F_CARD_SUB = load_font(28, False)
+F_DIAG_TITLE = load_font(44, True)
+F_DIAG_H2 = load_font(24, True)
+F_DIAG_BODY = load_font(20, False)
+F_DIAG_MONO = load_font(18, True)
+F_DIAG_SMALL = load_font(16, False)
 F_LCD_TITLE = load_font(20, True)
 F_LCD_BODY = load_font(16, True)
 F_LCD_SMALL = load_font(14, False)
+
+
+def _draw_card_chrome(canvas: Image.Image, eyebrow: str, title: str, progress: float) -> ImageDraw.ImageDraw:
+    w, h = canvas.size
+    d = ImageDraw.Draw(canvas)
+    # Corner optical brackets
+    m, blen = 44, 34
+    col_b = (245, 183, 49)
+    for (x0, y0, x1, y1) in [
+        (m, m, m + blen, m + 4), (m, m, m + 4, m + blen),
+        (w - m - blen, m, w - m, m + 4), (w - m - 4, m, w - m, m + blen),
+        (m, h - m - 4, m + blen, h - m), (m, h - m - blen, m + 4, h - m),
+        (w - m - blen, h - m - 4, w - m, h - m), (w - m - 4, h - m - blen, w - m, h - m),
+    ]:
+        d.rectangle([x0, y0, x1, y1], fill=col_b)
+
+    def centered(text, y, font, fill):
+        bb = d.textbbox((0, 0), text, font=font)
+        d.text(((w - (bb[2] - bb[0])) // 2, y), text, font=font, fill=fill)
+
+    centered(eyebrow, 72, F_CARD_EYE, (245, 183, 49))
+    centered(title, 114, F_DIAG_TITLE, (255, 255, 255))
+    d.rectangle([w // 2 - 140, 178, w // 2 + 140, 181], fill=(70, 92, 126))
+
+    # Bottom progress bar
+    d.rectangle([0, h - 6, w - 1, h - 1], fill=(28, 34, 48))
+    d.rectangle([0, h - 6, max(8, int(w * max(0.0, min(1.0, progress)))), h - 1], fill=col_b)
+    return d
+
+
+def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Visual explainer of Body #2 measured Fast M42 Matte-Screen Exposure Fix (1.39 -> 0.27 EV RMSE)."""
+    canvas = Image.new("RGB", size, (10, 13, 19))
+    d = _draw_card_chrome(canvas, "HARDWARE FIX  ·  FAST VINTAGE GLASS METERING",
+                          "Fixing K10D Fast M42 Exposure Error", progress)
+
+    # Left panel: Real Body #2 measured curve plot
+    px0, py0, px1, py1 = 76, 224, 686, 864
+    d.rounded_rectangle([px0, py0, px1, py1], radius=14, fill=(16, 22, 33), outline=(54, 72, 102), width=2)
+    d.text((px0 + 26, py0 + 20), "Measured on Physical Body #2 Silicon", font=F_DIAG_H2, fill=(255, 255, 255))
+    d.text((px0 + 26, py0 + 52), "Super-Takumar 50/1.4 · Flektogon 35/2.4 · Helios-40 85/1.5", font=F_DIAG_SMALL, fill=(130, 212, 255))
+
+    gx0, gy0, gx1, gy1 = px0 + 78, py0 + 114, px1 - 32, py1 - 118
+    # Grid lines (+0.5, 0.0, -0.5, -1.0, -1.5 EV)
+    def ev_to_y(ev):
+        return int(gy0 + ((0.5 - ev) / 2.2) * (gy1 - gy0))
+
+    for ev in (0.5, 0.0, -0.5, -1.0, -1.5):
+        yy = ev_to_y(ev)
+        col = (95, 118, 150) if ev == 0.0 else (34, 44, 62)
+        d.line([(gx0, yy), (gx1, yy)], fill=col, width=2 if ev == 0.0 else 1)
+        d.text((gx0 - 66, yy - 10), f"{ev:+.1f}EV", font=F_DIAG_SMALL,
+               fill=(220, 232, 248) if ev == 0.0 else (120, 140, 170))
+
+    stops = ["f/1.4", "f/2.0", "f/2.8", "f/4.0", "f/5.6", "f/8.0"]
+    stock_ev = [-1.42, -1.30, -1.08, -0.55, -0.18, 0.00]
+    fixed_ev = [-0.14, +0.08, +0.12, -0.04, -0.02, 0.00]
+    xs = [int(gx0 + i * (gx1 - gx0) / (len(stops) - 1)) for i in range(len(stops))]
+    for x, lbl in zip(xs, stops):
+        d.line([(x, gy0), (x, gy1)], fill=(26, 34, 50), width=1)
+        d.text((x - 18, gy1 + 12), lbl, font=F_DIAG_SMALL, fill=(180, 198, 224))
+
+    # Plot curves
+    pts_stock = [(x, ev_to_y(v)) for x, v in zip(xs, stock_ev)]
+    pts_fixed = [(x, ev_to_y(v)) for x, v in zip(xs, fixed_ev)]
+    d.line(pts_stock, fill=(242, 86, 86), width=5)
+    d.line(pts_fixed, fill=(76, 228, 138), width=5)
+    for x, y in pts_stock:
+        d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(242, 86, 86), outline=(255, 220, 220), width=2)
+    for x, y in pts_fixed:
+        d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(76, 228, 138), outline=(225, 255, 236), width=2)
+
+    # Legend inside chart footer
+    ly = py1 - 64
+    d.rectangle([px0 + 28, ly + 4, px0 + 54, ly + 12], fill=(242, 86, 86))
+    d.text((px0 + 64, ly - 2), "Stock K10D: 1.39 EV RMSE (-1.4 EV dark!)", font=F_DIAG_MONO, fill=(255, 142, 142))
+    d.rectangle([px0 + 28, ly + 32, px0 + 54, ly + 40], fill=(76, 228, 138))
+    d.text((px0 + 64, ly + 26), "PentH4X Fix: 0.27 EV RMSE (5.2x better!)", font=F_DIAG_MONO, fill=(120, 244, 168))
+
+    # Right panel: 3 clean explanation cards
+    rx0, rx1 = 716, 1204
+    cards = [
+        ("1. WHY STOCK K10D MISSES", (242, 86, 86), [
+            "Pentax's Natural-Bright-Matte II screen",
+            "needs brightness comp wide open (f/1.4-2.8).",
+            "Unchipped M42 lenses force that comp to 0,",
+            "underexposing every shot by ~1.4 EV.",
+        ]),
+        ("2. LIVE SETTING 0x68 INJECTION", (245, 183, 49), [
+            "Repurposed the dead Rear E-Dial in MF mode",
+            "to dial your lens aperture (F1.4 .. F22).",
+            "Injects live 1/8-EV comp via setting 0x68",
+            "straight into Companion AE — zero reflash!",
+        ]),
+        ("3. REAL EXIF + SHAKE REDUCTION", (108, 208, 255), [
+            "Logs actual vintage lens name, focal length",
+            "& aperture into DNG/JPEG EXIF 2.21.",
+            "Arms body Shake Reduction automatically",
+            "for your chosen 1960s M42 glass.",
+        ]),
+    ]
+    cy = 224
+    for hdr, col, lines in cards:
+        d.rounded_rectangle([rx0, cy, rx1, cy + 196], radius=14, fill=(16, 22, 33), outline=col, width=2)
+        d.text((rx0 + 22, cy + 18), hdr, font=F_DIAG_H2, fill=col)
+        for li, ln in enumerate(lines):
+            d.text((rx0 + 22, cy + 58 + li * 30), ln, font=F_DIAG_BODY, fill=(224, 234, 248))
+        cy += 222
+
+    # Bottom summary banner
+    d.rounded_rectangle([76, 892, 1204, 982], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
+    bb = d.textbbox((0, 0), "Watch M1.8 -> M0.0 on the HUD: live matte-screen exposure comp tracking every click!", font=F_DIAG_H2)
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 922),
+           "Watch M1.8 -> M0.0 on the HUD: live matte-screen exposure comp tracking every click!",
+           font=F_DIAG_H2, fill=(245, 183, 49))
+    return canvas
+
+
+def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Visual architecture diagram: Running 3D Film LUTs on 2006 1D-LUT Hardware via Dual-RESCON KANs!"""
+    canvas = Image.new("RGB", size, (10, 13, 19))
+    d = _draw_card_chrome(canvas, "HARDWARE TRICK  ·  KOLMOGOROV-ARNOLD NETWORKS (KANs)",
+                          "3D Film LUTs on 2006 1D-LUT Silicon", progress)
+
+    # Top contrast banner
+    d.rounded_rectangle([76, 212, 1204, 304], radius=12, fill=(22, 26, 40), outline=(146, 104, 240), width=2)
+    d.text((104, 228), "THE 2006 SILICON CONSTRAINT:", font=F_DIAG_MONO, fill=(245, 183, 49))
+    d.text((422, 228), "Milbeaut M-4 has ZERO 3D LUT hardware — only 1D LUTs + a 4x4 matrix!", font=F_DIAG_MONO, fill=(255, 255, 255))
+    d.text((104, 262), "THE BREAKTHROUGH:", font=F_DIAG_MONO, fill=(96, 232, 146))
+    d.text((314, 262), "Each RESCON pass IS a Kolmogorov-Arnold layer:  y = LUT_1D( M_4x4 * x )  in pure DMA!", font=F_DIAG_MONO, fill=(140, 236, 255))
+
+    # 4-stage horizontal pipeline diagram
+    boxes = [
+        ("STAGE 1", "B2Y Develop", (108, 208, 255), [
+            "0x40100000 HW",
+            "12-bit RAW -> YCbCr",
+            "3x3 CCM + 12-Sector",
+            "MCAS + B000 Filmic",
+        ]),
+        ("STAGE 2", "Dual-RESCON KAN", (245, 183, 49), [
+            "0x4002 || 0x400F",
+            "4x 256B 1D LUTs",
+            "+ 4x4 Q8 Matrix",
+            "Ch3 = Learned Bias",
+        ]),
+        ("STAGE 3", "8-Pass Residual", (196, 138, 255), [
+            "Width-16 Hardware",
+            "Residual-Boosted",
+            "RC0 & RC1 Parallel",
+            "0 ms CPU Loops!",
+        ]),
+        ("RESULT", "58+ Film Stocks", (76, 228, 138), [
+            "Full 3D LUT Color",
+            "2.0-4.3 / 255 RMSE",
+            "640x480 Live Split",
+            "& 10.2 MP Export!",
+        ]),
+    ]
+    bw, bh, gap = 252, 276, 40
+    sx = (size[0] - (4 * bw + 3 * gap)) // 2
+    by0 = 344
+    for idx, (tag, title, col, lines) in enumerate(boxes):
+        x0 = sx + idx * (bw + gap)
+        x1 = x0 + bw
+        d.rounded_rectangle([x0, by0, x1, by0 + bh], radius=14, fill=(16, 22, 34), outline=col, width=3)
+        d.rounded_rectangle([x0 + 14, by0 + 14, x0 + 112, by0 + 42], radius=6, fill=col)
+        d.text((x0 + 24, by0 + 18), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
+        d.text((x0 + 16, by0 + 56), title, font=F_DIAG_H2, fill=(255, 255, 255))
+        d.line([(x0 + 16, by0 + 92), (x1 - 16, by0 + 92)], fill=(48, 62, 88), width=1)
+        for li, ln in enumerate(lines):
+            d.text((x0 + 16, by0 + 108 + li * 36), ln, font=F_DIAG_BODY, fill=(216, 228, 246))
+        if idx < 3:
+            ax0, ax1, ay = x1 + 6, x1 + gap - 6, by0 + bh // 2
+            d.line([(ax0, ay), (ax1 - 8, ay)], fill=(245, 183, 49), width=4)
+            d.polygon([(ax1, ay), (ax1 - 12, ay - 9), (ax1 - 12, ay + 9)], fill=(245, 183, 49))
+
+    # Bottom 3 metric pills
+    metrics = [
+        ("2.0 - 4.3 / 255", "3D LUT Emulation RMSE", "vs. 4.7 - 18.7 stock matrix (up to 4x tighter)", (76, 228, 138)),
+        ("58+ IN NOR ROM", "Zero SD Lookup Lag", "Velvia 50 · Portra 400 · Ektar · Tri-X · Provia", (245, 183, 49)),
+        ("640x480 FULL RES", "Zero-Copy Dual-RESCON", "HW 4:4:4 preview + 10.2 MP export", (108, 208, 255)),
+    ]
+    mw, mgap = 356, 28
+    mx = (size[0] - (3 * mw + 2 * mgap)) // 2
+    my0 = 668
+    for idx, (big, sub, foot, col) in enumerate(metrics):
+        x0 = mx + idx * (mw + mgap)
+        d.rounded_rectangle([x0, my0, x0 + mw, my0 + 168], radius=14, fill=(16, 22, 34), outline=col, width=2)
+        d.text((x0 + 20, my0 + 20), big, font=F_TITLE, fill=col)
+        d.text((x0 + 20, my0 + 72), sub, font=F_DIAG_H2, fill=(255, 255, 255))
+        d.text((x0 + 20, my0 + 112), foot, font=F_DIAG_SMALL, fill=(176, 194, 220))
+
+    d.rounded_rectangle([76, 876, 1204, 968], radius=12, fill=(20, 28, 42), outline=(108, 208, 255), width=2)
+    txt = "Every color film look you are about to see runs on 2006 1D-LUT hardware — ZERO CPU LUT loops!"
+    bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 908), txt, font=F_DIAG_H2, fill=(140, 226, 255))
+    return canvas
+
+
+def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """5-tile visual summary of every Milbeaut M-4 hardware acceleration trick unlocked on K10D."""
+    canvas = Image.new("RGB", size, (10, 13, 19))
+    d = _draw_card_chrome(canvas, "UNDER THE HOOD  ·  2006 MILBEAUT M-4 SILICON",
+                          "Five Hardware-Accelerated Tricks Unlocked", progress)
+
+    top_tiles = [
+        ("0x4002 / 0x400F", "Dual-RESCON KANs", (245, 183, 49), [
+            "3D film LUTs compiled onto",
+            "4x 256B 1D LUTs + 4x4 matrix",
+            "8 parallel DMA passes",
+            "58+ stocks @ 0 ms CPU",
+        ]),
+        ("0x4010B000 + MCAS", "Hardware Filmic & Vibrance", (108, 208, 255), [
+            "Ratio-preserving linear RGB",
+            "highlight rolloff before gamma",
+            "12-sector hue-selective MCAS",
+            "0 ms inside B2Y demosaic",
+        ]),
+        ("0x400A 8x8 DCT", "Unlocked ISO 50 - 12,800", (196, 138, 255), [
+            "0 ms HW Neutral OB Pedestal",
+            "+ 0x400A Mode 0/4 2D-DCT NR",
+            "9.6x less shadow color cast",
+            "(38.4 -> 4.0/255 in 1.66s!)",
+        ]),
+    ]
+    tw, th, tgap = 356, 300, 28
+    tx = (size[0] - (3 * tw + 2 * tgap)) // 2
+    ty0 = 224
+    for idx, (reg, title, col, lines) in enumerate(top_tiles):
+        x0 = tx + idx * (tw + tgap)
+        d.rounded_rectangle([x0, ty0, x0 + tw, ty0 + th], radius=14, fill=(16, 22, 34), outline=col, width=2)
+        d.rounded_rectangle([x0 + 18, ty0 + 18, x0 + 236, ty0 + 48], radius=6, fill=col)
+        d.text((x0 + 28, ty0 + 22), reg, font=F_DIAG_MONO, fill=(12, 15, 22))
+        d.text((x0 + 18, ty0 + 66), title, font=F_DIAG_H2, fill=(255, 255, 255))
+        for li, ln in enumerate(lines):
+            d.text((x0 + 18, ty0 + 114 + li * 38), ln, font=F_DIAG_BODY, fill=(214, 228, 246))
+
+    bot_tiles = [
+        ("0x40030005 DRI", "20.1 MP Anamorphic Desqueeze (7744x2592)", (76, 228, 138), [
+            "Splits 3872x2592 into Left/Right Catmull-Rom halves,",
+            "encodes both via HW JPEG DRI, and interleaves 324 MCU",
+            "rows straight to SD (0.001 LSB invisible seam on silicon!).",
+        ]),
+        ("0x000003xx I-CACHE", "126 MHz SDRAM Execution + Companion 0x68", (255, 138, 118), [
+            "Unlocked Milbeaut SDRAM I-cache for native-speed C,",
+            "LVGL 9 & Lua 5.4 — plus live 1/8-EV fast-glass M42",
+            "metering comp (5.2x RMSE fix, no Companion flash).",
+        ]),
+    ]
+    bw, bh, bgap = 548, 260, 28
+    bx = (size[0] - (2 * bw + bgap)) // 2
+    by0 = 560
+    for idx, (reg, title, col, lines) in enumerate(bot_tiles):
+        x0 = bx + idx * (bw + bgap)
+        d.rounded_rectangle([x0, by0, x0 + bw, by0 + bh], radius=14, fill=(16, 22, 34), outline=col, width=2)
+        d.rounded_rectangle([x0 + 20, by0 + 18, x0 + 252, by0 + 48], radius=6, fill=col)
+        d.text((x0 + 30, by0 + 22), reg, font=F_DIAG_MONO, fill=(12, 15, 22))
+        d.text((x0 + 20, by0 + 66), title, font=F_DIAG_H2, fill=(255, 255, 255))
+        for li, ln in enumerate(lines):
+            d.text((x0 + 20, by0 + 114 + li * 38), ln, font=F_DIAG_BODY, fill=(214, 228, 246))
+
+    d.rounded_rectangle([76, 864, 1204, 962], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
+    foot = "All 5 hardware pipelines verified live on physical Pentax K10D silicon (Body #1 & Body #2)!"
+    bb = d.textbbox((0, 0), foot, font=F_DIAG_H2)
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 898), foot, font=F_DIAG_H2, fill=(245, 183, 49))
+    return canvas
 
 
 def synthesize_slr_shutter_wav(wav_path: str, total_dur_s: float, trigger_time_s: float,
@@ -568,6 +839,22 @@ def main():
             step_many("on_input({up=true})", 3, 0.18, "M42 Vintage\nLens Picker", "Browse Vintage Glass", "D-PAD  UP", hold_last=0.30)
             run_lua("on_input({menu=true})", wait_s=0.06)  # back to Fn
 
+            # --- SCENE 5b: Unlocked Extended ISO 50 - 12,800 Picker (Fn -> RIGHT -> OK) ---
+            run_lua("on_input({right=true})", wait_s=0.06)
+            shot(0.32, "7-Card Fn\nQuick Compass", "Navigate to RIGHT: ISO Speed", [], "RIGHT -> ISO Speed", wait_s=0.02)
+            run_lua("on_input({ok=true})", wait_s=0.08)
+            shot(0.70, "Unlocked Extended\nISO 50 - 12,800", "5x2 ISO Grid + Auto Range up to 100-6400", [], "OK -> EXT ISO PICKER", wait_s=0.02)
+            run_lua("on_input({down=true}); on_input({down=true}); on_input({down=true})", wait_s=0.06)
+            shot(0.75, "Unlocked Extended\nISO 50 - 12,800", "Auto ISO Expanded to 100-6400", [], "AUTO ISO: 100-6400", wait_s=0.02)
+            run_lua("on_input({right=true})", wait_s=0.06)
+            shot(0.75, "Unlocked Extended\nISO 50 - 12,800", "Unlocked ISO 50 Pull (-1 EV Daylight)", [], "EXT ISO 50", wait_s=0.02)
+            run_lua("for i=1,5 do on_input({right=true}) end", wait_s=0.06)
+            shot(0.45, "Unlocked Extended\nISO 50 - 12,800", "Stock 2006 K10D Ceiling (ISO 1600)", [], "STOCK MAX: 1600", wait_s=0.02)
+            for pill, d in [("EXT ISO 3200 + HW NR", 0.70), ("EXT ISO 6400 + HW NR", 0.75), ("EXT ISO 12800 + HW NR", 1.15)]:
+                run_lua("on_input({right=true})", wait_s=0.06)
+                shot(d, "Unlocked Extended\nISO 50 - 12,800", "0 ms OB Pedestal + 0x400A 8x8 HW DCT NR", [], pill, wait_s=0.02)
+            run_lua("on_input({menu=true})", wait_s=0.06)  # back to Fn
+
             # --- SCENE 6: 3-Column Hierarchical Film Stock Picker (every single step visible!) ---
             run_lua("on_input({up=true, right=true})", wait_s=0.08)
             shot(0.75, "3-Column Film\nStock Picker", "Type -> Family -> Stock/ISO", [], "Fn + U+R  (Film)", wait_s=0.02)
@@ -838,6 +1125,7 @@ def main():
         ("Shooting Status HUD", None, "02_home_hud.png", "Shooting HUD"),
         ("7-Card Fn Quick Compass", "Fn BUTTON", "03_fn_compass.png", "7-Card Fn Compass"),
         ("M42 Vintage Lens Picker", "Fn + U+L", "04_m42_lens_picker.png", "M42 Lens Picker"),
+        ("Unlocked Extended ISO 50 - 12,800", "12800", "04b_ext_iso_12800.png", "ISO 50-12800 Unlocked"),
         ("Crop & Anamorphic Desqueeze", "2.00x", "05_crop_desq_picker.png", "Crop & Desqueeze"),
         ("3-Column Film Stock Picker", "Portra 400", "06_film_picker_3col.png", "3-Col Film Picker"),
         ("Live 10.2 MP Hardware Capture", None, "07_live_capture.png", "Live 10.2 MP Capture"),
@@ -866,21 +1154,25 @@ def main():
     hd_list = os.path.join(tmp, "hd_concat.txt")
     lcd_list = os.path.join(tmp, "lcd_concat.txt")
 
-    # Cohesive 4-Act narrative cards (no choppy mid-capture or mid-lab cuts!)
+    # Cohesive 4-Act narrative + rich technical explainer cards!
     act_cards = [
         ("Cold Boot Splash", None, 2.2,
          "PENTAX K10D (2006)  ·  PentH4X v1.90",
          "2006 Hardware, Reborn",
          "Replacing Stock Green-Text UI with Open-Source LVGL 9 + Lua 5.4"),
         ("7-Card Fn Quick Compass", "Fn BUTTON", 2.0,
-         "ACT II  ·  NEW VINTAGE-LENS ERGONOMICS",
+         "ACT II  ·  NEW VINTAGE-LENS & ISO ERGONOMICS",
          "7-Card Fn Compass & Pickers",
-         "20.1 MP Anamorphic Desqueeze  ·  M42 Profiles  ·  58+ Film Stocks"),
+         "20.1 MP Desqueeze · M42 Glass · ISO 50-12,800 · 58+ KAN Film Stocks"),
         ("On-Camera Film Lab", None, 2.0,
          "ACT III  ·  NEW ON-CAMERA DARKROOM",
          "Hardware-Accelerated Film Lab",
          "10-Module Rack  ·  0.00 px Split View  ·  1:1 Loupe  ·  Live Crop"),
     ]
+    # Rich custom visual architecture cards inserted at key story beats:
+    #   ("m42_card",  after Live M42 Aperture Dial -> before Instant Format Toggle)
+    #   ("kan_card",  right before 3-Column Film Stock Picker — explains 1D-LUT KANs!)
+    #   ("hw_card",   right before Closing Card — summarizes all 5 Milbeaut M-4 HW tricks!)
     closing_card = (
         2.6,
         "PENTAX K10D  ·  PentH4X v1.90",
@@ -892,22 +1184,23 @@ def main():
     new_copy = {
         "Cold Boot Splash": ("NEW: Custom FR60 Boot Splash", "Open-source LVGL 9 + Lua 5.4 firmware on 2006 Milbeaut M-4"),
         "Shooting Status HUD": ("NEW: High-Contrast LVGL 9 HUD", "Replaces 2006 green-text LCD with live M42 lens, SR & film readout"),
-        "Live M42 Aperture Dial": ("NEW: M42 Aperture Dial + EV Fix", "Auto-corrects Pentax matte-screen metering error for vintage glass"),
+        "Live M42 Aperture Dial": ("NEW: M42 Aperture Dial + EV Fix", "Auto-corrects Pentax matte-screen metering (watch M1.8 -> M0.0!)"),
         "Instant Format Toggle": ("NEW: 1-Press DNG / RAW+JPEG", "Physical RAW key toggles 12-bit Adobe DNG + JPEG on the fly"),
         "7-Card Fn Quick Compass": ("NEW: 7-Card Fn Quick Compass", "Classic 4-way K10D Fn menu + 3 new corner tools (Lens, Film, Crop)"),
-        "Crop & Anamorphic Desqueeze": ("NEW: In-Camera Crop & 20.1 MP Desqueeze", "XPan, 1:1, 4:5, 16:9 + full-res 7744x2592 2.00x anamorphic export"),
+        "Crop & Anamorphic Desqueeze": ("NEW: In-Camera Crop & 20.1 MP Desqueeze", "XPan, 1:1, 4:5, 16:9 + full-res 7744x2592 2.00x HW JPEG DRI export"),
         "M42 Vintage Lens Picker": ("NEW: Vintage M42 Lens Profiles", "Per-lens focal length, SR, EV bias & real EXIF for 1960s glass"),
-        "3-Column Film Stock Picker": ("NEW: 58+ Hardware Film Recipes", "Type -> Family -> ISO picker (no 50-item alphabetical scrolling)"),
+        "Unlocked Extended ISO 50 - 12,800": ("NEW: Unlocked ISO 50 - 12,800 + HW NR", "0 ms OB Pedestal + 0x400A 8x8 HW 2D-DCT NR (9.6x less shadow cast!)"),
+        "3-Column Film Stock Picker": ("NEW: 58+ Hardware KAN Film Recipes", "3D LUTs on 2006 1D-LUT Dual-RESCON DMA — Type -> Family -> ISO"),
         "Playback & Photo Review": ("NEW: Full-Frame Instant Review", "Hardware JPEG decode + live histogram; press Fn for Film Lab"),
         "Playback Action Palette": ("NEW: Playback -> Film Lab", "Jump straight from any RAW/RAM photo into the on-camera darkroom"),
         "On-Camera Film Lab": ("NEW: Darktable-Style 10-Module Rack", "Non-destructive 12-bit RAW editing on camera — zero computer"),
-        "Film Lab Recipe Picker": ("NEW: Live Film Stock Switching", "Same 3-column picker inside Film Lab — instant hardware preview"),
-        "Saturated Fuji Velvia 50": ("NEW: Hardware Velvia 50 (8-Pass KAN)", "Full 640x480 Dual-RESCON color emulation — zero pixelation"),
+        "Film Lab Recipe Picker": ("NEW: Live KAN Film Stock Switching", "Same 3-column picker inside Film Lab — instant Dual-RESCON preview"),
+        "Saturated Fuji Velvia 50": ("NEW: Hardware Velvia 50 (8-Pass KAN)", "Full 640x480 Dual-RESCON 1D-LUT KAN — 0 ms CPU, zero pixelation"),
         "Darktable Module Rack": ("NEW: Darktable-Style 10-Module Rack", "Toggle any module ON/OFF with L/R, or press OK for Split Focus"),
         "Haze Removal Split Focus": ("NEW: On-Camera Haze Removal", "Opening any module auto-enables it & enters live Before | After Split"),
-        "Filmic Tone Module": ("NEW: Filmic Tone Mapping", "Hardware contrast, shadows, highlights & black-point curves"),
-        "Color Balance RGB Basic Colorful": ("NEW: Color Balance RGB Module", "1-click Basic Colorful (+15% Vib/Sat, +8% Bril) in hardware"),
-        "Hardware B2Y Before | After": ("NEW: 0.00 px Hardware Split View", "Natural RAW vs. Velvia 50 — razor-sharp 640x480 live compare"),
+        "Filmic Tone Module": ("NEW: HW B000 Filmic Tone Mapping", "0x4010B000 ratio-preserving linear highlight rolloff + tone curves"),
+        "Color Balance RGB Basic Colorful": ("NEW: HW MCAS Color Balance RGB", "12-sector hue-selective MCAS: 1-click +15% Vib/Sat, +8% Bril"),
+        "Hardware B2Y Before | After": ("NEW: 0.00 px Hardware Split View", "Natural RAW vs. Dual-RESCON KAN Velvia 50 at full 640x480"),
         "Hardware B2Y Split Wipe": ("NEW: Front-Dial Split Wipe", "Glide the Before | After split line smoothly across the frame"),
         "Crunchy Tri-X 400 + Film Grain": ("NEW: B&W + Grain + Optical Vignette", "Kodak Tri-X 400 + organic midtone film grain + r² optical falloff"),
         "Color RAW vs. Crunchy Tri-X": ("NEW: Zero-Flash Color | B&W Split", "Wipe natural color RAW directly against grainy Kodak Tri-X 400"),
@@ -920,7 +1213,8 @@ def main():
     }
 
     used_cards = set()
-    entries = []  # ("card", dur, eye, title, sub) | ("shot", png_path, dur, ch, sub, bul, pill) | ("cap_anim", base_png, stage, dur, ch, sub, pill)
+    used_tech = set()
+    entries = []  # ("card", dur, eye, title, sub) | ("tech", kind, dur) | ("shot", ...) | ("cap_anim", ...)
     last_shot_png = None
     for png_path, dur, ch, sub, bul, pill in timeline:
         ch_flat = " ".join(ch.split())
@@ -928,6 +1222,14 @@ def main():
         if ch_flat in ("Darktable Module Rack", "On-Camera Film Lab") and pill in ("D-PAD  DOWN", "D-PAD  UP", "MENU -> RACK"):
             last_shot_png = png_path
             continue
+        # Insert visual M42 Fast-Glass Metering Curve card RIGHT BEFORE the Rear-Dial F1.4..F4.0 HUD demo!
+        if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
+            used_tech.add("m42_card")
+            entries.append(("tech", "m42", 4.8))
+        # Insert visual Dual-RESCON 1D-LUT KAN Architecture Diagram right before the 3-Col Film Picker!
+        if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
+            used_tech.add("kan_card")
+            entries.append(("tech", "kan", 5.0))
         for ci, (m_ch, m_pill, cdur, eye, ctitle, csub) in enumerate(act_cards):
             if ci not in used_cards and ch_flat == m_ch and (m_pill is None or m_pill in pill):
                 used_cards.add(ci)
@@ -949,10 +1251,13 @@ def main():
         disp_ch, disp_sub = new_copy.get(ch_flat, (ch, sub))
         entries.append(("shot", png_path, dur, disp_ch, disp_sub, bul, pill))
         last_shot_png = png_path
+    # Grand 5-Tile Milbeaut M-4 Hardware Tricks card right before Closing Card!
+    entries.append(("tech", "hw", 5.2))
     entries.append(("card", *closing_card))
 
     def ent_dur(e):
         if e[0] == "card": return e[1]
+        if e[0] == "tech": return e[2]
         if e[0] == "cap_anim": return e[3]
         return e[2]
 
@@ -996,6 +1301,26 @@ def main():
                     emit_fade(fh, FADE_BLACK, hd_im, 15)
                 else:
                     # Dip smoothly out from previous shot to dark studio slate, then fade card IN
+                    emit_fade(fh, prev_im, FADE_BG, FADE_OUT_STEPS)
+                    emit_fade(fh, FADE_BG, hd_im, FADE_IN_STEPS)
+                hd_p = os.path.join(hd_dir, f"c_{card_idx:04d}.png")
+                hd_im.save(hd_p)
+                fh.write(f"file '{hd_p}'\nduration {cdur:.4f}\n")
+                prev_im = hd_im
+                prev_was_card = True
+                card_idx += 1
+                elapsed += cdur
+                hd_elapsed += cdur
+            elif ent[0] == "tech":
+                _, kind, cdur = ent
+                prog = (elapsed + cdur * 0.5) / total_hd_dur
+                if kind == "m42":
+                    hd_im = render_m42_metering_card(prog, (1280, 1080))
+                elif kind == "kan":
+                    hd_im = render_kan_architecture_card(prog, (1280, 1080))
+                else:
+                    hd_im = render_hw_tricks_card(prog, (1280, 1080))
+                if prev_im is not None:
                     emit_fade(fh, prev_im, FADE_BG, FADE_OUT_STEPS)
                     emit_fade(fh, FADE_BG, hd_im, FADE_IN_STEPS)
                 hd_p = os.path.join(hd_dir, f"c_{card_idx:04d}.png")
