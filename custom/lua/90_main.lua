@@ -228,12 +228,19 @@ function on_tick()
     end
   end
 
-  -- Idle Background RAW Thumbnail Cache: when camera is idle (>= 6 s) on Home/Playback/Gallery,
-  -- pre-render 1 uncached pure 12-bit RAW (newest first) via off-screen HW B2Y 4x4 + Dual-RESCON +
-  -- HW JPEG encode (~170 ms, ZERO Layer A flicker, immediately preemptible on any key/shutter!).
+  -- Boot-time WAL recovery: if power was ever cut mid-sector during lazy RAW thumb embed, restore original TIFF header.
+  if cam.lab_recover_raw_journal and not _G._wal_checked then
+    _G._wal_checked = true
+    cam.lab_recover_raw_journal()
+  end
+
+  -- Idle Background Lazy RAW Thumbnail Embedder: when camera is idle (>= 5 s) on Home/Playback/Gallery,
+  -- pre-render 1 un-embedded pure 12-bit RAW (newest first) via off-screen HW B2Y 4x4 + Dual-RESCON +
+  -- HW JPEG encode (~170 ms) and lazily embed IFD1 + JPEG straight into the .DNG/.PEF file (ZERO 15.5 MB
+  -- rewrite, power-loss safe, immediately preemptible on any key/shutter!).
   if idle_ticks >= 50 and (idle_ticks % 10) == 0
      and (screen == 'info' or screen == 'photo' or screen == 'thumb_grid')
-     and cam.lab_save_raw_thumb and pz and pz.thm_path_for
+     and (cam.lab_embed_raw_thumb or cam.lab_save_raw_thumb) and pz
      and (not cam.usb_mode or cam.usb_mode() ~= 'msc') then
     local bs = chrome.battery_status(false)
     if (not bs) or bs.ok_write then
@@ -242,13 +249,10 @@ function on_tick()
       local target = nil
       for i = #shot_lines, 1, -1 do
         local e = shot_lines[i]
-        if e and (e.kind == 'dng' or e.kind == 'pef') and (e.size or 0) > 1000000 and (e.size or 0) < 15600000
+        if e and (e.kind == 'dng' or e.kind == 'pef') and (e.size or 0) > 1000000 and (e.size or 0) <= 15495000
            and not pz.thm_skip[e.path] then
-          local tp = pz.thm_path_for(e.path)
-          if tp and cam.get_file_attr(tp) == nil then
-            target = { path = e.path, thm = tp }
-            break
-          end
+          target = { entry = e, path = e.path }
+          break
         end
       end
       if target then
@@ -256,13 +260,21 @@ function on_tick()
         local rok = (cam.raw_ring_has and cam.raw_ring_has(target.path) and cam.raw_ring_load(target.path))
           or (cam.prime_load_raw and cam.prime_load_raw(target.path))
         local aborted = cam.ui_aborted and cam.ui_aborted() or false
-        local tok = false
+        local tok, tlen = false, 0
         if rok and not aborted then
-          tok = cam.lab_save_raw_thumb(target.thm) and true or false
+          if cam.lab_embed_raw_thumb then
+            tok, tlen = cam.lab_embed_raw_thumb(target.path)
+          elseif cam.lab_save_raw_thumb and pz.thm_path_for then
+            local tp = pz.thm_path_for(target.path)
+            if tp then tok, tlen = cam.lab_save_raw_thumb(tp) end
+          end
           aborted = cam.ui_aborted and cam.ui_aborted() or false
         end
         if cam.ui_preempt_mode then cam.ui_preempt_mode(false) end
-        if (not tok) and (not aborted) then
+        if tok then
+          if (tlen or 0) > 0 then target.entry.size = (target.entry.size or 0) + tlen end
+          pz.thm_skip[target.path] = true
+        elseif not aborted then
           pz.thm_skip[target.path] = true
         end
         if tok and screen == 'thumb_grid' then

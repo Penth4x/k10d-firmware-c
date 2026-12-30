@@ -171,6 +171,13 @@ local function open_shot_photo(idx)
             ev = 0, black_pt = 0, contrast = 0, shadows = 0,
             highlights = 0, vibrance = 0, clarity = 0,
           })
+          if prev_ok and cam.lab_embed_raw_thumb and (entry.kind == 'dng' or entry.kind == 'pef') then
+            local eok, elen = cam.lab_embed_raw_thumb(entry.path)
+            if eok and (elen or 0) > 0 then
+              entry.size = (entry.size or 0) + elen
+              photo_bytes = entry.size
+            end
+          end
           if prev_ok and cam.lab_desqueeze_layer_a then
             local pex = ex or cam.raw_exif(entry.path)
             local dq = math.max(0, math.min(4, (lab and lab.desq_i or 1) - 1))
@@ -507,7 +514,10 @@ function pz.draw_thumb_any(e, x, y, w, h)
       })
       if pok then
         local cok = cam.layer_a_thumb_commit(x, y, w, h) and true or false
-        if cok and cam.lab_save_raw_thumb then
+        if cok and cam.lab_embed_raw_thumb then
+          local eok, elen = cam.lab_embed_raw_thumb(e.path)
+          if eok and (elen or 0) > 0 then e.size = (e.size or 0) + elen end
+        elseif cok and cam.lab_save_raw_thumb then
           local tp = pz.thm_path_for(e.path)
           if tp and cam.get_file_attr(tp) == nil then cam.lab_save_raw_thumb(tp) end
         end

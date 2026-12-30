@@ -1629,6 +1629,7 @@ static void cdc_exec_line(lua_State *L, const char *line)
             "  !uipc | !abort        Live UI Task PC/TCB & anti-wedge abort (lock-free)\r\n"
             "  !mem  | !mode <cdc|msc> Heap or switch USB class live\r\n"
             "  !ls [dir] | !cat <p>  List or read SD files\r\n"
+            "  !pull <p> | !pullrange <p> <off> <n>  Pull full/partial SD file\r\n"
             "  !put <path> <bytes>   Upload raw bytes to SD\r\n"
             "  !fb <off> <bytes>     Stream YCbCr420 -> Layer A\r\n"
             "  !peek <hex> [n]       Read SDRAM/ROM (1..16 words)\r\n"
@@ -1684,6 +1685,48 @@ static void cdc_exec_line(lua_State *L, const char *line)
         size_t n = k10d_ui_format_uipc(buf, sizeof(buf));
         k10d_usb_cdc_write("OK: abort signaled -> ", 22u);
         if (n > 0u) k10d_usb_cdc_write(buf, n);
+        cdc_flush_tx();
+        return;
+    }
+    if (strncmp(line, "!pullrange ", 11) == 0) {
+        extern int k10d_sdfs_stream_range_to_cdc(const char *path, uint32_t offset, uint32_t max_len);
+        const char *p = line + 11;
+        while (*p == ' ') p++;
+        const char *sp1 = strchr(p, ' ');
+        if (!sp1 || sp1 == p) {
+            k10d_usb_cdc_write("ERR: usage !pullrange <path> <off> <len>\r\n", 42u);
+            cdc_flush_tx();
+            return;
+        }
+        char path_buf[64];
+        size_t plen = (size_t)(sp1 - p);
+        if (plen >= sizeof(path_buf)) plen = sizeof(path_buf) - 1u;
+        memcpy(path_buf, p, plen);
+        path_buf[plen] = '\0';
+        const char *q = sp1;
+        while (*q == ' ') q++;
+        if (*q < '0' || *q > '9') {
+            k10d_usb_cdc_write("ERR: usage !pullrange <path> <off> <len>\r\n", 42u);
+            cdc_flush_tx();
+            return;
+        }
+        uint32_t off = 0u;
+        while (*q >= '0' && *q <= '9') {
+            off = off * 10u + (uint32_t)(*q - '0');
+            q++;
+        }
+        while (*q == ' ') q++;
+        if (*q < '0' || *q > '9') {
+            k10d_usb_cdc_write("ERR: usage !pullrange <path> <off> <len>\r\n", 42u);
+            cdc_flush_tx();
+            return;
+        }
+        uint32_t nbytes = 0u;
+        while (*q >= '0' && *q <= '9') {
+            nbytes = nbytes * 10u + (uint32_t)(*q - '0');
+            q++;
+        }
+        k10d_sdfs_stream_range_to_cdc(path_buf, off, nbytes);
         cdc_flush_tx();
         return;
     }

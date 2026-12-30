@@ -202,6 +202,7 @@ extern uint32_t      sdfs_locked_find_first(void *sd_fs, void *dir_path, char *p
 extern uint32_t      sdfs_locked_find_next(void *sd_fs, void *find_ctx);
 extern void          sdfs_locked_find_close(void *sd_fs, void *find_ctx);
 extern uint32_t      sdfs_locked_write(void *sd_fs, uint32_t handle, uint32_t buf, uint32_t size);
+extern uint32_t      sdfs_locked_seek(void *sd_fs, uint32_t handle, uint32_t offset, uint32_t origin);
 extern uint32_t      sdfs_locked_mkdir(void *sd_fs, uint32_t path_ptr);
 extern uint32_t      sdfs_locked_remove(void *sd_fs, void *path_ptr);
 extern uint32_t      sdfs_locked_set_attr(void *sd_fs, void *path_ptr, uint32_t attr);
@@ -817,9 +818,9 @@ static void ensure_sd_mounted(void *sd_fs) {
  * handles 5+ MB 10MP JPEGs & 16+ MB DNGs with zero heap/RPC size cap!). */
 static uint8_t g_cdc_pull_chunk[4096]; /* SDRAM .bss, 0 stack pressure on 16KB USB task */
 
-int k10d_sdfs_stream_to_cdc(const char *path) {
+int k10d_sdfs_stream_range_to_cdc(const char *path, uint32_t offset, uint32_t max_len) {
     if (!path || !path[0]) {
-        k10d_usb_cdc_write("ERR: usage !pull <path>\r\n", 25u);
+        k10d_usb_cdc_write("ERR: usage !pullrange <path> <off> <len>\r\n", 42u);
         return 0;
     }
     void *sd_fs = get_sdfs();
@@ -838,36 +839,55 @@ int k10d_sdfs_stream_to_cdc(const char *path) {
         k10d_usb_cdc_write("ERR: not found\r\n", 16u);
         return 0;
     }
+    uint32_t avail = (offset < fsz) ? (fsz - offset) : 0U;
+    uint32_t want = (max_len < avail) ? max_len : avail;
     uint32_t handle = 0U;
-    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
-        k10d_usb_cdc_write("ERR: cannot open\r\n", 18u);
-        return 0;
+    if (want > 0U) {
+        if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
+            k10d_usb_cdc_write("ERR: cannot open\r\n", 18u);
+            return 0;
+        }
+        if (offset > 0U && sdfs_locked_seek(sd_fs, handle, offset, 0U) == 0U) {
+            k10d_sdfs_close(sd_fs, handle);
+            k10d_usb_cdc_write("ERR: seek failed\r\n", 18u);
+            return 0;
+        }
     }
     char hdr[64];
-    int n = snprintf(hdr, sizeof(hdr), "OK %u\r\n", (unsigned)fsz);
+    int n = snprintf(hdr, sizeof(hdr), "OK %u\r\n", (unsigned)want);
     if (n > 0) k10d_usb_cdc_write(hdr, (size_t)n);
-    set_sd_activity_led(1);
-    uint32_t rem = fsz;
     int aborted = 0;
-    while (rem > 0U) {
-        if (k10d_usb_cdc_tx_aborted()) {
-            aborted = 1;
-            break;
+    if (want > 0U) {
+        set_sd_activity_led(1);
+        uint32_t rem = want;
+        while (rem > 0U) {
+            if (k10d_usb_cdc_tx_aborted()) {
+                aborted = 1;
+                break;
+            }
+            uint32_t ch = (rem > sizeof(g_cdc_pull_chunk)) ? (uint32_t)sizeof(g_cdc_pull_chunk) : rem;
+            if (k10d_sdfs_read(sd_fs, handle, g_cdc_pull_chunk, ch) == 0) {
+                memset(g_cdc_pull_chunk, 0, ch);
+            }
+            k10d_usb_cdc_write((const char *)g_cdc_pull_chunk, ch);
+            rem -= ch;
         }
-        uint32_t ch = (rem > sizeof(g_cdc_pull_chunk)) ? (uint32_t)sizeof(g_cdc_pull_chunk) : rem;
-        if (k10d_sdfs_read(sd_fs, handle, g_cdc_pull_chunk, ch) == 0) {
-            memset(g_cdc_pull_chunk, 0, ch);
-        }
-        k10d_usb_cdc_write((const char *)g_cdc_pull_chunk, ch);
-        rem -= ch;
+        k10d_sdfs_close(sd_fs, handle);
+        set_sd_activity_led(0);
     }
-    k10d_sdfs_close(sd_fs, handle);
-    set_sd_activity_led(0);
     if (aborted || k10d_usb_cdc_tx_aborted()) {
         return 0;
     }
     k10d_usb_cdc_write("\r\nEND\r\n", 7u);
     return 1;
+}
+
+int k10d_sdfs_stream_to_cdc(const char *path) {
+    if (!path || !path[0]) {
+        k10d_usb_cdc_write("ERR: usage !pull <path>\r\n", 25u);
+        return 0;
+    }
+    return k10d_sdfs_stream_range_to_cdc(path, 0U, 0xFFFFFFFFU);
 }
 
 /* Slice #55: Unlimited streaming SD file upload directly from USB CDC-ACM !put
@@ -1469,15 +1489,9 @@ static int read_image_jpeg_from_sdfs(void *sd_fs, const char *path,
             memcpy(dst, hdr + joff, take);
             copied = take;
         } else if (joff > hdr_n) {
-            uint32_t skip = joff - hdr_n;
-            while (skip > 0U) {
-                uint32_t ch = (skip > 32768U) ? 32768U : skip;
-                if (k10d_sdfs_read(sd_fs, handle, dst, ch) == 0) {
-                    k10d_sdfs_close(sd_fs, handle);
-                    return 0;
-                }
-                skip -= ch;
-                if ((skip & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
+            if (sdfs_locked_seek(sd_fs, handle, joff, 0U) == 0U) {
+                k10d_sdfs_close(sd_fs, handle);
+                return 0;
             }
         }
         int rok = 1;
@@ -5287,6 +5301,251 @@ static int l_cam_lab_hw_raw_blend(lua_State *L) {
     return 1;
 }
 
+static void raw_put16(uint8_t *p, uint16_t v, int le) {
+    if (le) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
+    else    { p[0] = (uint8_t)(v >> 8); p[1] = (uint8_t)v; }
+}
+static void raw_put32(uint8_t *p, uint32_t v, int le) {
+    if (le) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24); }
+    else    { p[0] = (uint8_t)(v >> 24); p[1] = (uint8_t)(v >> 16); p[2] = (uint8_t)(v >> 8); p[3] = (uint8_t)v; }
+}
+static uint16_t raw_get16(const uint8_t *p, int le) {
+    return le ? (uint16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8))
+              : (uint16_t)(((uint16_t)p[0] << 8) | (uint16_t)p[1]);
+}
+static uint32_t raw_get32(const uint8_t *p, int le) {
+    return le ? ((uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24))
+              : (((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | (uint32_t)p[3]);
+}
+static void raw_ifd_ent(uint8_t *e, uint16_t tag, uint16_t typ, uint32_t cnt, uint32_t val, int le) {
+    raw_put16(e, tag, le);
+    raw_put16(e + 2U, typ, le);
+    raw_put32(e + 4U, cnt, le);
+    if (typ == 3U && cnt == 1U) { raw_put16(e + 8U, (uint16_t)val, le); raw_put16(e + 10U, 0U, le); }
+    else raw_put32(e + 8U, val, le);
+}
+
+/* Lazy in-place TIFF/DNG/PEF IFD1 thumbnail embedder (power-loss safe, ZERO 15.5 MB rewrite!):
+ * Appends the 640x480 hardware JPEG (~30 KB) at EOF first, then writes the 144-byte IFD1 into
+ * the unused zero tail of the 1536-byte header (or at EOF) and atomically links IFD0->next_ifd. */
+static int l_cam_lab_embed_raw_thumb(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
+    ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
+
+    k10d_sd_info_t sinfo;
+    memset(&sinfo, 0, sizeof(sinfo));
+    sd_file_info_new(&sinfo);
+    int st = sdfs_locked_stat(sd_fs, path, &sinfo);
+    uint32_t fsz = sinfo.file_size;
+    sd_file_info_delete(&sinfo, 2U);
+    if (st == 0 || fsz < 1536U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
+
+    uint8_t *hdr = k10d_prime_get_hdr_scratch();
+    if (!hdr) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
+
+    /* Open existing RAW in-place with mode 2 (O_RDWR, NO unlink, NO truncate!) */
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 2, &handle) == 0) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2;
+    }
+    if (k10d_sdfs_read(sd_fs, handle, hdr, 1536U) == 0) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2;
+    }
+    int le = -1;
+    if (hdr[0] == 'M' && hdr[1] == 'M' && hdr[2] == 0x00U && hdr[3] == 0x2aU) le = 0;
+    else if (hdr[0] == 'I' && hdr[1] == 'I' && hdr[2] == 0x2aU && hdr[3] == 0x00U) le = 1;
+    if (le < 0) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2;
+    }
+    uint32_t ifd0_off = raw_get32(hdr + 4U, le);
+    if (ifd0_off < 8U || ifd0_off + 2U >= 1536U) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2;
+    }
+    uint16_t n_ifd0 = raw_get16(hdr + ifd0_off, le);
+    uint32_t next_pos = ifd0_off + 2U + (uint32_t)n_ifd0 * 12U;
+    if (next_pos + 4U > 1536U) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2;
+    }
+    if (raw_get32(hdr + next_pos, le) != 0U) {
+        /* Already has an IFD1 embedded preview — idempotent no-op! */
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 1); lua_pushinteger(L, 0); return 2;
+    }
+
+    const uint8_t *jpg = NULL;
+    uint32_t jlen = 0U;
+    if (!k10d_lab_build_raw_thumb_jpeg(&jpg, &jlen) || !jpg || jlen < 512U) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2;
+    }
+
+    /* Require >= jlen + 128 KB free on SD before touching original RAW (never hit card-full mid-append!) */
+    {
+        char drv[2] = { 'C', '\0' };
+        uint32_t info[3] = { 0U, 0U, 0U }; /* [0]=cluster_bytes, [1]=total_clusters, [2]=free_clusters */
+        if (!sdfs_locked_get_free_space(sd_fs, (uint32_t)(uintptr_t)drv, info)) {
+            k10d_sdfs_close(sd_fs, handle);
+            lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2;
+        }
+        uint32_t ckb = info[0] >> 10;
+        uint32_t free_kb = (ckb > 0U) ? (info[2] * ckb) : ((info[2] * info[0]) >> 10);
+        uint32_t need_kb = ((jlen + 131072U + 1023U) >> 10);
+        if (free_kb < need_kb || k10d_ui_abort_requested()) {
+            k10d_sdfs_close(sd_fs, handle);
+            lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2;
+        }
+    }
+
+    /* Check if hdr[1376..1519] (144 B) is free zero space (always true for PentH4X 1536-B headers!) */
+    int hdr_free = 1;
+    if (next_pos + 4U > 1376U) {
+        hdr_free = 0;
+    } else {
+        for (uint32_t i = 1376U; i < 1520U; i++) {
+            if (hdr[i] != 0U) { hdr_free = 0; break; }
+        }
+    }
+
+    uint32_t pad = fsz & 1U;
+    uint32_t eof_aligned = fsz + pad;
+    uint32_t ifd1_off = hdr_free ? 1376U : eof_aligned;
+    uint32_t bps_off  = ifd1_off + 138U;
+    uint32_t jpg_off  = hdr_free ? eof_aligned : (eof_aligned + 144U);
+
+    /* Save untouched original 1,536-B TIFF header into WAL journal buffer (hdr + 2048) before mutating hdr! */
+    uint8_t *wal = hdr + 2048U;
+    memset(wal, 0, 64U);
+    wal[0] = 'K'; wal[1] = '1'; wal[2] = '0'; wal[3] = 'J';
+    snprintf((char *)(wal + 8U), 56U, "%s", path);
+    memcpy(wal + 64U, hdr, 1536U);
+    /* Simple FNV-1a 32-bit integrity check over path + original 1536-B header */
+    uint32_t hchk = 2166136261U;
+    for (uint32_t i = 8U; i < 1600U; i++) hchk = (hchk ^ wal[i]) * 16777619U;
+    raw_put32(wal + 4U, hchk, 0);
+
+    uint8_t *ifd_dst = hdr_free ? (hdr + 1376U) : (hdr + 1536U);
+    memset(ifd_dst, 0, 144U);
+    raw_put16(ifd_dst, 11U, le);
+    uint8_t *e = ifd_dst + 2U;
+    raw_ifd_ent(e, 0x00feU, 4U, 1U, 1U, le);       e += 12U; /* NewSubfileType = reduced-res preview */
+    raw_ifd_ent(e, 0x0100U, 4U, 1U, 640U, le);     e += 12U; /* ImageWidth */
+    raw_ifd_ent(e, 0x0101U, 4U, 1U, 480U, le);     e += 12U; /* ImageLength */
+    raw_ifd_ent(e, 0x0102U, 3U, 3U, bps_off, le);  e += 12U; /* BitsPerSample = 8,8,8 */
+    raw_ifd_ent(e, 0x0103U, 3U, 1U, 6U, le);       e += 12U; /* Compression = JPEG (EXIF/PEF) */
+    raw_ifd_ent(e, 0x0106U, 3U, 1U, 6U, le);       e += 12U; /* Photometric = YCbCr */
+    raw_ifd_ent(e, 0x0115U, 3U, 1U, 3U, le);       e += 12U; /* SamplesPerPixel = 3 */
+    raw_ifd_ent(e, 0x011cU, 3U, 1U, 1U, le);       e += 12U; /* PlanarConfiguration = Chunky */
+    raw_ifd_ent(e, 0x0201U, 4U, 1U, jpg_off, le);  e += 12U; /* JPEGInterchangeFormat */
+    raw_ifd_ent(e, 0x0202U, 4U, 1U, jlen, le);     e += 12U; /* JPEGInterchangeFormatLength */
+    /* YCbCrSubSampling = 2,2 (4:2:0) packed as two 16-bit values in the 4-byte value field */
+    raw_put16(e, 0x0212U, le); raw_put16(e + 2U, 3U, le); raw_put32(e + 4U, 2U, le);
+    raw_put16(e + 8U, 2U, le); raw_put16(e + 10U, 2U, le); e += 12U;
+    raw_put32(e, 0U, le); /* next IFD = 0 */
+    raw_put16(ifd_dst + 138U, 8U, le);
+    raw_put16(ifd_dst + 140U, 8U, le);
+    raw_put16(ifd_dst + 142U, 8U, le);
+
+    /* Power-loss-safe two-phase FAT commit + WAL header journal:
+     * Phase 1: append [pad + optional IFD1 + JPEG] at EOF and CLOSE handle so FAT chain &
+     *          directory size are flushed to SD while IFD0->next_ifd is still 0 (original valid!).
+     * Phase 1.5: commit 1,600-B WAL backup of original header -> C:\PENTH4X\THMJRN.BIN!
+     * Phase 2: reopen mode=2 (O_RDWR, zero cluster allocation), link IFD0->next_ifd, close,
+     *          then unlink THMJRN.BIN! */
+    set_sd_activity_led(1);
+    int ok = 1;
+    if (sdfs_locked_seek(sd_fs, handle, fsz, 0U) == 0U) ok = 0;
+    if (ok && pad) {
+        uint8_t zero = 0U;
+        if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)&zero, 1U) == 0U) ok = 0;
+    }
+    if (ok && !hdr_free) {
+        if (sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)ifd_dst, 144U) == 0U) ok = 0;
+    }
+    if (ok && sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)jpg, jlen) == 0U) ok = 0;
+    k10d_sdfs_close(sd_fs, handle); /* FAT commit barrier! */
+
+    static const char k_wal_dir[]  = "C:\\PENTH4X";
+    static const char k_wal_path[] = "C:\\PENTH4X\\THMJRN.BIN";
+    if (ok && !k10d_ui_abort_requested()) {
+        char wdir[16], wpath[32];
+        snprintf(wdir, sizeof(wdir), "%s", k_wal_dir);
+        snprintf(wpath, sizeof(wpath), "%s", k_wal_path);
+        sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)wdir);
+        if (!k10d_sdfs_write_buf(wpath, wal, 1600U)) {
+            ok = 0;
+        } else {
+            uint32_t h2 = 0U;
+            if (k10d_sdfs_open(sd_fs, path, 2, &h2) == 0) {
+                ok = 0;
+            } else {
+                raw_put32(hdr + next_pos, ifd1_off, le);
+                if (hdr_free) {
+                    if (sdfs_locked_seek(sd_fs, h2, 0U, 0U) == 0U ||
+                        sdfs_locked_write(sd_fs, h2, (uint32_t)(uintptr_t)hdr, 1536U) == 0U) ok = 0;
+                } else {
+                    if (sdfs_locked_seek(sd_fs, h2, next_pos, 0U) == 0U ||
+                        sdfs_locked_write(sd_fs, h2, (uint32_t)(uintptr_t)(hdr + next_pos), 4U) == 0U) ok = 0;
+                }
+                k10d_sdfs_close(sd_fs, h2);
+            }
+            if (ok) (void)sdfs_locked_remove(sd_fs, wpath);
+        }
+    } else {
+        ok = 0;
+    }
+    set_sd_activity_led(0);
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushinteger(L, ok ? (lua_Integer)jlen : 0);
+    return 2;
+}
+
+/* Boot-time recovery for C:\PENTH4X\THMJRN.BIN: if a power cut ever tore sector 0 during
+ * Phase 2 of lab_embed_raw_thumb(), restores the untouched original 1,536-byte TIFF header! */
+static int l_cam_lab_recover_raw_journal(lua_State *L) {
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushboolean(L, 0); return 1; }
+    ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) { lua_pushboolean(L, 0); return 1; }
+    uint8_t *hdr = k10d_prime_get_hdr_scratch();
+    if (!hdr) { lua_pushboolean(L, 0); return 1; }
+    char wpath[32];
+    snprintf(wpath, sizeof(wpath), "C:\\PENTH4X\\THMJRN.BIN");
+    uint32_t wh = 0U;
+    if (k10d_sdfs_open(sd_fs, wpath, 1, &wh) == 0) { lua_pushboolean(L, 0); return 1; }
+    uint8_t *wal = hdr + 2048U;
+    int rok = k10d_sdfs_read(sd_fs, wh, wal, 1600U);
+    k10d_sdfs_close(sd_fs, wh);
+    if (!rok || wal[0] != 'K' || wal[1] != '1' || wal[2] != '0' || wal[3] != 'J') {
+        (void)sdfs_locked_remove(sd_fs, wpath);
+        lua_pushboolean(L, 0); return 1;
+    }
+    uint32_t expect = raw_get32(wal + 4U, 0);
+    uint32_t hchk = 2166136261U;
+    for (uint32_t i = 8U; i < 1600U; i++) hchk = (hchk ^ wal[i]) * 16777619U;
+    wal[63] = '\0';
+    int restored = 0;
+    if (hchk == expect && wal[8] != '\0') {
+        uint32_t th = 0U;
+        if (k10d_sdfs_open(sd_fs, (const char *)(wal + 8U), 2, &th) != 0) {
+            if (sdfs_locked_seek(sd_fs, th, 0U, 0U) != 0U &&
+                sdfs_locked_write(sd_fs, th, (uint32_t)(uintptr_t)(wal + 64U), 1536U) != 0U) {
+                restored = 1;
+            }
+            k10d_sdfs_close(sd_fs, th);
+        }
+    }
+    (void)sdfs_locked_remove(sd_fs, wpath);
+    lua_pushboolean(L, restored);
+    return 1;
+}
+
 static int l_cam_lab_save_raw_thumb(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
     void *sd_fs = get_sdfs();
@@ -6857,6 +7116,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_hw_hot_pixel_scrub", l_cam_lab_hw_hot_pixel_scrub},
     {"lab_hw_dark_sub",   l_cam_lab_hw_dark_sub},
     {"lab_hw_raw_blend",  l_cam_lab_hw_raw_blend},
+    {"lab_embed_raw_thumb", l_cam_lab_embed_raw_thumb},
+    {"lab_recover_raw_journal", l_cam_lab_recover_raw_journal},
     {"lab_save_raw_thumb", l_cam_lab_save_raw_thumb},
     {"shooting_status",   l_cam_shooting_status},
     {"shooting_set_field14", l_cam_shooting_set_field14},
