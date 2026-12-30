@@ -1040,6 +1040,7 @@ static int l_cam_reset_settings(lua_State *L) {
 
 static int l_cam_get_file_attr(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushinteger(L, 0); return 1; }
     ensure_sd_mounted(sd_fs);
@@ -1067,6 +1068,7 @@ static int l_cam_set_file_protect(lua_State *L) {
 
 static int l_cam_delete_file(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SD unavailable"); return 2; }
     ensure_sd_mounted(sd_fs);
@@ -1256,6 +1258,7 @@ static uint8_t g_bmp_row[320 * 3];
  * pulsing the real SD Activity LED. */
 static int l_cam_capture_bmp(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0);
@@ -1315,6 +1318,7 @@ static int l_cam_capture_bmp(lua_State *L) {
  * reads straight into Hardware Layer A (0x8FA7AC00) YCbCr420 and return (ok, file_size, hist16). */
 static int l_cam_load_bmp_layer_a(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0);
@@ -2187,6 +2191,7 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
  * load pixel-perfectly with zero horizontal phase wrap! Returns (ok, raw_bytes, err). */
 static int l_cam_prime_load_raw(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "SD unavailable");
@@ -2331,6 +2336,7 @@ static int l_cam_prime_load_raw(lua_State *L) {
 
 static int l_cam_raw_exif(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushnil(L); return 1; }
     ensure_sd_mounted(sd_fs);
@@ -3129,6 +3135,7 @@ static int l_cam_save_layer_a_jpeg(lua_State *L) {
  * Returns (ok, file_size, hist16, exif_table, err). */
 static int l_cam_load_jpeg_layer_a(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
@@ -3182,6 +3189,7 @@ static int l_cam_load_jpeg_layer_a(lua_State *L) {
 /* Fast EXIF header reader (reads up to first 16 KB of a JPEG on SD). */
 static int l_cam_jpeg_exif(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushnil(L); return 1; }
     ensure_sd_mounted(sd_fs);
@@ -5330,6 +5338,7 @@ static void raw_ifd_ent(uint8_t *e, uint16_t tag, uint16_t typ, uint32_t cnt, ui
  * the unused zero tail of the 1536-byte header (or at EOF) and atomically links IFD0->next_ifd. */
 static int l_cam_lab_embed_raw_thumb(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     ensure_sd_mounted(sd_fs);
@@ -5418,14 +5427,19 @@ static int l_cam_lab_embed_raw_thumb(lua_State *L) {
     uint32_t ifd1_off = hdr_free ? 1376U : eof_aligned;
     uint32_t bps_off  = ifd1_off + 138U;
     uint32_t jpg_off  = hdr_free ? eof_aligned : (eof_aligned + 144U);
+    uint32_t post_fsz = jpg_off + jlen;
 
-    /* Save untouched original 1,536-B TIFF header into WAL journal buffer (hdr + 2048) before mutating hdr! */
+    /* Save untouched original 1,536-B TIFF header into WAL journal buffer (hdr + 2048) before mutating hdr!
+     * Layout (1,600 B): [0..3]="K10K", [4..7]=FNV1a(8..1599), [8..11]=orig_fsz, [12..15]=post_fsz,
+     * [16..63]=path (<=47 chars + NUL), [64..1599]=original 1,536-B TIFF header. */
     uint8_t *wal = hdr + 2048U;
     memset(wal, 0, 64U);
-    wal[0] = 'K'; wal[1] = '1'; wal[2] = '0'; wal[3] = 'J';
-    snprintf((char *)(wal + 8U), 56U, "%s", path);
+    wal[0] = 'K'; wal[1] = '1'; wal[2] = '0'; wal[3] = 'K';
+    raw_put32(wal + 8U, fsz, 0);
+    raw_put32(wal + 12U, post_fsz, 0);
+    snprintf((char *)(wal + 16U), 48U, "%s", path);
     memcpy(wal + 64U, hdr, 1536U);
-    /* Simple FNV-1a 32-bit integrity check over path + original 1536-B header */
+    /* Simple FNV-1a 32-bit integrity check over sizes + path + original 1536-B header */
     uint32_t hchk = 2166136261U;
     for (uint32_t i = 8U; i < 1600U; i++) hchk = (hchk ^ wal[i]) * 16777619U;
     raw_put32(wal + 4U, hchk, 0);
@@ -5506,8 +5520,9 @@ static int l_cam_lab_embed_raw_thumb(lua_State *L) {
     return 2;
 }
 
-/* Boot-time recovery for C:\PENTH4X\THMJRN.BIN: if a power cut ever tore sector 0 during
- * Phase 2 of lab_embed_raw_thumb(), restores the untouched original 1,536-byte TIFF header! */
+/* Boot-time recovery for C:\PENTH4X\THMJRN.BIN ('K10K'): if a power cut ever tore sector 0 during
+ * Phase 2 of lab_embed_raw_thumb(), restores the untouched original 1,536-byte TIFF header ONLY if
+ * magic+FNV1a match AND target file's current size equals the journal's post_fsz! */
 static int l_cam_lab_recover_raw_journal(lua_State *L) {
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); return 1; }
@@ -5522,23 +5537,33 @@ static int l_cam_lab_recover_raw_journal(lua_State *L) {
     uint8_t *wal = hdr + 2048U;
     int rok = k10d_sdfs_read(sd_fs, wh, wal, 1600U);
     k10d_sdfs_close(sd_fs, wh);
-    if (!rok || wal[0] != 'K' || wal[1] != '1' || wal[2] != '0' || wal[3] != 'J') {
+    if (!rok || wal[0] != 'K' || wal[1] != '1' || wal[2] != '0' || wal[3] != 'K') {
         (void)sdfs_locked_remove(sd_fs, wpath);
         lua_pushboolean(L, 0); return 1;
     }
-    uint32_t expect = raw_get32(wal + 4U, 0);
+    uint32_t expect   = raw_get32(wal + 4U, 0);
+    uint32_t post_fsz = raw_get32(wal + 12U, 0);
     uint32_t hchk = 2166136261U;
     for (uint32_t i = 8U; i < 1600U; i++) hchk = (hchk ^ wal[i]) * 16777619U;
     wal[63] = '\0';
+    const char *tpath = (const char *)(wal + 16U);
     int restored = 0;
-    if (hchk == expect && wal[8] != '\0') {
-        uint32_t th = 0U;
-        if (k10d_sdfs_open(sd_fs, (const char *)(wal + 8U), 2, &th) != 0) {
-            if (sdfs_locked_seek(sd_fs, th, 0U, 0U) != 0U &&
-                sdfs_locked_write(sd_fs, th, (uint32_t)(uintptr_t)(wal + 64U), 1536U) != 0U) {
-                restored = 1;
+    if (hchk == expect && tpath[0] != '\0' && post_fsz > 1536U) {
+        k10d_sd_info_t sinfo;
+        memset(&sinfo, 0, sizeof(sinfo));
+        sd_file_info_new(&sinfo);
+        int st = sdfs_locked_stat(sd_fs, tpath, &sinfo);
+        uint32_t cur_sz = sinfo.file_size;
+        sd_file_info_delete(&sinfo, 2U);
+        if (st != 0 && cur_sz == post_fsz) {
+            uint32_t th = 0U;
+            if (k10d_sdfs_open(sd_fs, tpath, 2, &th) != 0) {
+                if (sdfs_locked_seek(sd_fs, th, 0U, 0U) != 0U &&
+                    sdfs_locked_write(sd_fs, th, (uint32_t)(uintptr_t)(wal + 64U), 1536U) != 0U) {
+                    restored = 1;
+                }
+                k10d_sdfs_close(sd_fs, th);
             }
-            k10d_sdfs_close(sd_fs, th);
         }
     }
     (void)sdfs_locked_remove(sd_fs, wpath);
@@ -5548,6 +5573,7 @@ static int l_cam_lab_recover_raw_journal(lua_State *L) {
 
 static int l_cam_lab_save_raw_thumb(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0);
@@ -5606,6 +5632,7 @@ static int rk_hex_nibble(char c) {
 
 static int l_cam_ram_kernel_load(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
+    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "SDFS unavailable"); return 4; }
     ensure_sd_mounted(sd_fs);
