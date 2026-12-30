@@ -20,6 +20,7 @@
  *   +0x3400000 (512 KB): Clean 1x Layer A snapshot for playback zoom/pan
  */
 #include "k10d_prime_media.h"
+#include "k10d_fx_kernels.h"
 #include "k10d_rtos_bridge.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -2570,56 +2571,15 @@ int k10d_prime_diptych_finish(const char *title, const char *meta, int style) {
  * (zero extra SDRAM; since sy0 = floor(dy*src_h/dst_h) >= dy and sy0(dy+1) > dy, no
  * source row is ever overwritten before its last use). Uses 4-pixel SWAR averaging on
  * the 2.00x path (Prominar 8Z / B&L CinemaScope I) and 2-tap lerp on 1.33x/1.50x/1.80x. */
+static void prime_desq_yield_cb(void) {
+    if (k10d_rtos_dispatch_legal()) {
+        check_kernel_call_success_10459fea(1U);
+    }
+}
+
 static void desqueeze_plane_inplace(uint8_t *plane, uint32_t w,
                                     uint32_t src_h, uint32_t dst_h) {
-    uint32_t words = w >> 2;
-    if (src_h == dst_h * 2U) {
-        for (uint32_t dy = 0U; dy < dst_h; dy++) {
-            if ((dy & 127U) == 127U && k10d_rtos_dispatch_legal()) {
-                check_kernel_call_success_10459fea(1U);
-            }
-            const uint32_t *s0 = (const uint32_t *)(plane + (size_t)(dy * 2U) * w);
-            const uint32_t *s1 = (const uint32_t *)(plane + (size_t)(dy * 2U + 1U) * w);
-            uint32_t *d = (uint32_t *)(plane + (size_t)dy * w);
-            for (uint32_t i = 0U; i < words; i++) {
-                uint32_t a = s0[i];
-                uint32_t b = s1[i];
-                d[i] = (a | b) - (((a ^ b) & 0xfefefefeU) >> 1);
-            }
-        }
-        return;
-    }
-    for (uint32_t dy = 0U; dy < dst_h; dy++) {
-        if ((dy & 63U) == 63U && k10d_rtos_dispatch_legal()) {
-            check_kernel_call_success_10459fea(1U);
-        }
-        uint32_t pos = (dy * src_h * 256U) / dst_h;
-        uint32_t sy0 = pos >> 8;
-        uint32_t sy1 = (sy0 + 1U < src_h) ? (sy0 + 1U) : (src_h - 1U);
-        uint32_t f = pos & 0xffU;
-        uint8_t *drow = plane + (size_t)dy * w;
-        const uint8_t *s0 = plane + (size_t)sy0 * w;
-        const uint8_t *s1 = plane + (size_t)sy1 * w;
-        if (f < 16U) {
-            if (drow != s0) memcpy(drow, s0, w);
-        } else if (f >= 240U) {
-            if (drow != s1) memcpy(drow, s1, w);
-        } else if (f >= 112U && f <= 144U) {
-            const uint32_t *p0 = (const uint32_t *)s0;
-            const uint32_t *p1 = (const uint32_t *)s1;
-            uint32_t *pd = (uint32_t *)drow;
-            for (uint32_t i = 0U; i < words; i++) {
-                uint32_t a = p0[i];
-                uint32_t b = p1[i];
-                pd[i] = (a | b) - (((a ^ b) & 0xfefefefeU) >> 1);
-            }
-        } else {
-            uint32_t w0 = 256U - f;
-            for (uint32_t x = 0U; x < w; x++) {
-                drow[x] = (uint8_t)(((uint32_t)s0[x] * w0 + (uint32_t)s1[x] * f + 128U) >> 8);
-            }
-        }
-    }
+    k10d_fx_desqueeze_plane_inplace(plane, w, src_h, dst_h, prime_desq_yield_cb);
 }
 
 int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,

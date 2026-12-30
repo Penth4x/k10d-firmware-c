@@ -5,6 +5,7 @@
  * Pure 32-bit integer arithmetic (zero float, zero 64-bit div) for crisp FR60 speed.
  */
 #include "k10d_k10f.h"
+#include "k10d_fx_kernels.h"
 #include "k10d_photo_lab.h"
 #include "k10d_prime_media.h"
 #include "k10d_rtos_bridge.h"
@@ -442,258 +443,39 @@ static void k10f_fast_memset_u32(void *dst, uint8_t val, size_t n) {
     memset(dst, val, n);
 }
 
-/* ---- Shared Pure-Integer Analog Film FX Helpers (Slice #76: Tight -O2 Row Kernels + SRAM LUTs + Dual-RESCON Copyback!) ---- */
-static __attribute__((noinline, optimize("O2"))) uint32_t
-fx_row_grain_vig_u32(const uint32_t *sw, uint32_t *dw, uint32_t nw,
-                     const uint16_t *env_ga, const uint16_t *vig_gain,
-                     uint32_t s, uint32_t p_acc, int32_t p_step, int32_t p_step2) {
-    for (uint32_t x4 = 0U; x4 < nw; x4++) {
-        uint32_t w4 = sw[x4];
-        uint32_t y0 = w4 >> 24;
-        uint32_t y1 = (w4 >> 16) & 0xffU;
-        uint32_t y2 = (w4 >> 8) & 0xffU;
-        uint32_t y3 = w4 & 0xffU;
-
-        s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-        int16_t n0 = (int16_t)((int32_t)((s & 0x3fU) + ((s >> 6) & 0x3fU) + ((s >> 12) & 0x3fU)) - 95);
-        int16_t n1 = (int16_t)((int32_t)(((s >> 14) & 0x3fU) + ((s >> 20) & 0x3fU) + (s >> 26)) - 95);
-        int32_t t0 = (int32_t)y0 + (((int32_t)n0 * (int32_t)(int16_t)env_ga[y0]) >> 13);
-        if ((uint32_t)t0 > 255U) t0 = (t0 < 0) ? 0 : 255;
-        int32_t t1 = (int32_t)y1 + (((int32_t)n1 * (int32_t)(int16_t)env_ga[y1]) >> 13);
-        if ((uint32_t)t1 > 255U) t1 = (t1 < 0) ? 0 : 255;
-
-        s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-        int16_t n2 = (int16_t)((int32_t)((s & 0x3fU) + ((s >> 6) & 0x3fU) + ((s >> 12) & 0x3fU)) - 95);
-        int16_t n3 = (int16_t)((int32_t)(((s >> 14) & 0x3fU) + ((s >> 20) & 0x3fU) + (s >> 26)) - 95);
-        int32_t t2 = (int32_t)y2 + (((int32_t)n2 * (int32_t)(int16_t)env_ga[y2]) >> 13);
-        if ((uint32_t)t2 > 255U) t2 = (t2 < 0) ? 0 : 255;
-        int32_t t3 = (int32_t)y3 + (((int32_t)n3 * (int32_t)(int16_t)env_ga[y3]) >> 13);
-        if ((uint32_t)t3 > 255U) t3 = (t3 < 0) ? 0 : 255;
-
-        uint32_t rn2 = p_acc >> 16;
-        p_acc += (uint32_t)p_step;
-        p_step += p_step2;
-        if (rn2 > 256U) rn2 = 256U;
-        uint16_t gain = vig_gain[rn2];
-        if (gain < 256U) {
-            t0 = (int32_t)(((uint32_t)(uint16_t)t0 * (uint32_t)gain + 128U) >> 8);
-            t1 = (int32_t)(((uint32_t)(uint16_t)t1 * (uint32_t)gain + 128U) >> 8);
-            t2 = (int32_t)(((uint32_t)(uint16_t)t2 * (uint32_t)gain + 128U) >> 8);
-            t3 = (int32_t)(((uint32_t)(uint16_t)t3 * (uint32_t)gain + 128U) >> 8);
-        }
-        dw[x4] = ((uint32_t)t0 << 24) | ((uint32_t)t1 << 16) | ((uint32_t)t2 << 8) | (uint32_t)t3;
-    }
-    return s;
+/* ---- Firmware Callbacks Wiring Shared Single-Source-of-Truth custom/k10d_fx_kernels.c ---- */
+static void k10f_rtos_yield_cb(void) {
+    if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
 }
 
-static __attribute__((noinline, optimize("O2"))) uint32_t
-fx_row_grain_u32(const uint32_t *sw, uint32_t *dw, uint32_t nw,
-                 const uint16_t *env_ga, uint32_t s) {
-    for (uint32_t x4 = 0U; x4 < nw; x4++) {
-        uint32_t w4 = sw[x4];
-        uint32_t y0 = w4 >> 24;
-        uint32_t y1 = (w4 >> 16) & 0xffU;
-        uint32_t y2 = (w4 >> 8) & 0xffU;
-        uint32_t y3 = w4 & 0xffU;
-
-        s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-        int16_t n0 = (int16_t)((int32_t)((s & 0x3fU) + ((s >> 6) & 0x3fU) + ((s >> 12) & 0x3fU)) - 95);
-        int16_t n1 = (int16_t)((int32_t)(((s >> 14) & 0x3fU) + ((s >> 20) & 0x3fU) + (s >> 26)) - 95);
-        int32_t t0 = (int32_t)y0 + (((int32_t)n0 * (int32_t)(int16_t)env_ga[y0]) >> 13);
-        if ((uint32_t)t0 > 255U) t0 = (t0 < 0) ? 0 : 255;
-        int32_t t1 = (int32_t)y1 + (((int32_t)n1 * (int32_t)(int16_t)env_ga[y1]) >> 13);
-        if ((uint32_t)t1 > 255U) t1 = (t1 < 0) ? 0 : 255;
-
-        s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-        int16_t n2 = (int16_t)((int32_t)((s & 0x3fU) + ((s >> 6) & 0x3fU) + ((s >> 12) & 0x3fU)) - 95);
-        int16_t n3 = (int16_t)((int32_t)(((s >> 14) & 0x3fU) + ((s >> 20) & 0x3fU) + (s >> 26)) - 95);
-        int32_t t2 = (int32_t)y2 + (((int32_t)n2 * (int32_t)(int16_t)env_ga[y2]) >> 13);
-        if ((uint32_t)t2 > 255U) t2 = (t2 < 0) ? 0 : 255;
-        int32_t t3 = (int32_t)y3 + (((int32_t)n3 * (int32_t)(int16_t)env_ga[y3]) >> 13);
-        if ((uint32_t)t3 > 255U) t3 = (t3 < 0) ? 0 : 255;
-
-        dw[x4] = ((uint32_t)t0 << 24) | ((uint32_t)t1 << 16) | ((uint32_t)t2 << 8) | (uint32_t)t3;
-    }
-    return s;
+static int k10f_ui_abort_cb(void) {
+    return k10d_ui_abort_requested();
 }
 
-static __attribute__((noinline, optimize("O2"))) void
-fx_row_vig_u32(const uint32_t *sw, uint32_t *dw, uint32_t nw,
-               const uint16_t *vig_gain, uint32_t p_acc, int32_t p_step, int32_t p_step2) {
-    for (uint32_t x4 = 0U; x4 < nw; x4++) {
-        uint32_t w4 = sw[x4];
-        uint32_t rn2 = p_acc >> 16;
-        p_acc += (uint32_t)p_step;
-        p_step += p_step2;
-        if (rn2 > 256U) rn2 = 256U;
-        uint16_t gain = vig_gain[rn2];
-        if (gain < 256U) {
-            uint32_t y0 = (((w4 >> 24) * (uint32_t)gain + 128U) >> 8);
-            uint32_t y1 = ((((w4 >> 16) & 0xffU) * (uint32_t)gain + 128U) >> 8);
-            uint32_t y2 = ((((w4 >> 8) & 0xffU) * (uint32_t)gain + 128U) >> 8);
-            uint32_t y3 = (((w4 & 0xffU) * (uint32_t)gain + 128U) >> 8);
-            dw[x4] = (y0 << 24) | (y1 << 16) | (y2 << 8) | y3;
-        } else {
-            dw[x4] = w4;
-        }
+static int k10f_rescon_copyback_cb(uint8_t *dst, const uint8_t *src, uint32_t w, uint32_t h) {
+    uint32_t half_h = h >> 1;
+    size_t half_sz = (size_t)w * (size_t)half_h;
+    if ((w & 15U) == 0U && (h & 1U) == 0U && half_h >= 16U && (half_sz & 15U) == 0U &&
+        (((uintptr_t)dst | (uintptr_t)src) & 15U) == 0U &&
+        k10d_lab_rc_resize_dual((uint32_t)(uintptr_t)src, (uint32_t)(uintptr_t)dst,
+                                (uint32_t)(uintptr_t)(src + half_sz), (uint32_t)(uintptr_t)(dst + half_sz),
+                                (uint16_t)w, (uint16_t)half_h, (uint16_t)w,
+                                (uint16_t)w, (uint16_t)half_h, (uint16_t)w)) {
+        return 1;
     }
+    k10d_lab_fast_memcpy_u32(dst, src, (size_t)w * (size_t)h);
+    return 1;
 }
 
 static void fx_apply_grain_vig_u32(uint8_t *py_base, uint32_t w, uint32_t h,
                                    uint16_t grain_amt, uint16_t seed_id, uint16_t vig_amt) {
-    if (grain_amt == 0U && vig_amt == 0U) return;
-    int32_t ga = clamp_i((int32_t)grain_amt, 0, 80);
-    int32_t va = clamp_i((int32_t)vig_amt, 0, 220);
-    uint32_t s = 0x51a7c0deU ^ ((uint32_t)seed_id * 0x9e3779b9U);
-    if (s == 0U) s = 0x73a1b9d5U;
-
-    int32_t cx = (int32_t)(w >> 1), cy = (int32_t)(h >> 1);
-    uint32_t r2_max = (uint32_t)(((cx >> 2) * (cx >> 2)) + ((cy >> 2) * (cy >> 2)));
-    if (r2_max == 0U) r2_max = 1U;
-    uint32_t inv_r2 = (1U << 24) / r2_max;
-
-    /* Precompute 100% bit-exact 16-bit LUTs on the UI task's zero-wait-state on-chip SRAM stack
-     * (1,026 B total — zero SDRAM read-buffer thrashing!). */
-    uint16_t env_ga[256];
-    if (ga > 0) {
-        for (int32_t v = 0; v < 256; v++) {
-            int32_t e = (v * (272 - v)) >> 7;
-            if (e > 144) e = 144;
-            env_ga[v] = (uint16_t)(ga * e);
-        }
-    }
-    uint16_t vig_gain[257];
-    if (va > 0) {
-        for (uint32_t r = 0U; r <= 256U; r++) {
-            /* Slice #77g: Smooth optical 75% r^2 + 25% r^4 falloff (clearly visible vs old r^4!) */
-            uint32_t fall = (r * 3U + ((r * r) >> 8)) >> 2;
-            int32_t g = 256 - (int32_t)((fall * (uint32_t)va) >> 8);
-            if (g < 32) g = 32;
-            vig_gain[r] = (uint16_t)g;
-        }
-    }
-
     uint32_t stage_max = 0U;
     uint8_t *stage = k10d_prime_get_usb_stage_buf(&stage_max);
     size_t plane_sz = (size_t)w * (size_t)h;
-    int use_out = (stage && stage_max >= plane_sz && ((w & 3U) == 0U) &&
-                   (((uintptr_t)py_base | (uintptr_t)stage) & 3U) == 0U);
-    uint32_t nw = w >> 2;
-
-    if (use_out) {
-        int32_t dx_init = -(cx >> 2);
-        int exact_dx = ((cx & 3) == 0);
-        uint32_t dx0_sq = (uint32_t)(dx_init * dx_init);
-        int32_t p_step0 = (dx_init + dx_init + 1) * (int32_t)inv_r2;
-        int32_t p_step2 = (int32_t)(inv_r2 << 1);
-        if (ga > 0 && va > 0 && exact_dx) {
-            for (uint32_t y = 0U; y < h; y++) {
-                if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                int32_t dy = ((int32_t)y - cy) >> 2;
-                uint32_t p_acc0 = (dx0_sq + (uint32_t)(dy * dy)) * inv_r2;
-                s = fx_row_grain_vig_u32((const uint32_t *)(const void *)(py_base + (size_t)y * w),
-                                         (uint32_t *)(void *)(stage + (size_t)y * w),
-                                         nw, env_ga, vig_gain, s, p_acc0, p_step0, p_step2);
-            }
-        } else if (ga > 0 && va == 0) {
-            for (uint32_t y = 0U; y < h; y++) {
-                if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                s = fx_row_grain_u32((const uint32_t *)(const void *)(py_base + (size_t)y * w),
-                                     (uint32_t *)(void *)(stage + (size_t)y * w),
-                                     nw, env_ga, s);
-            }
-        } else if (ga == 0 && va > 0 && exact_dx) {
-            for (uint32_t y = 0U; y < h; y++) {
-                if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                int32_t dy = ((int32_t)y - cy) >> 2;
-                uint32_t p_acc0 = (dx0_sq + (uint32_t)(dy * dy)) * inv_r2;
-                fx_row_vig_u32((const uint32_t *)(const void *)(py_base + (size_t)y * w),
-                               (uint32_t *)(void *)(stage + (size_t)y * w),
-                               nw, vig_gain, p_acc0, p_step0, p_step2);
-            }
-        } else {
-            for (uint32_t y = 0U; y < h; y++) {
-                if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-                int32_t dy = ((int32_t)y - cy) >> 2;
-                uint32_t dy2 = (uint32_t)(dy * dy);
-                const uint32_t *sw = (const uint32_t *)(const void *)(py_base + (size_t)y * w);
-                uint32_t *dw = (uint32_t *)(void *)(stage + (size_t)y * w);
-                for (uint32_t x4 = 0U; x4 < nw; x4++) {
-                    uint32_t w4 = sw[x4];
-                    int32_t y0 = (int32_t)(w4 >> 24);
-                    int32_t y1 = (int32_t)((w4 >> 16) & 0xffU);
-                    int32_t y2 = (int32_t)((w4 >> 8) & 0xffU);
-                    int32_t y3 = (int32_t)(w4 & 0xffU);
-                    if (ga > 0) {
-                        s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-                        int16_t n0 = (int16_t)((int32_t)((s & 0x3fU) + ((s >> 6) & 0x3fU) + ((s >> 12) & 0x3fU)) - 95);
-                        int16_t n1 = (int16_t)((int32_t)(((s >> 14) & 0x3fU) + ((s >> 20) & 0x3fU) + (s >> 26)) - 95);
-                        y0 = clamp_i(y0 + (((int32_t)n0 * (int32_t)(int16_t)env_ga[y0]) >> 13), 0, 255);
-                        y1 = clamp_i(y1 + (((int32_t)n1 * (int32_t)(int16_t)env_ga[y1]) >> 13), 0, 255);
-                        s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-                        int16_t n2 = (int16_t)((int32_t)((s & 0x3fU) + ((s >> 6) & 0x3fU) + ((s >> 12) & 0x3fU)) - 95);
-                        int16_t n3 = (int16_t)((int32_t)(((s >> 14) & 0x3fU) + ((s >> 20) & 0x3fU) + (s >> 26)) - 95);
-                        y2 = clamp_i(y2 + (((int32_t)n2 * (int32_t)(int16_t)env_ga[y2]) >> 13), 0, 255);
-                        y3 = clamp_i(y3 + (((int32_t)n3 * (int32_t)(int16_t)env_ga[y3]) >> 13), 0, 255);
-                    }
-                    if (va > 0) {
-                        int32_t dx = ((int32_t)(x4 << 2) - cx) >> 2;
-                        uint32_t rn2 = (((uint32_t)(dx * dx) + dy2) * inv_r2) >> 16;
-                        if (rn2 > 256U) rn2 = 256U;
-                        uint16_t gain = vig_gain[rn2];
-                        if (gain < 256U) {
-                            y0 = (int32_t)(((uint32_t)(uint16_t)y0 * (uint32_t)gain + 128U) >> 8);
-                            y1 = (int32_t)(((uint32_t)(uint16_t)y1 * (uint32_t)gain + 128U) >> 8);
-                            y2 = (int32_t)(((uint32_t)(uint16_t)y2 * (uint32_t)gain + 128U) >> 8);
-                            y3 = (int32_t)(((uint32_t)(uint16_t)y3 * (uint32_t)gain + 128U) >> 8);
-                        }
-                    }
-                    dw[x4] = ((uint32_t)y0 << 24) | ((uint32_t)y1 << 16) | ((uint32_t)y2 << 8) | (uint32_t)y3;
-                }
-            }
-        }
-        /* Dual-RESCON 1:1 hardware DMA copy-back (top half RC0 || bottom half RC1 = ~167 ms vs ~450 ms CPU memcpy!) */
-        uint32_t half_h = h >> 1;
-        size_t half_sz = (size_t)w * (size_t)half_h;
-        if ((w & 15U) == 0U && (h & 1U) == 0U && half_h >= 16U && (half_sz & 15U) == 0U &&
-            (((uintptr_t)py_base | (uintptr_t)stage) & 15U) == 0U &&
-            k10d_lab_rc_resize_dual((uint32_t)(uintptr_t)stage, (uint32_t)(uintptr_t)py_base,
-                                    (uint32_t)(uintptr_t)(stage + half_sz), (uint32_t)(uintptr_t)(py_base + half_sz),
-                                    (uint16_t)w, (uint16_t)half_h, (uint16_t)w,
-                                    (uint16_t)w, (uint16_t)half_h, (uint16_t)w)) {
-            return;
-        }
-        k10d_lab_fast_memcpy_u32(py_base, stage, plane_sz);
-        return;
-    }
-
-    /* Fallback for small/unaligned buffers (e.g., Layer A 640x480 preview) */
-    for (uint32_t y = 0U; y < h; y++) {
-        if ((y & 127U) == 127U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-        int32_t dy = ((int32_t)y - cy) >> 2;
-        uint32_t dy2 = (uint32_t)(dy * dy);
-        uint8_t *py = py_base + y * w;
-        for (uint32_t x = 0U; x < w; x++) {
-            int32_t yv = py[x];
-            if (ga > 0) {
-                s ^= s << 13; s ^= s >> 17; s ^= s << 5;
-                int32_t n0 = (int32_t)((s & 0x3fU) + ((s >> 8) & 0x3fU) + ((s >> 16) & 0x3fU)) - 95;
-                int32_t env = (yv * (272 - yv)) >> 7;
-                if (env > 144) env = 144;
-                yv = clamp_i(yv + ((n0 * ga * env) >> 13), 0, 255);
-            }
-            if (va > 0) {
-                int32_t dx = ((int32_t)x - cx) >> 2;
-                uint32_t rn2 = (((uint32_t)(dx * dx) + dy2) * inv_r2) >> 16;
-                if (rn2 > 256U) rn2 = 256U;
-                uint32_t fall = (rn2 * rn2) >> 8;
-                int32_t gain = 256 - (int32_t)((fall * (uint32_t)va) >> 8);
-                if (gain < 32) gain = 32;
-                yv = (yv * gain + 128) >> 8;
-            }
-            py[x] = (uint8_t)yv;
-        }
-    }
+    uint8_t *use_stage = (stage && stage_max >= plane_sz && ((w & 3U) == 0U) &&
+                          (((uintptr_t)py_base | (uintptr_t)stage) & 3U) == 0U) ? stage : NULL;
+    k10d_fx_grain_vig(py_base, w, h, grain_amt, seed_id, vig_amt,
+                      use_stage, k10f_rtos_yield_cb, k10f_rescon_copyback_cb);
 }
 
 static void fx_apply_grain(uint8_t *py_base, uint32_t w, uint32_t h, uint16_t amt, uint16_t seed_id) {
@@ -705,267 +487,19 @@ static void fx_apply_vignette(uint8_t *py_base, uint32_t w, uint32_t h, uint16_t
 }
 
 static void fx_apply_vignette_quad(uint8_t *py_base, uint32_t w, uint32_t h, uint16_t amt) {
-    if (amt == 0U) return;
-    int32_t a = clamp_i((int32_t)amt, 0, 220);
-    uint32_t cw = w >> 1, ch = h >> 1;
-    int32_t cx = (int32_t)(cw >> 1), cy = (int32_t)(ch >> 1);
-    uint32_t r2_max = (uint32_t)(((cx >> 1) * (cx >> 1)) + ((cy >> 1) * (cy >> 1)));
-    if (r2_max == 0U) r2_max = 1U;
-    uint32_t inv_r2 = (1U << 24) / r2_max;
-    for (uint32_t hy = 0U; hy < ch; hy++) {
-        if ((hy & 63U) == 63U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-        int32_t dy = ((int32_t)hy - cy) >> 1;
-        uint32_t dy2 = (uint32_t)(dy * dy);
-        uint8_t *py0 = py_base + (hy << 1) * w;
-        uint8_t *py1 = py0 + w;
-        for (uint32_t hx = 0U; hx < cw; hx++) {
-            int32_t dx = ((int32_t)hx - cx) >> 1;
-            uint32_t rn2 = (((uint32_t)(dx * dx) + dy2) * inv_r2) >> 16;
-            if (rn2 > 256U) rn2 = 256U;
-            /* Slice #77g: Smooth optical 75% r^2 + 25% r^4 falloff (clearly visible vs old r^4!) */
-            uint32_t fall = (rn2 * 3U + ((rn2 * rn2) >> 8)) >> 2;
-            int32_t gain = 256 - (int32_t)((fall * (uint32_t)a) >> 8);
-            if (gain < 32) gain = 32;
-            uint32_t x2 = hx << 1;
-            py0[x2]      = (uint8_t)(((int32_t)py0[x2]      * gain + 128) >> 8);
-            py0[x2 + 1U] = (uint8_t)(((int32_t)py0[x2 + 1U] * gain + 128) >> 8);
-            py1[x2]      = (uint8_t)(((int32_t)py1[x2]      * gain + 128) >> 8);
-            py1[x2 + 1U] = (uint8_t)(((int32_t)py1[x2 + 1U] * gain + 128) >> 8);
-        }
-    }
+    k10d_fx_vignette_quad(py_base, w, h, amt, k10f_rtos_yield_cb);
 }
-
-/* ---- Slice #77g: Darktable-Style Haze Removal (Dark Channel Prior, Halo-Free Bilinear) ---- */
-static uint16_t g_dehaze_grid[32 * 24];
-static uint16_t g_dehaze_tmp[32 * 24];
 
 static void fx_apply_dehaze(uint8_t *py_base, uint8_t *pcb_base, uint8_t *pcr_base,
                             uint32_t w, uint32_t h, int is_420,
                             uint16_t strength, uint16_t distance) {
-    if (!py_base || !pcb_base || !pcr_base || strength == 0U || w < 32U || h < 24U) return;
-    int32_t str  = clamp_i((int32_t)strength, 0, 100);
-    int32_t dist = clamp_i((int32_t)(distance ? distance : 60U), 10, 100);
-    uint32_t cw = w >> 1;
-    const uint32_t gw = 32U, gh = 24U;
-
-    int32_t max_dark = 0, air_y = 235;
-    for (uint32_t gy = 0U; gy < gh; gy++) {
-        uint32_t y0 = (gy * h) / gh, y1 = ((gy + 1U) * h) / gh;
-        uint32_t ystep = (y1 - y0 > 8U) ? ((y1 - y0) >> 2) : 2U;
-        if (ystep < 2U) ystep = 2U;
-        for (uint32_t gx = 0U; gx < gw; gx++) {
-            uint32_t x0 = (gx * w) / gw, x1 = ((gx + 1U) * w) / gw;
-            uint32_t xstep = (x1 - x0 > 8U) ? ((x1 - x0) >> 2) : 2U;
-            if (xstep < 2U) xstep = 2U;
-            int32_t dmin = 255, ysum = 0, cnt = 0;
-            for (uint32_t y = y0; y < y1; y += ystep) {
-                const uint8_t *py  = py_base  + (size_t)y * w;
-                uint32_t cy = is_420 ? (y >> 1) : y;
-                const uint8_t *pcb = pcb_base + (size_t)cy * cw;
-                const uint8_t *pcr = pcr_base + (size_t)cy * cw;
-                for (uint32_t x = x0; x < x1; x += xstep) {
-                    int32_t Y = py[x];
-                    int32_t cb = (int32_t)pcb[x >> 1] - 128;
-                    int32_t cr = (int32_t)pcr[x >> 1] - 128;
-                    int32_t R = clamp_i(Y + ((359 * cr + 128) >> 8), 0, 255);
-                    int32_t G = clamp_i(Y - ((88 * cb + 183 * cr + 128) >> 8), 0, 255);
-                    int32_t B = clamp_i(Y + ((454 * cb + 128) >> 8), 0, 255);
-                    int32_t mn = R < G ? (R < B ? R : B) : (G < B ? G : B);
-                    if (mn < dmin) dmin = mn;
-                    ysum += Y; cnt++;
-                }
-            }
-            g_dehaze_grid[gy * gw + gx] = (uint16_t)dmin;
-            if (dmin > max_dark && cnt > 0) { max_dark = dmin; air_y = ysum / cnt; }
-        }
-    }
-    if (air_y < 185) air_y = 185;
-    if (air_y > 252) air_y = 252;
-
-    for (int pass = 0; pass < 2; pass++) {
-        for (uint32_t gy = 0U; gy < gh; gy++) {
-            for (uint32_t gx = 0U; gx < gw; gx++) {
-                uint32_t sum = 0U, n = 0U;
-                for (int dy = -1; dy <= 1; dy++) {
-                    int yy = (int)gy + dy;
-                    if (yy < 0 || yy >= (int)gh) continue;
-                    for (int dx = -1; dx <= 1; dx++) {
-                        int xx = (int)gx + dx;
-                        if (xx < 0 || xx >= (int)gw) continue;
-                        sum += g_dehaze_grid[(uint32_t)yy * gw + (uint32_t)xx];
-                        n++;
-                    }
-                }
-                g_dehaze_tmp[gy * gw + gx] = (uint16_t)((sum + (n >> 1)) / n);
-            }
-        }
-        memcpy(g_dehaze_grid, g_dehaze_tmp, sizeof(g_dehaze_grid));
-    }
-
-    int32_t omega_q8 = (str * 230) / 100;
-    int32_t t_min_q8 = 256 - (dist * 184) / 100;
-    if (t_min_q8 < 72) t_min_q8 = 72;
-    for (uint32_t i = 0U; i < gw * gh; i++) {
-        int32_t d_norm = ((int32_t)g_dehaze_grid[i] * 256) / air_y;
-        if (d_norm > 256) d_norm = 256;
-        int32_t t = 256 - ((omega_q8 * d_norm) >> 8);
-        if (t < t_min_q8) t = t_min_q8;
-        /* Precompute reciprocal inv_t_q8 = (256 * 256) / t so per-pixel loop has ZERO divides! */
-        g_dehaze_grid[i] = (uint16_t)(65536 / t);
-    }
-
-    uint32_t gx_max_f = (gw - 1U) * 256U;
-    int fast_u32 = ((w & 7U) == 0U) &&
-                   ((((uintptr_t)py_base | (uintptr_t)pcb_base | (uintptr_t)pcr_base) & 3U) == 0U);
-    uint32_t gx_step4 = ((gw - 1U) * 262144U) / (w - 1U); /* Q16 step per 4 luma px */
-    uint32_t gx_step2 = ((gw - 1U) * 131072U) / (w - 1U); /* Q16 step per 2 luma px */
-
-    for (uint32_t y = 0U; y < h; y++) {
-        if ((y & 63U) == 63U) {
-            if (k10d_ui_abort_requested()) return;
-            if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
-        }
-        uint32_t gy_f = (y * (gh - 1U) * 256U) / (h - 1U);
-        uint32_t gy0 = gy_f >> 8, gy1 = (gy0 + 1U < gh) ? gy0 + 1U : gy0;
-        uint32_t fy = gy_f & 255U;
-        int32_t row_inv[32];
-        const uint16_t *gr0 = g_dehaze_grid + gy0 * gw;
-        const uint16_t *gr1 = g_dehaze_grid + gy1 * gw;
-        for (uint32_t gx = 0U; gx < gw; gx++) {
-            int32_t a = (int32_t)gr0[gx];
-            int32_t b = (int32_t)gr1[gx];
-            row_inv[gx] = a + (((b - a) * (int32_t)fy) >> 8);
-        }
-
-        uint8_t *py = py_base + (size_t)y * w;
-        int do_c = (!is_420 || ((y & 1U) == 0U));
-        uint32_t cy = is_420 ? (y >> 1) : y;
-        uint8_t *pcb = pcb_base + (size_t)cy * cw;
-        uint8_t *pcr = pcr_base + (size_t)cy * cw;
-        uint32_t gx_acc = 0U;
-
-        if (fast_u32) {
-            uint32_t *pyw  = (uint32_t *)(void *)py;
-            uint32_t *pcbw = (uint32_t *)(void *)pcb;
-            uint32_t *pcrw = (uint32_t *)(void *)pcr;
-            uint32_t n8 = w >> 3;
-            for (uint32_t i = 0U; i < n8; i++) {
-                uint32_t gxf0 = gx_acc >> 8; if (gxf0 > gx_max_f) gxf0 = gx_max_f; gx_acc += gx_step4;
-                uint32_t gx0 = gxf0 >> 8, gx0n = (gx0 + 1U < gw) ? gx0 + 1U : gx0;
-                int32_t inv0 = row_inv[gx0] + (((row_inv[gx0n] - row_inv[gx0]) * (int32_t)(gxf0 & 255U)) >> 8);
-
-                uint32_t gxf1 = gx_acc >> 8; if (gxf1 > gx_max_f) gxf1 = gx_max_f; gx_acc += gx_step4;
-                uint32_t gx1 = gxf1 >> 8, gx1n = (gx1 + 1U < gw) ? gx1 + 1U : gx1;
-                int32_t inv1 = row_inv[gx1] + (((row_inv[gx1n] - row_inv[gx1]) * (int32_t)(gxf1 & 255U)) >> 8);
-
-                uint32_t w0 = pyw[i << 1];
-                int32_t y0 = clamp_i(air_y + ((((int32_t)(w0 >> 24)          - air_y) * inv0) >> 8), 0, 255);
-                int32_t y1 = clamp_i(air_y + ((((int32_t)((w0 >> 16) & 0xffU) - air_y) * inv0) >> 8), 0, 255);
-                int32_t y2 = clamp_i(air_y + ((((int32_t)((w0 >> 8)  & 0xffU) - air_y) * inv0) >> 8), 0, 255);
-                int32_t y3 = clamp_i(air_y + ((((int32_t)(w0         & 0xffU) - air_y) * inv0) >> 8), 0, 255);
-                pyw[i << 1] = ((uint32_t)y0 << 24) | ((uint32_t)y1 << 16) | ((uint32_t)y2 << 8) | (uint32_t)y3;
-
-                uint32_t w1 = pyw[(i << 1) + 1U];
-                int32_t y4 = clamp_i(air_y + ((((int32_t)(w1 >> 24)          - air_y) * inv1) >> 8), 0, 255);
-                int32_t y5 = clamp_i(air_y + ((((int32_t)((w1 >> 16) & 0xffU) - air_y) * inv1) >> 8), 0, 255);
-                int32_t y6 = clamp_i(air_y + ((((int32_t)((w1 >> 8)  & 0xffU) - air_y) * inv1) >> 8), 0, 255);
-                int32_t y7 = clamp_i(air_y + ((((int32_t)(w1         & 0xffU) - air_y) * inv1) >> 8), 0, 255);
-                pyw[(i << 1) + 1U] = ((uint32_t)y4 << 24) | ((uint32_t)y5 << 16) | ((uint32_t)y6 << 8) | (uint32_t)y7;
-
-                if (do_c) {
-                    int32_t ic0 = (256 + inv0) >> 1;
-                    int32_t ic1 = (256 + inv1) >> 1;
-                    uint32_t wb = pcbw[i];
-                    int32_t b0 = clamp_i(128 + ((((int32_t)(wb >> 24)          - 128) * ic0) >> 8), 0, 255);
-                    int32_t b1 = clamp_i(128 + ((((int32_t)((wb >> 16) & 0xffU) - 128) * ic0) >> 8), 0, 255);
-                    int32_t b2 = clamp_i(128 + ((((int32_t)((wb >> 8)  & 0xffU) - 128) * ic1) >> 8), 0, 255);
-                    int32_t b3 = clamp_i(128 + ((((int32_t)(wb         & 0xffU) - 128) * ic1) >> 8), 0, 255);
-                    pcbw[i] = ((uint32_t)b0 << 24) | ((uint32_t)b1 << 16) | ((uint32_t)b2 << 8) | (uint32_t)b3;
-
-                    uint32_t wr = pcrw[i];
-                    int32_t r0 = clamp_i(128 + ((((int32_t)(wr >> 24)          - 128) * ic0) >> 8), 0, 255);
-                    int32_t r1 = clamp_i(128 + ((((int32_t)((wr >> 16) & 0xffU) - 128) * ic0) >> 8), 0, 255);
-                    int32_t r2 = clamp_i(128 + ((((int32_t)((wr >> 8)  & 0xffU) - 128) * ic1) >> 8), 0, 255);
-                    int32_t r3 = clamp_i(128 + ((((int32_t)(wr         & 0xffU) - 128) * ic1) >> 8), 0, 255);
-                    pcrw[i] = ((uint32_t)r0 << 24) | ((uint32_t)r1 << 16) | ((uint32_t)r2 << 8) | (uint32_t)r3;
-                }
-            }
-        } else {
-            for (uint32_t x = 0U; x < w; x += 2U) {
-                uint32_t gx_f = gx_acc >> 8;
-                if (gx_f > gx_max_f) gx_f = gx_max_f;
-                gx_acc += gx_step2;
-                uint32_t gx0 = gx_f >> 8, gx1 = (gx0 + 1U < gw) ? gx0 + 1U : gx0;
-                int32_t inv_q8 = row_inv[gx0] + (((row_inv[gx1] - row_inv[gx0]) * (int32_t)(gx_f & 255U)) >> 8);
-
-                py[x]      = (uint8_t)clamp_i(air_y + (((int32_t)py[x]      - air_y) * inv_q8 >> 8), 0, 255);
-                py[x + 1U] = (uint8_t)clamp_i(air_y + (((int32_t)py[x + 1U] - air_y) * inv_q8 >> 8), 0, 255);
-                if (do_c) {
-                    int32_t inv_c = (256 + inv_q8) >> 1;
-                    uint32_t cx = x >> 1;
-                    pcb[cx] = (uint8_t)clamp_i(128 + ((((int32_t)pcb[cx] - 128) * inv_c) >> 8), 0, 255);
-                    pcr[cx] = (uint8_t)clamp_i(128 + ((((int32_t)pcr[cx] - 128) * inv_c) >> 8), 0, 255);
-                }
-            }
-        }
-    }
+    k10d_fx_dehaze(py_base, pcb_base, pcr_base, w, h, is_420, strength, distance,
+                   k10f_ui_abort_cb, k10f_rtos_yield_cb);
 }
 
 static void fx_apply_quartz_date(uint8_t *py_base, uint8_t *pcb_base, uint8_t *pcr_base,
                                  uint32_t w, uint32_t h, int is_420, uint32_t ymd) {
-    if (ymd == 0U || w < 160U || h < 80U) return;
-    static const uint8_t font[12][7] = {
-        {0x0E,0x11,0x11,0x11,0x11,0x11,0x0E}, {0x04,0x0C,0x04,0x04,0x04,0x04,0x0E},
-        {0x0E,0x11,0x01,0x06,0x08,0x10,0x1F}, {0x0E,0x11,0x01,0x06,0x01,0x11,0x0E},
-        {0x02,0x06,0x0A,0x12,0x1F,0x02,0x02}, {0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E},
-        {0x06,0x08,0x10,0x1E,0x11,0x11,0x0E}, {0x1F,0x01,0x02,0x04,0x08,0x08,0x08},
-        {0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E}, {0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C},
-        {0x06,0x06,0x04,0x00,0x00,0x00,0x00}, {0x00,0x00,0x00,0x00,0x00,0x00,0x00},
-    };
-    uint32_t cw = w >> 1;
-    uint32_t yy = (ymd / 10000U) % 100U;
-    uint32_t mm = (ymd / 100U) % 100U; if (mm < 1U || mm > 12U) mm = 12U;
-    uint32_t dd = ymd % 100U;          if (dd < 1U || dd > 31U) dd = 27U;
-    uint8_t msg[9] = { 10, (uint8_t)(yy / 10U), (uint8_t)(yy % 10U), 11,
-                       (uint8_t)(mm / 10U), (uint8_t)(mm % 10U), 11,
-                       (uint8_t)(dd / 10U), (uint8_t)(dd % 10U) };
-    uint32_t scale = w / 260U; if (scale < 2U) scale = 2U; if (scale > 10U) scale = 10U;
-    uint32_t x0 = w - 54U * scale - scale * 8U;
-    uint32_t y0 = h - 7U * scale - scale * 8U;
-    for (int pass = 0; pass < 2; pass++) {
-        int rad = (pass == 0) ? (int)scale : 0;
-        for (uint32_t ci = 0U; ci < 9U; ci++) {
-            const uint8_t *g = font[msg[ci]];
-            for (uint32_t gy = 0U; gy < 7U; gy++) {
-                uint8_t bits = g[gy];
-                for (uint32_t gx = 0U; gx < 5U; gx++) {
-                    if (!(bits & (1U << (4U - gx)))) continue;
-                    int px0 = (int)(x0 + (ci * 6U + gx) * scale) - rad;
-                    int py0 = (int)(y0 + gy * scale) - rad;
-                    int px1 = px0 + (int)scale + 2 * rad;
-                    int py1 = py0 + (int)scale + 2 * rad;
-                    for (int py = py0; py < py1; py++) {
-                        if (py < 0 || py >= (int)h) continue;
-                        uint32_t cy = is_420 ? ((uint32_t)py >> 1) : (uint32_t)py;
-                        for (int px = px0; px < px1; px++) {
-                            if (px < 0 || px >= (int)w) continue;
-                            uint32_t idx  = (uint32_t)py * w + (uint32_t)px;
-                            uint32_t cidx = cy * cw + ((uint32_t)px >> 1);
-                            if (pass == 0) {
-                                py_base[idx]   = (uint8_t)clamp_i(py_base[idx] + 42, 0, 255);
-                                pcr_base[cidx] = (uint8_t)clamp_i(pcr_base[cidx] + 48, 0, 255);
-                                pcb_base[cidx] = (uint8_t)clamp_i(pcb_base[cidx] - 34, 0, 255);
-                            } else {
-                                py_base[idx]   = (uint8_t)clamp_i((py_base[idx] * 40 + 210 * 216) >> 8, 0, 255);
-                                pcr_base[cidx] = (uint8_t)clamp_i((pcr_base[cidx] * 40 + 232 * 216) >> 8, 0, 255);
-                                pcb_base[cidx] = (uint8_t)clamp_i((pcb_base[cidx] * 40 + 42 * 216) >> 8, 0, 255);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+    k10d_fx_quartz_date(py_base, pcb_base, pcr_base, w, h, is_420, ymd);
 }
 
 /* ---- Silicon-Exact Hardware Dual-RESCON (0x40020000 + 0x400F0000) 4:4:4 Engine ----

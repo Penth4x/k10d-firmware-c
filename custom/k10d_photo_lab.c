@@ -5,6 +5,7 @@
  * Pure 32-bit integer arithmetic (zero soft-float!) for blazing FR60 speed.
  */
 #include "k10d_photo_lab.h"
+#include "k10d_fx_kernels.h"
 #include "k10d_k10f.h"
 #include "k10d_prime_media.h"
 #include "k10d_rtos_bridge.h"
@@ -3585,50 +3586,8 @@ int k10d_lab_fit_crop_layer_a(void) {
 
 static void desqueeze_ycbcr420_inplace(uint8_t *dst_y, uint8_t desq_idx) {
     if (!dst_y || desq_idx == 0U || desq_idx > 4U) return;
-    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
-    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
-
-    static const uint16_t k_out_h[5] = { 480U, 320U, 288U, 240U, 216U };
-    int out_h = (int)k_out_h[desq_idx];
-    int y0    = (480 - out_h) >> 1;
-    int half  = out_h >> 1;
-
-    /* Y plane (640x480): copy top half bottom-up, bottom half top-down (zero overlap!) */
-    for (int dy = half - 1; dy >= 0; dy--) {
-        int sy = (dy * 480) / out_h;
-        memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
-    }
-    for (int dy = half; dy < out_h; dy++) {
-        int sy = (dy * 480) / out_h;
-        if (sy > 479) sy = 479;
-        memcpy(dst_y + (size_t)(y0 + dy) * 640U, dst_y + (size_t)sy * 640U, 640U);
-    }
-    /* Cb/Cr planes (320x240) */
-    int ch_h = out_h >> 1;
-    int cy0  = y0 >> 1;
-    int chalf = ch_h >> 1;
-    for (int dy = chalf - 1; dy >= 0; dy--) {
-        int sy = (dy * 240) / ch_h;
-        memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
-        memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
-    }
-    for (int dy = chalf; dy < ch_h; dy++) {
-        int sy = (dy * 240) / ch_h;
-        if (sy > 239) sy = 239;
-        memcpy(dst_cb + (size_t)(cy0 + dy) * 320U, dst_cb + (size_t)sy * 320U, 320U);
-        memcpy(dst_cr + (size_t)(cy0 + dy) * 320U, dst_cr + (size_t)sy * 320U, 320U);
-    }
-    /* Clean black cinema letterbox bars + crisp 1px Pentax Gold framing lines */
-    if (y0 > 0) {
-        memset(dst_y, 0, (size_t)y0 * 640U);
-        memset(dst_y + (size_t)(y0 + out_h) * 640U, 0, (size_t)(480 - (y0 + out_h)) * 640U);
-        memset(dst_cb, 128, (size_t)cy0 * 320U);
-        memset(dst_cr, 128, (size_t)cy0 * 320U);
-        memset(dst_cb + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
-        memset(dst_cr + (size_t)(cy0 + ch_h) * 320U, 128, (size_t)(240 - (cy0 + ch_h)) * 320U);
-        memset(dst_y + (size_t)(y0 - 1) * 640U, 200, 640U);
-        memset(dst_y + (size_t)(y0 + out_h) * 640U, 200, 640U);
-    }
+    k10d_fx_desqueeze_letterbox(dst_y, dst_y + K10D_FB_CB_OFF, dst_y + K10D_FB_CR_OFF,
+                                640U, 480U, 1, desq_idx, 200U);
 }
 
 static void split_composite_layer_a(const uint8_t *before_fb, const uint8_t *after_fb, int split_x) {

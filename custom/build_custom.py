@@ -250,6 +250,7 @@ def main():
         REPO / "custom/k10d_lvgl_display.c",
         REPO / "custom/k10d_prime_media.c",
         REPO / "custom/k10d_photo_lab.c",
+        REPO / "custom/k10d_fx_kernels.c",
         REPO / "custom/k10d_k10f.c",
         REPO / "custom/k10d_usb.c",
         REPO / "custom/k10d_shooting.c",
@@ -263,7 +264,7 @@ def main():
     for src in custom_srcs:
         obj = OUT / "custom" / src.with_suffix(".o").name
         custom_objs.append(obj)
-        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c", "k10d_photo_lab.c", "k10d_k10f.c", "k10d_core_bench.c") else CUSTOM_CFLAGS
+        flags = FAST_DISPLAY_CFLAGS if src.name in ("k10d_lvgl_display.c", "k10d_prime_media.c", "k10d_photo_lab.c", "k10d_fx_kernels.c", "k10d_k10f.c", "k10d_core_bench.c") else CUSTOM_CFLAGS
         jobs.append(([CC] + flags + ["-c", "-o", str(obj), str(src)], obj, src))
 
     setjmp_s = REPO / "custom/fr30_setjmp.S"
