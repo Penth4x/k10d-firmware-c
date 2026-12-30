@@ -483,20 +483,23 @@ void k10d_lab_build_b000_lut(uint8_t b000[4096], int8_t highlights, int8_t ev_te
     int32_t ev_i = clamp_i32(ev_tenths, -30, 30) + 30;
     uint32_t exp_q8 = k_exp_q8[ev_i];
     if (hi_p > 0) {
-        /* C1-smooth high-knee filmic highlight shoulder above y_eff > 1536 (upper ~1.4 stops only!):
-         * shadows & midtones stay 100% untouched (zero HDR flatness/gray clouds), quadratic onset
-         * eliminates elbow artifacts, and floor=58 (-1.14 EV max) keeps sunlit sparkle luminous! */
-        uint32_t k_scale = (uint32_t)clamp_i32(22000 / hi_p, 1200, 22000);
+        /* Strictly monotonic C1-smooth Reinhard highlight shoulder (0x4010B000 scalar RGB gain):
+         *   hi_p = 1..15 maps knee from 3615 (-0.18 EV) down to 1585 (-1.37 EV);
+         *   hi_p = 8 -> knee = 2600 (-0.65 EV): 0.00 midtone delta below knee, zero solarization!
+         *   Above knee: y_out = knee + (H * d) / (d + H), H = 4095 - knee, d = y_eff - knee;
+         *   g = round(128 * y_out / y_eff). Guaranteed dy_out/dy = (H/(d+H))^2 > 0 everywhere. */
+        uint32_t knee = (uint32_t)(3760 - hi_p * 145);
+        if (knee < 1536U) knee = 1536U;
+        uint32_t H = 4095U - knee;
         for (uint32_t i = 0U; i < 4096U; i++) {
             uint32_t y_eff = (i * exp_q8) >> 8;
-            if (y_eff <= 1536U) {
+            if (y_eff <= knee || y_eff == 0U) {
                 b000[i] = 128U;
             } else {
-                uint32_t d = y_eff - 1536U;
-                uint32_t d_eff = (d * d) / (d + 1024U);
-                uint32_t denom = k_scale + d_eff;
-                uint32_t g = (128U * k_scale + (denom >> 1)) / denom;
-                if (g < 58U) g = 58U;
+                uint32_t d = y_eff - knee;
+                uint32_t y_out = knee + (H * d) / (d + H);
+                uint32_t g = (128U * y_out + (y_eff >> 1)) / y_eff;
+                if (g < 1U) g = 1U;
                 if (g > 128U) g = 128U;
                 b000[i] = (uint8_t)g;
             }
