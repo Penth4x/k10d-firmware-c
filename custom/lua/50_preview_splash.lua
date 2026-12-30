@@ -46,6 +46,11 @@ local function capture_digital_preview(try_wait_ccd)
         end
       end
       if cam.arm_ccd then cam.arm_ccd(true) end
+    elseif try_wait_ccd then
+      -- Physical PRV lever timed out with no new shutter/CCD frame: do NOT silently pretend
+      -- the last shot on SD/SDRAM is a fresh Digital Preview!
+      if cam.arm_ccd then cam.arm_ccd(true) end
+      return false, false
     end
   end
   if cam.prime_blit_cap_layer_a and cam.prime_blit_cap_layer_a() then

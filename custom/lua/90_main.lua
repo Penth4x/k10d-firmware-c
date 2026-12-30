@@ -189,20 +189,22 @@ function on_tick()
     end
   end
 
-  -- Idle Background RAW Thumbnail Cache: when camera is idle (>= 2.5 s) on Home/Playback/Gallery,
+  -- Idle Background RAW Thumbnail Cache: when camera is idle (>= 6 s) on Home/Playback/Gallery,
   -- pre-render 1 uncached pure 12-bit RAW (newest first) via off-screen HW B2Y 4x4 + Dual-RESCON +
   -- HW JPEG encode (~170 ms, ZERO Layer A flicker, immediately preemptible on any key/shutter!).
-  if idle_ticks >= 25 and (idle_ticks % 10) == 5
+  if idle_ticks >= 50 and (idle_ticks % 10) == 0
      and (screen == 'info' or screen == 'photo' or screen == 'thumb_grid')
      and cam.lab_save_raw_thumb and pz and pz.thm_path_for
      and (not cam.usb_mode or cam.usb_mode() ~= 'msc') then
     local bs = chrome.battery_status(false)
     if (not bs) or bs.ok_write then
       if #shot_lines == 0 then load_shot_log() end
+      pz.thm_skip = pz.thm_skip or {}
       local target = nil
       for i = #shot_lines, 1, -1 do
         local e = shot_lines[i]
-        if e and (e.kind == 'dng' or e.kind == 'pef') and (e.size or 0) > 1000000 and (e.size or 0) < 15600000 then
+        if e and (e.kind == 'dng' or e.kind == 'pef') and (e.size or 0) > 1000000 and (e.size or 0) < 15600000
+           and not pz.thm_skip[e.path] then
           local tp = pz.thm_path_for(e.path)
           if tp and cam.get_file_attr(tp) == nil then
             target = { path = e.path, thm = tp }
@@ -214,11 +216,16 @@ function on_tick()
         if cam.ui_preempt_mode then cam.ui_preempt_mode(true) end
         local rok = (cam.raw_ring_has and cam.raw_ring_has(target.path) and cam.raw_ring_load(target.path))
           or (cam.prime_load_raw and cam.prime_load_raw(target.path))
+        local aborted = cam.ui_aborted and cam.ui_aborted() or false
         local tok = false
-        if rok and not (cam.ui_aborted and cam.ui_aborted()) then
+        if rok and not aborted then
           tok = cam.lab_save_raw_thumb(target.thm) and true or false
+          aborted = cam.ui_aborted and cam.ui_aborted() or false
         end
         if cam.ui_preempt_mode then cam.ui_preempt_mode(false) end
+        if (not tok) and (not aborted) then
+          pz.thm_skip[target.path] = true
+        end
         if tok and screen == 'thumb_grid' then
           pz.thumb_page = -1
           on_draw()
@@ -303,7 +310,7 @@ local function run_custom_action(act)
   elseif act == 'thumb_grid' then
     load_shot_log(); screen = 'thumb_grid'; on_draw(); return true
   elseif act == 'sr_focal' then
-    local raw_fl = (cam.setting_get(0x60) or 13) + 1
+    local raw_fl = (cam.setting_get(0x63) or 12) + 1
     sr_fl.idx = math.max(1, math.min(#sr_fl.list, raw_fl))
     sr_fl.msg = ''; screen = 'sr_focal'; on_draw(); return true
   elseif act == 'sd' then
@@ -429,15 +436,18 @@ function on_input(ev)
     if prv_method == 0 then
       return
     end
-    local _, fresh = capture_digital_preview(true)
+    local ok_p, fresh = capture_digital_preview(true)
     if screen == 'preview' and not fresh then
       screen = 'info'
-    else
+    elseif ok_p then
       screen = 'preview'
       if fresh then
         last_shot_msg = 'Digital Preview captured (RAM only, 0 SD write)'
         last_shot_ttl = 30
       end
+    else
+      last_shot_msg = 'Digital Preview: no shutter readout'
+      last_shot_ttl = 30
     end
     on_draw()
     return
@@ -1205,15 +1215,15 @@ function on_input(ev)
   end
   if screen == 'sr_focal' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
-    if ev.green then sr_fl.idx = 12; sr_fl.msg = 'Reset to 50mm'; on_draw(); return end
+    if ev.green then sr_fl.idx = 13; sr_fl.msg = 'Reset to 50mm'; on_draw(); return end
     if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       sr_fl.idx = math.max(1, math.min(#sr_fl.list, sr_fl.idx + d))
       sr_fl.msg = ''; on_draw(); return
     end
     if ev.ok then
-      local mm = sr_fl.list[sr_fl.idx] or 58
-      cam.setting_set(0x60, sr_fl.idx - 1)
+      local mm = sr_fl.list[sr_fl.idx] or 50
+      cam.setting_set(0x63, sr_fl.idx - 1)
       cam.sync_companion()
       m42_lenses[m42_idx].fl = tostring(mm) .. 'mm'
       sr_fl.msg = string.format('Shake Reduction focal length set to %dmm', mm)
@@ -1850,7 +1860,7 @@ function on_input(ev)
       load_shot_log(); pz.ss_idx = 1; pz.ss_paused = false; pz.ss_tick = 0
       slideshow_load_current(); screen = 'slideshow'; on_draw(); return
     elseif act == 'sr_focal' then
-      local raw_fl = (cam.setting_get(0x60) or 13) + 1
+      local raw_fl = (cam.setting_get(0x63) or 12) + 1
       sr_fl.idx = math.max(1, math.min(#sr_fl.list, raw_fl))
       sr_fl.msg = ''; screen = 'sr_focal'; on_draw(); return
     elseif act == 'switch_test' then

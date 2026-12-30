@@ -287,10 +287,10 @@ local function draw_af_adjust()
 end
 
 -- ---- 7. Authentic Pentax K10D Input Focal Length (Non-CPU / M42 Shake Reduction) ----
--- Matches the exact 28 Pentax K10D focal lengths (8mm..800mm) persisted to CameraSettingsStore 0x60.
+-- Matches the exact 34 stock Pentax K10D focal lengths (8mm..800mm) persisted to CameraSettingsStore 0x63 (99).
 local sr_fl = {
-  list = { 8, 10, 12, 15, 18, 20, 24, 28, 35, 40, 45, 50, 55, 58, 65, 75, 85, 100, 120, 135, 150, 200, 250, 300, 400, 500, 600, 800 },
-  idx  = 14, -- default 58mm (Helios 44-2)
+  list = { 8, 10, 12, 15, 18, 20, 24, 28, 30, 35, 40, 43, 50, 55, 65, 70, 77, 85, 100, 120, 135, 150, 180, 200, 250, 300, 350, 400, 450, 500, 550, 600, 700, 800 },
+  idx  = 13, -- default 50mm
   msg  = '',
 }
 
@@ -329,7 +329,7 @@ local function draw_sr_focal()
   if sr_fl.msg ~= '' then
     ui.label(sr_fl.msg, 38, 366, T.ok, 14)
   else
-    ui.label('28 Pentax K10D Shake Reduction focal lengths (8mm - 800mm) for manual lenses', 38, 366, T.text, 14)
+    ui.label('34 Pentax K10D Shake Reduction focal lengths (8mm - 800mm) for manual lenses', 38, 366, T.text, 14)
   end
   chrome.footer('L/R or Dial: Focal Length  |  GREEN: 50mm  |  OK: Apply  |  MENU: ' .. tr('back'))
   ui.render()

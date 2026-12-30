@@ -554,9 +554,9 @@ end
 -- ---- Dust Removal / Sensor Cleaning ----
 local function draw_dust_removal()
   local sr = cam.sr_info()
-  local fl_idx = (cam.setting_get(0x60) or 13) + 1
-  local fl_tbl = {8,10,12,15,18,20,24,28,35,40,45,50,55,58,65,75,85,100,120,135,150,200,250,300,400,500,600,800}
-  local fl_mm = fl_tbl[fl_idx] or 58
+  local fl_idx = (cam.setting_get(0x63) or 12) + 1
+  local fl_tbl = m42_cfg.sr_fl
+  local fl_mm = fl_tbl[fl_idx] or 50
   local det = string.format('Shake Reduction active  |  Manual lens focal length: %dmm', fl_mm)
   chrome.confirm_dialog('DUST REMOVAL', 'SENSOR',
     'Vibrate the image sensor to shake off loose dust?',
@@ -846,7 +846,7 @@ local m42_cfg = {
   },
   desq_num = { [0]=1, [1]=4, [2]=3, [3]=9, [4]=2 },
   desq_den = { [0]=1, [1]=3, [2]=2, [3]=5, [4]=1 },
-  sr_fl = {8,10,12,15,18,20,24,28,35,40,45,50,55,58,65,75,85,100,120,135,150,200,250,300,400,500,600,800},
+  sr_fl = {8,10,12,15,18,20,24,28,30,35,40,43,50,55,65,70,77,85,100,120,135,150,180,200,250,300,350,400,450,500,550,600,700,800},
 }
 
 function m42_cfg.fmt_ev(t)
@@ -1067,14 +1067,14 @@ local function save_m42_state(skip_companion)
   lab.desq_i = a.desq_i
   local b = m42_cfg.ev_bias(l)
   if not skip_companion then
-    -- Sync K10D Shake Reduction focal length (sid 0x60) to closest stock table entry
+    -- Sync K10D Shake Reduction focal length (stock sid 0x63 / 99, NOT 0x60 which is Multiple Exposure!)
     local fl_n = tonumber(string.match(l.fl or '50mm', '(%d+)')) or 50
-    local best_i, best_d = 12, 9999
+    local best_i, best_d = 13, 9999
     for i, mm in ipairs(m42_cfg.sr_fl) do
       local d = math.abs(mm - fl_n)
       if d < best_d then best_d = d; best_i = i end
     end
-    cam.setting_set(0x60, best_i - 1)
+    cam.setting_set(0x63, best_i - 1)
     cam.sync_companion()
   end
   cam.write_sd_file('C:\\M42.TXT', string.format('lens=%d stop=%d adapter=%d desq=%s bias=%s name=%s F=%s\n',

@@ -2233,6 +2233,7 @@ static int l_cam_prime_load_raw(lua_State *L) {
         }
         int rok = 1;
         while (off < want) {
+            if (k10d_ui_abort_requested()) { rok = 0; break; }
             uint32_t chunk = want - off;
             if (chunk > 65536U) chunk = 65536U;
             if (k10d_sdfs_read(sd_fs, handle, comp_buf + off, chunk) == 0) { rok = 0; break; }
@@ -2272,6 +2273,7 @@ static int l_cam_prime_load_raw(lua_State *L) {
 
     int ok = 1;
     while (off < raw_len) {
+        if (k10d_ui_abort_requested()) { ok = 0; break; }
         uint32_t chunk = raw_len - off;
         if (chunk > 65536U) chunk = 65536U;
         if (k10d_sdfs_read(sd_fs, handle, raw_dst + off, chunk) == 0) { ok = 0; break; }

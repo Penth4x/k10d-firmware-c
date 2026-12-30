@@ -195,9 +195,14 @@ int k10d_shooting_enter(uint16_t rem_shots, uint8_t buf_slots) {
     /* 2. Default Preview Method (stock setting 0xCC -> cmd 0x05 byte 0x1e -> Companion
      * 0x3c3bb/0x3c4a4) to 1 (Digital Preview) on cold boot so turning the physical PRV
      * lever triggers a real Companion mirror + shutter + INT0 -> Task 7 CCD readout with
-     * zero SD card writes (user can still toggle Optical/Digital live in Custom Setting). */
+     * zero SD card writes (user can still toggle Optical/Digital live in Custom Setting).
+     * Also clear stock setting 0x60 (Multiple Exposure count -> cmd 0x05 byte 0x30 ->
+     * Companion 0x3c45c): non-zero 0x60 makes Companion settings_ops_2.c:toggle_flag_bit_3()
+     * force 0x3c4a4=0 (Optical Preview aperture stop-down, no shutter!) and disable AEB.
+     * Clearing it heals any NOR NV flash polluted by the old 0x60 SR focal-length bug. */
     if (!g_prv_boot_inited) {
         g_prv_boot_inited = 1U;
+        setting_set(store, 0x60, 0U);
         setting_set(store, 0xb0, 1U);
         setting_set(store, 0xcc, 1U);
     }
