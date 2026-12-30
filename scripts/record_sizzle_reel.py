@@ -1120,6 +1120,10 @@ def main():
          "ACT III  ·  ON-CAMERA DARKROOM",
          "Hardware-Accelerated Film Lab",
          "10-Module Rack  ·  Live Split Compare  ·  1:1 Loupe  ·  Live Crop"),
+        ("Interactive Crop Editor", "MOD 9", 4.5,
+         "ACT IV  ·  INTERACTIVE FRAMING",
+         "Interactive Crop & XPan Framing",
+         "Resize, Move & Cycle Ratios Live  ·  True Cropped Preview on Exit"),
     ]
     # Rich custom visual comparison cards inserted at key story beats:
     #   ("m42_card",  right before Rear-Dial F1.4..F4.0 HUD demo — Stock vs PentH4X exposure curve)
@@ -1168,7 +1172,7 @@ def main():
     used_tech = set()
     entries = []  # ("card", dur, eye, title, sub) | ("tech", kind, dur) | ("shot", ...) | ("cap_anim", ...)
     last_shot_png = None
-    for png_path, dur, ch, sub, bul, pill in timeline:
+    for ti, (png_path, dur, ch, sub, bul, pill) in enumerate(timeline):
         ch_flat = " ".join(ch.split())
         # Skip repetitive intermediate D-pad rack-walk frames inside Film Lab to keep pacing smooth & focused
         if ch_flat in ("Darktable Module Rack", "On-Camera Film Lab") and pill in ("D-PAD  DOWN", "D-PAD  UP", "MENU -> RACK"):
@@ -1201,6 +1205,11 @@ def main():
             last_shot_png = png_path
             continue
         comparison_min_dur = {
+            "D+L  Crop / Desq": 1.2,
+            "OK -> Crop / Desq": 1.5,
+            "1:1 Square": 0.8,
+            "65:24 XPan": 1.0,
+            "2.00x Anamorphic": 3.0,
             "RAW -> SPLIT VIEW": 4.0,
             "0.00 px SPLIT": 3.5,
             "COLOR | CRUNCHY B&W": 4.0,
@@ -1210,10 +1219,18 @@ def main():
             "OK -> HAZE SPLIT": 3.2,
             "OK -> COLOR BALANCE": 3.2,
             "EXT ISO 12800 + HW NR": 3.2,
-            "2.00x Anamorphic": 2.8,
+            "MOD 9  OK -> CROP": 1.2,
+            "DESQUEEZE / CROP": 1.2,
+            "OK -> MOVE/RESIZE": 1.1,
+            "CROP FRAME EDITOR": 1.3,
+            "REAR: 65:24 XPan": 1.4,
+            "OK -> Commit Crop": 1.1,
             "MENU -> CROPPED VIEW": 3.8,
         }
         shot_dur = max(dur, comparison_min_dur.get(pill, 0.0))
+        # Let the final 1:1 split-wipe frame settle calmly before transitioning into Act IV Crop Editor
+        if ch_flat == "1:1 Native Split Wipe" and (ti + 1 >= len(timeline) or " ".join(timeline[ti + 1][2].split()) != ch_flat):
+            shot_dur = max(shot_dur, 2.5)
         disp_ch, disp_sub = new_copy.get(ch_flat, (ch, sub))
         entries.append(("shot", png_path, shot_dur, disp_ch, disp_sub, bul, pill))
         last_shot_png = png_path
