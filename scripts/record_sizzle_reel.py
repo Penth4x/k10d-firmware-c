@@ -228,72 +228,64 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
 
 
 def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Billboard-clean diagram: 3D Film LUTs via KANs on 2006 1D-LUT Hardware."""
+    """Show, don't tell: Actual 1D LUT vs Hardware KAN vs True 3D LUT color-space warp surfaces."""
     canvas = Image.new("RGB", size, (10, 13, 19))
     d = _draw_card_chrome(canvas, "HARDWARE ACCELERATED FILM SIMULATION",
                           "3D Film LUTs via KANs on 2006 1D-LUT Hardware", progress)
 
-    d.rounded_rectangle([76, 212, 1204, 304], radius=12, fill=(22, 26, 40), outline=(146, 104, 240), width=2)
-    d.text((108, 226), "LIMIT:", font=F_DIAG_H2, fill=(245, 183, 49))
-    d.text((228, 228), "No 3D LUT hardware in 2006 — only 1D LUTs + a 4x4 matrix.", font=F_DIAG_BODY, fill=(255, 255, 255))
-    d.text((108, 262), "TRICK:", font=F_DIAG_H2, fill=(96, 232, 146))
-    d.text((228, 264), "Compile 3D film LUTs into KANs that run on those 1D LUTs!", font=F_DIAG_BODY, fill=(140, 236, 255))
+    fig12_path = "/home/memorai/k10d-writeup/images/fig12_primer_color_warp_velvia.png"
+    fig12 = Image.open(fig12_path).convert("RGB") if os.path.exists(fig12_path) else None
 
-    boxes = [
-        ("STEP 1", "12-Bit RAW", (108, 208, 255), [
-            "HW Demosaic",
-            "+ Filmic Tone",
-        ]),
-        ("STEP 2", "1D-LUT KAN", (245, 183, 49), [
-            "3D Color Math",
-            "on 1D LUTs",
-        ]),
-        ("STEP 3", "Dual Engine", (196, 138, 255), [
-            "8 HW Passes",
-            "Zero CPU Loop",
-        ]),
-        ("RESULT", "58+ Looks", (76, 228, 138), [
-            "Velvia · Portra",
-            "Tri-X · Live!",
-        ]),
+    # Exact pixel crops from fig12_primer_color_warp_velvia.png (2275x1768):
+    # Cols 1, 2, 3 = 1-Pass 1D LUT, Dual-RESCON Hardware KAN, True 3D LUT Target
+    cols = [
+        ("1D LUT ONLY", "Rigid — can't bend color", (242, 86, 86),
+         (627, 158, 1046, 576), (604, 814, 1064, 1122)),
+        ("HARDWARE KAN", "Bends 1D LUTs into 3D!", (245, 183, 49),
+         (1151, 158, 1569, 576), (1125, 814, 1585, 1122)),
+        ("TRUE 3D LUT", "Reference 3D film look", (76, 228, 138),
+         (1674, 158, 2092, 576), (1647, 814, 2106, 1122)),
     ]
-    bw, bh, gap = 252, 250, 40
-    sx = (size[0] - (4 * bw + 3 * gap)) // 2
-    by0 = 354
-    for idx, (tag, title, col, lines) in enumerate(boxes):
-        x0 = sx + idx * (bw + gap)
-        x1 = x0 + bw
-        d.rounded_rectangle([x0, by0, x1, by0 + bh], radius=14, fill=(16, 22, 34), outline=col, width=3)
-        d.rounded_rectangle([x0 + 18, by0 + 18, x0 + 120, by0 + 48], radius=6, fill=col)
-        d.text((x0 + 28, by0 + 22), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
-        d.text((x0 + 18, by0 + 68), title, font=F_TITLE, fill=(255, 255, 255))
-        d.line([(x0 + 18, by0 + 116), (x1 - 18, by0 + 116)], fill=(48, 62, 88), width=1)
-        for li, ln in enumerate(lines):
-            d.text((x0 + 18, by0 + 136 + li * 42), ln, font=F_DIAG_H2, fill=(216, 228, 246))
-        if idx < 3:
-            ax0, ax1, ay = x1 + 6, x1 + gap - 6, by0 + bh // 2
-            d.line([(ax0, ay), (ax1 - 8, ay)], fill=(245, 183, 49), width=4)
-            d.polygon([(ax1, ay), (ax1 - 12, ay - 9), (ax1 - 12, ay + 9)], fill=(245, 183, 49))
 
-    metrics = [
-        ("58+ STOCKS", "Built In-Camera", "Color · Slide · B&W + SD", (76, 228, 138)),
-        ("LIVE SPLIT", "Full 640x480", "Instant Before | After", (245, 183, 49)),
-        ("ALL HARDWARE", "Zero CPU Drag", "2006 silicon, 2026 color", (108, 208, 255)),
-    ]
-    mw, mgap = 356, 28
-    mx = (size[0] - (3 * mw + 2 * mgap)) // 2
-    my0 = 656
-    for idx, (big, sub, foot, col) in enumerate(metrics):
-        x0 = mx + idx * (mw + mgap)
-        d.rounded_rectangle([x0, my0, x0 + mw, my0 + 168], radius=14, fill=(16, 22, 34), outline=col, width=2)
-        d.text((x0 + 22, my0 + 20), big, font=F_TITLE, fill=col)
-        d.text((x0 + 22, my0 + 74), sub, font=F_DIAG_H2, fill=(255, 255, 255))
-        d.text((x0 + 22, my0 + 116), foot, font=F_DIAG_BODY, fill=(182, 200, 226))
+    cw, gap = 360, 30
+    sx = (size[0] - (3 * cw + 2 * gap)) // 2
+    cy0, cy1 = 212, 858
+    mesh_sz = 328
+    photo_w, photo_h = 328, 198
 
-    d.rounded_rectangle([76, 872, 1204, 962], radius=12, fill=(20, 28, 42), outline=(108, 208, 255), width=2)
-    txt = "Shoot straight out of camera — or re-develop any RAW later!"
+    for idx, (hdr, sub, col, mesh_box, photo_box) in enumerate(cols):
+        x0 = sx + idx * (cw + gap)
+        x1 = x0 + cw
+        border_w = 4 if idx == 1 else 2
+        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=border_w)
+
+        # Bold centered column header
+        bb_h = d.textbbox((0, 0), hdr, font=F_TITLE)
+        d.text((x0 + (cw - (bb_h[2] - bb_h[0])) // 2, cy0 + 16), hdr, font=F_TITLE, fill=col)
+
+        # Crisp color-space warp surface mesh
+        mx0 = x0 + (cw - mesh_sz) // 2
+        my0 = cy0 + 66
+        if fig12 is not None:
+            mesh_im = fig12.crop(mesh_box).resize((mesh_sz, mesh_sz), Image.Resampling.LANCZOS)
+            canvas.paste(mesh_im, (mx0, my0))
+            d.rectangle([mx0 - 1, my0 - 1, mx0 + mesh_sz, my0 + mesh_sz], outline=col, width=2)
+
+            # Matching real Daylily photo directly beneath
+            py0 = my0 + mesh_sz + 14
+            photo_im = fig12.crop(photo_box).resize((photo_w, photo_h), Image.Resampling.LANCZOS)
+            canvas.paste(photo_im, (mx0, py0))
+            d.rectangle([mx0 - 1, py0 - 1, mx0 + photo_w, py0 + photo_h], outline=(60, 74, 102), width=1)
+
+        # Crisp 3-4 word takeaway
+        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_H2)
+        d.text((x0 + (cw - (bb_s[2] - bb_s[0])) // 2, cy1 - 38), sub, font=F_DIAG_H2, fill=(236, 242, 252))
+
+    # Bottom 1-line punchline
+    d.rounded_rectangle([76, 886, 1204, 970], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
+    txt = "58+ true 3D film looks — running on 2006 1D-LUT hardware"
     bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 902), txt, font=F_DIAG_H2, fill=(140, 226, 255))
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 914), txt, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
 
 
