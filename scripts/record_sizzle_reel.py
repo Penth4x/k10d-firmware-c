@@ -491,60 +491,68 @@ def render_iso12800_card(progress: float, size=(1280, 1080)) -> Image.Image:
 
 
 def render_dct_nr_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Giant 2-panel 7x zoom proof: Stock / 1-Pass DCT vs 16x Shifted Hardware 8x8 DCT."""
+    """4-column 7x zoom proof: Original ISO 1600 -> K10D Stock JPG -> Pentax 1-Pass DCT -> 16x Shifted HW DCT."""
     canvas = Image.new("RGB", size, (10, 13, 19))
-    d = _draw_card_chrome(canvas, "HARDWARE 8x8 DCT DENOISING  ·  7x PIXEL ZOOM",
-                          "16x Shifted Hardware DCT — Clean & Sharp", progress)
+    d = _draw_card_chrome(canvas, "REAL K10D ISO 1600  ·  7x PIXEL ZOOM COMPARISON",
+                          "Stock vs Pentax 1-Pass DCT vs 16x Shifted HW DCT", progress)
 
     f6_p = "/home/memorai/k10d-writeup/images/fig06_primer_dct_shifts.png"
     f8_p = "/home/memorai/k10d-writeup/images/fig08_primer_iso1600_zooms.png"
     im6 = Image.open(f6_p).convert("RGB") if os.path.exists(f6_p) else None
     im8 = Image.open(f8_p).convert("RGB") if os.path.exists(f8_p) else None
 
-    panels = [
-        ("PENTAX 1-PASS / STOCK", "Why Pentax left it off: blocky 8x8 seams", (242, 86, 86),
-         (im6, (604, 703, 1040, 1138)), (im8, (775, 1093, 1059, 1374)),
-         "Pentax's Dormant 1-Pass DCT — Blocky 8x8 Grid (7x)", "Pentax Stock (DCT Off) — Rainbow Shadow Noise (7x)"),
-        ("16x SHIFTED HARDWARE DCT", "Zero seams + clean shadows, sharp edges", (76, 228, 138),
-         (im8, (2340, 276, 2625, 560)), (im8, (2340, 1093, 2625, 1374)),
-         "PentH4X 16x Shifted HW DCT — Smooth & Sharp (7x)", "PentH4X 16x Shifted Shadow (+2 EV, 7x)"),
+    # 4 crisp aligned columns: Source Context/Raw | K10D Stock JPG | Pentax 1-Pass DCT | PentH4X 16x Shifted
+    cols = [
+        ("ORIGINAL (RAW)", "ISO 1600 source", (96, 165, 250),
+         (im8, (42, 255, 399, 568), Image.Resampling.LANCZOS),
+         (im8, (462, 1093, 745, 1375), Image.Resampling.NEAREST),
+         "Source Photo (Yellow = 7x)", "Raw Shadow (+2 EV, No NR)"),
+        ("K10D STOCK JPG", "Grain + color noise", (148, 163, 184),
+         (im8, (776, 277, 1058, 560), Image.Resampling.NEAREST),
+         (im8, (776, 1093, 1058, 1375), Image.Resampling.NEAREST),
+         "Stock JPG Fender (7x)", "Stock JPG Shadow (+2 EV)"),
+        ("PENTAX 1-PASS", "Blocky 8x8 seams!", (242, 86, 86),
+         (im6, (604, 703, 1040, 1138), Image.Resampling.NEAREST),
+         (im8, (1401, 1093, 1685, 1375), Image.Resampling.NEAREST),
+         "Dormant 1-Pass DCT (7x)", "Pentax ROM DCT Shadow"),
+        ("16x SHIFTED", "Clean, sharp, 0 seams", (76, 228, 138),
+         (im8, (2340, 277, 2625, 560), Image.Resampling.NEAREST),
+         (im8, (2340, 1093, 2625, 1375), Image.Resampling.NEAREST),
+         "PentH4X 16x Shifted (7x)", "16x Shifted Shadow (+2 EV)"),
     ]
 
-    pw, gap = 548, 32
-    sx = (size[0] - (2 * pw + gap)) // 2
+    cw, gap = 276, 20
+    sx = (size[0] - (4 * cw + 3 * gap)) // 2
     cy0, cy1 = 208, 868
-    img_w, img_h = 516, 240
+    img_w, img_h = 248, 248
 
-    for idx, (hdr, sub, col, top_src, bot_src, top_lbl, bot_lbl) in enumerate(panels):
-        x0 = sx + idx * (pw + gap)
-        x1 = x0 + pw
-        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=3)
+    for idx, (hdr, sub, col, top_src, bot_src, top_lbl, bot_lbl) in enumerate(cols):
+        x0 = sx + idx * (cw + gap)
+        x1 = x0 + cw
+        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=4 if idx == 3 else 2)
 
-        bb_h = d.textbbox((0, 0), hdr, font=F_TITLE)
-        d.text((x0 + (pw - (bb_h[2] - bb_h[0])) // 2, cy0 + 14), hdr, font=F_TITLE, fill=col)
+        bb_h = d.textbbox((0, 0), hdr, font=F_DIAG_H2)
+        d.text((x0 + (cw - (bb_h[2] - bb_h[0])) // 2, cy0 + 16), hdr, font=F_DIAG_H2, fill=col)
 
-        ix0 = x0 + (pw - img_w) // 2
-        ty0 = cy0 + 82
-        by0 = ty0 + img_h + 38
+        ix0 = x0 + (cw - img_w) // 2
+        ty0 = cy0 + 76
+        by0 = ty0 + img_h + 36
 
-        for (src_im, box), py0, lbl in ((top_src, ty0, top_lbl), (bot_src, by0, bot_lbl)):
+        for (src_im, box, resamp), py0, lbl in ((top_src, ty0, top_lbl), (bot_src, by0, bot_lbl)):
             bb_l = d.textbbox((0, 0), lbl, font=F_DIAG_SMALL)
-            d.text((x0 + (pw - (bb_l[2] - bb_l[0])) // 2, py0 - 24), lbl, font=F_DIAG_SMALL, fill=(192, 208, 232))
+            d.text((x0 + (cw - (bb_l[2] - bb_l[0])) // 2, py0 - 22), lbl, font=F_DIAG_SMALL, fill=(192, 208, 232))
             if src_im is not None:
-                # Center-crop wide 516x240 slice cleanly from the square 7x zoom so pixels stay crisp & undistorted!
-                cw0, ch0 = box[2] - box[0], box[3] - box[1]
-                crop_h = int(cw0 * img_h / img_w)
-                dy_trim = max(0, (ch0 - crop_h) // 2)
-                cbox = (box[0], box[1] + dy_trim, box[2], box[1] + dy_trim + crop_h)
-                crop_im = src_im.crop(cbox).resize((img_w, img_h), Image.Resampling.NEAREST)
+                crop_im = src_im.crop(box).resize((img_w, img_h), resamp)
                 canvas.paste(crop_im, (ix0, py0))
-                d.rectangle([ix0 - 1, py0 - 1, ix0 + img_w, py0 + img_h], outline=col if py0 == ty0 else (76, 92, 122), width=2 if py0 == ty0 else 1)
+                d.rectangle([ix0 - 1, py0 - 1, ix0 + img_w, py0 + img_h],
+                            outline=col if idx == 3 or (idx == 0 and py0 == ty0) else (76, 92, 122),
+                            width=2 if idx == 3 else 1)
 
-        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_H2)
-        d.text((x0 + (pw - (bb_s[2] - bb_s[0])) // 2, cy1 - 38), sub, font=F_DIAG_H2, fill=(238, 244, 255))
+        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_BODY)
+        d.text((x0 + (cw - (bb_s[2] - bb_s[0])) // 2, cy1 - 36), sub, font=F_DIAG_BODY, fill=(238, 244, 255))
 
     d.rounded_rectangle([76, 894, 1204, 976], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
-    txt = "Zero CPU denoiser — powered by the K10D's dormant hardware 8x8 DCT engine"
+    txt = "Same 2006 K10D silicon: Pentax's 1-pass looked blocky, 16x shifting makes it clean & sharp!"
     bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
     d.text(((size[0] - (bb[2] - bb[0])) // 2, 920), txt, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
