@@ -1381,25 +1381,37 @@ def main():
     hd_list = os.path.join(tmp, "hd_concat.txt")
     lcd_list = os.path.join(tmp, "lcd_concat.txt")
 
-    # Cohesive 4-Act narrative + rich visual comparison cards (generous hold times so viewers can absorb everything!)
-    act_cards = [
-        ("Cold Boot Splash", None, 4.8,
-         "PENTAX K10D (2006)  ·  PentH4X v1.90 Alpha",
-         "Modern Firmware for a 2006 K10D",
-         "Custom Lua 5.4 + LVGL 9 UI Driving Milbeaut M-4 Hardware"),
-        ("7-Card Fn Quick Compass", "Fn BUTTON", 4.8,
-         "ACT II  ·  VINTAGE GLASS, ISO & FILM",
-         "7-Card Fn Compass & Pickers",
-         "20.1 MP Desqueeze · M42 Glass · ISO 50-12,800 · 58+ KAN Film Stocks"),
-        ("On-Camera Film Lab", None, 4.8,
-         "ACT III  ·  ON-CAMERA DARKROOM",
-         "Hardware-Accelerated Film Lab",
-         "10-Module Rack  ·  Live Split Compare  ·  1:1 Loupe  ·  Live Crop"),
-        ("Interactive Crop Editor", "MOD 9", 4.5,
-         "ACT IV  ·  INTERACTIVE FRAMING",
-         "Interactive Crop & XPan Framing",
-         "Resize, Move & Cycle Ratios Live  ·  True Cropped Preview on Exit"),
-    ]
+    # Cohesive 5-Act narrative + word-count proportional reading-speed slide durations (~200 WPM + visual scan)
+    opening_card = (
+        4.8,
+        "PENTAX K10D (2006)  ·  PentH4X v1.90 Alpha",
+        "Modern Firmware for a 2006 K10D",
+        "Custom Lua 5.4 + LVGL 9 UI Driving Milbeaut M-4 Hardware",
+    )
+    act2_card = (
+        4.8,
+        "ACT II  ·  FILM STOCKS & CAPTURE",
+        "58+ Hardware KAN Film Stocks",
+        "3D Film Color on 2006 Resizers · Live 10.2 MP Capture · q~98 JPEG",
+    )
+    act3_card = (
+        4.8,
+        "ACT III  ·  ON-CAMERA & BROWSER DARKROOM",
+        "Hardware-Accelerated Film Lab",
+        "10-Module Rack · Split Wipe · 1:1 Loupe · Live Crop · Browser WASM",
+    )
+    act4_card = (
+        4.8,
+        "ACT IV  ·  HIGH-ISO HARDWARE & ASTRO",
+        "ISO 50 to 12,800 on 2006 CCD Silicon",
+        "Hardware DCT NR · 0 ms Neutral Pedestal · Per-Body Closed-Shutter Cal",
+    )
+    act5_card = (
+        4.8,
+        "ACT V  ·  LUA, LIVE USB, SAFETY & ROADMAP",
+        "Scriptable, Tethered & Reversible",
+        "Live Lua 5.4 UI · USB 2.0 CDC-ACM · Reversible Bootloader · Path to v2.0",
+    )
     closing_card = (
         5.5,
         "PENTAX K10D  ·  PentH4X v1.90 Alpha",
@@ -1439,102 +1451,131 @@ def main():
         "Pentax K10D PentH4X v1.90": ("Pentax K10D  ·  PentH4X v1.90", "Finished 65:24 XPan Tri-X 400 — developed 100% on 2006 silicon"),
     }
 
-    used_cards = set()
-    used_tech = set()
-    entries = []  # ("card", dur, eye, title, sub) | ("tech", kind, dur) | ("shot", ...) | ("cap_anim", ...)
+    comparison_min_dur = {
+        "D+L  Crop / Desq": 1.2,
+        "OK -> Crop / Desq": 1.5,
+        "1:1 Square": 0.8,
+        "65:24 XPan": 1.0,
+        "2.00x Anamorphic": 3.0,
+        "RAW -> SPLIT VIEW": 4.0,
+        "0.00 px SPLIT": 3.5,
+        "COLOR | CRUNCHY B&W": 4.0,
+        "TRI-X + GRAIN": 3.5,
+        "REAR DIAL  1:1 PIXELS": 4.0,
+        "D-PAD PAN (1:1)": 3.5,
+        "OK -> HAZE SPLIT": 3.2,
+        "OK -> COLOR BALANCE": 3.2,
+        "EXT ISO 12800 + HW NR": 3.2,
+        "MOD 9  OK -> CROP": 1.2,
+        "DESQUEEZE / CROP": 1.2,
+        "OK -> MOVE/RESIZE": 1.1,
+        "CROP FRAME EDITOR": 1.3,
+        "REAR: 65:24 XPan": 1.4,
+        "OK -> Commit Crop": 1.1,
+        "MENU -> CROPPED VIEW": 3.8,
+    }
+
+    # Partition cached UI shots into clean thematic buckets for our cohesive 5-Act flow
+    ui_act1_main = []      # Cold Boot -> HUD -> Instant Format -> Fn Compass -> Crop/Desqueeze -> M42 Picker
+    ui_act1_m42_dial = []  # Live M42 Aperture Dial (placed right after M42 Picker -> M42 Metering Curve slide!)
+    ui_act2_picker = []    # 3-Column Film Stock Picker
+    ui_act2_capture = []   # Velvia 50 Armed -> Real K10D Shutter Release -> Instant Review
+    ui_act3_filmlab = []   # On-Camera Film Lab -> Split Wipe -> Tri-X + Grain -> 1:1 Zoom -> Interactive Crop/XPan
+    ui_act4_iso = []       # Unlocked Extended ISO 50 - 12,800 Picker
+
     last_shot_png = None
+    seen_m42_picker = False
     for ti, (png_path, dur, ch, sub, bul, pill) in enumerate(timeline):
         ch_flat = " ".join(ch.split())
-        # Drop the first 5 mid-paint/torn cold-boot splash frames (shot_0000..shot_0004) so boot opens crisp!
+        # Drop torn cold-boot splash frames (shot_0000..shot_0004)
         if ch_flat == "Cold Boot Splash" and os.path.basename(png_path) in (
             "shot_0000.png", "shot_0001.png", "shot_0002.png", "shot_0003.png", "shot_0004.png"
         ):
             last_shot_png = png_path
             continue
-        # Skip repetitive intermediate D-pad rack-walk frames inside Film Lab, plus the redundant 0.7s Playback/Palette
-        # flash right after Instant Review + q~98 JPEG so Act III opens straight into On-Camera Film Lab!
+        # Drop repetitive D-pad rack walks and stray pre-Act-III playback flash
         if ch_flat in ("Darktable Module Rack", "On-Camera Film Lab") and pill in ("D-PAD  DOWN", "D-PAD  UP", "MENU -> RACK"):
             last_shot_png = png_path
             continue
         if ch_flat in ("Playback & Photo Review", "Playback Action Palette"):
             last_shot_png = png_path
             continue
-        # Insert visual M42 Fast-Glass Metering Curve card RIGHT BEFORE the Rear-Dial F1.4..F4.0 HUD demo!
-        if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
-            used_tech.add("m42_card")
-            entries.append(("tech", "m42", 14.0))
-        # Insert 3-card KAN sequence before Film Picker: (1) How It Works, (2) Realistic Fortia Sky, (3) Extreme Aerochrome!
-        if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
-            used_tech.add("kan_card")
-            entries.append(("tech", "kan_how", 16.0))
-            entries.append(("tech", "kan", 11.0))
-            entries.append(("tech", "kan_extreme", 11.0))
-        for ci, (m_ch, m_pill, cdur, eye, ctitle, csub) in enumerate(act_cards):
-            if ci not in used_cards and ch_flat == m_ch and (m_pill is None or m_pill in pill):
-                used_cards.add(ci)
-                entries.append(("card", cdur, eye, ctitle, csub))
-        # Seamless Home HUD (Velvia 50 armed) -> Mechanical SLR Shutter Click -> Applying Velvia 50 -> Instant Review!
+
+        # Capture sequence (mechanical K10D shutter release + Instant Review)
         if ch_flat == "Live 10.2 MP Hardware Capture" and "SHUTTER RELEASE" in pill and last_shot_png:
-            entries.append(("shot", last_shot_png, 1.15, "NEW: Shoot with\nHardware Film Recipe",
-                            "Home HUD armed: RAW+J 10M + Velvia 50 ready to fire", [], "VELVIA 50 ARMED"))
-            entries.append(("cap_anim", last_shot_png, 0, 0.24, "Live 10.2 MP\nShutter Release",
-                            "Real mechanical Pentax K10D mirror + 1/125s shutter", "SHUTTER 1/125s"))
-            entries.append(("cap_anim", last_shot_png, 1, 0.95, "Applying Film\nRecipe: Velvia 50",
-                            "In-camera hardware developing 12-bit RAW with Velvia 50", "APPLYING VELVIA 50"))
-            entries.append(("cap_anim", last_shot_png, 2, 0.85, "Saving 10.2 MP\nRAW + Velvia JPEG",
-                            "Writing 12-bit DNG + Velvia 50 EXIF JPEG to SD Card", "WRITING SD CARD"))
-            entries.append(("shot", png_path, max(dur, 3.5), "NEW: Instant Review\n(Velvia 50 Applied)",
-                            "3872x2592 full-frame hardware Velvia 50 + live histogram", bul, "3872x2592 VELVIA 50"))
-            entries.append(("tech", "jpeg_q98", 15.0))
+            ui_act2_capture.append(("shot", last_shot_png, 1.15, "NEW: Shoot with\nHardware Film Recipe",
+                                    "Home HUD armed: RAW+J 10M + Velvia 50 ready to fire", [], "VELVIA 50 ARMED"))
+            ui_act2_capture.append(("cap_anim", last_shot_png, 0, 0.24, "Live 10.2 MP\nShutter Release",
+                                    "Real mechanical Pentax K10D mirror + 1/125s shutter", "SHUTTER 1/125s"))
+            ui_act2_capture.append(("cap_anim", last_shot_png, 1, 0.95, "Applying Film\nRecipe: Velvia 50",
+                                    "In-camera hardware developing 12-bit RAW with Velvia 50", "APPLYING VELVIA 50"))
+            ui_act2_capture.append(("cap_anim", last_shot_png, 2, 0.85, "Saving 10.2 MP\nRAW + Velvia JPEG",
+                                    "Writing 12-bit DNG + Velvia 50 EXIF JPEG to SD Card", "WRITING SD CARD"))
+            ui_act2_capture.append(("shot", png_path, max(dur, 3.5), "NEW: Instant Review\n(Velvia 50 Applied)",
+                                    "3872x2592 full-frame hardware Velvia 50 + live histogram", bul, "3872x2592 VELVIA 50"))
             last_shot_png = png_path
             continue
-        comparison_min_dur = {
-            "D+L  Crop / Desq": 1.2,
-            "OK -> Crop / Desq": 1.5,
-            "1:1 Square": 0.8,
-            "65:24 XPan": 1.0,
-            "2.00x Anamorphic": 3.0,
-            "RAW -> SPLIT VIEW": 4.0,
-            "0.00 px SPLIT": 3.5,
-            "COLOR | CRUNCHY B&W": 4.0,
-            "TRI-X + GRAIN": 3.5,
-            "REAR DIAL  1:1 PIXELS": 4.0,
-            "D-PAD PAN (1:1)": 3.5,
-            "OK -> HAZE SPLIT": 3.2,
-            "OK -> COLOR BALANCE": 3.2,
-            "EXT ISO 12800 + HW NR": 3.2,
-            "MOD 9  OK -> CROP": 1.2,
-            "DESQUEEZE / CROP": 1.2,
-            "OK -> MOVE/RESIZE": 1.1,
-            "CROP FRAME EDITOR": 1.3,
-            "REAR: 65:24 XPan": 1.4,
-            "OK -> Commit Crop": 1.1,
-            "MENU -> CROPPED VIEW": 3.8,
-        }
+
         shot_dur = max(dur, comparison_min_dur.get(pill, 0.0))
-        # Let the final 1:1 split-wipe frame settle calmly before transitioning into Act IV Crop Editor
         if ch_flat == "1:1 Native Split Wipe" and (ti + 1 >= len(timeline) or " ".join(timeline[ti + 1][2].split()) != ch_flat):
             shot_dur = max(shot_dur, 2.5)
         disp_ch, disp_sub = new_copy.get(ch_flat, (ch, sub))
-        entries.append(("shot", png_path, shot_dur, disp_ch, disp_sub, bul, pill))
+        shot_ent = ("shot", png_path, shot_dur, disp_ch, disp_sub, bul, pill)
         last_shot_png = png_path
-        # Right AFTER the Unlocked Extended ISO 50-12,800 UI finishes, explain how High-ISO NR & 0 ms Pedestal make it clean!
-        if ch_flat == "Unlocked Extended ISO 50 - 12,800" and "dct_card" not in used_tech:
-            next_ch = " ".join(timeline[ti + 1][2].split()) if (ti + 1 < len(timeline)) else ""
-            if next_ch != ch_flat:
-                used_tech.add("dct_card")
-                entries.append(("tech", "dct_how", 20.0))
-                entries.append(("tech", "dct", 12.0))
-                entries.append(("tech", "pedestal", 17.5))
-                entries.append(("tech", "pedestal_chart", 20.0))
-                entries.append(("tech", "iso12800", 12.0))
-                entries.append(("tech", "astro_cal", 18.5))
-                entries.append(("tech", "astro_kdc2", 16.5))
-    # Browser WASM Film Lab (same C kernels -> custom presets -> .K10 SD export)
+
+        if ch_flat == "Live M42 Aperture Dial":
+            ui_act1_m42_dial.append(shot_ent)
+        elif ch_flat in ("Cold Boot Splash", "Shooting Status HUD", "Instant Format Toggle",
+                         "Crop & Anamorphic Desqueeze", "M42 Vintage Lens Picker"):
+            if ch_flat == "M42 Vintage Lens Picker":
+                seen_m42_picker = True
+            ui_act1_main.append(shot_ent)
+        elif ch_flat == "7-Card Fn Quick Compass":
+            # Keep Fn Compass before M42 Picker; skip the 0.4s trailing return-to-Fn frame that used to lead into ISO
+            if not seen_m42_picker:
+                ui_act1_main.append(shot_ent)
+        elif ch_flat == "3-Column Film Stock Picker":
+            ui_act2_picker.append(shot_ent)
+        elif ch_flat == "Unlocked Extended ISO 50 - 12,800":
+            ui_act4_iso.append(shot_ent)
+        else:
+            ui_act3_filmlab.append(shot_ent)
+
+    # Assemble clean 5-Act storyboard
+    entries = []
+    # ACT I: Modern UI & Vintage Glass (pure live UI hook first -> M42 Aperture Dial -> M42 Curve slide)
+    entries.append(("card", *opening_card))
+    entries.extend(ui_act1_main)
+    entries.extend(ui_act1_m42_dial)
+    entries.append(("tech", "m42", 14.0))
+
+    # ACT II: 58+ Hardware KAN Film Stocks, Live 10.2 MP Capture & q~98 4:2:2 JPEG
+    entries.append(("card", *act2_card))
+    entries.extend(ui_act2_picker)
+    entries.append(("tech", "kan_how", 16.0))
+    entries.append(("tech", "kan", 11.0))
+    entries.append(("tech", "kan_extreme", 11.0))
+    entries.extend(ui_act2_capture)
+    entries.append(("tech", "jpeg_q98", 15.0))
+
+    # ACT III: On-Camera 10-Module Film Lab + Interactive Crop/XPan -> Browser WASM Film Lab
+    entries.append(("card", *act3_card))
+    entries.extend(ui_act3_filmlab)
     entries.append(("tech", "wasm_filmlab", 18.5))
-    # USB 2.0 Overhaul (live CDC-ACM + runtime Mass Storage + sync/tether)
-    entries.append(("tech", "usb", 17.5))
-    # Live Lua 5.4 Hot-Patching overview + real full-screen QEMU-FRN Home Screen theme-switch demo!
+
+    # ACT IV: Breaking ISO 1600 — High-ISO Hardware DCT NR, Neutral Pedestal & Silent Astro Cal
+    entries.append(("card", *act4_card))
+    entries.extend(ui_act4_iso)
+    entries.append(("tech", "dct_how", 20.0))
+    entries.append(("tech", "dct", 12.0))
+    entries.append(("tech", "pedestal", 17.5))
+    entries.append(("tech", "pedestal_chart", 20.0))
+    entries.append(("tech", "iso12800", 12.0))
+    entries.append(("tech", "astro_cal", 18.5))
+    entries.append(("tech", "astro_kdc2", 16.5))
+
+    # ACT V: Scriptable Lua 5.4 UI (+ live QEMU hot-patch demo), Live USB 2.0, Bootloader Safety & Roadmap
+    entries.append(("card", *act5_card))
     entries.append(("tech", "lua_hotpatch", 19.5))
     hp_base = "/home/memorai/k10d-writeup/sizzle"
     hp_seq = [
@@ -1551,8 +1592,7 @@ def main():
         hp = os.path.join(hp_base, fn)
         if os.path.exists(hp):
             entries.append(("shot", hp, hdur, hch, hsub, [], hpill))
-    # Capabilities wrap-up + Bootloader Safety + Roadmap + Closing Card
-    entries.append(("tech", "hw", 15.0))
+    entries.append(("tech", "usb", 17.5))
     entries.append(("tech", "bootloader", 17.5))
     entries.append(("tech", "roadmap", 21.0))
     entries.append(("card", *closing_card))
