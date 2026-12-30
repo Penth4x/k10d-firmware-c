@@ -163,7 +163,7 @@ local function draw_preview()
   if last_shot_msg ~= '' and last_shot_ttl > 0 then
     ui.label(last_shot_msg, 16, 456, T.ok, 14)
   else
-    ui.label('L/R:Peak | Fn:Grid | RAW:Crop | OK:Desq | G:EV0 | PRV:Exit', 16, 456, T.muted, 14)
+    ui.label('L/R:Peak | Fn:Grid | OK:Desq | PRV:Retake | MENU:Exit', 16, 456, T.muted, 14)
   end
   ui.render()
 end

@@ -736,7 +736,7 @@ function on_input(ev)
     end
     if ev.green then ev_steps = 0; ae_locked = false; m42_cfg.sync_companion_ev(); on_draw(); return end
     if ev.ael   then ae_locked = not ae_locked; on_draw(); return end
-    if ev.shutter_half then on_draw(); return end
+    if ev.shutter_half then screen = 'info'; on_draw(); return end
     return
   end
 
