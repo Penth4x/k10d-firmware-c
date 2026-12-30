@@ -437,6 +437,16 @@ def render_roadmap_card(progress: float, size=(1280, 1080)) -> Image.Image:
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_roadmap.png", progress, size)
 
 
+def render_bootloader_safety_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Reversible Bootloader Unlock & 2 GB SD Recovery Net + 8 MB NOR Flash Layout."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_bootloader_safety.png", progress, size)
+
+
+def render_wasm_filmlab_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Browser WASM Film Lab: same QEMU HW + firmware SW C kernels, custom presets, .K10 SD export."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_wasm_filmlab.png", progress, size)
+
+
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Billboard-clean 5-tile reveal: What Your Pentax K10D Can Do Now."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -1515,6 +1525,8 @@ def main():
                 entries.append(("tech", "iso12800", 10.5))
                 entries.append(("tech", "astro_cal", 11.0))
                 entries.append(("tech", "astro_kdc2", 11.0))
+    # Browser WASM Film Lab (same C kernels -> custom presets -> .K10 SD export)
+    entries.append(("tech", "wasm_filmlab", 11.0))
     # Live Lua 5.4 Hot-Patching overview + real full-screen QEMU-FRN Home Screen theme-switch demo!
     entries.append(("tech", "lua_hotpatch", 10.5))
     hp_base = "/home/memorai/k10d-writeup/sizzle"
@@ -1532,8 +1544,9 @@ def main():
         hp = os.path.join(hp_base, fn)
         if os.path.exists(hp):
             entries.append(("shot", hp, hdur, hch, hsub, [], hpill))
-    # Capabilities wrap-up + Roadmap + Closing Card
+    # Capabilities wrap-up + Bootloader Safety + Roadmap + Closing Card
     entries.append(("tech", "hw", 10.5))
+    entries.append(("tech", "bootloader", 11.0))
     entries.append(("tech", "roadmap", 11.0))
     entries.append(("card", *closing_card))
 
@@ -1614,6 +1627,10 @@ def main():
                     hd_im = render_lua_hotpatch_card(prog, (1280, 1080))
                 elif kind == "roadmap":
                     hd_im = render_roadmap_card(prog, (1280, 1080))
+                elif kind == "bootloader":
+                    hd_im = render_bootloader_safety_card(prog, (1280, 1080))
+                elif kind == "wasm_filmlab":
+                    hd_im = render_wasm_filmlab_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "jpeg_q98":
