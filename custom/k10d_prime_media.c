@@ -2286,7 +2286,7 @@ int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
     mmio_wr16(0x4012810cU, (uint16_t)(((in_strips & 7U) << 12) | ((last_blk & 0x3fU) << 6)));
     mmio_wr16(0x4012810eU, 0x0010U);
     mmio_wr16(0x40128110U, (uint16_t)(0x0010U + in_h));
-    mmio_wr16(0x40128212U, (uint16_t)((strip_out & 0x0780U) | ((out_strips & 7U) << 12)));
+    mmio_wr16(0x40128212U, (uint16_t)((strip_out & 0x0780U) | ((out_strips & 7U) << 13)));
     mmio_wr16(0x40128214U, (uint16_t)(last_out & 0x07e0U));
     mmio_wr16(0x40128102U, 0x0000U);
     mmio_wr16(0x40128100U, 0x0020U);
