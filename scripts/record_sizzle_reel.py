@@ -289,65 +289,121 @@ def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Im
     return canvas
 
 
-def render_dct_nr_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Show, don't tell: 1-Pass Blocky DCT vs 16-Shift HW DCT Grid vs Real ISO 1600 / 12,800 Results."""
+def render_iso12800_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Giant 2-panel show-don't-tell proof: Real K10D ISO 12,800 (3 stops past stock max)."""
     canvas = Image.new("RGB", size, (10, 13, 19))
-    d = _draw_card_chrome(canvas, "UNLOCKED HIGH ISO  ·  HARDWARE 8x8 DCT DENOISING",
-                          "3 Stops Past Stock Max — Clean Shadows in Hardware", progress)
+    d = _draw_card_chrome(canvas, "UNLOCKED ISO 50 - 12,800  ·  REAL K10D CAPTURES",
+                          "ISO 12,800 on a 2006 CCD — 3 Stops Past Stock Max", progress)
+
+    f4_p = "/home/memorai/k10d-writeup/images/fig04_why_shadows_go_purple.jpg"
+    f5_p = "/home/memorai/k10d-writeup/images/fig05_vertical_deband_proof.jpg"
+    im4 = Image.open(f4_p).convert("RGB") if os.path.exists(f4_p) else None
+    im5 = Image.open(f5_p).convert("RGB") if os.path.exists(f5_p) else None
+
+    panels = [
+        ("NAIVE ISO 12,800 PUSH", "Purple shadow fog + vertical banding", (242, 86, 86),
+         (im4, (626, 482, 1222, 878)), (im5, (844, 535, 1244, 685)),
+         "1:1 Shadows — Heavy Banding + Purple Cast"),
+        ("PENTH4X ISO 12,800 + HW DCT", "Neutral blacks + clean debanded shadows", (76, 228, 138),
+         (im5, (426, 442, 824, 792)), (im5, (1264, 535, 1648, 685)),
+         "1:1 Shadows — 2-Scale HW Deband + DCT NR"),
+    ]
+
+    pw, gap = 548, 32
+    sx = (size[0] - (2 * pw + gap)) // 2
+    cy0, cy1 = 208, 868
+    img_w, main_h, zoom_h = 516, 360, 152
+
+    for idx, (hdr, sub, col, main_src, zoom_src, zlbl) in enumerate(panels):
+        x0 = sx + idx * (pw + gap)
+        x1 = x0 + pw
+        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=3)
+
+        bb_h = d.textbbox((0, 0), hdr, font=F_TITLE)
+        d.text((x0 + (pw - (bb_h[2] - bb_h[0])) // 2, cy0 + 14), hdr, font=F_TITLE, fill=col)
+
+        ix0 = x0 + (pw - img_w) // 2
+        my0 = cy0 + 62
+        if main_src[0] is not None:
+            m_im = main_src[0].crop(main_src[1]).resize((img_w, main_h), Image.Resampling.LANCZOS)
+            canvas.paste(m_im, (ix0, my0))
+            d.rectangle([ix0 - 1, my0 - 1, ix0 + img_w, my0 + main_h], outline=col, width=2)
+
+        zy0 = my0 + main_h + 34
+        bb_z = d.textbbox((0, 0), zlbl, font=F_DIAG_SMALL)
+        d.text((x0 + (pw - (bb_z[2] - bb_z[0])) // 2, zy0 - 24), zlbl, font=F_DIAG_SMALL, fill=(192, 208, 232))
+        if zoom_src[0] is not None:
+            z_im = zoom_src[0].crop(zoom_src[1]).resize((img_w, zoom_h), Image.Resampling.LANCZOS)
+            canvas.paste(z_im, (ix0, zy0))
+            d.rectangle([ix0 - 1, zy0 - 1, ix0 + img_w, zy0 + zoom_h], outline=(76, 92, 122), width=1)
+
+        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_H2)
+        d.text((x0 + (pw - (bb_s[2] - bb_s[0])) // 2, cy1 - 38), sub, font=F_DIAG_H2, fill=(238, 244, 255))
+
+    d.rounded_rectangle([76, 894, 1204, 976], radius=12, fill=(20, 28, 42), outline=(196, 138, 255), width=2)
+    txt = "Real Pentax K10D ISO 12,800 captures — clean shadows 3 stops past stock ISO 1600"
+    bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 920), txt, font=F_DIAG_H2, fill=(214, 174, 255))
+    return canvas
+
+
+def render_dct_nr_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Giant 2-panel 7x zoom proof: Stock / 1-Pass DCT vs 16x Shifted Hardware 8x8 DCT."""
+    canvas = Image.new("RGB", size, (10, 13, 19))
+    d = _draw_card_chrome(canvas, "HARDWARE 8x8 DCT DENOISING  ·  7x PIXEL ZOOM",
+                          "16x Shifted Hardware DCT — Clean & Sharp", progress)
 
     f6_p = "/home/memorai/k10d-writeup/images/fig06_primer_dct_shifts.png"
     f8_p = "/home/memorai/k10d-writeup/images/fig08_primer_iso1600_zooms.png"
-    f5_p = "/home/memorai/k10d-writeup/images/fig05_vertical_deband_proof.jpg"
     im6 = Image.open(f6_p).convert("RGB") if os.path.exists(f6_p) else None
     im8 = Image.open(f8_p).convert("RGB") if os.path.exists(f8_p) else None
-    im5 = Image.open(f5_p).convert("RGB") if os.path.exists(f5_p) else None
 
-    cols = [
-        ("1-PASS / STOCK", "Blocky seams + rainbow noise", (242, 86, 86),
+    panels = [
+        ("STOCK / 1-PASS DCT", "Blocky 8x8 seams + rainbow shadow noise", (242, 86, 86),
          (im6, (604, 703, 1040, 1138)), (im8, (775, 1093, 1059, 1374)),
-         "1-Pass 8x8 DCT (7x Zoom)", "Stock ISO 1600 Shadow (+2 EV)"),
-        ("16x SHIFTED DCT", "16 HW shifts erase seams", (245, 183, 49),
-         (im6, (1124, 702, 1562, 1139)), (im8, (2340, 1093, 2625, 1374)),
-         "16 Shifted 8x8 Grids", "16x HW DCT Shadow (+2 EV)"),
-        ("REAL RESULT", "Usable ISO 12,800 on 2006 CCD", (76, 228, 138),
-         (im8, (2340, 276, 2625, 560)), (im5, (426, 442, 824, 792)),
-         "16x HW DCT Fender (7x Zoom)", "Real K10D ISO 12,800 Shot"),
+         "1-Pass 8x8 DCT — Visible Tile Blocks (7x)", "Stock K10D ISO 1600 Shadow (+2 EV, 7x)"),
+        ("16x SHIFTED HARDWARE DCT", "Zero seams + clean shadows, sharp edges", (76, 228, 138),
+         (im8, (2340, 276, 2625, 560)), (im8, (2340, 1093, 2625, 1374)),
+         "16x Shifted HW DCT — Smooth & Sharp (7x)", "16x Shifted HW DCT Shadow (+2 EV, 7x)"),
     ]
 
-    cw, gap = 360, 30
-    sx = (size[0] - (3 * cw + 2 * gap)) // 2
-    cy0, cy1 = 212, 864
-    img_w, img_h = 324, 232
+    pw, gap = 548, 32
+    sx = (size[0] - (2 * pw + gap)) // 2
+    cy0, cy1 = 208, 868
+    img_w, img_h = 516, 240
 
-    for idx, (hdr, sub, col, top_src, bot_src, top_lbl, bot_lbl) in enumerate(cols):
-        x0 = sx + idx * (cw + gap)
-        x1 = x0 + cw
-        border_w = 4 if idx == 1 else 2
-        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=border_w)
+    for idx, (hdr, sub, col, top_src, bot_src, top_lbl, bot_lbl) in enumerate(panels):
+        x0 = sx + idx * (pw + gap)
+        x1 = x0 + pw
+        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=3)
 
         bb_h = d.textbbox((0, 0), hdr, font=F_TITLE)
-        d.text((x0 + (cw - (bb_h[2] - bb_h[0])) // 2, cy0 + 14), hdr, font=F_TITLE, fill=col)
+        d.text((x0 + (pw - (bb_h[2] - bb_h[0])) // 2, cy0 + 14), hdr, font=F_TITLE, fill=col)
 
-        ix0 = x0 + (cw - img_w) // 2
+        ix0 = x0 + (pw - img_w) // 2
         ty0 = cy0 + 82
-        by0 = ty0 + img_h + 44
+        by0 = ty0 + img_h + 38
 
         for (src_im, box), py0, lbl in ((top_src, ty0, top_lbl), (bot_src, by0, bot_lbl)):
-            # Clean centered label right ABOVE image (zero occlusion!)
             bb_l = d.textbbox((0, 0), lbl, font=F_DIAG_SMALL)
-            d.text((x0 + (cw - (bb_l[2] - bb_l[0])) // 2, py0 - 24), lbl, font=F_DIAG_SMALL, fill=(192, 208, 232))
+            d.text((x0 + (pw - (bb_l[2] - bb_l[0])) // 2, py0 - 24), lbl, font=F_DIAG_SMALL, fill=(192, 208, 232))
             if src_im is not None:
-                crop_im = src_im.crop(box).resize((img_w, img_h), Image.Resampling.LANCZOS)
+                # Center-crop wide 516x240 slice cleanly from the square 7x zoom so pixels stay crisp & undistorted!
+                cw0, ch0 = box[2] - box[0], box[3] - box[1]
+                crop_h = int(cw0 * img_h / img_w)
+                dy_trim = max(0, (ch0 - crop_h) // 2)
+                cbox = (box[0], box[1] + dy_trim, box[2], box[1] + dy_trim + crop_h)
+                crop_im = src_im.crop(cbox).resize((img_w, img_h), Image.Resampling.NEAREST)
                 canvas.paste(crop_im, (ix0, py0))
-                d.rectangle([ix0 - 1, py0 - 1, ix0 + img_w, py0 + img_h], outline=col if py0 == ty0 else (68, 84, 114), width=2 if py0 == ty0 else 1)
+                d.rectangle([ix0 - 1, py0 - 1, ix0 + img_w, py0 + img_h], outline=col if py0 == ty0 else (76, 92, 122), width=2 if py0 == ty0 else 1)
 
-        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_BODY)
-        d.text((x0 + (cw - (bb_s[2] - bb_s[0])) // 2, cy1 - 36), sub, font=F_DIAG_BODY, fill=(236, 242, 252))
+        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_H2)
+        d.text((x0 + (pw - (bb_s[2] - bb_s[0])) // 2, cy1 - 38), sub, font=F_DIAG_H2, fill=(238, 244, 255))
 
-    d.rounded_rectangle([76, 888, 1204, 972], radius=12, fill=(20, 28, 42), outline=(196, 138, 255), width=2)
+    d.rounded_rectangle([76, 894, 1204, 976], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
     txt = "Zero CPU denoiser — powered by the K10D's dormant hardware 8x8 DCT engine"
     bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 916), txt, font=F_DIAG_H2, fill=(214, 174, 255))
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 920), txt, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
 
 
@@ -1244,10 +1300,11 @@ def main():
         if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
             used_tech.add("m42_card")
             entries.append(("tech", "m42", 10.5))
-        # Insert visual Hardware 8x8 DCT Denoising proof right before the Extended ISO 50-12,800 Picker!
+        # Insert TWO giant high-impact High-ISO / Hardware DCT visual proof slides before Extended ISO 50-12,800 Picker!
         if ch_flat == "Unlocked Extended ISO 50 - 12,800" and "dct_card" not in used_tech:
             used_tech.add("dct_card")
-            entries.append(("tech", "dct", 13.0))
+            entries.append(("tech", "iso12800", 10.5))
+            entries.append(("tech", "dct", 10.5))
         # Insert visual 1D LUT vs Hardware KAN vs True 3D LUT comparison right before the 3-Col Film Picker!
         if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
             used_tech.add("kan_card")
@@ -1365,6 +1422,8 @@ def main():
                 prog = (elapsed + cdur * 0.5) / total_hd_dur
                 if kind == "m42":
                     hd_im = render_m42_metering_card(prog, (1280, 1080))
+                elif kind == "iso12800":
+                    hd_im = render_iso12800_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "kan":
