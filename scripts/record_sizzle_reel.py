@@ -289,6 +289,68 @@ def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Im
     return canvas
 
 
+def render_dct_nr_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Show, don't tell: 1-Pass Blocky DCT vs 16-Shift HW DCT Grid vs Real ISO 1600 / 12,800 Results."""
+    canvas = Image.new("RGB", size, (10, 13, 19))
+    d = _draw_card_chrome(canvas, "UNLOCKED HIGH ISO  ·  HARDWARE 8x8 DCT DENOISING",
+                          "3 Stops Past Stock Max — Clean Shadows in Hardware", progress)
+
+    f6_p = "/home/memorai/k10d-writeup/images/fig06_primer_dct_shifts.png"
+    f8_p = "/home/memorai/k10d-writeup/images/fig08_primer_iso1600_zooms.png"
+    f5_p = "/home/memorai/k10d-writeup/images/fig05_vertical_deband_proof.jpg"
+    im6 = Image.open(f6_p).convert("RGB") if os.path.exists(f6_p) else None
+    im8 = Image.open(f8_p).convert("RGB") if os.path.exists(f8_p) else None
+    im5 = Image.open(f5_p).convert("RGB") if os.path.exists(f5_p) else None
+
+    cols = [
+        ("1-PASS / STOCK", "Blocky seams + rainbow noise", (242, 86, 86),
+         (im6, (604, 703, 1040, 1138)), (im8, (775, 1093, 1059, 1374)),
+         "1-Pass 8x8 DCT (7x Zoom)", "Stock ISO 1600 Shadow (+2 EV)"),
+        ("16x SHIFTED DCT", "16 HW shifts erase seams", (245, 183, 49),
+         (im6, (1124, 702, 1562, 1139)), (im8, (2340, 1093, 2625, 1374)),
+         "16 Shifted 8x8 Grids", "16x HW DCT Shadow (+2 EV)"),
+        ("REAL RESULT", "Usable ISO 12,800 on 2006 CCD", (76, 228, 138),
+         (im8, (2340, 276, 2625, 560)), (im5, (426, 442, 824, 792)),
+         "16x HW DCT Fender (7x Zoom)", "Real K10D ISO 12,800 Shot"),
+    ]
+
+    cw, gap = 360, 30
+    sx = (size[0] - (3 * cw + 2 * gap)) // 2
+    cy0, cy1 = 212, 864
+    img_w, img_h = 324, 232
+
+    for idx, (hdr, sub, col, top_src, bot_src, top_lbl, bot_lbl) in enumerate(cols):
+        x0 = sx + idx * (cw + gap)
+        x1 = x0 + cw
+        border_w = 4 if idx == 1 else 2
+        d.rounded_rectangle([x0, cy0, x1, cy1], radius=14, fill=(16, 22, 34), outline=col, width=border_w)
+
+        bb_h = d.textbbox((0, 0), hdr, font=F_TITLE)
+        d.text((x0 + (cw - (bb_h[2] - bb_h[0])) // 2, cy0 + 14), hdr, font=F_TITLE, fill=col)
+
+        ix0 = x0 + (cw - img_w) // 2
+        ty0 = cy0 + 82
+        by0 = ty0 + img_h + 44
+
+        for (src_im, box), py0, lbl in ((top_src, ty0, top_lbl), (bot_src, by0, bot_lbl)):
+            # Clean centered label right ABOVE image (zero occlusion!)
+            bb_l = d.textbbox((0, 0), lbl, font=F_DIAG_SMALL)
+            d.text((x0 + (cw - (bb_l[2] - bb_l[0])) // 2, py0 - 24), lbl, font=F_DIAG_SMALL, fill=(192, 208, 232))
+            if src_im is not None:
+                crop_im = src_im.crop(box).resize((img_w, img_h), Image.Resampling.LANCZOS)
+                canvas.paste(crop_im, (ix0, py0))
+                d.rectangle([ix0 - 1, py0 - 1, ix0 + img_w, py0 + img_h], outline=col if py0 == ty0 else (68, 84, 114), width=2 if py0 == ty0 else 1)
+
+        bb_s = d.textbbox((0, 0), sub, font=F_DIAG_BODY)
+        d.text((x0 + (cw - (bb_s[2] - bb_s[0])) // 2, cy1 - 36), sub, font=F_DIAG_BODY, fill=(236, 242, 252))
+
+    d.rounded_rectangle([76, 888, 1204, 972], radius=12, fill=(20, 28, 42), outline=(196, 138, 255), width=2)
+    txt = "Zero CPU denoiser — powered by the K10D's dormant hardware 8x8 DCT engine"
+    bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 916), txt, font=F_DIAG_H2, fill=(214, 174, 255))
+    return canvas
+
+
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Billboard-clean 5-tile reveal: What Your Pentax K10D Can Do Now."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -1182,6 +1244,10 @@ def main():
         if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
             used_tech.add("m42_card")
             entries.append(("tech", "m42", 10.5))
+        # Insert visual Hardware 8x8 DCT Denoising proof right before the Extended ISO 50-12,800 Picker!
+        if ch_flat == "Unlocked Extended ISO 50 - 12,800" and "dct_card" not in used_tech:
+            used_tech.add("dct_card")
+            entries.append(("tech", "dct", 13.0))
         # Insert visual 1D LUT vs Hardware KAN vs True 3D LUT comparison right before the 3-Col Film Picker!
         if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
             used_tech.add("kan_card")
@@ -1299,6 +1365,8 @@ def main():
                 prog = (elapsed + cdur * 0.5) / total_hd_dur
                 if kind == "m42":
                     hd_im = render_m42_metering_card(prog, (1280, 1080))
+                elif kind == "dct":
+                    hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "kan":
                     hd_im = render_kan_architecture_card(prog, (1280, 1080))
                 else:
