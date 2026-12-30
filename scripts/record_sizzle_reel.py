@@ -462,6 +462,11 @@ def render_highlight_recovery_card(progress: float, size=(1280, 1080)) -> Image.
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_highlight_recovery.png", progress, size)
 
 
+def render_hw_accelerators_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """All 7 real-silicon Milbeaut M-4 hardware imaging engines unlocked on Body #2."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_hw_accelerators.png", progress, size)
+
+
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Billboard-clean 5-tile reveal: What Your Pentax K10D Can Do Now."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -1408,7 +1413,7 @@ def main():
         4.8,
         "ACT III  ·  ON-CAMERA & BROWSER DARKROOM",
         "Hardware-Accelerated Film Lab",
-        "10-Module Rack · Split Wipe · 1:1 Loupe · Live Crop · Browser WASM",
+        "7 Silicon Engines · Split Wipe · 1:1 Loupe · Desktop & Android USB PWA",
     )
     act4_card = (
         4.8,
@@ -1420,7 +1425,7 @@ def main():
         4.8,
         "ACT V  ·  LUA, LIVE USB, SAFETY & ROADMAP",
         "Scriptable, Tethered & Reversible",
-        "Live Lua 5.4 UI · USB 2.0 CDC-ACM · Reversible Bootloader · Path to v2.0",
+        "Live Lua 5.4 UI · PC & Android WebUSB · Reversible Bootloader · Path to v2.0",
     )
     closing_card = (
         5.5,
@@ -1569,10 +1574,11 @@ def main():
     entries.extend(ui_act2_capture)
     entries.append(("tech", "jpeg_q98", 15.0))
 
-    # ACT III: On-Camera 10-Module Film Lab + Interactive Crop/XPan -> Highlight Recovery -> Browser WASM Film Lab
+    # ACT III: On-Camera 10-Module Film Lab + Interactive Crop/XPan -> Highlight Recovery -> 7 HW Engines -> Browser/Android WASM Film Lab
     entries.append(("card", *act3_card))
     entries.extend(ui_act3_filmlab)
     entries.append(("tech", "highlight_rec", 16.0))
+    entries.append(("tech", "hw_accel", 16.5))
     entries.append(("tech", "wasm_filmlab", 18.5))
 
     # ACT IV: Breaking ISO 1600 — High-ISO Hardware DCT NR, Neutral Pedestal & Silent Astro Cal
@@ -1696,6 +1702,8 @@ def main():
                     hd_im = render_film_stocks_grid_card(prog, (1280, 1080))
                 elif kind == "highlight_rec":
                     hd_im = render_highlight_recovery_card(prog, (1280, 1080))
+                elif kind == "hw_accel":
+                    hd_im = render_hw_accelerators_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "jpeg_q98":
