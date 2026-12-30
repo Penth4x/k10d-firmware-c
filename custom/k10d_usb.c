@@ -202,6 +202,8 @@ typedef enum {
 static struct {
     k10d_usb_mode_t mode;
     uint8_t  configured;
+    uint8_t  vbus_ever_seen;
+    uint8_t  vbus_lost_ticks;
     uint8_t  dev_addr;
     uint8_t  speed;           /* 1=FS, 2=HS */
     uint16_t bulk_mps;        /* 64 or 512 */
@@ -2211,6 +2213,32 @@ void k10d_usb_poll(void *lua_state)
     k10d_ui_supervisor_tick();
 
     if (g_u.mode == K10D_USB_MODE_OFF) return;
+
+    /* Real-silicon USB cable unplug detection (GPIO 0x50000107 bit 7: 0=VBUS +5V present, 1=unplugged).
+     * Unplugging USB never generates a Bus Reset IRQ on F_USB20HDC, which previously left
+     * g_u.configured == 1 forever and permanently suppressed Stage-2 Auto-Power-Off after unplugging!
+     * Guard with vbus_ever_seen so QEMU (where GPIO107 defaults to 0x80 without VBUS) is unaffected. */
+    if (((*(const volatile uint8_t *)(uintptr_t)0x50000107U) & 0x80U) == 0U) {
+        g_u.vbus_ever_seen = 1u;
+        g_u.vbus_lost_ticks = 0u;
+    } else if (g_u.vbus_ever_seen) {
+        if (g_u.vbus_lost_ticks < 20u) {
+            g_u.vbus_lost_ticks++;
+        }
+        if (g_u.vbus_lost_ticks >= 20u &&
+            (g_u.configured || g_u.cdc_fb_active || g_u.cdc_put_active)) {
+            g_u.configured = 0u;
+            g_u.dev_addr = 0u;
+            g_u.ep0_expect_out = 0u;
+            g_u.ep1_tx_pending = 0u;
+            g_u.cdc_tx_aborted = 0u;
+            g_u.msc_stage = MSC_STAGE_CBW;
+            g_u.cdc_fb_active = 0u;
+            g_u.cdc_fb_total = 0u;
+            g_u.cdc_fb_got = 0u;
+            cdc_put_abort();
+        }
+    }
 
     /* Auto-abort a stalled !fb or !put upload if USB cable was yanked mid-transfer (10s timeout) */
     if (g_u.cdc_fb_active) {

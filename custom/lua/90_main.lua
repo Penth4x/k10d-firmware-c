@@ -114,7 +114,7 @@ function on_tick()
   local lim = AUTO_OFF_TICKS[aoi] or 1500
   local us = cam.usb_stats()
   local on_usb = (us and (us.configured or us.vbus)) and true or false
-  if screen ~= 'slideshow' and screen ~= 'splash' then
+  if screen ~= 'slideshow' then
     idle_ticks = idle_ticks + 1
     if cam.lcd_is_on() and (not lcd_dimmed) and idle_ticks >= LCD_DIM_TICKS then
       if cam.set_lcd_brightness then cam.set_lcd_brightness(0) end
@@ -126,9 +126,11 @@ function on_tick()
       lcd_dimmed = false
       return
     elseif (not on_usb) and lim > 0 and (not cam.lcd_is_on()) and idle_ticks >= (lim + 150) then
-      -- Stage 2 (battery only): ~18s after rear LCD auto-off, save settings and sleep cleanly!
-      local bs = chrome.battery_status(false)
-      if bs and bs.ok_write then cam.settings_save() end
+      -- Stage 2 (battery only): ~18s after rear LCD auto-off, save settings and enter Companion STOP sleep!
+      pcall(function()
+        local bs = chrome and chrome.battery_status and chrome.battery_status(false)
+        if (not bs) or bs.ok_write then cam.settings_save() end
+      end)
       cam.power_off(true)
       return
     end
@@ -338,13 +340,15 @@ function on_input(ev)
       screen = 'boot_unlock'; built_screen = nil; on_draw()
       return
     end
-    local bs = chrome.battery_status(false)
-    if bs.ok_write then
-      local ok = cam.settings_save()
-      last_shot_msg = ok and 'Power Off: Settings saved to NOR flash' or 'Power Off: Save failed'
-    else
-      last_shot_msg = 'Power Off: Low battery - NOR write skipped'
-    end
+    pcall(function()
+      local bs = chrome and chrome.battery_status and chrome.battery_status(false)
+      if bs and bs.ok_write then
+        local ok = cam.settings_save()
+        last_shot_msg = ok and 'Power Off: Settings saved to NOR flash' or 'Power Off: Save failed'
+      else
+        last_shot_msg = 'Power Off: Low battery - NOR write skipped'
+      end
+    end)
     last_shot_ttl = 30
     -- Execute stock hardware shutdown (USB off -> LCD panel/backlight off -> Companion power cut)
     cam.power_off()

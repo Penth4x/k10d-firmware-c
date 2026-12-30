@@ -148,6 +148,7 @@ extern void          top_lcd_subsystem_init(void *sub);
 extern int           battery_monitor_poll_sync(void *batt_mon);
 extern void          top_lcd_ctrl_set_backlight(void *top_lcd, uint8_t mode, int enable);
 extern void          top_lcd_ctrl_set_mode_flag(void *top_lcd, uint8_t flag);
+extern void          top_lcd_ctrl_set_header_fields(void *top_lcd, uint32_t h0, uint32_t h1, uint32_t h2);
 extern void          top_lcd_ctrl_set_icon_pair(void *top_lcd, int icon);
 extern void          top_lcd_ctrl_set_numeric_pair(void *top_lcd, uint32_t hi, uint32_t lo);
 extern void          top_lcd_ctrl_flush(void *top_lcd);
@@ -376,8 +377,10 @@ static volatile uint32_t g_ui_op_depth;
 static volatile uint8_t  g_ui_preempt_on_input;
 static volatile uint8_t  g_ui_preempted;
 static uint32_t          g_ui_preempt_last_ms;
+static uint32_t          g_ui_pwroff_peek_ms;
 
 static void *get_status_channel(void);
+static void k10d_hw_power_off_exec(uint8_t mode_flag, int allow_wake_resume);
 
 /* Non-destructive live Companion Packet 'A' peek: returns 1 immediately when any
  * physical button is newly pressed, power switch goes OFF, or Front/Rear E-Dial moves,
@@ -475,6 +478,25 @@ int k10d_ui_abort_requested(void) {
                 g_ui_preempted = 1U;
                 g_ui_abort_req = 1U;
                 return 1;
+            }
+        }
+    } else if (g_btn_inited) {
+        /* Always abort long C ops immediately if the physical Power Switch is turned OFF */
+        uint32_t now = k10d_uptime_ms_low();
+        if (g_ui_pwroff_peek_ms == 0U || (uint32_t)(now - g_ui_pwroff_peek_ms) >= 25U) {
+            g_ui_pwroff_peek_ms = now;
+            void *st = get_status_channel();
+            if (st) {
+                k10d_btn_pkt_t pkt;
+                memset(&pkt, 0, sizeof(pkt));
+                cpucom_button_status_new(&pkt);
+                cpucom_status_get_pkt_a(st, &pkt);
+                uint8_t any_nz = 0U;
+                for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
+                if (any_nz != 0U && (pkt.data[0] & 0x04U) != 0U) {
+                    g_ui_abort_req = 1U;
+                    return 1;
+                }
             }
         }
     }
@@ -3830,9 +3852,17 @@ static uint32_t count_bits8(uint8_t v) {
     return c;
 }
 
-static uint8_t g_pwr_was_on = 0U;
-static uint8_t g_pwr_off_cnt = 0U;
-static uint8_t g_pwr_off_sent = 0U;
+static uint8_t  g_pwr_was_on = 0U;
+static uint8_t  g_pwr_off_cnt = 0U;
+static uint8_t  g_pwr_off_sent = 0U;
+static uint8_t  g_pwr_off_attempts = 0U;
+static uint16_t g_pwr_off_retry_ticks = 0U;
+
+static int __attribute__((noinline)) k10d_boot_is_flash_dirty_slow(void) {
+    k10d_boot_status_t bst;
+    k10d_boot_get_status(&bst);
+    return bst.flash_dirty ? 1 : 0;
+}
 
 static int l_cam_poll_input(lua_State *L) {
     void *st = get_status_channel();
@@ -3861,18 +3891,37 @@ static int l_cam_poll_input(lua_State *L) {
         return 1;
     }
 
-    /* Detect K10D main power switch OFF (Packet A byte 0 bit 0x04: 0=ON, 1=OFF; debounced 3 ticks).
-     * While main power is OFF, ignore companion switch-matrix teardown noise (e.g. byte 2 -> 0xf0). */
+    /* Detect K10D main power switch OFF (Packet A byte 0 bit 0x04: 0=ON, 1=OFF; debounced 5 ticks = 25 ms).
+     * Never gate on g_pwr_was_on (a wake-while-OFF whose early probe timed out must still power off!),
+     * auto-retry if Lua failed/bounced, and enforce a C-level hardware power-off failsafe after 2 failed
+     * Lua attempts so no Lua error or broken SD override can ever strand the camera awake with switch OFF! */
     uint8_t pwr_off_fire = 0U;
     if ((pkt.data[0] & 0x04U) == 0U) {
         g_pwr_was_on = 1U;
         g_pwr_off_cnt = 0U;
         g_pwr_off_sent = 0U;
+        g_pwr_off_attempts = 0U;
+        g_pwr_off_retry_ticks = 0U;
     } else {
-        if (g_pwr_was_on && !g_pwr_off_sent) {
+        if (!g_pwr_off_sent) {
             if (++g_pwr_off_cnt >= 5U) {
                 pwr_off_fire = 1U;
                 g_pwr_off_sent = 1U;
+                g_pwr_off_retry_ticks = 0U;
+                if (g_pwr_off_attempts < 10U) g_pwr_off_attempts++;
+            }
+        } else {
+            if (++g_pwr_off_retry_ticks >= 200U) { /* ~1.0 s still OFF after ev.power_off */
+                g_pwr_off_retry_ticks = 0U;
+                if (!k10d_boot_is_flash_dirty_slow()) {
+                    if (g_pwr_off_attempts >= 2U) {
+                        /* Hard C-level power-off failsafe: Lua returned/errored twice while switch OFF */
+                        k10d_hw_power_off_exec(0U, 0);
+                    } else {
+                        pwr_off_fire = 1U;
+                        g_pwr_off_attempts++;
+                    }
+                }
             }
         }
         memcpy(g_prev_btn, pkt.data, 9);
@@ -6267,34 +6316,16 @@ static int l_cam_set_lcd_brightness(lua_State *L) {
     return 0;
 }
 
-/* Real-hardware clean power-off handshake (verified from stock ecm_execute_power_off_sequence_10432a9c):
- *   1. Re-verify physical main power switch is OFF (Packet 'A' byte 0 bit 0x04 == 1).
- *   2. Disconnect USB cleanly (drop D+ pull-up).
- *   3. Power down rear LCD panel & backlight via stock osd_display_driver_disable(drv).
- *   4. Issue stock Companion CPU power-cut packet ('p' bit 0x01 via top_lcd_ctrl_flush) in 500 ms loop. */
-static int l_cam_power_off(lua_State *L) {
-    void *st = get_status_channel();
-    if (!st) { lua_pushboolean(L, 0); return 1; }
-    k10d_btn_pkt_t pkt;
-    memset(&pkt, 0, sizeof(pkt));
-    cpucom_button_status_new(&pkt);
-    cpucom_status_get_pkt_a(st, &pkt);
-    int force_sleep = lua_toboolean(L, 1);
-    if (!force_sleep && (pkt.data[0] & 0x04U) == 0U) {
-        /* Physical switch is ON — refuse to cut power unless explicit force=true (Auto Power Off / remote sleep) */
-        lua_pushboolean(L, 0);
-        return 1;
-    }
-    /* Never allow software Auto-Power-Off while USB VBUS is physically connected (GPIO107 bit 7 == 0):
-     * a USB Bus Reset clearing g_u.configured would otherwise trap UI_TID in the power-off loop! */
-    if (force_sleep && (pkt.data[0] & 0x04U) == 0U &&
-        ((*(const volatile uint8_t *)(uintptr_t)0x50000107U) & 0x80U) == 0U) {
-        lua_pushboolean(L, 0);
-        return 1;
-    }
-
+/* Real-hardware clean power-off / Auto-Power-Off handshake (verified against Stock 1.31
+ * ecm_execute_power_off_sequence_10432a9c and Companion power_asic_ops_2.c / power_asic_ops_4.c):
+ *   - mode_flag == 0: Physical Power Switch OFF -> Companion enters STBC=0x91 STOP mode until switch ON / SD insert.
+ *   - mode_flag == 1: Auto-Power-Off Standby (Power Switch ON) -> Companion latches BITS8(0x3c066).b4=1
+ *     (power_asic_ops_4.c:205 requires (IO8(0x3c075)&0xf) != 0 && != 4!) and enters STBC=0x91 STOP mode
+ *     without rebooting the Main CPU, waking on shutter half-press / button / switch toggle.
+ *   - Always zeros top_lcd header bytes 0..2 (Companion wakeup alarm 0x3c072..0x3c074 = 0). */
+static void __attribute__((noinline)) k10d_hw_power_off_exec(uint8_t mode_flag, int allow_wake_resume) {
     g_ui_boot_stage = K10D_UI_STAGE_POWER_OFF;
-    /* Wave 4 W4-6: Unmount SDFS cleanly before cutting power so FAT cache is flushed. */
+    /* Unmount SDFS cleanly before cutting power so FAT cache is flushed. */
     {
         void *sd_fs = get_sdfs();
         if (sd_fs && g_sd_mount_tried == 2U) {
@@ -6302,18 +6333,18 @@ static int l_cam_power_off(lua_State *L) {
             g_sd_mount_tried = 0U;
         }
     }
-    /* Slice #49: Exit active shooting/metering mode + disarm Task 7 CCD + assert
-     * Companion power-off pending flag (status_ctx field 10 = 1 via top_lcd_ctrl_set_backlight,
-     * matching Stock ecm_mode_ctrl_on_status_h_104329b0 -> ecm_execute_power_off_sequence_10432a9c)
-     * BEFORE issuing cmd 0x70 ('p') via top_lcd_ctrl_flush, so the Companion MCU cleanly
-     * cuts the Main-CPU rail and enters deep sleep! */
+    /* Exit active shooting/metering mode + disarm Task 7 CCD + assert Companion power-off
+     * pending flag (status_ctx field 10 = 1) + mode_flag (0=switch OFF, 1=Auto-Power-Off standby)
+     * BEFORE issuing cmd 0x70 via top_lcd_ctrl_flush. */
     (void)k10d_shooting_arm_ccd(0);
     (void)k10d_shooting_leave(4U); /* mode 4 (!=2, !=3 per Companion power_asic_ops_4.c:210) */
+
     uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
     void *top_lcd = sub ? *(void **)(uintptr_t)(sub + 4U) : NULL;
     if (top_lcd) {
-        top_lcd_ctrl_set_backlight(top_lcd, 0U, 1); /* sets mode_flag=0 + status_ctx field 10 = 1 */
-        (void)k10d_shooting_set_field14(1);         /* resubmits status_ctx with field 10=1, mode!=2 */
+        top_lcd_ctrl_set_header_fields(top_lcd, 0U, 0U, 0U); /* 0x3c072..0x3c074 = 0 (no wake alarm) */
+        top_lcd_ctrl_set_backlight(top_lcd, mode_flag, 1);   /* 0x3c075 low nibble + status_ctx field 10 = 1 */
+        (void)k10d_shooting_set_field14(1);                  /* resubmit cmd 0x01 with field 10=1, mode=4 */
         check_kernel_call_success_10459fea(25U);
     }
 
@@ -6322,11 +6353,60 @@ static int l_cam_power_off(lua_State *L) {
 
     if (top_lcd) {
         top_lcd_ctrl_flush(top_lcd);
-        for (;;) {
-            check_kernel_call_success_10459fea(500U);
+    }
+    void *st = allow_wake_resume ? get_status_channel() : NULL;
+    for (;;) {
+        check_kernel_call_success_10459fea(allow_wake_resume ? 250U : 500U);
+        if (allow_wake_resume && st) {
+            k10d_btn_pkt_t pkt;
+            memset(&pkt, 0, sizeof(pkt));
+            cpucom_button_status_new(&pkt);
+            cpucom_status_get_pkt_a(st, &pkt);
+            uint8_t any_nz = 0U;
+            for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
+            if (any_nz != 0U && (pkt.data[0] & 0x04U) == 0U) {
+                /* User flipped power switch ON before rail dropped -> resume normal boot */
+                memcpy(g_prev_btn, pkt.data, 9);
+                g_pwr_was_on = 1U;
+                g_pwr_off_cnt = 0U;
+                g_pwr_off_sent = 0U;
+                k10d_usb_set_mode(K10D_USB_MODE_CDC);
+                return;
+            }
+        }
+        if (top_lcd) {
             top_lcd_ctrl_flush(top_lcd);
         }
     }
+}
+
+static int l_cam_power_off(lua_State *L) {
+    void *st = get_status_channel();
+    if (!st) { lua_pushboolean(L, 0); return 1; }
+    k10d_btn_pkt_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    cpucom_button_status_new(&pkt);
+    cpucom_status_get_pkt_a(st, &pkt);
+    int force_sleep = lua_toboolean(L, 1);
+    int switch_is_on = ((pkt.data[0] & 0x04U) == 0U);
+    if (!force_sleep && switch_is_on) {
+        /* Physical switch is ON — refuse to cut power unless explicit force=true (Auto Power Off / remote sleep) */
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    /* Never allow software Auto-Power-Off while USB VBUS is physically connected (GPIO107 bit 7 == 0):
+     * a USB Bus Reset clearing g_u.configured would otherwise trap UI_TID in the power-off loop! */
+    if (force_sleep && switch_is_on &&
+        ((*(const volatile uint8_t *)(uintptr_t)0x50000107U) & 0x80U) == 0U) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+
+    /* CRITICAL (Companion power_asic_ops_4.c:205): when Power Switch is ON (Auto-Power-Off sleep),
+     * mode_flag MUST be 1 (not 0!), otherwise Companion fails to latch BITS8(0x3c066).b4 and
+     * immediately powers the Main CPU right back on in an infinite battery-killing reboot loop! */
+    uint8_t mode_flag = (force_sleep && switch_is_on) ? 1U : 0U;
+    k10d_hw_power_off_exec(mode_flag, 0);
     lua_pushboolean(L, 1);
     return 1;
 }
@@ -6954,12 +7034,12 @@ static void k10d_try_run_sd_boot_lua(lua_State *L) {
 }
 
 static void k10d_probe_boot_safe_mode(void) {
-    /* Wait up to 400 ms for first Companion Packet 'A' BEFORE turning on the rear LCD:
-     * snapshots boot button state (so stuck keys never fire phantom edges), checks physical
-     * GREEN Safe Mode, and detects Power-Switch-OFF wakeups (e.g. SD card inserted while OFF). */
+    /* Wait up to 800 ms for first Companion Packet 'A' BEFORE turning on the rear LCD
+     * (returns immediately on the first non-zero packet, ~50 ms on normal boot):
+     * snapshots boot button state, checks GREEN Safe Mode, and detects Power-Switch-OFF wakeups. */
     void *st = get_status_channel();
     if (!st) return;
-    for (int tries = 0; tries < 80; tries++) {
+    for (int tries = 0; tries < 160; tries++) {
         k10d_btn_pkt_t pkt;
         memset(&pkt, 0, sizeof(pkt));
         cpucom_button_status_new(&pkt);
@@ -6988,12 +7068,17 @@ static void k10d_probe_boot_safe_mode(void) {
  * NEVER lights the rear LCD on this wake; it immediately sends cmd 0x70 ('p') so
  * Companion cuts the Main-CPU rail and drops back into STBC=0x91 STOP mode. */
 static void k10d_sleep_if_booted_power_off(void) {
-    if (!g_btn_inited || (g_prev_btn[0] & 0x04U) == 0U) return;
     void *st = get_status_channel();
     if (!st) return;
+    k10d_btn_pkt_t pkt;
+    memset(&pkt, 0, sizeof(pkt));
+    cpucom_button_status_new(&pkt);
+    cpucom_status_get_pkt_a(st, &pkt);
+    uint8_t any_nz = 0U;
+    for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
+    if (any_nz == 0U || (pkt.data[0] & 0x04U) == 0U) return;
 
     /* Confirm power switch is steadily OFF over 3 consecutive polls (15 ms) */
-    k10d_btn_pkt_t pkt;
     for (int k = 0; k < 3; k++) {
         check_kernel_call_success_10459fea(5U);
         memset(&pkt, 0, sizeof(pkt));
@@ -7006,29 +7091,7 @@ static void k10d_sleep_if_booted_power_off(void) {
         }
     }
 
-    g_ui_boot_stage = K10D_UI_STAGE_POWER_OFF;
-    k10d_usb_set_mode(K10D_USB_MODE_OFF);
-    uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
-    void *top_lcd = sub ? *(void **)(uintptr_t)(sub + 4U) : NULL;
-    if (top_lcd) {
-        top_lcd_ctrl_set_backlight(top_lcd, 0U, 1);
-        (void)k10d_shooting_set_field14(1);
-        check_kernel_call_success_10459fea(25U);
-        top_lcd_ctrl_flush(top_lcd);
-        for (;;) {
-            check_kernel_call_success_10459fea(250U);
-            memset(&pkt, 0, sizeof(pkt));
-            cpucom_button_status_new(&pkt);
-            cpucom_status_get_pkt_a(st, &pkt);
-            if ((pkt.data[0] & 0x04U) == 0U) {
-                /* User flipped power switch ON before rail dropped -> resume normal boot */
-                memcpy(g_prev_btn, pkt.data, 9);
-                g_pwr_was_on = 1U;
-                return;
-            }
-            top_lcd_ctrl_flush(top_lcd);
-        }
-    }
+    k10d_hw_power_off_exec(0U, 1);
 }
 
 static lv_obj_t *g_boot_splash_lbl = NULL;
@@ -7179,14 +7242,14 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     luaL_newlib(L, k10d_ui_lib);
     lua_setglobal(L, "ui");
 
-    /* If Companion had not yet delivered Packet 'A' at pre-LCD probe time, retry once now */
+    /* If Companion had not yet delivered Packet 'A' at pre-LCD probe time, retry once now;
+     * also catch power switch flipped OFF mid-boot before entering shooting/UI! */
     if (!g_btn_inited) {
         k10d_probe_boot_safe_mode();
-        if (g_btn_inited && (g_prev_btn[0] & 0x04U) != 0U) {
-            k10d_lvgl_display_shutdown();
-            k10d_sleep_if_booted_power_off();
-            k10d_lvgl_display_init();
-        }
+    }
+    k10d_sleep_if_booted_power_off();
+    if (!k10d_lvgl_display_is_on()) {
+        k10d_lvgl_display_init();
     }
 
     /* Phase 3 (Option B): when Companion MCU is live, initialize Stock Task 7 real Sony CCD
