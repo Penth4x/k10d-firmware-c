@@ -375,6 +375,63 @@ def render_kan_extreme_card(progress: float, size=(1280, 1080)) -> Image.Image:
     )
 
 
+def render_dct_how_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Plain-English visual explainer: What 8x8 DCT denoising is + Pentax built it & left it off."""
+    canvas = Image.new("RGB", size, (10, 13, 19))
+    d = _draw_card_chrome(canvas, "DORMANT 2006 HARDWARE · PENTAX BUILT IT & NEVER TURNED IT ON",
+                          "What Is Hardware 8x8 DCT Denoising?", progress)
+
+    # Top half: Clean 5-box plain-English pipeline
+    d.rounded_rectangle([68, 206, 1212, 434], radius=14, fill=(16, 22, 34), outline=(72, 92, 128), width=2)
+    top_lbl = "Like JPEG Compression in Reverse: Split Each 8x8 Tile into Real Shapes vs Random Noise:"
+    bb_t = d.textbbox((0, 0), top_lbl, font=F_DIAG_H2)
+    d.text(((size[0] - (bb_t[2] - bb_t[0])) // 2, 220), top_lbl, font=F_DIAG_H2, fill=(215, 228, 248))
+
+    boxes = [
+        ("NOISY TILE", "8x8 Pixels", "Edge + ISO grain", (96, 165, 250)),
+        ("8x8 DCT", "Split Freqs", "Shapes vs speckles", (245, 183, 49)),
+        ("THRESHOLD", "Drop Noise", "Keep strong edges", (248, 113, 113)),
+        ("SHIFT 16x", "Overlap Grid", "Erase tile seams", (192, 132, 252)),
+        ("CLEAN PHOTO", "Avg 16 Passes", "Sharp, 0% CPU!", (76, 228, 138)),
+    ]
+    bw, bh, gap = 194, 146, 36
+    total_w = len(boxes) * bw + (len(boxes) - 1) * gap
+    bx0 = (size[0] - total_w) // 2
+    by0 = 264
+    for i, (tag, main_t, sub_t, col) in enumerate(boxes):
+        x0 = bx0 + i * (bw + gap)
+        x1 = x0 + bw
+        d.rounded_rectangle([x0, by0, x1, by0 + bh], radius=12, fill=(22, 30, 46), outline=col, width=3)
+        d.rounded_rectangle([x0 + 10, by0 + 10, x1 - 10, by0 + 38], radius=6, fill=col)
+        bb1 = d.textbbox((0, 0), tag, font=F_SMALL)
+        d.text((x0 + (bw - (bb1[2] - bb1[0])) // 2, by0 + 15), tag, font=F_SMALL, fill=(10, 14, 22))
+        bb2 = d.textbbox((0, 0), main_t, font=F_DIAG_H2)
+        d.text((x0 + (bw - (bb2[2] - bb2[0])) // 2, by0 + 56), main_t, font=F_DIAG_H2, fill=(246, 250, 255))
+        bb3 = d.textbbox((0, 0), sub_t, font=F_DIAG_SMALL)
+        d.text((x0 + (bw - (bb3[2] - bb3[0])) // 2, by0 + 98), sub_t, font=F_DIAG_SMALL, fill=(176, 194, 220))
+        if i + 1 < len(boxes):
+            ay = by0 + bh // 2
+            ax0 = x1 + 4
+            ax1 = x1 + gap - 6
+            d.line([(ax0, ay), (ax1 - 6, ay)], fill=(245, 183, 49), width=4)
+            d.polygon([(ax1, ay), (ax1 - 10, ay - 7), (ax1 - 10, ay + 7)], fill=(245, 183, 49))
+
+    # Bottom half: 4-panel dark-theme DCT step-by-step trace
+    d.rounded_rectangle([68, 456, 1212, 874], radius=14, fill=(16, 22, 34), outline=(192, 132, 252), width=3)
+    p_path = "/home/memorai/k10d-writeup/images/fig06_dct_plain_english.png"
+    if os.path.exists(p_path):
+        pim = Image.open(p_path).convert("RGB")
+        pw, ph = 1120, 386
+        canvas.paste(pim.resize((pw, ph), Image.Resampling.LANCZOS), ((size[0] - pw) // 2, 472))
+
+    # Bottom punchline: Pentax wrote the driver & hardware and never turned it on!
+    d.rounded_rectangle([68, 896, 1212, 974], radius=12, fill=(20, 28, 42), outline=(76, 228, 138), width=2)
+    foot = "Pentax built this DCT engine + ROM driver into every K10D — and never turned it on. We did!"
+    bb_f = d.textbbox((0, 0), foot, font=F_DIAG_H2)
+    d.text(((size[0] - (bb_f[2] - bb_f[0])) // 2, 922), foot, font=F_DIAG_H2, fill=(76, 228, 138))
+    return canvas
+
+
 def render_iso12800_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Giant 2-panel show-don't-tell proof: Real K10D ISO 12,800 (3 stops past stock max)."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -1386,9 +1443,10 @@ def main():
         if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
             used_tech.add("m42_card")
             entries.append(("tech", "m42", 10.5))
-        # Insert TWO giant high-impact High-ISO / Hardware DCT visual proof slides before Extended ISO 50-12,800 Picker!
+        # Insert 3-card High-ISO / Hardware DCT sequence before Extended ISO 50-12,800 Picker!
         if ch_flat == "Unlocked Extended ISO 50 - 12,800" and "dct_card" not in used_tech:
             used_tech.add("dct_card")
+            entries.append(("tech", "dct_how", 10.5))
             entries.append(("tech", "iso12800", 10.5))
             entries.append(("tech", "dct", 10.5))
         # Insert 3-card KAN sequence before Film Picker: (1) How It Works, (2) Realistic Fortia Sky, (3) Extreme Aerochrome!
@@ -1510,6 +1568,8 @@ def main():
                 prog = (elapsed + cdur * 0.5) / total_hd_dur
                 if kind == "m42":
                     hd_im = render_m42_metering_card(prog, (1280, 1080))
+                elif kind == "dct_how":
+                    hd_im = render_dct_how_card(prog, (1280, 1080))
                 elif kind == "iso12800":
                     hd_im = render_iso12800_card(prog, (1280, 1080))
                 elif kind == "dct":
