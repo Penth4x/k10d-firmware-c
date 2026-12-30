@@ -417,6 +417,16 @@ def render_jpeg_q98_card(progress: float, size=(1280, 1080)) -> Image.Image:
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_jpeg_q98.png", progress, size)
 
 
+def render_astro_cal_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Per-Body Silent Sensor Calibration (0 shutter clicks): Body #1 vs Body #2 2D skew maps & 0/461 shared hot px."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_astro_per_body_cal.png", progress, size)
+
+
+def render_astro_kdc2_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Astrophoto Mode: 16x12 2D Amp-Glow Calibration + Pre-Demosaic Raw NR on unseen Body #2 ISO 12,800 dark."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_astro_kdc2_proof.png", progress, size)
+
+
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Billboard-clean 5-tile reveal: What Your Pentax K10D Can Do Now."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -558,6 +568,115 @@ def synthesize_slr_shutter_wav(wav_path: str, total_dur_s: float, trigger_time_s
             take = min(rem, 4096)
             wf.writeframes(zero_chunk[:take * 4])
             rem -= take
+
+
+def _decode_audio_stereo_f32(path: str, sr: int = 48000):
+    """Decode any ffmpeg-supported audio file (.wav/.m4a/.mp3/.ogg/.flac) to stereo float32 ndarray (N, 2)."""
+    import numpy as np
+    raw = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", path,
+        "-ac", "2", "-ar", str(sr), "-f", "f32le", "pipe:1"
+    ])
+    arr = np.frombuffer(raw, dtype="<f4")
+    if len(arr) < 2:
+        return np.zeros((0, 2), dtype=np.float32)
+    return arr[: (len(arr) // 2) * 2].reshape(-1, 2).copy()
+
+
+def build_sizzle_audio_wav(wav_path: str, total_dur_s: float, trigger_time_s,
+                           shutter_src: str = "", music_src: str = "",
+                           music_db: float = -14.0, sr: int = 48000) -> None:
+    """Build stereo 48 kHz WAV mixing optional background soundtrack + real (or synth) K10D shutter."""
+    import numpy as np
+    n_total = max(1, int(math.ceil(total_dur_s * sr)))
+    mix = np.zeros((n_total, 2), dtype=np.float32)
+
+    # 1) Background music bed (looped with crossfade if needed, smooth fade-in/out, ducked around shutter)
+    if music_src and os.path.exists(music_src):
+        mus = _decode_audio_stereo_f32(music_src, sr=sr)
+        if len(mus) > 0:
+            rms = float(np.sqrt(np.mean(mus ** 2))) + 1e-6
+            target_rms = 10.0 ** ((music_db - 4.0) / 20.0)
+            mus = np.clip(mus * (target_rms / rms), -0.85, 0.85)
+            # Loop seamlessly with 1.5s crossfade if shorter than reel
+            xf = min(int(1.5 * sr), len(mus) // 4)
+            bed = np.zeros((n_total, 2), dtype=np.float32)
+            pos = 0
+            first = True
+            while pos < n_total:
+                rem = n_total - pos
+                chunk = mus[: min(len(mus), rem)].copy()
+                if not first and xf > 0 and len(chunk) >= xf:
+                    ramp = np.linspace(0.0, 1.0, xf, dtype=np.float32)[:, None]
+                    bed[pos : pos + xf] = bed[pos : pos + xf] * (1.0 - ramp) + chunk[:xf] * ramp
+                    if len(chunk) > xf:
+                        bed[pos + xf : pos + len(chunk)] = chunk[xf:]
+                else:
+                    bed[pos : pos + len(chunk)] = chunk
+                first = False
+                step = max(1, len(mus) - xf)
+                pos += step
+            # Smooth 2.0s fade-in and 3.5s fade-out
+            fi = min(int(2.0 * sr), n_total // 4)
+            fo = min(int(3.5 * sr), n_total // 4)
+            if fi > 1:
+                bed[:fi] *= np.linspace(0.0, 1.0, fi, dtype=np.float32)[:, None]
+            if fo > 1:
+                bed[-fo:] *= np.linspace(1.0, 0.0, fo, dtype=np.float32)[:, None]
+            # Duck -10 dB smoothly around the mechanical K10D shutter click so ka-CHUNK punches through
+            if trigger_time_s is not None:
+                t_arr = np.arange(n_total, dtype=np.float32) / float(sr)
+                duck_gain = 10.0 ** (-10.0 / 20.0)
+                env = np.ones(n_total, dtype=np.float32)
+                t0, t1, t2, t3 = trigger_time_s - 0.14, trigger_time_s - 0.03, trigger_time_s + 0.38, trigger_time_s + 0.72
+                m_down = (t_arr >= t0) & (t_arr < t1)
+                m_hold = (t_arr >= t1) & (t_arr <= t2)
+                m_up   = (t_arr > t2) & (t_arr <= t3)
+                env[m_down] = 1.0 - (1.0 - duck_gain) * ((t_arr[m_down] - t0) / max(1e-4, t1 - t0))
+                env[m_hold] = duck_gain
+                env[m_up]   = duck_gain + (1.0 - duck_gain) * ((t_arr[m_up] - t2) / max(1e-4, t3 - t2))
+                bed *= env[:, None]
+            mix += bed
+
+    # 2) Real recorded K10D shutter (auto-aligned to onset transient) or fallback synth shutter
+    if trigger_time_s is not None:
+        trig_i = max(0, min(n_total - 1, int(round(trigger_time_s * sr))))
+        if shutter_src and os.path.exists(shutter_src):
+            sh = _decode_audio_stereo_f32(shutter_src, sr=sr)
+            if len(sh) > 0:
+                env_sh = np.max(np.abs(sh), axis=1)
+                peak = float(np.max(env_sh)) + 1e-6
+                hits = np.where(env_sh >= 0.08 * peak)[0]
+                onset = int(hits[0]) if len(hits) > 0 else 0
+                pre = min(onset, int(0.006 * sr))  # 6 ms crisp pre-roll
+                clip = sh[onset - pre : min(len(sh), onset + int(0.68 * sr))].copy()
+                # Normalize to -1.5 dBFS (0.84) with gentle 25 ms tail fade
+                clip *= 0.84 / (float(np.max(np.abs(clip))) + 1e-6)
+                tf = min(int(0.025 * sr), len(clip) // 4)
+                if tf > 1:
+                    clip[-tf:] *= np.linspace(1.0, 0.0, tf, dtype=np.float32)[:, None]
+                end_i = min(n_total, trig_i + len(clip))
+                mix[trig_i:end_i] += clip[: end_i - trig_i]
+        else:
+            # Synthesize mono K10D shutter into temp wav & overlay cleanly
+            syn_p = wav_path + ".syn.wav"
+            synthesize_slr_shutter_wav(syn_p, total_dur_s, trigger_time_s, sr=sr)
+            syn = _decode_audio_stereo_f32(syn_p, sr=sr)
+            n_c = min(n_total, len(syn))
+            mix[:n_c] += syn[:n_c]
+            try:
+                os.remove(syn_p)
+            except OSError:
+                pass
+
+    # Soft limiter & write 16-bit stereo WAV
+    mix = np.tanh(mix * 1.05) / 1.05
+    pcm = np.clip(np.rint(mix * 32767.0), -32768, 32767).astype("<i2").tobytes()
+    with wave.open(wav_path, "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm)
 
 
 def render_capture_lcd_frame(base_home_lcd: Image.Image, stage: int) -> Image.Image:
@@ -706,6 +825,9 @@ def main():
     ap.add_argument("--reencode", default="", help="Skip QEMU and re-encode directly from a saved --cache-dir")
     ap.add_argument("--pace-scale", type=float, default=1.35, help="Scale factor for input/menu/hold pacing (default: 1.35 = ~35%% slower)")
     ap.add_argument("--hold-scale", type=float, default=1.15, help="Extra hang-time scale for hero holds >= 0.65s (default: 1.15)")
+    ap.add_argument("--shutter-wav", default="", help="Optional real recorded K10D shutter audio (.wav/.m4a/.mp3) to replace synth shutter")
+    ap.add_argument("--music", default="", help="Optional soundtrack audio (.wav/.mp3/.m4a/.ogg/.flac); loops, fades, and ducks for shutter")
+    ap.add_argument("--music-db", type=float, default=-14.0, help="Soundtrack bed level in dBFS relative to full scale (default: -14.0)")
     args = ap.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -1302,22 +1424,24 @@ def main():
     last_shot_png = None
     for ti, (png_path, dur, ch, sub, bul, pill) in enumerate(timeline):
         ch_flat = " ".join(ch.split())
-        # Skip repetitive intermediate D-pad rack-walk frames inside Film Lab to keep pacing smooth & focused
+        # Drop the first 5 mid-paint/torn cold-boot splash frames (shot_0000..shot_0004) so boot opens crisp!
+        if ch_flat == "Cold Boot Splash" and os.path.basename(png_path) in (
+            "shot_0000.png", "shot_0001.png", "shot_0002.png", "shot_0003.png", "shot_0004.png"
+        ):
+            last_shot_png = png_path
+            continue
+        # Skip repetitive intermediate D-pad rack-walk frames inside Film Lab, plus the redundant 0.7s Playback/Palette
+        # flash right after Instant Review + q~98 JPEG so Act III opens straight into On-Camera Film Lab!
         if ch_flat in ("Darktable Module Rack", "On-Camera Film Lab") and pill in ("D-PAD  DOWN", "D-PAD  UP", "MENU -> RACK"):
+            last_shot_png = png_path
+            continue
+        if ch_flat in ("Playback & Photo Review", "Playback Action Palette"):
             last_shot_png = png_path
             continue
         # Insert visual M42 Fast-Glass Metering Curve card RIGHT BEFORE the Rear-Dial F1.4..F4.0 HUD demo!
         if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
             used_tech.add("m42_card")
             entries.append(("tech", "m42", 10.5))
-        # Insert 5-card High-ISO / Fast HW DCT / Neutral Pedestal sequence before Extended ISO 50-12,800 Picker:
-        if ch_flat == "Unlocked Extended ISO 50 - 12,800" and "dct_card" not in used_tech:
-            used_tech.add("dct_card")
-            entries.append(("tech", "dct_how", 11.0))
-            entries.append(("tech", "dct", 10.5))
-            entries.append(("tech", "pedestal_chart", 11.5))
-            entries.append(("tech", "pedestal", 10.5))
-            entries.append(("tech", "iso12800", 10.5))
         # Insert 3-card KAN sequence before Film Picker: (1) How It Works, (2) Realistic Fortia Sky, (3) Extreme Aerochrome!
         if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
             used_tech.add("kan_card")
@@ -1373,6 +1497,18 @@ def main():
         disp_ch, disp_sub = new_copy.get(ch_flat, (ch, sub))
         entries.append(("shot", png_path, shot_dur, disp_ch, disp_sub, bul, pill))
         last_shot_png = png_path
+        # Right AFTER the Unlocked Extended ISO 50-12,800 UI finishes, explain how High-ISO NR & 0 ms Pedestal make it clean!
+        if ch_flat == "Unlocked Extended ISO 50 - 12,800" and "dct_card" not in used_tech:
+            next_ch = " ".join(timeline[ti + 1][2].split()) if (ti + 1 < len(timeline)) else ""
+            if next_ch != ch_flat:
+                used_tech.add("dct_card")
+                entries.append(("tech", "dct_how", 11.0))
+                entries.append(("tech", "dct", 10.5))
+                entries.append(("tech", "pedestal", 10.5))
+                entries.append(("tech", "pedestal_chart", 11.5))
+                entries.append(("tech", "iso12800", 10.5))
+                entries.append(("tech", "astro_cal", 11.0))
+                entries.append(("tech", "astro_kdc2", 11.0))
     # Grand 5-Tile Capabilities wrap-up card right before Closing Card!
     entries.append(("tech", "hw", 10.5))
     entries.append(("card", *closing_card))
@@ -1446,6 +1582,10 @@ def main():
                     hd_im = render_pedestal_3col_card(prog, (1280, 1080))
                 elif kind == "iso12800":
                     hd_im = render_iso12800_card(prog, (1280, 1080))
+                elif kind == "astro_cal":
+                    hd_im = render_astro_cal_card(prog, (1280, 1080))
+                elif kind == "astro_kdc2":
+                    hd_im = render_astro_kdc2_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "jpeg_q98":
@@ -1530,10 +1670,14 @@ def main():
 
     wav_hd = os.path.join(tmp, "shutter_hd.wav")
     wav_lcd = os.path.join(tmp, "shutter_lcd.wav")
-    if shutter_hd_t is not None:
-        synthesize_slr_shutter_wav(wav_hd, hd_elapsed + 0.25, shutter_hd_t)
-        synthesize_slr_shutter_wav(wav_lcd, lcd_elapsed + 0.25, shutter_lcd_t)
-        print(f"Synthesized Pentax K10D SLR shutter audio @ t={shutter_hd_t:.2f}s (HD) / t={shutter_lcd_t:.2f}s (LCD)", flush=True)
+    if shutter_hd_t is not None or args.music:
+        build_sizzle_audio_wav(wav_hd, hd_elapsed + 0.25, shutter_hd_t,
+                               shutter_src=args.shutter_wav, music_src=args.music, music_db=args.music_db)
+        build_sizzle_audio_wav(wav_lcd, lcd_elapsed + 0.25, shutter_lcd_t,
+                               shutter_src=args.shutter_wav, music_src=args.music, music_db=args.music_db)
+        src_lbl = os.path.basename(args.shutter_wav) if args.shutter_wav else "synthesized K10D SLR"
+        mus_lbl = f" + music {os.path.basename(args.music)}" if args.music else ""
+        print(f"Mixed audio ({src_lbl}{mus_lbl}) @ shutter t={shutter_hd_t or 0.0:.2f}s (HD) / t={shutter_lcd_t or 0.0:.2f}s (LCD)", flush=True)
         subprocess.run([
             "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", hd_list, "-i", wav_hd,
             "-vf", f"fps={args.fps},format=yuv420p",
