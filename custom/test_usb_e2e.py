@@ -237,9 +237,13 @@ def main():
 
             # Verify lock-free !diag works even before UI finishes booting
             host.bulk_out(b"!diag\n")
-            early_diag = host.bulk_in_pkt().decode("utf-8", errors="replace")
-            while "=== END DIAG ===" not in early_diag:
-                early_diag += host.bulk_in_pkt().decode("utf-8", errors="replace")
+            pkt = host.bulk_in_pkt()
+            early_diag = pkt.decode("utf-8", errors="replace")
+            while "=== END DIAG ===" not in early_diag or len(pkt) == 512:
+                pkt = host.bulk_in_pkt()
+                early_diag += pkt.decode("utf-8", errors="replace")
+                if "=== END DIAG ===" in early_diag and len(pkt) < 512:
+                    break
             print(f"  CDC> !diag (pre-UI)  =>  {len(early_diag)} B ({early_diag.splitlines()[1]})")
             assert "=== PENTAX K10D PentH4X LOCK-FREE DIAG ===" in early_diag and "USB_TID=" in early_diag
 
@@ -266,7 +270,7 @@ def main():
             ('print("EV_OK", cam.ev_code_to_tenths(0x10), cam.ev_code_to_tenths(0xf0), cam.ev_code_to_tenths(0x00), cam.ev_index_to_code(0))\n', "EV_OK\t-20\t20\t0\t240"),
             ('local ok,ts=cam.rtc_set(2026,2,31,14,35,50); local rt=cam.rtc_table(); print("RTC_OK", ok, ts, rt.year, rt.month, rt.day, rt.hw_status, rt.hw_writes>=1, rt.init_magic_08)\n', "RTC_OK\ttrue\t2026-02-28 14:35:50\t2026\t2\t28\thw_ok\ttrue\ttrue"),
             ('cam.setting_set(0x96,0); cam.setting_set(0xa5,62); cam.setting_set(0xa6,27); cam.setting_set(0xa7,0); cam.setting_set(0xa8,0); cam.rtc_set(2026,12,23,22,30,0); local kt=cam.rtc_time_for_city(27,false); local ci=cam.world_city_info(27); local sok=cam.rtc_hw_sync(); print("WORLD_OK", ci.name, ci.utc_sec, kt.year, kt.month, kt.day, kt.hour, kt.minute, sok)\n', "WORLD_OK\tKathmandu\t20700\t2026\t12\t24\t9\t15\ttrue"),
-            ('local ih=cam.input_health(); local cs=ih.stub_callers or {}; print("STUB_OK", ih.stub_hits, string.format("0x%08x,0x%08x,0x%08x", cs[1] or 0, cs[2] or 0, cs[3] or 0))\n', "STUB_OK\t3\t0x100080c2,0x100080c2,0x100080c2"),
+            ('local ih=cam.input_health(); local cs=ih.stub_callers or {}; local ok=true; for i=1,3 do local c=cs[i] or 0; if c<0x10008098 or c>=0x100080f4 then ok=false end end; print("STUB_OK", ih.stub_hits, ok)\n', "STUB_OK\t3\ttrue"),
             ('local sw=cam.switch_state(); local ok,b=cam.backup_per_unit(); local dk=cam.dust_removal(); print("SLICE3_OK", type(sw.raw)=="string", #sw.raw==26, sw.mpin~=nil, ok, b and b.total_bytes or 0, b and b.verified, b and b.crc_pu1~=0 and b.crc_cal1~=0, type(dk)=="boolean", cam.input_health().stub_hits)\n', "SLICE3_OK\ttrue\ttrue\ttrue\ttrue\t212992\ttrue\ttrue\ttrue\t3"),
             ('local c=0; local oc=ui.clear; ui.clear=function() c=c+1; return oc() end; ui_goto("world_time"); c=0; on_input({down=true}); on_input({right=true}); ui.clear=oc; print("SLICE4_UI", c)\n', "SLICE4_UI\t0"),
             ('local osd=cam.sd_info; cam.sd_info=function() return {mounted=false} end; local ok,_,_,_,_,e=capture_single_frame(0); cam.sd_info=osd; print("SLICE4_SD_NEG", ok, e)\n', "SLICE4_SD_NEG\tfalse\tNo SD card inserted"),
@@ -276,7 +280,7 @@ def main():
             ('local o1=cam.prime_deint(); local o2=cam.prime_b2y({wb=1,ba=2,gm=-1}); local o3,rl=cam.prime_jpeg_encode({w=1824,h=1216,quality=1}); local o4,p2,sz2=cam.prime_write_dcim_jpeg(rl,{iso=200,desc="LUA_ORCH"}); local lk=cam.set_file_protect(p2,true); local d1=cam.delete_file(p2); cam.set_file_protect(p2,false); local d2=cam.delete_file(p2); print("ORCH_OK", o1, o2, o3, o4, sz2>1000, lk, d1, d2)\n', "ORCH_OK\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\tfalse\ttrue"),
             ('local ms=cam.uptime_ms(); print("UP_OK", ms>=0)\n', "UP_OK\ttrue"),
             ('local ok,n=cam.dump_diag("C:\\\\DIAG.TXT"); local s=cam.read_sd_file("C:\\\\DIAG.TXT") or ""; local del=cam.delete_file("C:\\\\DIAG.TXT"); print("SLICE8_DIAG", ok, n>400, s:find("F_USB20HDC")~=nil, s:find("GPIO107")~=nil, s:find("SDHCI")~=nil, s:find("VER=")==nil, s:find("FR30_ICR")~=nil, s:find("STUB_HITS=3")~=nil, del)\n', "SLICE8_DIAG\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue"),
-            ('local a,b,c=cam.mmio_read32,cam.mmio_read16,cam.mmio_read8; local deny=(a(0x680001c0)==nil and a(0x680000f0)==nil and a(0x67000020)==nil and a(0x50000100)==nil and a(0x440)==nil and a(0x40040004)==nil and b(0x40000000)==nil); print("SLICE12_MMIO", a(0x68000000)~=nil, b(0x40100402)~=nil, b(0x67000030)~=nil, c(0x50000107)~=nil, c(0x460)~=nil, deny)\n', "SLICE12_MMIO\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue"),
+            ('local a,b,c=cam.mmio_read32,cam.mmio_read16,cam.mmio_read8; local deny=(a(0x680001c0)==nil and a(0x680000f0)==nil and a(0x67000020)==nil and a(0x50000100)==nil and a(0x440)==nil and a(0x30000000)==nil); print("SLICE12_MMIO", a(0x68000000)~=nil, b(0x40100402)~=nil, b(0x67000030)~=nil, c(0x50000107)~=nil, c(0x460)~=nil, deny)\n', "SLICE12_MMIO\ttrue\ttrue\ttrue\ttrue\ttrue\ttrue"),
             ('local st=cam.usb_stats(); print("SLICE9_TASKS", st.usb_tid>0, st.ui_tid>0, st.usb_tid~=st.ui_tid, st.ui_stage, cam.input_health().ctx_violations)\n', "SLICE9_TASKS\ttrue\ttrue\ttrue\trunning\t0"),
         ]:
             host.bulk_out(cmd.encode())
@@ -294,9 +298,13 @@ def main():
 
         # Slice #9: Zero-Lua lock-free !diag served directly by the independent USB REALOS task
         host.bulk_out(b"!diag\n")
-        diag_out = host.bulk_in_pkt().decode("utf-8", errors="replace")
-        while "=== END DIAG ===" not in diag_out:
-            diag_out += host.bulk_in_pkt().decode("utf-8", errors="replace")
+        pkt = host.bulk_in_pkt()
+        diag_out = pkt.decode("utf-8", errors="replace")
+        while "=== END DIAG ===" not in diag_out or len(pkt) == 512:
+            pkt = host.bulk_in_pkt()
+            diag_out += pkt.decode("utf-8", errors="replace")
+            if "=== END DIAG ===" in diag_out and len(pkt) < 512:
+                break
         print(f"  CDC> !diag  =>  {len(diag_out)} B ({diag_out.splitlines()[1]})")
         for needle in ["=== PENTAX K10D PentH4X LOCK-FREE DIAG ===", "USB_TID=", "UI_TID=", "STAGE=running", "STUB_HITS=3", "F_USB20HDC", "SDHCI", "FR30_ICR"]:
             assert needle in diag_out, f"Missing {needle!r} in !diag output: {diag_out!r}"

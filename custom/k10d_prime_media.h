@@ -138,6 +138,55 @@ int  k10d_tiff_find_preview_jpeg(const uint8_t *tiff, uint32_t len,
 int  k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t len,
                               uint32_t *strip_off_out, uint32_t *strip_len_out);
 
+/* Full TIFF/DNG/PEF RAW descriptor (supports uncompressed DNG/PEF comp=1 AND
+ * Pentax PEF lossless Huffman-DPCM comp=65535 with MakerNote 0x0220 / 0x0201). */
+typedef struct {
+    uint32_t strip_off;
+    uint32_t strip_len;
+    uint16_t width;
+    uint16_t height;
+    uint16_t compression;   /* 1 = uncompressed 12-bit BE, 65535 = Pentax PEF Huffman */
+    uint16_t huff_init;     /* 0x40090014 initial predictor (default 0) */
+    uint16_t huff_regs[13]; /* 0x40090016..002E packed (code12 << 4) | len */
+    uint8_t  has_huff;
+    uint8_t  has_wb;
+    uint16_t wb_r;          /* MakerNote 0x0201 WhiteBalance Q8 Red gain (0 = absent) */
+    uint16_t wb_b;          /* MakerNote 0x0201 WhiteBalance Q8 Blue gain (0 = absent) */
+} k10d_raw_info_t;
+
+int  k10d_tiff_find_raw_info(const uint8_t *tiff, uint32_t len, k10d_raw_info_t *out);
+
+/* Hardware 0x40090000 PEF lossless Huffman-DPCM decode -> 12-bit BE packed RAW in SDRAM. */
+int  k10d_prime_decode_pef_hw(const uint8_t *comp_src, uint32_t comp_len,
+                              uint8_t *raw_dst, uint16_t w, uint16_t h,
+                              const k10d_raw_info_t *info);
+
+/* Hardware IMGP Engine C (0x400600C0): 12-bit BE packed Bayer blend/sub/blur/hot-pixel.
+ * mode: 0x00/0x01 Q7 weighted blend/sub (da/e2), 0x02 3x3 blur, 0x03/0x83 hot-pixel counter
+ * (-> *count_out from 0x400600F4), 0x05 same-color hot-pixel suppressor, 0x06 5x5 blur. */
+int  k10d_prime_imgp_c_run(uint8_t mode, uint8_t phase_d8,
+                           const uint8_t *src0, const uint8_t *src1, uint8_t *dst,
+                           uint16_t w, uint16_t h,
+                           uint16_t s0_px, uint16_t s1_px, uint16_t dst_px,
+                           const uint16_t da[4], const uint16_t e2[4],
+                           uint16_t clip_max, uint16_t *count_out);
+
+/* Hardware B2Y downscaled preview (0x40100D00..0D20 + direct 4:2:0 0x40128202=2 / 0x40100E00=0x8101)
+ * directly from full 3936x2624 12-bit packed RAW into 640x480 Layer A YCbCr 4:2:0 (zero CPU loop!). */
+int  k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
+                                           uint32_t roi_x, uint32_t roi_y,
+                                           uint16_t in_w, uint16_t in_h,
+                                           uint8_t hdiv, uint8_t vdiv,
+                                           uint32_t dst_ycbcr420_va,
+                                           uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                           uint8_t skip_init);
+int  k10d_prime_stage_b2y_downscaled_to_layer_a(const uint8_t *raw_3936x2624,
+                                                uint32_t roi_x, uint32_t roi_y,
+                                                uint16_t in_w, uint16_t in_h,
+                                                uint8_t hdiv, uint8_t vdiv,
+                                                uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                                uint8_t skip_init);
+
 /* Run the full Milbeaut M-4 hardware capture pipeline (convenience wrapper over stages 1..4). */
 int k10d_prime_capture_jpeg(const k10d_capture_params_t *p,
                             const uint8_t **out_buf, uint32_t *out_len,

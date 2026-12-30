@@ -2403,9 +2403,20 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         }
     }
 
-    /* Heal persistent warm+hot pixels directly in 12-bit packed RAW before demosaicing (<1 ms!) */
+    /* Heal persistent warm+hot pixels directly in 12-bit packed RAW before demosaicing (<1 ms!)
+     * AND run Milbeaut M-4 IMGP Engine C (0x400600C0 mode 0x05) hardware same-color hot-pixel
+     * suppressor across the full 3936x2624 frame to catch dynamic thermal/long-exposure hot pixels! */
     if (use_2d_cal) {
         kdc_heal_hot_pixels_raw12(stage_raw);
+    }
+    {
+        uint32_t scr_len = 0U;
+        uint8_t *scr = k10d_prime_get_ycbcr_scratch_buf(&scr_len);
+        if (scr && scr_len >= K10D_RAW_FRAME_BYTES) {
+            if (k10d_lab_hw_hot_pixel_scrub(stage_raw, scr)) {
+                fast_memcpy_u32(stage_raw, scr, K10D_RAW_FRAME_BYTES);
+            }
+        }
     }
 
     /* Zero Bank 0 OB (already subtracted per-pixel in stage_raw!) and remove neutral pedestal in 0x4010C000! */
@@ -3089,6 +3100,81 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
     return dst;
 }
 
+int k10d_lab_hw_raw_blend(const uint8_t *raw_a, const uint8_t *raw_b,
+                          int16_t wa_q7, int16_t wb_q7, uint8_t *dst_raw12) {
+    if (!raw_a || !dst_raw12) return 0;
+    uint16_t da[4], e2[4];
+    uint16_t wa = (uint16_t)((int32_t)wa_q7 & 0x0fff);
+    uint16_t wb = (uint16_t)((int32_t)wb_q7 & 0x0fff);
+    for (uint32_t i = 0U; i < 4U; i++) { da[i] = wa; e2[i] = wb; }
+    return k10d_prime_imgp_c_run(0x00U, 0x00U, raw_a, raw_b, dst_raw12,
+                                 K10D_RAW_W, K10D_RAW_H,
+                                 K10D_RAW_W, K10D_RAW_W, K10D_RAW_W,
+                                 da, e2, 0x0fffU, NULL);
+}
+
+int k10d_lab_hw_dark_subtract(const uint8_t *dark_raw12, int16_t dark_scale_q7, uint8_t *dst_raw12) {
+    uint32_t raw_len = 0U;
+    const uint8_t *light_raw12 = k10d_prime_get_raw_buf(&raw_len);
+    if (!light_raw12 || raw_len < K10D_RAW_FRAME_BYTES || !dark_raw12) return 0;
+    uint8_t *dst = dst_raw12 ? dst_raw12 : (uint8_t *)light_raw12;
+    int16_t sc = (dark_scale_q7 > 0) ? dark_scale_q7 : 128;
+    return k10d_lab_hw_raw_blend(light_raw12, dark_raw12, 128, (int16_t)(-sc), dst);
+}
+
+int k10d_lab_hw_hot_pixel_count(const uint8_t *raw12, uint16_t thr12, uint16_t *count_out) {
+    if (!raw12) {
+        uint32_t raw_len = 0U;
+        raw12 = k10d_prime_get_raw_buf(&raw_len);
+        if (!raw12 || raw_len < K10D_RAW_FRAME_BYTES) return 0;
+    }
+    uint16_t da[4] = { (uint16_t)(thr12 & 0x0fffU), 0U, 0U, 0U };
+    uint16_t e2[4] = { 0U, 0U, 0U, 0U };
+    return k10d_prime_imgp_c_run(0x03U, 0x00U, raw12, NULL, NULL,
+                                 K10D_RAW_W, K10D_RAW_H,
+                                 K10D_RAW_W, K10D_RAW_W, K10D_RAW_W,
+                                 da, e2, 0x0fffU, count_out);
+}
+
+int k10d_lab_hw_hot_pixel_scrub(const uint8_t *src_raw12, uint8_t *dst_raw12) {
+    if (!src_raw12 || !dst_raw12) return 0;
+    uint16_t da[4] = { 0x0080U, 0x0080U, 0x0080U, 0x0080U };
+    uint16_t e2[4] = { 0x0000U, 0x0000U, 0x0000U, 0x0000U };
+    return k10d_prime_imgp_c_run(0x05U, 0x00U, src_raw12, NULL, dst_raw12,
+                                 K10D_RAW_W, K10D_RAW_H,
+                                 K10D_RAW_W, K10D_RAW_W, K10D_RAW_W,
+                                 da, e2, 0x0fffU, NULL);
+}
+
+/* Hardware B2Y preview helper: when no arbitrary custom crop ROI is active, drive the
+ * Milbeaut M-4 B2Y Hardware Downscaler (0x40100D00..0D20) + Direct 4:2:0 output straight
+ * from the full 3936x2624 RAW buffer into 640x480 Layer A (zero CPU mini-RAW loop!). */
+static int lab_run_b2y_preview_to_layer_a(const uint8_t *raw,
+                                          uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm) {
+    if (!raw) return 0;
+    if (g_preview_crop_w == 0U) {
+        uint8_t lflag = (uint8_t)clamp_i32(g_preview_loupe_en, 0, 3);
+        int32_t px = clamp_i32(g_preview_loupe_px, -100, 100);
+        int32_t py = clamp_i32(g_preview_loupe_py, -100, 100);
+        uint16_t in_w = 3840U, in_h = 2400U;
+        uint8_t hdiv = 6U, vdiv = 5U;
+        if (lflag == 1U)      { in_w = 1920U; in_h = 1440U; hdiv = 3U; vdiv = 3U; }
+        else if (lflag == 2U) { in_w = 1280U; in_h =  960U; hdiv = 2U; vdiv = 2U; }
+        else if (lflag >= 3U) { in_w =  640U; in_h =  480U; hdiv = 1U; vdiv = 1U; }
+        uint32_t max_x = 3872U - (uint32_t)in_w;
+        uint32_t max_y = 2592U - (uint32_t)in_h;
+        uint32_t rx = (lflag == 0U) ? (32U + (max_x >> 1)) : (32U + (uint32_t)((px + 100) * (int32_t)max_x) / 200U);
+        uint32_t ry = (lflag == 0U) ? (16U + (max_y >> 1)) : (16U + (uint32_t)((py + 100) * (int32_t)max_y) / 200U);
+        if (k10d_prime_stage_b2y_downscaled_to_layer_a(raw, rx, ry, in_w, in_h, hdiv, vdiv,
+                                                       wb_mode, wb_ba, wb_gm, 1U)) {
+            return 1;
+        }
+    }
+    const uint8_t *mini = lab_ensure_mini_raw_cache(raw, g_preview_loupe_en, g_preview_loupe_px, g_preview_loupe_py);
+    if (!mini) return 0;
+    return k10d_prime_stage_b2y_mini_to_layer_a(mini, wb_mode, wb_ba, wb_gm, 1U);
+}
+
 int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
                                     const k10d_raw_scene_stats_t *sc,
                                     uint8_t hist16_out[16]) {
@@ -3100,9 +3186,6 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
     if (dev) d = *dev; else k10d_lab_default_dev(&d);
     const k10d_raw_scene_stats_t *use_sc = sc ? sc : (g_last_scene_valid ? &g_last_scene : NULL);
 
-    const uint8_t *mini = lab_ensure_mini_raw_cache(raw, g_preview_loupe_en, g_preview_loupe_px, g_preview_loupe_py);
-    if (!mini) return 0;
-
     /* Preserve caller's 3x3 CCM when B&W filter temporarily overrides it in hardware MMIO */
     uint16_t sv_ccm[9];
     if (d.bw_filter >= 1U && d.bw_filter <= 5U) {
@@ -3112,8 +3195,8 @@ int k10d_lab_preview_raw_to_layer_a(const k10d_lab_dev_t *dev,
     /* Program REAL Milbeaut M-4 B2Y MMIO (WB/CCM/MCAS/0x4010B000/0x4010C000/0x40100700) */
     k10d_lab_apply_dev_hw(&d, use_sc);
 
-    /* Fire REAL single-strip 640x480 Hardware B2Y straight to Layer A (~3 ms WYSIWYG!) */
-    int ok = k10d_prime_stage_b2y_mini_to_layer_a(mini, d.wb_mode, d.wb_ba, d.wb_gm, 1U);
+    /* Fire REAL Hardware B2Y (0x40100D00 downscaler + direct 4:2:0) straight to Layer A! */
+    int ok = lab_run_b2y_preview_to_layer_a(raw, d.wb_mode, d.wb_ba, d.wb_gm);
 
     if (d.bw_filter >= 1U && d.bw_filter <= 5U) {
         for (uint32_t i = 0U; i < 9U; i++) mmio_wr16(0x40100402U + i * 2U, sv_ccm[i]);
@@ -3137,9 +3220,6 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
     k10d_lab_dev_t d;
     if (dev) d = *dev; else k10d_lab_default_dev(&d);
     const k10d_raw_scene_stats_t *use_sc = g_last_scene_valid ? &g_last_scene : NULL;
-
-    const uint8_t *mini = lab_ensure_mini_raw_cache(raw, g_preview_loupe_en, g_preview_loupe_px, g_preview_loupe_py);
-    if (!mini) return 0;
 
     /* Load REAL K10F v3 B2Y register blob + Film Lab sliders straight into Milbeaut M-4 MMIO */
     if (!k10d_k10f_apply_b2y_dev(&d)) {
@@ -3166,8 +3246,8 @@ int k10d_lab_preview_k10f_to_layer_a(const k10d_lab_dev_t *dev,
         }
     }
 
-    /* Fire REAL single-strip 640x480 Hardware B2Y (~3 ms) + REAL Dual-RESCON Hardware (~4 ms)! */
-    if (!k10d_prime_stage_b2y_mini_to_layer_a(mini, d.wb_mode, d.wb_ba, d.wb_gm, 1U)) {
+    /* Fire REAL Hardware B2Y (0x40100D00 downscaler + direct 4:2:0) + REAL Dual-RESCON Hardware! */
+    if (!lab_run_b2y_preview_to_layer_a(raw, d.wb_mode, d.wb_ba, d.wb_gm)) {
         g_lab_hw_miss_count++;
         return 0;
     }

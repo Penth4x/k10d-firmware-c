@@ -205,6 +205,16 @@ int      k10d_lab_calibrate_dark_stack(uint16_t iso, uint8_t n_frames, uint16_t 
 /* Slice #72: Restore non-destructively healed hot pixels back to 12-bit RAW after B2Y finishes */
 void k10d_lab_hot_pixel_restore_raw12(void);
 
+/* Hardware IMGP Engine C (0x400600C0) 12-bit packed Bayer RAW operations (Body #2 silicon-verified):
+ * - Dark-frame subtraction: dst = clamp((128 * light - dark_scale_q7 * dark) >> 7, 0, 4095)
+ * - Weighted RAW stacking:  dst = clamp((wa_q7 * raw_a + wb_q7 * raw_b) >> 7, 0, 4095)
+ * - Hot-pixel threshold counter (0x400600F4) & universal same-color hot-pixel suppressor (mode 0x05) */
+int  k10d_lab_hw_dark_subtract(const uint8_t *dark_raw12, int16_t dark_scale_q7, uint8_t *dst_raw12);
+int  k10d_lab_hw_raw_blend(const uint8_t *raw_a, const uint8_t *raw_b,
+                           int16_t wa_q7, int16_t wb_q7, uint8_t *dst_raw12);
+int  k10d_lab_hw_hot_pixel_count(const uint8_t *raw12, uint16_t thr12, uint16_t *count_out);
+int  k10d_lab_hw_hot_pixel_scrub(const uint8_t *src_raw12, uint8_t *dst_raw12);
+
 /* Slice #71: Shared HW DMA & fast-copy primitives exposed to hotfixable SDRAM C kernels */
 void k10d_lab_fast_memcpy_u32(void *dst, const void *src, size_t n);
 int  k10d_lab_hw_400a_strip(uint16_t mode, const void *src_aligned, void *dst_aligned,

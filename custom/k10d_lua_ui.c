@@ -2182,18 +2182,73 @@ static int l_cam_prime_load_raw(lua_State *L) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "Unsupported RAW header");
         return 3;
     }
-    uint32_t strip_off = 1024U, strip_len = 0U;
-    (void)k10d_tiff_find_raw_strip(hdr_buf, hdr_n, &strip_off, &strip_len);
+    k10d_raw_info_t rinfo;
+    memset(&rinfo, 0, sizeof(rinfo));
+    rinfo.strip_off = 1024U;
+    rinfo.compression = 1U;
+    rinfo.width = 3936U;
+    rinfo.height = 2624U;
+    (void)k10d_tiff_find_raw_info(hdr_buf, hdr_n, &rinfo);
+    uint32_t strip_off = rinfo.strip_off;
 
-    /* Extract DNG AsShotNeutral WB (TIFF tag 0xC628) straight from the header window so
-     * Film Lab & B2Y automatically honor the camera's real shot white balance (0 = clear). */
+    /* Extract DNG AsShotNeutral WB (0xC628) or Pentax PEF MakerNote WB (0x0201) */
     k10d_exif_info_t raw_ex;
     k10d_tiff_parse_exif(hdr_buf, 4096U, &raw_ex);
-    k10d_lab_set_as_shot_wb(raw_ex.as_shot_wb_r, raw_ex.as_shot_wb_b);
+    uint16_t as_r = raw_ex.as_shot_wb_r ? raw_ex.as_shot_wb_r : (rinfo.has_wb ? rinfo.wb_r : 0U);
+    uint16_t as_b = raw_ex.as_shot_wb_b ? raw_ex.as_shot_wb_b : (rinfo.has_wb ? rinfo.wb_b : 0U);
+    k10d_lab_set_as_shot_wb(as_r, as_b);
 
     uint32_t raw_len = 0;
     uint8_t *raw_dst = k10d_prime_get_raw_buf_mut(&raw_len);
     uint32_t off = 0;
+
+    if (rinfo.compression == 65535U && rinfo.strip_len >= 64U) {
+        /* Compressed Pentax PEF (Compression=65535): stage compressed bitstream into idle 20 MB
+         * YCbCr scratch buffer, then hardware-decode via 0x40090000 straight into raw_dst! */
+        uint32_t scr_cap = 0U;
+        uint8_t *comp_buf = k10d_prime_get_ycbcr_scratch_buf(&scr_cap);
+        uint32_t want = rinfo.strip_len;
+        if (!comp_buf || want > scr_cap) {
+            k10d_sdfs_close(sd_fs, handle);
+            lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "PEF scratch too small");
+            return 3;
+        }
+        if (strip_off < hdr_n) {
+            uint32_t avail = hdr_n - strip_off;
+            if (avail > want) avail = want;
+            memcpy(comp_buf, hdr_buf + strip_off, avail);
+            off = avail;
+        } else if (strip_off > hdr_n) {
+            uint32_t skip = strip_off - hdr_n;
+            while (skip > 0U) {
+                uint32_t ch = (skip > 32768U) ? 32768U : skip;
+                if (k10d_sdfs_read(sd_fs, handle, hdr_buf, ch) == 0) {
+                    k10d_sdfs_close(sd_fs, handle);
+                    lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "PEF seek failed");
+                    return 3;
+                }
+                skip -= ch;
+                if ((skip & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
+            }
+        }
+        int rok = 1;
+        while (off < want) {
+            uint32_t chunk = want - off;
+            if (chunk > 65536U) chunk = 65536U;
+            if (k10d_sdfs_read(sd_fs, handle, comp_buf + off, chunk) == 0) { rok = 0; break; }
+            off += chunk;
+            if ((off & 0x3ffffU) == 0U) check_kernel_call_success_10459fea(1U);
+        }
+        k10d_sdfs_close(sd_fs, handle);
+        if (!rok || !k10d_prime_decode_pef_hw(comp_buf, want, raw_dst, rinfo.width, rinfo.height, &rinfo)) {
+            lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "HW 0x4009 PEF decode failed");
+            return 3;
+        }
+        lua_pushboolean(L, 1);
+        lua_pushinteger(L, (lua_Integer)raw_len);
+        lua_pushnil(L);
+        return 3;
+    }
 
     if (strip_off < hdr_n) {
         /* Copy the already-read RAW prefix from hdr_buf before continuing sequential read */
@@ -5116,6 +5171,65 @@ static int l_cam_lab_run_ys_garrote(lua_State *L) {
     return 1;
 }
 
+static int l_cam_lab_hw_hot_pixel_count(lua_State *L) {
+    uint16_t thr = (uint16_t)luaL_optinteger(L, 1, 512);
+    uint16_t cnt = 0U;
+    int ok = k10d_lab_hw_hot_pixel_count(NULL, thr, &cnt);
+    lua_pushboolean(L, ok ? 1 : 0);
+    lua_pushinteger(L, (lua_Integer)cnt);
+    return 2;
+}
+
+static int l_cam_lab_hw_hot_pixel_scrub(lua_State *L) {
+    uint32_t raw_len = 0U, scr_len = 0U;
+    uint8_t *raw = k10d_prime_get_raw_buf_mut(&raw_len);
+    uint8_t *scr = k10d_prime_get_ycbcr_scratch_buf(&scr_len);
+    if (!raw || raw_len < 15492096U || !scr || scr_len < 15492096U) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    int ok = k10d_lab_hw_hot_pixel_scrub(raw, scr);
+    if (ok) k10d_lab_fast_memcpy_u32(raw, scr, 15492096U);
+    lua_pushboolean(L, ok ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_lab_hw_dark_sub(lua_State *L) {
+    /* Hardware IMGP Engine C dark-frame subtraction: subtracts staged dark RAW (in USB stage buf)
+     * from Pool 1 active RAW with optional Q7 scale (default 128 = 1.0x) in ~25 ms! */
+    int16_t scale_q7 = (int16_t)luaL_optinteger(L, 1, 128);
+    uint32_t stage_cap = 0U, scr_len = 0U, raw_len = 0U;
+    const uint8_t *dark = k10d_prime_get_usb_stage_buf(&stage_cap);
+    uint8_t *scr = k10d_prime_get_ycbcr_scratch_buf(&scr_len);
+    uint8_t *raw = k10d_prime_get_raw_buf_mut(&raw_len);
+    if (!dark || stage_cap < 15492096U || !scr || scr_len < 15492096U || !raw || raw_len < 15492096U) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    int ok = k10d_lab_hw_dark_subtract(dark, scale_q7, scr);
+    if (ok) k10d_lab_fast_memcpy_u32(raw, scr, 15492096U);
+    lua_pushboolean(L, ok ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_lab_hw_raw_blend(lua_State *L) {
+    /* Hardware IMGP Engine C weighted RAW stack: (wa_q7 * active_raw + wb_q7 * staged_raw) >> 7 */
+    int16_t wa_q7 = (int16_t)luaL_optinteger(L, 1, 64);
+    int16_t wb_q7 = (int16_t)luaL_optinteger(L, 2, 64);
+    uint32_t stage_cap = 0U, scr_len = 0U, raw_len = 0U;
+    const uint8_t *raw_b = k10d_prime_get_usb_stage_buf(&stage_cap);
+    uint8_t *scr = k10d_prime_get_ycbcr_scratch_buf(&scr_len);
+    uint8_t *raw_a = k10d_prime_get_raw_buf_mut(&raw_len);
+    if (!raw_b || stage_cap < 15492096U || !scr || scr_len < 15492096U || !raw_a || raw_len < 15492096U) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    int ok = k10d_lab_hw_raw_blend(raw_a, raw_b, wa_q7, wb_q7, scr);
+    if (ok) k10d_lab_fast_memcpy_u32(raw_a, scr, 15492096U);
+    lua_pushboolean(L, ok ? 1 : 0);
+    return 1;
+}
+
 static int l_cam_dark_cal_info(lua_State *L) {
     push_dark_cal_info(L);
     return 1;
@@ -6605,6 +6719,10 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"dark_cal_info",     l_cam_dark_cal_info},
     {"dark_cal_load",     l_cam_dark_cal_load},
     {"calibrate_dark",    l_cam_calibrate_dark},
+    {"lab_hw_hot_pixel_count", l_cam_lab_hw_hot_pixel_count},
+    {"lab_hw_hot_pixel_scrub", l_cam_lab_hw_hot_pixel_scrub},
+    {"lab_hw_dark_sub",   l_cam_lab_hw_dark_sub},
+    {"lab_hw_raw_blend",  l_cam_lab_hw_raw_blend},
     {"shooting_status",   l_cam_shooting_status},
     {"shooting_set_field14", l_cam_shooting_set_field14},
     {"cap_diag",          l_cam_cap_diag},

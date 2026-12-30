@@ -170,8 +170,12 @@ static inline void mmio_wr32(uint32_t addr, uint32_t v) {
 
 /* FR30/MB91683 ICR priority 0x1f = masked (disabled) */
 #define K10D_ICR_B2Y    0x00000452U  /* vec 34: B2Y develop */
+#define K10D_ICR_IMGP   0x00000453U  /* vec 35: IMGP Engine A/B/C */
 #define K10D_ICR_JPEG   0x00000456U  /* vec 38: PRIME JPEG codec */
+#define K10D_ICR_PEF    0x00000459U  /* vec 41: 0x40090000 PEF lossless RAW codec */
 #define K10D_ICR_DEINT  0x0000045aU  /* vec 42: CCD deinterlace */
+
+static int wait_u16_mask(uint32_t addr, uint16_t mask, uint32_t timeout_ms);
 
 extern void k10d_layer_a_normalize_hist(const uint32_t bins[16], uint8_t hist16[16]);
 
@@ -552,13 +556,75 @@ int k10d_tiff_find_preview_jpeg(const uint8_t *tiff, uint32_t tlen,
     return 0;
 }
 
-static int scan_ifd_for_raw_strip(const uint8_t *tiff, uint32_t tlen, uint32_t ifd_off,
-                                  int le, uint32_t *strip_off_out, uint32_t *strip_len_out,
-                                  uint32_t *next_ifd_out, uint32_t sub_ifds[4], int *n_sub) {
+static void parse_pentax_makernote_raw(const uint8_t *tiff, uint32_t tlen,
+                                       uint32_t mo, int parent_le, k10d_raw_info_t *out) {
+    if (!tiff || !out || mo < 8U || mo + 12U > tlen) return;
+    uint32_t ifd_off = 0U, base_shift = 0U;
+    int m_le = parent_le;
+    if (tiff[mo] == 'A' && tiff[mo + 1U] == 'O' && tiff[mo + 2U] == 'C' && tiff[mo + 3U] == 0U) {
+        m_le = (tiff[mo + 4U] == 'I' && tiff[mo + 5U] == 'I');
+        ifd_off = mo + 6U;
+        base_shift = 0U;
+    } else if (tiff[mo] == 'P' && tiff[mo + 1U] == 'E' && tiff[mo + 2U] == 'N' && tiff[mo + 3U] == 'T') {
+        m_le = (tiff[mo + 8U] == 'I' && tiff[mo + 9U] == 'I');
+        ifd_off = mo + 10U;
+        base_shift = mo;
+    } else {
+        return;
+    }
+    if (ifd_off + 2U > tlen) return;
+    uint16_t cnt = rd_u16_e(tiff + ifd_off, m_le);
+    if (cnt > 128U) cnt = 128U;
+    uint32_t pos = ifd_off + 2U;
+    for (uint16_t i = 0U; i < cnt; i++, pos += 12U) {
+        if (pos + 12U > tlen) break;
+        uint16_t tag = rd_u16_e(tiff + pos, m_le);
+        uint16_t typ = rd_u16_e(tiff + pos + 2U, m_le);
+        uint32_t num = rd_u32_e(tiff + pos + 4U, m_le);
+        uint32_t val = (typ == 3U && num == 1U) ? (uint32_t)rd_u16_e(tiff + pos + 8U, m_le)
+                                                : rd_u32_e(tiff + pos + 8U, m_le);
+        if (tag == 0x0201U && num >= 4U) {
+            uint32_t off = base_shift + val;
+            if (off + 8U <= tlen) {
+                uint32_t wr = rd_u16_e(tiff + off, m_le);
+                uint32_t wgr = rd_u16_e(tiff + off + 2U, m_le);
+                uint32_t wgb = rd_u16_e(tiff + off + 4U, m_le);
+                uint32_t wb = rd_u16_e(tiff + off + 6U, m_le);
+                if (wgr > 0U && wgb > 0U && wr > 0U && wb > 0U) {
+                    uint32_t rq8 = (wr * 256U + (wgr >> 1)) / wgr;
+                    uint32_t bq8 = (wb * 256U + (wgb >> 1)) / wgb;
+                    if (rq8 >= 128U && rq8 <= 768U && bq8 >= 128U && bq8 <= 768U) {
+                        out->wb_r = (uint16_t)rq8;
+                        out->wb_b = (uint16_t)bq8;
+                        out->has_wb = 1U;
+                    }
+                }
+            }
+        } else if (tag == 0x0220U && num >= 53U) {
+            uint32_t off = base_shift + val;
+            if (off + 53U <= tlen) {
+                uint32_t dep = ((uint32_t)rd_u16_e(tiff + off, m_le) + 12U) & 15U;
+                if (dep == 13U) {
+                    out->huff_init = rd_u16_e(tiff + off + 2U, m_le) & 0x03ffU;
+                    for (uint32_t c = 0U; c < 13U; c++) {
+                        uint16_t code12 = rd_u16_e(tiff + off + 14U + c * 2U, m_le) & 0x0fffU;
+                        uint16_t hlen   = (uint16_t)(tiff[off + 40U + c] & 0x0fU);
+                        out->huff_regs[c] = (uint16_t)((code12 << 4) | hlen);
+                    }
+                    out->has_huff = 1U;
+                }
+            }
+        }
+    }
+}
+
+static int scan_ifd_for_raw_info(const uint8_t *tiff, uint32_t tlen, uint32_t ifd_off,
+                                 int le, k10d_raw_info_t *out, uint32_t *next_ifd_out,
+                                 uint32_t sub_ifds[4], int *n_sub, uint32_t *exif_ifd_out) {
     if (ifd_off < 8U || ifd_off + 2U > tlen) return 0;
     uint16_t cnt = rd_u16_e(tiff + ifd_off, le);
     if (cnt > 96U) cnt = 96U;
-    uint32_t w = 0U, comp = 1U, bps = 12U, soff = 0U, slen = 0U;
+    uint32_t w = 0U, h = 0U, comp = 1U, bps = 12U, soff = 0U, slen = 0U;
     uint32_t pos = ifd_off + 2U;
     for (uint16_t i = 0; i < cnt; i++, pos += 12U) {
         if (pos + 12U > tlen) break;
@@ -568,10 +634,13 @@ static int scan_ifd_for_raw_strip(const uint8_t *tiff, uint32_t tlen, uint32_t i
         uint32_t val = (typ == 3U && num == 1U) ? (uint32_t)rd_u16_e(tiff + pos + 8U, le)
                                                 : rd_u32_e(tiff + pos + 8U, le);
         if (tag == 0x0100U) w = val;
+        else if (tag == 0x0101U) h = val;
         else if (tag == 0x0102U && num == 1U) bps = val;
         else if (tag == 0x0103U) comp = val;
         else if (tag == 0x0111U) soff = val;
         else if (tag == 0x0117U) slen = val;
+        else if (tag == 0x8769U && exif_ifd_out) *exif_ifd_out = val;
+        else if (tag == 0x927cU && out) parse_pentax_makernote_raw(tiff, tlen, val, le, out);
         else if (tag == 0x014aU && sub_ifds && n_sub) {
             if (num == 1U) {
                 if (*n_sub < 4) sub_ifds[(*n_sub)++] = val;
@@ -587,38 +656,144 @@ static int scan_ifd_for_raw_strip(const uint8_t *tiff, uint32_t tlen, uint32_t i
         uint32_t noff_pos = ifd_off + 2U + (uint32_t)rd_u16_e(tiff + ifd_off, le) * 12U;
         *next_ifd_out = (noff_pos + 4U <= tlen) ? rd_u32_e(tiff + noff_pos, le) : 0U;
     }
-    /* Match full-resolution uncompressed 12-bit RAW strip (skip 160x120 RGB IFD0 thumbnails!) */
-    if (soff >= 1024U && slen >= 10000000U && comp == 1U && bps == 12U && (w == 0U || w >= 3000U)) {
-        if (strip_off_out) *strip_off_out = soff;
-        if (strip_len_out) *strip_len_out = slen;
+    /* Match full-resolution uncompressed 12-bit RAW (comp=1, >=10MB) OR Pentax PEF lossless (comp=65535, >=1MB) */
+    int is_uncomp = (comp == 1U && bps == 12U && slen >= 10000000U && (w == 0U || w >= 3000U));
+    int is_pef    = (comp == 65535U && slen >= 1000000U && (w == 0U || w >= 3000U));
+    if (soff >= 512U && (is_uncomp || is_pef)) {
+        if (out) {
+            out->strip_off   = soff;
+            out->strip_len   = slen;
+            out->width       = (uint16_t)(w ? w : 3936U);
+            out->height      = (uint16_t)(h ? h : 2624U);
+            out->compression = (uint16_t)comp;
+        }
         return 1;
     }
     return 0;
 }
 
-int k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t tlen,
-                             uint32_t *strip_off_out, uint32_t *strip_len_out) {
-    if (!tiff || tlen < 16U) return 0;
+int k10d_tiff_find_raw_info(const uint8_t *tiff, uint32_t tlen, k10d_raw_info_t *out) {
+    if (!tiff || tlen < 16U || !out) return 0;
+    memset(out, 0, sizeof(*out));
     int le = (tiff[0] == 'I' && tiff[1] == 'I');
     int be = (tiff[0] == 'M' && tiff[1] == 'M');
     if ((!le && !be) || rd_u16_e(tiff + 2U, le) != 0x002aU) return 0;
     uint32_t ifd = rd_u32_e(tiff + 4U, le);
     uint32_t sub_ifds[4] = {0U, 0U, 0U, 0U};
-    int n_sub = 0;
+    uint32_t exif_ifd = 0U;
+    int n_sub = 0, found = 0;
     for (int step = 0; step < 4 && ifd >= 8U && ifd < tlen; step++) {
         uint32_t nxt = 0U;
-        if (scan_ifd_for_raw_strip(tiff, tlen, ifd, le, strip_off_out, strip_len_out,
-                                   &nxt, (step == 0) ? sub_ifds : NULL, (step == 0) ? &n_sub : NULL))
-            return 1;
+        if (scan_ifd_for_raw_info(tiff, tlen, ifd, le, out, &nxt,
+                                  (step == 0) ? sub_ifds : NULL,
+                                  (step == 0) ? &n_sub : NULL,
+                                  (step == 0) ? &exif_ifd : NULL)) {
+            found = 1;
+        }
         if (nxt == ifd) break;
         ifd = nxt;
     }
-    for (int s = 0; s < n_sub; s++) {
-        if (scan_ifd_for_raw_strip(tiff, tlen, sub_ifds[s], le, strip_off_out, strip_len_out,
-                                   NULL, NULL, NULL))
-            return 1;
+    for (int s = 0; s < n_sub && !found; s++) {
+        if (scan_ifd_for_raw_info(tiff, tlen, sub_ifds[s], le, out, NULL, NULL, NULL, NULL))
+            found = 1;
     }
-    return 0;
+    /* Always scan ExifIFD if present so Pentax MakerNote 0x0220 HuffmanTable & 0x0201 WB are parsed */
+    if (exif_ifd >= 8U && exif_ifd < tlen) {
+        (void)scan_ifd_for_raw_info(tiff, tlen, exif_ifd, le, out, NULL, NULL, NULL, NULL);
+    }
+    return found;
+}
+
+int k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t tlen,
+                             uint32_t *strip_off_out, uint32_t *strip_len_out) {
+    k10d_raw_info_t info;
+    if (!k10d_tiff_find_raw_info(tiff, tlen, &info)) return 0;
+    if (strip_off_out) *strip_off_out = info.strip_off;
+    if (strip_len_out) *strip_len_out = info.strip_len;
+    return 1;
+}
+
+int k10d_prime_decode_pef_hw(const uint8_t *comp_src, uint32_t comp_len,
+                             uint8_t *raw_dst, uint16_t w, uint16_t h,
+                             const k10d_raw_info_t *info) {
+    /* Stock K10D ROM default 13-category Huffman table (prime_huff_sched_load_tables @ 0x10503d5c) */
+    static const uint16_t k_def_huff[13] = {
+        0xf005U, 0xc003U, 0x8003U, 0x0002U, 0x4002U, 0xa003U, 0xe004U,
+        0xf806U, 0xfc07U, 0xfe08U, 0xff09U, 0xff8aU, 0xffcaU
+    };
+    if (!comp_src || !raw_dst || comp_len < 64U || !w || !h) return 0;
+    uint8_t sv_pef = mmio_rd8(K10D_ICR_PEF);
+    mmio_wr8(K10D_ICR_PEF, 0x1fU);
+
+    mmio_wr16(0x40090000U, 0x8000U);
+    mmio_wr16(0x40090000U, 0x0000U);
+    mmio_wr16(0x40090006U, 0x8000U);
+    mmio_wr16(0x40090004U, 0x8000U);
+    mmio_wr16(0x40090008U, (uint16_t)(w & 0x1fe0U));
+    mmio_wr16(0x4009000aU, (uint16_t)(h & 0x0ffeU));
+    mmio_wr32(0x4009000cU, ((uint32_t)(uintptr_t)comp_src) & 0x3ffffff0U);
+    mmio_wr32(0x40090010U, ((uint32_t)(uintptr_t)raw_dst)  & 0x3ffffff0U);
+    mmio_wr16(0x40090014U, (info && info->has_huff) ? (uint16_t)(info->huff_init & 0x03ffU) : 0x0000U);
+    const uint16_t *ht = (info && info->has_huff) ? info->huff_regs : k_def_huff;
+    for (uint32_t c = 0U; c < 13U; c++) {
+        mmio_wr16(0x40090016U + c * 2U, ht[c]);
+    }
+    uint32_t max_b = (comp_len + 63U) & 0x03ffffc0U;
+    if (max_b < 64U) max_b = 64U;
+    mmio_wr32(0x40090030U, max_b);
+
+    k10d_sdram_dma_barrier();
+    /* Bit 14 = START, bit 0 = 1 = DECODE (verified against prime_huff_sched_start_decode @ 0x10503c40) */
+    mmio_wr16(0x40090002U, 0x4001U);
+
+    int ok = wait_u16_mask(0x40090006U, 0x8000U, 2000U);
+    k10d_sdram_dma_barrier();
+    mmio_wr16(0x40090006U, 0x8000U);
+    mmio_wr16(0x40090004U, 0x0000U);
+    mmio_wr16(0x40090002U, 0x0000U);
+    mmio_wr8(K10D_ICR_PEF, sv_pef);
+    return ok ? 1 : 0;
+}
+
+int k10d_prime_imgp_c_run(uint8_t mode, uint8_t phase_d8,
+                          const uint8_t *src0, const uint8_t *src1, uint8_t *dst,
+                          uint16_t w, uint16_t h,
+                          uint16_t s0_px, uint16_t s1_px, uint16_t dst_px,
+                          const uint16_t da[4], const uint16_t e2[4],
+                          uint16_t clip_max, uint16_t *count_out) {
+    if (!src0 || !w || !h) return 0;
+    uint8_t sv_imgp = mmio_rd8(K10D_ICR_IMGP);
+    mmio_wr8(K10D_ICR_IMGP, 0x1fU);
+
+    uint16_t sv_ien = mmio_rd16(0x40060030U);
+    mmio_wr16(0x40060032U, 0x0008U); /* clear Engine C W1C status bit */
+    mmio_wr16(0x40060030U, (uint16_t)((sv_ien & 0x002cU) | 0x0008U));
+
+    mmio_wr16(0x400600c2U, (uint16_t)(w & 0x1ff8U));
+    mmio_wr16(0x400600c4U, (uint16_t)(h & 0x0ffeU));
+    mmio_wr16(0x400600c6U, (uint16_t)((s0_px ? s0_px : w) & 0x1ff0U));
+    mmio_wr16(0x400600c8U, (uint16_t)((s1_px ? s1_px : w) & 0x1ff0U));
+    mmio_wr16(0x400600caU, (uint16_t)((dst_px ? dst_px : w) & 0x1ff0U));
+    mmio_wr32(0x400600ccU, ((uint32_t)(uintptr_t)src0) & 0x3ffffff0U);
+    mmio_wr32(0x400600d0U, src1 ? (((uint32_t)(uintptr_t)src1) & 0x3ffffff0U) : 0U);
+    mmio_wr32(0x400600d4U, dst  ? (((uint32_t)(uintptr_t)dst)  & 0x3ffffff0U) : 0U);
+    mmio_wr16(0x400600d8U, (uint16_t)(phase_d8 & 0x0003U));
+    for (uint32_t i = 0U; i < 4U; i++) {
+        mmio_wr16(0x400600daU + i * 2U, da ? da[i] : 0x0080U);
+        mmio_wr16(0x400600e2U + i * 2U, e2 ? e2[i] : 0x0000U);
+    }
+    mmio_wr16(0x400600eaU, clip_max ? (uint16_t)(clip_max & 0x0fffU) : 0x0fffU);
+
+    k10d_sdram_dma_barrier();
+    mmio_wr16(0x400600c0U, (uint16_t)(0x4000U | (uint16_t)mode));
+
+    int ok = wait_u16_mask(0x40060032U, 0x0008U, 1500U);
+    k10d_sdram_dma_barrier();
+    if (count_out) *count_out = mmio_rd16(0x400600f4U);
+    mmio_wr16(0x40060032U, 0x0008U);
+    mmio_wr16(0x40060030U, (uint16_t)(sv_ien & 0x002cU));
+    mmio_wr8(K10D_ICR_IMGP, sv_imgp);
+    return ok ? 1 : 0;
 }
 
 void k10d_exif_parse(const uint8_t *jpg, uint32_t len, k10d_exif_info_t *out) {
@@ -2023,6 +2198,119 @@ int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
                                          uint8_t skip_init) {
     return k10d_prime_stage_b2y_mini_to_fb(mini_raw_672x496, k10d_lvgl_get_layer_a_draw_fb(),
                                            wb_mode, wb_ba, wb_gm, skip_init);
+}
+
+/* Direct Hardware B2Y Downscaler (0x40100D00..0D20) + Direct 4:2:0 Output (0x40128202=2, 0x40100E00=0x8101)
+ * directly from the full 3936x2624 12-bit RAW buffer into 640x480 Layer A YCbCr 4:2:0!
+ * Zero CPU mini-RAW loop and zero CPU 4:2:2->4:2:0 chroma fold! */
+int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
+                                          uint32_t roi_x, uint32_t roi_y,
+                                          uint16_t in_w, uint16_t in_h,
+                                          uint8_t hdiv, uint8_t vdiv,
+                                          uint32_t dst_ycbcr420_va,
+                                          uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                          uint8_t skip_init) {
+    if (!raw_3936x2624 || !dst_ycbcr420_va || hdiv < 1U || hdiv > 8U || vdiv < 1U || vdiv > 8U) return 0;
+    uint32_t out_w = (uint32_t)in_w / (uint32_t)hdiv;
+    uint32_t out_h = (uint32_t)in_h / (uint32_t)vdiv;
+    if (out_w != 640U || out_h != 480U) return 0;
+    if (!k10d_prime_ensure_buffers()) return 0;
+    if (!skip_init) k10d_prime_ensure_b2y_hw_inited();
+
+    uint8_t sv_b2y = mmio_rd8(K10D_ICR_B2Y);
+    mmio_wr8(K10D_ICR_B2Y, 0x1fU);
+
+    int32_t wb_r = 0x1b8, wb_g = 0x100, wb_b = 0x18c;
+    k10d_prime_get_wb_gains(wb_mode, wb_ba, wb_gm, &wb_r, &wb_g, &wb_b);
+    mmio_wr16(0x40100140U, (uint16_t)wb_r);
+    mmio_wr16(0x40100142U, (uint16_t)wb_b);
+    mmio_wr16(0x40100144U, (uint16_t)wb_g);
+    mmio_wr16(0x40100146U, (uint16_t)wb_g);
+    mmio_wr16(0x40100400U, 0x0100U);
+
+    /* Align ROI to even RGGB pixel boundary; subtract 8px fixed Milbeaut B2Y demosaic border */
+    uint32_t sx = (roi_x >= 8U) ? ((roi_x - 8U) & ~1U) : 0U;
+    uint32_t sy = (roi_y >= 8U) ? ((roi_y - 8U) & ~1U) : 0U;
+    /* Keep 16-byte DMA alignment on source pointer (32 px = 48 B = 3*16 B) */
+    sx &= ~31U;
+    const uint32_t raw_stride = 5904U; /* 3936 * 3 / 2 */
+    uint32_t src_va = (uint32_t)(uintptr_t)(raw_3936x2624 + (size_t)sy * raw_stride + ((sx >> 1) * 3U));
+
+    /* Input multi-strip config (stock ae_spi_transfer.c:293): full 1024px strips + 64px last-strip blocks */
+    uint32_t in_strips = (uint32_t)in_w >> 10;
+    uint32_t rem_w = (uint32_t)in_w - (in_strips << 10);
+    uint32_t last_blk = (rem_w + 63U) >> 6;
+    if (last_blk == 0U && in_strips > 0U) in_strips--;
+
+    uint32_t out_strips = in_strips;
+    uint32_t strip_out = 0x400U;
+    while (out_strips > 0U && strip_out > 0x80U && out_w <= strip_out * out_strips) strip_out -= 0x80U;
+    uint32_t last_out = out_w - strip_out * out_strips;
+    if (last_out == 0U && out_strips > 0U) { out_strips--; last_out = strip_out; }
+
+    mmio_wr16(0x40128002U, 0x0300U);
+    mmio_wr16(0x40128004U, 0x0300U);
+    mmio_wr16(0x40128202U, 0x0002U); /* Direct hardware 4:2:0 output straight to Layer A! */
+    mmio_wr16(0x4012810cU, (uint16_t)(((in_strips & 7U) << 12) | ((last_blk & 0x3fU) << 6)));
+    mmio_wr16(0x4012810eU, 0x0010U);
+    mmio_wr16(0x40128110U, (uint16_t)(0x0010U + in_h));
+    mmio_wr16(0x40128212U, (uint16_t)((strip_out & 0x0780U) | ((out_strips & 7U) << 12)));
+    mmio_wr16(0x40128214U, (uint16_t)(last_out & 0x07e0U));
+    mmio_wr16(0x40128102U, 0x0000U);
+    mmio_wr16(0x40128100U, 0x0020U);
+    mmio_wr16(0x40100002U, 0x0000U);
+    mmio_wr16(0x40128302U, 0x0000U);
+    mmio_wr32(0x40128104U, src_va & 0x3ffffff0U);
+    mmio_wr16(0x40128108U, 0x0007U);
+    mmio_wr16(0x4012810aU, (uint16_t)(raw_stride & 0x7ff0U));
+    mmio_wr32(0x40128204U, dst_ycbcr420_va & 0x3ffffff0U);
+    mmio_wr32(0x40128208U, (dst_ycbcr420_va + K10D_FB_CB_OFF) & 0x3ffffff0U);
+    mmio_wr32(0x4012820cU, (dst_ycbcr420_va + K10D_FB_CR_OFF) & 0x3ffffff0U);
+    mmio_wr16(0x40128210U, (uint16_t)(out_w & 0x3fe0U));
+    mmio_wr16(0x40100b00U, 0x8000U);
+    mmio_wr16(0x40100e00U, 0x8101U); /* Hardware 4:2:0 vertical+horizontal chroma subsampling */
+
+    /* Program 0x40100D00..0D20 Hardware Downscaler (equal-weight anti-aliasing box FIR taps in Q9) */
+    if (hdiv > 1U || vdiv > 1U) {
+        uint16_t vtap = (uint16_t)((512U / (uint32_t)vdiv) & 0x01feU);
+        uint16_t htap = (uint16_t)((512U / (uint32_t)hdiv) & 0x01feU);
+        mmio_wr16(0x40100d00U, (uint16_t)(0x8000U | (((uint16_t)(vdiv - 1U) & 7U) << 4) | ((uint16_t)(hdiv - 1U) & 7U)));
+        for (uint32_t t = 0U; t < 8U; t++) {
+            mmio_wr16(0x40100d02U + t * 2U, (t < (uint32_t)vdiv) ? vtap : 0x0000U);
+            mmio_wr16(0x40100d12U + t * 2U, (t < (uint32_t)hdiv) ? htap : 0x0000U);
+        }
+    } else {
+        mmio_wr16(0x40100d00U, 0x0011U);
+    }
+
+    k10d_sdram_dma_barrier();
+    mmio_wr16(0x40128200U, 0x4000U);
+    mmio_wr16(0x40100000U, 0x0040U);
+    mmio_wr16(0x40128100U, 0x4020U);
+
+    int ok = wait_u16_mask(0x40128004U, 0x0100U, 1500U);
+    k10d_sdram_dma_barrier();
+    mmio_wr16(0x40128004U, 0x0300U);
+    mmio_wr16(0x40128200U, 0x0000U);
+    mmio_wr16(0x40128100U, 0x0020U);
+    mmio_wr16(0x40100000U, 0x0000U);
+    /* Reset downscaler & 4:2:2 defaults so subsequent full-res B2Y passes are unaffected */
+    mmio_wr16(0x40100d00U, 0x0011U);
+    mmio_wr16(0x40128202U, 0x0001U);
+    mmio_wr16(0x40100e00U, 0x8122U);
+    mmio_wr8(K10D_ICR_B2Y, sv_b2y);
+    return ok ? 1 : 0;
+}
+
+int k10d_prime_stage_b2y_downscaled_to_layer_a(const uint8_t *raw_3936x2624,
+                                               uint32_t roi_x, uint32_t roi_y,
+                                               uint16_t in_w, uint16_t in_h,
+                                               uint8_t hdiv, uint8_t vdiv,
+                                               uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                               uint8_t skip_init) {
+    return k10d_prime_stage_b2y_downscaled_to_fb(raw_3936x2624, roi_x, roi_y, in_w, in_h,
+                                                 hdiv, vdiv, k10d_lvgl_get_layer_a_draw_fb(),
+                                                 wb_mode, wb_ba, wb_gm, skip_init);
 }
 
 /* Slice #29: In-place centered aspect-ratio crop of planar 4:2:2 YCbCr capture buffers
