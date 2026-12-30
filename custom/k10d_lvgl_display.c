@@ -789,7 +789,7 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
     lv_display_flush_ready(disp);
 }
 
-lv_display_t *k10d_lvgl_display_init(void) {
+lv_display_t *k10d_lvgl_display_init_ex(int power_on) {
     uint32_t blitter = osd_blitter_get_sensor();
     void *drv = blitter ? *(void **)(uintptr_t)(blitter + 4U) : NULL;
     g_disp_layer_drv = drv ? *(uint32_t *)(uintptr_t)((uint8_t *)drv + 0x14U) : 0U;
@@ -860,7 +860,7 @@ lv_display_t *k10d_lvgl_display_init(void) {
     fill_u32_bytes(g_fb_addrs[0] + K10D_FB_CR_OFF, 0x80, 0x12c00U);
     fill_u32_bytes(g_fb_addrs[0] + K10D_FB_A_OFF,  0xee, 0x25800U);
 
-    if (drv) {
+    if (drv && power_on) {
         osd_display_driver_set_mode_lcd(drv, g_fb_addrs[0] & 0x3fffffffU, g_layer_a_base & 0x3fffffffU);
         osd_display_driver_enable_layers(drv, 0x7fffU);
         /* Stock real-hardware LCD bring-up: configures progressive 640x480 + LCD timing,
@@ -877,6 +877,10 @@ lv_display_t *k10d_lvgl_display_init(void) {
     lv_display_set_flush_cb(g_disp, k10d_flush_cb);
     lv_display_add_event_cb(g_disp, k10d_rounder_cb, LV_EVENT_INVALIDATE_AREA, NULL);
     return g_disp;
+}
+
+lv_display_t *k10d_lvgl_display_init(void) {
+    return k10d_lvgl_display_init_ex(1);
 }
 
 /* ---- Fast -O2 FR30 LV_STDLIB_CUSTOM string/memory ops (4x-u32 unrolled!) ---- */

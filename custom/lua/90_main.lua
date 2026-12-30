@@ -103,30 +103,61 @@ end
 
 local idle_ticks = 0
 local lcd_dimmed = false
-local LCD_DIM_TICKS = 125      -- ~15s idle -> dim rear TFT backlight (even while USB tethered!)
-local LCD_USB_OFF_TICKS = 500  -- ~60s idle on USB -> turn rear TFT backlight off while keeping USB alive
-local AUTO_OFF_TICKS = { 500, 1500, 2500, 5000, 15000, 0 } -- 1m, 3m, 5m, 10m, 30m, Off (@ ~120ms/tick)
+local LCD_T = {
+  info_dim = 67,   -- ~8s idle on passive Status ('info') -> dim rear TFT
+  info_off = 125,  -- ~15s idle on passive Status ('info') -> turn rear TFT OFF (DSLR!)
+  ui_dim   = 125,  -- ~15s idle on menus/playback/Film Lab -> dim rear TFT
+  ui_off   = 250,  -- ~30s idle on menus/playback/Film Lab (battery) -> turn rear TFT OFF
+  usb_off  = 375,  -- ~45s idle on menus/playback/Film Lab (USB tethered) -> turn rear TFT OFF
+  auto_off = { 500, 1500, 2500, 5000, 15000, 0 }, -- 1m, 3m, 5m, 10m, 30m, Off (@ ~120ms/tick)
+}
+
+function LCD_T.wake()
+  if not cam.lcd_is_on() then
+    cam.set_lcd_power(true)
+    built_screen = nil
+  end
+  if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
+  lcd_dimmed = false
+end
+
+function LCD_T.sleep()
+  if cam.lcd_is_on() then
+    cam.set_lcd_power(false)
+  end
+  lcd_dimmed = false
+  built_screen = nil
+end
 
 function on_tick()
-  -- Slice #70: Auto-dim rear LCD after ~15s & turn backlight off after ~60s even when USB tethered
-  -- (saves ~2W battery during tethered bench work; Stage-2 power_off stays blocked while USB configured!)
+  -- DSLR rear-LCD power discipline: passive Status ('info') dims at 8s & turns OFF at 15s;
+  -- interactive screens dim at 15s & turn OFF at 30s (battery) / 45s (USB).
+  -- Stage-2 Auto-Power-Off cuts Main CPU rail cleanly on battery at setting 0x9d (1m..30m).
   local aoi = (cam.setting_get(0x9d) or 1) + 1
-  local lim = AUTO_OFF_TICKS[aoi] or 1500
+  local lim = LCD_T.auto_off[aoi] or 1500
   local us = cam.usb_stats()
   local on_usb = (us and (us.configured or us.vbus)) and true or false
   if screen ~= 'slideshow' then
     idle_ticks = idle_ticks + 1
-    if cam.lcd_is_on() and (not lcd_dimmed) and idle_ticks >= LCD_DIM_TICKS then
+    local is_passive = (screen == 'info' or screen == 'splash')
+    local dim_lim = is_passive and LCD_T.info_dim or LCD_T.ui_dim
+    local off_lim
+    if is_passive then
+      off_lim = LCD_T.info_off
+    elseif on_usb then
+      off_lim = LCD_T.usb_off
+    else
+      off_lim = (lim > 0 and lim < LCD_T.ui_off) and lim or LCD_T.ui_off
+    end
+    if cam.lcd_is_on() and (not lcd_dimmed) and idle_ticks >= dim_lim then
       if cam.set_lcd_brightness then cam.set_lcd_brightness(0) end
       lcd_dimmed = true
     end
-    local off_lim = on_usb and LCD_USB_OFF_TICKS or lim
     if off_lim > 0 and cam.lcd_is_on() and idle_ticks >= off_lim then
-      cam.set_lcd_power(false)
-      lcd_dimmed = false
+      LCD_T.sleep()
       return
-    elseif (not on_usb) and lim > 0 and (not cam.lcd_is_on()) and idle_ticks >= (lim + 150) then
-      -- Stage 2 (battery only): ~18s after rear LCD auto-off, save settings and enter Companion STOP sleep!
+    elseif (not on_usb) and lim > 0 and (not cam.lcd_is_on()) and idle_ticks >= lim then
+      -- Stage 2 (battery only): save settings and enter Companion microamp STOP sleep!
       pcall(function()
         local bs = chrome and chrome.battery_status and chrome.battery_status(false)
         if (not bs) or bs.ok_write then cam.settings_save() end
@@ -137,6 +168,39 @@ function on_tick()
   else
     idle_ticks = 0
   end
+
+  -- Slice #75: Hardware-driven capture catch-up! MUST run even when rear LCD is OFF so
+  -- OVF shooting with a dark rear screen captures every frame with ZERO dropped shots!
+  if cam.ccd_seq and screen ~= 'splash' and screen ~= 'setup_wiz' then
+    local hw_seq = cam.ccd_seq() or 0
+    if hw_seq > last_ccd_seq then
+      idle_ticks = 0
+      pz.ir_ttl = 0
+      if rdev then rdev.prev_dirty = 0 end
+      if screen ~= 'preview' then screen = 'info' end
+      trigger_shutter_capture()
+      if screen == 'preview' and cam.prime_blit_cap_layer_a then
+        if cam.prime_blit_cap_layer_a() then prev_is_real = true end
+      end
+      local ir_idx = get_item_idx(tabs[2].items[7])
+      local ir_ticks = ({ 8, 25, 42, 0 })[ir_idx] or 0
+      if screen ~= 'preview' and ir_ticks > 0 and #shot_lines > 0
+         and not string.match(last_shot_msg or '', 'error')
+         and open_shot_by_path(last_captured_path) then
+        pz.ir_ttl = ir_ticks
+        LCD_T.wake()
+        on_draw()
+      elseif screen == 'preview' then
+        LCD_T.wake()
+        on_draw()
+      else
+        screen = 'info'
+        if cam.lcd_is_on() then on_draw() end
+      end
+      return
+    end
+  end
+
   if not cam.lcd_is_on() then return end
 
   -- Live refresh for read-only Switch Test screen so levers/doors/lens pins update immediately
@@ -151,33 +215,6 @@ function on_tick()
     rdev.prev_dirty = rdev.prev_dirty - 1
     if rdev.prev_dirty == 0 then
       rdev.preview()
-      on_draw()
-      return
-    end
-  end
-
-  -- Slice #75: Hardware-driven capture catch-up! If the mechanical shutter fired and Task 7
-  -- completed a fresh CCD frame while Lua was drawing/sleeping (or ev.shutter_full was tapped
-  -- faster than the poll loop), capture it immediately so ZERO shots are dropped or go 1 frame out of phase!
-  if cam.ccd_seq and screen ~= 'splash' and screen ~= 'setup_wiz' then
-    local hw_seq = cam.ccd_seq() or 0
-    if hw_seq > last_ccd_seq then
-      pz.ir_ttl = 0
-      if rdev then rdev.prev_dirty = 0 end
-      if screen ~= 'preview' then screen = 'info' end
-      trigger_shutter_capture()
-      if screen == 'preview' and cam.prime_blit_cap_layer_a then
-        if cam.prime_blit_cap_layer_a() then prev_is_real = true end
-      end
-      local ir_idx = get_item_idx(tabs[2].items[7])
-      local ir_ticks = ({ 8, 25, 42, 0 })[ir_idx] or 0
-      if screen ~= 'preview' and ir_ticks > 0 and #shot_lines > 0
-         and not string.match(last_shot_msg or '', 'error')
-         and open_shot_by_path(last_captured_path) then
-        pz.ir_ttl = ir_ticks
-      elseif screen ~= 'preview' then
-        screen = 'info'
-      end
       on_draw()
       return
     end
@@ -250,11 +287,13 @@ function on_tick()
       draw_info()
     end
   end
-  -- Instant Review auto-return timer (Playback menu setting 0x70: Off / 1s / 3s / 5s)
+  -- Instant Review auto-return timer (Playback menu setting 0x70: Off / 1s / 3s / 5s):
+  -- turn rear LCD back OFF when Instant Review finishes (DSLR behavior: no 3-min glow after every shot!)
   if screen == 'photo' and pz.ir_ttl and pz.ir_ttl > 0 then
     pz.ir_ttl = pz.ir_ttl - 1
     if pz.ir_ttl == 0 then
-      screen = 'info'; built_screen = nil; on_draw()
+      screen = 'info'
+      LCD_T.sleep()
       return
     end
   end
@@ -355,20 +394,46 @@ function on_input(ev)
     screen = 'info'; built_screen = nil; on_draw()
     return
   end
-  -- Wake rear LCD & restore brightness cleanly on any input
-  -- Slice #75: NEVER swallow ev.shutter_full when waking a slept rear LCD!
+  -- DSLR rear-LCD discipline:
+  --   * When LCD is OFF: shutter half/full press, E-dials, AE-L, SR, levers & Optical PRV keep
+  --     the rear LCD DARK so you can shoot through the OVF without glare or battery burn!
+  --   * Explicit UI buttons (INFO/MENU/PLAY/Fn/RAW/Digital PRV) wake the LCD and act in ONE press!
+  --   * When LCD is ON: shutter half-press immediately kills the rear LCD (except in editors/wizards).
   if not cam.lcd_is_on() then
-    cam.set_lcd_power(true)
-    if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
-    lcd_dimmed = false
-    built_screen = nil
-    if not ev.shutter_full then
-      on_draw()
+    local prv_digital = ev.prv and (((cam.setting_get and cam.setting_get(0xcc)) or 1) ~= 0)
+    local ui_btn = ev.info or ev.menu or ev.fn or ev.disp or ev.ok or ev.up or ev.down
+                   or ev.left or ev.right or ev.raw or ev.green or ev.erase or prv_digital
+    if not ui_btn then
+      if ev.ael then ae_locked = not ae_locked end
+      if not ev.shutter_full then
+        return
+      end
+      -- ev.shutter_full while LCD dark: fall through to capture (only wakes LCD if Instant Review is ON!)
+    else
+      LCD_T.wake()
+      if ev.info then
+        screen = 'info'; on_draw(); return
+      end
+      -- One-press wake + open for dedicated mode buttons; swallow bump-prone nav keys on dark wake
+      if not (ev.menu or ev.disp or ev.fn or ev.raw or prv_digital) then
+        on_draw()
+        return
+      end
+    end
+  else
+    if lcd_dimmed and not ev.shutter_half then
+      if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
+      lcd_dimmed = false
+    end
+    if ev.shutter_half
+       and screen ~= 'setup_wiz' and screen ~= 'boot_unlock'
+       and screen ~= 'format_sd' and screen ~= 'reset_cfg'
+       and screen ~= 'delete_photo' and screen ~= 'raw_dev' and screen ~= 'batch_dev' then
+      pz.ir_ttl = 0
+      screen = 'info'
+      LCD_T.sleep()
       return
     end
-  elseif lcd_dimmed then
-    if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
-    lcd_dimmed = false
   end
   if screen == 'splash' then
     screen = ev.menu and 'menu' or 'info'
@@ -389,10 +454,15 @@ function on_input(ev)
        and not string.match(last_shot_msg or '', 'error')
        and open_shot_by_path(last_captured_path) then
       pz.ir_ttl = ir_ticks
-    elseif screen ~= 'preview' then
+      LCD_T.wake()
+      on_draw()
+    elseif screen == 'preview' then
+      LCD_T.wake()
+      on_draw()
+    else
       screen = 'info'
+      if cam.lcd_is_on() then on_draw() end
     end
-    on_draw()
     return
   end
   -- Clear transient capture toast as soon as the user navigates to another view
@@ -1675,7 +1745,12 @@ function on_input(ev)
     screen = (screen == 'menu') and 'info' or 'menu'; on_draw(); return
   end
   if ev.info then
-    -- INFO returns to Shooting Status from menus; on Shooting Status it refreshes (never opens MENU!)
+    -- Stock K10D INFO toggle: on Shooting Status ('info') with LCD on, INFO turns the rear screen OFF;
+    -- from any other screen, INFO returns to Shooting Status.
+    if screen == 'info' then
+      LCD_T.sleep()
+      return
+    end
     screen = 'info'; built_screen = nil; on_draw(); return
   end
 
@@ -1928,9 +2003,11 @@ function on_input(ev)
 end
 
 function ui_goto(scr, t, r)
+  idle_ticks = 0
   if scr then screen = scr end
   if t and t >= 1 and t <= #tabs then tab_idx = t end
   if r and r >= 1 and r <= #tabs[tab_idx].items then row_idx = r end
+  LCD_T.wake()
   ui.clear()
   on_draw()
   return screen
@@ -1997,4 +2074,9 @@ if rt_boot and rt_boot.rtc_cleared then
 else
   screen = 'info'
 end
-on_draw()
+if screen == 'setup_wiz' then
+  LCD_T.wake()
+  on_draw()
+elseif cam.lcd_is_on() then
+  on_draw()
+end

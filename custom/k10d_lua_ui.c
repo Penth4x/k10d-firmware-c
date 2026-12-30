@@ -39,6 +39,7 @@ extern void          k10d_heap_get_stats(uint32_t *cur, uint32_t *peak,
                                          uint32_t *allocs, uint32_t *frees,
                                          uint32_t *bss_bytes);
 extern lv_display_t *k10d_lvgl_display_init(void);
+extern lv_display_t *k10d_lvgl_display_init_ex(int power_on);
 extern void          k10d_lvgl_mark_full_redraw(void);
 extern void         *heap_alloc(void *size);
 extern void         *get_system_heap(void); /* RtosHeapPool * (cpu/include/rtos_heap_pool.h) */
@@ -152,6 +153,7 @@ extern void          top_lcd_ctrl_set_header_fields(void *top_lcd, uint32_t h0, 
 extern void          top_lcd_ctrl_set_icon_pair(void *top_lcd, int icon);
 extern void          top_lcd_ctrl_set_numeric_pair(void *top_lcd, uint32_t hi, uint32_t lo);
 extern void          top_lcd_ctrl_flush(void *top_lcd);
+extern uint32_t      top_lcd_ctrl_get_pkt_x_field0(void *top_lcd);
 /* MediaRootMgr + SDFS + SdFileInfo (cleaned) */
 extern void         *media_root_mgr_get_instance(void);
 /* Milbeaut PRIME B2Y / Color LUT hardware driver (kept stock routines) */
@@ -7067,16 +7069,16 @@ static void k10d_probe_boot_safe_mode(void) {
  * Stock 1.31 (event_ctx_mgr_ops.c:732 -> ecm_execute_power_off_sequence_1043274e)
  * NEVER lights the rear LCD on this wake; it immediately sends cmd 0x70 ('p') so
  * Companion cuts the Main-CPU rail and drops back into STBC=0x91 STOP mode. */
-static void k10d_sleep_if_booted_power_off(void) {
+static int k10d_sleep_if_booted_power_off(void) {
     void *st = get_status_channel();
-    if (!st) return;
+    if (!st) return 0;
     k10d_btn_pkt_t pkt;
     memset(&pkt, 0, sizeof(pkt));
     cpucom_button_status_new(&pkt);
     cpucom_status_get_pkt_a(st, &pkt);
     uint8_t any_nz = 0U;
     for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
-    if (any_nz == 0U || (pkt.data[0] & 0x04U) == 0U) return;
+    if (any_nz == 0U || (pkt.data[0] & 0x04U) == 0U) return 0;
 
     /* Confirm power switch is steadily OFF over 3 consecutive polls (15 ms) */
     for (int k = 0; k < 3; k++) {
@@ -7087,11 +7089,12 @@ static void k10d_sleep_if_booted_power_off(void) {
         if ((pkt.data[0] & 0x04U) == 0U) {
             memcpy(g_prev_btn, pkt.data, 9);
             g_pwr_was_on = 1U;
-            return;
+            return 0;
         }
     }
 
     k10d_hw_power_off_exec(0U, 1);
+    return 1;
 }
 
 static lv_obj_t *g_boot_splash_lbl = NULL;
@@ -7209,19 +7212,36 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
      * immediately return to Companion STOP mode with the rear LCD completely dark. */
     g_ui_boot_stage = K10D_UI_STAGE_SAFE_PROBE;
     k10d_probe_boot_safe_mode();
-    k10d_sleep_if_booted_power_off();
+    (void)k10d_sleep_if_booted_power_off();
+
+    /* Silent dark wake from Auto-Power-Off (Companion Packet 'X' field0 == 1) or
+     * shutter half-press held at boot (Packet 'A' byte 0 bit 0 == 0): boot straight
+     * into ready-to-shoot mode with the rear 2.5" TFT kept OFF (matching Stock K10D OVF UX). */
+    int boot_dark = 0;
+    {
+        uint8_t *sub = (uint8_t *)top_lcd_subsystem_get_instance();
+        void *top_lcd = sub ? *(void **)(uintptr_t)(sub + 4U) : NULL;
+        uint32_t pkt_x_mode = top_lcd ? top_lcd_ctrl_get_pkt_x_field0(top_lcd) : 0U;
+        if (pkt_x_mode == 1U || (g_btn_inited && (g_prev_btn[0] & 0x01U) == 0U)) {
+            boot_dark = 1;
+        }
+    }
 
     g_ui_boot_stage = K10D_UI_STAGE_DISPLAY_INIT;
-    k10d_lvgl_display_init();
-    /* Render instant C-level LVGL splash BEFORE RTC sync, 57 MiB PRIME alloc,
-     * Companion handshake, SD mount, and Lua compile so the user sees immediate
-     * boot feedback the moment the 2.5-inch LCD backlight turns on. */
-    k10d_boot_splash_show("Starting Hardware & RTC...", 20);
+    k10d_lvgl_display_init_ex(boot_dark ? 0 : 1);
+    if (!boot_dark) {
+        /* Render instant C-level LVGL splash BEFORE RTC sync, 57 MiB PRIME alloc,
+         * Companion handshake, SD mount, and Lua compile so the user sees immediate
+         * boot feedback on cold power-switch ON. */
+        k10d_boot_splash_show("Starting Hardware & RTC...", 20);
+    }
     g_ui_boot_stage = K10D_UI_STAGE_RTC_SYNC;
     k10d_rtc_boot_sync();
     g_ui_boot_stage = K10D_UI_STAGE_PRIME_BUFS;
     (void)k10d_prime_ensure_buffers();
-    k10d_boot_splash_update("Initializing Lua VM & Companion...", 45);
+    if (!boot_dark) {
+        k10d_boot_splash_update("Initializing Lua VM & Companion...", 45);
+    }
 
     g_ui_boot_stage = K10D_UI_STAGE_LUA_INIT;
     lua_State *L = lua_newstate(k10d_lua_alloc, NULL);
@@ -7247,9 +7267,8 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     if (!g_btn_inited) {
         k10d_probe_boot_safe_mode();
     }
-    k10d_sleep_if_booted_power_off();
-    if (!k10d_lvgl_display_is_on()) {
-        k10d_lvgl_display_init();
+    if (k10d_sleep_if_booted_power_off() && !boot_dark) {
+        k10d_lvgl_display_set_power(1);
     }
 
     /* Phase 3 (Option B): when Companion MCU is live, initialize Stock Task 7 real Sony CCD
@@ -7260,7 +7279,9 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
         (void)k10d_shooting_enter(200U, 13U);
         (void)k10d_shooting_arm_ccd(1);
     }
-    k10d_boot_splash_update(g_safe_mode ? "Safe Mode: Loading ROM UI..." : "Loading UI & Film Profiles...", 75);
+    if (!boot_dark) {
+        k10d_boot_splash_update(g_safe_mode ? "Safe Mode: Loading ROM UI..." : "Loading UI & Film Profiles...", 75);
+    }
 
     /* Lua will own the active screen (and call ui.clear() -> lv_obj_clean) from here. */
     g_boot_splash_lbl = NULL;
