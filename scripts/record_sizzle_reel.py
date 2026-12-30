@@ -552,9 +552,9 @@ def render_dct_nr_card(progress: float, size=(1280, 1080)) -> Image.Image:
         d.text((x0 + (cw - (bb_s[2] - bb_s[0])) // 2, cy1 - 36), sub, font=F_DIAG_BODY, fill=(238, 244, 255))
 
     d.rounded_rectangle([76, 894, 1204, 976], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
-    txt = "Same 2006 K10D silicon: Pentax's 1-pass looked blocky, 16x shifting makes it clean & sharp!"
-    bb = d.textbbox((0, 0), txt, font=F_DIAG_H2)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 920), txt, font=F_DIAG_H2, fill=(245, 183, 49))
+    txt = "Everyday ISO: fast <1.5s HW keeps grain & kills chroma noise · Astro / deep-shadow: 16x shifted DCT"
+    bb = d.textbbox((0, 0), txt, font=F_DIAG_BODY)
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 922), txt, font=F_DIAG_BODY, fill=(245, 183, 49))
     return canvas
 
 
