@@ -228,26 +228,24 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
 
 
 def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Show, don't tell: Actual 1D LUT vs Hardware KAN vs True 3D LUT color-space warp + Fuji Fortia SP 50 sky."""
+    """Show, don't tell: Extreme Kodak Aerochrome 1D LUT vs 2006 Hardware KAN vs True 3D LUT proof."""
     canvas = Image.new("RGB", size, (10, 13, 19))
-    d = _draw_card_chrome(canvas, "HARDWARE ACCELERATED FILM SIMULATION · FUJI FORTIA SP 50",
+    d = _draw_card_chrome(canvas, "HARDWARE ACCELERATED FILM SIMULATION · KODAK AEROCHROME",
                           "3D Film LUTs via KANs on 2006 1D-LUT Hardware", progress)
 
-    fig12_path = "/home/memorai/k10d-writeup/images/fig12_primer_color_warp_velvia.png"
-    fig12 = Image.open(fig12_path).convert("RGB") if os.path.exists(fig12_path) else None
+    mesh_path = "/home/memorai/k10d-writeup/images/fig12_aerochrome_meshes.png"
+    mesh_trip = Image.open(mesh_path).convert("RGB") if os.path.exists(mesh_path) else None
 
-    sky_path = "/home/memorai/k10d-writeup/images/fig12_fortia_sky_triptych.png"
-    sky_trip = Image.open(sky_path).convert("RGB") if os.path.exists(sky_path) else None
+    photo_path = "/home/memorai/k10d-writeup/images/fig12_aerochrome_daylily_triptych.png"
+    photo_trip = Image.open(photo_path).convert("RGB") if os.path.exists(photo_path) else None
 
-    # Exact pixel crops from fig12_primer_color_warp_velvia.png (Row 1 = Fuji Fortia SP 50 3D warp)
-    # + matching 3-panel Fuji Fortia SP 50 sky triptych (IMGP1098.DNG: 3 x 968x648)
     cols = [
-        ("1D LUT ONLY", "Flat sky — can't warp 3D", (242, 86, 86),
-         (627, 158, 1046, 576), (0, 0, 968, 648)),
-        ("HARDWARE KAN", "Deep Fortia sky on 1D HW!", (245, 183, 49),
-         (1151, 158, 1569, 576), (968, 0, 1936, 648)),
+        ("1D LUT ONLY", "Stuck green — can't fold 3D", (242, 86, 86),
+         (0, 0, 480, 480), (0, 0, 968, 648)),
+        ("HARDWARE KAN", "Folds green to infrared red!", (245, 183, 49),
+         (480, 0, 960, 480), (968, 0, 1936, 648)),
         ("TRUE 3D LUT", "Reference 3D film look", (76, 228, 138),
-         (1674, 158, 2092, 576), (1936, 0, 2904, 648)),
+         (960, 0, 1440, 480), (1936, 0, 2904, 648)),
     ]
 
     cw, gap = 366, 24
@@ -256,7 +254,7 @@ def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Im
     mesh_sz = 312
     photo_w, photo_h = 336, 224
 
-    for idx, (hdr, sub, col, mesh_box, sky_box) in enumerate(cols):
+    for idx, (hdr, sub, col, mesh_box, photo_box) in enumerate(cols):
         x0 = sx + idx * (cw + gap)
         x1 = x0 + cw
         border_w = 4 if idx == 1 else 2
@@ -266,19 +264,19 @@ def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Im
         bb_h = d.textbbox((0, 0), hdr, font=F_TITLE)
         d.text((x0 + (cw - (bb_h[2] - bb_h[0])) // 2, cy0 + 14), hdr, font=F_TITLE, fill=col)
 
-        # Crisp Fortia SP 50 color-space warp surface mesh
+        # Extreme Kodak Aerochrome color-space warp surface mesh
         mx0 = x0 + (cw - mesh_sz) // 2
         my0 = cy0 + 60
-        if fig12 is not None:
-            mesh_im = fig12.crop(mesh_box).resize((mesh_sz, mesh_sz), Image.Resampling.LANCZOS)
+        if mesh_trip is not None:
+            mesh_im = mesh_trip.crop(mesh_box).resize((mesh_sz, mesh_sz), Image.Resampling.LANCZOS)
             canvas.paste(mesh_im, (mx0, my0))
             d.rectangle([mx0 - 1, my0 - 1, mx0 + mesh_sz, my0 + mesh_sz], outline=col, width=2)
 
-        # Matching real K10D Sky photo (IMGP1098.DNG + Fuji Fortia SP 50) directly beneath
+        # Matching real K10D Daylily photo (IMGP1072.DNG + Kodak Aerochrome) directly beneath
         px0 = x0 + (cw - photo_w) // 2
         py0 = my0 + mesh_sz + 14
-        if sky_trip is not None:
-            photo_im = sky_trip.crop(sky_box).resize((photo_w, photo_h), Image.Resampling.LANCZOS)
+        if photo_trip is not None:
+            photo_im = photo_trip.crop(photo_box).resize((photo_w, photo_h), Image.Resampling.LANCZOS)
             canvas.paste(photo_im, (px0, py0))
             d.rectangle([px0 - 1, py0 - 1, px0 + photo_w, py0 + photo_h], outline=col if idx == 1 else (72, 88, 118), width=2 if idx == 1 else 1)
 
