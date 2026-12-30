@@ -457,6 +457,11 @@ def render_film_stocks_grid_card(progress: float, size=(1280, 1080)) -> Image.Im
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_film_stocks_grid.png", progress, size)
 
 
+def render_highlight_recovery_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """0 ms Hardware B2Y Scalar Highlight Recovery on Daylily +1 EV and Clouds +1 EV."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_highlight_recovery.png", progress, size)
+
+
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Billboard-clean 5-tile reveal: What Your Pentax K10D Can Do Now."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -1564,9 +1569,10 @@ def main():
     entries.extend(ui_act2_capture)
     entries.append(("tech", "jpeg_q98", 15.0))
 
-    # ACT III: On-Camera 10-Module Film Lab + Interactive Crop/XPan -> Browser WASM Film Lab
+    # ACT III: On-Camera 10-Module Film Lab + Interactive Crop/XPan -> Highlight Recovery -> Browser WASM Film Lab
     entries.append(("card", *act3_card))
     entries.extend(ui_act3_filmlab)
+    entries.append(("tech", "highlight_rec", 16.0))
     entries.append(("tech", "wasm_filmlab", 18.5))
 
     # ACT IV: Breaking ISO 1600 — High-ISO Hardware DCT NR, Neutral Pedestal & Silent Astro Cal
@@ -1688,6 +1694,8 @@ def main():
                     hd_im = render_usb_improvements_card(prog, (1280, 1080))
                 elif kind == "film_grid":
                     hd_im = render_film_stocks_grid_card(prog, (1280, 1080))
+                elif kind == "highlight_rec":
+                    hd_im = render_highlight_recovery_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "jpeg_q98":
