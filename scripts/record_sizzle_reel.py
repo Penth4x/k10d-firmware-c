@@ -227,6 +227,68 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
     return canvas
 
 
+def render_kan_how_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Visual explainer: How 2006 4x4 Matrix + 4x 1D-LUT hardware builds a 2-Layer KAN."""
+    canvas = Image.new("RGB", size, (10, 13, 19))
+    d = _draw_card_chrome(canvas, "KOLMOGOROV-ARNOLD NETWORKS ON 2006 SILICON",
+                          "How 1D-LUT Hardware Builds a 3D Color Network", progress)
+
+    # Top half: Clean 4-stage hardware pipeline diagram (Pass 1 -> Pass 2 = 2-Layer KAN)
+    d.rounded_rectangle([68, 206, 1212, 434], radius=14, fill=(16, 22, 34), outline=(72, 92, 128), width=2)
+    top_lbl = "2006 K10D Hardware Already Has a 4x4 Color Matrix + Four 256-Byte 1D LUTs — Run It Twice:"
+    bb_t = d.textbbox((0, 0), top_lbl, font=F_DIAG_H2)
+    d.text(((size[0] - (bb_t[2] - bb_t[0])) // 2, 220), top_lbl, font=F_DIAG_H2, fill=(215, 228, 248))
+
+    boxes = [
+        ("INPUT PIXEL", "R, G, B + Bias", "4 planar channels", (96, 165, 250)),
+        ("PASS 1: MIX", "4x4 Matrix", "Projects R-G, B-Y", (76, 228, 138)),
+        ("PASS 1: BEND", "4x 1D LUTs", "Learned curves phi(x)", (245, 183, 49)),
+        ("PASS 2: MIX", "4x4 Matrix", "Combines hidden axes", (192, 132, 252)),
+        ("PASS 2: OUT", "4x 1D LUTs", "Final 3D film color!", (248, 113, 113)),
+    ]
+    bw, bh, gap = 194, 146, 36
+    total_w = len(boxes) * bw + (len(boxes) - 1) * gap
+    bx0 = (size[0] - total_w) // 2
+    by0 = 264
+    for i, (tag, main_t, sub_t, col) in enumerate(boxes):
+        x0 = bx0 + i * (bw + gap)
+        x1 = x0 + bw
+        d.rounded_rectangle([x0, by0, x1, by0 + bh], radius=12, fill=(22, 30, 46), outline=col, width=3)
+        # Colored header pill inside box
+        d.rounded_rectangle([x0 + 10, by0 + 10, x1 - 10, by0 + 38], radius=6, fill=col)
+        bb1 = d.textbbox((0, 0), tag, font=F_SMALL)
+        d.text((x0 + (bw - (bb1[2] - bb1[0])) // 2, by0 + 15), tag, font=F_SMALL, fill=(10, 14, 22))
+        bb2 = d.textbbox((0, 0), main_t, font=F_DIAG_H2)
+        d.text((x0 + (bw - (bb2[2] - bb2[0])) // 2, by0 + 56), main_t, font=F_DIAG_H2, fill=(246, 250, 255))
+        bb3 = d.textbbox((0, 0), sub_t, font=F_DIAG_SMALL)
+        d.text((x0 + (bw - (bb3[2] - bb3[0])) // 2, by0 + 98), sub_t, font=F_DIAG_SMALL, fill=(176, 194, 220))
+        # Crisp arrow to next box
+        if i + 1 < len(boxes):
+            ay = by0 + bh // 2
+            ax0 = x1 + 4
+            ax1 = x1 + gap - 6
+            d.line([(ax0, ay), (ax1 - 6, ay)], fill=(245, 183, 49), width=4)
+            d.polygon([(ax1, ay), (ax1 - 10, ay - 7), (ax1 - 10, ay + 7)], fill=(245, 183, 49))
+
+    # Bottom half: Visual proof from fig10 Panel 2 (Target vs 1-Layer bands vs 2-Layer isolated spot)
+    d.rounded_rectangle([68, 456, 1212, 874], radius=14, fill=(248, 250, 253), outline=(245, 183, 49), width=3)
+    fig10_path = "/home/memorai/k10d-writeup/images/fig10_primer_what_is_kan.png"
+    if os.path.exists(fig10_path):
+        fig10 = Image.open(fig10_path).convert("RGB")
+        fw, fh = fig10.size
+        p2 = fig10.crop((int(fw * 0.478), int(fh * 0.145), int(fw * 0.985), int(fh * 0.455)))
+        pw, ph = 1116, 394
+        p2_r = p2.resize((pw, ph), Image.Resampling.LANCZOS)
+        canvas.paste(p2_r, ((size[0] - pw) // 2, 468))
+
+    # Bottom 1-line punchline
+    d.rounded_rectangle([68, 896, 1212, 974], radius=12, fill=(20, 28, 42), outline=(76, 228, 138), width=2)
+    foot = "Trained once offline per film stock — runs in-camera as pure 2006 hardware DMA (0% CPU!)"
+    bb_f = d.textbbox((0, 0), foot, font=F_DIAG_H2)
+    d.text(((size[0] - (bb_f[2] - bb_f[0])) // 2, 922), foot, font=F_DIAG_H2, fill=(76, 228, 138))
+    return canvas
+
+
 def _render_kan_triptych_card(eyebrow: str, title: str, punchline: str,
                               mesh_im_src, photo_im_src, cols,
                               progress: float, size=(1280, 1080)) -> Image.Image:
@@ -1333,9 +1395,10 @@ def main():
             used_tech.add("dct_card")
             entries.append(("tech", "iso12800", 10.5))
             entries.append(("tech", "dct", 10.5))
-        # Insert BOTH realistic (Fuji Fortia SP 50 sky) + extreme (Kodak Aerochrome) KAN proof slides before Film Picker!
+        # Insert 3-card KAN sequence before Film Picker: (1) How It Works, (2) Realistic Fortia Sky, (3) Extreme Aerochrome!
         if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
             used_tech.add("kan_card")
+            entries.append(("tech", "kan_how", 10.5))
             entries.append(("tech", "kan", 9.5))
             entries.append(("tech", "kan_extreme", 9.5))
         for ci, (m_ch, m_pill, cdur, eye, ctitle, csub) in enumerate(act_cards):
@@ -1455,6 +1518,8 @@ def main():
                     hd_im = render_iso12800_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
+                elif kind == "kan_how":
+                    hd_im = render_kan_how_card(prog, (1280, 1080))
                 elif kind == "kan":
                     hd_im = render_kan_architecture_card(prog, (1280, 1080))
                 elif kind == "kan_extreme":
