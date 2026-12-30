@@ -1040,7 +1040,6 @@ static int l_cam_reset_settings(lua_State *L) {
 
 static int l_cam_get_file_attr(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushinteger(L, 0); return 1; }
     ensure_sd_mounted(sd_fs);
@@ -1068,7 +1067,6 @@ static int l_cam_set_file_protect(lua_State *L) {
 
 static int l_cam_delete_file(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); lua_pushstring(L, "SD unavailable"); return 2; }
     ensure_sd_mounted(sd_fs);
@@ -1258,7 +1256,6 @@ static uint8_t g_bmp_row[320 * 3];
  * pulsing the real SD Activity LED. */
 static int l_cam_capture_bmp(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0);
@@ -1318,7 +1315,6 @@ static int l_cam_capture_bmp(lua_State *L) {
  * reads straight into Hardware Layer A (0x8FA7AC00) YCbCr420 and return (ok, file_size, hist16). */
 static int l_cam_load_bmp_layer_a(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0);
@@ -2191,7 +2187,6 @@ static int l_cam_prime_write_dcim_raw(lua_State *L) {
  * load pixel-perfectly with zero horizontal phase wrap! Returns (ok, raw_bytes, err). */
 static int l_cam_prime_load_raw(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "SD unavailable");
@@ -2336,7 +2331,6 @@ static int l_cam_prime_load_raw(lua_State *L) {
 
 static int l_cam_raw_exif(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushnil(L); return 1; }
     ensure_sd_mounted(sd_fs);
@@ -3135,7 +3129,6 @@ static int l_cam_save_layer_a_jpeg(lua_State *L) {
  * Returns (ok, file_size, hist16, exif_table, err). */
 static int l_cam_load_jpeg_layer_a(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushnil(L); lua_pushnil(L);
@@ -3189,7 +3182,6 @@ static int l_cam_load_jpeg_layer_a(lua_State *L) {
 /* Fast EXIF header reader (reads up to first 16 KB of a JPEG on SD). */
 static int l_cam_jpeg_exif(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushnil(L); return 1; }
     ensure_sd_mounted(sd_fs);
@@ -5573,7 +5565,6 @@ static int l_cam_lab_recover_raw_journal(lua_State *L) {
 
 static int l_cam_lab_save_raw_thumb(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) {
         lua_pushboolean(L, 0); lua_pushinteger(L, 0);
@@ -5632,7 +5623,6 @@ static int rk_hex_nibble(char c) {
 
 static int l_cam_ram_kernel_load(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
-    if (strlen(path) >= 48U) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); return 2; }
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); lua_pushinteger(L, 0); lua_pushinteger(L, 0); lua_pushstring(L, "SDFS unavailable"); return 4; }
     ensure_sd_mounted(sd_fs);
