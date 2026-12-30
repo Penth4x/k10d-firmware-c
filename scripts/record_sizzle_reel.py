@@ -1462,13 +1462,13 @@ def main():
         # Insert visual M42 Fast-Glass Metering Curve card RIGHT BEFORE the Rear-Dial F1.4..F4.0 HUD demo!
         if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
             used_tech.add("m42_card")
-            entries.append(("tech", "m42", 10.5))
+            entries.append(("tech", "m42", 14.0))
         # Insert 3-card KAN sequence before Film Picker: (1) How It Works, (2) Realistic Fortia Sky, (3) Extreme Aerochrome!
         if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
             used_tech.add("kan_card")
-            entries.append(("tech", "kan_how", 10.5))
-            entries.append(("tech", "kan", 9.5))
-            entries.append(("tech", "kan_extreme", 9.5))
+            entries.append(("tech", "kan_how", 16.0))
+            entries.append(("tech", "kan", 11.0))
+            entries.append(("tech", "kan_extreme", 11.0))
         for ci, (m_ch, m_pill, cdur, eye, ctitle, csub) in enumerate(act_cards):
             if ci not in used_cards and ch_flat == m_ch and (m_pill is None or m_pill in pill):
                 used_cards.add(ci)
@@ -1485,7 +1485,7 @@ def main():
                             "Writing 12-bit DNG + Velvia 50 EXIF JPEG to SD Card", "WRITING SD CARD"))
             entries.append(("shot", png_path, max(dur, 3.5), "NEW: Instant Review\n(Velvia 50 Applied)",
                             "3872x2592 full-frame hardware Velvia 50 + live histogram", bul, "3872x2592 VELVIA 50"))
-            entries.append(("tech", "jpeg_q98", 10.5))
+            entries.append(("tech", "jpeg_q98", 15.0))
             last_shot_png = png_path
             continue
         comparison_min_dur = {
@@ -1523,19 +1523,19 @@ def main():
             next_ch = " ".join(timeline[ti + 1][2].split()) if (ti + 1 < len(timeline)) else ""
             if next_ch != ch_flat:
                 used_tech.add("dct_card")
-                entries.append(("tech", "dct_how", 11.0))
-                entries.append(("tech", "dct", 10.5))
-                entries.append(("tech", "pedestal", 10.5))
-                entries.append(("tech", "pedestal_chart", 11.5))
-                entries.append(("tech", "iso12800", 10.5))
-                entries.append(("tech", "astro_cal", 11.0))
-                entries.append(("tech", "astro_kdc2", 11.0))
+                entries.append(("tech", "dct_how", 20.0))
+                entries.append(("tech", "dct", 12.0))
+                entries.append(("tech", "pedestal", 17.5))
+                entries.append(("tech", "pedestal_chart", 20.0))
+                entries.append(("tech", "iso12800", 12.0))
+                entries.append(("tech", "astro_cal", 18.5))
+                entries.append(("tech", "astro_kdc2", 16.5))
     # Browser WASM Film Lab (same C kernels -> custom presets -> .K10 SD export)
-    entries.append(("tech", "wasm_filmlab", 11.0))
+    entries.append(("tech", "wasm_filmlab", 18.5))
     # USB 2.0 Overhaul (live CDC-ACM + runtime Mass Storage + sync/tether)
-    entries.append(("tech", "usb", 11.0))
+    entries.append(("tech", "usb", 17.5))
     # Live Lua 5.4 Hot-Patching overview + real full-screen QEMU-FRN Home Screen theme-switch demo!
-    entries.append(("tech", "lua_hotpatch", 10.5))
+    entries.append(("tech", "lua_hotpatch", 19.5))
     hp_base = "/home/memorai/k10d-writeup/sizzle"
     hp_seq = [
         ("hotpatch_01_default.png", 2.0, "Live Lua Hot-Patch Demo",
@@ -1552,9 +1552,9 @@ def main():
         if os.path.exists(hp):
             entries.append(("shot", hp, hdur, hch, hsub, [], hpill))
     # Capabilities wrap-up + Bootloader Safety + Roadmap + Closing Card
-    entries.append(("tech", "hw", 10.5))
-    entries.append(("tech", "bootloader", 11.0))
-    entries.append(("tech", "roadmap", 11.0))
+    entries.append(("tech", "hw", 15.0))
+    entries.append(("tech", "bootloader", 17.5))
+    entries.append(("tech", "roadmap", 21.0))
     entries.append(("card", *closing_card))
 
     def ent_dur(e):
