@@ -502,12 +502,12 @@ def render_dct_nr_card(progress: float, size=(1280, 1080)) -> Image.Image:
     im8 = Image.open(f8_p).convert("RGB") if os.path.exists(f8_p) else None
 
     panels = [
-        ("STOCK / 1-PASS DCT", "Blocky 8x8 seams + rainbow shadow noise", (242, 86, 86),
+        ("PENTAX 1-PASS / STOCK", "Why Pentax left it off: blocky 8x8 seams", (242, 86, 86),
          (im6, (604, 703, 1040, 1138)), (im8, (775, 1093, 1059, 1374)),
-         "1-Pass 8x8 DCT — Visible Tile Blocks (7x)", "Stock K10D ISO 1600 Shadow (+2 EV, 7x)"),
+         "Pentax's Dormant 1-Pass DCT — Blocky 8x8 Grid (7x)", "Pentax Stock (DCT Off) — Rainbow Shadow Noise (7x)"),
         ("16x SHIFTED HARDWARE DCT", "Zero seams + clean shadows, sharp edges", (76, 228, 138),
          (im8, (2340, 276, 2625, 560)), (im8, (2340, 1093, 2625, 1374)),
-         "16x Shifted HW DCT — Smooth & Sharp (7x)", "16x Shifted HW DCT Shadow (+2 EV, 7x)"),
+         "PentH4X 16x Shifted HW DCT — Smooth & Sharp (7x)", "PentH4X 16x Shifted Shadow (+2 EV, 7x)"),
     ]
 
     pw, gap = 548, 32
@@ -1443,12 +1443,13 @@ def main():
         if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
             used_tech.add("m42_card")
             entries.append(("tech", "m42", 10.5))
-        # Insert 3-card High-ISO / Hardware DCT sequence before Extended ISO 50-12,800 Picker!
+        # Insert 3-card High-ISO / Hardware DCT sequence before Extended ISO 50-12,800 Picker:
+        # (1) How 8x8 DCT works -> (2) Pentax's blocky 1-pass vs 16x shifted -> (3) ISO 12,800 real proof!
         if ch_flat == "Unlocked Extended ISO 50 - 12,800" and "dct_card" not in used_tech:
             used_tech.add("dct_card")
             entries.append(("tech", "dct_how", 10.5))
-            entries.append(("tech", "iso12800", 10.5))
             entries.append(("tech", "dct", 10.5))
+            entries.append(("tech", "iso12800", 10.5))
         # Insert 3-card KAN sequence before Film Picker: (1) How It Works, (2) Realistic Fortia Sky, (3) Extreme Aerochrome!
         if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
             used_tech.add("kan_card")
