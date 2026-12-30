@@ -452,6 +452,11 @@ def render_usb_improvements_card(progress: float, size=(1280, 1080)) -> Image.Im
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_usb_improvements.png", progress, size)
 
 
+def render_film_stocks_grid_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """3x3 gallery of 9 distinct K10D hardware film stocks rendered from the same Daylily RAW."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_film_stocks_grid.png", progress, size)
+
+
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Billboard-clean 5-tile reveal: What Your Pentax K10D Can Do Now."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -1552,6 +1557,7 @@ def main():
     # ACT II: 58+ Hardware KAN Film Stocks, Live 10.2 MP Capture & q~98 4:2:2 JPEG
     entries.append(("card", *act2_card))
     entries.extend(ui_act2_picker)
+    entries.append(("tech", "film_grid", 16.0))
     entries.append(("tech", "kan_how", 16.0))
     entries.append(("tech", "kan", 11.0))
     entries.append(("tech", "kan_extreme", 11.0))
@@ -1680,6 +1686,8 @@ def main():
                     hd_im = render_wasm_filmlab_card(prog, (1280, 1080))
                 elif kind == "usb":
                     hd_im = render_usb_improvements_card(prog, (1280, 1080))
+                elif kind == "film_grid":
+                    hd_im = render_film_stocks_grid_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "jpeg_q98":
