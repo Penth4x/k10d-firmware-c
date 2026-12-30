@@ -791,9 +791,10 @@ int k10d_prime_imgp_c_run(uint8_t mode, uint8_t phase_d8,
     mmio_wr8(K10D_ICR_IMGP, 0x1fU);
 
     uint16_t sv_ien = mmio_rd16(0x40060030U);
+    mmio_wr16(0x40060030U, (uint16_t)(sv_ien & 0x0024U)); /* disable Engine C IRQ bit 3 while polling */
     mmio_wr16(0x40060032U, 0x0008U); /* clear Engine C W1C status bit */
-    mmio_wr16(0x40060030U, (uint16_t)((sv_ien & 0x002cU) | 0x0008U));
 
+    mmio_wr16(0x400600c0U, (uint16_t)mode); /* clear bit 14 before programming & ensure 0->1 start edge */
     mmio_wr16(0x400600c2U, (uint16_t)(w & 0x1ff8U));
     mmio_wr16(0x400600c4U, (uint16_t)(h & 0x0ffeU));
     mmio_wr16(0x400600c6U, (uint16_t)((s0_px ? s0_px : w) & 0x1ff0U));
@@ -808,11 +809,15 @@ int k10d_prime_imgp_c_run(uint8_t mode, uint8_t phase_d8,
         mmio_wr16(0x400600e2U + i * 2U, e2 ? e2[i] : 0x0000U);
     }
     mmio_wr16(0x400600eaU, clip_max ? (uint16_t)(clip_max & 0x0fffU) : 0x0fffU);
+    mmio_wr16(0x400600ecU, 0x0fffU);
+    mmio_wr16(0x400600f0U, 0x0000U);
+    mmio_wr16(0x400600f2U, 0x0000U);
 
     k10d_sdram_dma_barrier();
     mmio_wr16(0x400600c0U, (uint16_t)(0x4000U | (uint16_t)mode));
 
     int ok = wait_u16_mask(0x40060032U, 0x0008U, 1500U);
+    mmio_wr16(0x400600c0U, (uint16_t)mode); /* clear run bit 14 after completion (matches stock driver) */
     k10d_sdram_dma_barrier();
     if (count_out) *count_out = mmio_rd16(0x400600f4U);
     mmio_wr16(0x40060032U, 0x0008U);
@@ -2236,6 +2241,9 @@ int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
                                           uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                           uint8_t skip_init) {
     if (!raw_3936x2624 || !dst_ycbcr420_va || hdiv < 1U || hdiv > 8U || vdiv < 1U || vdiv > 8U) return 0;
+    /* Milbeaut M-4 B2Y multi-strip input uses fixed 1024-px strips; hdiv MUST evenly divide 1024
+     * (1, 2, 4, or 8) so every output strip is an exact 0x80-aligned integer width (1024/512/256/128)! */
+    if (hdiv != 1U && hdiv != 2U && hdiv != 4U && hdiv != 8U) return 0;
     uint32_t out_w = (uint32_t)in_w / (uint32_t)hdiv;
     uint32_t out_h = (uint32_t)in_h / (uint32_t)vdiv;
     if (out_w != 640U || out_h != 480U) return 0;
@@ -2268,8 +2276,7 @@ int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
     if (last_blk == 0U && in_strips > 0U) in_strips--;
 
     uint32_t out_strips = in_strips;
-    uint32_t strip_out = 0x400U;
-    while (out_strips > 0U && strip_out > 0x80U && out_w <= strip_out * out_strips) strip_out -= 0x80U;
+    uint32_t strip_out = 1024U / (uint32_t)hdiv;
     uint32_t last_out = out_w - strip_out * out_strips;
     if (last_out == 0U && out_strips > 0U) { out_strips--; last_out = strip_out; }
 
