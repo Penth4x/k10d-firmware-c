@@ -1106,27 +1106,27 @@ def main():
     hd_list = os.path.join(tmp, "hd_concat.txt")
     lcd_list = os.path.join(tmp, "lcd_concat.txt")
 
-    # Cohesive 4-Act narrative + rich technical explainer cards!
+    # Cohesive 4-Act narrative + rich visual comparison cards (generous hold times so viewers can absorb everything!)
     act_cards = [
-        ("Cold Boot Splash", None, 2.2,
+        ("Cold Boot Splash", None, 4.8,
          "PENTAX K10D (2006)  ·  PentH4X v1.90",
          "2006 Hardware, Reborn",
-         "Replacing Stock Green-Text UI with Open-Source LVGL 9 + Lua 5.4"),
-        ("7-Card Fn Quick Compass", "Fn BUTTON", 2.0,
-         "ACT II  ·  NEW VINTAGE-LENS & ISO ERGONOMICS",
+         "Modern Open-Source Firmware for a 2006 Pentax K10D"),
+        ("7-Card Fn Quick Compass", "Fn BUTTON", 4.8,
+         "ACT II  ·  VINTAGE GLASS, ISO & FILM",
          "7-Card Fn Compass & Pickers",
          "20.1 MP Desqueeze · M42 Glass · ISO 50-12,800 · 58+ KAN Film Stocks"),
-        ("On-Camera Film Lab", None, 2.0,
-         "ACT III  ·  NEW ON-CAMERA DARKROOM",
+        ("On-Camera Film Lab", None, 4.8,
+         "ACT III  ·  ON-CAMERA DARKROOM",
          "Hardware-Accelerated Film Lab",
          "10-Module Rack  ·  Live Split Compare  ·  1:1 Loupe  ·  Live Crop"),
     ]
-    # Rich custom visual architecture cards inserted at key story beats:
-    #   ("m42_card",  after Live M42 Aperture Dial -> before Instant Format Toggle)
-    #   ("kan_card",  right before 3-Column Film Stock Picker — explains 1D-LUT KANs!)
-    #   ("hw_card",   right before Closing Card — summarizes all 5 Milbeaut M-4 HW tricks!)
+    # Rich custom visual comparison cards inserted at key story beats:
+    #   ("m42_card",  right before Rear-Dial F1.4..F4.0 HUD demo — Stock vs PentH4X exposure curve)
+    #   ("kan_card",  right before 3-Column Film Stock Picker — 1D LUT vs Hardware KAN vs True 3D LUT)
+    #   ("hw_card",   right before Closing Card — 5-tile What Your K10D Can Do Now)
     closing_card = (
-        2.6,
+        5.5,
         "PENTAX K10D  ·  PentH4X v1.90",
         "2006 Silicon. 2026 Camera.",
         "100% Open-Source Custom Firmware  ·  Running Today on Real K10D Hardware",
@@ -1177,11 +1177,11 @@ def main():
         # Insert visual M42 Fast-Glass Metering Curve card RIGHT BEFORE the Rear-Dial F1.4..F4.0 HUD demo!
         if ch_flat == "Live M42 Aperture Dial" and "m42_card" not in used_tech:
             used_tech.add("m42_card")
-            entries.append(("tech", "m42", 10.0))
+            entries.append(("tech", "m42", 10.5))
         # Insert visual 1D LUT vs Hardware KAN vs True 3D LUT comparison right before the 3-Col Film Picker!
         if ch_flat == "3-Column Film Stock Picker" and "kan_card" not in used_tech:
             used_tech.add("kan_card")
-            entries.append(("tech", "kan", 12.0))
+            entries.append(("tech", "kan", 13.0))
         for ci, (m_ch, m_pill, cdur, eye, ctitle, csub) in enumerate(act_cards):
             if ci not in used_cards and ch_flat == m_ch and (m_pill is None or m_pill in pill):
                 used_cards.add(ci)
@@ -1196,29 +1196,29 @@ def main():
                             "In-camera hardware developing 12-bit RAW with Velvia 50", "APPLYING VELVIA 50"))
             entries.append(("cap_anim", last_shot_png, 2, 0.85, "Saving 10.2 MP\nRAW + Velvia JPEG",
                             "Writing 12-bit DNG + Velvia 50 EXIF JPEG to SD Card", "WRITING SD CARD"))
-            entries.append(("shot", png_path, max(dur, 3.2), "NEW: Instant Review\n(Velvia 50 Applied!)",
+            entries.append(("shot", png_path, max(dur, 3.5), "NEW: Instant Review\n(Velvia 50 Applied!)",
                             "3872x2592 full-frame hardware Velvia 50 + live histogram", bul, "3872x2592 VELVIA 50"))
             last_shot_png = png_path
             continue
         comparison_min_dur = {
-            "RAW -> SPLIT VIEW": 3.5,
-            "0.00 px SPLIT": 3.2,
-            "COLOR | CRUNCHY B&W": 3.5,
-            "TRI-X + GRAIN": 3.0,
-            "REAR DIAL  1:1 PIXELS": 3.5,
-            "D-PAD PAN (1:1)": 3.0,
-            "OK -> HAZE SPLIT": 2.6,
-            "OK -> COLOR BALANCE": 2.6,
-            "EXT ISO 12800 + HW NR": 2.8,
-            "2.00x Anamorphic": 2.4,
-            "MENU -> CROPPED VIEW": 3.2,
+            "RAW -> SPLIT VIEW": 4.0,
+            "0.00 px SPLIT": 3.5,
+            "COLOR | CRUNCHY B&W": 4.0,
+            "TRI-X + GRAIN": 3.5,
+            "REAR DIAL  1:1 PIXELS": 4.0,
+            "D-PAD PAN (1:1)": 3.5,
+            "OK -> HAZE SPLIT": 3.2,
+            "OK -> COLOR BALANCE": 3.2,
+            "EXT ISO 12800 + HW NR": 3.2,
+            "2.00x Anamorphic": 2.8,
+            "MENU -> CROPPED VIEW": 3.8,
         }
         shot_dur = max(dur, comparison_min_dur.get(pill, 0.0))
         disp_ch, disp_sub = new_copy.get(ch_flat, (ch, sub))
         entries.append(("shot", png_path, shot_dur, disp_ch, disp_sub, bul, pill))
         last_shot_png = png_path
     # Grand 5-Tile Capabilities wrap-up card right before Closing Card!
-    entries.append(("tech", "hw", 9.5))
+    entries.append(("tech", "hw", 10.5))
     entries.append(("card", *closing_card))
 
     def ent_dur(e):
@@ -1241,8 +1241,8 @@ def main():
     prev_was_card = False
     FADE_BG = Image.new("RGB", (1280, 1080), (10, 13, 19))
     FADE_BLACK = Image.new("RGB", (1280, 1080), (0, 0, 0))
-    FADE_OUT_STEPS = 11
-    FADE_IN_STEPS = 13
+    FADE_OUT_STEPS = 14
+    FADE_IN_STEPS = 16
     FADE_STEP_DUR = 1.0 / float(args.fps)
 
     def emit_fade(fh_out, im_from: Image.Image, im_to: Image.Image, steps: int):
