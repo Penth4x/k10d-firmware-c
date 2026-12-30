@@ -266,7 +266,17 @@ int k10d_k10f_apply_b2y_ex(int8_t ev_tenths) {
     mmio_wr16(0x40100c00U, 0x0800U);
     p += 18U;
 
-    /* 3. 12-Sector MCAS (0x40100560..6DF, stride 0x20, 9 u16 per sector) */
+    /* 3. 12-Sector MCAS (0x40100520..6DF, silicon Body #2 verified boundaries + sector matrices) */
+    if (flags & K10F_HDR_MCAS_EN) {
+        static const uint16_t k_thr[4] = { 0x0512U, 0x02edU, 0x0000U, 0x0000U };
+        static const uint32_t k_ids[4] = { 0x01222000U, 0x34555000U, 0x67888000U, 0x9abbb000U };
+        for (uint32_t q = 0U; q < 4U; q++) {
+            for (uint32_t b = 0U; b < 4U; b++) {
+                mmio_wr16(0x40100520U + (q * 4U + b) * 2U, k_thr[b]);
+            }
+            mmio_wr32(0x40100540U + q * 4U, k_ids[q]);
+        }
+    }
     for (uint32_t s = 0U; s < 12U; s++) {
         uint32_t base = 0x40100560U + s * 0x20U;
         if (flags & K10F_HDR_MCAS_EN) {
@@ -286,11 +296,22 @@ int k10d_k10f_apply_b2y_ex(int8_t ev_tenths) {
     for (uint32_t i = 0U; i < 4096U; i++) mmio_wr8(0x4010b000U + i, p[i]);
     p += 4096U;
 
-    /* 5. 4096B Shared Tone Curve (0x4010C000..CFFF) with hardware EV gain pre-composed! */
-    for (uint32_t i = 0U; i < 4096U; i++) {
-        uint32_t si = (i * exp_q8) >> 8;
-        if (si > 4095U) si = 4095U;
-        mmio_wr8(0x4010c000U + i, p[si]);
+    /* 5. Tone Curve(s): shared 0x4010C000 (broadcasts to D/E/F000) OR per-channel D000/E000/F000! */
+    if (flags & K10F_HDR_GMACTL_SHARED) {
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            uint32_t si = (i * exp_q8) >> 8;
+            if (si > 4095U) si = 4095U;
+            mmio_wr8(0x4010c000U + i, p[si]);
+        }
+    } else {
+        const uint8_t *rgb_lut = p + 4096U;
+        for (uint32_t i = 0U; i < 4096U; i++) {
+            uint32_t si = (i * exp_q8) >> 8;
+            if (si > 4095U) si = 4095U;
+            mmio_wr8(0x4010d000U + i, rgb_lut[si]);
+            mmio_wr8(0x4010e000U + i, rgb_lut[4096U + si]);
+            mmio_wr8(0x4010f000U + i, rgb_lut[8192U + si]);
+        }
     }
     p += 4096U;
 
@@ -1379,6 +1400,7 @@ int k10d_k10f_load_rom_preset(int idx) {
     memset(out, 0, 64U);
     out[0] = 'K'; out[1] = '1'; out[2] = '0'; out[3] = 'F';
     uint16_t hdr_flags = (uint16_t)(K10F_HDR_GMACTL_SHARED | K10F_HDR_HN_B000);
+    if (!st->is_bw) hdr_flags |= (uint16_t)K10F_HDR_MCAS_EN;
     wr_be16(out + 4U,  3U);
     wr_be16(out + 6U,  hdr_flags);
     wr_be16(out + 8U,  0x01b8U);
@@ -1401,12 +1423,22 @@ int k10d_k10f_load_rom_preset(int idx) {
     const int16_t *m2 = st->is_bw ? k_mono_m2 : k_bt601;
     for (uint32_t i = 0U; i < 9U; i++) { wr_be16(p, (uint16_t)((int)m1[i] & 0x0fff)); p += 2U; }
     for (uint32_t i = 0U; i < 9U; i++) { wr_be16(p, (uint16_t)((int)m2[i] & 0x01ff)); p += 2U; }
-    /* 12-sector identity MCAS (216 B) */
+    /* 12-sector MCAS (216 B): silicon row-normalized off-diagonals for color stocks, identity for B&W */
     for (uint32_t s = 0U; s < 12U; s++) {
-        for (uint32_t k = 0U; k < 9U; k++) {
-            uint16_t v = (k == 0U || k == 4U || k == 8U) ? 0x0400U : 0U;
-            wr_be16(p, v);
-            p += 2U;
+        if (!st->is_bw) {
+            const int16_t *o = &k_rom_kan_blobs[st->blob_idx].mcas_off6_q10[s * 6U];
+            int32_t m1 = o[0], m2 = o[1], m3 = o[2], m5 = o[3], m6 = o[4], m7 = o[5];
+            int32_t row9[9] = { 1024 - m1 - m2, m1, m2, m3, 1024 - m3 - m5, m5, m6, m7, 1024 - m6 - m7 };
+            for (uint32_t k = 0U; k < 9U; k++) {
+                wr_be16(p, (uint16_t)((uint32_t)row9[k] & 0x3ffcU));
+                p += 2U;
+            }
+        } else {
+            for (uint32_t k = 0U; k < 9U; k++) {
+                uint16_t v = (k == 0U || k == 4U || k == 8U) ? 0x0400U : 0U;
+                wr_be16(p, v);
+                p += 2U;
+            }
         }
     }
     /* 4096 B 0xB000 HN-LUT (0x80 = 1.0x unity) */

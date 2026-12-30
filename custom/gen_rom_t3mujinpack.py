@@ -12,7 +12,7 @@ packed into pure const .rodata (~54 KB total, 0 writable .data, 0 RAM bloat!).
 import json, math
 from pathlib import Path
 
-PRESETS_JSON = Path("/home/memorai/k10d-film-lab/web/presets_t3mujinpack.json")
+PRESETS_JSON = Path("/home/memorai/penth4x-k10d-film-lab/web/presets_t3mujinpack.json")
 OUT_INC      = Path("/home/memorai/k10d-worktrees/lvgl-lua-poc/custom/k10d_rom_t3mujinpack.inc")
 
 CAT_ORDER = {
@@ -159,7 +159,19 @@ def main():
                     max_acc = max(max_acc, abs(lo), abs(hi))
                     assert abs(lo) <= 504 and abs(hi) <= 504, (p["id"], ps, r, lo, hi)
                 flat_mats.extend(int(v) for v in ms)
-            color_blobs.append((nm, flat_luts, flat_mats))
+            mcas = p.get("mcas_q10")
+            flat_mcas_off6 = []
+            if mcas and len(mcas) == 12:
+                for s in range(12):
+                    r = mcas[s]
+                    # 6 off-diagonals [m1, m2, m3, m5, m6, m7], quantized to Q10 multiples of 4 (& 0x3ffc)
+                    for idx_o in (1, 2, 3, 5, 6, 7):
+                        v = max(-8188, min(8188, int(r[idx_o])))
+                        v = int(round(v / 4.0)) * 4
+                        flat_mcas_off6.append(v)
+            else:
+                flat_mcas_off6 = [0] * 72
+            color_blobs.append((nm, flat_luts, flat_mats, flat_mcas_off6))
 
         meta_rows.append((nm, tag, cat_id, is_bw, vivid, ee_lvl, idx, col))
 
@@ -187,6 +199,7 @@ def main():
     out.append("typedef struct {")
     out.append("    uint8_t luts_33[K10F_ROM_KAN_PASSES * 4 * 33]; /* 1,056 B */")
     out.append("    int16_t mats_q8[K10F_ROM_KAN_PASSES * 16];     /*   256 B */")
+    out.append("    int16_t mcas_off6_q10[12 * 6];                 /*   144 B (diag = 1024 - off1 - off2) */")
     out.append("} k10f_rom_kan_t;")
     out.append("")
     out.append("typedef struct {")
@@ -217,13 +230,16 @@ def main():
     out.append("};")
     out.append("")
     out.append("static const k10f_rom_kan_t k_rom_kan_blobs[39] = {")
-    for idx, (nm, fl, fm) in enumerate(color_blobs):
+    for idx, (nm, fl, fm, fmc) in enumerate(color_blobs):
         out.append(f"  {{ /* [{idx}] {nm} */")
         out.append("    {")
         out.append(fmt_u8_arr(fl, indent="      ", per_line=22))
         out.append("    },")
         out.append("    {")
         out.append(fmt_i16_arr(fm, indent="      ", per_line=16))
+        out.append("    },")
+        out.append("    {")
+        out.append(fmt_i16_arr(fmc, indent="      ", per_line=18))
         out.append("    }")
         out.append("  },")
     out.append("};")
@@ -235,7 +251,7 @@ def main():
     out.append("")
 
     OUT_INC.write_text("\n".join(out))
-    tot_ro = 4096 * 2 + 4096 * 2 + len(bw_blobs) * (129 + 18) + len(color_blobs) * (1056 + 256) + len(meta_rows) * 20
+    tot_ro = 4096 * 2 + 4096 * 2 + len(bw_blobs) * (129 + 18) + len(color_blobs) * (1056 + 256 + 144) + len(meta_rows) * 20
     print(f"Generated {OUT_INC} ({OUT_INC.stat().st_size:,} B source -> ~{tot_ro/1024:.1f} KB .rodata, 51 stocks, max_acc={max_acc})")
 
 
