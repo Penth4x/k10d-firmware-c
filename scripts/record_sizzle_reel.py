@@ -376,9 +376,9 @@ def render_kan_extreme_card(progress: float, size=(1280, 1080)) -> Image.Image:
 
 
 def render_dct_how_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Plain-English visual explainer: What 8x8 DCT denoising is + Pentax built it & left it off."""
+    """Plain-English visual explainer: What 8x8 DCT denoising is + why Pentax left it off (blocky 1-pass) & 16x shifting rescues it."""
     canvas = Image.new("RGB", size, (10, 13, 19))
-    d = _draw_card_chrome(canvas, "DORMANT 2006 HARDWARE · PENTAX BUILT IT & NEVER TURNED IT ON",
+    d = _draw_card_chrome(canvas, "DORMANT 2006 HARDWARE · LEFT OFF BY PENTAX, RESCUED BY 16x SHIFTING",
                           "What Is Hardware 8x8 DCT Denoising?", progress)
 
     # Top half: Clean 5-box plain-English pipeline
@@ -424,9 +424,9 @@ def render_dct_how_card(progress: float, size=(1280, 1080)) -> Image.Image:
         pw, ph = 1120, 386
         canvas.paste(pim.resize((pw, ph), Image.Resampling.LANCZOS), ((size[0] - pw) // 2, 472))
 
-    # Bottom punchline: Pentax wrote the driver & hardware and never turned it on!
+    # Bottom punchline: Fair to Pentax — 1-pass looked blocky, 16x shifting rescues it!
     d.rounded_rectangle([68, 896, 1212, 974], radius=12, fill=(20, 28, 42), outline=(76, 228, 138), width=2)
-    foot = "Pentax built this DCT engine + ROM driver into every K10D — and never turned it on. We did!"
+    foot = "Pentax left this 2006 DCT engine off because 1-pass looked blocky — 16x shifting rescues it!"
     bb_f = d.textbbox((0, 0), foot, font=F_DIAG_H2)
     d.text(((size[0] - (bb_f[2] - bb_f[0])) // 2, 922), foot, font=F_DIAG_H2, fill=(76, 228, 138))
     return canvas
