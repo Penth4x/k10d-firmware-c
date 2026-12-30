@@ -103,6 +103,7 @@ int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
                                          uint8_t skip_init);
 uint8_t *k10d_prime_get_mini_raw_buf(void);
 uint8_t *k10d_prime_get_ycbcr_scratch_buf(uint32_t *bytes_out);
+uint8_t *k10d_prime_get_kdc_cache_buf(uint32_t *bytes_out);
 int k10d_prime_stage_desqueeze_ycbcr(uint8_t desq_idx, uint16_t *h_out,
                                      const char **err_out);
 typedef int (*k10d_stream_write_fn)(const uint8_t *buf, uint32_t len, void *ctx);

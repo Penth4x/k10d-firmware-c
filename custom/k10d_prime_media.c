@@ -60,6 +60,7 @@ extern int      k10d_lab_rc_resize_dual(uint32_t in0, uint32_t out0, uint32_t in
 #define K10D_PLAY_MAX_BYTES  (16U * 1024U * 1024U - 65536U)       /* 15.94 MB playback decode cap */
 
 static uint32_t g_prime_arena_base = 0U;
+static uint32_t g_kdc_cache_base = 0U; /* Lazy 16 MB Pool 1 cache for HW IMGP Engine C KDC2 2D frame */
 volatile uint32_t g_k10d_sdram_dma_fence[16] __attribute__((aligned(64))); /* .bss in SDRAM */
 static uint16_t g_b2y_active_w;    /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 3872U */
 static uint16_t g_b2y_active_h;    /* .bss in SDRAM (never .data in NOR ROM!); 0 -> 2592U */
@@ -96,6 +97,30 @@ uint8_t *k10d_prime_get_ycbcr_scratch_buf(uint32_t *bytes_out) {
     g_cap_ycbcr_valid = 0U; /* Gear 2 4-plane Bayer scratch reuses CAP_Y/CB/CR */
     if (bytes_out) *bytes_out = (20U * 1024U * 1024U);
     return (uint8_t *)(uintptr_t)(g_prime_arena_base + K10D_PRIME_OFF_Y);
+}
+
+/* Lazy 16 MB 256B-aligned Pool 1 buffer holding the pre-packed 12-bit KDC2 2D subtractive
+ * frame for zero-CPU-loop (~25 ms) Milbeaut M-4 IMGP Engine C (0x400600C0 mode 0x00) subtraction. */
+uint8_t *k10d_prime_get_kdc_cache_buf(uint32_t *bytes_out) {
+    if (g_kdc_cache_base == 0U) {
+        if (!k10d_prime_ensure_buffers()) {
+            if (bytes_out) *bytes_out = 0U;
+            return NULL;
+        }
+        void *hp = get_system_heap();
+        if (!hp) {
+            if (bytes_out) *bytes_out = 0U;
+            return NULL;
+        }
+        uint32_t blk = mempool_get_block(hp, (void *)(uintptr_t)(16U * 1024U * 1024U + 256U), 0);
+        if (blk < 0x80100000U || blk > 0x8e800000U) {
+            if (bytes_out) *bytes_out = 0U;
+            return NULL;
+        }
+        g_kdc_cache_base = (blk + 255U) & ~255U;
+    }
+    if (bytes_out) *bytes_out = (16U * 1024U * 1024U);
+    return (uint8_t *)(uintptr_t)g_kdc_cache_base;
 }
 
 int k10d_prime_ensure_buffers(void) {
