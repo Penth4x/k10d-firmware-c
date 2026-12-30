@@ -3507,8 +3507,12 @@ static int l_cam_sync_companion(lua_State *L) {
         lua_pushboolean(L, 0);
         return 1;
     }
-    int rc = cpucom_cam_ctrl_disp06_settings(ctrl, (int)(uintptr_t)store);
-    lua_pushboolean(L, rc != 0);
+    /* Send BOTH cmd 0x05 (full 61B shooting/custom snapshot: 0x00, 0x60, 0x63, 0xb1..0xd7
+     * including Preview Method 0xCC!) AND cmd 0x06 (5B EV/bracketing block 0x68..0x6c) so
+     * live menu changes take effect immediately on Companion without requiring a reboot! */
+    int rc5 = k10d_shooting_sync_settings();
+    int rc6 = cpucom_cam_ctrl_disp06_settings(ctrl, (int)(uintptr_t)store);
+    lua_pushboolean(L, (rc5 != 0) || (rc6 != 0));
     return 1;
 }
 
