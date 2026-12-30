@@ -137,6 +137,13 @@ local function open_shot_photo(idx)
     return false
   elseif entry.kind == 'dng' or entry.kind == 'pef' then
     local ok, fsz, h, ex = cam.load_jpeg_layer_a(entry.path)
+    if not ok and pz.thm_path_for then
+      local tp = pz.thm_path_for(entry.path)
+      if tp and cam.get_file_attr(tp) ~= nil then
+        local tok, _, th = cam.load_jpeg_layer_a(tp)
+        if tok then ok = true; h = th end
+      end
+    end
     photo_path = entry.path
     photo_bytes = (fsz and fsz > 0) and fsz or (entry.size or 0)
     photo_kind = entry.kind
@@ -470,10 +477,23 @@ local function draw_play_palette()
 end
 
 -- ---- Side-by-Side 2-Up Hardware-Decoded Photo Comparison (Layer A Dual Thumbnails!) ----
+function pz.thm_path_for(raw_path)
+  if not raw_path then return nil end
+  local stem = string.match(raw_path, '([^\\/]+)%.[^%.\\/]+$')
+  if not stem or stem == '' then return nil end
+  return 'C:\\PENTH4X\\THM\\' .. string.upper(stem) .. '.JPG'
+end
+
 function pz.draw_thumb_any(e, x, y, w, h)
   if not e then return false end
   if e.kind ~= 'jpg' and e.kind ~= 'dng' and e.kind ~= 'pef' then return false end
   if cam.layer_a_draw_thumb(e.path, x, y, w, h) then return true end
+  if (e.kind == 'dng' or e.kind == 'pef') then
+    local tp = pz.thm_path_for(e.path)
+    if tp and cam.get_file_attr(tp) ~= nil and cam.layer_a_draw_thumb(tp, x, y, w, h) then
+      return true
+    end
+  end
   if (e.kind == 'dng' or e.kind == 'pef') and cam.layer_a_thumb_save and cam.layer_a_thumb_commit
       and cam.prime_load_raw and cam.lab_analyze_raw and cam.lab_preview_raw then
     local rok = (cam.raw_ring_has and cam.raw_ring_has(e.path) and cam.raw_ring_load(e.path)) or cam.prime_load_raw(e.path)
@@ -486,7 +506,12 @@ function pz.draw_thumb_any(e, x, y, w, h)
         clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
       })
       if pok then
-        return cam.layer_a_thumb_commit(x, y, w, h) and true or false
+        local cok = cam.layer_a_thumb_commit(x, y, w, h) and true or false
+        if cok and cam.lab_save_raw_thumb then
+          local tp = pz.thm_path_for(e.path)
+          if tp and cam.get_file_attr(tp) == nil then cam.lab_save_raw_thumb(tp) end
+        end
+        return cok
       end
       cam.layer_a_thumb_commit(0, 0, 0, 0) -- restore saved Layer A on fail
     end

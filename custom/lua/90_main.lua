@@ -188,6 +188,44 @@ function on_tick()
       if screen == 'info' or screen == 'preview' then on_draw() end
     end
   end
+
+  -- Idle Background RAW Thumbnail Cache: when camera is idle (>= 2.5 s) on Home/Playback/Gallery,
+  -- pre-render 1 uncached pure 12-bit RAW (newest first) via off-screen HW B2Y 4x4 + Dual-RESCON +
+  -- HW JPEG encode (~170 ms, ZERO Layer A flicker, immediately preemptible on any key/shutter!).
+  if idle_ticks >= 25 and (idle_ticks % 10) == 5
+     and (screen == 'info' or screen == 'photo' or screen == 'thumb_grid')
+     and cam.lab_save_raw_thumb and pz and pz.thm_path_for
+     and (not cam.usb_mode or cam.usb_mode() ~= 'msc') then
+    local bs = chrome.battery_status(false)
+    if (not bs) or bs.ok_write then
+      if #shot_lines == 0 then load_shot_log() end
+      local target = nil
+      for i = #shot_lines, 1, -1 do
+        local e = shot_lines[i]
+        if e and (e.kind == 'dng' or e.kind == 'pef') and (e.size or 0) > 1000000 and (e.size or 0) < 15600000 then
+          local tp = pz.thm_path_for(e.path)
+          if tp and cam.get_file_attr(tp) == nil then
+            target = { path = e.path, thm = tp }
+            break
+          end
+        end
+      end
+      if target then
+        if cam.ui_preempt_mode then cam.ui_preempt_mode(true) end
+        local rok = (cam.raw_ring_has and cam.raw_ring_has(target.path) and cam.raw_ring_load(target.path))
+          or (cam.prime_load_raw and cam.prime_load_raw(target.path))
+        local tok = false
+        if rok and not (cam.ui_aborted and cam.ui_aborted()) then
+          tok = cam.lab_save_raw_thumb(target.thm) and true or false
+        end
+        if cam.ui_preempt_mode then cam.ui_preempt_mode(false) end
+        if tok and screen == 'thumb_grid' then
+          pz.thumb_page = -1
+          on_draw()
+        end
+      end
+    end
+  end
   -- Live Companion telemetry poll on Home ('info') screen: updates real smart-lens aperture,
   -- shutter speed, EV comp, focal length, mode dial & AF lock immediately as Companion packets arrive!
   if screen == 'info' then

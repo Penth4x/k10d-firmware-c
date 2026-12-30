@@ -173,7 +173,14 @@ int  k10d_prime_imgp_c_run(uint8_t mode, uint8_t phase_d8,
                            uint16_t clip_max, uint16_t *count_out);
 
 /* Hardware B2Y downscaled preview (0x40100D00..0D20 + direct 4:2:0 0x40128202=2 / 0x40100E00=0x8101)
- * directly from full 3936x2624 12-bit packed RAW into 640x480 Layer A YCbCr 4:2:0 (zero CPU loop!). */
+ * directly from full 3936x2624 12-bit packed RAW into planar YCbCr 4:2:0 (zero CPU loop!). */
+int  k10d_prime_stage_b2y_downscaled_to_planes(const uint8_t *raw_3936x2624,
+                                               uint32_t roi_x, uint32_t roi_y,
+                                               uint16_t in_w, uint16_t in_h,
+                                               uint8_t hdiv, uint8_t vdiv,
+                                               uint32_t dst_y_va, uint32_t dst_cb_va, uint32_t dst_cr_va,
+                                               uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                               uint8_t skip_init);
 int  k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
                                            uint32_t roi_x, uint32_t roi_y,
                                            uint16_t in_w, uint16_t in_h,
@@ -187,6 +194,9 @@ int  k10d_prime_stage_b2y_downscaled_to_layer_a(const uint8_t *raw_3936x2624,
                                                 uint8_t hdiv, uint8_t vdiv,
                                                 uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                                 uint8_t skip_init);
+int  k10d_prime_hw_jpeg_encode_420_buf(uint32_t y_va, uint32_t cb_va, uint32_t cr_va,
+                                       uint16_t w, uint16_t h, uint8_t quality_idx,
+                                       uint32_t dst_va, uint32_t max_bytes, uint32_t *out_len);
 
 /* Run the full Milbeaut M-4 hardware capture pipeline (convenience wrapper over stages 1..4). */
 int k10d_prime_capture_jpeg(const k10d_capture_params_t *p,

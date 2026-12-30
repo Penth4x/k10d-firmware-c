@@ -214,6 +214,7 @@ int  k10d_lab_hw_raw_blend(const uint8_t *raw_a, const uint8_t *raw_b,
                            int16_t wa_q7, int16_t wb_q7, uint8_t *dst_raw12);
 int  k10d_lab_hw_hot_pixel_count(const uint8_t *raw12, uint16_t thr12, uint16_t *count_out);
 int  k10d_lab_hw_hot_pixel_scrub(const uint8_t *src_raw12, uint8_t *dst_raw12);
+int  k10d_lab_build_raw_thumb_jpeg(const uint8_t **jpg_out, uint32_t *len_out);
 
 /* Slice #71: Shared HW DMA & fast-copy primitives exposed to hotfixable SDRAM C kernels */
 void k10d_lab_fast_memcpy_u32(void *dst, const void *src, size_t n);

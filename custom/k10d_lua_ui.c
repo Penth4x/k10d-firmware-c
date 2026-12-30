@@ -5230,6 +5230,52 @@ static int l_cam_lab_hw_raw_blend(lua_State *L) {
     return 1;
 }
 
+static int l_cam_lab_save_raw_thumb(lua_State *L) {
+    const char *path = luaL_checkstring(L, 1);
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0);
+        return 2;
+    }
+    ensure_sd_mounted(sd_fs);
+    if (sd_is_write_protected(sd_fs)) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0);
+        return 2;
+    }
+    const uint8_t *jpg = NULL;
+    uint32_t jlen = 0U;
+    if (!k10d_lab_build_raw_thumb_jpeg(&jpg, &jlen) || !jpg || jlen < 512U) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0);
+        return 2;
+    }
+    char pdir[64];
+    size_t plen = strlen(path);
+    if (plen < sizeof(pdir)) {
+        memcpy(pdir, path, plen + 1U);
+        for (size_t i = 3U; i < plen; i++) {
+            if (pdir[i] == '\\' || pdir[i] == '/') {
+                char sv = pdir[i];
+                pdir[i] = '\0';
+                sdfs_locked_mkdir(sd_fs, (uint32_t)(uintptr_t)pdir);
+                pdir[i] = sv;
+            }
+        }
+        (void)sdfs_locked_remove(sd_fs, pdir);
+    }
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 0, &handle) == 0) {
+        lua_pushboolean(L, 0); lua_pushinteger(L, 0);
+        return 2;
+    }
+    set_sd_activity_led(1);
+    uint32_t ok = sdfs_locked_write(sd_fs, handle, (uint32_t)(uintptr_t)jpg, jlen);
+    k10d_sdfs_close(sd_fs, handle);
+    set_sd_activity_led(0);
+    lua_pushboolean(L, ok != 0U);
+    lua_pushinteger(L, ok ? (lua_Integer)jlen : 0);
+    return 2;
+}
+
 static int l_cam_dark_cal_info(lua_State *L) {
     push_dark_cal_info(L);
     return 1;
@@ -6723,6 +6769,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_hw_hot_pixel_scrub", l_cam_lab_hw_hot_pixel_scrub},
     {"lab_hw_dark_sub",   l_cam_lab_hw_dark_sub},
     {"lab_hw_raw_blend",  l_cam_lab_hw_raw_blend},
+    {"lab_save_raw_thumb", l_cam_lab_save_raw_thumb},
     {"shooting_status",   l_cam_shooting_status},
     {"shooting_set_field14", l_cam_shooting_set_field14},
     {"cap_diag",          l_cam_cap_diag},

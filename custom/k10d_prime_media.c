@@ -2233,20 +2233,20 @@ int k10d_prime_stage_b2y_mini_to_layer_a(const uint8_t *mini_raw_672x496,
 /* Direct Hardware B2Y Downscaler (0x40100D00..0D20) + Direct 4:2:0 Output (0x40128202=2, 0x40100E00=0x8101)
  * directly from the full 3936x2624 12-bit RAW buffer into 640x480 Layer A YCbCr 4:2:0!
  * Zero CPU mini-RAW loop and zero CPU 4:2:2->4:2:0 chroma fold! */
-int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
-                                          uint32_t roi_x, uint32_t roi_y,
-                                          uint16_t in_w, uint16_t in_h,
-                                          uint8_t hdiv, uint8_t vdiv,
-                                          uint32_t dst_ycbcr420_va,
-                                          uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
-                                          uint8_t skip_init) {
-    if (!raw_3936x2624 || !dst_ycbcr420_va || hdiv < 1U || hdiv > 8U || vdiv < 1U || vdiv > 8U) return 0;
-    /* Milbeaut M-4 B2Y multi-strip input uses fixed 1024-px strips; hdiv MUST evenly divide 1024
-     * (1, 2, 4, or 8) so every output strip is an exact 0x80-aligned integer width (1024/512/256/128)! */
+int k10d_prime_stage_b2y_downscaled_to_planes(const uint8_t *raw_3936x2624,
+                                              uint32_t roi_x, uint32_t roi_y,
+                                              uint16_t in_w, uint16_t in_h,
+                                              uint8_t hdiv, uint8_t vdiv,
+                                              uint32_t dst_y_va, uint32_t dst_cb_va, uint32_t dst_cr_va,
+                                              uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                              uint8_t skip_init) {
+    if (!raw_3936x2624 || !dst_y_va || !dst_cb_va || !dst_cr_va) return 0;
     if (hdiv != 1U && hdiv != 2U && hdiv != 4U && hdiv != 8U) return 0;
+    if (vdiv < 1U || vdiv > 8U) return 0;
     uint32_t out_w = (uint32_t)in_w / (uint32_t)hdiv;
     uint32_t out_h = (uint32_t)in_h / (uint32_t)vdiv;
-    if (out_w != 640U || out_h != 480U) return 0;
+    if (out_w < 64U || out_w > 1920U || (out_w & 31U) != 0U ||
+        out_h < 64U || out_h > 1280U || (out_h & 1U) != 0U) return 0;
     if (!k10d_prime_ensure_buffers()) return 0;
     if (!skip_init) k10d_prime_ensure_b2y_hw_inited();
 
@@ -2280,9 +2280,12 @@ int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
     uint32_t last_out = out_w - strip_out * out_strips;
     if (last_out == 0U && out_strips > 0U) { out_strips--; last_out = strip_out; }
 
+    mmio_wr16(0x40128200U, 0x0000U);
+    mmio_wr16(0x40128100U, 0x8020U); /* clean Sensor FE reset before programming */
+    mmio_wr16(0x40100000U, 0x0000U);
     mmio_wr16(0x40128002U, 0x0300U);
     mmio_wr16(0x40128004U, 0x0300U);
-    mmio_wr16(0x40128202U, 0x0002U); /* Direct hardware 4:2:0 output straight to Layer A! */
+    mmio_wr16(0x40128202U, 0x0002U); /* Direct hardware 4:2:0 output! */
     mmio_wr16(0x4012810cU, (uint16_t)(((in_strips & 7U) << 12) | ((last_blk & 0x3fU) << 6)));
     mmio_wr16(0x4012810eU, 0x0010U);
     mmio_wr16(0x40128110U, (uint16_t)(0x0010U + in_h));
@@ -2295,9 +2298,9 @@ int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
     mmio_wr32(0x40128104U, src_va & 0x3ffffff0U);
     mmio_wr16(0x40128108U, 0x0007U);
     mmio_wr16(0x4012810aU, (uint16_t)(raw_stride & 0x7ff0U));
-    mmio_wr32(0x40128204U, dst_ycbcr420_va & 0x3ffffff0U);
-    mmio_wr32(0x40128208U, (dst_ycbcr420_va + K10D_FB_CB_OFF) & 0x3ffffff0U);
-    mmio_wr32(0x4012820cU, (dst_ycbcr420_va + K10D_FB_CR_OFF) & 0x3ffffff0U);
+    mmio_wr32(0x40128204U, dst_y_va  & 0x3ffffff0U);
+    mmio_wr32(0x40128208U, dst_cb_va & 0x3ffffff0U);
+    mmio_wr32(0x4012820cU, dst_cr_va & 0x3ffffff0U);
     mmio_wr16(0x40128210U, (uint16_t)(out_w & 0x3fe0U));
     mmio_wr16(0x40100b00U, 0x8000U);
     mmio_wr16(0x40100e00U, 0x8101U); /* Hardware 4:2:0 vertical+horizontal chroma subsampling */
@@ -2324,7 +2327,7 @@ int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
     k10d_sdram_dma_barrier();
     mmio_wr16(0x40128004U, 0x0300U);
     mmio_wr16(0x40128200U, 0x0000U);
-    mmio_wr16(0x40128100U, 0x0020U);
+    mmio_wr16(0x40128100U, 0x8020U);
     mmio_wr16(0x40100000U, 0x0000U);
     /* Reset downscaler & 4:2:2 defaults so subsequent full-res B2Y passes are unaffected */
     mmio_wr16(0x40100d00U, 0x0011U);
@@ -2332,6 +2335,22 @@ int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
     mmio_wr16(0x40100e00U, 0x8122U);
     mmio_wr8(K10D_ICR_B2Y, sv_b2y);
     return ok ? 1 : 0;
+}
+
+int k10d_prime_stage_b2y_downscaled_to_fb(const uint8_t *raw_3936x2624,
+                                          uint32_t roi_x, uint32_t roi_y,
+                                          uint16_t in_w, uint16_t in_h,
+                                          uint8_t hdiv, uint8_t vdiv,
+                                          uint32_t dst_ycbcr420_va,
+                                          uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
+                                          uint8_t skip_init) {
+    if (!dst_ycbcr420_va) return 0;
+    return k10d_prime_stage_b2y_downscaled_to_planes(raw_3936x2624, roi_x, roi_y, in_w, in_h,
+                                                     hdiv, vdiv,
+                                                     dst_ycbcr420_va,
+                                                     dst_ycbcr420_va + K10D_FB_CB_OFF,
+                                                     dst_ycbcr420_va + K10D_FB_CR_OFF,
+                                                     wb_mode, wb_ba, wb_gm, skip_init);
 }
 
 int k10d_prime_stage_b2y_downscaled_to_layer_a(const uint8_t *raw_3936x2624,
@@ -3073,6 +3092,15 @@ static int prime_hw_jpeg_encode_planes(uint32_t y_va, uint32_t cb_va, uint32_t c
     if (used_q_out) *used_q_out = try_q;
     if (raw_len_out) *raw_len_out = raw_sz;
     return 1;
+}
+
+int k10d_prime_hw_jpeg_encode_420_buf(uint32_t y_va, uint32_t cb_va, uint32_t cr_va,
+                                      uint16_t w, uint16_t h, uint8_t quality_idx,
+                                      uint32_t dst_va, uint32_t max_bytes, uint32_t *out_len) {
+    if (!y_va || !cb_va || !cr_va || !dst_va || !out_len || max_bytes < 4096U) return 0;
+    return prime_hw_jpeg_encode_planes(y_va, cb_va, cr_va, w, (uint16_t)(w >> 1),
+                                       w, h, 1, dst_va, max_bytes, quality_idx, 0U, 0,
+                                       NULL, out_len, NULL);
 }
 
 int k10d_prime_stage_jpeg_encode(uint16_t out_w, uint16_t out_h, uint8_t quality_idx,
