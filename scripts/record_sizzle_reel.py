@@ -447,6 +447,11 @@ def render_wasm_filmlab_card(progress: float, size=(1280, 1080)) -> Image.Image:
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_wasm_filmlab.png", progress, size)
 
 
+def render_usb_improvements_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """USB 2.0 Overhaul: live CDC-ACM serial console, runtime Mass Storage switch, sync & tethering."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_usb_improvements.png", progress, size)
+
+
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Billboard-clean 5-tile reveal: What Your Pentax K10D Can Do Now."""
     canvas = Image.new("RGB", size, (10, 13, 19))
@@ -1527,6 +1532,8 @@ def main():
                 entries.append(("tech", "astro_kdc2", 11.0))
     # Browser WASM Film Lab (same C kernels -> custom presets -> .K10 SD export)
     entries.append(("tech", "wasm_filmlab", 11.0))
+    # USB 2.0 Overhaul (live CDC-ACM + runtime Mass Storage + sync/tether)
+    entries.append(("tech", "usb", 11.0))
     # Live Lua 5.4 Hot-Patching overview + real full-screen QEMU-FRN Home Screen theme-switch demo!
     entries.append(("tech", "lua_hotpatch", 10.5))
     hp_base = "/home/memorai/k10d-writeup/sizzle"
@@ -1631,6 +1638,8 @@ def main():
                     hd_im = render_bootloader_safety_card(prog, (1280, 1080))
                 elif kind == "wasm_filmlab":
                     hd_im = render_wasm_filmlab_card(prog, (1280, 1080))
+                elif kind == "usb":
+                    hd_im = render_usb_improvements_card(prog, (1280, 1080))
                 elif kind == "dct":
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "jpeg_q98":
