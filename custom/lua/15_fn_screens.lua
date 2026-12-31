@@ -148,7 +148,7 @@ function fn_items._crop_upd(u, cur)
     ui.set_rect(u.tag1, bx + (BW - 24) // 2, by + 22, 40, 18)
     ui.set_color(u.tag1, T.muted)
     ui.set_text(u.tag1, '3:2')
-    ui.set_rect(u.tag2, bx + (BW - 64) // 2, by + 44, 72, 18)
+    ui.set_rect(u.tag2, bx + (BW - 84) // 2, by + 44, 88, 18)
     ui.set_color(u.tag2, T.pro)
     ui.set_text(u.tag2, 'STRETCH')
   else

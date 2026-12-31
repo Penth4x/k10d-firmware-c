@@ -1387,10 +1387,12 @@ def main():
                 timeline.append((p, dur, chapter, subtitle, [], key_pill))
                 return p
 
-            # 2A) Live SAFOX VIII Phase-Detection Scope (Fn -> D+R)
+            # 2A) Live SAFOX VIII Phase-Detection Scope (open Fn compass -> highlight D+R Phase AF -> OK!)
             run_lua2("on_input({fn=true})", wait_s=0.08)
-            run_lua2("on_input({down=true, right=true})", wait_s=0.12)
-            shot2(0.75, "SAFOX VIII\nPhase Scope", "Live Optical A/B Line Sensors (Fn -> D+R)", "Fn + D+R  (Phase AF)")
+            shot2(0.75, "SAFOX VIII\nPhase Scope", "Press Fn -> Open 8-Card Quick Compass", "Fn BUTTON", wait_s=0.02)
+            run_lua2("on_input({down=true}); on_input({right=true})", wait_s=0.08)
+            shot2(0.95, "SAFOX VIII\nPhase Scope", "Select D+R Corner: Phase AF Scope", "D+R  Phase AF", wait_s=0.02)
+            run_lua2("on_input({ok=true})", wait_s=0.12)
 
             # Pulse half-press AF in stages so viewers watch real defocused A/B waves converge into green IN FOCUS!
             def pulse_af_and_sample(hold_s):
@@ -1655,9 +1657,6 @@ def main():
             last_shot_png = png_path
             continue
         if ch_flat in ("Playback & Photo Review", "Playback Action Palette"):
-            last_shot_png = png_path
-            continue
-        if ch_flat == "SAFOX VIII Phase Scope" and "Fn + D+R" in pill:
             last_shot_png = png_path
             continue
 
