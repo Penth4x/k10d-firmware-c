@@ -261,7 +261,7 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
         cy += card_h + 25
 
     d.rounded_rectangle([68, 896, 1212, 976], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
-    foot = "Fixes K10D focusing-screen metering on fast M42 & K-mount glass — auto AF lens cal coming next."
+    foot = "Fixes K10D focusing-screen metering on fast M42 & K-mount glass — auto AF cal next."
     bb = d.textbbox((0, 0), foot, font=F_DIAG_H2)
     d.text(((size[0] - (bb[2] - bb[0])) // 2, 922), foot, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
