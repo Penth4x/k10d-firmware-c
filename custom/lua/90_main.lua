@@ -63,6 +63,7 @@ function on_draw()
   elseif screen == 'iso_pick' then draw_iso_pick()
   elseif screen == 'flash_pick' then draw_flash_pick()
   elseif screen == 'crop_pick' then fn_items.draw_crop_pick()
+  elseif screen == 'phase_scope' then fn_items.draw_phase_scope()
   elseif screen == 'af_points' then draw_af_points()
   elseif screen == 'image_tone' then draw_image_tone()
   elseif screen == 'aeb_cfg' then draw_aeb_cfg()
@@ -203,9 +204,18 @@ function on_tick()
 
   if not cam.lcd_is_on() then return end
 
-  -- Live refresh for read-only Switch Test screen so levers/doors/lens pins update immediately
+  -- Live refresh for read-only Switch Test & SAFOX VIII Phase Scope screens
   if screen == 'switch_test' then
     hw_tools.draw_switch_test()
+    return
+  end
+  if screen == 'phase_scope' then
+    if (fn_items.ps_holdoff or 0) > 0 then
+      fn_items.ps_holdoff = fn_items.ps_holdoff - 1
+      return
+    end
+    fn_items.ps_tick = ((fn_items.ps_tick or 0) + 1) % 4
+    if fn_items.ps_tick == 0 then fn_items.draw_phase_scope() end
     return
   end
 
@@ -441,7 +451,8 @@ function on_input(ev)
     if ev.shutter_half
        and screen ~= 'setup_wiz' and screen ~= 'boot_unlock'
        and screen ~= 'format_sd' and screen ~= 'reset_cfg'
-       and screen ~= 'delete_photo' and screen ~= 'raw_dev' and screen ~= 'batch_dev' then
+       and screen ~= 'delete_photo' and screen ~= 'raw_dev' and screen ~= 'batch_dev'
+       and screen ~= 'phase_scope' then
       pz.ir_ttl = 0
       screen = 'info'
       on_draw()
@@ -992,6 +1003,39 @@ function on_input(ev)
     if ev.up   then step_item(fn_items.down, -1); on_draw(); return end
     if ev.right then flash_ev = math.min(2, flash_ev + 1); on_draw(); return end
     if ev.left  then flash_ev = math.max(-4, flash_ev - 1); on_draw(); return end
+    return
+  end
+  if screen == 'phase_scope' then
+    if ev.menu or ev.fn or ev.info then screen = 'fn'; built_screen = nil; on_draw(); return end
+    if ev.up or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0) then
+      fn_items.ps_pair = (((fn_items.ps_pair or 1) - 2) % 7) + 1
+      fn_items.draw_phase_scope(); return
+    end
+    if ev.down or (ev.front_dial and ev.front_dial > 0) or (ev.rear_dial and ev.rear_dial > 0) then
+      fn_items.ps_pair = ((fn_items.ps_pair or 1) % 7) + 1
+      fn_items.draw_phase_scope(); return
+    end
+    if ev.left then
+      fn_items.ps_pair = (((fn_items.ps_pair or 1) - 2) % 7) + 1
+      fn_items.draw_phase_scope(); return
+    end
+    if ev.right then
+      fn_items.ps_pair = ((fn_items.ps_pair or 1) % 7) + 1
+      fn_items.draw_phase_scope(); return
+    end
+    if ev.green then
+      fn_items.ps_pair = 1
+      fn_items.draw_phase_scope(); return
+    end
+    if ev.shutter_half or ev.af then
+      -- Give the companion ~250ms to finish its initial SAFOX integration + motor drive before polling 0x60.
+      fn_items.ps_holdoff = 5
+      return
+    end
+    if ev.ok then
+      fn_items.ps_holdoff = 0
+      fn_items.draw_phase_scope(); return
+    end
     return
   end
   if screen == 'crop_pick' then
@@ -1835,10 +1879,14 @@ function on_input(ev)
     if ev.down and ev.left then
       fn_sel = 'dl'; screen = 'crop_pick'; built_screen = nil; on_draw(); return
     end
-    -- 2-step D-pad chain also works effortlessly (UP->L=Lens, UP->R=Film, DOWN->L=Crop/Desq):
+    if ev.down and ev.right then
+      fn_sel = 'dr'; screen = 'phase_scope'; built_screen = nil; on_draw(); return
+    end
+    -- 2-step D-pad chain also works effortlessly (UP->L=Lens, UP->R=Film, DOWN->L=Crop/Desq, DOWN->R=Phase AF):
     if ev.up then
       if fn_sel == 'up' then screen = 'drive_pick'; built_screen = nil
       elseif fn_sel == 'dl' then fn_sel = 'left'
+      elseif fn_sel == 'dr' then fn_sel = 'right'
       else fn_sel = 'up' end
       on_draw(); return
     end
@@ -1855,6 +1903,7 @@ function on_input(ev)
       elseif fn_sel == 'ul' then
         m42_cfg.row = m42_idx; m42_cfg.ret_scr = 'fn'; screen = 'm42'; built_screen = nil
       elseif fn_sel == 'down' then fn_sel = 'dl'
+      elseif fn_sel == 'dr' then fn_sel = 'down'
       elseif fn_sel == 'dl' then
         screen = 'crop_pick'; built_screen = nil
       else fn_sel = 'left' end
@@ -1865,6 +1914,9 @@ function on_input(ev)
       elseif fn_sel == 'ul' then fn_sel = 'up'
       elseif fn_sel == 'ur' then
         recipes.open_picker('fn', recipe_idx)
+      elseif fn_sel == 'down' then fn_sel = 'dr'
+      elseif fn_sel == 'dr' then
+        screen = 'phase_scope'; built_screen = nil
       elseif fn_sel == 'dl' then fn_sel = 'down'
       else fn_sel = 'right' end
       on_draw(); return
@@ -1876,6 +1928,8 @@ function on_input(ev)
         recipes.open_picker('fn', recipe_idx); on_draw(); return
       elseif fn_sel == 'dl' then
         screen = 'crop_pick'; built_screen = nil; on_draw(); return
+      elseif fn_sel == 'dr' then
+        screen = 'phase_scope'; built_screen = nil; on_draw(); return
       end
       local sub = fn_items[fn_sel].sub
       if sub then screen = sub; on_draw(); return end

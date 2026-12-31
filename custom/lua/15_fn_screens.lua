@@ -12,6 +12,7 @@ local fn_items = {
   ul    = { title = 'Lens Picker',   sub = 'm42' },
   ur    = { title = 'Film Stocks',   sub = 'lut' },
   dl    = { title = 'Crop / Desq',   sub = 'crop_pick' },
+  dr    = { title = 'Phase Scope',   sub = 'phase_scope' },
   ext   = {},
 }
 local fn_sel = 'right'
@@ -32,6 +33,8 @@ local function fn_item_display(key)
     return (fn_items.ext.film_label and fn_items.ext.film_label()) or 'Natural'
   elseif key == 'dl' then
     return (fn_items.ext.crop_label and fn_items.ext.crop_label()) or '3:2 Full'
+  elseif key == 'dr' then
+    return 'SAFOX VIII'
   end
   local it = fn_items[key]
   local idx = get_item_idx(it)
@@ -62,8 +65,9 @@ local function draw_fn()
     { key = 'right', x = 326, y = 190, w = 302, h = 104, tag = 'RIGHT' },
     { key = 'dl',    x = 12,  y = 306, w = 198, h = 104, tag = 'D+L', short = true, col = T.value, lbl = 'Crop/Desq' },
     { key = 'down',  x = 221, y = 306, w = 198, h = 104, tag = 'DOWN', short = true,               lbl = 'Flash' },
+    { key = 'dr',    x = 430, y = 306, w = 198, h = 104, tag = 'D+R', short = true, col = T.ok,    lbl = 'Phase AF' },
   }
-  if built_screen == 'fn' and fn_cards_ui and fn_cards_ui.dl then
+  if built_screen == 'fn' and fn_cards_ui and fn_cards_ui.dr then
     for _, b in ipairs(layout) do
       local uiw = fn_cards_ui[b.key]
       local sel = (fn_sel == b.key)
@@ -101,7 +105,7 @@ local function draw_fn()
     local vl = ui.label(vtxt, b.x + 12, vy, sel and T.sel_fg or T.value, vsz)
     fn_cards_ui[b.key] = { box = bx, tlbl = tl, vlbl = vl, sel = sel, vtxt = vtxt }
   end
-  chrome.footer('4-Way | U+L:Lens | U+R:Film | D+L:Crop | Dial:Step | OK:Open')
+  chrome.footer('4-Way | U+L:Lens | U+R:Film | D+L:Crop | D+R:Phase AF | OK:Open')
   built_screen = 'fn'
   ui.render()
 end
@@ -458,5 +462,168 @@ local function draw_flash_pick()
   chrome.footer('U/D: Flash Mode   |   L/R: Flash EV   |   OK: Apply   |   MENU: ' .. tr('back'))
   fn_items.fl_ui = { badge_lbl = blbl, badge_txt = fev_str, rows = urows, fev_lbl = flbl, fev_txt = fev_line }
   built_screen = 'flash_pick'
+  ui.render()
+end
+
+-- ---- Live SAFOX VIII Optical Phase-Detection Scope (Fn -> D+R) ----
+-- Reads live A/B line-sensor waveforms directly from Companion RAM (0x3d000) via cam.safox_read()
+-- and plots dual cyan/amber optical curves + split-prism phase alignment gauge in-place (zero flicker).
+fn_items.ps_pair = 1
+fn_items.ps_ui = nil
+
+local function ps_fmt_lag(lag_x100)
+  local sgn = (lag_x100 > 0) and '+' or ((lag_x100 < 0) and '-' or ' ')
+  local a = math.abs(lag_x100)
+  return string.format('%s%d.%02d px', sgn, a // 100, a % 100)
+end
+
+function fn_items.draw_phase_scope()
+  local d = (cam.safox_read and cam.safox_read(fn_items.ps_pair or 1)) or nil
+  -- If the companion deferred cmd 0x60 mid-AF-burst, keep the last frame visible instead of flickering.
+  if built_screen == 'phase_scope' and fn_items.ps_ui and d and not d.ok then return end
+  local af = (cam.af_info and cam.af_info()) or {}
+  local pair_txt = (d and d.name) and string.format('%s (%dpx)', d.name, d.n or 0) or 'P0 Center-H'
+
+  -- Plot geometry: 48 columns x 12 px = 576 px wide (x=32..608), y=92..252 (160 px tall)
+  local PX0, PY_TOP, PY_H, COL_W = 32, 92, 156, 12
+  local PY_BOT = PY_TOP + PY_H
+
+  local verdict_txt, verdict_col, bar_col
+  local lag_x100 = (d and d.lag_x100) or 0
+  local r_pct    = (d and d.r_pct) or 0
+  local contrast = (d and d.contrast) or 0
+  local has_sig  = d and d.ok and (not d.low_light) and contrast >= 20 and r_pct >= 45
+  local locked   = has_sig and r_pct >= 70 and math.abs(lag_x100) <= 25
+  if not (d and d.ok) then
+    verdict_txt = 'COMPANION READ UNAVAILABLE'
+    verdict_col = T.err; bar_col = T.muted
+  elseif d.low_light then
+    verdict_txt = 'LOW LIGHT / LENS CAP ON  (hold half-press)'
+    verdict_col = T.warn; bar_col = T.warn
+  elseif contrast < 20 then
+    verdict_txt = 'NO CONTRAST - AIM AT EDGE & HOLD HALF-PRESS'
+    verdict_col = T.muted; bar_col = T.muted
+  elseif r_pct < 45 then
+    verdict_txt = string.format('NO EDGE / LOW CORRELATION   r=%d%%', r_pct)
+    verdict_col = T.muted; bar_col = T.muted
+  elseif locked then
+    verdict_txt = 'IN FOCUS   ' .. ps_fmt_lag(lag_x100) .. string.format('   r=%d%%', r_pct)
+    verdict_col = T.ok; bar_col = T.ok
+  elseif lag_x100 < 0 then
+    verdict_txt = '<< FRONT FOCUS   ' .. ps_fmt_lag(lag_x100) .. string.format('   r=%d%%', r_pct)
+    verdict_col = 0x38D9F5; bar_col = 0x38D9F5
+  else
+    verdict_txt = 'BACK FOCUS >>   ' .. ps_fmt_lag(lag_x100) .. string.format('   r=%d%%', r_pct)
+    verdict_col = 0xFFB020; bar_col = 0xFFB020
+  end
+
+  local pint = af.pint_um or 0
+  local stat_hex = string.format('%08X', (d and d.status) or 0)
+  local meta_txt = string.format('PINT: %+d um  |  CONTRAST: %d (%d..%d)  |  DARK: %d  |  ST: %s',
+    pint, contrast, (d and d.min_v) or 0, (d and d.max_v) or 0, (d and d.dark_avg) or 0, stat_hex)
+
+  -- Compute split-prism indicator X positions (center = 320, +/- 220 px max at +/- 5.0 px lag)
+  local shift_px = 0
+  if has_sig then
+    shift_px = (lag_x100 * 44) // 100
+    if shift_px > 210 then shift_px = 210 elseif shift_px < -210 then shift_px = -210 end
+  end
+  local ax_cur = 320 + shift_px - 10
+  local bx_cur = 320 - shift_px - 10
+
+  if built_screen ~= 'phase_scope' or not fn_items.ps_ui then
+    chrome.begin()
+    local blbl = chrome.header('SAFOX VIII PHASE SCOPE', pair_txt, T.setup, T.ok, 210)
+    chrome.body(T.setup)
+
+    -- Dual-trace optical oscilloscope panel
+    ui.box(24, 68, 592, 196, 0x0B0F14, T.border_hi, 6, 1)
+    -- Subtle reference grid lines (25%, 50%, 75% horizontal + center vertical)
+    ui.box(32, PY_TOP + 39,  576, 1, 0x1B2430, 0x1B2430, 0, 0)
+    ui.box(32, PY_TOP + 78,  576, 1, 0x243040, 0x243040, 0, 0)
+    ui.box(32, PY_TOP + 117, 576, 1, 0x1B2430, 0x1B2430, 0, 0)
+    ui.box(320, PY_TOP,      1, PY_H, 0x243040, 0x243040, 0, 0)
+    -- Legend inside plot header
+    ui.box(36, 76, 12, 8, 0x38D9F5, 0x38D9F5, 2, 0)
+    ui.label('A-SENSOR', 54, 73, 0x38D9F5, 14)
+    ui.box(156, 76, 12, 8, 0xFFB020, 0xFFB020, 2, 0)
+    ui.label('B-SENSOR', 174, 73, 0xFFB020, 14)
+    ui.label('0..676 ADU (auto-scaled)', 400, 73, T.muted, 14)
+
+    -- 48 reusable A-trace (cyan) + 48 reusable B-trace (amber) continuous curve segments
+    local bars_a, bars_b = {}, {}
+    for i = 1, 48 do
+      local x = PX0 + (i - 1) * COL_W
+      bars_a[i] = ui.box(x, PY_BOT - 4, COL_W - 1, 4, 0x38D9F5, 0x38D9F5, 1, 0)
+      bars_b[i] = ui.box(x, PY_BOT - 4, COL_W - 1, 4, 0xFFB020, 0xFFB020, 1, 0)
+    end
+
+    -- Split-prism alignment gauge
+    ui.box(24, 272, 592, 74, T.card, T.border_hi, 6, 1)
+    ui.label('<< FRONT', 36, 280, 0x38D9F5, 14)
+    ui.label('ALIGN TO CENTER', 256, 280, T.muted, 14)
+    ui.label('BACK >>', 542, 280, 0xFFB020, 14)
+    -- Track + center green lock zone
+    ui.box(40, 312, 560, 14, 0x161B22, T.border, 4, 1)
+    ui.box(306, 304, 28, 30, 0x143320, T.ok, 4, 2)
+    local cur_a = ui.box(310, 306, 20, 12, 0x38D9F5, 0x38D9F5, 3, 0)
+    local cur_b = ui.box(310, 320, 20, 12, 0xFFB020, 0xFFB020, 3, 0)
+
+    -- Live focus verdict + telemetry card
+    local vcard = ui.box(24, 354, 592, 62, T.card, bar_col, 6, 2)
+    local vlbl  = ui.label(verdict_txt, 38, 362, verdict_col, 18)
+    local mlbl  = ui.label(meta_txt, 38, 390, T.muted, 14)
+
+    chrome.footer('Hold Half-Press/AF: Live | U/D or Dial: Pair | OK: Poll | MENU: Back')
+    fn_items.ps_ui = {
+      blbl = blbl, btxt = pair_txt,
+      bars_a = bars_a, bars_b = bars_b,
+      cur_a = cur_a, cur_b = cur_b,
+      vcard = vcard, vcol = bar_col,
+      vlbl = vlbl, vtxt = verdict_txt, vfg = verdict_col,
+      mlbl = mlbl, mtxt = meta_txt,
+      last_locked = false,
+    }
+    built_screen = 'phase_scope'
+  end
+
+  local u = fn_items.ps_ui
+  if u.btxt ~= pair_txt then ui.set_text(u.blbl, pair_txt); u.btxt = pair_txt end
+  if u.vtxt ~= verdict_txt then ui.set_text(u.vlbl, verdict_txt); u.vtxt = verdict_txt end
+  if u.vfg  ~= verdict_col then ui.set_color(u.vlbl, verdict_col); u.vfg = verdict_col end
+  if u.vcol ~= bar_col then ui.set_box(u.vcard, T.card, bar_col, 2); u.vcol = bar_col end
+  if u.mtxt ~= meta_txt then ui.set_text(u.mlbl, meta_txt); u.mtxt = meta_txt end
+
+  -- Update split-prism alignment markers
+  if ui.set_rect then
+    ui.set_rect(u.cur_a, ax_cur, 306, 20, 12)
+    ui.set_rect(u.cur_b, bx_cur, 320, 20, 12)
+  end
+  if u.last_locked ~= locked then
+    local ca = locked and T.ok or 0x38D9F5
+    local cb = locked and T.ok or 0xFFB020
+    ui.set_box(u.cur_a, ca, ca, 0)
+    ui.set_box(u.cur_b, cb, cb, 0)
+    u.last_locked = locked
+  end
+
+  -- Update 48-segment continuous cyan (A) & amber (B) waveforms in-place
+  local ta = (d and d.a) or nil
+  local tb = (d and d.b) or nil
+  if ui.set_rect and ta and tb then
+    local prev_ya, prev_yb = nil, nil
+    for i = 1, 48 do
+      local x = PX0 + (i - 1) * COL_W
+      local ya = PY_BOT - 5 - ((ta[i] or 0) * (PY_H - 6)) // 100
+      local yb = PY_BOT - 5 - ((tb[i] or 0) * (PY_H - 6)) // 100
+      local y0a = (prev_ya and math.min(prev_ya, ya) or ya) - 1
+      local h_a = (prev_ya and math.abs(ya - prev_ya) or 0) + 6
+      local y0b = prev_yb and math.min(prev_yb, yb) or yb
+      local h_b = (prev_yb and math.abs(yb - prev_yb) or 0) + 3
+      ui.set_rect(u.bars_a[i], x,     y0a, COL_W - 1, h_a)
+      ui.set_rect(u.bars_b[i], x + 2, y0b, COL_W - 5, h_b)
+      prev_ya, prev_yb = ya, yb
+    end
+  end
   ui.render()
 end

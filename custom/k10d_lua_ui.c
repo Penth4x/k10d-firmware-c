@@ -74,6 +74,16 @@ extern int           fatfs_format_drive(void *drive_name, char *label_out); /* r
 /* CpucomChannelMgr + CpucomStatusChannel + CpucomButtonStatus/BodyStatus/SrStatus/AeInfo/AfInfo (cleaned) */
 extern uint32_t      cpucom_channel_mgr_get_instance(void);
 extern int           cpucom_svc_read_companion_chunk(void *svc_ch, void *reply_ctx, void *req_ptr);
+extern bool          async_listener_slot_attach(void *slot, void *reply_ctx);
+extern void          async_listener_slot_dispatch_and_release(void *slot, uint32_t event_id, int ok);
+extern void          cpucom_msg_set_cmd(void *tx_msg, uint32_t cmd);
+extern void          cpucom_msg_set_data_len(void *tx_msg, uint32_t len);
+extern void          cpucom_msg_set_data_ptr(void *tx_msg, void *ptr);
+extern void          cpucom_msg_set_reply_ctx(void *tx_msg, void *ctx);
+extern void          cpucom_msg_set_event_id(void *tx_msg, uint32_t event_id);
+extern uint32_t      cpucom_ch_base_submit_msg(void *self, void *tx_msg);
+extern void          rtos_event_flag_clear(void *flg, uint32_t pattern);
+extern bool          rtos_event_flag_wait_and(void *flg, uint32_t pattern, uint32_t *out_pattern, int32_t timeout_ticks);
 extern void          cpucom_status_get_pkt_a(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_b(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_c(void *status_ch, void *dst_pkt);
@@ -6292,6 +6302,97 @@ static const k10d_vtbl_entry k_comp_read_vtbl[4] = {
 
 static const struct { const k10d_vtbl_entry *vt; } k_comp_read_listener = { k_comp_read_vtbl };
 
+static inline uint8_t k10d_cpucom_resp_get_byte(void *self, int idx, uint8_t defval) {
+    const k10d_vtbl_entry *vt = *(const k10d_vtbl_entry *const *)self;
+    return (uint8_t)vt[7].fn((uint8_t *)self + vt[7].adj, idx, (int)defval);
+}
+
+static inline void k10d_cpucom_msg_set_bytes(void *self, void *buf, int len) {
+    const k10d_vtbl_entry *vt = *(const k10d_vtbl_entry *const *)self;
+    vt[10].fn((uint8_t *)self + vt[10].adj, buf, len);
+}
+
+static inline void *k10d_cpucom_get_tx_buf(void *self) {
+    const k10d_vtbl_entry *vt = *(const k10d_vtbl_entry *const *)self;
+    return (void *)(uintptr_t)vt[13].fn((uint8_t *)self + vt[13].adj);
+}
+
+static int k10d_comp_read_buf(uint32_t addr, uint8_t *dst, uint32_t len) {
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    uint8_t *svc = mgr ? *(uint8_t **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!svc) return -1;
+
+    /* Timed 64-byte chunked CPUCOM cmd 0x60 read (matches CpucomSvcChannel ABI:
+     * +0x04 reply_ctx, +0x18 tx_msg, +0x1c lock_obj, +0x34 event_flg) with a 300ms
+     * wait timeout instead of stock TMO_FEVR (-1) so live polling can never deadlock
+     * the UI task if the companion defers 0x60 during an active AF burst. */
+    void *lock_obj  = (void *)(svc + 0x1cU);
+    void *event_flg = (void *)(svc + 0x34U);
+    void *reply_ctx = (void *)(svc + 0x04U);
+    void *tx_msg    = *(void **)(svc + 0x18U);
+    if (!tx_msg) return -1;
+
+    if (!async_listener_slot_attach(lock_obj, (void *)&k_comp_read_listener)) {
+        return -3;
+    }
+
+    int ok = 1;
+    uint32_t rem = len;
+    uint32_t cur = addr;
+    uint8_t *out = dst;
+    while (rem > 0U) {
+        uint16_t n = (rem > 64U) ? 64U : (uint16_t)rem;
+        uint8_t hdr[6];
+        hdr[0] = (uint8_t)(cur >> 24);
+        hdr[1] = (uint8_t)(cur >> 16);
+        hdr[2] = (uint8_t)(cur >> 8);
+        hdr[3] = (uint8_t)(cur);
+        hdr[4] = (uint8_t)(n >> 8);
+        hdr[5] = (uint8_t)(n);
+
+        k10d_cpucom_msg_set_bytes(svc, hdr, 6);
+        cpucom_msg_set_cmd(tx_msg, 0x60U);
+        cpucom_msg_set_data_len(tx_msg, 6U);
+        cpucom_msg_set_data_ptr(tx_msg, k10d_cpucom_get_tx_buf(svc));
+        cpucom_msg_set_reply_ctx(tx_msg, reply_ctx);
+        cpucom_msg_set_event_id(tx_msg, 0x01050001U);
+
+        rtos_event_flag_clear(event_flg, 3U);
+        if (!cpucom_ch_base_submit_msg(svc, tx_msg)) {
+            ok = 0;
+            break;
+        }
+        if (!rtos_event_flag_wait_and(event_flg, 3U, NULL, 300)) {
+            ok = 0;
+            break;
+        }
+        for (uint16_t j = 0U; j < n; j++) {
+            out[j] = k10d_cpucom_resp_get_byte(svc, 6 + (int)j, 0xffU);
+        }
+        out += n;
+        cur += (uint32_t)n;
+        rem -= (uint32_t)n;
+    }
+    async_listener_slot_dispatch_and_release(lock_obj, 0x01050001U, ok != 0);
+    return ok ? 0 : -2;
+}
+
+static uint32_t k10d_isqrt64(uint64_t n) {
+    uint64_t res = 0ULL;
+    uint64_t bit = 1ULL << 62;
+    while (bit > n) bit >>= 2;
+    while (bit != 0ULL) {
+        if (n >= res + bit) {
+            n -= res + bit;
+            res = (res >> 1) + bit;
+        } else {
+            res >>= 1;
+        }
+        bit >>= 2;
+    }
+    return (uint32_t)res;
+}
+
 /* Read arbitrary companion MCU address range (I/O 0x00..0xff, RAM 0x3c000..0x3ffff,
  * EEPROM mirror 0x3ec00..0x3f5ff, ROM 0xc0000..0xfffff) via CPUCOM cmd 0x60.
  *   cam.comp_read(addr, len [, as_hex]) -> string | (nil, err) */
@@ -6304,21 +6405,6 @@ static int l_cam_comp_read(lua_State *L) {
         lua_pushliteral(L, "len must be 1..16384");
         return 2;
     }
-    uint32_t mgr = cpucom_channel_mgr_get_instance();
-    void *svc = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
-    if (!svc) {
-        lua_pushnil(L);
-        lua_pushliteral(L, "no_cpucom_svc");
-        return 2;
-    }
-
-    typedef struct {
-        uint32_t offset;
-        uint16_t size;
-        uint8_t  pad[2];
-        void    *buffer;
-    } k10d_comp_read_req_t;
-    _Static_assert(sizeof(k10d_comp_read_req_t) == 12, "EepromTransferReq ABI");
 
     static uint8_t s_chunk[256];
     static const char k_hex[16] = "0123456789abcdef";
@@ -6329,16 +6415,10 @@ static int l_cam_comp_read(lua_State *L) {
     uint32_t cur = addr;
     while (rem > 0U) {
         uint16_t n = (rem > (uint32_t)sizeof(s_chunk)) ? (uint16_t)sizeof(s_chunk) : (uint16_t)rem;
-        k10d_comp_read_req_t req;
-        req.offset = cur;
-        req.size = n;
-        req.pad[0] = 0U;
-        req.pad[1] = 0U;
-        req.buffer = s_chunk;
-        int ok = cpucom_svc_read_companion_chunk(svc, (void *)&k_comp_read_listener, &req);
-        if (!ok) {
+        int rc = k10d_comp_read_buf(cur, s_chunk, (uint32_t)n);
+        if (rc != 0) {
             lua_pushnil(L);
-            lua_pushliteral(L, "cpucom_read_failed");
+            lua_pushstring(L, (rc == -1) ? "no_cpucom_svc" : "cpucom_read_failed");
             return 2;
         }
         if (as_hex) {
@@ -6355,6 +6435,169 @@ static int l_cam_comp_read(lua_State *L) {
         rem -= (uint32_t)n;
     }
     luaL_pushresult(&B);
+    return 1;
+}
+
+/* Live SAFOX VIII Phase-Detection Scope reader via CPUCOM cmd 0x60.
+ *   cam.safox_read([pair_idx=1]) -> table { ok, idx, count, name, n, status, low_light,
+ *     dark_avg, contrast, min_v, max_v, lag_x100, r_pct, a={48 ints 0..100}, b={48 ints 0..100} } */
+static int l_cam_safox_read(lua_State *L) {
+    typedef struct {
+        const char *name;
+        uint32_t    addr;
+        uint16_t    len;
+        int8_t      sign; /* +1: P0..P2 (A then B), -1: P3..P9 (inverted A/B per Body #1 silicon) */
+    } k10d_safox_pair_t;
+
+    static const k10d_safox_pair_t k_pairs[7] = {
+        { "P0 Center-H", 0x3d1d0U, 116U,  1 },
+        { "P3 Center-V", 0x3db30U,  88U, -1 },
+        { "P2 Upper-H",  0x3d000U, 116U,  1 },
+        { "P1 Lower-H",  0x3d3a0U, 116U,  1 },
+        { "P4 Outer-L",  0x3d570U,  88U, -1 },
+        { "P5 Outer-C",  0x3d6d0U,  88U, -1 },
+        { "P6 Outer-R",  0x3d830U,  88U, -1 },
+    };
+
+    lua_Integer p_arg = luaL_optinteger(L, 1, 1);
+    if (p_arg < 1 || p_arg > 7) p_arg = 1;
+    const k10d_safox_pair_t *pr = &k_pairs[p_arg - 1];
+    const uint32_t n = (uint32_t)pr->len;
+
+    static uint8_t  s_st[4];
+    static uint8_t  s_dk[2];
+    static uint8_t  s_raw[464];
+    static int32_t  s_a[116];
+    static int32_t  s_b[116];
+    static int32_t  s_da[116];
+    static int32_t  s_db[116];
+    static int32_t  s_scores[33]; /* lag -16..+16 in Q14 (-16384..+16384) */
+
+    lua_newtable(L);
+    lua_pushinteger(L, p_arg);               lua_setfield(L, -2, "idx");
+    lua_pushinteger(L, 7);                   lua_setfield(L, -2, "count");
+    lua_pushstring(L, pr->name);             lua_setfield(L, -2, "name");
+    lua_pushinteger(L, (lua_Integer)n);      lua_setfield(L, -2, "n");
+
+    if (k10d_comp_read_buf(0x3cf00U, s_st, 4U) != 0 ||
+        k10d_comp_read_buf(0x3cfa8U, s_dk, 2U) != 0 ||
+        k10d_comp_read_buf(pr->addr, s_raw, n * 4U) != 0) {
+        lua_pushboolean(L, 0);               lua_setfield(L, -2, "ok");
+        return 1;
+    }
+
+    uint32_t status = ((uint32_t)s_st[0] << 24) | ((uint32_t)s_st[1] << 16) |
+                      ((uint32_t)s_st[2] << 8)  |  (uint32_t)s_st[3];
+    uint32_t dark_avg = ((uint32_t)s_dk[0] << 8) | (uint32_t)s_dk[1];
+    /* Body #1 silicon status: 0x11130380 (light) vs 0x15136380 (dark/timeout, bit 26 set).
+     * Gate on high nibble 0x1x so QEMU's UART2 raw status 0xEEE4FC40 is not misflagged dark. */
+    int low_light = (((status & 0xF0000000U) == 0x10000000U) && ((status & 0x04000000U) != 0U)) ? 1 : 0;
+
+    int32_t min_v = 1023, max_v = 0;
+    int32_t sum_a = 0, sum_b = 0;
+    for (uint32_t i = 0U; i < n; i++) {
+        int32_t va = (int32_t)(((uint32_t)s_raw[i * 2U] << 8) | (uint32_t)s_raw[i * 2U + 1U]);
+        int32_t vb = (int32_t)(((uint32_t)s_raw[(n + i) * 2U] << 8) | (uint32_t)s_raw[(n + i) * 2U + 1U]);
+        if (va > 1023) va = 1023;
+        if (vb > 1023) vb = 1023;
+        s_a[i] = va;
+        s_b[i] = vb;
+        sum_a += va;
+        sum_b += vb;
+        if (va < min_v) min_v = va;
+        if (vb < min_v) min_v = vb;
+        if (va > max_v) max_v = va;
+        if (vb > max_v) max_v = vb;
+    }
+    int32_t contrast = max_v - min_v;
+    int32_t mean_a8 = (sum_a * 8 + (int32_t)(n / 2U)) / (int32_t)n;
+    int32_t mean_b8 = (sum_b * 8 + (int32_t)(n / 2U)) / (int32_t)n;
+    for (uint32_t i = 0U; i < n; i++) {
+        s_da[i] = s_a[i] * 8 - mean_a8;
+        s_db[i] = s_b[i] * 8 - mean_b8;
+    }
+
+    int32_t best_k = 16;
+    int32_t best_q14 = -16384;
+    if (contrast >= 12) {
+        for (int32_t k = 0; k < 33; k++) {
+            int32_t lag = k - 16;
+            uint32_t i0 = (lag >= 0) ? 0U : (uint32_t)(-lag);
+            uint32_t cnt = n - (uint32_t)((lag >= 0) ? lag : -lag);
+            int64_t dot = 0, ea = 0, eb = 0;
+            for (uint32_t j = 0U; j < cnt; j++) {
+                int64_t xa = (int64_t)s_da[i0 + j];
+                int64_t xb = (int64_t)s_db[(lag >= 0) ? (j + (uint32_t)lag) : j];
+                dot += xa * xb;
+                ea  += xa * xa;
+                eb  += xb * xb;
+            }
+            uint32_t na = k10d_isqrt64((uint64_t)ea);
+            uint32_t nb = k10d_isqrt64((uint64_t)eb);
+            uint64_t den = (uint64_t)na * (uint64_t)nb;
+            int32_t sc = (den > 0ULL) ? (int32_t)((dot * 16384LL) / (int64_t)den) : 0;
+            s_scores[k] = sc;
+            if (sc > best_q14) {
+                best_q14 = sc;
+                best_k = k;
+            }
+        }
+    } else {
+        for (int32_t k = 0; k < 33; k++) s_scores[k] = 0;
+        best_q14 = 0;
+    }
+
+    int32_t lag_x100 = (best_k - 16) * 100;
+    if (contrast >= 12 && best_k > 0 && best_k < 32) {
+        int32_t y0 = s_scores[best_k - 1];
+        int32_t y1 = s_scores[best_k];
+        int32_t y2 = s_scores[best_k + 1];
+        int32_t denom = 2 * (y0 - 2 * y1 + y2);
+        if (denom < -4 || denom > 4) {
+            int32_t frac = ((y0 - y2) * 100) / denom;
+            if (frac < -50) frac = -50;
+            if (frac >  50) frac =  50;
+            lag_x100 += frac;
+        }
+    }
+    lag_x100 *= (int32_t)pr->sign;
+    int32_t r_pct = (best_q14 > 0) ? ((best_q14 * 100 + 8192) / 16384) : 0;
+    if (r_pct > 100) r_pct = 100;
+
+    int32_t lo = (contrast >= 24) ? min_v : 0;
+    int32_t span = (contrast >= 24) ? contrast : 676;
+
+    lua_pushboolean(L, 1);                    lua_setfield(L, -2, "ok");
+    lua_pushinteger(L, (lua_Integer)status);  lua_setfield(L, -2, "status");
+    lua_pushboolean(L, low_light);            lua_setfield(L, -2, "low_light");
+    lua_pushinteger(L, (lua_Integer)dark_avg);lua_setfield(L, -2, "dark_avg");
+    lua_pushinteger(L, (lua_Integer)contrast);lua_setfield(L, -2, "contrast");
+    lua_pushinteger(L, (lua_Integer)min_v);   lua_setfield(L, -2, "min_v");
+    lua_pushinteger(L, (lua_Integer)max_v);   lua_setfield(L, -2, "max_v");
+    lua_pushinteger(L, (lua_Integer)lag_x100);lua_setfield(L, -2, "lag_x100");
+    lua_pushinteger(L, (lua_Integer)r_pct);   lua_setfield(L, -2, "r_pct");
+
+    lua_createtable(L, 48, 0);
+    for (int col = 0; col < 48; col++) {
+        uint32_t idx = ((uint32_t)col * (n - 1U) + 23U) / 47U;
+        int32_t p = ((s_a[idx] - lo) * 100 + span / 2) / span;
+        if (p < 0) p = 0;
+        if (p > 100) p = 100;
+        lua_pushinteger(L, (lua_Integer)p);
+        lua_rawseti(L, -2, col + 1);
+    }
+    lua_setfield(L, -2, "a");
+
+    lua_createtable(L, 48, 0);
+    for (int col = 0; col < 48; col++) {
+        uint32_t idx = ((uint32_t)col * (n - 1U) + 23U) / 47U;
+        int32_t p = ((s_b[idx] - lo) * 100 + span / 2) / span;
+        if (p < 0) p = 0;
+        if (p > 100) p = 100;
+        lua_pushinteger(L, (lua_Integer)p);
+        lua_rawseti(L, -2, col + 1);
+    }
+    lua_setfield(L, -2, "b");
     return 1;
 }
 
@@ -6949,6 +7192,19 @@ static int l_ui_set_bar(lua_State *L) {
     return 0;
 }
 
+static int l_ui_set_rect(lua_State *L) {
+    lv_obj_t *obj = (lv_obj_t *)lua_touserdata(L, 1);
+    int32_t x = (int32_t)luaL_checkinteger(L, 2);
+    int32_t y = (int32_t)luaL_checkinteger(L, 3);
+    int32_t w = (int32_t)luaL_checkinteger(L, 4);
+    int32_t h = (int32_t)luaL_checkinteger(L, 5);
+    if (obj) {
+        lv_obj_set_pos(obj, x, y);
+        lv_obj_set_size(obj, w, h);
+    }
+    return 0;
+}
+
 static int l_ui_render(lua_State *L) {
     (void)L;
     /* Let LVGL's native dirty-rect tracker flush ONLY invalidated regions! */
@@ -7079,6 +7335,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"af_info",           l_cam_af_info},
     {"lens_info",         l_cam_lens_info},
     {"comp_read",         l_cam_comp_read},
+    {"safox_read",        l_cam_safox_read},
     {"strobe_info",       l_cam_strobe_info},
     {"sr_info",           l_cam_sr_info},
     {"ev_code_to_tenths", l_cam_ev_code_to_tenths},
@@ -7256,6 +7513,7 @@ static const luaL_Reg k10d_ui_lib[] = {
     {"set_text",     l_ui_set_text},
     {"set_color",    l_ui_set_color},
     {"set_bar",      l_ui_set_bar},
+    {"set_rect",     l_ui_set_rect},
     {"render",       l_ui_render},
     {NULL, NULL}
 };
