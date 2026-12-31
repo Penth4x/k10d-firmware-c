@@ -239,8 +239,13 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
     return canvas
 
 
+def render_stock_1d_luts_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Dedicated Pentax 2006 Stock 1D LUTs comparison slide (Bright, Color Filter, Aerochrome wall)."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_stock_1d_luts.png", progress, size)
+
+
 def render_kan_how_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """4-step visual explainer: Rotate -> 2x 1D Stripes -> Sum -> Cut Wings + B2Y 12-Sector MCAS boost."""
+    """6-panel visual explainer: Pre-Rotation -> Rotate -> 2x 1D Stripes -> Sum -> Cut Wings -> Result + MCAS."""
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_kan_how_4step.png", progress, size)
 
 
@@ -1512,13 +1517,18 @@ def main():
     entries.extend(ui_act1_m42_dial)
     entries.append(("tech", "m42", 14.0))
 
-    # ACT II: 58+ Hardware KAN Film Stocks, Live 10.2 MP Capture & q~98 4:2:2 JPEG
+    # ACT II: 55+ Hardware KAN Film Stocks, Live 10.2 MP Capture & q~98 4:2:2 JPEG
     entries.append(("card", *act2_card))
     entries.extend(ui_act2_picker)
     entries.append(("tech", "film_grid", 16.0))
+    entries.append(("tech", "stock_1d_luts", 12.0))
     entries.append(("tech", "kan_how", 16.0))
     entries.append(("tech", "kan", 11.0))
-    entries.append(("tech", "kan_extreme", 11.0))
+    kan_anim_mp4 = "/home/memorai/k10d-writeup/sizzle/kan_aerochrome_barrage.mp4"
+    if os.path.exists(kan_anim_mp4):
+        entries.append(("video", kan_anim_mp4, 27.8))
+    else:
+        entries.append(("tech", "kan_extreme", 11.0))
     entries.extend(ui_act2_capture)
     entries.append(("tech", "jpeg_q98", 15.0))
 
@@ -1566,6 +1576,7 @@ def main():
     def ent_dur(e):
         if e[0] == "card": return e[1]
         if e[0] == "tech": return e[2]
+        if e[0] == "video": return e[2]
         if e[0] == "cap_anim": return e[3]
         return e[2]
 
@@ -1578,6 +1589,7 @@ def main():
     hd_p = lcd_p = ""
     card_idx = 0
     shot_idx = 0
+    vid_idx = 0
     xfade_idx = 0
     prev_im = None
     prev_was_card = False
@@ -1656,6 +1668,8 @@ def main():
                     hd_im = render_dct_nr_card(prog, (1280, 1080))
                 elif kind == "jpeg_q98":
                     hd_im = render_jpeg_q98_card(prog, (1280, 1080))
+                elif kind == "stock_1d_luts":
+                    hd_im = render_stock_1d_luts_card(prog, (1280, 1080))
                 elif kind == "kan_how":
                     hd_im = render_kan_how_card(prog, (1280, 1080))
                 elif kind == "kan":
@@ -1675,6 +1689,35 @@ def main():
                 card_idx += 1
                 elapsed += cdur
                 hd_elapsed += cdur
+            elif ent[0] == "video":
+                _, vpath, vdur_nom = ent
+                vdir = os.path.join(hd_dir, f"vid_{vid_idx:02d}")
+                os.makedirs(vdir, exist_ok=True)
+                vpat = os.path.join(vdir, "f_%05d.png")
+                subprocess.run([
+                    "ffmpeg", "-v", "error", "-y", "-i", vpath,
+                    "-vf", f"fps={args.fps},scale=1280:1080:flags=lanczos",
+                    vpat
+                ], check=True)
+                vframes = sorted(
+                    os.path.join(vdir, fn) for fn in os.listdir(vdir) if fn.endswith(".png")
+                )
+                if vframes:
+                    first_im = Image.open(vframes[0]).convert("RGB")
+                    last_im = Image.open(vframes[-1]).convert("RGB")
+                    if prev_im is not None:
+                        emit_fade(fh, prev_im, FADE_BG, FADE_OUT_STEPS)
+                        emit_fade(fh, FADE_BG, first_im, FADE_IN_STEPS)
+                    fstep = 1.0 / float(args.fps)
+                    for vp in vframes:
+                        fh.write(f"file '{vp}'\nduration {fstep:.6f}\n")
+                    hd_p = vframes[-1]
+                    prev_im = last_im
+                    prev_was_card = True
+                    actual_vdur = len(vframes) * fstep
+                    elapsed += actual_vdur
+                    hd_elapsed += actual_vdur
+                    vid_idx += 1
             elif ent[0] == "cap_anim":
                 _, base_png, stage, dur, ch, sub, pill = ent
                 base_lcd = Image.open(base_png).convert("RGB").crop((0, 0, LCD_W, LCD_H))
