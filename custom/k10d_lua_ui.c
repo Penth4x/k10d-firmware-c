@@ -73,6 +73,7 @@ extern int           fatfs_format_drive(void *drive_name, char *label_out); /* r
 
 /* CpucomChannelMgr + CpucomStatusChannel + CpucomButtonStatus/BodyStatus/SrStatus/AeInfo/AfInfo (cleaned) */
 extern uint32_t      cpucom_channel_mgr_get_instance(void);
+extern int           cpucom_svc_read_companion_chunk(void *svc_ch, void *reply_ctx, void *req_ptr);
 extern void          cpucom_status_get_pkt_a(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_b(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_c(void *status_ch, void *dst_pkt);
@@ -6277,6 +6278,86 @@ static int l_cam_lens_info(lua_State *L) {
     return 1;
 }
 
+static int comp_read_noop_cb(void *self, uint32_t event, uint32_t sub) {
+    (void)self; (void)event; (void)sub;
+    return 0;
+}
+
+static const k10d_vtbl_entry k_comp_read_vtbl[4] = {
+    { 0, 0, (int (*)())comp_read_noop_cb },
+    { 0, 0, (int (*)())comp_read_noop_cb },
+    { 0, 0, (int (*)())comp_read_noop_cb },
+    { 0, 0, (int (*)())comp_read_noop_cb },
+};
+
+static const struct { const k10d_vtbl_entry *vt; } k_comp_read_listener = { k_comp_read_vtbl };
+
+/* Read arbitrary companion MCU address range (I/O 0x00..0xff, RAM 0x3c000..0x3ffff,
+ * EEPROM mirror 0x3ec00..0x3f5ff, ROM 0xc0000..0xfffff) via CPUCOM cmd 0x60.
+ *   cam.comp_read(addr, len [, as_hex]) -> string | (nil, err) */
+static int l_cam_comp_read(lua_State *L) {
+    uint32_t addr = (uint32_t)luaL_checkinteger(L, 1);
+    lua_Integer req_len = luaL_checkinteger(L, 2);
+    int as_hex = lua_toboolean(L, 3);
+    if (req_len <= 0 || req_len > 16384) {
+        lua_pushnil(L);
+        lua_pushliteral(L, "len must be 1..16384");
+        return 2;
+    }
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    void *svc = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!svc) {
+        lua_pushnil(L);
+        lua_pushliteral(L, "no_cpucom_svc");
+        return 2;
+    }
+
+    typedef struct {
+        uint32_t offset;
+        uint16_t size;
+        uint8_t  pad[2];
+        void    *buffer;
+    } k10d_comp_read_req_t;
+    _Static_assert(sizeof(k10d_comp_read_req_t) == 12, "EepromTransferReq ABI");
+
+    static uint8_t s_chunk[256];
+    static const char k_hex[16] = "0123456789abcdef";
+    luaL_Buffer B;
+    luaL_buffinit(L, &B);
+
+    uint32_t rem = (uint32_t)req_len;
+    uint32_t cur = addr;
+    while (rem > 0U) {
+        uint16_t n = (rem > (uint32_t)sizeof(s_chunk)) ? (uint16_t)sizeof(s_chunk) : (uint16_t)rem;
+        k10d_comp_read_req_t req;
+        req.offset = cur;
+        req.size = n;
+        req.pad[0] = 0U;
+        req.pad[1] = 0U;
+        req.buffer = s_chunk;
+        int ok = cpucom_svc_read_companion_chunk(svc, (void *)&k_comp_read_listener, &req);
+        if (!ok) {
+            lua_pushnil(L);
+            lua_pushliteral(L, "cpucom_read_failed");
+            return 2;
+        }
+        if (as_hex) {
+            static char s_hbuf[sizeof(s_chunk) * 2U];
+            for (uint16_t i = 0U; i < n; i++) {
+                s_hbuf[i * 2U]      = k_hex[s_chunk[i] >> 4];
+                s_hbuf[i * 2U + 1U] = k_hex[s_chunk[i] & 0x0FU];
+            }
+            luaL_addlstring(&B, s_hbuf, (size_t)n * 2U);
+        } else {
+            luaL_addlstring(&B, (const char *)s_chunk, (size_t)n);
+        }
+        cur += (uint32_t)n;
+        rem -= (uint32_t)n;
+    }
+    luaL_pushresult(&B);
+    return 1;
+}
+
 static int l_cam_strobe_info(lua_State *L) {
     lua_newtable(L);
     void *st = get_status_channel();
@@ -6997,6 +7078,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"ae_info",           l_cam_ae_info},
     {"af_info",           l_cam_af_info},
     {"lens_info",         l_cam_lens_info},
+    {"comp_read",         l_cam_comp_read},
     {"strobe_info",       l_cam_strobe_info},
     {"sr_info",           l_cam_sr_info},
     {"ev_code_to_tenths", l_cam_ev_code_to_tenths},
