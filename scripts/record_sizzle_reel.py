@@ -436,8 +436,8 @@ def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
             "on 2006 1D-LUT hardware",
         ]),
         ("ISO 50 - 12,800", "+3 Stops Unlocked", (196, 138, 255), [
-            "0 ms HW Neutral Pedestal +",
-            "<1.5s shifted DCT & chroma NR",
+            "Hardware Black-Level Offset +",
+            "~2.7s shifted DCT & chroma NR",
         ]),
         ("VINTAGE GLASS", "Spot-On M42", (108, 208, 255), [
             "Accurate fast-glass metering,",
@@ -1505,7 +1505,7 @@ def main():
         ("On-Camera Film Lab", None, "08_film_lab.png", "Film Lab"),
         ("Saturated Fuji Velvia 50", None, "09_velvia50.png", "Saturated Velvia 50"),
         ("Hardware B2Y Before | After", None, "10_split_velvia.png", "Velvia Split View"),
-        ("Crunchy Tri-X 400 + Film Grain", None, "11_trix_grain.png", "Crunchy Tri-X + Grain"),
+        ("Crunchy Tri-X 400 + Film Grain", None, "11_trix_grain.png", "Tri-X + Film Grain"),
         ("Color RAW vs. Crunchy Tri-X", None, "12_split_trix.png", "Color | Tri-X Split"),
         ("4-Step HW B2Y Zoom + Split", "1:1", "13_zoom_1to1_split.png", "1:1 Zoom + Split"),
         ("Interactive Crop Editor", "16:9", "14_crop_editor.png", "Move/Resize Crop"),
@@ -1550,7 +1550,7 @@ def main():
         4.8,
         "ACT IV  ·  HIGH-ISO HARDWARE & ASTRO",
         "ISO 50 to 12,800 on 2006 CCD Silicon",
-        "Hardware DCT NR · 0 ms Neutral Pedestal · Per-Body Closed-Shutter Cal",
+        "Hardware DCT NR · Raised Black-Level Offset · Per-Camera Dark Calibration",
     )
     act5_card = (
         4.8,
@@ -1587,15 +1587,15 @@ def main():
         "Darktable Module Rack": ("NEW: Darktable-Style 10-Module Rack", "Toggle any module ON/OFF with L/R, or press OK for Split Focus"),
         "Haze Removal Split Focus": ("NEW: On-Camera Haze Removal", "Opening any module auto-enables it & enters live Before | After Split"),
         "Filmic Tone Module": ("NEW: Hardware Filmic Tone Mapping", "Smooth highlight rolloff, shadows & black-point curves in hardware"),
-        "Color Balance RGB Basic Colorful": ("NEW: Hardware Color Balance RGB", "1-click Basic Colorful (+15% Vib/Sat, +8% Bril) in hardware"),
+        "Color Balance RGB Basic Colorful": ("NEW: Hardware Color Balance RGB", "1-click Vivid Color Boost (+15% Vib/Sat, +8% Bril) in hardware"),
         "Hardware B2Y Before | After": ("NEW: Instant Hardware Split View", "Compare original RAW vs. KAN Velvia 50 side-by-side at full 640x480"),
         "Hardware B2Y Split Wipe": ("NEW: Front-Dial Split Wipe", "Glide the Before | After split line smoothly across the frame"),
-        "Crunchy Tri-X 400 + Film Grain": ("NEW: B&W + Grain + Optical Vignette", "Kodak Tri-X 400 + organic midtone film grain + r² optical falloff"),
-        "Color RAW vs. Crunchy Tri-X": ("NEW: Zero-Flash Color | B&W Split", "Wipe natural color RAW directly against grainy Kodak Tri-X 400"),
+        "Crunchy Tri-X 400 + Film Grain": ("NEW: B&W + Grain + Optical Vignette", "High-contrast Kodak Tri-X 400 + midtone film grain + optical vignette"),
+        "Color RAW vs. Crunchy Tri-X": ("NEW: Live Color | B&W Split Compare", "Wipe natural color RAW directly against grainy Kodak Tri-X 400"),
         "4-Step HW B2Y Zoom + Split": ("NEW: 1:1 Native Sensor Zoom + Split", "Rear dial steps 1x -> 2x -> 3x -> 1:1 pixels with Split retained"),
         "1:1 Native Sensor Pan": ("NEW: 1:1 Sensor Pan + Grain Inspect", "Check sharpness, stamens & organic film grain at native 1:1"),
         "1:1 Native Split Wipe": ("NEW: 1:1 Zoomed Split Wipe", "Compare raw color vs. developed B&W grain at 1:1 magnification"),
-        "Interactive Crop Editor": ("NEW: Move & Resize Crop Editor", "0-ms live guide: Front Dial resizes, Rear Dial cycles 4:5/1:1/16:9/XPan"),
+        "Interactive Crop Editor": ("NEW: Move & Resize Crop Editor", "Instant live guide: Front Dial resizes, Rear Dial cycles 4:5/1:1/16:9/XPan"),
         "Live Cropped Preview": ("NEW: True Cropped Live Preview", "Exiting Crop settings renders the real cropped 65:24 XPan frame"),
         "Pentax K10D PentH4X v1.90": ("Pentax K10D  ·  PentH4X v1.90", "Finished 65:24 XPan Tri-X 400 — developed 100% on 2006 silicon"),
     }
@@ -1680,7 +1680,12 @@ def main():
         if ch_flat == "1:1 Native Split Wipe" and (ti + 1 >= len(timeline) or " ".join(timeline[ti + 1][2].split()) != ch_flat):
             shot_dur = max(shot_dur, 2.5)
         disp_ch, disp_sub = new_copy.get(ch_flat, (ch, sub))
-        shot_ent = ("shot", png_path, shot_dur, disp_ch, disp_sub, bul, pill)
+        disp_pill = pill
+        if disp_pill == "0.00 px SPLIT":
+            disp_pill = "CENTER SPLIT"
+        elif disp_pill == "COLOR | CRUNCHY B&W":
+            disp_pill = "COLOR | TRI-X B&W"
+        shot_ent = ("shot", png_path, shot_dur, disp_ch, disp_sub, bul, disp_pill)
         last_shot_png = png_path
 
         if ch_flat == "Live M42 Aperture Dial":
@@ -1759,11 +1764,11 @@ def main():
     entries.append(("tech", "lua_hotpatch", 19.5))
     hp_base = "/home/memorai/k10d-writeup/sizzle"
     hp_seq = [
-        ("hotpatch_01_default.png", 2.0, "Live Lua Hot-Patch Demo",
+        ("hotpatch_01_default.png", 2.0, "Live Lua Layout Switch",
          "Default PentH4X Home Screen (running live in QEMU-FRN)", "DEFAULT HUD"),
-        ("hotpatch_02_astro_red.png", 3.0, "Hot-Patch: C:\\ASTRO.LUA",
+        ("hotpatch_02_astro_red.png", 3.0, "Live Layout: C:\\ASTRO.LUA",
          "cam.run_sd_script('C:\\ASTRO.LUA') — red night-vision layout", "C:\\ASTRO.LUA"),
-        ("hotpatch_03_street_daylight.png", 3.0, "Hot-Patch: C:\\STREET.LUA",
+        ("hotpatch_03_street_daylight.png", 3.0, "Live Layout: C:\\STREET.LUA",
          "cam.run_sd_script('C:\\STREET.LUA') — high-contrast daylight layout", "C:\\STREET.LUA"),
         ("hotpatch_04_restored.png", 1.8, "Instant Restore (No Reflash)",
          "ui.clear(); on_tick() — back to the default PentH4X Home Screen", "DEFAULT RESTORED"),
