@@ -6484,9 +6484,9 @@ static int l_cam_safox_read(lua_State *L) {
     static uint8_t  s_raw[464];
     static int32_t  s_a[116];
     static int32_t  s_b[116];
-    static int32_t  s_da[116];
-    static int32_t  s_db[116];
-    static int32_t  s_scores[33]; /* lag -16..+16 in Q14 (-16384..+16384) */
+    static int32_t  s_fa[116];
+    static int32_t  s_fb[116];
+    static int32_t  s_scores[57]; /* lag -28..+28 in Q14 (-16384..+16384) */
 
     lua_newtable(L);
     lua_pushinteger(L, p_arg);               lua_setfield(L, -2, "idx");
@@ -6513,7 +6513,6 @@ static int l_cam_safox_read(lua_State *L) {
     int low_light = (((status & 0xF0000000U) == 0x10000000U) && ((status & 0x04000000U) != 0U)) ? 1 : 0;
 
     int32_t min_v = 1023, max_v = 0;
-    int32_t sum_a = 0, sum_b = 0;
     for (uint32_t i = 0U; i < n; i++) {
         int32_t va = (int32_t)(((uint32_t)s_raw[i * 2U] << 8) | (uint32_t)s_raw[i * 2U + 1U]);
         int32_t vb = (int32_t)(((uint32_t)s_raw[(n + i) * 2U] << 8) | (uint32_t)s_raw[(n + i) * 2U + 1U]);
@@ -6521,32 +6520,43 @@ static int l_cam_safox_read(lua_State *L) {
         if (vb > 1023) vb = 1023;
         s_a[i] = va;
         s_b[i] = vb;
-        sum_a += va;
-        sum_b += vb;
         if (va < min_v) min_v = va;
         if (vb < min_v) min_v = vb;
         if (va > max_v) max_v = va;
         if (vb > max_v) max_v = vb;
     }
     int32_t contrast = max_v - min_v;
-    int32_t mean_a8 = (sum_a * 8 + (int32_t)(n / 2U)) / (int32_t)n;
-    int32_t mean_b8 = (sum_b * 8 + (int32_t)(n / 2U)) / (int32_t)n;
-    for (uint32_t i = 0U; i < n; i++) {
-        s_da[i] = s_a[i] * 8 - mean_a8;
-        s_db[i] = s_b[i] * 8 - mean_b8;
+
+    /* 4-tap symmetric edge/bandpass filter: f[i] = (p[i+2]+p[i+1]) - (p[i-1]+p[i-2]).
+     * Rejects DC, slow lens-vignetting ramps (which falsely correlate at lag=0 when heavily
+     * defocused), and single-pixel PRNU noise. */
+    const uint32_t m = (n > 4U) ? (n - 4U) : 0U;
+    int32_t edge_pk = 0;
+    for (uint32_t i = 0U; i < m; i++) {
+        int32_t fa = (s_a[i + 4U] + s_a[i + 3U]) - (s_a[i + 1U] + s_a[i]);
+        int32_t fb = (s_b[i + 4U] + s_b[i + 3U]) - (s_b[i + 1U] + s_b[i]);
+        s_fa[i] = fa;
+        s_fb[i] = fb;
+        int32_t aa = (fa < 0) ? -fa : fa;
+        int32_t ab = (fb < 0) ? -fb : fb;
+        if (aa > edge_pk) edge_pk = aa;
+        if (ab > edge_pk) edge_pk = ab;
     }
 
-    int32_t best_k = 16;
+    int32_t max_lag = (int32_t)(m / 3U);
+    if (max_lag > 28) max_lag = 28;
+    int32_t n_lags = max_lag * 2 + 1;
+    int32_t best_k = max_lag;
     int32_t best_q14 = -16384;
-    if (contrast >= 12) {
-        for (int32_t k = 0; k < 33; k++) {
-            int32_t lag = k - 16;
+    if (edge_pk >= 24 && m >= 16U) {
+        for (int32_t k = 0; k < n_lags; k++) {
+            int32_t lag = k - max_lag;
             uint32_t i0 = (lag >= 0) ? 0U : (uint32_t)(-lag);
-            uint32_t cnt = n - (uint32_t)((lag >= 0) ? lag : -lag);
+            uint32_t cnt = m - (uint32_t)((lag >= 0) ? lag : -lag);
             int64_t dot = 0, ea = 0, eb = 0;
             for (uint32_t j = 0U; j < cnt; j++) {
-                int64_t xa = (int64_t)s_da[i0 + j];
-                int64_t xb = (int64_t)s_db[(lag >= 0) ? (j + (uint32_t)lag) : j];
+                int64_t xa = (int64_t)s_fa[i0 + j];
+                int64_t xb = (int64_t)s_fb[(lag >= 0) ? (j + (uint32_t)lag) : j];
                 dot += xa * xb;
                 ea  += xa * xa;
                 eb  += xb * xb;
@@ -6562,12 +6572,12 @@ static int l_cam_safox_read(lua_State *L) {
             }
         }
     } else {
-        for (int32_t k = 0; k < 33; k++) s_scores[k] = 0;
+        for (int32_t k = 0; k < n_lags; k++) s_scores[k] = 0;
         best_q14 = 0;
     }
 
-    int32_t lag_x100 = (best_k - 16) * 100;
-    if (contrast >= 12 && best_k > 0 && best_k < 32) {
+    int32_t lag_x100 = (best_k - max_lag) * 100;
+    if (edge_pk >= 24 && best_k > 0 && best_k < n_lags - 1) {
         int32_t y0 = s_scores[best_k - 1];
         int32_t y1 = s_scores[best_k];
         int32_t y2 = s_scores[best_k + 1];
@@ -6583,8 +6593,34 @@ static int l_cam_safox_read(lua_State *L) {
     int32_t r_pct = (best_q14 > 0) ? ((best_q14 * 100 + 8192) / 16384) : 0;
     if (r_pct > 100) r_pct = 100;
 
-    int32_t lo = (contrast >= 24) ? min_v : 0;
-    int32_t span = (contrast >= 24) ? contrast : 676;
+    /* 5-tap box-smoothed 48-point display traces + minimum 160 ADU vertical span so PRNU noise
+     * on low-contrast blurry scenes stays calm instead of blowing up into full-height spikes. */
+    static int32_t s_ta[48];
+    static int32_t s_tb[48];
+    int32_t s_min = 1023, s_max = 0;
+    for (int col = 0; col < 48; col++) {
+        int32_t ctr = (int32_t)(((uint32_t)col * (n - 1U) + 23U) / 47U);
+        int32_t i0 = (ctr > 2) ? (ctr - 2) : 0;
+        int32_t i1 = (ctr + 2 < (int32_t)n) ? (ctr + 2) : ((int32_t)n - 1);
+        int32_t sa = 0, sb = 0, cnt = i1 - i0 + 1;
+        for (int32_t k = i0; k <= i1; k++) { sa += s_a[k]; sb += s_b[k]; }
+        int32_t ma = (sa + cnt / 2) / cnt;
+        int32_t mb = (sb + cnt / 2) / cnt;
+        s_ta[col] = ma;
+        s_tb[col] = mb;
+        if (ma < s_min) s_min = ma;
+        if (mb < s_min) s_min = mb;
+        if (ma > s_max) s_max = ma;
+        if (mb > s_max) s_max = mb;
+    }
+    int32_t s_span = s_max - s_min;
+    int32_t lo = s_min;
+    int32_t span = (s_span >= 160) ? s_span : 160;
+    if (s_span < 160) {
+        /* Center narrow low-contrast waveforms vertically instead of stretching noise to 0..100%. */
+        lo = (s_min + s_max - span) / 2;
+        if (lo < 0) lo = 0;
+    }
 
     lua_pushboolean(L, 1);                    lua_setfield(L, -2, "ok");
     lua_pushinteger(L, (lua_Integer)status);  lua_setfield(L, -2, "status");
@@ -6592,6 +6628,7 @@ static int l_cam_safox_read(lua_State *L) {
     lua_pushboolean(L, low_light);            lua_setfield(L, -2, "low_light");
     lua_pushinteger(L, (lua_Integer)min_v);   lua_setfield(L, -2, "dark_avg");
     lua_pushinteger(L, (lua_Integer)contrast);lua_setfield(L, -2, "contrast");
+    lua_pushinteger(L, (lua_Integer)edge_pk); lua_setfield(L, -2, "edge_pk");
     lua_pushinteger(L, (lua_Integer)min_v);   lua_setfield(L, -2, "min_v");
     lua_pushinteger(L, (lua_Integer)max_v);   lua_setfield(L, -2, "max_v");
     lua_pushinteger(L, (lua_Integer)lag_x100);lua_setfield(L, -2, "lag_x100");
@@ -6599,8 +6636,7 @@ static int l_cam_safox_read(lua_State *L) {
 
     lua_createtable(L, 48, 0);
     for (int col = 0; col < 48; col++) {
-        uint32_t idx = ((uint32_t)col * (n - 1U) + 23U) / 47U;
-        int32_t p = ((s_a[idx] - lo) * 100 + span / 2) / span;
+        int32_t p = ((s_ta[col] - lo) * 100 + span / 2) / span;
         if (p < 0) p = 0;
         if (p > 100) p = 100;
         lua_pushinteger(L, (lua_Integer)p);
@@ -6610,8 +6646,7 @@ static int l_cam_safox_read(lua_State *L) {
 
     lua_createtable(L, 48, 0);
     for (int col = 0; col < 48; col++) {
-        uint32_t idx = ((uint32_t)col * (n - 1U) + 23U) / 47U;
-        int32_t p = ((s_b[idx] - lo) * 100 + span / 2) / span;
+        int32_t p = ((s_tb[col] - lo) * 100 + span / 2) / span;
         if (p < 0) p = 0;
         if (p > 100) p = 100;
         lua_pushinteger(L, (lua_Integer)p);

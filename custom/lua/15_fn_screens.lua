@@ -512,19 +512,20 @@ function fn_items.draw_phase_scope()
   local lag_x100 = (d and d.lag_x100) or 0
   local r_pct    = (d and d.r_pct) or 0
   local contrast = (d and d.contrast) or 0
-  local has_sig  = d and d.ok and (not d.low_light) and contrast >= 20 and r_pct >= 45
-  local locked   = has_sig and r_pct >= 70 and math.abs(lag_x100) <= 25
+  local edge_pk  = (d and d.edge_pk) or 0
+  local has_sig  = d and d.ok and (not d.low_light) and edge_pk >= 45 and r_pct >= 55
+  local locked   = has_sig and r_pct >= 75 and math.abs(lag_x100) <= 30
   if not (d and d.ok) then
     verdict_txt = 'COMPANION READ UNAVAILABLE'
     verdict_col = T.err; bar_col = T.muted
   elseif d.low_light then
     verdict_txt = 'LOW LIGHT / LENS CAP ON  (hold half-press)'
     verdict_col = T.warn; bar_col = T.warn
-  elseif contrast < 20 then
-    verdict_txt = 'NO CONTRAST - AIM AT EDGE & HOLD HALF-PRESS'
+  elseif edge_pk < 45 then
+    verdict_txt = string.format('BLURRY / LOW EDGE (E=%d) - AIM AT EDGE', edge_pk)
     verdict_col = T.muted; bar_col = T.muted
-  elseif r_pct < 45 then
-    verdict_txt = string.format('NO EDGE / LOW CORRELATION   r=%d%%', r_pct)
+  elseif r_pct < 55 then
+    verdict_txt = string.format('OUT OF RANGE / LOW CORR   r=%d%%', r_pct)
     verdict_col = T.muted; bar_col = T.muted
   elseif locked then
     verdict_txt = 'IN FOCUS   ' .. ps_fmt_lag(lag_x100) .. string.format('   r=%d%%', r_pct)
@@ -538,13 +539,13 @@ function fn_items.draw_phase_scope()
   end
 
   local stat_hex = string.format('%08X', (d and d.status) or 0)
-  local meta_txt = string.format('PINT: %+d um  |  CONTRAST: %d (%d..%d)  |  ST: %s',
-    pint, contrast, (d and d.min_v) or 0, (d and d.max_v) or 0, stat_hex)
+  local meta_txt = string.format('PINT: %+d um  |  EDGE: %d  |  SPAN: %d (%d..%d)  |  ST: %s',
+    pint, edge_pk, contrast, (d and d.min_v) or 0, (d and d.max_v) or 0, stat_hex)
 
-  -- Compute split-prism indicator X positions (center = 320, +/- 220 px max at +/- 5.0 px lag)
+  -- Compute split-prism indicator X positions (center = 320, +/- 210 px max at +/- 10.0 px lag)
   local shift_px = 0
   if has_sig then
-    shift_px = (lag_x100 * 44) // 100
+    shift_px = (lag_x100 * 21) // 100
     if shift_px > 210 then shift_px = 210 elseif shift_px < -210 then shift_px = -210 end
   end
   local ax_cur = 320 + shift_px - 10
@@ -641,9 +642,9 @@ function fn_items.draw_phase_scope()
       local ya = PY_BOT - 5 - ((ta[i] or 0) * (PY_H - 6)) // 100
       local yb = PY_BOT - 5 - ((tb[i] or 0) * (PY_H - 6)) // 100
       local y0a = (prev_ya and math.min(prev_ya, ya) or ya) - 1
-      local h_a = (prev_ya and math.abs(ya - prev_ya) or 0) + 6
+      local h_a = (prev_ya and math.abs(ya - prev_ya) or 0) + 4
       local y0b = prev_yb and math.min(prev_yb, yb) or yb
-      local h_b = (prev_yb and math.abs(yb - prev_yb) or 0) + 3
+      local h_b = (prev_yb and math.abs(yb - prev_yb) or 0) + 2
       local ka = y0a * 1024 + h_a
       local kb = y0b * 1024 + h_b
       if u.prev_a[i] ~= ka then
