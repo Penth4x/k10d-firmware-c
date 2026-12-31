@@ -290,10 +290,11 @@ function on_tick()
     local tel = cam.telemetry and cam.telemetry() or {}
     local ae  = cam.ae_info and cam.ae_info() or {}
     local af  = cam.af_info and cam.af_info() or {}
-    local sig = string.format('%s|%d|%d|%d|%d|%d|%d|%d',
+    local sig = string.format('%s|%d|%d|%d|%d|%d|%d|%d|%d|%s|%s',
       tostring(tel.mode_name or tel.mode_code or ''),
       ae.eff_tvd or 0, ae.eff_avd or 0, ae.fnum_x10 or 0,
-      ae.eff_xvd or 0, ae.lens_id or 0, ae.lens_focal_mm or 0, af.af_mask0 or 0)
+      ae.eff_xvd or 0, ae.lens_id or 0, ae.lens_focal_mm or 0, af.af_mask0 or 0,
+      tel.sr_switch and 1 or 0, tostring(tel.af_point or ''), tostring(tel.metering or ''))
     if sig ~= (m42_cfg._info_sig or '') then
       m42_cfg._info_sig = sig
       draw_info()
@@ -433,7 +434,7 @@ function on_input(ev)
       end
     end
   else
-    if lcd_dimmed and not ev.shutter_half then
+    if lcd_dimmed then
       if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
       lcd_dimmed = false
     end
@@ -443,7 +444,7 @@ function on_input(ev)
        and screen ~= 'delete_photo' and screen ~= 'raw_dev' and screen ~= 'batch_dev' then
       pz.ir_ttl = 0
       screen = 'info'
-      LCD_T.sleep()
+      on_draw()
       return
     end
   end
