@@ -3093,9 +3093,11 @@ static uint32_t g_thumb_sig_lo;
 static uint32_t g_thumb_sig_hi;
 static uint8_t  g_thumb_valid;
 static uint8_t  g_thumb_is_loupe;
+static uint8_t  g_thumb_desq;
 static int16_t  g_thumb_pan_x;
 static int16_t  g_thumb_pan_y;
 static uint8_t  g_preview_loupe_en;
+static uint8_t  g_preview_desq;
 static int16_t  g_preview_loupe_px;
 static int16_t  g_preview_loupe_py;
 static uint16_t g_preview_crop_x;
@@ -3107,11 +3109,12 @@ static uint16_t g_thumb_crop_y;
 static uint16_t g_thumb_crop_w;
 static uint16_t g_thumb_crop_h;
 
-void k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y) {
+void k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y, uint8_t desq_idx) {
     /* Multi-step hardware B2Y zoom: 0=1x full, 1=2x, 2=3x, 3=6x (1:1 native pixels) */
     g_preview_loupe_en = (uint8_t)clamp_i32(enable, 0, 3);
     g_preview_loupe_px = (int16_t)clamp_i32(pan_x, -100, 100);
     g_preview_loupe_py = (int16_t)clamp_i32(pan_y, -100, 100);
+    g_preview_desq     = (desq_idx <= 4U) ? desq_idx : 0U;
 }
 
 void k10d_lab_set_preview_crop(uint16_t x0, uint16_t y0, uint16_t cw, uint16_t ch) {
@@ -3148,10 +3151,11 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
         }
     }
     uint8_t lflag = (uint8_t)clamp_i32(loupe, 0, 3);
+    uint8_t dflag = (lflag > 0U && g_preview_desq <= 4U) ? g_preview_desq : 0U;
     int16_t px = (int16_t)clamp_i32(pan_x, -100, 100);
     int16_t py = (int16_t)clamp_i32(pan_y, -100, 100);
     if (g_thumb_valid && g_thumb_sig_lo == h0 && g_thumb_sig_hi == h1 &&
-        g_thumb_is_loupe == lflag &&
+        g_thumb_is_loupe == lflag && g_thumb_desq == dflag &&
         g_thumb_crop_x == g_preview_crop_x && g_thumb_crop_y == g_preview_crop_y &&
         g_thumb_crop_w == g_preview_crop_w && g_thumb_crop_h == g_preview_crop_h &&
         (lflag == 0U || (g_thumb_pan_x == px && g_thumb_pan_y == py))) {
@@ -3163,7 +3167,7 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
     uint32_t roi_w = (g_preview_crop_w > 0U) ? (uint32_t)g_preview_crop_w : 3872U;
     uint32_t roi_h = (g_preview_crop_w > 0U) ? (uint32_t)g_preview_crop_h : 2592U;
 
-    if (lflag >= 3U && roi_w >= 640U && roi_h >= 480U) {
+    if (lflag >= 3U && dflag == 0U && roi_w >= 640U && roi_h >= 480U) {
         /* Exact 1:1 native sensor crop (672x496 packed-12-bit BE, even RGGB phase, <1.5 ms memcpy!) */
         uint32_t max_x0 = roi_w - 640U;
         uint32_t max_y0 = roi_h - 480U;
@@ -3185,6 +3189,12 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
         static uint16_t s_mini_sx1[336];
         uint32_t win_w = (lflag == 1U) ? 1936U : ((lflag == 2U) ? 1280U : ((lflag >= 3U) ? 640U : roi_w));
         uint32_t win_h = (lflag == 1U) ? 1296U : ((lflag == 2U) ?  960U : ((lflag >= 3U) ? 480U : roi_h));
+        if (dflag > 0U) {
+            static const uint8_t k_inv_n[5] = { 1U, 3U, 2U, 5U, 1U };
+            static const uint8_t k_inv_d[5] = { 1U, 4U, 3U, 9U, 2U };
+            win_w = ((win_w * (uint32_t)k_inv_n[dflag]) / (uint32_t)k_inv_d[dflag]) & ~1U;
+            if (win_w < 64U) win_w = 64U;
+        }
         if (win_w > roi_w) win_w = roi_w;
         if (win_h > roi_h) win_h = roi_h;
         uint32_t base_x = (lflag == 0U) ? roi_x : ((roi_x + (uint32_t)((px + 100) * (int32_t)(roi_w - win_w)) / 200U) & ~1U);
@@ -3277,6 +3287,7 @@ static const uint8_t *lab_ensure_mini_raw_cache(const uint8_t *raw, int loupe, i
     g_thumb_sig_lo   = h0;
     g_thumb_sig_hi   = h1;
     g_thumb_is_loupe = lflag;
+    g_thumb_desq     = dflag;
     g_thumb_pan_x    = px;
     g_thumb_pan_y    = py;
     g_thumb_crop_x   = g_preview_crop_x;
@@ -3400,6 +3411,48 @@ static int lab_run_b2y_preview_to_fb(const uint8_t *raw, uint32_t dst_fb_va,
         if (lflag == 0U) {
             if (lab_hw_b2y_4x4_rescon_to_fb(raw, dst_fb_va, wb_mode, wb_ba, wb_gm, 1U)) {
                 return 1;
+            }
+        } else if (g_preview_desq >= 1U && g_preview_desq <= 4U) {
+            /* Full-screen horizontally-desqueezed hardware B2Y (symmetric div) + Dual-RESCON zoom:
+             * zero letterbox black bars, full 480-line vertical sharpness for anamorphic focus check!
+             * [lflag-1][desq-1] = { in_w, in_h, div, rc_src_w }: all in_w%64==0, out_w%32==0, out<=0x96000. */
+            static const uint16_t k_dq_cfg[3][4][4] = {
+                /* lflag=1 (1.5x, in_h=1920): 2.00x uses 1280x1920 div2 -> 640x960 -> full 640px H! */
+                { {1920U, 1920U, 4U, 480U}, {1792U, 1920U, 4U, 428U}, {1408U, 1920U, 4U, 352U}, {1280U, 1920U, 2U, 640U} },
+                /* lflag=2 (3x,   in_h=960):  2.00x uses  640x960  div1 -> 640x960 -> full 640px H! */
+                { { 960U,  960U, 2U, 480U}, { 896U,  960U, 2U, 428U}, { 704U,  960U, 2U, 352U}, { 640U,  960U, 1U, 640U} },
+                /* lflag=3 (1:1,  in_h=480):  2.00x uses  320x480  div1 -> 320x480 -> 2x H stretch! */
+                { { 512U,  480U, 1U, 480U}, { 448U,  480U, 1U, 428U}, { 384U,  480U, 1U, 356U}, { 320U,  480U, 1U, 320U} },
+            };
+            const uint16_t *cfg = k_dq_cfg[lflag - 1U][g_preview_desq - 1U];
+            uint16_t in_w  = cfg[0];
+            uint16_t in_h  = cfg[1];
+            uint8_t  div   = (uint8_t)cfg[2];
+            uint16_t src_w = cfg[3];
+            uint16_t out_w = (uint16_t)(in_w / div);
+            uint16_t out_h = (uint16_t)(in_h / div);
+            uint32_t stage_max = 0U;
+            uint8_t *stage = k10d_prime_get_usb_stage_buf(&stage_max);
+            if (stage && stage_max >= (K10D_DS_TMP_OFF + 0x100000U)) {
+                uint32_t tmp_y  = (uint32_t)(uintptr_t)(stage + K10D_DS_TMP_OFF);
+                uint32_t tmp_cb = tmp_y + 0x96000U;
+                uint32_t tmp_cr = tmp_cb + 0x26000U;
+                uint32_t max_x = 3872U - (uint32_t)in_w;
+                uint32_t max_y = 2592U - (uint32_t)in_h;
+                uint32_t rx = 32U + (uint32_t)((px + 100) * (int32_t)max_x) / 200U;
+                uint32_t ry = 16U + (uint32_t)((py + 100) * (int32_t)max_y) / 200U;
+                if (k10d_prime_stage_b2y_downscaled_to_planes(raw, rx, ry, in_w, in_h, div, div,
+                                                              tmp_y, tmp_cb, tmp_cr,
+                                                              wb_mode, wb_ba, wb_gm, 1U) &&
+                    lab_rc_resize_single(tmp_y, dst_fb_va,
+                                         src_w, out_h, out_w,
+                                         640U, 480U, 640U, 0x0000U) &&
+                    k10d_lab_rc_resize_dual(tmp_cb, dst_fb_va + K10D_FB_CB_OFF,
+                                            tmp_cr, dst_fb_va + K10D_FB_CR_OFF,
+                                            (uint16_t)(src_w >> 1), (uint16_t)(out_h >> 1), (uint16_t)(out_w >> 1),
+                                            320U, 240U, 320U)) {
+                    return 1;
+                }
             }
         } else {
             uint16_t in_w = (lflag == 1U) ? 2560U : ((lflag == 2U) ? 1280U : 640U);
@@ -3763,20 +3816,23 @@ int k10d_lab_zebra_overlay(int hi_thr, int lo_thr, int *hi_pct_out, int *lo_pct_
 
 
 /* True 1:1 (or 2:1 magnified) native sensor-pixel crop straight from 3936x2624 12-bit RGGB RAW!
- * pan_x, pan_y in [-100..+100] matching Playback zoom minimap coordinates. */
-int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x) {
+ * pan_x, pan_y in [-100..+100] matching Playback zoom minimap coordinates; desq_idx in [0..4]. */
+int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x, uint8_t desq_idx) {
     uint32_t raw_len = 0U;
     const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
     if (!raw || raw_len < K10D_RAW_FRAME_BYTES) return 0;
 
     pan_x = clamp_i32(pan_x, -100, 100);
     pan_y = clamp_i32(pan_y, -100, 100);
+    if (desq_idx > 4U) desq_idx = 0U;
 
     /* Active sensor crop: x in [32..3903] (3872px), y in [16..2607] (2592px).
      * At 1:1 (zoom_2x==0), we sample 320x240 Bayer quads = 640x480 native sensor pixels!
-     * At 2:1 (zoom_2x!=0), we sample 160x120 Bayer quads = 320x240 sensor pixels -> 2x crisp! */
-    const uint32_t span_x = zoom_2x ? 320U : 640U;
-    const uint32_t span_y = zoom_2x ? 240U : 480U;
+     * At 2:1 (zoom_2x!=0), we sample 160x120 Bayer quads (narrowed horizontally if desq_idx>0)! */
+    static const uint16_t k_sqx_2x[5] = { 160U, 120U, 106U, 88U, 80U };
+    const uint32_t span_qx = zoom_2x ? (uint32_t)k_sqx_2x[desq_idx] : 320U;
+    const uint32_t span_x  = span_qx * 2U;
+    const uint32_t span_y  = zoom_2x ? 240U : 480U;
     uint32_t max_x0 = 3872U - span_x;
     uint32_t max_y0 = 2592U - span_y;
     uint32_t x0 = (32U + (uint32_t)((pan_x + 100) * (int32_t)max_x0) / 200U) & ~1U;
@@ -3801,6 +3857,24 @@ int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x) {
     uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
 
     if (!zoom_2x) {
+        if (desq_idx > 0U) {
+            /* Hardware 1:1 horizontally-desqueezed B2Y + RESCON loupe straight onto Layer A (~8 ms!) */
+            uint8_t  sv_en = g_preview_loupe_en, sv_dq = g_preview_desq;
+            int16_t  sv_px = g_preview_loupe_px, sv_py = g_preview_loupe_py;
+            uint16_t sv_cw = g_preview_crop_w;
+            g_preview_loupe_en = 3U;
+            g_preview_loupe_px = (int16_t)pan_x;
+            g_preview_loupe_py = (int16_t)pan_y;
+            g_preview_desq     = desq_idx;
+            g_preview_crop_w   = 0U;
+            int ok = lab_run_b2y_preview_to_fb(raw, k10d_lvgl_get_layer_a_fb(), 0U, 0, 0);
+            g_preview_loupe_en = sv_en;
+            g_preview_loupe_px = sv_px;
+            g_preview_loupe_py = sv_py;
+            g_preview_desq     = sv_dq;
+            g_preview_crop_w   = sv_cw;
+            if (ok) return 1;
+        }
         /* Slice #62: True 1:1 native sensor pixels via REAL single-strip 640x480 Hardware B2Y (~3 ms!) */
         const uint8_t *mini = lab_ensure_mini_raw_cache(raw, 1, pan_x, pan_y);
         if (mini && k10d_prime_stage_b2y_mini_to_layer_a(mini, 0U, 0, 0, 1U)) {
@@ -3809,7 +3883,11 @@ int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x) {
         g_lab_hw_miss_count++;
         return 0;
     } else {
-        /* 2:1 sensor pixel magnification: 160x120 Bayer quads -> 4x4 screen blocks */
+        /* 2:1 sensor pixel magnification (horizontally desqueezed when desq_idx > 0) */
+        uint16_t qx_map[160];
+        for (uint32_t dx = 0U; dx < 160U; dx++) {
+            qx_map[dx] = (uint16_t)((dx * span_qx) / 160U);
+        }
         for (uint32_t qy = 0U; qy < 120U; qy++) {
             if ((qy & 31U) == 31U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
             const uint8_t *row0 = raw + (y0 + qy * 2U) * K10D_RAW_STRIDE;
@@ -3820,7 +3898,8 @@ int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x) {
             uint8_t *dcr0 = dst_cr + (size_t)(qy * 2U) * 320U;
             uint8_t *dcr1 = dcr0 + 320U;
 
-            for (uint32_t qx = 0U; qx < 160U; qx++) {
+            for (uint32_t dx = 0U; dx < 160U; dx++) {
+                uint32_t qx = qx_map[dx];
                 uint16_t r0 = 0U, g0 = 0U, g1 = 0U, b0 = 0U;
                 read_bayer12_pair(row0, x0 + qx * 2U, &r0, &g0);
                 read_bayer12_pair(row1, x0 + qx * 2U, &g1, &b0);
@@ -3840,12 +3919,12 @@ int k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x) {
                 uint8_t Cb = (uint8_t)clamp_i32(128 + ((-43 * R - 85 * G + 128 * B) >> 8), 0, 255);
                 uint8_t Cr = (uint8_t)clamp_i32(128 + ((128 * R - 107 * G - 21 * B) >> 8), 0, 255);
 
-                uint32_t x4 = qx << 2;
+                uint32_t x4 = dx << 2;
                 for (int dy = 0; dy < 4; dy++) {
                     uint8_t *p = dy_b + (size_t)dy * 640U + x4;
                     p[0] = Y; p[1] = Y; p[2] = Y; p[3] = Y;
                 }
-                uint32_t cx2 = qx << 1;
+                uint32_t cx2 = dx << 1;
                 dcb0[cx2] = Cb; dcb0[cx2 + 1U] = Cb; dcb1[cx2] = Cb; dcb1[cx2 + 1U] = Cb;
                 dcr0[cx2] = Cr; dcr0[cx2 + 1U] = Cr; dcr1[cx2] = Cr; dcr1[cx2 + 1U] = Cr;
             }
@@ -4057,7 +4136,9 @@ int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_
     int16_t lpx = (int16_t)clamp_i32(g_preview_loupe_px, -100, 100);
     int16_t lpy = (int16_t)clamp_i32(g_preview_loupe_py, -100, 100);
 
-    if (desq_idx > 4U || lflag > 0U) desq_idx = 0U;
+    if (desq_idx > 4U) desq_idx = 0U;
+    uint8_t cache_desq = (lflag > 0U) ? g_preview_desq : desq_idx;
+    if (lflag > 0U) desq_idx = 0U; /* zoomed view is already full-screen horizontally desqueezed */
 
     uint8_t *before_fb = stage + K10D_SPLIT_BEFORE_OFF;
     uint8_t *after_fb  = stage + K10D_SPLIT_AFTER_OFF;
@@ -4077,7 +4158,7 @@ int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_
                     g_split_sig_lo == raw_h0 &&
                     g_split_sig_hi == raw_h1 &&
                     g_split_loupe  == lflag &&
-                    g_split_desq   == desq_idx &&
+                    g_split_desq   == cache_desq &&
                     g_split_crop_x == g_preview_crop_x &&
                     g_split_crop_y == g_preview_crop_y &&
                     g_split_crop_w == g_preview_crop_w &&
@@ -4122,7 +4203,7 @@ int k10d_lab_split_before_left(int split_x, uint8_t desq_idx, int after_already_
         g_split_loupe  = lflag;
         g_split_pan_x  = lpx;
         g_split_pan_y  = lpy;
-        g_split_desq   = desq_idx;
+        g_split_desq   = cache_desq;
         g_split_crop_x = g_preview_crop_x;
         g_split_crop_y = g_preview_crop_y;
         g_split_crop_w = g_preview_crop_w;
@@ -4239,5 +4320,8 @@ int k10d_lab_desqueeze_layer_a(uint8_t desq_idx) {
     uint8_t *dst_y = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
     if (!dst_y) return 0;
     desqueeze_ycbcr420_inplace(dst_y, desq_idx);
+    if ((uint32_t)(uintptr_t)dst_y == k10d_lvgl_get_layer_a_fb()) {
+        k10d_layer_a_snapshot_orig();
+    }
     return 1;
 }

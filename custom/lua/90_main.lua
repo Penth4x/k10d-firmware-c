@@ -1516,7 +1516,7 @@ function on_input(ev)
         rdev.close_mod(); on_draw(); return
       end
       rdev.prev_dirty = 0; rdev.full_dirty = 0; rdev.loupe = false; rdev.zoom = 0
-      if cam.lab_set_preview_loupe then cam.lab_set_preview_loupe(0, 0, 0) end
+      if cam.lab_set_preview_loupe then cam.lab_set_preview_loupe(0, 0, 0, 0) end
       if cam.lab_set_preview_crop then cam.lab_set_preview_crop(0, 0, 0, 0) end
       apply_recipe_hw()
       if rdev.last_saved_path and open_shot_by_path(rdev.last_saved_path) then

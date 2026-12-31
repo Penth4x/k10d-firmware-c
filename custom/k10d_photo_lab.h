@@ -117,7 +117,7 @@ int  k10d_lab_dct_focus_peak(int threshold, int *score_out, int *blocks_out, int
 int  k10d_lab_zebra_overlay(int hi_thr, int lo_thr, int *hi_pct_out, int *lo_pct_out);
 
 /* Razor-sharp 1:1 native sensor-pixel crop (640x480 or 320x240->2x) straight from 12-bit Bayer RAW */
-int  k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x);
+int  k10d_lab_raw_loupe(int pan_x, int pan_y, int zoom_2x, uint8_t desq_idx);
 
 /* Render neutral Stock RAW on the left [0..split_x) of Layer A for seamless HW Before/After compare */
 int  k10d_lab_preview_begin_offscreen(void);
@@ -156,7 +156,7 @@ int      k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
                                        uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                        uint8_t is_bw,
                                        uint32_t *out_raw_va, int32_t *out_ped_y12);
-void     k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y);
+void     k10d_lab_set_preview_loupe(int enable, int pan_x, int pan_y, uint8_t desq_idx);
 uint32_t k10d_lab_get_hw_miss_count(void);
 
 /* Slice #66/#67: Per-Body Hardware Fingerprint (Factory NOR 0x10006000 + 0x100E0000 + 0x107E0000)

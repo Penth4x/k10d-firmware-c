@@ -2585,7 +2585,8 @@ static int l_cam_lab_set_preview_loupe(lua_State *L) {
     int z = lua_isinteger(L, 1) ? (int)lua_tointeger(L, 1) : (lua_toboolean(L, 1) ? 3 : 0);
     int px = (int)luaL_optinteger(L, 2, 0);
     int py = (int)luaL_optinteger(L, 3, 0);
-    k10d_lab_set_preview_loupe(z, px, py);
+    uint8_t dq = (uint8_t)luaL_optinteger(L, 4, 0);
+    k10d_lab_set_preview_loupe(z, px, py, dq);
     return 0;
 }
 
@@ -2887,7 +2888,8 @@ static int l_cam_lab_raw_loupe(lua_State *L) {
     int px = (int)luaL_optinteger(L, 1, 0);
     int py = (int)luaL_optinteger(L, 2, 0);
     int z2 = lua_toboolean(L, 3);
-    lua_pushboolean(L, k10d_lab_raw_loupe(px, py, z2) ? 1 : 0);
+    uint8_t dq = (uint8_t)luaL_optinteger(L, 4, 0);
+    lua_pushboolean(L, k10d_lab_raw_loupe(px, py, z2, dq) ? 1 : 0);
     return 1;
 }
 
@@ -3176,6 +3178,8 @@ static int l_cam_load_jpeg_layer_a(lua_State *L) {
         lua_pushstring(L, "JPEG decode inactive");
         return 5;
     }
+    int preview_wide = (ex.width > 0U && ex.height > 0U &&
+                        (uint32_t)ex.width * 10U > (uint32_t)ex.height * 17U);
     if (is_raw && raw_ex.has_exif) ex = raw_ex;
 
     lua_pushboolean(L, 1);
@@ -3186,6 +3190,10 @@ static int l_cam_load_jpeg_layer_a(lua_State *L) {
         lua_rawseti(L, -2, i + 1);
     }
     push_exif_table(L, &ex);
+    if (preview_wide) {
+        lua_pushboolean(L, 1);
+        lua_setfield(L, -2, "wide_preview");
+    }
     lua_pushnil(L);
     return 5;
 }
