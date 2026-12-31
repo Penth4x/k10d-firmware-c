@@ -1058,6 +1058,24 @@ local function load_m42_state()
       m42_cfg.adapter_i = a
     end
   end
+  if lab then
+    local ds = string.match(txt, 'desq=([%d%.]+x)')
+    local di = nil
+    if ds then
+      for i, v in ipairs(lab_desq) do
+        if v == ds then di = i; break end
+      end
+    end
+    if not di then
+      local a = m42_cfg.adapters[m42_cfg.adapter_i]
+      di = (a and a.desq_i) or 1
+    end
+    lab.desq_i = di
+    m42_cfg.sync_from_desq()
+    if di > 1 and tabs and tabs[1] and tabs[1].items[15] then
+      tabs[1].items[15].idx = 1
+    end
+  end
 end
 
 local function save_m42_state(skip_companion)

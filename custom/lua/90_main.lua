@@ -849,7 +849,7 @@ function on_input(ev)
     if ev.raw and tabs[1].items[15] then step_item(tabs[1].items[15], 1); on_draw(); return end
     if ev.right then prev_assist_idx = (prev_assist_idx % #prev_assist_names) + 1; on_draw(); return end
     if ev.left  then prev_assist_idx = ((prev_assist_idx - 2) % #prev_assist_names) + 1; on_draw(); return end
-    if ev.ok    then lab.desq_i = (lab.desq_i % #lab_desq) + 1; m42_cfg.sync_from_desq(); on_draw(); return end
+    if ev.ok    then lab.desq_i = (lab.desq_i % #lab_desq) + 1; m42_cfg.sync_from_desq(); save_m42_state(true); on_draw(); return end
     if ev.down  then recipe_idx = (recipe_idx % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
     if ev.up    then recipe_idx = ((recipe_idx - 2) % #recipes) + 1; apply_recipe_hw(); on_draw(); return end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
@@ -1073,16 +1073,16 @@ function on_input(ev)
     if ev.menu or ev.info then screen = 'fn'; built_screen = nil; on_draw(); return end
     local cur = fn_items.ext.crop_get()
     if ev.green then
-      fn_items.ext.crop_set(1, false); on_draw(); return
+      fn_items.ext.crop_set(1, true); on_draw(); return
     end
     if ev.left or ev.right then
       local nxt = (cur <= 6) and math.min(10, 6 + math.min(4, cur)) or math.min(6, cur - 6)
-      fn_items.ext.crop_set(nxt, false); on_draw(); return
+      fn_items.ext.crop_set(nxt, true); on_draw(); return
     end
     if ev.down or ev.up or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.up or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       local nxt = ((cur - 1 + d) % 10) + 1
-      fn_items.ext.crop_set(nxt, false); on_draw(); return
+      fn_items.ext.crop_set(nxt, true); on_draw(); return
     end
     if ev.ok then
       recipes.save_state(true); save_m42_state(true)

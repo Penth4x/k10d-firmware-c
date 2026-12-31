@@ -118,7 +118,7 @@ local function load_recipe_state()
     end
     local asp = tonumber(string.match(txt, 'aspect=(%d+)'))
     if asp and asp >= 1 and asp <= 6 and tabs[1].items[15] then
-      tabs[1].items[15].idx = asp
+      tabs[1].items[15].idx = (lab and (lab.desq_i or 1) > 1) and 1 or asp
     end
     local bwf = tonumber(string.match(txt, 'bw=(%d+)'))
     if bwf and bwf >= 1 and bwf <= 6 and tabs[1].items[16] then

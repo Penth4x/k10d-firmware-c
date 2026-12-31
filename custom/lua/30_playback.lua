@@ -1587,7 +1587,17 @@ function rdev.open(entry)
   rdev.sub_row = 1
   rdev.mod_saved = {}
   rdev.split_was = false
-  rdev.desq_i = 1
+  rdev.desq_i = (lab and lab.desq_i) or 1
+  if rdev.desq_i <= 1 and e and e.path and cam.raw_exif then
+    local pex = cam.raw_exif(e.path)
+    if pex then
+      local tag = tostring(pex.description or '') .. ' ' .. tostring(pex.lens or '')
+      if string.find(tag, '2.00x', 1, true) or string.find(tag, '2x', 1, true) then rdev.desq_i = 5
+      elseif string.find(tag, '1.80x', 1, true) then rdev.desq_i = 4
+      elseif string.find(tag, '1.50x', 1, true) then rdev.desq_i = 3
+      elseif string.find(tag, '1.33x', 1, true) then rdev.desq_i = 2 end
+    end
+  end
   rdev.rec_i = recipe_idx or 1
   rdev.grain_i = 1
   rdev.vig_i = 1
