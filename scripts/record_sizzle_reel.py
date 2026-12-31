@@ -1556,9 +1556,9 @@ def main():
     )
     act5_card = (
         4.8,
-        "ACT V  ·  CUSTOM UI, COMPANION USB, SAFETY & ROADMAP",
-        "Customizable, Connected & Safe",
-        "Configurable Menus · Phone & Computer Companion · Reversible Install · Roadmap",
+        "ACT V  ·  CUSTOM UI, SAFETY & ROADMAP",
+        "Customizable, Reversible & Open",
+        "Custom Menus & Themes · Safe Reversible Install · What's Next for v2.0",
     )
     closing_card = (
         5.5,
@@ -1741,12 +1741,13 @@ def main():
     entries.extend(ui_act2_capture)
     entries.append(("tech", "jpeg_q98", 15.0))
 
-    # ACT III: On-Camera 10-Module Film Lab + Interactive Crop/XPan -> Highlight Recovery -> 7 HW Engines -> Browser/Android WASM Film Lab
+    # ACT III: On-Camera 10-Module Film Lab + Interactive Crop/XPan -> Highlight Recovery -> 7 HW Engines -> Browser/Phone Film Lab -> USB Companion
     entries.append(("card", *act3_card))
     entries.extend(ui_act3_filmlab)
     entries.append(("tech", "highlight_rec", 16.0))
     entries.append(("tech", "hw_accel", 16.5))
     entries.append(("tech", "wasm_filmlab", 18.5))
+    entries.append(("tech", "usb", 17.5))
 
     # ACT IV: Breaking ISO 1600 — High-ISO Hardware DCT NR, Neutral Pedestal & Silent Astro Cal
     entries.append(("card", *act4_card))
@@ -1758,25 +1759,24 @@ def main():
     entries.append(("tech", "astro_cal", 18.5))
     entries.append(("tech", "astro_kdc2", 16.5))
 
-    # ACT V: Scriptable Lua 5.4 UI (+ live QEMU hot-patch demo), Live USB 2.0, Bootloader Safety & Roadmap
+    # ACT V: Customizable UI & Menus, Reversible Bootloader Safety & Roadmap
     entries.append(("card", *act5_card))
     entries.append(("tech", "lua_hotpatch", 19.5))
     hp_base = "/home/memorai/k10d-writeup/sizzle"
     hp_seq = [
-        ("hotpatch_01_default.png", 2.0, "Live Lua Layout Switch",
-         "Default PentH4X Home Screen (running live in QEMU-FRN)", "DEFAULT HUD"),
-        ("hotpatch_02_astro_red.png", 3.0, "Live Layout: C:\\ASTRO.LUA",
-         "cam.run_sd_script('C:\\ASTRO.LUA') — red night-vision layout", "C:\\ASTRO.LUA"),
-        ("hotpatch_03_street_daylight.png", 3.0, "Live Layout: C:\\STREET.LUA",
-         "cam.run_sd_script('C:\\STREET.LUA') — high-contrast daylight layout", "C:\\STREET.LUA"),
-        ("hotpatch_04_restored.png", 1.8, "Instant Restore (No Reflash)",
-         "ui.clear(); on_tick() — back to the default PentH4X Home Screen", "DEFAULT RESTORED"),
+        ("hotpatch_01_default.png", 2.0, "Customizable Camera UI",
+         "Default PentH4X HUD — clean high-contrast daily shooting layout", "DEFAULT HUD"),
+        ("hotpatch_02_astro_red.png", 3.0, "Night-Vision Astro Layout",
+         "Loaded straight off SD card — red HUD protects dark-adapted eyes", "ASTRO THEME"),
+        ("hotpatch_03_street_daylight.png", 3.0, "High-Contrast Street Layout",
+         "Large daylight-readable shutter, aperture & focus scale for bright sun", "STREET THEME"),
+        ("hotpatch_04_restored.png", 1.8, "Instant Switch — No Reflash",
+         "Flip back to the default layout anytime with zero rebooting", "DEFAULT RESTORED"),
     ]
     for fn, hdur, hch, hsub, hpill in hp_seq:
         hp = os.path.join(hp_base, fn)
         if os.path.exists(hp):
             entries.append(("shot", hp, hdur, hch, hsub, [], hpill))
-    entries.append(("tech", "usb", 17.5))
     entries.append(("tech", "bootloader", 17.5))
     entries.append(("tech", "roadmap", 21.0))
     entries.append(("card", *closing_card))
