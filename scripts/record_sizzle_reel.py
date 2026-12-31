@@ -1748,7 +1748,6 @@ def main():
     entries.append(("card", *act4_card))
     entries.extend(ui_act4_iso)
     entries.append(("tech", "dct_how", 20.0))
-    entries.append(("tech", "dct", 12.0))
     entries.append(("tech", "pedestal", 17.5))
     entries.append(("tech", "pedestal_chart", 20.0))
     entries.append(("tech", "iso12800", 12.0))
