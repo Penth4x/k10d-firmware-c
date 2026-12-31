@@ -182,7 +182,7 @@ local function open_shot_photo(idx)
             local pex = ex or cam.raw_exif(entry.path)
             local dq = math.max(0, math.min(4, (lab and lab.desq_i or 1) - 1))
             if dq == 0 and pex then
-              local tag = tostring(pex.description or '') .. ' ' .. tostring(pex.lens or '')
+              local tag = tostring(pex.description or '') .. ' ' .. tostring(pex.lens_model or '')
               if string.find(tag, '2.00x', 1, true) or string.find(tag, '2x', 1, true) then dq = 4
               elseif string.find(tag, '1.80x', 1, true) then dq = 3
               elseif string.find(tag, '1.50x', 1, true) then dq = 2
@@ -1587,11 +1587,11 @@ function rdev.open(entry)
   rdev.sub_row = 1
   rdev.mod_saved = {}
   rdev.split_was = false
-  rdev.desq_i = (lab and lab.desq_i) or 1
-  if rdev.desq_i <= 1 and e and e.path and cam.raw_exif then
+  rdev.desq_i = 1
+  if e and e.path and cam.raw_exif then
     local pex = cam.raw_exif(e.path)
     if pex then
-      local tag = tostring(pex.description or '') .. ' ' .. tostring(pex.lens or '')
+      local tag = tostring(pex.description or '') .. ' ' .. tostring(pex.lens_model or '')
       if string.find(tag, '2.00x', 1, true) or string.find(tag, '2x', 1, true) then rdev.desq_i = 5
       elseif string.find(tag, '1.80x', 1, true) then rdev.desq_i = 4
       elseif string.find(tag, '1.50x', 1, true) then rdev.desq_i = 3
