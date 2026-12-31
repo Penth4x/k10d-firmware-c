@@ -233,7 +233,7 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
         cy += 222
 
     d.rounded_rectangle([76, 892, 1204, 978], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
-    foot = "Next: Watch M1.8 -> M0.0 track live on the HUD"
+    foot = "Measured live on K10D silicon  ·  Next: Live SAFOX VIII Phase Scope"
     bb = d.textbbox((0, 0), foot, font=F_DIAG_H2)
     d.text(((size[0] - (bb[2] - bb[0])) // 2, 920), foot, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
@@ -312,7 +312,7 @@ def render_kan_architecture_card(progress: float, size=(1280, 1080)) -> Image.Im
     return _render_kan_triptych_card(
         "HARDWARE ACCELERATED FILM SIMULATION · FUJI FORTIA SP 50",
         "3D Film LUTs via KANs on 2006 1D-LUT Hardware",
-        "55+ true 3D film looks — running on 2006 1D-LUT hardware",
+        "58+ true 3D film looks — running on 2006 1D-LUT hardware",
         fig12, sky_trip, cols, progress, size,
     )
 
@@ -417,6 +417,11 @@ def render_highlight_recovery_card(progress: float, size=(1280, 1080)) -> Image.
 def render_hw_accelerators_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """All 7 real-silicon Milbeaut M-4 hardware imaging engines unlocked on Body #2."""
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_hw_accelerators.png", progress, size)
+
+
+def render_anamorphic_kowa_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Real Body #2 Kowa Prominar 8Z 2.00x CinemaScope (Subaru XT + Kubota, 20.1 MP + Dehaze)."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/sizzle/anamorphic_kowa_preview.png", progress, size)
 
 
 def render_hw_tricks_card(progress: float, size=(1280, 1080)) -> Image.Image:
@@ -851,6 +856,8 @@ def main():
             FRN_CAP_MODEL="1",
             FRN_SRAW=sraw_path,
             FRN_GPIO107="0x20",
+            FRN_LENS="none",
+            FRN_JIT="1",
         )
 
         qemu = subprocess.Popen(
@@ -915,7 +922,7 @@ def main():
                 if cmax > 100:
                     saw_splash = True
                     boot_snaps.append(p)
-                time.sleep(0.10 if saw_splash else 0.12)
+                time.sleep(0.05 if saw_splash else 0.06)
 
             last_b = None
             for p in boot_snaps:
@@ -924,10 +931,10 @@ def main():
                     uniq_boot.append(p)
                     last_b = b
             print(f"Captured {len(uniq_boot)} unique cold-boot splash frames", flush=True)
-            for bi, bp in enumerate(uniq_boot[:8]):
-                dur = 1.45 if bi == len(uniq_boot[:8]) - 1 else 0.16
+            if uniq_boot:
+                # Keep the final fully drawn splash frame (zero torn partial-render frames)
                 timeline.append((
-                    bp, dur,
+                    uniq_boot[-1], 1.65,
                     "Cold Boot\nSplash",
                     "LVGL 9 + Lua 5.4 on FR60",
                     [],
@@ -994,19 +1001,21 @@ def main():
             run_lua("on_input({raw=true})", wait_s=0.06)
             shot(0.65, "Instant Format\nToggle", "Dedicated Physical RAW Key", [], "RAW -> RAW+JPEG", wait_s=0.02)
 
-            # --- SCENE 3: 7-Card Fn Quick Menu Compass (1 card at a time!) ---
+            # --- SCENE 3: 8-Card Fn Quick Menu Compass (1 card at a time!) ---
             run_lua("on_input({fn=true})", wait_s=0.08)
-            shot(1.25, "7-Card Fn\nQuick Compass", "Classic K10D + 3 Corner Tools", [], "Fn BUTTON", wait_s=0.02)
+            shot(1.25, "8-Card Fn\nQuick Compass", "Classic K10D + 4 Corner Tools", [], "Fn BUTTON", wait_s=0.02)
 
             for ev_lua, pill, d in [
                 ("on_input({up=true})",    "UP  Drive Mode",   0.26),
                 ("on_input({right=true})", "U+R  Film Stocks", 0.45),
                 ("on_input({down=true})",  "RIGHT  ISO Speed", 0.22),
                 ("on_input({down=true})",  "DOWN  Flash Mode", 0.22),
+                ("on_input({right=true})", "D+R  Phase AF",    0.55),
+                ("on_input({left=true})",  "DOWN  Flash Mode", 0.16),
                 ("on_input({left=true})",  "D+L  Crop / Desq", 0.55),
             ]:
                 run_lua(ev_lua, wait_s=0.05)
-                shot(d, "7-Card Fn\nQuick Compass", "Chords or 2-Step D-Pad", [], pill, wait_s=0.02)
+                shot(d, "8-Card Fn\nQuick Compass", "Chords or 2-Step D-Pad", [], pill, wait_s=0.02)
 
             # --- SCENE 4: Crop & Anamorphic Desqueeze Picker (OK directly from highlighted D+L card!) ---
             run_lua("on_input({ok=true})", wait_s=0.08)
@@ -1026,7 +1035,7 @@ def main():
 
             # --- SCENE 5: M42 Lens Picker (highlight U+L card first, then open!) ---
             run_lua("on_input({up=true})", wait_s=0.06)
-            shot(0.28, "7-Card Fn\nQuick Compass", "Navigate to U+L Lens Card", [], "UP -> Left/Lens", wait_s=0.02)
+            shot(0.28, "8-Card Fn\nQuick Compass", "Navigate to U+L Lens Card", [], "UP -> Left/Lens", wait_s=0.02)
             run_lua("on_input({up=true, left=true})", wait_s=0.08)
             shot(0.85, "M42 Vintage\nLens Picker", "Fn -> U+L Instant Access", [], "Fn + U+L  (Lens)", wait_s=0.02)
             step_many("on_input({down=true})", 3, 0.26, "M42 Vintage\nLens Picker", "Browse Vintage Glass", "D-PAD  DOWN", hold_last=0.45)
@@ -1036,7 +1045,7 @@ def main():
             # --- SCENE 5b: Unlocked Extended ISO 50 - 12,800 Picker (Fn -> RIGHT -> OK) ---
             # Returning from M42 leaves fn_sel='ul'; down->left, right->right (ISO Speed)!
             run_lua("on_input({down=true}); on_input({right=true})", wait_s=0.06)
-            shot(0.32, "7-Card Fn\nQuick Compass", "Navigate to RIGHT: ISO Speed", [], "RIGHT -> ISO Speed", wait_s=0.02)
+            shot(0.32, "8-Card Fn\nQuick Compass", "Navigate to RIGHT: ISO Speed", [], "RIGHT -> ISO Speed", wait_s=0.02)
             run_lua("on_input({ok=true})", wait_s=0.08)
             shot(0.70, "Unlocked Extended\nISO 50 - 12,800", "5x2 ISO Grid + Auto Range up to 100-6400", [], "OK -> EXT ISO PICKER", wait_s=0.02)
             run_lua("on_input({down=true}); on_input({down=true}); on_input({down=true})", wait_s=0.06)
@@ -1282,6 +1291,171 @@ def main():
                 qemu.kill()
                 qemu.communicate()
 
+        # --- PASS 2: KAF 50mm Lens + SAFOX VIII Live Phase Scope + Anamorphic Playback & Zoom ---
+        print("Starting Pass 2: Live SAFOX VIII Phase Scope (FRN_LENS=50mm) + Anamorphic Playback/Zoom...", flush=True)
+        sd2_path = os.path.join(tmp, "sd2.img")
+        create_clean_sd(sd2_path, size_mb=64)
+        ana_dng = "/home/memorai/k10d-silicon-captures/anamorphic_yashinon_kowa/IMGP8818.DNG"
+        has_ana_dng = os.path.exists(ana_dng)
+        if has_ana_dng:
+            subprocess.run(["mmd", "-i", sd2_path, "::DCIM", "::DCIM/100PENTX"], check=True)
+            subprocess.run(["mcopy", "-i", sd2_path, ana_dng, "::DCIM/100PENTX/IMGP8818.DNG"], check=True)
+        usb_sock2 = os.path.join(tmp, "usb2.sock")
+        qmp_sock2 = os.path.join(tmp, "qmp2.sock")
+        env2 = dict(
+            os.environ,
+            FRN_USB_SOCK=usb_sock2,
+            FRN_SD=sd2_path,
+            FRN_COMPANION="1",
+            FRN_CAP_MODEL="1",
+            FRN_LENS="50mm",
+            FRN_AF_DEFOCUS="900",
+            FRN_JIT="1",
+        )
+        qemu2 = subprocess.Popen(
+            [args.qemu, "-M", "k10d", "-display", "none", "-serial", "null", "-monitor", "none",
+             "-qmp", f"unix:{qmp_sock2},server,nowait", "-bios", args.fw],
+            env=env2, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
+        )
+        try:
+            qs2 = None
+            for _ in range(150):
+                try:
+                    qs2 = socket.socket(socket.AF_UNIX)
+                    qs2.connect(qmp_sock2)
+                    break
+                except OSError:
+                    qs2 = None
+                    time.sleep(0.03)
+            if qs2 is None:
+                raise RuntimeError("Could not connect to Pass 2 QMP socket")
+            qf2 = qs2.makefile("rw")
+
+            def qmp2(cmd):
+                qf2.write(json.dumps(cmd) + "\n")
+                qf2.flush()
+                while True:
+                    line = qf2.readline()
+                    if not line:
+                        raise RuntimeError("Pass 2 QMP EOF")
+                    m = json.loads(line)
+                    if "return" in m or "error" in m:
+                        return m
+
+            qf2.readline()
+            qmp2({"execute": "qmp_capabilities"})
+
+            def snap2():
+                p = os.path.join(raw_dir, f"snap_{snap_idx[0]:04d}.png")
+                snap_idx[0] += 1
+                qmp2({"execute": "screendump", "arguments": {"filename": p, "format": "png"}})
+                return p
+
+            def key_s2(down):
+                qmp2({"execute": "input-send-event", "arguments": {
+                    "events": [{"type": "key", "data": {"down": down, "key": {"type": "qcode", "data": "s"}}}]
+                }})
+
+            host2 = UsbHost(usb_sock2)
+            host2.s.settimeout(120.0)
+            host2.recv_msg()
+            host2.bus_reset()
+            host2.ctrl_in(0x80, 0x06, 0x0100, 0, 18)
+            host2.ctrl_out(0x00, 0x05, 7, 0)
+            host2.ctrl_out(0x00, 0x09, 1, 0)
+            host2.ctrl_out(0x21, 0x22, 0x0003, 0)
+
+            for _ in range(120):
+                host2.bulk_out(b"!info\n")
+                resp2 = host2.bulk_in_pkt().decode("utf-8", "replace")
+                if "ui_stage=running" in resp2:
+                    print("Pass 2 USB READY:", resp2.strip(), flush=True)
+                    break
+                time.sleep(0.2)
+
+            def run_lua2(code, wait_s=0.10):
+                host2.bulk_out((code + "\n").encode())
+                out = host2.bulk_in_pkt().decode("utf-8", "replace").strip()
+                if wait_s > 0:
+                    time.sleep(wait_s)
+                return out
+
+            def shot2(dur, chapter, subtitle, key_pill, wait_s=0.05):
+                if wait_s > 0:
+                    time.sleep(wait_s)
+                p = snap2()
+                timeline.append((p, dur, chapter, subtitle, [], key_pill))
+                return p
+
+            # 2A) Live SAFOX VIII Phase-Detection Scope (Fn -> D+R)
+            run_lua2("on_input({fn=true})", wait_s=0.08)
+            run_lua2("on_input({down=true, right=true})", wait_s=0.12)
+            shot2(0.75, "SAFOX VIII\nPhase Scope", "Live Optical A/B Line Sensors (Fn -> D+R)", "Fn + D+R  (Phase AF)")
+
+            # Pulse half-press AF in stages so viewers watch real defocused A/B waves converge into green IN FOCUS!
+            def pulse_af_and_sample(hold_s):
+                key_s2(True)
+                time.sleep(hold_s)
+                key_s2(False)
+                time.sleep(0.22)
+                return run_lua2(
+                    "on_input({ok=true}); local d=cam.safox_read(1); "
+                    "print('PS', d and d.name, d and d.lag_x100, d and d.r_pct)",
+                    wait_s=0.06,
+                )
+
+            st1 = pulse_af_and_sample(0.65)
+            print(f"  Phase Scope (DEFOCUSED): {st1}", flush=True)
+            shot2(1.85, "SAFOX VIII\nPhase Scope", "Back-Focus Defocus: Cyan/Amber A/B Phase Split", "HALF-PRESS: DEFOCUSED", wait_s=0.02)
+
+            st2 = pulse_af_and_sample(0.45)
+            print(f"  Phase Scope (CONVERGING): {st2}", flush=True)
+            shot2(1.00, "SAFOX VIII\nPhase Scope", "Closed-Loop AF Motor Driving Toward Zero Lag", "AF CONVERGING", wait_s=0.02)
+
+            st3 = ""
+            for attempt in range(4):
+                st3 = pulse_af_and_sample(1.40 if attempt == 0 else 0.85)
+                print(f"  Phase Scope (LOCK try {attempt+1}): {st3}", flush=True)
+                toks = st3.split()
+                try:
+                    lag_v = abs(int(toks[-2]))
+                    if lag_v <= 15:
+                        break
+                except Exception:
+                    pass
+            shot2(2.25, "SAFOX VIII\nPhase Scope", "Phase-Locked Green IN FOCUS (0.00 px, r=100%)", "IN FOCUS LOCKED", wait_s=0.02)
+
+            # Switch to orthogonal cross-type sensor pair P3 Center-V (88px)
+            st_p3 = run_lua2("on_input({down=true}); local d=cam.safox_read(2); print('PS3', d and d.name, d and d.lag_x100, d and d.r_pct)", wait_s=0.08)
+            print(f"  Phase Scope (P3 Center-V): {st_p3}", flush=True)
+            shot2(1.55, "SAFOX VIII\nPhase Scope", "Cross-Type Orthogonal Pair: P3 Center-V (88px)", "PAIR: P3 CENTER-V", wait_s=0.02)
+
+            # 2B) Live Anamorphic EXIF Playback + Full-Screen Zoomed RAW Develop (IMGP8818.DNG Subaru XT!)
+            if has_ana_dng:
+                run_lua2("on_input({menu=true}); on_input({menu=true})", wait_s=0.10)
+                run_lua2("on_input({disp=true})", wait_s=0.40)
+                shot2(1.90, "Anamorphic EXIF\nPlayback & Zoom", "Auto 2.00x CinemaScope Playback from Shot EXIF", "PLAYBACK: 2.00x AUTO", wait_s=0.04)
+                run_lua2("on_input({fn=true})", wait_s=0.12)
+                run_lua2("on_input({ok=true})", wait_s=0.55)
+                shot2(1.40, "Anamorphic EXIF\nPlayback & Zoom", "Film Lab Auto-Detects 2.00x Anamorphic from EXIF", "FILM LAB: 2.00x EXIF", wait_s=0.04)
+                for zpill, zdur in [
+                    ("ZOOM 1.5x (HW DESQ)", 0.90),
+                    ("ZOOM 3x (HW DESQ)",   0.90),
+                    ("1:1 FULL-SCREEN DESQ", 1.85),
+                ]:
+                    run_lua2("on_input({rear_dial=1})", wait_s=0.35)
+                    shot2(zdur, "Anamorphic EXIF\nPlayback & Zoom", "Full-Screen 640x480 HW B2Y+RESCON Desqueezed Zoom", zpill, wait_s=0.04)
+
+            host2.close()
+            qs2.close()
+        finally:
+            qemu2.terminate()
+            try:
+                qemu2.communicate(timeout=10)
+            except Exception:
+                qemu2.kill()
+                qemu2.communicate()
+
     if args.cache_dir and not args.reencode:
         os.makedirs(args.cache_dir, exist_ok=True)
         meta = []
@@ -1318,10 +1492,14 @@ def main():
     want = [
         ("Cold Boot Splash", None, "01_boot_splash.png", "Boot Splash"),
         ("Shooting Status HUD", None, "02_home_hud.png", "Shooting HUD"),
-        ("7-Card Fn Quick Compass", "Fn BUTTON", "03_fn_compass.png", "7-Card Fn Compass"),
+        ("8-Card Fn Quick Compass", "Fn BUTTON", "03_fn_compass.png", "8-Card Fn Compass"),
         ("M42 Vintage Lens Picker", "Fn + U+L", "04_m42_lens_picker.png", "M42 Lens Picker"),
+        ("SAFOX VIII Phase Scope", "DEFOCUSED", "04c_phase_scope_defoc.png", "SAFOX VIII Defocus"),
+        ("SAFOX VIII Phase Scope", "IN FOCUS", "04d_phase_scope_lock.png", "SAFOX VIII Focus Lock"),
         ("Unlocked Extended ISO 50 - 12,800", "12800", "04b_ext_iso_12800.png", "ISO 50-12800 Unlocked"),
         ("Crop & Anamorphic Desqueeze", "2.00x", "05_crop_desq_picker.png", "Crop & Desqueeze"),
+        ("Anamorphic EXIF Playback & Zoom", "PLAYBACK", "05b_anamorphic_play.png", "Anamorphic 2x Play"),
+        ("Anamorphic EXIF Playback & Zoom", "1:1 FULL", "05c_anamorphic_zoom.png", "Anamorphic 1:1 Zoom"),
         ("3-Column Film Stock Picker", "Portra 400", "06_film_picker_3col.png", "3-Col Film Picker"),
         ("Live 10.2 MP Hardware Capture", None, "07_live_capture.png", "Live 10.2 MP Capture"),
         ("On-Camera Film Lab", None, "08_film_lab.png", "Film Lab"),
@@ -1384,7 +1562,7 @@ def main():
         5.5,
         "PENTAX K10D  ·  PentH4X v1.90 Alpha",
         "2006 Silicon. 2026 Camera.",
-        "Running Today on Real K10D Hardware  ·  Clean-Room Beta & AF Next",
+        "Running Today on Real K10D Hardware  ·  Live Phase Scope & Clean-Room Beta Next",
     )
 
     # Clear "What's NEW over stock 2006 K10D" viewer callouts for the lower bar
@@ -1393,7 +1571,10 @@ def main():
         "Shooting Status HUD": ("NEW: Modern High-Contrast HUD", "Replaces 2006 green-text LCD with live M42 lens, SR & film readout"),
         "Live M42 Aperture Dial": ("NEW: M42 Aperture Dial + EV Fix", "Auto-corrects Pentax matte-screen metering (M1.8 -> M0.0)"),
         "Instant Format Toggle": ("NEW: 1-Press DNG / RAW+JPEG", "Physical RAW key toggles 12-bit Adobe DNG + JPEG on the fly"),
-        "7-Card Fn Quick Compass": ("NEW: 7-Card Fn Quick Compass", "Classic 4-way K10D Fn menu + 3 new corner tools (Lens, Film, Crop)"),
+        "8-Card Fn Quick Compass": ("NEW: 8-Card Fn Quick Compass", "Classic 4-way K10D Fn menu + 4 corner tools (Lens, Film, Crop, Phase AF)"),
+        "7-Card Fn Quick Compass": ("NEW: 8-Card Fn Quick Compass", "Classic 4-way K10D Fn menu + 4 corner tools (Lens, Film, Crop, Phase AF)"),
+        "SAFOX VIII Phase Scope": ("NEW: Live SAFOX VIII Phase Scope", "Real optical A/B line-sensor waveforms & split-prism focus gauge"),
+        "Anamorphic EXIF Playback & Zoom": ("NEW: Anamorphic EXIF Playback & HW Zoom", "Auto 2.00x CinemaScope review + full-screen 640x480 zoomed focus check"),
         "Crop & Anamorphic Desqueeze": ("NEW: In-Camera Crop & 20.1 MP Desqueeze", "XPan, 1:1, 4:5, 16:9 + full-res 20.1 MP 2.00x anamorphic export"),
         "M42 Vintage Lens Picker": ("NEW: Vintage M42 Lens Profiles", "Per-lens focal length, SR, EV bias & real EXIF for 1960s glass"),
         "Unlocked Extended ISO 50 - 12,800": ("NEW: Unlocked ISO 50 - 12,800 + HW NR", "Shoot 3 stops past stock ISO 1600 with hardware DCT denoising"),
@@ -1425,6 +1606,11 @@ def main():
         "1:1 Square": 0.8,
         "65:24 XPan": 1.0,
         "2.00x Anamorphic": 3.0,
+        "HALF-PRESS: DEFOCUSED": 2.8,
+        "IN FOCUS LOCKED": 3.2,
+        "PAIR: P3 CENTER-V": 2.4,
+        "PLAYBACK: 2.00x AUTO": 2.8,
+        "1:1 FULL-SCREEN DESQ": 3.0,
         "RAW -> SPLIT VIEW": 4.0,
         "0.00 px SPLIT": 3.5,
         "COLOR | CRUNCHY B&W": 4.0,
@@ -1444,8 +1630,11 @@ def main():
     }
 
     # Partition cached UI shots into clean thematic buckets for our cohesive 5-Act flow
-    ui_act1_main = []      # Cold Boot -> HUD -> Instant Format -> Fn Compass -> Crop/Desqueeze -> M42 Picker
+    ui_act1_main = []      # Cold Boot -> HUD -> Instant Format -> 8-Card Fn Compass -> Crop/Desqueeze
+    ui_act1_anam = []      # Live Anamorphic EXIF Playback & Full-Screen Zoomed RAW Develop
+    ui_act1_m42_pick = []  # M42 Vintage Lens Picker
     ui_act1_m42_dial = []  # Live M42 Aperture Dial (placed right after M42 Picker -> M42 Metering Curve slide!)
+    ui_act1_phase = []     # Live SAFOX VIII Optical Phase-Detection Scope (Fn -> D+R)
     ui_act2_picker = []    # 3-Column Film Stock Picker
     ui_act2_capture = []   # Velvia 50 Armed -> Real K10D Shutter Release -> Instant Review
     ui_act3_filmlab = []   # On-Camera Film Lab -> Split Wipe -> Tri-X + Grain -> 1:1 Zoom -> Interactive Crop/XPan
@@ -1453,12 +1642,12 @@ def main():
 
     last_shot_png = None
     seen_m42_picker = False
+    boot_indices = [i for i, t in enumerate(timeline) if " ".join(t[2].split()) == "Cold Boot Splash"]
+    last_boot_idx = boot_indices[-1] if boot_indices else -1
     for ti, (png_path, dur, ch, sub, bul, pill) in enumerate(timeline):
         ch_flat = " ".join(ch.split())
-        # Drop torn cold-boot splash frames (shot_0000..shot_0004)
-        if ch_flat == "Cold Boot Splash" and os.path.basename(png_path) in (
-            "shot_0000.png", "shot_0001.png", "shot_0002.png", "shot_0003.png", "shot_0004.png"
-        ):
+        # Keep only the final fully drawn cold-boot splash frame (zero torn partial-render frames)
+        if ch_flat == "Cold Boot Splash" and ti != last_boot_idx:
             last_shot_png = png_path
             continue
         # Drop repetitive D-pad rack walks and stray pre-Act-III playback flash
@@ -1466,6 +1655,9 @@ def main():
             last_shot_png = png_path
             continue
         if ch_flat in ("Playback & Photo Review", "Playback Action Palette"):
+            last_shot_png = png_path
+            continue
+        if ch_flat == "SAFOX VIII Phase Scope" and "Fn + D+R" in pill:
             last_shot_png = png_path
             continue
 
@@ -1493,15 +1685,23 @@ def main():
 
         if ch_flat == "Live M42 Aperture Dial":
             ui_act1_m42_dial.append(shot_ent)
+        elif ch_flat == "SAFOX VIII Phase Scope":
+            ui_act1_phase.append(shot_ent)
+        elif ch_flat == "Anamorphic EXIF Playback & Zoom":
+            ui_act1_anam.append(shot_ent)
+        elif ch_flat == "M42 Vintage Lens Picker":
+            seen_m42_picker = True
+            ui_act1_m42_pick.append(shot_ent)
         elif ch_flat in ("Cold Boot Splash", "Shooting Status HUD", "Instant Format Toggle",
-                         "Crop & Anamorphic Desqueeze", "M42 Vintage Lens Picker"):
-            if ch_flat == "M42 Vintage Lens Picker":
-                seen_m42_picker = True
+                         "Crop & Anamorphic Desqueeze"):
             ui_act1_main.append(shot_ent)
-        elif ch_flat == "7-Card Fn Quick Compass":
+        elif ch_flat in ("7-Card Fn Quick Compass", "8-Card Fn Quick Compass"):
             # Keep Fn Compass before M42 Picker; skip the 0.4s trailing return-to-Fn frame that used to lead into ISO
             if not seen_m42_picker:
-                ui_act1_main.append(shot_ent)
+                if pill == "UP -> Left/Lens":
+                    ui_act1_m42_pick.append(shot_ent)
+                else:
+                    ui_act1_main.append(shot_ent)
         elif ch_flat == "3-Column Film Stock Picker":
             ui_act2_picker.append(shot_ent)
         elif ch_flat == "Unlocked Extended ISO 50 - 12,800":
@@ -1511,11 +1711,16 @@ def main():
 
     # Assemble clean 5-Act storyboard
     entries = []
-    # ACT I: Modern UI & Vintage Glass (pure live UI hook first -> M42 Aperture Dial -> M42 Curve slide)
+    # ACT I: Modern UI, Anamorphic CinemaScope, Vintage Glass & Live SAFOX VIII Phase Scope
     entries.append(("card", *opening_card))
     entries.extend(ui_act1_main)
+    entries.extend(ui_act1_anam)
+    if os.path.exists("/home/memorai/k10d-writeup/sizzle/anamorphic_kowa_preview.png"):
+        entries.append(("tech", "anamorphic_kowa", 15.0))
+    entries.extend(ui_act1_m42_pick)
     entries.extend(ui_act1_m42_dial)
     entries.append(("tech", "m42", 14.0))
+    entries.extend(ui_act1_phase)
 
     # ACT II: 55+ Hardware KAN Film Stocks, Live 10.2 MP Capture & q~98 4:2:2 JPEG
     entries.append(("card", *act2_card))
@@ -1636,6 +1841,8 @@ def main():
                 prog = (elapsed + cdur * 0.5) / total_hd_dur
                 if kind == "m42":
                     hd_im = render_m42_metering_card(prog, (1280, 1080))
+                elif kind == "anamorphic_kowa":
+                    hd_im = render_anamorphic_kowa_card(prog, (1280, 1080))
                 elif kind == "dct_how":
                     hd_im = render_dct_how_card(prog, (1280, 1080))
                 elif kind == "pedestal_chart":
