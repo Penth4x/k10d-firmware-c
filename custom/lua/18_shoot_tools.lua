@@ -297,7 +297,7 @@ local sr_fl = {
 local function draw_sr_focal()
   chrome.begin()
   local tel = cam.telemetry()
-  local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
+  local sr_on = tel.sr_switch and true or false
   chrome.header('INPUT FOCAL LENGTH (SR)', sr_on and 'SR ON' or 'SR OFF', T.custom, sr_on and T.ok or T.muted)
   chrome.body(T.custom)
 

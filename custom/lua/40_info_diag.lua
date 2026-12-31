@@ -119,7 +119,7 @@ local function draw_info()
   else
     lens_short = (string.match(lens.name, '^([^%s]+%s+[^%s]+)') or lens.fl) .. adpt_s
   end
-  local sr_on = (cam.setting_get(0x62) ~= 0) or tel.sr_switch
+  local sr_on = tel.sr_switch and true or false
   local sr_fl_txt = is_smart and (smart_fl_mm > 0 and (tostring(smart_fl_mm) .. 'mm') or string.format('K#%02X', cur_lid)) or lens.fl
   local sr_val = string.sub((sr_on and 'ON ' or 'OFF ') .. sr_fl_txt, 1, 11)
   local sr_col = sr_on and T.ok or T.muted
