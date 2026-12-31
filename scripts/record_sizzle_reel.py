@@ -703,7 +703,7 @@ def render_capture_lcd_frame(base_home_lcd: Image.Image, stage: int) -> Image.Im
     if stage == 1:
         d.text((bx0 + 22, by0 + 18), "CAPTURING 10.2 MP (3872x2592)", font=F_LCD_TITLE, fill=(255, 255, 255))
         d.text((bx0 + 22, by0 + 54), "Applying Film Recipe:  Velvia 50", font=F_LCD_BODY, fill=(196, 138, 255))
-        d.text((bx0 + 22, by0 + 80), "Milbeaut M-4 HW B2Y  ->  3x3 CCM + Tone LUT", font=F_LCD_SMALL, fill=(116, 212, 255))
+        d.text((bx0 + 22, by0 + 80), "In-Camera Film Processing  ->  3D Color + Film Tone", font=F_LCD_SMALL, fill=(116, 212, 255))
         pct = 0.56
         foot = "12-bit Bayer RAW captured  ·  Developing Velvia 50..."
     else:
@@ -1153,18 +1153,18 @@ def main():
             # --- SCENE 10: Pixel-Perfect Split View + Smooth Front-Dial Wipe on Saturated Velvia 50! ---
             run_lua("on_input({info=true})", wait_s=0.08)
             run_lua("on_input({raw=true})", wait_s=0.22)
-            shot(1.45, "Hardware B2Y\nBefore | After", "Natural RAW vs. Velvia 50", [], "RAW -> SPLIT VIEW", wait_s=0.02)
+            shot(1.45, "Instant Film\nBefore | After", "Natural RAW vs. Velvia 50", [], "RAW -> SPLIT VIEW", wait_s=0.02)
 
             for _ in range(6):
                 run_lua("on_input({front_dial=-1})", wait_s=0.03)
-                shot(0.08, "Hardware B2Y\nSplit Wipe", "Velvia 50 Front-Dial Glide", [], "FRONT DIAL  <<<", wait_s=0.02)
+                shot(0.08, "Instant Film\nSplit Wipe", "Velvia 50 Front-Dial Glide", [], "FRONT DIAL  <<<", wait_s=0.02)
             for _ in range(12):
                 run_lua("on_input({front_dial=1})", wait_s=0.03)
-                shot(0.08, "Hardware B2Y\nSplit Wipe", "Velvia 50 Front-Dial Glide", [], "FRONT DIAL  >>>", wait_s=0.02)
+                shot(0.08, "Instant Film\nSplit Wipe", "Velvia 50 Front-Dial Glide", [], "FRONT DIAL  >>>", wait_s=0.02)
             for _ in range(6):
                 run_lua("on_input({front_dial=-1})", wait_s=0.03)
-                shot(0.08, "Hardware B2Y\nSplit Wipe", "Center Split Line", [], "FRONT DIAL  <<<", wait_s=0.02)
-            shot(1.10, "Hardware B2Y\nBefore | After", "Natural RAW vs. Velvia 50", [], "0.00 px SPLIT", wait_s=0.02)
+                shot(0.08, "Instant Film\nSplit Wipe", "Center Split Line", [], "FRONT DIAL  <<<", wait_s=0.02)
+            shot(1.10, "Instant Film\nBefore | After", "Natural RAW vs. Velvia 50", [], "LIVE SPLIT VIEW", wait_s=0.02)
 
             # --- SCENE 10b: Crunchy B&W (Kodak Tri-X 400 + Grain + Optical r^2 Vignette via Module Rack!) ---
             run_lua("on_input({info=true})", wait_s=0.08)
@@ -1182,49 +1182,49 @@ def main():
             bw_st = run_lua("on_input({ok=true}); print('TRIX', ui_screen_state())", wait_s=0.25)
             print("Tri-X state:", bw_st, flush=True)
             assert "raw_dev" in bw_st and "Tri-X 400" in bw_st, f"Expected Tri-X 400, got: {bw_st}"
-            shot(0.65, "Crunchy Tri-X 400\n+ Film Grain", "Kodak Tri-X 400 (Zero-Flash Split!)", [], "TRI-X 400", wait_s=0.02)
+            shot(0.65, "Kodak Tri-X 400\n+ Film Grain", "High-Contrast B&W + Film Grain", [], "TRI-X 400", wait_s=0.02)
 
             # Walk Mod 1 -> Mod 5 (Filmic Tone): open card, Contrast +8, Shadows -5, Black Pt +4!
-            step_many("on_input({down=true})", 4, 0.18, "Crunchy Tri-X 400\n+ Film Grain", "Mod 5: Filmic Tone", "D-PAD  DOWN", hold_last=0.30)
+            step_many("on_input({down=true})", 4, 0.18, "Kodak Tri-X 400\n+ Film Grain", "Mod 5: Filmic Tone", "D-PAD  DOWN", hold_last=0.30)
             run_lua("on_input({ok=true}); on_tick(); on_tick()", wait_s=0.18)
-            shot(0.45, "Crunchy Tri-X 400\n+ Film Grain", "Filmic Tone Split Card", [], "OK -> FILMIC", wait_s=0.02)
+            shot(0.45, "Kodak Tri-X 400\n+ Film Grain", "Filmic Tone Split Card", [], "OK -> FILMIC", wait_s=0.02)
             run_lua("for i=1,6 do on_input({right=true}) end; on_tick(); on_tick()", wait_s=0.16)
-            shot(0.42, "Crunchy Tri-X 400\n+ Film Grain", "Filmic Contrast +8", [], "CONTRAST  +8", wait_s=0.02)
+            shot(0.42, "Kodak Tri-X 400\n+ Film Grain", "Filmic Contrast +8", [], "CONTRAST  +8", wait_s=0.02)
             run_lua("on_input({down=true})", wait_s=0.06)
             run_lua("for i=1,5 do on_input({left=true}) end; on_tick(); on_tick()", wait_s=0.16)
-            shot(0.42, "Crunchy Tri-X 400\n+ Film Grain", "Deep Shadows -5", [], "SHADOWS  -5", wait_s=0.02)
+            shot(0.42, "Kodak Tri-X 400\n+ Film Grain", "Deep Shadows -5", [], "SHADOWS  -5", wait_s=0.02)
             run_lua("on_input({down=true}); on_input({down=true})", wait_s=0.06)
             run_lua("for i=1,4 do on_input({right=true}) end; on_tick(); on_tick()", wait_s=0.16)
-            shot(0.45, "Crunchy Tri-X 400\n+ Film Grain", "Punchy Black Point +4", [], "BLACK PT  +4", wait_s=0.02)
+            shot(0.45, "Kodak Tri-X 400\n+ Film Grain", "Punchy Black Point +4", [], "BLACK PT  +4", wait_s=0.02)
             run_lua("on_input({menu=true})", wait_s=0.10)  # Back to Rack (Mod 5)
 
             # Walk Mod 5 -> Mod 8 (Grain, Vig & Date): open card -> Grain Heavy + Optical r^2 Vignette Medium!
-            step_many("on_input({down=true})", 3, 0.18, "Crunchy Tri-X 400\n+ Film Grain", "Mod 8: Grain, Vig & Date", "D-PAD  DOWN", hold_last=0.30)
+            step_many("on_input({down=true})", 3, 0.18, "Kodak Tri-X 400\n+ Film Grain", "Mod 8: Grain, Vig & Date", "D-PAD  DOWN", hold_last=0.30)
             run_lua("on_input({ok=true}); on_tick(); on_tick()", wait_s=0.20)
-            shot(0.50, "Crunchy Tri-X 400\n+ Film Grain", "Grain: Fine + Vig: Subtle", [], "OK -> GRAIN & VIG", wait_s=0.02)
+            shot(0.50, "Kodak Tri-X 400\n+ Film Grain", "Grain: Fine + Vig: Subtle", [], "OK -> GRAIN & VIG", wait_s=0.02)
             for pill in ("GRAIN: Medium", "GRAIN: Heavy"):
                 run_lua("on_input({right=true}); on_tick(); on_tick()", wait_s=0.16)
-                shot(0.42, "Crunchy Tri-X 400\n+ Film Grain", "Organic Midtone Film Grain", [], pill, wait_s=0.02)
+                shot(0.42, "Kodak Tri-X 400\n+ Film Grain", "Organic Midtone Film Grain", [], pill, wait_s=0.02)
             run_lua("on_input({down=true})", wait_s=0.06)
             run_lua("on_input({right=true}); on_tick(); on_tick()", wait_s=0.16)
-            shot(1.30, "Crunchy Tri-X 400\n+ Film Grain", "High-Contrast B&W + Grain + r² Vignette", [], "VIGNETTE: Medium", wait_s=0.02)
+            shot(1.30, "Kodak Tri-X 400\n+ Film Grain", "High-Contrast B&W + Grain + Vignette", [], "VIGNETTE: Medium", wait_s=0.02)
             run_lua("on_input({menu=true})", wait_s=0.10)  # Back to Rack (Mod 8)
 
-            # Hide deck to admire full Split View: Color RAW vs. Crunchy Grainy Tri-X 400!
+            # Hide deck to admire full Split View: Color RAW vs. Grainy Tri-X 400!
             run_lua("on_input({info=true})", wait_s=0.10)
-            shot(1.45, "Color RAW vs.\nCrunchy Tri-X", "Zero-Flash Split Compare", [], "COLOR | CRUNCHY B&W", wait_s=0.02)
+            shot(1.45, "Color RAW vs.\nTri-X 400", "Live Split Compare", [], "COLOR | TRI-X B&W", wait_s=0.02)
             for _ in range(5):
                 run_lua("on_input({front_dial=1})", wait_s=0.03)
-                shot(0.08, "Color RAW vs.\nCrunchy Tri-X", "Front-Dial Split Wipe", [], "FRONT DIAL  >>>", wait_s=0.02)
+                shot(0.08, "Color RAW vs.\nTri-X 400", "Front-Dial Split Wipe", [], "FRONT DIAL  >>>", wait_s=0.02)
             for _ in range(5):
                 run_lua("on_input({front_dial=-1})", wait_s=0.03)
-                shot(0.08, "Color RAW vs.\nCrunchy Tri-X", "Front-Dial Split Wipe", [], "FRONT DIAL  <<<", wait_s=0.02)
-            shot(1.05, "Color RAW vs.\nCrunchy Tri-X", "Zero-Flash Split Compare", [], "TRI-X + GRAIN", wait_s=0.02)
+                shot(0.08, "Color RAW vs.\nTri-X 400", "Front-Dial Split Wipe", [], "FRONT DIAL  <<<", wait_s=0.02)
+            shot(1.05, "Color RAW vs.\nTri-X 400", "Live Split Compare", [], "TRI-X + GRAIN", wait_s=0.02)
 
             # --- SCENE 11: 4-Step Rear-Dial HW Zoom (1x -> 2x -> 3x -> 1:1) WITH Split Retained! ---
             for z_lbl, zd in [("REAR DIAL  2x ZOOM", 0.95), ("REAR DIAL  3x ZOOM", 0.95), ("REAR DIAL  1:1 PIXELS", 1.35)]:
                 run_lua("on_input({rear_dial=1})", wait_s=0.22)
-                shot(zd, "4-Step HW B2Y\nZoom + Split", "Inspect Grain & Stamens 1:1", [], z_lbl, wait_s=0.02)
+                shot(zd, "1:1 Sensor Zoom\n+ Split View", "Inspect Grain & Detail 1:1", [], z_lbl, wait_s=0.02)
 
             run_lua("on_input({right=true})", wait_s=0.16)
             shot(0.40, "1:1 Native\nSensor Pan", "Crisp Grain & Petal Detail", [], "D-PAD  RIGHT", wait_s=0.02)
@@ -1389,9 +1389,9 @@ def main():
 
             # 2A) Live SAFOX VIII Phase-Detection Scope (open Fn compass -> highlight D+R Phase AF -> OK!)
             run_lua2("on_input({fn=true})", wait_s=0.08)
-            shot2(0.75, "SAFOX VIII\nPhase Scope", "Press Fn -> Open 8-Card Quick Compass", "Fn BUTTON", wait_s=0.02)
+            shot2(0.95, "SAFOX VIII\nPhase Scope", "Press Fn -> Open 8-Card Quick Compass", "Fn BUTTON", wait_s=0.02)
             run_lua2("on_input({down=true}); on_input({right=true})", wait_s=0.08)
-            shot2(0.95, "SAFOX VIII\nPhase Scope", "Select D+R Corner: Phase AF Scope", "D+R  Phase AF", wait_s=0.02)
+            shot2(1.15, "SAFOX VIII\nPhase Scope", "Select D+R Corner: Phase AF Scope", "D+R  Phase AF", wait_s=0.02)
             run_lua2("on_input({ok=true})", wait_s=0.12)
 
             # Pulse half-press AF in stages so viewers watch real defocused A/B waves converge into green IN FOCUS!
@@ -1441,12 +1441,12 @@ def main():
                 run_lua2("on_input({ok=true})", wait_s=0.55)
                 shot2(1.40, "Anamorphic EXIF\nPlayback & Zoom", "Film Lab Auto-Detects 2.00x Anamorphic from EXIF", "FILM LAB: 2.00x EXIF", wait_s=0.04)
                 for zpill, zdur in [
-                    ("ZOOM 1.5x (HW DESQ)", 0.90),
-                    ("ZOOM 3x (HW DESQ)",   0.90),
+                    ("ZOOM 1.5x (UNSQUEEZED)", 0.90),
+                    ("ZOOM 3x (UNSQUEEZED)",   0.90),
                     ("1:1 FULL-SCREEN DESQ", 1.85),
                 ]:
                     run_lua2("on_input({rear_dial=1})", wait_s=0.35)
-                    shot2(zdur, "Anamorphic EXIF\nPlayback & Zoom", "Full-Screen 640x480 HW B2Y+RESCON Desqueezed Zoom", zpill, wait_s=0.04)
+                    shot2(zdur, "Anamorphic EXIF\nPlayback & Zoom", "Full-Screen Unsqueezed Playback & Zoom", zpill, wait_s=0.04)
 
             host2.close()
             qs2.close()
@@ -1506,10 +1506,10 @@ def main():
         ("Live 10.2 MP Hardware Capture", None, "07_live_capture.png", "Live 10.2 MP Capture"),
         ("On-Camera Film Lab", None, "08_film_lab.png", "Film Lab"),
         ("Saturated Fuji Velvia 50", None, "09_velvia50.png", "Saturated Velvia 50"),
-        ("Hardware B2Y Before | After", None, "10_split_velvia.png", "Velvia Split View"),
-        ("Crunchy Tri-X 400 + Film Grain", None, "11_trix_grain.png", "Tri-X + Film Grain"),
-        ("Color RAW vs. Crunchy Tri-X", None, "12_split_trix.png", "Color | Tri-X Split"),
-        ("4-Step HW B2Y Zoom + Split", "1:1", "13_zoom_1to1_split.png", "1:1 Zoom + Split"),
+        ("Instant Film Before | After", None, "10_split_velvia.png", "Velvia Split View"),
+        ("Kodak Tri-X 400 + Film Grain", None, "11_trix_grain.png", "Tri-X + Film Grain"),
+        ("Color RAW vs. Tri-X 400", None, "12_split_trix.png", "Color | Tri-X Split"),
+        ("1:1 Sensor Zoom + Split View", "1:1", "13_zoom_1to1_split.png", "1:1 Zoom + Split"),
         ("Interactive Crop Editor", "16:9", "14_crop_editor.png", "Move/Resize Crop"),
         ("Pentax K10D PentH4X v1.90", None, "15_finale.png", "Final Result"),
     ]
@@ -1534,72 +1534,72 @@ def main():
         4.8,
         "PENTAX K10D (2006)  ·  PentH4X v1.90 Alpha",
         "Modern Firmware for a 2006 K10D",
-        "Custom Lua 5.4 + LVGL 9 UI Driving Milbeaut M-4 Hardware",
+        "Film Stocks · Anamorphic · Vintage Lenses · High ISO · Modern Companion App",
     )
     act2_card = (
         4.8,
         "ACT II  ·  FILM STOCKS & CAPTURE",
-        "58+ Hardware KAN Film Stocks",
-        "3D Film Color on 2006 Resizers · Live 10.2 MP Capture · q~98 JPEG",
+        "58+ Built-In Film Stocks",
+        "True 3D Film Color · Instant In-Camera Looks · Higher-Quality JPEGs",
     )
     act3_card = (
         4.8,
         "ACT III  ·  ON-CAMERA & BROWSER DARKROOM",
-        "Hardware-Accelerated Film Lab",
-        "7 Silicon Engines · Split Wipe · 1:1 Loupe · Desktop & Android USB PWA",
+        "On-Camera & Browser Film Lab",
+        "Edit RAWs In Camera · Dial Looks on Your Phone · Save Modes Back to K10D",
     )
     act4_card = (
         4.8,
-        "ACT IV  ·  HIGH-ISO HARDWARE & ASTRO",
-        "ISO 50 to 12,800 on 2006 CCD Silicon",
-        "Hardware DCT NR · Raised Black-Level Offset · Per-Camera Dark Calibration",
+        "ACT IV  ·  HIGH ISO & ASTROPHOTO",
+        "Usable ISO 50 to 12,800",
+        "Clean High-ISO Noise Reduction · Neutral Shadows · Hot-Pixel Healing",
     )
     act5_card = (
         4.8,
-        "ACT V  ·  LUA, LIVE USB, SAFETY & ROADMAP",
-        "Scriptable, Tethered & Reversible",
-        "Live Lua 5.4 UI · PC & Android WebUSB · Reversible Bootloader · Path to v2.0",
+        "ACT V  ·  CUSTOM UI, COMPANION USB, SAFETY & ROADMAP",
+        "Customizable, Connected & Safe",
+        "Configurable Menus · Phone & Computer Companion · Reversible Install · Roadmap",
     )
     closing_card = (
         5.5,
         "PENTAX K10D  ·  PentH4X v1.90 Alpha",
         "2006 Silicon. 2026 Camera.",
-        "Running Today on Real K10D Hardware  ·  Live Phase Scope & Clean-Room Beta Next",
+        "Running Today on Real K10D Cameras  ·  Film Stocks, High ISO & Companion App",
     )
 
     # Clear "What's NEW over stock 2006 K10D" viewer callouts for the lower bar
     new_copy = {
-        "Cold Boot Splash": ("NEW: PentH4X Custom Firmware", "Modern Lua + LVGL darkroom UI running natively on 2006 K10D silicon"),
+        "Cold Boot Splash": ("NEW: PentH4X Custom Firmware", "Modern darkroom UI & customizable menus on 2006 K10D hardware"),
         "Shooting Status HUD": ("NEW: Modern High-Contrast HUD", "Replaces 2006 green-text LCD with live M42 lens, SR & film readout"),
         "Live M42 Aperture Dial": ("NEW: M42 Aperture Dial + EV Fix", "Auto-corrects Pentax matte-screen metering (M1.8 -> M0.0)"),
         "Instant Format Toggle": ("NEW: 1-Press DNG / RAW+JPEG", "Physical RAW key toggles 12-bit Adobe DNG + JPEG on the fly"),
         "8-Card Fn Quick Compass": ("NEW: 8-Card Fn Quick Compass", "Classic 4-way K10D Fn menu + 4 corner tools (Lens, Film, Crop, Phase AF)"),
         "7-Card Fn Quick Compass": ("NEW: 8-Card Fn Quick Compass", "Classic 4-way K10D Fn menu + 4 corner tools (Lens, Film, Crop, Phase AF)"),
         "SAFOX VIII Phase Scope": ("NEW: Live SAFOX VIII Phase Scope", "Real optical A/B line-sensor waveforms & split-prism focus gauge"),
-        "Anamorphic EXIF Playback & Zoom": ("NEW: Anamorphic EXIF Playback & HW Zoom", "Auto 2.00x CinemaScope review + full-screen 640x480 zoomed focus check"),
+        "Anamorphic EXIF Playback & Zoom": ("NEW: Anamorphic Playback & Focus Zoom", "Auto 2.00x CinemaScope review + full-screen zoomed focus check"),
         "Crop & Anamorphic Desqueeze": ("NEW: In-Camera Crop & 20.1 MP Desqueeze", "XPan, 1:1, 4:5, 16:9 + full-res 20.1 MP 2.00x anamorphic export"),
         "M42 Vintage Lens Picker": ("NEW: Vintage M42 Lens Profiles", "Per-lens focal length, SR, EV bias & real EXIF for 1960s glass"),
-        "Unlocked Extended ISO 50 - 12,800": ("NEW: Unlocked ISO 50 - 12,800 + HW NR", "Shoot 3 stops past stock ISO 1600 with hardware DCT denoising"),
-        "3-Column Film Stock Picker": ("NEW: 58+ Hardware KAN Film Recipes", "Real 3D film looks on 2006 1D-LUT hardware — Type -> Family -> ISO"),
-        "Playback & Photo Review": ("NEW: Full-Frame Instant Review", "Hardware JPEG decode + live histogram; press Fn for Film Lab"),
-        "Playback Action Palette": ("NEW: Playback -> Film Lab", "Jump straight from any RAW/RAM photo into the on-camera darkroom"),
-        "On-Camera Film Lab": ("NEW: Darktable-Style 10-Module Rack", "Non-destructive 12-bit RAW editing on camera — zero computer"),
-        "Film Lab Recipe Picker": ("NEW: Live KAN Film Stock Switching", "Same 3-column picker inside Film Lab — instant hardware preview"),
-        "Saturated Fuji Velvia 50": ("NEW: Hardware Velvia 50 (KAN)", "Real 3D film color on 2006 1D-LUT silicon — full 640x480 live"),
-        "Darktable Module Rack": ("NEW: Darktable-Style 10-Module Rack", "Toggle any module ON/OFF with L/R, or press OK for Split Focus"),
+        "Unlocked Extended ISO 50 - 12,800": ("NEW: Unlocked ISO 50 - 12,800 + Noise Reduction", "Shoot 3 stops past stock ISO 1600 with clean hardware denoising"),
+        "3-Column Film Stock Picker": ("NEW: 58+ Built-In Film Stocks", "True 3D film looks right in camera — Type -> Family -> ISO"),
+        "Playback & Photo Review": ("NEW: Full-Frame Instant Review", "Fast JPEG review + live histogram; press Fn for Film Lab"),
+        "Playback Action Palette": ("NEW: Playback -> Film Lab", "Jump straight from any photo into the on-camera darkroom"),
+        "On-Camera Film Lab": ("NEW: Non-Destructive 10-Module Darkroom", "Edit 12-bit RAWs right on the camera — no computer needed"),
+        "Film Lab Recipe Picker": ("NEW: Live Film Stock Switching", "Same 3-column picker inside Film Lab — instant full-screen preview"),
+        "Saturated Fuji Velvia 50": ("NEW: In-Camera Fuji Velvia 50", "True 3D film color on 2006 hardware — live full-screen preview"),
+        "Darktable Module Rack": ("NEW: 10-Module On-Camera Darkroom", "Toggle any module ON/OFF with L/R, or press OK for Split Focus"),
         "Haze Removal Split Focus": ("NEW: On-Camera Haze Removal", "Opening any module auto-enables it & enters live Before | After Split"),
-        "Filmic Tone Module": ("NEW: Hardware Filmic Tone Mapping", "Smooth highlight rolloff, shadows & black-point curves in hardware"),
-        "Color Balance RGB Basic Colorful": ("NEW: Hardware Color Balance RGB", "1-click Vivid Color Boost (+15% Vib/Sat, +8% Bril) in hardware"),
-        "Hardware B2Y Before | After": ("NEW: Instant Hardware Split View", "Compare original RAW vs. KAN Velvia 50 side-by-side at full 640x480"),
-        "Hardware B2Y Split Wipe": ("NEW: Front-Dial Split Wipe", "Glide the Before | After split line smoothly across the frame"),
-        "Crunchy Tri-X 400 + Film Grain": ("NEW: B&W + Grain + Optical Vignette", "High-contrast Kodak Tri-X 400 + midtone film grain + optical vignette"),
-        "Color RAW vs. Crunchy Tri-X": ("NEW: Live Color | B&W Split Compare", "Wipe natural color RAW directly against grainy Kodak Tri-X 400"),
-        "4-Step HW B2Y Zoom + Split": ("NEW: 1:1 Native Sensor Zoom + Split", "Rear dial steps 1x -> 2x -> 3x -> 1:1 pixels with Split retained"),
-        "1:1 Native Sensor Pan": ("NEW: 1:1 Sensor Pan + Grain Inspect", "Check sharpness, stamens & organic film grain at native 1:1"),
+        "Filmic Tone Module": ("NEW: Filmic Tone Mapping", "Smooth highlight rolloff, shadows & black-point curves in camera"),
+        "Color Balance RGB Basic Colorful": ("NEW: Color Balance RGB", "1-click Vivid Color Boost (+15% Vib/Sat, +8% Bril) in camera"),
+        "Instant Film Before | After": ("NEW: Instant Before | After Split", "Compare original RAW vs. Velvia 50 side-by-side on the LCD"),
+        "Instant Film Split Wipe": ("NEW: Front-Dial Split Wipe", "Glide the Before | After split line smoothly across the frame"),
+        "Kodak Tri-X 400 + Film Grain": ("NEW: B&W + Grain + Optical Vignette", "High-contrast Kodak Tri-X 400 + midtone film grain + optical vignette"),
+        "Color RAW vs. Tri-X 400": ("NEW: Live Color | B&W Split Compare", "Wipe natural color RAW directly against grainy Kodak Tri-X 400"),
+        "1:1 Sensor Zoom + Split View": ("NEW: 1:1 Sensor Zoom + Split", "Rear dial steps 1x -> 2x -> 3x -> 1:1 pixels with Split retained"),
+        "1:1 Native Sensor Pan": ("NEW: 1:1 Sensor Pan + Grain Inspect", "Check sharpness, detail & organic film grain at native 1:1"),
         "1:1 Native Split Wipe": ("NEW: 1:1 Zoomed Split Wipe", "Compare raw color vs. developed B&W grain at 1:1 magnification"),
         "Interactive Crop Editor": ("NEW: Move & Resize Crop Editor", "Instant live guide: Front Dial resizes, Rear Dial cycles 4:5/1:1/16:9/XPan"),
         "Live Cropped Preview": ("NEW: True Cropped Live Preview", "Exiting Crop settings renders the real cropped 65:24 XPan frame"),
-        "Pentax K10D PentH4X v1.90": ("Pentax K10D  ·  PentH4X v1.90", "Finished 65:24 XPan Tri-X 400 — developed 100% on 2006 silicon"),
+        "Pentax K10D PentH4X v1.90": ("Pentax K10D  ·  PentH4X v1.90", "Finished 65:24 XPan Tri-X 400 — developed 100% in camera"),
     }
 
     comparison_min_dur = {
@@ -1614,8 +1614,8 @@ def main():
         "PLAYBACK: 2.00x AUTO": 2.8,
         "1:1 FULL-SCREEN DESQ": 3.0,
         "RAW -> SPLIT VIEW": 4.0,
-        "0.00 px SPLIT": 3.5,
-        "COLOR | CRUNCHY B&W": 4.0,
+        "LIVE SPLIT VIEW": 3.5,
+        "COLOR | TRI-X B&W": 4.0,
         "TRI-X + GRAIN": 3.5,
         "REAR DIAL  1:1 PIXELS": 4.0,
         "D-PAD PAN (1:1)": 3.5,
