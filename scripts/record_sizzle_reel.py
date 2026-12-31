@@ -173,18 +173,18 @@ def _render_prebuilt_slide(img_path: str, progress: float, size=(1280, 1080)) ->
 
 
 def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
-    """Billboard-clean visual: Spot-On Exposure on Fast Vintage M42 Glass."""
+    """Clear photographer-benefit visual: Why Stock Underexposes Fast M42 Glass & How PentH4X Fixes It."""
     canvas = Image.new("RGB", size, (10, 13, 19))
     d = _draw_card_chrome(canvas, "FAST VINTAGE GLASS  ·  ACCURATE METERING",
                           "Spot-On Exposure on Manual M42 Lenses", progress)
 
-    # Left hero panel: Big, instantly readable Stock vs PentH4X exposure curve
-    px0, py0, px1, py1 = 76, 224, 796, 864
+    # Left hero panel: Big, instantly readable Stock vs PentH4X exposure curve + plain-English explanation
+    px0, py0, px1, py1 = 68, 214, 754, 868
     d.rounded_rectangle([px0, py0, px1, py1], radius=14, fill=(16, 22, 33), outline=(54, 72, 102), width=2)
-    d.text((px0 + 28, py0 + 22), "Real Camera Test  (f/1.4 to f/8.0)", font=F_DIAG_H2, fill=(255, 255, 255))
-    d.text((px0 + 28, py0 + 56), "Takumar 50/1.4  ·  Flektogon 35/2.4  ·  Helios-40 85/1.5", font=F_DIAG_SMALL, fill=(130, 212, 255))
+    d.text((px0 + 24, py0 + 20), "Measured on Real K10D  (f/1.4 to f/8.0)", font=F_DIAG_H2, fill=(255, 255, 255))
+    d.text((px0 + 24, py0 + 54), "Takumar 50/1.4  ·  Flektogon 35/2.4  ·  Helios-40 85/1.5", font=F_DIAG_SMALL, fill=(130, 212, 255))
 
-    gx0, gy0, gx1, gy1 = px0 + 86, py0 + 118, px1 - 38, py1 - 110
+    gx0, gy0, gx1, gy1 = px0 + 84, py0 + 112, px1 - 32, py1 - 116
     def ev_to_y(ev):
         return int(gy0 + ((0.5 - ev) / 2.2) * (gy1 - gy0))
 
@@ -192,7 +192,7 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
         yy = ev_to_y(ev)
         col = (95, 118, 150) if ev == 0.0 else (34, 44, 62)
         d.line([(gx0, yy), (gx1, yy)], fill=col, width=2 if ev == 0.0 else 1)
-        d.text((gx0 - 72, yy - 10), f"{ev:+.1f}EV", font=F_DIAG_SMALL,
+        d.text((gx0 - 70, yy - 10), f"{ev:+.1f}EV", font=F_DIAG_SMALL,
                fill=(220, 232, 248) if ev == 0.0 else (120, 140, 170))
 
     stops = ["f/1.4", "f/2.0", "f/2.8", "f/4.0", "f/5.6", "f/8.0"]
@@ -201,7 +201,15 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
     xs = [int(gx0 + i * (gx1 - gx0) / (len(stops) - 1)) for i in range(len(stops))]
     for x, lbl in zip(xs, stops):
         d.line([(x, gy0), (x, gy1)], fill=(26, 34, 50), width=1)
-        d.text((x - 18, gy1 + 14), lbl, font=F_DIAG_BODY, fill=(195, 212, 236))
+        d.text((x - 18, gy1 + 12), lbl, font=F_DIAG_BODY, fill=(195, 212, 236))
+
+    # Shade the Stock underexposure error zone so the problem jumps off the screen
+    poly = [(xs[i], ev_to_y(fixed_ev[i])) for i in range(len(xs))] + [(xs[i], ev_to_y(stock_ev[i])) for i in range(len(xs) - 1, -1, -1)]
+    d.polygon(poly, fill=(58, 24, 30))
+    for ev in (0.5, 0.0, -0.5, -1.0, -1.5):
+        yy = ev_to_y(ev)
+        if ev == 0.0:
+            d.line([(gx0, yy), (gx1, yy)], fill=(110, 136, 170), width=2)
 
     pts_stock = [(x, ev_to_y(v)) for x, v in zip(xs, stock_ev)]
     pts_fixed = [(x, ev_to_y(v)) for x, v in zip(xs, fixed_ev)]
@@ -212,30 +220,50 @@ def render_m42_metering_card(progress: float, size=(1280, 1080)) -> Image.Image:
     for x, y in pts_fixed:
         d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=(76, 228, 138), outline=(225, 255, 236), width=2)
 
-    # Direct on-chart callout badges (readable in 1 second!)
-    d.text((xs[0] + 16, ev_to_y(+0.34)), "PentH4X: Spot-On (0.0 EV)", font=F_DIAG_H2, fill=(96, 240, 152))
-    d.text((xs[1] + 24, ev_to_y(-1.38)), "Stock K10D: -1.4 EV Too Dark", font=F_DIAG_H2, fill=(255, 118, 118))
+    # Direct on-chart callout badges
+    d.text((xs[0] + 14, ev_to_y(+0.38)), "PentH4X: Flat 0.0 EV (Spot-On)", font=F_DIAG_H2, fill=(96, 240, 152))
+    d.text((xs[1] + 16, ev_to_y(-1.38)), "Stock K10D: -1.4 EV Too Dark", font=F_DIAG_H2, fill=(255, 118, 118))
 
-    # Right panel: 3 ultra-clean billboard pills (big headline + 1 short line each)
-    rx0, rx1 = 824, 1204
-    pills = [
-        ("AUTO METERING", (76, 228, 138), "Fixes -1.4 EV Error", "Accurate wide-open shots"),
-        ("REAR E-DIAL", (245, 183, 49), "Dial F1.4 - F22", "Live metering every click"),
-        ("EXIF + SHAKE RED.", (108, 208, 255), "Real Lens Data", "Auto SR + DNG/JPEG EXIF"),
+    # Bottom caption inside chart card
+    d.text((px0 + 24, py1 - 48), "Wide-open shots come out dark on stock K10D; stopped down to f/8 they match.",
+           font=F_DIAG_SMALL, fill=(176, 194, 220))
+
+    # Right panel: 3 clear Story Cards (WHY IT HAPPENS -> HOW YOU USE IT -> WHAT YOU GET)
+    rx0, rx1 = 778, 1212
+    cards = [
+        ("WHY STOCK FAILS", (242, 96, 96), "Focusing Screen Bias", [
+            "Pentax's bright screen needs lens",
+            "contacts to calibrate wide open.",
+            "Manual lenses drop that -> -1.4 EV.",
+        ]),
+        ("HOW PENTH4X FIXES IT", (245, 183, 49), "Turn the Rear Dial", [
+            "Pick your vintage lens once, then",
+            "match your f-stop on the rear dial.",
+            "Live metering corrects every click.",
+        ]),
+        ("WHAT YOU GET", (76, 228, 138), "Accurate Shots + EXIF", [
+            "Consistent exposure f/1.4 to f/22",
+            "with zero mental EV math, plus",
+            "auto Shake Reduction & real EXIF.",
+        ]),
     ]
-    cy = 224
-    for tag, col, big, sub in pills:
-        d.rounded_rectangle([rx0, cy, rx1, cy + 196], radius=14, fill=(16, 22, 33), outline=col, width=2)
-        d.rounded_rectangle([rx0 + 22, cy + 22, rx0 + 242, cy + 54], radius=6, fill=col)
-        d.text((rx0 + 32, cy + 26), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
-        d.text((rx0 + 22, cy + 78), big, font=F_TITLE, fill=(255, 255, 255))
-        d.text((rx0 + 22, cy + 134), sub, font=F_DIAG_BODY, fill=(196, 212, 236))
-        cy += 222
+    cy = 214
+    card_h = 204
+    for tag, col, big, lines in cards:
+        d.rounded_rectangle([rx0, cy, rx1, cy + card_h], radius=14, fill=(16, 22, 33), outline=col, width=2)
+        tbb = d.textbbox((0, 0), tag, font=F_DIAG_MONO)
+        pw = (tbb[2] - tbb[0]) + 22
+        d.rounded_rectangle([rx0 + 20, cy + 16, rx0 + 20 + pw, cy + 44], radius=6, fill=col)
+        d.text((rx0 + 31, cy + 19), tag, font=F_DIAG_MONO, fill=(12, 15, 22))
+        d.text((rx0 + 20, cy + 56), big, font=F_DIAG_H2, fill=(255, 255, 255))
+        for j, ln in enumerate(lines):
+            d.text((rx0 + 20, cy + 96 + j * 30), ln, font=F_DIAG_SMALL, fill=(198, 214, 238))
+        cy += card_h + 25
 
-    d.rounded_rectangle([76, 892, 1204, 978], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
-    foot = "Measured live on K10D silicon  ·  Next: Live SAFOX VIII Phase Scope"
+    d.rounded_rectangle([68, 896, 1212, 976], radius=12, fill=(20, 28, 42), outline=(245, 183, 49), width=2)
+    foot = "Fixes K10D focusing-screen metering on fast M42 & K-mount glass — auto AF lens cal coming next."
     bb = d.textbbox((0, 0), foot, font=F_DIAG_H2)
-    d.text(((size[0] - (bb[2] - bb[0])) // 2, 920), foot, font=F_DIAG_H2, fill=(245, 183, 49))
+    d.text(((size[0] - (bb[2] - bb[0])) // 2, 922), foot, font=F_DIAG_H2, fill=(245, 183, 49))
     return canvas
 
 
@@ -1387,54 +1415,8 @@ def main():
                 timeline.append((p, dur, chapter, subtitle, [], key_pill))
                 return p
 
-            # 2A) Live SAFOX VIII Phase-Detection Scope (open Fn compass -> highlight D+R Phase AF -> OK!)
-            run_lua2("on_input({fn=true})", wait_s=0.08)
-            shot2(0.95, "SAFOX VIII\nPhase Scope", "Press Fn -> Open 8-Card Quick Compass", "Fn BUTTON", wait_s=0.02)
-            run_lua2("on_input({down=true}); on_input({right=true})", wait_s=0.08)
-            shot2(1.15, "SAFOX VIII\nPhase Scope", "Select D+R Corner: Phase AF Scope", "D+R  Phase AF", wait_s=0.02)
-            run_lua2("on_input({ok=true})", wait_s=0.12)
-
-            # Pulse half-press AF in stages so viewers watch real defocused A/B waves converge into green IN FOCUS!
-            def pulse_af_and_sample(hold_s):
-                key_s2(True)
-                time.sleep(hold_s)
-                key_s2(False)
-                time.sleep(0.22)
-                return run_lua2(
-                    "on_input({ok=true}); local d=cam.safox_read(1); "
-                    "print('PS', d and d.name, d and d.lag_x100, d and d.r_pct)",
-                    wait_s=0.06,
-                )
-
-            st1 = pulse_af_and_sample(0.65)
-            print(f"  Phase Scope (DEFOCUSED): {st1}", flush=True)
-            shot2(1.85, "SAFOX VIII\nPhase Scope", "Back-Focus Defocus: Cyan/Amber A/B Phase Split", "HALF-PRESS: DEFOCUSED", wait_s=0.02)
-
-            st2 = pulse_af_and_sample(0.45)
-            print(f"  Phase Scope (CONVERGING): {st2}", flush=True)
-            shot2(1.00, "SAFOX VIII\nPhase Scope", "Closed-Loop AF Motor Driving Toward Zero Lag", "AF CONVERGING", wait_s=0.02)
-
-            st3 = ""
-            for attempt in range(4):
-                st3 = pulse_af_and_sample(1.40 if attempt == 0 else 0.85)
-                print(f"  Phase Scope (LOCK try {attempt+1}): {st3}", flush=True)
-                toks = st3.split()
-                try:
-                    lag_v = abs(int(toks[-2]))
-                    if lag_v <= 15:
-                        break
-                except Exception:
-                    pass
-            shot2(2.25, "SAFOX VIII\nPhase Scope", "Phase-Locked Green IN FOCUS (0.00 px, r=100%)", "IN FOCUS LOCKED", wait_s=0.02)
-
-            # Switch to orthogonal cross-type sensor pair P3 Center-V (88px)
-            st_p3 = run_lua2("on_input({down=true}); local d=cam.safox_read(2); print('PS3', d and d.name, d and d.lag_x100, d and d.r_pct)", wait_s=0.08)
-            print(f"  Phase Scope (P3 Center-V): {st_p3}", flush=True)
-            shot2(1.55, "SAFOX VIII\nPhase Scope", "Cross-Type Orthogonal Pair: P3 Center-V (88px)", "PAIR: P3 CENTER-V", wait_s=0.02)
-
             # 2B) Live Anamorphic EXIF Playback + Full-Screen Zoomed RAW Develop (IMGP8818.DNG Subaru XT!)
             if has_ana_dng:
-                run_lua2("on_input({menu=true}); on_input({menu=true})", wait_s=0.10)
                 run_lua2("on_input({disp=true})", wait_s=0.40)
                 shot2(1.90, "Anamorphic EXIF\nPlayback & Zoom", "Auto 2.00x CinemaScope Playback from Shot EXIF", "PLAYBACK: 2.00x AUTO", wait_s=0.04)
                 run_lua2("on_input({fn=true})", wait_s=0.12)
@@ -1497,7 +1479,6 @@ def main():
         ("8-Card Fn Quick Compass", "Fn BUTTON", "03_fn_compass.png", "8-Card Fn Compass"),
         ("M42 Vintage Lens Picker", "Fn + U+L", "04_m42_lens_picker.png", "M42 Lens Picker"),
         ("SAFOX VIII Phase Scope", "DEFOCUSED", "04c_phase_scope_defoc.png", "SAFOX VIII Defocus"),
-        ("SAFOX VIII Phase Scope", "IN FOCUS", "04d_phase_scope_lock.png", "SAFOX VIII Focus Lock"),
         ("Unlocked Extended ISO 50 - 12,800", "12800", "04b_ext_iso_12800.png", "ISO 50-12800 Unlocked"),
         ("Crop & Anamorphic Desqueeze", "2.00x", "05_crop_desq_picker.png", "Crop & Desqueeze"),
         ("Anamorphic EXIF Playback & Zoom", "PLAYBACK", "05b_anamorphic_play.png", "Anamorphic 2x Play"),
@@ -1723,8 +1704,7 @@ def main():
         entries.append(("tech", "anamorphic_kowa", 15.0))
     entries.extend(ui_act1_m42_pick)
     entries.extend(ui_act1_m42_dial)
-    entries.append(("tech", "m42", 14.0))
-    entries.extend(ui_act1_phase)
+    entries.append(("tech", "m42", 16.0))
 
     # ACT II: 55+ Hardware KAN Film Stocks, Live 10.2 MP Capture & q~98 4:2:2 JPEG
     entries.append(("card", *act2_card))
