@@ -834,12 +834,12 @@ local m42_cfg = {
     { name = 'B&L CinemaScope I (2.00x)', short = 'B&L Scope I 2x', desq_i = 5 },
   },
   adapter_i = 1,
-  row = 1, -- 0 = Anamorphic Adapter, 1..#m42_lenses = Taking Lens
+  row = 1, -- 1..#m42_lenses = Taking Lens (Anamorphic lives in Crop & Desqueeze)
   src = 'BUILT-IN',
   dirty = false,
   matte_comp_on = true,
   _last_xvd = nil,
-  page_size = 5,
+  page_size = 6,
   ev3_lut = {
     [-9]='-3.0',[-8]='-2.7',[-7]='-2.3',[-6]='-2.0',[-5]='-1.7',[-4]='-1.3',[-3]='-1.0',[-2]='-0.7',[-1]='-0.3',
     [0]='0.0',[1]='+0.3',[2]='+0.7',[3]='+1.0',[4]='+1.3',[5]='+1.7',[6]='+2.0',[7]='+2.3',[8]='+2.7',[9]='+3.0',
@@ -1056,15 +1056,12 @@ local function load_m42_state()
     local a = tonumber(ai)
     if a and a >= 1 and a <= #m42_cfg.adapters then
       m42_cfg.adapter_i = a
-      lab.desq_i = m42_cfg.adapters[a].desq_i
     end
   end
 end
 
 local function save_m42_state(skip_companion)
   local l = m42_lenses[m42_idx]
-  local a = m42_cfg.adapter()
-  lab.desq_i = a.desq_i
   local b = m42_cfg.ev_bias(l)
   if not skip_companion then
     -- Sync K10D Shake Reduction focal length (stock sid 0x63 / 99, NOT 0x60 which is Multiple Exposure!)
@@ -1097,33 +1094,20 @@ local function draw_m42_menu()
   local total = #m42_lenses
   local ps = m42_cfg.page_size
   local total_pages = math.max(1, (total + ps - 1) // ps)
-  local active_lens_i = (m42_cfg.row >= 1) and m42_cfg.row or m42_idx
+  if m42_cfg.row < 1 or m42_cfg.row > total then m42_cfg.row = m42_idx end
+  local active_lens_i = m42_cfg.row
   local page = ((active_lens_i - 1) // ps) + 1
   local first_i = (page - 1) * ps + 1
   local last_i = math.min(total, first_i + ps - 1)
-  local adpt = m42_cfg.adapter()
-  local adpt_sel = (m42_cfg.row == 0)
-  local atxt = adpt_sel and ('< ' .. adpt.name .. ' >') or adpt.name
-  local acol = adpt_sel and T.white or ((m42_cfg.adapter_i > 1) and T.value or T.muted)
   local cur_l = m42_lenses[m42_idx]
   local cur_b = m42_cfg.ev_bias(cur_l)
-  local di = math.max(0, (adpt.desq_i or 1) - 1)
-  local out_h = m42_cfg.desq_h(2592, di)
-  local sum = string.sub(string.format('%s F%s | Bias %sEV | %s -> 3872x%d',
-    cur_l.fl, cur_l.stops[cur_l.stop_i], m42_cfg.fmt_ev(cur_b),
-    (adpt.short ~= '') and adpt.short or '1.00x', out_h), 1, 68)
+  local matte_s = m42_cfg.matte_comp_on and 'Matte Comp ON' or 'Matte Comp OFF'
+  local sum = string.sub(string.format('%s F%s | Bias %sEV | SR %s | %s',
+    cur_l.fl, cur_l.stops[cur_l.stop_i], m42_cfg.fmt_ev(cur_b), cur_l.fl, matte_s), 1, 68)
 
   if built_screen == 'm42' and m42_cfg.ui and m42_cfg.ui.page == page
       and m42_cfg.ui.total == total and m42_cfg.ui.src == m42_cfg.src then
     local u = m42_cfg.ui
-    if u.adpt_sel ~= adpt_sel then
-      ui.set_box(u.adpt_box, adpt_sel and T.sel_bg or T.card, adpt_sel and T.sel_bd or T.pro, adpt_sel and 2 or 1)
-      ui.set_color(u.adpt_nlbl, adpt_sel and T.sel_fg or T.pro)
-      u.adpt_sel = adpt_sel
-    end
-    if u.adpt_col ~= acol then ui.set_color(u.adpt_vlbl, acol); u.adpt_col = acol end
-    if u.adpt_txt ~= atxt then ui.set_text(u.adpt_vlbl, atxt); u.adpt_txt = atxt end
-
     for slot = 1, (last_i - first_i + 1) do
       local i = first_i + slot - 1
       local l = m42_lenses[i]
@@ -1154,22 +1138,17 @@ local function draw_m42_menu()
   end
 
   chrome.begin()
-  chrome.header('MANUAL LENSES & ANAMORPHIC', m42_cfg.src, T.pro, T.value)
+  chrome.header('MANUAL LENSES', m42_cfg.src, T.pro, T.value)
   chrome.body(T.pro)
   if total_pages > 1 then chrome.scrollbar(page, total_pages, T.pro) end
   local rw_w = (total_pages > 1) and 580 or 592
 
-  -- Row 0: Decoupled Anamorphic Adapter selector
-  local abox = ui.box(24, 76, rw_w, 42, adpt_sel and T.sel_bg or T.card, adpt_sel and T.sel_bd or T.pro, 5, adpt_sel and 2 or 1)
-  local anlbl = ui.label('Anamorphic Adapter', 38, 88, adpt_sel and T.sel_fg or T.pro, 16)
-  local avlbl = ui.label(atxt, 286, 88, acol, 16)
-
-  -- Rows 1..5: Scrollable Taking Lens catalog with F-Stop + per-stop fast-glass EV Bias
+  -- Rows 1..6: Scrollable Taking Lens catalog with F-Stop + per-stop fast-glass EV Bias
   local urows = {}
   for slot = 1, (last_i - first_i + 1) do
     local i = first_i + slot - 1
     local l = m42_lenses[i]
-    local y = 126 + (slot - 1) * 48
+    local y = 76 + (slot - 1) * 48
     local sel = (m42_cfg.row == i)
     local is_act = (i == m42_idx)
     local bg = sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt)
@@ -1186,14 +1165,13 @@ local function draw_m42_menu()
     urows[slot] = { box = bx, nlbl = nl, flbl = fl, blbl = bl, sel = sel, act = is_act, ntxt = ntxt, ftxt = ftxt, btxt = btxt, bcol = bcol }
   end
 
-  -- Bottom summary strip showing effective lens + bias + desqueezed output resolution
+  -- Bottom summary strip showing effective lens + EV bias + SR focal length
   ui.box(24, 372, rw_w, 38, T.card, T.border_hi, 5, 1)
   local slbl = ui.label(sum, 38, 383, T.info, 14)
 
-  chrome.footer('U/D:Row | L/R:F-Stop | Rear:EV Bias | OK:Save')
+  chrome.footer('U/D:Lens | L/R:F-Stop | Rear:EV Bias | G:Reset | OK:Save')
   m42_cfg.ui = {
     page = page, total = total, src = m42_cfg.src,
-    adpt_box = abox, adpt_nlbl = anlbl, adpt_vlbl = avlbl, adpt_sel = adpt_sel, adpt_txt = atxt, adpt_col = acol,
     rows = urows, sum_lbl = slbl, sum_txt = sum,
   }
   built_screen = 'm42'

@@ -1624,45 +1624,32 @@ function on_input(ev)
   if screen == 'm42' then
     if ev.menu or ev.info then screen = m42_cfg.ret_scr or 'menu'; m42_cfg.ret_scr = nil; built_screen = nil; on_draw(); return end
     if ev.down then
-      m42_cfg.row = (m42_cfg.row >= #m42_lenses) and 0 or (m42_cfg.row + 1)
-      if m42_cfg.row >= 1 then m42_idx = m42_cfg.row end
+      m42_cfg.row = (m42_cfg.row >= #m42_lenses) and 1 or (m42_cfg.row + 1)
+      m42_idx = m42_cfg.row
       on_draw(); return
     end
     if ev.up then
-      m42_cfg.row = (m42_cfg.row <= 0) and #m42_lenses or (m42_cfg.row - 1)
-      if m42_cfg.row >= 1 then m42_idx = m42_cfg.row end
+      m42_cfg.row = (m42_cfg.row <= 1) and #m42_lenses or (m42_cfg.row - 1)
+      m42_idx = m42_cfg.row
       on_draw(); return
     end
-    if m42_cfg.row == 0 then
-      if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
-        local d = (ev.left or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
-        m42_cfg.adapter_i = ((m42_cfg.adapter_i - 1 + d) % #m42_cfg.adapters) + 1
-        lab.desq_i = m42_cfg.adapter().desq_i
-        if lab.desq_i > 1 and tabs[1].items[15] then tabs[1].items[15].idx = 1 end
-        on_draw(); return
-      end
-      if ev.green then
-        m42_cfg.adapter_i = 1; lab.desq_i = 1; on_draw(); return
-      end
-    else
-      local l = m42_lenses[m42_idx]
-      if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
-        local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
-        l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d))
-        m42_cfg.sync_companion_ev()
-        on_draw(); return
-      end
-      if ev.rear_dial and ev.rear_dial ~= 0 then
-        local d = (ev.rear_dial < 0) and -1 or 1
-        m42_cfg.set_ev_bias(l, d)
-        m42_cfg.sync_companion_ev()
-        on_draw(); return
-      end
-      if ev.green then
-        m42_cfg.set_ev_bias(l, 0)
-        m42_cfg.sync_companion_ev()
-        on_draw(); return
-      end
+    local l = m42_lenses[m42_idx]
+    if ev.left or ev.right or (ev.front_dial and ev.front_dial ~= 0) then
+      local d = (ev.left or (ev.front_dial and ev.front_dial < 0)) and -1 or 1
+      l.stop_i = math.max(l.min_i, math.min(#l.stops, l.stop_i + d))
+      m42_cfg.sync_companion_ev()
+      on_draw(); return
+    end
+    if ev.rear_dial and ev.rear_dial ~= 0 then
+      local d = (ev.rear_dial < 0) and -1 or 1
+      m42_cfg.set_ev_bias(l, d)
+      m42_cfg.sync_companion_ev()
+      on_draw(); return
+    end
+    if ev.green then
+      m42_cfg.set_ev_bias(l, 0)
+      m42_cfg.sync_companion_ev()
+      on_draw(); return
     end
     if ev.ok then save_m42_state(); recipes.save_state(); m42_cfg.sync_companion_ev(true); screen = 'info'; on_draw(); return end
     return
