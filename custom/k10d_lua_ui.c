@@ -791,6 +791,25 @@ static int sd_is_write_protected(void *sd_fs) {
     return (sdfs_locked_is_write_protected(sd_fs, (uint32_t)(uintptr_t)drv) == 0U) ? 1 : 0;
 }
 
+static uint32_t g_boot_root_mask    = 0U;
+static uint8_t  g_boot_root_scanned = 0U;
+
+#define K10D_ROOT_DIR_LUA        (1U << 0)
+#define K10D_ROOT_FILE_MENULUA   (1U << 1)
+#define K10D_ROOT_FILE_SPLASH    (1U << 2)
+#define K10D_ROOT_FILE_LENSES    (1U << 3)
+#define K10D_ROOT_FILE_M42       (1U << 4)
+#define K10D_ROOT_FILE_AFADJ     (1U << 5)
+#define K10D_ROOT_FILE_MEMORY    (1U << 6)
+#define K10D_ROOT_FILE_KEYMAP    (1U << 7)
+#define K10D_ROOT_FILE_CUSTOMLUT (1U << 8)
+#define K10D_ROOT_DIR_RECIPES    (1U << 9)
+#define K10D_ROOT_DIR_PENTH4X    (1U << 10)
+#define K10D_ROOT_FILE_RECIPE    (1U << 11)
+#define K10D_ROOT_DIR_DCIM       (1U << 12)
+#define K10D_ROOT_EXT_K10        (1U << 13)
+#define K10D_ROOT_EXT_MEDIA      (1U << 14)
+
 static void ensure_sd_mounted(void *sd_fs) {
     if (!sd_fs) return;
     char drv[2] = { 'C', '\0' };
@@ -801,6 +820,8 @@ static void ensure_sd_mounted(void *sd_fs) {
             (void)sdfs_locked_unmount(sd_fs, drv);
         }
         g_sd_mount_tried = 0U;
+        g_boot_root_scanned = 0U;
+        g_boot_root_mask = 0U;
         return;
     }
     /* Note: sdfs_locked_is_mounted() queries media_drv card-detect (present in slot),
@@ -811,6 +832,8 @@ static void ensure_sd_mounted(void *sd_fs) {
             (void)sdfs_locked_unmount(sd_fs, drv);
         }
         g_sd_mount_tried = 0U;
+        g_boot_root_scanned = 0U;
+        g_boot_root_mask = 0U;
         return;
     }
     if (g_sd_mount_tried == 2U) return; /* mounted OK and card still present */
@@ -7367,6 +7390,8 @@ static int l_cam_core_bench_csv(lua_State *L) {
 }
 #endif
 
+static int l_cam_boot_root_mask(lua_State *L);
+
 static const luaL_Reg k10d_cam_lib[] = {
     {"model",             l_cam_model},
     {"fw_version",        l_cam_fw_version},
@@ -7386,6 +7411,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"write_sd_file",     l_cam_write_sd_file},
     {"append_sd_file",    l_cam_append_sd_file},
     {"list_dir",          l_cam_list_dir},
+    {"boot_root_mask",    l_cam_boot_root_mask},
     {"sd_free_kb",        l_cam_sd_free_kb},
     {"sd_info",           l_cam_sd_info},
     {"mem_info",          l_cam_mem_info},
@@ -7594,9 +7620,89 @@ static size_t k10d_rom_lua_len(void) {
     return (size_t)K10D_STOCK_MENUS_LUA_LEN;
 }
 
+static int str_eq_ci(const char *a, const char *b) {
+    while (*a && *b) {
+        char ca = (*a >= 'a' && *a <= 'z') ? (char)(*a - 32) : *a;
+        char cb = (*b >= 'a' && *b <= 'z') ? (char)(*b - 32) : *b;
+        if (ca != cb) return 0;
+        a++; b++;
+    }
+    return (*a == '\0' && *b == '\0');
+}
+
+static int str_ends_ci(const char *s, const char *sfx) {
+    size_t ls = strlen(s), lf = strlen(sfx);
+    if (ls < lf) return 0;
+    return str_eq_ci(s + ls - lf, sfx);
+}
+
+/* Single-pass C:\ root-directory manifest at boot: 1 root-dir read lets all 17+ optional
+ * boot probes skip uncached SDFS misses on blank or sparsely-populated cards. */
+static void k10d_scan_boot_root_manifest(void) {
+    g_boot_root_scanned = 0U;
+    g_boot_root_mask = 0U;
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) return;
+    ensure_sd_mounted(sd_fs);
+    if (g_sd_mount_tried != 2U) return;
+
+    uint32_t mask = 0U;
+    /* Stock sdfs_locked_match_dir_entry filters strictly: dirs_only=0 -> files only,
+     * dirs_only=1 -> directories only; two passes read C:\ once for each and replace 17+ probes. */
+    for (uint32_t dirs_only = 0U; dirs_only <= 1U; dirs_only++) {
+        char dir_b[8] = "C:\\";
+        char pat_b[4] = "*";
+        k10d_sd_find_ctx_t ctx;
+        memset(&ctx, 0, sizeof(ctx));
+        sd_file_info_new(&ctx.info);
+        if (sdfs_locked_find_first(sd_fs, dir_b, pat_b, dirs_only, (uint32_t)(uintptr_t)&ctx) == 1U) {
+            uint32_t seen = 0U;
+            do {
+                char nm[14];
+                memcpy(nm, ctx.info.name, 13);
+                nm[13] = '\0';
+                if (nm[0] == '\0' || nm[0] == '.') continue;
+                if (dirs_only != 0U) {
+                    if      (str_eq_ci(nm, "LUA"))     mask |= K10D_ROOT_DIR_LUA;
+                    else if (str_eq_ci(nm, "RECIPES")) mask |= K10D_ROOT_DIR_RECIPES;
+                    else if (str_eq_ci(nm, "PENTH4X")) mask |= K10D_ROOT_DIR_PENTH4X;
+                    else if (str_eq_ci(nm, "DCIM"))    mask |= K10D_ROOT_DIR_DCIM;
+                } else {
+                    if      (str_eq_ci(nm, "MENU.LUA"))   mask |= K10D_ROOT_FILE_MENULUA;
+                    else if (str_eq_ci(nm, "SPLASH.BMP")) mask |= K10D_ROOT_FILE_SPLASH;
+                    else if (str_eq_ci(nm, "LENSES.TXT")) mask |= K10D_ROOT_FILE_LENSES;
+                    else if (str_eq_ci(nm, "M42.TXT"))    mask |= K10D_ROOT_FILE_M42;
+                    else if (str_eq_ci(nm, "AFADJ.TXT"))  mask |= K10D_ROOT_FILE_AFADJ;
+                    else if (str_eq_ci(nm, "MEMORY.TXT")) mask |= K10D_ROOT_FILE_MEMORY;
+                    else if (str_eq_ci(nm, "KEYMAP.TXT")) mask |= K10D_ROOT_FILE_KEYMAP;
+                    else if (str_eq_ci(nm, "CUSTOM.LUT")) mask |= K10D_ROOT_FILE_CUSTOMLUT;
+                    else if (str_eq_ci(nm, "RECIPE.TXT")) mask |= K10D_ROOT_FILE_RECIPE;
+                    if (str_ends_ci(nm, ".K10")) mask |= K10D_ROOT_EXT_K10;
+                    if (str_ends_ci(nm, ".JPG") || str_ends_ci(nm, ".BMP")) mask |= K10D_ROOT_EXT_MEDIA;
+                }
+            } while (++seen < 512U && sdfs_locked_find_next(sd_fs, &ctx) != 0U);
+            sdfs_locked_find_close(sd_fs, &ctx);
+        }
+        sd_file_info_delete(&ctx.info, 2U);
+    }
+    g_boot_root_mask = mask;
+    g_boot_root_scanned = 1U;
+}
+
+static int l_cam_boot_root_mask(lua_State *L) {
+    if (!g_boot_root_scanned) {
+        lua_pushnil(L);
+        return 1;
+    }
+    lua_pushinteger(L, (lua_Integer)g_boot_root_mask);
+    return 1;
+}
+
 static char *read_sd_override_script(size_t *out_len, const char **used_path) {
     static const char *const paths[2] = { "C:\\LUA\\MENU.LUA", "C:\\MENU.LUA" };
+    static const uint32_t    bits[2]  = { K10D_ROOT_DIR_LUA, K10D_ROOT_FILE_MENULUA };
     for (int i = 0; i < 2; i++) {
+        if (g_boot_root_scanned && (g_boot_root_mask & bits[i]) == 0U) continue;
         char *src = read_sd_text_file(paths[i], out_len);
         if (src && *out_len > 0) {
             if (used_path) *used_path = paths[i];
@@ -7655,6 +7761,10 @@ static int l_boot_lua_print(lua_State *L) {
  * STATUS: OK/ERR to C:\PENTH4X\BOOT.LOG. Completely silent no-op if absent. */
 static void k10d_try_run_sd_boot_lua(lua_State *L) {
     if (g_boot_lua_done || g_safe_mode || !L) return;
+    if (g_boot_root_scanned && (g_boot_root_mask & K10D_ROOT_DIR_PENTH4X) == 0U) {
+        g_boot_lua_done = 1U;
+        return;
+    }
     void *sd_fs = get_sdfs();
     if (!sd_fs) return;
     char drv[2] = { 'C', '\0' };
@@ -7973,6 +8083,10 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
     int loaded_sd = 0;
     int sd_probe_tries = g_safe_mode ? 100 : 0;
     if (!g_safe_mode) {
+        k10d_scan_boot_root_manifest();
+        if (g_boot_root_scanned && (g_boot_root_mask & (K10D_ROOT_DIR_LUA | K10D_ROOT_FILE_MENULUA)) == 0U) {
+            sd_probe_tries = 100; /* mounted SD has neither LUA/ nor MENU.LUA; skip 15x post-boot retries */
+        }
         size_t sd_len = 0;
         const char *sd_path = NULL;
         char *sd_src = read_sd_override_script(&sd_len, &sd_path);

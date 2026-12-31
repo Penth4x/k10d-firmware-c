@@ -2131,18 +2131,20 @@ end
 -- Only redraw splash in Lua if the user placed a custom C:\SPLASH.BMP on SD;
 -- otherwise load SD profiles cleanly and transition directly into Info / Setup!
 if not (cam.input_health and cam.input_health().safe_mode) then
-  if cam.load_bmp_layer_a('C:\\SPLASH.BMP') then
+  local bm = cam.boot_root_mask and cam.boot_root_mask() or nil
+  local function has(bit) return (bm == nil) or ((bm & bit) ~= 0) end
+  if has(0x0004) and cam.load_bmp_layer_a('C:\\SPLASH.BMP') then
     splash_has_bmp = true
     splash_step = 2; draw_splash()
   end
-  load_m42_state()
-  load_af_adj()
-  load_memory_cfg()
-  load_keymap_cfg()
-  load_lab_lut()
-  load_recipe_state()
-  if cam.dark_cal_load then cam.dark_cal_load() end
-  load_shot_log()
+  if has(0x0019) then load_m42_state() end
+  if has(0x0020) then load_af_adj() end
+  if has(0x0040) then load_memory_cfg() end
+  if has(0x0080) then load_keymap_cfg() end
+  if has(0x0100) then load_lab_lut() else sync_custom_recipe() end
+  if has(0x2E00) then load_recipe_state() end
+  if has(0x0400) and cam.dark_cal_load then cam.dark_cal_load() end
+  if has(0x5000) then load_shot_log() end
   m42_cfg.sync_companion_ev(true)
   if splash_has_bmp then
     splash_step = 4; draw_splash()
@@ -2153,7 +2155,8 @@ if rt_boot and rt_boot.rtc_cleared then
   -- Slice #53: Avoid nagging Language/Date/Time after reflashing!
   -- 1. Try restoring C:\PENTH4X\CLOCK.TXT automatically (zero wizard!).
   -- 2. Otherwise if NOR already has first_run_a, skip Language/City and jump straight to Step 3 (Clock).
-  if setup_wiz.try_restore_clock_sd() then
+  local bm = cam.boot_root_mask and cam.boot_root_mask() or nil
+  if ((bm == nil) or ((bm & 0x0400) ~= 0)) and setup_wiz.try_restore_clock_sd() then
     screen = 'info'
   else
     setup_wiz.open(true, rt_boot.first_run_a and 3 or 1)
