@@ -479,10 +479,30 @@ end
 
 function fn_items.draw_phase_scope()
   local d = (cam.safox_read and cam.safox_read(fn_items.ps_pair or 1)) or nil
-  -- If the companion deferred cmd 0x60 mid-AF-burst, keep the last frame visible instead of flickering.
-  if built_screen == 'phase_scope' and fn_items.ps_ui and d and not d.ok then return end
+  -- Circuit breaker: if the companion deferred cmd 0x60 mid-AF-burst (0xd1.b0=0), back off 300ms;
+  -- after 2 consecutive failures, pause auto-polling until release or OK so CPUCOM is never flooded.
+  if d and not d.ok then
+    fn_items.ps_errs = (fn_items.ps_errs or 0) + 1
+    fn_items.ps_holdoff = 6
+    if fn_items.ps_errs >= 2 then
+      fn_items.ps_paused = true
+      fn_items.ps_tail = 0
+    end
+    if built_screen == 'phase_scope' and fn_items.ps_ui then return end
+  elseif d and d.ok then
+    fn_items.ps_errs = 0
+  end
   local af = (cam.af_info and cam.af_info()) or {}
   local pair_txt = (d and d.name) and string.format('%s (%dpx)', d.name, d.n or 0) or 'P0 Center-H'
+
+  -- Fast unchanged-frame short-circuit: skip all LVGL widget updates & flush when data did not move.
+  local pint = af.pint_um or 0
+  if built_screen == 'phase_scope' and fn_items.ps_ui and d and d.ok
+     and d.sig and d.sig == fn_items.ps_ui.last_sig
+     and d.idx == fn_items.ps_ui.last_pair
+     and pint == fn_items.ps_ui.last_pint then
+    return
+  end
 
   -- Plot geometry: 48 columns x 12 px = 576 px wide (x=32..608), y=92..252 (160 px tall)
   local PX0, PY_TOP, PY_H, COL_W = 32, 92, 156, 12
@@ -517,10 +537,9 @@ function fn_items.draw_phase_scope()
     verdict_col = 0xFFB020; bar_col = 0xFFB020
   end
 
-  local pint = af.pint_um or 0
   local stat_hex = string.format('%08X', (d and d.status) or 0)
-  local meta_txt = string.format('PINT: %+d um  |  CONTRAST: %d (%d..%d)  |  DARK: %d  |  ST: %s',
-    pint, contrast, (d and d.min_v) or 0, (d and d.max_v) or 0, (d and d.dark_avg) or 0, stat_hex)
+  local meta_txt = string.format('PINT: %+d um  |  CONTRAST: %d (%d..%d)  |  ST: %s',
+    pint, contrast, (d and d.min_v) or 0, (d and d.max_v) or 0, stat_hex)
 
   -- Compute split-prism indicator X positions (center = 320, +/- 220 px max at +/- 5.0 px lag)
   local shift_px = 0
@@ -544,18 +563,20 @@ function fn_items.draw_phase_scope()
     ui.box(32, PY_TOP + 117, 576, 1, 0x1B2430, 0x1B2430, 0, 0)
     ui.box(320, PY_TOP,      1, PY_H, 0x243040, 0x243040, 0, 0)
     -- Legend inside plot header
-    ui.box(36, 76, 12, 8, 0x38D9F5, 0x38D9F5, 2, 0)
+    ui.box(36, 76, 12, 8, 0x38D9F5, 0x38D9F5, 0, 0)
     ui.label('A-SENSOR', 54, 73, 0x38D9F5, 14)
-    ui.box(156, 76, 12, 8, 0xFFB020, 0xFFB020, 2, 0)
+    ui.box(156, 76, 12, 8, 0xFFB020, 0xFFB020, 0, 0)
     ui.label('B-SENSOR', 174, 73, 0xFFB020, 14)
     ui.label('0..676 ADU (auto-scaled)', 400, 73, T.muted, 14)
 
-    -- 48 reusable A-trace (cyan) + 48 reusable B-trace (amber) continuous curve segments
-    local bars_a, bars_b = {}, {}
+    -- 48 reusable A-trace (cyan) + 48 reusable B-trace (amber) flat (radius=0) curve segments
+    local bars_a, bars_b, prev_a, prev_b = {}, {}, {}, {}
     for i = 1, 48 do
       local x = PX0 + (i - 1) * COL_W
-      bars_a[i] = ui.box(x, PY_BOT - 4, COL_W - 1, 4, 0x38D9F5, 0x38D9F5, 1, 0)
-      bars_b[i] = ui.box(x, PY_BOT - 4, COL_W - 1, 4, 0xFFB020, 0xFFB020, 1, 0)
+      bars_a[i] = ui.box(x,     PY_BOT - 4, COL_W - 1, 4, 0x38D9F5, 0x38D9F5, 0, 0)
+      bars_b[i] = ui.box(x + 2, PY_BOT - 4, COL_W - 5, 4, 0xFFB020, 0xFFB020, 0, 0)
+      prev_a[i] = -1
+      prev_b[i] = -1
     end
 
     -- Split-prism alignment gauge
@@ -566,23 +587,26 @@ function fn_items.draw_phase_scope()
     -- Track + center green lock zone
     ui.box(40, 312, 560, 14, 0x161B22, T.border, 4, 1)
     ui.box(306, 304, 28, 30, 0x143320, T.ok, 4, 2)
-    local cur_a = ui.box(310, 306, 20, 12, 0x38D9F5, 0x38D9F5, 3, 0)
-    local cur_b = ui.box(310, 320, 20, 12, 0xFFB020, 0xFFB020, 3, 0)
+    local cur_a = ui.box(310, 306, 20, 12, 0x38D9F5, 0x38D9F5, 2, 0)
+    local cur_b = ui.box(310, 320, 20, 12, 0xFFB020, 0xFFB020, 2, 0)
 
     -- Live focus verdict + telemetry card
     local vcard = ui.box(24, 354, 592, 62, T.card, bar_col, 6, 2)
     local vlbl  = ui.label(verdict_txt, 38, 362, verdict_col, 18)
     local mlbl  = ui.label(meta_txt, 38, 390, T.muted, 14)
 
-    chrome.footer('Hold Half-Press/AF: Live | U/D or Dial: Pair | OK: Poll | MENU: Back')
+    chrome.footer('Hold Half-Press/AF: Live | U/D,Dial: Pair | OK: Poll | MENU: Back')
     fn_items.ps_ui = {
       blbl = blbl, btxt = pair_txt,
       bars_a = bars_a, bars_b = bars_b,
+      prev_a = prev_a, prev_b = prev_b,
       cur_a = cur_a, cur_b = cur_b,
+      last_ax = -1, last_bx = -1,
       vcard = vcard, vcol = bar_col,
       vlbl = vlbl, vtxt = verdict_txt, vfg = verdict_col,
       mlbl = mlbl, mtxt = meta_txt,
       last_locked = false,
+      last_sig = nil, last_pair = nil, last_pint = nil,
     }
     built_screen = 'phase_scope'
   end
@@ -594,10 +618,10 @@ function fn_items.draw_phase_scope()
   if u.vcol ~= bar_col then ui.set_box(u.vcard, T.card, bar_col, 2); u.vcol = bar_col end
   if u.mtxt ~= meta_txt then ui.set_text(u.mlbl, meta_txt); u.mtxt = meta_txt end
 
-  -- Update split-prism alignment markers
+  -- Update split-prism alignment markers only when moved
   if ui.set_rect then
-    ui.set_rect(u.cur_a, ax_cur, 306, 20, 12)
-    ui.set_rect(u.cur_b, bx_cur, 320, 20, 12)
+    if u.last_ax ~= ax_cur then ui.set_rect(u.cur_a, ax_cur, 306, 20, 12); u.last_ax = ax_cur end
+    if u.last_bx ~= bx_cur then ui.set_rect(u.cur_b, bx_cur, 320, 20, 12); u.last_bx = bx_cur end
   end
   if u.last_locked ~= locked then
     local ca = locked and T.ok or 0x38D9F5
@@ -607,7 +631,7 @@ function fn_items.draw_phase_scope()
     u.last_locked = locked
   end
 
-  -- Update 48-segment continuous cyan (A) & amber (B) waveforms in-place
+  -- Update only changed columns of the 48-segment cyan (A) & amber (B) waveforms
   local ta = (d and d.a) or nil
   local tb = (d and d.b) or nil
   if ui.set_rect and ta and tb then
@@ -620,10 +644,23 @@ function fn_items.draw_phase_scope()
       local h_a = (prev_ya and math.abs(ya - prev_ya) or 0) + 6
       local y0b = prev_yb and math.min(prev_yb, yb) or yb
       local h_b = (prev_yb and math.abs(yb - prev_yb) or 0) + 3
-      ui.set_rect(u.bars_a[i], x,     y0a, COL_W - 1, h_a)
-      ui.set_rect(u.bars_b[i], x + 2, y0b, COL_W - 5, h_b)
+      local ka = y0a * 1024 + h_a
+      local kb = y0b * 1024 + h_b
+      if u.prev_a[i] ~= ka then
+        ui.set_rect(u.bars_a[i], x, y0a, COL_W - 1, h_a)
+        u.prev_a[i] = ka
+      end
+      if u.prev_b[i] ~= kb then
+        ui.set_rect(u.bars_b[i], x + 2, y0b, COL_W - 5, h_b)
+        u.prev_b[i] = kb
+      end
       prev_ya, prev_yb = ya, yb
     end
+  end
+  if d and d.ok then
+    u.last_sig  = d.sig
+    u.last_pair = d.idx
+    u.last_pint = pint
   end
   ui.render()
 end

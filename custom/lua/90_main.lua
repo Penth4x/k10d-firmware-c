@@ -210,12 +210,36 @@ function on_tick()
     return
   end
   if screen == 'phase_scope' then
+    -- Zero-lag adaptive polling with circuit-breaker: the companion only refreshes SAFOX VIII RAM
+    -- (0x3d000) while S1 (half-press) or AF button is held, and disables CPUCOM IRQ (0xd1.b0=0)
+    -- during AF motor drive. When idle, skip cmd 0x60 completely (instant buttons/dials). While held,
+    -- poll at ~2.5 Hz (400ms); on release, clear any pause and run 2 trailing polls for AF-S lock.
+    local sw = cam.switch_state and cam.switch_state() or nil
+    local active = sw and (sw.sws or sw.afstart) or false
+    local was_active = fn_items.ps_was_active or false
+    fn_items.ps_was_active = active
+    if active then
+      if fn_items.ps_paused then return end
+      fn_items.ps_tail = 2
+    elseif was_active then
+      -- Released S1/AF: resume if paused during AF motor drive and grab the settled lock waveform.
+      fn_items.ps_paused = false
+      fn_items.ps_errs = 0
+      fn_items.ps_holdoff = 2
+      fn_items.ps_tail = 2
+      fn_items.ps_tick = 7
+      return
+    end
+    if (not active) and (fn_items.ps_tail or 0) <= 0 then return end
     if (fn_items.ps_holdoff or 0) > 0 then
       fn_items.ps_holdoff = fn_items.ps_holdoff - 1
       return
     end
-    fn_items.ps_tick = ((fn_items.ps_tick or 0) + 1) % 4
-    if fn_items.ps_tick == 0 then fn_items.draw_phase_scope() end
+    fn_items.ps_tick = ((fn_items.ps_tick or 0) + 1) % 8
+    if fn_items.ps_tick == 0 then
+      if not active then fn_items.ps_tail = (fn_items.ps_tail or 1) - 1 end
+      fn_items.draw_phase_scope()
+    end
     return
   end
 
@@ -1028,11 +1052,18 @@ function on_input(ev)
       fn_items.draw_phase_scope(); return
     end
     if ev.shutter_half or ev.af then
-      -- Give the companion ~250ms to finish its initial SAFOX integration + motor drive before polling 0x60.
-      fn_items.ps_holdoff = 5
+      -- Give the companion ~200ms to finish its initial SAFOX integration + motor drive before polling 0x60,
+      -- and arm 2 trailing polls so AF-S lock waveforms always land even after a brief tap.
+      fn_items.ps_paused = false
+      fn_items.ps_errs = 0
+      fn_items.ps_holdoff = 4
+      fn_items.ps_tail = 2
+      fn_items.ps_tick = 7
       return
     end
     if ev.ok then
+      fn_items.ps_paused = false
+      fn_items.ps_errs = 0
       fn_items.ps_holdoff = 0
       fn_items.draw_phase_scope(); return
     end

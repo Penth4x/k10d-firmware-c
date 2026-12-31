@@ -6317,26 +6317,11 @@ static inline void *k10d_cpucom_get_tx_buf(void *self) {
     return (void *)(uintptr_t)vt[13].fn((uint8_t *)self + vt[13].adj);
 }
 
-static int k10d_comp_read_buf(uint32_t addr, uint8_t *dst, uint32_t len) {
-    uint32_t mgr = cpucom_channel_mgr_get_instance();
-    uint8_t *svc = mgr ? *(uint8_t **)(uintptr_t)(mgr + 0x04U) : NULL;
-    if (!svc) return -1;
-
-    /* Timed 64-byte chunked CPUCOM cmd 0x60 read (matches CpucomSvcChannel ABI:
-     * +0x04 reply_ctx, +0x18 tx_msg, +0x1c lock_obj, +0x34 event_flg) with a 300ms
-     * wait timeout instead of stock TMO_FEVR (-1) so live polling can never deadlock
-     * the UI task if the companion defers 0x60 during an active AF burst. */
-    void *lock_obj  = (void *)(svc + 0x1cU);
+static int k10d_comp_read_chunks_locked(uint8_t *svc, uint32_t addr, uint8_t *dst,
+                                        uint32_t len, int32_t timeout_ms) {
     void *event_flg = (void *)(svc + 0x34U);
     void *reply_ctx = (void *)(svc + 0x04U);
     void *tx_msg    = *(void **)(svc + 0x18U);
-    if (!tx_msg) return -1;
-
-    if (!async_listener_slot_attach(lock_obj, (void *)&k_comp_read_listener)) {
-        return -3;
-    }
-
-    int ok = 1;
     uint32_t rem = len;
     uint32_t cur = addr;
     uint8_t *out = dst;
@@ -6358,14 +6343,8 @@ static int k10d_comp_read_buf(uint32_t addr, uint8_t *dst, uint32_t len) {
         cpucom_msg_set_event_id(tx_msg, 0x01050001U);
 
         rtos_event_flag_clear(event_flg, 3U);
-        if (!cpucom_ch_base_submit_msg(svc, tx_msg)) {
-            ok = 0;
-            break;
-        }
-        if (!rtos_event_flag_wait_and(event_flg, 3U, NULL, 300)) {
-            ok = 0;
-            break;
-        }
+        if (!cpucom_ch_base_submit_msg(svc, tx_msg)) return -2;
+        if (!rtos_event_flag_wait_and(event_flg, 3U, NULL, timeout_ms)) return -2;
         for (uint16_t j = 0U; j < n; j++) {
             out[j] = k10d_cpucom_resp_get_byte(svc, 6 + (int)j, 0xffU);
         }
@@ -6373,8 +6352,45 @@ static int k10d_comp_read_buf(uint32_t addr, uint8_t *dst, uint32_t len) {
         cur += (uint32_t)n;
         rem -= (uint32_t)n;
     }
-    async_listener_slot_dispatch_and_release(lock_obj, 0x01050001U, ok != 0);
-    return ok ? 0 : -2;
+    return 0;
+}
+
+static int k10d_comp_read_buf(uint32_t addr, uint8_t *dst, uint32_t len) {
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    uint8_t *svc = mgr ? *(uint8_t **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!svc) return -1;
+
+    /* Timed 64-byte chunked CPUCOM cmd 0x60 read (matches CpucomSvcChannel ABI:
+     * +0x04 reply_ctx, +0x18 tx_msg, +0x1c lock_obj, +0x34 event_flg) with a bounded
+     * wait timeout instead of stock TMO_FEVR (-1) so live polling can never deadlock
+     * the UI task if the companion defers 0x60 during an active AF burst. */
+    void *lock_obj = (void *)(svc + 0x1cU);
+    if (!*(void **)(svc + 0x18U)) return -1;
+
+    if (!async_listener_slot_attach(lock_obj, (void *)&k_comp_read_listener)) {
+        return -3;
+    }
+    int rc = k10d_comp_read_chunks_locked(svc, addr, dst, len, 200);
+    async_listener_slot_dispatch_and_release(lock_obj, 0x01050001U, rc == 0);
+    return rc;
+}
+
+static int k10d_comp_read_safox(uint32_t pair_addr, uint32_t pair_bytes,
+                                uint8_t *st4, uint8_t *raw_dst) {
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    uint8_t *svc = mgr ? *(uint8_t **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!svc || !*(void **)(svc + 0x18U)) return -1;
+    void *lock_obj = (void *)(svc + 0x1cU);
+    if (!async_listener_slot_attach(lock_obj, (void *)&k_comp_read_listener)) {
+        return -3;
+    }
+    /* Single lock acquisition for status (4 B) + active pair waveform, 120ms/chunk cap. */
+    int rc = k10d_comp_read_chunks_locked(svc, 0x3cf00U, st4, 4U, 120);
+    if (rc == 0) {
+        rc = k10d_comp_read_chunks_locked(svc, pair_addr, raw_dst, pair_bytes, 120);
+    }
+    async_listener_slot_dispatch_and_release(lock_obj, 0x01050001U, rc == 0);
+    return rc;
 }
 
 static uint32_t k10d_isqrt64(uint64_t n) {
@@ -6465,7 +6481,6 @@ static int l_cam_safox_read(lua_State *L) {
     const uint32_t n = (uint32_t)pr->len;
 
     static uint8_t  s_st[4];
-    static uint8_t  s_dk[2];
     static uint8_t  s_raw[464];
     static int32_t  s_a[116];
     static int32_t  s_b[116];
@@ -6479,16 +6494,20 @@ static int l_cam_safox_read(lua_State *L) {
     lua_pushstring(L, pr->name);             lua_setfield(L, -2, "name");
     lua_pushinteger(L, (lua_Integer)n);      lua_setfield(L, -2, "n");
 
-    if (k10d_comp_read_buf(0x3cf00U, s_st, 4U) != 0 ||
-        k10d_comp_read_buf(0x3cfa8U, s_dk, 2U) != 0 ||
-        k10d_comp_read_buf(pr->addr, s_raw, n * 4U) != 0) {
+    if (k10d_comp_read_safox(pr->addr, n * 4U, s_st, s_raw) != 0) {
         lua_pushboolean(L, 0);               lua_setfield(L, -2, "ok");
         return 1;
     }
 
     uint32_t status = ((uint32_t)s_st[0] << 24) | ((uint32_t)s_st[1] << 16) |
                       ((uint32_t)s_st[2] << 8)  |  (uint32_t)s_st[3];
-    uint32_t dark_avg = ((uint32_t)s_dk[0] << 8) | (uint32_t)s_dk[1];
+    /* Fast 32-bit FNV-1a signature over status + raw pair samples so Lua skips LVGL redraws when static. */
+    uint32_t sig = 2166136261U ^ status;
+    sig *= 16777619U;
+    for (uint32_t i = 0U; i < n * 4U; i++) {
+        sig ^= (uint32_t)s_raw[i];
+        sig *= 16777619U;
+    }
     /* Body #1 silicon status: 0x11130380 (light) vs 0x15136380 (dark/timeout, bit 26 set).
      * Gate on high nibble 0x1x so QEMU's UART2 raw status 0xEEE4FC40 is not misflagged dark. */
     int low_light = (((status & 0xF0000000U) == 0x10000000U) && ((status & 0x04000000U) != 0U)) ? 1 : 0;
@@ -6569,8 +6588,9 @@ static int l_cam_safox_read(lua_State *L) {
 
     lua_pushboolean(L, 1);                    lua_setfield(L, -2, "ok");
     lua_pushinteger(L, (lua_Integer)status);  lua_setfield(L, -2, "status");
+    lua_pushinteger(L, (lua_Integer)(sig & 0x7fffffffU)); lua_setfield(L, -2, "sig");
     lua_pushboolean(L, low_light);            lua_setfield(L, -2, "low_light");
-    lua_pushinteger(L, (lua_Integer)dark_avg);lua_setfield(L, -2, "dark_avg");
+    lua_pushinteger(L, (lua_Integer)min_v);   lua_setfield(L, -2, "dark_avg");
     lua_pushinteger(L, (lua_Integer)contrast);lua_setfield(L, -2, "contrast");
     lua_pushinteger(L, (lua_Integer)min_v);   lua_setfield(L, -2, "min_v");
     lua_pushinteger(L, (lua_Integer)max_v);   lua_setfield(L, -2, "max_v");
