@@ -1070,19 +1070,22 @@ function on_input(ev)
     return
   end
   if screen == 'crop_pick' then
-    if ev.menu or ev.info then screen = 'fn'; built_screen = nil; on_draw(); return end
+    if ev.menu or ev.info then
+      recipes.save_state(true); save_m42_state(true)
+      screen = 'fn'; built_screen = nil; on_draw(); return
+    end
     local cur = fn_items.ext.crop_get()
     if ev.green then
-      fn_items.ext.crop_set(1, true); on_draw(); return
+      fn_items.ext.crop_set(1, false); on_draw(); return
     end
     if ev.left or ev.right then
       local nxt = (cur <= 6) and math.min(10, 6 + math.min(4, cur)) or math.min(6, cur - 6)
-      fn_items.ext.crop_set(nxt, true); on_draw(); return
+      fn_items.ext.crop_set(nxt, false); on_draw(); return
     end
     if ev.down or ev.up or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
       local d = (ev.up or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
       local nxt = ((cur - 1 + d) % 10) + 1
-      fn_items.ext.crop_set(nxt, true); on_draw(); return
+      fn_items.ext.crop_set(nxt, false); on_draw(); return
     end
     if ev.ok then
       recipes.save_state(true); save_m42_state(true)

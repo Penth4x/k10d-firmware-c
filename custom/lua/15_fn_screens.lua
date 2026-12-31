@@ -111,51 +111,104 @@ local function draw_fn()
 end
 
 -- ---- Dedicated 1-Screen Crop & Anamorphic Desqueeze Picker (Fn -> D+L) ----
-local function draw_dashed_rect(x, y, w, h, col)
-  local dlen, step = 6, 10
-  for dx = 0, w - 2, step do
-    local seg = math.min(dlen, w - dx)
-    ui.box(x + dx, y, seg, 2, col, col, 0, 0)
-    ui.box(x + dx, y + h - 2, seg, 2, col, col, 0, 0)
-  end
-  for dy = 0, h - 2, step do
-    local seg = math.min(dlen, h - dy)
-    ui.box(x, y + dy, 2, seg, col, col, 0, 0)
-    ui.box(x + w - 2, y + dy, 2, seg, col, col, 0, 0)
+fn_items._crop_ui = nil
+fn_items._crop_modes = {
+  { lbl = '3:2 Full',     dim = '3872x2592', w = 126, h = 84, desq = false },
+  { lbl = '4:3 Classic',  dim = '3456x2592', w = 112, h = 84, desq = false },
+  { lbl = '4:5 Portrait', dim = '2072x2592', w = 67,  h = 84, desq = false },
+  { lbl = '1:1 Square',   dim = '2592x2592', w = 84,  h = 84, desq = false },
+  { lbl = '16:9 Cinema',  dim = '3872x2176', w = 126, h = 71, desq = false },
+  { lbl = '65:24 XPan',   dim = '3872x1428', w = 126, h = 46, desq = false },
+  { lbl = '1.33x Anam',   dim = '5152x2592', w = 168, h = 84, desq = true  },
+  { lbl = '1.50x Anam',   dim = '5824x2592', w = 189, h = 84, desq = true  },
+  { lbl = '1.80x Anam',   dim = '6976x2592', w = 227, h = 84, desq = true  },
+  { lbl = '2.00x Cinema', dim = '7744x2592', w = 252, h = 84, desq = true  },
+}
+
+function fn_items._crop_upd(u, cur)
+  local BW, BH = 126, 84
+  local cm = fn_items._crop_modes[cur] or fn_items._crop_modes[1]
+  local bx = 326 + (294 - BW) // 2
+  local by = 306 + (102 - BH) // 2
+  local fx = 326 + (294 - cm.w) // 2
+  local fy = 306 + (102 - cm.h) // 2
+  ui.set_rect(u.frame_box, fx, fy, cm.w, cm.h)
+  ui.set_box(u.frame_box, T.card_alt, cm.desq and T.pro or T.value, 2)
+  if cm.desq then
+    local wing = (cm.w - BW) // 2
+    if wing >= 14 then
+      ui.set_rect(u.arr_l, fx + (wing - 8) // 2, by + (BH - 16) // 2, 16, 20)
+      ui.set_rect(u.arr_r, bx + BW + (wing - 8) // 2, by + (BH - 16) // 2, 16, 20)
+      ui.set_text(u.arr_l, '<')
+      ui.set_text(u.arr_r, '>')
+    else
+      ui.set_text(u.arr_l, '')
+      ui.set_text(u.arr_r, '')
+    end
+    ui.set_rect(u.tag1, bx + (BW - 24) // 2, by + 22, 40, 18)
+    ui.set_color(u.tag1, T.muted)
+    ui.set_text(u.tag1, '3:2')
+    ui.set_rect(u.tag2, bx + (BW - 64) // 2, by + 44, 72, 18)
+    ui.set_color(u.tag2, T.pro)
+    ui.set_text(u.tag2, 'STRETCH')
+  else
+    ui.set_text(u.arr_l, '')
+    ui.set_text(u.arr_r, '')
+    local tag = (cur == 1) and '3:2 FULL' or 'CROP'
+    local tw = (cur == 1) and 66 or 40
+    ui.set_rect(u.tag1, fx + (cm.w - tw) // 2, fy + (cm.h - 14) // 2, 76, 18)
+    ui.set_color(u.tag1, T.value)
+    ui.set_text(u.tag1, tag)
+    ui.set_text(u.tag2, '')
   end
 end
 
 function fn_items.draw_crop_pick()
   local cur = (fn_items.ext.crop_get and fn_items.ext.crop_get()) or 1
-  -- All 10 modes share the exact same 3:2 sensor scale (126x84 px = 3872x2592):
-  -- Crops trim inside the dashed 3:2 sensor outline; Anamorphic modes stretch horizontally OUT past it!
-  local BW, BH = 126, 84
-  local modes = {
-    { lbl = '3:2 Full',     dim = '3872x2592', w = 126, h = 84, desq = false },
-    { lbl = '4:3 Classic',  dim = '3456x2592', w = 112, h = 84, desq = false },
-    { lbl = '4:5 Portrait', dim = '2072x2592', w = 67,  h = 84, desq = false },
-    { lbl = '1:1 Square',   dim = '2592x2592', w = 84,  h = 84, desq = false },
-    { lbl = '16:9 Cinema',  dim = '3872x2176', w = 126, h = 71, desq = false },
-    { lbl = '65:24 XPan',   dim = '3872x1428', w = 126, h = 46, desq = false },
-    { lbl = '1.33x Anam',   dim = '5152x2592', w = 168, h = 84, desq = true  },
-    { lbl = '1.50x Anam',   dim = '5824x2592', w = 189, h = 84, desq = true  },
-    { lbl = '1.80x Anam',   dim = '6976x2592', w = 227, h = 84, desq = true  },
-    { lbl = '2.00x Cinema', dim = '7744x2592', w = 252, h = 84, desq = true  },
-  }
+  local modes = fn_items._crop_modes
   local cm = modes[cur] or modes[1]
+  local BW, BH = 126, 84
+
+  -- Fast incremental dirty-rect update: ZERO ui.clear(), ZERO widget realloc, ONLY touch 2 rows + preview box!
+  if built_screen == 'crop_pick' and fn_items._crop_ui then
+    local u = fn_items._crop_ui
+    if u.cur ~= cur then
+      local old_i = u.cur
+      if old_i and u.rows[old_i] then
+        local r = u.rows[old_i]
+        ui.set_box(r.box, (old_i % 2 == 0) and T.card or T.card_alt, T.border, 1)
+        ui.set_color(r.nlbl, T.text)
+        ui.set_color(r.dlbl, T.muted)
+      end
+      if u.rows[cur] then
+        local r = u.rows[cur]
+        ui.set_box(r.box, T.sel_bg, T.sel_bd, 2)
+        ui.set_color(r.nlbl, T.sel_fg)
+        ui.set_color(r.dlbl, T.white)
+      end
+      if u.hdr_lbl then ui.set_text(u.hdr_lbl, cm.lbl) end
+      fn_items._crop_upd(u, cur)
+      u.cur = cur
+    end
+    ui.render()
+    return
+  end
+
   chrome.begin()
-  chrome.header('CROP & ANAMORPHIC DESQUEEZE', cm.lbl, T.setup, T.value)
+  local hdr_lbl = chrome.header('CROP & ANAMORPHIC DESQUEEZE', cm.lbl, T.setup, T.value, 186)
   chrome.body(T.setup)
 
+  local rows = {}
   -- Left column: 6 Aspect Crops (indices 1..6)
   ui.label('ASPECT CROP (3:2 SENSOR)', 24, 72, T.muted, 14)
   for i = 1, 6 do
     local m = modes[i]
     local y = 94 + (i - 1) * 52
     local sel = (i == cur)
-    ui.box(20, y, 294, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
-    ui.label(m.lbl, 32, y + 12, sel and T.sel_fg or T.text, 16)
-    ui.label(m.dim, 206, y + 13, sel and T.white or T.muted, 14)
+    local b = ui.box(20, y, 294, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 0, sel and 2 or 1)
+    local nl = ui.label(m.lbl, 32, y + 12, sel and T.sel_fg or T.text, 16)
+    local dl = ui.label(m.dim, 206, y + 13, sel and T.white or T.muted, 14)
+    rows[i] = { box = b, nlbl = nl, dlbl = dl }
   end
 
   -- Right column: 4 Anamorphic Desqueeze modes (indices 7..10) + Frame Preview Box
@@ -164,36 +217,32 @@ function fn_items.draw_crop_pick()
     local m = modes[i]
     local y = 94 + (i - 7) * 52
     local sel = (i == cur)
-    ui.box(326, y, 294, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 6, sel and 2 or 1)
-    ui.label(m.lbl, 338, y + 12, sel and T.sel_fg or T.text, 16)
-    ui.label(m.dim, 512, y + 13, sel and T.white or T.muted, 14)
+    local b = ui.box(326, y, 294, 44, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 0, sel and 2 or 1)
+    local nl = ui.label(m.lbl, 338, y + 12, sel and T.sel_fg or T.text, 16)
+    local dl = ui.label(m.dim, 512, y + 13, sel and T.white or T.muted, 14)
+    rows[i] = { box = b, nlbl = nl, dlbl = dl }
   end
 
-  -- Visual frame ratio preview card (bottom-right)
-  ui.box(326, 306, 294, 102, T.surface, T.border_hi, 6, 1)
+  -- Visual frame ratio preview card (bottom-right): 1 movable frame_box + 4 static 3:2 reference edges
+  ui.box(326, 306, 294, 102, T.surface, T.border_hi, 0, 1)
   local bx = 326 + (294 - BW) // 2
   local by = 306 + (102 - BH) // 2
-  local fx = 326 + (294 - cm.w) // 2
-  local fy = 306 + (102 - cm.h) // 2
-  if cm.desq then
-    -- Anamorphic horizontal stretch extends symmetrically OUT past the dashed 3:2 default frame
-    ui.box(fx, fy, cm.w, cm.h, T.card_alt, T.pro, 3, 2)
-    draw_dashed_rect(bx, by, BW, BH, T.muted)
-    local wing = (cm.w - BW) // 2
-    if wing >= 14 then
-      ui.label('<', fx + (wing - 8) // 2, by + (BH - 16) // 2, T.pro, 16)
-      ui.label('>', bx + BW + (wing - 8) // 2, by + (BH - 16) // 2, T.pro, 16)
-    end
-    ui.label('3:2', bx + (BW - 24) // 2, by + 22, T.muted, 14)
-    ui.label('STRETCH', bx + (BW - 64) // 2, by + 44, T.pro, 14)
-  else
-    -- Aspect crop sits INSIDE the dashed 3:2 default sensor frame
-    draw_dashed_rect(bx, by, BW, BH, T.muted)
-    ui.box(fx, fy, cm.w, cm.h, T.card_alt, T.value, 3, 2)
-    local tag = (cur == 1) and '3:2 FULL' or 'CROP'
-    local tw = (cur == 1) and 66 or 40
-    ui.label(tag, fx + (cm.w - tw) // 2, fy + (cm.h - 14) // 2, T.value, 14)
-  end
+  local frame_box = ui.box(bx, by, BW, BH, T.card_alt, T.value, 0, 2)
+  -- Static 3:2 sensor outline (4 flat 2px edge bars built once, stays visible over stretched anamorphic box)
+  ui.box(bx, by, BW, 2, T.muted, T.muted, 0, 0)
+  ui.box(bx, by + BH - 2, BW, 2, T.muted, T.muted, 0, 0)
+  ui.box(bx, by, 2, BH, T.muted, T.muted, 0, 0)
+  ui.box(bx + BW - 2, by, 2, BH, T.muted, T.muted, 0, 0)
+  local arr_l = ui.label('', bx - 16, by + 34, T.pro, 16)
+  local arr_r = ui.label('', bx + BW + 8, by + 34, T.pro, 16)
+  local tag1  = ui.label('', bx + 30, by + 22, T.value, 14)
+  local tag2  = ui.label('', bx + 30, by + 44, T.pro, 14)
+
+  fn_items._crop_ui = {
+    cur = cur, hdr_lbl = hdr_lbl, rows = rows,
+    frame_box = frame_box, arr_l = arr_l, arr_r = arr_r, tag1 = tag1, tag2 = tag2,
+  }
+  fn_items._crop_upd(fn_items._crop_ui, cur)
 
   chrome.footer('U/D,Dial:Pick | L/R:Crop<->Desq | GREEN:3:2 | OK:Apply | MENU:Back')
   built_screen = 'crop_pick'
