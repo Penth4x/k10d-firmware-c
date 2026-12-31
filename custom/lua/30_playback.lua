@@ -35,6 +35,16 @@ local pz = {
   ss_paused = false, ss_tick = 0, ss_idx = 1, ss_ok = false,
 }
 
+function pz.exif_desq_idx(ex)
+  if not ex then return 0 end
+  local tag = tostring(ex.description or '') .. ' ' .. tostring(ex.lens_model or '')
+  if string.find(tag, '2.00x', 1, true) or string.find(tag, '2x', 1, true) then return 4
+  elseif string.find(tag, '1.80x', 1, true) then return 3
+  elseif string.find(tag, '1.50x', 1, true) then return 2
+  elseif string.find(tag, '1.33x', 1, true) then return 1 end
+  return 0
+end
+
 local function format_exif_summary(ex, fsz)
   if not ex then return fmt_bytes(fsz) end
   local parts = {}
@@ -128,7 +138,7 @@ local function open_shot_photo(idx)
       photo_hist = h
       photo_rgb = cam.layer_a_rgb_stats()
       if cam.lab_desqueeze_layer_a and not (ex and ex.wide_preview) then
-        local dq = rdev.exif_desq_idx(ex)
+        local dq = pz.exif_desq_idx(ex)
         if dq > 0 then cam.lab_desqueeze_layer_a(dq) end
       end
       photo_dev_msg = ''
@@ -164,7 +174,7 @@ local function open_shot_photo(idx)
       photo_hist = h
       photo_rgb = cam.layer_a_rgb_stats()
       if cam.lab_desqueeze_layer_a and not (ex and ex.wide_preview) then
-        local dq = rdev.exif_desq_idx(photo_exif)
+        local dq = pz.exif_desq_idx(photo_exif)
         if dq > 0 then cam.lab_desqueeze_layer_a(dq) end
       end
     else
@@ -187,7 +197,7 @@ local function open_shot_photo(idx)
             end
           end
           if prev_ok and cam.lab_desqueeze_layer_a then
-            local dq = rdev.exif_desq_idx(ex or cam.raw_exif(entry.path))
+            local dq = pz.exif_desq_idx(ex or cam.raw_exif(entry.path))
             if dq > 0 then cam.lab_desqueeze_layer_a(dq) end
           end
         end
@@ -408,7 +418,7 @@ function pz.apply_zoom()
         pz.raw_ready = true
       end
     end
-    local dq = rdev.exif_desq_idx(photo_exif)
+    local dq = pz.exif_desq_idx(photo_exif)
     if pz.raw_ready and cam.lab_raw_loupe(pz.px, pz.py, z >= 12, dq) then
       pz.raw_loupe = true
       return
@@ -1075,16 +1085,6 @@ function rdev.in_crop_ui()
   return (rdev.crop_edit == true) or (rdev.mod_open == 'geom')
 end
 
-function rdev.exif_desq_idx(ex)
-  if not ex then return 0 end
-  local tag = tostring(ex.description or '') .. ' ' .. tostring(ex.lens_model or '')
-  if string.find(tag, '2.00x', 1, true) or string.find(tag, '2x', 1, true) then return 4
-  elseif string.find(tag, '1.80x', 1, true) then return 3
-  elseif string.find(tag, '1.50x', 1, true) then return 2
-  elseif string.find(tag, '1.33x', 1, true) then return 1 end
-  return 0
-end
-
 function rdev.preview()
   if not rdev.raw_loaded then return end
   local z = rdev.zoom or (rdev.loupe and 3 or 0)
@@ -1601,7 +1601,7 @@ function rdev.open(entry)
   rdev.split_was = false
   rdev.desq_i = 1
   if e and e.path and cam.raw_exif then
-    rdev.desq_i = 1 + rdev.exif_desq_idx(cam.raw_exif(e.path))
+    rdev.desq_i = 1 + pz.exif_desq_idx(cam.raw_exif(e.path))
   end
   rdev.rec_i = recipe_idx or 1
   rdev.grain_i = 1
