@@ -1082,7 +1082,8 @@ def main():
             run_lua("on_input({menu=true})", wait_s=0.06)  # back to Fn
 
             # --- SCENE 5b: Unlocked Extended ISO 50 - 12,800 Picker (Fn -> RIGHT -> OK) ---
-            run_lua("on_input({right=true})", wait_s=0.06)
+            # Returning from M42 leaves fn_sel='ul'; down->left, right->right (ISO Speed)!
+            run_lua("on_input({down=true}); on_input({right=true})", wait_s=0.06)
             shot(0.32, "7-Card Fn\nQuick Compass", "Navigate to RIGHT: ISO Speed", [], "RIGHT -> ISO Speed", wait_s=0.02)
             run_lua("on_input({ok=true})", wait_s=0.08)
             shot(0.70, "Unlocked Extended\nISO 50 - 12,800", "5x2 ISO Grid + Auto Range up to 100-6400", [], "OK -> EXT ISO PICKER", wait_s=0.02)
