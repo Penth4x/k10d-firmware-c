@@ -1734,6 +1734,8 @@ def main():
     mp4_lcd = os.path.join(args.out_dir, "penth4x_sizzle_lcd_raw.mp4")
     gif_out = os.path.join(args.out_dir, "penth4x_sizzle_preview.gif")
 
+    mp4_hd_tmp = mp4_hd + ".tmp.mp4"
+    mp4_lcd_tmp = mp4_lcd + ".tmp.mp4"
     wav_hd = os.path.join(tmp, "shutter_hd.wav")
     wav_lcd = os.path.join(tmp, "shutter_lcd.wav")
     if shutter_hd_t is not None or args.music:
@@ -1749,28 +1751,32 @@ def main():
             "-vf", f"fps={args.fps},format=yuv420p",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18",
             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
-            mp4_hd
+            mp4_hd_tmp
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        os.replace(mp4_hd_tmp, mp4_hd)
         subprocess.run([
             "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lcd_list, "-i", wav_lcd,
             "-vf", f"fps={args.fps},format=yuv420p",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18",
             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
-            mp4_lcd
+            mp4_lcd_tmp
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        os.replace(mp4_lcd_tmp, mp4_lcd)
     else:
         subprocess.run([
             "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", hd_list,
             "-vf", f"fps={args.fps},format=yuv420p",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-movflags", "+faststart",
-            mp4_hd
+            mp4_hd_tmp
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        os.replace(mp4_hd_tmp, mp4_hd)
         subprocess.run([
             "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lcd_list,
             "-vf", f"fps={args.fps},format=yuv420p",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-movflags", "+faststart",
-            mp4_lcd
+            mp4_lcd_tmp
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        os.replace(mp4_lcd_tmp, mp4_lcd)
 
     if not args.no_gif:
         subprocess.run([
