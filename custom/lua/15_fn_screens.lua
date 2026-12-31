@@ -107,19 +107,36 @@ local function draw_fn()
 end
 
 -- ---- Dedicated 1-Screen Crop & Anamorphic Desqueeze Picker (Fn -> D+L) ----
+local function draw_dashed_rect(x, y, w, h, col)
+  local dlen, step = 6, 10
+  for dx = 0, w - 2, step do
+    local seg = math.min(dlen, w - dx)
+    ui.box(x + dx, y, seg, 2, col, col, 0, 0)
+    ui.box(x + dx, y + h - 2, seg, 2, col, col, 0, 0)
+  end
+  for dy = 0, h - 2, step do
+    local seg = math.min(dlen, h - dy)
+    ui.box(x, y + dy, 2, seg, col, col, 0, 0)
+    ui.box(x + w - 2, y + dy, 2, seg, col, col, 0, 0)
+  end
+end
+
 function fn_items.draw_crop_pick()
   local cur = (fn_items.ext.crop_get and fn_items.ext.crop_get()) or 1
+  -- All 10 modes share the exact same 3:2 sensor scale (126x84 px = 3872x2592):
+  -- Crops trim inside the dashed 3:2 sensor outline; Anamorphic modes stretch horizontally OUT past it!
+  local BW, BH = 126, 84
   local modes = {
-    { lbl = '3:2 Full',     dim = '3872x2592', w = 132, h = 88, desq = false },
-    { lbl = '4:3 Classic',  dim = '3456x2592', w = 117, h = 88, desq = false },
-    { lbl = '4:5 Portrait', dim = '2072x2592', w = 70,  h = 88, desq = false },
-    { lbl = '1:1 Square',   dim = '2592x2592', w = 88,  h = 88, desq = false },
-    { lbl = '16:9 Cinema',  dim = '3872x2176', w = 132, h = 74, desq = false },
-    { lbl = '65:24 XPan',   dim = '3872x1428', w = 132, h = 49, desq = false },
-    { lbl = '1.33x Anam',   dim = '5152x2592', w = 132, h = 66, desq = true  },
-    { lbl = '1.50x Anam',   dim = '5824x2592', w = 132, h = 59, desq = true  },
-    { lbl = '1.80x Anam',   dim = '6976x2592', w = 132, h = 49, desq = true  },
-    { lbl = '2.00x Cinema', dim = '7744x2592', w = 132, h = 44, desq = true  },
+    { lbl = '3:2 Full',     dim = '3872x2592', w = 126, h = 84, desq = false },
+    { lbl = '4:3 Classic',  dim = '3456x2592', w = 112, h = 84, desq = false },
+    { lbl = '4:5 Portrait', dim = '2072x2592', w = 67,  h = 84, desq = false },
+    { lbl = '1:1 Square',   dim = '2592x2592', w = 84,  h = 84, desq = false },
+    { lbl = '16:9 Cinema',  dim = '3872x2176', w = 126, h = 71, desq = false },
+    { lbl = '65:24 XPan',   dim = '3872x1428', w = 126, h = 46, desq = false },
+    { lbl = '1.33x Anam',   dim = '5152x2592', w = 168, h = 84, desq = true  },
+    { lbl = '1.50x Anam',   dim = '5824x2592', w = 189, h = 84, desq = true  },
+    { lbl = '1.80x Anam',   dim = '6976x2592', w = 227, h = 84, desq = true  },
+    { lbl = '2.00x Cinema', dim = '7744x2592', w = 252, h = 84, desq = true  },
   }
   local cm = modes[cur] or modes[1]
   chrome.begin()
@@ -150,10 +167,29 @@ function fn_items.draw_crop_pick()
 
   -- Visual frame ratio preview card (bottom-right)
   ui.box(326, 306, 294, 102, T.surface, T.border_hi, 6, 1)
+  local bx = 326 + (294 - BW) // 2
+  local by = 306 + (102 - BH) // 2
   local fx = 326 + (294 - cm.w) // 2
   local fy = 306 + (102 - cm.h) // 2
-  ui.box(fx, fy, cm.w, cm.h, T.card_alt, cm.desq and T.pro or T.value, 3, 2)
-  ui.label(cm.desq and 'DESQ' or 'CROP', fx + 8, fy + 6, cm.desq and T.pro or T.value, 14)
+  if cm.desq then
+    -- Anamorphic horizontal stretch extends symmetrically OUT past the dashed 3:2 default frame
+    ui.box(fx, fy, cm.w, cm.h, T.card_alt, T.pro, 3, 2)
+    draw_dashed_rect(bx, by, BW, BH, T.muted)
+    local wing = (cm.w - BW) // 2
+    if wing >= 14 then
+      ui.label('<', fx + (wing - 8) // 2, by + (BH - 16) // 2, T.pro, 16)
+      ui.label('>', bx + BW + (wing - 8) // 2, by + (BH - 16) // 2, T.pro, 16)
+    end
+    ui.label('3:2', bx + (BW - 24) // 2, by + 22, T.muted, 14)
+    ui.label('STRETCH', bx + (BW - 64) // 2, by + 44, T.pro, 14)
+  else
+    -- Aspect crop sits INSIDE the dashed 3:2 default sensor frame
+    draw_dashed_rect(bx, by, BW, BH, T.muted)
+    ui.box(fx, fy, cm.w, cm.h, T.card_alt, T.value, 3, 2)
+    local tag = (cur == 1) and '3:2 FULL' or 'CROP'
+    local tw = (cur == 1) and 66 or 40
+    ui.label(tag, fx + (cm.w - tw) // 2, fy + (cm.h - 14) // 2, T.value, 14)
+  end
 
   chrome.footer('U/D,Dial:Pick | L/R:Crop<->Desq | GREEN:3:2 | OK:Apply | MENU:Back')
   built_screen = 'crop_pick'
