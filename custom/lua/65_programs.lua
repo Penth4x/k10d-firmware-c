@@ -288,50 +288,50 @@ penth4x._builtins = {
   {
     name  = 'Astro NR Compare (3x)',
     tag   = 'NR-ABC',
-    desc1 = 'Auto NPF shutter from lens fl+f-stop at your current ISO.',
+    desc1 = 'Auto NPF shutter + ISO 6400, Daylight WB, Stock Natural, RAW+JPG.',
     desc2 = 'Sweeps High-ISO NR: Off -> Fast NR -> Astro (2D Cal) on same stars.',
     run   = function()
       local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
-      penth4x.setup({ wb = 'daylight', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
+      penth4x.setup({ wb = 'daylight', iso = 6400, format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
       local modes = { { 'off', 'NR Off' }, { 'fast', 'Fast NR' }, { 'astro', 'Astro 2D Cal' } }
       local saved = 0
       for i, m in ipairs(modes) do
         local ok, res = penth4x.shoot({
-          nr = m[1], tv_num = tn, tv_den = td, settle = 2, tag = string.upper(m[1]),
+          nr = m[1], iso = 6400, tv_num = tn, tv_den = td, settle = 2, tag = string.upper(m[1]),
           label = string.format('Shot %d/3: %s @ %s', i, m[2], tlbl),
-          sub   = string.format('Auto NPF (%dmm f/%.1f) | Daylight WB | RAW+JPG', fmm, fn),
+          sub   = string.format('Auto NPF (%dmm f/%.1f) | ISO 6400 | RAW+JPG', fmm, fn),
           pct   = math.floor(((i - 1) * 100) / #modes),
         })
         if not ok then return false, string.format('Stopped at %d/3: %s', i, tostring(res)) end
         saved = saved + 1
       end
-      return true, string.format('NR A/B/C @ %s done (%d/3 saved!)', tlbl, saved)
+      return true, string.format('NR A/B/C @ %s ISO 6400 done (%d/3)!', tlbl, saved)
     end,
   },
   {
     name  = 'Astro 4x Mean Stack',
     tag   = 'STACK4',
-    desc1 = 'Auto NPF shutter x 4 frames averaged in 16-bit SDRAM Bayer RAW.',
-    desc2 = '2x SNR boost with pinpoint stars; saves stacked DNG + JPEG.',
+    desc1 = 'Auto NPF shutter + ISO 3200 x 4 frames averaged in 16-bit SDRAM RAW.',
+    desc2 = '2x SNR boost with pinpoint stars; saves stacked DNG + Astro JPEG.',
     run   = function()
       local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
-      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
+      penth4x.setup({ wb = 'daylight', iso = 3200, nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
       local ok, res = penth4x.stack(4, { mode = 'mean', settle = 2, tv_num = tn, tv_den = td, tag = 'STACK4x' })
       if not ok then return false, tostring(res) end
-      return true, string.format('4x Stack @ %s (%dmm f/%.1f) saved!', tlbl, fmm, fn)
+      return true, string.format('4x Stack @ %s ISO 3200 (%dmm) saved!', tlbl, fmm)
     end,
   },
   {
     name  = 'Star Trails / Aurora (6x)',
     tag   = 'MAX6',
-    desc1 = 'Auto NPF shutter x 6 Live Composite max-blend in SDRAM (1s settle).',
+    desc1 = 'Auto NPF shutter + ISO 3200 x 6 Live Composite max-blend in SDRAM.',
     desc2 = 'Builds bright star trails or aurora curtains into DNG + JPEG.',
     run   = function()
       local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
-      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
+      penth4x.setup({ wb = 'daylight', iso = 3200, nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
       local ok, res = penth4x.stack(6, { mode = 'max', settle = 1, tv_num = tn, tv_den = td, tag = 'TRAIL6x' })
       if not ok then return false, tostring(res) end
-      return true, string.format('6x Composite @ %s (%dmm) saved!', tlbl, fmm)
+      return true, string.format('6x Composite @ %s ISO 3200 saved!', tlbl)
     end,
   },
   {
