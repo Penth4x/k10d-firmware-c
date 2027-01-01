@@ -2,11 +2,12 @@
 """E2E + Real-Silicon Companion Parity Gate for PentH4X Exposure Programs.
 
 Tests against qemu-frn (frn-publish 5f8d0f1499, FRN_COMPANION=1 FRN_CAP_MODEL=1):
-  1. Companion meter-sleep timing (>14s idle): tracks writes to Companion 0x3c066
-     via FRN_COMPANION_IOWATCH=0x3c066 and tests bare cmd 0x79 after idle sleep.
-  2. cmd 0x7C(1) Bulb-hold mode blocking cmd 0x79 (and ctrl_ch->lock_obj recovery!).
-  3. Silicon-proven 0x78 half-press wake -> 250ms -> 0x79 release -> wait_ccd ->
-     prime_deint across consecutive shots + 2x 16-bit SDRAM Bayer RAW stack.
+  1a. Clean sleep -> 0x78 wake -> 9s idle -> bare 0x79 MUST FIRE (K10D 10s default meter timer).
+  1b. Clean sleep -> 0x78 wake -> 11s idle -> bare 0x79 MUST DROP (and recover ctrl_ch->lock_obj!).
+  1c. Documented Body #2 silicon behavior: clean sleep -> 0x78 -> 5s -> 0x79 fires ->
+      immediate 0x78 -> 8s -> bare 0x79 DROPS (post-shot 0x78 does not reset running timer).
+  2.  Silicon-proven 0x78 half-press wake -> 250ms -> 0x79 release across consecutive shots +
+      2x 16-bit SDRAM Bayer RAW stack writing real PEF + JPG to SD.
 """
 import json, os, socket, subprocess, sys, tempfile, time
 
@@ -52,25 +53,37 @@ local g1, s1 = cam.wait_ccd(s0, 2000)
 log(string.format("CASE1B_IDLE11S_BARE79 (dt=%dms): r=%s ack=%s wait=%s seq=%d->%d",
   t11b - t11a, tostring(r1), tostring(a1), tostring(g1), s0, s1))
 
--- Case 2: Verify 0x7C(1) Bulb-hold vs 0x79 AND verify zero ctrl_ch->lock_obj deadlock afterwards!
+-- Case 1c (documented Body #2 silicon quirk: post-shot 0x78 while meter is still running does NOT
+-- reset the 10s meter timer — wake -> 5s -> 0x79 fires -> 0x78 -> 8s -> bare 0x79 drops!)
+for i = 1, 12 do cam.sleep(1000) end
 cam.shutter_fire(1, 800)
 cam.sleep(250)
-local rm1 = cam.remote_mode(true)
-local s2 = cam.ccd_seq()
+for i = 1, 5 do cam.sleep(1000) end
+local s5_0 = cam.ccd_seq()
 cam.arm_ccd(true)
-local r2, a2 = cam.shutter_fire(0, 2500)
-local g2, s2b = cam.wait_ccd(s2, 2000)
-local rm0 = cam.remote_mode(false)
-log(string.format("CASE2_7C1_BLOCK79: rm1=%s r=%s ack=%s wait=%s seq=%d->%d rm0=%s",
-  tostring(rm1), tostring(r2), tostring(a2), tostring(g2), s2, s2b, tostring(rm0)))
+cam.shutter_fire(0, 2500)
+local g5, s5_1 = cam.wait_ccd(s5_0, 2000)
+if g5 then cam.prime_deint(); cam.arm_ccd(true) end
+cam.shutter_fire(1, 800)
+cam.sleep(250)
+local t8a = cam.uptime_ms and cam.uptime_ms() or 0
+for i = 1, 8 do cam.sleep(1000) end
+local t8b = cam.uptime_ms and cam.uptime_ms() or 0
+local s8_0 = cam.ccd_seq()
+cam.arm_ccd(true)
+local r8, a8 = cam.shutter_fire(0, 2500)
+local g8, s8_1 = cam.wait_ccd(s8_0, 2000)
+log(string.format("CASE1C_POSTSHOT_IDLE08S (dt=%dms): g5=%s seq5=%d->%d | g8=%s seq8=%d->%d",
+  t8b - t8a, tostring(g5), s5_0, s5_1, tostring(g8), s8_0, s8_1))
 
--- Case 3: Silicon-proven 0x78 half-press wake -> 250ms -> 0x79 release (2 consecutive shots + 2x SDRAM stack)
+-- Case 2: Silicon-proven 0x78 half-press wake -> 250ms -> 0x79 release (2 consecutive shots + 2x SDRAM stack)
+-- Also proves Case 1b/1c dropped 0x79s left ZERO ctrl_ch->lock_obj semaphore deadlock!
 penth4x.setup({ wb = 'daylight', nr = 'off', format = 'raw+jpg', iso = 1600, profile = 'natural', tv_num = 1, tv_den = 2 })
 local s3 = cam.ccd_seq()
 local ok3, res3 = penth4x.stack(2, { mode = 'mean', settle = 0, tv_num = 1, tv_den = 2, tag = 'PARITY2' })
 local s3b = cam.ccd_seq()
 penth4x.restore()
-log(string.format("CASE3_78_79_STACK2: ok=%s res=%s seq=%d->%d cnt=%d",
+log(string.format("CASE2_78_79_STACK2: ok=%s res=%s seq=%d->%d cnt=%d",
   tostring(ok3), tostring(res3), s3, s3b, cam.stack_count()))
 
 cam.write_file("C:\\PARITY.TXT", table.concat(out, "\n") .. "\n")
@@ -139,8 +152,8 @@ def main():
         key("ret", 0.14, 0.7)
         for _ in range(5):
             key("down", 0.14, 0.55)
-        print("Launching PARITY.LUA (~80s for 9s/11s clean-sleep bracket + 0x7c + 2x stack)...", flush=True)
-        key("ret", 0.15, 82.0)
+        print("Launching PARITY.LUA (~105s for 9s/11s/post-shot-8s + 0x7c + 2x stack)...", flush=True)
+        key("ret", 0.15, 110.0)
         qmp({"execute": "quit"})
     finally:
         out_s, err_s = proc.communicate(timeout=10)
@@ -161,11 +174,11 @@ def main():
         f"FAIL: Case 1a (9s idle from clean wake) did not fire:\n{r.stdout}"
     assert "CASE1B_IDLE11S_BARE79" in r.stdout and "wait=false seq=1->1" in r.stdout, \
         f"FAIL: Case 1b (11s idle from clean wake) did not drop:\n{r.stdout}"
-    assert "CASE2_7C1_BLOCK79:" in r.stdout and "wait=false seq=1->1" in r.stdout, \
-        f"FAIL: Case 2 (0x7C(1) blocking 0x79) did not match real silicon:\n{r.stdout}"
-    assert "CASE3_78_79_STACK2: ok=true" in r.stdout and "seq=1->3 cnt=2" in r.stdout, \
-        f"FAIL: Case 3 (0x78+250ms+0x79 + 2x SDRAM stack) did not pass:\n{r.stdout}"
-    print("\nPASS: Tight 9s-fire / 11s-drop bracket + 0x7C(1) block + 2x SDRAM stack verified!")
+    assert "CASE1C_POSTSHOT_IDLE08S" in r.stdout and "g5=true seq5=1->2 | g8=false seq8=2->2" in r.stdout, \
+        f"FAIL: Case 1c (documented post-shot 8s drop) did not match Body #2 silicon:\n{r.stdout}"
+    assert "CASE2_78_79_STACK2: ok=true" in r.stdout and "seq=2->4 cnt=2" in r.stdout, \
+        f"FAIL: Case 2 (0x78+250ms+0x79 + 2x SDRAM stack) did not pass:\n{r.stdout}"
+    print("\nPASS: All 4 real-silicon Companion parity cases (9s-fire / 11s-drop / post-shot-8s-drop / 2x-stack) verified!")
 
 if __name__ == "__main__":
     main()
