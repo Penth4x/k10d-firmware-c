@@ -164,6 +164,98 @@ static void sdram_memcpy_yielding(void *dst, const void *src, uint32_t len) {
 }
 
 /* ============================================================================
+ * 1a. True 12-bit RAW Histogram (0.5 EV / bin, -7.5..0 EV sensor range)
+ * ============================================================================ */
+static uint32_t raw12_to_ev16_bin(uint32_t v) {
+    /* 16 half-stop thresholds (0.5 EV/bin) from sensor floor to 4095 full-scale */
+    static const uint16_t k_ev16[16] = {
+        22U, 32U, 45U, 64U, 90U, 128U, 181U, 256U,
+        362U, 512U, 724U, 1024U, 1448U, 2048U, 2896U, 4095U
+    };
+    uint32_t lo = 0U, hi = 15U;
+    while (lo < hi) {
+        uint32_t mid = (lo + hi) >> 1;
+        if (v <= (uint32_t)k_ev16[mid]) hi = mid;
+        else lo = mid + 1U;
+    }
+    return lo;
+}
+
+static void normalize_raw_hist_bars(const uint32_t bins[16], uint8_t out[16], uint32_t max_h) {
+    uint32_t peak = 1U;
+    for (uint32_t i = 0U; i < 16U; i++) {
+        if (bins[i] > peak) peak = bins[i];
+    }
+    for (uint32_t i = 0U; i < 16U; i++) {
+        uint32_t h = (bins[i] * max_h) / peak;
+        if (bins[i] > 0U && h == 0U) h = 1U;
+        if (h > max_h) h = max_h;
+        out[i] = (uint8_t)h;
+    }
+}
+
+void k10d_lab_raw_hist_accum_pair(const uint8_t *row0, const uint8_t *row1,
+                                  uint32_t raw_w, k10d_raw_hist_accum_t *acc) {
+    if (!row0 || !row1 || !acc || raw_w < 128U) return;
+    uint32_t x_end = (raw_w > 3904U) ? 3904U : (raw_w - 32U);
+    uint32_t step = (x_end > 64U) ? (((x_end - 32U) / 96U) & ~1U) : 2U;
+    if (step < 2U) step = 2U;
+    for (uint32_t x = 32U; x + 2U <= x_end; x += step) {
+        uint16_t r = 0U, g0 = 0U, g1 = 0U, b = 0U;
+        read_bayer12_pair(row0, x, &r, &g0);
+        read_bayer12_pair(row1, x, &g1, &b);
+        uint32_t g = ((uint32_t)g0 + (uint32_t)g1) >> 1;
+        uint32_t luma = ((uint32_t)r + (g << 1) + (uint32_t)b) >> 2;
+        acc->bl[raw12_to_ev16_bin(luma)]++;
+        acc->br[raw12_to_ev16_bin(r)]++;
+        acc->bg[raw12_to_ev16_bin(g)]++;
+        acc->bb[raw12_to_ev16_bin(b)]++;
+        acc->sum_luma += luma;
+        acc->total++;
+        int cr = (r >= 4090U);
+        int cg = (g0 >= 4090U || g1 >= 4090U);
+        int cb = (b >= 4090U);
+        if (cr) acc->clip_r++;
+        if (cg) acc->clip_g++;
+        if (cb) acc->clip_b++;
+        if (cr || cg || cb) acc->clip_any++;
+        if (luma <= 48U) acc->shad++;
+    }
+}
+
+int k10d_lab_raw_hist_finish(const k10d_raw_hist_accum_t *acc, k10d_raw_hist_t *out) {
+    if (!acc || !out || acc->total == 0U) return 0;
+    memset(out, 0, sizeof(*out));
+    normalize_raw_hist_bars(acc->bl, out->luma, 36U);
+    normalize_raw_hist_bars(acc->br, out->r, 30U);
+    normalize_raw_hist_bars(acc->bg, out->g, 30U);
+    normalize_raw_hist_bars(acc->bb, out->b, 30U);
+    uint32_t mean = acc->sum_luma / acc->total;
+    if (mean > 4095U) mean = 4095U;
+    out->mean_12    = (uint16_t)mean;
+    out->clip_pct   = (uint8_t)((acc->clip_any * 100U + acc->total / 2U) / acc->total);
+    out->shad_pct   = (uint8_t)((acc->shad     * 100U + acc->total / 2U) / acc->total);
+    out->clip_r_pct = (uint8_t)((acc->clip_r   * 100U + acc->total / 2U) / acc->total);
+    out->clip_g_pct = (uint8_t)((acc->clip_g   * 100U + acc->total / 2U) / acc->total);
+    out->clip_b_pct = (uint8_t)((acc->clip_b   * 100U + acc->total / 2U) / acc->total);
+    out->valid      = 1U;
+    return 1;
+}
+
+int k10d_lab_raw_hist_from_buf(const uint8_t *raw, uint32_t raw_len, k10d_raw_hist_t *out) {
+    if (!raw || !out || raw_len < K10D_RAW_FRAME_BYTES) return 0;
+    k10d_raw_hist_accum_t acc;
+    memset(&acc, 0, sizeof(acc));
+    for (uint32_t gy = 0U; gy < 64U; gy++) {
+        uint32_t y = (16U + gy * 40U) & ~1U;
+        const uint8_t *row0 = raw + y * K10D_RAW_STRIDE;
+        const uint8_t *row1 = row0 + K10D_RAW_STRIDE;
+        k10d_lab_raw_hist_accum_pair(row0, row1, 3936U, &acc);
+    }
+    return k10d_lab_raw_hist_finish(&acc, out);
+}
+
+/* ============================================================================
  * 1. 12-bit Bayer RAW Scene Analyzer (Histogram + Auto-WB + Auto-Filmic)
  * ============================================================================ */
 int k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out) {

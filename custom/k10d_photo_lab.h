@@ -88,8 +88,33 @@ const k10d_raw_ring_slot_t *k10d_raw_ring_get(int slot);
 extern uint32_t g_k10d_ext_iso_target;
 
 /* ---- 12-bit RAW Scene Analyzer & Filmic/MCAS Hardware Loader ---- */
+typedef struct {
+    uint8_t  luma[16];     /* 0..36 bar heights (0.5 EV/bar, -7.5..0 EV) */
+    uint8_t  r[16];        /* 0..30 bar heights */
+    uint8_t  g[16];        /* 0..30 bar heights */
+    uint8_t  b[16];        /* 0..30 bar heights */
+    uint16_t mean_12;      /* 0..4095 mean 12-bit RAW luma */
+    uint8_t  clip_pct;     /* % Bayer quads with any channel >= 4090 */
+    uint8_t  shad_pct;     /* % Bayer quads with luma <= 48 */
+    uint8_t  clip_r_pct;   /* % R >= 4090 */
+    uint8_t  clip_g_pct;   /* % G >= 4090 */
+    uint8_t  clip_b_pct;   /* % B >= 4090 */
+    uint8_t  valid;
+} k10d_raw_hist_t;
+
+typedef struct {
+    uint32_t bl[16], br[16], bg[16], bb[16];
+    uint32_t sum_luma;
+    uint32_t total;
+    uint32_t clip_any, clip_r, clip_g, clip_b, shad;
+} k10d_raw_hist_accum_t;
+
 void k10d_lab_set_as_shot_wb(uint16_t wb_r, uint16_t wb_b);
 int  k10d_lab_analyze_raw(k10d_raw_scene_stats_t *out);
+void k10d_lab_raw_hist_accum_pair(const uint8_t *row0, const uint8_t *row1,
+                                  uint32_t raw_w, k10d_raw_hist_accum_t *acc);
+int  k10d_lab_raw_hist_finish(const k10d_raw_hist_accum_t *acc, k10d_raw_hist_t *out);
+int  k10d_lab_raw_hist_from_buf(const uint8_t *raw, uint32_t raw_len, k10d_raw_hist_t *out);
 void k10d_lab_default_dev(k10d_lab_dev_t *out);
 void k10d_lab_dev_from_scene(const k10d_raw_scene_stats_t *sc, k10d_lab_dev_t *out);
 void k10d_lab_apply_dev_hw(const k10d_lab_dev_t *dev, const k10d_raw_scene_stats_t *sc);

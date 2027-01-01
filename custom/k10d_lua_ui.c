@@ -2694,6 +2694,185 @@ static int l_cam_raw_ring_info(lua_State *L) {
     return 1;
 }
 
+static void push_raw_hist_table(lua_State *L, const k10d_raw_hist_t *h) {
+    lua_newtable(L);
+    lua_newtable(L);
+    for (int i = 0; i < 16; i++) { lua_pushinteger(L, h->luma[i]); lua_rawseti(L, -2, i + 1); }
+    lua_setfield(L, -2, "luma");
+    lua_newtable(L);
+    for (int i = 0; i < 16; i++) { lua_pushinteger(L, h->r[i]); lua_rawseti(L, -2, i + 1); }
+    lua_setfield(L, -2, "r");
+    lua_newtable(L);
+    for (int i = 0; i < 16; i++) { lua_pushinteger(L, h->g[i]); lua_rawseti(L, -2, i + 1); }
+    lua_setfield(L, -2, "g");
+    lua_newtable(L);
+    for (int i = 0; i < 16; i++) { lua_pushinteger(L, h->b[i]); lua_rawseti(L, -2, i + 1); }
+    lua_setfield(L, -2, "b");
+    lua_pushinteger(L, h->mean_12);     lua_setfield(L, -2, "mean_y");
+    lua_pushinteger(L, h->clip_pct);    lua_setfield(L, -2, "clip_pct");
+    lua_pushinteger(L, h->shad_pct);    lua_setfield(L, -2, "shad_pct");
+    lua_pushinteger(L, h->clip_r_pct);  lua_setfield(L, -2, "clip_r");
+    lua_pushinteger(L, h->clip_g_pct);  lua_setfield(L, -2, "clip_g");
+    lua_pushinteger(L, h->clip_b_pct);  lua_setfield(L, -2, "clip_b");
+    lua_pushboolean(L, 1);              lua_setfield(L, -2, "is_raw");
+}
+
+/* Compute true 12-bit RAW histogram (0.5 EV/bar, -7.5..0 EV):
+ * - cam.raw_hist()       -> from live SDRAM RAW buffer (<3 ms, Digital Preview / Film Lab)
+ * - cam.raw_hist(path)   -> from Warm-RAW ring (<3 ms) or sparse 24-strip SD DNG read (~20 ms) */
+static int l_cam_raw_hist(lua_State *L) {
+    k10d_raw_hist_t h;
+    if (lua_isnoneornil(L, 1)) {
+        uint32_t raw_len = 0U;
+        const uint8_t *raw = k10d_prime_get_raw_buf(&raw_len);
+        if (!raw || !k10d_lab_raw_hist_from_buf(raw, raw_len, &h)) {
+            lua_pushnil(L);
+            return 1;
+        }
+        push_raw_hist_table(L, &h);
+        return 1;
+    }
+
+    const char *path = luaL_checkstring(L, 1);
+    /* Fast-path 1: Warm-RAW SDRAM ring hit (0 SD I/O, <3 ms!) */
+    int slot = k10d_raw_ring_find_by_path(path);
+    if (slot >= 0) {
+        const k10d_raw_ring_slot_t *sl = k10d_raw_ring_get(slot);
+        if (sl && sl->valid && sl->raw_va &&
+            k10d_lab_raw_hist_from_buf((const uint8_t *)(uintptr_t)sl->raw_va, 15492096U, &h)) {
+            push_raw_hist_table(L, &h);
+            return 1;
+        }
+    }
+
+    /* Fast-path 2: Sparse 24-strip SD read of any uncompressed 12-bit DNG (PentH4X or Stock v1.31) */
+    void *sd_fs = get_sdfs();
+    if (!sd_fs) { lua_pushnil(L); return 1; }
+    ensure_sd_mounted(sd_fs);
+
+    k10d_sd_info_t st;
+    memset(&st, 0, sizeof(st));
+    sd_file_info_new(&st);
+    char pbuf[64];
+    snprintf(pbuf, sizeof(pbuf), "%s", path);
+    if (!sdfs_locked_stat(sd_fs, pbuf, &st) || st.file_size < 4096U || st.file_size > (32U * 1024U * 1024U)) {
+        lua_pushnil(L);
+        return 1;
+    }
+    uint32_t fsz = st.file_size;
+
+    uint32_t handle = 0U;
+    if (k10d_sdfs_open(sd_fs, path, 1, &handle) == 0) {
+        lua_pushnil(L);
+        return 1;
+    }
+
+    uint8_t *hdr = k10d_prime_get_hdr_scratch();
+    uint32_t max_play = 0U;
+    uint8_t *scratch = k10d_prime_get_play_buf(&max_play);
+    if (!hdr || !scratch || max_play < 16384U) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushnil(L);
+        return 1;
+    }
+
+    uint32_t hdr_n = (fsz < 4096U) ? fsz : 4096U;
+    if (k10d_sdfs_read(sd_fs, handle, hdr, hdr_n) == 0) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushnil(L);
+        return 1;
+    }
+
+    int is_tiff = ((hdr[0] == 'M' && hdr[1] == 'M' && hdr[2] == 0x00U && hdr[3] == 0x2aU) ||
+                   (hdr[0] == 'I' && hdr[1] == 'I' && hdr[2] == 0x2aU && hdr[3] == 0x00U));
+    if (!is_tiff) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushnil(L);
+        return 1;
+    }
+    int le = (hdr[0] == 'I' && hdr[1] == 'I');
+    uint32_t ifd0 = le
+        ? ((uint32_t)hdr[4] | ((uint32_t)hdr[5] << 8) | ((uint32_t)hdr[6] << 16) | ((uint32_t)hdr[7] << 24))
+        : (((uint32_t)hdr[4] << 24) | ((uint32_t)hdr[5] << 16) | ((uint32_t)hdr[6] << 8) | (uint32_t)hdr[7]);
+
+    uint32_t raw_off = 0U, raw_len = 0U;
+    uint16_t raw_w = 0U, raw_h = 0U;
+    uint32_t queue[8], remote[8];
+    int q_head = 0, q_tail = 0, n_rem = 0;
+    if (ifd0 >= 8U && ifd0 < fsz) queue[q_tail++] = ifd0;
+
+    while (q_head < q_tail && raw_off == 0U) {
+        uint32_t cur = queue[q_head++];
+        if (cur >= hdr_n) {
+            if (n_rem < 8 && cur < fsz) remote[n_rem++] = cur;
+            continue;
+        }
+        k10d_tiff_ifd_scan_t sc;
+        if (!k10d_tiff_scan_ifd_buf(hdr, hdr_n, 0U, cur, le, &sc)) continue;
+        if (sc.raw_off > 0U && sc.raw_len > 0U && sc.raw_off < fsz && sc.raw_len <= fsz - sc.raw_off) {
+            raw_off = sc.raw_off; raw_len = sc.raw_len; raw_w = sc.raw_w; raw_h = sc.raw_h;
+            break;
+        }
+        if (sc.next_ifd >= 8U && sc.next_ifd < fsz && sc.next_ifd != cur && q_tail < 8)
+            queue[q_tail++] = sc.next_ifd;
+        for (int s = 0; s < sc.n_sub && q_tail < 8; s++) {
+            uint32_t sub = sc.sub_ifds[s];
+            if (sub >= 8U && sub < fsz && sub != cur) queue[q_tail++] = sub;
+        }
+    }
+
+    uint8_t *rem_buf = hdr + 4096U;
+    for (int r = 0; r < n_rem && raw_off == 0U; r++) {
+        uint32_t roff = remote[r];
+        uint32_t rwant = (fsz - roff < 1024U) ? (fsz - roff) : 1024U;
+        if (rwant < 14U) continue;
+        if (sdfs_locked_seek(sd_fs, handle, roff, 0U) == 0U) continue;
+        if (k10d_sdfs_read(sd_fs, handle, rem_buf, rwant) == 0) continue;
+        k10d_tiff_ifd_scan_t sc;
+        if (!k10d_tiff_scan_ifd_buf(rem_buf, rwant, roff, roff, le, &sc)) continue;
+        if (sc.raw_off > 0U && sc.raw_len > 0U && sc.raw_off < fsz && sc.raw_len <= fsz - sc.raw_off) {
+            raw_off = sc.raw_off; raw_len = sc.raw_len; raw_w = sc.raw_w; raw_h = sc.raw_h;
+            break;
+        }
+        if (sc.next_ifd >= hdr_n && sc.next_ifd < fsz && sc.next_ifd != roff && n_rem < 8)
+            remote[n_rem++] = sc.next_ifd;
+    }
+
+    if (raw_off == 0U || raw_w < 3000U || raw_h < 2000U) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushnil(L);
+        return 1;
+    }
+
+    uint32_t row_bytes = ((uint32_t)raw_w * 3U) / 2U;
+    uint32_t pair_bytes = row_bytes * 2U;
+    if (pair_bytes > max_play || pair_bytes > raw_len) {
+        k10d_sdfs_close(sd_fs, handle);
+        lua_pushnil(L);
+        return 1;
+    }
+
+    k10d_raw_hist_accum_t acc;
+    memset(&acc, 0, sizeof(acc));
+    uint32_t y_span = (raw_h > 32U) ? ((uint32_t)raw_h - 32U) : 2000U;
+    for (uint32_t s = 0U; s < 24U; s++) {
+        uint32_t y = (16U + (s * y_span) / 24U) & ~1U;
+        uint32_t foff = raw_off + y * row_bytes;
+        if (foff + pair_bytes > fsz) break;
+        if (sdfs_locked_seek(sd_fs, handle, foff, 0U) == 0U) break;
+        if (k10d_sdfs_read(sd_fs, handle, scratch, pair_bytes) == 0) break;
+        k10d_lab_raw_hist_accum_pair(scratch, scratch + row_bytes, raw_w, &acc);
+    }
+    k10d_sdfs_close(sd_fs, handle);
+
+    if (!k10d_lab_raw_hist_finish(&acc, &h)) {
+        lua_pushnil(L);
+        return 1;
+    }
+    push_raw_hist_table(L, &h);
+    return 1;
+}
+
 static int l_cam_lab_analyze_raw(lua_State *L) {
     k10d_raw_scene_stats_t sc;
     if (!k10d_lab_analyze_raw(&sc)) { lua_pushnil(L); return 1; }
@@ -8726,6 +8905,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"raw_ring_has",      l_cam_raw_ring_has},
     {"raw_ring_load",     l_cam_raw_ring_load},
     {"raw_ring_info",     l_cam_raw_ring_info},
+    {"raw_hist",          l_cam_raw_hist},
     {"lab_analyze_raw",   l_cam_lab_analyze_raw},
     {"lab_apply_dev",     l_cam_lab_apply_dev},
     {"lab_preview_raw",   l_cam_lab_preview_raw},

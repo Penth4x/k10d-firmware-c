@@ -40,6 +40,7 @@ local function capture_digital_preview(try_wait_ccd)
         if cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm }) then
           if cam.prime_blit_cap_layer_a() then
             prev_is_real = true
+            pz.prev_raw_hist = cam.raw_hist and cam.raw_hist() or nil
             if cam.arm_ccd then cam.arm_ccd(true) end
             return true, true
           end
@@ -55,6 +56,7 @@ local function capture_digital_preview(try_wait_ccd)
   end
   if cam.prime_blit_cap_layer_a and cam.prime_blit_cap_layer_a() then
     prev_is_real = true
+    pz.prev_raw_hist = cam.raw_hist and cam.raw_hist() or nil
     return true, false
   end
   -- Also try loading the latest DCIM shot onto Layer A if SDRAM capture buffer is cold
@@ -63,6 +65,7 @@ local function capture_digital_preview(try_wait_ccd)
     if last_e and last_e.path then
       if last_e.kind == 'jpg' and cam.load_jpeg_layer_a(last_e.path) then
         prev_is_real = true
+        pz.prev_raw_hist = nil
         return true, false
       elseif (last_e.kind == 'dng' or last_e.kind == 'pef') and cam.prime_load_raw(last_e.path) then
         local sc = cam.lab_analyze_raw and cam.lab_analyze_raw() or nil
@@ -75,12 +78,14 @@ local function capture_digital_preview(try_wait_ccd)
           vibrance = sc and sc.auto_vibrance or 8,
         }) then
           prev_is_real = true
+          pz.prev_raw_hist = cam.raw_hist and cam.raw_hist() or nil
           return true, false
         end
       end
     end
   end
   prev_is_real = false
+  pz.prev_raw_hist = nil
   return false, false
 end
 
@@ -146,12 +151,15 @@ local function draw_preview()
   end
   -- Center SAFOX MF focus confirmation bracket
   ui.box(296, 216, 48, 48, T.key_trans, mf_locked and T.ok or T.value, 0, 2)
-  -- Live 16-bin Layer A Luma Histogram (fixed 16 slots -> zero bottom-strip shift)
-  ui.box(464, 356, 164, 60, T.frost, T.border_hi, 0, 1)
-  ui.label('HISTOGRAM', 472, 360, T.muted, 14)
+  -- Live 16-bin Histogram: true 12-bit RAW histogram on Digital Preview when RAW is live!
+  local rhist = (prev_is_real and pz.prev_raw_hist and pz.prev_raw_hist.luma) and pz.prev_raw_hist or nil
+  local hbars = rhist and rhist.luma or hist
+  local rclip = rhist and ((rhist.clip_pct or 0) > 0) or false
+  ui.box(464, 356, 164, 60, T.frost, rclip and T.danger or (rhist and T.ok or T.border_hi), 0, 1)
+  ui.label(rhist and (rclip and 'RAW 12b CLIP' or 'RAW 12b') or 'HISTOGRAM', 472, 360, rclip and T.danger or (rhist and T.ok or T.muted), 14)
   for i = 1, 16 do
-    local h = (hist and hist[i]) or 0
-    local bcol = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
+    local h = (hbars and hbars[i]) or 0
+    local bcol = (i == 16 and rclip) and T.danger or ((i >= 14) and T.value or ((i <= 3) and T.info or T.text))
     ui.box(470 + (i - 1) * 9, 412 - h, (h > 0) and 7 or 0, h, bcol, bcol, 0, 0)
   end
   -- Bottom frosted-glass exposure telemetry strip

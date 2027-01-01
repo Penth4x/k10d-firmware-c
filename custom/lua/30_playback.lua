@@ -292,8 +292,10 @@ local function open_shot_photo(idx)
       local sum = format_exif_summary(photo_exif, photo_bytes)
       local desc = (photo_exif and photo_exif.description and photo_exif.description ~= '') and (' | ' .. photo_exif.description) or ''
       photo_info = sum .. desc
-      photo_hist = h
-      photo_rgb = (photo_view_mode == 2) and cam.layer_a_rgb_stats() or nil
+      -- True 12-bit RAW histogram for DNG/PEF (never substitute embedded JPEG histogram!)
+      local rh = cam.raw_hist and cam.raw_hist(entry.path) or nil
+      photo_hist = rh and rh.luma or nil
+      photo_rgb = rh
       if cam.lab_desqueeze_layer_a and not (ex and ex.wide_preview) then
         local dq = pz.exif_desq_idx(photo_exif)
         if dq > 0 then cam.lab_desqueeze_layer_a(dq) end
@@ -329,8 +331,9 @@ local function open_shot_photo(idx)
         if (not photo_has_img) and photo_view_mode == 3 then photo_view_mode = 1 end
         photo_has_img = true
         photo_info = string.upper(entry.kind) .. ' [On-Demand] | ' .. sum
-        photo_hist = prev_h
-        photo_rgb = (photo_view_mode == 2) and cam.layer_a_rgb_stats() or nil
+        local rh = cam.raw_hist and cam.raw_hist() or nil
+        photo_hist = rh and rh.luma or nil
+        photo_rgb = rh
       else
         cam.layer_a_clear()
         photo_has_img = false
@@ -398,8 +401,14 @@ end
 -- ---- Hardware Layer A Photo Playback (4 Modes) ----
 local function draw_photo_view()
   local z = pz.levels[pz.zi] or 1
+  local is_raw_file = (photo_kind == 'dng' or photo_kind == 'pef')
   if photo_view_mode == 2 and photo_has_img and not photo_rgb then
-    photo_rgb = cam.layer_a_rgb_stats()
+    if is_raw_file then
+      photo_rgb = cam.raw_hist and cam.raw_hist(photo_path) or nil
+      if photo_rgb and photo_rgb.luma then photo_hist = photo_rgb.luma end
+    else
+      photo_rgb = cam.layer_a_rgb_stats()
+    end
   end
   local fk = (z > 1) and 'photo:zoom' or ('photo:m' .. tostring(photo_view_mode) .. ((photo_view_mode == 2 and photo_rgb) and 'r' or ''))
   built_screen = nil
@@ -447,8 +456,9 @@ local function draw_photo_view()
   end
 
   if photo_view_mode == 2 and photo_rgb then
-    ui.box(446, 56, 182, 238, T.frost, T.diag, 0, 1)
-    ui.label('RGB HISTOGRAM', 456, 62, T.diag, 14)
+    local is_rh = (photo_rgb.is_raw == true)
+    ui.box(446, 56, 182, 238, T.frost, is_rh and T.ok or T.diag, 0, 1)
+    ui.label(is_rh and 'RAW 12b RGB' or 'JPEG RGB', 456, 62, is_rh and T.ok or T.diag, 14)
     local chs = {
       { lbl = 'R', arr = photo_rgb.r, col = 0xEF4444, y0 = 114 },
       { lbl = 'G', arr = photo_rgb.g, col = 0x22C55E, y0 = 158 },
@@ -461,9 +471,16 @@ local function draw_photo_view()
         ui.box(472 + (i - 1) * 9, ch.y0 - h, (h > 0) and 7 or 0, h, ch.col, ch.col, 0, 0)
       end
     end
-    ui.label(string.format('Mean Y: %d / 255', photo_rgb.mean_y or 0), 456, 214, T.text, 14)
-    ui.label(string.format('Hi-Clip: %d%%  Shad: %d%%', photo_rgb.clip_pct or 0, photo_rgb.shad_pct or 0), 456, 238, T.value, 14)
-    ui.label('Zebras: Red / Cyan', 456, 264, T.ok, 14)
+    if is_rh then
+      ui.label(string.format('Mean: %d / 4095', photo_rgb.mean_y or 0), 456, 214, T.text, 14)
+      ui.label(string.format('Clip R%d G%d B%d%%', photo_rgb.clip_r or 0, photo_rgb.clip_g or 0, photo_rgb.clip_b or 0),
+        456, 238, ((photo_rgb.clip_pct or 0) > 0) and T.danger or T.value, 14)
+      ui.label('Scale: 0.5 EV / bar', 456, 264, T.ok, 14)
+    else
+      ui.label(string.format('Mean Y: %d / 255', photo_rgb.mean_y or 0), 456, 214, T.text, 14)
+      ui.label(string.format('Hi-Clip: %d%%  Shad: %d%%', photo_rgb.clip_pct or 0, photo_rgb.shad_pct or 0), 456, 238, T.value, 14)
+      ui.label('Zebras: Red / Cyan', 456, 264, T.ok, 14)
+    end
   elseif photo_view_mode == 3 then
     -- Detailed EXIF 2.21/2.3 metadata overlay sheet (with Artist 0x013B & LensModel 0xA434)
     ui.box(24, 56, 592, 356, T.frost, T.setup, 6, 1)
@@ -490,12 +507,14 @@ local function draw_photo_view()
       ui.label(string.sub(r[2], 1, 52), 160, y, (i == 9 and photo_protected) and T.warn or ((i == 3 or i == 4) and T.info or T.text), 14)
     end
   else
-    -- Mode 1: Compact Luma Histogram overlay (fixed 16 slots -> zero footer shift)
-    ui.box(464, 356, 164, 60, T.frost, T.play, 0, 1)
-    ui.label('HISTOGRAM', 470, 360, T.ok, 14)
+    -- Mode 1: Compact Histogram overlay (true 12-bit RAW on DNG/PEF, 8-bit JPEG only on JPG)
+    local rclip = is_raw_file and photo_rgb and ((photo_rgb.clip_pct or 0) > 0)
+    local h_lbl = is_raw_file and (photo_hist and (rclip and 'RAW 12b CLIP' or 'RAW 12b') or 'RAW (LOAD)') or 'JPEG HIST'
+    ui.box(464, 356, 164, 60, T.frost, rclip and T.danger or T.play, 0, 1)
+    ui.label(h_lbl, 470, 360, rclip and T.danger or T.ok, 14)
     for i = 1, 16 do
       local h = (photo_hist and photo_hist[i]) or 0
-      local bcol = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
+      local bcol = (i == 16 and rclip) and T.danger or ((i >= 14) and T.value or ((i <= 3) and T.info or T.text))
       ui.box(470 + (i - 1) * 9, 412 - h, (h > 0) and 7 or 0, h, bcol, bcol, 0, 0)
     end
   end

@@ -639,6 +639,14 @@ int k10d_tiff_scan_ifd_buf(const uint8_t *buf, uint32_t buf_len, uint32_t buf_fi
         out->rgb_w = (uint16_t)img_w;
         out->rgb_h = (uint16_t)img_h;
     }
+    if (comp == 1U && snum == 1U && soff >= 8U &&
+        img_w >= 3000U && img_w <= 4096U && img_h >= 2000U && img_h <= 3000U &&
+        slen >= (img_w * img_h * 3U) / 2U) {
+        out->raw_off = soff;
+        out->raw_len = slen;
+        out->raw_w = (uint16_t)img_w;
+        out->raw_h = (uint16_t)img_h;
+    }
     return 1;
 }
 

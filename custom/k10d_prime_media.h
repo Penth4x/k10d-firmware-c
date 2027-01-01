@@ -146,6 +146,10 @@ typedef struct {
     uint32_t rgb_len;
     uint16_t rgb_w;
     uint16_t rgb_h;
+    uint32_t raw_off;
+    uint32_t raw_len;
+    uint16_t raw_w;
+    uint16_t raw_h;
     uint32_t next_ifd;
     uint32_t sub_ifds[4];
     int      n_sub;
