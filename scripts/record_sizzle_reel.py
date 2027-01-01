@@ -402,6 +402,11 @@ def render_astro_cal_card(progress: float, size=(1280, 1080)) -> Image.Image:
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_astro_per_body_cal.png", progress, size)
 
 
+def render_astro_ampglow_card(progress: float, size=(1280, 1080)) -> Image.Image:
+    """Amp-Glow Heatmap + 2.5x Boosted Full-Frame Dark Before/After Proof."""
+    return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_astro_ampglow_proof.png", progress, size)
+
+
 def render_astro_kdc2_card(progress: float, size=(1280, 1080)) -> Image.Image:
     """Astrophoto Mode: 16x12 2D Amp-Glow Calibration + Pre-Demosaic Raw NR on unseen Body #2 ISO 12,800 dark."""
     return _render_prebuilt_slide("/home/memorai/k10d-writeup/images/slide_astro_kdc2_proof.png", progress, size)
@@ -1737,6 +1742,7 @@ def main():
     entries.append(("tech", "pedestal_chart", 20.0))
     entries.append(("tech", "iso12800", 12.0))
     entries.append(("tech", "astro_cal", 18.5))
+    entries.append(("tech", "astro_ampglow", 16.5))
     entries.append(("tech", "astro_kdc2", 16.5))
 
     # ACT V: Customizable UI & Menus, Reversible Bootloader Safety & Roadmap
@@ -1836,6 +1842,8 @@ def main():
                     hd_im = render_iso12800_card(prog, (1280, 1080))
                 elif kind == "astro_cal":
                     hd_im = render_astro_cal_card(prog, (1280, 1080))
+                elif kind == "astro_ampglow":
+                    hd_im = render_astro_ampglow_card(prog, (1280, 1080))
                 elif kind == "astro_kdc2":
                     hd_im = render_astro_kdc2_card(prog, (1280, 1080))
                 elif kind == "lua_hotpatch":
