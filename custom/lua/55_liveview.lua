@@ -1,0 +1,261 @@
+-- Electronic-Shutter Live View + 1:1 Native Focus Peaking (reversible Companion 0x80/0x8a/0x8c/0x81)
+-- Placed at 55_liveview.lua with ZERO top-level locals (all state inside global table `liveview`).
+liveview = {
+  active   = false,
+  ret_scr  = 'info',
+  mode     = 2,      -- 0=COLOR, 1=MONO+PEAK, 2=COLOR+PEAK
+  zoom     = 0,      -- 0=Full Frame Fit, 1=1:1 100% Native CCD Loupe
+  pan_x    = 0,      -- -100..+100
+  pan_y    = 0,      -- -100..+100
+  iso_i    = 2,      -- index into isos
+  exp_i    = 3,      -- index into exps
+  gain_ev  = 0,      -- -4..+8 half-EV display boost override (0=Auto)
+  paused   = false,
+  msg      = '',
+  msg_ttl  = 0,
+  st       = nil,
+  isos     = { 100, 200, 400, 800, 1600, 3200 },
+  exps     = { 4, 10, 15, 25, 40, 65, 100, 150, 250 },
+  modes    = { [0] = 'COLOR', [1] = 'MONO+PK', [2] = 'CLR+PK' },
+  max_open = 120,
+  wait_tk  = 0,
+}
+
+function liveview.open(ret_screen)
+  liveview.ret_scr = ret_screen or 'info'
+  liveview.msg = ''
+  liveview.msg_ttl = 0
+  liveview.paused = false
+  if not (cam.lv_open and cam.lv_frame) then
+    liveview.active = false
+    liveview.msg = 'Live View C backend unavailable'
+    return false
+  end
+  local ok, err = cam.lv_open()
+  if not ok then
+    liveview.active = false
+    liveview.msg = tostring(err or 'Mirror-up failed')
+    return false
+  end
+  liveview.active = true
+  liveview.st = nil
+  screen = 'liveview'
+  built_screen = nil
+  -- Grab the very first live frame immediately so Layer A shows the real scene on entry
+  liveview.step()
+  return true
+end
+
+function liveview.close(dest_screen)
+  liveview.active = false
+  liveview.paused = false
+  if cam.lv_close then
+    pcall(cam.lv_close)
+  end
+  if cam.layer_a_clear then
+    cam.layer_a_clear()
+  end
+  if cam.arm_ccd then
+    cam.arm_ccd(true)
+  end
+  built_screen = nil
+  if dest_screen then
+    screen = dest_screen
+  end
+end
+
+function liveview.step()
+  if not liveview.active or liveview.paused then return end
+  if liveview.wait_tk and liveview.wait_tk > 0 then
+    liveview.wait_tk = liveview.wait_tk - 1
+    return
+  end
+  liveview.wait_tk = 1
+  if not cam.lv_frame then
+    liveview.close(liveview.ret_scr)
+    return
+  end
+  local iso = liveview.isos[liveview.iso_i] or 200
+  local exp = liveview.exps[liveview.exp_i] or 15
+  local ok, res = cam.lv_frame(iso, exp, liveview.mode, liveview.zoom,
+                               liveview.pan_x, liveview.pan_y, liveview.gain_ev)
+  if ok and type(res) == 'table' then
+    liveview.st = res
+    if liveview.msg_ttl > 0 then
+      liveview.msg_ttl = liveview.msg_ttl - 1
+      if liveview.msg_ttl == 0 then liveview.msg = '' end
+    end
+    liveview.draw()
+  else
+    local reason = tostring(res or 'err')
+    if reason == 'timeout' or reason == 'closed' then
+      liveview.close(liveview.ret_scr)
+      last_shot_msg = (reason == 'timeout') and 'Live View auto-closed (safety timer)' or 'Live View closed'
+      last_shot_ttl = 30
+      on_draw()
+    else
+      liveview.msg = 'LV: ' .. reason
+      liveview.msg_ttl = 6
+      liveview.draw()
+    end
+  end
+end
+
+function liveview.draw()
+  local st = liveview.st
+  local has_msg = (liveview.msg and liveview.msg ~= '') and 1 or 0
+  local z_on = (liveview.zoom ~= 0)
+  built_screen = nil
+  ui.frame('liveview:' .. (z_on and '1' or '0') .. ':' .. tostring(has_msg))
+  ui.set_bg(T.key_trans) -- Hardware-transparent Layer B over live 640x480 Layer A
+
+  -- Top frosted-glass HUD bar (0..26 sits cleanly over the top letterbox strip!)
+  ui.box(0, 0, 640, 26, T.frost, T.setup, 0, 1)
+  local title = z_on and 'LIVE [1:1]' or 'LIVE VIEW'
+  ui.label(title, 10, 5, z_on and T.ok or T.white, 14)
+
+  local m_txt = liveview.modes[liveview.mode] or 'COLOR'
+  local m_col = (liveview.mode == 0) and T.ok or T.info
+  ui.label(m_txt, 134, 5, m_col, 14)
+
+  local iso = liveview.isos[liveview.iso_i] or 200
+  local exp = liveview.exps[liveview.exp_i] or 15
+  ui.label(string.format('%dms ISO%d', exp, iso), 244, 5, T.value, 14)
+
+  local fps_txt = '--fps'
+  if st and st.total_ms and st.total_ms > 0 then
+    fps_txt = string.format('%.1ffps', 1000.0 / st.total_ms)
+  end
+  ui.label(fps_txt, 386, 5, T.text, 14)
+
+  -- Safety auto-close countdown timer (hard 120s open cap)
+  local open_s = (st and st.open_sec) or 0
+  local rem_s  = math.max(0, liveview.max_open - open_s)
+  local t_col  = (rem_s <= 15) and T.danger or ((rem_s <= 30) and T.warn or T.ok)
+  ui.label(string.format('OPEN %d:%02d', math.floor(rem_s / 60), rem_s % 60), 506, 5, t_col, 14)
+
+  -- Center focus bracket (in Fit mode) or 1:1 Pan Minimap (in 1:1 Zoom mode)
+  if z_on then
+    -- Minimap showing exact 1:1 crop box position on the 10 MP sensor
+    ui.box(10, 34, 96, 64, T.frost, T.border_hi, 0, 1)
+    local bx = 12 + math.floor(((96 - 20) * (liveview.pan_x + 100)) / 200)
+    local by = 36 + math.floor(((64 - 14) * (liveview.pan_y + 100)) / 200)
+    ui.box(bx, by, 16, 11, T.key_trans, T.ok, 0, 2)
+    ui.label('1:1', 14, 80, T.ok, 14)
+  else
+    ui.box(292, 212, 56, 56, T.key_trans, T.info, 0, 1)
+  end
+
+  -- Live Focus Sharpness Meter (top-right pill)
+  local sharp = (st and st.sharp) or 0
+  local s_w = math.min(92, math.floor((sharp * 92) / 400))
+  ui.box(518, 34, 112, 34, T.frost, T.border_hi, 4, 1)
+  ui.label(string.format('FOCUS %3d', sharp), 524, 36, T.info, 14)
+  ui.box(524, 54, 98, 8, T.bg, T.border, 2, 1)
+  ui.box(526, 56, math.max(0, s_w), 4, (sharp >= 150) and T.ok or T.value, T.ok, 1, 0)
+
+  -- Live 16-bin Luma Histogram (bottom-right, fixed 16 slots -> 0 allocs on update)
+  local hist = st and st.hist or nil
+  ui.box(468, 392, 162, 56, T.frost, T.border_hi, 0, 1)
+  for i = 1, 16 do
+    local h = (hist and hist[i]) or 0
+    if h > 42 then h = 42 end
+    local bcol = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
+    ui.box(474 + (i - 1) * 9, 442 - h, (h > 0) and 7 or 0, h, bcol, bcol, 0, 0)
+  end
+
+  -- Optional transient status banner (e.g. DNG saved / boost adjusted)
+  if has_msg == 1 then
+    ui.box(140, 412, 316, 30, T.frost, T.ok, 4, 1)
+    ui.label(string.sub(liveview.msg, 1, 34), 150, 418, T.ok, 14)
+  end
+
+  -- Bottom frosted-glass shortcut bar (454..479 sits cleanly over bottom letterbox strip!)
+  ui.box(0, 454, 640, 26, T.frost, T.setup, 0, 1)
+  local hint = z_on
+    and 'D-Pad:Pan  OK:Fit  INFO:Mode  GRN:Ctr  RAW:Save DNG  MENU:Close'
+    or  'OK:1:1 Zoom  L/R:Exp  U/D:ISO  INFO:Mode  RAW:DNG  MENU:Close'
+  ui.label(hint, 12, 459, T.muted, 14)
+  ui.render()
+end
+
+function liveview.on_key(ev)
+  if cam.lv_touch then cam.lv_touch() end
+
+  -- Exit immediately & close shutter on MENU, PLAY, Fn, or Back
+  if ev.menu or ev.play or ev.fn or ev.disp then
+    local dest = ev.play and 'shots' or (ev.menu and 'menu' or liveview.ret_scr)
+    liveview.close(dest)
+    if dest == 'shots' then load_shot_log() end
+    on_draw()
+    return
+  end
+
+  -- OK toggles Full-Frame Fit <-> 1:1 100% Native CCD Focus Zoom
+  if ev.ok then
+    liveview.zoom = (liveview.zoom == 0) and 1 or 0
+    liveview.msg = (liveview.zoom == 1) and '1:1 Native Focus Zoom (D-Pad pan)' or 'Full-Frame Live View'
+    liveview.msg_ttl = 4
+    liveview.draw()
+    return
+  end
+
+  -- INFO cycles COLOR -> COLOR+PEAK -> MONO+PEAK
+  if ev.info then
+    liveview.mode = (liveview.mode + 1) % 3
+    liveview.msg = 'Mode: ' .. (liveview.modes[liveview.mode] or '')
+    liveview.msg_ttl = 4
+    liveview.draw()
+    return
+  end
+
+  -- GREEN recenters 1:1 crop (when zoomed) or resets display boost to Auto
+  if ev.green then
+    if liveview.zoom ~= 0 then
+      liveview.pan_x = 0; liveview.pan_y = 0
+      liveview.msg = '1:1 Crop Centered'
+    else
+      liveview.gain_ev = (liveview.gain_ev == 0) and 2 or ((liveview.gain_ev == 2) and 4 or 0)
+      liveview.msg = (liveview.gain_ev == 0) and 'Display Gain: AUTO' or string.format('Display Boost: +%d/2 EV', liveview.gain_ev)
+    end
+    liveview.msg_ttl = 4
+    liveview.draw()
+    return
+  end
+
+  -- RAW saves the current Live View electronic-shutter frame straight to SD as a 10 MP DNG!
+  if ev.raw and cam.prime_write_dcim_raw then
+    local ok, path = cam.prime_write_dcim_raw({ ext = 'DNG' })
+    liveview.msg = ok and ('Saved ' .. tostring(path or 'DNG')) or 'DNG Save Failed'
+    liveview.msg_ttl = 6
+    liveview.draw()
+    return
+  end
+
+  -- D-Pad: Pan 1:1 crop when zoomed; adjust Exposure (L/R) & ISO (U/D) in Full Frame
+  if liveview.zoom ~= 0 then
+    if ev.left  then liveview.pan_x = math.max(-100, liveview.pan_x - 20); liveview.draw(); return end
+    if ev.right then liveview.pan_x = math.min( 100, liveview.pan_x + 20); liveview.draw(); return end
+    if ev.up    then liveview.pan_y = math.max(-100, liveview.pan_y - 20); liveview.draw(); return end
+    if ev.down  then liveview.pan_y = math.min( 100, liveview.pan_y + 20); liveview.draw(); return end
+  else
+    if ev.left  then liveview.exp_i = math.max(1, liveview.exp_i - 1); liveview.draw(); return end
+    if ev.right then liveview.exp_i = math.min(#liveview.exps, liveview.exp_i + 1); liveview.draw(); return end
+    if ev.down  then liveview.iso_i = math.max(1, liveview.iso_i - 1); liveview.draw(); return end
+    if ev.up    then liveview.iso_i = math.min(#liveview.isos, liveview.iso_i + 1); liveview.draw(); return end
+  end
+
+  -- Front E-Dial adjusts electronic exposure; Rear E-Dial adjusts live ISO (works in both Fit & 1:1!)
+  if ev.front_dial and ev.front_dial ~= 0 then
+    local d = (ev.front_dial > 0) and 1 or -1
+    liveview.exp_i = math.max(1, math.min(#liveview.exps, liveview.exp_i + d))
+    liveview.draw()
+    return
+  end
+  if ev.rear_dial and ev.rear_dial ~= 0 then
+    local d = (ev.rear_dial > 0) and 1 or -1
+    liveview.iso_i = math.max(1, math.min(#liveview.isos, liveview.iso_i + d))
+    liveview.draw()
+    return
+  end
+end

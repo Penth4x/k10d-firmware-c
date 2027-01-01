@@ -95,6 +95,7 @@ extern uint32_t      cpucom_ch_base_submit_msg(void *self, void *tx_msg);
 extern void          rtos_event_flag_clear(void *flg, uint32_t pattern);
 extern bool          rtos_event_flag_wait_and(void *flg, uint32_t pattern, uint32_t *out_pattern, int32_t timeout_ticks);
 extern void          cpucom_status_get_pkt_a(void *status_ch, void *dst_pkt);
+extern void          cpucom_cam_cmd_0xc4(void *cam_ch, int *pkt);
 extern void          cpucom_status_get_pkt_b(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_c(void *status_ch, void *dst_pkt);
 extern void          cpucom_status_get_pkt_d(void *status_ch, void *dst_pkt);
@@ -406,6 +407,21 @@ static uint32_t          g_ui_pwroff_peek_ms;
 
 static void *get_status_channel(void);
 static void k10d_hw_power_off_exec(uint8_t mode_flag, int allow_wake_resume);
+
+/* Live Packet 'A' reader: during Electronic-Shutter Live View Companion is in Factory Mode
+ * (0x80) and pauses automatic Packet 'A' pushes, so cmd 0xc4 triggers a live hardware button
+ * & E-dial scan (update_low_address_byte_state + update_two_counter_deltas -> 9B Packet 'A'). */
+static void k10d_read_pkt_a_live(void *st, k10d_btn_pkt_t *pkt) {
+    if (k10d_liveview_is_open() && k10d_rtos_dispatch_legal()) {
+        uint32_t mgr = cpucom_channel_mgr_get_instance();
+        void *cam_ch = mgr ? *(void **)(uintptr_t)(mgr + 0x28U) : NULL;
+        if (cam_ch) {
+            cpucom_cam_cmd_0xc4(cam_ch, (int *)pkt);
+            return;
+        }
+    }
+    if (st) cpucom_status_get_pkt_a(st, pkt);
+}
 
 /* Non-destructive live Companion Packet 'A' peek: returns 1 immediately when any
  * physical button is newly pressed, power switch goes OFF, or Front/Rear E-Dial moves,
@@ -4344,7 +4360,7 @@ static int l_cam_poll_input(lua_State *L) {
     k10d_btn_pkt_t pkt;
     memset(&pkt, 0, sizeof(pkt));
     cpucom_button_status_new(&pkt);
-    cpucom_status_get_pkt_a(st, &pkt);
+    k10d_read_pkt_a_live(st, &pkt);
 
     /* Ignore all-zero uninitialized packets before first Companion CPU handshake */
     uint8_t any_nz = 0;
@@ -4875,7 +4891,7 @@ static int l_cam_switch_state(lua_State *L) {
     k10d_btn_pkt_t pkt;
     memset(&pkt, 0, sizeof(pkt));
     cpucom_button_status_new(&pkt);
-    if (st) cpucom_status_get_pkt_a(st, &pkt);
+    k10d_read_pkt_a_live(st, &pkt);
 
     char raw_hex[32];
     snprintf(raw_hex, sizeof(raw_hex), "%02X %02X %02X %02X %02X %02X %02X %02X %02X",
@@ -6467,6 +6483,89 @@ static int l_cam_afe_info(lua_State *L) {
     return 1;
 }
 
+/* ---- Electronic-Shutter Live View Lua API (reversible 0x80/0x8a/0x8c/0x81 + Layer A) ---- */
+static int l_cam_lv_open(lua_State *L) {
+    const char *err = NULL;
+    int ok = k10d_liveview_open(&err);
+    lua_pushboolean(L, ok);
+    if (err) lua_pushstring(L, err); else lua_pushnil(L);
+    return 2;
+}
+
+static int l_cam_lv_close(lua_State *L) {
+    int ok = k10d_liveview_close();
+    lua_pushboolean(L, ok);
+    return 1;
+}
+
+static int l_cam_lv_status(lua_State *L) {
+    lua_createtable(L, 0, 4);
+    lua_pushboolean(L, k10d_liveview_is_open());
+    lua_setfield(L, -2, "open");
+    lua_pushinteger(L, (lua_Integer)k10d_liveview_open_sec());
+    lua_setfield(L, -2, "open_sec");
+    lua_pushinteger(L, (lua_Integer)k10d_liveview_idle_sec());
+    lua_setfield(L, -2, "idle_sec");
+    return 1;
+}
+
+static int l_cam_lv_touch(lua_State *L) {
+    (void)L;
+    k10d_liveview_touch();
+    return 0;
+}
+
+static int l_cam_lv_frame(lua_State *L) {
+    uint32_t iso     = (uint32_t)luaL_optinteger(L, 1, 200);
+    uint32_t exp_ms  = (uint32_t)luaL_optinteger(L, 2, 15);
+    int      mode    = (int)luaL_optinteger(L, 3, 2);   /* 0=COLOR, 1=MONO+PEAK, 2=COLOR+PEAK */
+    int      zoom    = (int)luaL_optinteger(L, 4, 0);   /* 0=Fit, 1=1:1 Focus Loupe */
+    int      pan_x   = (int)luaL_optinteger(L, 5, 0);
+    int      pan_y   = (int)luaL_optinteger(L, 6, 0);
+    int      gain_ev = (int)luaL_optinteger(L, 7, 0);
+
+    if (k10d_liveview_check_watchdog(120U, 45U)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "timeout");
+        return 2;
+    }
+    if (!k10d_liveview_is_open()) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "closed");
+        return 2;
+    }
+    uint32_t t0 = k10d_uptime_ms_low();
+    if (!k10d_shooting_capture_dark(iso, exp_ms)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "capture_failed");
+        return 2;
+    }
+    k10d_lv_stats_t st;
+    memset(&st, 0, sizeof(st));
+    if (!k10d_liveview_render_raw(mode, zoom, pan_x, pan_y, gain_ev, &st)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "render_failed");
+        return 2;
+    }
+    uint32_t total_ms = k10d_uptime_ms_low() - t0;
+    lua_pushboolean(L, 1);
+    lua_createtable(L, 0, 8);
+    lua_pushinteger(L, (lua_Integer)st.f1_ratio_x100); lua_setfield(L, -2, "f1_x100");
+    lua_pushinteger(L, (lua_Integer)st.gain_x100);     lua_setfield(L, -2, "gain_x100");
+    lua_pushinteger(L, (lua_Integer)st.mean_gr);       lua_setfield(L, -2, "mean_gr");
+    lua_pushinteger(L, (lua_Integer)st.sharp_score);   lua_setfield(L, -2, "sharp");
+    lua_pushinteger(L, (lua_Integer)st.render_ms);     lua_setfield(L, -2, "render_ms");
+    lua_pushinteger(L, (lua_Integer)total_ms);         lua_setfield(L, -2, "total_ms");
+    lua_pushinteger(L, (lua_Integer)k10d_liveview_open_sec()); lua_setfield(L, -2, "open_sec");
+    lua_createtable(L, 16, 0);
+    for (int i = 0; i < 16; i++) {
+        lua_pushinteger(L, (lua_Integer)st.hist16[i]);
+        lua_rawseti(L, -2, i + 1);
+    }
+    lua_setfield(L, -2, "hist");
+    return 2;
+}
+
 static int l_cam_cap_diag(lua_State *L) {
     char buf[256];
     k10d_prime_format_cap_diag(buf, sizeof(buf));
@@ -7556,6 +7655,9 @@ static int l_cam_display_info(lua_State *L) {
 
 static int l_cam_set_lcd_power(lua_State *L) {
     int on = lua_toboolean(L, 1) ? 1 : 0;
+    if (!on && k10d_liveview_is_open()) {
+        (void)k10d_liveview_close();
+    }
     k10d_lvgl_display_set_power(on);
     lua_pushboolean(L, k10d_lvgl_display_is_on() ? 1 : 0);
     return 1;
@@ -8406,6 +8508,7 @@ static int l_cam_usb_mode(lua_State *L) {
     if (lua_gettop(L) >= 1 && lua_isstring(L, 1)) {
         const char *m = lua_tostring(L, 1);
         if (strcmp(m, "msc") == 0) {
+            if (k10d_liveview_is_open()) (void)k10d_liveview_close();
             /* Wave 4 W4-3: Unmount SDFS BEFORE handing raw SD block I/O to USB MSC. */
             void *sd_fs = get_sdfs();
             if (sd_fs && g_sd_mount_tried == 2U) {
@@ -8417,6 +8520,7 @@ static int l_cam_usb_mode(lua_State *L) {
             k10d_usb_set_mode(K10D_USB_MODE_CDC);
             g_sd_mount_tried = 0U; /* force fresh FAT remount after any host MSC writes */
         } else if (strcmp(m, "off") == 0) {
+            if (k10d_liveview_is_open()) (void)k10d_liveview_close();
             k10d_usb_set_mode(K10D_USB_MODE_OFF);
             g_sd_mount_tried = 0U;
         }
@@ -8690,6 +8794,11 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"afe_spi_write",     l_cam_afe_spi_write},
     {"afe_spi_patch",     l_cam_afe_spi_patch},
     {"afe_spi_log",       l_cam_afe_spi_log},
+    {"lv_open",           l_cam_lv_open},
+    {"lv_close",          l_cam_lv_close},
+    {"lv_status",         l_cam_lv_status},
+    {"lv_touch",          l_cam_lv_touch},
+    {"lv_frame",          l_cam_lv_frame},
     {"cap_diag",          l_cam_cap_diag},
     {"probe_400a",        l_cam_probe_400a},
     {"probe_rescon",      l_cam_probe_rescon},
@@ -8993,7 +9102,7 @@ static int k10d_sleep_if_booted_power_off(void) {
     k10d_btn_pkt_t pkt;
     memset(&pkt, 0, sizeof(pkt));
     cpucom_button_status_new(&pkt);
-    cpucom_status_get_pkt_a(st, &pkt);
+    k10d_read_pkt_a_live(st, &pkt);
     uint8_t any_nz = 0U;
     for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
     if (any_nz == 0U || (pkt.data[0] & 0x04U) == 0U) return 0;
@@ -9003,12 +9112,15 @@ static int k10d_sleep_if_booted_power_off(void) {
         check_kernel_call_success_10459fea(5U);
         memset(&pkt, 0, sizeof(pkt));
         cpucom_button_status_new(&pkt);
-        cpucom_status_get_pkt_a(st, &pkt);
+        k10d_read_pkt_a_live(st, &pkt);
         if ((pkt.data[0] & 0x04U) == 0U) {
             memcpy(g_prev_btn, pkt.data, 9);
             g_pwr_was_on = 1U;
             return 0;
         }
+    }
+    if (k10d_liveview_is_open()) {
+        (void)k10d_liveview_close();
     }
 
     k10d_hw_power_off_exec(0U, 1);

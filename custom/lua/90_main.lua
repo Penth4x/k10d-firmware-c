@@ -89,6 +89,7 @@ function on_draw()
   elseif screen == 'photo' then draw_photo_view()
   elseif screen == 'delete_photo' then draw_delete_photo()
   elseif screen == 'preview' then draw_preview()
+  elseif screen == 'liveview' then liveview.draw()
   elseif screen == 'diag' then draw_diag()
   elseif screen == 'switch_test' then hw_tools.draw_switch_test()
   elseif screen == 'mem_stats' then draw_mem_stats()
@@ -205,9 +206,22 @@ function on_tick()
 
   if not cam.lcd_is_on() then return end
 
+  -- Live refresh for Electronic-Shutter Live View (owns its own 45s idle / 120s max safety watchdog!)
+  if screen == 'liveview' and liveview.active then
+    idle_ticks = 0
+    liveview.step()
+    return
+  elseif screen ~= 'liveview' and liveview.active then
+    liveview.close()
+  end
+
   -- Live refresh for read-only Switch Test & SAFOX VIII Phase Scope screens
   if screen == 'switch_test' then
     hw_tools.draw_switch_test()
+    return
+  end
+  if screen == 'liveview' then
+    liveview.on_key(ev)
     return
   end
   if screen == 'phase_scope' then
@@ -477,7 +491,7 @@ function on_input(ev)
        and screen ~= 'setup_wiz' and screen ~= 'boot_unlock'
        and screen ~= 'format_sd' and screen ~= 'reset_cfg'
        and screen ~= 'delete_photo' and screen ~= 'raw_dev' and screen ~= 'batch_dev'
-       and screen ~= 'phase_scope' then
+       and screen ~= 'phase_scope' and screen ~= 'liveview' then
       pz.ir_ttl = 0
       screen = 'info'
       on_draw()
@@ -490,6 +504,9 @@ function on_input(ev)
     return
   end
   if ev.shutter_full then
+    if screen == 'liveview' or liveview.active then
+      liveview.close('info')
+    end
     pz.ir_ttl = 0
     if rdev then rdev.prev_dirty = 0 end
     if screen ~= 'preview' then screen = 'info' end
@@ -1060,6 +1077,10 @@ function on_input(ev)
     if ev.up   then step_item(fn_items.down, -1); on_draw(); return end
     if ev.right then flash_ev = math.min(2, flash_ev + 1); on_draw(); return end
     if ev.left  then flash_ev = math.max(-4, flash_ev - 1); on_draw(); return end
+    return
+  end
+  if screen == 'liveview' then
+    liveview.on_key(ev)
     return
   end
   if screen == 'phase_scope' then
@@ -2083,6 +2104,12 @@ function on_input(ev)
       sr_fl.msg = ''; screen = 'sr_focal'; on_draw(); return
     elseif act == 'switch_test' then
       hw_tools.ret_scr = 'menu'; screen = 'switch_test'; on_draw(); return
+    elseif act == 'liveview' then
+      if not liveview.open('menu') then
+        items[row_idx].vals = { string.sub(liveview.msg or 'Err', 1, 18) }
+        on_draw()
+      end
+      return
     elseif act == 'preview' or act == 'lut' or act == 'm42' or act == 'about'
         or act == 'diag' or act == 'mem_stats' or act == 'af_points' or act == 'image_tone'
         or act == 'aeb_cfg' or act == 'interval_cfg' then

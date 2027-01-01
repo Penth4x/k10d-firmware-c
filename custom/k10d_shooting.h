@@ -111,4 +111,13 @@ void     k10d_afe_lab_on_spi_write(uint16_t reg, uint16_t v0, uint16_t v1);
 void     k10d_afe_lab_on_ccd_pack(uint32_t *bits32_inout, uint32_t *bits98_inout);
 void     k10d_afe_lab_on_ccd_done(void);
 
+/* Electronic-Shutter Live View (reversible Companion 0x80/0x8a/0x8c/0x81 mirror+shutter lifecycle) */
+int      k10d_liveview_open(const char **err_out);
+int      k10d_liveview_close(void);
+int      k10d_liveview_is_open(void);
+void     k10d_liveview_touch(void);
+uint32_t k10d_liveview_open_sec(void);
+uint32_t k10d_liveview_idle_sec(void);
+int      k10d_liveview_check_watchdog(uint32_t max_open_s, uint32_t max_idle_s);
+
 #endif /* K10D_SHOOTING_H */

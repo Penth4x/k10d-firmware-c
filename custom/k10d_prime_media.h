@@ -303,4 +303,18 @@ int      k10d_prime_diptych_finish(const char *title, const char *meta, int styl
 void     k10d_prime_set_artist(const char *name);
 const char *k10d_prime_get_artist(void);
 
+typedef struct {
+    uint16_t f1_ratio_x100;   /* Field 1 / Field 0 exposure ratio * 100 */
+    uint16_t gain_x100;       /* Applied display gain * 100 */
+    uint16_t mean_gr;         /* Active Field-0 Gr mean (ADU) */
+    uint16_t sharp_score;     /* Center-ROI focus sharpness metric (0..999) */
+    uint16_t render_ms;       /* Deint + Layer A blit latency (ms) */
+    uint8_t  hist16[16];      /* Normalized 0..42px 16-bin luma histogram */
+} k10d_lv_stats_t;
+
+/* Fast Electronic-Shutter Live View renderer: HW deint -> direct 320x214 Bayer sampling ->
+ * 640x480 Layer A YUV420 with auto F1/F0 normalization, 1:1 native focus zoom, and Cyan peaking. */
+int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_ev,
+                             k10d_lv_stats_t *st_out);
+
 #endif /* K10D_PRIME_MEDIA_H */

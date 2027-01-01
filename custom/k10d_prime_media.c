@@ -4490,3 +4490,252 @@ int k10d_prime_encode_layer_a_jpeg(const k10d_capture_params_t *p,
     *out_len = final_sz;
     return 1;
 }
+
+/* ---- Fast Direct-from-CCD Electronic-Shutter Live View Renderer (Layer A 640x480 YUV420) ---- */
+extern uint32_t k10d_uptime_ms_low(void);
+
+/* 256-entry sRGB gamma LUT in .rodata (0 B NOR .data): maps (linear_12bit >> 4) -> 0..255 */
+static const uint8_t s_lv_srgb[256] = {
+      0, 13, 22, 28, 34, 38, 42, 46, 50, 53, 56, 59, 61, 64, 66, 69,
+     71, 73, 75, 77, 79, 81, 83, 85, 86, 88, 90, 92, 93, 95, 96, 98,
+     99,101,102,104,105,106,108,109,110,112,113,114,115,117,118,119,
+    120,121,122,124,125,126,127,128,129,130,131,132,133,134,135,136,
+    137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,
+    152,153,154,155,156,157,158,158,159,160,161,162,162,163,164,165,
+    166,166,167,168,169,169,170,171,172,172,173,174,175,175,176,177,
+    177,178,179,179,180,181,181,182,183,183,184,185,185,186,187,187,
+    188,189,189,190,191,191,192,192,193,194,194,195,195,196,197,197,
+    198,198,199,200,200,201,201,202,202,203,204,204,205,205,206,206,
+    207,207,208,208,209,210,210,211,211,212,212,213,213,214,214,215,
+    215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,
+    223,224,224,225,225,226,226,227,227,228,228,228,229,229,230,230,
+    231,231,232,232,233,233,234,234,234,235,235,236,236,237,237,238,
+    238,238,239,239,240,240,241,241,241,242,242,243,243,244,244,244,
+    245,245,246,246,247,247,247,248,248,249,249,249,250,250,251,255
+};
+
+static inline uint8_t lv_gamma(int32_t v) {
+    if (v <= 0) return 0U;
+    int32_t idx = v >> 4;
+    if (idx >= 255) return 255U;
+    return s_lv_srgb[idx];
+}
+
+static inline uint8_t lv_clamp8(int32_t v) {
+    if (v < 0) return 0U;
+    if (v > 255) return 255U;
+    return (uint8_t)v;
+}
+
+int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_ev,
+                             k10d_lv_stats_t *st_out) {
+    uint32_t t0 = k10d_uptime_ms_low();
+    uint32_t raw_addr = 0U;
+    uint16_t rw = 0U, rh = 0U;
+    if (!k10d_prime_stage_deint(&raw_addr, &rw, &rh, NULL)) {
+        return 0;
+    }
+    k10d_sdram_dma_barrier();
+    const uint8_t *raw = (const uint8_t *)(uintptr_t)raw_addr;
+    const uint32_t stride = 5904U; /* 3936 * 3 / 2 */
+
+    /* 1. Sample true bottom OB (rows 2616..2623) across 32 horizontal quads */
+    uint32_t ob_r = 0U, ob_gr = 0U, ob_gb = 0U, ob_b = 0U, ob_n = 0U;
+    for (uint32_t ry = 2616U; ry < 2624U; ry += 2U) {
+        const uint8_t *re = raw + ry * stride;
+        const uint8_t *ro = re + stride;
+        for (uint32_t qx = 128U; qx < 1792U; qx += 52U) {
+            const uint8_t *pe = re + qx * 3U;
+            const uint8_t *po = ro + qx * 3U;
+            ob_r  += ((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4);
+            ob_gr += (((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2];
+            ob_gb += ((uint32_t)po[0] << 4) | ((uint32_t)po[1] >> 4);
+            ob_b  += (((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2];
+            ob_n++;
+        }
+    }
+    int32_t br  = ob_n ? (int32_t)(ob_r  / ob_n) : 0;
+    int32_t bgr = ob_n ? (int32_t)(ob_gr / ob_n) : 0;
+    int32_t bgb = ob_n ? (int32_t)(ob_gb / ob_n) : 0;
+    int32_t bb  = ob_n ? (int32_t)(ob_b  / ob_n) : 0;
+
+    /* 2. Sample 16x12 active grid -> live Field 1 / Field 0 exposure ratio & auto brightness */
+    uint32_t sum_gr_all = 0U, n_all = 0U;
+    uint32_t sum_gr_ov  = 0U, sum_gb_ov = 0U, n_ov = 0U;
+    for (uint32_t gy = 0U; gy < 12U; gy++) {
+        uint32_t ry = (160U + gy * 200U) & ~1U;
+        const uint8_t *re = raw + ry * stride;
+        const uint8_t *ro = re + stride;
+        for (uint32_t gx = 0U; gx < 16U; gx++) {
+            uint32_t qx = 120U + gx * 108U;
+            const uint8_t *pe = re + qx * 3U;
+            const uint8_t *po = ro + qx * 3U;
+            int32_t gr = (int32_t)((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2]) - bgr;
+            int32_t gb = (int32_t)(((uint32_t)po[0] << 4) | ((uint32_t)po[1] >> 4)) - bgb;
+            if (gr < 0) gr = 0;
+            if (gb < 0) gb = 0;
+            sum_gr_all += (uint32_t)gr;
+            n_all++;
+            if (gr >= 16 && gr <= 1400 && gb >= 16 && gb <= 3400) {
+                sum_gr_ov += (uint32_t)gr;
+                sum_gb_ov += (uint32_t)gb;
+                n_ov++;
+            }
+        }
+    }
+    uint32_t mean_gr = n_all ? (sum_gr_all / n_all) : 128U;
+    /* f1_inv_q8 = (Gr << 8) / Gb normalizes Field 1 (B) down to Field 0 exposure */
+    uint32_t f1_inv_q8 = 256U;
+    uint32_t f1_ratio_x100 = 100U;
+    if (n_ov >= 4U && sum_gb_ov > 64U && sum_gr_ov > 16U) {
+        f1_inv_q8 = (sum_gr_ov << 8) / sum_gb_ov;
+        if (f1_inv_q8 < 8U) f1_inv_q8 = 8U;
+        if (f1_inv_q8 > 512U) f1_inv_q8 = 512U;
+        f1_ratio_x100 = (sum_gb_ov * 100U) / sum_gr_ov;
+    }
+
+    /* Brightness display gain (Q8): auto targets mean_gr -> ~620 ADU; manual gain_ev adjusts +/-0.5 EV */
+    uint32_t disp_gain_q8 = (mean_gr > 8U) ? ((620U << 8) / mean_gr) : 2048U;
+    if (disp_gain_q8 < 128U) disp_gain_q8 = 128U;
+    if (disp_gain_q8 > 2560U) disp_gain_q8 = 2560U;
+    if (gain_ev > 0) {
+        for (int k = 0; k < gain_ev && k < 8; k++) disp_gain_q8 = (disp_gain_q8 * 362U) >> 8; /* * sqrt(2) */
+    } else if (gain_ev < 0) {
+        for (int k = 0; k < -gain_ev && k < 6; k++) disp_gain_q8 = (disp_gain_q8 * 181U) >> 8; /* / sqrt(2) */
+    }
+    if (disp_gain_q8 < 64U) disp_gain_q8 = 64U;
+    if (disp_gain_q8 > 4096U) disp_gain_q8 = 4096U;
+
+    /* Combine per-channel WB + exposure normalization + display gain in Q8 */
+    const uint32_t gr_mul_q8 = disp_gain_q8;
+    const uint32_t r_mul_q8  = (disp_gain_q8 * 422U) >> 8;                        /* * 1.65 daylight R */
+    const uint32_t b_mul_q8  = (((disp_gain_q8 * f1_inv_q8) >> 8) * 371U) >> 8;   /* * (Gr/Gb) * 1.45 B */
+
+    /* 3. Compute 320x214 Bayer quad viewport (Full-Frame Fit or 1:1 Native Focus Zoom) */
+    uint32_t qx0, qy0, step_q;
+    if (zoom) {
+        if (pan_x < -100) pan_x = -100; else if (pan_x > 100) pan_x = 100;
+        if (pan_y < -100) pan_y = -100; else if (pan_y > 100) pan_y = 100;
+        /* Active quads: x in [8..1936] (1928 quads), y in [8..1300] (1292 quads); window=320x214 quads = 640x428 px */
+        qx0 = 8U + (uint32_t)(((1928 - 320) * (pan_x + 100)) / 200);
+        qy0 = 8U + (uint32_t)(((1292 - 214) * (pan_y + 100)) / 200);
+        step_q = 1U;
+    } else {
+        qx0 = 16U;
+        qy0 = 12U;
+        step_q = 6U; /* 320*6=1920 quads (3840 px), 214*6=1284 quads (2568 rows) */
+    }
+
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    /* Clean dark letterbox bars behind top (0..25) and bottom (454..479) frosted HUD strips */
+    memset(dst_y, 16, 26U * 640U);
+    memset(dst_y + 454U * 640U, 16, 26U * 640U);
+    memset(dst_cb, 128, 13U * 320U);
+    memset(dst_cb + 227U * 320U, 128, 13U * 320U);
+    memset(dst_cr, 128, 13U * 320U);
+    memset(dst_cr + 227U * 320U, 128, 13U * 320U);
+
+    const int is_mono  = (mode == 1);
+    const int do_peak  = (mode == 1 || mode == 2);
+    const int peak_thr = zoom ? 24 : 34;
+
+    uint8_t prev_y[320];
+    memset(prev_y, 0, sizeof(prev_y));
+    uint32_t bins[16];
+    memset(bins, 0, sizeof(bins));
+    uint32_t sharp_acc = 0U, sharp_n = 0U;
+
+    const uint32_t step_bytes = step_q * 3U;
+
+    for (uint32_t qy = 0U; qy < 214U; qy++) {
+        if (qy == 72U || qy == 144U) check_kernel_call_success_10459fea(1U);
+        uint32_t ry = (qy0 + qy * step_q) * 2U;
+        const uint8_t *pe = raw + ry * stride + qx0 * 3U;
+        const uint8_t *po = pe + stride;
+
+        uint32_t dy = 26U + qy * 2U;
+        uint8_t *yrow0 = dst_y + dy * 640U;
+        uint8_t *yrow1 = yrow0 + 640U;
+        uint8_t *cbrow = dst_cb + (13U + qy) * 320U;
+        uint8_t *crrow = dst_cr + (13U + qy) * 320U;
+
+        int32_t left_y = 0;
+        const int in_roi_y = (qy >= 54U && qy < 160U);
+
+        for (uint32_t qx = 0U; qx < 320U; qx++, pe += step_bytes, po += step_bytes) {
+            int32_t gr = (int32_t)((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2]) - bgr;
+            if (gr < 0) gr = 0;
+            uint8_t yv, cbv, crv;
+
+            if (is_mono) {
+                yv  = lv_gamma((gr * (int32_t)gr_mul_q8) >> 8);
+                cbv = 128U;
+                crv = 128U;
+            } else {
+                int32_t rv = (int32_t)(((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4)) - br;
+                int32_t bv = (int32_t)((((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2]) - bb;
+                if (rv < 0) rv = 0;
+                if (bv < 0) bv = 0;
+                int32_t rl = (rv * (int32_t)r_mul_q8)  >> 8;
+                int32_t gl = (gr * (int32_t)gr_mul_q8) >> 8;
+                int32_t bl = (bv * (int32_t)b_mul_q8)  >> 8;
+                /* Lightweight K10D color matrix -> sRGB */
+                int32_t mr = (340 * rl -  72 * gl -  12 * bl) >> 8;
+                int32_t mg = (-32 * rl + 328 * gl -  40 * bl) >> 8;
+                int32_t mb = (  8 * rl - 112 * gl + 360 * bl) >> 8;
+                int32_t r8 = (int32_t)lv_gamma(mr);
+                int32_t g8 = (int32_t)lv_gamma(mg);
+                int32_t b8 = (int32_t)lv_gamma(mb);
+                /* BT.601 RGB -> YCbCr */
+                yv  = lv_clamp8(( 77 * r8 + 150 * g8 +  29 * b8) >> 8);
+                cbv = lv_clamp8(128 + ((-43 * r8 -  85 * g8 + 128 * b8) >> 8));
+                crv = lv_clamp8(128 + ((128 * r8 - 107 * g8 -  21 * b8) >> 8));
+            }
+
+            bins[yv >> 4]++;
+
+            int32_t dx = (qx > 0U) ? ((int32_t)yv - left_y) : 0;
+            if (dx < 0) dx = -dx;
+            int32_t dyy = (qy > 0U) ? ((int32_t)yv - (int32_t)prev_y[qx]) : 0;
+            if (dyy < 0) dyy = -dyy;
+            int32_t grad = dx + dyy;
+            left_y = (int32_t)yv;
+            prev_y[qx] = yv;
+
+            if (in_roi_y && qx >= 80U && qx < 240U) {
+                sharp_acc += (uint32_t)(grad * grad);
+                sharp_n++;
+            }
+            if (do_peak && qx > 1U && qy > 1U && grad > peak_thr) {
+                yv  = 222U;
+                cbv = 192U;
+                crv =  38U;
+            }
+
+            uint32_t px = qx * 2U;
+            yrow0[px]      = yv;
+            yrow0[px + 1U] = yv;
+            yrow1[px]      = yv;
+            yrow1[px + 1U] = yv;
+            cbrow[qx]      = cbv;
+            crrow[qx]      = crv;
+        }
+    }
+
+    k10d_sdram_dma_barrier();
+
+    if (st_out) {
+        st_out->f1_ratio_x100 = (uint16_t)(f1_ratio_x100 > 9999U ? 9999U : f1_ratio_x100);
+        st_out->gain_x100     = (uint16_t)((disp_gain_q8 * 100U) >> 8);
+        st_out->mean_gr       = (uint16_t)(mean_gr > 4095U ? 4095U : mean_gr);
+        uint32_t sc = sharp_n ? (sharp_acc / sharp_n) : 0U;
+        if (sc > 999U) sc = 999U;
+        st_out->sharp_score   = (uint16_t)sc;
+        st_out->render_ms     = (uint16_t)(k10d_uptime_ms_low() - t0);
+        k10d_layer_a_normalize_hist(bins, st_out->hist16);
+    }
+    return 1;
+}

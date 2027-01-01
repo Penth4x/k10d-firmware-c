@@ -26,6 +26,7 @@ local tabs = {
       { name = 'B&W Lens Filter',     bw_shoot = true, vals = {'Off', 'Yellow #8', 'Orange #21', 'Red #25', 'Green #11', 'Blue #47'}, idx = 1 },
       { name = 'High-ISO NR',         nr_cfg = true, vals = {'Auto (Fast)', 'Off', 'Fast NR', 'Astro (2D Cal)'}, idx = 1 },
       { name = 'Anamorphic De-Squeeze', desq_shoot = true, vals = {'1.00x (Off)', '1.33x', '1.50x', '1.80x', '2.00x Scope'}, idx = 1 },
+      { name = 'Live View (E-Shutter)', action = 'liveview', vals = {'Open ->'}, idx = 1 },
     }
   },
   {

@@ -760,3 +760,120 @@ void k10d_afe_lab_on_ccd_done(void) {
     g_afe_lab.last_fe04   = *(volatile uint16_t *)0x40000004U;
     g_afe_lab.last_fe318a = *(volatile uint16_t *)0x4000318aU;
 }
+
+/* ---- Electronic-Shutter Live View (reversible Companion 0x80/0x8a/0x8c/0x81) ---- */
+extern void     cpucom_cam_cmd_0x80(void *cam_ch);
+extern void     cpucom_cam_cmd_0x81(void *cam_ch);
+extern int      cpucom_cam_cmd_0x8a(void *cam_ch, uint8_t a1, uint8_t a2);
+extern int      cpucom_cam_cmd_0x8c(void *cam_ch, uint32_t a1);
+extern void    *cpucom_batt_info_new(void *self);
+extern void     cpucom_batt_get_info(void *batt_ch, void *dst_pkt);
+extern uint32_t cpucom_batt_get_active_level(void *self);
+extern uint32_t cpucom_batt_get_active_noload_ad(void *self);
+extern uint32_t k10d_uptime_ms_low(void);
+
+static uint8_t  g_lv_open;
+static uint32_t g_lv_open_ms;
+static uint32_t g_lv_last_ms;
+
+static void *lv_get_cam_ch(void) {
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    return mgr ? *(void **)(uintptr_t)(mgr + 0x28U) : NULL;
+}
+
+int k10d_liveview_is_open(void) {
+    return g_lv_open ? 1 : 0;
+}
+
+void k10d_liveview_touch(void) {
+    if (g_lv_open) {
+        g_lv_last_ms = k10d_uptime_ms_low();
+    }
+}
+
+uint32_t k10d_liveview_open_sec(void) {
+    if (!g_lv_open) return 0U;
+    return (k10d_uptime_ms_low() - g_lv_open_ms) / 1000U;
+}
+
+uint32_t k10d_liveview_idle_sec(void) {
+    if (!g_lv_open) return 0U;
+    return (k10d_uptime_ms_low() - g_lv_last_ms) / 1000U;
+}
+
+int k10d_liveview_open(const char **err_out) {
+    if (err_out) *err_out = NULL;
+    if (g_lv_open) {
+        g_lv_last_ms = k10d_uptime_ms_low();
+        return 1;
+    }
+    if (!k10d_rtos_dispatch_legal()) {
+        if (err_out) *err_out = "RTOS busy";
+        return 0;
+    }
+    uint32_t mgr = cpucom_channel_mgr_get_instance();
+    void *cam_ch = mgr ? *(void **)(uintptr_t)(mgr + 0x28U) : NULL;
+    if (!cam_ch) {
+        if (err_out) *err_out = "CPUCOM unavailable";
+        return 0;
+    }
+    /* Battery safety guard: refuse Mirror-Up if Companion reports critical empty battery
+     * (noload_ad > 0 distinguishes real hardware from uninitialized QEMU defaults). */
+    void *batt_ch = *(void **)(uintptr_t)(mgr + 0x24U);
+    if (batt_ch) {
+        uint8_t pkt[48];
+        memset(pkt, 0, sizeof(pkt));
+        cpucom_batt_info_new(pkt);
+        cpucom_batt_get_info(batt_ch, pkt);
+        uint32_t noload = cpucom_batt_get_active_noload_ad(pkt);
+        uint32_t lvl    = cpucom_batt_get_active_level(pkt);
+        if (noload > 0U && lvl == 0U) {
+            if (err_out) *err_out = "Battery too low for Live View";
+            return 0;
+        }
+    }
+    /* Ensure CCD readout buffer & Task 7 observer are armed before opening shutter */
+    if (!g_shoot.ccd_inited) {
+        (void)k10d_shooting_enter(999U, 9U);
+    }
+    /* Reversible Companion factory actuator sequence (verified on Body #1):
+     * 0x80 enter factory mode -> 0x8a(0,0) energize curtain mags, lift mirror, release Curtain 1 */
+    cpucom_cam_cmd_0x80(cam_ch);
+    int ok = cpucom_cam_cmd_0x8a(cam_ch, 0U, 0U);
+    if (!ok) {
+        (void)cpucom_cam_cmd_0x8c(cam_ch, 0U);
+        (void)cpucom_cam_cmd_0x8a(cam_ch, 1U, 0U);
+        cpucom_cam_cmd_0x81(cam_ch);
+        if (err_out) *err_out = "Mirror-up cmd 0x8a(0) failed";
+        return 0;
+    }
+    g_lv_open    = 1U;
+    g_lv_open_ms = k10d_uptime_ms_low();
+    g_lv_last_ms = g_lv_open_ms;
+    return 1;
+}
+
+int k10d_liveview_close(void) {
+    if (!g_lv_open) return 1;
+    g_lv_open = 0U;
+    void *cam_ch = lv_get_cam_ch();
+    if (!cam_ch || !k10d_rtos_dispatch_legal()) return 0;
+    /* Exact reverse sequence: Curtain 2 close -> mirror down & re-cock -> exit factory mode */
+    (void)cpucom_cam_cmd_0x8c(cam_ch, 0U);
+    (void)cpucom_cam_cmd_0x8a(cam_ch, 1U, 0U);
+    cpucom_cam_cmd_0x81(cam_ch);
+    return 1;
+}
+
+int k10d_liveview_check_watchdog(uint32_t max_open_s, uint32_t max_idle_s) {
+    if (!g_lv_open) return 0;
+    uint32_t now = k10d_uptime_ms_low();
+    uint32_t open_s = (now - g_lv_open_ms) / 1000U;
+    uint32_t idle_s = (now - g_lv_last_ms) / 1000U;
+    if ((max_open_s > 0U && open_s >= max_open_s) ||
+        (max_idle_s > 0U && idle_s >= max_idle_s)) {
+        (void)k10d_liveview_close();
+        return 1;
+    }
+    return 0;
+}
