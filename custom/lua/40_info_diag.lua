@@ -291,8 +291,9 @@ local function draw_info()
   local shot_bx = ui.box(12, 382, 616, 42, T.surface, has_toast and T.ok or (is_msc and T.warn or T.border), 6, (has_toast or is_msc) and 2 or 1)
   local shot_l = ui.label(shot_txt, 24, 392, shot_col, 20)
 
+  local sb = keymap_short('bkt_btn')
   local se = keymap_short('shoot_erase')
-  local ft = 'Fn(U+L:Lens U+R:Film D+L:Crop) | OK:Film | PLAY' .. (se and (' | DEL:' .. se) or '')
+  local ft = 'Fn(U+L:Lens U+R:Film D+L:Crop) | OK:Film' .. (sb and (' | BKT:' .. sb) or '') .. (se and (' | DEL:' .. se) or '')
   chrome.footer(ft)
 
   info_ui = {

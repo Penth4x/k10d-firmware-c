@@ -220,10 +220,6 @@ function on_tick()
     hw_tools.draw_switch_test()
     return
   end
-  if screen == 'liveview' then
-    liveview.on_key(ev)
-    return
-  end
   if screen == 'phase_scope' then
     -- Zero-lag adaptive polling with circuit-breaker: the companion only refreshes SAFOX VIII RAM
     -- (0x3d000) while S1 (half-press) or AF button is held, and disables CPUCOM IRQ (0xd1.b0=0)
@@ -422,6 +418,16 @@ local function run_custom_action(act)
     recipes.open_picker(screen, recipe_idx); on_draw(); return true
   elseif act == 'm42' then
     m42_cfg.row = m42_idx; m42_cfg.ret_scr = screen; screen = 'm42'; built_screen = nil; on_draw(); return true
+  elseif act == 'liveview' then
+    local ret = (screen == 'splash') and 'info' or screen
+    if not liveview.open(ret) then
+      last_shot_msg = liveview.msg or 'Live View unavailable'
+      last_shot_ttl = 30
+      on_draw()
+    end
+    return true
+  elseif act == 'aeb_cfg' then
+    screen = 'aeb_cfg'; on_draw(); return true
   elseif act == 'diag' then
     screen = act; on_draw(); return true
   end
@@ -463,8 +469,9 @@ function on_input(ev)
   --   * When LCD is ON: shutter half-press immediately kills the rear LCD (except in editors/wizards).
   if not cam.lcd_is_on() then
     local prv_digital = ev.prv and (((cam.setting_get and cam.setting_get(0xcc)) or 1) ~= 0)
+    local bkt_active = ev.aeb and (keymap_action('bkt_btn') ~= 'off')
     local ui_btn = ev.info or ev.menu or ev.fn or ev.disp or ev.ok or ev.up or ev.down
-                   or ev.left or ev.right or ev.raw or ev.green or ev.erase or prv_digital
+                   or ev.left or ev.right or ev.raw or ev.green or ev.erase or bkt_active or prv_digital
     if not ui_btn then
       if ev.ael then ae_locked = not ae_locked end
       if not ev.shutter_full then
@@ -477,7 +484,7 @@ function on_input(ev)
         screen = 'info'; on_draw(); return
       end
       -- One-press wake + open for dedicated mode buttons; swallow bump-prone nav keys on dark wake
-      if not (ev.menu or ev.disp or ev.fn or ev.raw or prv_digital) then
+      if not (ev.menu or ev.disp or ev.fn or ev.raw or bkt_active or prv_digital) then
         on_draw()
         return
       end
@@ -532,14 +539,34 @@ function on_input(ev)
     return
   end
   -- Clear transient capture toast as soon as the user navigates to another view
-  if last_shot_msg ~= '' and (ev.menu or ev.fn or ev.disp or ev.erase or ev.prv or ev.raw or ev.green) then
+  if last_shot_msg ~= '' and (ev.menu or ev.fn or ev.disp or ev.erase or ev.prv or ev.raw or ev.green or ev.aeb) then
     last_shot_msg = ''
     last_shot_ttl = 0
+  end
+
+  -- Dedicated Top-Left Rear Exposure Bracket (BKT) Button (byte 4 bit 0x80):
+  -- Default PentH4X 1-press Electronic-Shutter Live View toggle (rebindable via Custom Buttons).
+  if ev.aeb then
+    if screen == 'liveview' or liveview.active then
+      liveview.close(liveview.ret_scr)
+      on_draw()
+      return
+    end
+    if screen ~= 'setup_wiz' and screen ~= 'boot_unlock'
+       and screen ~= 'format_sd' and screen ~= 'reset_cfg'
+       and screen ~= 'delete_photo' and screen ~= 'batch_dev' then
+      pz.ir_ttl = 0
+      if run_custom_action(keymap_action('bkt_btn')) then return end
+    end
+    return
   end
 
   -- Authentic Pentax K10D [▷] Playback button (byte 2 bit 0x20, QEMU D/V):
   -- Toggles between Playback mode (latest photo) and Shooting Info!
   if ev.disp then
+    if screen == 'liveview' or liveview.active then
+      liveview.close('info')
+    end
     pz.ir_ttl = 0
     if screen == 'photo' or screen == 'thumb_grid' or screen == 'shots'
         or screen == 'dcim_dirs' or screen == 'play_palette'
@@ -558,6 +585,7 @@ function on_input(ev)
   -- Authentic Pentax K10D PRV (Optical / Digital Preview lever, byte 2 bit 0x04, QEMU W):
   -- In Playback (where PRV is unused on stock K10D), run the configured Playback PRV shortcut!
   if ev.prv then
+    if screen == 'liveview' or liveview.active then return end
     if screen == 'raw_dev' then
       rdev.prev_dirty = 0; rdev.full_dirty = 0
       rdev.zoom = ((rdev.zoom or 0) > 0) and 0 or 3

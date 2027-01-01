@@ -339,6 +339,9 @@ local keymap_cfg = {
   row = 1,
   msg = '',
   slots = {
+    { key = 'bkt_btn',     lbl = 'Top-Left: BKT',    idx = 1, def = 1,
+      opts = { 'Live View', 'Exposure Bracket', 'Film Recipes', 'M42 Lenses', 'Off' },
+      acts = { 'liveview', 'aeb_cfg', 'lut', 'm42', 'off' } },
     { key = 'shoot_erase', lbl = 'Shooting: ERASE',  idx = 1, def = 1,
       opts = { 'Film Recipes', 'M42 Lenses', 'SR Focal Length', 'SD Lua Scripts', 'HW Diagnostics', 'Off' },
       acts = { 'lut', 'm42', 'sr_focal', 'sd', 'diag', 'off' } },
@@ -368,6 +371,7 @@ local function keymap_action(slot_key)
 end
 
 local KEYMAP_SHORT_NAMES = {
+  liveview = 'LV', aeb_cfg = 'AEB',
   lut = 'LUT', m42 = 'M42', sr_focal = 'SRmm', sd = 'Lua', diag = 'Diag',
   raw_dev = 'Dev', play_filter = 'Filt', compare_2up = '2-Up',
   protect = 'Lock', slideshow = 'Slide', thumb_grid = 'Grid', off = nil,
@@ -400,12 +404,12 @@ local function draw_btn_cfg()
   chrome.header('CUSTOM BUTTONS (UNUSED KEYS)', 'C:\\KEYMAP.TXT', T.custom, T.value)
   chrome.body(T.custom)
   for i, s in ipairs(keymap_cfg.slots) do
-    local y = 78 + (i - 1) * 48
+    local y = 74 + (i - 1) * 41
     local sel = (i == keymap_cfg.row)
-    ui.box(24, y, 592, 42, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-    ui.label(s.lbl, 38, y + 11, sel and T.sel_fg or T.text, 16)
+    ui.box(24, y, 592, 36, sel and T.sel_bg or ((i % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    ui.label(s.lbl, 38, y + 8, sel and T.sel_fg or T.text, 16)
     local val = s.opts[s.idx] or 'Off'
-    ui.label(sel and ('< ' .. val .. ' >') or val, 316, y + 11, sel and T.white or T.value, 16)
+    ui.label(sel and ('< ' .. val .. ' >') or val, 316, y + 8, sel and T.white or T.value, 16)
   end
   ui.box(24, 370, 592, 42, T.card, (keymap_cfg.msg ~= '') and T.ok or T.border, 5, 1)
   ui.label((keymap_cfg.msg ~= '') and keymap_cfg.msg or 'Stock K10D bindings preserved; only mode-unused buttons are remapped.', 38, 383, (keymap_cfg.msg ~= '') and T.ok or T.info, 14)

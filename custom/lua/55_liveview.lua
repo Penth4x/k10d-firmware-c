@@ -173,8 +173,8 @@ function liveview.draw()
   -- Bottom frosted-glass shortcut bar (454..479 sits cleanly over bottom letterbox strip!)
   ui.box(0, 454, 640, 26, T.frost, T.setup, 0, 1)
   local hint = z_on
-    and 'D-Pad:Pan  OK:Fit  INFO:Mode  GRN:Ctr  RAW:Save DNG  MENU:Close'
-    or  'OK:1:1 Zoom  L/R:Exp  U/D:ISO  INFO:Mode  RAW:DNG  MENU:Close'
+    and 'D-Pad:Pan  OK:Fit  INFO:Mode  GRN:Ctr  RAW:DNG  BKT/MENU:Exit'
+    or  'OK:1:1 Zoom  L/R:Exp  U/D:ISO  INFO:Mode  RAW:DNG  BKT:Exit'
   ui.label(hint, 12, 459, T.muted, 14)
   ui.render()
 end
@@ -182,8 +182,8 @@ end
 function liveview.on_key(ev)
   if cam.lv_touch then cam.lv_touch() end
 
-  -- Exit immediately & close shutter on MENU, PLAY, Fn, or Back
-  if ev.menu or ev.play or ev.fn or ev.disp then
+  -- Exit immediately & close shutter on BKT toggle, MENU, PLAY, Fn, or Back
+  if ev.aeb or ev.menu or ev.play or ev.fn or ev.disp then
     local dest = ev.play and 'shots' or (ev.menu and 'menu' or liveview.ret_scr)
     liveview.close(dest)
     if dest == 'shots' then load_shot_log() end

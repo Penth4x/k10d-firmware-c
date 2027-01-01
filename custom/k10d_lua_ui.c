@@ -327,9 +327,9 @@ typedef struct {
 /* Track previous active-low button bytes + resilience/watchdog state in custom SDRAM .bss */
 static uint8_t   g_prev_btn[9];
 static uint8_t   g_btn_inited;
-static uint8_t   g_btn_cooldown[17];
+static uint8_t   g_btn_cooldown[18];
 static uint8_t   g_lever_cooldown;
-static uint16_t  g_btn_held_ticks[17];
+static uint16_t  g_btn_held_ticks[18];
 static uint32_t  g_stuck_mask;
 static uint32_t  g_input_glitches;
 static uint32_t  g_wd_timeouts;
@@ -441,9 +441,10 @@ static int k10d_input_pending_nonblock(void) {
     uint8_t p0 = (uint8_t)((g_prev_btn[0] & (uint8_t)~pkt.data[0]) & 0x03U);
     uint8_t p2 = (uint8_t)((g_prev_btn[2] & (uint8_t)~pkt.data[2]) & 0x37U);
     uint8_t p3 = (uint8_t)((g_prev_btn[3] & (uint8_t)~pkt.data[3]) & 0x9fU);
+    uint8_t p4 = (uint8_t)((g_prev_btn[4] & (uint8_t)~pkt.data[4]) & 0x80U);
     uint8_t p5 = (uint8_t)((g_prev_btn[5] & (uint8_t)~pkt.data[5]) & 0x4dU);
     if (((p3 & 0x0cU) == 0x0cU) || ((p3 & 0x03U) == 0x03U)) return 0;
-    if (p0 || p2 || p3 || p5) return 1;
+    if (p0 || p2 || p3 || p4 || p5) return 1;
     if ((g_prev_btn[0] & 0x04U) == 0U && (pkt.data[0] & 0x04U) != 0U) return 1;
 
     int32_t cf = (int32_t)(int8_t)pkt.data[7];
@@ -4422,7 +4423,7 @@ static int l_cam_poll_input(lua_State *L) {
     }
 
     /* Decrement per-button & lever/mode-dial bounce lockout timers (5ms per poll tick) */
-    for (int i = 0; i < 17; i++) {
+    for (int i = 0; i < 18; i++) {
         if (g_btn_cooldown[i] > 0U) g_btn_cooldown[i]--;
     }
     if (g_lever_cooldown > 0U) g_lever_cooldown--;
@@ -4431,13 +4432,15 @@ static int l_cam_poll_input(lua_State *L) {
     uint8_t press0 = (uint8_t)(g_prev_btn[0] & (uint8_t)~pkt.data[0]);
     uint8_t press2 = (uint8_t)(g_prev_btn[2] & (uint8_t)~pkt.data[2]);
     uint8_t press3 = (uint8_t)(g_prev_btn[3] & (uint8_t)~pkt.data[3]);
+    uint8_t press4 = (uint8_t)(g_prev_btn[4] & (uint8_t)~pkt.data[4]);
     uint8_t press5 = (uint8_t)(g_prev_btn[5] & (uint8_t)~pkt.data[5]);
 
     /* Reject physically impossible chords (D-pad UP+DOWN or LEFT+RIGHT simultaneously)
      * or corrupted multi-button burst (>= 4 simultaneous new button presses in 5 ms).
      * Do NOT overwrite g_prev_btn so the next valid packet recovers seamlessly. */
     uint32_t new_cnt = count_bits8(press0 & 0x03U) + count_bits8(press2 & 0x37U) +
-                       count_bits8(press3 & 0x9FU) + count_bits8(press5 & 0x4DU);
+                       count_bits8(press3 & 0x9FU) + count_bits8(press4 & 0x80U) +
+                       count_bits8(press5 & 0x4DU);
     if (((press3 & 0x0CU) == 0x0CU) || ((press3 & 0x03U) == 0x03U) || (new_cnt >= 4U)) {
         g_input_glitches++;
         lua_pushnil(L);
@@ -4449,16 +4452,17 @@ static int l_cam_poll_input(lua_State *L) {
     static uint32_t g_erase_down_ms;
     static uint8_t  g_erase_pressed;
     static uint8_t  g_erase_hold_sent;
-    static const struct { uint8_t byte_i; uint8_t mask; const char *name; } k_btn_map[17] = {
+    static const struct { uint8_t byte_i; uint8_t mask; const char *name; } k_btn_map[18] = {
         { 3, 0x08, "up" },     { 3, 0x04, "down" },   { 3, 0x02, "left" },
         { 3, 0x01, "right" },  { 3, 0x10, "ok" },     { 3, 0x80, "menu" },
         { 2, 0x10, "info" },   { 2, 0x20, "disp" },   { 2, 0x01, "ael" },
         { 2, 0x02, "green" },  { 2, 0x04, "prv" },    { 5, 0x08, "fn" },
         { 5, 0x01, "raw" },    { 5, 0x04, "sr" },     { 5, 0x40, "erase" },
         { 0, 0x01, "shutter_half" }, { 0, 0x02, "shutter_full" },
+        { 4, 0x80, "aeb" },
     };
     uint32_t fired_mask = 0U;
-    for (int i = 0; i < 17; i++) {
+    for (int i = 0; i < 18; i++) {
         uint8_t bi = k_btn_map[i].byte_i;
         uint8_t mk = k_btn_map[i].mask;
         if ((pkt.data[bi] & mk) == 0U) {
@@ -4525,7 +4529,7 @@ static int l_cam_poll_input(lua_State *L) {
     }
 
     lua_newtable(L);
-    for (int i = 0; i < 17; i++) {
+    for (int i = 0; i < 18; i++) {
         if (fired_mask & (1U << i)) {
             lua_pushboolean(L, 1);
             lua_setfield(L, -2, k_btn_map[i].name);
