@@ -581,6 +581,67 @@ int k10d_tiff_find_preview_jpeg(const uint8_t *tiff, uint32_t tlen,
     return 0;
 }
 
+int k10d_tiff_scan_ifd_buf(const uint8_t *buf, uint32_t buf_len, uint32_t buf_file_off,
+                           uint32_t ifd_file_off, int le, k10d_tiff_ifd_scan_t *out) {
+    if (!buf || !out || ifd_file_off < buf_file_off) return 0;
+    uint32_t rel = ifd_file_off - buf_file_off;
+    if (rel + 2U > buf_len) return 0;
+    memset(out, 0, sizeof(*out));
+    uint16_t cnt = rd_u16_e(buf + rel, le);
+    uint16_t scan_cnt = (cnt > 96U) ? 96U : cnt;
+    uint32_t pos = rel + 2U;
+    uint32_t joff = 0U, jlen = 0U;
+    uint32_t soff = 0U, slen = 0U, snum = 0U;
+    uint32_t img_w = 0U, img_h = 0U, comp = 0U, photo = 0U;
+    for (uint16_t i = 0; i < scan_cnt; i++, pos += 12U) {
+        if (pos + 12U > buf_len) break;
+        uint16_t tag = rd_u16_e(buf + pos, le);
+        uint16_t typ = rd_u16_e(buf + pos + 2U, le);
+        uint32_t num = rd_u32_e(buf + pos + 4U, le);
+        uint32_t val = (typ == 3U && num == 1U) ? (uint32_t)rd_u16_e(buf + pos + 8U, le)
+                                                : rd_u32_e(buf + pos + 8U, le);
+        if (tag == 0x0100U) img_w = val;
+        else if (tag == 0x0101U) img_h = val;
+        else if (tag == 0x0103U) comp = val;
+        else if (tag == 0x0106U) photo = val;
+        else if (tag == 0x0111U) { soff = val; snum = num; }
+        else if (tag == 0x0117U) slen = val;
+        else if (tag == 0x0201U) joff = val;
+        else if (tag == 0x0202U) jlen = val;
+        else if (tag == 0x014aU) {
+            if (num == 1U) {
+                if (out->n_sub < 4) out->sub_ifds[out->n_sub++] = val;
+            } else if (num >= 2U && val >= buf_file_off && (val - buf_file_off) + 4U <= buf_len) {
+                uint32_t srel = val - buf_file_off;
+                for (uint32_t k = 0; k < num && k < 4U && out->n_sub < 4; k++) {
+                    if (srel + k * 4U + 4U <= buf_len)
+                        out->sub_ifds[out->n_sub++] = rd_u32_e(buf + srel + k * 4U, le);
+                }
+            }
+        }
+    }
+    uint32_t noff_pos = rel + 2U + (uint32_t)cnt * 12U;
+    if (noff_pos + 4U <= buf_len) out->next_ifd = rd_u32_e(buf + noff_pos, le);
+
+    if (joff >= 8U && jlen >= 128U && jlen <= (4U * 1024U * 1024U)) {
+        out->jpg_off = joff;
+        out->jpg_len = jlen;
+    } else if ((comp == 6U || comp == 7U) && photo != 32803U && snum == 1U &&
+               soff >= 8U && slen >= 128U && slen <= (4U * 1024U * 1024U)) {
+        out->jpg_off = soff;
+        out->jpg_len = slen;
+    }
+    if (comp == 1U && snum == 1U && soff >= 8U &&
+        img_w >= 64U && img_w <= 320U && img_h >= 48U && img_h <= 240U &&
+        slen == img_w * img_h * 3U) {
+        out->rgb_off = soff;
+        out->rgb_len = slen;
+        out->rgb_w = (uint16_t)img_w;
+        out->rgb_h = (uint16_t)img_h;
+    }
+    return 1;
+}
+
 static void parse_pentax_makernote_raw(const uint8_t *tiff, uint32_t tlen,
                                        uint32_t mo, int parent_le, k10d_raw_info_t *out) {
     if (!tiff || !out || mo < 8U || mo + 12U > tlen) return;
@@ -1206,7 +1267,12 @@ static void downsample_420_to_640x480(const uint8_t *src_y, const uint8_t *src_c
         if (sy >= src_h) sy = src_h - 1U;
         const uint8_t *srow = src_y + (size_t)sy * ystr;
         uint8_t *drow = dst_y + (size_t)y * 640U;
-        for (int x = 0; x < 640; x++) drow[x] = srow[sx_y[x]];
+        for (int x = 0; x < 640; x += 4) {
+            drow[x]     = srow[sx_y[x]];
+            drow[x + 1] = srow[sx_y[x + 1]];
+            drow[x + 2] = srow[sx_y[x + 2]];
+            drow[x + 3] = srow[sx_y[x + 3]];
+        }
     }
 
     uint32_t step_cy = (ch << 16) / 240U;
@@ -1221,7 +1287,74 @@ static void downsample_420_to_640x480(const uint8_t *src_y, const uint8_t *src_c
         const uint8_t *scr = src_cr + (size_t)sy * cstr;
         uint8_t *dcb = dst_cb + (size_t)y * 320U;
         uint8_t *dcr = dst_cr + (size_t)y * 320U;
-        for (int x = 0; x < 320; x++) {
+        for (int x = 0; x < 320; x += 4) {
+            uint16_t s0 = sx_c[x], s1 = sx_c[x + 1], s2 = sx_c[x + 2], s3 = sx_c[x + 3];
+            dcb[x]     = scb[s0]; dcr[x]     = scr[s0];
+            dcb[x + 1] = scb[s1]; dcr[x + 1] = scr[s1];
+            dcb[x + 2] = scb[s2]; dcr[x + 2] = scr[s2];
+            dcb[x + 3] = scb[s3]; dcr[x + 3] = scr[s3];
+        }
+    }
+}
+
+/* Direct 1-pass downsample from decoded planar YCbCr 4:2:0 (src_w x src_h) straight into
+ * a thumbnail rectangle (dx, dy, dw, dh) on dst_fb (640x480 YCbCr 4:2:0) — ~10x less work
+ * than downsampling 3872x2592 -> 640x480 -> 274x118! */
+static void downsample_420_to_rect(const uint8_t *src_y, const uint8_t *src_cb, const uint8_t *src_cr,
+                                   uint32_t src_w, uint32_t src_h, uint32_t ystr, uint32_t cstr,
+                                   uint32_t dst_fb, int dx, int dy, int dw, int dh) {
+    dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
+    if (dx < 0) dx = 0;
+    if (dy < 0) dy = 0;
+    if (dw < 4 || dh < 4 || src_w < 2U || src_h < 2U) return;
+    if (dx + dw > 640) dw = (640 - dx) & ~1;
+    if (dy + dh > 480) dh = (480 - dy) & ~1;
+
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)dst_fb;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    uint16_t sx_y[640];
+    uint16_t sx_c[320];
+    uint32_t step_x = (src_w << 16) / (uint32_t)dw;
+    uint32_t acc = 0U;
+    for (int x = 0; x < dw; x++, acc += step_x) {
+        uint32_t xi = acc >> 16;
+        sx_y[x] = (uint16_t)((xi < src_w) ? xi : (src_w - 1U));
+    }
+    uint32_t cw = (src_w + 1U) >> 1;
+    uint32_t ch = (src_h + 1U) >> 1;
+    int dcw = dw >> 1, dch = dh >> 1, dcx = dx >> 1, dcy = dy >> 1;
+    uint32_t step_cx = (cw << 16) / (uint32_t)dcw;
+    acc = 0U;
+    for (int x = 0; x < dcw; x++, acc += step_cx) {
+        uint32_t xi = acc >> 16;
+        sx_c[x] = (uint16_t)((xi < cw) ? xi : (cw - 1U));
+    }
+
+    uint32_t step_y = (src_h << 16) / (uint32_t)dh;
+    acc = 0U;
+    for (int y = 0; y < dh; y++, acc += step_y) {
+        if ((y & 63) == 63 && k10d_rtos_dispatch_legal()) {
+            check_kernel_call_success_10459fea(1U);
+        }
+        uint32_t sy = acc >> 16;
+        if (sy >= src_h) sy = src_h - 1U;
+        const uint8_t *srow = src_y + (size_t)sy * ystr;
+        uint8_t *drow = dst_y + (size_t)(dy + y) * 640U + dx;
+        for (int x = 0; x < dw; x++) drow[x] = srow[sx_y[x]];
+    }
+
+    uint32_t step_cy = (ch << 16) / (uint32_t)dch;
+    acc = 0U;
+    for (int y = 0; y < dch; y++, acc += step_cy) {
+        uint32_t sy = acc >> 16;
+        if (sy >= ch) sy = ch - 1U;
+        const uint8_t *scb = src_cb + (size_t)sy * cstr;
+        const uint8_t *scr = src_cr + (size_t)sy * cstr;
+        uint8_t *dcb = dst_cb + (size_t)(dcy + y) * 320U + dcx;
+        uint8_t *dcr = dst_cr + (size_t)(dcy + y) * 320U + dcx;
+        for (int x = 0; x < dcw; x++) {
             uint16_t sx = sx_c[x];
             dcb[x] = scb[sx];
             dcr[x] = scr[sx];
@@ -1229,8 +1362,13 @@ static void downsample_420_to_640x480(const uint8_t *src_y, const uint8_t *src_c
     }
 }
 
-static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
-                                      uint32_t dst_fb, k10d_exif_info_t *info_out) {
+/* Hardware-decode JPEG via Milbeaut M-4 0x40030000 to raw decoded planes (or directly into
+ * dst_fb_if_640 when 640x480). Caller can downsample straight to 640x480 or any thumb rect! */
+static int prime_hw_jpeg_decode_raw(const uint8_t *jpg, uint32_t jpg_len,
+                                    uint32_t dst_fb_if_640, k10d_exif_info_t *info_out,
+                                    uint32_t *out_y, uint32_t *out_cb, uint32_t *out_cr,
+                                    uint16_t *out_w, uint16_t *out_h,
+                                    uint16_t *out_ystr, uint16_t *out_cstr, int *out_direct640) {
     if (!k10d_prime_ensure_buffers()) return 0;
     if (!jpg || jpg_len < 4U || jpg_len > K10D_PLAY_MAX_BYTES) return 0;
     if (jpg[0] != 0xffU || jpg[1] != 0xd8U) return 0;
@@ -1242,20 +1380,19 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
 
     k10d_exif_info_t info;
     k10d_exif_parse(sdram_jpg, jpg_len, &info);
-    /* Reject non-baseline (Progressive SOF2 / Lossless SOF3) or oversized (>4096x2700)
-     * JPEGs before programming Milbeaut M-4 0x40030000. */
     if (info.sof_marker != 0U && info.sof_marker != 0xc0U && info.sof_marker != 0xc1U) {
         if (info_out) *info_out = info;
         return 0;
     }
     uint16_t dec_w = info.width;
     uint16_t dec_h = info.height;
-    /* Slice #78: Full-res anamorphic desqueezed JPEGs (>4096px wide, e.g. 7744x2592) embed a
-     * standard 640px EXIF IFD1 preview JPEG — decode that for instant LCD playback while keeping full EXIF! */
     if (dec_w > 4096U && info.thumb_off > 0U && info.thumb_len > 64U &&
         info.thumb_off + info.thumb_len <= jpg_len) {
         k10d_exif_info_t full_info = info;
-        int ok_th = prime_hw_jpeg_decode_to_fb(sdram_jpg + info.thumb_off, info.thumb_len, dst_fb, NULL);
+        int ok_th = prime_hw_jpeg_decode_raw(sdram_jpg + info.thumb_off, info.thumb_len,
+                                             dst_fb_if_640, NULL,
+                                             out_y, out_cb, out_cr, out_w, out_h,
+                                             out_ystr, out_cstr, out_direct640);
         if (info_out) *info_out = full_info;
         return ok_th;
     }
@@ -1264,21 +1401,17 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
         return 0;
     }
 
-    /* Real Milbeaut M-4 0x40030000 is a 1:1 hardware decoder at the JPEG's exact SOF w x h!
-     * If SOF is already 640x480, decode straight into dst_fb; otherwise decode 1:1 into
-     * K10D_CAP_Y/CB/CR (10 MB Y + 5 MB Cb + 5 MB Cr — leaves K10D_CAP_RAW_BUF untouched!)
-     * and downsample cleanly to 640x480 dst_fb. */
     uint16_t ystr = (uint16_t)((dec_w + 15U) & ~15U);
     uint16_t cstr = (uint16_t)((((dec_w + 1U) >> 1) + 15U) & ~15U);
     if ((uint32_t)ystr * (uint32_t)dec_h > (10U * 1024U * 1024U)) {
         if (info_out) *info_out = info;
         return 0;
     }
-    int direct_640 = (dec_w == 640U && dec_h == 480U);
-    if (!direct_640) g_cap_ycbcr_valid = 0U; /* 1:1 HW decode reuses K10D_CAP_Y/CB/CR */
-    uint32_t dec_y  = direct_640 ? dst_fb : K10D_CAP_Y_BUF;
-    uint32_t dec_cb = direct_640 ? (dst_fb + K10D_FB_CB_OFF) : K10D_CAP_CB_BUF;
-    uint32_t dec_cr = direct_640 ? (dst_fb + K10D_FB_CR_OFF) : K10D_CAP_CR_BUF;
+    int direct_640 = (dst_fb_if_640 != 0U && dec_w == 640U && dec_h == 480U);
+    if (!direct_640) g_cap_ycbcr_valid = 0U;
+    uint32_t dec_y  = direct_640 ? dst_fb_if_640 : K10D_CAP_Y_BUF;
+    uint32_t dec_cb = direct_640 ? (dst_fb_if_640 + K10D_FB_CB_OFF) : K10D_CAP_CB_BUF;
+    uint32_t dec_cr = direct_640 ? (dst_fb_if_640 + K10D_FB_CR_OFF) : K10D_CAP_CR_BUF;
     if (direct_640) { ystr = 640U; cstr = 320U; }
 
     uint16_t lim_blocks = (uint16_t)(((jpg_len + 511U) >> 9) + 1U);
@@ -1288,12 +1421,6 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr8(K10D_ICR_JPEG, 0x1fU);
 
     uint8_t sub = info.subsampling & 0x07U;
-    /* Exact Stock Milbeaut M-4 1:1 JPEG decode sequence (sensor_sync_ctx.c:103-197
-     * init_object_and_dispatch_mode + configure_and_start_sensor_readout):
-     *   DMA off -> format (4:2:2->4:2:0 0x00c1 or 4:2:0->4:2:0 0x0101) -> ff4=0x4000 ->
-     *   exact SOF 1:1 dims/strides -> IF reset/ready/decode -> en402=0x8000 ->
-     *   core reset (0x80) -> core clear (0x04) -> core enable (0x88|sub) -> out420 (0x02) ->
-     *   core IRQ en (0xe0) -> DMA on -> start (0x01). */
     mmio_wr16(0x40030f00U, 0x0001U);
     mmio_wr16(0x40030f20U, 0x0001U);
     mmio_wr16(0x40030f00U, (sub == 1U) ? 0x00c1U : 0x0101U);
@@ -1324,7 +1451,6 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr16(0x40030f20U, (mmio_rd16(0x40030f20U) & 0x000fU) | 0x4000U);
     mmio_wr8(0x40030001U, 0x01U);
 
-    /* Wait for completion (0x4003000f bits 0x40/0x80 OR 0x40030402 bit 7 0x0080) or HW error */
     uint8_t st = wait_u8_mask_val(0x4003000fU, (uint8_t)(0x40U | 0x80U | 0x20U | 0x04U), 1500U);
     k10d_sdram_dma_barrier();
     uint16_t st402 = mmio_rd16(0x40030402U);
@@ -1339,13 +1465,33 @@ static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
     mmio_wr8(K10D_ICR_JPEG, saved_icr);
     if (!ok) return 0;
 
-    if (!direct_640) {
-        downsample_420_to_640x480((const uint8_t *)(uintptr_t)dec_y,
-                                  (const uint8_t *)(uintptr_t)dec_cb,
-                                  (const uint8_t *)(uintptr_t)dec_cr,
-                                  dec_w, dec_h, ystr, cstr, dst_fb);
-    }
+    if (out_y) *out_y = dec_y;
+    if (out_cb) *out_cb = dec_cb;
+    if (out_cr) *out_cr = dec_cr;
+    if (out_w) *out_w = dec_w;
+    if (out_h) *out_h = dec_h;
+    if (out_ystr) *out_ystr = ystr;
+    if (out_cstr) *out_cstr = cstr;
+    if (out_direct640) *out_direct640 = direct_640;
     if (info_out) *info_out = info;
+    return 1;
+}
+
+static int prime_hw_jpeg_decode_to_fb(const uint8_t *jpg, uint32_t jpg_len,
+                                      uint32_t dst_fb, k10d_exif_info_t *info_out) {
+    uint32_t dy = 0U, dcb = 0U, dcr = 0U;
+    uint16_t dw = 0U, dh = 0U, ystr = 0U, cstr = 0U;
+    int direct_640 = 0;
+    if (!prime_hw_jpeg_decode_raw(jpg, jpg_len, dst_fb, info_out,
+                                  &dy, &dcb, &dcr, &dw, &dh, &ystr, &cstr, &direct_640)) {
+        return 0;
+    }
+    if (!direct_640) {
+        downsample_420_to_640x480((const uint8_t *)(uintptr_t)dy,
+                                  (const uint8_t *)(uintptr_t)dcb,
+                                  (const uint8_t *)(uintptr_t)dcr,
+                                  dw, dh, ystr, cstr, dst_fb);
+    }
     return 1;
 }
 
@@ -1632,18 +1778,26 @@ int k10d_prime_blit_cap_ycbcr_to_layer_a(void) {
     return 1;
 }
 
-/* Hardware-decode a JPEG into K10D_PLAY_ORIG_BUF and fast-downsample into (dx,dy,dw,dh) on Layer A. */
+/* Hardware-decode a JPEG and directly 1-pass downsample into (dx,dy,dw,dh) on Layer A. */
 int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
                                     int dx, int dy, int dw, int dh) {
     if (!k10d_prime_ensure_buffers()) return 0;
-    k10d_exif_info_t info;
-    if (!prime_hw_jpeg_decode_to_fb(jpg, jpg_len, K10D_PLAY_ORIG_BUF, &info)) return 0;
     dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
     if (dx < 0) dx = 0;
     if (dy < 0) dy = 0;
     if (dw < 4 || dh < 4) return 0;
     if (dx + dw > 640) dw = (640 - dx) & ~1;
     if (dy + dh > 480) dh = (480 - dy) & ~1;
+
+    k10d_exif_info_t info;
+    uint32_t src_y = 0U, src_cb = 0U, src_cr = 0U;
+    uint16_t dec_w = 0U, dec_h = 0U, ystr = 0U, cstr = 0U;
+    int direct_640 = 0;
+    if (!prime_hw_jpeg_decode_raw(jpg, jpg_len, 0U, &info,
+                                  &src_y, &src_cb, &src_cr, &dec_w, &dec_h,
+                                  &ystr, &cstr, &direct_640)) {
+        return 0;
+    }
 
     /* Preserve wide cinema aspect ratio inside thumbnail tiles for desqueezed shots */
     if (info.width > 0U && info.height > 0U &&
@@ -1654,8 +1808,223 @@ int k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
             dh = th;
         }
     }
-    layer_a_blit_from_orig_rect(dx, dy, dw, dh);
+    downsample_420_to_rect((const uint8_t *)(uintptr_t)src_y,
+                           (const uint8_t *)(uintptr_t)src_cb,
+                           (const uint8_t *)(uintptr_t)src_cr,
+                           dec_w, dec_h, ystr, cstr, K10D_LAYER_A_BASE,
+                           dx, dy, dw, dh);
     return 1;
+}
+
+/* Fast fixed-point BT.601 RGB24 -> YCbCr 4:2:0 direct thumbnail blitter for Stock K10D DNG
+ * IFD0 160x120 uncompressed thumbnails (~3 ms on FR30 silicon, zero 16 MB RAW read!). */
+int k10d_layer_a_draw_rgb24_thumb(const uint8_t *rgb, int sw, int sh,
+                                  int dx, int dy, int dw, int dh) {
+    if (!rgb || sw < 16 || sh < 16 || sw > 640 || sh > 480) return 0;
+    dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
+    if (dx < 0) dx = 0;
+    if (dy < 0) dy = 0;
+    if (dw < 4 || dh < 4) return 0;
+    if (dx + dw > 640) dw = (640 - dx) & ~1;
+    if (dy + dh > 480) dh = (480 - dy) & ~1;
+
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+
+    uint16_t sx_map[640];
+    uint32_t step_x = ((uint32_t)sw << 16) / (uint32_t)dw;
+    uint32_t acc = 0U;
+    for (int x = 0; x < dw; x++, acc += step_x) {
+        uint32_t xi = acc >> 16;
+        if (xi >= (uint32_t)sw) xi = (uint32_t)(sw - 1);
+        sx_map[x] = (uint16_t)(xi * 3U);
+    }
+
+    uint32_t step_y = ((uint32_t)sh << 16) / (uint32_t)dh;
+    uint32_t row_stride = (uint32_t)sw * 3U;
+    acc = 0U;
+    for (int y = 0; y < dh; y++, acc += step_y) {
+        uint32_t sy = acc >> 16;
+        if (sy >= (uint32_t)sh) sy = (uint32_t)(sh - 1);
+        const uint8_t *srow = rgb + (size_t)sy * row_stride;
+        uint8_t *drow = dst_y + (size_t)(dy + y) * 640U + dx;
+        if ((y & 1) == 0) {
+            uint8_t *dcb = dst_cb + (size_t)((dy + y) >> 1) * 320U + (dx >> 1);
+            uint8_t *dcr = dst_cr + (size_t)((dy + y) >> 1) * 320U + (dx >> 1);
+            for (int x = 0; x < dw; x += 2) {
+                const uint8_t *p0 = srow + sx_map[x];
+                const uint8_t *p1 = srow + sx_map[x + 1];
+                int32_t r0 = p0[0], g0 = p0[1], b0 = p0[2];
+                int32_t r1 = p1[0], g1 = p1[1], b1 = p1[2];
+                drow[x]     = (uint8_t)((77 * r0 + 150 * g0 + 29 * b0) >> 8);
+                drow[x + 1] = (uint8_t)((77 * r1 + 150 * g1 + 29 * b1) >> 8);
+                int32_t cb = ((-43 * r0 - 85 * g0 + 128 * b0) >> 8) + 128;
+                int32_t cr = ((128 * r0 - 107 * g0 - 21 * b0) >> 8) + 128;
+                dcb[x >> 1] = (uint8_t)(cb < 0 ? 0 : (cb > 255 ? 255 : cb));
+                dcr[x >> 1] = (uint8_t)(cr < 0 ? 0 : (cr > 255 ? 255 : cr));
+            }
+        } else {
+            for (int x = 0; x < dw; x++) {
+                const uint8_t *p = srow + sx_map[x];
+                drow[x] = (uint8_t)((77 * (int32_t)p[0] + 150 * (int32_t)p[1] + 29 * (int32_t)p[2]) >> 8);
+            }
+        }
+    }
+    return 1;
+}
+
+/* ---- 64-Slot (~3.1 MB Pool-1 SDRAM) LRU Gallery Thumbnail Cache ----
+ * Caches up to 64 decoded YCbCr 4:2:0 tiles (16 full 4-up gallery pages!) keyed by
+ * (FNV-1a 64-bit path hash, file_size, dw, dh). Zero writable .data in NOR ROM! */
+#define K10D_TCACHE_SLOTS      64
+#define K10D_TCACHE_SLOT_BYTES 50176U /* fits 274x118 (48,498 B) .. 280x118 (49,560 B) */
+
+typedef struct {
+    uint64_t hash;
+    uint32_t file_size;
+    uint32_t lru;
+    uint16_t dw;
+    uint16_t dh;
+    uint8_t  valid;
+    uint8_t  pad[3];
+} k10d_tcache_meta_t;
+
+static uint32_t           g_tcache_base;       /* .bss: Pool-1 SDRAM base (3.06 MB) */
+static uint8_t            g_tcache_failed;     /* .bss: 1 if Pool-1 alloc failed */
+static uint32_t           g_tcache_tick;       /* .bss: monotonic LRU counter */
+static k10d_tcache_meta_t g_tcache_meta[K10D_TCACHE_SLOTS]; /* .bss: 1.5 KB */
+
+static uint64_t tcache_hash_path(const char *s) {
+    uint64_t h = 0xcbf29ce484222325ULL;
+    if (!s) return 0ULL;
+    while (*s) {
+        uint8_t c = (uint8_t)*s++;
+        if (c >= 'a' && c <= 'z') c = (uint8_t)(c - 32U);
+        h ^= (uint64_t)c;
+        h *= 0x100000001b3ULL;
+    }
+    return h;
+}
+
+static int tcache_ensure(void) {
+    if (g_tcache_base != 0U) return 1;
+    if (g_tcache_failed) return 0;
+    void *hp = get_system_heap();
+    if (!hp) { g_tcache_failed = 1U; return 0; }
+    uint32_t want = (uint32_t)K10D_TCACHE_SLOTS * K10D_TCACHE_SLOT_BYTES + 256U;
+    uint32_t blk = mempool_get_block(hp, (void *)(uintptr_t)want, 0);
+    if (blk < 0x80100000U || blk > 0x8f000000U) { g_tcache_failed = 1U; return 0; }
+    g_tcache_base = (blk + 255U) & ~255U;
+    return 1;
+}
+
+int k10d_thumb_cache_blit(const char *path, uint32_t file_size, int dx, int dy, int dw, int dh) {
+    if (!path || g_tcache_base == 0U) return 0;
+    dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
+    if (dx < 0 || dy < 0 || dw < 4 || dh < 4 || dx + dw > 640 || dy + dh > 480) return 0;
+    uint32_t need = (uint32_t)dw * (uint32_t)dh + 2U * (uint32_t)(dw >> 1) * (uint32_t)(dh >> 1);
+    if (need > K10D_TCACHE_SLOT_BYTES) return 0;
+
+    uint64_t h = tcache_hash_path(path);
+    int hit = -1;
+    for (int i = 0; i < K10D_TCACHE_SLOTS; i++) {
+        if (g_tcache_meta[i].valid &&
+            g_tcache_meta[i].hash == h &&
+            g_tcache_meta[i].dw == (uint16_t)dw &&
+            g_tcache_meta[i].dh == (uint16_t)dh &&
+            (file_size == 0U || g_tcache_meta[i].file_size == file_size)) {
+            hit = i;
+            break;
+        }
+    }
+    if (hit < 0) return 0;
+    g_tcache_meta[hit].lru = ++g_tcache_tick;
+
+    const uint8_t *src = (const uint8_t *)(uintptr_t)(g_tcache_base + (uint32_t)hit * K10D_TCACHE_SLOT_BYTES);
+    uint8_t *dst_y  = (uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    uint8_t *dst_cb = dst_y + K10D_FB_CB_OFF;
+    uint8_t *dst_cr = dst_y + K10D_FB_CR_OFF;
+    for (int y = 0; y < dh; y++) {
+        memcpy(dst_y + (size_t)(dy + y) * 640U + dx, src, (size_t)dw);
+        src += dw;
+    }
+    int cw = dw >> 1, ch = dh >> 1, cx = dx >> 1, cy = dy >> 1;
+    for (int y = 0; y < ch; y++) {
+        memcpy(dst_cb + (size_t)(cy + y) * 320U + cx, src, (size_t)cw);
+        src += cw;
+    }
+    for (int y = 0; y < ch; y++) {
+        memcpy(dst_cr + (size_t)(cy + y) * 320U + cx, src, (size_t)cw);
+        src += cw;
+    }
+    return 1;
+}
+
+void k10d_thumb_cache_store(const char *path, uint32_t file_size, int dx, int dy, int dw, int dh) {
+    if (!path || !tcache_ensure()) return;
+    dx &= ~1; dy &= ~1; dw &= ~1; dh &= ~1;
+    if (dx < 0 || dy < 0 || dw < 4 || dh < 4 || dx + dw > 640 || dy + dh > 480) return;
+    uint32_t need = (uint32_t)dw * (uint32_t)dh + 2U * (uint32_t)(dw >> 1) * (uint32_t)(dh >> 1);
+    if (need > K10D_TCACHE_SLOT_BYTES) return;
+
+    uint64_t h = tcache_hash_path(path);
+    int slot = -1;
+    uint32_t best_lru = 0xffffffffU;
+    for (int i = 0; i < K10D_TCACHE_SLOTS; i++) {
+        if (g_tcache_meta[i].valid && g_tcache_meta[i].hash == h &&
+            g_tcache_meta[i].dw == (uint16_t)dw && g_tcache_meta[i].dh == (uint16_t)dh) {
+            slot = i;
+            break;
+        }
+        if (!g_tcache_meta[i].valid) {
+            slot = i;
+            best_lru = 0U;
+            break;
+        }
+        if (g_tcache_meta[i].lru < best_lru) {
+            best_lru = g_tcache_meta[i].lru;
+            slot = i;
+        }
+    }
+    if (slot < 0) slot = 0;
+
+    uint8_t *dst = (uint8_t *)(uintptr_t)(g_tcache_base + (uint32_t)slot * K10D_TCACHE_SLOT_BYTES);
+    const uint8_t *src_y  = (const uint8_t *)(uintptr_t)K10D_LAYER_A_BASE;
+    const uint8_t *src_cb = src_y + K10D_FB_CB_OFF;
+    const uint8_t *src_cr = src_y + K10D_FB_CR_OFF;
+    for (int y = 0; y < dh; y++) {
+        memcpy(dst, src_y + (size_t)(dy + y) * 640U + dx, (size_t)dw);
+        dst += dw;
+    }
+    int cw = dw >> 1, ch = dh >> 1, cx = dx >> 1, cy = dy >> 1;
+    for (int y = 0; y < ch; y++) {
+        memcpy(dst, src_cb + (size_t)(cy + y) * 320U + cx, (size_t)cw);
+        dst += cw;
+    }
+    for (int y = 0; y < ch; y++) {
+        memcpy(dst, src_cr + (size_t)(cy + y) * 320U + cx, (size_t)cw);
+        dst += cw;
+    }
+    g_tcache_meta[slot].hash = h;
+    g_tcache_meta[slot].file_size = file_size;
+    g_tcache_meta[slot].dw = (uint16_t)dw;
+    g_tcache_meta[slot].dh = (uint16_t)dh;
+    g_tcache_meta[slot].lru = ++g_tcache_tick;
+    g_tcache_meta[slot].valid = 1U;
+}
+
+void k10d_thumb_cache_invalidate(const char *path) {
+    if (!path) {
+        memset(g_tcache_meta, 0, sizeof(g_tcache_meta));
+        return;
+    }
+    uint64_t h = tcache_hash_path(path);
+    for (int i = 0; i < K10D_TCACHE_SLOTS; i++) {
+        if (g_tcache_meta[i].valid && g_tcache_meta[i].hash == h) {
+            g_tcache_meta[i].valid = 0U;
+        }
+    }
 }
 
 /* Slice #37: Save/restore Layer A around on-demand 12-bit RAW Filmic thumbnail rendering

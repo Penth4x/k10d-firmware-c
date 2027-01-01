@@ -1170,6 +1170,7 @@ static int l_cam_delete_file(lua_State *L) {
     char pbuf[64];
     snprintf(pbuf, sizeof(pbuf), "%s", path);
     uint32_t ok = sdfs_locked_remove(sd_fs, pbuf);
+    if (ok != 0U) k10d_thumb_cache_invalidate(path);
     lua_pushboolean(L, ok != 0U);
     lua_pushstring(L, ok != 0U ? "" : "Remove failed");
     return 2;
@@ -1523,13 +1524,21 @@ static int l_cam_layer_a_clear(lua_State *L) {
 
 /* Shared helper: read a standalone JPEG OR the embedded preview JPEG inside a
  * TIFF/DNG/PEF RAW file into dst (up to max_len bytes) without reading the 15 MB RAW strip!
- * Returns 1 on success, 0 on error/no embedded preview. */
+ * When prefer_thumb != 0:
+ *   - Standalone JPEGs use their ~10 KB EXIF IFD1 thumbnail inside APP1 when present.
+ *   - Stock K10D DNGs can return 2 with their 160x120 RGB24 IFD0 thumbnail in dst
+ *     (*rgb_w_out x *rgb_h_out x 3) for ~20 ms gallery tiles!
+ * Returns: 1 = JPEG in dst, 2 = RGB24 thumbnail in dst, 0 = error/absent. */
 static int read_image_jpeg_from_sdfs(void *sd_fs, const char *path,
                                      uint8_t *dst, uint32_t max_len,
                                      uint32_t *jpg_len_out, uint32_t *file_size_out,
-                                     k10d_exif_info_t *raw_ex_out, int *is_raw_out) {
+                                     k10d_exif_info_t *raw_ex_out, int *is_raw_out,
+                                     int prefer_thumb,
+                                     uint16_t *rgb_w_out, uint16_t *rgb_h_out) {
     if (is_raw_out) *is_raw_out = 0;
     if (raw_ex_out) memset(raw_ex_out, 0, sizeof(*raw_ex_out));
+    if (rgb_w_out) *rgb_w_out = 0U;
+    if (rgb_h_out) *rgb_h_out = 0U;
     k10d_sd_info_t st;
     memset(&st, 0, sizeof(st));
     sd_file_info_new(&st);
@@ -1560,19 +1569,111 @@ static int read_image_jpeg_from_sdfs(void *sd_fs, const char *path,
     if (is_tiff) {
         if (is_raw_out) *is_raw_out = 1;
         if (raw_ex_out) k10d_tiff_parse_exif(hdr, hdr_n, raw_ex_out);
-        uint32_t joff = 0U, jlen = 0U;
-        if (!k10d_tiff_find_preview_jpeg(hdr, hdr_n, &joff, &jlen) ||
-            joff >= fsz || jlen > fsz - joff || jlen > max_len) {
+        int le = (hdr[0] == 'I' && hdr[1] == 'I');
+        uint32_t ifd0 = le
+            ? ((uint32_t)hdr[4] | ((uint32_t)hdr[5] << 8) | ((uint32_t)hdr[6] << 16) | ((uint32_t)hdr[7] << 24))
+            : (((uint32_t)hdr[4] << 24) | ((uint32_t)hdr[5] << 16) | ((uint32_t)hdr[6] << 8) | (uint32_t)hdr[7]);
+
+        uint32_t best_joff = 0U, best_jlen = 0U;
+        uint32_t rgb_off = 0U, rgb_len = 0U;
+        uint16_t rgb_w = 0U, rgb_h = 0U;
+        uint32_t queue[8];
+        int q_head = 0, q_tail = 0;
+        if (ifd0 >= 8U && ifd0 < fsz) queue[q_tail++] = ifd0;
+
+        /* Scan local IFDs inside hdr[0..hdr_n] first, queueing any remote SubIFDs/next_ifd. */
+        uint32_t remote[8];
+        int n_rem = 0;
+        while (q_head < q_tail) {
+            uint32_t cur = queue[q_head++];
+            if (cur >= hdr_n) {
+                if (n_rem < 8 && cur < fsz) remote[n_rem++] = cur;
+                continue;
+            }
+            k10d_tiff_ifd_scan_t sc;
+            if (!k10d_tiff_scan_ifd_buf(hdr, hdr_n, 0U, cur, le, &sc)) continue;
+            if (sc.jpg_off > 0U && sc.jpg_len > 0U && sc.jpg_off < fsz &&
+                sc.jpg_len <= fsz - sc.jpg_off && sc.jpg_len <= max_len) {
+                if (best_jlen == 0U ||
+                    (prefer_thumb ? (sc.jpg_len < best_jlen) : (sc.jpg_len > best_jlen))) {
+                    best_joff = sc.jpg_off;
+                    best_jlen = sc.jpg_len;
+                }
+            }
+            if (rgb_len == 0U && sc.rgb_off > 0U && sc.rgb_len > 0U &&
+                sc.rgb_off < fsz && sc.rgb_len <= fsz - sc.rgb_off && sc.rgb_len <= max_len) {
+                rgb_off = sc.rgb_off; rgb_len = sc.rgb_len;
+                rgb_w = sc.rgb_w; rgb_h = sc.rgb_h;
+            }
+            if (sc.next_ifd >= 8U && sc.next_ifd < fsz && sc.next_ifd != cur && q_tail < 8)
+                queue[q_tail++] = sc.next_ifd;
+            for (int s = 0; s < sc.n_sub && q_tail < 8; s++) {
+                uint32_t sub = sc.sub_ifds[s];
+                if (sub >= 8U && sub < fsz && sub != cur) queue[q_tail++] = sub;
+            }
+        }
+
+        /* Fast-path for gallery thumbnails of Stock K10D DNGs (160x120 RGB24 IFD0 = 57.6 KB):
+         * avoids seeking remote SubIFDs and decoding 10 MP previews! */
+        if (prefer_thumb && rgb_w_out && rgb_h_out && rgb_off > 0U && rgb_len > 0U &&
+            (best_jlen == 0U || best_jlen > 196608U)) {
+            int ok_r = 1;
+            if (sdfs_locked_seek(sd_fs, handle, rgb_off, 0U) == 0U) ok_r = 0;
+            uint32_t got = 0U;
+            while (ok_r && got < rgb_len) {
+                uint32_t ch = rgb_len - got;
+                if (ch > 32768U) ch = 32768U;
+                if (k10d_sdfs_read(sd_fs, handle, dst + got, ch) == 0) { ok_r = 0; break; }
+                got += ch;
+            }
+            k10d_sdfs_close(sd_fs, handle);
+            if (ok_r && got == rgb_len) {
+                if (jpg_len_out) *jpg_len_out = rgb_len;
+                *rgb_w_out = rgb_w;
+                *rgb_h_out = rgb_h;
+                return 2;
+            }
+            return 0;
+        }
+
+        /* Seek remote SubIFDs / next_ifd (e.g. Stock K10D DNG SubIFD0/1 @ ~78 KB) in 1 KB chunks! */
+        uint8_t *rem_buf = hdr + 4096U;
+        for (int r = 0; r < n_rem; r++) {
+            uint32_t roff = remote[r];
+            uint32_t rwant = (fsz - roff < 1024U) ? (fsz - roff) : 1024U;
+            if (rwant < 14U) continue;
+            if (sdfs_locked_seek(sd_fs, handle, roff, 0U) == 0U) continue;
+            if (k10d_sdfs_read(sd_fs, handle, rem_buf, rwant) == 0) continue;
+            k10d_tiff_ifd_scan_t sc;
+            if (!k10d_tiff_scan_ifd_buf(rem_buf, rwant, roff, roff, le, &sc)) continue;
+            if (sc.jpg_off > 0U && sc.jpg_len > 0U && sc.jpg_off < fsz &&
+                sc.jpg_len <= fsz - sc.jpg_off && sc.jpg_len <= max_len) {
+                if (best_jlen == 0U ||
+                    (prefer_thumb ? (sc.jpg_len < best_jlen) : (sc.jpg_len > best_jlen))) {
+                    best_joff = sc.jpg_off;
+                    best_jlen = sc.jpg_len;
+                }
+            }
+            if (sc.next_ifd >= hdr_n && sc.next_ifd < fsz && sc.next_ifd != roff && n_rem < 8)
+                remote[n_rem++] = sc.next_ifd;
+        }
+
+        if (best_joff == 0U || best_jlen == 0U) {
             k10d_sdfs_close(sd_fs, handle);
             return 0;
         }
+        uint32_t joff = best_joff, jlen = best_jlen;
         uint32_t copied = 0U;
         if (joff < hdr_n) {
             uint32_t avail = hdr_n - joff;
             uint32_t take = (avail < jlen) ? avail : jlen;
             memcpy(dst, hdr + joff, take);
             copied = take;
-        } else if (joff > hdr_n) {
+            if (copied < jlen && sdfs_locked_seek(sd_fs, handle, hdr_n, 0U) == 0U) {
+                k10d_sdfs_close(sd_fs, handle);
+                return 0;
+            }
+        } else {
             if (sdfs_locked_seek(sd_fs, handle, joff, 0U) == 0U) {
                 k10d_sdfs_close(sd_fs, handle);
                 return 0;
@@ -1592,33 +1693,38 @@ static int read_image_jpeg_from_sdfs(void *sd_fs, const char *path,
         return 1;
     }
 
-    /* Normal standalone JPEG — fast-path for >4096px full-res anamorphic JPEGs (e.g. 7744x2592)
-     * that embed a 640px EXIF IFD1 preview inside the first 64 KB APP1 segment! */
+    /* Normal standalone JPEG — fast-path for embedded EXIF IFD1 thumbnail inside APP1:
+     *   - Always preferred for gallery thumbnails (prefer_thumb != 0): ~10 KB instead of 5-15 MB!
+     *   - Also used for >4096px full-res anamorphic JPEGs (e.g. 7744x2592) in 1x playback! */
     if (hdr[0] != 0xffU || hdr[1] != 0xd8U) {
         k10d_sdfs_close(sd_fs, handle);
         return 0;
     }
     if (hdr_n >= 16U && hdr[2] == 0xffU && hdr[3] == 0xe1U) {
         uint32_t app1_end = 4U + (((uint32_t)hdr[4] << 8) | (uint32_t)hdr[5]);
-        if (app1_end > 4096U && app1_end + 1024U <= 65536U && fsz > hdr_n) {
-            uint32_t want = (fsz < 65536U) ? fsz : 65536U;
-            uint32_t got = hdr_n;
-            while (got < want) {
-                uint32_t ch = want - got;
-                if (ch > 16384U) ch = 16384U;
-                if (k10d_sdfs_read(sd_fs, handle, hdr + got, ch) == 0) break;
-                got += ch;
+        if (app1_end <= 65536U && (prefer_thumb || app1_end > 4096U)) {
+            uint32_t want = app1_end + 1024U;
+            if (want > 65536U) want = 65536U;
+            if (want > fsz) want = fsz;
+            if (want > hdr_n) {
+                uint32_t got = hdr_n;
+                while (got < want) {
+                    uint32_t ch = want - got;
+                    if (ch > 16384U) ch = 16384U;
+                    if (k10d_sdfs_read(sd_fs, handle, hdr + got, ch) == 0) break;
+                    got += ch;
+                }
+                hdr_n = got;
             }
-            hdr_n = got;
             k10d_exif_info_t jex;
             k10d_exif_parse(hdr, hdr_n, &jex);
-            if ((jex.width > 4096U || fsz > max_len) &&
+            if ((prefer_thumb || jex.width > 4096U || fsz > max_len) &&
                 jex.thumb_off > 0U && jex.thumb_len > 64U &&
                 jex.thumb_off + jex.thumb_len <= hdr_n && jex.thumb_len <= max_len) {
                 memcpy(dst, hdr + jex.thumb_off, jex.thumb_len);
                 k10d_sdfs_close(sd_fs, handle);
                 if (raw_ex_out) *raw_ex_out = jex;
-                if (is_raw_out) *is_raw_out = 1; /* keep full 7744x2592 EXIF in playback HUD! */
+                if (!prefer_thumb && is_raw_out) *is_raw_out = 1;
                 if (jpg_len_out) *jpg_len_out = jex.thumb_len;
                 return 1;
             }
@@ -1644,14 +1750,22 @@ static int read_image_jpeg_from_sdfs(void *sd_fs, const char *path,
     return 1;
 }
 
-/* Hardware-decode a real DCIM .JPG (or embedded JPEG preview inside .DNG/.PEF)
- * into a (x, y, w, h) thumbnail tile directly on Layer A! */
+/* Hardware-decode a real DCIM .JPG (or embedded JPEG/RGB24 preview inside .DNG/.PEF)
+ * into a (x, y, w, h) thumbnail tile directly on Layer A, backed by 64-slot SDRAM LRU cache! */
 static int l_cam_layer_a_draw_thumb(lua_State *L) {
     const char *path = luaL_checkstring(L, 1);
     int dx = (int)luaL_checkinteger(L, 2);
     int dy = (int)luaL_checkinteger(L, 3);
     int dw = (int)luaL_checkinteger(L, 4);
     int dh = (int)luaL_checkinteger(L, 5);
+    uint32_t hint_sz = (uint32_t)luaL_optinteger(L, 6, 0);
+
+    /* Fast-path: 64-slot SDRAM LRU thumbnail cache hit (< 1 ms, ZERO SD card I/O!) */
+    if (hint_sz > 0U && k10d_thumb_cache_blit(path, hint_sz, dx, dy, dw, dh)) {
+        lua_pushboolean(L, 1);
+        return 1;
+    }
+
     void *sd_fs = get_sdfs();
     if (!sd_fs) { lua_pushboolean(L, 0); return 1; }
     ensure_sd_mounted(sd_fs);
@@ -1659,12 +1773,19 @@ static int l_cam_layer_a_draw_thumb(lua_State *L) {
     uint32_t max_play = 0U;
     uint8_t *dst = k10d_prime_get_play_buf(&max_play);
     if (!dst || max_play == 0U) { lua_pushboolean(L, 0); return 1; }
-    uint32_t jlen = 0U;
-    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, max_play, &jlen, NULL, NULL, NULL)) {
-        lua_pushboolean(L, 0);
-        return 1;
+    uint32_t jlen = 0U, fsz = 0U;
+    uint16_t rw = 0U, rh = 0U;
+    int kind = read_image_jpeg_from_sdfs(sd_fs, path, dst, max_play, &jlen, &fsz,
+                                         NULL, NULL, 1, &rw, &rh);
+    int ok = 0;
+    if (kind == 2) {
+        ok = k10d_layer_a_draw_rgb24_thumb(dst, (int)rw, (int)rh, dx, dy, dw, dh);
+    } else if (kind == 1) {
+        ok = k10d_prime_decode_jpeg_to_thumb(dst, jlen, dx, dy, dw, dh);
     }
-    int ok = k10d_prime_decode_jpeg_to_thumb(dst, jlen, dx, dy, dw, dh);
+    if (ok) {
+        k10d_thumb_cache_store(path, (fsz > 0U) ? fsz : hint_sz, dx, dy, dw, dh);
+    }
     lua_pushboolean(L, ok ? 1 : 0);
     return 1;
 }
@@ -1679,7 +1800,13 @@ static int l_cam_layer_a_thumb_commit(lua_State *L) {
     int dy = (int)luaL_checkinteger(L, 2);
     int dw = (int)luaL_checkinteger(L, 3);
     int dh = (int)luaL_checkinteger(L, 4);
-    lua_pushboolean(L, k10d_layer_a_thumb_commit(dx, dy, dw, dh) ? 1 : 0);
+    const char *path = luaL_optstring(L, 5, NULL);
+    uint32_t fsz = (uint32_t)luaL_optinteger(L, 6, 0);
+    int ok = k10d_layer_a_thumb_commit(dx, dy, dw, dh);
+    if (ok && path && dw >= 4 && dh >= 4) {
+        k10d_thumb_cache_store(path, fsz, dx, dy, dw, dh);
+    }
+    lua_pushboolean(L, ok ? 1 : 0);
     return 1;
 }
 
@@ -3233,7 +3360,8 @@ static int l_cam_load_jpeg_layer_a(lua_State *L) {
     uint32_t jlen = 0U, fsz = 0U;
     k10d_exif_info_t raw_ex;
     int is_raw = 0;
-    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, max_play, &jlen, &fsz, &raw_ex, &is_raw)) {
+    if (!read_image_jpeg_from_sdfs(sd_fs, path, dst, max_play, &jlen, &fsz,
+                                   &raw_ex, &is_raw, 0, NULL, NULL)) {
         lua_pushboolean(L, 0); lua_pushinteger(L, (lua_Integer)fsz); lua_pushnil(L);
         if (is_raw && raw_ex.has_exif) push_exif_table(L, &raw_ex);
         else lua_pushnil(L);

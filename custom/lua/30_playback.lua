@@ -136,7 +136,7 @@ local function open_shot_photo(idx)
       local desc = (ex and ex.description and ex.description ~= '') and (' | ' .. ex.description) or ''
       photo_info = sum .. desc
       photo_hist = h
-      photo_rgb = cam.layer_a_rgb_stats()
+      photo_rgb = (photo_view_mode == 2) and cam.layer_a_rgb_stats() or nil
       if cam.lab_desqueeze_layer_a and not (ex and ex.wide_preview) then
         local dq = pz.exif_desq_idx(ex)
         if dq > 0 then cam.lab_desqueeze_layer_a(dq) end
@@ -172,7 +172,7 @@ local function open_shot_photo(idx)
       local desc = (photo_exif and photo_exif.description and photo_exif.description ~= '') and (' | ' .. photo_exif.description) or ''
       photo_info = sum .. desc
       photo_hist = h
-      photo_rgb = cam.layer_a_rgb_stats()
+      photo_rgb = (photo_view_mode == 2) and cam.layer_a_rgb_stats() or nil
       if cam.lab_desqueeze_layer_a and not (ex and ex.wide_preview) then
         local dq = pz.exif_desq_idx(photo_exif)
         if dq > 0 then cam.lab_desqueeze_layer_a(dq) end
@@ -209,7 +209,7 @@ local function open_shot_photo(idx)
         photo_has_img = true
         photo_info = string.upper(entry.kind) .. ' [On-Demand] | ' .. sum
         photo_hist = prev_h
-        photo_rgb = cam.layer_a_rgb_stats()
+        photo_rgb = (photo_view_mode == 2) and cam.layer_a_rgb_stats() or nil
       else
         cam.layer_a_clear()
         photo_has_img = false
@@ -243,7 +243,7 @@ local function open_shot_photo(idx)
       photo_exif = nil
       photo_info = entry.name .. '  320x240 BMP'
       photo_hist = h
-      photo_rgb = cam.layer_a_rgb_stats()
+      photo_rgb = (photo_view_mode == 2) and cam.layer_a_rgb_stats() or nil
       photo_dev_msg = ''
       pz.peak_info = nil
       pz.zi = 1; pz.px = 0; pz.py = 0
@@ -277,6 +277,9 @@ end
 -- ---- Hardware Layer A Photo Playback (4 Modes) ----
 local function draw_photo_view()
   local z = pz.levels[pz.zi] or 1
+  if photo_view_mode == 2 and photo_has_img and not photo_rgb then
+    photo_rgb = cam.layer_a_rgb_stats()
+  end
   local fk = (z > 1) and 'photo:zoom' or ('photo:m' .. tostring(photo_view_mode) .. ((photo_view_mode == 2 and photo_rgb) and 'r' or ''))
   built_screen = nil
   ui.frame(fk)
@@ -503,10 +506,10 @@ end
 function pz.draw_thumb_any(e, x, y, w, h)
   if not e then return false end
   if e.kind ~= 'jpg' and e.kind ~= 'dng' and e.kind ~= 'pef' then return false end
-  if cam.layer_a_draw_thumb(e.path, x, y, w, h) then return true end
+  if cam.layer_a_draw_thumb(e.path, x, y, w, h, e.size or 0) then return true end
   if (e.kind == 'dng' or e.kind == 'pef') then
     local tp = pz.thm_path_for(e.path)
-    if tp and cam.get_file_attr(tp) ~= nil and cam.layer_a_draw_thumb(tp, x, y, w, h) then
+    if tp and cam.get_file_attr(tp) ~= nil and cam.layer_a_draw_thumb(tp, x, y, w, h, 0) then
       return true
     end
   end
@@ -522,7 +525,7 @@ function pz.draw_thumb_any(e, x, y, w, h)
         clarity = 2, wb = 0, ba = 0, gm = 0, split_mode = 0,
       })
       if pok then
-        local cok = cam.layer_a_thumb_commit(x, y, w, h) and true or false
+        local cok = cam.layer_a_thumb_commit(x, y, w, h, e.path, e.size or 0) and true or false
         if cok and cam.lab_embed_raw_thumb then
           local eok, elen = cam.lab_embed_raw_thumb(e.path)
           if eok and (elen or 0) > 0 then e.size = (e.size or 0) + elen end
@@ -723,15 +726,12 @@ local function draw_thumb_grid()
   end
 
   local is_msc = (cam.usb_mode and cam.usb_mode() == 'msc') and true or false
-  local ok_bits = (pz.thumb_ok[1] and '1' or '0') .. (pz.thumb_ok[2] and '1' or '0') .. (pz.thumb_ok[3] and '1' or '0') .. (pz.thumb_ok[4] and '1' or '0')
   built_screen = nil
-  ui.frame('thumb:' .. tostring(page) .. ':' .. tostring(total) .. ':' .. ok_bits .. ':' .. (is_msc and 'm' or 's'))
-  ui.set_bg(T.bg)
-  chrome.header('GALLERY [' .. (pz.dir_name or 'ALL') .. ']', string.format('%d files (%d/%d)', total, page, total_pages), T.play, T.ok)
-  chrome.body(T.play)
-  chrome.scrollbar(page, total_pages, T.play)
-
   if total == 0 then
+    ui.frame('thumb_empty:' .. (is_msc and 'm' or 's'))
+    ui.set_bg(T.bg)
+    chrome.header('GALLERY [' .. (pz.dir_name or 'ALL') .. ']', '0 files (1/1)', T.play, T.ok)
+    chrome.body(T.play)
     if is_msc then
       ui.box(28, 108, 584, 212, T.card, T.warn, 8, 2)
       ui.box(44, 126, 6, 40, T.warn, T.warn, 2, 0)
@@ -740,100 +740,115 @@ local function draw_thumb_grid()
       ui.label('Eject or unplug when finished copying photos, then press:', 44, 216, T.muted, 16)
       ui.box(44, 254, 552, 46, T.surface, T.ok, 6, 2)
       ui.label('GREEN: Return SD Card to Camera  (Exit USB OTG)', 68, 268, T.ok, 16)
+      chrome.footer('GREEN: Return SD to Camera (Exit OTG)  |  MENU: Back  |  INFO: HUD')
     else
       ui.label('No photos on SD card yet (press Shutter to capture).', 34, 114, T.value, 16)
+      chrome.footer('Dial:View/Dirs | 4-Way:Tile | OK:Open | G:2x2 Sheet | DEL:Del')
     end
-  else
-    for slot = 1, 4 do
-      local idx = first_i + slot - 1
-      if idx <= total then
-        local e = shot_lines[idx]
-        local c = coords[slot]
-        local sel = (idx == shot_sel)
-        ui.box(c.x, c.y, 282, 158, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 6, sel and 3 or 1)
-        if pz.thumb_ok[slot] then
-          -- Transparent alpha cutout reveals real hardware-decoded JPEG / RAW preview thumbnail on Layer A!
-          ui.box(c.x + 4, c.y + 4, 274, 118, T.key_trans, sel and T.white or T.border, 0, 1)
-          local is_raw = (e.kind == 'dng' or e.kind == 'pef')
-          ui.box(c.x + 10, c.y + 8, is_raw and 54 or 0, is_raw and 22 or 0, T.frost, T.pro, 3, 1)
-          ui.label(is_raw and string.upper(e.kind) or '', c.x + 18, c.y + 11, T.pro, 14)
-          local is_lk = e.protected and true or false
-          ui.box(c.x + 212, c.y + 8, is_lk and 62 or 0, is_lk and 22 or 0, T.frost, T.warn, 3, 1)
-          ui.label(is_lk and 'LOCK' or '', c.x + 220, c.y + 11, T.warn, 14)
-          ui.label(e.name, c.x + 10, c.y + 130, sel and T.sel_fg or T.text, 14)
-          ui.label(string.format('#%02d  %s', idx, fmt_bytes(e.size)), c.x + 166, c.y + 130, sel and T.white or T.info, 14)
-        else
-          -- Fallback tile for BMP or preview-less RAW
-          ui.box(c.x + 4, c.y + 4, 274, 118, T.bg, sel and T.white or T.border, 4, 1)
-          ui.label(e.name, c.x + 18, c.y + 24, sel and T.value or T.text, 20)
-          local ktag = (e.kind == 'dng' or e.kind == 'pef') and ('12-BIT RAW [' .. string.upper(e.kind) .. ']') or string.upper(e.kind)
-          ui.label(ktag, c.x + 18, c.y + 56, T.pro, 14)
-          local sz_s = fmt_bytes(e.size)
-          ui.label(string.format('#%02d  %s  %s', idx, sz_s, e.protected and '[LOCK]' or ''), c.x + 18, c.y + 84, e.protected and T.warn or T.info, 14)
-          ui.label((e.kind == 'dng' or e.kind == 'pef') and 'OK: View EXIF  |  Fn: Palette' or e.path, c.x + 10, c.y + 130, sel and T.sel_fg or T.muted, 14)
-        end
-      end
-    end
+    ui.render()
+    return
   end
+
+  -- Single fixed-slot retained screen ('thumb_grid'): zero LVGL rebuilds across page flips,
+  -- and static outer card + static transparent cutout so in-page cursor moves dirty only
+  -- 4 thin 4px border strips + the 30px bottom caption bar (~23k px vs 89k px!).
+  ui.frame('thumb_grid')
+  ui.set_bg(T.bg)
+  chrome.header('GALLERY [' .. (pz.dir_name or 'ALL') .. ']', string.format('%d files (%d/%d)', total, page, total_pages), T.play, T.ok)
+  chrome.body(T.play)
+  chrome.scrollbar(page, total_pages, T.play)
+
+  for slot = 1, 4 do
+    local idx = first_i + slot - 1
+    local c = coords[slot]
+    local has_tile = (idx <= total)
+    local e = has_tile and shot_lines[idx] or nil
+    local sel = has_tile and (idx == shot_sel) or false
+    local has_thumb = has_tile and (pz.thumb_ok[slot] and true or false) or false
+    local is_raw = has_tile and (e.kind == 'dng' or e.kind == 'pef') or false
+    local is_lk = has_tile and (e.protected and true or false) or false
+
+    -- 1. Static outer card + static inner cutout (never repainted on in-page cursor moves!)
+    ui.box(c.x, c.y, has_tile and 282 or 0, has_tile and 158 or 0, T.card, T.border_hi, 6, 1)
+    ui.box(c.x + 4, c.y + 4, has_tile and 274 or 0, has_tile and 118 or 0,
+           has_thumb and T.key_trans or T.bg, T.border, 0, 1)
+    -- 2. Thin 4px selection accent frame (only ~3.4k px dirty per tile instead of 44.5k px!)
+    ui.box(c.x + 2,   c.y + 1,   sel and 278 or 0, sel and 4   or 0, T.sel_bd, T.sel_bd, 0, 0)
+    ui.box(c.x + 2,   c.y + 153, sel and 278 or 0, sel and 4   or 0, T.sel_bd, T.sel_bd, 0, 0)
+    ui.box(c.x + 1,   c.y + 5,   sel and 4   or 0, sel and 148 or 0, T.sel_bd, T.sel_bd, 0, 0)
+    ui.box(c.x + 277, c.y + 5,   sel and 4   or 0, sel and 148 or 0, T.sel_bd, T.sel_bd, 0, 0)
+    -- 3. Bottom 30px caption strip (highlights cleanly with selection)
+    ui.box(c.x + 5, c.y + 123, has_tile and 272 or 0, has_tile and 30 or 0,
+           sel and T.sel_bg or T.card, sel and T.sel_bd or T.card, 3, sel and 1 or 0)
+    -- 4. Overlay badges on Layer A thumbnail (hidden via w=0 when unused)
+    local show_raw = has_thumb and is_raw
+    local show_lk  = has_thumb and is_lk
+    ui.box(c.x + 10, c.y + 8, show_raw and 54 or 0, show_raw and 22 or 0, T.frost, T.pro, 3, 1)
+    ui.label(show_raw and string.upper(e.kind) or '', c.x + 18, c.y + 11, T.pro, 14)
+    ui.box(c.x + 212, c.y + 8, show_lk and 62 or 0, show_lk and 22 or 0, T.frost, T.warn, 3, 1)
+    ui.label(show_lk and 'LOCK' or '', c.x + 220, c.y + 11, T.warn, 14)
+    -- 5. Fallback text for BMP or preview-less RAW (empty when thumbnail present)
+    local fb = has_tile and (not has_thumb)
+    ui.label(fb and e.name or '', c.x + 18, c.y + 24, sel and T.value or T.text, 20)
+    local ktag = fb and (is_raw and ('12-BIT RAW [' .. string.upper(e.kind) .. ']') or string.upper(e.kind)) or ''
+    ui.label(ktag, c.x + 18, c.y + 56, T.pro, 14)
+    local fb_sz = fb and string.format('#%02d  %s  %s', idx, fmt_bytes(e.size), is_lk and '[LOCK]' or '') or ''
+    ui.label(fb_sz, c.x + 18, c.y + 84, is_lk and T.warn or T.info, 14)
+    -- 6. Caption labels
+    local cap_l = has_tile and (has_thumb and e.name or (is_raw and 'OK: View EXIF | Fn: Lab' or e.name)) or ''
+    local cap_r = (has_tile and has_thumb) and string.format('#%02d %s', idx, fmt_bytes(e.size)) or ''
+    ui.label(cap_l, c.x + 10, c.y + 130, sel and T.sel_fg or T.text, 14)
+    ui.label(cap_r, c.x + 162, c.y + 130, sel and T.white or T.info, 14)
+  end
+
   if photo_dev_msg and photo_dev_msg ~= '' then
     chrome.footer(string.sub(photo_dev_msg, 1, 66))
-  elseif total == 0 and is_msc then
-    chrome.footer('GREEN: Return SD to Camera (Exit OTG)  |  MENU: Back  |  INFO: HUD')
   else
     chrome.footer('Dial:View/Dirs | 4-Way:Tile | OK:Open | G:2x2 Sheet | DEL:Del')
   end
   ui.render()
 end
 
--- ---- Unified Scrollable DCIM Photo Gallery (List View) ----
+-- ---- Unified Scrollable DCIM Photo Gallery (List View — fixed-slot retained screen!) ----
 local function draw_shots()
   local total = #shot_lines
   local total_pages = math.max(1, (total + SHOTS_PAGE_SIZE - 1) // SHOTS_PAGE_SIZE)
   local page = (total > 0) and (((shot_sel - 1) // SHOTS_PAGE_SIZE) + 1) or 1
   local first_i = (page - 1) * SHOTS_PAGE_SIZE + 1
-  local last_i = math.min(total, first_i + SHOTS_PAGE_SIZE - 1)
 
-  if built_screen == 'shots' and shots_ui and shots_ui.n == total and shots_built_page == page and total > 0 then
-    for _, rw in ipairs(shots_ui.rows) do
-      local sel = (rw.idx == shot_sel)
-      if rw.sel ~= sel then
-        ui.set_box(rw.box, sel and T.sel_bg or ((rw.slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, sel and 2 or 1)
-        if rw.l1 then ui.set_color(rw.l1, sel and T.sel_fg or T.text) end
-        if rw.l2 then ui.set_color(rw.l2, sel and T.white or T.muted) end
-        rw.sel = sel
-      end
-    end
+  built_screen = nil
+  if total == 0 then
+    chrome.begin(nil, 'shots_empty')
+    chrome.header('DCIM PHOTO GALLERY', '0 files (1/1)', T.play, T.ok)
+    chrome.body(T.play)
+    ui.label('No photos on SD card yet (press Shutter to capture).', 32, 112, T.value, 16)
+    chrome.footer('U/D: Select  |  OK: View Photo  |  LEFT: 4-Up Grid  |  ERASE: Del  |  PLAY: Exit')
     ui.render()
     return
   end
 
-  chrome.begin()
+  chrome.begin(nil, 'shots')
   chrome.header('DCIM PHOTO GALLERY', string.format('%d files (%d/%d)', total, page, total_pages), T.play, T.ok)
   chrome.body(T.play)
   chrome.scrollbar(page, total_pages, T.play)
-  shots_ui = { n = total, rows = {} }
-  if total == 0 then
-    ui.label('No photos on SD card yet (press Shutter to capture).', 32, 112, T.value, 16)
-  else
-    local rw_w = (total_pages > 1) and 580 or 592
-    for slot = 1, (last_i - first_i + 1) do
-      local i = first_i + slot - 1
-      local y = 80 + (slot - 1) * 54
-      local e = shot_lines[i]
-      local sel = (i == shot_sel)
-      local bx = ui.box(24, y, rw_w, 46, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
-      local ltag = e.protected and ' [LOCK]' or ''
-      local l1 = ui.label(string.format('#%02d  %s  [%s]%s', i, e.path, string.upper(e.kind), ltag), 36, y + 6, sel and T.sel_fg or T.text, 14)
-      local l2 = ui.label(string.format('%s  (%d bytes)', fmt_bytes(e.size), e.size), 36, y + 24, sel and T.white or T.muted, 14)
-      shots_ui.rows[#shots_ui.rows + 1] = { idx = i, slot = slot, box = bx, l1 = l1, l2 = l2, sel = sel }
-    end
+  local rw_w = (total_pages > 1) and 580 or 592
+  for slot = 1, SHOTS_PAGE_SIZE do
+    local i = first_i + slot - 1
+    local y = 80 + (slot - 1) * 54
+    local has = (i <= total)
+    local e = has and shot_lines[i] or nil
+    local sel = has and (i == shot_sel) or false
+    ui.box(24, y, has and rw_w or 0, has and 46 or 0,
+           sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt),
+           sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+    local ltag = (has and e.protected) and ' [LOCK]' or ''
+    ui.label(has and string.format('#%02d  %s  [%s]%s', i, e.path, string.upper(e.kind), ltag) or '',
+             36, y + 6, sel and T.sel_fg or T.text, 14)
+    ui.label(has and string.format('%s  (%d bytes)', fmt_bytes(e.size), e.size) or '',
+             36, y + 24, sel and T.white or T.muted, 14)
   end
-  if photo_dev_msg ~= '' then
-    ui.label(photo_dev_msg, 28, 398, T.warn, 14)
-  end
+  ui.label(photo_dev_msg or '', 28, 398, T.warn, 14)
   chrome.footer('U/D: Select  |  OK: View Photo  |  LEFT: 4-Up Grid  |  ERASE: Del  |  PLAY: Exit')
-  built_screen = 'shots'
-  shots_built_page = page
   ui.render()
 end
 

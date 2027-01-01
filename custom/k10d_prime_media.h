@@ -136,6 +136,23 @@ const uint8_t *k10d_prime_get_raw_jpg_buf(void);
 void k10d_tiff_parse_exif(const uint8_t *tiff, uint32_t len, k10d_exif_info_t *out);
 int  k10d_tiff_find_preview_jpeg(const uint8_t *tiff, uint32_t len,
                                  uint32_t *jpg_off_out, uint32_t *jpg_len_out);
+
+/* Single-IFD scanner for TIFF/DNG/PEF headers (supports remote SubIFD seeks beyond 4 KB
+ * and Stock Pentax K10D DNG IFD0 160x120 uncompressed RGB24 thumbnails!). */
+typedef struct {
+    uint32_t jpg_off;
+    uint32_t jpg_len;
+    uint32_t rgb_off;
+    uint32_t rgb_len;
+    uint16_t rgb_w;
+    uint16_t rgb_h;
+    uint32_t next_ifd;
+    uint32_t sub_ifds[4];
+    int      n_sub;
+} k10d_tiff_ifd_scan_t;
+
+int  k10d_tiff_scan_ifd_buf(const uint8_t *buf, uint32_t buf_len, uint32_t buf_file_off,
+                            uint32_t ifd_file_off, int le, k10d_tiff_ifd_scan_t *out);
 int  k10d_tiff_find_raw_strip(const uint8_t *tiff, uint32_t len,
                               uint32_t *strip_off_out, uint32_t *strip_len_out);
 
@@ -232,6 +249,12 @@ uint16_t *k10d_prime_get_thumb_rgb_buf(void);
 void k10d_layer_a_clear_dark(void);
 int  k10d_prime_decode_jpeg_to_thumb(const uint8_t *jpg, uint32_t jpg_len,
                                      int dx, int dy, int dw, int dh);
+int  k10d_layer_a_draw_rgb24_thumb(const uint8_t *rgb, int sw, int sh,
+                                   int dx, int dy, int dw, int dh);
+/* 64-slot (~3.1 MB Pool-1 SDRAM) LRU YCbCr 4:2:0 thumbnail cache for instant gallery paging */
+int  k10d_thumb_cache_blit(const char *path, uint32_t file_size, int dx, int dy, int dw, int dh);
+void k10d_thumb_cache_store(const char *path, uint32_t file_size, int dx, int dy, int dw, int dh);
+void k10d_thumb_cache_invalidate(const char *path);
 int  k10d_layer_a_thumb_save(void);
 int  k10d_layer_a_thumb_commit(int dx, int dy, int dw, int dh);
 /* Allocate/verify Pool 1 SDRAM scratch arena (~52.5 MB via OG mempool_get_block(..., 0)). */
