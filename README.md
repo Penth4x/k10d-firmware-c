@@ -217,21 +217,59 @@ python3 custom/k10d_usb_ctl.py --sock /tmp/k10d_usb.sock repl
 
 ### Load and flash on a physical K10D
 
-1. **Prerequisite — unlocked / hardened rescue boot block:** Stock v1.31 refuses unsigned/modified
-   updates until the K10D updater mode-1 / rescue boot block is installed. Always keep a verified
-   recovery SD card before flashing custom firmware.
-2. **Stage `FWDC162B.BIN` on a FAT16/FAT32 SD/SDHC card:**
-   - Either copy `custom-out/k10d_custom_lvgl_lua.BIN` to the card root as `FWDC162B.BIN` (and
-     optionally `.K10` film recipes into `RECIPES/`), **or** if already running PentH4X, push and
-     verify directly over USB CDC-ACM:
-     ```sh
-     python3 custom/k10d_usb_ctl.py --port /dev/ttyACM0 upload custom-out/k10d_custom_lvgl_lua.BIN 'C:\FWDC162B.BIN'
-     python3 custom/k10d_usb_ctl.py --port /dev/ttyACM0 pull 'C:\FWDC162B.BIN' /tmp/verify.BIN
-     sha256sum custom-out/k10d_custom_lvgl_lua.BIN /tmp/verify.BIN   # must match bit-for-bit
-     ```
-3. **Flash via `MENU + Power`:** With a charged battery, hold **`MENU`** while turning power
-   **ON** → `PROGRAM UPDATE` → **`UP`** (`YES`) → **`OK`** → wait for `COMPLETE` (~15 s) → power
-   **OFF** and remove `FWDC162B.BIN` (or plain power ON, which ignores `FWDC162B.BIN`).
+> **No external unlock tool or boot-block step is required before flashing.**
+> Stock Pentax K10D v1.00–v1.31 does **not** verify cryptographic signatures. Its stock
+> `MENU + Power` updater checks file size (`8,650,752 B`), model ID, 32-bit big-endian ROM
+> wordsum (`0x00000000`), and `current_version <= incoming_version`. Because
+> `custom/build_custom.py` stamps the image as **Ver. 1.90** (`0x015A0000`) with a valid wordsum,
+> PentH4X flashes **directly onto a completely stock K10D** (v1.00–v1.31, or community 1.35
+> builds) using the standard Pentax `MENU + Power` update procedure.
+>
+> Once PentH4X is running, its own `MENU + Power` updater removes the version downgrade guard
+> (while keeping model ID, size, and 32-bit checksum checks intact), so you can freely re-flash
+> any PentH4X build or downgrade back to Stock `1.31` `FWDC162B.BIN` anytime — even without
+> touching the boot block.
+
+#### First-time install (directly from Stock v1.00–v1.31)
+
+1. **Stage `FWDC162B.BIN` on a FAT16/FAT32 SD/SDHC card** with a charged D-LI50 battery (or AC adapter):
+   - Copy `custom-out/k10d_custom_lvgl_lua.BIN` to the SD card root as `FWDC162B.BIN` (and
+     optionally `.K10` film recipes into `RECIPES/`).
+   - Optionally verify the image offline first with
+     `python3 scripts/fw_verify.py custom-out/k10d_custom_lvgl_lua.BIN`.
+2. **Flash via `MENU + Power`:** Hold **`MENU`** while turning power **ON** →
+   `PROGRAM UPDATE` → **`UP`** (`YES`) → **`OK`** → wait for `COMPLETE` (~15 s) → power **OFF**
+   and remove or rename `FWDC162B.BIN` on the SD card (plain power ON ignores `FWDC162B.BIN`).
+3. **Optional (recommended for firmware development) — install the Rev 10 Hardened Rescue Bootloader:**
+   - Standard `MENU + Power` updates never touch the 64 KB boot block (`0x100F0000..0x100FFFFF`),
+     factory per-body sensor calibration (`0x107E0000`), or the companion metering CPU.
+   - However, on the stock boot block, the built-in raw-SD recovery loader only runs if internal
+     service straps are shorted — so a broken custom C build that crashes before `MENU + Power`
+     cannot be recovered from SD alone.
+   - To add strap-free SD unbricking, open **`MENU` → `Set-up` → `Bootloader Unlock`** after
+     booting PentH4X (requires charged battery + writable SD card). It verifies your live factory
+     boot sector (`0x100F0000`) against the known Stock 1.00–1.31 SHA-256, backs it up to
+     `C:\BOOTBLK.BIN`, live-flashes only that single 64 KB sector (~0.4 s, no reboot required),
+     and verifies SHA-256 readback.
+   - With Rev 10 active, inserting a ≤2 GB SDSC recovery card containing the raw 8 MiB main ROM
+     image (`head -c 8388608 FWDC162B.BIN | dd of=/dev/<card> bs=512`, see `docs/recovery.md`)
+     automatically restores main firmware directly from reset — no teardown or JTAG needed.
+   - The same menu item offers **Re-Lock** at any time to restore the exact factory `1.31` boot
+     sector. Keep a copy of `C:\BOOTBLK.BIN` and a known-good Stock `1.31` `FWDC162B.BIN`.
+
+#### Subsequent updates (once PentH4X is running)
+
+- Either copy the new `k10d_custom_lvgl_lua.BIN` (or Stock `1.31` `FWDC162B.BIN`) to the SD card
+  root as `FWDC162B.BIN`, **or** push and verify it directly over USB CDC-ACM without pulling the
+  SD card:
+  ```sh
+  python3 custom/k10d_usb_ctl.py --port /dev/ttyACM0 upload custom-out/k10d_custom_lvgl_lua.BIN 'C:\FWDC162B.BIN'
+  python3 custom/k10d_usb_ctl.py --port /dev/ttyACM0 pull 'C:\FWDC162B.BIN' /tmp/verify.BIN
+  sha256sum custom-out/k10d_custom_lvgl_lua.BIN /tmp/verify.BIN   # must match bit-for-bit
+  ```
+- Hold **`MENU` + Power ON** → `UP` (`YES`) → `OK` → wait for `COMPLETE` (~15 s).
+- **Safe Mode:** Holding **`GREEN`** while powering ON skips any SD `C:\LUA\MENU.LUA` /
+  `C:\PENTH4X\BOOT.LUA` scripts and boots straight into the built-in ROM UI.
 
 ### Third-party components
 
