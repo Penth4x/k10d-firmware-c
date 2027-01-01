@@ -5962,11 +5962,14 @@ static int l_cam_calibrate_dark(lua_State *L) {
         temp_c = (int16_t)(int8_t)tp.d[0];
     }
     const char *err = NULL;
+    k10d_ui_op_keepalive(90000U);
     if (!k10d_lab_calibrate_dark_stack(iso, frames, exp_ms, temp_c, &err)) {
+        k10d_ui_op_keepalive(0U);
         lua_pushboolean(L, 0);
         lua_pushstring(L, err ? err : "Calibration failed");
         return 2;
     }
+    k10d_ui_op_keepalive(60000U);
     /* Save C:\PENTH4X\CAL\<8HEX>.BIN to SD if mounted & writable */
     size_t blob_cap = sizeof(k10d_dark_cal_v2_hdr_t) + K10D_DARK_CAL_MAX_HOT * sizeof(uint32_t);
     uint8_t *blob = (uint8_t *)malloc(blob_cap);

@@ -124,6 +124,56 @@ function penth4x.npf_tv(factor)
   return best[1], best[2], lbl, f_mm, fnum
 end
 
+-- Automatic temperature-matched silent closed-shutter dark calibration:
+-- Checks active dark map (loading from SD if present) vs live sensor temp (cam.temp_c).
+-- If missing or >max_delta_c (default 5C) off, silently shoots closed-shutter darks (no lens cap!)
+-- across ISO 1600/3200/6400/12800 and persists C:\PENTH4X\CAL\<BODYID>.BIN to SD.
+function penth4x.ensure_darks(max_delta_c)
+  local thresh = tonumber(max_delta_c) or 5
+  local ci = cam.dark_cal_info and cam.dark_cal_info() or nil
+  if (not ci or not ci.valid) and cam.dark_cal_load then
+    cam.dark_cal_load()
+    ci = cam.dark_cal_info and cam.dark_cal_info() or nil
+  end
+  local tc, tok = 0, false
+  if cam.temp_c then tc, tok = cam.temp_c() end
+  local need = (not ci or not ci.valid)
+  if not need and tok and math.abs(tc - (ci.cal_temp_c or 0)) > thresh then
+    need = true
+  end
+  if not need then
+    return true, string.format('Darks fresh (%dC)', (ci and ci.cal_temp_c) or tc)
+  end
+  if not cam.calibrate_dark then return false, 'calibrate_dark unavailable' end
+  local sub = tok
+    and string.format('Sensor %dC (cal %s) - silent closed shutter, no cap!', tc, (ci and ci.valid) and (tostring(ci.cal_temp_c) .. 'C') or 'none')
+    or 'No dark map loaded - shooting silent closed-shutter darks!'
+  penth4x.status(penth4x._st.title, 'Calibrating Sensor Darks...', sub, 8)
+  local cok, cinfo = cam.calibrate_dark(0, 4, 50)
+  if cok then
+    local nh = (type(cinfo) == 'table' and cinfo.n_hot) or 0
+    return true, string.format('Fresh darks saved (%d hot px)', nh)
+  end
+  return false, 'Dark cal skipped'
+end
+
+-- Closed-loop 12-bit RAW scout to pick optimal astro ISO (1600 / 3200 / 6400) for NPF Tv:
+function penth4x.auto_astro_iso(tn, td, tlbl, fmm, fn)
+  penth4x.status(penth4x._st.title, string.format('Scouting Sky @ %s ISO 3200...', tlbl),
+    string.format('Auto NPF (%dmm f/%.1f) | RAM-only 12-bit RAW meter', fmm, fn), 18)
+  local sc = penth4x.scout({ iso = 3200, tv_num = tn, tv_den = td })
+  if not sc then return 3200, 0, 0 end
+  local p50 = tonumber(sc.p50) or 300
+  local p99 = tonumber(sc.p99) or 2000
+  local iso = 3200
+  if p99 > 3400 or p50 > 950 then
+    iso = 1600
+  elseif p50 < 210 and p99 < 1100 then
+    iso = 6400
+  end
+  return iso, p50, p99
+end
+
 function penth4x.setup(cfg)
   cfg = cfg or {}
   if not penth4x._st.snap then penth4x.snapshot() end
@@ -263,12 +313,34 @@ end
 
 penth4x._builtins = {
   {
-    name  = 'Astro ISO Sweep (4x)',
-    tag   = 'ASTRO',
-    desc1 = 'Auto NPF shutter from lens fl+f-stop! Daylight WB, Astro NR, RAW+JPG.',
-    desc2 = 'Fires ISO 1600 -> 3200 -> 6400 -> 12800 (2s settle); restores Tv.',
+    name  = 'Full Auto Astro (4x)',
+    tag   = 'AUTO',
+    desc1 = '1-button astro: auto temp-matched silent darks + NPF Tv + auto ISO!',
+    desc2 = 'Scouts 12-bit sky, stacks 4x RAW in SDRAM -> Astro NR DNG + JPG.',
     run   = function()
       local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+      penth4x.ensure_darks(5)
+      if penth4x.aborted() then return false, 'Aborted' end
+      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
+      local iso, p50, p99 = penth4x.auto_astro_iso(tn, td, tlbl, fmm, fn)
+      if penth4x.aborted() then return false, 'Aborted' end
+      penth4x.setup({ iso = iso, tv_num = tn, tv_den = td })
+      penth4x.status('Full Auto Astro (4x)', string.format('Picked ISO %d @ %s (%dmm f/%.1f)', iso, tlbl, fmm, fn),
+        string.format('Sky p50=%d p99=%d -> stacking 4x 12-bit RAW...', p50, p99), 26)
+      local ok, res = penth4x.stack(4, { mode = 'mean', settle = 2, tv_num = tn, tv_den = td, tag = 'ASTRO4' })
+      if not ok then return false, tostring(res) end
+      return true, string.format('Auto Astro: 4x @ %s ISO %d saved!', tlbl, iso)
+    end,
+  },
+  {
+    name  = 'Astro ISO Sweep (4x)',
+    tag   = 'SWEEP',
+    desc1 = 'Auto darks + NPF Tv! Daylight WB, Astro NR, Stock Natural, RAW+JPG.',
+    desc2 = 'Fires ISO 1600 -> 3200 -> 6400 -> 12800 (2s settle); restores all.',
+    run   = function()
+      local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+      penth4x.ensure_darks(5)
+      if penth4x.aborted() then return false, 'Aborted' end
       penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
       local isos = { 1600, 3200, 6400, 12800 }
       local saved = 0
@@ -288,10 +360,12 @@ penth4x._builtins = {
   {
     name  = 'Astro NR Compare (3x)',
     tag   = 'NR-ABC',
-    desc1 = 'Auto NPF shutter + ISO 6400, Daylight WB, Stock Natural, RAW+JPG.',
+    desc1 = 'Auto darks + NPF Tv + ISO 6400, Daylight WB, Natural, RAW+JPG.',
     desc2 = 'Sweeps High-ISO NR: Off -> Fast NR -> Astro (2D Cal) on same stars.',
     run   = function()
       local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+      penth4x.ensure_darks(5)
+      if penth4x.aborted() then return false, 'Aborted' end
       penth4x.setup({ wb = 'daylight', iso = 6400, format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
       local modes = { { 'off', 'NR Off' }, { 'fast', 'Fast NR' }, { 'astro', 'Astro 2D Cal' } }
       local saved = 0
@@ -309,25 +383,14 @@ penth4x._builtins = {
     end,
   },
   {
-    name  = 'Astro 4x Mean Stack',
-    tag   = 'STACK4',
-    desc1 = 'Auto NPF shutter + ISO 3200 x 4 frames averaged in 16-bit SDRAM RAW.',
-    desc2 = '2x SNR boost with pinpoint stars; saves stacked DNG + Astro JPEG.',
-    run   = function()
-      local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
-      penth4x.setup({ wb = 'daylight', iso = 3200, nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
-      local ok, res = penth4x.stack(4, { mode = 'mean', settle = 2, tv_num = tn, tv_den = td, tag = 'STACK4x' })
-      if not ok then return false, tostring(res) end
-      return true, string.format('4x Stack @ %s ISO 3200 (%dmm) saved!', tlbl, fmm)
-    end,
-  },
-  {
     name  = 'Star Trails / Aurora (6x)',
     tag   = 'MAX6',
-    desc1 = 'Auto NPF shutter + ISO 3200 x 6 Live Composite max-blend in SDRAM.',
+    desc1 = 'Auto darks + NPF Tv + ISO 3200 x 6 Live Composite max-blend.',
     desc2 = 'Builds bright star trails or aurora curtains into DNG + JPEG.',
     run   = function()
       local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+      penth4x.ensure_darks(5)
+      if penth4x.aborted() then return false, 'Aborted' end
       penth4x.setup({ wb = 'daylight', iso = 3200, nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
       local ok, res = penth4x.stack(6, { mode = 'max', settle = 1, tv_num = tn, tv_den = td, tag = 'TRAIL6x' })
       if not ok then return false, tostring(res) end
@@ -344,16 +407,16 @@ penth4x._builtins = {
       penth4x.status('Auto-ETTR', 'Step 1/2: Scout Frame (RAM only)', 'Measuring 12-bit RAW highlight headroom...', 25)
       local sc, err = penth4x.scout({})
       if not sc then return false, 'Scout failed: ' .. tostring(err) end
-      local p98 = tonumber(sc.p98 or sc.hi or sc.p95 or 2048) or 2048
+      local p99 = tonumber(sc.p99 or sc.p98 or 2048) or 2048
       local ev_shift = 0.0
-      if p98 < 1800 then ev_shift = 1.0
-      elseif p98 < 2600 then ev_shift = 0.5
-      elseif p98 > 3950 then ev_shift = -1.0
-      elseif p98 > 3750 then ev_shift = -0.5 end
+      if p99 < 1800 then ev_shift = 1.0
+      elseif p99 < 2600 then ev_shift = 0.5
+      elseif p99 > 3950 then ev_shift = -1.0
+      elseif p99 > 3750 then ev_shift = -0.5 end
       local ok, res = penth4x.shoot({
         ev = ev_shift, settle = 1, tag = 'ETTR',
         label = string.format('Step 2/2: Keeper (EV %+.1f)', ev_shift),
-        sub   = string.format('Scout 12-bit p98=%d -> optimal SNR exposure', p98),
+        sub   = string.format('Scout 12-bit p99=%d -> optimal SNR exposure', p99),
         pct   = 65,
       })
       if not ok then return false, tostring(res) end
