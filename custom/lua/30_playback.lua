@@ -33,7 +33,91 @@ local pz = {
   pal_sel = 1,
   cmp_a = 1, cmp_b = 2, cmp_side = 1, cmp_key = '', cmp_ok_a = false, cmp_ok_b = false,
   ss_paused = false, ss_tick = 0, ss_idx = 1, ss_ok = false,
+  del_marks = {}, last_erase_path = nil, last_erase_ms = 0, last_erase_prev = nil,
+  del_dlg = { ret = 'thumb_grid', sel = 1, confirm = false, confirm_yes = false, msg = '', prog = '' },
 }
+
+function pz.del_count()
+  local n = 0
+  for _, e in ipairs(shot_lines) do
+    if pz.del_marks[e.path] then n = n + 1 end
+  end
+  return n
+end
+
+function pz.tap_erase()
+  local e = shot_lines[shot_sel]
+  if not e then return end
+  local now = cam.uptime_ms and cam.uptime_ms() or 0
+  if e.protected then
+    pz.last_erase_path = nil
+    photo_dev_msg = e.name .. ' is PROTECTED (unlock via Fn Palette)'
+    return
+  end
+  local prev = pz.del_marks[e.path] and true or false
+  pz.last_erase_path = e.path
+  pz.last_erase_prev = prev
+  pz.last_erase_ms = now
+  if prev then
+    pz.del_marks[e.path] = nil
+    photo_dev_msg = string.format('Unmarked %s (%d tagged)', e.name, pz.del_count())
+  else
+    pz.del_marks[e.path] = true
+    photo_dev_msg = string.format('Marked %s (%d tagged - hold DEL for options)', e.name, pz.del_count())
+  end
+end
+
+function pz.hold_erase(ret_scr)
+  local e = shot_lines[shot_sel]
+  local now = cam.uptime_ms and cam.uptime_ms() or 0
+  -- Revert the press-edge toggle if the user held Delete to open the bulk dialog
+  if e and pz.last_erase_path == e.path and (now - (pz.last_erase_ms or 0)) < 1800 then
+    if pz.last_erase_prev then pz.del_marks[e.path] = true
+    else pz.del_marks[e.path] = nil end
+    pz.last_erase_path = nil
+  end
+  local d = pz.del_dlg
+  d.ret = ret_scr or 'thumb_grid'
+  d.sel = (pz.del_count() > 0) and 2 or 1
+  d.confirm = false
+  d.confirm_yes = false
+  d.msg = ''
+  d.prog = ''
+  photo_dev_msg = ''
+  screen = 'delete_photo'
+end
+
+function pz.bulk_targets(mode)
+  local targets, locked = {}, 0
+  local total = #shot_lines
+  if mode == 1 then
+    local e = shot_lines[shot_sel]
+    if e then
+      if e.protected then locked = 1 else targets[1] = e end
+    end
+  elseif mode == 2 then
+    for _, e in ipairs(shot_lines) do
+      if pz.del_marks[e.path] then
+        if e.protected then locked = locked + 1 else targets[#targets + 1] = e end
+      end
+    end
+  elseif mode == 3 then
+    for i = 1, shot_sel - 1 do
+      local e = shot_lines[i]
+      if e then
+        if e.protected then locked = locked + 1 else targets[#targets + 1] = e end
+      end
+    end
+  elseif mode == 4 then
+    for i = shot_sel + 1, total do
+      local e = shot_lines[i]
+      if e then
+        if e.protected then locked = locked + 1 else targets[#targets + 1] = e end
+      end
+    end
+  end
+  return targets, locked
+end
 
 function pz.exif_desq_idx(ex)
   if not ex then return 0 end
@@ -291,6 +375,7 @@ local function draw_photo_view()
   end
   local short_name = string.match(photo_path, '([^\\]+)$') or photo_path
   local lock_tag = photo_protected and ' [LOCK]' or ''
+  local del_tag  = pz.del_marks[photo_path] and ' [DEL]' or ''
   local has_ram_raw = (photo_kind == 'jpg' and cam.raw_ring_has and cam.raw_ring_has(photo_path)) and true or false
   local ram_tag = has_ram_raw and ' [RAM RAW]' or ''
   -- Frosted top HUD strip
@@ -304,8 +389,8 @@ local function draw_photo_view()
     or (pz.peak_info and string.format('PEAK %d/100 (%d%s)', pz.peak_info.score or 0, pz.peak_info.blocks or 0, pz.peak_info.hw_dct and ' HW' or ''))
     or ((pz.ir_ttl and pz.ir_ttl > 0) and 'INSTANT REVIEW' or (mode_titles[photo_view_mode] or 'PLAYBACK'))
   ui.label(hdr_title, 14, 12, (pz.raw_loupe and T.pro) or ((z > 1 or pz.peak_info or (pz.ir_ttl and pz.ir_ttl > 0)) and T.value or T.ok), 16)
-  ui.label(string.format('%d/%d %s%s%s', shot_sel, #shot_lines, short_name, ram_tag, lock_tag),
-    264, 12, (has_ram_raw and T.info) or (photo_protected and T.warn) or T.value, 16)
+  ui.label(string.format('%d/%d %s%s%s%s', shot_sel, #shot_lines, short_name, ram_tag, lock_tag, del_tag),
+    264, 12, (del_tag ~= '' and T.danger) or (has_ram_raw and T.info) or (photo_protected and T.warn) or T.value, 16)
 
   if z > 1 then
     -- Authentic Pentax K10D zoom crop navigation minimap (bottom-right)
@@ -649,19 +734,136 @@ local function draw_slideshow()
   ui.render()
 end
 
--- ---- Real Delete Photo Confirmation Dialog ----
+-- ---- Bulk Delete Dialog (Tap DEL to mark, Hold DEL for Selected / Tagged / Older / Newer) ----
 local function draw_delete_photo()
+  local d = pz.del_dlg
+  local total = #shot_lines
   local entry = shot_lines[shot_sel]
-  local pth = entry and entry.path or photo_path
-  local det = string.format('File: %s   (%s)   %s', pth, fmt_bytes(entry and entry.size or photo_bytes),
-    (entry and entry.protected) and '[PROTECTED]' or '[Unlocked]')
-  local l1 = (entry and entry.protected)
-    and 'This photo is PROTECTED and cannot be erased.'
-    or 'Permanently delete this file from the SD card?'
-  local l2 = (entry and entry.protected)
-    and 'Unlock via Fn Playback Palette before deleting.'
-    or 'This photo will be permanently deleted from the SD card.'
-  chrome.confirm_dialog('DELETE PHOTO', 'ERASE', l1, l2, det, del_confirm, tr('delete'), T.danger, del_msg)
+  local t1, l1 = pz.bulk_targets(1)
+  local t2, l2 = pz.bulk_targets(2)
+  local t3, l3 = pz.bulk_targets(3)
+  local t4, l4 = pz.bulk_targets(4)
+
+  local function fmt_cnt(n, lk, extra)
+    local s = string.format('%d file%s', n, (n == 1) and '' or 's')
+    if extra and extra ~= '' then s = s .. ' ' .. extra end
+    if lk > 0 then s = s .. string.format(' (%d locked)', lk) end
+    return s
+  end
+
+  local opts = {
+    { title = 'Delete Selected',
+      desc  = entry and ((#t1 == 1) and (entry.name .. '  (1 file)') or (entry.name .. '  [PROTECTED]')) or 'No photo selected',
+      cnt   = #t1 },
+    { title = 'Delete Tagged',
+      desc  = (#t2 > 0) and fmt_cnt(#t2, l2, 'marked') or '0 tagged (tap DEL in gallery to mark)',
+      cnt   = #t2 },
+    { title = 'Delete Older',
+      desc  = (shot_sel > 1) and fmt_cnt(#t3, l3, string.format('(#1..#%d)', shot_sel - 1)) or 'No older frames',
+      cnt   = #t3 },
+    { title = 'Delete Newer',
+      desc  = (shot_sel < total) and fmt_cnt(#t4, l4, string.format('(#%d..#%d)', shot_sel + 1, total)) or 'No newer frames',
+      cnt   = #t4 },
+  }
+
+  built_screen = nil
+  chrome.begin(nil, 'delete_bulk')
+  local tag_n = #t2
+  local hdr_r = (tag_n > 0) and string.format('#%d/%d | %d TAGGED', shot_sel, total, tag_n)
+    or string.format('#%d / %d files', shot_sel, total)
+  chrome.header('BULK DELETE', hdr_r, T.danger, (tag_n > 0) and T.danger or T.warn)
+  chrome.body(T.danger)
+
+  for i = 1, 4 do
+    local o = opts[i]
+    local y = 82 + (i - 1) * 60
+    local sel = (i == d.sel)
+    local en = (o.cnt > 0)
+    local bg = sel and (en and T.sel_bg or T.surface) or ((i % 2 == 0) and T.card or T.card_alt)
+    local bd = sel and (en and T.danger or T.border_hi) or T.border
+    ui.box(24, y, 592, 52, bg, bd, 6, sel and 2 or 1)
+    ui.label(o.title, 40, y + 14, sel and (en and T.sel_fg or T.muted) or (en and T.text or T.muted), 18)
+    ui.label(o.desc, 232, y + 16, sel and (en and T.white or T.muted) or (en and T.info or T.muted), 14)
+  end
+
+  local cur = opts[d.sel] or opts[1]
+  local is_prog = (d.prog and d.prog ~= '')
+  local is_conf = (not is_prog) and d.confirm and (cur.cnt > 0)
+  ui.box(24, 328, 592, 82, is_conf and T.surface or T.card,
+         (is_conf or is_prog) and T.danger or T.border_hi, 6, is_conf and 2 or 1)
+  local st_l1 = is_prog and d.prog
+    or (is_conf and string.format('PERMANENTLY DELETE %d FILE%s (%s)?', cur.cnt, (cur.cnt == 1) and '' or 'S', cur.title)
+    or ((d.msg and d.msg ~= '') and d.msg or ('Selected: ' .. cur.title .. '  -  ' .. cur.desc)))
+  ui.label(string.sub(st_l1, 1, 66), 40, 340, (is_conf or is_prog) and T.danger or ((d.msg ~= '') and T.warn or T.text), 14)
+
+  -- Confirm YES/NO buttons (visible only in Stage 2 confirm; hidden via w=0 otherwise!)
+  local c_no_bg  = (not d.confirm_yes) and T.sel_bg or T.card
+  local c_yes_bg = d.confirm_yes and T.danger or T.card
+  ui.box(40,  366, is_conf and 260 or 0, is_conf and 34 or 0, c_no_bg,  (not d.confirm_yes) and T.sel_bd or T.border, 5, (not d.confirm_yes) and 2 or 1)
+  ui.label(is_conf and 'CANCEL' or '', 136, 374, (not d.confirm_yes) and T.sel_fg or T.muted, 16)
+  ui.box(340, 366, is_conf and 260 or 0, is_conf and 34 or 0, c_yes_bg, d.confirm_yes and T.white or T.danger, 5, d.confirm_yes and 2 or 1)
+  local y_lbl = is_conf and string.format('DELETE (%d)', cur.cnt) or ''
+  ui.label(y_lbl, 412, 374, d.confirm_yes and T.white or T.danger, 16)
+
+  local hint = (not is_conf and not is_prog)
+    and ((tag_n > 0) and 'OK: Choose  |  GREEN: Clear All Tags  |  MENU: Back'
+         or 'U/D/Dial: Option  |  OK: Choose  |  MENU: Cancel') or ''
+  ui.label(hint, 40, 374, T.muted, 14)
+
+  chrome.footer(is_conf and 'L/R/Dial: Cancel/Delete  |  OK: Execute  |  MENU: Back'
+    or 'U/D: Option  |  OK: Select  |  G: Clear Tags  |  MENU: Cancel')
+  ui.render()
+end
+
+function pz.exec_bulk_delete(mode)
+  local d = pz.del_dlg
+  local targets, locked = pz.bulk_targets(mode)
+  if #targets == 0 then
+    d.confirm = false; d.confirm_yes = false
+    d.msg = (locked > 0) and 'All matching files are PROTECTED (unlock first)' or 'Nothing to delete'
+    return false
+  end
+  local deleted = {}
+  local ok_n, fail_n = 0, 0
+  local n_tot = #targets
+  for i, e in ipairs(targets) do
+    if i == 1 or (i % 4) == 0 or i == n_tot then
+      d.prog = string.format('Deleting %d / %d  (%s)...', i, n_tot, e.name)
+      draw_delete_photo()
+    end
+    local ok = cam.delete_file(e.path)
+    if ok then
+      deleted[e.path] = true
+      pz.del_marks[e.path] = nil
+      ok_n = ok_n + 1
+    else
+      fail_n = fail_n + 1
+    end
+  end
+  -- Compact shot_lines in-memory (no 650ms full SD directory rescan!)
+  local kept = {}
+  for _, e in ipairs(shot_lines) do
+    if not deleted[e.path] then kept[#kept + 1] = e end
+  end
+  shot_lines = kept
+  if #shot_lines == 0 then shot_sel = 1
+  elseif shot_sel > #shot_lines then shot_sel = #shot_lines end
+  pz.thumb_page = -1
+  d.confirm = false; d.confirm_yes = false; d.prog = ''; d.msg = ''
+
+  local msg = string.format('Deleted %d file%s', ok_n, (ok_n == 1) and '' or 's')
+  if locked > 0 then msg = msg .. string.format(' (%d locked)', locked) end
+  if fail_n > 0 then msg = msg .. string.format(' (%d err)', fail_n) end
+  photo_dev_msg = msg
+
+  if #shot_lines == 0 then
+    screen = 'thumb_grid'
+  elseif d.ret == 'photo' then
+    if not open_shot_photo(shot_sel) then screen = 'thumb_grid' end
+  else
+    screen = d.ret or 'thumb_grid'
+  end
+  return true
 end
 
 -- ---- DCIM Directory / Folder View (Rear E-Dial Zoom Out from Gallery: 100 / 101 / 102) ----
@@ -754,7 +956,10 @@ local function draw_thumb_grid()
   -- 4 thin 4px border strips + the 30px bottom caption bar (~23k px vs 89k px!).
   ui.frame('thumb_grid')
   ui.set_bg(T.bg)
-  chrome.header('GALLERY [' .. (pz.dir_name or 'ALL') .. ']', string.format('%d files (%d/%d)', total, page, total_pages), T.play, T.ok)
+  local del_n = pz.del_count()
+  local hdr_r = (del_n > 0) and string.format('%d TAGGED (%d/%d)', del_n, page, total_pages)
+    or string.format('%d files (%d/%d)', total, page, total_pages)
+  chrome.header('GALLERY [' .. (pz.dir_name or 'ALL') .. ']', hdr_r, T.play, (del_n > 0) and T.danger or T.ok)
   chrome.body(T.play)
   chrome.scrollbar(page, total_pages, T.play)
 
@@ -767,6 +972,7 @@ local function draw_thumb_grid()
     local has_thumb = has_tile and (pz.thumb_ok[slot] and true or false) or false
     local is_raw = has_tile and (e.kind == 'dng' or e.kind == 'pef') or false
     local is_lk = has_tile and (e.protected and true or false) or false
+    local is_del = has_tile and (pz.del_marks[e.path] and true or false) or false
 
     -- 1. Static outer card + static inner cutout (never repainted on in-page cursor moves!)
     ui.box(c.x, c.y, has_tile and 282 or 0, has_tile and 158 or 0, T.card, T.border_hi, 6, 1)
@@ -780,13 +986,15 @@ local function draw_thumb_grid()
     -- 3. Bottom 30px caption strip (highlights cleanly with selection)
     ui.box(c.x + 5, c.y + 123, has_tile and 272 or 0, has_tile and 30 or 0,
            sel and T.sel_bg or T.card, sel and T.sel_bd or T.card, 3, sel and 1 or 0)
-    -- 4. Overlay badges on Layer A thumbnail (hidden via w=0 when unused)
+    -- 4. Overlay badges on Layer A thumbnail (hidden via w=0 when unused; top-right shows DEL or LOCK)
     local show_raw = has_thumb and is_raw
-    local show_lk  = has_thumb and is_lk
+    local show_tr  = has_tile and (is_del or (has_thumb and is_lk))
     ui.box(c.x + 10, c.y + 8, show_raw and 54 or 0, show_raw and 22 or 0, T.frost, T.pro, 3, 1)
     ui.label(show_raw and string.upper(e.kind) or '', c.x + 18, c.y + 11, T.pro, 14)
-    ui.box(c.x + 212, c.y + 8, show_lk and 62 or 0, show_lk and 22 or 0, T.frost, T.warn, 3, 1)
-    ui.label(show_lk and 'LOCK' or '', c.x + 220, c.y + 11, T.warn, 14)
+    ui.box(c.x + 212, c.y + 8, show_tr and 62 or 0, show_tr and 22 or 0,
+           is_del and T.danger or T.frost, is_del and T.white or T.warn, 3, 1)
+    ui.label(show_tr and (is_del and ' DEL' or 'LOCK') or '', c.x + 220, c.y + 11,
+             is_del and T.white or T.warn, 14)
     -- 5. Fallback text for BMP or preview-less RAW (empty when thumbnail present)
     local fb = has_tile and (not has_thumb)
     ui.label(fb and e.name or '', c.x + 18, c.y + 24, sel and T.value or T.text, 20)
@@ -797,14 +1005,14 @@ local function draw_thumb_grid()
     -- 6. Caption labels
     local cap_l = has_tile and (has_thumb and e.name or (is_raw and 'OK: View EXIF | Fn: Lab' or e.name)) or ''
     local cap_r = (has_tile and has_thumb) and string.format('#%02d %s', idx, fmt_bytes(e.size)) or ''
-    ui.label(cap_l, c.x + 10, c.y + 130, sel and T.sel_fg or T.text, 14)
+    ui.label(cap_l, c.x + 10, c.y + 130, sel and T.sel_fg or (is_del and T.danger or T.text), 14)
     ui.label(cap_r, c.x + 162, c.y + 130, sel and T.white or T.info, 14)
   end
 
   if photo_dev_msg and photo_dev_msg ~= '' then
     chrome.footer(string.sub(photo_dev_msg, 1, 66))
   else
-    chrome.footer('Dial:View/Dirs | 4-Way:Tile | OK:Open | G:2x2 Sheet | DEL:Del')
+    chrome.footer('Dial:View/Dirs | 4-Way:Tile | DEL:Tag | Hold DEL:Bulk Del')
   end
   ui.render()
 end
@@ -822,13 +1030,16 @@ local function draw_shots()
     chrome.header('DCIM PHOTO GALLERY', '0 files (1/1)', T.play, T.ok)
     chrome.body(T.play)
     ui.label('No photos on SD card yet (press Shutter to capture).', 32, 112, T.value, 16)
-    chrome.footer('U/D: Select  |  OK: View Photo  |  LEFT: 4-Up Grid  |  ERASE: Del  |  PLAY: Exit')
+    chrome.footer('U/D: Select  |  OK: View Photo  |  LEFT: 4-Up Grid  |  DEL: Tag/Hold')
     ui.render()
     return
   end
 
   chrome.begin(nil, 'shots')
-  chrome.header('DCIM PHOTO GALLERY', string.format('%d files (%d/%d)', total, page, total_pages), T.play, T.ok)
+  local del_n = pz.del_count()
+  local hdr_r = (del_n > 0) and string.format('%d TAGGED (%d/%d)', del_n, page, total_pages)
+    or string.format('%d files (%d/%d)', total, page, total_pages)
+  chrome.header('DCIM PHOTO GALLERY', hdr_r, T.play, (del_n > 0) and T.danger or T.ok)
   chrome.body(T.play)
   chrome.scrollbar(page, total_pages, T.play)
   local rw_w = (total_pages > 1) and 580 or 592
@@ -838,17 +1049,19 @@ local function draw_shots()
     local has = (i <= total)
     local e = has and shot_lines[i] or nil
     local sel = has and (i == shot_sel) or false
+    local is_del = has and (pz.del_marks[e.path] and true or false) or false
     ui.box(24, y, has and rw_w or 0, has and 46 or 0,
            sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt),
-           sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+           sel and T.sel_bd or (is_del and T.danger or T.border), 5, sel and 2 or 1)
     local ltag = (has and e.protected) and ' [LOCK]' or ''
-    ui.label(has and string.format('#%02d  %s  [%s]%s', i, e.path, string.upper(e.kind), ltag) or '',
-             36, y + 6, sel and T.sel_fg or T.text, 14)
+    local dtag = is_del and ' [DEL]' or ''
+    ui.label(has and string.format('#%02d  %s  [%s]%s%s', i, e.path, string.upper(e.kind), ltag, dtag) or '',
+             36, y + 6, sel and T.sel_fg or (is_del and T.danger or T.text), 14)
     ui.label(has and string.format('%s  (%d bytes)', fmt_bytes(e.size), e.size) or '',
              36, y + 24, sel and T.white or T.muted, 14)
   end
   ui.label(photo_dev_msg or '', 28, 398, T.warn, 14)
-  chrome.footer('U/D: Select  |  OK: View Photo  |  LEFT: 4-Up Grid  |  ERASE: Del  |  PLAY: Exit')
+  chrome.footer('U/D:Sel | OK:View | L:Grid | DEL:Tag | Hold DEL:Bulk Del')
   ui.render()
 end
 

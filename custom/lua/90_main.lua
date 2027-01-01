@@ -745,31 +745,57 @@ function on_input(ev)
       end
       return
     end
-    if ev.erase then
-      del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return
+    if ev.erase_hold and #shot_lines > 0 then
+      pz.hold_erase('photo'); on_draw(); return
+    end
+    if ev.erase and #shot_lines > 0 then
+      pz.tap_erase(); on_draw(); return
     end
     if ev.left  and shot_sel > 1 then open_shot_photo(shot_sel - 1); on_draw(); return end
     if ev.right and shot_sel < #shot_lines then open_shot_photo(shot_sel + 1); on_draw(); return end
     return
   end
 
-  -- ---- Delete Photo Confirmation ----
+  -- ---- Bulk Delete Dialog (Delete Selected / Tagged / Older / Newer) ----
   if screen == 'delete_photo' then
-    if ev.menu or ev.info then screen = 'photo'; on_draw(); return end
-    if ev.left or ev.right then del_confirm = not del_confirm; on_draw(); return end
+    local d = pz.del_dlg
+    if ev.menu or ev.info then
+      if d.confirm then
+        d.confirm = false; d.confirm_yes = false; on_draw(); return
+      end
+      screen = d.ret or 'thumb_grid'; on_draw(); return
+    end
+    if d.confirm then
+      if ev.left or ev.right or ev.up or ev.down
+         or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
+        d.confirm_yes = not d.confirm_yes; on_draw(); return
+      end
+      if ev.ok then
+        if not d.confirm_yes then
+          d.confirm = false; d.confirm_yes = false; on_draw(); return
+        end
+        pz.exec_bulk_delete(d.sel)
+        on_draw(); return
+      end
+      return
+    end
+    if ev.up or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0) then
+      d.sel = ((d.sel - 2) % 4) + 1; d.msg = ''; on_draw(); return
+    end
+    if ev.down or (ev.front_dial and ev.front_dial > 0) or (ev.rear_dial and ev.rear_dial > 0) then
+      d.sel = (d.sel % 4) + 1; d.msg = ''; on_draw(); return
+    end
+    if ev.green then
+      pz.del_marks = {}
+      d.msg = 'Cleared all deletion tags'
+      on_draw(); return
+    end
     if ev.ok then
-      if not del_confirm then screen = 'photo'; on_draw(); return end
-      local entry = shot_lines[shot_sel]
-      local pth = entry and entry.path or photo_path
-      local ok, err = cam.delete_file(pth)
-      if ok then
-        load_shot_log()
-        del_confirm = false; del_msg = ''
-        photo_dev_msg = 'Deleted ' .. (entry and entry.name or pth)
-        screen = 'shots'
+      local t, lk = pz.bulk_targets(d.sel)
+      if #t == 0 then
+        d.msg = (lk > 0) and 'Matching files are PROTECTED (unlock first)' or 'No matching files to delete'
       else
-        del_msg = 'Blocked: ' .. tostring(err or 'Cannot delete')
-        del_confirm = false
+        d.confirm = true; d.confirm_yes = false; d.msg = ''
       end
       on_draw(); return
     end
@@ -817,7 +843,8 @@ function on_input(ev)
         on_draw(); return
       end
     end
-    if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
+    if ev.erase_hold and #shot_lines > 0 then pz.hold_erase('thumb_grid'); on_draw(); return end
+    if ev.erase and #shot_lines > 0 then pz.tap_erase(); on_draw(); return end
     if ev.right and shot_sel < #shot_lines then shot_sel = shot_sel + 1; photo_dev_msg = ''; on_draw(); return end
     if ev.left  and shot_sel > 1 then shot_sel = shot_sel - 1; photo_dev_msg = ''; on_draw(); return end
     if ev.down  and shot_sel + 2 <= #shot_lines then shot_sel = shot_sel + 2; photo_dev_msg = ''; on_draw(); return end
@@ -834,7 +861,8 @@ function on_input(ev)
     if ev.rear_dial and ev.rear_dial > 0 and #shot_lines > 0 then if open_shot_photo(shot_sel) then on_draw(); return end end
     if ev.left then screen = 'thumb_grid'; on_draw(); return end
     if ev.fn   and #shot_lines > 0 then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
-    if ev.erase and #shot_lines > 0 then del_confirm = false; del_msg = ''; screen = 'delete_photo'; on_draw(); return end
+    if ev.erase_hold and #shot_lines > 0 then pz.hold_erase('shots'); on_draw(); return end
+    if ev.erase and #shot_lines > 0 then pz.tap_erase(); on_draw(); return end
     if ev.down and shot_sel < #shot_lines then shot_sel = shot_sel + 1; on_draw(); return end
     if ev.up   and shot_sel > 1 then shot_sel = shot_sel - 1; on_draw(); return end
     if ev.ok or ev.right then

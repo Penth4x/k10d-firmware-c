@@ -4419,7 +4419,11 @@ static int l_cam_poll_input(lua_State *L) {
         return 1;
     }
 
-    /* Track continuously held buttons (>= 1000 ticks = ~5s -> stuck_mask bit) */
+    /* Track continuously held buttons (>= 1000 ticks = ~5s -> stuck_mask bit)
+     * plus wall-clock 550 ms long-press hold detection for ERASE (bulk-delete dialog). */
+    static uint32_t g_erase_down_ms;
+    static uint8_t  g_erase_pressed;
+    static uint8_t  g_erase_hold_sent;
     static const struct { uint8_t byte_i; uint8_t mask; const char *name; } k_btn_map[17] = {
         { 3, 0x08, "up" },     { 3, 0x04, "down" },   { 3, 0x02, "left" },
         { 3, 0x01, "right" },  { 3, 0x10, "ok" },     { 3, 0x80, "menu" },
@@ -4446,6 +4450,21 @@ static int l_cam_poll_input(lua_State *L) {
             }
         }
     }
+    int erase_hold_fired = 0;
+    if ((pkt.data[5] & 0x40U) == 0U) {
+        uint32_t now_ms = k10d_uptime_ms_low();
+        if (!g_erase_pressed) {
+            g_erase_pressed = 1U;
+            g_erase_down_ms = now_ms;
+            g_erase_hold_sent = 0U;
+        } else if (!g_erase_hold_sent && (uint32_t)(now_ms - g_erase_down_ms) >= 550U) {
+            g_erase_hold_sent = 1U;
+            erase_hold_fired = 1;
+        }
+    } else {
+        g_erase_pressed = 0U;
+        g_erase_hold_sent = 0U;
+    }
 
     uint8_t lever_raw = (uint8_t)(((g_prev_btn[4] ^ pkt.data[4]) & 0x7eU) |
                                   ((g_prev_btn[3] ^ pkt.data[3]) & 0x60U));
@@ -4471,7 +4490,7 @@ static int l_cam_poll_input(lua_State *L) {
 
     memcpy(g_prev_btn, pkt.data, 9);
 
-    if (fired_mask == 0U && lever_chg == 0U && fdial == 0 && rdial == 0) {
+    if (fired_mask == 0U && !erase_hold_fired && lever_chg == 0U && fdial == 0 && rdial == 0) {
         lua_pushnil(L);
         return 1;
     }
@@ -4483,6 +4502,7 @@ static int l_cam_poll_input(lua_State *L) {
             lua_setfield(L, -2, k_btn_map[i].name);
         }
     }
+    if (erase_hold_fired) { lua_pushboolean(L, 1); lua_setfield(L, -2, "erase_hold"); }
     if (lever_chg)     { lua_pushboolean(L, 1); lua_setfield(L, -2, "lever"); }
     if (fdial != 0)    { lua_pushinteger(L, fdial); lua_setfield(L, -2, "front_dial"); }
     if (rdial != 0)    { lua_pushinteger(L, rdial); lua_setfield(L, -2, "rear_dial"); }
