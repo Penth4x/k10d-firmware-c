@@ -518,12 +518,11 @@ function on_input(ev)
       liveview.close('info')
       on_draw()
       -- Companion was in Factory Mode 0x80 during the physical shutter press, so it ignored it.
-      -- After 0x8c/0x8a/0x81, Companion needs ~600 ms to finish mirror re-cock + normal-mode exit
-      -- (plus release of physical SWR if still held) before accepting 0x78/0x79. Retry once if
-      -- attempt #1 lands on Companion's 10s meter-sleep boundary (verified 4/4 on Body #1).
-      if cam.wait_ccd then cam.wait_ccd(pre_seq, 600) end
+      -- Benchmarked minimum on Body #1: 80 ms post-0x81 settle + 0x78 meter wake + 200 ms = 280 ms
+      -- total before 0x79 mechanical release (5/5 verified; retries once on 10s meter boundary).
+      if cam.wait_ccd then cam.wait_ccd(pre_seq, 80) end
       if cam.switch_state and cam.wait_ccd then
-        for _ = 1, 8 do
+        for _ = 1, 6 do
           local sw = cam.switch_state()
           if not (sw and sw.swr) or (cam.ccd_seq and (cam.ccd_seq() or 0) ~= pre_seq) then break end
           cam.wait_ccd(pre_seq, 50)
@@ -533,12 +532,12 @@ function on_input(ev)
         for attempt = 1, 2 do
           if cam.ccd_seq and (cam.ccd_seq() or 0) ~= pre_seq then break end
           if cam.arm_ccd then cam.arm_ccd(true) end
-          cam.shutter_fire(1, 800)
-          if cam.wait_ccd then cam.wait_ccd(pre_seq, 250) end
+          cam.shutter_fire(1, 600)
+          if cam.wait_ccd then cam.wait_ccd(pre_seq, (attempt == 1) and 200 or 240) end
           if not cam.ccd_seq or (cam.ccd_seq() or 0) == pre_seq then
-            cam.shutter_fire(0, 3500)
+            cam.shutter_fire(0, 3000)
           end
-          if cam.wait_ccd and cam.wait_ccd(pre_seq, 1800) then break end
+          if cam.wait_ccd and cam.wait_ccd(pre_seq, 1400) then break end
         end
       end
     end
