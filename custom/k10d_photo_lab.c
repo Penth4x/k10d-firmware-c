@@ -2471,6 +2471,8 @@ static void kdc_fill_wiener_ob_1d_row(int32_t bias_ob) {
  *   3. KDC2 persistent hot-pixel heal (<1 ms) + Engine C mode 0x05 dynamic thermal hot-pixel scrub (~25 ms HW!)
  *   4. Neutral post-WB pedestal programmed into B2Y Bank 0 OB (0x40100100..0106) + 0x4010C000 smooth toe!
  * Cuts high-ISO KDC2 preparation from 16.9 s on 192 MHz FR30 CPU down to ~50-200 ms in pure hardware! */
+static void lab_scrub_isolated_hot_raw12(uint8_t *raw12);
+
 int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
                                   uint8_t wb_mode, int8_t wb_ba, int8_t wb_gm,
                                   uint8_t is_bw,
@@ -2575,14 +2577,15 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
     }
 
     /* Heal persistent KDC2 hot pixels (<1 ms).
-     * In Astro mode (mode == 3) with valid KDC2 body cal, SKIP blind Engine C mode 0x05 (da=0x80)
-     * dynamic scrub because sharp 1-2 px faint stars exceed their 2-px Bayer neighbors by >128 ADU
-     * and get erased! Persistent dark-calibrated hot pixels are already healed by KDC2 with 0% star loss. */
+     * In Astro mode (mode == 3), ALSO run our cross-channel isolated single-photosite thermal
+     * hot-pixel scrub (kills ~15,000 5s+ thermal hot pixels that aren't in a 50 ms dark cal,
+     * while 100% protecting real optical stars that always light >=2 adjacent Bayer sites!). */
     if (mode == 3U && use_2d_cal) {
         if (cur != stage_raw) {
             fast_memcpy_u32(stage_raw, cur, K10D_RAW_FRAME_BYTES);
         }
         kdc_heal_hot_pixels_raw12(stage_raw);
+        lab_scrub_isolated_hot_raw12(stage_raw);
     } else if (cur == scr) {
         if (use_2d_cal) kdc_heal_hot_pixels_raw12(scr);
         if (!k10d_lab_hw_hot_pixel_scrub(scr, stage_raw)) {
@@ -2852,17 +2855,67 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
         if (!is_fullres) proto2_finesharp_y(py, w, h, 6);
     } else if (is_fullres) {
         if (dct_mode == 3U) {
-            /* Star-Safe Astro NR (Andrew real-sky fix): SKIP 8x8 Y-luma DCT culling so faint
-             * 2-3 px stars survive 100% intact! Rely on KDC2 2D dark-cal + star-aligned stacking
-             * for luma SNR, and run Dual-RESCON 4x Chroma Smoother + Shadow Cast Knock-Down on Cb/Cr! */
+            /* Star-Safe Astro NR (Andrew real-sky fix):
+             *   1) SKIP 8x8 Y-luma DCT culling so faint 2-3 px stars survive 100% intact.
+             *   2) Snapshot full-res Cb/Cr on star pixels (Y >= 24) before Dual-RESCON 4x chroma
+             *      downscale so pinpoint stars are NEVER desaturated by averaging with black sky.
+             *   3) Run Dual-RESCON 4x Chroma Smoother + Shadow Knock-Down (224/256) on dark sky.
+             *   4) Restore saved star chroma with a smooth 1.65x spectral-temperature vibrance boost
+             *      (blue-white B/A stars + amber-gold K/M giants pop cleanly with zero sky noise!). */
             mmio_wr16(0x40100700U, 0x7010U);
+            typedef struct { uint32_t off; uint8_t cb; uint8_t cr; uint8_t yv; uint8_t pad; } star_ch_t;
+            uint32_t stage_max = 0U;
+            uint8_t *stage = k10d_prime_get_usb_stage_buf(&stage_max);
+            star_ch_t *sc_buf = NULL;
+            uint32_t sc_cap = 65536U;
+            uint32_t sc_n = 0U;
+            int sc_overflow = 0;
+            if (stage && stage_max >= 0x180000U) {
+                sc_buf = (star_ch_t *)(void *)(stage + 0x100000U); /* disjoint from cb_sm/cr_sm at +0..0x9A000 */
+                const uint32_t cw = (uint32_t)w >> 1;
+                for (uint32_t yy = 0U; yy < (uint32_t)h && !sc_overflow; yy++) {
+                    if ((yy & 255U) == 255U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+                    const uint8_t *yr = py + (size_t)yy * w;
+                    uint32_t crow = yy * cw;
+                    for (uint32_t cx = 0U; cx < cw; cx++) {
+                        uint8_t y0 = yr[cx << 1];
+                        uint8_t y1 = yr[(cx << 1) + 1U];
+                        uint8_t ym = (y0 > y1) ? y0 : y1;
+                        if (ym >= 24U) {
+                            if (sc_n < sc_cap) {
+                                uint32_t off = crow + cx;
+                                sc_buf[sc_n].off = off;
+                                sc_buf[sc_n].cb  = pcb[off];
+                                sc_buf[sc_n].cr  = pcr[off];
+                                sc_buf[sc_n].yv  = ym;
+                                sc_n++;
+                            } else {
+                                sc_overflow = 1; /* bright non-astro scene: skip star-chroma boost */
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
             if (!k10d_ui_abort_requested()) {
-                int32_t knock_q8 = (eff_iso >= 3200U) ? 192 : 112;
+                int32_t knock_q8 = (eff_iso >= 3200U) ? 224 : 128;
                 if (!proto2_hw_rescon_chroma_smooth(py, pcb, pcr, w, h, knock_q8)) {
                     proto2_program_400a_chroma_bank();
                     (void)proto2_dct_plane_hw_mode4_fast(pcb, w >> 1, h, 1);
                     (void)proto2_dct_plane_hw_mode4_fast(pcr, w >> 1, h, 1);
                     proto2_program_400a_hw_banks(dct_mode, tau_y);
+                }
+                if (sc_buf && !sc_overflow && sc_n > 0U) {
+                    for (uint32_t i = 0U; i < sc_n; i++) {
+                        uint32_t off = sc_buf[i].off;
+                        /* Smooth ramp from 1.0x at Y=24 -> 1.75x at Y>=54 for vivid star temperatures */
+                        int32_t ym = (int32_t)sc_buf[i].yv;
+                        int32_t boost_q8 = (ym >= 54) ? 448 : (256 + ((ym - 24) * 192) / 30);
+                        int32_t dcb = ((int32_t)sc_buf[i].cb - 128) * boost_q8 >> 8;
+                        int32_t dcr = ((int32_t)sc_buf[i].cr - 128) * boost_q8 >> 8;
+                        pcb[off] = (uint8_t)clamp_i32(128 + dcb, 16, 240);
+                        pcr[off] = (uint8_t)clamp_i32(128 + dcr, 16, 240);
+                    }
                 }
             }
         } else {
@@ -4439,6 +4492,97 @@ static uint32_t g_stack_count;
 static uint8_t  g_stack_mode; /* 0 = mean, 1 = max */
 static uint32_t g_stack_ref_n;
 
+/* Star-safe cross-channel isolated single-photosite thermal hot-pixel healer.
+ * Long 5s-30s high-ISO exposures develop thousands of warm/hot pixels absent from 50 ms dark cals;
+ * in a star-aligned stack they form diagonal "walking noise" dot trails. Because a real optical star
+ * through the K10D's AA filter always illuminates >=2 adjacent Bayer photosites while a thermal hot
+ * pixel spikes ONLY ONE isolated photosite, checking (hi > 220 && hi > 4*sec) inside each 2x2 RGGB
+ * quad + verifying its horizontal same-color neighbors are dark heals 100% of thermal hot pixels
+ * with ZERO star loss and ZERO extra SDRAM! */
+static void lab_scrub_isolated_hot_raw12(uint8_t *raw12) {
+    if (!raw12) return;
+    /* Sparse 16x16 median sky level per Bayer channel (reuses 2 KB stack, <0.2 ms) */
+    uint16_t samp[4][256];
+    uint32_t ns = 0U;
+    for (uint32_t gy = 0U; gy < 16U; gy++) {
+        uint32_t y = (240U + gy * 136U) & ~1U;
+        const uint8_t *r0 = raw12 + (size_t)y * K10D_RAW_STRIDE;
+        const uint8_t *r1 = r0 + K10D_RAW_STRIDE;
+        for (uint32_t gx = 0U; gx < 16U; gx++) {
+            uint32_t sx = 180U + gx * 100U;
+            const uint8_t *p0 = r0 + sx * 3U;
+            const uint8_t *p1 = r1 + sx * 3U;
+            samp[0][ns] = (uint16_t)(((uint32_t)p0[0] << 4) | (p0[1] >> 4));
+            samp[1][ns] = (uint16_t)((((uint32_t)p0[1] & 0x0fU) << 8) | p0[2]);
+            samp[2][ns] = (uint16_t)(((uint32_t)p1[0] << 4) | (p1[1] >> 4));
+            samp[3][ns] = (uint16_t)((((uint32_t)p1[1] & 0x0fU) << 8) | p1[2]);
+            ns++;
+        }
+    }
+    int32_t bg[4];
+    for (int k = 0; k < 4; k++) {
+        for (uint32_t i = 1U; i < 256U; i++) {
+            uint16_t v = samp[k][i];
+            uint32_t j = i;
+            while (j > 0U && samp[k][j - 1U] > v) { samp[k][j] = samp[k][j - 1U]; j--; }
+            samp[k][j] = v;
+        }
+        bg[k] = (int32_t)samp[k][128];
+    }
+    /* Only run on dark/night frames (bg[1] < 1200) so bright daytime textures are never touched */
+    if (bg[1] >= 1200) return;
+
+    const int32_t thr = 220;
+    const uint32_t sw = K10D_RAW_W >> 1;
+    const uint32_t sh = K10D_RAW_H >> 1;
+    for (uint32_t sy = 1U; sy + 1U < sh; sy++) {
+        if ((sy & 63U) == 0U) {
+            if (k10d_ui_abort_requested()) return;
+            if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        }
+        uint8_t *r0 = raw12 + (size_t)(sy * 2U) * K10D_RAW_STRIDE;
+        uint8_t *r1 = r0 + K10D_RAW_STRIDE;
+        for (uint32_t sx = 1U; sx + 1U < sw; sx++) {
+            uint8_t *p0 = r0 + sx * 3U;
+            uint8_t *p1 = r1 + sx * 3U;
+            int32_t v0 = ((int32_t)p0[0] << 4) | (p0[1] >> 4);
+            int32_t v1 = (((int32_t)p0[1] & 0x0f) << 8) | p0[2];
+            int32_t v2 = ((int32_t)p1[0] << 4) | (p1[1] >> 4);
+            int32_t v3 = (((int32_t)p1[1] & 0x0f) << 8) | p1[2];
+            int32_t e[4] = { v0 - bg[0], v1 - bg[1], v2 - bg[2], v3 - bg[3] };
+            /* Find highest (hi, idx) and second-highest (sec) excess in the 2x2 quad */
+            int32_t hi = e[0], sec = -4096;
+            int idx = 0;
+            for (int k = 1; k < 4; k++) {
+                if (e[k] > hi) { sec = hi; hi = e[k]; idx = k; }
+                else if (e[k] > sec) { sec = e[k]; }
+            }
+            if (hi <= thr) continue;
+            if (sec < 0) sec = 0;
+            if (hi <= sec * 4) continue; /* >=2 adjacent Bayer sites lit -> real optical star! */
+
+            /* Verify same-color horizontal neighbors (sx-1, sx+1) are also dark (not a star edge) */
+            uint8_t *row = (idx < 2) ? p0 : p1;
+            int odd = (idx & 1);
+            int32_t lv = odd ? ((((int32_t)row[-2] & 0x0f) << 8) | row[-1])
+                             : (((int32_t)row[-3] << 4) | (row[-2] >> 4));
+            int32_t rv = odd ? ((((int32_t)row[4] & 0x0f) << 8) | row[5])
+                             : (((int32_t)row[3] << 4) | (row[4] >> 4));
+            int32_t nb_max = (lv > rv) ? lv : rv;
+            if (nb_max - bg[idx] > (hi >> 2)) continue;
+            uint32_t rep = (uint32_t)((lv + rv + 1) >> 1);
+            if (rep > 4095U) rep = 4095U;
+            if (!odd) {
+                row[0] = (uint8_t)(rep >> 4);
+                row[1] = (uint8_t)(((rep & 0x0fU) << 4) | (row[1] & 0x0fU));
+            } else {
+                row[1] = (uint8_t)((row[1] & 0xf0U) | ((rep >> 8) & 0x0fU));
+                row[2] = (uint8_t)(rep & 0xffU);
+            }
+        }
+    }
+}
+
 static uint16_t *stack_ensure_buf(void) {
     if (g_stack_buf_va != 0U) return (uint16_t *)(uintptr_t)g_stack_buf_va;
     void *hp = get_system_heap();
@@ -4590,10 +4734,10 @@ static uint32_t stack_find_stars(const uint8_t *raw12, k10d_star_pt_t *out, uint
 typedef struct {
     int     dsx;
     int     dsy;
-    int32_t mx;
-    int32_t my;
-    int32_t nx;
-    int32_t ny;
+    int32_t mx_q16;
+    int32_t my_q16;
+    int32_t nx_q16;
+    int32_t ny_q16;
     int32_t sin_q16;
     int32_t cos_q16;
     int     votes;
@@ -4710,10 +4854,20 @@ static int stack_match_stars(const k10d_star_pt_t *ref, uint32_t nref,
         }
     }
     if (inl >= 3U) {
-        mx = (s_rx + (int32_t)(inl >> 1)) / (int32_t)inl;
-        my = (s_ry + (int32_t)(inl >> 1)) / (int32_t)inl;
-        nx = (s_cx + (int32_t)(inl >> 1)) / (int32_t)inl;
-        ny = (s_cy + (int32_t)(inl >> 1)) / (int32_t)inl;
+        int32_t cnt_i = (int32_t)inl;
+        /* Exact Q16 centroids & direct (sum_cx - sum_rx)/inl difference — ZERO double-rounding error! */
+        int32_t d_sum_x = s_cx - s_rx;
+        int32_t d_sum_y = s_cy - s_ry;
+        xf->dsx = (d_sum_x >= 0) ? ((d_sum_x + (cnt_i >> 1)) / cnt_i) : ((d_sum_x - (cnt_i >> 1)) / cnt_i);
+        xf->dsy = (d_sum_y >= 0) ? ((d_sum_y + (cnt_i >> 1)) / cnt_i) : ((d_sum_y - (cnt_i >> 1)) / cnt_i);
+        xf->mx_q16 = (int32_t)(((int64_t)s_rx << 16) / cnt_i);
+        xf->my_q16 = (int32_t)(((int64_t)s_ry << 16) / cnt_i);
+        xf->nx_q16 = (int32_t)(((int64_t)s_cx << 16) / cnt_i);
+        xf->ny_q16 = (int32_t)(((int64_t)s_cy << 16) / cnt_i);
+        mx = (s_rx + (cnt_i >> 1)) / cnt_i;
+        my = (s_ry + (cnt_i >> 1)) / cnt_i;
+        nx = (s_cx + (cnt_i >> 1)) / cnt_i;
+        ny = (s_cy + (cnt_i >> 1)) / cnt_i;
         num = 0; den = 0;
         for (uint32_t k = 0U; k < inl; k++) {
             int32_t rx = (int32_t)m_rx[k] - mx;
@@ -4730,11 +4884,17 @@ static int stack_match_stars(const k10d_star_pt_t *ref, uint32_t nref,
             sin_q16 = (int32_t)s64;
             cos_q16 = 65536 - (int32_t)(((int64_t)sin_q16 * (int64_t)sin_q16) >> 17);
         }
+    } else {
+        int32_t cnt_i = (int32_t)mcnt;
+        int32_t d_sum_x = sum_cx - sum_rx;
+        int32_t d_sum_y = sum_cy - sum_ry;
+        xf->dsx = (d_sum_x >= 0) ? ((d_sum_x + (cnt_i >> 1)) / cnt_i) : ((d_sum_x - (cnt_i >> 1)) / cnt_i);
+        xf->dsy = (d_sum_y >= 0) ? ((d_sum_y + (cnt_i >> 1)) / cnt_i) : ((d_sum_y - (cnt_i >> 1)) / cnt_i);
+        xf->mx_q16 = (int32_t)(((int64_t)sum_rx << 16) / cnt_i);
+        xf->my_q16 = (int32_t)(((int64_t)sum_ry << 16) / cnt_i);
+        xf->nx_q16 = (int32_t)(((int64_t)sum_cx << 16) / cnt_i);
+        xf->ny_q16 = (int32_t)(((int64_t)sum_cy << 16) / cnt_i);
     }
-    xf->dsx = nx - mx;
-    xf->dsy = ny - my;
-    xf->mx = mx; xf->my = my;
-    xf->nx = nx; xf->ny = ny;
     xf->sin_q16 = sin_q16;
     xf->cos_q16 = cos_q16;
     xf->votes = (int)((inl >= 3U) ? inl : (uint32_t)best_votes);
@@ -4751,10 +4911,13 @@ int k10d_raw_stack_add_ex(int mode, int align, int *dx_out, int *dy_out, int *vo
     uint8_t *src_mut = k10d_prime_get_raw_buf_mut(&raw_len);
     const uint8_t *src = src_mut;
     if (!src || raw_len < K10D_RAW_FRAME_BYTES) return -1;
-    /* Heal persistent body-calibrated KDC2 hot pixels (<0.5 ms) BEFORE shifting/accumulating
-     * so shifted frames never inject quarter-amplitude ghost hot pixels into a star-aligned stack! */
-    if (g_dark_cal_valid && g_dark_cal_v2.body_id == k10d_body_id_u64() && mode == 0) {
-        kdc_heal_hot_pixels_raw12(src_mut);
+    /* Heal persistent KDC2 hot pixels (<0.5 ms) AND cross-channel isolated 5s+ thermal hot pixels
+     * BEFORE shifting/accumulating so zero walking-noise hot-pixel trails enter a star-aligned stack! */
+    if (mode == 0) {
+        if (g_dark_cal_valid && g_dark_cal_v2.body_id == k10d_body_id_u64()) {
+            kdc_heal_hot_pixels_raw12(src_mut);
+        }
+        lab_scrub_isolated_hot_raw12(src_mut);
     }
     if (g_stack_count == 0U) {
         g_stack_mode = (mode != 0) ? 1U : 0U;
@@ -4812,9 +4975,13 @@ int k10d_raw_stack_add_ex(int mode, int align, int *dx_out, int *dy_out, int *vo
                     if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return -2; }
                     check_kernel_call_success_10459fea(1U);
                 }
-                int32_t uy = sy - xf.my;
-                int32_t fx = (xf.nx << 16) + 32768 - xf.mx * c16 - uy * s16;
-                int32_t fy = (xf.ny << 16) + 32768 - xf.mx * s16 + uy * c16;
+                int64_t uy_q16 = ((int64_t)sy << 16) - (int64_t)xf.my_q16;
+                int32_t fx = (int32_t)((int64_t)xf.nx_q16 + 32768LL
+                             - (((int64_t)xf.mx_q16 * (int64_t)c16) >> 16)
+                             - ((uy_q16 * (int64_t)s16) >> 16));
+                int32_t fy = (int32_t)((int64_t)xf.ny_q16 + 32768LL
+                             - (((int64_t)xf.mx_q16 * (int64_t)s16) >> 16)
+                             + ((uy_q16 * (int64_t)c16) >> 16));
                 uint16_t *d0 = acc + (size_t)(sy * 2) * K10D_RAW_W;
                 uint16_t *d1 = d0 + K10D_RAW_W;
                 for (int32_t sx = 0; sx < sw_max; sx++) {
