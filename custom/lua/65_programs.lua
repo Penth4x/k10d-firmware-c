@@ -90,6 +90,7 @@ function penth4x.restore()
   apply_iso_to_hw()
   if s.tv_num and s.tv_den and cam.set_tv then cam.set_tv(s.tv_num, s.tv_den) end
   if cam.set_ev then cam.set_ev(math.floor((s.ev_orig * 10) / 3)) end
+  if cam.remote_mode then cam.remote_mode(false) end
   cam.sync_companion()
   penth4x._st.snap = nil
 end
@@ -221,11 +222,24 @@ function penth4x._fire_wait(opts)
 
   if cam.arm_ccd then cam.arm_ccd(true) end
   local prev_seq = cam.ccd_seq and (cam.ccd_seq() or 0) or 0
+  if cam.remote_mode then cam.remote_mode(true) end
   if cam.shutter_fire then
-    cam.shutter_fire(tonumber(opts.af_mode) or 0)
+    -- Wake Companion meter first if needed (cmd 0x78 half-press, bounded 350ms), then fire 0x79 with full exposure wait!
+    local _, acked = cam.shutter_fire(tonumber(opts.af_mode) or 0, wait_ms)
+    if not acked and (cam.ccd_seq() or 0) == prev_seq and not penth4x.aborted() then
+      -- Retry once after explicit half-press wake (0x78) + re-arm in case meter had timed out
+      cam.shutter_fire(1, 500)
+      cam.sleep(200)
+      if cam.arm_ccd then cam.arm_ccd(true) end
+      cam.shutter_fire(tonumber(opts.af_mode) or 0, wait_ms)
+    end
   end
   if cam.wait_ccd then
-    local got, new_seq = cam.wait_ccd(prev_seq, wait_ms)
+    local cur_seq = cam.ccd_seq and (cam.ccd_seq() or 0) or 0
+    local got, new_seq = (cur_seq ~= prev_seq), cur_seq
+    if not got then
+      got, new_seq = cam.wait_ccd(prev_seq, math.min(6000, wait_ms))
+    end
     if got then
       last_ccd_seq = new_seq or prev_seq
       local ok, _, _, _, err = cam.prime_deint()
@@ -234,11 +248,6 @@ function penth4x._fire_wait(opts)
       return true, nil
     end
     if penth4x.aborted() then return false, 'Aborted by user' end
-    if prev_seq == 0 then
-      local ok, _, _, _, err = cam.prime_deint()
-      if cam.arm_ccd then cam.arm_ccd(true) end
-      return ok, err
-    end
     return false, 'Exposure timeout'
   end
   return false, 'CCD unavailable'
@@ -260,6 +269,9 @@ function penth4x.shoot(opts)
   end
   local ok, err = penth4x._fire_wait(opts)
   if not ok then return false, err end
+  if opts.label then
+    penth4x.status(penth4x._st.title, 'Developing & Saving RAW+JPG...', opts.label, math.min(95, (tonumber(opts.pct) or 0) + 12))
+  end
   local cok, path, _, _, _, cerr = capture_single_frame(ev_steps, { skip_wait = true, tag = opts.tag })
   return cok, path or cerr
 end

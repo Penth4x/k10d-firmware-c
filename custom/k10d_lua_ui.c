@@ -70,6 +70,7 @@ extern int           cpucom_cam_ctrl_disp2f_04_body(void *cam_ctrl, int16_t ev_n
 extern uint8_t       cpucom_ctrl_cmd_0x78_set_busy(void *ctrl_ch, void *reply_ctx);
 extern uint8_t       cpucom_ctrl_cmd_0x79_set_flag(void *ctrl_ch, void *reply_ctx);
 extern uint8_t       cpucom_ctrl_cmd_0x7a_set_flag(void *ctrl_ch, void *reply_ctx);
+extern uint32_t      cpucom_ctrl_cmd_0x7c(void *ctrl_ch, void *reply_ctx, int enable);
 extern void          async_listener_slot_detach(void *slot);
 extern uint32_t      cpucom_cam_ctrl_query_ae_info(void *cam_ctrl);
 extern uint32_t      storage_subsystem_get_instance(void);
@@ -3684,40 +3685,103 @@ static int l_cam_set_ev(lua_State *L) {
     return 1;
 }
 
+/* Toggle Companion tethered/remote capture mode (CPUCOM 0x7C -> sets/clears 0x3c330.b4 + 0x3c038.b2)
+ * with bounded timeout (never TMO_FEVR!). Keeps Companion ready for consecutive 0x79 shutter releases. */
+static int l_cam_remote_mode(lua_State *L) {
+    int en = lua_toboolean(L, 1) ? 1 : 0;
+    uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
+    uint8_t *ctrl = mgr ? *(uint8_t **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!ctrl || !k10d_rtos_dispatch_legal()) { lua_pushboolean(L, 0); return 1; }
+    void *ctrl_ch  = *(void **)(uintptr_t)(ctrl + 0x0cU);
+    void *listener = (void *)(ctrl + 0x04U);
+    void *evt_flg  = (void *)(ctrl + 0x24U);
+    if (!ctrl_ch) { lua_pushboolean(L, 0); return 1; }
+    rtos_event_flag_clear(evt_flg, 1U);
+    uint32_t rc = cpucom_ctrl_cmd_0x7c(ctrl_ch, listener, en);
+    if (rc != 0U) {
+        (void)rtos_event_flag_wait_and(evt_flg, 1U, NULL, 500);
+    }
+    k10d_ui_op_keepalive(0U);
+    lua_pushboolean(L, rc != 0U);
+    return 1;
+}
+
 /* Trigger real mechanical shutter release over stock Companion CPUCOM control channel:
  *   mode = 0 (default): cmd 0x79 — immediate full shutter release (no AF wait; ideal for MF/astro!)
  *   mode = 1:           cmd 0x78 — half-press / AF drive
  *   mode = 2:           cmd 0x7a — full shutter release with AF
- * Uses CpucomCamCtrl offsets verified by _Static_assert in cpucom_cam_ctrl.h:
- *   +0x04 vtable_04, +0x0c ctrl_ch, +0x24 evt_flag, +0x2c lock. */
+ *   wait_ms (opt):      max ms to wait for Companion completion/CCD seq (default 4000, max 40000).
+ * Uses _Static_assert-verified CpucomCamCtrl (+0x04,+0x0c,+0x24,+0x2c) & CpucomCtrlChannel
+ * (+0x1c lock_obj, +0x50 busy_flag, +0x51 flag). Always releases ctrl_ch->lock_obj if Companion
+ * drops/ignores a command so subsequent calls can NEVER deadlock in twai_sem(TMO_FEVR)! */
 static int l_cam_shutter_fire(lua_State *L) {
     int mode = (int)luaL_optinteger(L, 1, 0);
+    int32_t wait_ms = (int32_t)luaL_optinteger(L, 2, 4000);
+    if (wait_ms < 200) wait_ms = 200;
+    if (wait_ms > 40000) wait_ms = 40000;
     uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
     uint8_t *ctrl = mgr ? *(uint8_t **)(uintptr_t)(mgr + 0x04U) : NULL;
     if (!ctrl || !k10d_rtos_dispatch_legal()) {
         lua_pushboolean(L, 0);
-        return 1;
+        lua_pushboolean(L, 0);
+        return 2;
     }
     void *ctrl_ch  = *(void **)(uintptr_t)(ctrl + 0x0cU);
     void *listener = (void *)(ctrl + 0x04U);
     void *evt_flg  = (void *)(ctrl + 0x24U);
     void *lock     = (void *)(ctrl + 0x2cU);
-    if (!ctrl_ch) { lua_pushboolean(L, 0); return 1; }
+    if (!ctrl_ch) { lua_pushboolean(L, 0); lua_pushboolean(L, 0); return 2; }
 
+    uint8_t *ch = (uint8_t *)ctrl_ch;
+    /* Self-heal any stale unreleased ctrl_ch->lock_obj from an earlier aborted/dropped cmd */
+    if (ch[0x50U] != 0U || ch[0x51U] != 0U) {
+        ch[0x50U] = 0U;
+        ch[0x51U] = 0U;
+        async_listener_slot_detach((void *)(ch + 0x1cU));
+    }
+
+    uint32_t prev_seq = k10d_shooting_get_ccd_seq();
     int rc = 0;
+    int acked = 0;
+    k10d_ui_op_keepalive((uint32_t)wait_ms + 5000U);
     if (async_listener_slot_attach(lock, listener)) {
         rtos_event_flag_clear(evt_flg, 1U);
         if (mode == 1)      rc = (int)cpucom_ctrl_cmd_0x78_set_busy(ctrl_ch, listener);
         else if (mode == 2) rc = (int)cpucom_ctrl_cmd_0x7a_set_flag(ctrl_ch, listener);
         else                rc = (int)cpucom_ctrl_cmd_0x79_set_flag(ctrl_ch, listener);
         if (rc != 0) {
-            (void)rtos_event_flag_wait_and(evt_flg, 1U, NULL, 2000);
+            int32_t rem = wait_ms;
+            while (rem > 0) {
+                int32_t step = (rem > 25) ? 25 : rem;
+                if (rtos_event_flag_wait_and(evt_flg, 1U, NULL, step)) {
+                    acked = 1;
+                    break;
+                }
+                if (mode != 1 && k10d_shooting_get_ccd_seq() != prev_seq) {
+                    /* CCD readout landed; give Companion up to 250ms to deliver the trailing 0x79 ACK */
+                    if (ch[0x50U] != 0U || ch[0x51U] != 0U) {
+                        (void)rtos_event_flag_wait_and(evt_flg, 1U, NULL, 250);
+                    }
+                    acked = 1;
+                    break;
+                }
+                if (k10d_ui_abort_requested()) break;
+                rem -= step;
+            }
+            /* If Companion never sent back the 0x78/0x79/0x7a completion packet, release ctrl_ch->lock_obj
+             * so we NEVER leak the semaphore and deadlock UI_TID on the next shutter_fire call! */
+            if (ch[0x50U] != 0U || ch[0x51U] != 0U) {
+                ch[0x50U] = 0U;
+                ch[0x51U] = 0U;
+                async_listener_slot_detach((void *)(ch + 0x1cU));
+            }
         }
         async_listener_slot_detach(lock);
     }
     k10d_ui_op_keepalive(0U);
     lua_pushboolean(L, rc != 0);
-    return 1;
+    lua_pushboolean(L, acked != 0);
+    return 2;
 }
 
 static int l_cam_temp_c(lua_State *L) {
@@ -7561,6 +7625,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"set_tv",            l_cam_set_tv},
     {"set_ev",            l_cam_set_ev},
     {"shutter_fire",      l_cam_shutter_fire},
+    {"remote_mode",       l_cam_remote_mode},
     {"temp_c",            l_cam_temp_c},
     {"abort_clear",       l_cam_abort_clear},
     {"stack_clear",       l_cam_stack_clear},
