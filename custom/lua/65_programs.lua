@@ -90,7 +90,6 @@ function penth4x.restore()
   apply_iso_to_hw()
   if s.tv_num and s.tv_den and cam.set_tv then cam.set_tv(s.tv_num, s.tv_den) end
   if cam.set_ev then cam.set_ev(math.floor((s.ev_orig * 10) / 3)) end
-  if cam.remote_mode then cam.remote_mode(false) end
   cam.sync_companion()
   penth4x._st.snap = nil
 end
@@ -203,7 +202,11 @@ function penth4x.setup(cfg)
     if idx then fn_items.right.idx = idx; apply_iso_to_hw() end
   end
   if cfg.tv_num and cam.set_tv then
-    cam.set_tv(tonumber(cfg.tv_num), tonumber(cfg.tv_den) or 1)
+    local tn, td = tonumber(cfg.tv_num), tonumber(cfg.tv_den) or 1
+    local ae = cam.ae_info and cam.ae_info() or nil
+    if not ae or ae.tv_num ~= tn or ae.tv_den ~= td then
+      cam.set_tv(tn, td)
+    end
   end
   if cfg.ev ~= nil and cam.set_ev then
     cam.set_ev(math.floor(tonumber(cfg.ev) * 10 + 0.5))
@@ -218,39 +221,41 @@ function penth4x._fire_wait(opts)
   local tv_num = tonumber(opts.tv_num) or (ae and ae.tv_num) or 1
   local tv_den = tonumber(opts.tv_den) or (ae and ae.tv_den) or 60
   local exp_ms = math.floor((tv_num * 1000) / math.max(1, tv_den))
-  local wait_ms = tonumber(opts.wait_ms) or math.max(4000, math.min(35000, exp_ms + 5000))
+  local wait_ms = tonumber(opts.wait_ms) or math.max(6000, math.min(40000, exp_ms + 6000))
 
   if cam.arm_ccd then cam.arm_ccd(true) end
   local prev_seq = cam.ccd_seq and (cam.ccd_seq() or 0) or 0
-  if cam.remote_mode then cam.remote_mode(true) end
-  if cam.shutter_fire then
-    -- Wake Companion meter first if needed (cmd 0x78 half-press, bounded 350ms), then fire 0x79 with full exposure wait!
-    local _, acked = cam.shutter_fire(tonumber(opts.af_mode) or 0, wait_ms)
-    if not acked and (cam.ccd_seq() or 0) == prev_seq and not penth4x.aborted() then
-      -- Retry once after explicit half-press wake (0x78) + re-arm in case meter had timed out
-      cam.shutter_fire(1, 500)
-      cam.sleep(200)
-      if cam.arm_ccd then cam.arm_ccd(true) end
-      cam.shutter_fire(tonumber(opts.af_mode) or 0, wait_ms)
-    end
-  end
-  if cam.wait_ccd then
-    local cur_seq = cam.ccd_seq and (cam.ccd_seq() or 0) or 0
-    local got, new_seq = (cur_seq ~= prev_seq), cur_seq
-    if not got then
-      got, new_seq = cam.wait_ccd(prev_seq, math.min(6000, wait_ms))
-    end
-    if got then
-      last_ccd_seq = new_seq or prev_seq
-      local ok, _, _, _, err = cam.prime_deint()
-      if cam.arm_ccd then cam.arm_ccd(true) end
-      if not ok then return false, err end
-      return true, nil
-    end
+  local mode = tonumber(opts.af_mode) or 0
+  for attempt = 1, 2 do
     if penth4x.aborted() then return false, 'Aborted by user' end
-    return false, 'Exposure timeout'
+    if cam.arm_ccd then cam.arm_ccd(true) end
+    if cam.shutter_fire then
+      -- Real-silicon proven sequence: 0x78 half-press wakes Companion meter (0x3c066.b0=1),
+      -- 250ms settle lets meter/AE stabilize, then 0x79 fires mechanical shutter cleanly!
+      cam.shutter_fire(1, 800)
+      cam.sleep(250)
+      cam.shutter_fire(mode, 3000)
+    end
+    if cam.wait_ccd then
+      local cur_seq = cam.ccd_seq and (cam.ccd_seq() or 0) or 0
+      local got, new_seq = (cur_seq ~= prev_seq), cur_seq
+      if not got then
+        got, new_seq = cam.wait_ccd(prev_seq, wait_ms)
+      end
+      if got then
+        last_ccd_seq = new_seq or prev_seq
+        local ok, _, _, _, err = cam.prime_deint()
+        if cam.arm_ccd then cam.arm_ccd(true) end
+        if not ok then return false, err end
+        return true, nil
+      end
+    end
+    if attempt == 1 and not penth4x.aborted() then
+      cam.sleep(300)
+    end
   end
-  return false, 'CCD unavailable'
+  if penth4x.aborted() then return false, 'Aborted by user' end
+  return false, 'Exposure timeout'
 end
 
 function penth4x.shoot(opts)
