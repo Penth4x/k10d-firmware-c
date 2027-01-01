@@ -1778,6 +1778,15 @@ void capture_seq_ctrl_classify_quality(void *param_1,int param_2)
     *(uint16_t *)((int)param_1 + 0xb4) = 2;
     uVar2 = 2;
   }
+#ifdef K10D_CUSTOM_LVGL_LUA
+  {
+    extern void k10d_afe_lab_on_tier(uint16_t *tier_inout);
+    uint16_t ov_t = (uint16_t)uVar2;
+    k10d_afe_lab_on_tier(&ov_t);
+    *(uint16_t *)((int)param_1 + 0xb4) = ov_t;
+    uVar2 = (uint32_t)ov_t;
+  }
+#endif
   iVar3 = *(int *)(*(int *)((int)param_1 + 0x2c) + 4);
   (((vtbl_entry*)(iVar3))[17].fn)(*(int *)((int)param_1 + 0x2c) + (int)((vtbl_entry*)(iVar3))[17].adj,uVar2);
   return;
@@ -1829,6 +1838,15 @@ void capture_seq_ctrl_classify_and_dispatch(void *param_1,int param_2)
     *(uint16_t *)((int)param_1 + 0xb4) = 2;
     uVar2 = 2;
   }
+#ifdef K10D_CUSTOM_LVGL_LUA
+  {
+    extern void k10d_afe_lab_on_tier(uint16_t *tier_inout);
+    uint16_t ov_t = (uint16_t)uVar2;
+    k10d_afe_lab_on_tier(&ov_t);
+    *(uint16_t *)((int)param_1 + 0xb4) = ov_t;
+    uVar2 = (uint32_t)ov_t;
+  }
+#endif
   iVar3 = *(int *)(*(int *)((int)param_1 + 0x2c) + 4);
   (((vtbl_entry*)(iVar3))[17].fn)(*(int *)((int)param_1 + 0x2c) + (int)((vtbl_entry*)(iVar3))[17].adj,uVar2);
   return;

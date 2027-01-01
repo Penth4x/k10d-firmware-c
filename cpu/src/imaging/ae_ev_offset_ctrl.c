@@ -155,6 +155,15 @@ LAB_10501ffc:
   prime_ccd_ch_reg_40_69e0((int *)(param_2), (ushort)(uVar3));
   uVar1 = *param_3;
 LAB_10502038:
+#ifdef K10D_CUSTOM_LVGL_LUA
+  {
+    extern void k10d_afe_lab_on_ccd_pack(uint32_t *bits32_inout, uint32_t *bits98_inout);
+    uint32_t ov32 = 0xffffffffU, ov98 = 0xffffffffU;
+    k10d_afe_lab_on_ccd_pack(&ov32, &ov98);
+    if (ov98 != 0xffffffffU) prime_ccd_ch_reg_40_68a6((int *)(param_2), (short)ov98);
+    if (ov32 != 0xffffffffU) prime_ccd_ch_reg_40_69e0((int *)(param_2), (ushort)ov32);
+  }
+#endif
   prime_ccd_ch_reg_40_6860((int *)(param_2), (int)(uVar1));
   prime_ccd_ch_reg_40_68dc((int *)(param_2), (int)(param_3[1]));
   prime_ccd_ch_reg_40_691c((int *)(param_2), (int)(param_3[2]));
@@ -174,6 +183,12 @@ LAB_10502038:
   prime_ccd_ch_reg_5c_6bd6((int *)(param_2), (uint32_t *)(param_3 + 0x3c), (uint32_t)(*(uint32_t *)(param_3 + 0x44)));
   prime_ccd_ch_reg_68_6c10((int *)(param_2), (uint)(*(uint32_t *)(param_3 + 0x24)));
   prime_ccd_ch_reg_6c_6c30((int *)(param_2), (uint)(*(uint32_t *)(param_3 + 0x28)));
+#ifdef K10D_CUSTOM_LVGL_LUA
+  {
+    extern void k10d_afe_lab_on_ccd_done(void);
+    k10d_afe_lab_on_ccd_done();
+  }
+#endif
   return;
 }
 

@@ -6335,6 +6335,138 @@ static int l_cam_shooting_set_field14(lua_State *L) {
     return 1;
 }
 
+/* ---- Opt-in NuCORE NDX-2240 AFE & PRIME CCD-IF Lab Lua Bindings ---- */
+static int l_cam_afe_gains(lua_State *L) {
+    if (lua_gettop(L) == 0 || lua_isnil(L, 1)) {
+        k10d_afe_lab_set_gains(0, 0U, 0U, 0U, 0U, 0, 0U);
+        lua_pushboolean(L, 1);
+        return 1;
+    }
+    uint32_t r  = (uint32_t)luaL_checkinteger(L, 1);
+    uint32_t gr = (uint32_t)luaL_optinteger(L, 2, (lua_Integer)r);
+    uint32_t gb = (uint32_t)luaL_optinteger(L, 3, (lua_Integer)gr);
+    uint32_t b  = (uint32_t)luaL_optinteger(L, 4, (lua_Integer)r);
+    int tier_en = !lua_isnoneornil(L, 5);
+    uint8_t tier = tier_en ? (uint8_t)luaL_checkinteger(L, 5) : 0U;
+    k10d_afe_lab_set_gains(1, r, gr, gb, b, tier_en, tier);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_afe_dig_gains(lua_State *L) {
+    if (lua_gettop(L) == 0 || lua_isnil(L, 1)) {
+        k10d_afe_lab_set_dig_gains(0, 0U, 0U, 0U, 0U);
+        lua_pushboolean(L, 1);
+        return 1;
+    }
+    uint32_t r  = (uint32_t)luaL_checkinteger(L, 1);
+    uint32_t gr = (uint32_t)luaL_optinteger(L, 2, (lua_Integer)r);
+    uint32_t gb = (uint32_t)luaL_optinteger(L, 3, (lua_Integer)gr);
+    uint32_t b  = (uint32_t)luaL_optinteger(L, 4, (lua_Integer)r);
+    k10d_afe_lab_set_dig_gains(1, r, gr, gb, b);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_ccd_pack(lua_State *L) {
+    if (lua_gettop(L) == 0 || lua_isnil(L, 1)) {
+        k10d_afe_lab_set_ccd_pack(0, 0U, 0, 0U);
+        lua_pushboolean(L, 1);
+        return 1;
+    }
+    uint8_t b32 = (uint8_t)luaL_checkinteger(L, 1);
+    int en98    = !lua_isnoneornil(L, 2);
+    uint8_t b98 = en98 ? (uint8_t)luaL_checkinteger(L, 2) : 0U;
+    k10d_afe_lab_set_ccd_pack(1, b32, en98, b98);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_afe_spi_read(lua_State *L) {
+    uint16_t reg = (uint16_t)luaL_checkinteger(L, 1);
+    int ch = (int)luaL_optinteger(L, 2, 1);
+    uint16_t val = 0U;
+    if (!k10d_afe_lab_spi_read(reg, ch, &val)) {
+        lua_pushnil(L);
+        lua_pushstring(L, "AFE not initialized yet");
+        return 2;
+    }
+    lua_pushinteger(L, (lua_Integer)val);
+    return 1;
+}
+
+static int l_cam_afe_spi_write(lua_State *L) {
+    uint16_t reg = (uint16_t)luaL_checkinteger(L, 1);
+    uint16_t v0  = (uint16_t)luaL_checkinteger(L, 2);
+    uint16_t v1  = (uint16_t)luaL_optinteger(L, 3, (lua_Integer)v0);
+    if (!k10d_afe_lab_spi_write(reg, v0, v1)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "AFE not initialized yet");
+        return 2;
+    }
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_afe_spi_patch(lua_State *L) {
+    if (lua_gettop(L) == 0 || lua_isnil(L, 1)) {
+        k10d_afe_lab_clear_spi_patches();
+        lua_pushboolean(L, 1);
+        return 1;
+    }
+    int idx      = (int)luaL_checkinteger(L, 1) - 1;
+    uint16_t reg = (uint16_t)luaL_checkinteger(L, 2);
+    uint16_t v0  = (uint16_t)luaL_checkinteger(L, 3);
+    uint16_t v1  = (uint16_t)luaL_optinteger(L, 4, (lua_Integer)v0);
+    uint8_t mask = (uint8_t)luaL_optinteger(L, 5, 3);
+    k10d_afe_lab_set_spi_patch(idx, mask, reg, v0, v1);
+    lua_pushboolean(L, 1);
+    return 1;
+}
+
+static int l_cam_afe_spi_log(lua_State *L) {
+    if (!lua_isnoneornil(L, 1)) {
+        k10d_afe_lab_set_spi_log(lua_toboolean(L, 1));
+    }
+    const k10d_afe_lab_t *lab = k10d_afe_lab_get();
+    lua_createtable(L, (int)lab->spi_log_count, 0);
+    for (uint16_t i = 0; i < lab->spi_log_count; i++) {
+        lua_createtable(L, 3, 0);
+        lua_pushinteger(L, lab->spi_log[i].reg); lua_rawseti(L, -2, 1);
+        lua_pushinteger(L, lab->spi_log[i].v0);  lua_rawseti(L, -2, 2);
+        lua_pushinteger(L, lab->spi_log[i].v1);  lua_rawseti(L, -2, 3);
+        lua_rawseti(L, -2, (lua_Integer)(i + 1U));
+    }
+    return 1;
+}
+
+static int l_cam_afe_info(lua_State *L) {
+    const k10d_afe_lab_t *lab = k10d_afe_lab_get();
+    const uint8_t *afe = (const uint8_t *)lab->afe_ctrl_ptr;
+    lua_createtable(L, 0, 16);
+    lua_pushinteger(L, (lua_Integer)(uintptr_t)lab->afe_ctrl_ptr); lua_setfield(L, -2, "ptr");
+    lua_pushinteger(L, afe ? (lua_Integer)afe[0xbc] : -1);         lua_setfield(L, -2, "rev");
+    lua_pushinteger(L, afe ? (lua_Integer)afe[0xbd] : -1);         lua_setfield(L, -2, "rev2");
+    lua_pushinteger(L, (lua_Integer)lab->last_tier);               lua_setfield(L, -2, "tier");
+    lua_pushinteger(L, (lua_Integer)lab->last_pga_f0[0]);          lua_setfield(L, -2, "pga_f0_0");
+    lua_pushinteger(L, (lua_Integer)lab->last_pga_f0[1]);          lua_setfield(L, -2, "pga_f0_1");
+    lua_pushinteger(L, (lua_Integer)lab->last_pga_f1[0]);          lua_setfield(L, -2, "pga_f1_0");
+    lua_pushinteger(L, (lua_Integer)lab->last_pga_f1[1]);          lua_setfield(L, -2, "pga_f1_1");
+    lua_pushinteger(L, (lua_Integer)lab->last_cap_gains[0]);       lua_setfield(L, -2, "g_r");
+    lua_pushinteger(L, (lua_Integer)lab->last_cap_gains[1]);       lua_setfield(L, -2, "g_gr");
+    lua_pushinteger(L, (lua_Integer)lab->last_cap_gains[2]);       lua_setfield(L, -2, "g_gb");
+    lua_pushinteger(L, (lua_Integer)lab->last_cap_gains[3]);       lua_setfield(L, -2, "g_b");
+    lua_pushinteger(L, (lua_Integer)lab->last_c240);               lua_setfield(L, -2, "c240");
+    lua_pushinteger(L, (lua_Integer)lab->last_c340);               lua_setfield(L, -2, "c340");
+    lua_pushinteger(L, (lua_Integer)lab->last_fe04);               lua_setfield(L, -2, "fe04");
+    lua_pushinteger(L, (lua_Integer)lab->last_fe318a);             lua_setfield(L, -2, "fe318a");
+    lua_pushboolean(L, lab->afe_gain_ov_en != 0U);                 lua_setfield(L, -2, "ov_gain");
+    lua_pushboolean(L, lab->ccd_pack_ov_en != 0U);                 lua_setfield(L, -2, "ov_pack");
+    lua_pushinteger(L, (lua_Integer)lab->ccd_pack_bits32);         lua_setfield(L, -2, "pack32");
+    lua_pushinteger(L, (lua_Integer)lab->spi_log_count);           lua_setfield(L, -2, "spi_log_n");
+    return 1;
+}
+
 static int l_cam_cap_diag(lua_State *L) {
     char buf[256];
     k10d_prime_format_cap_diag(buf, sizeof(buf));
@@ -8550,6 +8682,14 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lab_save_raw_thumb", l_cam_lab_save_raw_thumb},
     {"shooting_status",   l_cam_shooting_status},
     {"shooting_set_field14", l_cam_shooting_set_field14},
+    {"afe_gains",         l_cam_afe_gains},
+    {"afe_dig_gains",     l_cam_afe_dig_gains},
+    {"ccd_pack",          l_cam_ccd_pack},
+    {"afe_info",          l_cam_afe_info},
+    {"afe_spi_read",      l_cam_afe_spi_read},
+    {"afe_spi_write",     l_cam_afe_spi_write},
+    {"afe_spi_patch",     l_cam_afe_spi_patch},
+    {"afe_spi_log",       l_cam_afe_spi_log},
     {"cap_diag",          l_cam_cap_diag},
     {"probe_400a",        l_cam_probe_400a},
     {"probe_rescon",      l_cam_probe_rescon},

@@ -89,6 +89,10 @@ static volatile uint8_t       g_dark_readout_seen;
 static volatile uint8_t       g_dark_done;
 static volatile uint32_t      g_dark_iso_req;
 static volatile uint32_t      g_dark_exp_ticks;
+static k10d_afe_lab_t         g_afe_lab;
+
+extern uint32_t apex_send_two_byte_pairs_over_ch2(int param_1, uint32_t param_2, int param_3, int param_4);
+extern uint32_t apex_write_two_byte_pair_to_ch2(int param_1, uint32_t param_2, int param_3);
 
 /* ---- Minimal no-op reply listener for cpucom_fwinfo_channel_send ---- */
 static uint32_t noop_reply_fn(void *self, uint32_t a1, uint32_t a2) {
@@ -369,14 +373,19 @@ static uint32_t ccd_prepare_seq_ctx_ex(uint32_t req_iso, uint32_t dark_exp_ticks
     w[0x08U >> 2] = g_ccd_buf_raw;
     w[0x0cU >> 2] = g_ccd_buf_raw;
     *(uint16_t *)(void *)(g_cap_seq_ctx + 0x10U) = 0x0055U;
-    w[0x18U >> 2] = afe_gain;
-    w[0x1cU >> 2] = afe_gain;
-    w[0x20U >> 2] = afe_gain;
-    w[0x24U >> 2] = afe_gain;
-    w[0x28U >> 2] = dig_gain;
-    w[0x2cU >> 2] = dig_gain;
-    w[0x30U >> 2] = dig_gain;
-    w[0x34U >> 2] = dig_gain;
+    w[0x18U >> 2] = g_afe_lab.afe_gain_ov_en ? g_afe_lab.afe_gain_ov[0] : afe_gain;
+    w[0x1cU >> 2] = g_afe_lab.afe_gain_ov_en ? g_afe_lab.afe_gain_ov[1] : afe_gain;
+    w[0x20U >> 2] = g_afe_lab.afe_gain_ov_en ? g_afe_lab.afe_gain_ov[2] : afe_gain;
+    w[0x24U >> 2] = g_afe_lab.afe_gain_ov_en ? g_afe_lab.afe_gain_ov[3] : afe_gain;
+    w[0x28U >> 2] = g_afe_lab.dig_gain_ov_en ? g_afe_lab.dig_gain_ov[0] : dig_gain;
+    w[0x2cU >> 2] = g_afe_lab.dig_gain_ov_en ? g_afe_lab.dig_gain_ov[1] : dig_gain;
+    w[0x30U >> 2] = g_afe_lab.dig_gain_ov_en ? g_afe_lab.dig_gain_ov[2] : dig_gain;
+    w[0x34U >> 2] = g_afe_lab.dig_gain_ov_en ? g_afe_lab.dig_gain_ov[3] : dig_gain;
+    g_afe_lab.last_cap_gains[0] = w[0x18U >> 2];
+    g_afe_lab.last_cap_gains[1] = w[0x1cU >> 2];
+    g_afe_lab.last_cap_gains[2] = w[0x20U >> 2];
+    g_afe_lab.last_cap_gains[3] = w[0x24U >> 2];
+    g_afe_lab.spi_log_count = 0U;
     w[0x48U >> 2] = dark_exp_ticks;
     w[0xf4U >> 2] = (uint32_t)(uintptr_t)g_cap_telem;
     return (uint32_t)(uintptr_t)g_cap_seq_ctx;
@@ -618,4 +627,136 @@ uint32_t k10d_shooting_get_ccd_buf(void) {
 
 void k10d_shooting_get_status(k10d_shooting_status_t *out) {
     if (out) *out = g_shoot;
+}
+
+/* ---- Opt-in NuCORE NDX-2240 AFE & PRIME CCD-IF Lab Hooks ---- */
+void k10d_afe_lab_set_gains(int enable, uint32_t r, uint32_t gr, uint32_t gb, uint32_t b,
+                            int tier_en, uint8_t tier) {
+    if (!enable) {
+        g_afe_lab.afe_gain_ov_en = 0U;
+        g_afe_lab.pregain_ov_en  = 0U;
+        return;
+    }
+    g_afe_lab.afe_gain_ov[0] = r;
+    g_afe_lab.afe_gain_ov[1] = gr;
+    g_afe_lab.afe_gain_ov[2] = gb;
+    g_afe_lab.afe_gain_ov[3] = b;
+    g_afe_lab.afe_gain_ov_en = 1U;
+    g_afe_lab.pregain_ov_en  = tier_en ? 1U : 0U;
+    g_afe_lab.pregain_tier   = (tier > 2U) ? 2U : tier;
+}
+
+void k10d_afe_lab_set_dig_gains(int enable, uint32_t r, uint32_t gr, uint32_t gb, uint32_t b) {
+    if (!enable) {
+        g_afe_lab.dig_gain_ov_en = 0U;
+        return;
+    }
+    g_afe_lab.dig_gain_ov[0] = r;
+    g_afe_lab.dig_gain_ov[1] = gr;
+    g_afe_lab.dig_gain_ov[2] = gb;
+    g_afe_lab.dig_gain_ov[3] = b;
+    g_afe_lab.dig_gain_ov_en = 1U;
+}
+
+void k10d_afe_lab_set_ccd_pack(int en32, uint8_t bits32, int en98, uint8_t bits98) {
+    g_afe_lab.ccd_pack_ov_en     = en32 ? 1U : 0U;
+    g_afe_lab.ccd_pack_bits32    = (uint8_t)(bits32 & 0x0eU);
+    g_afe_lab.ccd_pack_bits98_en = en98 ? 1U : 0U;
+    g_afe_lab.ccd_pack_bits98    = (uint8_t)(bits98 & 0x03U);
+}
+
+void k10d_afe_lab_set_spi_patch(int idx, uint8_t field_mask, uint16_t reg, uint16_t v0, uint16_t v1) {
+    if (idx < 0 || idx >= 4) return;
+    g_afe_lab.spi_patch[idx].field_mask = field_mask;
+    g_afe_lab.spi_patch[idx].reg = reg;
+    g_afe_lab.spi_patch[idx].v0  = v0;
+    g_afe_lab.spi_patch[idx].v1  = v1;
+}
+
+void k10d_afe_lab_clear_spi_patches(void) {
+    memset(g_afe_lab.spi_patch, 0, sizeof(g_afe_lab.spi_patch));
+}
+
+void k10d_afe_lab_set_spi_log(int enable) {
+    g_afe_lab.spi_log_en = enable ? 1U : 0U;
+    if (enable) g_afe_lab.spi_log_count = 0U;
+}
+
+int k10d_afe_lab_spi_read(uint16_t reg, int ch, uint16_t *val_out) {
+    if (!g_afe_lab.afe_ctrl_ptr || !val_out) return 0;
+    uint8_t *afe = (uint8_t *)g_afe_lab.afe_ctrl_ptr;
+    (void)apex_write_two_byte_pair_to_ch2((int)(uintptr_t)afe, (uint32_t)reg, ch ? 1 : 0);
+    /* field_0x1e holds the 2-byte big-endian response clocked back from the NuCORE chip */
+    *val_out = (uint16_t)(((uint16_t)afe[0x1e] << 8) | (uint16_t)afe[0x1f]);
+    return 1;
+}
+
+int k10d_afe_lab_spi_write(uint16_t reg, uint16_t v0, uint16_t v1) {
+    if (!g_afe_lab.afe_ctrl_ptr) return 0;
+    (void)apex_send_two_byte_pairs_over_ch2((int)(uintptr_t)g_afe_lab.afe_ctrl_ptr,
+                                            (uint32_t)reg, (int)v0, (int)v1);
+    return 1;
+}
+
+const k10d_afe_lab_t *k10d_afe_lab_get(void) {
+    return &g_afe_lab;
+}
+
+void k10d_afe_lab_on_tier(uint16_t *tier_inout) {
+    if (g_afe_lab.pregain_ov_en && tier_inout) {
+        *tier_inout = (uint16_t)g_afe_lab.pregain_tier;
+    }
+    if (tier_inout) g_afe_lab.last_tier = *tier_inout;
+}
+
+void k10d_afe_lab_on_afe_init(void *afe_ptr) {
+    if (afe_ptr) g_afe_lab.afe_ctrl_ptr = afe_ptr;
+}
+
+void k10d_afe_lab_on_afe_apply(void *afe_ptr, int field_idx, uint16_t pga0, uint16_t pga1) {
+    if (afe_ptr) g_afe_lab.afe_ctrl_ptr = afe_ptr;
+    if (field_idx == 0) {
+        g_afe_lab.last_pga_f0[0] = pga0;
+        g_afe_lab.last_pga_f0[1] = pga1;
+    } else if (field_idx == 1) {
+        g_afe_lab.last_pga_f1[0] = pga0;
+        g_afe_lab.last_pga_f1[1] = pga1;
+    }
+    uint8_t mask = (field_idx == 0) ? 1U : ((field_idx == 1) ? 2U : 0U);
+    if (mask && afe_ptr) {
+        for (int i = 0; i < 4; i++) {
+            if (g_afe_lab.spi_patch[i].field_mask & mask) {
+                (void)apex_send_two_byte_pairs_over_ch2(
+                    (int)(uintptr_t)afe_ptr,
+                    (uint32_t)g_afe_lab.spi_patch[i].reg,
+                    (int)g_afe_lab.spi_patch[i].v0,
+                    (int)g_afe_lab.spi_patch[i].v1);
+            }
+        }
+    }
+}
+
+void k10d_afe_lab_on_spi_write(uint16_t reg, uint16_t v0, uint16_t v1) {
+    if (g_afe_lab.spi_log_en && g_afe_lab.spi_log_count < 64U) {
+        uint16_t n = g_afe_lab.spi_log_count++;
+        g_afe_lab.spi_log[n].reg = reg;
+        g_afe_lab.spi_log[n].v0  = v0;
+        g_afe_lab.spi_log[n].v1  = v1;
+    }
+}
+
+void k10d_afe_lab_on_ccd_pack(uint32_t *bits32_inout, uint32_t *bits98_inout) {
+    if (g_afe_lab.ccd_pack_ov_en && bits32_inout) {
+        *bits32_inout = (uint32_t)g_afe_lab.ccd_pack_bits32;
+    }
+    if (g_afe_lab.ccd_pack_bits98_en && bits98_inout) {
+        *bits98_inout = (uint32_t)g_afe_lab.ccd_pack_bits98;
+    }
+}
+
+void k10d_afe_lab_on_ccd_done(void) {
+    g_afe_lab.last_c240   = *(volatile uint16_t *)0x4000c240U;
+    g_afe_lab.last_c340   = *(volatile uint16_t *)0x4000c340U;
+    g_afe_lab.last_fe04   = *(volatile uint16_t *)0x40000004U;
+    g_afe_lab.last_fe318a = *(volatile uint16_t *)0x4000318aU;
 }

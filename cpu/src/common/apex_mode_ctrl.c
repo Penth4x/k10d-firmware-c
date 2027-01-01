@@ -438,6 +438,12 @@ void apex_apply_mode_parameter_set(ApexModeCtrl *param_1,int param_2)
     apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x867),(int)(0x14),(int)(0x14));
     apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x84b),(int)(0x100),(int)(0x100));
     apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x840),(int)(param_1->field_0xca),(int)(param_1->field_0xca));
+#ifdef K10D_CUSTOM_LVGL_LUA
+    {
+      extern void k10d_afe_lab_on_afe_apply(void *afe_ptr, int field_idx, uint16_t pga0, uint16_t pga1);
+      k10d_afe_lab_on_afe_apply((void *)param_1, 0, param_1->field_0x9a, param_1->field_0x9c);
+    }
+#endif
     apex_send_nine_param_updates((int)(param_1),(uint)(param_1->field_0xac),(uint)(param_1->field_0xb4));
   }
   else if (param_2 == 1) {
@@ -449,6 +455,12 @@ void apex_apply_mode_parameter_set(ApexModeCtrl *param_1,int param_2)
     apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x867),(int)(0x14),(int)(0x14));
     apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x84b),(int)(0x100),(int)(0x100));
     apex_send_two_byte_pairs_over_ch2((int)(param_1),(uint32_t)(0x840),(int)(param_1->field_0xca),(int)(param_1->field_0xca));
+#ifdef K10D_CUSTOM_LVGL_LUA
+    {
+      extern void k10d_afe_lab_on_afe_apply(void *afe_ptr, int field_idx, uint16_t pga0, uint16_t pga1);
+      k10d_afe_lab_on_afe_apply((void *)param_1, 1, param_1->field_0x9a, param_1->field_0x9c);
+    }
+#endif
     apex_send_nine_param_updates((int)(param_1),(uint)(param_1->field_0xb0),(uint)(param_1->field_0xb8));
   }
   return;
@@ -673,6 +685,12 @@ void apex_loop_until_flag_clear(ApexModeCtrl *param_1)
   uint32_t uVar1;
   
   do {
+#ifdef K10D_CUSTOM_LVGL_LUA
+    {
+      extern void k10d_afe_lab_on_afe_init(void *afe_ptr);
+      k10d_afe_lab_on_afe_init((void *)param_1);
+    }
+#endif
     param_1->field_0x10 = 1;
     check_kernel_call_success_10459fea(0x4);
     gpio_pin_driver_set_periph_mode((GpioPinDriver *)(void *)(uintptr_t)((char*)(param_1) ->field_0x60));
@@ -1928,6 +1946,12 @@ uint32_t apex_send_two_byte_pairs_over_ch2(int param_1,uint32_t param_2,int para
   uVar5 = (uint8_t)param_2;
   uVar1 = (uint8_t)((uint)param_2 >> 8);
   uVar2 = (uint8_t)((uint)param_3 >> 8);
+#ifdef K10D_CUSTOM_LVGL_LUA
+  {
+    extern void k10d_afe_lab_on_spi_write(uint16_t reg, uint16_t v0, uint16_t v1);
+    k10d_afe_lab_on_spi_write((uint16_t)param_2, (uint16_t)param_3, (uint16_t)param_4);
+  }
+#endif
   if (param_3 == param_4) {
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x34)));
     gpio_pin_driver_clear_data((GpioPinDriver *)(void *)(uintptr_t)(*(void **)(param_1 + 0x38)));

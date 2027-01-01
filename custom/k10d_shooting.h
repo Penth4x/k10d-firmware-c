@@ -49,4 +49,66 @@ void     k10d_shooting_compute_afe_gain(uint32_t iso_val, uint8_t live_svd,
                                         uint32_t *afe_gain_out, uint32_t *dig_gain_out);
 void     k10d_shooting_get_status(k10d_shooting_status_t *out);
 
+/* Opt-in NuCORE NDX-2240 AFE & PRIME CCD-IF lab hooks (all disabled by default -> 0 impact). */
+typedef struct {
+    uint16_t reg;
+    uint16_t v0;
+    uint16_t v1;
+} k10d_afe_spi_entry_t;
+
+typedef struct {
+    uint8_t  field_mask; /* 0=off, 1=Field0, 2=Field1, 3=both */
+    uint16_t reg;
+    uint16_t v0;
+    uint16_t v1;
+} k10d_afe_spi_patch_t;
+
+typedef struct {
+    /* Overrides (all 0 by default -> stock behavior) */
+    uint8_t  afe_gain_ov_en;
+    uint32_t afe_gain_ov[4];      /* R, Gr, Gb, B in stock 0x2000=1.0x units */
+    uint8_t  dig_gain_ov_en;
+    uint32_t dig_gain_ov[4];      /* R, Gr, Gb, B in stock 0x2000=1.0x units */
+    uint8_t  pregain_ov_en;
+    uint8_t  pregain_tier;        /* 0..2 (+0/+6/+12 dB) */
+    uint8_t  ccd_pack_ov_en;
+    uint8_t  ccd_pack_bits32;     /* 0x4000c240..c540 bits [3:1] (& 0x0e) */
+    uint8_t  ccd_pack_bits98_en;
+    uint8_t  ccd_pack_bits98;     /* 0x4000c240..c540 bits [9:8] (0..3) */
+    uint8_t  spi_log_en;
+    k10d_afe_spi_patch_t spi_patch[4];
+
+    /* Live telemetry captured automatically during shots */
+    void    *afe_ctrl_ptr;
+    uint32_t last_cap_gains[4];
+    uint16_t last_pga_f0[2];
+    uint16_t last_pga_f1[2];
+    uint16_t last_tier;
+    uint16_t last_c240;
+    uint16_t last_c340;
+    uint16_t last_fe04;
+    uint16_t last_fe318a;
+    uint16_t spi_log_count;
+    k10d_afe_spi_entry_t spi_log[64];
+} k10d_afe_lab_t;
+
+void     k10d_afe_lab_set_gains(int enable, uint32_t r, uint32_t gr, uint32_t gb, uint32_t b,
+                                int tier_en, uint8_t tier);
+void     k10d_afe_lab_set_dig_gains(int enable, uint32_t r, uint32_t gr, uint32_t gb, uint32_t b);
+void     k10d_afe_lab_set_ccd_pack(int en32, uint8_t bits32, int en98, uint8_t bits98);
+void     k10d_afe_lab_set_spi_patch(int idx, uint8_t field_mask, uint16_t reg, uint16_t v0, uint16_t v1);
+void     k10d_afe_lab_clear_spi_patches(void);
+void     k10d_afe_lab_set_spi_log(int enable);
+int      k10d_afe_lab_spi_read(uint16_t reg, int ch, uint16_t *val_out);
+int      k10d_afe_lab_spi_write(uint16_t reg, uint16_t v0, uint16_t v1);
+const k10d_afe_lab_t *k10d_afe_lab_get(void);
+
+/* Internal callbacks invoked from cpu/src under #ifdef K10D_CUSTOM_LVGL_LUA */
+void     k10d_afe_lab_on_tier(uint16_t *tier_inout);
+void     k10d_afe_lab_on_afe_init(void *afe_ptr);
+void     k10d_afe_lab_on_afe_apply(void *afe_ptr, int field_idx, uint16_t pga0, uint16_t pga1);
+void     k10d_afe_lab_on_spi_write(uint16_t reg, uint16_t v0, uint16_t v1);
+void     k10d_afe_lab_on_ccd_pack(uint32_t *bits32_inout, uint32_t *bits98_inout);
+void     k10d_afe_lab_on_ccd_done(void);
+
 #endif /* K10D_SHOOTING_H */
