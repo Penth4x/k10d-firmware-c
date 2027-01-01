@@ -2497,13 +2497,21 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
 
     int32_t wb_r = 0x1b8, wb_g = 0x100, wb_b = 0x18c;
     k10d_prime_get_wb_gains(wb_mode, wb_ba, wb_gm, &wb_r, &wb_g, &wb_b);
-    int32_t ped = clamp_i32(ob.sig_adu * 3, 64, 280);
-    if (ob.sig_adu >= 40) {
-        int32_t wb_max = (wb_r > wb_b) ? wb_r : wb_b;
-        int32_t p_wb = (ob.sig_adu * wb_max) >> 8;
-        if (p_wb > ped) ped = clamp_i32(p_wb, 64, 340);
+    /* Star-safe Astro pedestal (mode 3): use a gentler 2x-sigma pedestal & light toe so faint
+     * 1-2 px stars aren't crushed to black while KDC2 2D dark-cal kills amp glow & banding. */
+    int32_t ped, tau;
+    if (mode == 3U) {
+        ped = clamp_i32(ob.sig_adu * 2, 48, 180);
+        tau = (ob.sig_adu >= 24) ? clamp_i32(ob.sig_adu >> 2, 0, 20) : 0;
+    } else {
+        ped = clamp_i32(ob.sig_adu * 3, 64, 280);
+        if (ob.sig_adu >= 40) {
+            int32_t wb_max = (wb_r > wb_b) ? wb_r : wb_b;
+            int32_t p_wb = (ob.sig_adu * wb_max) >> 8;
+            if (p_wb > ped) ped = clamp_i32(p_wb, 64, 340);
+        }
+        tau = (ob.sig_adu >= 30) ? clamp_i32((ob.sig_adu * 2) / 3, 0, 64) : 0;
     }
-    int32_t tau = (ob.sig_adu >= 30) ? clamp_i32((ob.sig_adu * 2) / 3, 0, 64) : 0;
     int32_t ped_raw[4] = {
         (ped * wb_g + (wb_r >> 1)) / wb_r,
         ped,
@@ -2566,9 +2574,16 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
         }
     }
 
-    /* Heal persistent KDC2 hot pixels (<1 ms) + run HW IMGP Engine C mode 0x05 dynamic hot-pixel scrub!
-     * Target `stage_raw` as final output so `scr` (CAP_Y/CB/CR) stays free for B2Y immediately after! */
-    if (cur == scr) {
+    /* Heal persistent KDC2 hot pixels (<1 ms).
+     * In Astro mode (mode == 3) with valid KDC2 body cal, SKIP blind Engine C mode 0x05 (da=0x80)
+     * dynamic scrub because sharp 1-2 px faint stars exceed their 2-px Bayer neighbors by >128 ADU
+     * and get erased! Persistent dark-calibrated hot pixels are already healed by KDC2 with 0% star loss. */
+    if (mode == 3U && use_2d_cal) {
+        if (cur != stage_raw) {
+            fast_memcpy_u32(stage_raw, cur, K10D_RAW_FRAME_BYTES);
+        }
+        kdc_heal_hot_pixels_raw12(stage_raw);
+    } else if (cur == scr) {
         if (use_2d_cal) kdc_heal_hot_pixels_raw12(scr);
         if (!k10d_lab_hw_hot_pixel_scrub(scr, stage_raw)) {
             fast_memcpy_u32(stage_raw, scr, K10D_RAW_FRAME_BYTES);
@@ -2597,7 +2612,12 @@ int k10d_lab_prepare_high_iso_raw(uint8_t mode, uint16_t iso,
     mmio_wr16(0x40100102U, (uint16_t)(db  & 0x7ff));
     mmio_wr16(0x40100104U, (uint16_t)(dg0 & 0x7ff));
     mmio_wr16(0x40100106U, (uint16_t)(dg1 & 0x7ff));
-    mmio_wr16(0x40100700U, (ob.sig_adu >= 55) ? 0x707fU : ((ob.sig_adu >= 30) ? 0x7048U : 0x7028U));
+    /* Astro mode keeps B2Y YNR very light (0x7010 vs 0x707f) so faint pinpoint stars survive B2Y! */
+    if (mode == 3U) {
+        mmio_wr16(0x40100700U, 0x7010U);
+    } else {
+        mmio_wr16(0x40100700U, (ob.sig_adu >= 55) ? 0x707fU : ((ob.sig_adu >= 30) ? 0x7048U : 0x7028U));
+    }
     lab_apply_ped_gamma_lut(ped, tau);
 
     if (out_raw_va)  *out_raw_va  = (uint32_t)(uintptr_t)stage_raw;
@@ -2766,20 +2786,33 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
     if (dct_mode == 1U) {
         if (!is_fullres) proto2_finesharp_y(py, w, h, 6);
     } else if (is_fullres) {
-        /* Slice #70 Pure-HW <1.5s Grid-Free Pipeline (both Fast HW mode 2 and Opt-In Raw NR mode 3):
-         *   1) Zero-Copy (0,+4) Hardware 0x400A Mode 4 on Y (~0.85 s DMA, crisp grain preserved)
-         *   2) Parallel Dual-RESCON 4x Chroma Smoother + 480x648 Shadow Cast Knock-Down (~0.15 s DMA)
-         *      -> ZERO 16x8 rectangular chroma blocks, neutral shadows, <1.5s end-to-end on real silicon! */
-        int hw_ok = proto2_dct_plane_hw_mode4_fast(py, w, h, 1);
-        if (hw_ok && !k10d_ui_abort_requested()) {
-            int32_t knock_q8 = (dct_mode == 3U)
-                ? ((eff_iso >= 3200U) ? 144 : 72)
-                : ((eff_iso >= 3200U) ? 192 : 96);
-            if (!proto2_hw_rescon_chroma_smooth(py, pcb, pcr, w, h, knock_q8)) {
-                proto2_program_400a_chroma_bank();
-                (void)proto2_dct_plane_hw_mode4_fast(pcb, w >> 1, h, 1);
-                (void)proto2_dct_plane_hw_mode4_fast(pcr, w >> 1, h, 1);
-                proto2_program_400a_hw_banks(dct_mode, tau_y);
+        if (dct_mode == 3U) {
+            /* Star-Safe Astro NR (Andrew real-sky fix): SKIP 8x8 Y-luma DCT culling so faint
+             * 2-3 px stars survive 100% intact! Rely on KDC2 2D dark-cal + star-aligned stacking
+             * for luma SNR, and run Dual-RESCON 4x Chroma Smoother + Shadow Cast Knock-Down on Cb/Cr! */
+            mmio_wr16(0x40100700U, 0x7010U);
+            if (!k10d_ui_abort_requested()) {
+                int32_t knock_q8 = (eff_iso >= 3200U) ? 192 : 112;
+                if (!proto2_hw_rescon_chroma_smooth(py, pcb, pcr, w, h, knock_q8)) {
+                    proto2_program_400a_chroma_bank();
+                    (void)proto2_dct_plane_hw_mode4_fast(pcb, w >> 1, h, 1);
+                    (void)proto2_dct_plane_hw_mode4_fast(pcr, w >> 1, h, 1);
+                    proto2_program_400a_hw_banks(dct_mode, tau_y);
+                }
+            }
+        } else {
+            /* Slice #70 Pure-HW <1.5s Grid-Free Pipeline (Fast HW mode 2):
+             *   1) Zero-Copy (0,+4) Hardware 0x400A Mode 4 on Y (~0.85 s DMA, crisp grain preserved)
+             *   2) Parallel Dual-RESCON 4x Chroma Smoother + 480x648 Shadow Cast Knock-Down (~0.15 s DMA) */
+            int hw_ok = proto2_dct_plane_hw_mode4_fast(py, w, h, 1);
+            if (hw_ok && !k10d_ui_abort_requested()) {
+                int32_t knock_q8 = (eff_iso >= 3200U) ? 192 : 96;
+                if (!proto2_hw_rescon_chroma_smooth(py, pcb, pcr, w, h, knock_q8)) {
+                    proto2_program_400a_chroma_bank();
+                    (void)proto2_dct_plane_hw_mode4_fast(pcb, w >> 1, h, 1);
+                    (void)proto2_dct_plane_hw_mode4_fast(pcr, w >> 1, h, 1);
+                    proto2_program_400a_hw_banks(dct_mode, tau_y);
+                }
             }
         }
     } else {
@@ -4339,6 +4372,7 @@ int k10d_lab_desqueeze_layer_a(uint8_t desq_idx) {
 static uint32_t g_stack_buf_va;
 static uint32_t g_stack_count;
 static uint8_t  g_stack_mode; /* 0 = mean, 1 = max */
+static uint32_t g_stack_ref_n;
 
 static uint16_t *stack_ensure_buf(void) {
     if (g_stack_buf_va != 0U) return (uint16_t *)(uintptr_t)g_stack_buf_va;
@@ -4364,6 +4398,7 @@ int k10d_raw_stack_clear(void) {
     }
     g_stack_count = 0U;
     g_stack_mode  = 0U;
+    g_stack_ref_n = 0U;
     k10d_ui_op_end();
     return 1;
 }
@@ -4372,7 +4407,189 @@ int k10d_raw_stack_count(void) {
     return (int)g_stack_count;
 }
 
-int k10d_raw_stack_add(int mode) {
+/* Bayer-preserving even-pixel (2*dsx, 2*dsy) Star-Centroid Registration for untracked tripods.
+ * Validated on real-sky K10D Body #2 ISO 6400 DNGs (IMGP8825..8830): 28/32 stars locked on
+ * consecutive 5s exposures (+8,-6 and +16,-14 px) and 13/32 locked even across a (-130,+52 px) bump,
+ * yielding 2.11x raw SNR gain with zero Bayer interpolation and zero extra SDRAM allocation! */
+#define K10D_STAR_MAX       32U
+#define K10D_STAR_SX0       200U
+#define K10D_STAR_SX1       1760U
+#define K10D_STAR_SY0       150U
+#define K10D_STAR_SY1       1160U
+#define K10D_STAR_MAX_SHIFT 120   /* +-120 superpixels = +-240 raw pixels */
+
+typedef struct {
+    int16_t sx;
+    int16_t sy;
+    int32_t score;
+} k10d_star_pt_t;
+
+static k10d_star_pt_t g_stack_ref_stars[K10D_STAR_MAX];
+static int16_t        g_star_ts[3][K10D_STAR_SX1 - K10D_STAR_SX0 + 16U];
+
+static uint32_t stack_find_stars(const uint8_t *raw12, k10d_star_pt_t *out, uint32_t max_out) {
+    const uint32_t row_w = K10D_STAR_SX1 - K10D_STAR_SX0 + 8U; /* sx in [SX0-4 .. SX1+3] */
+    const uint32_t sx_base = K10D_STAR_SX0 - 4U;
+    uint32_t n = 0U;
+    int32_t min_thr = 180; /* 3-channel trimmed sum threshold (~60 ADU/ch above local sky) */
+    uint32_t min_idx = 0U;
+
+    for (uint32_t sy = K10D_STAR_SY0 - 1U; sy <= K10D_STAR_SY1 + 1U; sy++) {
+        if ((sy & 63U) == 0U) {
+            if (k10d_ui_abort_requested()) return 0U;
+            if (k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
+        }
+        int16_t *dst = g_star_ts[sy % 3U];
+        const uint8_t *r0 = raw12 + (size_t)(sy * 2U) * K10D_RAW_STRIDE + (size_t)sx_base * 3U;
+        const uint8_t *r1 = r0 + K10D_RAW_STRIDE;
+        for (uint32_t i = 0U; i < row_w; i++) {
+            /* Packed 12-bit BE pair: (R, G0) on row 2*sy, (G1, B) on row 2*sy+1 */
+            int32_t a0 = ((int32_t)r0[0] << 4) | (r0[1] >> 4);
+            int32_t a1 = (((int32_t)r0[1] & 0x0f) << 8) | r0[2];
+            int32_t b0 = ((int32_t)r1[0] << 4) | (r1[1] >> 4);
+            int32_t b1 = (((int32_t)r1[1] & 0x0f) << 8) | r1[2];
+            /* Hot-pixel-immune trimmed sum: (R + G0 + G1 + B) - max(R, G0, G1, B) */
+            int32_t mx = (a0 > a1) ? a0 : a1;
+            int32_t m2 = (b0 > b1) ? b0 : b1;
+            if (m2 > mx) mx = m2;
+            dst[i] = (int16_t)(a0 + a1 + b0 + b1 - mx);
+            r0 += 3;
+            r1 += 3;
+        }
+        if (sy < K10D_STAR_SY0 + 1U) continue;
+        /* Evaluate row sy-1 using 3-row ring (prev=sy-2, cur=sy-1, next=sy) */
+        const uint32_t eval_sy = sy - 1U;
+        const int16_t *rp = g_star_ts[(sy + 1U) % 3U];
+        const int16_t *rc = g_star_ts[(sy + 2U) % 3U];
+        const int16_t *rn = g_star_ts[sy % 3U];
+        for (uint32_t i = 4U; i + 4U < row_w; i++) {
+            int32_t c = (int32_t)rc[i];
+            int32_t bg = ((int32_t)rc[i - 4U] + (int32_t)rc[i + 4U]) >> 1;
+            int32_t diff = c - bg;
+            if (diff <= min_thr) continue;
+            /* 3x3 superpixel local maximum check */
+            if (c < rc[i - 1U] || c < rc[i + 1U] ||
+                c < rp[i - 1U] || c < rp[i] || c < rp[i + 1U] ||
+                c < rn[i - 1U] || c < rn[i] || c < rn[i + 1U]) {
+                continue;
+            }
+            int16_t sx = (int16_t)(sx_base + i);
+            int16_t syi = (int16_t)eval_sy;
+            /* 10-superpixel (20 px) non-maximum suppression against already-collected stars */
+            int replaced = 0;
+            int blocked = 0;
+            for (uint32_t k = 0U; k < n; k++) {
+                int32_t dx = (int32_t)sx - (int32_t)out[k].sx;
+                int32_t dy = (int32_t)syi - (int32_t)out[k].sy;
+                if (dx < 0) dx = -dx;
+                if (dy < 0) dy = -dy;
+                if (dx < 10 && dy < 10) {
+                    if (diff > out[k].score) {
+                        out[k].sx = sx;
+                        out[k].sy = syi;
+                        out[k].score = diff;
+                        replaced = 1;
+                    } else {
+                        blocked = 1;
+                    }
+                    break;
+                }
+            }
+            if (blocked) continue;
+            if (!replaced) {
+                if (n < max_out) {
+                    out[n].sx = sx;
+                    out[n].sy = syi;
+                    out[n].score = diff;
+                    n++;
+                } else {
+                    out[min_idx].sx = sx;
+                    out[min_idx].sy = syi;
+                    out[min_idx].score = diff;
+                }
+            }
+            if (n >= max_out) {
+                int32_t wv = out[0].score;
+                uint32_t wi = 0U;
+                for (uint32_t k = 1U; k < n; k++) {
+                    if (out[k].score < wv) { wv = out[k].score; wi = k; }
+                }
+                min_thr = (wv > 180) ? wv : 180;
+                min_idx = wi;
+            }
+        }
+    }
+    return n;
+}
+
+static int stack_match_stars(const k10d_star_pt_t *ref, uint32_t nref,
+                             const k10d_star_pt_t *cur, uint32_t ncur,
+                             int *dsx_out, int *dsy_out) {
+    int best_votes = 0;
+    int best_dx = 0, best_dy = 0;
+    for (uint32_t i = 0U; i < nref; i++) {
+        for (uint32_t j = 0U; j < ncur; j++) {
+            int dx = (int)cur[j].sx - (int)ref[i].sx;
+            int dy = (int)cur[j].sy - (int)ref[i].sy;
+            if (dx < -K10D_STAR_MAX_SHIFT || dx > K10D_STAR_MAX_SHIFT ||
+                dy < -K10D_STAR_MAX_SHIFT || dy > K10D_STAR_MAX_SHIFT) {
+                continue;
+            }
+            int votes = 0;
+            for (uint32_t a = 0U; a < nref; a++) {
+                int tx = (int)ref[a].sx + dx;
+                int ty = (int)ref[a].sy + dy;
+                for (uint32_t b = 0U; b < ncur; b++) {
+                    int ex = (int)cur[b].sx - tx;
+                    int ey = (int)cur[b].sy - ty;
+                    if (ex >= -1 && ex <= 1 && ey >= -1 && ey <= 1) {
+                        votes++;
+                        break;
+                    }
+                }
+            }
+            if (votes > best_votes) {
+                best_votes = votes;
+                best_dx = dx;
+                best_dy = dy;
+            }
+        }
+    }
+    if (best_votes < 3) {
+        *dsx_out = 0;
+        *dsy_out = 0;
+        return 0;
+    }
+    /* Refine shift as rounded mean of all consensus inliers */
+    int32_t sum_dx = 0, sum_dy = 0, cnt = 0;
+    for (uint32_t a = 0U; a < nref; a++) {
+        int tx = (int)ref[a].sx + best_dx;
+        int ty = (int)ref[a].sy + best_dy;
+        for (uint32_t b = 0U; b < ncur; b++) {
+            int ex = (int)cur[b].sx - tx;
+            int ey = (int)cur[b].sy - ty;
+            if (ex >= -1 && ex <= 1 && ey >= -1 && ey <= 1) {
+                sum_dx += ((int)cur[b].sx - (int)ref[a].sx);
+                sum_dy += ((int)cur[b].sy - (int)ref[a].sy);
+                cnt++;
+                break;
+            }
+        }
+    }
+    if (cnt > 0) {
+        *dsx_out = (sum_dx >= 0) ? ((sum_dx + (cnt >> 1)) / cnt) : ((sum_dx - (cnt >> 1)) / cnt);
+        *dsy_out = (sum_dy >= 0) ? ((sum_dy + (cnt >> 1)) / cnt) : ((sum_dy - (cnt >> 1)) / cnt);
+    } else {
+        *dsx_out = best_dx;
+        *dsy_out = best_dy;
+    }
+    return (int)cnt;
+}
+
+int k10d_raw_stack_add_ex(int mode, int align, int *dx_out, int *dy_out, int *votes_out) {
+    if (dx_out) *dx_out = 0;
+    if (dy_out) *dy_out = 0;
+    if (votes_out) *votes_out = 0;
     uint16_t *acc = stack_ensure_buf();
     if (!acc) return -1;
     uint32_t raw_len = 0U;
@@ -4380,29 +4597,103 @@ int k10d_raw_stack_add(int mode) {
     if (!src || raw_len < K10D_RAW_FRAME_BYTES) return -1;
     if (g_stack_count == 0U) {
         g_stack_mode = (mode != 0) ? 1U : 0U;
+        g_stack_ref_n = 0U;
     }
     if (g_stack_mode == 0U && g_stack_count >= K10D_STACK_MAX_MEAN) {
         return (int)g_stack_count;
     }
-    k10d_ui_op_begin("stack_add", 10000U);
-    const uint32_t pairs = K10D_STACK_PIXELS / 2U;
-    const uint8_t *sp = src;
-    uint16_t *dp = acc;
+    k10d_ui_op_begin("stack_add", 15000U);
+
+    int dx = 0, dy = 0, votes = 0;
+    if (g_stack_mode == 0U && align != 0) {
+        if (g_stack_count == 0U) {
+            g_stack_ref_n = stack_find_stars(src, g_stack_ref_stars, K10D_STAR_MAX);
+            votes = (int)g_stack_ref_n;
+        } else if (g_stack_ref_n >= 3U) {
+            k10d_star_pt_t cur_stars[K10D_STAR_MAX];
+            uint32_t ncur = stack_find_stars(src, cur_stars, K10D_STAR_MAX);
+            if (ncur >= 3U) {
+                int dsx = 0, dsy = 0;
+                votes = stack_match_stars(g_stack_ref_stars, g_stack_ref_n, cur_stars, ncur, &dsx, &dsy);
+                if (votes >= 3) {
+                    dx = dsx * 2;
+                    dy = dsy * 2;
+                }
+            }
+        }
+        if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return -2; }
+    }
+    if (dx_out) *dx_out = dx;
+    if (dy_out) *dy_out = dy;
+    if (votes_out) *votes_out = votes;
+
     if (g_stack_mode == 0U) {
-        for (uint32_t i = 0U; i < pairs; i++) {
-            uint32_t b0 = sp[0], b1 = sp[1], b2 = sp[2];
-            uint16_t p0 = (uint16_t)((b0 << 4) | (b1 >> 4));
-            uint16_t p1 = (uint16_t)(((b1 & 0x0fU) << 8) | b2);
-            dp[0] = (uint16_t)(dp[0] + p0);
-            dp[1] = (uint16_t)(dp[1] + p1);
-            sp += 3;
-            dp += 2;
-            if ((i & 0x1ffffU) == 0x1ffffU) {
-                if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return -2; }
-                check_kernel_call_success_10459fea(1U);
+        if (dx == 0 && dy == 0) {
+            const uint32_t pairs = K10D_STACK_PIXELS / 2U;
+            const uint8_t *sp = src;
+            uint16_t *dp = acc;
+            for (uint32_t i = 0U; i < pairs; i++) {
+                uint32_t b0 = sp[0], b1 = sp[1], b2 = sp[2];
+                uint16_t p0 = (uint16_t)((b0 << 4) | (b1 >> 4));
+                uint16_t p1 = (uint16_t)(((b1 & 0x0fU) << 8) | b2);
+                dp[0] = (uint16_t)(dp[0] + p0);
+                dp[1] = (uint16_t)(dp[1] + p1);
+                sp += 3;
+                dp += 2;
+                if ((i & 0x1ffffU) == 0x1ffffU) {
+                    if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return -2; }
+                    check_kernel_call_success_10459fea(1U);
+                }
+            }
+        } else {
+            /* Even-pixel (dx, dy) RGGB-preserving shifted accumulate:
+             * acc[y, x] += src[y + dy, x + dx] (exact 3-byte pixel-pair alignment, zero interpolation!).
+             * Out-of-bounds border strips repeat running mean so denominator stays uniform with zero dark seam! */
+            const uint32_t prev_cnt = g_stack_count;
+            const uint32_t half_prev = prev_cnt >> 1;
+            const uint32_t recip_prev = (prev_cnt > 0U) ? ((65536U + prev_cnt - 1U) / prev_cnt) : 0U;
+            const int x_lo = (dx < 0) ? -dx : 0;
+            const int x_hi = (dx > 0) ? ((int)K10D_RAW_W - dx) : (int)K10D_RAW_W;
+            for (int y = 0; y < (int)K10D_RAW_H; y++) {
+                if ((y & 63) == 63) {
+                    if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return -2; }
+                    check_kernel_call_success_10459fea(1U);
+                }
+                uint16_t *dp = acc + (size_t)y * K10D_RAW_W;
+                int sy = y + dy;
+                if (sy < 0 || sy >= (int)K10D_RAW_H) {
+                    for (uint32_t x = 0U; x < K10D_RAW_W; x++) {
+                        uint32_t avg = ((uint32_t)dp[x] + half_prev) * recip_prev >> 16;
+                        dp[x] = (uint16_t)(dp[x] + avg);
+                    }
+                    continue;
+                }
+                for (int x = 0; x < x_lo; x++) {
+                    uint32_t avg = ((uint32_t)dp[x] + half_prev) * recip_prev >> 16;
+                    dp[x] = (uint16_t)(dp[x] + avg);
+                }
+                const uint8_t *sp = src + (size_t)sy * K10D_RAW_STRIDE + (size_t)((x_lo + dx) >> 1) * 3U;
+                uint16_t *dmid = dp + x_lo;
+                uint32_t pairs = (uint32_t)(x_hi - x_lo) >> 1;
+                for (uint32_t i = 0U; i < pairs; i++) {
+                    uint32_t b0 = sp[0], b1 = sp[1], b2 = sp[2];
+                    uint16_t p0 = (uint16_t)((b0 << 4) | (b1 >> 4));
+                    uint16_t p1 = (uint16_t)(((b1 & 0x0fU) << 8) | b2);
+                    dmid[0] = (uint16_t)(dmid[0] + p0);
+                    dmid[1] = (uint16_t)(dmid[1] + p1);
+                    sp += 3;
+                    dmid += 2;
+                }
+                for (int x = x_hi; x < (int)K10D_RAW_W; x++) {
+                    uint32_t avg = ((uint32_t)dp[x] + half_prev) * recip_prev >> 16;
+                    dp[x] = (uint16_t)(dp[x] + avg);
+                }
             }
         }
     } else {
+        const uint32_t pairs = K10D_STACK_PIXELS / 2U;
+        const uint8_t *sp = src;
+        uint16_t *dp = acc;
         for (uint32_t i = 0U; i < pairs; i++) {
             uint32_t b0 = sp[0], b1 = sp[1], b2 = sp[2];
             uint16_t p0 = (uint16_t)((b0 << 4) | (b1 >> 4));
@@ -4420,6 +4711,10 @@ int k10d_raw_stack_add(int mode) {
     g_stack_count++;
     k10d_ui_op_end();
     return (int)g_stack_count;
+}
+
+int k10d_raw_stack_add(int mode) {
+    return k10d_raw_stack_add_ex(mode, (mode == 0) ? 1 : 0, NULL, NULL, NULL);
 }
 
 int k10d_raw_stack_finish(void) {

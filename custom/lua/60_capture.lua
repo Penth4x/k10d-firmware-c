@@ -231,6 +231,9 @@ function capture_single_frame(cap_ev, opts)
     -- Pre-Demosaic Raw NR + KDC2 (mode 3) is strictly OPT-IN!
     local b2y_raw_va = nil
     if nr_mode == 3 and cam.lab_prepare_high_iso then
+      if opts.on_stage and opts.on_stage('Astro 2D Dark Cal & Hot-Pixel Heal...', 'Subtracting sensor dark map (star-safe)', 1) == false then
+        return cap_abort('Aborted by user', nil, out_w, out_h, nil)
+      end
       if cam.lab_apply_hw_ob then cam.lab_apply_hw_ob(false) end
       local is_bw = (act_rec and act_rec.tag == 'B&W') or (bw_f > 0)
       local hok, rva = cam.lab_prepare_high_iso(nr_mode, iso_val, wb_idx, wb_fine.ba, wb_fine.gm, is_bw)
@@ -240,6 +243,9 @@ function capture_single_frame(cap_ev, opts)
     end
 
     -- Stage 2: B2Y Develop honoring live WB preset + 2D B-A/G-M fine-tune + Film Recipe + Filmic LUTs
+    if opts.on_stage and opts.on_stage('Hardware B2Y Develop...', 'Milbeaut M-4 demosaic + color matrix', 2) == false then
+      return cap_abort('Aborted by user', nil, out_w, out_h, nil)
+    end
     ok, _, _, err = cam.prime_b2y({ wb = wb_idx, ba = wb_fine.ba, gm = wb_fine.gm, raw_va = b2y_raw_va })
     if not ok then
       return cap_abort(err, nil, out_w, out_h, nil)
@@ -259,13 +265,19 @@ function capture_single_frame(cap_ev, opts)
       cam.k10f_run_post(recipes.rtc_ymd())
     end
 
-    -- Stage 2a-nr (Slice #45): Record-Holder Proto #2 High-ISO NR (4-Pass Garrote / 16-Pass Stride-2 Col-4 + L4 Chroma NR + FineSharp)
+    -- Stage 2a-nr (Slice #45): Record-Holder Proto #2 High-ISO NR (4-Pass Fast / Star-Safe Astro Chroma NR)
     if nr_mode > 0 and cam.lab_run_dct then
+      if opts.on_stage and opts.on_stage((nr_mode == 3) and 'Astro Chroma NR (Star-Safe)...' or 'Hardware High-ISO NR...', 'Cleaning color noise while preserving stars', 3) == false then
+        return cap_abort('Aborted by user', nil, out_w, out_h, nil)
+      end
       cam.lab_run_dct(nr_mode, iso_val)
     end
 
     -- Stage 2b & 3: When full-res 10M anamorphic desqueeze is active, preserve full 3872x2592
     -- for 2-half HW DRI horizontal desqueeze (5152..7744 x 2592); only encode a compact preview if RAW+J needs one!
+    if opts.on_stage and opts.on_stage('Hardware JPEG Encode...', string.format('%dx%d Milbeaut M-4 JPEG engine', enc_w, enc_h), 4) == false then
+      return cap_abort('Aborted by user', nil, out_w, out_h, nil)
+    end
     local full_desq = (desq_idx > 0 and not use_asp and (fmt_idx == 0 or fmt_idx == 2)
                        and res.w == 3872 and cam.prime_write_dcim_desqueeze_jpeg ~= nil)
     if full_desq then
@@ -292,6 +304,9 @@ function capture_single_frame(cap_ev, opts)
 
   local raw_path, raw_sz, frame_num = nil, 0, nil
   if fmt_idx == 1 or fmt_idx == 2 then
+    if opts.on_stage and opts.on_stage('Writing 12-bit ' .. raw_ext .. ' to SD...', '15.5 MB uncompressed Bayer RAW', 5) == false then
+      return cap_abort('Aborted by user', nil, out_w, out_h, nil)
+    end
     meta.preview_raw_len = raw_fast_slam and 0 or raw_len
     meta.preview_w = enc_w
     meta.preview_h = enc_h
@@ -308,6 +323,9 @@ function capture_single_frame(cap_ev, opts)
 
   local jpg_path, jpg_sz = nil, 0
   if fmt_idx == 0 or fmt_idx == 2 then
+    if opts.on_stage and opts.on_stage('Writing EXIF JPEG to SD...', 'Packaging EXIF + DCF image file', 6) == false then
+      return cap_abort('Aborted by user', nil, out_w, out_h, raw_path)
+    end
     -- Stage 4: EXIF 2.21 APP1 packaging + DCF write (paired frame_num in RAW+JPEG mode!)
     meta.frame_num = frame_num
     if desq_idx > 0 and not use_asp and res.w == 3872 and cam.prime_write_dcim_desqueeze_jpeg then

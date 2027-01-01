@@ -127,6 +127,62 @@ uint32_t k10d_lvgl_get_front_fb(void) {
     return g_double_buffered ? g_fb_addrs[g_back_idx ^ 1U] : g_fb_addrs[0];
 }
 
+/* Lightweight direct-to-front-FB 8-dot rotating spinner for long C operations (Astro NR,
+ * dark calibration, multi-second exposures, star stacking). Zero LVGL re-entry, ~30 us/tick. */
+void k10d_lvgl_draw_spinner(int cx, int cy, uint8_t phase) {
+    uint32_t fb = k10d_lvgl_get_front_fb();
+    if (!fb) return;
+    cx &= ~1;
+    cy &= ~1;
+    if (cx < 24 || cx > K10D_LCD_W - 24 || cy < 24 || cy > K10D_LCD_H - 24) return;
+
+    static const int8_t k_dx[8] = {  0,  10,  14,  10,   0, -10, -14, -10 };
+    static const int8_t k_dy[8] = { -14, -10,   0,  10,  14,  10,   0, -10 };
+    /* 8 brightness levels trailing behind active head (emerald/cyan glow -> muted ring) */
+    static const uint8_t k_y[8]  = { 228, 188, 146, 110,  82,  64,  54,  50 };
+    static const uint8_t k_cb[8] = { 134, 134, 132, 130, 128, 128, 128, 128 };
+    static const uint8_t k_cr[8] = {  76,  88, 102, 114, 122, 126, 128, 128 };
+
+    uint8_t *py  = (uint8_t *)(uintptr_t)(fb + K10D_FB_Y_OFF);
+    uint8_t *pcb = (uint8_t *)(uintptr_t)(fb + K10D_FB_CB_OFF);
+    uint8_t *pcr = (uint8_t *)(uintptr_t)(fb + K10D_FB_CR_OFF);
+    uint8_t *pa  = (uint8_t *)(uintptr_t)(fb + K10D_FB_A_OFF);
+
+    for (uint8_t i = 0U; i < 8U; i++) {
+        uint8_t age = (uint8_t)((phase - i) & 7U);
+        uint8_t yv  = k_y[age];
+        uint8_t cbv = k_cb[age];
+        uint8_t crv = k_cr[age];
+        int x0 = (cx + (int)k_dx[i] - 2) & ~1;
+        int y0 = (cy + (int)k_dy[i] - 2) & ~1;
+        for (int dy = 0; dy < 6; dy++) {
+            int yy = y0 + dy;
+            uint8_t *ry = py + (size_t)yy * K10D_LCD_W + x0;
+            uint8_t *ra = pa + (size_t)yy * (K10D_LCD_W >> 1) + (x0 >> 1);
+            ry[0] = yv; ry[1] = yv; ry[2] = yv; ry[3] = yv; ry[4] = yv; ry[5] = yv;
+            ra[0] = 0xeeU; ra[1] = 0xeeU; ra[2] = 0xeeU;
+        }
+        for (int dy = 0; dy < 6; dy += 2) {
+            int cyy = (y0 + dy) >> 1;
+            int cxx = x0 >> 1;
+            uint8_t *rcb = pcb + (size_t)cyy * (K10D_LCD_W >> 1) + cxx;
+            uint8_t *rcr = pcr + (size_t)cyy * (K10D_LCD_W >> 1) + cxx;
+            rcb[0] = cbv; rcb[1] = cbv; rcb[2] = cbv;
+            rcr[0] = crv; rcr[1] = crv; rcr[2] = crv;
+        }
+    }
+
+    /* Mark touched 16-line bands dirty so the next ui.render() redraws cleanly over the spinner */
+    uint8_t front_i = g_double_buffered ? (uint8_t)(g_back_idx ^ 1U) : 0U;
+    int b0 = (cy - 20) / K10D_BAND_H;
+    int b1 = (cy + 20) / K10D_BAND_H;
+    if (b0 < 0) b0 = 0;
+    if (b1 >= K10D_NUM_BANDS) b1 = K10D_NUM_BANDS - 1;
+    for (int b = b0; b <= b1; b++) {
+        g_band_valid[front_i][b] = 0U;
+    }
+}
+
 static uint32_t g_layer_a_draw_override;
 
 uint32_t k10d_lvgl_get_layer_a_fb(void) {

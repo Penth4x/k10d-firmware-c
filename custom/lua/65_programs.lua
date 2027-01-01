@@ -47,6 +47,7 @@ function penth4x.status(title, step_txt, sub_txt, pct)
   chrome.footer('MENU: Abort Program Safely')
   built_screen = nil
   ui.render()
+  if cam.set_spinner then cam.set_spinner(true, 584, 134) end
 end
 
 function penth4x.sleep(sec, step_txt, pct)
@@ -79,6 +80,8 @@ function penth4x.snapshot()
 end
 
 function penth4x.restore()
+  if cam.set_spinner then cam.set_spinner(false) end
+  if cam.set_menu_abort then cam.set_menu_abort(false) end
   local s = penth4x._st.snap
   if not s then return end
   fn_items.left.idx  = s.wb_idx
@@ -274,10 +277,14 @@ function penth4x.shoot(opts)
   end
   local ok, err = penth4x._fire_wait(opts)
   if not ok then return false, err end
-  if opts.label then
-    penth4x.status(penth4x._st.title, 'Developing & Saving RAW+JPG...', opts.label, math.min(95, (tonumber(opts.pct) or 0) + 12))
+  local base_pct = tonumber(opts.pct) or 0
+  local function on_stage(st_title, st_sub, st_idx)
+    if penth4x.aborted() then return false end
+    penth4x.status(penth4x._st.title, st_title, (opts.label and (opts.label .. ' | ') or '') .. (st_sub or ''),
+      math.min(98, base_pct + (st_idx or 1) * 3))
+    return true
   end
-  local cok, path, _, _, _, cerr = capture_single_frame(ev_steps, { skip_wait = true, tag = opts.tag })
+  local cok, path, _, _, _, cerr = capture_single_frame(ev_steps, { skip_wait = true, tag = opts.tag, on_stage = on_stage })
   return cok, path or cerr
 end
 
@@ -297,34 +304,48 @@ function penth4x.stack(n_frames, opts)
   opts = opts or {}
   local n = math.max(2, math.min(16, tonumber(n_frames) or 4))
   local mode = (opts.mode == 'max') and 'max' or 'mean'
+  local align = (opts.align ~= nil) and (opts.align == true) or (mode == 'mean')
   local settle = tonumber(opts.settle) or 2
   if not (cam.stack_clear and cam.stack_clear()) then
     return false, 'Stack SDRAM alloc failed'
   end
   local done = 0
+  local last_align_txt = ''
   for i = 1, n do
     if penth4x.aborted() then return false, 'Aborted' end
-    local pct = math.floor(((i - 1) * 85) / n)
+    local pct = math.floor(((i - 1) * 82) / n)
     if settle > 0 then
       if not penth4x.sleep(settle, string.format('Frame %d/%d (%s stack)', i, n, mode), pct) then
         return false, 'Aborted'
       end
     end
     penth4x.status(penth4x._st.title, string.format('Exposing Frame %d/%d', i, n),
-      string.format('Mode: %s | 12-bit RAW in SDRAM', string.upper(mode)), pct + 5)
+      (last_align_txt ~= '') and last_align_txt or string.format('Mode: %s | 12-bit RAW in SDRAM', string.upper(mode)), pct + 4)
     local ok, err = penth4x._fire_wait(opts)
     if not ok then return false, err end
-    penth4x.status(penth4x._st.title, string.format('Stacking Frame %d/%d...', i, n),
-      '16-bit Bayer accumulate (zero rounding loss)', pct + 12)
-    local aok = cam.stack_add(mode)
+    penth4x.status(penth4x._st.title, string.format(align and 'Aligning & Stacking %d/%d...' or 'Stacking Frame %d/%d...', i, n),
+      align and 'Bayer star-registration + 16-bit accumulate' or '16-bit Bayer accumulate (zero rounding loss)', pct + 11)
+    local aok, _, dx, dy, votes = cam.stack_add(mode, align)
     if not aok then return false, 'Stack add aborted' end
+    if align and i == 1 then
+      last_align_txt = string.format('Ref frame locked %d stars for alignment', votes or 0)
+    elseif align and (votes or 0) >= 3 then
+      last_align_txt = string.format('Aligned %d/%d: (%+d,%+d px | %d stars)', i, n, dx or 0, dy or 0, votes or 0)
+    elseif align then
+      last_align_txt = string.format('Frame %d/%d: (0,0 px | static stack)', i, n)
+    end
     done = i
   end
-  penth4x.status(penth4x._st.title, string.format('Developing %dx Stacked RAW...', done),
-    'Packing 12-bit Bayer + Astro NR + DNG/JPEG save', 92)
+  penth4x.status(penth4x._st.title, string.format('Packing %dx Stacked RAW...', done),
+    (last_align_txt ~= '') and last_align_txt or '16-bit -> 12-bit Bayer RAW', 86)
   if not cam.stack_finish() then return false, 'Stack finish failed' end
   local tag = opts.tag or string.format('%s%dx', (mode == 'max') and 'TRAIL' or 'STACK', done)
-  local cok, path, _, _, _, cerr = capture_single_frame(ev_steps, { skip_wait = true, tag = tag })
+  local function on_stage(st_title, st_sub, st_idx)
+    if penth4x.aborted() then return false end
+    penth4x.status(penth4x._st.title, st_title, st_sub or last_align_txt, math.min(99, 86 + (st_idx or 1) * 2))
+    return true
+  end
+  local cok, path, _, _, _, cerr = capture_single_frame(ev_steps, { skip_wait = true, tag = tag, on_stage = on_stage })
   return cok, path or cerr
 end
 
@@ -480,6 +501,7 @@ function penth4x.run_selected()
   penth4x._st.aborted = false
   penth4x._st.snap = nil
   if cam.abort_clear then cam.abort_clear() end
+  if cam.set_menu_abort then cam.set_menu_abort(true) end
   penth4x.status(p.name, 'Initializing...', p.desc1 or '', 0)
   local ok, msg
   if p.sd_path then

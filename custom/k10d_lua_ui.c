@@ -186,6 +186,7 @@ extern uint32_t      osd_display_driver_get_layer_a_fb(void *self);
 extern uint32_t      osd_display_driver_get_layer_b_fb(void *self);
 extern void          osd_display_driver_set_brightness(void *self, uint32_t level);
 extern uint32_t      k10d_lvgl_get_front_fb(void);
+extern void          k10d_lvgl_draw_spinner(int cx, int cy, uint8_t phase);
 extern uint32_t      k10d_lvgl_get_layer_a_fb(void);
 extern int           k10d_lvgl_display_is_on(void);
 extern void          k10d_lvgl_display_set_power(int on);
@@ -508,7 +509,24 @@ void k10d_ui_op_end(void) {
     }
 }
 
+static uint8_t  g_ui_menu_abort_en;
+static uint8_t  g_ui_spinner_en;
+static uint8_t  g_ui_spinner_phase;
+static int16_t  g_ui_spinner_x;
+static int16_t  g_ui_spinner_y;
+static uint32_t g_ui_spinner_last_ms;
+
+void k10d_ui_spinner_tick(void) {
+    if (!g_ui_spinner_en) return;
+    uint32_t now = k10d_uptime_ms_low();
+    if (g_ui_spinner_last_ms != 0U && (uint32_t)(now - g_ui_spinner_last_ms) < 140U) return;
+    g_ui_spinner_last_ms = now;
+    g_ui_spinner_phase = (uint8_t)((g_ui_spinner_phase + 1U) & 7U);
+    k10d_lvgl_draw_spinner((int)g_ui_spinner_x, (int)g_ui_spinner_y, g_ui_spinner_phase);
+}
+
 int k10d_ui_abort_requested(void) {
+    k10d_ui_spinner_tick();
     if (g_ui_preempted || g_ui_abort_req) return 1;
     if (g_ui_preempt_on_input) {
         uint32_t now = k10d_uptime_ms_low();
@@ -521,7 +539,8 @@ int k10d_ui_abort_requested(void) {
             }
         }
     } else if (g_btn_inited) {
-        /* Always abort long C ops immediately if the physical Power Switch is turned OFF */
+        /* Always abort long C ops immediately if the physical Power Switch is turned OFF,
+         * or if physical MENU (active-low pkt.data[3] & 0x80) is pressed during an Exposure Program! */
         uint32_t now = k10d_uptime_ms_low();
         if (g_ui_pwroff_peek_ms == 0U || (uint32_t)(now - g_ui_pwroff_peek_ms) >= 25U) {
             g_ui_pwroff_peek_ms = now;
@@ -533,7 +552,9 @@ int k10d_ui_abort_requested(void) {
                 cpucom_status_get_pkt_a(st, &pkt);
                 uint8_t any_nz = 0U;
                 for (int i = 0; i < 7; i++) any_nz |= pkt.data[i];
-                if (any_nz != 0U && (pkt.data[0] & 0x04U) != 0U) {
+                if (any_nz != 0U &&
+                    ((pkt.data[0] & 0x04U) != 0U ||
+                     (g_ui_menu_abort_en && (pkt.data[3] & 0x80U) == 0U))) {
                     g_ui_abort_req = 1U;
                     return 1;
                 }
@@ -3815,6 +3836,23 @@ static int l_cam_stack_clear(lua_State *L) {
     return 1;
 }
 
+static int l_cam_set_spinner(lua_State *L) {
+    int en = lua_toboolean(L, 1);
+    g_ui_spinner_en = en ? 1U : 0U;
+    if (en) {
+        g_ui_spinner_x = (int16_t)luaL_optinteger(L, 2, 584);
+        g_ui_spinner_y = (int16_t)luaL_optinteger(L, 3, 134);
+        g_ui_spinner_last_ms = 0U;
+        k10d_lvgl_draw_spinner((int)g_ui_spinner_x, (int)g_ui_spinner_y, g_ui_spinner_phase);
+    }
+    return 0;
+}
+
+static int l_cam_set_menu_abort(lua_State *L) {
+    g_ui_menu_abort_en = lua_toboolean(L, 1) ? 1U : 0U;
+    return 0;
+}
+
 static int l_cam_stack_add(lua_State *L) {
     int mode = 0;
     if (lua_isstring(L, 1)) {
@@ -3823,11 +3861,19 @@ static int l_cam_stack_add(lua_State *L) {
     } else if (lua_isnumber(L, 1)) {
         mode = ((int)lua_tointeger(L, 1) != 0) ? 1 : 0;
     }
+    int align = (mode == 0) ? 1 : 0;
+    if (!lua_isnoneornil(L, 2)) {
+        align = lua_toboolean(L, 2) ? 1 : 0;
+    }
     g_lua_slice_count = 0U;
-    int cnt = k10d_raw_stack_add(mode);
+    int dx = 0, dy = 0, votes = 0;
+    int cnt = k10d_raw_stack_add_ex(mode, align, &dx, &dy, &votes);
     lua_pushboolean(L, cnt > 0);
     lua_pushinteger(L, (lua_Integer)(cnt > 0 ? cnt : 0));
-    return 2;
+    lua_pushinteger(L, (lua_Integer)dx);
+    lua_pushinteger(L, (lua_Integer)dy);
+    lua_pushinteger(L, (lua_Integer)votes);
+    return 5;
 }
 
 static int l_cam_stack_finish(lua_State *L) {
@@ -4073,8 +4119,20 @@ static int l_cam_sleep(lua_State *L) {
     int32_t ms = (int32_t)luaL_optinteger(L, 1, 20);
     if (ms < 1) ms = 1;
     else if (ms > 5000) ms = 5000; /* cap single sleep so scripts cannot freeze UI/USB */
-    check_kernel_call_success_10459fea((uint32_t)ms);
-    k10d_ui_op_keepalive(0U); /* sleeping yields cleanly to RTOS; refresh heartbeat & loop watchdog */
+    if (g_ui_spinner_en && ms > 100) {
+        int32_t rem = ms;
+        while (rem > 0) {
+            int32_t ch = (rem > 100) ? 100 : rem;
+            check_kernel_call_success_10459fea((uint32_t)ch);
+            k10d_ui_op_keepalive(0U);
+            if (k10d_ui_abort_requested()) break;
+            rem -= ch;
+        }
+    } else {
+        check_kernel_call_success_10459fea((uint32_t)ms);
+        k10d_ui_op_keepalive(0U); /* sleeping yields cleanly to RTOS; refresh heartbeat & loop watchdog */
+        k10d_ui_spinner_tick();
+    }
     return 0;
 }
 
@@ -7628,6 +7686,8 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"remote_mode",       l_cam_remote_mode},
     {"temp_c",            l_cam_temp_c},
     {"abort_clear",       l_cam_abort_clear},
+    {"set_spinner",       l_cam_set_spinner},
+    {"set_menu_abort",    l_cam_set_menu_abort},
     {"stack_clear",       l_cam_stack_clear},
     {"stack_add",         l_cam_stack_add},
     {"stack_finish",      l_cam_stack_finish},
