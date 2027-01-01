@@ -606,8 +606,9 @@ int k10d_shooting_capture_dark(uint32_t iso_val, uint32_t exp_ms) {
     g_dark_pending = 0U;
     k10d_ui_op_end();
 
-    /* Re-arm Task 7 for normal shutter shooting (vslot[19] clears main_flag bit 0x10!) */
-    if (g_ccd_allow_cap) {
+    /* Re-arm Task 7 for normal shutter shooting (vslot[19] clears main_flag bit 0x10!).
+     * While Electronic-Shutter Live View is open, defer re-arm until k10d_liveview_close()! */
+    if (g_ccd_allow_cap && !k10d_liveview_is_open()) {
         (void)playback_disp_state_ctrl_set_run_request(cap_ctrl, 1U);
     }
     return ok;
@@ -770,11 +771,30 @@ extern void    *cpucom_batt_info_new(void *self);
 extern void     cpucom_batt_get_info(void *batt_ch, void *dst_pkt);
 extern uint32_t cpucom_batt_get_active_level(void *self);
 extern uint32_t cpucom_batt_get_active_noload_ad(void *self);
+extern void    *cpucom_temp_pkt_new(void *self);
+extern void     cpucom_status_get_pkt_s(void *st, void *dst_pkt);
+extern int      cpucom_cam_cmd_0xc7(void *cam_ch, int dst_buf);
 extern uint32_t k10d_uptime_ms_low(void);
 
 static uint8_t  g_lv_open;
+static uint8_t  g_fe_warm;
 static uint32_t g_lv_open_ms;
 static uint32_t g_lv_last_ms;
+static int16_t  g_lv_temp_start_c;
+static int16_t  g_lv_temp_c;
+static int16_t  g_lv_temp_delta_c;
+static uint8_t  g_lv_temp_valid;
+static uint8_t  g_lv_temp_adc0;
+static uint8_t  g_lv_temp_adc_ok;
+static uint32_t g_lv_temp_last_ms;
+
+int k10d_shooting_fe_is_warm(void) {
+    return g_fe_warm ? 1 : 0;
+}
+
+void k10d_shooting_mark_fe_warm(void) {
+    g_fe_warm = 1U;
+}
 
 static void *lv_get_cam_ch(void) {
     uint32_t mgr = cpucom_channel_mgr_get_instance();
@@ -832,6 +852,30 @@ int k10d_liveview_open(const char **err_out) {
             return 0;
         }
     }
+    /* Snapshot Companion's calibrated body/sensor-bay temperature BEFORE entering Factory Mode 0x80 */
+    g_lv_temp_valid   = 0U;
+    g_lv_temp_start_c = 0;
+    g_lv_temp_c       = 0;
+    g_lv_temp_delta_c = 0;
+    g_lv_temp_adc0    = 0U;
+    g_lv_temp_adc_ok  = 0U;
+    void *st_ch = *(void **)(uintptr_t)(mgr + 0x1cU);
+    if (st_ch) {
+        struct { uint32_t vt; uint8_t d[4]; } tp;
+        memset(&tp, 0, sizeof(tp));
+        cpucom_temp_pkt_new(&tp);
+        cpucom_status_get_pkt_s(st_ch, &tp);
+        int tc = (int)(int8_t)tp.d[0];
+        if (tc > -40 && tc < 85) {
+            g_lv_temp_start_c = (int16_t)tc;
+            g_lv_temp_c       = (int16_t)tc;
+            g_lv_temp_valid   = 1U;
+            if (tc >= 53) {
+                if (err_out) *err_out = "Sensor too warm for Live View";
+                return 0;
+            }
+        }
+    }
     /* Ensure CCD readout buffer & Task 7 observer are armed before opening shutter */
     if (!g_shoot.ccd_inited) {
         (void)k10d_shooting_enter(999U, 9U);
@@ -847,10 +891,56 @@ int k10d_liveview_open(const char **err_out) {
         if (err_out) *err_out = "Mirror-up cmd 0x8a(0) failed";
         return 0;
     }
-    g_lv_open    = 1U;
-    g_lv_open_ms = k10d_uptime_ms_low();
-    g_lv_last_ms = g_lv_open_ms;
+    g_lv_open         = 1U;
+    g_lv_open_ms      = k10d_uptime_ms_low();
+    g_lv_last_ms      = g_lv_open_ms;
+    g_lv_temp_last_ms = g_lv_open_ms;
+    /* Anchor live Factory Mode thermistor ADC (cmd 0xc7 -> byte 32 = IO16(0x3c056) >> 2) */
+    {
+        uint8_t adc_buf[40];
+        memset(adc_buf, 0, sizeof(adc_buf));
+        if (cpucom_cam_cmd_0xc7(cam_ch, (int)(uintptr_t)adc_buf) && adc_buf[32] > 0U && adc_buf[32] < 255U) {
+            g_lv_temp_adc0   = adc_buf[32];
+            g_lv_temp_adc_ok = 1U;
+        }
+    }
     return 1;
+}
+
+/* Poll Companion live thermistor ADC (cmd 0xc7) every ~2s during Live View.
+ * Returns 1 (and closes mirror/shutter cleanly) if thermal safety limit (55C or +18C rise) trips! */
+int k10d_liveview_poll_temp(int *temp_c_out, int *delta_c_out, int *valid_out) {
+    if (g_lv_open && g_lv_temp_adc_ok && k10d_rtos_dispatch_legal()) {
+        uint32_t now = k10d_uptime_ms_low();
+        if ((uint32_t)(now - g_lv_temp_last_ms) >= 2000U) {
+            g_lv_temp_last_ms = now;
+            void *cam_ch = lv_get_cam_ch();
+            if (cam_ch) {
+                uint8_t adc_buf[40];
+                memset(adc_buf, 0, sizeof(adc_buf));
+                if (cpucom_cam_cmd_0xc7(cam_ch, (int)(uintptr_t)adc_buf) &&
+                    adc_buf[32] > 0U && adc_buf[32] < 255U) {
+                    /* NTC thermistor (shutter_mirror_ops_5.c:620): hotter = lower ADC, 1.52 C / LSB */
+                    int diff_lsb = (int)g_lv_temp_adc0 - (int)adc_buf[32];
+                    int dc = (diff_lsb * 3) / 2;
+                    if (dc < -15) dc = -15;
+                    if (dc > 45)  dc = 45;
+                    g_lv_temp_delta_c = (int16_t)dc;
+                    if (g_lv_temp_valid) {
+                        g_lv_temp_c = (int16_t)(g_lv_temp_start_c + dc);
+                    }
+                }
+            }
+        }
+    }
+    if (temp_c_out)  *temp_c_out  = (int)g_lv_temp_c;
+    if (delta_c_out) *delta_c_out = (int)g_lv_temp_delta_c;
+    if (valid_out)   *valid_out   = (int)g_lv_temp_valid;
+    if (g_lv_open && g_lv_temp_valid && (g_lv_temp_c >= 55 || g_lv_temp_delta_c >= 18)) {
+        (void)k10d_liveview_close();
+        return 1;
+    }
+    return 0;
 }
 
 int k10d_liveview_close(void) {

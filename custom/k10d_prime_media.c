@@ -2097,8 +2097,9 @@ static void prime_deint_write_common_regs(void) {
     mmio_wr8(0x400d007bU, 0x01U);
 }
 
-int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_out,
-                           const char **err_out) {
+static int k10d_prime_stage_deint_passes(int pass_mask, uint32_t *raw_addr_out,
+                                         uint16_t *w_out, uint16_t *h_out,
+                                         const char **err_out) {
     if (!k10d_prime_ensure_buffers()) {
         if (err_out) *err_out = "Pool 1 media buffer alloc failed";
         return 0;
@@ -2116,63 +2117,72 @@ int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_
     /* Exact Stock 1.31 0x400D0000 2-pass sequence (verified from qemu-frn capture trace):
      *   Pass 0 (even rows): 0x400d0002=0x0003->0x0001, src0=ccd+0, src1=ccd+0x3a9e00
      *   Pass 1 (odd rows):  0x400d0002=0x0600->0x0601, src0=ccd+0xafda00, src1=ccd+0x753c00 */
-    mmio_wr16(0x400d0000U, 0x0000U);
-    mmio_wr16(0x400d0002U, 0x0003U);
-    mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
-    mmio_wr16(0x400d0012U, 0x07a0U);
-    mmio_wr32(0x400d0014U, ccd_phys);
-    mmio_wr32(0x400d0018U, (ccd_phys + 0x003a9e00U) & 0x3ffffff0U);
-    mmio_wr16(0x400d0020U, (uint16_t)raw_w);
-    mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF & 0x3ffffff0U);
-    mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 2U) & 0x3ffffff0U);
-    mmio_wr32(0x400d002cU, scr_phys);
-    prime_deint_write_common_regs();
-    mmio_wr16(0x400d0006U, 0x8000U);
-    mmio_wr16(0x400d0004U, 0x8000U);
-    mmio_wr16(0x400d0002U, 0x0001U);
-    if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
+    if (pass_mask & 1) {
+        mmio_wr16(0x400d0000U, 0x0000U);
+        mmio_wr16(0x400d0002U, 0x0003U);
+        mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
+        mmio_wr16(0x400d0012U, 0x07a0U);
+        mmio_wr32(0x400d0014U, ccd_phys);
+        mmio_wr32(0x400d0018U, (ccd_phys + 0x003a9e00U) & 0x3ffffff0U);
+        mmio_wr16(0x400d0020U, (uint16_t)raw_w);
+        mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF & 0x3ffffff0U);
+        mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 2U) & 0x3ffffff0U);
+        mmio_wr32(0x400d002cU, scr_phys);
+        prime_deint_write_common_regs();
+        mmio_wr16(0x400d0006U, 0x8000U);
+        mmio_wr16(0x400d0004U, 0x8000U);
+        mmio_wr16(0x400d0002U, 0x0001U);
+        if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
+            mmio_wr16(0x400d0006U, 0x8000U);
+            mmio_wr16(0x400d0004U, 0x0000U);
+            mmio_wr16(0x400d0002U, 0x0000U);
+            mmio_wr8(K10D_ICR_DEINT, sv_deint);
+            if (err_out) *err_out = "PRIME deint inactive (enable FRN_CAP_MODEL=1)";
+            return 0;
+        }
         mmio_wr16(0x400d0006U, 0x8000U);
         mmio_wr16(0x400d0004U, 0x0000U);
         mmio_wr16(0x400d0002U, 0x0000U);
-        mmio_wr8(K10D_ICR_DEINT, sv_deint);
-        if (err_out) *err_out = "PRIME deint inactive (enable FRN_CAP_MODEL=1)";
-        return 0;
     }
-    mmio_wr16(0x400d0006U, 0x8000U);
-    mmio_wr16(0x400d0004U, 0x0000U);
-    mmio_wr16(0x400d0002U, 0x0000U);
 
-    /* Field 1 (odd rows) */
-    mmio_wr16(0x400d0002U, 0x0600U);
-    mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
-    mmio_wr16(0x400d0012U, 0x07a0U);
-    mmio_wr32(0x400d0014U, (ccd_phys + 0x00afda00U) & 0x3ffffff0U);
-    mmio_wr32(0x400d0018U, (ccd_phys + 0x00753c00U) & 0x3ffffff0U);
-    mmio_wr16(0x400d0020U, (uint16_t)raw_w);
-    mmio_wr32(0x400d0024U, (K10D_CAP_RAW_BUF + raw_stride) & 0x3ffffff0U);
-    mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 3U) & 0x3ffffff0U);
-    mmio_wr32(0x400d002cU, scr_phys);
-    prime_deint_write_common_regs();
-    mmio_wr16(0x400d0006U, 0x8000U);
-    mmio_wr16(0x400d0004U, 0x8000U);
-    mmio_wr16(0x400d0002U, 0x0601U);
-    if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
+    /* Field 1 (odd rows) — skipped in MONO Live View to cut HW deint time in half! */
+    if (pass_mask & 2) {
+        mmio_wr16(0x400d0002U, 0x0600U);
+        mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
+        mmio_wr16(0x400d0012U, 0x07a0U);
+        mmio_wr32(0x400d0014U, (ccd_phys + 0x00afda00U) & 0x3ffffff0U);
+        mmio_wr32(0x400d0018U, (ccd_phys + 0x00753c00U) & 0x3ffffff0U);
+        mmio_wr16(0x400d0020U, (uint16_t)raw_w);
+        mmio_wr32(0x400d0024U, (K10D_CAP_RAW_BUF + raw_stride) & 0x3ffffff0U);
+        mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 3U) & 0x3ffffff0U);
+        mmio_wr32(0x400d002cU, scr_phys);
+        prime_deint_write_common_regs();
+        mmio_wr16(0x400d0006U, 0x8000U);
+        mmio_wr16(0x400d0004U, 0x8000U);
+        mmio_wr16(0x400d0002U, 0x0601U);
+        if (!wait_u16_mask(0x400d0006U, 0x8000U, 800U)) {
+            mmio_wr16(0x400d0006U, 0x8000U);
+            mmio_wr16(0x400d0004U, 0x0000U);
+            mmio_wr16(0x400d0002U, 0x0600U);
+            mmio_wr8(K10D_ICR_DEINT, sv_deint);
+            if (err_out) *err_out = "PRIME deint field 1 timeout";
+            return 0;
+        }
         mmio_wr16(0x400d0006U, 0x8000U);
         mmio_wr16(0x400d0004U, 0x0000U);
         mmio_wr16(0x400d0002U, 0x0600U);
-        mmio_wr8(K10D_ICR_DEINT, sv_deint);
-        if (err_out) *err_out = "PRIME deint field 1 timeout";
-        return 0;
     }
-    mmio_wr16(0x400d0006U, 0x8000U);
-    mmio_wr16(0x400d0004U, 0x0000U);
-    mmio_wr16(0x400d0002U, 0x0600U);
     mmio_wr8(K10D_ICR_DEINT, sv_deint);
 
     if (raw_addr_out) *raw_addr_out = K10D_CAP_RAW_BUF;
     if (w_out) *w_out = (uint16_t)raw_w;
     if (h_out) *h_out = (uint16_t)(raw_h_half * 2U);
     return 1;
+}
+
+int k10d_prime_stage_deint(uint32_t *raw_addr_out, uint16_t *w_out, uint16_t *h_out,
+                           const char **err_out) {
+    return k10d_prime_stage_deint_passes(3, raw_addr_out, w_out, h_out, err_out);
 }
 
 static uint8_t  g_b2y_hw_inited;
@@ -4527,30 +4537,40 @@ static inline uint8_t lv_clamp8(int32_t v) {
     return (uint8_t)v;
 }
 
+static uint8_t s_lv_lut_r[512];
+static uint8_t s_lv_lut_g[512];
+static uint8_t s_lv_lut_b[512];
+
 int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_ev,
                              k10d_lv_stats_t *st_out) {
     uint32_t t0 = k10d_uptime_ms_low();
+    const int is_mono = (mode == 1);
+    const int do_peak = (mode == 1 || mode == 2);
+
     uint32_t raw_addr = 0U;
     uint16_t rw = 0U, rh = 0U;
-    if (!k10d_prime_stage_deint(&raw_addr, &rw, &rh, NULL)) {
+    /* In MONO+PK mode we only need Field 0 (even rows -> Gr), cutting HW deint time in half! */
+    if (!k10d_prime_stage_deint_passes(is_mono ? 1 : 3, &raw_addr, &rw, &rh, NULL)) {
         return 0;
     }
     k10d_sdram_dma_barrier();
     const uint8_t *raw = (const uint8_t *)(uintptr_t)raw_addr;
     const uint32_t stride = 5904U; /* 3936 * 3 / 2 */
 
-    /* 1. Sample true bottom OB (rows 2616..2623) across 32 horizontal quads */
+    /* 1. Sample true bottom OB (rows 2616..2623) across 16 horizontal quads */
     uint32_t ob_r = 0U, ob_gr = 0U, ob_gb = 0U, ob_b = 0U, ob_n = 0U;
     for (uint32_t ry = 2616U; ry < 2624U; ry += 2U) {
         const uint8_t *re = raw + ry * stride;
         const uint8_t *ro = re + stride;
-        for (uint32_t qx = 128U; qx < 1792U; qx += 52U) {
+        for (uint32_t qx = 128U; qx < 1792U; qx += 104U) {
             const uint8_t *pe = re + qx * 3U;
-            const uint8_t *po = ro + qx * 3U;
-            ob_r  += ((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4);
             ob_gr += (((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2];
-            ob_gb += ((uint32_t)po[0] << 4) | ((uint32_t)po[1] >> 4);
-            ob_b  += (((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2];
+            if (!is_mono) {
+                const uint8_t *po = ro + qx * 3U;
+                ob_r  += ((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4);
+                ob_gb += ((uint32_t)po[0] << 4) | ((uint32_t)po[1] >> 4);
+                ob_b  += (((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2];
+            }
             ob_n++;
         }
     }
@@ -4558,36 +4578,48 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
     int32_t bgr = ob_n ? (int32_t)(ob_gr / ob_n) : 0;
     int32_t bgb = ob_n ? (int32_t)(ob_gb / ob_n) : 0;
     int32_t bb  = ob_n ? (int32_t)(ob_b  / ob_n) : 0;
+    /* Real K10D optical black pedestal is 0..100 ADU; guard against non-OB synthetic borders */
+    if (br  > 256) br  = 0;
+    if (bgr > 256) bgr = 0;
+    if (bgb > 256) bgb = 0;
+    if (bb  > 256) bb  = 0;
 
-    /* 2. Sample 16x12 active grid -> live Field 1 / Field 0 exposure ratio & auto brightness */
-    uint32_t sum_gr_all = 0U, n_all = 0U;
+    /* 2. Sample 12x8 active grid -> live Field 1 / Field 0 exposure ratio, auto brightness & peak */
+    uint32_t sum_gr_all = 0U, n_all = 0U, max_raw_any = 0U;
     uint32_t sum_gr_ov  = 0U, sum_gb_ov = 0U, n_ov = 0U;
-    for (uint32_t gy = 0U; gy < 12U; gy++) {
-        uint32_t ry = (160U + gy * 200U) & ~1U;
+    for (uint32_t gy = 0U; gy < 8U; gy++) {
+        uint32_t ry = (200U + gy * 300U) & ~1U;
         const uint8_t *re = raw + ry * stride;
         const uint8_t *ro = re + stride;
-        for (uint32_t gx = 0U; gx < 16U; gx++) {
-            uint32_t qx = 120U + gx * 108U;
+        for (uint32_t gx = 0U; gx < 12U; gx++) {
+            uint32_t qx = 140U + gx * 144U;
             const uint8_t *pe = re + qx * 3U;
-            const uint8_t *po = ro + qx * 3U;
-            int32_t gr = (int32_t)((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2]) - bgr;
-            int32_t gb = (int32_t)(((uint32_t)po[0] << 4) | ((uint32_t)po[1] >> 4)) - bgb;
+            uint32_t raw_gr = (((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2];
+            if (raw_gr > max_raw_any) max_raw_any = raw_gr;
+            int32_t gr = (int32_t)raw_gr - bgr;
             if (gr < 0) gr = 0;
-            if (gb < 0) gb = 0;
             sum_gr_all += (uint32_t)gr;
             n_all++;
-            if (gr >= 16 && gr <= 1400 && gb >= 16 && gb <= 3400) {
-                sum_gr_ov += (uint32_t)gr;
-                sum_gb_ov += (uint32_t)gb;
-                n_ov++;
+            if (!is_mono) {
+                const uint8_t *po = ro + qx * 3U;
+                uint32_t raw_r = ((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4);
+                uint32_t raw_b = (((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2];
+                if (raw_r > max_raw_any) max_raw_any = raw_r;
+                if (raw_b > max_raw_any) max_raw_any = raw_b;
+                int32_t gb = (int32_t)(((uint32_t)po[0] << 4) | ((uint32_t)po[1] >> 4)) - bgb;
+                if (gb < 0) gb = 0;
+                if (gr >= 16 && gr <= 1400 && gb >= 16 && gb <= 3400) {
+                    sum_gr_ov += (uint32_t)gr;
+                    sum_gb_ov += (uint32_t)gb;
+                    n_ov++;
+                }
             }
         }
     }
     uint32_t mean_gr = n_all ? (sum_gr_all / n_all) : 128U;
-    /* f1_inv_q8 = (Gr << 8) / Gb normalizes Field 1 (B) down to Field 0 exposure */
     uint32_t f1_inv_q8 = 256U;
     uint32_t f1_ratio_x100 = 100U;
-    if (n_ov >= 4U && sum_gb_ov > 64U && sum_gr_ov > 16U) {
+    if (!is_mono && n_ov >= 4U && sum_gb_ov > 64U && sum_gr_ov > 16U) {
         f1_inv_q8 = (sum_gr_ov << 8) / sum_gb_ov;
         if (f1_inv_q8 < 8U) f1_inv_q8 = 8U;
         if (f1_inv_q8 > 512U) f1_inv_q8 = 512U;
@@ -4599,31 +4631,30 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
     if (disp_gain_q8 < 128U) disp_gain_q8 = 128U;
     if (disp_gain_q8 > 2560U) disp_gain_q8 = 2560U;
     if (gain_ev > 0) {
-        for (int k = 0; k < gain_ev && k < 8; k++) disp_gain_q8 = (disp_gain_q8 * 362U) >> 8; /* * sqrt(2) */
+        for (int k = 0; k < gain_ev && k < 8; k++) disp_gain_q8 = (disp_gain_q8 * 362U) >> 8;
     } else if (gain_ev < 0) {
-        for (int k = 0; k < -gain_ev && k < 6; k++) disp_gain_q8 = (disp_gain_q8 * 181U) >> 8; /* / sqrt(2) */
+        for (int k = 0; k < -gain_ev && k < 6; k++) disp_gain_q8 = (disp_gain_q8 * 181U) >> 8;
     }
     if (disp_gain_q8 < 64U) disp_gain_q8 = 64U;
     if (disp_gain_q8 > 4096U) disp_gain_q8 = 4096U;
 
-    /* Combine per-channel WB + exposure normalization + display gain in Q8 */
     const uint32_t gr_mul_q8 = disp_gain_q8;
-    const uint32_t r_mul_q8  = (disp_gain_q8 * 422U) >> 8;                        /* * 1.65 daylight R */
-    const uint32_t b_mul_q8  = (((disp_gain_q8 * f1_inv_q8) >> 8) * 371U) >> 8;   /* * (Gr/Gb) * 1.45 B */
+    const uint32_t r_mul_q8  = (disp_gain_q8 * 422U) >> 8;
+    const uint32_t b_mul_q8  = (((disp_gain_q8 * f1_inv_q8) >> 8) * 371U) >> 8;
 
-    /* 3. Compute 320x214 Bayer quad viewport (Full-Frame Fit or 1:1 Native Focus Zoom) */
-    uint32_t qx0, qy0, step_q;
-    if (zoom) {
-        if (pan_x < -100) pan_x = -100; else if (pan_x > 100) pan_x = 100;
-        if (pan_y < -100) pan_y = -100; else if (pan_y > 100) pan_y = 100;
-        /* Active quads: x in [8..1936] (1928 quads), y in [8..1300] (1292 quads); window=320x214 quads = 640x428 px */
-        qx0 = 8U + (uint32_t)(((1928 - 320) * (pan_x + 100)) / 200);
-        qy0 = 8U + (uint32_t)(((1292 - 214) * (pan_y + 100)) / 200);
-        step_q = 1U;
-    } else {
-        qx0 = 16U;
-        qy0 = 12U;
-        step_q = 6U; /* 320*6=1920 quads (3840 px), 214*6=1284 quads (2568 rows) */
+    /* Adaptive 512-entry WB+gamma LUTs sized to scene peak (full 12-bit shadow precision in dim rooms,
+     * full 0..4095 dynamic range in bright scenes, 0 inner-loop multiplies!). */
+    uint32_t sh = (max_raw_any <= 480U) ? 0U : ((max_raw_any <= 960U) ? 1U : ((max_raw_any <= 1920U) ? 2U : 3U));
+    for (uint32_t i = 0U; i < 512U; i++) {
+        int32_t v = (int32_t)(i << sh);
+        int32_t dg = v - bgr; if (dg < 0) dg = 0;
+        s_lv_lut_g[i] = lv_gamma((dg * (int32_t)gr_mul_q8) >> 8);
+        if (!is_mono) {
+            int32_t dr = v - br; if (dr < 0) dr = 0;
+            int32_t db = v - bb; if (db < 0) db = 0;
+            s_lv_lut_r[i] = lv_gamma((dr * (int32_t)r_mul_q8) >> 8);
+            s_lv_lut_b[i] = lv_gamma((db * (int32_t)b_mul_q8) >> 8);
+        }
     }
 
     uint8_t *dst_y  = (uint8_t *)(uintptr_t)k10d_lvgl_get_layer_a_draw_fb();
@@ -4633,14 +4664,15 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
     /* Clean dark letterbox bars behind top (0..25) and bottom (454..479) frosted HUD strips */
     memset(dst_y, 16, 26U * 640U);
     memset(dst_y + 454U * 640U, 16, 26U * 640U);
-    memset(dst_cb, 128, 13U * 320U);
-    memset(dst_cb + 227U * 320U, 128, 13U * 320U);
-    memset(dst_cr, 128, 13U * 320U);
-    memset(dst_cr + 227U * 320U, 128, 13U * 320U);
-
-    const int is_mono  = (mode == 1);
-    const int do_peak  = (mode == 1 || mode == 2);
-    const int peak_thr = zoom ? 24 : 34;
+    if (is_mono) {
+        memset(dst_cb, 128, 240U * 320U);
+        memset(dst_cr, 128, 240U * 320U);
+    } else {
+        memset(dst_cb, 128, 13U * 320U);
+        memset(dst_cb + 227U * 320U, 128, 13U * 320U);
+        memset(dst_cr, 128, 13U * 320U);
+        memset(dst_cr + 227U * 320U, 128, 13U * 320U);
+    }
 
     uint8_t prev_y[320];
     memset(prev_y, 0, sizeof(prev_y));
@@ -4648,80 +4680,181 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
     memset(bins, 0, sizeof(bins));
     uint32_t sharp_acc = 0U, sharp_n = 0U;
 
-    const uint32_t step_bytes = step_q * 3U;
+    if (!zoom) {
+        /* FAST PIXEL-SKIPPING FULL-FRAME FIT: 160x107 quads (4x fewer pixels!), aligned u32 Y + u16 UV writes,
+         * shift-only RGB->YCbCr, and delicate 2x2-of-4x4 crisp cyan focus peaking accents. */
+        const uint32_t qx0 = 16U;
+        const uint32_t qy0 = 12U;
+        const uint32_t step_bytes = 12U * 3U; /* step_q = 12 quads = 24 sensor px */
+        const int32_t  peak_thr = 64;
 
-    for (uint32_t qy = 0U; qy < 214U; qy++) {
-        if (qy == 72U || qy == 144U) check_kernel_call_success_10459fea(1U);
-        uint32_t ry = (qy0 + qy * step_q) * 2U;
-        const uint8_t *pe = raw + ry * stride + qx0 * 3U;
-        const uint8_t *po = pe + stride;
+        for (uint32_t qy = 0U; qy < 107U; qy++) {
+            uint32_t ry = (qy0 + qy * 12U) * 2U;
+            const uint8_t *pe = raw + ry * stride + qx0 * 3U;
+            const uint8_t *po = pe + stride;
 
-        uint32_t dy = 26U + qy * 2U;
-        uint8_t *yrow0 = dst_y + dy * 640U;
-        uint8_t *yrow1 = yrow0 + 640U;
-        uint8_t *cbrow = dst_cb + (13U + qy) * 320U;
-        uint8_t *crrow = dst_cr + (13U + qy) * 320U;
+            uint32_t dy = 26U + qy * 4U;
+            uint32_t *y0 = (uint32_t *)(void *)(dst_y + (dy + 0U) * 640U);
+            uint32_t *y1 = (uint32_t *)(void *)(dst_y + (dy + 1U) * 640U);
+            uint32_t *y2 = (uint32_t *)(void *)(dst_y + (dy + 2U) * 640U);
+            uint32_t *y3 = (uint32_t *)(void *)(dst_y + (dy + 3U) * 640U);
+            uint16_t *cb0 = (uint16_t *)(void *)(dst_cb + (13U + qy * 2U) * 320U);
+            uint16_t *cb1 = cb0 + 160U;
+            uint16_t *cr0 = (uint16_t *)(void *)(dst_cr + (13U + qy * 2U) * 320U);
+            uint16_t *cr1 = cr0 + 160U;
 
-        int32_t left_y = 0;
-        const int in_roi_y = (qy >= 54U && qy < 160U);
+            int32_t left_y = 0;
+            const int in_roi_y = (qy >= 27U && qy < 80U);
 
-        for (uint32_t qx = 0U; qx < 320U; qx++, pe += step_bytes, po += step_bytes) {
-            int32_t gr = (int32_t)((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2]) - bgr;
-            if (gr < 0) gr = 0;
-            uint8_t yv, cbv, crv;
+            for (uint32_t qx = 0U; qx < 160U; qx++, pe += step_bytes, po += step_bytes) {
+                uint32_t gr_idx = ((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2]) >> sh;
+                if (gr_idx > 511U) gr_idx = 511U;
+                uint32_t yv;
+                uint32_t cbv = 128U, crv = 128U;
 
-            if (is_mono) {
-                yv  = lv_gamma((gr * (int32_t)gr_mul_q8) >> 8);
-                cbv = 128U;
-                crv = 128U;
-            } else {
-                int32_t rv = (int32_t)(((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4)) - br;
-                int32_t bv = (int32_t)((((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2]) - bb;
-                if (rv < 0) rv = 0;
-                if (bv < 0) bv = 0;
-                int32_t rl = (rv * (int32_t)r_mul_q8)  >> 8;
-                int32_t gl = (gr * (int32_t)gr_mul_q8) >> 8;
-                int32_t bl = (bv * (int32_t)b_mul_q8)  >> 8;
-                /* Lightweight K10D color matrix -> sRGB */
-                int32_t mr = (340 * rl -  72 * gl -  12 * bl) >> 8;
-                int32_t mg = (-32 * rl + 328 * gl -  40 * bl) >> 8;
-                int32_t mb = (  8 * rl - 112 * gl + 360 * bl) >> 8;
-                int32_t r8 = (int32_t)lv_gamma(mr);
-                int32_t g8 = (int32_t)lv_gamma(mg);
-                int32_t b8 = (int32_t)lv_gamma(mb);
-                /* BT.601 RGB -> YCbCr */
-                yv  = lv_clamp8(( 77 * r8 + 150 * g8 +  29 * b8) >> 8);
-                cbv = lv_clamp8(128 + ((-43 * r8 -  85 * g8 + 128 * b8) >> 8));
-                crv = lv_clamp8(128 + ((128 * r8 - 107 * g8 -  21 * b8) >> 8));
+                if (is_mono) {
+                    yv = s_lv_lut_g[gr_idx];
+                } else {
+                    uint32_t r_idx = (((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4)) >> sh;
+                    uint32_t b_idx = ((((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2]) >> sh;
+                    if (r_idx > 511U) r_idx = 511U;
+                    if (b_idx > 511U) b_idx = 511U;
+                    uint32_t r8 = s_lv_lut_r[r_idx];
+                    uint32_t g8 = s_lv_lut_g[gr_idx];
+                    uint32_t b8 = s_lv_lut_b[b_idx];
+                    yv = (r8 + (g8 << 1) + b8) >> 2;
+                    int32_t cb = 128 + (((int32_t)b8 - (int32_t)yv) >> 1);
+                    int32_t cr = 128 + (((int32_t)r8 - (int32_t)yv) >> 1);
+                    cbv = (uint32_t)((cb < 0) ? 0 : ((cb > 255) ? 255 : cb));
+                    crv = (uint32_t)((cr < 0) ? 0 : ((cr > 255) ? 255 : cr));
+                }
+
+                bins[yv >> 4]++;
+
+                int32_t dx = (qx > 0U) ? ((int32_t)yv - left_y) : 0;
+                if (dx < 0) dx = -dx;
+                int32_t dyy = (qy > 0U) ? ((int32_t)yv - (int32_t)prev_y[qx]) : 0;
+                if (dyy < 0) dyy = -dyy;
+                int32_t grad = dx + dyy;
+                left_y = (int32_t)yv;
+                prev_y[qx] = (uint8_t)yv;
+
+                if (in_roi_y && qx >= 40U && qx < 120U) {
+                    sharp_acc += (uint32_t)(grad * grad);
+                    sharp_n++;
+                }
+
+                uint32_t y4 = yv * 0x01010101U;
+                if (do_peak && qx > 1U && qy > 1U && grad > peak_thr) {
+                    /* Delicate 2x2-of-4x4 crisp cyan accent (FR30 big-endian: high 16 bits = left 2 px) */
+                    uint32_t y_hi = (0xE8E80000U) | (y4 & 0x0000FFFFU);
+                    y0[qx] = y_hi;
+                    y1[qx] = y_hi;
+                    y2[qx] = y4;
+                    y3[qx] = y4;
+                    if (is_mono) {
+                        cb0[qx] = 0xBC80U; /* left chroma = 188 (cyan), right = 128 (neutral) */
+                        cr0[qx] = 0x3480U; /* left chroma = 52  (cyan), right = 128 (neutral) */
+                    } else {
+                        cb0[qx] = (uint16_t)(0xBC00U | cbv);
+                        cr0[qx] = (uint16_t)(0x3400U | crv);
+                        cb1[qx] = (uint16_t)((cbv << 8) | cbv);
+                        cr1[qx] = (uint16_t)((crv << 8) | crv);
+                    }
+                } else {
+                    y0[qx] = y4;
+                    y1[qx] = y4;
+                    y2[qx] = y4;
+                    y3[qx] = y4;
+                    if (!is_mono) {
+                        uint16_t cb2 = (uint16_t)((cbv << 8) | cbv);
+                        uint16_t cr2 = (uint16_t)((crv << 8) | crv);
+                        cb0[qx] = cb2;
+                        cb1[qx] = cb2;
+                        cr0[qx] = cr2;
+                        cr1[qx] = cr2;
+                    }
+                }
             }
+        }
+    } else {
+        /* CRISP 1:1 NATIVE FOCUS ZOOM: 320x214 native Bayer quads (640x428 px), aligned u16 Y writes,
+         * 512-entry LUTs, and razor-thin 1-pixel-per-quad cyan peaking accents. */
+        if (pan_x < -100) pan_x = -100; else if (pan_x > 100) pan_x = 100;
+        if (pan_y < -100) pan_y = -100; else if (pan_y > 100) pan_y = 100;
+        const uint32_t qx0 = 8U + (uint32_t)(((1928 - 320) * (pan_x + 100)) / 200);
+        const uint32_t qy0 = 8U + (uint32_t)(((1292 - 214) * (pan_y + 100)) / 200);
+        const int32_t  peak_thr = 50;
 
-            bins[yv >> 4]++;
+        for (uint32_t qy = 0U; qy < 214U; qy++) {
+            if (qy == 107U) check_kernel_call_success_10459fea(1U);
+            uint32_t ry = (qy0 + qy) * 2U;
+            const uint8_t *pe = raw + ry * stride + qx0 * 3U;
+            const uint8_t *po = pe + stride;
 
-            int32_t dx = (qx > 0U) ? ((int32_t)yv - left_y) : 0;
-            if (dx < 0) dx = -dx;
-            int32_t dyy = (qy > 0U) ? ((int32_t)yv - (int32_t)prev_y[qx]) : 0;
-            if (dyy < 0) dyy = -dyy;
-            int32_t grad = dx + dyy;
-            left_y = (int32_t)yv;
-            prev_y[qx] = yv;
+            uint32_t dy = 26U + qy * 2U;
+            uint16_t *y0 = (uint16_t *)(void *)(dst_y + dy * 640U);
+            uint16_t *y1 = y0 + 320U;
+            uint8_t  *cbrow = dst_cb + (13U + qy) * 320U;
+            uint8_t  *crrow = dst_cr + (13U + qy) * 320U;
 
-            if (in_roi_y && qx >= 80U && qx < 240U) {
-                sharp_acc += (uint32_t)(grad * grad);
-                sharp_n++;
+            int32_t left_y = 0;
+            const int in_roi_y = (qy >= 54U && qy < 160U);
+
+            for (uint32_t qx = 0U; qx < 320U; qx++, pe += 3U, po += 3U) {
+                uint32_t gr_idx = ((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2]) >> sh;
+                if (gr_idx > 511U) gr_idx = 511U;
+                uint32_t yv;
+                uint8_t cbv = 128U, crv = 128U;
+
+                if (is_mono) {
+                    yv = s_lv_lut_g[gr_idx];
+                } else {
+                    uint32_t r_idx = (((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4)) >> sh;
+                    uint32_t b_idx = ((((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2]) >> sh;
+                    if (r_idx > 511U) r_idx = 511U;
+                    if (b_idx > 511U) b_idx = 511U;
+                    uint32_t r8 = s_lv_lut_r[r_idx];
+                    uint32_t g8 = s_lv_lut_g[gr_idx];
+                    uint32_t b8 = s_lv_lut_b[b_idx];
+                    yv = (r8 + (g8 << 1) + b8) >> 2;
+                    int32_t cb = 128 + (((int32_t)b8 - (int32_t)yv) >> 1);
+                    int32_t cr = 128 + (((int32_t)r8 - (int32_t)yv) >> 1);
+                    cbv = (uint8_t)((cb < 0) ? 0 : ((cb > 255) ? 255 : cb));
+                    crv = (uint8_t)((cr < 0) ? 0 : ((cr > 255) ? 255 : cr));
+                }
+
+                bins[yv >> 4]++;
+
+                int32_t dx = (qx > 0U) ? ((int32_t)yv - left_y) : 0;
+                if (dx < 0) dx = -dx;
+                int32_t dyy = (qy > 0U) ? ((int32_t)yv - (int32_t)prev_y[qx]) : 0;
+                if (dyy < 0) dyy = -dyy;
+                int32_t grad = dx + dyy;
+                left_y = (int32_t)yv;
+                prev_y[qx] = (uint8_t)yv;
+
+                if (in_roi_y && qx >= 80U && qx < 240U) {
+                    sharp_acc += (uint32_t)(grad * grad);
+                    sharp_n++;
+                }
+
+                uint16_t y2 = (uint16_t)((yv << 8) | yv);
+                if (do_peak && qx > 1U && qy > 1U && grad > peak_thr) {
+                    /* Razor-thin 1-pixel cyan peaking accent on top-left corner of 2x2 quad */
+                    y0[qx] = (uint16_t)(0xE800U | yv);
+                    y1[qx] = y2;
+                    cbrow[qx] = 188U;
+                    crrow[qx] = 52U;
+                } else {
+                    y0[qx] = y2;
+                    y1[qx] = y2;
+                    if (!is_mono) {
+                        cbrow[qx] = cbv;
+                        crrow[qx] = crv;
+                    }
+                }
             }
-            if (do_peak && qx > 1U && qy > 1U && grad > peak_thr) {
-                yv  = 222U;
-                cbv = 192U;
-                crv =  38U;
-            }
-
-            uint32_t px = qx * 2U;
-            yrow0[px]      = yv;
-            yrow0[px + 1U] = yv;
-            yrow1[px]      = yv;
-            yrow1[px + 1U] = yv;
-            cbrow[qx]      = cbv;
-            crrow[qx]      = crv;
         }
     }
 

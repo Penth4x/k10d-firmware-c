@@ -735,10 +735,19 @@ void capture_seq_ctrl_exec_two_phase(CaptureSequenceCtrl *param_1)
   (((vtbl_entry*)(iVar7))[5].fn)(param_1->base.service_b8 + (int)((vtbl_entry*)(iVar7))[5].adj,0);
 #ifdef K10D_CUSTOM_LVGL_LUA
   /* Cold silent closed-shutter dark capture (Task 7 flag 0x80) needs the exact same
-   * CCD Front-End + NuCORE AFE initialization that normal capture runs before readout. */
-  capture_seq_ctrl_send_capture_params(param_1);
-  capture_seq_ctrl_invoke_vmethod_batch(param_1);
-  query_four_virtual_properties(param_1);
+   * CCD Front-End + NuCORE AFE initialization that normal capture runs before readout,
+   * but only once per boot (subsequent Live View frames already have PRIME CCD-FE warm,
+   * matching Stock 1.31's post-capture dark-frame path). */
+  {
+    extern int  k10d_shooting_fe_is_warm(void);
+    extern void k10d_shooting_mark_fe_warm(void);
+    if (!k10d_shooting_fe_is_warm()) {
+      capture_seq_ctrl_send_capture_params(param_1);
+      capture_seq_ctrl_invoke_vmethod_batch(param_1);
+      query_four_virtual_properties(param_1);
+      k10d_shooting_mark_fe_warm();
+    }
+  }
 #endif
   capture_seq_ctrl_build_status_pkt(param_1,0);
   build_capture_status_packet_10420374(param_1,0,param_1->base.seq_ctx);

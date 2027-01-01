@@ -66,11 +66,6 @@ end
 
 function liveview.step()
   if not liveview.active or liveview.paused then return end
-  if liveview.wait_tk and liveview.wait_tk > 0 then
-    liveview.wait_tk = liveview.wait_tk - 1
-    return
-  end
-  liveview.wait_tk = 1
   if not cam.lv_frame then
     liveview.close(liveview.ret_scr)
     return
@@ -80,6 +75,7 @@ function liveview.step()
   local ok, res = cam.lv_frame(iso, exp, liveview.mode, liveview.zoom,
                                liveview.pan_x, liveview.pan_y, liveview.gain_ev)
   if ok and type(res) == 'table' then
+    if res.skipped then return end
     liveview.st = res
     if liveview.msg_ttl > 0 then
       liveview.msg_ttl = liveview.msg_ttl - 1
@@ -88,10 +84,11 @@ function liveview.step()
     liveview.draw()
   else
     local reason = tostring(res or 'err')
-    if reason == 'timeout' or reason == 'closed' then
+    if reason == 'timeout' or reason == 'closed' or reason == 'overheat' then
       liveview.close(liveview.ret_scr)
-      last_shot_msg = (reason == 'timeout') and 'Live View auto-closed (safety timer)' or 'Live View closed'
-      last_shot_ttl = 30
+      last_shot_msg = (reason == 'overheat') and 'Live View closed: thermal limit (55C)'
+                      or ((reason == 'timeout') and 'Live View auto-closed (safety timer)' or 'Live View closed')
+      last_shot_ttl = 40
       on_draw()
     else
       liveview.msg = 'LV: ' .. reason
@@ -116,23 +113,33 @@ function liveview.draw()
 
   local m_txt = liveview.modes[liveview.mode] or 'COLOR'
   local m_col = (liveview.mode == 0) and T.ok or T.info
-  ui.label(m_txt, 134, 5, m_col, 14)
+  ui.label(m_txt, 120, 5, m_col, 14)
 
   local iso = liveview.isos[liveview.iso_i] or 200
   local exp = liveview.exps[liveview.exp_i] or 15
-  ui.label(string.format('%dms ISO%d', exp, iso), 244, 5, T.value, 14)
+  ui.label(string.format('%dms ISO%d', exp, iso), 218, 5, T.value, 14)
 
   local fps_txt = '--fps'
   if st and st.total_ms and st.total_ms > 0 then
     fps_txt = string.format('%.1ffps', 1000.0 / st.total_ms)
   end
-  ui.label(fps_txt, 386, 5, T.text, 14)
+  ui.label(fps_txt, 352, 5, T.text, 14)
+
+  -- Live body/sensor-bay thermistor readout (cmd 0xc7 every ~2s, hard cutoff at 55C)
+  local tc_txt = '--C'
+  local tc_col = T.muted
+  if st and st.temp_ok and st.temp_c then
+    local tc = st.temp_c
+    tc_txt = string.format('%dC', tc)
+    tc_col = (tc >= 50) and T.danger or ((tc >= 42) and T.warn or T.ok)
+  end
+  ui.label(tc_txt, 434, 5, tc_col, 14)
 
   -- Safety auto-close countdown timer (hard 120s open cap)
   local open_s = (st and st.open_sec) or 0
   local rem_s  = math.max(0, liveview.max_open - open_s)
   local t_col  = (rem_s <= 15) and T.danger or ((rem_s <= 30) and T.warn or T.ok)
-  ui.label(string.format('OPEN %d:%02d', math.floor(rem_s / 60), rem_s % 60), 506, 5, t_col, 14)
+  ui.label(string.format('OPEN %d:%02d', math.floor(rem_s / 60), rem_s % 60), 510, 5, t_col, 14)
 
   -- Center focus bracket (in Fit mode) or 1:1 Pan Minimap (in 1:1 Zoom mode)
   if z_on then

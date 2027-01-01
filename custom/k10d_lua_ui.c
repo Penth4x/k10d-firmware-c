@@ -6533,6 +6533,12 @@ static int l_cam_lv_frame(lua_State *L) {
         lua_pushstring(L, "timeout");
         return 2;
     }
+    int temp_c = 0, temp_dc = 0, temp_ok = 0;
+    if (k10d_liveview_poll_temp(&temp_c, &temp_dc, &temp_ok)) {
+        lua_pushboolean(L, 0);
+        lua_pushstring(L, "overheat");
+        return 2;
+    }
     if (!k10d_liveview_is_open()) {
         lua_pushboolean(L, 0);
         lua_pushstring(L, "closed");
@@ -6544,6 +6550,27 @@ static int l_cam_lv_frame(lua_State *L) {
         lua_pushstring(L, "capture_failed");
         return 2;
     }
+    uint32_t cap_ms = k10d_uptime_ms_low() - t0;
+    /* Instant button responsiveness: if user is pressing BKT/MENU/OK/INFO/PLAY/Power-Off
+     * right as CCD readout finishes, skip rendering this frame so input dispatches immediately! */
+    {
+        void *st_ch = get_status_channel();
+        k10d_btn_pkt_t bp;
+        memset(&bp, 0, sizeof(bp));
+        cpucom_button_status_new(&bp);
+        k10d_read_pkt_a_live(st_ch, &bp);
+        int any_key = ((bp.data[0] & 0x04U) != 0U) ||      /* Power-Off */
+                      ((bp.data[4] & 0x80U) == 0U) ||      /* BKT */
+                      ((bp.data[3] & 0x90U) != 0x90U) ||   /* MENU or OK */
+                      ((bp.data[2] & 0x30U) != 0x30U);     /* INFO or PLAY */
+        if (any_key) {
+            lua_pushboolean(L, 1);
+            lua_createtable(L, 0, 2);
+            lua_pushboolean(L, 1); lua_setfield(L, -2, "skipped");
+            lua_pushinteger(L, (lua_Integer)cap_ms); lua_setfield(L, -2, "cap_ms");
+            return 2;
+        }
+    }
     k10d_lv_stats_t st;
     memset(&st, 0, sizeof(st));
     if (!k10d_liveview_render_raw(mode, zoom, pan_x, pan_y, gain_ev, &st)) {
@@ -6553,13 +6580,17 @@ static int l_cam_lv_frame(lua_State *L) {
     }
     uint32_t total_ms = k10d_uptime_ms_low() - t0;
     lua_pushboolean(L, 1);
-    lua_createtable(L, 0, 8);
+    lua_createtable(L, 0, 12);
     lua_pushinteger(L, (lua_Integer)st.f1_ratio_x100); lua_setfield(L, -2, "f1_x100");
     lua_pushinteger(L, (lua_Integer)st.gain_x100);     lua_setfield(L, -2, "gain_x100");
     lua_pushinteger(L, (lua_Integer)st.mean_gr);       lua_setfield(L, -2, "mean_gr");
     lua_pushinteger(L, (lua_Integer)st.sharp_score);   lua_setfield(L, -2, "sharp");
+    lua_pushinteger(L, (lua_Integer)cap_ms);           lua_setfield(L, -2, "cap_ms");
     lua_pushinteger(L, (lua_Integer)st.render_ms);     lua_setfield(L, -2, "render_ms");
     lua_pushinteger(L, (lua_Integer)total_ms);         lua_setfield(L, -2, "total_ms");
+    lua_pushinteger(L, (lua_Integer)temp_c);           lua_setfield(L, -2, "temp_c");
+    lua_pushinteger(L, (lua_Integer)temp_dc);          lua_setfield(L, -2, "temp_dc");
+    lua_pushboolean(L, temp_ok);                       lua_setfield(L, -2, "temp_ok");
     lua_pushinteger(L, (lua_Integer)k10d_liveview_open_sec()); lua_setfield(L, -2, "open_sec");
     lua_createtable(L, 16, 0);
     for (int i = 0; i < 16; i++) {
@@ -9388,7 +9419,7 @@ static void k10d_lua_ui_task_entry(uint32_t exinf) {
             lua_gc(L, LUA_GCSTEP, 4);
         }
         ui_tick_div++;
-        if (ui_tick_div >= 24U) {
+        if (ui_tick_div >= (k10d_liveview_is_open() ? 8U : 24U)) {
             ui_tick_div = 0;
             /* Slice #75: Idle hardware watchdog — never let Companion P5.2 BUSY (0x50000106 b7)
              * stay stuck high and lock out the physical mechanical shutter! */
