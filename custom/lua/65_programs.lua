@@ -65,6 +65,7 @@ function penth4x.sleep(sec, step_txt, pct)
 end
 
 function penth4x.snapshot()
+  local ae = cam.ae_info and cam.ae_info() or nil
   penth4x._st.snap = {
     wb_idx  = fn_items.left.idx,
     iso_idx = fn_items.right.idx,
@@ -72,6 +73,8 @@ function penth4x.snapshot()
     fmt_idx = cam.setting_get(0x51) or 0,
     rec_idx = recipe_idx,
     ev_orig = ev_steps,
+    tv_num  = (ae and (ae.tv_num or 0) > 0) and ae.tv_num or nil,
+    tv_den  = (ae and (ae.tv_den or 0) > 0) and ae.tv_den or nil,
   }
 end
 
@@ -85,9 +88,40 @@ function penth4x.restore()
   recipe_idx = s.rec_idx
   ev_steps = s.ev_orig
   apply_iso_to_hw()
+  if s.tv_num and s.tv_den and cam.set_tv then cam.set_tv(s.tv_num, s.tv_den) end
   if cam.set_ev then cam.set_ev(math.floor((s.ev_orig * 10) / 3)) end
   cam.sync_companion()
   penth4x._st.snap = nil
+end
+
+-- Exact NPF Rule for pinpoint stars on K10D Sony ICX493AQA (6.05 um pixel pitch):
+--   t_sec = (35 * N + 30 * 6.05) / f_mm   (snapped conservatively to real Pentax Tv stops)
+-- Reads focal length & f-stop live from K-mount KAF lens or active M42 lens picker!
+penth4x._npf_stops = {
+  {1,2}, {6,10}, {8,10}, {1,1}, {13,10}, {16,10}, {2,1}, {25,10}, {3,1},
+  {4,1}, {5,1}, {6,1}, {8,1}, {10,1}, {13,1}, {15,1}, {20,1}, {25,1}, {30,1}
+}
+
+function penth4x.npf_tv(factor)
+  local ae = cam.ae_info and cam.ae_info() or nil
+  local is_smart = ae and (ae.smart_lens == true or ((ae.lens_id or 0) ~= 0))
+  local f_mm, fnum = 50, 2.8
+  if is_smart then
+    if (ae.lens_focal_mm or 0) > 0 then f_mm = ae.lens_focal_mm end
+    if (ae.fnum_x10 or 0) > 0 then fnum = ae.fnum_x10 / 10.0 end
+  elseif m42_lenses and m42_lenses[m42_idx] then
+    local l = m42_lenses[m42_idx]
+    f_mm = tonumber(string.match(l.fl or '50mm', '(%d+)')) or 50
+    fnum = tonumber(l.stops and l.stops[l.stop_i]) or 2.8
+  end
+  local t = ((35.0 * fnum + 181.5) / math.max(8, f_mm)) * (tonumber(factor) or 1.0)
+  local best = penth4x._npf_stops[1]
+  for _, st in ipairs(penth4x._npf_stops) do
+    local s = st[1] / st[2]
+    if s <= t * 1.08 then best = st else break end
+  end
+  local lbl = (best[2] == 1) and string.format('%ds', best[1]) or string.format('%.1fs', best[1] / best[2])
+  return best[1], best[2], lbl, f_mm, fnum
 end
 
 function penth4x.setup(cfg)
@@ -231,69 +265,73 @@ penth4x._builtins = {
   {
     name  = 'Astro ISO Sweep (4x)',
     tag   = 'ASTRO',
-    desc1 = 'Daylight WB, Astro (2D Cal) NR, Stock Natural, RAW+JPEG.',
-    desc2 = 'Fires ISO 1600 -> 3200 -> 6400 -> 12800 at current Tv (2s settle).',
+    desc1 = 'Auto NPF shutter from lens fl+f-stop! Daylight WB, Astro NR, RAW+JPG.',
+    desc2 = 'Fires ISO 1600 -> 3200 -> 6400 -> 12800 (2s settle); restores Tv.',
     run   = function()
-      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural' })
+      local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
       local isos = { 1600, 3200, 6400, 12800 }
       local saved = 0
       for i, iso in ipairs(isos) do
         local ok, res = penth4x.shoot({
-          iso = iso, settle = 2, tag = 'ASTRO',
-          label = string.format('Shot %d/4: ISO %d', i, iso),
-          sub   = 'Daylight WB | Astro (2D Cal) NR | RAW+JPEG',
+          iso = iso, tv_num = tn, tv_den = td, settle = 2, tag = 'ASTRO',
+          label = string.format('Shot %d/4: ISO %d @ %s', i, iso, tlbl),
+          sub   = string.format('Auto NPF (%dmm f/%.1f) | Astro 2D Cal | RAW+JPG', fmm, fn),
           pct   = math.floor(((i - 1) * 100) / #isos),
         })
         if not ok then return false, string.format('Stopped at %d/4: %s', i, tostring(res)) end
         saved = saved + 1
       end
-      return true, string.format('Astro ISO Sweep done (%d/4 RAW+JPG saved!)', saved)
+      return true, string.format('Astro Sweep @ %s done (%d/4 saved!)', tlbl, saved)
     end,
   },
   {
     name  = 'Astro NR Compare (3x)',
     tag   = 'NR-ABC',
-    desc1 = 'Shoots 3 matched frames at your current ISO & Tv.',
-    desc2 = 'Sweeps High-ISO NR: Off -> Fast NR -> Astro (2D Cal).',
+    desc1 = 'Auto NPF shutter from lens fl+f-stop at your current ISO.',
+    desc2 = 'Sweeps High-ISO NR: Off -> Fast NR -> Astro (2D Cal) on same stars.',
     run   = function()
-      penth4x.setup({ wb = 'daylight', format = 'raw+jpg', profile = 'natural' })
+      local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+      penth4x.setup({ wb = 'daylight', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
       local modes = { { 'off', 'NR Off' }, { 'fast', 'Fast NR' }, { 'astro', 'Astro 2D Cal' } }
       local saved = 0
       for i, m in ipairs(modes) do
         local ok, res = penth4x.shoot({
-          nr = m[1], settle = 2, tag = string.upper(m[1]),
-          label = string.format('Shot %d/3: %s', i, m[2]),
-          sub   = 'Matched framing | Daylight WB | RAW+JPEG',
+          nr = m[1], tv_num = tn, tv_den = td, settle = 2, tag = string.upper(m[1]),
+          label = string.format('Shot %d/3: %s @ %s', i, m[2], tlbl),
+          sub   = string.format('Auto NPF (%dmm f/%.1f) | Daylight WB | RAW+JPG', fmm, fn),
           pct   = math.floor(((i - 1) * 100) / #modes),
         })
         if not ok then return false, string.format('Stopped at %d/3: %s', i, tostring(res)) end
         saved = saved + 1
       end
-      return true, string.format('NR A/B/C Test done (%d/3 frames saved!)', saved)
+      return true, string.format('NR A/B/C @ %s done (%d/3 saved!)', tlbl, saved)
     end,
   },
   {
     name  = 'Astro 4x Mean Stack',
     tag   = 'STACK4',
-    desc1 = 'Shoots 4 frames (2s settle) & averages 12-bit RAW in SDRAM.',
-    desc2 = '2x SNR boost with clean stars; saves stacked DNG + JPEG.',
+    desc1 = 'Auto NPF shutter x 4 frames averaged in 16-bit SDRAM Bayer RAW.',
+    desc2 = '2x SNR boost with pinpoint stars; saves stacked DNG + JPEG.',
     run   = function()
-      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural' })
-      local ok, res = penth4x.stack(4, { mode = 'mean', settle = 2, tag = 'STACK4x' })
+      local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
+      local ok, res = penth4x.stack(4, { mode = 'mean', settle = 2, tv_num = tn, tv_den = td, tag = 'STACK4x' })
       if not ok then return false, tostring(res) end
-      return true, 'Saved 4x Stack: ' .. tostring(string.match(tostring(res), '([^\\]+)$') or res)
+      return true, string.format('4x Stack @ %s (%dmm f/%.1f) saved!', tlbl, fmm, fn)
     end,
   },
   {
     name  = 'Star Trails / Aurora (6x)',
     tag   = 'MAX6',
-    desc1 = 'Live Composite max-blend of 6 exposures in SDRAM (1s settle).',
+    desc1 = 'Auto NPF shutter x 6 Live Composite max-blend in SDRAM (1s settle).',
     desc2 = 'Builds bright star trails or aurora curtains into DNG + JPEG.',
     run   = function()
-      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural' })
-      local ok, res = penth4x.stack(6, { mode = 'max', settle = 1, tag = 'TRAIL6x' })
+      local tn, td, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural', tv_num = tn, tv_den = td })
+      local ok, res = penth4x.stack(6, { mode = 'max', settle = 1, tv_num = tn, tv_den = td, tag = 'TRAIL6x' })
       if not ok then return false, tostring(res) end
-      return true, 'Saved 6x Composite: ' .. tostring(string.match(tostring(res), '([^\\]+)$') or res)
+      return true, string.format('6x Composite @ %s (%dmm) saved!', tlbl, fmm)
     end,
   },
   {
@@ -408,7 +446,10 @@ function penth4x.draw()
   ui.label(cur and cur.desc1 or 'Drop custom .LUA recipes into C:\\PROGRAMS\\ on SD card.', 38, 318, T.info, 14)
   ui.label(cur and cur.desc2 or '', 38, 340, T.muted, 14)
   ui.box(24, 374, 592, 38, T.card_alt, (cfg.msg ~= '') and T.ok or T.border, 5, 1)
-  local st_txt = (cfg.msg ~= '') and string.sub(cfg.msg, 1, 56) or 'Uses current M shutter/aperture; restores settings when done.'
+  local st_txt = (cfg.msg ~= '') and string.sub(cfg.msg, 1, 56) or (function()
+    local _, _, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+    return string.format('Live NPF Tv: %s (%dmm f/%.1f) - auto-restores when done.', tlbl, fmm, fn)
+  end)()
   ui.label(st_txt, 38, 385, (cfg.msg ~= '') and T.ok or T.muted, 14)
   chrome.footer('U/D: Select  |  OK: Launch Program  |  RAW: Rescan SD  |  MENU: ' .. tr('back'))
   built_screen = 'programs'
