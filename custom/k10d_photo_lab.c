@@ -4325,3 +4325,149 @@ int k10d_lab_desqueeze_layer_a(uint8_t desq_idx) {
     }
     return 1;
 }
+
+/* ============================================================================
+ * 16-bit SDRAM Bayer RAW Stacking Engine (Mean SNR Stack & Max Live Composite)
+ * Lazy-allocates one 3936x2624 uint16_t buffer (~19.7 MiB) from system heap on
+ * first stack_clear(), so zero RAM is consumed during normal single-shot use.
+ * All globals live in .bss SDRAM (never writable .data in NOR ROM).
+ * ============================================================================ */
+#define K10D_STACK_PIXELS     (3936U * 2624U)
+#define K10D_STACK_BUF_BYTES  (K10D_STACK_PIXELS * 2U)
+#define K10D_STACK_MAX_MEAN   16U
+
+static uint32_t g_stack_buf_va;
+static uint32_t g_stack_count;
+static uint8_t  g_stack_mode; /* 0 = mean, 1 = max */
+
+static uint16_t *stack_ensure_buf(void) {
+    if (g_stack_buf_va != 0U) return (uint16_t *)(uintptr_t)g_stack_buf_va;
+    void *hp = get_system_heap();
+    if (!hp) return NULL;
+    uint32_t blk = mempool_get_block(hp, (void *)(uintptr_t)(K10D_STACK_BUF_BYTES + 256U), 0);
+    if (blk < 0x80100000U || blk > 0x8f000000U) return NULL;
+    g_stack_buf_va = (blk + 255U) & ~255U;
+    return (uint16_t *)(uintptr_t)g_stack_buf_va;
+}
+
+int k10d_raw_stack_clear(void) {
+    uint16_t *acc = stack_ensure_buf();
+    if (!acc) return 0;
+    k10d_ui_op_begin("stack_clr", 6000U);
+    uint32_t *p32 = (uint32_t *)(void *)acc;
+    uint32_t n32 = K10D_STACK_PIXELS / 2U;
+    for (uint32_t i = 0U; i < n32; i++) {
+        p32[i] = 0U;
+        if ((i & 0x3ffffU) == 0x3ffffU) {
+            check_kernel_call_success_10459fea(1U);
+        }
+    }
+    g_stack_count = 0U;
+    g_stack_mode  = 0U;
+    k10d_ui_op_end();
+    return 1;
+}
+
+int k10d_raw_stack_count(void) {
+    return (int)g_stack_count;
+}
+
+int k10d_raw_stack_add(int mode) {
+    uint16_t *acc = stack_ensure_buf();
+    if (!acc) return -1;
+    uint32_t raw_len = 0U;
+    const uint8_t *src = k10d_prime_get_raw_buf(&raw_len);
+    if (!src || raw_len < K10D_RAW_FRAME_BYTES) return -1;
+    if (g_stack_count == 0U) {
+        g_stack_mode = (mode != 0) ? 1U : 0U;
+    }
+    if (g_stack_mode == 0U && g_stack_count >= K10D_STACK_MAX_MEAN) {
+        return (int)g_stack_count;
+    }
+    k10d_ui_op_begin("stack_add", 10000U);
+    const uint32_t pairs = K10D_STACK_PIXELS / 2U;
+    const uint8_t *sp = src;
+    uint16_t *dp = acc;
+    if (g_stack_mode == 0U) {
+        for (uint32_t i = 0U; i < pairs; i++) {
+            uint32_t b0 = sp[0], b1 = sp[1], b2 = sp[2];
+            uint16_t p0 = (uint16_t)((b0 << 4) | (b1 >> 4));
+            uint16_t p1 = (uint16_t)(((b1 & 0x0fU) << 8) | b2);
+            dp[0] = (uint16_t)(dp[0] + p0);
+            dp[1] = (uint16_t)(dp[1] + p1);
+            sp += 3;
+            dp += 2;
+            if ((i & 0x1ffffU) == 0x1ffffU) {
+                if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return -2; }
+                check_kernel_call_success_10459fea(1U);
+            }
+        }
+    } else {
+        for (uint32_t i = 0U; i < pairs; i++) {
+            uint32_t b0 = sp[0], b1 = sp[1], b2 = sp[2];
+            uint16_t p0 = (uint16_t)((b0 << 4) | (b1 >> 4));
+            uint16_t p1 = (uint16_t)(((b1 & 0x0fU) << 8) | b2);
+            if (p0 > dp[0]) dp[0] = p0;
+            if (p1 > dp[1]) dp[1] = p1;
+            sp += 3;
+            dp += 2;
+            if ((i & 0x1ffffU) == 0x1ffffU) {
+                if (k10d_ui_abort_requested()) { k10d_ui_op_end(); return -2; }
+                check_kernel_call_success_10459fea(1U);
+            }
+        }
+    }
+    g_stack_count++;
+    k10d_ui_op_end();
+    return (int)g_stack_count;
+}
+
+int k10d_raw_stack_finish(void) {
+    if (g_stack_buf_va == 0U || g_stack_count == 0U) return 0;
+    uint32_t raw_len = 0U;
+    uint8_t *dst = k10d_prime_get_raw_buf_mut(&raw_len);
+    if (!dst || raw_len < K10D_RAW_FRAME_BYTES) return 0;
+
+    const uint16_t *acc = (const uint16_t *)(uintptr_t)g_stack_buf_va;
+    const uint32_t pairs = K10D_STACK_PIXELS / 2U;
+    const uint32_t cnt = g_stack_count;
+    const uint32_t half = cnt >> 1;
+    uint8_t *dp = dst;
+    const uint16_t *sp = acc;
+
+    k10d_ui_op_begin("stack_fin", 10000U);
+    if (g_stack_mode == 0U && cnt > 1U) {
+        /* Fast fixed-point reciprocal (round((sum + cnt/2) / cnt)) avoiding FR30 SW div */
+        uint32_t recip = (65536U + cnt - 1U) / cnt;
+        for (uint32_t i = 0U; i < pairs; i++) {
+            uint32_t p0 = ((uint32_t)sp[0] + half) * recip >> 16;
+            uint32_t p1 = ((uint32_t)sp[1] + half) * recip >> 16;
+            if (p0 > 4095U) p0 = 4095U;
+            if (p1 > 4095U) p1 = 4095U;
+            dp[0] = (uint8_t)(p0 >> 4);
+            dp[1] = (uint8_t)(((p0 & 0x0fU) << 4) | (p1 >> 8));
+            dp[2] = (uint8_t)(p1 & 0xffU);
+            sp += 2;
+            dp += 3;
+            if ((i & 0x1ffffU) == 0x1ffffU) {
+                check_kernel_call_success_10459fea(1U);
+            }
+        }
+    } else {
+        for (uint32_t i = 0U; i < pairs; i++) {
+            uint32_t p0 = sp[0], p1 = sp[1];
+            if (p0 > 4095U) p0 = 4095U;
+            if (p1 > 4095U) p1 = 4095U;
+            dp[0] = (uint8_t)(p0 >> 4);
+            dp[1] = (uint8_t)(((p0 & 0x0fU) << 4) | (p1 >> 8));
+            dp[2] = (uint8_t)(p1 & 0xffU);
+            sp += 2;
+            dp += 3;
+            if ((i & 0x1ffffU) == 0x1ffffU) {
+                check_kernel_call_success_10459fea(1U);
+            }
+        }
+    }
+    k10d_ui_op_end();
+    return 1;
+}

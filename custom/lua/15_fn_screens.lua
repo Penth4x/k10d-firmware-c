@@ -12,7 +12,7 @@ local fn_items = {
   ul    = { title = 'Lens Picker',   sub = 'm42' },
   ur    = { title = 'Film Stocks',   sub = 'lut' },
   dl    = { title = 'Crop / Desq',   sub = 'crop_pick' },
-  dr    = { title = 'Phase Scope',   sub = 'phase_scope' },
+  dr    = { title = 'Programs',      sub = 'programs' },
   ext   = {},
 }
 local fn_sel = 'right'
@@ -34,7 +34,7 @@ local function fn_item_display(key)
   elseif key == 'dl' then
     return (fn_items.ext.crop_label and fn_items.ext.crop_label()) or '3:2 Full'
   elseif key == 'dr' then
-    return 'SAFOX VIII'
+    return (fn_items.ext.prog_label and fn_items.ext.prog_label()) or 'Recipes'
   end
   local it = fn_items[key]
   local idx = get_item_idx(it)
@@ -65,7 +65,7 @@ local function draw_fn()
     { key = 'right', x = 326, y = 190, w = 302, h = 104, tag = 'RIGHT' },
     { key = 'dl',    x = 12,  y = 306, w = 198, h = 104, tag = 'D+L', short = true, col = T.value, lbl = 'Crop/Desq' },
     { key = 'down',  x = 221, y = 306, w = 198, h = 104, tag = 'DOWN', short = true,               lbl = 'Flash' },
-    { key = 'dr',    x = 430, y = 306, w = 198, h = 104, tag = 'D+R', short = true, col = T.ok,    lbl = 'Phase AF' },
+    { key = 'dr',    x = 430, y = 306, w = 198, h = 104, tag = 'D+R', short = true, col = T.ok,    lbl = 'Programs' },
   }
   if built_screen == 'fn' and fn_cards_ui and fn_cards_ui.dr then
     for _, b in ipairs(layout) do
@@ -105,7 +105,7 @@ local function draw_fn()
     local vl = ui.label(vtxt, b.x + 12, vy, sel and T.sel_fg or T.value, vsz)
     fn_cards_ui[b.key] = { box = bx, tlbl = tl, vlbl = vl, sel = sel, vtxt = vtxt }
   end
-  chrome.footer('4-Way | U+L:Lens | U+R:Film | D+L:Crop | D+R:Phase AF | OK:Open')
+  chrome.footer('4-Way | U+L:Lens | U+R:Film | D+L:Crop | D+R:Programs | OK:Open')
   built_screen = 'fn'
   ui.render()
 end

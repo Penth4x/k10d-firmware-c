@@ -65,6 +65,12 @@ extern int           cpucom_button_status_get_field(void *self, int field_idx);
 extern int           cpucom_cam_ctrl_disp06_settings(void *cam_ctrl, int store);
 extern int           cpucom_cam_ctrl_disp1f_02_payload(void *cam_ctrl, uint32_t iso_val, int mode_flag);
 extern int           cpucom_cam_ctrl_disp1f_10_11(void *cam_ctrl, uint16_t min_iso, uint16_t max_iso, int mode_flag);
+extern int           cpucom_cam_ctrl_disp2f_02_ae(void *cam_ctrl, uint32_t num, uint32_t den);
+extern int           cpucom_cam_ctrl_disp2f_04_body(void *cam_ctrl, int16_t ev_num, int16_t ev_den);
+extern uint8_t       cpucom_ctrl_cmd_0x78_set_busy(void *ctrl_ch, void *reply_ctx);
+extern uint8_t       cpucom_ctrl_cmd_0x79_set_flag(void *ctrl_ch, void *reply_ctx);
+extern uint8_t       cpucom_ctrl_cmd_0x7a_set_flag(void *ctrl_ch, void *reply_ctx);
+extern void          async_listener_slot_detach(void *slot);
 extern uint32_t      cpucom_cam_ctrl_query_ae_info(void *cam_ctrl);
 extern uint32_t      storage_subsystem_get_instance(void);
 extern uint32_t      format_service_format_drive(void *fmt_svc, uint32_t drive_key);
@@ -460,15 +466,34 @@ void k10d_ui_heartbeat(void) {
 }
 
 void k10d_ui_op_begin(const char *op_name, uint32_t deadline_ms) {
+    uint32_t now = k10d_uptime_ms_low();
+    g_ui_heartbeat_ms = now;
     if (g_ui_op_depth == 0U) {
         g_ui_abort_req = 0U;
-        g_ui_op_start_ms = k10d_uptime_ms_low();
+        g_ui_op_start_ms = now;
         g_ui_op_deadline_ms = (deadline_ms > 0U) ? deadline_ms : 15000U;
-    } else if (deadline_ms > g_ui_op_deadline_ms) {
-        g_ui_op_deadline_ms = deadline_ms;
+    } else {
+        /* Nested long op (e.g., wait_ccd / prime_b2y / sd_jpg inside a multi-shot Exposure Program):
+         * advance start timestamp and expand deadline so multi-frame sequences don't trip on_input's 20s cap. */
+        g_ui_op_start_ms = now;
+        if (deadline_ms > g_ui_op_deadline_ms) {
+            g_ui_op_deadline_ms = deadline_ms;
+        }
     }
     g_ui_op_name = op_name;
     g_ui_op_depth++;
+}
+
+static void k10d_ui_op_keepalive(uint32_t min_deadline_ms) {
+    uint32_t now = k10d_uptime_ms_low();
+    g_ui_heartbeat_ms = now;
+    g_lua_slice_count = 0U;
+    if (g_ui_op_depth > 0U) {
+        g_ui_op_start_ms = now;
+        if (min_deadline_ms > g_ui_op_deadline_ms) {
+            g_ui_op_deadline_ms = min_deadline_ms;
+        }
+    }
 }
 
 void k10d_ui_op_end(void) {
@@ -3627,6 +3652,131 @@ static int l_cam_set_iso(lua_State *L) {
     return 1;
 }
 
+/* Set exact Companion shutter speed Tv = num / den (e.g. (6,1) = 6s, (1,250) = 1/250s)
+ * via stock tethered CPUCOM 0x2F subcmd 0x02 (cpucom_cam_ctrl_disp2f_02_ae). */
+static int l_cam_set_tv(lua_State *L) {
+    uint32_t num = (uint32_t)luaL_checkinteger(L, 1);
+    uint32_t den = (uint32_t)luaL_optinteger(L, 2, 1);
+    if (num == 0U || den == 0U) { lua_pushboolean(L, 0); return 1; }
+    uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
+    void *ctrl = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    int rc = 0;
+    if (ctrl && k10d_rtos_dispatch_legal()) {
+        rc = cpucom_cam_ctrl_disp2f_02_ae(ctrl, num, den);
+    }
+    lua_pushboolean(L, rc != 0);
+    return 1;
+}
+
+/* Set exact Companion EV compensation in tenths of EV (e.g. -10 = -1.0 EV, +15 = +1.5 EV)
+ * via stock tethered CPUCOM 0x2F subcmd 0x04 (cpucom_cam_ctrl_disp2f_04_body). */
+static int l_cam_set_ev(lua_State *L) {
+    int ev_tenths = (int)luaL_checkinteger(L, 1);
+    if (ev_tenths < -30) ev_tenths = -30;
+    if (ev_tenths > 30)  ev_tenths = 30;
+    uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
+    void *ctrl = mgr ? *(void **)(uintptr_t)(mgr + 0x04U) : NULL;
+    int rc = 0;
+    if (ctrl && k10d_rtos_dispatch_legal()) {
+        rc = cpucom_cam_ctrl_disp2f_04_body(ctrl, (int16_t)ev_tenths, 10);
+    }
+    lua_pushboolean(L, rc != 0);
+    return 1;
+}
+
+/* Trigger real mechanical shutter release over stock Companion CPUCOM control channel:
+ *   mode = 0 (default): cmd 0x79 — immediate full shutter release (no AF wait; ideal for MF/astro!)
+ *   mode = 1:           cmd 0x78 — half-press / AF drive
+ *   mode = 2:           cmd 0x7a — full shutter release with AF
+ * Uses CpucomCamCtrl offsets verified by _Static_assert in cpucom_cam_ctrl.h:
+ *   +0x04 vtable_04, +0x0c ctrl_ch, +0x24 evt_flag, +0x2c lock. */
+static int l_cam_shutter_fire(lua_State *L) {
+    int mode = (int)luaL_optinteger(L, 1, 0);
+    uint32_t mgr = cpucom_cam_ctrl_mgr_instance();
+    uint8_t *ctrl = mgr ? *(uint8_t **)(uintptr_t)(mgr + 0x04U) : NULL;
+    if (!ctrl || !k10d_rtos_dispatch_legal()) {
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+    void *ctrl_ch  = *(void **)(uintptr_t)(ctrl + 0x0cU);
+    void *listener = (void *)(ctrl + 0x04U);
+    void *evt_flg  = (void *)(ctrl + 0x24U);
+    void *lock     = (void *)(ctrl + 0x2cU);
+    if (!ctrl_ch) { lua_pushboolean(L, 0); return 1; }
+
+    int rc = 0;
+    if (async_listener_slot_attach(lock, listener)) {
+        rtos_event_flag_clear(evt_flg, 1U);
+        if (mode == 1)      rc = (int)cpucom_ctrl_cmd_0x78_set_busy(ctrl_ch, listener);
+        else if (mode == 2) rc = (int)cpucom_ctrl_cmd_0x7a_set_flag(ctrl_ch, listener);
+        else                rc = (int)cpucom_ctrl_cmd_0x79_set_flag(ctrl_ch, listener);
+        if (rc != 0) {
+            (void)rtos_event_flag_wait_and(evt_flg, 1U, NULL, 2000);
+        }
+        async_listener_slot_detach(lock);
+    }
+    k10d_ui_op_keepalive(0U);
+    lua_pushboolean(L, rc != 0);
+    return 1;
+}
+
+static int l_cam_temp_c(lua_State *L) {
+    int temp_c = 0;
+    int valid = 0;
+    void *ch = get_status_channel();
+    if (ch) {
+        struct { uint32_t vt; uint8_t d[4]; } tp;
+        memset(&tp, 0, sizeof(tp));
+        cpucom_temp_pkt_new(&tp);
+        cpucom_status_get_pkt_s(ch, &tp);
+        temp_c = (int)(int8_t)tp.d[0];
+        valid = (temp_c > -50 && temp_c < 85);
+    }
+    lua_pushinteger(L, (lua_Integer)temp_c);
+    lua_pushboolean(L, valid);
+    return 2;
+}
+
+static int l_cam_abort_clear(lua_State *L) {
+    (void)L;
+    g_ui_abort_req = 0U;
+    g_ui_preempted = 0U;
+    k10d_ui_op_keepalive(60000U);
+    return 0;
+}
+
+static int l_cam_stack_clear(lua_State *L) {
+    k10d_ui_op_keepalive(60000U);
+    lua_pushboolean(L, k10d_raw_stack_clear() ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_stack_add(lua_State *L) {
+    int mode = 0;
+    if (lua_isstring(L, 1)) {
+        const char *ms = lua_tostring(L, 1);
+        if (ms && (ms[0] == 'm' && ms[1] == 'a')) mode = 1; /* "max" */
+    } else if (lua_isnumber(L, 1)) {
+        mode = ((int)lua_tointeger(L, 1) != 0) ? 1 : 0;
+    }
+    g_lua_slice_count = 0U;
+    int cnt = k10d_raw_stack_add(mode);
+    lua_pushboolean(L, cnt > 0);
+    lua_pushinteger(L, (lua_Integer)(cnt > 0 ? cnt : 0));
+    return 2;
+}
+
+static int l_cam_stack_finish(lua_State *L) {
+    g_lua_slice_count = 0U;
+    lua_pushboolean(L, k10d_raw_stack_finish() ? 1 : 0);
+    return 1;
+}
+
+static int l_cam_stack_count(lua_State *L) {
+    lua_pushinteger(L, (lua_Integer)k10d_raw_stack_count());
+    return 1;
+}
+
 extern uint32_t ev_map_keycode_to_index(uint32_t unused_first_arg, uint32_t raw_keycode);
 static int l_cam_ext_iso(lua_State *L) {
     lua_newtable(L);
@@ -3844,7 +3994,7 @@ static int l_cam_run_sd_script(lua_State *L) {
     }
     int st = luaL_loadbuffer(L, src, len, path);
     free(src);
-    if (st == LUA_OK) st = k10d_lua_pcall_guarded(L, 0, 0, 200000);
+    if (st == LUA_OK) st = k10d_lua_pcall_guarded(L, 0, 0, 2000000);
     if (st != LUA_OK) {
         lua_pushboolean(L, 0);
         lua_insert(L, -2);
@@ -3860,6 +4010,7 @@ static int l_cam_sleep(lua_State *L) {
     if (ms < 1) ms = 1;
     else if (ms > 5000) ms = 5000; /* cap single sleep so scripts cannot freeze UI/USB */
     check_kernel_call_success_10459fea((uint32_t)ms);
+    k10d_ui_op_keepalive(0U); /* sleeping yields cleanly to RTOS; refresh heartbeat & loop watchdog */
     return 0;
 }
 
@@ -5079,7 +5230,9 @@ static int l_cam_ccd_seq(lua_State *L) {
 static int l_cam_wait_ccd(lua_State *L) {
     uint32_t prev = (uint32_t)luaL_optinteger(L, 1, (lua_Integer)k10d_shooting_get_ccd_seq());
     uint32_t to_ms = (uint32_t)luaL_optinteger(L, 2, 2500);
+    k10d_ui_op_keepalive(to_ms + 5000U);
     int ok = k10d_shooting_wait_ccd(prev, to_ms);
+    k10d_ui_op_keepalive(0U);
     lua_pushboolean(L, ok);
     lua_pushinteger(L, (lua_Integer)k10d_shooting_get_ccd_seq());
     return 2;
@@ -7402,6 +7555,15 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"reset_settings",    l_cam_reset_settings},
     {"sync_companion",    l_cam_sync_companion},
     {"set_iso",           l_cam_set_iso},
+    {"set_tv",            l_cam_set_tv},
+    {"set_ev",            l_cam_set_ev},
+    {"shutter_fire",      l_cam_shutter_fire},
+    {"temp_c",            l_cam_temp_c},
+    {"abort_clear",       l_cam_abort_clear},
+    {"stack_clear",       l_cam_stack_clear},
+    {"stack_add",         l_cam_stack_add},
+    {"stack_finish",      l_cam_stack_finish},
+    {"stack_count",       l_cam_stack_count},
     {"format_sd",         l_cam_format_sd},
     {"sd_unmount",        l_cam_sd_unmount},
     {"delete_file",       l_cam_delete_file},
@@ -7409,6 +7571,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"get_file_attr",     l_cam_get_file_attr},
     {"read_sd_file",      l_cam_read_sd_file},
     {"write_sd_file",     l_cam_write_sd_file},
+    {"write_file",        l_cam_write_sd_file},
     {"append_sd_file",    l_cam_append_sd_file},
     {"list_dir",          l_cam_list_dir},
     {"boot_root_mask",    l_cam_boot_root_mask},

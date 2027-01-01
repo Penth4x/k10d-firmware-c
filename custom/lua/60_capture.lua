@@ -17,7 +17,9 @@ local last_captured_path = nil
 -- last_ccd_seq is declared earlier in 50_preview_splash.lua so capture & PRV share it!
 
 -- User-overridable hook: SD scripts can replace capture_single_frame() or add pre/post hooks!
-function capture_single_frame(cap_ev)
+-- Optional opts table: { wait_ms = N, skip_wait = bool, tag = 'ASTRO' }
+function capture_single_frame(cap_ev, opts)
+  opts = opts or {}
   local fmt_idx  = cam.setting_get(0x51) or 0 -- 0=JPEG, 1=RAW, 2=RAW+JPEG
   -- Slice #43: USB OTG (MSC) Safe-Return Guard!
   -- While USB Mass Storage holds raw SD block I/O, SDFS is intentionally unmounted.
@@ -111,7 +113,8 @@ function capture_single_frame(cap_ev)
   local raw_ext  = (raw_idx == 0) and 'PEF' or 'DNG'
   local adpt     = m42_cfg.adapter()
   local adpt_tag = use_asp and (' [' .. asp_p.name .. ']') or ((desq_idx > 0) and (' + ' .. ((adpt.short ~= '') and adpt.short or (lab_desq[lab.desq_i] or '2.00x'))) or '')
-  local desc     = string.sub(string.format('%s%s%s | %s F%s%s', rec_nm, bw_tag, nr_tag, lens_fl_lbl, f_str, adpt_tag), 1, 63)
+  local prog_tag = (opts.tag and opts.tag ~= '') and (' [' .. tostring(opts.tag) .. ']') or ''
+  local desc     = string.sub(string.format('%s%s%s%s | %s F%s%s', rec_nm, bw_tag, nr_tag, prog_tag, lens_fl_lbl, f_str, adpt_tag), 1, 63)
 
   local lens_tag = string.sub(lens_base_name .. ((desq_idx > 0 and adpt.short ~= '') and (' + ' .. adpt.short) or ''), 1, 43)
   local max_ap_x10 = 0
@@ -139,36 +142,37 @@ function capture_single_frame(cap_ev)
   end
 
   cam.sd_led(true)
-  -- Stage 0 (Real Silicon / Companion): wait up to 2.5s for Stock Task 7 Sony ICX493AQA
-  -- 2-field CCD readout triggered by Companion INT0 (vec 30) on physical shutter release.
-  -- Slice #61 stale-frame guard: once a physical camera has produced real CCD frames (last_ccd_seq > 0),
-  -- NEVER silently fall through and re-save the previous frame if wait_ccd times out!
-  if cam.ccd_seq and cam.wait_ccd then
-    local cur_seq = cam.ccd_seq() or 0
-    if cur_seq == last_ccd_seq then
-      local got, new_seq = cam.wait_ccd(last_ccd_seq, 3500)
-      if got then cur_seq = new_seq or cur_seq end
+  if not opts.skip_wait then
+    -- Stage 0 (Real Silicon / Companion): wait dynamically for Stock Task 7 Sony ICX493AQA
+    -- 2-field CCD readout triggered by Companion INT0 (vec 30) on physical/remote shutter release.
+    -- Scale timeout to active exposure duration + 4.5s (3.5s..35s) so 5s-30s astro shots never time out!
+    local exp_ms = math.floor((exp_num * 1000) / math.max(1, exp_den))
+    local wait_ms = tonumber(opts.wait_ms) or math.max(3500, math.min(35000, exp_ms + 4500))
+    if cam.ccd_seq and cam.wait_ccd then
+      local cur_seq = cam.ccd_seq() or 0
+      if cur_seq == last_ccd_seq then
+        local got, new_seq = cam.wait_ccd(last_ccd_seq, wait_ms)
+        if got then cur_seq = new_seq or cur_seq end
+      end
+      if last_ccd_seq > 0 and cur_seq == last_ccd_seq then
+        return cap_abort('No fresh CCD frame (re-press shutter)', nil, 0, 0, nil)
+      end
+      last_ccd_seq = cur_seq
+      -- Refresh live Companion Tv AFTER the shutter/CCD frame lands so EXIF matches this frame!
+      local ae_post = cam.ae_info and cam.ae_info() or nil
+      if ae_post and (ae_post.tv_num or 0) > 0 and (ae_post.tv_den or 0) > 0 then
+        meta.exp_num, meta.exp_den = ae_post.tv_num, ae_post.tv_den
+      end
     end
-    if last_ccd_seq > 0 and cur_seq == last_ccd_seq then
-      return cap_abort('No fresh CCD frame (re-press shutter)', nil, 0, 0, nil)
-    end
-    last_ccd_seq = cur_seq
-    -- Slice #75: Refresh live Companion Tv AFTER the shutter/CCD frame lands so EXIF matches this frame!
-    local ae_post = cam.ae_info and cam.ae_info() or nil
-    if ae_post and (ae_post.tv_num or 0) > 0 and (ae_post.tv_den or 0) > 0 then
-      meta.exp_num, meta.exp_den = ae_post.tv_num, ae_post.tv_den
-    end
-  end
 
-  -- Stage 1: CCD Deinterlace -> 3936x2624 12-bit packed RGGB RAW in SDRAM
-  local ok, _, _, _, err = cam.prime_deint()
-  if not ok then
-    return cap_abort(err, nil, 0, 0, nil)
+    -- Stage 1: CCD Deinterlace -> 3936x2624 12-bit packed RGGB RAW in SDRAM
+    local ok, _, _, _, err = cam.prime_deint()
+    if not ok then
+      return cap_abort(err, nil, 0, 0, nil)
+    end
+    -- Re-arm Task 7 CCD + drop Companion P5.2 BUSY IMMEDIATELY once prime_deint() copies the buffer out!
+    if cam.arm_ccd then cam.arm_ccd(true) end
   end
-  -- Slice #75: Re-arm Task 7 CCD + drop Companion P5.2 BUSY (0x50000106 b7 -> 0) IMMEDIATELY
-  -- once prime_deint() has copied the 2-field CCD buffer out, instead of holding shutter locked
-  -- for 4-12 seconds during Velvia develop + SD write!
-  if cam.arm_ccd then cam.arm_ccd(true) end
 
   -- Fast RAW-only burst path (Andrew directive): when shooting RAW-only with Instant Review OFF,
   -- skip ALL processing (no B2Y, no embedded preview JPEG encode) and slam the 12-bit RAW straight

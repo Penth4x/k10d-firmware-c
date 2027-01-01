@@ -227,4 +227,10 @@ int  k10d_lab_rc_resize_dual(uint32_t in0, uint32_t out0, uint32_t in1, uint32_t
 int  k10d_lab_rc_shift_x_1to1(uint32_t in_va, uint32_t out_va, uint16_t stride,
                               uint16_t out_w, uint16_t out_h, uint16_t x_start_q8);
 
+/* 16-bit SDRAM Bayer RAW Stacking Engine (Mean SNR Stack & Max Live Composite) */
+int  k10d_raw_stack_clear(void);
+int  k10d_raw_stack_add(int mode);   /* mode: 0 = mean (up to 16 frames), 1 = max (Live Composite) */
+int  k10d_raw_stack_finish(void);    /* packs result back into K10D_CAP_RAW_BUF */
+int  k10d_raw_stack_count(void);
+
 #endif /* K10D_PHOTO_LAB_H */

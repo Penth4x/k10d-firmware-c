@@ -63,6 +63,7 @@ function on_draw()
   elseif screen == 'iso_pick' then draw_iso_pick()
   elseif screen == 'flash_pick' then draw_flash_pick()
   elseif screen == 'crop_pick' then fn_items.draw_crop_pick()
+  elseif screen == 'programs' then penth4x.draw()
   elseif screen == 'phase_scope' then fn_items.draw_phase_scope()
   elseif screen == 'af_points' then draw_af_points()
   elseif screen == 'image_tone' then draw_image_tone()
@@ -1314,6 +1315,25 @@ function on_input(ev)
     end
     return
   end
+  if screen == 'programs' then
+    local cfg = penth4x._cfg
+    if ev.menu or ev.fn then screen = 'fn'; built_screen = nil; on_draw(); return end
+    if ev.raw then penth4x.scan(); cfg.msg = string.format('Scanned SD: %d programs', #cfg.list); on_draw(); return end
+    if ev.down or (ev.front_dial and ev.front_dial > 0) or (ev.rear_dial and ev.rear_dial > 0) then
+      if #cfg.list > 0 then cfg.idx = (cfg.idx % #cfg.list) + 1 end
+      on_draw(); return
+    end
+    if ev.up or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0) then
+      if #cfg.list > 0 then cfg.idx = ((cfg.idx - 2) % #cfg.list) + 1 end
+      on_draw(); return
+    end
+    if ev.ok then
+      penth4x.run_selected()
+      on_draw(); return
+    end
+    return
+  end
+
   if screen == 'aeb_cfg' then
     if ev.menu or ev.info then screen = 'menu'; on_draw(); return end
     if ev.down then aeb_cfg.row = (aeb_cfg.row % 4) + 1; on_draw(); return end
@@ -1914,7 +1934,7 @@ function on_input(ev)
       fn_sel = 'dl'; screen = 'crop_pick'; built_screen = nil; on_draw(); return
     end
     if ev.down and ev.right then
-      fn_sel = 'dr'; screen = 'phase_scope'; built_screen = nil; on_draw(); return
+      fn_sel = 'dr'; penth4x.scan(); penth4x._cfg.msg = ''; screen = 'programs'; built_screen = nil; on_draw(); return
     end
     -- 2-step D-pad chain also works effortlessly (UP->L=Lens, UP->R=Film, DOWN->L=Crop/Desq, DOWN->R=Phase AF):
     if ev.up then
@@ -1950,7 +1970,7 @@ function on_input(ev)
         recipes.open_picker('fn', recipe_idx)
       elseif fn_sel == 'down' then fn_sel = 'dr'
       elseif fn_sel == 'dr' then
-        screen = 'phase_scope'; built_screen = nil
+        penth4x.scan(); penth4x._cfg.msg = ''; screen = 'programs'; built_screen = nil
       elseif fn_sel == 'dl' then fn_sel = 'down'
       else fn_sel = 'right' end
       on_draw(); return
@@ -1963,7 +1983,7 @@ function on_input(ev)
       elseif fn_sel == 'dl' then
         screen = 'crop_pick'; built_screen = nil; on_draw(); return
       elseif fn_sel == 'dr' then
-        screen = 'phase_scope'; built_screen = nil; on_draw(); return
+        penth4x.scan(); penth4x._cfg.msg = ''; screen = 'programs'; built_screen = nil; on_draw(); return
       end
       local sub = fn_items[fn_sel].sub
       if sub then screen = sub; on_draw(); return end

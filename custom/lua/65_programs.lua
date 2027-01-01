@@ -1,0 +1,416 @@
+-- Programmable Exposure Programs & Recipes (Fn -> D+R, plus SD C:\PROGRAMS\*.LUA)
+-- Placed at 65_programs.lua (after 35_recipes.lua, 50_preview_splash.lua, 60_capture.lua)
+-- so all lexical state (recipes, recipe_idx, ev_steps, last_ccd_seq, capture_single_frame)
+-- is in scope, with ZERO extra top-level locals!
+penth4x = {
+  _st = { title = '', snap = nil, aborted = false },
+  _wb = { awb=1, auto=1, daylight=2, shade=3, cloudy=4, tungsten=5, fluorescent=6, flash=7, manual=8 },
+  _nr = { auto=1, off=2, fast=3, astro=4 },
+  _fmt = { jpg=0, jpeg=0, raw=1, ['raw+jpg']=2, ['raw+jpeg']=2 },
+  _iso = { [0]=1, [50]=2, [100]=3, [200]=4, [400]=5, [800]=6, [1600]=7, [3200]=8, [6400]=9, [12800]=10 },
+  _cfg = { idx = 1, msg = '', list = {} },
+}
+
+function penth4x.aborted()
+  if penth4x._st.aborted then return true end
+  if cam.ui_aborted and cam.ui_aborted() then
+    penth4x._st.aborted = true
+    return true
+  end
+  local ev = cam.poll_input and cam.poll_input() or nil
+  if ev and ev.menu then
+    penth4x._st.aborted = true
+    return true
+  end
+  return false
+end
+
+function penth4x.status(title, step_txt, sub_txt, pct)
+  penth4x._st.title = title or penth4x._st.title or 'Exposure Program'
+  local tc, tok = 0, false
+  if cam.temp_c then tc, tok = cam.temp_c() end
+  local tbadge = tok and string.format('%dC', tc) or 'LIVE'
+  chrome.begin()
+  chrome.header('PROGRAM: ' .. penth4x._st.title, tbadge, T.ok, T.value)
+  chrome.body(T.ok)
+  ui.box(24, 96, 592, 198, T.card, T.ok, 8, 2)
+  ui.label(step_txt or 'Running...', 42, 120, T.white, 20)
+  ui.label(sub_txt or '', 42, 160, T.info, 16)
+  local p = math.max(0, math.min(100, tonumber(pct) or 0))
+  ui.box(42, 214, 556, 26, T.bg, T.border_hi, 6, 1)
+  local fw = math.floor((552 * p) / 100)
+  if fw > 4 then ui.box(44, 216, fw, 22, T.ok, T.ok, 5, 0) end
+  ui.label(string.format('%d%%', p), 548, 250, T.value, 16)
+  ui.box(24, 314, 592, 76, T.card_alt, T.border, 6, 1)
+  ui.label('Hands-free program running - triggers shutter & restores settings.', 42, 332, T.muted, 14)
+  ui.label('Press MENU at any time to abort safely.', 42, 356, T.warn, 14)
+  chrome.footer('MENU: Abort Program Safely')
+  built_screen = nil
+  ui.render()
+end
+
+function penth4x.sleep(sec, step_txt, pct)
+  local total_ms = math.max(0, math.floor((tonumber(sec) or 0) * 1000))
+  local rem = total_ms
+  while rem > 0 do
+    if penth4x.aborted() then return false end
+    if step_txt and (rem % 1000 == 0 or rem == total_ms) then
+      penth4x.status(penth4x._st.title, step_txt, string.format('Settling... %.1fs remaining', rem / 1000), pct)
+    end
+    local chunk = math.min(100, rem)
+    cam.sleep(chunk)
+    rem = rem - chunk
+  end
+  return not penth4x.aborted()
+end
+
+function penth4x.snapshot()
+  penth4x._st.snap = {
+    wb_idx  = fn_items.left.idx,
+    iso_idx = fn_items.right.idx,
+    nr_idx  = (tabs[1].items[17] and tabs[1].items[17].idx) or 1,
+    fmt_idx = cam.setting_get(0x51) or 0,
+    rec_idx = recipe_idx,
+    ev_orig = ev_steps,
+  }
+end
+
+function penth4x.restore()
+  local s = penth4x._st.snap
+  if not s then return end
+  fn_items.left.idx  = s.wb_idx
+  fn_items.right.idx = s.iso_idx
+  if tabs[1].items[17] then tabs[1].items[17].idx = s.nr_idx end
+  cam.setting_set(0x51, s.fmt_idx)
+  recipe_idx = s.rec_idx
+  ev_steps = s.ev_orig
+  apply_iso_to_hw()
+  if cam.set_ev then cam.set_ev(math.floor((s.ev_orig * 10) / 3)) end
+  cam.sync_companion()
+  penth4x._st.snap = nil
+end
+
+function penth4x.setup(cfg)
+  cfg = cfg or {}
+  if not penth4x._st.snap then penth4x.snapshot() end
+  if cfg.wb then
+    local w = type(cfg.wb) == 'number' and cfg.wb or penth4x._wb[string.lower(tostring(cfg.wb))]
+    if w then fn_items.left.idx = w end
+  end
+  if cfg.nr and tabs[1].items[17] then
+    local n = type(cfg.nr) == 'number' and cfg.nr or penth4x._nr[string.lower(tostring(cfg.nr))]
+    if n then tabs[1].items[17].idx = n end
+  end
+  if cfg.format ~= nil then
+    local f = type(cfg.format) == 'number' and cfg.format or penth4x._fmt[string.lower(tostring(cfg.format))]
+    if f ~= nil then cam.setting_set(0x51, f) end
+  end
+  if cfg.profile and recipes then
+    local want = string.lower(tostring(cfg.profile))
+    for i, r in ipairs(recipes) do
+      if string.find(string.lower(r.name or ''), want, 1, true) then
+        recipe_idx = i; break
+      end
+    end
+  end
+  if cfg.iso ~= nil then
+    local idx = penth4x._iso[tonumber(cfg.iso) or 0]
+    if idx then fn_items.right.idx = idx; apply_iso_to_hw() end
+  end
+  if cfg.tv_num and cam.set_tv then
+    cam.set_tv(tonumber(cfg.tv_num), tonumber(cfg.tv_den) or 1)
+  end
+  if cfg.ev ~= nil and cam.set_ev then
+    cam.set_ev(math.floor(tonumber(cfg.ev) * 10 + 0.5))
+  end
+  cam.sync_companion()
+  cam.sleep(120)
+end
+
+function penth4x._fire_wait(opts)
+  opts = opts or {}
+  local ae = cam.ae_info and cam.ae_info() or nil
+  local tv_num = tonumber(opts.tv_num) or (ae and ae.tv_num) or 1
+  local tv_den = tonumber(opts.tv_den) or (ae and ae.tv_den) or 60
+  local exp_ms = math.floor((tv_num * 1000) / math.max(1, tv_den))
+  local wait_ms = tonumber(opts.wait_ms) or math.max(4000, math.min(35000, exp_ms + 5000))
+
+  if cam.arm_ccd then cam.arm_ccd(true) end
+  local prev_seq = cam.ccd_seq and (cam.ccd_seq() or 0) or 0
+  if cam.shutter_fire then
+    cam.shutter_fire(tonumber(opts.af_mode) or 0)
+  end
+  if cam.wait_ccd then
+    local got, new_seq = cam.wait_ccd(prev_seq, wait_ms)
+    if got then
+      last_ccd_seq = new_seq or prev_seq
+      local ok, _, _, _, err = cam.prime_deint()
+      if cam.arm_ccd then cam.arm_ccd(true) end
+      if not ok then return false, err end
+      return true, nil
+    end
+    if penth4x.aborted() then return false, 'Aborted by user' end
+    if prev_seq == 0 then
+      local ok, _, _, _, err = cam.prime_deint()
+      if cam.arm_ccd then cam.arm_ccd(true) end
+      return ok, err
+    end
+    return false, 'Exposure timeout'
+  end
+  return false, 'CCD unavailable'
+end
+
+function penth4x.shoot(opts)
+  opts = opts or {}
+  if penth4x.aborted() then return false, 'Aborted' end
+  if opts.iso or opts.tv_num or opts.ev ~= nil or opts.nr or opts.wb or opts.format or opts.profile then
+    penth4x.setup(opts)
+  end
+  if opts.settle and opts.settle > 0 then
+    if not penth4x.sleep(opts.settle, opts.label or 'Preparing exposure', opts.pct) then
+      return false, 'Aborted'
+    end
+  end
+  if opts.label then
+    penth4x.status(penth4x._st.title, opts.label, opts.sub or 'Exposing...', opts.pct)
+  end
+  local ok, err = penth4x._fire_wait(opts)
+  if not ok then return false, err end
+  local cok, path, _, _, _, cerr = capture_single_frame(ev_steps, { skip_wait = true, tag = opts.tag })
+  return cok, path or cerr
+end
+
+function penth4x.scout(opts)
+  opts = opts or {}
+  if penth4x.aborted() then return nil, 'Aborted' end
+  if opts.iso or opts.tv_num or opts.ev ~= nil then penth4x.setup(opts) end
+  local ok, err = penth4x._fire_wait(opts)
+  if not ok then return nil, err end
+  if cam.lab_analyze_raw then
+    return cam.lab_analyze_raw(), nil
+  end
+  return nil, 'lab_analyze_raw unavailable'
+end
+
+function penth4x.stack(n_frames, opts)
+  opts = opts or {}
+  local n = math.max(2, math.min(16, tonumber(n_frames) or 4))
+  local mode = (opts.mode == 'max') and 'max' or 'mean'
+  local settle = tonumber(opts.settle) or 2
+  if not (cam.stack_clear and cam.stack_clear()) then
+    return false, 'Stack SDRAM alloc failed'
+  end
+  local done = 0
+  for i = 1, n do
+    if penth4x.aborted() then return false, 'Aborted' end
+    local pct = math.floor(((i - 1) * 85) / n)
+    if settle > 0 then
+      if not penth4x.sleep(settle, string.format('Frame %d/%d (%s stack)', i, n, mode), pct) then
+        return false, 'Aborted'
+      end
+    end
+    penth4x.status(penth4x._st.title, string.format('Exposing Frame %d/%d', i, n),
+      string.format('Mode: %s | 12-bit RAW in SDRAM', string.upper(mode)), pct + 5)
+    local ok, err = penth4x._fire_wait(opts)
+    if not ok then return false, err end
+    penth4x.status(penth4x._st.title, string.format('Stacking Frame %d/%d...', i, n),
+      '16-bit Bayer accumulate (zero rounding loss)', pct + 12)
+    local aok = cam.stack_add(mode)
+    if not aok then return false, 'Stack add aborted' end
+    done = i
+  end
+  penth4x.status(penth4x._st.title, string.format('Developing %dx Stacked RAW...', done),
+    'Packing 12-bit Bayer + Astro NR + DNG/JPEG save', 92)
+  if not cam.stack_finish() then return false, 'Stack finish failed' end
+  local tag = opts.tag or string.format('%s%dx', (mode == 'max') and 'TRAIL' or 'STACK', done)
+  local cok, path, _, _, _, cerr = capture_single_frame(ev_steps, { skip_wait = true, tag = tag })
+  return cok, path or cerr
+end
+
+penth4x._builtins = {
+  {
+    name  = 'Astro ISO Sweep (4x)',
+    tag   = 'ASTRO',
+    desc1 = 'Daylight WB, Astro (2D Cal) NR, Stock Natural, RAW+JPEG.',
+    desc2 = 'Fires ISO 1600 -> 3200 -> 6400 -> 12800 at current Tv (2s settle).',
+    run   = function()
+      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural' })
+      local isos = { 1600, 3200, 6400, 12800 }
+      local saved = 0
+      for i, iso in ipairs(isos) do
+        local ok, res = penth4x.shoot({
+          iso = iso, settle = 2, tag = 'ASTRO',
+          label = string.format('Shot %d/4: ISO %d', i, iso),
+          sub   = 'Daylight WB | Astro (2D Cal) NR | RAW+JPEG',
+          pct   = math.floor(((i - 1) * 100) / #isos),
+        })
+        if not ok then return false, string.format('Stopped at %d/4: %s', i, tostring(res)) end
+        saved = saved + 1
+      end
+      return true, string.format('Astro ISO Sweep done (%d/4 RAW+JPG saved!)', saved)
+    end,
+  },
+  {
+    name  = 'Astro NR Compare (3x)',
+    tag   = 'NR-ABC',
+    desc1 = 'Shoots 3 matched frames at your current ISO & Tv.',
+    desc2 = 'Sweeps High-ISO NR: Off -> Fast NR -> Astro (2D Cal).',
+    run   = function()
+      penth4x.setup({ wb = 'daylight', format = 'raw+jpg', profile = 'natural' })
+      local modes = { { 'off', 'NR Off' }, { 'fast', 'Fast NR' }, { 'astro', 'Astro 2D Cal' } }
+      local saved = 0
+      for i, m in ipairs(modes) do
+        local ok, res = penth4x.shoot({
+          nr = m[1], settle = 2, tag = string.upper(m[1]),
+          label = string.format('Shot %d/3: %s', i, m[2]),
+          sub   = 'Matched framing | Daylight WB | RAW+JPEG',
+          pct   = math.floor(((i - 1) * 100) / #modes),
+        })
+        if not ok then return false, string.format('Stopped at %d/3: %s', i, tostring(res)) end
+        saved = saved + 1
+      end
+      return true, string.format('NR A/B/C Test done (%d/3 frames saved!)', saved)
+    end,
+  },
+  {
+    name  = 'Astro 4x Mean Stack',
+    tag   = 'STACK4',
+    desc1 = 'Shoots 4 frames (2s settle) & averages 12-bit RAW in SDRAM.',
+    desc2 = '2x SNR boost with clean stars; saves stacked DNG + JPEG.',
+    run   = function()
+      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural' })
+      local ok, res = penth4x.stack(4, { mode = 'mean', settle = 2, tag = 'STACK4x' })
+      if not ok then return false, tostring(res) end
+      return true, 'Saved 4x Stack: ' .. tostring(string.match(tostring(res), '([^\\]+)$') or res)
+    end,
+  },
+  {
+    name  = 'Star Trails / Aurora (6x)',
+    tag   = 'MAX6',
+    desc1 = 'Live Composite max-blend of 6 exposures in SDRAM (1s settle).',
+    desc2 = 'Builds bright star trails or aurora curtains into DNG + JPEG.',
+    run   = function()
+      penth4x.setup({ wb = 'daylight', nr = 'astro', format = 'raw+jpg', profile = 'natural' })
+      local ok, res = penth4x.stack(6, { mode = 'max', settle = 1, tag = 'TRAIL6x' })
+      if not ok then return false, tostring(res) end
+      return true, 'Saved 6x Composite: ' .. tostring(string.match(tostring(res), '([^\\]+)$') or res)
+    end,
+  },
+  {
+    name  = 'Auto-ETTR (Closed-Loop)',
+    tag   = 'ETTR',
+    desc1 = 'Fires a RAM-only scout shot & reads 12-bit highlight headroom.',
+    desc2 = 'Automatically shifts EV for max SNR without clipping highlights.',
+    run   = function()
+      penth4x.setup({ format = 'raw+jpg' })
+      penth4x.status('Auto-ETTR', 'Step 1/2: Scout Frame (RAM only)', 'Measuring 12-bit RAW highlight headroom...', 25)
+      local sc, err = penth4x.scout({})
+      if not sc then return false, 'Scout failed: ' .. tostring(err) end
+      local p98 = tonumber(sc.p98 or sc.hi or sc.p95 or 2048) or 2048
+      local ev_shift = 0.0
+      if p98 < 1800 then ev_shift = 1.0
+      elseif p98 < 2600 then ev_shift = 0.5
+      elseif p98 > 3950 then ev_shift = -1.0
+      elseif p98 > 3750 then ev_shift = -0.5 end
+      local ok, res = penth4x.shoot({
+        ev = ev_shift, settle = 1, tag = 'ETTR',
+        label = string.format('Step 2/2: Keeper (EV %+.1f)', ev_shift),
+        sub   = string.format('Scout 12-bit p98=%d -> optimal SNR exposure', p98),
+        pct   = 65,
+      })
+      if not ok then return false, tostring(res) end
+      return true, string.format('Auto-ETTR (%+.1f EV) saved!', ev_shift)
+    end,
+  },
+}
+
+function penth4x.scan()
+  local cfg = penth4x._cfg
+  cfg.list = {}
+  for _, p in ipairs(penth4x._builtins) do
+    cfg.list[#cfg.list + 1] = p
+  end
+  local dirs = { 'C:\\PROGRAMS', 'C:\\LUA\\PROGRAMS' }
+  for _, d in ipairs(dirs) do
+    local entries = cam.list_dir and cam.list_dir(d) or nil
+    if entries then
+      for _, e in ipairs(entries) do
+        if not e.is_dir and string.match(string.upper(e.name or ''), '%.LUA$') then
+          local full = d .. '\\' .. e.name
+          cfg.list[#cfg.list + 1] = {
+            name  = e.name,
+            tag   = 'SD LUA',
+            desc1 = 'Custom SD Exposure Recipe: ' .. full,
+            desc2 = 'Full access to penth4x.setup / shoot / scout / stack + sensors.',
+            sd_path = full,
+          }
+        end
+      end
+    end
+  end
+  if cfg.idx > #cfg.list then cfg.idx = 1 end
+end
+
+fn_items.ext.prog_label = function()
+  return 'Astro/Auto'
+end
+
+function penth4x.run_selected()
+  local cfg = penth4x._cfg
+  local p = cfg.list[cfg.idx]
+  if not p then return end
+  penth4x._st.aborted = false
+  penth4x._st.snap = nil
+  if cam.abort_clear then cam.abort_clear() end
+  penth4x.status(p.name, 'Initializing...', p.desc1 or '', 0)
+  local ok, msg
+  if p.sd_path then
+    local rok, rerr = cam.run_sd_script(p.sd_path)
+    ok = rok
+    msg = rok and ('Completed SD program: ' .. p.name) or tostring(rerr or 'Script error')
+  else
+    local pok, rok, rmsg = pcall(p.run)
+    if not pok then ok, msg = false, 'Lua error: ' .. tostring(rok)
+    else ok, msg = rok, rmsg end
+  end
+  penth4x.restore()
+  cfg.msg = (ok and '' or 'STOP: ') .. tostring(msg or (ok and 'Done' or 'Aborted'))
+  last_shot_msg = cfg.msg
+  last_shot_ttl = 40
+  built_screen = nil
+end
+
+function penth4x.draw()
+  local cfg = penth4x._cfg
+  if #cfg.list == 0 then penth4x.scan() end
+  local tc, tok = 0, false
+  if cam.temp_c then tc, tok = cam.temp_c() end
+  local hdr_r = tok and string.format('%d Prog | %dC', #cfg.list, tc) or string.format('%d Programs', #cfg.list)
+  chrome.begin()
+  chrome.header('EXPOSURE PROGRAMS', hdr_r, T.ok, T.value)
+  chrome.body(T.ok)
+  local max_vis = 5
+  local start_i = math.max(1, math.min(cfg.idx - 2, math.max(1, #cfg.list - max_vis + 1)))
+  for row = 0, max_vis - 1 do
+    local i = start_i + row
+    local p = cfg.list[i]
+    if p then
+      local y = 76 + row * 46
+      local sel = (i == cfg.idx)
+      ui.box(24, y, 592, 40, sel and T.sel_bg or ((row % 2 == 1) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
+      ui.label(p.name, 38, y + 10, sel and T.sel_fg or T.text, 16)
+      ui.box(508, y + 7, 94, 26, sel and T.bg or T.card_alt, sel and T.value or T.ok, 4, 1)
+      ui.label(p.tag or 'PROG', 518, y + 12, sel and T.value or T.ok, 14)
+    end
+  end
+  local cur = cfg.list[cfg.idx]
+  ui.box(24, 310, 592, 58, T.card, T.border_hi, 6, 1)
+  ui.label(cur and cur.desc1 or 'Drop custom .LUA recipes into C:\\PROGRAMS\\ on SD card.', 38, 318, T.info, 14)
+  ui.label(cur and cur.desc2 or '', 38, 340, T.muted, 14)
+  ui.box(24, 374, 592, 38, T.card_alt, (cfg.msg ~= '') and T.ok or T.border, 5, 1)
+  local st_txt = (cfg.msg ~= '') and string.sub(cfg.msg, 1, 56) or 'Uses current M shutter/aperture; restores settings when done.'
+  ui.label(st_txt, 38, 385, (cfg.msg ~= '') and T.ok or T.muted, 14)
+  chrome.footer('U/D: Select  |  OK: Launch Program  |  RAW: Rescan SD  |  MENU: ' .. tr('back'))
+  built_screen = 'programs'
+  ui.render()
+end
