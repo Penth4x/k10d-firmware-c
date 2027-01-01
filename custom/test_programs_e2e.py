@@ -23,16 +23,34 @@ end
 
 log("START seq=" .. tostring(cam.ccd_seq()))
 
--- Case 1: Let Companion sit completely idle for 15s (check if meter 0x3c066.b0 sleeps at ~10-12s)
-for i = 1, 15 do
-  cam.sleep(1000)
-end
+-- Case 1a (clean sleep -> fresh 0x78 wake -> 9s idle -> bare 0x79 MUST FIRE on K10D 10s default meter timer)
+for i = 1, 12 do cam.sleep(1000) end
+cam.shutter_fire(1, 800)
+cam.sleep(250)
+local t9a = cam.uptime_ms and cam.uptime_ms() or 0
+for i = 1, 9 do cam.sleep(1000) end
+local t9b = cam.uptime_ms and cam.uptime_ms() or 0
+local s9_0 = cam.ccd_seq()
+cam.arm_ccd(true)
+local r9, a9 = cam.shutter_fire(0, 2500)
+local g9, s9_1 = cam.wait_ccd(s9_0, 2000)
+if g9 then cam.prime_deint(); cam.arm_ccd(true) end
+log(string.format("CASE1A_IDLE09S_BARE79 (dt=%dms): r=%s ack=%s wait=%s seq=%d->%d",
+  t9b - t9a, tostring(r9), tostring(a9), tostring(g9), s9_0, s9_1))
+
+-- Case 1b (clean sleep -> fresh 0x78 wake -> 11s idle -> bare 0x79 MUST DROP past 10s meter timer)
+for i = 1, 12 do cam.sleep(1000) end
+cam.shutter_fire(1, 800)
+cam.sleep(250)
+local t11a = cam.uptime_ms and cam.uptime_ms() or 0
+for i = 1, 11 do cam.sleep(1000) end
+local t11b = cam.uptime_ms and cam.uptime_ms() or 0
 local s0 = cam.ccd_seq()
 cam.arm_ccd(true)
 local r1, a1 = cam.shutter_fire(0, 2500)
 local g1, s1 = cam.wait_ccd(s0, 2000)
-log(string.format("CASE1_IDLE15S_BARE79: r=%s ack=%s wait=%s seq=%d->%d",
-  tostring(r1), tostring(a1), tostring(g1), s0, s1))
+log(string.format("CASE1B_IDLE11S_BARE79 (dt=%dms): r=%s ack=%s wait=%s seq=%d->%d",
+  t11b - t11a, tostring(r1), tostring(a1), tostring(g1), s0, s1))
 
 -- Case 2: Verify 0x7C(1) Bulb-hold vs 0x79 AND verify zero ctrl_ch->lock_obj deadlock afterwards!
 cam.shutter_fire(1, 800)
@@ -121,8 +139,8 @@ def main():
         key("ret", 0.14, 0.7)
         for _ in range(5):
             key("down", 0.14, 0.55)
-        print("Launching PARITY.LUA (~50s for 15s idle + 0x7c + 2x stack)...", flush=True)
-        key("ret", 0.15, 55.0)
+        print("Launching PARITY.LUA (~80s for 9s/11s clean-sleep bracket + 0x7c + 2x stack)...", flush=True)
+        key("ret", 0.15, 82.0)
         qmp({"execute": "quit"})
     finally:
         out_s, err_s = proc.communicate(timeout=10)
@@ -139,13 +157,15 @@ def main():
     for ln in iow[:40]:
         print(" ", ln)
 
-    assert "CASE1_IDLE15S_BARE79:" in r.stdout and "wait=false seq=0->0" in r.stdout, \
-        f"FAIL: Case 1 (>15s idle bare 0x79) did not match real silicon:\n{r.stdout}"
-    assert "CASE2_7C1_BLOCK79:" in r.stdout and "wait=false seq=0->0" in r.stdout, \
+    assert "CASE1A_IDLE09S_BARE79" in r.stdout and "wait=true seq=0->1" in r.stdout, \
+        f"FAIL: Case 1a (9s idle from clean wake) did not fire:\n{r.stdout}"
+    assert "CASE1B_IDLE11S_BARE79" in r.stdout and "wait=false seq=1->1" in r.stdout, \
+        f"FAIL: Case 1b (11s idle from clean wake) did not drop:\n{r.stdout}"
+    assert "CASE2_7C1_BLOCK79:" in r.stdout and "wait=false seq=1->1" in r.stdout, \
         f"FAIL: Case 2 (0x7C(1) blocking 0x79) did not match real silicon:\n{r.stdout}"
-    assert "CASE3_78_79_STACK2: ok=true" in r.stdout and "seq=0->2 cnt=2" in r.stdout, \
+    assert "CASE3_78_79_STACK2: ok=true" in r.stdout and "seq=1->3 cnt=2" in r.stdout, \
         f"FAIL: Case 3 (0x78+250ms+0x79 + 2x SDRAM stack) did not pass:\n{r.stdout}"
-    print("\nPASS: All 3 real-silicon Companion parity cases + 2x SDRAM stack verified!")
+    print("\nPASS: Tight 9s-fire / 11s-drop bracket + 0x7C(1) block + 2x SDRAM stack verified!")
 
 if __name__ == "__main__":
     main()
