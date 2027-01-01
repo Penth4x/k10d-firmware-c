@@ -230,24 +230,46 @@ function liveview.on_key(ev)
     return
   end
 
-  -- RAW saves the current Live View electronic-shutter frame straight to SD as a 10 MP DNG!
-  -- Always run full 2-pass deint (even in MONO+PK) and normalize Field 1 (+143 ms extra readout
-  -- light on Gb/B) so silent electronic-shutter DNGs have clean, neutral Bayer color balance.
+  -- RAW saves a silent 10 MP electronic-shutter DNG straight to SD!
+  -- Auto-exposes analog ISO/exp_ms when the preview frame is dark/bright (targeting mean_gr ~ 850 ADU),
+  -- then runs full 2-pass deint + Field-1 (+143 ms) Gb/B normalization for neutral color balance.
   if ev.raw and cam.prime_write_dcim_raw then
+    local iso = liveview.isos[liveview.iso_i] or 200
+    local exp = liveview.exps[liveview.exp_i] or 15
+    local cur_mean = (liveview.st and liveview.st.mean_gr) or 0
+    local ae_iso, ae_exp = iso, exp
+    if cur_mean > 0 and cam.capture_dark and (cur_mean < 520 or cur_mean > 1500) then
+      local target_ev = iso * exp * (850.0 / math.max(cur_mean, 8))
+      local t_exp = exp
+      local t_iso = target_ev / math.max(t_exp, 1)
+      if t_iso > 1600 then
+        t_exp = math.min(100, math.max(exp, math.floor(target_ev / 1600 + 0.5)))
+        t_iso = target_ev / math.max(t_exp, 1)
+      elseif t_iso < 100 then
+        t_exp = math.max(4, math.floor(target_ev / 100 + 0.5))
+        t_iso = target_ev / math.max(t_exp, 1)
+      end
+      local steps = { 100, 140, 200, 280, 400, 560, 800, 1100, 1600, 2200, 3200 }
+      local best = steps[1]
+      for _, s in ipairs(steps) do
+        if math.abs(s - t_iso) < math.abs(best - t_iso) then best = s end
+      end
+      ae_iso, ae_exp = best, t_exp
+      if ae_iso ~= iso or ae_exp ~= exp then
+        cam.capture_dark(ae_iso, ae_exp)
+      end
+    end
     if cam.prime_deint then cam.prime_deint() end
     local normed, rx100 = false, 100
     if cam.prime_norm_f1 then normed, rx100 = cam.prime_norm_f1() end
-    local iso = liveview.isos[liveview.iso_i] or 200
-    local exp = liveview.exps[liveview.exp_i] or 15
     local ok, path = cam.prime_write_dcim_raw({
-      ext = 'DNG', iso = iso, exp_num = exp, exp_den = 1000,
-      desc = string.format('Live View E-Shutter (%dms ISO%d)', exp, iso),
+      ext = 'DNG', iso = ae_iso, exp_num = ae_exp, exp_den = 1000,
+      desc = string.format('Live View E-Shutter (%dms ISO%d)', ae_exp, ae_iso),
     })
     if ok then
       load_shot_log(true)
       local nm = string.match(tostring(path or 'DNG'), '([^\\]+)$') or 'DNG'
-      liveview.msg = normed and string.format('Saved %s (F1/%.2fx)', nm, (rx100 or 100) / 100.0)
-                             or ('Saved ' .. nm)
+      liveview.msg = string.format('Saved %s (%dms ISO%d)', nm, ae_exp, ae_iso)
     else
       liveview.msg = 'DNG Save Failed'
     end

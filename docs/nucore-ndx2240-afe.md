@@ -90,23 +90,31 @@ Disassembled from the three stock ROM tables uploaded over SPI Ch2 by `apex_writ
 
 The entire sequencer uses **~12 instruction families** with a 9-bit PC (`0x000..0x1ff` per 512-word bank) and a 12-bit accumulator `A`:
 
-| Encoding | Mnemonic | Verified Semantics |
-| --- | --- | --- |
-| `0x0000` | `NOP` | 1-cycle no-op |
-| `0x0020` | `RET` | Return from `CALL` subroutine |
-| `0x0001..0x001f` | `IMM_LO imm5` | Load small immediate (`0x08..0x18`) into `A` |
-| `0x0040..0x005f` | `OUT reg, A` | Write `A` to TG waveform timing register (`0x40/41`, `0x42/43`, `0x50/51`, `0x52/53` = V1–V4 rise/fall edges; `0x4c`/`0x4e`/`0x5c`/`0x5f` = period/line/ctrl) |
-| `0x0080..0x00ff` | `WAIT N` | Short delay of `N = (w - 0x80)` cycles (`0..127`) |
-| `0x0243`, `0x02a3`, `0x02b3` | `MOV rX, A` | Load internal counter/port register (`0x0243` = outer `DJNZ` loop counter; `0x02a3`/`0x02b3` = output port latches) |
-| `0x0303..0x0383`, `0x03f3` | `MOV cfg[n], A` | Write TG setup/mode register (`0..8`, `15`) |
-| `0x0400 \| a9` / `0x0600 \| a9` | `JMP` / `CALL` | Unconditional 9-bit jump / subroutine call (`BankB0` vs `BankB1` shifts all `CALL` targets by `0x2d` / `0x49` / `0x42`) |
-| `0x18xx` / `0x1cxx` / `0x14xx` | `PIN_SET` / `PIN_CLR` / `PIN_XOR` | Bitwise set/clear/toggle output port (`0x03`, `0xa3`, `0xb3`) using mask in `A` |
-| `0x19xx` | `PULSE mask` | Strobe transfer/clock bitmask (`1901 -> 1902 -> 1904 -> 1908` = 4-phase CCD transfer strobes) |
-| `0x2600 \| a9` | `WAIT_A` | Self-loop (`a9 == pc`) decrementing `A` down to 0 (e.g. `b143 260c` = wait 323 ticks) |
-| `0x2800 \| a9` | `DJNZ` | Decrement `0x0243` loop counter and branch to `a9` (e.g. `b3de 0243 ... 28ff` = loop `990` lines) |
-| `0x2a..0x2e \| a9`, `0x40..0x4d \| a9` | `BR_COND a9` | Conditional 9-bit branches on external mode (`0x1428`) / field / sync flags |
-| `0xc200` / `0xc400` | `WAIT_SYNC` | Stall until H/V sync or sequencer trigger event |
-| `0x0bxx`, `0x0cxx`, `0x0d2c`, `0x0f32`, `0x8e0c`, `0x9003` | `CTL/SYNC` | Counter/mode/field-select sync ops (`0x0b00`/`0x0b01` = Field 0/1; `0x0c00..0x0c11` = phase/gate select) |
+| Encoding | Mnemonic | Confidence | Semantics |
+| --- | --- | --- | --- |
+| `0x0000` | `NOP` | `inferred-strong` | 1-cycle no-op |
+| `0x0020` | `RET` | `inferred-strong` | Return from `CALL` subroutine (terminates every Bank B0/B1 callee) |
+| `0x0001..0x001f` | `IMM_LO imm5` | `inferred-strong` | Load small immediate (`0x08..0x18`) into `A` (feeds `03x3` table init) |
+| `0x0040..0x005f` | `OUT reg, A` | `inferred-strong` | Write `A` to TG waveform timing reg (`0x40/41`, `0x42/43`, `0x50/51`, `0x52/53` = V1–V4 rise/fall edges; `0x4c`/`0x4e`/`0x5c`/`0x5f` = period/line/ctrl) |
+| `0x0080..0x00ff` | `WAIT N` | `inferred-strong` | Short delay of `N = (w - 0x80)` cycles (`0..127`) |
+| `0x0243`, `0x02a3`, `0x02b3` | `MOV rX, A` | `inferred-strong` | Load internal counter/port latch (`0x0243` = outer `DJNZ` loop counter `C0`; `0x02a3`/`0x02b3` = output port latches) |
+| `0x0303..0x0383`, `0x03f3` | `MOV cfg[n], A` | `inferred-hypothesis` | Write TG setup/mode register (`0..8`, `15`) |
+| `0x0400 \| a9` / `0x0600 \| a9` | `JMP` / `CALL` | `inferred-strong` | Unconditional 9-bit jump / subroutine call (`BankB0` vs `BankB1` shifts all `CALL` targets by `0x2d` / `0x49` / `0x42` matching exact subroutine offsets) |
+| `0x09xx` (`09e4`) | `LD_C0 imm8` | `inferred-hypothesis` | Load outer loop counter `C0` with 8-bit immediate (`0xe4 = 228`) before `00ff 28xx` `DJNZ` (`B0+0xb4`, `B0+0xe1`, `B1+0xb4`) |
+| `0x0axx` (`0a50`, `0a60`) | `GATE/EVT` | `inferred-hypothesis` | Sub-line event/gate strobe around `b800 02a3` (`A+0xf6`, `A+0xf9`) |
+| `0x0bxx` (`0b00/01/09/ff`) | `CTL_B imm8` | `inferred-hypothesis` | Field/sync control (`0b00` = Field 0, `0b01` = Field 1, `0b09` = readout phase, `0bff` = clear/mask) |
+| `0x0cxx` (`0c00..0c11`, `0c80..0c83`) | `CTL_C imm8` | `inferred-hypothesis` | Transfer phase select (`0c00..0c03`, `0c10..0c11`) and sequencer init/mode latch (`0c80/82/83`) |
+| `0x0d2c`, `0x0f32`, `0x8e0c`, `0x9003` | `CTL_MISC` | `inferred-hypothesis` | Internal counter/mode/bank sync ops (`9003 8e0c` opens init/re-entry at `A+0x01a` and `A+0x044`) |
+| `0x14xx` / `0x15xx` / `0x18xx` / `0x1cxx` | `PIN_OP` | `inferred-strong` (`18/1c`) / `inferred-hypothesis` (`14/15`) | I/O port ops (`18xx` = SET port with `A`; `1cxx` = CLR port with `A`; `14a3` = masked write/XOR on port `a3`; `1586` = port/mux config at `A+0x073`) |
+| `0x19xx` | `PULSE mask` | `inferred-strong` | Strobe transfer/clock bitmask (`1901 -> 1902 -> 1904 -> 1908` = 4-phase CCD transfer strobes) |
+| `0x2600 \| a9` | `WAIT_A` | `inferred-strong` | Self-loop (`a9 == pc`) decrementing `A` down to 0 (e.g. `b143 260c` = wait 323 ticks) |
+| `0x2800 \| a9` | `DJNZ` | `inferred-strong` | Decrement `C0` (`0x0243` / `0x09xx`) and branch to `a9` (e.g. `b3de 0243 ... 28ff` = loop `990` lines) |
+| `0x2a00 \| a9` (`2a/2b`) | `BR_SYNC a9` | `inferred-hypothesis` | Conditional branch skipping `c400 0bff` sync wait (`A+0x8c`, `A+0xc1`, `A+0x114`, `B0+0xb9`, `B0+0xe6`, `B1+0xb9`) |
+| `0x2c00 \| a9` (`2c/2d`) | `BR_LINE a9` | `inferred-hypothesis` | Conditional branch inside active readout line loop (`A+0x99`, `A+0xd1`, `A+0x123`) — likely compares against `0x1402..0x1409` line thresholds |
+| `0x2e00 \| a9` (`2edd`) | `BR_END a9` | `inferred-hypothesis` | Secondary field/line-end branch (`A+0xda`) |
+| `0x4000..0x4dff` (`40ab`, `4444`, `44a7`, `4844`, `4d2b`, `4d2f`) | `BR_MODE a9` | `inferred-hypothesis` | External `0x1428` mode/trigger branches (`4444` exits standby loop `+0x29..+0x43` to `+0x44`; `4844` returns to `+0x44` on mode change; `4d2b`/`4d2f` dispatch teardown `+0x12b`/`+0x12f`) |
+| `0xBxxx` | `LDI imm12` | `inferred-strong` | Load 12-bit immediate (`w & 0xfff`) into accumulator `A` (297 words, 29% of all 3 banks) |
+| `0xc200` / `0xc400` | `WAIT_SYNC` | `inferred-hypothesis` | Stall until H/V sync or sequencer trigger event |
 
 ### Verified Pentax V1–V4 Waveform Subroutines (Bank B0)
 - **`+0x136` / `+0x14b` (Fast Paired V-Flush):** `V1/V2 = 5..44` (or `5..46`), `V3/V4 = 83..122` (or `87..128`), `r0x5c = 0x80c`, period `r0x4c = 156` (or `164`). Safe 2.3×-faster vertical line flush/skip.
