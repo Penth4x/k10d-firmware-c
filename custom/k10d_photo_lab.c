@@ -2873,20 +2873,42 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
             if (stage && stage_max >= 0x180000U) {
                 sc_buf = (star_ch_t *)(void *)(stage + 0x100000U); /* disjoint from cb_sm/cr_sm at +0..0x9A000 */
                 const uint32_t cw = (uint32_t)w >> 1;
-                for (uint32_t yy = 0U; yy < (uint32_t)h && !sc_overflow; yy++) {
+                for (uint32_t yy = 2U; yy + 2U < (uint32_t)h && !sc_overflow; yy++) {
                     if ((yy & 255U) == 255U && k10d_rtos_dispatch_legal()) check_kernel_call_success_10459fea(1U);
                     const uint8_t *yr = py + (size_t)yy * w;
                     uint32_t crow = yy * cw;
-                    for (uint32_t cx = 0U; cx < cw; cx++) {
+                    for (uint32_t cx = 1U; cx + 1U < cw; cx++) {
                         uint8_t y0 = yr[cx << 1];
                         uint8_t y1 = yr[(cx << 1) + 1U];
                         uint8_t ym = (y0 > y1) ? y0 : y1;
                         if (ym >= 24U) {
                             if (sc_n < sc_cap) {
-                                uint32_t off = crow + cx;
-                                sc_buf[sc_n].off = off;
-                                sc_buf[sc_n].cb  = pcb[off];
-                                sc_buf[sc_n].cr  = pcr[off];
+                                /* Luma-weighted 3x3 star-core chroma average (+-2 px in X & Y):
+                                 * averages across opposite red/cyan lateral-CA edges of the star
+                                 * (ignoring dark sky Y<16) so CA tails cancel out while preserving
+                                 * the star's pure net Planck blackbody temperature color! */
+                                int32_t wsum = 0, cbsum = 0, crsum = 0;
+                                for (int dy = -2; dy <= 2; dy += 2) {
+                                    const uint8_t *yn = py + (size_t)((int)yy + dy) * w;
+                                    uint32_t crn = (uint32_t)((int)yy + dy) * cw;
+                                    for (int dx = -1; dx <= 1; dx++) {
+                                        uint32_t ncx = (uint32_t)((int)cx + dx);
+                                        uint8_t ny0 = yn[ncx << 1];
+                                        uint8_t ny1 = yn[(ncx << 1) + 1U];
+                                        int32_t nw = (int32_t)((ny0 > ny1) ? ny0 : ny1);
+                                        if (nw >= 16) {
+                                            uint32_t noff = crn + ncx;
+                                            wsum  += nw;
+                                            cbsum += nw * ((int32_t)pcb[noff] - 128);
+                                            crsum += nw * ((int32_t)pcr[noff] - 128);
+                                        }
+                                    }
+                                }
+                                int32_t avg_cb = (wsum > 0) ? (128 + cbsum / wsum) : (int32_t)pcb[crow + cx];
+                                int32_t avg_cr = (wsum > 0) ? (128 + crsum / wsum) : (int32_t)pcr[crow + cx];
+                                sc_buf[sc_n].off = crow + cx;
+                                sc_buf[sc_n].cb  = (uint8_t)clamp_i32(avg_cb, 0, 255);
+                                sc_buf[sc_n].cr  = (uint8_t)clamp_i32(avg_cr, 0, 255);
                                 sc_buf[sc_n].yv  = ym;
                                 sc_n++;
                             } else {
@@ -2908,9 +2930,9 @@ int k10d_lab_run_dct_post(uint8_t dct_mode, uint16_t iso) {
                 if (sc_buf && !sc_overflow && sc_n > 0U) {
                     for (uint32_t i = 0U; i < sc_n; i++) {
                         uint32_t off = sc_buf[i].off;
-                        /* Smooth ramp from 1.0x at Y=24 -> 1.75x at Y>=54 for vivid star temperatures */
+                        /* Smooth ramp from 1.0x at Y=24 -> 1.45x at Y>=54 for clean star temperatures */
                         int32_t ym = (int32_t)sc_buf[i].yv;
-                        int32_t boost_q8 = (ym >= 54) ? 448 : (256 + ((ym - 24) * 192) / 30);
+                        int32_t boost_q8 = (ym >= 54) ? 371 : (256 + ((ym - 24) * 115) / 30);
                         int32_t dcb = ((int32_t)sc_buf[i].cb - 128) * boost_q8 >> 8;
                         int32_t dcr = ((int32_t)sc_buf[i].cr - 128) * boost_q8 >> 8;
                         pcb[off] = (uint8_t)clamp_i32(128 + dcb, 16, 240);
