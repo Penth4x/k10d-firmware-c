@@ -18,6 +18,7 @@ recipes.base_count = #recipes
 recipes.loaded_k10_path = nil
 recipes.del_confirm_idx = nil
 recipes.status_msg = nil
+recipes._sd_scanned = false
 
 function recipes.rtc_ymd()
   local rt = cam.rtc_table and cam.rtc_table() or nil
@@ -43,6 +44,7 @@ function recipes.ensure_k10(path)
 end
 
 function recipes.scan_k10()
+  recipes._sd_scanned = true
   local keep_name = recipes[recipe_idx] and recipes[recipe_idx].name or nil
   local keep_path = recipes[recipe_idx] and recipes[recipe_idx].k10_path or nil
   for i = #recipes, recipes.base_count + 1, -1 do recipes[i] = nil end
@@ -108,13 +110,32 @@ function apply_recipe_hw()
 end
 
 local function load_recipe_state()
-  recipes.scan_k10()
   local txt = cam.read_sd_file('C:\\RECIPE.TXT')
   if txt then
+    local saved_path = string.match(txt, 'path=([^%s\r\n]+)')
+    local matched = false
     for i, r in ipairs(recipes) do
-      if string.find(txt, r.name, 1, true) or (r.k10_path and string.find(txt, r.k10_path, 1, true)) then
-        recipe_idx = i; break
+      if (saved_path and r.k10_path == saved_path)
+         or string.find(txt, r.name, 1, true)
+         or (r.k10_path and string.find(txt, r.k10_path, 1, true)) then
+        recipe_idx = i; matched = true; break
       end
+    end
+    -- Lazy boot: if the active recipe is an SD .K10 file, register ONLY that one file at boot
+    -- and defer scanning C:\RECIPES\ / C:\PENTH4X\RECIPES\ / C:\ until Film Picker or Film Lab opens.
+    if (not matched) and saved_path and not string.match(saved_path, '^ROM:') then
+      local fn = string.match(saved_path, '([^\\/]+)$') or saved_path
+      local stem = string.gsub(fn, '%.[Kk]10$', '')
+      local neutral = {0x100,0x000,0x000, 0x000,0x100,0x000, 0x000,0x000,0x100}
+      recipes[#recipes + 1] = {
+        name = stem, tag = 'K10', k10_path = saved_path,
+        con = 'K10F', sat = 'v3', desq = '1.00x',
+        c1 = 0xA855F7, c2 = 0x38BDF8, c3 = 0xF59E0B,
+        desc = 'SD K10F v3 Film Recipe',
+        desc2 = fn,
+        ccm = neutral, chr = neutral,
+      }
+      recipe_idx = #recipes
     end
     local asp = tonumber(string.match(txt, 'aspect=(%d+)'))
     if asp and asp >= 1 and asp <= 6 and tabs[1].items[15] then
@@ -269,6 +290,7 @@ function recipes.picker_cur()
 end
 
 function recipes.open_picker(ret_scr, start_idx)
+  if not recipes._sd_scanned then recipes.scan_k10() end
   local pk = recipes.picker
   pk.ret_scr = ret_scr or 'info'
   pk.for_rdev = (ret_scr == 'raw_dev')

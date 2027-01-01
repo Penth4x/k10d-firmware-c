@@ -1800,7 +1800,7 @@ function rdev.save_k10()
     rdev.msg = 'Save .K10 ERR: ' .. tostring(nb)
     return false
   end
-  recipes.scan_k10()
+  if not recipes._sd_scanned then recipes.scan_k10() end
   for i = recipes.base_count + 1, #recipes do
     if recipes[i].k10_path and string.upper(recipes[i].k10_path) == string.upper(path) then
       rdev.rec_i = i

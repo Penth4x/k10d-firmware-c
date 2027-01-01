@@ -2062,7 +2062,7 @@ function on_input(ev)
       if act == 'mem_stats' then mem_gc_msg = '' end
       if act == 'diag' then hw_tools.backup_msg = '' end
       if act == 'm42' then m42_cfg.row = m42_idx; m42_cfg.ret_scr = 'menu' end
-      if act == 'lut' then recipes.scan_k10(); recipes.open_picker('menu', recipe_idx); on_draw(); return end
+      if act == 'lut' then recipes.open_picker('menu', recipe_idx); on_draw(); return end
       screen = act; on_draw(); return
     elseif act == 'sd' then
       scan_sd_scripts(); sd_msg = ''; screen = 'sd'; on_draw(); return
