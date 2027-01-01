@@ -1,0 +1,81 @@
+# Pentax K10D NuCORE NDX-2240 AFE & Timing Generator Reference
+
+Hardware notes, verified real-silicon characterization (Body #1 `38BA18BB`), safety hazards, and open experimental directions for the Pentax K10D's dual **NuCORE NDX-2240** CleanCapture AFE + Timing Generator (direct successor to the NDX-1260).
+
+> **Sources in this repo:** `cpu/src/common/apex_mode_ctrl.c`, `cpu/src/common/capture_sequence_ctrl.c`, `cpu/src/imaging/ae_ev_offset_ctrl.c`, `custom/k10d_shooting.c`, `custom/k10d_lua_ui.c`.
+
+---
+
+## 1. Signal Chain & Dual-Field / Dual-Channel Architecture
+
+The Sony **ICX493AQA** (10.2 MP interline CCD) reads out in **2 sequential fields × 2 parallel ADC channels** (4 PRIME CCD DMA planes, 1952 × 1312 × 12-bit packed = `0x3A9E00` B per plane):
+
+| Field | Sensor Rows | Chip 0 (`ch0`) | Chip 1 (`ch1`) | PRIME DMA Offsets (`g_ccd_buf_raw`) |
+| --- | --- | --- | --- | --- |
+| Field 0 | Even (`0, 2, 4, ...`) | **R** | **Gr** | `+0x000000` (R), `+0x3A9E00` (Gr) |
+| Field 1 | Odd (`1, 3, 5, ...`) | **Gb** | **B** | `+0xAFDA00` (Gb), `+0x753C00` (B) |
+
+Because stock `capture_sequence_ctrl.c` rewrites the NuCORE SPI gain register `0x85d` **between Field 0 and Field 1**, each of the 4 Bayer channels (`R`, `Gr`, `Gb`, `B`) can be given an independent analog PGA gain in a single capture without pixel-rate SPI toggling.
+
+---
+
+## 2. Verified NuCORE NDX-2240 SPI Register Map (SPI Ch2)
+
+Written via `apex_send_two_byte_pairs_over_ch2(afe, reg, ch0_val, ch1_val)` (AFE space `0x000..0x8ff`) and `apex_send_two_word_pair_over_ch2(afe, reg, val, 1)` (TG space `0x1000..0x1429`).
+
+| Register | Subsystem | Meaning & Verified Behavior |
+| --- | --- | --- |
+| `0x0044` | AFE Coarse Pre-Gain | 3-tier analog pre-gain (`+0 / +6 / +12 dB`, stock tiers `0 / 1 / 2` mapped from min channel gain `<0x6001`, `<0xc001`, else `2`). **Unbuffered / immediate-switch:** per-chip switching works cleanly, but per-field switching requires waiting for Field 0 DMA to finish before writing. |
+| `0x0045` | AFE CDS Phase | 4-bit CDS sample-and-hold phase delay (`0..15`). Shifts where the AFE samples the CCD reset/video waveform. |
+| `0x0049`, `0x80`/`0x81` | On-Chip Diag | Internal measurement / calibration trigger (`apex_mode_ctrl.c:1174`); returns 32-bit measurement values mapped through a ROM LUT. |
+| `0x0800` | AFE Control | Soft reset / clock control (`0x8000`, `0x7f`, `0x00`). |
+| `0x0801` | **HAZARD** | Stock init writes `2` (`apex_mode_ctrl.c:2259`). **DO NOT WRITE `1` or `3`** — wedges Chip 1 (`Gr`/`Gb`) to dead zero until full battery/AC power-cycle! |
+| `0x0802` | AFE Mode | Written `9`, `0xb`, or `0` during readout setup. |
+| `0x0808..0x080b` | AFE Status/Clamp | Cleared (`0xffff`) before readout; read back via `apex_read_four_values_via_helper_10410730`. |
+| `0x0840` | AFE Config | Mode/enable mask (`0x6100` / `0x3100` / `0x8100`, bit `0x10` flag). |
+| `0x084b` | OB Clamp Loop | Stock writes `0x100` before each field. |
+| `0x085d` | **Fine Analog PGA** | 12-bit fine analog PGA gain (`0..1535`, `0..+48.13 dB`, VSYNC-buffered!). Rewritten cleanly between Field 0 and Field 1 with **zero crosstalk** between `R/Gr` and `Gb/B`. |
+| `0x0861..0x0864`, `0x0868..0x086b` | **Analog OB Offset DACs** | Coarse (`>> 5`) and fine (`(val & 0x1f) << 2`) optical-black clamp offset DACs (`apex_mode_ctrl.c:518-531`). Stock clamps OB near `~0.4 ADU`. |
+| `0x1000..0x11ff` | TG Microcode Bank A | 360-word ROM table (`0x1059b76c`) uploaded at init. |
+| `0x1200..0x13ff` | TG Microcode Bank B | 396-word (`0x1059b2b8`) or 286-word (`0x1059ba42`) ROM table selected by `field_0xc2`. |
+| `0x1400` | TG Enable | `0` = stop / load, `1` = run. |
+| `0x1402..0x1409` | TG Timing Counters | Programmable H/V readout and timing parameters (`apex_store_six_values_and_notify` / `apex_store_and_notify_seven_values`). |
+| `0x140d`, `0x140e` | TG Pulse Pattern | Written `0x4924` / `0x0924` (repeating 3-bit pattern) or `0`. |
+| `0x1428` | TG Sequence Mode | Stock writes `0`, `2`, `3`, `4`, `0xb`. |
+
+---
+
+## 3. Real-Silicon Limits Verified on Body #1 (`38BA18BB`)
+
+Tested via the built-in opt-in Lua lab hooks (`cam.afe_gains`, `cam.afe_dig_gains`, `cam.afe_spi_read/write/patch/log`, `cam.ccd_pack`, `cam.afe_info` — all disabled by default with zero stock impact):
+
+- **Analog PGA ceiling:** Verified linear analog scaling all the way to **`ISO 102,400`** (`+60.13 dB` = `1024×`, `tier=2` + `0x85d=1535`).
+- **Single-shot Dual-ISO HDR (`0x85d` split):** Verified up to **`+8.0 EV` (`249.3×`)** split between channels/fields with zero `R/Gr/B` crosstalk.
+- **12-bit headroom & K10D ISO-invariance:** Practical Dual-ISO sweet spot is **`+3..+5 EV`**; above `+6 EV`, 12-bit headroom collapses (`99.4% -> 97.8% -> 88.8% -> 66.5%`). Because the K10D's CCD + NuCORE chain is already fairly ISO-invariant compared to Canon 5D2/5D3, single-shot Dual-ISO gains are modest rather than dramatic.
+- **Bit depth (`0x4000c240..c540`):** PRIME CCD-IF packing controls remain exposed via `cam.ccd_pack(...)` for further probing (avoid `0x801`!).
+
+---
+
+## 4. Five Experimental ADC / AFE / TG Ideas to Explore Next
+
+### 1. True Astro Bias Pedestal (`0x861..0x864`, `0x868..0x86b`, `0x84b`)
+- **Problem:** Stock K10D clamps optical black down to `~0.4 ADU`, hard-clipping the negative half of the dark read-noise Gaussian to `0` and biasing faint deep-sky star stacks upward.
+- **Idea:** Lift the analog black-level offset DACs to `+64` or `+128 ADU` pre-ADC so dark frames capture the full symmetric `±5σ` read-noise distribution, matching dedicated cooled astrophotography CCDs.
+- **Effort:** ~5 minutes to prototype via `cam.afe_spi_patch(...)` (high value for PentH4X Astro).
+
+### 2. Analog Charge-Domain CCD Binning & Fast TG Readout (`0x1428`, `0x1402..0x1409`, `0x1000..0x13ff`)
+- **Physics:** The NuCORE NDX-2240 is both the AFE and the CCD Timing Generator. Stock only invokes a small subset of `0x1428` modes (`0, 2, 3, 4, 0xb`).
+- **Idea:** Discover or write a TG V-skip / 2× or 4× vertical charge-binning microcode sequence (summing multiple rows into the CCD horizontal shift register *before* the sense node).
+- **Payoff:** True noiseless analog binning (`2×–4×` signal for one read-noise hit) **and** `2×–4×` faster CCD readout — directly boosting **Electronic-Shutter Live View** from `~2.5 fps` to `~8–15 fps` as well as enabling high-fps low-res bursts.
+
+### 3. Global Electronic Shutter Past `1/4000 s` & High-Speed Flash Sync (CCD VOD via TG)
+- **Status:** Partially unlocked! We already proved reversible Mirror-Up + Curtain-1-Open + NuCORE electronic-shutter readout on Body #1 (`6e1006c4c`, full on-camera Electronic-Shutter Live View + 1:1 Focus Peaking + live `cmd 0xc7` thermistor safety).
+- **Next step:** Drive short sub-millisecond VOD electronic shutter drain timing directly through the NuCORE TG while holding the mechanical shutter open -> `1/16,000 s+` true global shutter, silent zero-actuation bursts, and unrestricted high-speed flash sync (like the Nikon D70/D40 Sony interline CCD trick).
+
+### 4. Per-Channel Pre-ADC White Balance (IR / H-alpha / Tungsten)
+- **Idea:** Use independent `R / Gr / Gb / B` analog PGA gains (`0x85d`) to boost starved Bayer channels **before** the 12-bit ADC (e.g., `+3 EV` on `B` under tungsten, or rebalanced `R`/`B` behind an IR-pass or H-alpha filter).
+- **Payoff:** All 4 channels utilize the full 12-bit ADC dynamic range instead of digitally multiplying a 7–8-bit channel in post.
+
+### 5. Diagnostic & Mad-Scientist Registers (`0x45`, `0x49`, `0x80`/`0x81`)
+- **CDS Sample-Phase Delay (`0x45`, 4-bit `0..15`):** Sweep per-body CDS sample timing to find the exact minimum read-noise sweet spot — or intentionally detune it for real analog-circuit ringing/glitch aesthetics.
+- **On-Chip Measurement Bus (`0x49` + `0x80`/`0x81`, `apex_mode_ctrl.c:1174`):** Read out and decode the dual 32-bit internal measurements from both NuCORE chips (likely die temperature, internal reference, or clock/gain calibration).
