@@ -44,11 +44,11 @@ extern int      k10d_lab_rc_resize_dual(uint32_t in0, uint32_t out0, uint32_t in
 #define K10D_PRIME_OFF_CB        0x1a00000U
 #define K10D_PRIME_OFF_CR        0x1f00000U
 /* Slice #77h+: 24 MB shared JPEG/Playback region (0x2400000..0x3C00000):
- *   - Capture encode writes raw JPEG at +0x2401000 (4 KB EXIF prepend headroom -> 15.5 MB max!)
- *   - EXIF APP1 is prepended in-place right before raw_jpg+2 (zero 15 MB copy!)
+ *   - Capture encode writes raw JPEG at +0x2410000 (64 KB EXIF+IFD1 prepend headroom -> 15.5 MB max!)
+ *   - EXIF APP1 (including embedded 320x208 IFD1 thumbnail) is prepended in-place right before raw_jpg+2!
  *   - Playback loads up to 15.94 MB JPEGs at +0x2C00000..0x3BF0000 (+ 64 KB hdr scratch)
  *   - Contact-sheet / thumb-save scratch uses +0x2C00000 (1920x1440 encode < 2 MB -> zero overlap!) */
-#define K10D_PRIME_OFF_JPG_RAW   0x2401000U
+#define K10D_PRIME_OFF_JPG_RAW   0x2410000U
 #define K10D_PRIME_OFF_JPG_FINAL 0x2c00000U
 #define K10D_PRIME_OFF_PLAY_JPG  0x2c00000U
 #define K10D_PRIME_OFF_PLAY_ORIG 0x3c00000U
@@ -1160,9 +1160,10 @@ static uint32_t build_exif_app1(uint8_t *app1, uint32_t app1_cap,
         wr_be32(e, 0U);
         memcpy(tiff + thumb_off, thumb_jpg, thumb_len);
         tiff_total = thumb_off + thumb_len;
-    } else if (pad_align > 1U) {
+    }
+    if (pad_align > 1U) {
         while (((10U + tiff_total) & (pad_align - 1U)) != 0U && tiff_total < w.data_cap) {
-            tiff_total++;
+            tiff[tiff_total++] = 0U;
         }
     }
     uint32_t app1_len = 2U + 6U + tiff_total;
@@ -4098,9 +4099,73 @@ int k10d_prime_stage_package_exif(uint32_t raw_len, const k10d_capture_params_t 
         if (err_out) *err_out = "Pool 1 media buffer alloc failed";
         return 0;
     }
+    uint8_t *raw_jpg = (uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW;
     const uint8_t *start = NULL;
-    uint32_t final_sz = package_jpeg_with_exif_ex((uint8_t *)(uintptr_t)K10D_CAP_JPG_RAW,
-                                                  raw_len, p, NULL, &start);
+    uint32_t final_sz = 0U;
+
+    /* Embed a crisp 320x208 (~8-14 KB) EXIF IFD1 JPEG thumbnail inside APP1 when K10D_CAP_Y/CB/CR
+     * is live in SDRAM (~4 ms HW encode!) so gallery cold load drops from ~660 ms -> ~30 ms! */
+    if (g_cap_ycbcr_valid && raw_len >= 4U && raw_jpg[0] == 0xffU && raw_jpg[1] == 0xd8U) {
+        uint32_t sw = (g_b2y_active_w >= 320U && g_b2y_active_w <= 3872U) ? g_b2y_active_w : 3872U;
+        uint32_t sh = (g_b2y_active_h >= 208U && g_b2y_active_h <= 2592U) ? g_b2y_active_h : 2592U;
+        const uint16_t tw = 320U, th = 208U;
+        const uint8_t *sy  = (const uint8_t *)(uintptr_t)K10D_CAP_Y_BUF;
+        const uint8_t *scb = (const uint8_t *)(uintptr_t)K10D_CAP_CB_BUF;
+        const uint8_t *scr = (const uint8_t *)(uintptr_t)K10D_CAP_CR_BUF;
+        uint8_t *dy  = (uint8_t *)(uintptr_t)K10D_DEINT_SCR_BUF;
+        uint8_t *dcb = dy + (size_t)tw * th;
+        uint8_t *dcr = dcb + (size_t)(tw >> 1) * (th >> 1);
+        uint32_t step_x = (sw << 16) / tw;
+        uint32_t step_y = (sh << 16) / th;
+        uint16_t sx_y[320];
+        uint32_t acc = 0U;
+        for (uint16_t x = 0; x < tw; x++, acc += step_x) sx_y[x] = (uint16_t)(acc >> 16);
+        acc = 0U;
+        for (uint16_t y = 0; y < th; y++, acc += step_y) {
+            const uint8_t *sr = sy + (size_t)(acc >> 16) * sw;
+            uint8_t *dr = dy + (size_t)y * tw;
+            for (uint16_t x = 0; x < tw; x++) dr[x] = sr[sx_y[x]];
+        }
+        uint32_t cw = sw >> 1;
+        uint32_t step_cx = (cw << 16) / (tw >> 1);
+        uint32_t step_cy = (sh << 16) / (th >> 1);
+        uint16_t sx_c[160];
+        acc = 0U;
+        for (uint16_t x = 0; x < (tw >> 1); x++, acc += step_cx) sx_c[x] = (uint16_t)(acc >> 16);
+        acc = 0U;
+        for (uint16_t y = 0; y < (th >> 1); y++, acc += step_cy) {
+            size_t roff = (size_t)(acc >> 16) * cw;
+            const uint8_t *scbr = scb + roff;
+            const uint8_t *scrr = scr + roff;
+            uint8_t *dcbr = dcb + (size_t)y * (tw >> 1);
+            uint8_t *dcrr = dcr + (size_t)y * (tw >> 1);
+            for (uint16_t x = 0; x < (tw >> 1); x++) {
+                uint16_t sx = sx_c[x];
+                dcbr[x] = scbr[sx];
+                dcrr[x] = scrr[sx];
+            }
+        }
+        uint32_t th_len = 0U;
+        uint8_t *th_jpg  = (uint8_t *)(uintptr_t)K10D_PLAY_ORIG_BUF;
+        uint8_t *app1_buf = (uint8_t *)(uintptr_t)(K10D_PLAY_ORIG_BUF + 65536U);
+        if (k10d_prime_hw_jpeg_encode_420_buf((uint32_t)(uintptr_t)dy, (uint32_t)(uintptr_t)dcb,
+                                              (uint32_t)(uintptr_t)dcr, tw, th, 2U,
+                                              (uint32_t)(uintptr_t)th_jpg, 48000U, &th_len) &&
+            th_len >= 512U && th_len <= 48000U) {
+            uint32_t app1_total = build_exif_app1(app1_buf, 64000U, p, th_jpg, th_len, 16U);
+            if (app1_total > 0U && app1_total <= 65000U) {
+                uint8_t *st_p = raw_jpg - app1_total;
+                st_p[0] = 0xffU; st_p[1] = 0xd8U;
+                memcpy(st_p + 2U, app1_buf, app1_total);
+                start = st_p;
+                final_sz = raw_len + app1_total;
+            }
+        }
+    }
+
+    if (final_sz == 0U || !start) {
+        final_sz = package_jpeg_with_exif_ex(raw_jpg, raw_len, p, NULL, &start);
+    }
     if (final_sz == 0U || !start) {
         if (err_out) *err_out = "EXIF JPEG packaging failed";
         return 0;

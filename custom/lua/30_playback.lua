@@ -35,6 +35,7 @@ local pz = {
   ss_paused = false, ss_tick = 0, ss_idx = 1, ss_ok = false,
   del_marks = {}, last_erase_path = nil, last_erase_ms = 0, last_erase_prev = nil,
   del_dlg = { ret = 'thumb_grid', sel = 1, confirm = false, confirm_yes = false, msg = '', prog = '' },
+  all_shots = nil, sd_dirty = true, loaded_dir = '',
 }
 
 function pz.del_count()
@@ -48,17 +49,11 @@ end
 function pz.tap_erase()
   local e = shot_lines[shot_sel]
   if not e then return end
-  local now = cam.uptime_ms and cam.uptime_ms() or 0
   if e.protected then
-    pz.last_erase_path = nil
     photo_dev_msg = e.name .. ' is PROTECTED (unlock via Fn Palette)'
     return
   end
-  local prev = pz.del_marks[e.path] and true or false
-  pz.last_erase_path = e.path
-  pz.last_erase_prev = prev
-  pz.last_erase_ms = now
-  if prev then
+  if pz.del_marks[e.path] then
     pz.del_marks[e.path] = nil
     photo_dev_msg = string.format('Unmarked %s (%d tagged)', e.name, pz.del_count())
   else
@@ -68,14 +63,6 @@ function pz.tap_erase()
 end
 
 function pz.hold_erase(ret_scr)
-  local e = shot_lines[shot_sel]
-  local now = cam.uptime_ms and cam.uptime_ms() or 0
-  -- Revert the press-edge toggle if the user held Delete to open the bulk dialog
-  if e and pz.last_erase_path == e.path and (now - (pz.last_erase_ms or 0)) < 1800 then
-    if pz.last_erase_prev then pz.del_marks[e.path] = true
-    else pz.del_marks[e.path] = nil end
-    pz.last_erase_path = nil
-  end
   local d = pz.del_dlg
   d.ret = ret_scr or 'thumb_grid'
   d.sel = (pz.del_count() > 0) and 2 or 1
@@ -159,8 +146,34 @@ local function format_exif_summary(ex, fsz)
   return table.concat(parts, '  ')
 end
 
-local function load_dcim_dirs()
-  pz.dirs = cam.list_dcim_dirs() or {}
+local function load_dcim_dirs(force)
+  -- Derive folder counts straight from cached pz.all_shots in <2 ms (0 ms SD I/O!)
+  if (not force) and pz.all_shots and (not pz.sd_dirty) then
+    local by_dir = {}
+    local list = {}
+    for _, e in ipairs(pz.all_shots) do
+      local dir = string.match(e.path, '^(.*)\\[^\\]+$') or 'C:\\'
+      local is_root = (dir == 'C:' or dir == 'C:\\')
+      local key = is_root and 'C:\\' or string.upper(dir)
+      local rec = by_dir[key]
+      if not rec then
+        local nm = is_root and 'ROOT (C:\\)' or (string.match(dir, '([^\\]+)$') or dir)
+        local num = is_root and 'C:' or (string.match(nm, '^(%d%d%d)') or nm)
+        rec = { name = nm, num = num, path = is_root and 'C:\\' or dir, count = 0 }
+        by_dir[key] = rec
+        list[#list + 1] = rec
+      end
+      rec.count = rec.count + 1
+    end
+    table.sort(list, function(a, b)
+      if a.path == 'C:\\' then return false end
+      if b.path == 'C:\\' then return true end
+      return a.name < b.name
+    end)
+    pz.dirs = list
+  else
+    pz.dirs = cam.list_dcim_dirs() or {}
+  end
   if #pz.dirs == 0 then
     pz.dir_sel = 1
   elseif pz.dir_sel > #pz.dirs then
@@ -170,30 +183,54 @@ local function load_dcim_dirs()
   end
 end
 
-local function load_shot_log()
-  shot_lines = {}
-  local dcim
-  if pz.dir_path then
-    dcim = cam.list_dcim(pz.dir_path)
-  else
-    dcim = cam.list_dcim()
-  end
-  if dcim and #dcim > 0 then
-    for _, f in ipairs(dcim) do
-      shot_lines[#shot_lines + 1] = {
-        path = f.path, name = f.name, size = f.size or 0,
-        kind = f.kind or 'jpg', protected = f.protected and true or false,
-      }
+local function load_shot_log(force)
+  -- Reuse cached directory listing across playback/gallery/folder switches (0 ms SD I/O!)
+  -- Only re-scan SD on boot, capture/save, format, USB MSC->CDC return, or explicit force.
+  if force or pz.sd_dirty or (not pz.all_shots) then
+    local dcim = cam.list_dcim()
+    local all = {}
+    if dcim and #dcim > 0 then
+      for i = 1, #dcim do
+        local f = dcim[i]
+        all[i] = {
+          path = f.path, name = f.name, uname = string.upper(f.name or ''),
+          size = f.size or 0, kind = f.kind or 'jpg',
+          protected = f.protected and true or false,
+        }
+      end
     end
+    if #all > 1 then
+      table.sort(all, function(a, b) return a.uname < b.uname end)
+    end
+    pz.all_shots = all
+    pz.sd_dirty = false
+    pz.loaded_dir = '__dirty__'
   end
-  if #shot_lines > 1 then
-    table.sort(shot_lines, function(a, b) return string.upper(a.name) < string.upper(b.name) end)
+
+  local want_dir = pz.dir_path or ''
+  if want_dir ~= pz.loaded_dir then
+    if want_dir == '' then
+      shot_lines = pz.all_shots
+    else
+      local pfx = (string.sub(want_dir, -1) == '\\') and string.upper(want_dir) or (string.upper(want_dir) .. '\\')
+      local plen = #pfx
+      local filt = {}
+      for _, e in ipairs(pz.all_shots) do
+        local pu = string.upper(e.path)
+        if string.sub(pu, 1, plen) == pfx and not string.find(pu, '\\', plen + 1, true) then
+          filt[#filt + 1] = e
+        end
+      end
+      shot_lines = filt
+    end
+    pz.loaded_dir = want_dir
+    pz.thumb_page = -1
   end
+
   if #shot_lines > shot_count then shot_count = #shot_lines end
   if #shot_lines == 0 then shot_sel = 1
   elseif shot_sel > #shot_lines then shot_sel = #shot_lines
   elseif shot_sel < 1 then shot_sel = #shot_lines end
-  pz.thumb_page = -1
   built_screen = nil
 end
 
@@ -840,12 +877,20 @@ function pz.exec_bulk_delete(mode)
       fail_n = fail_n + 1
     end
   end
-  -- Compact shot_lines in-memory (no 650ms full SD directory rescan!)
+  -- Compact both shot_lines and pz.all_shots in-memory (no SD directory rescan!)
   local kept = {}
   for _, e in ipairs(shot_lines) do
     if not deleted[e.path] then kept[#kept + 1] = e end
   end
   shot_lines = kept
+  if pz.all_shots then
+    local kept_all = {}
+    for _, e in ipairs(pz.all_shots) do
+      if not deleted[e.path] then kept_all[#kept_all + 1] = e end
+    end
+    pz.all_shots = kept_all
+    if (pz.dir_path or '') == '' then shot_lines = pz.all_shots end
+  end
   if #shot_lines == 0 then shot_sel = 1
   elseif shot_sel > #shot_lines then shot_sel = #shot_lines end
   pz.thumb_page = -1
@@ -866,31 +911,30 @@ function pz.exec_bulk_delete(mode)
   return true
 end
 
--- ---- DCIM Directory / Folder View (Rear E-Dial Zoom Out from Gallery: 100 / 101 / 102) ----
+-- ---- DCIM Directory / Folder View (Rear E-Dial Zoom Out from Gallery: fixed-slot cached!) ----
 local function draw_dcim_dirs()
   local total = #pz.dirs
-  chrome.begin(nil, 'dcim_dirs:' .. tostring(math.min(6, total)))
+  built_screen = nil
+  chrome.begin(nil, 'dcim_dirs')
   chrome.header('DCIM FOLDERS (ZOOM OUT)', string.format('%d folder%s', total, (total == 1) and '' or 's'), T.play, T.value)
   chrome.body(T.play)
-  if total == 0 then
-    ui.label('No DCIM folders on SD card yet (press Shutter to shoot).', 34, 120, T.value, 16)
-  else
-    local cols = 3
-    for i = 1, math.min(6, total) do
-      local d = pz.dirs[i]
-      local col = (i - 1) % cols
-      local row = (i - 1) // cols
-      local x = 26 + col * 198
-      local y = 86 + row * 162
-      local sel = (i == pz.dir_sel)
-      ui.box(x, y, 186, 146, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
-      -- Folder tab silhouette + bold DCF number (100 / 101 / 102)
-      ui.box(x + 14, y + 12, 72, 16, sel and T.white or T.play, sel and T.white or T.play, 3, 0)
-      ui.box(x + 14, y + 24, 158, 60, T.bg, sel and T.white or T.border, 5, 1)
-      ui.label(d.num or d.name, x + 28, y + 42, sel and T.value or T.white, 20)
-      ui.label(d.name, x + 16, y + 94, sel and T.sel_fg or T.text, 14)
-      ui.label(string.format('%d file%s', d.count or 0, (d.count == 1) and '' or 's'), x + 16, y + 116, sel and T.white or T.info, 14)
-    end
+  ui.label((total == 0) and 'No DCIM folders on SD card yet (press Shutter to shoot).' or '', 34, 120, T.value, 16)
+  local cols = 3
+  for i = 1, 6 do
+    local d = pz.dirs[i]
+    local has = (d ~= nil)
+    local col = (i - 1) % cols
+    local row = (i - 1) // cols
+    local x = 26 + col * 198
+    local y = 86 + row * 162
+    local sel = has and (i == pz.dir_sel) or false
+    ui.box(x, y, has and 186 or 0, has and 146 or 0, sel and T.sel_bg or T.card, sel and T.sel_bd or T.border_hi, 8, sel and 3 or 1)
+    ui.box(x + 14, y + 12, has and 72 or 0, has and 16 or 0, sel and T.white or T.play, sel and T.white or T.play, 3, 0)
+    ui.box(x + 14, y + 24, has and 158 or 0, has and 60 or 0, T.bg, sel and T.white or T.border, 5, 1)
+    ui.label(has and (d.num or d.name) or '', x + 28, y + 42, sel and T.value or T.white, 20)
+    ui.label(has and d.name or '', x + 16, y + 94, sel and T.sel_fg or T.text, 14)
+    ui.label(has and string.format('%d file%s', d.count or 0, ((d.count or 0) == 1) and '' or 's') or '',
+             x + 16, y + 116, sel and T.white or T.info, 14)
   end
   chrome.footer('4-Way: Select Folder  |  Rear Dial CW / OK: Open Gallery  |  MENU: Status')
   ui.render()
@@ -1145,7 +1189,7 @@ local function apply_play_filter()
     })
     cam.sd_led(false)
     if wok then
-      load_shot_log()
+      load_shot_log(true)
       local nm = string.match(tostring(jpath), '([^\\]+)$') or tostring(jpath)
       pfilt.msg = string.format('Saved %s Print: %s (%s)!', style_lbl, nm, fmt_bytes(jsz or 0))
       return true
@@ -1160,7 +1204,7 @@ local function apply_play_filter()
   local jok, jpath, jsz, jerr = cam.save_layer_a_jpeg({ desc = desc })
   apply_recipe_hw()
   if jok then
-    load_shot_log()
+    load_shot_log(true)
     pfilt.msg = string.format('Saved %s (%s) [%s]', jpath, fmt_bytes(jsz), f.name)
     return true
   else
@@ -1972,7 +2016,7 @@ local function run_raw_develop()
     pz.dir_path = nil
     pz.dir_name = nil
   end
-  load_shot_log()
+  load_shot_log(true)
   if jpath and jpath ~= '' then
     local jp_up = string.upper(tostring(jpath))
     for i, e in ipairs(shot_lines) do
@@ -2069,7 +2113,7 @@ function rdev.save_ram_dng()
     rdev.msg = 'Archive .DNG ERR: ' .. tostring(err)
     return false
   end
-  load_shot_log()
+  load_shot_log(true)
   local nm = string.match(tostring(rp), '([^\\]+)$') or tostring(rp)
   rdev.msg = string.format('Archived 12-bit RAW: %s (%s)!', nm, fmt_bytes(rsz or 0))
   return true
@@ -2215,7 +2259,7 @@ function rdev.batch.run()
   end
   apply_recipe_hw()
   bd.running = false
-  load_shot_log()
+  load_shot_log(true)
   bd.msg = string.format('Batch done: %d/%d JPEGs saved [%s]!', ok_cnt, bd.total, use_asp and ap.name or rr.name)
   return ok_cnt > 0
 end

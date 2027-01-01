@@ -585,7 +585,7 @@ function on_input(ev)
       local nxt_m = (cur_m == 'msc') and 'cdc' or 'msc'
       cam.usb_mode(nxt_m)
       pz.thumb_page = -1
-      load_shot_log()
+      load_shot_log(true)
       if nxt_m == 'cdc' and #shot_lines > 0 then
         photo_dev_msg = 'USB OTG closed - SD card returned to camera'
       end
@@ -748,7 +748,7 @@ function on_input(ev)
     if ev.erase_hold and #shot_lines > 0 then
       pz.hold_erase('photo'); on_draw(); return
     end
-    if ev.erase and #shot_lines > 0 then
+    if ev.erase_tap and #shot_lines > 0 then
       pz.tap_erase(); on_draw(); return
     end
     if ev.left  and shot_sel > 1 then open_shot_photo(shot_sel - 1); on_draw(); return end
@@ -838,13 +838,13 @@ function on_input(ev)
       if cam.usb_mode and cam.usb_mode() == 'msc' then
         cam.usb_mode('cdc')
         pz.thumb_page = -1
-        load_shot_log()
+        load_shot_log(true)
         photo_dev_msg = 'USB OTG closed - SD card returned to camera'
         on_draw(); return
       end
     end
     if ev.erase_hold and #shot_lines > 0 then pz.hold_erase('thumb_grid'); on_draw(); return end
-    if ev.erase and #shot_lines > 0 then pz.tap_erase(); on_draw(); return end
+    if ev.erase_tap and #shot_lines > 0 then pz.tap_erase(); on_draw(); return end
     if ev.right and shot_sel < #shot_lines then shot_sel = shot_sel + 1; photo_dev_msg = ''; on_draw(); return end
     if ev.left  and shot_sel > 1 then shot_sel = shot_sel - 1; photo_dev_msg = ''; on_draw(); return end
     if ev.down  and shot_sel + 2 <= #shot_lines then shot_sel = shot_sel + 2; photo_dev_msg = ''; on_draw(); return end
@@ -862,7 +862,7 @@ function on_input(ev)
     if ev.left then screen = 'thumb_grid'; on_draw(); return end
     if ev.fn   and #shot_lines > 0 then pz.pal_sel = 1; screen = 'play_palette'; on_draw(); return end
     if ev.erase_hold and #shot_lines > 0 then pz.hold_erase('shots'); on_draw(); return end
-    if ev.erase and #shot_lines > 0 then pz.tap_erase(); on_draw(); return end
+    if ev.erase_tap and #shot_lines > 0 then pz.tap_erase(); on_draw(); return end
     if ev.down and shot_sel < #shot_lines then shot_sel = shot_sel + 1; on_draw(); return end
     if ev.up   and shot_sel > 1 then shot_sel = shot_sel - 1; on_draw(); return end
     if ev.ok or ev.right then
@@ -1204,7 +1204,7 @@ function on_input(ev)
       end
       local ok = cam.format_sd()
       fmt_msg = ok and 'SD Card formatted!' or 'Format failed!'
-      fmt_confirm = false; load_shot_log(); on_draw(); return
+      fmt_confirm = false; load_shot_log(true); on_draw(); return
     end
     return
   end
@@ -2195,7 +2195,7 @@ if not (cam.input_health and cam.input_health().safe_mode) then
   if has(0x0100) then load_lab_lut() else sync_custom_recipe() end
   if has(0x2E00) then load_recipe_state() end
   if has(0x0400) and cam.dark_cal_load then cam.dark_cal_load() end
-  if has(0x5000) then load_shot_log() end
+  if has(0x5000) then load_shot_log(true) end
   m42_cfg.sync_companion_ev(true)
   if splash_has_bmp then
     splash_step = 4; draw_splash()

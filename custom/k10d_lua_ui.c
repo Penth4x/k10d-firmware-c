@@ -3425,78 +3425,87 @@ static int l_cam_jpeg_exif(lua_State *L) {
 /* Scan C:\DCIM\100PENTX\*.JPG, C:\*.JPG, and legacy C:\*.BMP on the SD card.
  * Slice #77d: Raised cap 64 -> 2048 so cards with >64 shots never hide new captures! */
 #define K10D_DCIM_MAX_FILES 2048
+/* Classify a FAT 8.3 filename's media extension in a single pass (avoids 3x redundant
+ * FAT32 directory table walks for *.JPG, *.DNG, *.PEF!). */
+static const char *classify_dcim_ext(const char *nm, int is_root) {
+    if (!nm || nm[0] == '\0' || nm[0] == '.') return NULL;
+    if (strcmp(nm, "SPLASH.BMP") == 0) return NULL;
+    const char *dot = NULL;
+    for (const char *p = nm; *p; p++) {
+        if (*p == '.') dot = p;
+    }
+    if (!dot || dot[1] == '\0' || dot[2] == '\0' || dot[3] == '\0' || dot[4] != '\0') return NULL;
+    char c1 = (dot[1] >= 'a' && dot[1] <= 'z') ? (char)(dot[1] - 32) : dot[1];
+    char c2 = (dot[2] >= 'a' && dot[2] <= 'z') ? (char)(dot[2] - 32) : dot[2];
+    char c3 = (dot[3] >= 'a' && dot[3] <= 'z') ? (char)(dot[3] - 32) : dot[3];
+    if (c1 == 'J' && c2 == 'P' && c3 == 'G') return "jpg";
+    if (is_root) {
+        if (c1 == 'B' && c2 == 'M' && c3 == 'P') return "bmp";
+        return NULL;
+    }
+    if (c1 == 'D' && c2 == 'N' && c3 == 'G') return "dng";
+    if (c1 == 'P' && c2 == 'E' && c3 == 'F') return "pef";
+    return NULL;
+}
+
 static int scan_dcim_dir_into_lua(lua_State *L, void *sd_fs, const char *dir, const char *pfx,
                                   int is_root, int idx) {
-    static const struct { const char *pat; const char *kind; } dcim_pats[3] = {
-        { "*.JPG", "jpg" }, { "*.DNG", "dng" }, { "*.PEF", "pef" }
-    };
-    static const struct { const char *pat; const char *kind; } root_pats[2] = {
-        { "*.JPG", "jpg" }, { "*.BMP", "bmp" }
-    };
-    int npats = is_root ? 2 : 3;
-    for (int p = 0; p < npats && idx <= K10D_DCIM_MAX_FILES; p++) {
-        char dir_b[48], pat_b[12];
-        snprintf(dir_b, sizeof(dir_b), "%s", dir);
-        snprintf(pat_b, sizeof(pat_b), "%s", is_root ? root_pats[p].pat : dcim_pats[p].pat);
-        const char *kind = is_root ? root_pats[p].kind : dcim_pats[p].kind;
-        k10d_sd_find_ctx_t ctx;
-        memset(&ctx, 0, sizeof(ctx));
-        sd_file_info_new(&ctx.info);
-        if (sdfs_locked_find_first(sd_fs, dir_b, pat_b, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
-            uint32_t seen = 0U;
-            do {
-                if ((++seen & 63U) == 0U && k10d_rtos_dispatch_legal()) {
-                    check_kernel_call_success_10459fea(1U);
-                }
-                char nm[14];
-                memcpy(nm, ctx.info.name, 13);
-                nm[13] = '\0';
-                if (nm[0] == '\0' || nm[0] == '.') continue;
-                if (strcmp(nm, "SPLASH.BMP") == 0) continue;
-                char full[64];
-                snprintf(full, sizeof(full), "%s%s", pfx, nm);
-                lua_newtable(L);
-                lua_pushstring(L, full);                             lua_setfield(L, -2, "path");
-                lua_pushstring(L, nm);                               lua_setfield(L, -2, "name");
-                lua_pushinteger(L, (lua_Integer)ctx.info.file_size); lua_setfield(L, -2, "size");
-                lua_pushstring(L, kind);                             lua_setfield(L, -2, "kind");
-                lua_pushboolean(L, (ctx.info.attr & 0x01U) != 0U);   lua_setfield(L, -2, "protected");
-                lua_rawseti(L, -2, idx++);
-            } while (idx <= K10D_DCIM_MAX_FILES && seen < 8192U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
-            if (seen >= 8192U) g_sd_dir_truncs++;
-            sdfs_locked_find_close(sd_fs, &ctx);
-        }
+    char dir_b[48], pat_b[8];
+    snprintf(dir_b, sizeof(dir_b), "%s", dir);
+    snprintf(pat_b, sizeof(pat_b), "*");
+    k10d_sd_find_ctx_t ctx;
+    memset(&ctx, 0, sizeof(ctx));
+    sd_file_info_new(&ctx.info);
+    if (sdfs_locked_find_first(sd_fs, dir_b, pat_b, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
+        uint32_t seen = 0U;
+        do {
+            if ((++seen & 63U) == 0U && k10d_rtos_dispatch_legal()) {
+                check_kernel_call_success_10459fea(1U);
+            }
+            if ((ctx.info.attr & 0x10U) != 0U) continue;
+            char nm[14];
+            memcpy(nm, ctx.info.name, 13);
+            nm[13] = '\0';
+            const char *kind = classify_dcim_ext(nm, is_root);
+            if (!kind) continue;
+            char full[64];
+            snprintf(full, sizeof(full), "%s%s", pfx, nm);
+            lua_newtable(L);
+            lua_pushstring(L, full);                             lua_setfield(L, -2, "path");
+            lua_pushstring(L, nm);                               lua_setfield(L, -2, "name");
+            lua_pushinteger(L, (lua_Integer)ctx.info.file_size); lua_setfield(L, -2, "size");
+            lua_pushstring(L, kind);                             lua_setfield(L, -2, "kind");
+            lua_pushboolean(L, (ctx.info.attr & 0x01U) != 0U);   lua_setfield(L, -2, "protected");
+            lua_rawseti(L, -2, idx++);
+        } while (idx <= K10D_DCIM_MAX_FILES && seen < 8192U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+        if (seen >= 8192U) g_sd_dir_truncs++;
+        sdfs_locked_find_close(sd_fs, &ctx);
     }
     return idx;
 }
 
 static int count_media_in_dir(void *sd_fs, const char *dir, int is_root) {
-    static const char *const dpats[3] = { "*.JPG", "*.DNG", "*.PEF" };
-    static const char *const rpats[2] = { "*.JPG", "*.BMP" };
-    int npats = is_root ? 2 : 3;
+    char dir_b[48], pat_b[8];
+    snprintf(dir_b, sizeof(dir_b), "%s", dir);
+    snprintf(pat_b, sizeof(pat_b), "*");
     int cnt = 0;
-    for (int p = 0; p < npats; p++) {
-        char dir_b[48], pat_b[12];
-        snprintf(dir_b, sizeof(dir_b), "%s", dir);
-        snprintf(pat_b, sizeof(pat_b), "%s", is_root ? rpats[p] : dpats[p]);
-        k10d_sd_find_ctx_t ctx;
-        memset(&ctx, 0, sizeof(ctx));
-        sd_file_info_new(&ctx.info);
-        if (sdfs_locked_find_first(sd_fs, dir_b, pat_b, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
-            uint32_t seen = 0U;
-            do {
-                if ((++seen & 63U) == 0U && k10d_rtos_dispatch_legal()) {
-                    check_kernel_call_success_10459fea(1U);
-                }
-                char nm[14];
-                memcpy(nm, ctx.info.name, 13);
-                nm[13] = '\0';
-                if (nm[0] == '\0' || nm[0] == '.' || strcmp(nm, "SPLASH.BMP") == 0) continue;
-                cnt++;
-            } while (seen < 8192U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
-            if (seen >= 8192U) g_sd_dir_truncs++;
-            sdfs_locked_find_close(sd_fs, &ctx);
-        }
+    k10d_sd_find_ctx_t ctx;
+    memset(&ctx, 0, sizeof(ctx));
+    sd_file_info_new(&ctx.info);
+    if (sdfs_locked_find_first(sd_fs, dir_b, pat_b, 0U, (uint32_t)(uintptr_t)&ctx) == 1U) {
+        uint32_t seen = 0U;
+        do {
+            if ((++seen & 63U) == 0U && k10d_rtos_dispatch_legal()) {
+                check_kernel_call_success_10459fea(1U);
+            }
+            if ((ctx.info.attr & 0x10U) != 0U) continue;
+            char nm[14];
+            memcpy(nm, ctx.info.name, 13);
+            nm[13] = '\0';
+            if (classify_dcim_ext(nm, is_root) != NULL) cnt++;
+        } while (seen < 8192U && sdfs_locked_find_next(sd_fs, &ctx) == 1U);
+        if (seen >= 8192U) g_sd_dir_truncs++;
+        sdfs_locked_find_close(sd_fs, &ctx);
     }
     return cnt;
 }
@@ -4451,6 +4460,7 @@ static int l_cam_poll_input(lua_State *L) {
         }
     }
     int erase_hold_fired = 0;
+    int erase_tap_fired = 0;
     if ((pkt.data[5] & 0x40U) == 0U) {
         uint32_t now_ms = k10d_uptime_ms_low();
         if (!g_erase_pressed) {
@@ -4462,6 +4472,9 @@ static int l_cam_poll_input(lua_State *L) {
             erase_hold_fired = 1;
         }
     } else {
+        if (g_erase_pressed && !g_erase_hold_sent) {
+            erase_tap_fired = 1;
+        }
         g_erase_pressed = 0U;
         g_erase_hold_sent = 0U;
     }
@@ -4490,7 +4503,7 @@ static int l_cam_poll_input(lua_State *L) {
 
     memcpy(g_prev_btn, pkt.data, 9);
 
-    if (fired_mask == 0U && !erase_hold_fired && lever_chg == 0U && fdial == 0 && rdial == 0) {
+    if (fired_mask == 0U && !erase_hold_fired && !erase_tap_fired && lever_chg == 0U && fdial == 0 && rdial == 0) {
         lua_pushnil(L);
         return 1;
     }
@@ -4502,6 +4515,7 @@ static int l_cam_poll_input(lua_State *L) {
             lua_setfield(L, -2, k_btn_map[i].name);
         }
     }
+    if (erase_tap_fired)  { lua_pushboolean(L, 1); lua_setfield(L, -2, "erase_tap"); }
     if (erase_hold_fired) { lua_pushboolean(L, 1); lua_setfield(L, -2, "erase_hold"); }
     if (lever_chg)     { lua_pushboolean(L, 1); lua_setfield(L, -2, "lever"); }
     if (fdial != 0)    { lua_pushinteger(L, fdial); lua_setfield(L, -2, "front_dial"); }

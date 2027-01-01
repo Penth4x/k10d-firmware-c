@@ -363,7 +363,7 @@ function capture_single_frame(cap_ev, opts)
     cam.raw_ring_push(out_p, meta)
   end
   last_captured_path = out_p
-  load_shot_log() -- refresh gallery count + SD free space on Status screen
+  load_shot_log(true) -- refresh gallery count + SD free space on Status screen
   return true, out_p, out_sz, out_w, out_h, nil, fmt_idx, raw_path
 end
 
