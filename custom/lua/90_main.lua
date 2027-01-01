@@ -511,8 +511,22 @@ function on_input(ev)
     return
   end
   if ev.shutter_full then
-    if screen == 'liveview' or liveview.active then
+    local from_lv = (screen == 'liveview' or liveview.active)
+    if from_lv then
+      local pre_seq = cam.ccd_seq and (cam.ccd_seq() or 0) or 0
+      last_ccd_seq = pre_seq
       liveview.close('info')
+      on_draw()
+      -- Companion was in Factory Mode 0x80 during the physical shutter press, so it ignored it.
+      -- Once out of 0x80, if Companion has not already fired, wake meter (0x78) + yield 250ms +
+      -- fire a real mechanical exposure (0x79) so we capture a true mechanical-shutter frame.
+      if cam.shutter_fire and (not cam.ccd_seq or (cam.ccd_seq() or 0) == pre_seq) then
+        cam.shutter_fire(1, 800)
+        if cam.wait_ccd then cam.wait_ccd(pre_seq, 250) end
+        if not cam.ccd_seq or (cam.ccd_seq() or 0) == pre_seq then
+          cam.shutter_fire(0, 3500)
+        end
+      end
     end
     pz.ir_ttl = 0
     if rdev then rdev.prev_dirty = 0 end

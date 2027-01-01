@@ -4872,3 +4872,94 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
     }
     return 1;
 }
+
+/* Normalize open-shutter electronic-shutter Field 1 (odd rows: Gb + B) in K10D_CAP_RAW_BUF
+ * to match Field 0 (even rows: R + Gr) exposure before writing a silent Live View DNG.
+ * During open-shutter CCD readout, Field 1 accumulates +143 ms extra light while Field 0
+ * clocks out, making Gb & B 2x-10x brighter than R & Gr if left un-normalized. */
+int k10d_prime_normalize_field1_raw(uint32_t *ratio_x100_out) {
+    if (ratio_x100_out) *ratio_x100_out = 100U;
+    uint32_t buf_len = 0U;
+    uint8_t *raw = k10d_prime_get_raw_buf_mut(&buf_len);
+    if (!raw || buf_len < (3936U * 2624U * 3U) / 2U) return 0;
+
+    k10d_sdram_dma_barrier();
+    const uint32_t stride = 5904U; /* 3936 * 3 / 2 */
+
+    /* 1. Measure bottom optical black (rows 2616..2623), clamped <= 256 for synthetic frames */
+    uint32_t ob_r = 0U, ob_gr = 0U, ob_gb = 0U, ob_b = 0U, ob_n = 0U;
+    for (uint32_t ry = 2616U; ry < 2624U; ry += 2U) {
+        const uint8_t *re = raw + ry * stride;
+        const uint8_t *ro = re + stride;
+        for (uint32_t qx = 128U; qx < 1792U; qx += 104U) {
+            const uint8_t *pe = re + qx * 3U;
+            const uint8_t *po = ro + qx * 3U;
+            ob_r  += ((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4);
+            ob_gr += (((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2];
+            ob_gb += ((uint32_t)po[0] << 4) | ((uint32_t)po[1] >> 4);
+            ob_b  += (((uint32_t)po[1] & 0x0fU) << 8) | (uint32_t)po[2];
+            ob_n++;
+        }
+    }
+    int32_t br  = ob_n ? (int32_t)(ob_r  / ob_n) : 0;
+    int32_t bgr = ob_n ? (int32_t)(ob_gr / ob_n) : 0;
+    int32_t bgb = ob_n ? (int32_t)(ob_gb / ob_n) : 0;
+    int32_t bb  = ob_n ? (int32_t)(ob_b  / ob_n) : 0;
+    if (br  > 256) br  = 0;
+    if (bgr > 256) bgr = 0;
+    if (bgb > 256) bgb = 0;
+    if (bb  > 256) bb  = 0;
+
+    /* 2. Sample 24x16 active midtone grid to compute high-precision Gr/Gb scale (Q12) */
+    uint32_t sum_gr = 0U, sum_gb = 0U, n_ov = 0U;
+    for (uint32_t gy = 0U; gy < 16U; gy++) {
+        uint32_t ry = (160U + gy * 144U) & ~1U;
+        const uint8_t *re = raw + ry * stride;
+        const uint8_t *ro = re + stride;
+        for (uint32_t gx = 0U; gx < 24U; gx++) {
+            uint32_t qx = 80U + gx * 76U;
+            const uint8_t *pe = re + qx * 3U;
+            const uint8_t *po = ro + qx * 3U;
+            int32_t gr = (int32_t)((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2]) - bgr;
+            int32_t gb = (int32_t)(((uint32_t)po[0] << 4) | ((uint32_t)po[1] >> 4)) - bgb;
+            if (gr >= 16 && gr <= 3000 && gb >= 16 && gb <= 3600) {
+                sum_gr += (uint32_t)gr;
+                sum_gb += (uint32_t)gb;
+                n_ov++;
+            }
+        }
+    }
+    if (n_ov < 8U || sum_gr < 64U || sum_gb < 64U) return 0;
+
+    uint32_t ratio_x100 = (sum_gb * 100U) / sum_gr;
+    if (ratio_x100_out) *ratio_x100_out = ratio_x100;
+    /* Already matched within +/-2.5% (normal mechanical shutter frame): leave untouched */
+    if (ratio_x100 >= 98U && ratio_x100 <= 102U) return 0;
+
+    uint32_t scale_q12 = (sum_gr < 0x00100000U)
+        ? ((sum_gr << 12) / sum_gb)
+        : (((sum_gr >> 2) << 12) / ((sum_gb >> 2) ? (sum_gb >> 2) : 1U));
+    if (scale_q12 < 64U) scale_q12 = 64U;
+    if (scale_q12 > 4096U) scale_q12 = 4096U;
+
+    /* 3. Scale every odd row (Gb, B) across active + side regions, matching Field 0 pedestal */
+    for (uint32_t ry = 1U; ry < 2616U; ry += 2U) {
+        uint8_t *p = raw + ry * stride;
+        uint8_t *end = p + stride;
+        while (p < end) {
+            uint32_t b0 = p[0], b1 = p[1], b2 = p[2];
+            int32_t gb = (int32_t)((b0 << 4) | (b1 >> 4)) - bgb;
+            int32_t bv = (int32_t)(((b1 & 0x0fU) << 8) | b2) - bb;
+            int32_t gb_out = (gb > 0) ? ((int32_t)(((uint32_t)gb * scale_q12 + 2048U) >> 12) + bgr) : bgr;
+            int32_t bv_out = (bv > 0) ? ((int32_t)(((uint32_t)bv * scale_q12 + 2048U) >> 12) + br)  : br;
+            if (gb_out < 0) gb_out = 0; else if (gb_out > 4095) gb_out = 4095;
+            if (bv_out < 0) bv_out = 0; else if (bv_out > 4095) bv_out = 4095;
+            p[0] = (uint8_t)(gb_out >> 4);
+            p[1] = (uint8_t)(((gb_out & 0x0f) << 4) | (bv_out >> 8));
+            p[2] = (uint8_t)(bv_out & 0xff);
+            p += 3;
+        }
+    }
+    k10d_sdram_dma_barrier();
+    return 1;
+}

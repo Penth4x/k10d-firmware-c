@@ -316,5 +316,6 @@ typedef struct {
  * 640x480 Layer A YUV420 with auto F1/F0 normalization, 1:1 native focus zoom, and Cyan peaking. */
 int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_ev,
                              k10d_lv_stats_t *st_out);
+int k10d_prime_normalize_field1_raw(uint32_t *ratio_x100_out);
 
 #endif /* K10D_PRIME_MEDIA_H */

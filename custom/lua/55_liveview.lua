@@ -231,9 +231,26 @@ function liveview.on_key(ev)
   end
 
   -- RAW saves the current Live View electronic-shutter frame straight to SD as a 10 MP DNG!
+  -- Always run full 2-pass deint (even in MONO+PK) and normalize Field 1 (+143 ms extra readout
+  -- light on Gb/B) so silent electronic-shutter DNGs have clean, neutral Bayer color balance.
   if ev.raw and cam.prime_write_dcim_raw then
-    local ok, path = cam.prime_write_dcim_raw({ ext = 'DNG' })
-    liveview.msg = ok and ('Saved ' .. tostring(path or 'DNG')) or 'DNG Save Failed'
+    if cam.prime_deint then cam.prime_deint() end
+    local normed, rx100 = false, 100
+    if cam.prime_norm_f1 then normed, rx100 = cam.prime_norm_f1() end
+    local iso = liveview.isos[liveview.iso_i] or 200
+    local exp = liveview.exps[liveview.exp_i] or 15
+    local ok, path = cam.prime_write_dcim_raw({
+      ext = 'DNG', iso = iso, exp_num = exp, exp_den = 1000,
+      desc = string.format('Live View E-Shutter (%dms ISO%d)', exp, iso),
+    })
+    if ok then
+      load_shot_log(true)
+      local nm = string.match(tostring(path or 'DNG'), '([^\\]+)$') or 'DNG'
+      liveview.msg = normed and string.format('Saved %s (F1/%.2fx)', nm, (rx100 or 100) / 100.0)
+                             or ('Saved ' .. nm)
+    else
+      liveview.msg = 'DNG Save Failed'
+    end
     liveview.msg_ttl = 6
     liveview.draw()
     return

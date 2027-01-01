@@ -6519,6 +6519,16 @@ static int l_cam_lv_touch(lua_State *L) {
     return 0;
 }
 
+static int l_cam_prime_norm_f1(lua_State *L) {
+    uint32_t ratio_x100 = 100U;
+    k10d_ui_op_begin("norm_f1", 3000U);
+    int applied = k10d_prime_normalize_field1_raw(&ratio_x100);
+    k10d_ui_op_end();
+    lua_pushboolean(L, applied);
+    lua_pushinteger(L, (lua_Integer)ratio_x100);
+    return 2;
+}
+
 static int l_cam_lv_frame(lua_State *L) {
     uint32_t iso     = (uint32_t)luaL_optinteger(L, 1, 200);
     uint32_t exp_ms  = (uint32_t)luaL_optinteger(L, 2, 15);
@@ -6560,7 +6570,9 @@ static int l_cam_lv_frame(lua_State *L) {
         cpucom_button_status_new(&bp);
         k10d_read_pkt_a_live(st_ch, &bp);
         int any_key = ((bp.data[0] & 0x04U) != 0U) ||      /* Power-Off */
+                      ((bp.data[0] & 0x02U) == 0U) ||      /* Shutter Full-Press */
                       ((bp.data[4] & 0x80U) == 0U) ||      /* BKT */
+                      ((bp.data[5] & 0x01U) == 0U) ||      /* RAW */
                       ((bp.data[3] & 0x90U) != 0x90U) ||   /* MENU or OK */
                       ((bp.data[2] & 0x30U) != 0x30U);     /* INFO or PLAY */
         if (any_key) {
@@ -8834,6 +8846,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lv_status",         l_cam_lv_status},
     {"lv_touch",          l_cam_lv_touch},
     {"lv_frame",          l_cam_lv_frame},
+    {"prime_norm_f1",     l_cam_prime_norm_f1},
     {"cap_diag",          l_cam_cap_diag},
     {"probe_400a",        l_cam_probe_400a},
     {"probe_rescon",      l_cam_probe_rescon},

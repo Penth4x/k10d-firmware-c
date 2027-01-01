@@ -154,7 +154,8 @@ function capture_single_frame(cap_ev, opts)
         local got, new_seq = cam.wait_ccd(last_ccd_seq, wait_ms)
         if got then cur_seq = new_seq or cur_seq end
       end
-      if last_ccd_seq > 0 and cur_seq == last_ccd_seq then
+      local dark_seq = (cam.shooting_status and (cam.shooting_status().dark_seq or 0)) or 0
+      if (last_ccd_seq > 0 or dark_seq > 0 or opts.require_fresh) and cur_seq == last_ccd_seq then
         return cap_abort('No fresh CCD frame (re-press shutter)', nil, 0, 0, nil)
       end
       last_ccd_seq = cur_seq
