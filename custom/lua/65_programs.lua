@@ -149,7 +149,7 @@ function penth4x.ensure_darks(max_delta_c)
     and string.format('Sensor %dC (cal %s) - silent closed shutter, no cap!', tc, (ci and ci.valid) and (tostring(ci.cal_temp_c) .. 'C') or 'none')
     or 'No dark map loaded - shooting silent closed-shutter darks!'
   penth4x.status(penth4x._st.title, 'Calibrating Sensor Darks...', sub, 8)
-  local cok, cinfo = cam.calibrate_dark(0, 4, 50)
+  local cok, cinfo = cam.calibrate_dark(0, 2, 50)
   if cok then
     local nh = (type(cinfo) == 'table' and cinfo.n_hot) or 0
     return true, string.format('Fresh darks saved (%d hot px)', nh)
