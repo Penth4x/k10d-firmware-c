@@ -8,6 +8,10 @@ Tests against qemu-frn (frn-publish 5f8d0f1499, FRN_COMPANION=1 FRN_CAP_MODEL=1)
       immediate 0x78 -> 8s -> bare 0x79 DROPS (post-shot 0x78 does not reset running timer).
   2.  Silicon-proven 0x78 half-press wake -> 250ms -> 0x79 release across consecutive shots +
       2x 16-bit SDRAM Bayer RAW stack writing real PEF + JPG to SD.
+  3a. Timed-shutter 0x7C(1) parity (NOT Bulb mode; Body #1 38BA18BB @ 1/125s + qemu-frn):
+      clean sleep -> 0x78 -> 250ms -> 0x7C(1) -> 0x79 MUST FIRE (does not block 0x79 at timed Tv).
+  3b. Timed-shutter 0x7C(0) control (NOT Bulb mode; Body #1 38BA18BB @ 1/125s + qemu-frn):
+      clean sleep -> 0x78 -> 250ms -> 0x7C(0) -> 0x79 MUST FIRE.
 """
 import json, os, socket, subprocess, sys, tempfile, time
 
@@ -86,6 +90,35 @@ penth4x.restore()
 log(string.format("CASE2_78_79_STACK2: ok=%s res=%s seq=%d->%d cnt=%d",
   tostring(ok3), tostring(res3), s3, s3b, cam.stack_count()))
 
+-- Case 3a: Timed shutter speed (NOT Bulb mode; verified on Body #1 38BA18BB @ 1/125s):
+-- clean sleep -> 0x78 -> 250ms -> 0x7C(1) -> 0x79 MUST FIRE (0x7C(1) does not block 0x79 at timed Tv).
+for i = 1, 12 do cam.sleep(1000) end
+cam.shutter_fire(1, 800)
+cam.sleep(250)
+local rm1 = cam.remote_mode(true)
+local s3a_0 = cam.ccd_seq()
+cam.arm_ccd(true)
+local r3a, a3a = cam.shutter_fire(0, 4000)
+local g3a, s3a_1 = cam.wait_ccd(s3a_0, 6000)
+if g3a then cam.prime_deint(); cam.arm_ccd(true) end
+cam.remote_mode(false)
+log(string.format("CASE3A_7C1_TIMED (not Bulb): rm1=%s r=%s ack=%s wait=%s seq=%d->%d",
+  tostring(rm1), tostring(r3a), tostring(a3a), tostring(g3a), s3a_0, s3a_1))
+
+-- Case 3b: Timed shutter speed (NOT Bulb mode; verified on Body #1 38BA18BB @ 1/125s):
+-- clean sleep -> 0x78 -> 250ms -> 0x7C(0) -> 0x79 MUST FIRE.
+for i = 1, 12 do cam.sleep(1000) end
+cam.shutter_fire(1, 800)
+cam.sleep(250)
+local rm0 = cam.remote_mode(false)
+local s3b_0 = cam.ccd_seq()
+cam.arm_ccd(true)
+local r3b, a3b = cam.shutter_fire(0, 4000)
+local g3b, s3b_1 = cam.wait_ccd(s3b_0, 6000)
+if g3b then cam.prime_deint(); cam.arm_ccd(true) end
+log(string.format("CASE3B_7C0_TIMED (not Bulb): rm0=%s r=%s ack=%s wait=%s seq=%d->%d",
+  tostring(rm0), tostring(r3b), tostring(a3b), tostring(g3b), s3b_0, s3b_1))
+
 cam.write_file("C:\\PARITY.TXT", table.concat(out, "\n") .. "\n")
 assert(ok3, "Case 3 stack failed: " .. tostring(res3))
 """
@@ -152,8 +185,8 @@ def main():
         key("ret", 0.14, 0.7)
         for _ in range(5):
             key("down", 0.14, 0.55)
-        print("Launching PARITY.LUA (~105s for 9s/11s/post-shot-8s + 0x7c + 2x stack)...", flush=True)
-        key("ret", 0.15, 110.0)
+        print("Launching PARITY.LUA (~140s for 9s/11s/post-shot-8s + 2x stack + timed 0x7C(1)/0x7C(0))...", flush=True)
+        key("ret", 0.15, 145.0)
         qmp({"execute": "quit"})
     finally:
         out_s, err_s = proc.communicate(timeout=10)
@@ -178,7 +211,11 @@ def main():
         f"FAIL: Case 1c (documented post-shot 8s drop) did not match Body #2 silicon:\n{r.stdout}"
     assert "CASE2_78_79_STACK2: ok=true" in r.stdout and "seq=2->4 cnt=2" in r.stdout, \
         f"FAIL: Case 2 (0x78+250ms+0x79 + 2x SDRAM stack) did not pass:\n{r.stdout}"
-    print("\nPASS: All 4 real-silicon Companion parity cases (9s-fire / 11s-drop / post-shot-8s-drop / 2x-stack) verified!")
+    assert "CASE3A_7C1_TIMED (not Bulb): rm1=true" in r.stdout and "wait=true seq=4->5" in r.stdout, \
+        f"FAIL: Case 3a (timed-shutter 0x7C(1) -> 0x79, not Bulb) did not fire:\n{r.stdout}"
+    assert "CASE3B_7C0_TIMED (not Bulb): rm0=true" in r.stdout and "wait=true seq=5->6" in r.stdout, \
+        f"FAIL: Case 3b (timed-shutter 0x7C(0) -> 0x79, not Bulb) did not fire:\n{r.stdout}"
+    print("\nPASS: All 6 real-silicon Companion parity cases (9s-fire / 11s-drop / post-shot-8s-drop / 2x-stack / timed-0x7C(1) / timed-0x7C(0)) verified!")
 
 if __name__ == "__main__":
     main()
