@@ -27,7 +27,7 @@ Written via `apex_send_two_byte_pairs_over_ch2(afe, reg, ch0_val, ch1_val)` (AFE
 | --- | --- | --- |
 | `0x0044` | AFE Coarse Pre-Gain | 3-tier analog pre-gain (`+0 / +6 / +12 dB`, stock tiers `0 / 1 / 2` mapped from min channel gain `<0x6001`, `<0xc001`, else `2`). **Unbuffered / immediate-switch:** per-chip switching works cleanly, but per-field switching requires waiting for Field 0 DMA to finish before writing. |
 | `0x0045` | AFE CDS Phase | 4-bit CDS sample-and-hold phase delay (`0..15`). Shifts where the AFE samples the CCD reset/video waveform. |
-| `0x0049`, `0x80`/`0x81` | On-Chip Diag | Internal measurement / calibration trigger (`apex_mode_ctrl.c:1174`); returns 32-bit measurement values mapped through a ROM LUT. |
+| `0x0049`, `0x80`/`0x81` | **22-Bit ADC Self-Cal** | Broadcast `0x808=0x8000` + `0x049=0x100` triggers on-chip 22-bit pipelined ADC capacitor-ratio self-calibration (`apex_mode_ctrl.c:1174`): `0x808` reads `0x140f` (busy) for `~8–10 ms`, then raises bit 15 (`0x940f` done). `0x080`/`0x081` is the 9-stage 2-bit/stage calibration weight RAM (`0x00..0x26`, `1×/2×/3×` per stage, bit 6 ignored): pre-cal both chips hold default `0x002fe4c4` at `0x25/0x26`; post-cal each die produces stable individualized full-scale weights (`0x00250a91` Chip 0, `0x00257934` Chip 1, verified 5/5 on Body #1). |
 | `0x0800` | AFE Control | Soft reset / clock control (`0x8000`, `0x7f`, `0x00`). |
 | `0x0801` | **HAZARD** | Stock init writes `2` (`apex_mode_ctrl.c:2259`). **DO NOT WRITE `1` or `3`** — wedges Chip 1 (`Gr`/`Gb`) to dead zero until full battery/AC power-cycle! |
 | `0x0802` | AFE Mode | Written `9`, `0xb`, or `0` during readout setup. |
