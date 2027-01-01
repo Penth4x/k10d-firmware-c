@@ -318,7 +318,7 @@ local function get_item_idx(it)
   return it.idx
 end
 
-local function step_item(it, delta)
+local function step_item(it, delta, defer_io)
   local n = #it.vals
   local cur = get_item_idx(it)
   local nxt = ((cur - 1 + delta) % n) + 1
@@ -331,15 +331,17 @@ local function step_item(it, delta)
     -- Keep stock NOR sid 0x0f (0=AUTO, 1..5=100..1600) valid for stock 1.31 compatibility
     local stock_map = { 0, 1, 1, 2, 3, 4, 5, 5, 5, 5 }
     if it.sid then cam.setting_set(it.sid, stock_map[nxt] or 0) end
-    if on_aspect_changed then on_aspect_changed() end
+    if (not defer_io) and recipes and recipes.save_state then recipes.save_state(true) end
     return
   end
   if it.desq_shoot then
     if lab then lab.desq_i = nxt end
     if m42_cfg and m42_cfg.sync_from_desq then m42_cfg.sync_from_desq() end
     if nxt > 1 and tabs[1] and tabs[1].items[15] then tabs[1].items[15].idx = 1 end
-    if save_m42_state then save_m42_state(true) end
-    if on_aspect_changed then on_aspect_changed() end
+    if not defer_io then
+      if save_m42_state then save_m42_state(true) end
+      if recipes and recipes.save_state then recipes.save_state(true) end
+    end
     return
   end
   if it.aspect or it.bw_shoot or it.nr_cfg then
@@ -347,7 +349,13 @@ local function step_item(it, delta)
       lab.desq_i = 1
       if m42_cfg and m42_cfg.sync_from_desq then m42_cfg.sync_from_desq() end
     end
-    if on_aspect_changed then on_aspect_changed() end
+    if not defer_io then
+      if it.bw_shoot and on_aspect_changed then
+        on_aspect_changed()
+      elseif recipes and recipes.save_state then
+        recipes.save_state(true)
+      end
+    end
     return
   end
   if it.sid then

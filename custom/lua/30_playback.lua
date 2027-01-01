@@ -276,9 +276,11 @@ end
 
 -- ---- Hardware Layer A Photo Playback (4 Modes) ----
 local function draw_photo_view()
-  ui.clear()
-  ui.set_bg(T.key_trans) -- Transparent alpha 0x0 revealing decoded Hardware Layer A!
   local z = pz.levels[pz.zi] or 1
+  local fk = (z > 1) and 'photo:zoom' or ('photo:m' .. tostring(photo_view_mode) .. ((photo_view_mode == 2 and photo_rgb) and 'r' or ''))
+  built_screen = nil
+  ui.frame(fk)
+  ui.set_bg(T.key_trans) -- Transparent alpha 0x0 revealing decoded Hardware Layer A!
   if photo_view_mode == 4 and z == 1 then
     -- Clean borderless fullscreen playback
     ui.render()
@@ -331,7 +333,7 @@ local function draw_photo_view()
       ui.label(ch.lbl, 454, ch.y0 - 20, ch.col, 14)
       for i = 1, 16 do
         local h = ch.arr[i] or 0
-        if h > 0 then ui.box(472 + (i - 1) * 9, ch.y0 - h, 7, h, ch.col, ch.col, 0, 0) end
+        ui.box(472 + (i - 1) * 9, ch.y0 - h, (h > 0) and 7 or 0, h, ch.col, ch.col, 0, 0)
       end
     end
     ui.label(string.format('Mean Y: %d / 255', photo_rgb.mean_y or 0), 456, 214, T.text, 14)
@@ -363,17 +365,13 @@ local function draw_photo_view()
       ui.label(string.sub(r[2], 1, 52), 160, y, (i == 9 and photo_protected) and T.warn or ((i == 3 or i == 4) and T.info or T.text), 14)
     end
   else
-    -- Mode 1: Compact Luma Histogram overlay
+    -- Mode 1: Compact Luma Histogram overlay (fixed 16 slots -> zero footer shift)
     ui.box(464, 356, 164, 60, T.frost, T.play, 0, 1)
     ui.label('HISTOGRAM', 470, 360, T.ok, 14)
-    if photo_hist then
-      for i = 1, 16 do
-        local h = photo_hist[i] or 0
-        if h > 0 then
-          local bcol = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
-          ui.box(470 + (i - 1) * 9, 412 - h, 7, h, bcol, bcol, 0, 0)
-        end
-      end
+    for i = 1, 16 do
+      local h = (photo_hist and photo_hist[i]) or 0
+      local bcol = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
+      ui.box(470 + (i - 1) * 9, 412 - h, (h > 0) and 7 or 0, h, bcol, bcol, 0, 0)
     end
   end
 
@@ -486,7 +484,7 @@ local function draw_play_palette()
     ui.box(x + 12, y + 14, 5, 34, c.accent, c.accent, 2, 0)
     ui.label(c.title, x + 26, y + 20, dis and T.muted or (sel and T.white or T.text), 16)
     ui.label(c.sub, x + 12, y + 68, dis and T.muted or (sel and T.sel_fg or T.muted), 14)
-    if sel then ui.label(dis and 'Select a RAW file' or 'OK: Open', x + 12, y + 106, dis and T.muted or T.sel_fg, 14) end
+    ui.label(sel and (dis and 'Select a RAW file' or 'OK: Open') or '', x + 12, y + 106, dis and T.muted or T.sel_fg, 14)
   end
   local um = cam.usb_mode and cam.usb_mode() or 'cdc'
   local otg_lbl = (um == 'msc') and 'G:OTG[MSC]' or 'G:OTG'
@@ -665,8 +663,8 @@ end
 
 -- ---- DCIM Directory / Folder View (Rear E-Dial Zoom Out from Gallery: 100 / 101 / 102) ----
 local function draw_dcim_dirs()
-  chrome.begin()
   local total = #pz.dirs
+  chrome.begin(nil, 'dcim_dirs:' .. tostring(math.min(6, total)))
   chrome.header('DCIM FOLDERS (ZOOM OUT)', string.format('%d folder%s', total, (total == 1) and '' or 's'), T.play, T.value)
   chrome.body(T.play)
   if total == 0 then
@@ -724,13 +722,15 @@ local function draw_thumb_grid()
     pz.thumb_dir = cur_dir
   end
 
-  ui.clear()
+  local is_msc = (cam.usb_mode and cam.usb_mode() == 'msc') and true or false
+  local ok_bits = (pz.thumb_ok[1] and '1' or '0') .. (pz.thumb_ok[2] and '1' or '0') .. (pz.thumb_ok[3] and '1' or '0') .. (pz.thumb_ok[4] and '1' or '0')
+  built_screen = nil
+  ui.frame('thumb:' .. tostring(page) .. ':' .. tostring(total) .. ':' .. ok_bits .. ':' .. (is_msc and 'm' or 's'))
   ui.set_bg(T.bg)
   chrome.header('GALLERY [' .. (pz.dir_name or 'ALL') .. ']', string.format('%d files (%d/%d)', total, page, total_pages), T.play, T.ok)
   chrome.body(T.play)
   chrome.scrollbar(page, total_pages, T.play)
 
-  local is_msc = (cam.usb_mode and cam.usb_mode() == 'msc') and true or false
   if total == 0 then
     if is_msc then
       ui.box(28, 108, 584, 212, T.card, T.warn, 8, 2)
@@ -754,14 +754,12 @@ local function draw_thumb_grid()
         if pz.thumb_ok[slot] then
           -- Transparent alpha cutout reveals real hardware-decoded JPEG / RAW preview thumbnail on Layer A!
           ui.box(c.x + 4, c.y + 4, 274, 118, T.key_trans, sel and T.white or T.border, 0, 1)
-          if e.kind == 'dng' or e.kind == 'pef' then
-            ui.box(c.x + 10, c.y + 8, 54, 22, T.frost, T.pro, 3, 1)
-            ui.label(string.upper(e.kind), c.x + 18, c.y + 11, T.pro, 14)
-          end
-          if e.protected then
-            ui.box(c.x + 212, c.y + 8, 62, 22, T.frost, T.warn, 3, 1)
-            ui.label('LOCK', c.x + 220, c.y + 11, T.warn, 14)
-          end
+          local is_raw = (e.kind == 'dng' or e.kind == 'pef')
+          ui.box(c.x + 10, c.y + 8, is_raw and 54 or 0, is_raw and 22 or 0, T.frost, T.pro, 3, 1)
+          ui.label(is_raw and string.upper(e.kind) or '', c.x + 18, c.y + 11, T.pro, 14)
+          local is_lk = e.protected and true or false
+          ui.box(c.x + 212, c.y + 8, is_lk and 62 or 0, is_lk and 22 or 0, T.frost, T.warn, 3, 1)
+          ui.label(is_lk and 'LOCK' or '', c.x + 220, c.y + 11, T.warn, 14)
           ui.label(e.name, c.x + 10, c.y + 130, sel and T.sel_fg or T.text, 14)
           ui.label(string.format('#%02d  %s', idx, fmt_bytes(e.size)), c.x + 166, c.y + 130, sel and T.white or T.info, 14)
         else
@@ -1995,21 +1993,20 @@ function rdev.batch.run()
 end
 
 local function draw_crop_overlay(sx, sy, sw, sh, show_thirds)
-  -- 4 frosted edge masks around the crop frame (0-ms LVGL overlay, never re-runs B2Y!)
-  if sy > 0 then ui.box(0, 0, 640, sy, T.frost, T.frost, 0, 0) end
-  if sy + sh < 480 then ui.box(0, sy + sh, 640, 480 - (sy + sh), T.frost, T.frost, 0, 0) end
-  if sx > 0 then ui.box(0, sy, sx, sh, T.frost, T.frost, 0, 0) end
-  if sx + sw < 640 then ui.box(sx + sw, sy, 640 - (sx + sw), sh, T.frost, T.frost, 0, 0) end
+  -- 4 frosted edge masks around the crop frame (fixed slot count: 0-size masks auto-hide in C!)
+  ui.box(0, 0, 640, (sy > 0) and sy or 0, T.frost, T.frost, 0, 0)
+  ui.box(0, sy + sh, 640, (sy + sh < 480) and (480 - (sy + sh)) or 0, T.frost, T.frost, 0, 0)
+  ui.box(0, sy, (sx > 0) and sx or 0, sh, T.frost, T.frost, 0, 0)
+  ui.box(sx + sw, sy, (sx + sw < 640) and (640 - (sx + sw)) or 0, sh, T.frost, T.frost, 0, 0)
   -- Bright gold crop frame border (hollow: transparent bg with 2px border)
   ui.box(sx, sy, sw, sh, T.key_trans, T.value, 0, 2)
-  if show_thirds and sw >= 60 and sh >= 45 then
-    local x1, x2 = sx + (sw // 3), sx + ((sw * 2) // 3)
-    local y1, y2 = sy + (sh // 3), sy + ((sh * 2) // 3)
-    ui.box(x1, sy + 2, 1, sh - 4, T.border_hi, T.border_hi, 0, 0)
-    ui.box(x2, sy + 2, 1, sh - 4, T.border_hi, T.border_hi, 0, 0)
-    ui.box(sx + 2, y1, sw - 4, 1, T.border_hi, T.border_hi, 0, 0)
-    ui.box(sx + 2, y2, sw - 4, 1, T.border_hi, T.border_hi, 0, 0)
-  end
+  local th_on = show_thirds and sw >= 60 and sh >= 45
+  local x1, x2 = sx + (sw // 3), sx + ((sw * 2) // 3)
+  local y1, y2 = sy + (sh // 3), sy + ((sh * 2) // 3)
+  ui.box(x1, sy + 2, th_on and 1 or 0, th_on and (sh - 4) or 0, T.border_hi, T.border_hi, 0, 0)
+  ui.box(x2, sy + 2, th_on and 1 or 0, th_on and (sh - 4) or 0, T.border_hi, T.border_hi, 0, 0)
+  ui.box(sx + 2, y1, th_on and (sw - 4) or 0, th_on and 1 or 0, T.border_hi, T.border_hi, 0, 0)
+  ui.box(sx + 2, y2, th_on and (sw - 4) or 0, th_on and 1 or 0, T.border_hi, T.border_hi, 0, 0)
 end
 
 local function draw_raw_dev()
@@ -2021,9 +2018,11 @@ local function draw_raw_dev()
   local ap_tag = rdev.has_crop() and string.format(' [%s %d%%]', ap_cur.name, rdev.crop_scale or 100)
     or ((desq_idx > 0) and (' [' .. (lab_desq[rdev.desq_i] or '') .. ']') or '')
   local src_tag = (rdev.src_is_ram and ('[RAM] ' .. rdev.src_name) or rdev.src_name) .. ap_tag
+  local show_crop = (z == 0 and rdev.in_crop_ui() and rdev.has_crop()) and true or false
 
   if rdev.crop_edit and rdev.raw_loaded then
-    ui.clear()
+    built_screen = nil
+    ui.frame('rdev:crop')
     ui.set_bg(T.key_trans)
     draw_crop_overlay(sx, sy, sw, sh, true)
     ui.box(0, 0, 640, 40, T.frost, T.value, 0, 1)
@@ -2041,9 +2040,10 @@ local function draw_raw_dev()
   local hide_deck = (rdev.preview_only or z > 0) and rdev.raw_loaded
   if hide_deck and not rdev.force_deck then
     -- Clean fullscreen live Layer A preview / Rear-Dial Zoom view
-    ui.clear()
+    built_screen = nil
+    ui.frame('rdev:fs:' .. (rdev.split_cmp and '1' or '0') .. ':' .. (z > 0 and '1' or '0') .. ':' .. (show_crop and 'c' or 'n'))
     ui.set_bg(T.key_trans)
-    if z == 0 and rdev.in_crop_ui() and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
+    if show_crop then draw_crop_overlay(sx, sy, sw, sh, false) end
     ui.box(0, 0, 640, 42, T.frost, T.pro, 0, 1)
     if rdev.split_cmp then
       ui.label('BEFORE: RAW' .. (z_tags[z + 1] or ''), 14, 11, T.info, 16)
@@ -2058,7 +2058,7 @@ local function draw_raw_dev()
       ui.label('LIVE HIST', 470, 358, T.value, 14)
       for i = 1, 16 do
         local h = rdev.hist[i] or 0
-        if h > 0 then ui.box(470 + (i - 1) * 9, 410 - h, 7, h, T.text, T.text, 0, 0) end
+        ui.box(470 + (i - 1) * 9, 410 - h, (h > 0) and 7 or 0, h, T.text, T.text, 0, 0)
       end
     end
     ui.box(0, 426, 640, 54, T.frost, T.border, 0, 1)
@@ -2081,23 +2081,22 @@ local function draw_raw_dev()
   end
 
   -- Split Live Preview + Compact Translucent Film Lab Control Deck!
-  ui.clear()
+  built_screen = nil
+  ui.frame((rdev.mod_open and ('rdev:m:' .. tostring(rdev.mod_open)) or 'rdev:rack') .. ':' .. (show_crop and 'c' or 'n') .. ':' .. (rdev.hist and 'h' or '0'))
   ui.set_bg(rdev.raw_loaded and T.key_trans or T.bg)
-  if z == 0 and rdev.in_crop_ui() and rdev.has_crop() then draw_crop_overlay(sx, sy, sw, sh, false) end
+  if show_crop then draw_crop_overlay(sx, sy, sw, sh, false) end
   ui.box(0, 0, 640, 44, T.frost, T.pro, 0, 1)
   local fl_hdr = (rdev.split_cmp and 'BEFORE | AFTER' or 'FILM LAB') .. (z_tags[z + 1] or '')
   ui.label(fl_hdr, 14, 12, (z > 0 or rdev.split_cmp) and T.value or T.white, 18)
   ui.label(src_tag, 220, 13, rdev.src_is_ram and T.info or T.value, 16)
 
-  -- Compact live histogram badge (top-right over live Layer A preview)
+  -- Compact live histogram badge (fixed 16 bar slots -> zero deck shift!)
   if rdev.hist then
     ui.box(468, 52, 162, 58, T.frost, T.border_hi, 4, 1)
     for i = 1, 16 do
       local h = rdev.hist[i] or 0
-      if h > 0 then
-        local bc = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
-        ui.box(474 + (i - 1) * 9, 105 - h, 7, h, bc, bc, 0, 0)
-      end
+      local bc = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
+      ui.box(474 + (i - 1) * 9, 105 - h, (h > 0) and 7 or 0, h, bc, bc, 0, 0)
     end
   end
 
@@ -2155,12 +2154,9 @@ local function draw_raw_dev()
     local is_exp = (m.id == 'export')
     local active = rdev.mod_active(m.id)
     ui.box(18, y, 604, 32, sel and T.sel_bg or ((slot % 2 == 0) and T.card or T.card_alt), sel and T.sel_bd or T.border, 4, sel and 2 or 1)
-    -- Module power indicator badge
-    if is_exp then
-      ui.label('>>>', 24, y + 7, T.ok, 16)
-    else
-      ui.box(26, y + 10, 12, 12, active and T.value or T.bg, active and T.white or T.border_hi, 6, 1)
-    end
+    -- Fixed-slot power indicator (box auto-hidden for Export, '>>>' empty for non-Export)
+    ui.box(26, y + 10, is_exp and 0 or 12, is_exp and 0 or 12, active and T.value or T.bg, active and T.white or T.border_hi, 6, 1)
+    ui.label(is_exp and '>>>' or '', 24, y + 7, T.ok, 16)
     ui.label(m.lbl, 46, y + 7, sel and T.sel_fg or (active and T.white or T.text), 16)
     local summ = rdev.mod_summary(m.id)
     ui.label(summ, 275, y + 7, sel and T.white or (is_exp and T.ok or (active and T.value or T.muted)), 16)

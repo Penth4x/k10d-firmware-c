@@ -61,25 +61,28 @@ void lv_draw_sw_fill(lv_draw_unit_t * draw_unit, lv_draw_fill_dsc_t * dsc, const
     lv_draw_sw_blend_dsc_t blend_dsc = {0};
     blend_dsc.color = bg_color;
 
-    /*Most simple case: just a plain rectangle*/
-    if(dsc->radius == 0 && (grad_dir == LV_GRAD_DIR_NONE)) {
-        blend_dsc.blend_area = &bg_coords;
-        blend_dsc.opa = dsc->opa;
-        lv_draw_sw_blend(draw_unit, &blend_dsc);
-        return;
-    }
-
-    /*Complex case: there is gradient, mask, or radius*/
-#if LV_DRAW_SW_COMPLEX == 0
-    LV_LOG_WARN("Can't draw complex rectangle because LV_DRAW_SW_COMPLEX = 0");
-#else
-    lv_opa_t opa = dsc->opa >= LV_OPA_MAX ? LV_OPA_COVER : dsc->opa;
-
     /*Get the real radius. Can't be larger than the half of the shortest side */
     int32_t coords_bg_w = lv_area_get_width(&bg_coords);
     int32_t coords_bg_h = lv_area_get_height(&bg_coords);
     int32_t short_side = LV_MIN(coords_bg_w, coords_bg_h);
     int32_t rout = LV_MIN(dsc->radius, short_side >> 1);
+
+    /*Most simple case: plain rectangle OR clipped area completely avoids all 4 rounded corners*/
+    if((grad_dir == LV_GRAD_DIR_NONE) &&
+       (rout == 0 ||
+        (clipped_coords.y1 >= bg_coords.y1 + rout && clipped_coords.y2 <= bg_coords.y2 - rout) ||
+        (clipped_coords.x1 >= bg_coords.x1 + rout && clipped_coords.x2 <= bg_coords.x2 - rout))) {
+        blend_dsc.blend_area = &clipped_coords;
+        blend_dsc.opa = dsc->opa;
+        lv_draw_sw_blend(draw_unit, &blend_dsc);
+        return;
+    }
+
+    /*Complex case: there is gradient, mask, or visible rounded corner*/
+#if LV_DRAW_SW_COMPLEX == 0
+    LV_LOG_WARN("Can't draw complex rectangle because LV_DRAW_SW_COMPLEX = 0");
+#else
+    lv_opa_t opa = dsc->opa >= LV_OPA_MAX ? LV_OPA_COVER : dsc->opa;
 
     /*Add a radius mask if there is a radius*/
     int32_t clipped_w = lv_area_get_width(&clipped_coords);

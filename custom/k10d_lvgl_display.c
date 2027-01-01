@@ -76,6 +76,12 @@ static uint32_t  g_diff_band_mask;
 static uint32_t  g_cur_band_mask;
 static uint8_t   g_full_redraw_pending;
 static uint8_t   g_frame_started;
+extern uint32_t k10d_uptime_ms_low(void);
+static uint32_t  g_perf_flush_calls;
+static uint32_t  g_perf_flush_px;
+static uint32_t  g_perf_band_skips;
+static uint32_t  g_perf_full_redraws;
+static uint32_t  g_perf_flush_ms;
 
 static void copy_u32_4x(uintptr_t dst_addr, uintptr_t src_addr, size_t nbytes) {
     uint32_t *d = (uint32_t *)dst_addr;
@@ -226,6 +232,24 @@ void k10d_lvgl_display_shutdown(void) {
 
 void k10d_lvgl_mark_full_redraw(void) {
     g_full_redraw_pending = 1U;
+    g_perf_full_redraws++;
+}
+
+void k10d_lvgl_get_perf(uint32_t *flush_calls, uint32_t *flush_px,
+                        uint32_t *band_skips, uint32_t *full_redraws,
+                        uint32_t *flush_ms, int reset) {
+    if (flush_calls)  *flush_calls  = g_perf_flush_calls;
+    if (flush_px)     *flush_px     = g_perf_flush_px;
+    if (band_skips)   *band_skips   = g_perf_band_skips;
+    if (full_redraws) *full_redraws = g_perf_full_redraws;
+    if (flush_ms)     *flush_ms     = g_perf_flush_ms;
+    if (reset) {
+        g_perf_flush_calls  = 0U;
+        g_perf_flush_px     = 0U;
+        g_perf_band_skips   = 0U;
+        g_perf_full_redraws = 0U;
+        g_perf_flush_ms     = 0U;
+    }
 }
 
 /* Render a 640x480 YCbCr420 scene directly into Hardware Layer A (0x8FA7AC00)
@@ -759,6 +783,7 @@ static void k10d_flush_rows_fast(const uint16_t *src, int32_t src_stride,
 }
 
 static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px_map) {
+    uint32_t ft0 = k10d_uptime_ms_low();
     int32_t x1 = area->x1 & ~3;
     int32_t y1 = area->y1 & ~1;
     int32_t x2 = area->x2 | 3;
@@ -796,9 +821,12 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
                 h2 = (((h2 << 5) | (h2 >> 27)) ^ v2) + v3;
             }
             if (g_band_valid[bi][b] && g_band_h1[bi][b] == h1 && g_band_h2[bi][b] == h2) {
+                g_perf_band_skips++;
                 continue; /* Unchanged 16-line band already in this back buffer -> 0 YCbCr writes! */
             }
             k10d_flush_rows_fast(src, w, 0, by, K10D_LCD_W - 1, by + K10D_BAND_H - 1, area->x1, area->y1);
+            g_perf_flush_calls++;
+            g_perf_flush_px += (uint32_t)(K10D_LCD_W * K10D_BAND_H);
             g_band_h1[bi][b] = h1;
             g_band_h2[bi][b] = h2;
             g_band_valid[bi][b] = 1U;
@@ -807,6 +835,8 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
     } else {
         /* Partial dirty-rect flush: convert only the dirty rectangle & invalidate overlapping band hashes */
         k10d_flush_rows_fast(src, w, x1, y1, x2, y2, area->x1, area->y1);
+        g_perf_flush_calls++;
+        g_perf_flush_px += (uint32_t)((x2 - x1 + 1) * (y2 - y1 + 1));
         int32_t b0 = y1 >> 4;
         int32_t b1 = y2 >> 4;
         for (int32_t b = b0; b <= b1; b++) {
@@ -842,6 +872,7 @@ static void k10d_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *px
         g_frame_started = 0U;
         g_full_redraw_pending = 0U;
     }
+    g_perf_flush_ms += (k10d_uptime_ms_low() - ft0);
     lv_display_flush_ready(disp);
 }
 
@@ -867,7 +898,9 @@ lv_display_t *k10d_lvgl_display_init_ex(int power_on) {
      * causing 1 Hz green static. Use single-buffered stock fb0 (band-hash skip keeps updates
      * fast and glitch-free) and allocate LUT (256 KB) + 64-line draw buffer (80 KB) from
      * low SDRAM Pool 1 (pool_idx=1, 0x80700000..0x80CFFFFF, well below 128 MiB). */
-    size_t draw_bytes = (size_t)K10D_LCD_W * 64U * 2U; /* 81,920 B (64-line partial buffer) */
+    /* 160-line partial draw buffer (200 KB in Pool 1): 3 passes per full 640x480 screen
+     * instead of 8 passes, cutting LVGL widget-tree traversal overhead by ~2.7x! */
+    size_t draw_bytes = (size_t)K10D_LCD_W * 160U * 2U; /* 204,800 B (160-line partial buffer) */
     size_t lut_bytes  = 65536U * 4U;                   /* 262,144 B */
     size_t disp_arena_sz = lut_bytes + draw_bytes + 512U;
     void *sys_heap = get_system_heap();

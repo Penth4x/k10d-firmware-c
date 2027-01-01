@@ -117,7 +117,7 @@ local LCD_T = {
 function LCD_T.wake()
   if not cam.lcd_is_on() then
     cam.set_lcd_power(true)
-    built_screen = nil
+    ui.clear()
   end
   if cam.set_lcd_brightness then cam.set_lcd_brightness(cam.setting_get(0x98) or 7) end
   lcd_dimmed = false
@@ -935,7 +935,7 @@ function on_input(ev)
       on_draw(); return
     end
     if ev.down or ev.up or (ev.rear_dial and ev.rear_dial ~= 0) then
-      local d = (ev.up or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      local d = ev.up and -1 or (ev.down and 1 or (ev.rear_dial or 1))
       recipes.del_confirm_idx = nil; recipes.status_msg = nil
       if pk.col == 1 then
         pk.type_i = ((pk.type_i - 1 + d) % #tree) + 1
@@ -1003,23 +1003,27 @@ function on_input(ev)
     if ev.up    then wb_fine.gm = math.min(7, wb_fine.gm + 1); on_draw(); return end
     if ev.down  then wb_fine.gm = math.max(-7, wb_fine.gm - 1); on_draw(); return end
     if (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
-      local d = ((ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
-      step_item(fn_items.left, d); cam.sync_companion(); on_draw(); return
+      local d = (ev.front_dial and ev.front_dial ~= 0) and ev.front_dial or (ev.rear_dial or 1)
+      step_item(fn_items.left, d, true); on_draw(); return
     end
     return
   end
   if screen == 'drive_pick' then
     if ev.menu or ev.info or ev.ok then cam.sync_companion(); screen = 'fn'; on_draw(); return end
-    if ev.down or (ev.rear_dial and ev.rear_dial > 0) then step_item(fn_items.up, 1); on_draw(); return end
-    if ev.up   or (ev.rear_dial and ev.rear_dial < 0) then step_item(fn_items.up, -1); on_draw(); return end
+    if ev.down or ev.up or (ev.rear_dial and ev.rear_dial ~= 0) then
+      local d = ev.up and -1 or (ev.down and 1 or (ev.rear_dial or 1))
+      step_item(fn_items.up, d); on_draw(); return
+    end
     return
   end
   if screen == 'iso_pick' then
-    if ev.menu or ev.info or ev.ok then apply_iso_to_hw(); cam.sync_companion(); screen = 'fn'; on_draw(); return end
-    if ev.right or (ev.rear_dial and ev.rear_dial > 0) or (ev.front_dial and ev.front_dial > 0) then step_item(fn_items.right, 1); apply_iso_to_hw(); on_draw(); return end
-    if ev.left  or (ev.rear_dial and ev.rear_dial < 0) or (ev.front_dial and ev.front_dial < 0) then step_item(fn_items.right, -1); apply_iso_to_hw(); on_draw(); return end
-    if ev.down then auto_iso.idx = (auto_iso.idx % #auto_iso.ranges) + 1; apply_iso_to_hw(); on_draw(); return end
-    if ev.up   then auto_iso.idx = ((auto_iso.idx - 2) % #auto_iso.ranges) + 1; apply_iso_to_hw(); on_draw(); return end
+    if ev.menu or ev.info or ev.ok then apply_iso_to_hw(); recipes.save_state(true); cam.sync_companion(); screen = 'fn'; on_draw(); return end
+    if ev.right or ev.left or (ev.rear_dial and ev.rear_dial ~= 0) or (ev.front_dial and ev.front_dial ~= 0) then
+      local d = ev.left and -1 or (ev.right and 1 or ((ev.rear_dial and ev.rear_dial ~= 0) and ev.rear_dial or (ev.front_dial or 1)))
+      step_item(fn_items.right, d, true); on_draw(); return
+    end
+    if ev.down then auto_iso.idx = (auto_iso.idx % #auto_iso.ranges) + 1; on_draw(); return end
+    if ev.up   then auto_iso.idx = ((auto_iso.idx - 2) % #auto_iso.ranges) + 1; on_draw(); return end
     return
   end
   if screen == 'flash_pick' then
@@ -1084,7 +1088,7 @@ function on_input(ev)
       fn_items.ext.crop_set(nxt, false); on_draw(); return
     end
     if ev.down or ev.up or (ev.front_dial and ev.front_dial ~= 0) or (ev.rear_dial and ev.rear_dial ~= 0) then
-      local d = (ev.up or (ev.front_dial and ev.front_dial < 0) or (ev.rear_dial and ev.rear_dial < 0)) and -1 or 1
+      local d = ev.up and -1 or (ev.down and 1 or ((ev.rear_dial and ev.rear_dial ~= 0) and ev.rear_dial or (ev.front_dial or 1)))
       local nxt = ((cur - 1 + d) % 10) + 1
       fn_items.ext.crop_set(nxt, false); on_draw(); return
     end
@@ -1862,7 +1866,6 @@ function on_input(ev)
       last_shot_msg = 'File Format: ' .. ff .. ((ff ~= 'JPEG') and (' (' .. rf .. ')') or '')
       last_shot_ttl = 30
       cam.sync_companion()
-      built_screen = nil
       on_draw(); return
     end
     if ev.ael then

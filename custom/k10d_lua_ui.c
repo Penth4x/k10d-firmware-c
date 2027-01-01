@@ -41,6 +41,9 @@ extern void          k10d_heap_get_stats(uint32_t *cur, uint32_t *peak,
 extern lv_display_t *k10d_lvgl_display_init(void);
 extern lv_display_t *k10d_lvgl_display_init_ex(int power_on);
 extern void          k10d_lvgl_mark_full_redraw(void);
+extern void          k10d_lvgl_get_perf(uint32_t *flush_calls, uint32_t *flush_px,
+                                        uint32_t *band_skips, uint32_t *full_redraws,
+                                        uint32_t *flush_ms, int reset);
 extern void         *heap_alloc(void *size);
 extern void         *get_system_heap(void); /* RtosHeapPool * (cpu/include/rtos_heap_pool.h) */
 extern int           __trap_allocate_kernel_task_slot_1000dac0(void *tcb);
@@ -7416,20 +7419,209 @@ static int l_cam_hw_sensors(lua_State *L) {
 }
 
 /* ---- `ui` Lua module (thin LVGL 9.2 bindings) ---- */
+/* ---- Immediate-Mode LVGL Frame Reconciler + 6-Screen LRU Cache ----
+ * Screens call ui.frame(key) instead of ui.clear(). Up to 6 distinct screen keys
+ * stay alive in SDRAM as separate lv_obj_t screens (LRU-evicted on the 7th):
+ *   - Same-screen redraw: walks slots[] in draw order, diffs all props in C,
+ *     and mutates ONLY changed widgets (0 allocs, minimal dirty rects).
+ *   - Cached screen switch (e.g. info <-> fn <-> menu <-> lut): calls
+ *     lv_screen_load() on the cached screen and diffs in place (0 lv_obj_clean,
+ *     0 lv_obj_create, 0 style reallocations!).
+ *   - Hand-rolled retained setters (ui.set_box/color/bar/rect/vis) sync back
+ *     into slots[] so both paths stay 100% cache-coherent. */
+#define K10D_UI_MAX_SLOTS          192U
+#define K10D_UI_MAX_CACHED_SCREENS   6U
+
+enum {
+    K10D_SLOT_NONE         = 0,
+    K10D_SLOT_BOX          = 1,
+    K10D_SLOT_LABEL        = 2,
+    K10D_SLOT_LABEL_CENTER = 3,
+    K10D_SLOT_BAR          = 4
+};
+
+typedef struct {
+    lv_obj_t *obj;
+    uint8_t   kind;
+    uint8_t   hidden;
+    int16_t   x;
+    int16_t   y;
+    int16_t   w;
+    int16_t   h;
+    uint32_t  bg;
+    uint32_t  border;
+    int16_t   rad;
+    int16_t   bw;
+} k10d_ui_slot_t;
+
+typedef struct {
+    lv_obj_t      *scr;
+    k10d_ui_slot_t slots[K10D_UI_MAX_SLOTS];
+    uint32_t       slot_count;
+    uint32_t       last_used;
+    uint32_t       bg;
+    uint8_t        bg_set;
+    uint8_t        overflow;
+    char           key[48];
+} k10d_ui_scr_cache_t;
+
+static k10d_ui_scr_cache_t g_ui_cache[K10D_UI_MAX_CACHED_SCREENS];
+static uint8_t  g_ui_cache_inited;
+static uint32_t g_ui_cur_cache;
+static uint32_t g_ui_lru_clock;
+static uint32_t g_ui_frame_cursor;
+static uint8_t  g_ui_frame_active;
+static uint32_t g_ui_perf_renders;
+static uint32_t g_ui_perf_slot_hits;
+static uint32_t g_ui_perf_slot_rebuilds;
+static uint32_t g_ui_perf_last_ms;
+static uint32_t g_ui_perf_total_ms;
+
+static k10d_ui_scr_cache_t *k10d_ui_ensure_cache(void) {
+    if (!g_ui_cache_inited) {
+        g_ui_cache[0].scr = lv_screen_active();
+        g_ui_cur_cache    = 0U;
+        g_ui_cache_inited = 1U;
+    }
+    return &g_ui_cache[g_ui_cur_cache];
+}
+
+static k10d_ui_slot_t *k10d_ui_find_slot(lv_obj_t *obj) {
+    if (!g_ui_cache_inited || !obj) return NULL;
+    k10d_ui_scr_cache_t *c = &g_ui_cache[g_ui_cur_cache];
+    for (uint32_t i = 0U; i < c->slot_count; i++) {
+        if (c->slots[i].obj == obj) return &c->slots[i];
+    }
+    return NULL;
+}
+
+static void k10d_ui_reset_cache_entry(k10d_ui_scr_cache_t *c) {
+    c->slot_count = 0U;
+    c->bg_set     = 0U;
+    c->bg         = 0U;
+    c->overflow   = 0U;
+    c->key[0]     = '\0';
+    if (c->scr) {
+        lv_obj_clean(c->scr);
+    }
+}
+
+static void k10d_ui_reset_screen(void) {
+    k10d_ui_scr_cache_t *c = k10d_ui_ensure_cache();
+    g_ui_frame_cursor = 0U;
+    g_ui_frame_active = 0U;
+    k10d_ui_reset_cache_entry(c);
+    if (c->scr) lv_obj_invalidate(c->scr);
+    k10d_lvgl_mark_full_redraw();
+}
+
+static void k10d_ui_truncate_slots(k10d_ui_scr_cache_t *c, uint32_t from_idx) {
+    for (uint32_t i = c->slot_count; i > from_idx; i--) {
+        lv_obj_t *o = c->slots[i - 1U].obj;
+        if (o) lv_obj_delete(o);
+        c->slots[i - 1U].obj    = NULL;
+        c->slots[i - 1U].kind   = K10D_SLOT_NONE;
+        c->slots[i - 1U].hidden = 0U;
+    }
+    c->slot_count = from_idx;
+}
+
 static int l_ui_clear(lua_State *L) {
     (void)L;
-    lv_obj_clean(lv_screen_active());
-    lv_obj_invalidate(lv_screen_active());
-    k10d_lvgl_mark_full_redraw();
+    k10d_ui_reset_screen();
     return 0;
+}
+
+static int l_ui_frame(lua_State *L) {
+    const char *key = luaL_optstring(L, 1, "");
+    k10d_ui_scr_cache_t *cur = k10d_ui_ensure_cache();
+
+    if (key[0] == '\0') {
+        k10d_ui_reset_screen();
+        lua_pushboolean(L, 0);
+        return 1;
+    }
+
+    /* 1. Fast check: already in cache (active OR one of the other cached screens)? */
+    for (uint32_t i = 0U; i < K10D_UI_MAX_CACHED_SCREENS; i++) {
+        k10d_ui_scr_cache_t *c = &g_ui_cache[i];
+        if (c->scr && !c->overflow && c->slot_count > 0U && strcmp(c->key, key) == 0) {
+            if (i != g_ui_cur_cache) {
+                g_ui_cur_cache = i;
+                lv_screen_load(c->scr);
+                k10d_lvgl_mark_full_redraw();
+            }
+            c->last_used      = ++g_ui_lru_clock;
+            g_ui_frame_active = 1U;
+            g_ui_frame_cursor = 0U;
+            lua_pushboolean(L, 1); /* true = retained screen cache hit! */
+            return 1;
+        }
+    }
+
+    /* 2. Cache miss: reuse active slot if empty/cleared, else allocate free slot, else evict LRU */
+    uint32_t target = g_ui_cur_cache;
+    if (cur->key[0] != '\0') {
+        int found = -1;
+        for (uint32_t i = 0U; i < K10D_UI_MAX_CACHED_SCREENS; i++) {
+            if (!g_ui_cache[i].scr || g_ui_cache[i].key[0] == '\0') {
+                found = (int)i;
+                break;
+            }
+        }
+        if (found >= 0) {
+            target = (uint32_t)found;
+        } else {
+            uint32_t best_lru = 0xffffffffU;
+            for (uint32_t i = 0U; i < K10D_UI_MAX_CACHED_SCREENS; i++) {
+                if (i == g_ui_cur_cache) continue;
+                if (g_ui_cache[i].last_used < best_lru) {
+                    best_lru = g_ui_cache[i].last_used;
+                    target = i;
+                }
+            }
+        }
+    }
+
+    k10d_ui_scr_cache_t *dst = &g_ui_cache[target];
+    if (!dst->scr) {
+        dst->scr = lv_obj_create(NULL);
+        lv_obj_remove_flag(dst->scr, LV_OBJ_FLAG_SCROLLABLE);
+        lv_obj_set_style_border_width(dst->scr, 0, 0);
+        lv_obj_set_style_radius(dst->scr, 0, 0);
+        lv_obj_set_style_pad_all(dst->scr, 0, 0);
+    }
+    k10d_ui_reset_cache_entry(dst);
+    if (target != g_ui_cur_cache) {
+        g_ui_cur_cache = target;
+        lv_screen_load(dst->scr);
+    }
+    lv_obj_invalidate(dst->scr);
+    k10d_lvgl_mark_full_redraw();
+
+    size_t n = strlen(key);
+    if (n >= sizeof(dst->key)) n = sizeof(dst->key) - 1U;
+    memcpy(dst->key, key, n);
+    dst->key[n]       = '\0';
+    dst->last_used    = ++g_ui_lru_clock;
+    g_ui_frame_active = 1U;
+    g_ui_frame_cursor = 0U;
+    lua_pushboolean(L, 0); /* false = fresh screen build */
+    return 1;
 }
 
 static int l_ui_set_bg(lua_State *L) {
     uint32_t rgb = (uint32_t)luaL_checkinteger(L, 1);
+    k10d_ui_scr_cache_t *c = k10d_ui_ensure_cache();
+    if (c->bg_set && c->bg == rgb) {
+        return 0;
+    }
     lv_obj_t *scr = lv_screen_active();
     lv_obj_set_style_bg_color(scr, lv_color_hex(rgb), 0);
     lv_obj_set_style_bg_opa(scr, LV_OPA_COVER, 0);
     lv_obj_set_style_pad_all(scr, 0, 0);
+    c->bg = rgb;
+    c->bg_set = 1U;
     return 0;
 }
 
@@ -7442,16 +7634,91 @@ static int l_ui_box(lua_State *L) {
     uint32_t border = (uint32_t)luaL_optinteger(L, 6, 0x3b4252);
     int32_t rad = (int32_t)luaL_optinteger(L, 7, 6);
     int32_t bw  = (int32_t)luaL_optinteger(L, 8, 2);
+    uint8_t want_hide = (w <= 0 || h <= 0) ? 1U : 0U;
+    k10d_ui_scr_cache_t *c = g_ui_frame_active ? k10d_ui_ensure_cache() : NULL;
+
+    if (c) {
+        uint32_t idx = g_ui_frame_cursor++;
+        if (idx < K10D_UI_MAX_SLOTS) {
+            if (idx < c->slot_count && c->slots[idx].kind == K10D_SLOT_BOX && c->slots[idx].obj) {
+                k10d_ui_slot_t *s = &c->slots[idx];
+                lv_obj_t *obj = s->obj;
+                if (want_hide) {
+                    if (!s->hidden) {
+                        lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
+                        s->hidden = 1U;
+                    }
+                } else {
+                    if (s->x != (int16_t)x || s->y != (int16_t)y) {
+                        lv_obj_set_pos(obj, x, y);
+                        s->x = (int16_t)x; s->y = (int16_t)y;
+                    }
+                    if (s->w != (int16_t)w || s->h != (int16_t)h) {
+                        lv_obj_set_size(obj, w, h);
+                        s->w = (int16_t)w; s->h = (int16_t)h;
+                    }
+                    if (s->bg != bg) {
+                        lv_obj_set_style_bg_color(obj, lv_color_hex(bg), 0);
+                        s->bg = bg;
+                    }
+                    if (s->border != border) {
+                        lv_obj_set_style_border_color(obj, lv_color_hex(border), 0);
+                        s->border = border;
+                    }
+                    if (s->bw != (int16_t)bw) {
+                        lv_obj_set_style_border_width(obj, bw, 0);
+                        s->bw = (int16_t)bw;
+                    }
+                    if (s->rad != (int16_t)rad) {
+                        lv_obj_set_style_radius(obj, rad, 0);
+                        s->rad = (int16_t)rad;
+                    }
+                    if (s->hidden) {
+                        lv_obj_remove_flag(obj, LV_OBJ_FLAG_HIDDEN);
+                        s->hidden = 0U;
+                    }
+                }
+                g_ui_perf_slot_hits++;
+                lua_pushlightuserdata(L, obj);
+                return 1;
+            }
+            if (idx < c->slot_count) {
+                k10d_ui_truncate_slots(c, idx);
+            }
+        } else {
+            c->overflow = 1U;
+        }
+    }
+
     lv_obj_t *obj = lv_obj_create(lv_screen_active());
     lv_obj_remove_flag(obj, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_set_pos(obj, x, y);
-    lv_obj_set_size(obj, w, h);
+    lv_obj_set_size(obj, want_hide ? 1 : w, want_hide ? 1 : h);
     lv_obj_set_style_bg_color(obj, lv_color_hex(bg), 0);
     lv_obj_set_style_bg_opa(obj, LV_OPA_COVER, 0);
     lv_obj_set_style_border_color(obj, lv_color_hex(border), 0);
     lv_obj_set_style_border_width(obj, bw, 0);
     lv_obj_set_style_radius(obj, rad, 0);
     lv_obj_set_style_pad_all(obj, 0, 0);
+    if (want_hide) lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
+
+    if (c && g_ui_frame_cursor <= K10D_UI_MAX_SLOTS) {
+        uint32_t idx = g_ui_frame_cursor - 1U;
+        k10d_ui_slot_t *s = &c->slots[idx];
+        s->obj    = obj;
+        s->kind   = K10D_SLOT_BOX;
+        s->hidden = want_hide;
+        s->x      = (int16_t)x;
+        s->y      = (int16_t)y;
+        s->w      = (int16_t)(want_hide ? 1 : w);
+        s->h      = (int16_t)(want_hide ? 1 : h);
+        s->bg     = bg;
+        s->border = border;
+        s->rad    = (int16_t)rad;
+        s->bw     = (int16_t)bw;
+        if (idx + 1U > c->slot_count) c->slot_count = idx + 1U;
+        g_ui_perf_slot_rebuilds++;
+    }
     lua_pushlightuserdata(L, obj);
     return 1;
 }
@@ -7471,11 +7738,70 @@ static int l_ui_label(lua_State *L) {
     int32_t y = (int32_t)luaL_checkinteger(L, 3);
     uint32_t color = (uint32_t)luaL_optinteger(L, 4, 0xF0F0F0);
     int32_t fsz = (int32_t)luaL_optinteger(L, 5, 20);
+    const lv_font_t *font = k10d_pick_font(fsz);
+    k10d_ui_scr_cache_t *c = g_ui_frame_active ? k10d_ui_ensure_cache() : NULL;
+
+    if (c) {
+        uint32_t idx = g_ui_frame_cursor++;
+        if (idx < K10D_UI_MAX_SLOTS) {
+            if (idx < c->slot_count && c->slots[idx].kind == K10D_SLOT_LABEL && c->slots[idx].obj) {
+                k10d_ui_slot_t *s = &c->slots[idx];
+                lv_obj_t *lbl = s->obj;
+                const char *cur = lv_label_get_text(lbl);
+                if (!cur || strcmp(cur, txt) != 0) {
+                    lv_label_set_text(lbl, txt);
+                }
+                if (s->x != (int16_t)x || s->y != (int16_t)y) {
+                    lv_obj_set_pos(lbl, x, y);
+                    s->x = (int16_t)x; s->y = (int16_t)y;
+                }
+                if (s->bg != color) {
+                    lv_obj_set_style_text_color(lbl, lv_color_hex(color), 0);
+                    s->bg = color;
+                }
+                if (k10d_pick_font(s->rad) != font) {
+                    lv_obj_set_style_text_font(lbl, font, 0);
+                    s->rad = (int16_t)fsz;
+                }
+                if (s->hidden) {
+                    lv_obj_remove_flag(lbl, LV_OBJ_FLAG_HIDDEN);
+                    s->hidden = 0U;
+                }
+                g_ui_perf_slot_hits++;
+                lua_pushlightuserdata(L, lbl);
+                return 1;
+            }
+            if (idx < c->slot_count) {
+                k10d_ui_truncate_slots(c, idx);
+            }
+        } else {
+            c->overflow = 1U;
+        }
+    }
+
     lv_obj_t *lbl = lv_label_create(lv_screen_active());
     lv_label_set_text(lbl, txt);
     lv_obj_set_pos(lbl, x, y);
     lv_obj_set_style_text_color(lbl, lv_color_hex(color), 0);
-    lv_obj_set_style_text_font(lbl, k10d_pick_font(fsz), 0);
+    lv_obj_set_style_text_font(lbl, font, 0);
+
+    if (c && g_ui_frame_cursor <= K10D_UI_MAX_SLOTS) {
+        uint32_t idx = g_ui_frame_cursor - 1U;
+        k10d_ui_slot_t *s = &c->slots[idx];
+        s->obj    = lbl;
+        s->kind   = K10D_SLOT_LABEL;
+        s->hidden = 0U;
+        s->x      = (int16_t)x;
+        s->y      = (int16_t)y;
+        s->w      = 0;
+        s->h      = 0;
+        s->bg     = color;
+        s->border = 0U;
+        s->rad    = (int16_t)fsz;
+        s->bw     = 0;
+        if (idx + 1U > c->slot_count) c->slot_count = idx + 1U;
+        g_ui_perf_slot_rebuilds++;
+    }
     lua_pushlightuserdata(L, lbl);
     return 1;
 }
@@ -7485,11 +7811,70 @@ static int l_ui_label_center(lua_State *L) {
     int32_t y = (int32_t)luaL_checkinteger(L, 2);
     uint32_t color = (uint32_t)luaL_optinteger(L, 3, 0xF0F0F0);
     int32_t fsz = (int32_t)luaL_optinteger(L, 4, 20);
+    const lv_font_t *font = k10d_pick_font(fsz);
+    k10d_ui_scr_cache_t *c = g_ui_frame_active ? k10d_ui_ensure_cache() : NULL;
+
+    if (c) {
+        uint32_t idx = g_ui_frame_cursor++;
+        if (idx < K10D_UI_MAX_SLOTS) {
+            if (idx < c->slot_count && c->slots[idx].kind == K10D_SLOT_LABEL_CENTER && c->slots[idx].obj) {
+                k10d_ui_slot_t *s = &c->slots[idx];
+                lv_obj_t *lbl = s->obj;
+                const char *cur = lv_label_get_text(lbl);
+                if (!cur || strcmp(cur, txt) != 0) {
+                    lv_label_set_text(lbl, txt);
+                }
+                if (s->bg != color) {
+                    lv_obj_set_style_text_color(lbl, lv_color_hex(color), 0);
+                    s->bg = color;
+                }
+                if (k10d_pick_font(s->rad) != font) {
+                    lv_obj_set_style_text_font(lbl, font, 0);
+                    s->rad = (int16_t)fsz;
+                }
+                if (s->y != (int16_t)y) {
+                    lv_obj_align(lbl, LV_ALIGN_TOP_MID, 0, y);
+                    s->y = (int16_t)y;
+                }
+                if (s->hidden) {
+                    lv_obj_remove_flag(lbl, LV_OBJ_FLAG_HIDDEN);
+                    s->hidden = 0U;
+                }
+                g_ui_perf_slot_hits++;
+                lua_pushlightuserdata(L, lbl);
+                return 1;
+            }
+            if (idx < c->slot_count) {
+                k10d_ui_truncate_slots(c, idx);
+            }
+        } else {
+            c->overflow = 1U;
+        }
+    }
+
     lv_obj_t *lbl = lv_label_create(lv_screen_active());
     lv_label_set_text(lbl, txt);
     lv_obj_set_style_text_color(lbl, lv_color_hex(color), 0);
-    lv_obj_set_style_text_font(lbl, k10d_pick_font(fsz), 0);
+    lv_obj_set_style_text_font(lbl, font, 0);
     lv_obj_align(lbl, LV_ALIGN_TOP_MID, 0, y);
+
+    if (c && g_ui_frame_cursor <= K10D_UI_MAX_SLOTS) {
+        uint32_t idx = g_ui_frame_cursor - 1U;
+        k10d_ui_slot_t *s = &c->slots[idx];
+        s->obj    = lbl;
+        s->kind   = K10D_SLOT_LABEL_CENTER;
+        s->hidden = 0U;
+        s->x      = 0;
+        s->y      = (int16_t)y;
+        s->w      = 0;
+        s->h      = 0;
+        s->bg     = color;
+        s->border = 0U;
+        s->rad    = (int16_t)fsz;
+        s->bw     = 0;
+        if (idx + 1U > c->slot_count) c->slot_count = idx + 1U;
+        g_ui_perf_slot_rebuilds++;
+    }
     lua_pushlightuserdata(L, lbl);
     return 1;
 }
@@ -7501,6 +7886,46 @@ static int l_ui_bar(lua_State *L) {
     int32_t h = (int32_t)luaL_checkinteger(L, 4);
     int32_t val = (int32_t)luaL_optinteger(L, 5, 50);
     uint32_t col = (uint32_t)luaL_optinteger(L, 6, 0xF5A623);
+    k10d_ui_scr_cache_t *c = g_ui_frame_active ? k10d_ui_ensure_cache() : NULL;
+
+    if (c) {
+        uint32_t idx = g_ui_frame_cursor++;
+        if (idx < K10D_UI_MAX_SLOTS) {
+            if (idx < c->slot_count && c->slots[idx].kind == K10D_SLOT_BAR && c->slots[idx].obj) {
+                k10d_ui_slot_t *s = &c->slots[idx];
+                lv_obj_t *bar = s->obj;
+                if (s->x != (int16_t)x || s->y != (int16_t)y) {
+                    lv_obj_set_pos(bar, x, y);
+                    s->x = (int16_t)x; s->y = (int16_t)y;
+                }
+                if (s->w != (int16_t)w || s->h != (int16_t)h) {
+                    lv_obj_set_size(bar, w, h);
+                    s->w = (int16_t)w; s->h = (int16_t)h;
+                }
+                if (s->rad != (int16_t)val) {
+                    lv_bar_set_value(bar, val, LV_ANIM_OFF);
+                    s->rad = (int16_t)val;
+                }
+                if (s->bg != col) {
+                    lv_obj_set_style_bg_color(bar, lv_color_hex(col), LV_PART_INDICATOR);
+                    s->bg = col;
+                }
+                if (s->hidden) {
+                    lv_obj_remove_flag(bar, LV_OBJ_FLAG_HIDDEN);
+                    s->hidden = 0U;
+                }
+                g_ui_perf_slot_hits++;
+                lua_pushlightuserdata(L, bar);
+                return 1;
+            }
+            if (idx < c->slot_count) {
+                k10d_ui_truncate_slots(c, idx);
+            }
+        } else {
+            c->overflow = 1U;
+        }
+    }
+
     lv_obj_t *bar = lv_bar_create(lv_screen_active());
     lv_obj_set_pos(bar, x, y);
     lv_obj_set_size(bar, w, h);
@@ -7512,6 +7937,24 @@ static int l_ui_bar(lua_State *L) {
     lv_obj_set_style_bg_color(bar, lv_color_hex(col), LV_PART_INDICATOR);
     lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_INDICATOR);
     lv_obj_set_style_radius(bar, 4, LV_PART_INDICATOR);
+
+    if (c && g_ui_frame_cursor <= K10D_UI_MAX_SLOTS) {
+        uint32_t idx = g_ui_frame_cursor - 1U;
+        k10d_ui_slot_t *s = &c->slots[idx];
+        s->obj    = bar;
+        s->kind   = K10D_SLOT_BAR;
+        s->hidden = 0U;
+        s->x      = (int16_t)x;
+        s->y      = (int16_t)y;
+        s->w      = (int16_t)w;
+        s->h      = (int16_t)h;
+        s->bg     = col;
+        s->border = 0U;
+        s->rad    = (int16_t)val;
+        s->bw     = 0;
+        if (idx + 1U > c->slot_count) c->slot_count = idx + 1U;
+        g_ui_perf_slot_rebuilds++;
+    }
     lua_pushlightuserdata(L, bar);
     return 1;
 }
@@ -7522,9 +7965,19 @@ static int l_ui_set_box(lua_State *L) {
     uint32_t border = (uint32_t)luaL_checkinteger(L, 3);
     int32_t bw = (int32_t)luaL_optinteger(L, 4, 1);
     if (obj) {
-        lv_obj_set_style_bg_color(obj, lv_color_hex(bg), 0);
-        lv_obj_set_style_border_color(obj, lv_color_hex(border), 0);
-        lv_obj_set_style_border_width(obj, bw, 0);
+        lv_color_t c_bg = lv_color_hex(bg);
+        lv_color_t c_bd = lv_color_hex(border);
+        if (!lv_color_eq(lv_obj_get_style_bg_color(obj, LV_PART_MAIN), c_bg)) {
+            lv_obj_set_style_bg_color(obj, c_bg, 0);
+        }
+        if (!lv_color_eq(lv_obj_get_style_border_color(obj, LV_PART_MAIN), c_bd)) {
+            lv_obj_set_style_border_color(obj, c_bd, 0);
+        }
+        if (lv_obj_get_style_border_width(obj, LV_PART_MAIN) != bw) {
+            lv_obj_set_style_border_width(obj, bw, 0);
+        }
+        k10d_ui_slot_t *s = k10d_ui_find_slot(obj);
+        if (s) { s->bg = bg; s->border = border; s->bw = (int16_t)bw; }
     }
     return 0;
 }
@@ -7533,7 +7986,10 @@ static int l_ui_set_text(lua_State *L) {
     lv_obj_t *lbl = (lv_obj_t *)lua_touserdata(L, 1);
     const char *txt = luaL_checkstring(L, 2);
     if (lbl) {
-        lv_label_set_text(lbl, txt);
+        const char *cur = lv_label_get_text(lbl);
+        if (!cur || strcmp(cur, txt) != 0) {
+            lv_label_set_text(lbl, txt);
+        }
     }
     return 0;
 }
@@ -7542,7 +7998,12 @@ static int l_ui_set_color(lua_State *L) {
     lv_obj_t *lbl = (lv_obj_t *)lua_touserdata(L, 1);
     uint32_t col = (uint32_t)luaL_checkinteger(L, 2);
     if (lbl) {
-        lv_obj_set_style_text_color(lbl, lv_color_hex(col), 0);
+        lv_color_t c = lv_color_hex(col);
+        if (!lv_color_eq(lv_obj_get_style_text_color(lbl, LV_PART_MAIN), c)) {
+            lv_obj_set_style_text_color(lbl, c, 0);
+        }
+        k10d_ui_slot_t *s = k10d_ui_find_slot(lbl);
+        if (s) s->bg = col;
     }
     return 0;
 }
@@ -7550,8 +8011,10 @@ static int l_ui_set_color(lua_State *L) {
 static int l_ui_set_bar(lua_State *L) {
     lv_obj_t *bar = (lv_obj_t *)lua_touserdata(L, 1);
     int32_t val = (int32_t)luaL_checkinteger(L, 2);
-    if (bar) {
+    if (bar && lv_bar_get_value(bar) != val) {
         lv_bar_set_value(bar, val, LV_ANIM_OFF);
+        k10d_ui_slot_t *s = k10d_ui_find_slot(bar);
+        if (s) s->rad = (int16_t)val;
     }
     return 0;
 }
@@ -7563,18 +8026,86 @@ static int l_ui_set_rect(lua_State *L) {
     int32_t w = (int32_t)luaL_checkinteger(L, 4);
     int32_t h = (int32_t)luaL_checkinteger(L, 5);
     if (obj) {
-        lv_obj_set_pos(obj, x, y);
-        lv_obj_set_size(obj, w, h);
+        if (lv_obj_get_style_x(obj, LV_PART_MAIN) != x ||
+            lv_obj_get_style_y(obj, LV_PART_MAIN) != y) {
+            lv_obj_set_pos(obj, x, y);
+        }
+        if (lv_obj_get_style_width(obj, LV_PART_MAIN) != w ||
+            lv_obj_get_style_height(obj, LV_PART_MAIN) != h) {
+            lv_obj_set_size(obj, w, h);
+        }
+        k10d_ui_slot_t *s = k10d_ui_find_slot(obj);
+        if (s) { s->x = (int16_t)x; s->y = (int16_t)y; s->w = (int16_t)w; s->h = (int16_t)h; }
+    }
+    return 0;
+}
+
+static int l_ui_set_vis(lua_State *L) {
+    lv_obj_t *obj = (lv_obj_t *)lua_touserdata(L, 1);
+    int vis = lua_toboolean(L, 2);
+    if (obj) {
+        int is_hid = lv_obj_has_flag(obj, LV_OBJ_FLAG_HIDDEN) ? 1 : 0;
+        if (vis && is_hid) {
+            lv_obj_remove_flag(obj, LV_OBJ_FLAG_HIDDEN);
+        } else if (!vis && !is_hid) {
+            lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
+        }
+        k10d_ui_slot_t *s = k10d_ui_find_slot(obj);
+        if (s) s->hidden = vis ? 0U : 1U;
     }
     return 0;
 }
 
 static int l_ui_render(lua_State *L) {
     (void)L;
+    if (g_ui_frame_active) {
+        k10d_ui_scr_cache_t *c = k10d_ui_ensure_cache();
+        for (uint32_t i = g_ui_frame_cursor; i < c->slot_count; i++) {
+            k10d_ui_slot_t *s = &c->slots[i];
+            if (s->obj && !s->hidden) {
+                lv_obj_add_flag(s->obj, LV_OBJ_FLAG_HIDDEN);
+                s->hidden = 1U;
+            }
+        }
+        g_ui_frame_active = 0U;
+    }
     /* Let LVGL's native dirty-rect tracker flush ONLY invalidated regions! */
+    uint32_t t0 = k10d_uptime_ms_low();
     lv_tick_inc(33);
     lv_timer_handler();
+    uint32_t dt = k10d_uptime_ms_low() - t0;
+    g_ui_perf_renders++;
+    g_ui_perf_last_ms = dt;
+    g_ui_perf_total_ms += dt;
     return 0;
+}
+
+static int l_ui_perf(lua_State *L) {
+    int reset = lua_toboolean(L, 1);
+    uint32_t fcalls = 0U, fpx = 0U, bskips = 0U, fulls = 0U, fms = 0U;
+    k10d_lvgl_get_perf(&fcalls, &fpx, &bskips, &fulls, &fms, reset);
+    k10d_ui_scr_cache_t *c = g_ui_cache_inited ? &g_ui_cache[g_ui_cur_cache] : NULL;
+    lua_newtable(L);
+    lua_pushinteger(L, (lua_Integer)g_ui_perf_renders);      lua_setfield(L, -2, "renders");
+    lua_pushinteger(L, (lua_Integer)g_ui_perf_last_ms);      lua_setfield(L, -2, "last_ms");
+    lua_pushinteger(L, (lua_Integer)g_ui_perf_total_ms);     lua_setfield(L, -2, "total_ms");
+    lua_pushinteger(L, (lua_Integer)fms);                    lua_setfield(L, -2, "flush_ms");
+    lua_pushinteger(L, (lua_Integer)g_ui_perf_slot_hits);    lua_setfield(L, -2, "slot_hits");
+    lua_pushinteger(L, (lua_Integer)g_ui_perf_slot_rebuilds);lua_setfield(L, -2, "slot_rebuilds");
+    lua_pushinteger(L, (lua_Integer)(c ? c->slot_count : 0U)); lua_setfield(L, -2, "slots");
+    lua_pushinteger(L, (lua_Integer)fcalls);                 lua_setfield(L, -2, "flush_calls");
+    lua_pushinteger(L, (lua_Integer)fpx);                    lua_setfield(L, -2, "flush_px");
+    lua_pushinteger(L, (lua_Integer)bskips);                 lua_setfield(L, -2, "band_skips");
+    lua_pushinteger(L, (lua_Integer)fulls);                  lua_setfield(L, -2, "full_redraws");
+    lua_pushstring(L, c ? c->key : "");                      lua_setfield(L, -2, "frame_key");
+    if (reset) {
+        g_ui_perf_renders       = 0U;
+        g_ui_perf_slot_hits     = 0U;
+        g_ui_perf_slot_rebuilds = 0U;
+        g_ui_perf_last_ms       = 0U;
+        g_ui_perf_total_ms      = 0U;
+    }
+    return 1;
 }
 
 static int l_cam_usb_mode(lua_State *L) {
@@ -7883,9 +8414,10 @@ static const luaL_Reg k10d_cam_lib[] = {
 };
 
 static const luaL_Reg k10d_ui_lib[] = {
-    {"clear",  l_ui_clear},
-    {"set_bg", l_ui_set_bg},
-    {"box",    l_ui_box},
+    {"clear",        l_ui_clear},
+    {"frame",        l_ui_frame},
+    {"set_bg",       l_ui_set_bg},
+    {"box",          l_ui_box},
     {"label",        l_ui_label},
     {"label_center", l_ui_label_center},
     {"bar",          l_ui_bar},
@@ -7894,7 +8426,9 @@ static const luaL_Reg k10d_ui_lib[] = {
     {"set_color",    l_ui_set_color},
     {"set_bar",      l_ui_set_bar},
     {"set_rect",     l_ui_set_rect},
+    {"set_vis",      l_ui_set_vis},
     {"render",       l_ui_render},
+    {"perf",         l_ui_perf},
     {NULL, NULL}
 };
 

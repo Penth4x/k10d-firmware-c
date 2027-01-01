@@ -110,7 +110,16 @@ local function draw_info()
   local drv_txt = fn_items.up.vals[drv_i] or 'Single'
 
   local is_msc = (cam.usb_mode and cam.usb_mode() == 'msc') and true or false
-  local sdi = cam.sd_info()
+  local sdi
+  if built_screen == 'info' and info_ui and info_ui.sdi
+     and info_ui.sdi_n == #shot_lines and info_ui.sdi_msc == is_msc then
+    sdi = info_ui.sdi
+  else
+    sdi = cam.sd_info()
+    if info_ui then
+      info_ui.sdi = sdi; info_ui.sdi_n = #shot_lines; info_ui.sdi_msc = is_msc
+    end
+  end
   local adpt = m42_cfg.adapter()
   local adpt_s = (adpt.short ~= '') and ('+' .. adpt.short) or ''
   local lens_short
@@ -287,6 +296,7 @@ local function draw_info()
   chrome.footer(ft)
 
   info_ui = {
+    sdi = sdi, sdi_n = #shot_lines, sdi_msc = is_msc,
     exp_box = exp_bx, mf_box = mf_bx, shot_box = shot_bx,
     mode_lbl = mode_l, tv_lbl = tv_l, f_lbl = f_l, iso_lbl = iso_l, ev_lbl = ev_l,
     ev_bar = ev_b, mf_lbl = mf_l, fmt_lbl = fmt_l, drv_lbl = drv_l, sr_lbl = sr_l, rec_lbl = rec_l, usb_lbl = usb_l, shot_lbl = shot_l,
@@ -314,9 +324,12 @@ local function scan_sd_scripts()
 end
 
 local function draw_sd_browser()
-  chrome.begin()
-  local fkb, tkb = cam.sd_free_kb()
-  chrome.header('SD LUA SCRIPTS', (tkb > 0) and (fmt_kb(fkb) .. ' free') or 'No SD', T.pro, T.ok)
+  local reused = chrome.begin(nil, 'sd:' .. tostring(#sd_files))
+  if not reused or not hw_tools._sd_hdr then
+    local fkb, tkb = cam.sd_free_kb()
+    hw_tools._sd_hdr = (tkb > 0) and (fmt_kb(fkb) .. ' free') or 'No SD'
+  end
+  chrome.header('SD LUA SCRIPTS', hw_tools._sd_hdr, T.pro, T.ok)
   chrome.body(T.pro)
   if #sd_files == 0 then
     ui.label('No *.LUA scripts found on C:\\ or C:\\LUA', 34, 112, T.value, 16)
@@ -331,9 +344,7 @@ local function draw_sd_browser()
       ui.label(tostring(f.size) .. ' B', 486, y + 13, sel and T.white or T.info, 14)
     end
   end
-  if sd_msg ~= '' then
-    ui.label(sd_msg, 28, 396, T.warn, 14)
-  end
+  ui.label(sd_msg or '', 28, 396, T.warn, 14)
   chrome.footer('U/D: Select   |   OK: Run Lua Script   |   MENU: ' .. tr('back'))
   ui.render()
 end

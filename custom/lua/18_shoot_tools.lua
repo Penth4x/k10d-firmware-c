@@ -162,7 +162,7 @@ local ivl_secs   = { 1, 2, 5, 10, 30, 60 }
 local ivl_delays = { 'Immediate', '2 sec', '10 sec', '1 min' }
 
 local function draw_interval_cfg()
-  chrome.begin()
+  local reused = chrome.begin(nil, 'interval_cfg')
   chrome.header('INTERVAL SHOOTING', string.format('%d shots @ %ds', ivl_cfg.shots, ivl_secs[ivl_cfg.sec_i]), T.rec, T.info)
   chrome.body(T.rec)
   local rows = {
@@ -180,9 +180,12 @@ local function draw_interval_cfg()
     ui.label(vtxt, 290, y + 13, sel and T.white or (i == 4 and T.info or T.value), 16)
   end
   local total_s = (ivl_cfg.shots - 1) * ivl_secs[ivl_cfg.sec_i]
-  local sdi = cam.sd_info()
+  if not reused or ivl_cfg._sd_free_kb == nil then
+    local sdi = cam.sd_info()
+    ivl_cfg._sd_free_kb = sdi and sdi.free_kb or 0
+  end
   ui.box(24, 320, 592, 86, T.card, T.border_hi, 6, 1)
-  ui.label(string.format('Total sequence duration: %d sec  |  SD Free: %s', total_s, fmt_kb(sdi.free_kb)), 38, 336, T.text, 14)
+  ui.label(string.format('Total sequence duration: %d sec  |  SD Free: %s', total_s, fmt_kb(ivl_cfg._sd_free_kb)), 38, 336, T.text, 14)
   ui.label('Saves sequence automatically to C:\\DCIM\\100PENTX', 38, 366, T.info, 14)
   chrome.footer('U/D: Select  |  L/R/Dial: Adjust  |  OK: Activate  |  MENU: ' .. tr('back'))
   ui.render()
@@ -231,9 +234,7 @@ local function draw_memory_cfg()
     local tag = m.on and '[ON]  Remember' or '[OFF] Reset on Boot'
     ui.label(tag, 376, y + 9, sel and T.white or (m.on and T.ok or T.muted), 16)
   end
-  if mem_state.msg ~= '' then
-    ui.label(mem_state.msg, 30, 392, T.ok, 14)
-  end
+  ui.label(mem_state.msg or '', 30, 392, T.ok, 14)
   chrome.footer('U/D: Item  |  L/R: Toggle  |  OK: Save SD  |  GREEN: Reset  |  MENU: ' .. tr('back'))
   ui.render()
 end
@@ -278,10 +279,9 @@ local function draw_af_adjust()
   ui.label('+5', 446, 266, T.muted, 14)
   ui.label('+10 (Back)', 512, 266, T.muted, 14)
 
-  if af_adj.msg ~= '' then
-    ui.box(24, 330, 592, 46, T.card, T.ok, 6, 1)
-    ui.label(af_adj.msg, 38, 344, T.ok, 14)
-  end
+  local has_msg = (af_adj.msg ~= '')
+  ui.box(24, 330, has_msg and 592 or 0, has_msg and 46 or 0, T.card, T.ok, 6, 1)
+  ui.label(has_msg and af_adj.msg or '', 38, 344, T.ok, 14)
   chrome.footer('L/R / Dial: Trim (-10..+10)  |  GREEN: Zero  |  OK: Save to SD  |  MENU: ' .. tr('back'))
   ui.render()
 end
@@ -314,15 +314,14 @@ local function draw_sr_focal()
   ui.box(210, 194, 220, 56, T.sel_bg, T.sel_bd, 8, 3)
   ui.label(string.format('<  %d mm  >', mm), 248, 211, T.white, 20)
 
-  -- 5-slot neighboring focal-length tape ruler
+  -- 5-slot neighboring focal-length tape ruler (fixed slots so edges never shift footer)
   for off = -2, 2 do
     local ni = sr_fl.idx + off
     local x = 76 + (off + 2) * 106
-    if ni >= 1 and ni <= #sr_fl.list then
-      local is_cur = (off == 0)
-      ui.box(x + 28, 264, is_cur and 4 or 2, is_cur and 18 or 10, is_cur and T.value or T.border_hi, is_cur and T.value or T.border_hi, 0, 0)
-      ui.label(tostring(sr_fl.list[ni]), x + 16, 288, is_cur and T.value or T.muted, 14)
-    end
+    local valid = (ni >= 1 and ni <= #sr_fl.list)
+    local is_cur = (off == 0)
+    ui.box(x + 28, 264, valid and (is_cur and 4 or 2) or 0, valid and (is_cur and 18 or 10) or 0, is_cur and T.value or T.border_hi, is_cur and T.value or T.border_hi, 0, 0)
+    ui.label(valid and tostring(sr_fl.list[ni]) or '', x + 16, 288, is_cur and T.value or T.muted, 14)
   end
 
   ui.box(24, 342, 592, 66, T.card, (sr_fl.msg ~= '') and T.ok or T.border, 6, 1)

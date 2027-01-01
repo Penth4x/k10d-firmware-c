@@ -123,9 +123,17 @@ end
 
 local chrome = {}
 
-function chrome.begin(bg)
-  ui.clear()
+function chrome.begin(bg, key)
+  built_screen = nil
+  local reused = false
+  local k = key or screen
+  if k and ui.frame then
+    reused = ui.frame(k) and true or false
+  else
+    ui.clear()
+  end
   ui.set_bg(bg or T.bg)
+  return reused
 end
 
 -- Unified 54px top header bar with crisp left accent rail + optional right badge
@@ -175,17 +183,14 @@ end
 -- Unified 2-button confirmation dialog (Format SD, Reset Settings, Delete Photo, Dust Removal)
 function chrome.confirm_dialog(title, badge, line1, line2, detail, sel_yes, yes_lbl, accent, msg)
   local ac = accent or T.danger
-  chrome.begin()
+  chrome.begin(nil, 'confirm:' .. tostring(title or ''))
   chrome.header(title, badge, ac, T.value)
   chrome.body(ac)
-  if detail and detail ~= '' then
-    ui.box(28, 86, 584, 44, T.card, T.border, 6, 1)
-    ui.label(detail, 42, 100, T.info, 14)
-  end
+  local has_det = (detail and detail ~= '') and true or false
+  ui.box(28, 86, has_det and 584 or 0, has_det and 44 or 0, T.card, T.border, 6, 1)
+  ui.label(has_det and detail or '', 42, 100, T.info, 14)
   ui.label(line1 or '', 32, 148, T.text, 16)
-  if line2 and line2 ~= '' then
-    ui.label(line2, 32, 178, T.value, 14)
-  end
+  ui.label(line2 or '', 32, 178, T.value, 14)
   -- Cancel button (left)
   local c_sel = not sel_yes
   ui.box(116, 226, 186, 56, c_sel and T.play or T.card, c_sel and T.white or T.border_hi, 6, c_sel and 3 or 1)
@@ -193,10 +198,9 @@ function chrome.confirm_dialog(title, badge, line1, line2, detail, sel_yes, yes_
   -- Action button (right)
   ui.box(338, 226, 186, 56, sel_yes and ac or T.card, sel_yes and T.sel_bd or T.border_hi, 6, sel_yes and 3 or 1)
   ui.label(yes_lbl or tr('ok'), 392, 244, T.white, 20)
-  if msg and msg ~= '' then
-    ui.box(28, 308, 584, 44, T.card, T.ok, 6, 1)
-    ui.label(msg, 42, 322, T.ok, 14)
-  end
+  local has_msg = (msg and msg ~= '') and true or false
+  ui.box(28, 308, has_msg and 584 or 0, has_msg and 44 or 0, T.card, T.ok, 6, 1)
+  ui.label(has_msg and msg or '', 42, 322, T.ok, 14)
   chrome.footer('L/R: ' .. tr('cancel') .. ' / ' .. (yes_lbl or tr('ok')) .. '   |   OK: Confirm   |   MENU: ' .. tr('back'))
   ui.render()
 end

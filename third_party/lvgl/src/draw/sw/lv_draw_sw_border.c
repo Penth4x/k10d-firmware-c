@@ -74,6 +74,16 @@ void lv_draw_sw_border(lv_draw_unit_t * draw_unit, const lv_draw_border_dsc_t * 
     int32_t rin = rout - dsc->width;
     if(rin < 0) rin = 0;
 
+    /* Fast-skip if clip_area lies strictly inside the hollow interior (zero border/corner pixels visible) */
+    const lv_area_t * clip = draw_unit->clip_area;
+    if(clip &&
+       ((clip->x1 >= area_inner.x1 + rin && clip->x2 <= area_inner.x2 - rin &&
+         clip->y1 >= area_inner.y1       && clip->y2 <= area_inner.y2) ||
+        (clip->y1 >= area_inner.y1 + rin && clip->y2 <= area_inner.y2 - rin &&
+         clip->x1 >= area_inner.x1       && clip->x2 <= area_inner.x2))) {
+        return;
+    }
+
     if(rout == 0 && rin == 0) {
         draw_border_simple(draw_unit, coords, &area_inner, dsc->color, dsc->opa);
     }

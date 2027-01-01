@@ -523,24 +523,33 @@ end
 function penth4x.draw()
   local cfg = penth4x._cfg
   if #cfg.list == 0 then penth4x.scan() end
-  local tc, tok = 0, false
-  if cam.temp_c then tc, tok = cam.temp_c() end
-  local hdr_r = tok and string.format('%d Prog | %dC', #cfg.list, tc) or string.format('%d Programs', #cfg.list)
-  chrome.begin()
-  chrome.header('EXPOSURE PROGRAMS', hdr_r, T.ok, T.value)
+  local reused = chrome.begin(nil, 'programs')
+  if not reused or not cfg._hdr_r then
+    local tc, tok = 0, false
+    if cam.temp_c then tc, tok = cam.temp_c() end
+    cfg._hdr_r = tok and string.format('%d Prog | %dC', #cfg.list, tc) or string.format('%d Programs', #cfg.list)
+    local _, _, tlbl, fmm, fn = penth4x.npf_tv(1.0)
+    cfg._npf_txt = string.format('Live NPF Tv: %s (%dmm f/%.1f) - auto-restores when done.', tlbl, fmm, fn)
+  end
+  chrome.header('EXPOSURE PROGRAMS', cfg._hdr_r, T.ok, T.value)
   chrome.body(T.ok)
   local max_vis = 5
   local start_i = math.max(1, math.min(cfg.idx - 2, math.max(1, #cfg.list - max_vis + 1)))
   for row = 0, max_vis - 1 do
     local i = start_i + row
     local p = cfg.list[i]
+    local y = 76 + row * 46
+    local sel = (i == cfg.idx)
     if p then
-      local y = 76 + row * 46
-      local sel = (i == cfg.idx)
       ui.box(24, y, 592, 40, sel and T.sel_bg or ((row % 2 == 1) and T.card or T.card_alt), sel and T.sel_bd or T.border, 5, sel and 2 or 1)
       ui.label(p.name, 38, y + 10, sel and T.sel_fg or T.text, 16)
       ui.box(508, y + 7, 94, 26, sel and T.bg or T.card_alt, sel and T.value or T.ok, 4, 1)
       ui.label(p.tag or 'PROG', 518, y + 12, sel and T.value or T.ok, 14)
+    else
+      ui.box(24, y, 0, 0, T.card, T.border, 5, 1)
+      ui.label('', 38, y + 10, T.text, 16)
+      ui.box(508, y + 7, 0, 0, T.card_alt, T.ok, 4, 1)
+      ui.label('', 518, y + 12, T.ok, 14)
     end
   end
   local cur = cfg.list[cfg.idx]
@@ -548,12 +557,8 @@ function penth4x.draw()
   ui.label(cur and cur.desc1 or 'Drop custom .LUA recipes into C:\\PROGRAMS\\ on SD card.', 38, 318, T.info, 14)
   ui.label(cur and cur.desc2 or '', 38, 340, T.muted, 14)
   ui.box(24, 374, 592, 38, T.card_alt, (cfg.msg ~= '') and T.ok or T.border, 5, 1)
-  local st_txt = (cfg.msg ~= '') and string.sub(cfg.msg, 1, 56) or (function()
-    local _, _, tlbl, fmm, fn = penth4x.npf_tv(1.0)
-    return string.format('Live NPF Tv: %s (%dmm f/%.1f) - auto-restores when done.', tlbl, fmm, fn)
-  end)()
+  local st_txt = (cfg.msg ~= '') and string.sub(cfg.msg, 1, 56) or (cfg._npf_txt or '')
   ui.label(st_txt, 38, 385, (cfg.msg ~= '') and T.ok or T.muted, 14)
   chrome.footer('U/D: Select  |  OK: Launch Program  |  RAW: Rescan SD  |  MENU: ' .. tr('back'))
-  built_screen = 'programs'
   ui.render()
 end

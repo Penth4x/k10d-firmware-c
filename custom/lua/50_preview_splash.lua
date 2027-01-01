@@ -95,7 +95,10 @@ local function draw_preview()
   if asp_i > 1 and cam.lab_aspect_mask then
     cam.lab_aspect_mask(asp_i - 1)
   end
-  ui.clear()
+  local gm = pz.grid_mode or 0
+  local has_desq_bars = (asp_i == 1 and lab.desq_i > 1)
+  built_screen = nil
+  ui.frame('preview:' .. tostring(gm) .. ':' .. (prev_zoom2x and '1' or '0') .. ':' .. (has_desq_bars and '1' or '0'))
   ui.set_bg(T.key_trans) -- 0xF81F -> 4-bit hardware alpha 0x0 (transparent Layer A viewport!)
   local lens = m42_lenses[m42_idx]
   local r = recipes[recipe_idx]
@@ -105,7 +108,6 @@ local function draw_preview()
   if tv_i < 1 then tv_i = 1 elseif tv_i > #tv_table then tv_i = #tv_table end
   local ev_str = (ev_labels[ev_steps + 7] or '0.0') .. 'EV'
   -- Optional composition grid overlay (Fn toggles: Off / 3x3 Thirds / Golden Ratio Phi)
-  local gm = pz.grid_mode or 0
   if gm == 1 then
     ui.box(213, 44, 1, 380, T.border_hi, T.border_hi, 0, 0)
     ui.box(426, 44, 1, 380, T.border_hi, T.border_hi, 0, 0)
@@ -144,17 +146,13 @@ local function draw_preview()
   end
   -- Center SAFOX MF focus confirmation bracket
   ui.box(296, 216, 48, 48, T.key_trans, mf_locked and T.ok or T.value, 0, 2)
-  -- Live 16-bin Layer A Luma Histogram (frosted-glass bottom-right overlay)
+  -- Live 16-bin Layer A Luma Histogram (fixed 16 slots -> zero bottom-strip shift)
   ui.box(464, 356, 164, 60, T.frost, T.border_hi, 0, 1)
   ui.label('HISTOGRAM', 472, 360, T.muted, 14)
-  if hist then
-    for i = 1, 16 do
-      local h = hist[i] or 0
-      if h > 0 then
-        local bcol = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
-        ui.box(470 + (i - 1) * 9, 412 - h, 7, h, bcol, bcol, 0, 0)
-      end
-    end
+  for i = 1, 16 do
+    local h = (hist and hist[i]) or 0
+    local bcol = (i >= 14) and T.value or ((i <= 3) and T.info or T.text)
+    ui.box(470 + (i - 1) * 9, 412 - h, (h > 0) and 7 or 0, h, bcol, bcol, 0, 0)
   end
   -- Bottom frosted-glass exposure telemetry strip
   ui.box(0, 424, 640, 56, T.frost, T.border, 0, 1)

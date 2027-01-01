@@ -298,7 +298,7 @@ local function draw_lut_menu()
   local cur = it and it.r or recipes[recipe_idx] or recipes[1]
   local crumb = t.lbl .. ((#t.fams > 1) and (' > ' .. f.lbl) or '') .. (it and (' > ' .. it.lbl) or '')
 
-  chrome.begin()
+  chrome.begin(nil, 'lut')
   chrome.header(pk.for_rdev and 'DEVELOP: FILM STOCK' or 'FILM STOCK PICKER', string.sub(crumb, 1, 28), T.pro, t.col or T.value)
 
   -- 3 Miller Columns: [1. TYPE] (x=12, w=150) | [2. FAMILY] (x=170, w=186) | [3. STOCK/ISO] (x=364, w=264)
@@ -313,50 +313,66 @@ local function draw_lut_menu()
     ui.label(c.hdr, c.x + 10, 74, c.active and T.sel_fg or T.muted, 14)
   end
 
-  -- Column 1: Types (5 rows)
-  for i, tp in ipairs(tree) do
+  -- Column 1: Types (5 fixed slots)
+  for i = 1, 5 do
+    local tp = tree[i]
     local y = 102 + (i - 1) * 44
     local sel = (i == pk.type_i)
     local act = sel and (pk.col == 1)
-    ui.box(18, y, 138, 38, act and T.sel_bg or (sel and T.card_alt or T.card), act and T.sel_bd or (sel and tp.col or T.border), 5, act and 2 or 1)
-    ui.box(22, y + 7, 5, 24, tp.col, tp.col, 2, 0)
-    ui.label(tp.lbl, 32, y + 10, act and T.sel_fg or (sel and T.white or T.text), 16)
-    ui.label(tostring(tp.count), 130, y + 11, act and T.sel_fg or T.muted, 14)
+    if tp then
+      ui.box(18, y, 138, 38, act and T.sel_bg or (sel and T.card_alt or T.card), act and T.sel_bd or (sel and tp.col or T.border), 5, act and 2 or 1)
+      ui.box(22, y + 7, 5, 24, tp.col, tp.col, 2, 0)
+      ui.label(tp.lbl, 32, y + 10, act and T.sel_fg or (sel and T.white or T.text), 16)
+      ui.label(tostring(tp.count), 130, y + 11, act and T.sel_fg or T.muted, 14)
+    else
+      ui.box(18, y, 0, 0, T.card, T.border, 5, 1)
+      ui.box(22, y + 7, 0, 0, T.border, T.border, 2, 0)
+      ui.label('', 32, y + 10, T.text, 16)
+      ui.label('', 130, y + 11, T.muted, 14)
+    end
   end
 
-  -- Column 2: Families (<= 5 rows)
-  for i, fm in ipairs(t.fams) do
+  -- Column 2: Families (5 fixed slots for zero-rebuild diffing across Types)
+  for i = 1, 5 do
+    local fm = t.fams[i]
     local y = 102 + (i - 1) * 44
     local sel = (i == pk.fam_i)
     local act = sel and (pk.col == 2)
-    ui.box(176, y, 174, 38, act and T.sel_bg or (sel and T.card_alt or T.card), act and T.sel_bd or (sel and t.col or T.border), 5, act and 2 or 1)
-    ui.label(string.sub(fm.lbl, 1, 13), 184, y + 10, act and T.sel_fg or (sel and T.white or T.text), 16)
-    ui.label(tostring(#fm.items), 324, y + 11, act and T.sel_fg or T.muted, 14)
-  end
-
-  -- Column 3: Stocks / ISO Variants (up to 8 visible at once -> ZERO scrolling for all built-in/ROM families!)
-  local n_stk = #f.items
-  if n_stk == 0 then
-    ui.label('No .K10 files', 382, 130, T.muted, 16)
-    ui.label('Put *.K10 in', 382, 160, T.muted, 14)
-    ui.label('C:\\RECIPES\\', 382, 182, T.info, 14)
-    ui.label('GREEN: Rescan', 382, 214, T.ok, 14)
-  else
-    local vis = 8
-    local top = math.max(1, math.min(math.max(1, n_stk - vis + 1), pk.stk_i - 3))
-    for slot = 1, math.min(vis, n_stk) do
-      local i = top + slot - 1
-      local ent = f.items[i]
-      if ent then
-        local y = 100 + (slot - 1) * 34
-        local sel = (i == pk.stk_i)
-        local act = sel and (pk.col == 3)
-        ui.box(370, y, 252, 30, act and T.sel_bg or (sel and T.card_alt or ((slot % 2 == 0) and T.card or T.surface)), act and T.sel_bd or (sel and t.col or T.border), 4, act and 2 or 1)
-        ui.box(374, y + 5, 5, 20, ent.r.c1 or t.col, ent.r.c1 or t.col, 2, 0)
-        ui.label(string.sub(ent.lbl, 1, 21), 385, y + 6, act and T.sel_fg or (sel and T.white or T.text), 16)
-      end
+    if fm then
+      ui.box(176, y, 174, 38, act and T.sel_bg or (sel and T.card_alt or T.card), act and T.sel_bd or (sel and t.col or T.border), 5, act and 2 or 1)
+      ui.label(string.sub(fm.lbl, 1, 13), 184, y + 10, act and T.sel_fg or (sel and T.white or T.text), 16)
+      ui.label(tostring(#fm.items), 324, y + 11, act and T.sel_fg or T.muted, 14)
+    else
+      ui.box(176, y, 0, 0, T.card, T.border, 5, 1)
+      ui.label('', 184, y + 10, T.text, 16)
+      ui.label('', 324, y + 11, T.muted, 14)
     end
   end
+
+  -- Column 3: Stocks / ISO Variants (8 fixed slots + 4 empty-state hint labels)
+  local n_stk = #f.items
+  local vis = 8
+  local top = (n_stk > 0) and math.max(1, math.min(math.max(1, n_stk - vis + 1), pk.stk_i - 3)) or 1
+  for slot = 1, vis do
+    local i = top + slot - 1
+    local ent = (n_stk > 0) and f.items[i] or nil
+    local y = 100 + (slot - 1) * 34
+    if ent then
+      local sel = (i == pk.stk_i)
+      local act = sel and (pk.col == 3)
+      ui.box(370, y, 252, 30, act and T.sel_bg or (sel and T.card_alt or ((slot % 2 == 0) and T.card or T.surface)), act and T.sel_bd or (sel and t.col or T.border), 4, act and 2 or 1)
+      ui.box(374, y + 5, 5, 20, ent.r.c1 or t.col, ent.r.c1 or t.col, 2, 0)
+      ui.label(string.sub(ent.lbl, 1, 21), 385, y + 6, act and T.sel_fg or (sel and T.white or T.text), 16)
+    else
+      ui.box(370, y, 0, 0, T.card, T.border, 4, 1)
+      ui.box(374, y + 5, 0, 0, T.border, T.border, 2, 0)
+      ui.label('', 385, y + 6, T.text, 16)
+    end
+  end
+  ui.label((n_stk == 0) and 'No .K10 files' or '', 382, 130, T.muted, 16)
+  ui.label((n_stk == 0) and 'Put *.K10 in' or '', 382, 160, T.muted, 14)
+  ui.label((n_stk == 0) and 'C:\\RECIPES\\' or '', 382, 182, T.info, 14)
+  ui.label((n_stk == 0) and 'GREEN: Rescan' or '', 382, 214, T.ok, 14)
 
   -- Compact selected stock info bar (y=388..432)
   local info_txt = string.sub(cur.name .. '  |  ' .. (cur.desc or '') .. '  (' .. (cur.desc2 or '') .. ')', 1, 66)
@@ -373,7 +389,6 @@ local function draw_lut_menu()
 
   local ok_hint = (pk.col < 3 and (#t.fams > 1 or pk.col == 1)) and 'OK:Next' or 'OK:Apply'
   chrome.footer('U/D,Rear:Pick | L/R:Col | Front:Type | ' .. ok_hint .. ' | RAW:Lab | MENU:Back')
-  built_screen = 'lut'
   ui.render()
 end
 
