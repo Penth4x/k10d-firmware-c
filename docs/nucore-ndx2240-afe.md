@@ -79,3 +79,41 @@ Tested via the built-in opt-in Lua lab hooks (`cam.afe_gains`, `cam.afe_dig_gain
 ### 5. Diagnostic & Mad-Scientist Registers (`0x45`, `0x49`, `0x80`/`0x81`)
 - **CDS Sample-Phase Delay (`0x45`, 4-bit `0..15`):** Sweep per-body CDS sample timing to find the exact minimum read-noise sweet spot — or intentionally detune it for real analog-circuit ringing/glitch aesthetics.
 - **On-Chip Measurement Bus (`0x49` + `0x80`/`0x81`, `apex_mode_ctrl.c:1174`):** Read out and decode the dual 32-bit internal measurements from both NuCORE chips (likely die temperature, internal reference, or clock/gain calibration).
+
+---
+
+## 5. Decoded NuCORE NDX-2240 TG Sequencer 16-Bit ISA (Initial Spec)
+
+Disassembled from the three stock ROM tables uploaded over SPI Ch2 by `apex_write_pattern_values_to_object()` (`cpu/src/common/apex_mode_ctrl.c:2402`):
+- **Bank A (`0x1000..0x11ff`):** 360 × 16-bit words from ROM `0x1059b76c` (uploaded with `0x1429 = 0x1000`; standby loop `+0x029..+0x043`, capture setup `+0x044..+0x076`, active readout `+0x077..+0x12e`, pin-sequenced drain/teardown `+0x12f..+0x167`).
+- **Bank B (`0x1200..0x13ff`):** 396 words from ROM `0x1059b2b8` (`field_0xc2 == 0`) or 286 words from ROM `0x1059ba42` (`field_0xc2 != 0`) (uploaded with `0x1429 = 0`; dual-field vertical transfer & line loops + 4 V1–V4 edge-setup subroutines at `+0x136`, `+0x14b`, `+0x160`, `+0x177` in Bank B0).
+
+The entire sequencer uses **~12 instruction families** with a 9-bit PC (`0x000..0x1ff` per 512-word bank) and a 12-bit accumulator `A`:
+
+| Encoding | Mnemonic | Verified Semantics |
+| --- | --- | --- |
+| `0x0000` | `NOP` | 1-cycle no-op |
+| `0x0020` | `RET` | Return from `CALL` subroutine |
+| `0x0001..0x001f` | `IMM_LO imm5` | Load small immediate (`0x08..0x18`) into `A` |
+| `0x0040..0x005f` | `OUT reg, A` | Write `A` to TG waveform timing register (`0x40/41`, `0x42/43`, `0x50/51`, `0x52/53` = V1–V4 rise/fall edges; `0x4c`/`0x4e`/`0x5c`/`0x5f` = period/line/ctrl) |
+| `0x0080..0x00ff` | `WAIT N` | Short delay of `N = (w - 0x80)` cycles (`0..127`) |
+| `0x0243`, `0x02a3`, `0x02b3` | `MOV rX, A` | Load internal counter/port register (`0x0243` = outer `DJNZ` loop counter; `0x02a3`/`0x02b3` = output port latches) |
+| `0x0303..0x0383`, `0x03f3` | `MOV cfg[n], A` | Write TG setup/mode register (`0..8`, `15`) |
+| `0x0400 \| a9` / `0x0600 \| a9` | `JMP` / `CALL` | Unconditional 9-bit jump / subroutine call (`BankB0` vs `BankB1` shifts all `CALL` targets by `0x2d` / `0x49` / `0x42`) |
+| `0x18xx` / `0x1cxx` / `0x14xx` | `PIN_SET` / `PIN_CLR` / `PIN_XOR` | Bitwise set/clear/toggle output port (`0x03`, `0xa3`, `0xb3`) using mask in `A` |
+| `0x19xx` | `PULSE mask` | Strobe transfer/clock bitmask (`1901 -> 1902 -> 1904 -> 1908` = 4-phase CCD transfer strobes) |
+| `0x2600 \| a9` | `WAIT_A` | Self-loop (`a9 == pc`) decrementing `A` down to 0 (e.g. `b143 260c` = wait 323 ticks) |
+| `0x2800 \| a9` | `DJNZ` | Decrement `0x0243` loop counter and branch to `a9` (e.g. `b3de 0243 ... 28ff` = loop `990` lines) |
+| `0x2a..0x2e \| a9`, `0x40..0x4d \| a9` | `BR_COND a9` | Conditional 9-bit branches on external mode (`0x1428`) / field / sync flags |
+| `0xc200` / `0xc400` | `WAIT_SYNC` | Stall until H/V sync or sequencer trigger event |
+| `0x0bxx`, `0x0cxx`, `0x0d2c`, `0x0f32`, `0x8e0c`, `0x9003` | `CTL/SYNC` | Counter/mode/field-select sync ops (`0x0b00`/`0x0b01` = Field 0/1; `0x0c00..0x0c11` = phase/gate select) |
+
+### Verified Pentax V1–V4 Waveform Subroutines (Bank B0)
+- **`+0x136` / `+0x14b` (Fast Paired V-Flush):** `V1/V2 = 5..44` (or `5..46`), `V3/V4 = 83..122` (or `87..128`), `r0x5c = 0x80c`, period `r0x4c = 156` (or `164`). Safe 2.3×-faster vertical line flush/skip.
+- **`+0x160` / `+0x177` (4-Phase Active Readout):** `V1 = 54..122`, `V2 = 20..88`, `V3 = 156..224`, `V4 = 190..258` (or `56..128`, `20..92`, `164..236`, `200..272`), `r0x5c = 0x80c`, `r0x5f = 2`, period `r0x4c = 352` (or `372`).
+
+### QEMU-FRN Modeling Goals (for Ferro)
+Modeling the NuCORE SPI Ch2 TG SRAM (`0x1000..0x13ff`), control/counters (`0x1400..0x1429`), and this ~12-opcode sequencer in `qemu-frn` will let us:
+1. Run unmodified stock `BankA`/`BankB0`/`BankB1` microcode and verify exact line count / field timing against PRIME CCD-IF (`0x4000c240..c540`).
+2. Assert CCD clock safety invariants (no stuck-high V1–V4 phases, no illegal overlap) before testing custom microcode on real Body #1 silicon.
+3. Prototype custom TG patterns — **ROI center-crop** (fast V-flush top/bottom for 10+ fps 1:1 Live View), **2×/4× analog vertical charge binning**, and **single-field monochrome readout** — end-to-end in QEMU first.
