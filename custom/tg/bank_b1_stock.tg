@@ -1,0 +1,303 @@
+; NuCORE NDX-2240 TG Microcode - Bank B1 (289 words, SRAM 0x1200..0x1320)
+.bank B1
+
+    LDI 0xf7c  ; 3964                  ; 0x000: bf7c
+    OUT r5f, A  ; V span/div           ; 0x001: 005f
+    CTL_B 0x00                         ; 0x002: 0b00
+    CALL sub_09d                       ; 0x003: 069d
+    NOP                                ; 0x004: 0000
+    WAIT 60                            ; 0x005: 00bc
+    LDI 0x00f  ; 15                    ; 0x006: b00f
+    PIN_SET 0xa3, A                    ; 0x007: 18a3
+    WAIT 18                            ; 0x008: 0092
+    LDI 0x1e4  ; 484                   ; 0x009: b1e4
+    MOV PORT_B, A                      ; 0x00a: 02b3
+    LDI 0x143  ; 323                   ; 0x00b: b143
+    WAIT_A                             ; 0x00c: 260c
+    LDI 0x01b  ; 27                    ; 0x00d: b01b
+    PIN_SET 0xb3, A                    ; 0x00e: 18b3
+    PIN_CLR 0xb3, A                    ; 0x00f: 1cb3
+    LDI 0x147  ; 327                   ; 0x010: b147
+    WAIT_A                             ; 0x011: 2611
+    LDI 0x01b  ; 27                    ; 0x012: b01b
+    PIN_SET 0xb3, A                    ; 0x013: 18b3
+    LDI 0x00f  ; 15                    ; 0x014: b00f
+    PIN_CLR 0xa3, A                    ; 0x015: 1ca3
+    LDI 0xa4b  ; 2635                  ; 0x016: ba4b
+    WAIT_A                             ; 0x017: 2617
+    NOP                                ; 0x018: 0000
+    LDI 0xdcd  ; 3533                  ; 0x019: bdcd
+    OUT r4e, A  ; H period             ; 0x01a: 004e
+    WAIT 78                            ; 0x01b: 00ce
+    LDI 0x01b  ; 27                    ; 0x01c: b01b
+    PIN_CLR 0xb3, A                    ; 0x01d: 1cb3
+    CTL_C 0x02                         ; 0x01e: 0c02
+    WAIT 45                            ; 0x01f: 00ad
+    PULSE 0x01                         ; 0x020: 1901
+    LDI 0x114  ; 276                   ; 0x021: b114
+    WAIT_A                             ; 0x022: 2622
+    LDI 0x01b  ; 27                    ; 0x023: b01b
+    PIN_SET 0xb3, A                    ; 0x024: 18b3
+    PIN_CLR 0xb3, A                    ; 0x025: 1cb3
+    LDI 0x147  ; 327                   ; 0x026: b147
+    WAIT_A                             ; 0x027: 2627
+    LDI 0x01b  ; 27                    ; 0x028: b01b
+    PIN_SET 0xb3, A                    ; 0x029: 18b3
+    LDI 0xae5  ; 2789                  ; 0x02a: bae5
+    WAIT_A                             ; 0x02b: 262b
+    NOP                                ; 0x02c: 0000
+    WAIT 80                            ; 0x02d: 00d0
+    LDI 0x1e4  ; 484                   ; 0x02e: b1e4
+    MOV PORT_B, A                      ; 0x02f: 02b3
+    LDI 0x143  ; 323                   ; 0x030: b143
+    WAIT_A                             ; 0x031: 2631
+    LDI 0x01b  ; 27                    ; 0x032: b01b
+    PIN_SET 0xb3, A                    ; 0x033: 18b3
+    PIN_CLR 0xb3, A                    ; 0x034: 1cb3
+    LDI 0x147  ; 327                   ; 0x035: b147
+    WAIT_A                             ; 0x036: 2636
+    LDI 0x01b  ; 27                    ; 0x037: b01b
+    PIN_SET 0xb3, A                    ; 0x038: 18b3
+    LDI 0x7b9  ; 1977                  ; 0x039: b7b9
+    WAIT_A                             ; 0x03a: 263a
+    CTL_C 0x11                         ; 0x03b: 0c11
+    LDI 0x09c  ; 156                   ; 0x03c: b09c
+    WAIT_A                             ; 0x03d: 263d
+    PULSE 0x02                         ; 0x03e: 1902
+    WAIT 116                           ; 0x03f: 00f4
+    CTL_C 0x03                         ; 0x040: 0c03
+    WAIT 40                            ; 0x041: 00a8
+    PULSE 0x12                         ; 0x042: 1912
+    WAIT 73                            ; 0x043: 00c9
+    CTL_C 0x00                         ; 0x044: 0c00
+    WAIT 40                            ; 0x045: 00a8
+    PULSE 0x04                         ; 0x046: 1904
+    WAIT 40                            ; 0x047: 00a8
+    CTL_C 0x01                         ; 0x048: 0c01
+    WAIT 41                            ; 0x049: 00a9
+    PULSE 0x08                         ; 0x04a: 1908
+    LDI 0x0bb  ; 187                   ; 0x04b: b0bb
+    WAIT_A                             ; 0x04c: 264c
+    CALL sub_0ce                       ; 0x04d: 06ce
+    LDI 0x000  ; 0                     ; 0x04e: b000
+    MOV PORT_A, A                      ; 0x04f: 02a3
+    WAIT 17                            ; 0x050: 0091
+    LDI 0x7be  ; 1982                  ; 0x051: b7be
+    OUT r5f, A  ; V span/div           ; 0x052: 005f
+    CTL_B 0x01                         ; 0x053: 0b01
+    NOP                                ; 0x054: 0000
+    CALL sub_09d                       ; 0x055: 069d
+    NOP                                ; 0x056: 0000
+    LDI 0xdcd  ; 3533                  ; 0x057: bdcd
+    OUT r4e, A  ; H period             ; 0x058: 004e
+    WAIT 78                            ; 0x059: 00ce
+    LDI 0x1e4  ; 484                   ; 0x05a: b1e4
+    MOV PORT_B, A                      ; 0x05b: 02b3
+    CTL_C 0x02                         ; 0x05c: 0c02
+    WAIT 45                            ; 0x05d: 00ad
+    PULSE 0x01                         ; 0x05e: 1901
+    WAIT 40                            ; 0x05f: 00a8
+    CTL_C 0x03                         ; 0x060: 0c03
+    WAIT 40                            ; 0x061: 00a8
+    PULSE 0x02                         ; 0x062: 1902
+    WAIT 40                            ; 0x063: 00a8
+    CTL_C 0x00                         ; 0x064: 0c00
+    WAIT 41                            ; 0x065: 00a9
+    PULSE 0x04                         ; 0x066: 1904
+    WAIT 113                           ; 0x067: 00f1
+    LDI 0x01b  ; 27                    ; 0x068: b01b
+    PIN_SET 0xb3, A                    ; 0x069: 18b3
+    PIN_CLR 0xb3, A                    ; 0x06a: 1cb3
+    LDI 0x147  ; 327                   ; 0x06b: b147
+    WAIT_A                             ; 0x06c: 266c
+    LDI 0x01b  ; 27                    ; 0x06d: b01b
+    PIN_SET 0xb3, A                    ; 0x06e: 18b3
+    LDI 0xae5  ; 2789                  ; 0x06f: bae5
+    WAIT_A                             ; 0x070: 2670
+    NOP                                ; 0x071: 0000
+    WAIT 80                            ; 0x072: 00d0
+    LDI 0x1e4  ; 484                   ; 0x073: b1e4
+    MOV PORT_B, A                      ; 0x074: 02b3
+    LDI 0x143  ; 323                   ; 0x075: b143
+    WAIT_A                             ; 0x076: 2676
+    LDI 0x01b  ; 27                    ; 0x077: b01b
+    PIN_SET 0xb3, A                    ; 0x078: 18b3
+    PIN_CLR 0xb3, A                    ; 0x079: 1cb3
+    LDI 0x147  ; 327                   ; 0x07a: b147
+    WAIT_A                             ; 0x07b: 267b
+    LDI 0x01b  ; 27                    ; 0x07c: b01b
+    PIN_SET 0xb3, A                    ; 0x07d: 18b3
+    LDI 0x7b9  ; 1977                  ; 0x07e: b7b9
+    WAIT_A                             ; 0x07f: 267f
+    CTL_C 0x10                         ; 0x080: 0c10
+    LDI 0x09c  ; 156                   ; 0x081: b09c
+    WAIT_A                             ; 0x082: 2682
+    PULSE 0x08                         ; 0x083: 1908
+    WAIT 116                           ; 0x084: 00f4
+    CTL_C 0x01                         ; 0x085: 0c01
+    WAIT 40                            ; 0x086: 00a8
+    PULSE 0x11                         ; 0x087: 1911
+    WAIT 73                            ; 0x088: 00c9
+    CTL_C 0x02                         ; 0x089: 0c02
+    WAIT 40                            ; 0x08a: 00a8
+    PULSE 0x01                         ; 0x08b: 1901
+    WAIT 40                            ; 0x08c: 00a8
+    CTL_C 0x03                         ; 0x08d: 0c03
+    WAIT 40                            ; 0x08e: 00a8
+    PULSE 0x02                         ; 0x08f: 1902
+    WAIT 41                            ; 0x090: 00a9
+    CTL_C 0x00                         ; 0x091: 0c00
+    WAIT 40                            ; 0x092: 00a8
+    PULSE 0x04                         ; 0x093: 1904
+    WAIT 40                            ; 0x094: 00a8
+    CTL_C 0x01                         ; 0x095: 0c01
+    WAIT 40                            ; 0x096: 00a8
+    PULSE 0x08                         ; 0x097: 1908
+    WAIT 25                            ; 0x098: 0099
+    CALL sub_0ce                       ; 0x099: 06ce
+    NOP                                ; 0x09a: 0000
+    NOP                                ; 0x09b: 0000
+    HALT                               ; 0x09c: 0010
+sub_09d:
+    CALL sub_0f4                       ; 0x09d: 06f4
+    LDI 0x000  ; 0                     ; 0x09e: b000
+    MOV PORT_A, A                      ; 0x09f: 02a3
+    WAIT 103                           ; 0x0a0: 00e7
+    WAIT_SYNC_C4                       ; 0x0a1: c400
+    LDI 0x800  ; 2048                  ; 0x0a2: b800
+    MOV PORT_A, A                      ; 0x0a3: 02a3
+    NOP                                ; 0x0a4: 0000
+    WAIT 75                            ; 0x0a5: 00cb
+    LDI 0x80f  ; 2063                  ; 0x0a6: b80f
+    MOV PORT_A, A                      ; 0x0a7: 02a3
+    WAIT 3                             ; 0x0a8: 0083
+    LDI 0x1e4  ; 484                   ; 0x0a9: b1e4
+    MOV PORT_B, A                      ; 0x0aa: 02b3
+    LDI 0x143  ; 323                   ; 0x0ab: b143
+    WAIT_A                             ; 0x0ac: 26ac
+    LDI 0x01b  ; 27                    ; 0x0ad: b01b
+    PIN_SET 0xb3, A                    ; 0x0ae: 18b3
+    PIN_CLR 0xb3, A                    ; 0x0af: 1cb3
+    LDI 0x147  ; 327                   ; 0x0b0: b147
+    WAIT_A                             ; 0x0b1: 26b1
+    LDI 0x01b  ; 27                    ; 0x0b2: b01b
+    PIN_SET 0xb3, A                    ; 0x0b3: 18b3
+    LD_C0 0xe4  ; 228                  ; 0x0b4: 09e4
+L_0b5:
+    WAIT 127                           ; 0x0b5: 00ff
+    DJNZ L_0b5                         ; 0x0b6: 28b5
+    WAIT 55                            ; 0x0b7: 00b7
+    WAIT_SYNC_C4                       ; 0x0b8: c400
+    BR_SYNC L_0c5                      ; 0x0b9: 2ac5
+    LDI 0x97d  ; 2429                  ; 0x0ba: b97d
+    MOV C0, A                          ; 0x0bb: 0243
+L_0bc:
+    WAIT 127                           ; 0x0bc: 00ff
+    WAIT 0                             ; 0x0bd: 0080
+    DJNZ L_0bc                         ; 0x0be: 28bc
+    WAIT 6                             ; 0x0bf: 0086
+    WAIT 100                           ; 0x0c0: 00e4
+    WAIT 100                           ; 0x0c1: 00e4
+    WAIT 100                           ; 0x0c2: 00e4
+    WAIT 5                             ; 0x0c3: 0085
+    JMP L_0ca                          ; 0x0c4: 04ca
+L_0c5:
+    LDI 0x915  ; 2325                  ; 0x0c5: b915
+    MOV C0, A                          ; 0x0c6: 0243
+L_0c7:
+    WAIT 127                           ; 0x0c7: 00ff
+    DJNZ L_0c7                         ; 0x0c8: 28c7
+    WAIT 88                            ; 0x0c9: 00d8
+L_0ca:
+    LDI 0x00f  ; 15                    ; 0x0ca: b00f
+    PIN_CLR 0xa3, A                    ; 0x0cb: 1ca3
+    CALL sub_109                       ; 0x0cc: 0709
+    RET                                ; 0x0cd: 0020
+sub_0ce:
+    LDI 0x3de  ; 990                   ; 0x0ce: b3de
+    MOV C0, A                          ; 0x0cf: 0243
+    WAIT 103                           ; 0x0d0: 00e7
+    JMP L_0d4                          ; 0x0d1: 04d4
+L_0d2:
+    WAIT 120                           ; 0x0d2: 00f8
+    WAIT 35                            ; 0x0d3: 00a3
+L_0d4:
+    NOP                                ; 0x0d4: 0000
+    LDI 0xd35  ; 3381                  ; 0x0d5: bd35
+    OUT r4e, A  ; H period             ; 0x0d6: 004e
+    WAIT 58                            ; 0x0d7: 00ba
+    LDI 0x00f  ; 15                    ; 0x0d8: b00f
+    PIN_SET 0xa3, A                    ; 0x0d9: 18a3
+    WAIT 18                            ; 0x0da: 0092
+    LDI 0x1e4  ; 484                   ; 0x0db: b1e4
+    MOV PORT_B, A                      ; 0x0dc: 02b3
+    LDI 0x143  ; 323                   ; 0x0dd: b143
+    WAIT_A                             ; 0x0de: 26de
+    LDI 0x01b  ; 27                    ; 0x0df: b01b
+    PIN_SET 0xb3, A                    ; 0x0e0: 18b3
+    PIN_CLR 0xb3, A                    ; 0x0e1: 1cb3
+    LDI 0x080  ; 128                   ; 0x0e2: b080
+    PIN_SET 0x03, A                    ; 0x0e3: 1803
+    LDI 0x12f  ; 303                   ; 0x0e4: b12f
+    WAIT_A                             ; 0x0e5: 26e5
+    LDI 0x080  ; 128                   ; 0x0e6: b080
+    PIN_CLR 0x03, A                    ; 0x0e7: 1c03
+    WAIT 4                             ; 0x0e8: 0084
+    WAIT 10                            ; 0x0e9: 008a
+    WAIT 6                             ; 0x0ea: 0086
+    LDI 0x01b  ; 27                    ; 0x0eb: b01b
+    PIN_SET 0xb3, A                    ; 0x0ec: 18b3
+    LDI 0x00f  ; 15                    ; 0x0ed: b00f
+    PIN_CLR 0xa3, A                    ; 0x0ee: 1ca3
+    LDI 0x9ae  ; 2478                  ; 0x0ef: b9ae
+    WAIT_A                             ; 0x0f0: 26f0
+    NOP                                ; 0x0f1: 0000
+    DJNZ L_0d2                         ; 0x0f2: 28d2
+    RET                                ; 0x0f3: 0020
+sub_0f4:
+    LDI 0x005  ; 5                     ; 0x0f4: b005
+    OUT r40, A  ; V1 rise              ; 0x0f5: 0040
+    LDI 0x02e  ; 46                    ; 0x0f6: b02e
+    OUT r41, A  ; V1 fall              ; 0x0f7: 0041
+    LDI 0x005  ; 5                     ; 0x0f8: b005
+    OUT r42, A  ; V2 rise              ; 0x0f9: 0042
+    LDI 0x02e  ; 46                    ; 0x0fa: b02e
+    OUT r43, A  ; V2 fall              ; 0x0fb: 0043
+    LDI 0x057  ; 87                    ; 0x0fc: b057
+    OUT r50, A  ; V3 rise              ; 0x0fd: 0050
+    LDI 0x080  ; 128                   ; 0x0fe: b080
+    OUT r51, A  ; V3 fall              ; 0x0ff: 0051
+    LDI 0x057  ; 87                    ; 0x100: b057
+    OUT r52, A  ; V4 rise              ; 0x101: 0052
+    LDI 0x080  ; 128                   ; 0x102: b080
+    OUT r53, A  ; V4 fall              ; 0x103: 0053
+    LDI 0x80c  ; 2060                  ; 0x104: b80c
+    OUT r5c, A  ; V ctrl               ; 0x105: 005c
+    LDI 0x0a4  ; 164                   ; 0x106: b0a4
+    OUT r4c, A  ; V period             ; 0x107: 004c
+    RET                                ; 0x108: 0020
+sub_109:
+    LDI 0x038  ; 56                    ; 0x109: b038
+    OUT r40, A  ; V1 rise              ; 0x10a: 0040
+    LDI 0x080  ; 128                   ; 0x10b: b080
+    OUT r41, A  ; V1 fall              ; 0x10c: 0041
+    LDI 0x014  ; 20                    ; 0x10d: b014
+    OUT r42, A  ; V2 rise              ; 0x10e: 0042
+    LDI 0x05c  ; 92                    ; 0x10f: b05c
+    OUT r43, A  ; V2 fall              ; 0x110: 0043
+    LDI 0x0a4  ; 164                   ; 0x111: b0a4
+    OUT r50, A  ; V3 rise              ; 0x112: 0050
+    LDI 0x0ec  ; 236                   ; 0x113: b0ec
+    OUT r51, A  ; V3 fall              ; 0x114: 0051
+    LDI 0x0c8  ; 200                   ; 0x115: b0c8
+    OUT r52, A  ; V4 rise              ; 0x116: 0052
+    LDI 0x110  ; 272                   ; 0x117: b110
+    OUT r53, A  ; V4 fall              ; 0x118: 0053
+    LDI 0x80c  ; 2060                  ; 0x119: b80c
+    OUT r5c, A  ; V ctrl               ; 0x11a: 005c
+    LDI 0x002  ; 2                     ; 0x11b: b002
+    OUT r5f, A  ; V span/div           ; 0x11c: 005f
+    LDI 0x174  ; 372                   ; 0x11d: b174
+    OUT r4c, A  ; V period             ; 0x11e: 004c
+    RET                                ; 0x11f: 0020
+    NOP                                ; 0x120: 0000

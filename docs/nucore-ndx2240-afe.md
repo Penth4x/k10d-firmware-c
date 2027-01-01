@@ -36,8 +36,8 @@ Written via `apex_send_two_byte_pairs_over_ch2(afe, reg, ch0_val, ch1_val)` (AFE
 | `0x084b` | OB Clamp Loop | Stock writes `0x100` before each field. |
 | `0x085d` | **Fine Analog PGA** | 12-bit fine analog PGA gain (`0..1535`, `0..+48.13 dB`, VSYNC-buffered!). Rewritten cleanly between Field 0 and Field 1 with **zero crosstalk** between `R/Gr` and `Gb/B`. |
 | `0x0861..0x0864`, `0x0868..0x086b` | **Analog OB Offset DACs** | Coarse (`>> 5`) and fine (`(val & 0x1f) << 2`) optical-black clamp offset DACs (`apex_mode_ctrl.c:518-531`). Stock clamps OB near `~0.4 ADU`. |
-| `0x1000..0x11ff` | TG Microcode Bank A | 360-word ROM table (`0x1059b76c`) uploaded at init. |
-| `0x1200..0x13ff` | TG Microcode Bank B | 396-word (`0x1059b2b8`) or 286-word (`0x1059ba42`) ROM table selected by `field_0xc2`. |
+| `0x1000..0x11ff` | TG Microcode Bank A | 363-word (`0x16b`) ROM table (`0x1059b76c`) uploaded at init (ends `0000 047a 0000`). |
+| `0x1200..0x13ff` | TG Microcode Bank B | 399-word (`0x18f`, `0x1059b2b8`) or 289-word (`0x121`, `0x1059ba42`) ROM table selected by `field_0xc2` (both end `004c 0020 0000`). |
 | `0x1400` | TG Enable | `0` = stop / load, `1` = run. |
 | `0x1402..0x1409` | TG Timing Counters | Programmable H/V readout and timing parameters (`apex_store_six_values_and_notify` / `apex_store_and_notify_seven_values`). |
 | `0x140d`, `0x140e` | TG Pulse Pattern | Written `0x4924` / `0x0924` (repeating 3-bit pattern) or `0`. |
@@ -84,17 +84,20 @@ Tested via the built-in opt-in Lua lab hooks (`cam.afe_gains`, `cam.afe_dig_gain
 
 ## 5. Decoded NuCORE NDX-2240 TG Sequencer 16-Bit ISA (Initial Spec)
 
-Disassembled from the three stock ROM tables uploaded over SPI Ch2 by `apex_write_pattern_values_to_object()` (`cpu/src/common/apex_mode_ctrl.c:2402`):
-- **Bank A (`0x1000..0x11ff`):** 360 × 16-bit words from ROM `0x1059b76c` (uploaded with `0x1429 = 0x1000`; standby loop `+0x029..+0x043`, capture setup `+0x044..+0x076`, active readout `+0x077..+0x12e`, pin-sequenced drain/teardown `+0x12f..+0x167`).
-- **Bank B (`0x1200..0x13ff`):** 396 words from ROM `0x1059b2b8` (`field_0xc2 == 0`) or 286 words from ROM `0x1059ba42` (`field_0xc2 != 0`) (uploaded with `0x1429 = 0`; dual-field vertical transfer & line loops + 4 V1–V4 edge-setup subroutines at `+0x136`, `+0x14b`, `+0x160`, `+0x177` in Bank B0).
+Disassembled from the three stock ROM tables uploaded over SPI Ch2 by `apex_write_pattern_values_to_object()` (`cpu/src/common/apex_mode_ctrl.c:2402`, exact FR30 ROM loop counts verified at `0x10412294 / 0x10412322 / 0x104123d6` = `0x121 / 0x18f / 0x16b`):
+- **Bank A (`0x1000..0x116a`):** **363** × 16-bit words (`0x16b`) from ROM `0x1059b76c` (uploaded with `0x1429 = 0x1000`; standby loop `+0x029..+0x043`, capture setup `+0x044..+0x076`, active exposure/drain `+0x077..+0x12e`, pin-sequenced teardown `+0x12f..+0x16a`, closing with `0000 047a 0000` `JMP L_07a`).
+- **Bank B (`0x1200..0x13ff`):** **399** words (`0x18f`) from ROM `0x1059b2b8` (`field_0xc2 == 0`) or **289** words (`0x121`) from ROM `0x1059ba42` (`field_0xc2 != 0`, Body #1) (uploaded with `0x1429 = 0`; dual-field vertical transfer & line loops + V1–V4 edge-setup subroutines, closing with `004c 0020 0000` `OUT r4c, A; RET; NOP`).
+- **Toolchain & Custom Readout Microcode:** Bit-exact disassembler/assembler + static CCD safety verifier at `scripts/nucore_tg_asm.py` (`1,051/1,051` stock words round-trip verified), custom Bank B1 readout programs in `custom/tg/` (`bank_b1_stock.tg`, `bank_b1_single_field.tg`, `bank_b1_vbin2x.tg`, `bank_b1_vbin4x.tg`, `bank_b1_roi_center.tg`), and build-independent zero-flash PIC/KR30 uploader RAM kernel at `custom/kernels/nucore_tg_upload.c`.
 
-The entire sequencer uses **~12 instruction families** with a 9-bit PC (`0x000..0x1ff` per 512-word bank) and a 12-bit accumulator `A`:
+The entire sequencer uses **~12 instruction families** with a 9-bit PC (`0x000..0x1ff` per 512-word bank), a 12-bit accumulator `A`, and exact **1-clock-per-instruction** timing (verified to the single cycle in `Bank B1` `L_0ce`: `155+58+18+323+303+20+2478 = 3,355` wait clocks + `26` instruction cycles = **`3,381` = `0xd35`** written to `OUT r4e, A`):
 
 | Encoding | Mnemonic | Confidence | Semantics |
 | --- | --- | --- | --- |
 | `0x0000` | `NOP` | `inferred-strong` | 1-cycle no-op |
-| `0x0020` | `RET` | `inferred-strong` | Return from `CALL` subroutine (terminates every Bank B0/B1 callee) |
-| `0x0001..0x001f` | `IMM_LO imm5` | `inferred-strong` | Load small immediate (`0x08..0x18`) into `A` (feeds `03x3` table init) |
+| `0x0008..0x000f` | `LD_EXT ext[0..7]` | `inferred-strong` | Load host SPI timing register `0x1402..0x1409` into `A` (immediately stored to `cfg[0..8]` via `03x3` at `A+0x002..0x010` and `A+0x04c..0x05a`) |
+| `0x0010` | `HALT` | `inferred-strong` | Stop Bank B sequencer at end of Field 1 (`B0+0x09c`, `B1+0x09c`) |
+| `0x0018` | `OP_0018` | `inferred-hypothesis` | End-of-teardown frame/event strobe (`A+0x161`, followed by `0000; 00ed; ...; JMP L_07a`) |
+| `0x0020` | `RET` | `inferred-strong` | Return from `CALL` subroutine (terminates every Bank B0/B1 callee, including `B0+0x18d` & `B1+0x11f`) |
 | `0x0040..0x005f` | `OUT reg, A` | `inferred-strong` | Write `A` to TG waveform timing reg (`0x40/41`, `0x42/43`, `0x50/51`, `0x52/53` = V1–V4 rise/fall edges; `0x4c`/`0x4e`/`0x5c`/`0x5f` = period/line/ctrl) |
 | `0x0080..0x00ff` | `WAIT N` | `inferred-strong` | Short delay of `N = (w - 0x80)` cycles (`0..127`) |
 | `0x0243`, `0x02a3`, `0x02b3` | `MOV rX, A` | `inferred-strong` | Load internal counter/port latch (`0x0243` = outer `DJNZ` loop counter `C0`; `0x02a3`/`0x02b3` = output port latches) |

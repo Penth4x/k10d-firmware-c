@@ -1,0 +1,341 @@
+; NuCORE NDX-2240 TG Custom Microcode: 4x Analog Vertical Binning (Bank B1)
+; - Sums 4 adjacent same-field CCD rows into the H-register before ADC.
+; - 247 binned lines/field @ 3873 clocks/line = ~3.5x faster per field.
+; - Uses ONLY stock sub_0f4 (fast paired) & sub_109 (4-phase) V1-V4 edges.
+.bank B1
+
+    LDI 0xf7c  ; 3964
+    OUT r5f, A  ; V span/div
+    CTL_B 0x00
+    CALL sub_09d
+    NOP
+    WAIT 60
+    LDI 0x00f  ; 15
+    PIN_SET 0xa3, A
+    WAIT 18
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    LDI 0x143  ; 323
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    LDI 0x147  ; 327
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    LDI 0x00f  ; 15
+    PIN_CLR 0xa3, A
+    LDI 0xa4b  ; 2635
+    WAIT_A
+    NOP
+    LDI 0xdcd  ; 3533
+    OUT r4e, A  ; H period
+    WAIT 78
+    LDI 0x01b  ; 27
+    PIN_CLR 0xb3, A
+    CTL_C 0x02
+    WAIT 45
+    PULSE 0x01
+    LDI 0x114  ; 276
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    LDI 0x147  ; 327
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    LDI 0xae5  ; 2789
+    WAIT_A
+    NOP
+    WAIT 80
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    LDI 0x143  ; 323
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    LDI 0x147  ; 327
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    LDI 0x7b9  ; 1977
+    WAIT_A
+    CTL_C 0x11
+    LDI 0x09c  ; 156
+    WAIT_A
+    PULSE 0x02
+    WAIT 116
+    CTL_C 0x03
+    WAIT 40
+    PULSE 0x12
+    WAIT 73
+    CTL_C 0x00
+    WAIT 40
+    PULSE 0x04
+    WAIT 40
+    CTL_C 0x01
+    WAIT 41
+    PULSE 0x08
+    LDI 0x0bb  ; 187
+    WAIT_A
+    CALL sub_0ce
+    LDI 0x000  ; 0
+    MOV PORT_A, A
+    WAIT 17
+    LDI 0x7be  ; 1982
+    OUT r5f, A  ; V span/div
+    CTL_B 0x01
+    NOP
+    CALL sub_09d
+    NOP
+    LDI 0xdcd  ; 3533
+    OUT r4e, A  ; H period
+    WAIT 78
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    CTL_C 0x02
+    WAIT 45
+    PULSE 0x01
+    WAIT 40
+    CTL_C 0x03
+    WAIT 40
+    PULSE 0x02
+    WAIT 40
+    CTL_C 0x00
+    WAIT 41
+    PULSE 0x04
+    WAIT 113
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    LDI 0x147  ; 327
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    LDI 0xae5  ; 2789
+    WAIT_A
+    NOP
+    WAIT 80
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    LDI 0x143  ; 323
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    LDI 0x147  ; 327
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    LDI 0x7b9  ; 1977
+    WAIT_A
+    CTL_C 0x10
+    LDI 0x09c  ; 156
+    WAIT_A
+    PULSE 0x08
+    WAIT 116
+    CTL_C 0x01
+    WAIT 40
+    PULSE 0x11
+    WAIT 73
+    CTL_C 0x02
+    WAIT 40
+    PULSE 0x01
+    WAIT 40
+    CTL_C 0x03
+    WAIT 40
+    PULSE 0x02
+    WAIT 41
+    CTL_C 0x00
+    WAIT 40
+    PULSE 0x04
+    WAIT 40
+    CTL_C 0x01
+    WAIT 40
+    PULSE 0x08
+    WAIT 25
+    CALL sub_0ce
+    NOP
+    NOP
+    HALT
+sub_09d:
+    CALL sub_0f4
+    LDI 0x000  ; 0
+    MOV PORT_A, A
+    WAIT 103
+    WAIT_SYNC_C4
+    LDI 0x800  ; 2048
+    MOV PORT_A, A
+    NOP
+    WAIT 75
+    LDI 0x80f  ; 2063
+    MOV PORT_A, A
+    WAIT 3
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    LDI 0x143  ; 323
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    LDI 0x147  ; 327
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    LD_C0 0xe4  ; 228
+L_0b5:
+    WAIT 127
+    DJNZ L_0b5
+    WAIT 55
+    WAIT_SYNC_C4
+    BR_SYNC L_0c5
+    LDI 0x97d  ; 2429
+    MOV C0, A
+L_0bc:
+    WAIT 127
+    WAIT 0
+    DJNZ L_0bc
+    WAIT 6
+    WAIT 100
+    WAIT 100
+    WAIT 100
+    WAIT 5
+    JMP L_0ca
+L_0c5:
+    LDI 0x915  ; 2325
+    MOV C0, A
+L_0c7:
+    WAIT 127
+    DJNZ L_0c7
+    WAIT 88
+L_0ca:
+    LDI 0x00f  ; 15
+    PIN_CLR 0xa3, A
+    CALL sub_109
+    RET
+sub_0ce:
+    ; --- CUSTOM: 4x Analog Vertical Charge Binning ---
+    ; Uses stock fast paired V-shift period (sub_0f4, r4c=164) for 3 rapid
+    ; pre-shifts + 1 final shift (4 rows summed in H-register before ADC).
+    ; - Quarter line count: C0 = 247 (0x0f7) instead of 990 (0x3de).
+    ; - H_PERIOD r4e = 3381 + 3*164 = 3873 (0xf21, fits 12-bit LDI <= 4095).
+    ; - ~3.5x faster readout per field + 4x analog charge / 1x read noise.
+    LDI 0x0f7  ; 247 binned lines (990 / 4)
+    MOV C0, A
+    WAIT 103
+    JMP L_0d4
+L_0d2:
+    WAIT 120
+    WAIT 35
+L_0d4:
+    NOP
+    LDI 0xf21  ; 3873 clocks/line (3381 + 3*164)
+    OUT r4e, A  ; H period
+    WAIT 58
+    LDI 0x00f  ; 15 (enable V-transfer gate)
+    PIN_SET 0xa3, A
+    WAIT 18
+    ; Switch to stock fast V-period (164 clocks) for shifts #1..#3
+    CALL sub_0f4
+    ; Shift #1 (fast paired V-shift)
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    LDI 0x09c  ; 156
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    ; Shift #2
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    LDI 0x09c  ; 156
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    ; Shift #3
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    LDI 0x09c  ; 156
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    ; Restore stock 4-phase active waveform (372 clocks) for Shift #4 + readout
+    CALL sub_109
+    LDI 0x1e4  ; 484
+    MOV PORT_B, A
+    LDI 0x143  ; 323
+    WAIT_A
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    PIN_CLR 0xb3, A
+    ; Stock HD / H-blank strobe + active H-readout window
+    LDI 0x080  ; 128
+    PIN_SET 0x03, A
+    LDI 0x12f  ; 303
+    WAIT_A
+    LDI 0x080  ; 128
+    PIN_CLR 0x03, A
+    WAIT 4
+    WAIT 10
+    WAIT 6
+    LDI 0x01b  ; 27
+    PIN_SET 0xb3, A
+    LDI 0x00f  ; 15 (disable V-transfer gate)
+    PIN_CLR 0xa3, A
+    LDI 0x9ae  ; 2478 (active H pixel readout)
+    WAIT_A
+    NOP
+    DJNZ L_0d2
+    RET
+sub_0f4:
+    LDI 0x005  ; 5
+    OUT r40, A  ; V1 rise
+    LDI 0x02e  ; 46
+    OUT r41, A  ; V1 fall
+    LDI 0x005  ; 5
+    OUT r42, A  ; V2 rise
+    LDI 0x02e  ; 46
+    OUT r43, A  ; V2 fall
+    LDI 0x057  ; 87
+    OUT r50, A  ; V3 rise
+    LDI 0x080  ; 128
+    OUT r51, A  ; V3 fall
+    LDI 0x057  ; 87
+    OUT r52, A  ; V4 rise
+    LDI 0x080  ; 128
+    OUT r53, A  ; V4 fall
+    LDI 0x80c  ; 2060
+    OUT r5c, A  ; V ctrl
+    LDI 0x0a4  ; 164
+    OUT r4c, A  ; V period
+    RET
+sub_109:
+    LDI 0x038  ; 56
+    OUT r40, A  ; V1 rise
+    LDI 0x080  ; 128
+    OUT r41, A  ; V1 fall
+    LDI 0x014  ; 20
+    OUT r42, A  ; V2 rise
+    LDI 0x05c  ; 92
+    OUT r43, A  ; V2 fall
+    LDI 0x0a4  ; 164
+    OUT r50, A  ; V3 rise
+    LDI 0x0ec  ; 236
+    OUT r51, A  ; V3 fall
+    LDI 0x0c8  ; 200
+    OUT r52, A  ; V4 rise
+    LDI 0x110  ; 272
+    OUT r53, A  ; V4 fall
+    LDI 0x80c  ; 2060
+    OUT r5c, A  ; V ctrl
+    LDI 0x002  ; 2
+    OUT r5f, A  ; V span/div
+    LDI 0x174  ; 372
+    OUT r4c, A  ; V period
+    RET
+    NOP
