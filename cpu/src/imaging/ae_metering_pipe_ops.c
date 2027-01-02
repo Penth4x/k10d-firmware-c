@@ -1966,6 +1966,7 @@ __attribute__((noinline, noipa)) void populate_exposure_params_and_log(int param
   auStack_10[1] = CONCAT22(((uint16_t)((uint64_t)(auStack_10[1]) >> 16)),uVar14);
   iVar25 = cpucom_ae_get_svd((CpucomAeInfo *)((void*)(iVar24)));
   uVar8 = *(uint *)(DAT_105d5698/*ROM*/ + iVar25 * 4);
+#ifdef K10D_CUSTOM_LVGL_LUA
   {
     /* PentH4X Slice #45: Unlocked Hardware ISO 50 / 3200 / 6400 / 12,800 NuCORE 22-bit AFE PGA Gain.
      * Even if unmodified M16C Companion clamps SvD to 0x40 (ISO 1600), drive exact requested gain
@@ -1976,6 +1977,7 @@ __attribute__((noinline, noipa)) void populate_exposure_params_and_log(int param
     else if (g_k10d_ext_iso_target == 6400U)  uVar8 = 0x00080000U;
     else if (g_k10d_ext_iso_target == 12800U) uVar8 = 0x00100000U;
   }
+#endif
   iVar25 = param_1 + 0x2ac;
   uVar17 = settings_getter(iVar25,0x51);
   cVar16 = settings_getter(iVar25,0xba);

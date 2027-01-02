@@ -364,7 +364,11 @@ LAB_1052ef8c:
     param_1[0xe] = local_20[2] * puStack_4c[2] >> 8;
     param_1[0xf] = local_20[3] * puStack_4c[3] >> 8;
   }
+#ifdef K10D_CUSTOM_LVGL_LUA
   uVar3 = param_4 >> 0xd;
+#else
+  uVar3 = param_4 >> 0xd & 0xff;
+#endif
   uVar2 = 0x50;
   if (uVar3 < 0x51) {
     uVar2 = uVar3;

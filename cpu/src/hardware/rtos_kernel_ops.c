@@ -9,7 +9,7 @@
 
 /* Stock 1.31 REALOS task-context syscalls enter their kernel-table/ready-bitmap critical
  * section with `andccr #0xef; nop` (mask IRQs) and restore `orccr #0x10` on every return.
- * Ghidra's C decompiler drops CCR instructions; wrapping the 22 affected syscalls below
+ * Ghidra's C decompiler drops CCR instructions; wrapping the 21 affected syscalls below
  * restores exact stock atomicity against hardware ISRs mutating 0x6a003750/0x6a0036d0. */
 static inline __attribute__((always_inline)) void rtos_irq_lock(void) {
 #if defined(__FR30__) || defined(__fr30__)
@@ -397,7 +397,7 @@ uint64_t rtos_call_kernel_service_with_args_1000d4f4(uint32_t param_1,uint32_t p
  *   which is not resolved in the provided context.
  * @end */
 
-static uint64_t rtos_call_kernel_service_with_args_1000d50a_locked(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
+uint64_t rtos_call_kernel_service_with_args_1000d50a(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
 {
   uint8_t *puVar1;
   struct {   /* stock frame layout: SP-0x40 .. SP-0x20 (0x20 bytes) */
@@ -415,14 +415,6 @@ static uint64_t rtos_call_kernel_service_with_args_1000d50a_locked(uint32_t para
   _cfg_40.uStack_24 = param_4;
   (*pcRam10011c6c)(puVar1);
   return *(uint64_t *)(puVar1 + 0x10);
-}
-
-uint64_t rtos_call_kernel_service_with_args_1000d50a(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
-{
-  rtos_irq_lock();
-  uint64_t _r = rtos_call_kernel_service_with_args_1000d50a_locked(param_1, param_2, param_3, param_4);
-  rtos_irq_unlock();
-  return _r;
 }
 
 /* @k10d rtos_call_kernel_service_with_param @ 0x1000e9d8

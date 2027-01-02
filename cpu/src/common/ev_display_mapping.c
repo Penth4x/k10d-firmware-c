@@ -477,6 +477,7 @@ uint ev_map_keycode_to_index(uint32_t unused_first_arg,uint raw_keycode)
   uint64_t d1, d2, d3, d4;
   uint64_t multiply_result;
   
+#ifdef K10D_CUSTOM_LVGL_LUA
   /* PentH4X Slice #45: Unlock Stock K10D ROM ISO table 0x105a3e3c full range 0x18..0x50
    * (ISO 50..6400 already present in stock ROM; 12800 maps to 0x50 + AFE/pre-gain boost). */
   if (raw_keycode == 12800U) {
@@ -489,6 +490,15 @@ uint ev_map_keycode_to_index(uint32_t unused_first_arg,uint raw_keycode)
     }
     scan_index = scan_index + 1 & 0xff;
   } while (scan_index < 0x51);
+#else
+  scan_index = 0x20;
+  do {
+    if (raw_keycode == *(ushort *)(scan_index * 2 + 0x105a3e3c/*ROM*/)) {
+      return scan_index;
+    }
+    scan_index = scan_index + 1 & 0xff;
+  } while (scan_index < 0x41);
+#endif
   scan_index = rt_negate_signed_integer(raw_keycode);
   scan_index = compute_float_division(scan_index,0x3ea3d70a);
   d1 = convert_signed_byte_to_unsigned(scan_index);
@@ -502,10 +512,17 @@ uint ev_map_keycode_to_index(uint32_t unused_first_arg,uint raw_keycode)
   d4 = add_two_64_bit_integers((uint)(d1 >> 32),(uint)d1,0x3fe00000,0);
   scan_index = normalize_fixed_point_value_105448ac((uint)(d4 >> 32),(uint)d4);
   adjusted_index = scan_index & 0xff;
+#ifdef K10D_CUSTOM_LVGL_LUA
   if (adjusted_index < 0x18) {
     adjusted_index = 0x18;
   }
   else if (adjusted_index < 0x51) {
+#else
+  if (adjusted_index < 0x20) {
+    adjusted_index = 0x20;
+  }
+  else if (adjusted_index < 0x41) {
+#endif
     scan_index = scan_index & 0xf;
     if ((((scan_index == 1) || (scan_index == 6)) || (scan_index == 9)) || (scan_index == 0xe)) {
       adjusted_index = adjusted_index - 1 & 0xff;
@@ -515,7 +532,11 @@ uint ev_map_keycode_to_index(uint32_t unused_first_arg,uint raw_keycode)
     }
   }
   else {
+#ifdef K10D_CUSTOM_LVGL_LUA
     adjusted_index = 0x50;
+#else
+    adjusted_index = 0x40;
+#endif
   }
   return adjusted_index;
 }
