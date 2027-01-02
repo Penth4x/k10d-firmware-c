@@ -454,6 +454,31 @@ static int k10d_input_pending_nonblock(void) {
     return 0;
 }
 
+/* Belt-and-suspenders REALOS ready-bitmap audit across ALL 32 priority queues (1..32):
+ * heals any non-empty ready queue 0x6a0036d0[p-1] whose bit in 0x6a003750 (or 0x6a003754)
+ * was dropped, preventing CPUCOM (tid=6 prio 10), Capture (tid=7), UI, or USB stranding. */
+static void k10d_rtos_heal_all_ready_bits(int from_usb_sup) {
+    if (!k10d_rtos_dispatch_legal()) return;
+    __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
+    volatile uint32_t *bm  = (volatile uint32_t *)0x6a003750U;
+    volatile uint32_t *top = (volatile uint32_t *)0x6a003754U;
+    uint32_t fixed = 0U;
+    for (uint32_t p = 1U; p <= 32U; p++) {
+        uint32_t ht = *(const volatile uint32_t *)(uintptr_t)(0x6a0036d0U + (p - 1U) * 4U);
+        uint32_t bit = 0x80000000U >> (p - 1U);
+        if (ht != 0xffffffffU && ((*bm & bit) == 0U)) {
+            *bm |= bit;
+            *top |= 0x80000000U;
+            fixed |= bit;
+        }
+    }
+    __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
+    if (fixed) {
+        if (from_usb_sup) g_ui_bm_heals++;
+        else              g_usb_bm_heals++;
+    }
+}
+
 void k10d_ui_heartbeat(void) {
     /* Read peer heartbeat BEFORE sampling now so higher-priority USB_TID preemption
      * can NEVER make (now - uhb) wrap negative to 0xFFFFFFFB >= 500U! */
@@ -467,23 +492,11 @@ void k10d_ui_heartbeat(void) {
         g_ui_op_deadline_ms = 0U;
         g_ui_abort_req = 0U;
     }
-    /* Symmetric REALOS ready-bitmap self-healer for USB_TID=23 (catches post-flash
-     * prio-19 ready-bitmap desync observed in Body #2 DIAG.TXT where USB_TID sat
-     * queued with EP2_STAT OUT_RDY pending while UI_TID ran normally). */
-    if (utid > 0 && utid < 64 && uhb != 0U && (int32_t)(now - uhb) >= 500) {
-        uint32_t tcb_addr = 0x6a001be8U + (uint32_t)utid * 0x44U;
-        uint16_t prio = *(const volatile uint16_t *)(uintptr_t)(tcb_addr + 0x18U);
-        if (prio >= 1U && prio <= 32U) {
-            __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
-            uint32_t ht = *(const volatile uint32_t *)(uintptr_t)(0x6a0036d0U + (uint32_t)(prio - 1U) * 4U);
-            uint32_t bit = 0x80000000U >> (prio - 1U);
-            volatile uint32_t *bm = (volatile uint32_t *)0x6a003750U;
-            if (ht != 0xffffffffU && ((*bm & bit) == 0U)) {
-                *bm |= bit;
-                g_usb_bm_heals++;
-            }
-            __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
-        }
+    static uint8_t s_ui_bm_div;
+    if ((++s_ui_bm_div >= 20U) ||
+        (utid > 0 && utid < 64 && uhb != 0U && (int32_t)(now - uhb) >= 500)) {
+        s_ui_bm_div = 0U;
+        k10d_rtos_heal_all_ready_bits(0);
     }
 }
 
@@ -612,22 +625,11 @@ void k10d_ui_supervisor_tick(void) {
             g_ui_wd_auto_aborts++;
         }
     }
-    if (g_ui_op_depth == 0U && uihb != 0U &&
-        (int32_t)(now - uihb) >= 500 &&
-        g_lua_owner_tid > 0 && g_lua_owner_tid < 64) {
-        uint32_t tcb_addr = 0x6a001be8U + (uint32_t)g_lua_owner_tid * 0x44U;
-        uint16_t prio = *(const volatile uint16_t *)(uintptr_t)(tcb_addr + 0x18U);
-        if (prio >= 1U && prio <= 32U) {
-            __trap_call_kernel_service_at_0x1000d3ce(); /* loc_cpu */
-            uint32_t ht = *(const volatile uint32_t *)(uintptr_t)(0x6a0036d0U + (uint32_t)(prio - 1U) * 4U);
-            uint32_t bit = 0x80000000U >> (prio - 1U);
-            volatile uint32_t *bm = (volatile uint32_t *)0x6a003750U;
-            if (ht != 0xffffffffU && ((*bm & bit) == 0U)) {
-                *bm |= bit;
-                g_ui_bm_heals++;
-            }
-            __trap_call_kernel_service_at_0x1000d3e8(); /* unl_cpu */
-        }
+    static uint8_t s_usb_bm_div;
+    if ((++s_usb_bm_div >= 20U) ||
+        (g_ui_op_depth == 0U && uihb != 0U && (int32_t)(now - uihb) >= 500)) {
+        s_usb_bm_div = 0U;
+        k10d_rtos_heal_all_ready_bits(1);
     }
 }
 
