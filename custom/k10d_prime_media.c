@@ -4787,9 +4787,9 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
             if (med_acc >= half_n) { med_lap = b; break; }
         }
     }
-    int32_t peak_thr = (int32_t)med_lap * 3 + 14;
-    if (peak_thr < 26) peak_thr = 26;
-    if (peak_thr > 76) peak_thr = 76;
+    int32_t peak_thr = (int32_t)med_lap * 4 + 22;
+    if (peak_thr < 38) peak_thr = 38;
+    if (peak_thr > 112) peak_thr = 112;
 
     uint8_t prev_y[320];
     memset(prev_y, 0, sizeof(prev_y));
@@ -4879,10 +4879,11 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
 
                 uint16_t y2 = (uint16_t)((yv << 8) | yv);
                 if (do_peak && peaked) {
-                    y0[qx] = 0xE4E4U;
+                    /* Vivid BT.601 Leica red (Y=96, Cb=84, Cr=240 -> RGB ~253,31,18) over monochrome */
+                    y0[qx] = 0x6060U;
                     y1[qx] = y2;
-                    cbrow[qx] = 196U;
-                    crrow[qx] = 44U;
+                    cbrow[qx] = 84U;
+                    crrow[qx] = 240U;
                 } else {
                     y0[qx] = y2;
                     y1[qx] = y2;
@@ -4973,10 +4974,11 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
 
                 uint16_t y2 = (uint16_t)((yv << 8) | yv);
                 if (do_peak && peaked) {
-                    y0[qx] = 0xE4E4U;
+                    /* Vivid BT.601 Leica red peaking accent */
+                    y0[qx] = 0x6060U;
                     y1[qx] = y2;
-                    cbrow[qx] = 196U;
-                    crrow[qx] = 44U;
+                    cbrow[qx] = 84U;
+                    crrow[qx] = 240U;
                 } else {
                     y0[qx] = y2;
                     y1[qx] = y2;
