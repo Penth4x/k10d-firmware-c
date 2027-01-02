@@ -2120,22 +2120,23 @@ static int k10d_prime_stage_deint_passes(int pass_mask, uint16_t ccd_lines,
     const uint32_t is_fast    = (ccd_lines == 480U) ? 1U : 0U;
     const uint32_t raw_w      = is_fast ? 1920U : 3936U;
     const uint32_t half_w     = is_fast ? 960U  : 0x07a0U; /* 960 vs 1952 */
+    const uint32_t plane_off  = is_fast ? (480U * 3936U) : 0x003a9e00U; /* 0x1cd400 @ 480L (poison-verified on Body #1!) */
     const uint32_t raw_h_half = 1312U;
     const uint32_t raw_stride = (raw_w * 3U) / 2U; /* 2880 or 5904 B/line */
     uint32_t ccd_va = k10d_shooting_get_ccd_buf();
     uint32_t ccd_phys = (ccd_va ? ccd_va : K10D_CAP_RAW_BUF) & 0x3ffffff0U;
     uint32_t scr_phys = K10D_DEINT_SCR_BUF & 0x3ffffff0U;
 
-    /* Exact Stock 1.31 0x400D0000 2-pass sequence (scales linearly: 95ms @ 976L -> 45ms @ 480L,
-     * 22ms Pass-0-only mono). PRIME CCD-FE always writes the 4 DMA planes at fixed stock offsets
-     * (+0, +0x3a9e00, +0x753c00, +0xafda00, capture_seq_ops.c:895-910) even when PRIME h = 480! */
+    /* Exact Stock 1.31 0x400D0000 2-pass sequence (scales linearly: 95ms @ 976L -> 22ms/pass @ 480L).
+     * Poison-verified on live Body #1: when cls_1059d9d0 height = 480, PRIME packs all 4 DMA planes
+     * tightly at stride plane_off = 480 * 3936 = 0x1cd400 (+0, +0x1cd400, +0x39a800, +0x567c00). */
     if (pass_mask & 1) {
         mmio_wr16(0x400d0000U, 0x0000U);
         mmio_wr16(0x400d0002U, 0x0003U);
         mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
         mmio_wr16(0x400d0012U, (uint16_t)half_w);
         mmio_wr32(0x400d0014U, ccd_phys);
-        mmio_wr32(0x400d0018U, (ccd_phys + 0x003a9e00U) & 0x3ffffff0U);
+        mmio_wr32(0x400d0018U, (ccd_phys + plane_off) & 0x3ffffff0U);
         mmio_wr16(0x400d0020U, (uint16_t)raw_w);
         mmio_wr32(0x400d0024U, K10D_CAP_RAW_BUF & 0x3ffffff0U);
         mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 2U) & 0x3ffffff0U);
@@ -2157,13 +2158,13 @@ static int k10d_prime_stage_deint_passes(int pass_mask, uint16_t ccd_lines,
         mmio_wr16(0x400d0002U, 0x0000U);
     }
 
-    /* Field 1 (odd rows) — skipped in MONO Live View to cut HW deint time in half! */
+    /* Field 1 (odd rows) — used alone in Fast 480L MONO+PK (22 ms) for clean Gb Green! */
     if (pass_mask & 2) {
         mmio_wr16(0x400d0002U, 0x0600U);
         mmio_wr16(0x400d0010U, (uint16_t)raw_h_half);
         mmio_wr16(0x400d0012U, (uint16_t)half_w);
-        mmio_wr32(0x400d0014U, (ccd_phys + 0x00afda00U) & 0x3ffffff0U);
-        mmio_wr32(0x400d0018U, (ccd_phys + 0x00753c00U) & 0x3ffffff0U);
+        mmio_wr32(0x400d0014U, (ccd_phys + plane_off * 3U) & 0x3ffffff0U);
+        mmio_wr32(0x400d0018U, (ccd_phys + plane_off * 2U) & 0x3ffffff0U);
         mmio_wr16(0x400d0020U, (uint16_t)raw_w);
         mmio_wr32(0x400d0024U, (K10D_CAP_RAW_BUF + raw_stride) & 0x3ffffff0U);
         mmio_wr32(0x400d0028U, (K10D_CAP_RAW_BUF + raw_stride * 3U) & 0x3ffffff0U);
