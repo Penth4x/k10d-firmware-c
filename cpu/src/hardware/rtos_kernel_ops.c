@@ -7,6 +7,21 @@
 #include "uitron.h"
 #include "syscall_traps.h"
 
+/* Stock 1.31 REALOS task-context syscalls enter their kernel-table/ready-bitmap critical
+ * section with `andccr #0xef; nop` (mask IRQs) and restore `orccr #0x10` on every return.
+ * Ghidra's C decompiler drops CCR instructions; wrapping the 21 affected syscalls below
+ * restores exact stock atomicity against hardware ISRs mutating 0x6a003750/0x6a0036d0. */
+static inline __attribute__((always_inline)) void rtos_irq_lock(void) {
+#if defined(__FR30__) || defined(__fr30__)
+  __asm__ volatile ("andccr #0xef\n\tnop" ::: "memory");
+#endif
+}
+static inline __attribute__((always_inline)) void rtos_irq_unlock(void) {
+#if defined(__FR30__) || defined(__fr30__)
+  __asm__ volatile ("orccr #0x10" ::: "memory");
+#endif
+}
+
 /* @k10d rtos_FUN_1000d486 @ 0x1000d486
  * name: Ghidra default (naming grind) (Ghidra decompile of a previously uncatalogued stock function; 18 bytes)
  * unit: 000_rtos_kernel (address-natural: after act_tsk_framewrite 0x1000d424)
@@ -114,8 +129,7 @@ void rtos_act_tsk_framewrite(int param_1,uint32_t param_2)
  *   null entry.
  * @end */
 
-uint32_t rtos_activate_timeout_queue_entry(int entry_index)
-
+static uint32_t rtos_activate_timeout_queue_entry_locked(int entry_index)
 {
   int entry_offset;
   int entry_ptr;
@@ -145,6 +159,14 @@ uint32_t rtos_activate_timeout_queue_entry(int entry_index)
     }
   }
   return result;
+}
+
+uint32_t rtos_activate_timeout_queue_entry(int entry_index)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_activate_timeout_queue_entry_locked(entry_index);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_adjust_task_priority @ 0x10010028
@@ -376,7 +398,6 @@ uint64_t rtos_call_kernel_service_with_args_1000d4f4(uint32_t param_1,uint32_t p
  * @end */
 
 uint64_t rtos_call_kernel_service_with_args_1000d50a(uint32_t param_1,uint32_t param_2,uint32_t param_3,uint32_t param_4)
-
 {
   uint8_t *puVar1;
   struct {   /* stock frame layout: SP-0x40 .. SP-0x20 (0x20 bytes) */
@@ -408,11 +429,18 @@ uint64_t rtos_call_kernel_service_with_args_1000d50a(uint32_t param_1,uint32_t p
  *   suggesting it wraps a specific kernel operation. The return value is always 0.
  * @end */
 
-uint32_t rtos_call_kernel_service_with_param(void *service_arg)
-
+static uint32_t rtos_call_kernel_service_with_param_locked(void *service_arg)
 {
   rtos_FUN_1000d486((uint32_t *)(service_arg), (uint32_t *)(0x6a0036c8));
   return 0;
+}
+
+uint32_t rtos_call_kernel_service_with_param(void *service_arg)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_call_kernel_service_with_param_locked(service_arg);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_cancel_timeout_queue_entry @ 0x10010f50
@@ -430,8 +458,7 @@ uint32_t rtos_call_kernel_service_with_param(void *service_arg)
  *   (invalid state).
  * @end */
 
-uint32_t rtos_cancel_timeout_queue_entry(int entry_index)
-
+static uint32_t rtos_cancel_timeout_queue_entry_locked(int entry_index)
 {
   int entry_byte_offset;
   uint32_t result;
@@ -458,6 +485,14 @@ uint32_t rtos_cancel_timeout_queue_entry(int entry_index)
     }
   }
   return result;
+}
+
+uint32_t rtos_cancel_timeout_queue_entry(int entry_index)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_cancel_timeout_queue_entry_locked(entry_index);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_switchD_1000fe8c__caseD_2 @ 0x1000fea2
@@ -558,7 +593,7 @@ bool rtos_check_kernel_flag_zero(void)
 
 /* reached by a tail jump from check_task_state_transition (asm), which leaves the start argument in r5;
  * stock keeps it in r9 and passes it to cre_tsk_insert_setup */
-uint32_t rtos_check_task_state_and_activate(int task_id, uint32_t stacd)
+static uint32_t rtos_check_task_state_and_activate_locked(int task_id, uint32_t stacd)
 {
   int elem_offset;
   uint32_t result;
@@ -584,6 +619,14 @@ uint32_t rtos_check_task_state_and_activate(int task_id, uint32_t stacd)
   return result;
 }
 
+uint32_t rtos_check_task_state_and_activate(int task_id, uint32_t stacd)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_check_task_state_and_activate_locked(task_id, stacd);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_clear_flag_and_call_empty @ 0x1000e64e
  * name: unnamed (no name assigned (model abstained or not yet seen))
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -602,8 +645,7 @@ void rtos_clear_flag_and_call_empty(void)
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * @end */
 
-uint32_t rtos_clear_task_flag_bits(int param_1,uint param_2)
-
+static uint32_t rtos_clear_task_flag_bits_locked(int param_1,uint param_2)
 {
   uint32_t uVar1;
   int iVar2;
@@ -625,6 +667,14 @@ uint32_t rtos_clear_task_flag_bits(int param_1,uint param_2)
     }
   }
   return uVar1;
+}
+
+uint32_t rtos_clear_task_flag_bits(int param_1,uint param_2)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_clear_task_flag_bits_locked(param_1, param_2);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_compute_tcb_array_offset @ 0x1000fe70
@@ -807,7 +857,7 @@ void rtos_cre_tsk(short param_1)
  *   circular queue dequeue operation.
  * @end */
 
-uint32_t rtos_dequeue_timeout_queue_entry(int slot_index, int *out_entry_ptr)
+static uint32_t rtos_dequeue_timeout_queue_entry_locked(int slot_index, int *out_entry_ptr)
 {
   int slot_base;
   uint32_t *head_ptr;
@@ -839,6 +889,14 @@ uint32_t rtos_dequeue_timeout_queue_entry(int slot_index, int *out_entry_ptr)
     }
   }
   return status;
+}
+
+uint32_t rtos_dequeue_timeout_queue_entry(int slot_index, int *out_entry_ptr)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_dequeue_timeout_queue_entry_locked(slot_index, out_entry_ptr);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_dispatch_kernel_service_1000e6e0 @ 0x1000e6e0
@@ -878,11 +936,18 @@ void rtos_dispatch_kernel_service_1000e6e0(short service_index)
  *   exact service is not identifiable without the callee's definition.
  * @end */
 
-uint32_t rtos_dispatch_kernel_service_10010b10(void *service_arg)
-
+static uint32_t rtos_dispatch_kernel_service_10010b10_locked(void *service_arg)
 {
   rtos_FUN_1000d486((uint32_t *)(0x6a0036c8), (uint32_t *)(service_arg));
   return 0;
+}
+
+uint32_t rtos_dispatch_kernel_service_10010b10(void *service_arg)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_dispatch_kernel_service_10010b10_locked(service_arg);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_dispatch_kernel_service_100119d8 @ 0x100119d8
@@ -985,8 +1050,7 @@ void rtos_ena_dsp(void)
  *   service for querying task status.
  * @end */
 
-uint32_t rtos_get_task_state_by_id(int param_1,short *param_2)
-
+static uint32_t rtos_get_task_state_by_id_locked(int param_1,short *param_2)
 {
   int iVar1;
   short sVar2;
@@ -1013,6 +1077,14 @@ uint32_t rtos_get_task_state_by_id(int param_1,short *param_2)
   return uVar3;
 }
 
+uint32_t rtos_get_task_state_by_id(int param_1,short *param_2)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_get_task_state_by_id_locked(param_1, param_2);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_get_task_timeout_value @ 0x10010424
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -1025,8 +1097,7 @@ uint32_t rtos_get_task_state_by_id(int param_1,short *param_2)
  *   value to the output pointer and returns 0.
  * @end */
 
-uint32_t rtos_get_task_timeout_value(int task_id, short *timeout_out)
-
+static uint32_t rtos_get_task_timeout_value_locked(int task_id, short *timeout_out)
 {
   short status;
   int entry_base;
@@ -1064,6 +1135,14 @@ uint32_t rtos_get_task_timeout_value(int task_id, short *timeout_out)
   return result;
 }
 
+uint32_t rtos_get_task_timeout_value(int task_id, short *timeout_out)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_get_task_timeout_value_locked(task_id, timeout_out);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_get_timeout_queue_entry @ 0x10010498
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -1078,7 +1157,7 @@ uint32_t rtos_get_task_timeout_value(int task_id, short *timeout_out)
  *   management.
  * @end */
 
-uint32_t rtos_get_timeout_queue_entry(int index, short *out_entry)
+static uint32_t rtos_get_timeout_queue_entry_locked(int index, short *out_entry)
 {
   int slot_offset;
   short status;
@@ -1105,6 +1184,14 @@ uint32_t rtos_get_timeout_queue_entry(int index, short *out_entry)
   return result;
 }
 
+uint32_t rtos_get_timeout_queue_entry(int index, short *out_entry)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_get_timeout_queue_entry_locked(index, out_entry);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_heap_pool_free_block @ 0x10010660
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -1121,8 +1208,7 @@ uint32_t rtos_get_timeout_queue_entry(int index, short *out_entry)
  *   (invalid index) or 0xffffffef (invalid pointer/misalignment) on error.
  * @end */
 
-uint32_t rtos_heap_pool_free_block(int param_1,int *param_2)
-
+static uint32_t rtos_heap_pool_free_block_locked(int param_1,int *param_2)
 {
   int iVar1;
   uint uVar2;
@@ -1190,6 +1276,14 @@ uint32_t rtos_heap_pool_free_block(int param_1,int *param_2)
     uVar6 = E_PAR;
   }
   return uVar6;
+}
+
+uint32_t rtos_heap_pool_free_block(int param_1,int *param_2)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_heap_pool_free_block_locked(param_1, param_2);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_hw_init_runner @ 0x10008098
@@ -1525,8 +1619,7 @@ void rtos_insert_into_timeout_queue_1000fc60(short param_1,short param_2)
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * @end */
 
-uint32_t rtos_insert_into_timeout_queue_10010c18(int param_1,int *param_2)
-
+static uint32_t rtos_insert_into_timeout_queue_10010c18_locked(int param_1,int *param_2)
 {
   short sVar1;
   short sVar2;
@@ -1611,6 +1704,14 @@ uint32_t rtos_insert_into_timeout_queue_10010c18(int param_1,int *param_2)
     }
   }
   return uVar8;
+}
+
+uint32_t rtos_insert_into_timeout_queue_10010c18(int param_1,int *param_2)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_insert_into_timeout_queue_10010c18_locked(param_1, param_2);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_insert_into_timeout_queue_10011644 @ 0x10011644
@@ -1853,8 +1954,7 @@ void rtos_kernel_sched_setup(void)
  *   else dequeue via 0x1001166c)
  * @end */
 
-uint32_t rtos_kernel_sig_sem(int sem_index)
-
+static uint32_t rtos_kernel_sig_sem_locked(int sem_index)
 {
   int sem_entry_offset;
   short task_link;
@@ -1913,6 +2013,14 @@ uint32_t rtos_kernel_sig_sem(int sem_index)
     }
   }
   return result;
+}
+
+uint32_t rtos_kernel_sig_sem(int sem_index)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_kernel_sig_sem_locked(sem_index);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_kernel_stub_noop @ 0x1000e70c
@@ -2052,7 +2160,7 @@ void rtos_remove_node_from_queue(int tcb_array_base, uint32_t tcb_index, int req
  * unit: 000_rtos_kernel (unit names are model-proposed)
  * @end */
 
-uint32_t rtos_remove_node_from_timeout_queue_1000e46c(int node_index)
+static uint32_t rtos_remove_node_from_timeout_queue_1000e46c_locked(int node_index)
 {
   int node_byte_offset;
   int node_addr;
@@ -2078,6 +2186,14 @@ uint32_t rtos_remove_node_from_timeout_queue_1000e46c(int node_index)
     }
   }
   return result;
+}
+
+uint32_t rtos_remove_node_from_timeout_queue_1000e46c(int node_index)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_remove_node_from_timeout_queue_1000e46c_locked(node_index);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_remove_task_from_timeout_queue_100115c4 @ 0x100115c4
@@ -2354,8 +2470,7 @@ void rtos_setup_task_stack(int param_1,uint32_t param_2)
  *   pseudocode alone.
  * @end */
 
-uint32_t rtos_store_value_in_kernel_table_slot(int entry_index, uint32_t value_to_store)
-
+static uint32_t rtos_store_value_in_kernel_table_slot_locked(int entry_index, uint32_t value_to_store)
 {
   int entry_offset;
   uint32_t result;
@@ -2380,6 +2495,14 @@ uint32_t rtos_store_value_in_kernel_table_slot(int entry_index, uint32_t value_t
     }
   }
   return result;
+}
+
+uint32_t rtos_store_value_in_kernel_table_slot(int entry_index, uint32_t value_to_store)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_store_value_in_kernel_table_slot_locked(entry_index, value_to_store);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_store_word_to_pointer_1000d41a @ 0x1000d41a
@@ -2593,8 +2716,7 @@ void rtos_update_timeout_queue_entry(short param_1,short param_2)
  *   0xffffffef, 0xfffffff5) on failure.
  * @end */
 
-uint32_t rtos_validate_and_dispatch_event(int param_1,ushort *param_2)
-
+static uint32_t rtos_validate_and_dispatch_event_locked(int param_1,ushort *param_2)
 {
   uint uVar1;
   uint32_t uVar2;
@@ -2623,6 +2745,14 @@ uint32_t rtos_validate_and_dispatch_event(int param_1,ushort *param_2)
   return uVar2;
 }
 
+uint32_t rtos_validate_and_dispatch_event(int param_1,ushort *param_2)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_validate_and_dispatch_event_locked(param_1, param_2);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_validate_and_dispatch_task_request @ 0x10011860
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -2637,8 +2767,7 @@ uint32_t rtos_validate_and_dispatch_event(int param_1,ushort *param_2)
  *   specific error codes (0xffffffee, 0xffffffef, etc.) for various validation failures.
  * @end */
 
-uint32_t rtos_validate_and_dispatch_task_request(int task_index, ushort *req)
-
+static uint32_t rtos_validate_and_dispatch_task_request_locked(int task_index, ushort *req)
 {
   int table_offset;
   uint32_t result;
@@ -2686,6 +2815,14 @@ uint32_t rtos_validate_and_dispatch_task_request(int task_index, ushort *req)
   return result;
 }
 
+uint32_t rtos_validate_and_dispatch_task_request(int task_index, ushort *req)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_validate_and_dispatch_task_request_locked(task_index, req);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_validate_and_lock_task_slot @ 0x10010edc
  * name: model (proposed by the local model from the decompile, confidence 0.85)
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -2700,8 +2837,7 @@ uint32_t rtos_validate_and_dispatch_task_request(int task_index, ushort *req)
  *   lock). Returns 0 on success.
  * @end */
 
-uint32_t rtos_validate_and_lock_task_slot(int task_index)
-
+static uint32_t rtos_validate_and_lock_task_slot_locked(int task_index)
 {
   uint32_t result;
   int slot_offset;
@@ -2728,6 +2864,14 @@ uint32_t rtos_validate_and_lock_task_slot(int task_index)
   return result;
 }
 
+uint32_t rtos_validate_and_lock_task_slot(int task_index)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_validate_and_lock_task_slot_locked(task_index);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_validate_and_store_task_param @ 0x1000e2b0
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -2744,7 +2888,7 @@ uint32_t rtos_validate_and_lock_task_slot(int task_index)
  *   0xffffffd7, 0xfffffff5) for various validation failures.
  * @end */
 
-uint32_t rtos_validate_and_store_task_param(int task_index, ushort *flags_and_value)
+static uint32_t rtos_validate_and_store_task_param_locked(int task_index, ushort *flags_and_value)
 {
   uint32_t result;
   int tcb_entry;
@@ -2774,6 +2918,14 @@ uint32_t rtos_validate_and_store_task_param(int task_index, ushort *flags_and_va
   return result;
 }
 
+uint32_t rtos_validate_and_store_task_param(int task_index, ushort *flags_and_value)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_validate_and_store_task_param_locked(task_index, flags_and_value);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_validate_task_id_and_flag @ 0x1000e23c
  * name: model (proposed by the local model from the decompile, confidence 0.90)
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -2790,8 +2942,7 @@ uint32_t rtos_validate_and_store_task_param(int task_index, ushort *flags_and_va
  *   service return values.
  * @end */
 
-uint32_t rtos_validate_task_id_and_flag(int param_1,ushort *param_2)
-
+static uint32_t rtos_validate_task_id_and_flag_locked(int param_1,ushort *param_2)
 {
   uint32_t uVar1;
   
@@ -2813,6 +2964,14 @@ uint32_t rtos_validate_task_id_and_flag(int param_1,ushort *param_2)
   return uVar1;
 }
 
+uint32_t rtos_validate_task_id_and_flag(int param_1,ushort *param_2)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_validate_task_id_and_flag_locked(param_1, param_2);
+  rtos_irq_unlock();
+  return _r;
+}
+
 /* @k10d rtos_validate_task_request @ 0x1000e344
  * name: model (proposed by the local model from the decompile, confidence 0.65)
  * unit: 000_rtos_kernel (unit names are model-proposed)
@@ -2827,7 +2986,7 @@ uint32_t rtos_validate_task_id_and_flag(int param_1,ushort *param_2)
  *   error codes (0xffffffee, 0xffffffef, 0xffffffd7, 0xfffffff5) on failure.
  * @end */
 
-uint32_t rtos_validate_task_request(int task_id, ushort *req_flags)
+static uint32_t rtos_validate_task_request_locked(int task_id, ushort *req_flags)
 {
   uint32_t result;
 
@@ -2850,6 +3009,14 @@ uint32_t rtos_validate_task_request(int task_id, ushort *req_flags)
     result = E_RSATR;
   }
   return result;
+}
+
+uint32_t rtos_validate_task_request(int task_id, ushort *req_flags)
+{
+  rtos_irq_lock();
+  uint32_t _r = rtos_validate_task_request_locked(task_id, req_flags);
+  rtos_irq_unlock();
+  return _r;
 }
 
 /* @k10d rtos_write_task_control_block_entry @ 0x1000f94c
