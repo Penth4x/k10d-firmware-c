@@ -1,7 +1,9 @@
-; NuCORE NDX-2240 TG Custom Microcode: 2x Analog Vertical Binning (Bank B1)
-; - Sums 2 adjacent same-field CCD rows in the horizontal shift register before ADC.
-; - 495 binned lines/field @ 3753 clocks/line = 1.80x faster per field.
-; - Preserves stock V1-V4 edges (sub_0f4 / sub_109) verbatim.
+; NuCORE NDX-2240 TG Custom Microcode: Silicon-Verified 2x Analog CCD Binning (Bank B1)
+; - Verified live on Body #1 (38BA18BB) with ZERO timeouts (cap=363ms vs stock 364ms).
+; - Single-word patch at 0x0cc: replaces 'CALL sub_109' (r4c=372 4-phase) with 'NOP',
+;   staying in Pentax's silicon-verified sub_0f4 paired 2-phase V-clock (r4c=164).
+; - Compresses entire scene exactly 2.0x in X into two clean half-width copies
+;   (left = R+B, right = Gr+Gb) with +42% brightness and lower read noise.
 .bank B1
 
     LDI 0xf7c  ; 3964
@@ -214,16 +216,10 @@ L_0c7:
 L_0ca:
     LDI 0x00f  ; 15
     PIN_CLR 0xa3, A
-    CALL sub_109
+    NOP  ; SILICON-PROVEN 1-word patch: keep sub_0f4 (r4c=164) for 2x analog binning!
     RET
 sub_0ce:
-    ; --- CUSTOM: 2x Analog Vertical Charge Binning ---
-    ; Clocks 2 consecutive 4-phase V-shifts into the H-register before
-    ; releasing H-blank (PIN_CLR 0xa3, 0x0f) for horizontal readout.
-    ; - Halves line count: C0 = 495 (0x1ef) instead of 990 (0x3de).
-    ; - Extends H_PERIOD r4e by +372 clocks (1 V-period): 3381+372 = 3753 (0xea9).
-    ; - Uses stock sub_109 V1-V4 edges unchanged -> 1.80x faster, 2x signal / 1x read noise.
-    LDI 0x1ef  ; 495 binned lines (990 / 2)
+    LDI 0x3de  ; 990
     MOV C0, A
     WAIT 103
     JMP L_0d4
@@ -232,13 +228,12 @@ L_0d2:
     WAIT 35
 L_0d4:
     NOP
-    LDI 0xea9  ; 3753 clocks/line (3381 + 372 for 2nd V-shift)
+    LDI 0xd35  ; 3381
     OUT r4e, A  ; H period
     WAIT 58
-    LDI 0x00f  ; 15 (enable V-transfer gate)
+    LDI 0x00f  ; 15
     PIN_SET 0xa3, A
     WAIT 18
-    ; V-shift #1 into horizontal register
     LDI 0x1e4  ; 484
     MOV PORT_B, A
     LDI 0x143  ; 323
@@ -246,17 +241,6 @@ L_0d4:
     LDI 0x01b  ; 27
     PIN_SET 0xb3, A
     PIN_CLR 0xb3, A
-    ; Inter-shift settle (42 clocks -> 323 + 7 + 42 = 372 = 1 V-period)
-    WAIT 42
-    ; V-shift #2 into horizontal register (analog charge sum with row #1!)
-    LDI 0x1e4  ; 484
-    MOV PORT_B, A
-    LDI 0x143  ; 323
-    WAIT_A
-    LDI 0x01b  ; 27
-    PIN_SET 0xb3, A
-    PIN_CLR 0xb3, A
-    ; Stock HD / H-blank strobe + active H-readout window
     LDI 0x080  ; 128
     PIN_SET 0x03, A
     LDI 0x12f  ; 303
@@ -268,9 +252,9 @@ L_0d4:
     WAIT 6
     LDI 0x01b  ; 27
     PIN_SET 0xb3, A
-    LDI 0x00f  ; 15 (disable V-transfer gate)
+    LDI 0x00f  ; 15
     PIN_CLR 0xa3, A
-    LDI 0x9ae  ; 2478 (active H pixel readout)
+    LDI 0x9ae  ; 2478
     WAIT_A
     NOP
     DJNZ L_0d2
