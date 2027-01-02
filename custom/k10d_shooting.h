@@ -122,5 +122,7 @@ uint32_t k10d_liveview_open_sec(void);
 uint32_t k10d_liveview_idle_sec(void);
 int      k10d_liveview_poll_temp(int *temp_c_out, int *delta_c_out, int *valid_out);
 int      k10d_liveview_check_watchdog(uint32_t max_open_s, uint32_t max_idle_s);
+int      k10d_lv_fast_tg_set(uint16_t lines);
+uint16_t k10d_lv_fast_lines(void);
 
 #endif /* K10D_SHOOTING_H */

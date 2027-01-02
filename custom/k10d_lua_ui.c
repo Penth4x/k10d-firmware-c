@@ -6733,6 +6733,10 @@ static int l_cam_lv_frame(lua_State *L) {
         lua_pushstring(L, "closed");
         return 2;
     }
+    /* MONO+PEAK Fit view uses silicon-verified 2-word 2x-binned 480-line TG + PRIME fast mode
+     * (~208ms cap + 22ms Pass-0 deint + 320x214 crisp mono render); Color modes and 1:1 Focus Loupe
+     * automatically switch back to native 976-line full resolution (<0.2ms)! */
+    (void)k10d_lv_fast_tg_set((!zoom && mode == 1) ? 480U : 976U);
     uint32_t t0 = k10d_uptime_ms_low();
     if (!k10d_shooting_capture_dark(iso, exp_ms)) {
         lua_pushboolean(L, 0);
@@ -6789,6 +6793,18 @@ static int l_cam_lv_frame(lua_State *L) {
         lua_rawseti(L, -2, i + 1);
     }
     lua_setfield(L, -2, "hist");
+    return 2;
+}
+
+static int l_cam_lv_fast_tg(lua_State *L) {
+    if (lua_isnoneornil(L, 1)) {
+        lua_pushinteger(L, (lua_Integer)k10d_lv_fast_lines());
+        return 1;
+    }
+    uint16_t lines = (uint16_t)luaL_checkinteger(L, 1);
+    int ok = k10d_lv_fast_tg_set(lines);
+    lua_pushboolean(L, ok);
+    lua_pushinteger(L, (lua_Integer)k10d_lv_fast_lines());
     return 2;
 }
 
@@ -9026,6 +9042,7 @@ static const luaL_Reg k10d_cam_lib[] = {
     {"lv_status",         l_cam_lv_status},
     {"lv_touch",          l_cam_lv_touch},
     {"lv_frame",          l_cam_lv_frame},
+    {"lv_fast_tg",        l_cam_lv_fast_tg},
     {"prime_norm_f1",     l_cam_prime_norm_f1},
     {"cap_diag",          l_cam_cap_diag},
     {"probe_400a",        l_cam_probe_400a},

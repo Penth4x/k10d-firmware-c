@@ -3,7 +3,7 @@
 liveview = {
   active   = false,
   ret_scr  = 'info',
-  mode     = 2,      -- 0=COLOR, 1=MONO+PEAK, 2=COLOR+PEAK
+  mode     = 1,      -- 0=COLOR, 1=MONO+PEAK (fast 480L default), 2=COLOR+PEAK
   zoom     = 0,      -- 0=Full Frame Fit, 1=1:1 100% Native CCD Loupe
   pan_x    = 0,      -- -100..+100
   pan_y    = 0,      -- -100..+100
@@ -236,6 +236,8 @@ function liveview.on_key(ev)
   if ev.raw and cam.prime_write_dcim_raw then
     local iso = liveview.isos[liveview.iso_i] or 200
     local exp = liveview.exps[liveview.exp_i] or 15
+    local was_fast = (cam.lv_fast_tg and cam.lv_fast_tg() ~= 976)
+    if was_fast then cam.lv_fast_tg(976) end
     local cur_mean = (liveview.st and liveview.st.mean_gr) or 0
     local ae_iso, ae_exp = iso, exp
     if cur_mean > 0 and cam.capture_dark and (cur_mean < 520 or cur_mean > 1500) then
@@ -255,9 +257,9 @@ function liveview.on_key(ev)
         if math.abs(s - t_iso) < math.abs(best - t_iso) then best = s end
       end
       ae_iso, ae_exp = best, t_exp
-      if ae_iso ~= iso or ae_exp ~= exp then
-        cam.capture_dark(ae_iso, ae_exp)
-      end
+    end
+    if cam.capture_dark and (was_fast or ae_iso ~= iso or ae_exp ~= exp) then
+      cam.capture_dark(ae_iso, ae_exp)
     end
     if cam.prime_deint then cam.prime_deint() end
     local normed, rx100 = false, 100

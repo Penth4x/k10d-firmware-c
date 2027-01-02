@@ -943,7 +943,114 @@ int k10d_liveview_poll_temp(int *temp_c_out, int *delta_c_out, int *valid_out) {
     return 0;
 }
 
+/* Fast 2x-binned 480-line Live View TG + PRIME CCD-FE mode (0 B .data — .bss only).
+ * Silicon-verified on Body #1: 2-word Bank B1 patch (0x12cc=NOP keeping sub_0f4 r4c=164
+ * paired V-clock + 0x12ce=LDI 504) + matched 10 PRIME MMIO regs & cls_1059d9d0 -> 480 lines.
+ * Cuts capture from 332ms -> 208ms and HW 0x400D0000 deint from 95ms -> 45ms (22ms Mono),
+ * while boosting dim-room signal ~2.3x. Always auto-restored to stock 976 on close / zoom! */
+static uint8_t g_lv_fast_active;
+
+#define LV_SPI2_CTRL  ((volatile uint16_t *)0x5c004020U)
+#define LV_SPI2_DATA  ((volatile uint8_t  *)0x5c004023U)
+#define LV_GPIO_CS0   ((volatile uint8_t  *)0x50000101U)
+#define LV_GPIO_CS1   ((volatile uint8_t  *)0x5000010cU)
+
+static uint8_t lv_spi2_byte(uint8_t tx) {
+    (void)*LV_SPI2_DATA;
+    *LV_SPI2_DATA = tx;
+    *LV_SPI2_CTRL = (uint16_t)(*LV_SPI2_CTRL & 0xfdffU);
+    *LV_SPI2_CTRL = (uint16_t)(*LV_SPI2_CTRL | 0x0100U);
+    for (uint32_t spin = 0U; spin < 200000U; spin++) {
+        if ((*LV_SPI2_CTRL & 0x0800U) != 0U) break;
+    }
+    *LV_SPI2_CTRL = (uint16_t)(*LV_SPI2_CTRL & 0xf7ffU);
+    return *LV_SPI2_DATA;
+}
+
+static uint16_t lv_spi2_chip0_pulse(uint16_t tx16) {
+    *LV_GPIO_CS1 = (uint8_t)(*LV_GPIO_CS1 | 0x10U); /* NEVER assert Chip 1 CS1 during TG ops */
+    *LV_GPIO_CS0 = (uint8_t)(*LV_GPIO_CS0 & 0xefU);
+    uint8_t hi = lv_spi2_byte((uint8_t)(tx16 >> 8));
+    uint8_t lo = lv_spi2_byte((uint8_t)(tx16 & 0xffU));
+    *LV_GPIO_CS0 = (uint8_t)(*LV_GPIO_CS0 | 0x10U);
+    return (uint16_t)(((uint16_t)hi << 8) | (uint16_t)lo);
+}
+
+static void lv_tg_wr(uint16_t reg, uint16_t val) {
+    if (reg == 0x0801U) return; /* hazard guard */
+    (void)lv_spi2_chip0_pulse((uint16_t)(reg & 0x7fffU));
+    (void)lv_spi2_chip0_pulse(val);
+}
+
+static uint16_t lv_tg_rd(uint16_t reg) {
+    (void)lv_spi2_chip0_pulse((uint16_t)(reg | 0x8000U));
+    return lv_spi2_chip0_pulse(0x0000U);
+}
+
+static void lv_prime_set_height(uint16_t h) {
+    *(volatile uint16_t *)0x4000c24cU = h; *(volatile uint16_t *)0x4000c256U = h;
+    *(volatile uint16_t *)0x4000c34cU = h; *(volatile uint16_t *)0x4000c356U = h;
+    *(volatile uint16_t *)0x4000c44cU = h; *(volatile uint16_t *)0x4000c456U = h;
+    *(volatile uint16_t *)0x4000c54cU = h; *(volatile uint16_t *)0x4000c556U = h;
+    *(volatile uint16_t *)0x4000c728U = h; *(volatile uint16_t *)0x4000c828U = h;
+    void *cap_ctrl = get_capture_seq_ctrl();
+    if (cap_ctrl) {
+        uint32_t geom = *(volatile uint32_t *)(uintptr_t)((uintptr_t)cap_ctrl + 0x30U);
+        if (geom >= 0x80000000U && geom < 0x8ffff000U &&
+            *(volatile uint32_t *)(uintptr_t)geom == 0x1059d9d0U) {
+            *(volatile uint16_t *)(uintptr_t)(geom + 0x22U) = h;
+            *(volatile uint16_t *)(uintptr_t)(geom + 0x38U) = h;
+            *(volatile uint16_t *)(uintptr_t)(geom + 0x9eU) = h;
+            *(volatile uint16_t *)(uintptr_t)(geom + 0xa2U) = h;
+            *(volatile uint16_t *)(uintptr_t)(geom + 0xb8U) = h;
+        }
+    }
+}
+
+uint16_t k10d_lv_fast_lines(void) {
+    return g_lv_fast_active ? 480U : 976U;
+}
+
+int k10d_lv_fast_tg_set(uint16_t lines) {
+    if (lines == 480U) {
+        if (g_lv_fast_active) return 1;
+        lv_tg_wr(0x1400U, 0x0000U);
+        lv_tg_wr(0x1429U, 0x0000U);
+        /* Verify exact stock Bank B1 signature at 0x12cc/0x12ce before patching! */
+        uint16_t w_cc = lv_tg_rd(0x12ccU);
+        uint16_t w_ce = lv_tg_rd(0x12ceU);
+        if (w_cc != 0x0709U || w_ce != 0xb3deU) {
+            lv_tg_wr(0x1400U, 0x0001U);
+            return 0; /* Bank B0 or unknown SRAM — gracefully stay on stock 976 */
+        }
+        lv_tg_wr(0x12ccU, 0x0000U); /* NOP: stay in stock sub_0f4 r4c=164 2x analog binning */
+        lv_tg_wr(0x12ceU, 0xb1f8U); /* LDI 504 lines (> 480 active + margin) */
+        int ok = (lv_tg_rd(0x12ccU) == 0x0000U && lv_tg_rd(0x12ceU) == 0xb1f8U);
+        if (!ok) {
+            lv_tg_wr(0x12ccU, 0x0709U);
+            lv_tg_wr(0x12ceU, 0xb3deU);
+            lv_tg_wr(0x1400U, 0x0001U);
+            return 0;
+        }
+        lv_tg_wr(0x1400U, 0x0001U);
+        lv_prime_set_height(480U);
+        g_lv_fast_active = 1U;
+        return 1;
+    } else {
+        if (!g_lv_fast_active) return 1;
+        lv_tg_wr(0x1400U, 0x0000U);
+        lv_tg_wr(0x1429U, 0x0000U);
+        lv_tg_wr(0x12ccU, 0x0709U); /* Restore exact stock Bank B1 ROM 0x1059ba42 */
+        lv_tg_wr(0x12ceU, 0xb3deU);
+        lv_tg_wr(0x1400U, 0x0001U);
+        lv_prime_set_height(976U);
+        g_lv_fast_active = 0U;
+        return 1;
+    }
+}
+
 int k10d_liveview_close(void) {
+    (void)k10d_lv_fast_tg_set(976U);
     if (!g_lv_open) return 1;
     g_lv_open = 0U;
     void *cam_ch = lv_get_cam_ch();
