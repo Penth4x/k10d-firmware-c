@@ -468,6 +468,8 @@ def verify_safety(words: List[int], bank_name: str = "B1") -> Tuple[List[str], L
                         period = last_a
                         if period < 100:
                             errors.append(f"0x{pc:03x}: V-period r4c={period} < 100 clocks (unsafe CCD V-slew!)")
+                        elif period < 156:
+                            warnings.append(f"0x{pc:03x}: V-period r4c={period} < 156 (faster than stock B0 fast-flush)")
                         for name, r_rise, r_fall in (
                             ("V1", 0x40, 0x41),
                             ("V2", 0x42, 0x43),
@@ -479,6 +481,10 @@ def verify_safety(words: List[int], bank_name: str = "B1") -> Tuple[List[str], L
                                 if not (0 <= rise < fall < period):
                                     errors.append(
                                         f"0x{pc:03x}: {name} edges ({rise}..{fall}) invalid for period {period}"
+                                    )
+                                elif (fall - rise) < 39:
+                                    warnings.append(
+                                        f"0x{pc:03x}: {name} pulse width {fall - rise} < 39 (narrower than stock B0 min)"
                                     )
                         v_blocks_checked += 1
                         v_regs.clear()
