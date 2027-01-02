@@ -4605,11 +4605,11 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
     int32_t bgr = ob_n ? (int32_t)(ob_gr / ob_n) : 0;
     int32_t bgb = ob_n ? (int32_t)(ob_gb / ob_n) : 0;
     int32_t bb  = ob_n ? (int32_t)(ob_b  / ob_n) : 0;
-    /* Real K10D optical black pedestal is 0..100 ADU; guard against non-OB synthetic borders */
-    if (br  > 256) br  = 0;
-    if (bgr > 256) bgr = 0;
-    if (bgb > 256) bgb = 0;
-    if (bb  > 256) bb  = 0;
+    /* Real K10D optical black pedestal is 0..100 ADU (up to ~280 at ISO 12800); guard synthetic borders */
+    if (br  > 384) br  = 0;
+    if (bgr > 384) bgr = 0;
+    if (bgb > 384) bgb = 0;
+    if (bb  > 384) bb  = 0;
 
     /* 2. Sample 12x8 active grid -> live Field 1 / Field 0 exposure ratio, auto brightness & peak */
     uint32_t sum_gr_all = 0U, n_all = 0U, max_raw_any = 0U;
@@ -4661,10 +4661,11 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
         f1_ratio_x100 = (sum_gb_ov * 100U) / sum_gr_ov;
     }
 
-    /* Brightness display gain (Q8): auto targets mean_gr -> ~620 ADU; manual gain_ev adjusts +/-0.5 EV */
-    uint32_t disp_gain_q8 = (mean_gr > 8U) ? ((620U << 8) / mean_gr) : 2048U;
-    if (disp_gain_q8 < 128U) disp_gain_q8 = 128U;
-    if (disp_gain_q8 > 2560U) disp_gain_q8 = 2560U;
+    /* Brightness display gain (Q8): auto targets mean_gr -> ~620 ADU (up to 16x for pitch-dark rooms);
+     * manual gain_ev adjusts +/-0.5 EV on top. */
+    uint32_t disp_gain_q8 = (mean_gr > 4U) ? ((620U << 8) / mean_gr) : 4096U;
+    if (disp_gain_q8 < 64U) disp_gain_q8 = 64U;
+    if (disp_gain_q8 > 4096U) disp_gain_q8 = 4096U;
     if (gain_ev > 0) {
         for (int k = 0; k < gain_ev && k < 8; k++) disp_gain_q8 = (disp_gain_q8 * 362U) >> 8;
     } else if (gain_ev < 0) {
@@ -4709,14 +4710,13 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
         memset(dst_cr + 227U * 320U, 128, 13U * 320U);
     }
 
-    uint8_t prev_y[320];
-    memset(prev_y, 0, sizeof(prev_y));
     uint32_t bins[16];
     memset(bins, 0, sizeof(bins));
     uint32_t sharp_acc = 0U, sharp_n = 0U;
 
     /* Unified crisp 320x214 -> 640x428 renderer for BOTH Fit (4x sharper than old 160x107!)
-     * and 1:1 Focus Loupe, with aligned u16 Y writes, 1:1 chroma grid, and razor-thin 1px cyan peaking.
+     * and 1:1 Focus Loupe, with aligned u16 Y writes, 1:1 chroma grid, and native-sensor-pixel
+     * AA-matched 2-row corroborated focus peaking (rejects BOTH blurry bokeh ramps AND ISO 12800 shot noise!).
      * On 480L fast-TG (rw==1920), active pixels end at quad 927 (white OB starts at quad 930), so we
      * span quads 4..923 via zero-divide 23/8 step (7x9B + 1x6B = 69B per 8 cols -> 920 active quads!). */
     uint32_t qx0, qy0, step_bytes, step_rows;
@@ -4734,19 +4734,67 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
         step_bytes = 3U;                                /* 1:1 native Bayer quad step */
         step_rows  = 2U;
     }
-    /* Gain-adaptive peaking threshold: crisp 48 in normal light, scales up to 92 in extreme low-light
-     * high-boost (>4x) so shot noise never floods the screen with false cyan speckles. */
-    int32_t peak_thr = 48;
-    if (disp_gain_q8 > 1024U) {
-        int32_t boost_add = (int32_t)((disp_gain_q8 - 1024U) >> 7);
-        if (boost_add > 44) boost_add = 44;
-        peak_thr += boost_add;
+
+    /* Native-sensor-pixel peaking tap offsets (strictly in-bounds for 480L Fit, 976L Fit, and 1:1 Zoom):
+     * - hx_b: +/-1 quad (3B = 4 native px) on 480L 2x-H-binned; +/-2 quads (6B = 4 native px) on 976L
+     * - hy_b: +/-2 same-color green rows (4 * stride = 4 native px) matched to ICX493AQA AA filter + lens PSF
+     * - r1_b: +1 same-color green row (2 * stride) for 2-row H-Laplacian corroboration
+     * - c1_b: +1 same-color green quad (+3B) for 2-col V-Laplacian corroboration */
+    const uint32_t hx_b = is_fast_w ? 3U : 6U;
+    const uint32_t hy_b = stride * 4U;
+    const uint32_t r1_b = stride * 2U;
+    const uint32_t row_off = is_fast_f1 ? 1U : 0U;
+
+    /* Fast 16x12 live noise-floor estimator: exact histogram median of |2*c - L - R| on 192 samples (<0.05ms).
+     * Automatically adapts peaking threshold from clean ISO 100 (med~4 -> thr=26) up to ISO 12800 (med~10 -> thr=44). */
+    uint8_t nbins[64];
+    memset(nbins, 0, sizeof(nbins));
+    const uint8_t *lut_g = s_lv_lut_g;
+    for (uint32_t ny = 0U; ny < 12U; ny++) {
+        uint32_t ry = qy0 * 2U + (10U + ny * 16U) * step_rows + row_off;
+        const uint8_t *rptr = raw + ry * stride + qx0 * 3U;
+        for (uint32_t nx = 0U; nx < 16U; nx++) {
+            uint32_t qx = 10U + nx * 19U;
+            uint32_t qoff = fast_trim ? ((qx >> 3) * 69U + (qx & 7U) * 9U) : (qx * step_bytes);
+            const uint8_t *p = rptr + qoff;
+            uint32_t ic, il, ir;
+            if (is_fast_f1) {
+                ic = (((uint32_t)p[0] << 4) | ((uint32_t)p[1] >> 4)) >> sh;
+                il = (((uint32_t)p[-(int32_t)hx_b] << 4) | ((uint32_t)p[1 - (int32_t)hx_b] >> 4)) >> sh;
+                ir = (((uint32_t)p[hx_b] << 4) | ((uint32_t)p[hx_b + 1U] >> 4)) >> sh;
+            } else {
+                ic = ((((uint32_t)p[1] & 0x0fU) << 8) | (uint32_t)p[2]) >> sh;
+                il = ((((uint32_t)p[1 - (int32_t)hx_b] & 0x0fU) << 8) | (uint32_t)p[2 - (int32_t)hx_b]) >> sh;
+                ir = ((((uint32_t)p[hx_b + 1U] & 0x0fU) << 8) | (uint32_t)p[hx_b + 2U]) >> sh;
+            }
+            if (ic > 511U) ic = 511U;
+            if (il > 511U) il = 511U;
+            if (ir > 511U) ir = 511U;
+            int32_t lap = 2 * (int32_t)lut_g[ic] - (int32_t)lut_g[il] - (int32_t)lut_g[ir];
+            if (lap < 0) lap = -lap;
+            if (lap > 63) lap = 63;
+            nbins[lap]++;
+        }
     }
+    uint32_t med_lap = 0U, med_acc = 0U;
+    for (uint32_t b = 0U; b < 64U; b++) {
+        med_acc += nbins[b];
+        if (med_acc >= 96U) { med_lap = b; break; }
+    }
+    int32_t peak_thr = (int32_t)med_lap * 3 + 14;
+    if (peak_thr < 26) peak_thr = 26;
+    if (peak_thr > 68) peak_thr = 68;
+    const int32_t roi_thr = (peak_thr * 2) / 3;
+
+#define LV_LOAD_F1_G(ptr) \
+    (lut_g[((((uint32_t)(ptr)[0] << 4) | ((uint32_t)(ptr)[1] >> 4)) >> sh) > 511U \
+           ? 511U : ((((uint32_t)(ptr)[0] << 4) | ((uint32_t)(ptr)[1] >> 4)) >> sh)])
+#define LV_LOAD_F0_G(ptr) \
+    (lut_g[(((((uint32_t)(ptr)[1] & 0x0fU) << 8) | (uint32_t)(ptr)[2]) >> sh) > 511U \
+           ? 511U : (((((uint32_t)(ptr)[1] & 0x0fU) << 8) | (uint32_t)(ptr)[2]) >> sh)])
 
     if (is_mono) {
-        /* Register-tight MONO+PEAK fast path (no R/B/po/YCbCr overhead inside 68,480-px loop) */
-        const uint8_t *lut_g = s_lv_lut_g;
-        const uint32_t row_off = is_fast_f1 ? 1U : 0U;
+        /* Register-tight MONO+PEAK fast path with short-circuited native-pixel 2-row Laplacian peaking */
         for (uint32_t qy = 0U; qy < 214U; qy++) {
             if (qy == 107U) check_kernel_call_success_10459fea(1U);
             uint32_t ry = qy0 * 2U + qy * step_rows + row_off;
@@ -4758,37 +4806,77 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
             uint8_t  *cbrow = dst_cb + (13U + qy) * 320U;
             uint8_t  *crrow = dst_cr + (13U + qy) * 320U;
 
-            int32_t left_y = 0;
             const int in_roi_y = (qy >= 54U && qy < 160U);
+            const int peak_y_ok = (qy >= 2U && qy < 212U);
 
             for (uint32_t qx = 0U; qx < 320U; qx++) {
-                uint32_t gr_idx = (is_fast_f1
-                    ? (((uint32_t)pe[0] << 4) | ((uint32_t)pe[1] >> 4))
-                    : ((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2])) >> sh;
+                const uint8_t *p = pe;
                 pe += fast_trim ? (((qx & 7U) == 7U) ? 6U : 9U) : step_bytes;
-                if (gr_idx > 511U) gr_idx = 511U;
-                uint32_t yv = lut_g[gr_idx];
+                uint32_t yv = is_fast_f1 ? LV_LOAD_F1_G(p) : LV_LOAD_F0_G(p);
                 bins[yv >> 4]++;
 
-                int32_t dx = (int32_t)yv - left_y;
-                if (dx < 0) dx = -dx;
-                int32_t dyy = (int32_t)yv - (int32_t)prev_y[qx];
-                if (dyy < 0) dyy = -dyy;
-                int32_t grad = dx + dyy;
-                left_y = (int32_t)yv;
-                prev_y[qx] = (uint8_t)yv;
+                int peaked = 0;
+                const int in_roi = (in_roi_y && qx >= 80U && qx < 240U);
+                if (peak_y_ok && qx >= 2U && qx < 318U && (do_peak || in_roi)) {
+                    /* Shadow-gamma noise guard: sRGB gamma is ~4x steeper below y=64, so raise
+                     * local threshold gently in deep shadows to prevent ISO 12800 dark-wall snow. */
+                    int32_t t_px = (yv < 64U) ? (peak_thr + ((64 - (int32_t)yv) >> 1)) : peak_thr;
+                    int32_t t_chk = (in_roi && roi_thr < t_px) ? roi_thr : t_px;
+                    int32_t hp_best = 0;
 
-                if (in_roi_y && qx >= 80U && qx < 240U) {
-                    sharp_acc += (uint32_t)(grad * grad);
-                    sharp_n++;
+                    int32_t yl = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(p - hx_b) : (int32_t)LV_LOAD_F0_G(p - hx_b);
+                    int32_t yr = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(p + hx_b) : (int32_t)LV_LOAD_F0_G(p + hx_b);
+                    int32_t l0 = 2 * (int32_t)yv - yl - yr;
+                    int32_t al0 = (l0 < 0) ? -l0 : l0;
+                    if (al0 > t_chk) {
+                        const uint8_t *pr = p + r1_b;
+                        int32_t rc = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(pr)        : (int32_t)LV_LOAD_F0_G(pr);
+                        int32_t rl = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(pr - hx_b) : (int32_t)LV_LOAD_F0_G(pr - hx_b);
+                        int32_t rr = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(pr + hx_b) : (int32_t)LV_LOAD_F0_G(pr + hx_b);
+                        int32_t l1 = 2 * rc - rl - rr;
+                        if ((l0 > 0 && l1 > 0) || (l0 < 0 && l1 < 0)) {
+                            int32_t al1 = (l1 < 0) ? -l1 : l1;
+                            int32_t h = (al0 < al1) ? al0 : al1;
+                            if (h > hp_best) hp_best = h;
+                            if (h > t_px) peaked = 1;
+                        }
+                    }
+
+                    if (!peaked || in_roi) {
+                        int32_t yu = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(p - hy_b) : (int32_t)LV_LOAD_F0_G(p - hy_b);
+                        int32_t yd = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(p + hy_b) : (int32_t)LV_LOAD_F0_G(p + hy_b);
+                        int32_t v0 = 2 * (int32_t)yv - yu - yd;
+                        int32_t av0 = (v0 < 0) ? -v0 : v0;
+                        if (av0 > t_chk) {
+                            const uint8_t *pc = p + 3U;
+                            int32_t cc = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(pc)        : (int32_t)LV_LOAD_F0_G(pc);
+                            int32_t cu = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(pc - hy_b) : (int32_t)LV_LOAD_F0_G(pc - hy_b);
+                            int32_t cd = is_fast_f1 ? (int32_t)LV_LOAD_F1_G(pc + hy_b) : (int32_t)LV_LOAD_F0_G(pc + hy_b);
+                            int32_t v1 = 2 * cc - cu - cd;
+                            if ((v0 > 0 && v1 > 0) || (v0 < 0 && v1 < 0)) {
+                                int32_t av1 = (v1 < 0) ? -v1 : v1;
+                                int32_t v = (av0 < av1) ? av0 : av1;
+                                if (v > hp_best) hp_best = v;
+                                if (v > t_px) peaked = 1;
+                            }
+                        }
+                    }
+
+                    if (in_roi) {
+                        if (hp_best > roi_thr) {
+                            int32_t ex = hp_best - roi_thr;
+                            sharp_acc += (uint32_t)(ex * ex);
+                        }
+                        sharp_n++;
+                    }
                 }
 
                 uint16_t y2 = (uint16_t)((yv << 8) | yv);
-                if (do_peak && qx > 1U && qy > 1U && grad > peak_thr) {
-                    y0[qx] = (uint16_t)(0xE800U | yv);
+                if (do_peak && peaked) {
+                    y0[qx] = 0xE4E4U;
                     y1[qx] = y2;
-                    cbrow[qx] = 188U;
-                    crrow[qx] = 52U;
+                    cbrow[qx] = 196U;
+                    crrow[qx] = 44U;
                 } else {
                     y0[qx] = y2;
                     y1[qx] = y2;
@@ -4808,8 +4896,8 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
             uint8_t  *cbrow = dst_cb + (13U + qy) * 320U;
             uint8_t  *crrow = dst_cr + (13U + qy) * 320U;
 
-            int32_t left_y = 0;
             const int in_roi_y = (qy >= 54U && qy < 160U);
+            const int peak_y_ok = (qy >= 2U && qy < 212U);
 
             for (uint32_t qx = 0U; qx < 320U; qx++, pe += step_bytes, po += step_bytes) {
                 uint32_t gr_idx = ((((uint32_t)pe[1] & 0x0fU) << 8) | (uint32_t)pe[2]) >> sh;
@@ -4819,7 +4907,7 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
                 if (r_idx  > 511U) r_idx  = 511U;
                 if (b_idx  > 511U) b_idx  = 511U;
                 uint32_t r8 = s_lv_lut_r[r_idx];
-                uint32_t g8 = s_lv_lut_g[gr_idx];
+                uint32_t g8 = lut_g[gr_idx];
                 uint32_t b8 = s_lv_lut_b[b_idx];
                 uint32_t yv = (r8 + (g8 << 1) + b8) >> 2;
                 int32_t cb = 128 + (((int32_t)b8 - (int32_t)yv) >> 1);
@@ -4829,26 +4917,56 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
 
                 bins[yv >> 4]++;
 
-                int32_t dx = (qx > 0U) ? ((int32_t)yv - left_y) : 0;
-                if (dx < 0) dx = -dx;
-                int32_t dyy = (qy > 0U) ? ((int32_t)yv - (int32_t)prev_y[qx]) : 0;
-                if (dyy < 0) dyy = -dyy;
-                int32_t grad = dx + dyy;
-                left_y = (int32_t)yv;
-                prev_y[qx] = (uint8_t)yv;
+                int peaked = 0;
+                const int in_roi = (in_roi_y && qx >= 80U && qx < 240U);
+                if (peak_y_ok && qx >= 2U && qx < 318U && (do_peak || in_roi)) {
+                    int32_t t_px = (g8 < 64U) ? (peak_thr + ((64 - (int32_t)g8) >> 1)) : peak_thr;
+                    int32_t t_chk = (in_roi && roi_thr < t_px) ? roi_thr : t_px;
+                    int32_t hp_best = 0;
 
-                if (in_roi_y && qx >= 80U && qx < 240U) {
-                    sharp_acc += (uint32_t)(grad * grad);
-                    sharp_n++;
+                    int32_t l0 = 2 * (int32_t)g8 - (int32_t)LV_LOAD_F0_G(pe - hx_b) - (int32_t)LV_LOAD_F0_G(pe + hx_b);
+                    int32_t al0 = (l0 < 0) ? -l0 : l0;
+                    if (al0 > t_chk) {
+                        const uint8_t *pr = pe + r1_b;
+                        int32_t l1 = 2 * (int32_t)LV_LOAD_F0_G(pr) - (int32_t)LV_LOAD_F0_G(pr - hx_b) - (int32_t)LV_LOAD_F0_G(pr + hx_b);
+                        if ((l0 > 0 && l1 > 0) || (l0 < 0 && l1 < 0)) {
+                            int32_t al1 = (l1 < 0) ? -l1 : l1;
+                            int32_t h = (al0 < al1) ? al0 : al1;
+                            if (h > hp_best) hp_best = h;
+                            if (h > t_px) peaked = 1;
+                        }
+                    }
+
+                    if (!peaked || in_roi) {
+                        int32_t v0 = 2 * (int32_t)g8 - (int32_t)LV_LOAD_F0_G(pe - hy_b) - (int32_t)LV_LOAD_F0_G(pe + hy_b);
+                        int32_t av0 = (v0 < 0) ? -v0 : v0;
+                        if (av0 > t_chk) {
+                            const uint8_t *pc = pe + 3U;
+                            int32_t v1 = 2 * (int32_t)LV_LOAD_F0_G(pc) - (int32_t)LV_LOAD_F0_G(pc - hy_b) - (int32_t)LV_LOAD_F0_G(pc + hy_b);
+                            if ((v0 > 0 && v1 > 0) || (v0 < 0 && v1 < 0)) {
+                                int32_t av1 = (v1 < 0) ? -v1 : v1;
+                                int32_t v = (av0 < av1) ? av0 : av1;
+                                if (v > hp_best) hp_best = v;
+                                if (v > t_px) peaked = 1;
+                            }
+                        }
+                    }
+
+                    if (in_roi) {
+                        if (hp_best > roi_thr) {
+                            int32_t ex = hp_best - roi_thr;
+                            sharp_acc += (uint32_t)(ex * ex);
+                        }
+                        sharp_n++;
+                    }
                 }
 
                 uint16_t y2 = (uint16_t)((yv << 8) | yv);
-                if (do_peak && qx > 1U && qy > 1U && grad > peak_thr) {
-                    /* Razor-thin 1-pixel cyan peaking accent on top-left corner of 2x2 quad */
-                    y0[qx] = (uint16_t)(0xE800U | yv);
+                if (do_peak && peaked) {
+                    y0[qx] = 0xE4E4U;
                     y1[qx] = y2;
-                    cbrow[qx] = 188U;
-                    crrow[qx] = 52U;
+                    cbrow[qx] = 196U;
+                    crrow[qx] = 44U;
                 } else {
                     y0[qx] = y2;
                     y1[qx] = y2;
@@ -4858,6 +4976,8 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
             }
         }
     }
+#undef LV_LOAD_F1_G
+#undef LV_LOAD_F0_G
 
     k10d_sdram_dma_barrier();
 
@@ -4865,7 +4985,7 @@ int k10d_liveview_render_raw(int mode, int zoom, int pan_x, int pan_y, int gain_
         st_out->f1_ratio_x100 = (uint16_t)(f1_ratio_x100 > 9999U ? 9999U : f1_ratio_x100);
         st_out->gain_x100     = (uint16_t)((disp_gain_q8 * 100U) >> 8);
         st_out->mean_gr       = (uint16_t)(mean_gr > 4095U ? 4095U : mean_gr);
-        uint32_t sc = sharp_n ? (sharp_acc / sharp_n) : 0U;
+        uint32_t sc = sharp_n ? ((sharp_acc * 4U) / sharp_n) : 0U;
         if (sc > 999U) sc = 999U;
         st_out->sharp_score   = (uint16_t)sc;
         st_out->render_ms     = (uint16_t)(k10d_uptime_ms_low() - t0);

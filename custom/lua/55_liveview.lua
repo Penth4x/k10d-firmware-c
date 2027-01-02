@@ -9,13 +9,21 @@ liveview = {
   pan_y    = 0,      -- -100..+100
   iso_i    = 2,      -- index into isos
   exp_i    = 3,      -- index into exps
+  auto_ae  = true,   -- closed-loop Auto-AE (ramps pure-analog NuCORE PGA ISO 100..12800 first, then exp 4..250ms)
+  ae_i     = 4,      -- current step index in ae_curve
   gain_ev  = 0,      -- -4..+8 half-EV display boost override (0=Auto)
   paused   = false,
   msg      = '',
   msg_ttl  = 0,
   st       = nil,
-  isos     = { 100, 200, 400, 800, 1600, 3200 },
+  isos     = { 100, 200, 400, 800, 1600, 3200, 6400, 12800 },
   exps     = { 4, 10, 15, 25, 40, 65, 100, 150, 250 },
+  -- Monotonic ~1-stop AE ladder: climbs pure-analog NuCORE PGA ISO 100..12800 at 15ms (~4 fps!) first,
+  -- then extends electronic integration 40..250ms for pitch-dark rooms (+14 stops total with 16x disp gain).
+  ae_curve = {
+    { 1, 1 }, { 1, 2 }, { 1, 3 }, { 2, 3 }, { 3, 3 }, { 4, 3 }, { 5, 3 },
+    { 6, 3 }, { 7, 3 }, { 8, 3 }, { 8, 5 }, { 8, 7 }, { 8, 8 }, { 8, 9 },
+  },
   modes    = { [0] = 'COLOR', [1] = 'MONO+PK', [2] = 'CLR+PK' },
   max_open = 120,
   wait_tk  = 0,
@@ -26,6 +34,11 @@ function liveview.open(ret_screen)
   liveview.msg = ''
   liveview.msg_ttl = 0
   liveview.paused = false
+  liveview.auto_ae = true
+  liveview.ae_i = 4
+  liveview.iso_i = liveview.ae_curve[4][1]
+  liveview.exp_i = liveview.ae_curve[4][2]
+  liveview.gain_ev = 0
   if not (cam.lv_open and cam.lv_frame) then
     liveview.active = false
     liveview.msg = 'Live View C backend unavailable'
@@ -77,6 +90,30 @@ function liveview.step()
   if ok and type(res) == 'table' then
     if res.skipped then return end
     liveview.st = res
+    -- Closed-loop Auto-AE with generous [180..1050] ADU hysteresis deadband (zero flicker/hunting)
+    -- and proportional multi-stop jump so dark rooms brighten in 1-2 frames (<0.5s)!
+    if liveview.auto_ae then
+      local mg = res.mean_gr or 0
+      local hi = (res.hist and res.hist[16]) or 0
+      local n_ae = #liveview.ae_curve
+      local cur = liveview.ae_i or 4
+      local nxt = cur
+      if mg < 180 then
+        local jump = (mg < 18) and 4 or ((mg < 45) and 3 or ((mg < 95) and 2 or 1))
+        nxt = math.min(n_ae, cur + jump)
+      elseif mg > 1050 or (hi >= 34 and mg > 550) then
+        local drop = (mg > 2600) and 3 or ((mg > 1700) and 2 or 1)
+        nxt = math.max(1, cur - drop)
+      end
+      if nxt ~= cur then
+        liveview.ae_i = nxt
+        local pair = liveview.ae_curve[nxt]
+        if pair then
+          liveview.iso_i = pair[1]
+          liveview.exp_i = pair[2]
+        end
+      end
+    end
     if liveview.msg_ttl > 0 then
       liveview.msg_ttl = liveview.msg_ttl - 1
       if liveview.msg_ttl == 0 then liveview.msg = '' end
@@ -113,17 +150,18 @@ function liveview.draw()
 
   local m_txt = liveview.modes[liveview.mode] or 'COLOR'
   local m_col = (liveview.mode == 0) and T.ok or T.info
-  ui.label(m_txt, 120, 5, m_col, 14)
+  ui.label(m_txt, 102, 5, m_col, 14)
 
   local iso = liveview.isos[liveview.iso_i] or 200
   local exp = liveview.exps[liveview.exp_i] or 15
-  ui.label(string.format('%dms ISO%d', exp, iso), 218, 5, T.value, 14)
+  ui.label(liveview.auto_ae and 'A' or 'M', 194, 5, liveview.auto_ae and T.ok or T.warn, 14)
+  ui.label(string.format('%dms ISO%d', exp, iso), 212, 5, T.value, 14)
 
   local fps_txt = '--fps'
   if st and st.total_ms and st.total_ms > 0 then
     fps_txt = string.format('%.1ffps', 1000.0 / st.total_ms)
   end
-  ui.label(fps_txt, 352, 5, T.text, 14)
+  ui.label(fps_txt, 362, 5, T.text, 14)
 
   -- Live body/sensor-bay thermistor readout (cmd 0xc7 every ~2s, hard cutoff at 55C)
   local tc_txt = '--C'
@@ -133,13 +171,13 @@ function liveview.draw()
     tc_txt = string.format('%dC', tc)
     tc_col = (tc >= 50) and T.danger or ((tc >= 42) and T.warn or T.ok)
   end
-  ui.label(tc_txt, 434, 5, tc_col, 14)
+  ui.label(tc_txt, 438, 5, tc_col, 14)
 
   -- Safety auto-close countdown timer (hard 120s open cap)
   local open_s = (st and st.open_sec) or 0
   local rem_s  = math.max(0, liveview.max_open - open_s)
   local t_col  = (rem_s <= 15) and T.danger or ((rem_s <= 30) and T.warn or T.ok)
-  ui.label(string.format('OPEN %d:%02d', math.floor(rem_s / 60), rem_s % 60), 510, 5, t_col, 14)
+  ui.label(string.format('OPEN %d:%02d', math.floor(rem_s / 60), rem_s % 60), 512, 5, t_col, 14)
 
   -- Center focus bracket (in Fit mode) or 1:1 Pan Minimap (in 1:1 Zoom mode)
   if z_on then
@@ -181,7 +219,7 @@ function liveview.draw()
   ui.box(0, 454, 640, 26, T.frost, T.setup, 0, 1)
   local hint = z_on
     and 'D-Pad:Pan  OK:Fit  INFO:Mode  GRN:Ctr  RAW:DNG  BKT/MENU:Exit'
-    or  'OK:1:1 Zoom  L/R:Exp  U/D:ISO  INFO:Mode  RAW:DNG  BKT:Exit'
+    or  'OK:1:1  L/R:Exp  U/D:ISO  GRN:AutoAE  INFO:Mode  RAW:DNG  BKT:Exit'
   ui.label(hint, 12, 459, T.muted, 14)
   ui.render()
 end
@@ -216,11 +254,15 @@ function liveview.on_key(ev)
     return
   end
 
-  -- GREEN recenters 1:1 crop (when zoomed) or resets display boost to Auto
+  -- GREEN recenters 1:1 crop (when zoomed), re-enables Auto-AE (when in Manual), or cycles display boost
   if ev.green then
     if liveview.zoom ~= 0 then
       liveview.pan_x = 0; liveview.pan_y = 0
       liveview.msg = '1:1 Crop Centered'
+    elseif not liveview.auto_ae then
+      liveview.auto_ae = true
+      liveview.gain_ev = 0
+      liveview.msg = 'Auto AE: ON (ISO 100-12800)'
     else
       liveview.gain_ev = (liveview.gain_ev == 0) and 2 or ((liveview.gain_ev == 2) and 4 or 0)
       liveview.msg = (liveview.gain_ev == 0) and 'Display Gain: AUTO' or string.format('Display Boost: +%d/2 EV', liveview.gain_ev)
@@ -287,21 +329,23 @@ function liveview.on_key(ev)
     if ev.up    then liveview.pan_y = math.max(-100, liveview.pan_y - 20); liveview.draw(); return end
     if ev.down  then liveview.pan_y = math.min( 100, liveview.pan_y + 20); liveview.draw(); return end
   else
-    if ev.left  then liveview.exp_i = math.max(1, liveview.exp_i - 1); liveview.draw(); return end
-    if ev.right then liveview.exp_i = math.min(#liveview.exps, liveview.exp_i + 1); liveview.draw(); return end
-    if ev.down  then liveview.iso_i = math.max(1, liveview.iso_i - 1); liveview.draw(); return end
-    if ev.up    then liveview.iso_i = math.min(#liveview.isos, liveview.iso_i + 1); liveview.draw(); return end
+    if ev.left  then liveview.auto_ae = false; liveview.exp_i = math.max(1, liveview.exp_i - 1); liveview.draw(); return end
+    if ev.right then liveview.auto_ae = false; liveview.exp_i = math.min(#liveview.exps, liveview.exp_i + 1); liveview.draw(); return end
+    if ev.down  then liveview.auto_ae = false; liveview.iso_i = math.max(1, liveview.iso_i - 1); liveview.draw(); return end
+    if ev.up    then liveview.auto_ae = false; liveview.iso_i = math.min(#liveview.isos, liveview.iso_i + 1); liveview.draw(); return end
   end
 
   -- Front E-Dial adjusts electronic exposure; Rear E-Dial adjusts live ISO (works in both Fit & 1:1!)
   if ev.front_dial and ev.front_dial ~= 0 then
     local d = (ev.front_dial > 0) and 1 or -1
+    liveview.auto_ae = false
     liveview.exp_i = math.max(1, math.min(#liveview.exps, liveview.exp_i + d))
     liveview.draw()
     return
   end
   if ev.rear_dial and ev.rear_dial ~= 0 then
     local d = (ev.rear_dial > 0) and 1 or -1
+    liveview.auto_ae = false
     liveview.iso_i = math.max(1, math.min(#liveview.isos, liveview.iso_i + d))
     liveview.draw()
     return
